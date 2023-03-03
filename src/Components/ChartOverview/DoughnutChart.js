@@ -3,7 +3,7 @@ import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
 import Card from '@mui/material/Card';
 import IconButton from '@mui/material/IconButton';
-import Typography from '@mui/material/Typography';
+import { Typography as MuiTypography } from '@mui/material/';
 import { red } from '@mui/material/colors';
 import FilterAltIcon from '@mui/icons-material/FilterAlt';
 import Popover from '@mui/material/Popover';
@@ -22,7 +22,7 @@ import Doughnut2D from 'fusioncharts/viz/doughnut2d';
 import ReactFC from 'react-fusioncharts';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
 import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, onClickChart } from '../../Redux/Action/filterAction';
+import { filterStart, onClickChart, onClickChart1 } from '../../Redux/Action/filterAction';
 
 // Resolves charts dependancy
 ReactFC.fcRoot(FusionCharts, Doughnut2D, FusionTheme);
@@ -37,20 +37,14 @@ const MenuProps = {
     }
   }
 };
-
-const names = [
-  'Last Week',
-  'Van Henry',
-  'April Tucker',
-  'Ralph Hubbard',
-  'Omar Alexander',
-  'Carlos Abbott',
-  'Miriam Wagner',
-  'Bradley Wilkerson',
-  'Virginia Andrews',
-  'Kelly Snyder'
-];
-
+const Typography1 = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== 'average'
+})(({ theme, average }) => ({
+  fontSize: '13px',
+  fontWeight: 700,
+  color: average >= 0 ? theme.palette.success.main : theme.palette.error.main,
+  margin: '10px'
+}));
 function getStyles(name, personName, theme) {
   return {
     fontWeight:
@@ -71,11 +65,12 @@ export default function CardOverview({
   chartConfig,
   name,
   filterTitle,
-  currentFilterStateData
+  currentFilterStateData,
+  average = null
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
-  const filterState = useSelector((state) => state.filterReducer);
+  const { group_by } = useSelector((state) => state.filterReducer);
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [personName, setPersonName] = React.useState([]);
@@ -101,11 +96,13 @@ export default function CardOverview({
 
   const open = Boolean(anchorEl);
   const id = open ? 'simple-popover' : undefined;
-  console.log(personName);
 
   const handleResetFilter = () => {
     setPersonName([]);
     handleFilter([], name);
+    dispatch(filterStart());
+    handleClose();
+
 
     if (handleReset) {
       handleReset();
@@ -118,19 +115,21 @@ export default function CardOverview({
   const chartClickEvent = (eventObj, dataObj) => {
     let label = dataObj?.categoryLabel;
 
-    dispatch(onClickChart(label, name));
+    dispatch(onClickChart(label, name, false, true));
   };
 
   return (
-    <Card sx={{ maxWidth: 345, position: 'relative' }}>
+    <Card sx={{ maxWidth: 345, position: 'relative' }} key={`${total} ${group_by?.name}`}>
       <CardContent>
-        <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
+        <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
           {title}
-        </Typography>
-        <Typography variant="h5">{total}</Typography>
-        <Typography variant="body2" color="text.secondary">
+        </MuiTypography>
+        <MuiTypography variant="h5">{total}</MuiTypography>
+        {(average !== null) && <Typography1 average={average} variant="h5">{'('}{average}{'%)'}</Typography1>}
+
+        <MuiTypography variant="body2" color="text.secondary">
           {filter && !!filter.length ? `From ${filter}` : ''}
-        </Typography>
+        </MuiTypography>
 
         <IconButton
           aria-label="bookmark"
@@ -152,6 +151,9 @@ export default function CardOverview({
         dataSource={{
           chart: {
             ...chartConfig,
+            "showPlotBorder": "1",
+            "plotBorderThickness": '2',
+            "plotBorderColor": '#fff',
             showLabels: '0',
             showValues: '0',
             plotToolText: '$label, $dataValue <br> $percentValue of total'
@@ -174,9 +176,11 @@ export default function CardOverview({
           vertical: 'top',
           horizontal: 'right'
         }}
+        disableScrollLock={true}
+
       >
         <Box sx={{ p: 1 }}>
-          <Typography sx={{ p: 2 }}>Filter Option</Typography>
+          <MuiTypography sx={{ p: 2 }}>Filter Option</MuiTypography>
 
           <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
             <FormLabel>{filterTitle ?? 'Select Graph'}</FormLabel>

@@ -6,10 +6,6 @@ export default function ProtectedRoute(props) {
   const navigate = useNavigate();
   const Component = props.component;
   const isAuthenticated = localStorage.getItem("token");
-  console.log(
-    "check isAuthenticated === ",
-    isAuthenticated && isAuthenticated != null
-  );
   return isAuthenticated && isAuthenticated != null ? (
     <Component />
   ) : (

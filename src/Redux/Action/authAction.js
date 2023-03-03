@@ -1,7 +1,10 @@
 import axios1 from "axios";
+import { Buffer } from "buffer";
 import axios from "../../axiosConfig.js";
 import { GET_PROFILE_DETAILS, LOGIN, LOGIN_FAIL, LOGOUT, POST_UPDATE_PROFILE_DETAILS, UPDATE_PROFILE_PICTURE } from "./types";
-import { Buffer } from "buffer";
+import { removeFilterData, reset } from "./filterAction.js";
+
+
 // login action
 export const login = (data) => (dispatch) => {
   axios1
@@ -18,6 +21,11 @@ const getLoginResponse = (res) => {
     localStorage.setItem("token", res.data.token.access);
     localStorage.setItem("profileImage", res.data.profile_image);
     localStorage.setItem("licence_plate", JSON.stringify(res.data.liscense_plate));
+    localStorage.setItem("city_output", JSON.stringify(res.data.city_output));
+    localStorage.setItem("zone_output", JSON.stringify(res.data.zone_output));
+    localStorage.setItem("is_admin", res.data.is_admin);
+    localStorage.setItem("can_assgin_city_to_operator", Boolean(res.data.can_assgin_city_to_operator));
+
     let base64Url = res.data.token.access.split(".")[1]; // token you get
     let base64 = base64Url.replace("-", "+").replace("_", "/");
     let decodedData = JSON.parse(
@@ -61,8 +69,12 @@ const getLoginErrorResponse = (res) => {
   };
 };
 
-export const logout = () => {
+export const logout = () => (dispatch) => {
   localStorage.clear();
+  dispatch(removeFilterData())
+  dispatch(logoutAction())
+};
+export const logoutAction = () => {
   return { type: LOGOUT, payload: 200 };
 };
 

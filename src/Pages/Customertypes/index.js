@@ -41,6 +41,7 @@ import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
+import { GET_SUCCESS_ADDED_CUSTOMER } from "../../Redux/Action/types.js";
 
 let PageSize = 10;
 function Customertypes() {
@@ -58,7 +59,7 @@ function Customertypes() {
     successAddCustomer,
     createdByCustomerTypeList
   } = useSelector((state) => state.userReducer);
-  const { total = 0, page = 1 } = allCustomerType
+  const { total, page = 1 } = allCustomerType
   const { allCity } = useSelector((state) => state.cityReducer);
   const { allZone } = useSelector((state) => state.zoneReducer);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
@@ -119,7 +120,7 @@ function Customertypes() {
   };
 
   useEffect(() => {
-    dispatch(getAllCustomerTypes(1, PageSize, "", debouncedSearch));
+    dispatch(getAllCustomerTypes(1, PageSize, queryString, debouncedSearch));
     setPaginationMode("search");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, browserLocation]);
@@ -131,22 +132,14 @@ function Customertypes() {
   const hanldePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page)
-      if (paginationMode === "search") {
-        dispatch(getAllCustomerTypes(page, PageSize, "", searchString));
-        return
-      }
-      if (paginationMode === "filter") {
-        dispatch(getAllCustomerTypes(page, PageSize, queryString, ""));
-        return
-      }
-      dispatch(getAllCustomerTypes(page, PageSize));
+      dispatch(getAllCustomerTypes(page, PageSize, queryString, searchString));
     }
   }
 
   /* start checkbox */
-  useEffect(() => {
-    setCurrentPage(page)
-  }, [allCustomerType]);
+  // useEffect(() => {
+  //   setCurrentPage(page)
+  // }, [allCustomerType]);
 
   const handleAllChange = (e) => {
     let newDatas = [];
@@ -203,9 +196,9 @@ function Customertypes() {
   useEffect(() => {
     if (successDeleteSelectedCustomerType === 204) {
       toast.success("Customer type deleted successfully");
-      dispatch(getAllCustomerTypes());
+      dispatch(getAllCustomerTypes(1, PageSize, "", ""));
       handleMultipleDeleteModalClose();
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successDeleteSelectedCustomerType]);
@@ -223,7 +216,7 @@ function Customertypes() {
   useEffect(() => {
     if (successDeleteCustomerType === 204) {
       toast.success("Customer type deleted successfully");
-      dispatch(getAllCustomerTypes());
+      dispatch(getAllCustomerTypes(1, PageSize, "", ""));
       deleteModalHandleClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
@@ -234,7 +227,7 @@ function Customertypes() {
   useEffect(() => {
     if (successAddCustomerType?.status === 201) {
       toast.success("Customer type create successfully");
-      dispatch(getAllCustomerTypes());
+      dispatch(getAllCustomerTypes(1, PageSize, "", ""));
       dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddCustomerType]);
@@ -242,7 +235,7 @@ function Customertypes() {
   useEffect(() => {
     if (successUpdatedCustomerType === 200) {
       toast.success("Customer type updated successfully");
-      dispatch(getAllCustomerTypes());
+      dispatch(getAllCustomerTypes(1, PageSize, "", ""));
       dispatch(setInitialVal());
       clearAllCheckbox();
       handleClose();
@@ -298,8 +291,9 @@ function Customertypes() {
   useEffect(() => {
     if (successAddCustomer?.status === 201) {
       toast.success("Customer created successfully");
-      dispatch(getAllCustomerUsers());
-      dispatch(setInitialVal());
+      // dispatch(getAllCustomerUsers());
+      dispatch(getAllCustomerTypes(1, PageSize, queryString, searchString));
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       if (ButtonType === "save") {
         setshowAddCustomer(false);
@@ -315,17 +309,17 @@ function Customertypes() {
       }
     } else if (successAddCustomer?.status === 409) {
       toast.error(successAddCustomer.data);
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
     } else if (successAddCustomer?.status === 403) {
       toast.error(successAddCustomer.data);
-      // dispatch(setInitialVal());
+      // // dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddCustomer]);
 
   const handleAddCustomer = () => {
     setActionType("add");
     setshowAddCustomer(true);
-    dispatch(getAllCustomerTypes());
+    dispatch(getAllCustomerTypes(1, PageSize, "", ""));
     dispatch(getZoneList());
     dispatch(getZoneGroupList());
     dispatch(getAllCities());
@@ -375,7 +369,7 @@ function Customertypes() {
       queryString += '&created_by=' + CreatedByFilter;
     }
     setQueryString(queryString)
-    dispatch(getAllCustomerTypes(1, PageSize, queryString));
+    dispatch(getAllCustomerTypes(1, PageSize, queryString, searchString));
     setShowFilterModal1(false);
   };
 
@@ -462,12 +456,12 @@ function Customertypes() {
                             <div className="model-footer-right">
                               <button
                                 type="button"
-                                class="btn-null btn"
+                                className="btn-null btn"
                                 onClick={() => setShowFilterModal1(false)}
                               >
                                 Cancel
                               </button>
-                              <button type="button" class="btn-fill btn" onClick={() => applyFilter()}>
+                              <button type="button" className="btn-fill btn" onClick={() => applyFilter()}>
                                 Apply
                               </button>
                             </div>
@@ -494,7 +488,7 @@ function Customertypes() {
                       </div>
                     ) : (
                       <>
-                        {CheckIsItAccessible("add", "customer") && (
+                        {/* {CheckIsItAccessible("add", "customer") && (
                           <Button
                             variant=""
                             className="btn btn-opacity"
@@ -502,7 +496,7 @@ function Customertypes() {
                           >
                             <img src={addIconColor} alt="" /> Add Customer
                           </Button>
-                        )}
+                        )} */}
                         {CheckIsItAccessible("add", "customer_type") && (
                           <Button
                             variant=""
@@ -537,7 +531,7 @@ function Customertypes() {
                     <tbody>
                       {allCustomerType?.results?.map((data, index) => {
                         return (
-                          <tr>
+                          <tr key={index}>
                             <td>
                               <Form.Check
                                 className="table-check-box"
@@ -557,7 +551,7 @@ function Customertypes() {
                             <td>{data?.created_by?.email}</td>
                             <td>
                               <p className="date-data">
-                                {moment(data.updatedAt).format(
+                                {moment(data.updated_at).format(
                                   "DD-MM-YYYY hh:mm:ss"
                                 )}
                               </p>
@@ -582,7 +576,7 @@ function Customertypes() {
                                       </Dropdown.Item>
                                     )}
                                   {CheckIsItAccessible(
-                                    "edit",
+                                    "change",
                                     "customer_type"
                                   ) && (
                                       <Dropdown.Item
@@ -663,7 +657,7 @@ function Customertypes() {
         onHide={handleMultipleDeleteModalClose}
       >
         <Modal.Header closeButton>
-          <Modal.Title>Delete Location</Modal.Title>
+          <Modal.Title>Delete Customer Type</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           Are you sure you want to delete all selected customer types?

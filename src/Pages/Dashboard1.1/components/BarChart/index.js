@@ -22,7 +22,7 @@ import Bar2D from 'fusioncharts/viz/bar2d';
 import ReactFC from 'react-fusioncharts';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
 import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, setFilter } from '../../../../Redux/Action/filterAction';
+import { filterStart, onClickChart, setFilter } from '../../../../Redux/Action/filterAction';
 import FilterMenu from './FilterMenu';
 
 // Resolves charts dependancy
@@ -39,18 +39,7 @@ const MenuProps = {
   }
 };
 
-const names = [
-  'Oliver Hansen',
-  'Van Henry',
-  'April Tucker',
-  'Ralph Hubbard',
-  'Omar Alexander',
-  'Carlos Abbott',
-  'Miriam Wagner',
-  'Bradley Wilkerson',
-  'Virginia Andrews',
-  'Kelly Snyder'
-];
+
 
 function getStyles(name, personName, theme) {
   return {
@@ -71,13 +60,16 @@ export default function CardOverview({
   currentValue,
   setCurrentValue,
   dateFilter = false,
-  filterByType=false
+  filterByType = false,
+  name
 }) {
   const theme = useTheme();
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [averageOption, setAverageOption] = React.useState('Average Bin');
   const [personName, setPersonName] = React.useState([]);
+  const [selectedSort, setSelectedSort] = React.useState(null);
+
 
   React.useEffect(() => {
     if (currentValue) {
@@ -110,8 +102,13 @@ export default function CardOverview({
   const open = Boolean(anchorEl);
   const id = open ? 'simple-popover' : undefined;
 
+  const chartClickEvent = (eventObj, dataObj, filterName) => {
+    let label = dataObj?.categoryLabel;
+    dispatch(onClickChart(label, filterName));
+  };
+  const finalData = selectedSort && data.length ? data.map(el => { return { ...el, color: '#49ccff' } }).slice(0, Number(selectedSort)) : data.map(el => { return { ...el, color: '#49ccff' } })
   return (
-    <Card sx={{ position: 'relative' }}>
+    <Card sx={{ position: 'relative' }} key={data && data[0] && `${data[0].value} ${name} ${selectedSort}`}>
       <CardContent>
         <Box sx={{ display: 'flex' }}>
           <div>
@@ -125,6 +122,7 @@ export default function CardOverview({
               displayEmpty
               value={averageOption}
               onChange={handleAverageChange}
+              inputProps={{ MenuProps: { disableScrollLock: true } }}
               input={<OutlinedInput />}
               renderValue={(selected) => {
                 if (selected.length === 0) {
@@ -134,18 +132,17 @@ export default function CardOverview({
                 return selected;
               }}
               MenuProps={MenuProps}
-              inputProps={{ 'aria-label': 'Without label' }}
             >
               <MenuItem disabled value="">
                 <em>Placeholder</em>
               </MenuItem>
-              {options.map((name) => (
+              {options.map((optionName) => (
                 <MenuItem
-                  key={name}
-                  value={name}
-                  style={getStyles(name, personName, theme)}
+                  key={optionName}
+                  value={optionName}
+                  style={getStyles(optionName, personName, theme)}
                 >
-                  {name}
+                  {optionName}
                 </MenuItem>
               ))}
             </Select>
@@ -171,8 +168,10 @@ export default function CardOverview({
         dataFormat="JSON"
         dataSource={{
           chart: chartConfig,
-          data
+          data: finalData
         }}
+        fcEvent-dataplotClick={(e, d) => chartClickEvent(e, d, name)}
+
       />
 
       <Popover
@@ -188,12 +187,14 @@ export default function CardOverview({
           vertical: 'top',
           horizontal: 'right'
         }}
+        disableScrollLock={true}
       >
         <FilterMenu
           dateFilter={dateFilter}
           handleClose={handleClose}
           open={open}
           filterByType={filterByType}
+          selectedSort={selectedSort} setSelectedSort={setSelectedSort}
         />
       </Popover>
     </Card>

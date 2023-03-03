@@ -94,17 +94,12 @@ const Roles = () => {
   };
 
   const handleSelectAll = (checkedVal) => {
-    // Object.entries(RolePermissions).map(([key, val]) => {
-    //   if(!RolePermissions?.[key])
-    //   {
-    //     RolePermissions[key] = {};
-    //   }
-    //   RolePermissions[key].add = checkedVal;
-    //   RolePermissions[key].view = checkedVal;
-    //   RolePermissions[key].edit = checkedVal;
-    //   RolePermissions[key].delete = checkedVal;
-    // });
-    // setRolePermissions({...RolePermissions});
+    Object.entries(AllRolesData).map(([key, val]) => {
+      handleRolePermissionUpdate(key, "view", checkedVal);
+      handleRolePermissionUpdate(key, "edit", checkedVal);
+      handleRolePermissionUpdate(key, "add", checkedVal);
+      handleRolePermissionUpdate(key, "delete", checkedVal);
+    });
   };
 
   useEffect(() => {
@@ -454,7 +449,7 @@ const Roles = () => {
             <Form>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>
-                  Role Name <span class="require-star">*</span>
+                  Role Name <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Control
                   type="text"
@@ -474,7 +469,9 @@ const Roles = () => {
                           <Form.Check
                             type="checkbox"
                             label="Select All"
-                            onChange={(e) => handleSelectAll(e.target.checked)}
+                            onChange={(e) => {
+                              handleSelectAll(e.target.checked)
+                            }}
                           />
                         </td>
                         <td></td>

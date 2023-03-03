@@ -2,7 +2,7 @@
 import React, { Component } from "react";
 import "../../Css/LocationTable.css";
 
-class AutoComplete extends Component {
+className AutoComplete extends Component {
   constructor(props) {
     super(props);
     this.clearSearchBox = this.clearSearchBox.bind(this);

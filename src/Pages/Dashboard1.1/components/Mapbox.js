@@ -1,0 +1,824 @@
+import ImageIcon from '@mui/icons-material/Image';
+import Avatar from '@mui/material/Avatar';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Grid from '@mui/material/Grid';
+import Typography from '@mui/material/Typography';
+import { styled } from '@mui/material/styles';
+import moment from 'moment';
+import * as React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+
+import {
+  Autocomplete,
+  ClickAwayListener, Divider, FormControl, FormLabel, MenuItem, OutlinedInput, Select, TextField,
+} from '@mui/material';
+import {
+  GoogleMap,
+  InfoWindow,
+  Marker,
+  MarkerClusterer,
+  Polygon,
+  useJsApiLoader
+} from '@react-google-maps/api';
+
+import _, { isEmpty } from 'lodash';
+import { fetchCity, fetchMarker, filterStart, setAllFilter, setFilter } from '../../../Redux/Action/filterAction';
+import mapFilterSvg from '../../../assets/images/mapFilter.svg';
+import axios1 from '../../../axiosConfig1';
+import './custom.css';
+
+// import Test from '../../../assets/images/Marker.png';
+import { CircularProgress, IconButton, Popper } from '@mui/material';
+import PlacesWithStandaloneSearchBox from './searchBox';
+
+
+const ITEM_HEIGHT = 48;
+const ITEM_PADDING_TOP = 8;
+const MenuProps = {
+  PaperProps: {
+    style: {
+      maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
+      width: 250
+    }
+  }
+};
+const containerStyle = {
+  width: '100%',
+  height: '400px'
+};
+
+const StyledTypo = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  fontWeight: 600,
+  fontSize: '12px',
+  lineHeight: '19px'
+}));
+const Content = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  fontSize: '12px',
+  lineHeight: '19px'
+}));
+
+const CustomMarker = (props) => {
+  const { selectLiftStatusOptions } = useSelector(state => state?.filterReducer)
+  const [showInfoWindow, setShowInfoWindow] = React.useState(false);
+  const [finalData, setFinalData] = React.useState(null);
+
+  const { lat, lng, id, selectedMarker, setSelectedMarker, clusterer, mark } = props;
+
+  const [loading, setLoading] = React.useState(false);
+
+  const handleMouseOver = (e) => {
+    setShowInfoWindow(id);
+  };
+  const handleMouseExit = (e) => {
+    setShowInfoWindow(null);
+  };
+
+  React.useEffect(() => {
+    if (!finalData && (showInfoWindow || selectedMarker === id)) {
+      setLoading(true);
+      fetchMarkerData(id);
+    }
+  }, [showInfoWindow, selectedMarker]);
+
+  const formatPopupData = (data) => {
+    if (data) {
+      return {
+        lat: data?.lat,
+        lng: data?.lng,
+        plate_id: data?.PLATE_ID,
+        datetime: data?.EVENT_START,
+        position: data?.POSITION_OPEN
+          ? 'Open'
+          : data?.POSITION_CLOSE
+            ? 'Close'
+            : '',
+        size: data?.SIZE_240_360
+          ? '240/360'
+          : data?.SIZE_770_1100
+            ? '770/1100'
+            : '',
+        color: data?.COLOR_BLUE
+          ? 'BLUE'
+          : data?.COLOR_GREEN
+            ? 'GREEN'
+            : data?.COLOR_ORANGE
+              ? 'ORANGE'
+              : data?.COLOR_UNKNOWN
+                ? 'UNKNOWN'
+                : '',
+        capacity: data?.CAPACITY_0
+          ? '0%'
+          : data?.CAPACITY_50
+            ? '50%'
+            : data?.CAPACITY_100
+              ? '100%'
+              : '',
+        binCount: data?.BIN_UNIQUE,
+
+        img_url: data?.PREVIEW_PIC_URL
+      };
+    }
+    return null;
+  };
+
+  const fetchMarkerData = async (id, hover) => {
+    try {
+      const liftStatus = !!selectLiftStatusOptions.length
+        ? selectLiftStatusOptions.reduce((f, s) => `${f},${s}`)
+        : 'BEGIN';
+      const { data } = await axios1.get(`/api/preview_bin/${id}`, {
+        params: { preview_bin_lift_status: liftStatus }
+      });
+      setLoading(false);
+      if (!isEmpty(data)) {
+        setFinalData(formatPopupData(data[0]));
+      }
+    } catch (error) {
+      setLoading(false);
+
+      console.log(error);
+    }
+  };
+
+  return (
+    <Marker
+      position={{ lat, lng }}
+      onMouseOver={handleMouseOver}
+      onMouseOut={handleMouseExit}
+      onClick={() => {
+        setShowInfoWindow(null);
+        setSelectedMarker(id);
+      }}
+      clusterer={clusterer}
+    >
+      {(showInfoWindow === id || selectedMarker === id) && (
+        <InfoWindow
+          visible={mark && (showInfoWindow === id || selectedMarker === id)}
+          onCloseClick={() => {
+            handleMouseExit();
+            setShowInfoWindow(null);
+            setSelectedMarker(null);
+          }}
+          options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
+          position={mark ? { lat, lng } : undefined}
+
+        >
+          {!finalData ? (
+            <Box>
+              <StyledTypo>Loading</StyledTypo>
+            </Box>
+          ) : (
+            <Box>
+              <Avatar
+                alt={finalData?.plate_id}
+                src={finalData?.img_url}
+                sx={{
+                  width: '100%',
+                  height: 90,
+                  marginTop: '10px',
+                  marginBottom: '10px'
+                }}
+                variant="rounded"
+              >
+                <ImageIcon />
+              </Avatar>
+              <table>
+                <tr>
+                  <th>
+                    <StyledTypo>Truck No</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>{finalData?.plate_id}</Content>
+                  </td>
+                </tr>
+                <tr>
+                  <th>
+                    <StyledTypo>Date</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>
+                      {moment(finalData?.datetime).format('YYYY-MM-DD')}
+                    </Content>
+                  </td>
+                </tr>
+                <tr>
+                  <th>
+                    <StyledTypo>Time</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>
+                      {moment(finalData?.datetime).format('hh:mm:ss')}
+                    </Content>
+                  </td>
+                </tr>
+                <tr>
+                  <th>
+                    <StyledTypo>Color</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>{finalData?.color}</Content>
+                  </td>
+                </tr>
+                <tr>
+                  <th>
+                    <StyledTypo>Size</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>{finalData?.size}</Content>
+                  </td>
+                </tr>
+                <tr>
+                  <th>
+                    <StyledTypo>Capacity</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>{finalData?.capcity ?? '-'}</Content>
+                  </td>
+                </tr>
+                <tr>
+                  <th>
+                    <StyledTypo>Bin Count</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>{finalData?.binCount}</Content>
+                  </td>
+                </tr>
+              </table>
+            </Box>
+          )}
+        </InfoWindow>
+      )}
+    </Marker>
+  );
+};
+
+const CityMarker = (props) => {
+  const { lat, lng, data, handleClick } = props;
+  const svg = `
+  <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M25 1.19922C29.5301 1.19922 34.0601 3.25853 37.3547 6.5531C40.6492 10.2595 42.7083 14.3776 42.7083 19.3195C42.7083 24.2613 40.6492 29.6149 37.3547 32.9095L25 45.6761L12.6454 32.9095C9.3508 29.6149 7.29175 24.6731 7.29175 19.3195C7.29175 14.3776 8.93898 10.2595 12.6454 6.5531C15.9399 3.25853 20.47 1.19922 25 1.19922Z" fill="#EF5411"/>
+  <path d="M25 36.4584C33.9169 36.4584 41.1457 29.2297 41.1457 20.3127C41.1457 11.3957 33.9169 4.16699 25 4.16699C16.083 4.16699 8.85425 11.3957 8.85425 20.3127C8.85425 29.2297 16.083 36.4584 25 36.4584Z" fill="white"/>
+  <text x="12" y="22" fill="red" font-size="12" alignment-baseline="middle">${data?.TOTAL_LIFTS}</text>
+  </svg>`
+  return (
+    <Marker
+      position={{ lat, lng }}
+      onClick={() => {
+        handleClick(data)
+      }}
+      icon={{
+        // path: google.maps.SymbolPath.CIRCLE,
+        url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
+        fillColor: '#EB00FF',
+      }
+      }
+    >
+    </Marker>
+  );
+};
+export default function MapBox() {
+  const dispatch = useDispatch();
+  const [expanded, setExpanded] = React.useState(false);
+  const [cityMode, setCityMode] = React.useState(true);
+  const [firstLoading, setFirstLoading] = React.useState(false);
+  const [showPolygon, setShowPolygon] = React.useState(false);
+
+
+  const [zoom, setZoom] = React.useState(6);
+  const [center, setCenter] = React.useState({
+    lat: 32.0879994,
+    lng: 34.7622266
+  });
+  const [allMarkers, setAllMarkers] = React.useState([]);
+  const [selectedMarker, setSelectedMarker] = React.useState(null);
+
+  const { isLoaded } = useJsApiLoader({
+    id: 'google-map-script',
+    googleMapsApiKey: 'AIzaSyD41J5aqoRdhjqHy40gGuf_Yi6c2ducdyU'
+  });
+  const {
+    stateMarkers,
+    loading,
+    cityPolygon,
+    selectedCity,
+    selectedZone,
+    selectedVechile,
+    selectedDate,
+    selectedMeasures,
+    stateCluster,
+    mapLoading
+  } = useSelector((state) => state.filterReducer);
+
+  React.useEffect(() => {
+    if (zoom < 10) {
+      setAllMarkers(stateCluster);
+      setCityMode(true);
+      setSelectedMarker(null);
+    }
+  }, [zoom]);
+  React.useEffect(() => {
+    setAllMarkers(stateCluster);
+    setCityMode(true);
+
+  }, [stateCluster]);
+
+
+  const [map, setMap] = React.useState(null);
+
+  const onLoad = (map) => {
+    // This is just an example of getting and using the map instance!!! don't just blindly copy!
+    // const bounds = new window.google.maps.LatLngBounds();
+
+    // markers.forEach((pos) => {
+    //   bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng))
+    // })
+
+    // map.fitBounds(bounds);
+    // setMap(map);
+
+    // const bounds = new window.google.maps.LatLngBounds(center);
+    // map.fitBounds(bounds);
+
+    setMap(map);
+  };
+
+  React.useEffect(() => {
+    if (isLoaded && map !== null && !loading) {
+      const bounds = new window.google.maps.LatLngBounds();
+
+      if (stateCluster.length) {
+        //only use bound for first time loading to avoid too much zoom in one marker
+        if (firstLoading) {
+          setZoom(7);
+          setCenter({
+            lat: 32.0879994,
+            lng: 34.7622266
+          })
+
+        } else {
+          stateCluster.forEach((pos) => {
+            bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
+          });
+          map.fitBounds(bounds);
+          setFirstLoading(true)
+        }
+
+      }
+    }
+  }, [isLoaded, map, stateCluster, loading]);
+
+  const onUnmount = (map) => {
+    setMap(null);
+  };
+  function handleZoomChanged(e) {
+    setZoom(this.getZoom());
+  }
+
+  const handleExpandClick = () => {
+    setExpanded(!expanded);
+  };
+  const onClickMarker = (e) => {
+  };
+
+  /* polygon */
+  // const paths = [
+  //   { lat: 25.774, lng: -80.19 },
+  //   { lat: 18.466, lng: -66.118 },
+  //   { lat: 32.321, lng: -64.757 },
+  //   { lat: 25.774, lng: -80.19 }
+  // ]
+
+  // const options = {
+  //   fillColor: "lightblue",
+  //   fillOpacity: 1,
+  //   strokeColor: "red",
+  //   strokeOpacity: 1,
+  //   strokeWeight: 2,
+  //   clickable: false,
+  //   draggable: false,
+  //   editable: false,
+  //   geodesic: false,
+  //   zIndex: 1
+  // }
+  const polygons =
+    !loading && (!!selectedCity.length || showPolygon)
+      ? cityPolygon?.map((el) => {
+        let coordinates = el?.geojson?.type === "MultiPolygon" ? el?.geojson?.coordinates[0][0] : el?.geojson?.coordinates[0] ?? [];
+        let coordArr = [];
+        if (el?.geojson) {
+          if (!!coordinates.length) {
+            coordinates.map((coordinate) =>
+              coordArr.push({ lat: coordinate[1], lng: coordinate[0] })
+            );
+          }
+        } else {
+          coordArr = el?.CITY_POLYGON;
+        }
+        return coordArr;
+      })
+      : [];
+
+  const handleCityClick = (city) => {
+    // setCenter({
+    //   lat: Number(city?.lat),
+    //   lng: Number(city?.lng)
+    // });
+
+    dispatch(
+      fetchMarker(city, (data, city) => {
+        setAllMarkers(data);
+        setCityMode(false);
+        const bounds = new window.google.maps.LatLngBounds();
+
+        if (data.length) {
+
+          if (city?.CITY !== 'unknown') {
+            data.slice(0, 1000).forEach((pos) => {
+              bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
+            });
+            map.fitBounds(bounds);
+            setZoom(10);
+          } else {
+
+            data.slice(0, 1).forEach((pos) => {
+              bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
+            });
+            map.fitBounds(bounds);
+            setZoom(10);
+          }
+
+        }
+      })
+    );
+  };
+  const handleGetCity = (data) => {
+    if (data) {
+
+      var geocoder = new window.google.maps.Geocoder();
+      geocoder.geocode({ 'address': data.description }, function (results, status) {
+
+        if (status == window.google.maps.GeocoderStatus.OK) {
+          setCenter({
+            lat: results[0]?.geometry?.location.lat(),
+            lng: results[0]?.geometry?.location.lng()
+          })
+
+          setZoom(13);
+        } else {
+          alert("Can't find address: " + status);
+        }
+      })
+    }
+    else {
+      setCenter({
+        lat: 32.0879994,
+        lng: 34.7622266
+      })
+      setZoom(6)
+    }
+
+  }
+
+  return (
+    <Card >
+      <Grid
+        container
+        spacing={2}
+        sx={{
+          padding: '1rem 0'
+        }}
+      >
+        {/* Average */}
+        <Grid item xs={6} md={2}>
+          <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
+            Showing:
+          </Typography>
+        </Grid>
+        {/* Total Vehicle */}
+        <Grid item xs={6} md={2}>
+          <Typography variant="body2" color="text.secondary">
+            City: {selectedCity?.join(', ')}
+          </Typography>
+        </Grid>
+        {/* Vehicle Performance */}
+        <Grid item xs={6} md={2}>
+          <Typography variant="body2" color="text.secondary">
+            Zones: {selectedZone?.join(', ')}
+          </Typography>
+        </Grid>
+        <Grid item xs={6} md={2}>
+          <Typography variant="body2" color="text.secondary">
+            Vehicles: {selectedVechile?.join(', ')}
+          </Typography>
+        </Grid>
+        <Grid item xs={6} md={2}>
+          {selectedDate?.dateFrom && selectedDate?.dateTo && (
+            <Typography variant="body2" color="text.secondary">
+              Date: {moment(selectedDate?.dateFrom).format('D MMM YYYY')} -{' '}
+              {moment(selectedDate?.dateTo).format('D MMM YYYY')}
+            </Typography>
+          )}
+        </Grid>
+        <Grid item xs={6} md={1}>
+          <Typography variant="body2" color="text.secondary">
+            Measure:{' '}
+            {selectedMeasures &&
+              selectedMeasures
+                .map((el) =>
+                  el.includes('Position')
+                    ? 'Position'
+                    : el.includes('Capacity')
+                      ? 'Capacity'
+                      : el.includes('Color')
+                        ? 'Color'
+                        : 'Size'
+                )
+                .join(', ')}
+          </Typography>
+        </Grid>
+        <Grid item xs={6} md={1}>
+          {/* <MapFilter showPolygon={showPolygon} setShowPolygon={setShowPolygon} map={map} setZoom={setZoom} /> */}
+
+        </Grid>
+      </Grid>
+
+      {isLoaded ? (
+        <GoogleMap
+          mapContainerStyle={containerStyle}
+          center={center}
+          zoom={zoom}
+          onLoad={onLoad}
+          onUnmount={onUnmount}
+          onZoomChanged={handleZoomChanged}
+        >
+          <Box bgcolor={'white'} display={'flex'} justifyContent={'start'} p={'10px'}>
+
+            {/* <PlacesWithStandaloneSearchBox handleGetCity={handleGetCity} isLoaded={isLoaded} /> */}
+          </Box>
+          {mapLoading && (
+            <Box
+              sx={{
+                position: 'absolute',
+                inset: 0,
+                background: '#fff',
+                zIndex: 999,
+                background: 'rgba(0, 0, 0, 0.5)',
+                display: 'flex'
+                , justifyContent: 'center',
+                alignItems: 'center'
+              }}
+            >
+              <CircularProgress />
+            </Box>
+          )}
+          {
+            cityMode ?
+              allMarkers &&
+              allMarkers?.map((mark) => {
+                return (
+                  <CityMarker
+                    key={mark['EVENT_ID']}
+                    lat={mark?.lat}
+                    lng={mark?.lng}
+                    data={mark}
+                    handleClick={handleCityClick}
+                  />
+                );
+              })
+
+              :
+              <MarkerClusterer
+                minimumClusterSize={50}
+                gridSize={80}
+                maxZoom={30}
+                zoomOnClick={true}
+
+              >
+
+                {/* Child components, such as markers, info windows, etc. */}
+                {
+                  (clusterer) =>
+
+                    allMarkers &&
+                    allMarkers?.map((mark) => {
+                      return (
+
+                        <CustomMarker
+                          clusterer={clusterer}
+                          key={mark['EVENT_ID']}
+                          lat={mark?.lat}
+                          lng={mark?.lng}
+                          onClick={onClickMarker}
+                          id={mark['EVENT_ID']}
+                          // data={
+                          //   formatPopupData(markerDetails.find(el => el['EVENT_ID'] === mark['EVENT_ID'])
+                          //   )
+
+                          // }
+                          selectedMarker={selectedMarker}
+                          setSelectedMarker={setSelectedMarker}
+                          mark={mark}
+                        />
+                      );
+                    })
+                }
+              </MarkerClusterer>
+
+          }
+
+
+
+          {polygons?.map((path) => (
+            <Polygon
+              paths={path}
+              options={{
+                fillColor: '#E4E3E1',
+                strokeColor: '#228B22',
+                strokeWeight: 1
+              }}
+            />
+          ))}
+        </GoogleMap>
+      ) : (
+        <Box sx={{ height: 400 }}></Box>
+      )}
+    </Card>
+  );
+}
+
+export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
+  const dispatch = useDispatch()
+  const { vechiles: options, destinations, cityData, selectedCity } = useSelector((state) => state.filterReducer);
+
+
+
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const [selectedStateCity, setStateSelectedCity] = React.useState([]);
+  const [selectedStateVechile, setSelectedStateVechile] = React.useState([]);
+  const [personName, setPersonName] = React.useState([]);
+
+  React.useEffect(() => {
+    if (selectedCity) {
+      setStateSelectedCity(selectedCity)
+    } else {
+      setStateSelectedCity(selectedStateCity)
+
+    }
+  }, [selectedCity])
+
+
+  const handleClick = (event) => {
+    setAnchorEl(anchorEl ? null : event.currentTarget);
+  };
+  const open = Boolean(anchorEl);
+  const id = open ? 'simple-popper' : undefined;
+  const handleChange = (value, city = false) => {
+
+    if (!city) {
+      setSelectedStateVechile(
+        value
+      );
+    } else {
+      setStateSelectedCity(
+        value
+      )
+    }
+
+  }
+
+  const handleCloseFilter = (event,) => {
+    if (event.target.localName === 'body') {
+      return;
+    }
+    setAnchorEl(null)
+  }
+
+  const handleResetFilter = () => {
+    setStateSelectedCity([])
+    setSelectedStateVechile([])
+    setAnchorEl(null)
+    dispatch(setAllFilter({
+      selectedCity: []
+    }));
+    dispatch(filterStart())
+  };
+  const handleSave = () => {
+    // filterState?.destinations
+    if (!!selectedStateCity.length) {
+      const filteredCity =
+        !!selectedStateCity.length && cityData.length
+          ? _.filter(cityData, (el) =>
+            selectedStateCity.includes(el?.name)
+          )
+          : [];
+      const cityPolygon = !!filteredCity.length
+        ? filteredCity.map((data) => data?.city_coordinates)
+        : [];
+
+      // const cityLatLng = !!filteredCity.length
+      //   ? filteredCity.map((data) => { return { lat: data?.lat, lng: data?.lng } })
+      //   : [];
+
+      dispatch(setAllFilter({
+        selectedCity: selectedStateCity
+      }));
+      dispatch(filterStart())
+
+    } else {
+      setShowPolygon(false)
+      dispatch(setAllFilter({
+        selectedCity: []
+      }));
+      dispatch(filterStart())
+
+    }
+    setAnchorEl(null)
+
+  };
+  return (
+    <ClickAwayListener onClickAway={handleCloseFilter}>
+
+      <Box margin={'0 8px 0px auto'} width={'34px'} id={id} height={'34px'} borderRadius={'6.14px'} bgcolor={'grey2.main'}>
+        <IconButton disableRipple onClick={handleClick}>
+          <img src={mapFilterSvg} alt={'map'} />
+        </IconButton>
+        <Popper id={id} open={open} anchorEl={anchorEl}>
+          <Card>
+            <CardContent>
+
+              <Box >
+                <Typography sx={{ p: 2 }}>Filter Options</Typography>
+                <Divider />
+
+                <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+                  <FormLabel>
+                    <Typography paddingBottom={'6px'} fontSize={'14px'}>
+                      {'Select Cities Polygons'}
+                    </Typography>
+                  </FormLabel>
+                  <Autocomplete
+                    multiple
+                    fullWidth
+                    options={destinations}
+                    autoHighlight
+                    getOptionLabel={(option) => option}
+                    value={selectedStateCity}
+                    onChange={(e, value) => {
+                      handleChange(value, true)
+                    }}
+                    sx={{ background: '#F5F8FA', boxShadow: 'none', '.MuiOutlinedInput-notchedOutline': { border: 0 } }}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        inputProps={{
+                          ...params.inputProps,
+                          placeholder: "Cities Polygons"
+
+                        }}
+                      />
+                    )}
+                  />
+
+                </FormControl>
+              </Box>
+              <Box sx={{ display: 'flex', alignItems: 'flex-end' }}>
+                <Box sx={{ flexGrow: 1 }} />
+                <Button
+                  variant="text"
+                  size="sm"
+                  color="primary"
+                  aria-label="Explore Bahamas Islands"
+                  sx={{ ml: 'auto' }}
+                  onClick={handleResetFilter}
+                >
+                  Reset
+                </Button>
+                <Button
+                  variant="contained"
+                  size="sm"
+                  color="primary"
+                  aria-label="Explore Bahamas Islands"
+                  sx={{ ml: 'auto', fontWeight: 600 }}
+                  onClick={handleSave}
+                >
+                  Apply
+                </Button>
+              </Box>
+            </CardContent>
+
+          </Card>
+
+        </Popper>
+      </Box>
+    </ClickAwayListener>
+  )
+}

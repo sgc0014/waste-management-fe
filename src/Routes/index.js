@@ -1,101 +1,104 @@
+import { isEmpty } from 'lodash';
 import React, { useEffect } from 'react';
-import { Routes, Route, useSearchParams, useLocation } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-
-import Location from '../Pages/Location';
-import Drivers from '../Pages/Drivers';
-import Places from '../Pages/Places';
-import Customers from '../Pages/Customers';
-import Customertypes from '../Pages/Customertypes';
-import Vehicles from '../Pages/Vehicles';
-import VehicleGroups from '../Pages/VehicleGroups';
-import Contracts from '../Pages/Contracts';
-import Bins from '../Pages/Bins';
-import Cities from '../Pages/Cities';
-import AddZone from '../Pages/Zones/create';
-import Login from '../Pages/Login';
-import Register from '../Pages/Register';
-import UserVerify from '../Pages/UserVerify';
-import LocationTypes from '../Pages/LocationTypes';
-import LocationTypeGroup from '../Pages/LocationTypeGroup';
-import ZoneTypes from '../Pages/ZoneTypes';
-import ZoneGroups from '../Pages/ZoneGroups';
-import Objects from '../Pages/Objects';
-import ObjectsProperties from '../Pages/Objects/ObjectsProperties';
-import ObjectsTypes from '../Pages/Objects/ObjectsTypes';
-import Roles from '../Pages/Roles';
-import UserDetails from '../Pages/Users/userdetails';
-import GeneralSettings from '../Pages/Users/generalSettings';
-import Profile from '../Pages/Users/profile';
-import Setup from '../Pages/AdminDashboard/setup';
-import General from '../Pages/AdminDashboard/general';
-import SLA from '../Pages/AdminDashboard/sla';
-import AdminContract from '../Pages/AdminDashboard/contract';
-import CustomFields from '../Pages/AdminDashboard/customfields';
-import Dashboard from '../Pages/Dashboard1.1';
-import Reports from '../Pages/Reports';
-import Users from '../Pages/Users';
-
+import { Route, Routes, useLocation, } from 'react-router-dom';
+import loadable from '@loadable/component';
+import { fetchDefaultData, fetchFavoriteDashboard } from '../Redux/Action/filterAction';
+import useSetFilterFromQuery from '../hooks/useSetFilterFromQuery';
 import { PrivateRoute } from './PrivateRoutes';
 import { PublicRoute } from './PublicRoutes';
-import { fetchDefaultData, filterReport, filterStart, setAllFilter } from '../Redux/Action/filterAction';
+import "react-toastify/dist/ReactToastify.css";
+
+import "../Css/create.css";
+import "../Css/LocationTable.css";
+import "../Css/ZoneTypes.css";
+import "../Css/HomeScreen.css";
+import "../Css/AdminDashboard.css";
+import "../Css/Bins.css";
+import "../Css/Cities.css";
+import "../Css/Contracts.css";
+import "../Css/Customertypes.css";
+import "../Css/Customers.css";
+import "../Css/Dashboard.css";
+import "../Css/Drivers.css";
+import "../Css/HomeScreen.css";
+import "../Css/LocationTable.css";
+import "../Css/LocationTypeGroup.css";
+import "../Css/LocationTypes.css";
+import "../Css/Login.css";
+import "../Css/Mapboxmap.css";
+import "../Css/Mapboxviewmap.css";
+import "../Css/Objects.css";
+import "../Css/PolygonGoogleMap.css";
+import "../Css/Roles.css";
+import "../Css/UserList.css";
+import "../Css/UserVerify.css";
+import "../Css/VehicleGroups.css";
+import "../Css/Vehicles.css";
+import "../Css/Zones.css";
+import "../Css/ZonesGroups.css";
+import "../Css/ZoneTypes.css";
+
+
+
+const AdminContract = loadable(() => import('../Pages/AdminDashboard/contract'));
+const CustomFields = loadable(() => import('../Pages/AdminDashboard/customfields'));
+const General = loadable(() => import('../Pages/AdminDashboard/general'));
+const Setup = loadable(() => import('../Pages/AdminDashboard/setup'));
+const SLA = loadable(() => import('../Pages/AdminDashboard/sla'));
+const Bins = loadable(() => import('../Pages/Bins'));
+const Cities = loadable(() => import('../Pages/Cities'));
+const Contracts = loadable(() => import('../Pages/Contracts'));
+const Customers = loadable(() => import('../Pages/Customers'));
+const Customertypes = loadable(() => import('../Pages/Customertypes'));
+const Dashboard = loadable(() => import('../Pages/Dashboard1.1'));
+const MapDashboard = loadable(() => import('../Pages/Dashboard1.2'));
+const Drivers = loadable(() => import('../Pages/Drivers'));
+const Location = loadable(() => import('../Pages/Location'));
+const LocationTypeGroup = loadable(() => import('../Pages/LocationTypeGroup'));
+const LocationTypes = loadable(() => import('../Pages/LocationTypes'));
+const Login = loadable(() => import('../Pages/Login'));
+const Objects = loadable(() => import('../Pages/Objects'));
+const ObjectsProperties = loadable(() => import('../Pages/Objects/ObjectsProperties'));
+const ObjectsTypes = loadable(() => import('../Pages/Objects/ObjectsTypes'));
+const Places = loadable(() => import('../Pages/Places'));
+const Register = loadable(() => import('../Pages/Register'));
+const Reports = loadable(() => import('../Pages/Reports'));
+const Roles = loadable(() => import('../Pages/Roles'));
+const UserVerify = loadable(() => import('../Pages/UserVerify'));
+const Users = loadable(() => import('../Pages/Users'));
+const GeneralSettings = loadable(() => import('../Pages/Users/generalSettings'));
+const Profile = loadable(() => import('../Pages/Users/profile'));
+const UserDetails = loadable(() => import('../Pages/Users/userdetails'));
+const VehicleGroups = loadable(() => import('../Pages/VehicleGroups'));
+const Vehicles = loadable(() => import('../Pages/Vehicles'));
+const ZoneGroups = loadable(() => import('../Pages/ZoneGroups'));
+const ZoneTypes = loadable(() => import('../Pages/ZoneTypes'));
+const Zones = loadable(() => import('../Pages/Zones'));
+
+
 
 export default function RoutesWrapper() {
   const { isLoggedIn } = useSelector((state) => state.authReducer);
   const dispatch = useDispatch();
   const router = useLocation()
+  useSetFilterFromQuery()
   const {
-    vechiles
+    vechiles,
+    destinations,
+    loading
   } = useSelector((state) => state.filterReducer);
 
-  let [searchParams, setSearchParams] = useSearchParams();
-
-
 
 
 
   useEffect(() => {
-    if (vechiles.length) {
-      const getDataFromQuery = (name) => {
-        const data = searchParams.get(name)
-        if (data) {
-
-          return data.split(',')
-        }
-        return null
-      }
-      const queryParams = ({
-        selectedZone: getDataFromQuery('selectedZone'),
-        selectedCity: getDataFromQuery('selectedCity'),
-        selectedVechile: getDataFromQuery('selectedVechile'),
-        selectedMeasures: getDataFromQuery('selectedMeasures'),
-        selectBinPositionOptions: getDataFromQuery('selectBinPositionOptions'),
-        selectBinColorOptions: getDataFromQuery('selectBinColorOptions'),
-        selectedCapacityOptions: getDataFromQuery('selectedCapacityOptions'),
-      })
-      let filteredNullValues = Object.fromEntries(
-        Object.entries(queryParams).filter(([_, v]) => v != null)
-      );
-
-      dispatch(setAllFilter(filteredNullValues))
-      if (router.pathname.includes('dashboard')) {
-        if (vechiles.length) {
-          dispatch(filterStart());
-        }
-      } else if (router.pathname.includes('reports')) {
-        if (vechiles.length) {
-          dispatch(filterReport());
-        }
-      }
-    }
-  }, [vechiles, router.pathname]);
-
-
-  useEffect(() => {
-    if (isLoggedIn) {
+    if (isEmpty(destinations) && isEmpty(vechiles) && !loading && isLoggedIn) {
+      dispatch(fetchFavoriteDashboard())
       dispatch(fetchDefaultData());
-    }   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isLoggedIn]);
+    }
+  }, [router.pathname]);
+
 
   return (
     <div className="App">
@@ -107,8 +110,8 @@ export default function RoutesWrapper() {
           <Route path="/locationtypegroup" element={<LocationTypeGroup />} />
           <Route path="/zonetypes" element={<ZoneTypes />} />
           <Route path="/zonegroups" element={<ZoneGroups />} />
-          <Route path="/zones" element={<AddZone />} />
-          <Route path="/zones/add" element={<AddZone />} />
+          <Route path="/zones" element={<Zones />} />
+          <Route path="/zones/add" element={<Zones />} />
           <Route path="/places" element={<Places />} />
           <Route path="/customers" element={<Customers />} />
           <Route path="/customertypes" element={<Customertypes />} />
@@ -121,6 +124,7 @@ export default function RoutesWrapper() {
           <Route path="/object/properties" element={<ObjectsProperties />} />
           <Route path="/object/types" element={<ObjectsTypes />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/workplan" element={<MapDashboard />} />
           <Route path="/reports" element={<Reports />} />
           <Route path="/drivers" element={<Drivers />} />
           <Route path="/userdetails/:id" element={<UserDetails />} />

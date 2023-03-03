@@ -13,6 +13,7 @@
 
 # misc
 .DS_Store
+.vscode
 Dockerfile
 #.env
 #.env.production
@@ -21,3 +22,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 yarn.lock
+
+.env
+Dockerfile
+Jenkinesfile

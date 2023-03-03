@@ -44,14 +44,26 @@ import {
   GET_ALL_CREATEDBY_OF_CUSTOMER_TYPE_SUCCESS,
   GET_ALL_CUSTOMER_NAME_LIST_START,
   GET_ALL_CUSTOMER_NAME_LIST_ERROR,
-  GET_ALL_CUSTOMER_NAME_LIST_SUCCESS
+  GET_ALL_CUSTOMER_NAME_LIST_SUCCESS,
+  GET_ALL_CREATED_BY_USER_LIST_SUCCESS,
+  GET_PERMITEED_ROLE_TO_ADD,
+  GET_CUSTOMER_BY_CONTRACT_SUCCESS,
 } from "./types.js";
 
 // Get all customers
-export const getAllCustomers = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
-  axios
-    .get(`/contract/listCustomers/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
-    .then((response) => dispatch(getAllCustomersResponse(response.data)));
+export const getAllCustomers =
+  (page, page_size, queryString = "", searchString = "") =>
+  (dispatch) => {
+    const pageNo = (page - 1) * page_size;
+    axios
+      .get(
+        `/contract/listCustomers/?` +
+          queryString +
+          (searchString ? `&q=${searchString}` : ``) +
+          (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
+      )
+      .then((response) => dispatch(getAllCustomersResponse(response.data)));
+  };
 
 export const getAllCustomersResponse = (allCustomers) => {
   return { type: GET_ALL_CUSTOMERS, payload: allCustomers };
@@ -87,33 +99,70 @@ export const getAllCustomerNamesList = () => (dispatch) => {
 };
 
 // Get all customer Users
-export const getAllCustomerUsers = () => (dispatch) =>
-  axios
-    .get("/contract/listCustomerUsers/")
-    .then((response) => dispatch(getAllCustomerUsersResponse(response.data)));
+export const getAllCustomerUsers =
+  (page, pageSize, queryString) => (dispatch) => {
+    const pageNo = (page - 1) * pageSize;
+    axios
+      .get(
+        (page || pageSize) && queryString
+          ? `/contract/listContractUsers/?page=${pageNo}&page_size=${pageSize}${queryString}`
+          : page || pageSize
+          ? `/contract/listContractUsers/?page=${pageNo}&page_size=${pageSize}`
+          : `/contract/listContractUsers/`
+      )
+      .then((response) => dispatch(getAllCustomerUsersResponse(response.data)));
+  };
 
 export const getAllCustomerUsersResponse = (allCustomerUsers) => {
   return { type: GET_ALL_CUSTOMER_USERS, payload: allCustomerUsers };
+};
+
+// Get all created by users
+export const getAllCreatedByUsers = () => (dispatch) => {
+  axios
+    .get(`/contract/allUserofContractuser`)
+    .then((response) => dispatch(getAllCreatedByUserList(response.data)));
+};
+
+export const getAllCreatedByUserList = (allUser) => {
+  return {
+    type: GET_ALL_CREATED_BY_USER_LIST_SUCCESS,
+    payload: allUser,
+  };
 };
 
 // Get all service provider admins
 export const getAllServiceProviderAdmins = () => (dispatch) =>
   axios
     .get("/contract/get_service_provider_admins/")
-    .then((response) => dispatch(getAllServiceProviderAdminsResponse(response.data)));
+    .then((response) =>
+      dispatch(getAllServiceProviderAdminsResponse(response.data))
+    );
 
-export const getAllServiceProviderAdminsResponse = (allServiceProviderAdmins) => {
-  return { type: GET_ALL_SERVICE_PROVIDER_ADMINS, payload: allServiceProviderAdmins };
+export const getAllServiceProviderAdminsResponse = (
+  allServiceProviderAdmins
+) => {
+  return {
+    type: GET_ALL_SERVICE_PROVIDER_ADMINS,
+    payload: allServiceProviderAdmins,
+  };
 };
 
 // Get all service provider owners
 export const getAllServiceProviderOwners = () => (dispatch) =>
   axios
     .get("/contract/get_service_provider_owners/")
-    .then((response) => dispatch(getAllServiceProviderOwnersResponse(response.data)));
+    .then((response) =>
+      dispatch(getAllServiceProviderOwnersResponse(response.data))
+    );
 
-export const getAllServiceProviderOwnersResponse = (allServiceProviderOwners) => {
-  return { type: GET_ALL_SERVICE_PROVIDER_OWNERS, payload: allServiceProviderOwners };
+export const getAllServiceProviderOwnersResponse = (
+  allServiceProviderOwners
+) => {
+  return {
+    type: GET_ALL_SERVICE_PROVIDER_OWNERS,
+    payload: allServiceProviderOwners,
+  };
 };
 
 // Get all customer owners
@@ -139,7 +188,7 @@ export const getAllCustomerAdminsResponse = (allServiceProviderAdmins) => {
 // Add customer
 export const AddCustomer = (data) => (dispatch) =>
   axios
-    .post("/contract/addCustomer/", data)
+    .post("/contract/addContractUser/", data)
     .then((response) => dispatch(getAddCustomerResponse(response)))
     .catch((e) => dispatch(getAddCustomerErrorResponse(e.response)));
 
@@ -160,7 +209,11 @@ export const getAddCustomerErrorResponse = (AddedCustomer) => {
 // Add customer
 export const VerifyUserPassword = (data, UrlCheck) => (dispatch) =>
   axios1
-    .post(process.env.REACT_APP_BASE_API_URL + (UrlCheck ? "contract/VerifyUser/" : "contract/verify_password/"), data)
+    .post(
+      process.env.REACT_APP_BASE_API_URL +
+        (UrlCheck ? "contract/VerifyUser/" : "contract/verify_password/"),
+      data
+    )
     .then((response) => dispatch(getVerifyUserResponse(response)))
     .catch((e) => dispatch(getVerifyUserResponse(e.response)));
 
@@ -175,9 +228,7 @@ export const getVerifyUserResponse = (AddedCustomer) => {
 export const handleResetPassword = (data) => (dispatch) =>
   axios
     .post(`/contract/reset_password/`, data)
-    .then((response) =>
-      dispatch(getResetPasswordResponse(response))
-    )
+    .then((response) => dispatch(getResetPasswordResponse(response)))
     .catch((error) => dispatch(getResetPasswordResponse(error.response)));
 
 export const getResetPasswordResponse = (ResetPasswordResponse) => {
@@ -191,9 +242,7 @@ export const getResetPasswordResponse = (ResetPasswordResponse) => {
 export const handleForgotPassword = (data) => (dispatch) =>
   axios
     .post(`/contract/forgot_password/`, data)
-    .then((response) =>
-      dispatch(getForgotPasswordResponse(response))
-    )
+    .then((response) => dispatch(getForgotPasswordResponse(response)))
     .catch((error) => dispatch(getForgotPasswordResponse(error.response)));
 
 export const getForgotPasswordResponse = (ForgotPasswordResponse) => {
@@ -206,7 +255,7 @@ export const getForgotPasswordResponse = (ForgotPasswordResponse) => {
 // Get single user
 export const getSingleUser = (id) => (dispatch) =>
   axios
-    .get(`/contract/operateSingleCustomerUser/${id}/`)
+    .get(`/contract/operateSingleContractUser/${id}/`)
     .then((response) => dispatch(getSingleUserResponse(response.data)));
 
 export const getSingleUserResponse = (AddedCustomer) => {
@@ -216,10 +265,22 @@ export const getSingleUserResponse = (AddedCustomer) => {
   };
 };
 
+export const getCustomerByContract = (id) => (dispatch) =>
+  axios
+    .get(`/contract/getCustomersByContract/${id}/`)
+    .then((response) => dispatch(getCustomerByContractResponse(response.data)));
+
+export const getCustomerByContractResponse = (GerCustomer) => {
+  return {
+    type: GET_CUSTOMER_BY_CONTRACT_SUCCESS,
+    payload: GerCustomer,
+  };
+};
+
 // Update single user
 export const updateSingleUser = (id, data) => (dispatch) =>
   axios
-    .put(`/contract/operateSingleCustomerUser/${id}/`, data)
+    .put(`/contract/operateSingleContractUser/${id}/`, data)
     .then((response) => dispatch(getSingleUserUpdateResponse(response.status)));
 
 export const getSingleUserUpdateResponse = (AddedCustomer) => {
@@ -232,7 +293,7 @@ export const getSingleUserUpdateResponse = (AddedCustomer) => {
 // Delete single user
 export const deleteSingleUser = (id) => (dispatch) =>
   axios
-    .delete(`/contract/operateSingleCustomerUser/${id}/`)
+    .delete(`/contract/operateSingleContractUser/${id}/`)
     .then((response) => dispatch(getSingleUserDeleteResponse(response.status)));
 
 export const getSingleUserDeleteResponse = (AddedCustomer) => {
@@ -245,8 +306,10 @@ export const getSingleUserDeleteResponse = (AddedCustomer) => {
 // Delete selected user
 export const deleteSelectedUsers = (ids) => (dispatch) =>
   axios
-    .delete(`/contract/deleteSelectedCustomerUser/${ids}/`)
-    .then((response) => dispatch(getSelectedUserDeleteResponse(response.status)));
+    .delete(`/contract/deleteSelectedContractUser/${ids}/`)
+    .then((response) =>
+      dispatch(getSelectedUserDeleteResponse(response.status))
+    );
 
 export const getSelectedUserDeleteResponse = (AddedCustomer) => {
   return {
@@ -256,10 +319,19 @@ export const getSelectedUserDeleteResponse = (AddedCustomer) => {
 };
 
 // Get all customer types
-export const getAllCustomerTypes = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
-  axios
-    .get("/contract/allCustomerType/?" + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
-    .then((response) => dispatch(getAllCustomerTypesResponse(response.data)));
+export const getAllCustomerTypes =
+  (page, page_size, queryString = "", searchString = "") =>
+  (dispatch) => {
+    const pageNo = (page - 1) * page_size;
+    axios
+      .get(
+        "/contract/allCustomerType/?" +
+          queryString +
+          (searchString ? `&q=${searchString}` : ``) +
+          (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
+      )
+      .then((response) => dispatch(getAllCustomerTypesResponse(response.data)));
+  };
 
 export const getAllCustomerTypesResponse = (allCustomerTypes) => {
   return { type: GET_ALL_CUSTOMER_TYPES, payload: allCustomerTypes };
@@ -388,14 +460,28 @@ export const getPowerAPITokenResponse = (PowerBIData) => {
 };
 
 // Get all roles
+export const getPermittedRolestoAdd = (customerSelected) => (dispatch) => {
+  axios
+    .get(
+      customerSelected
+        ? `/contract/permittedRolestoAdd/?customer=true`
+        : `/contract/permittedRolestoAdd/`
+    )
+    .then((response) => dispatch(getPermittedRolestoAddResponse(response.data)));
+}
+
+export const getPermittedRolestoAddResponse = (data) => {
+    return { type: GET_PERMITEED_ROLE_TO_ADD, payload: data };   
+}
+
+export const getAllRolesResponse = (allCustomers) => {
+  return { type: GET_ALL_ROLES, payload: allCustomers };
+};
 export const getAllRoles = () => (dispatch) =>
   axios
     .get("/contract/allRoles/")
     .then((response) => dispatch(getAllRolesResponse(response.data)));
 
-export const getAllRolesResponse = (allCustomers) => {
-  return { type: GET_ALL_ROLES, payload: allCustomers };
-};
 
 // Get single role
 export const getSingleRole = (id) => (dispatch) =>
@@ -411,7 +497,9 @@ export const getSingleRoleResponse = (singleCustomers) => {
 export const updateSingleRole = (id, data) => (dispatch) =>
   axios
     .put(`/contract/operateRole/${id}/`, data)
-    .then((response) => dispatch(getSingleRoleUpdatedResponse(response.status)));
+    .then((response) =>
+      dispatch(getSingleRoleUpdatedResponse(response.status))
+    );
 
 export const getSingleRoleUpdatedResponse = (singleCustomers) => {
   return { type: SUCCESS_SINGLE_ROLE_UPDATE, payload: singleCustomers };
@@ -420,7 +508,7 @@ export const getSingleRoleUpdatedResponse = (singleCustomers) => {
 // Add customer user
 export const AddCustomerUser = (data) => (dispatch) =>
   axios
-    .post("/contract/addCustomerUser/", data)
+    .post("/contract/addContractUser/", data)
     .then((response) => dispatch(getAddCustomerAddedResponse(response)))
     .catch((error) => dispatch(getAddCustomerAddedResponse(error.response)));
 
@@ -433,7 +521,7 @@ export const InviteCustomerUser = (data) => (dispatch) =>
   axios
     .post("/contract/addUserInvitation/", data)
     .then((response) => dispatch(getInvitedCustomerResponse(response)))
-    .catch((error) => dispatch(getInvitedCustomerResponse(error.response)))
+    .catch((error) => dispatch(getInvitedCustomerResponse(error.response)));
 
 export const getInvitedCustomerResponse = (allCustomerUser) => {
   return { type: GET_SUCCESS_INVITED_CUSTOMER_USER, payload: allCustomerUser };
@@ -444,27 +532,32 @@ export const postChangePasswordeDetails = (data) => (dispatch) =>
   axios
     .post(`user/changepassword/`, data)
     .then((response) => dispatch(postChangePasswordeDetailsResponse(response)))
-    .catch((error) => dispatch(postChangePasswordeDetailsResponse(error.response)));
+    .catch((error) =>
+      dispatch(postChangePasswordeDetailsResponse(error.response))
+    );
 
 export const postChangePasswordeDetailsResponse = (response) => {
-  return { type: POST_CHANGE_PASSWORD, payload: { status: response?.status, message: response?.data?.msg } };
+  return {
+    type: POST_CHANGE_PASSWORD,
+    payload: { status: response?.status, message: response?.data?.msg },
+  };
 };
 
-// Get event logs 
+// Get event logs
 export const getEventLogs = (id) => (dispatch) =>
   axios
     .get(`user/eventlogs/${id}`)
-    .then((response) => dispatch(getEventLogsResponse(response?.data)))
+    .then((response) => dispatch(getEventLogsResponse(response?.data)));
 
 export const getEventLogsResponse = (response) => {
   return { type: GET_EVENT_LOGS, payload: response };
 };
 
-// Get company details 
+// Get company details
 export const getCompanyDetail = (id) => (dispatch) =>
   axios
     .get(`user/getCompanyDetail/${id}/`)
-    .then((response) => dispatch(CompanyDetailsResponse(response.data)))
+    .then((response) => dispatch(CompanyDetailsResponse(response.data)));
 
 export const CompanyDetailsResponse = (response) => {
   return { type: GET_COMPANY_DETAILS, payload: response };
@@ -474,7 +567,7 @@ export const CompanyDetailsResponse = (response) => {
 export const addCompanyDetails = (data) => (dispatch) =>
   axios
     .post(`user/addCompanyDetail/`, data)
-    .then((response) => dispatch(addCompanyDetailsResponse(response)))
+    .then((response) => dispatch(addCompanyDetailsResponse(response)));
 
 export const addCompanyDetailsResponse = (addCompanyRes) => {
   return { type: POST_ADD_COMPANY_DETAILS, payload: addCompanyRes };
@@ -484,7 +577,7 @@ export const addCompanyDetailsResponse = (addCompanyRes) => {
 export const UpdateCompanyDetails = (data) => (dispatch) =>
   axios
     .patch(`user/updateCompanyDetail/`, data)
-    .then((response) => dispatch(UpdateCompanyDetailsResponse(response)))
+    .then((response) => dispatch(UpdateCompanyDetailsResponse(response)));
 
 export const UpdateCompanyDetailsResponse = (updatCompanyRes) => {
   return { type: SUCCESS_UPDATE_COMPANY_SETTING, payload: updatCompanyRes };
@@ -566,6 +659,6 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: GET_SUCCESS_DELETE_SELECTED_USER, payload: {} }),
     dispatch({ type: SUCCESS_UPDATE_COMPANY_SETTING, payload: {} }),
     dispatch({ type: GET_SUCCESS_VERIFY_PASSWORD, payload: {} }),
-    dispatch({ type: GET_SUCCESS_FORGOT_PASSWORD, payload: {} })
+    dispatch({ type: GET_SUCCESS_FORGOT_PASSWORD, payload: {} }),
   ]);
 };

@@ -6,14 +6,15 @@ import CardContent from '@mui/material/CardContent';
 import FormLabel from '@mui/material/FormLabel';
 import IconButton from '@mui/material/IconButton';
 import Popover from '@mui/material/Popover';
-import Typography from '@mui/material/Typography';
+import { Typography as MuiTypography } from '@mui/material/';
+
 import * as React from 'react';
 
 import FormControl from '@mui/material/FormControl';
 import MenuItem from '@mui/material/MenuItem';
 import OutlinedInput from '@mui/material/OutlinedInput';
 import Select from '@mui/material/Select';
-import { useTheme } from '@mui/material/styles';
+import { styled, useTheme } from '@mui/material/styles';
 
 import FusionCharts from 'fusioncharts/core';
 import Multilevelpie from 'fusioncharts/viz/multilevelpie';
@@ -21,7 +22,8 @@ import Multilevelpie from 'fusioncharts/viz/multilevelpie';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
 import ReactFC from 'react-fusioncharts';
 import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, onClickChart } from '../../Redux/Action/filterAction';
+import { filterStart, onClickChart, onClickChart1, setAllFilter, setFilter } from '../../Redux/Action/filterAction';
+
 
 // Resolves charts dependancy
 ReactFC.fcRoot(FusionCharts, Multilevelpie, FusionTheme);
@@ -37,7 +39,14 @@ const MenuProps = {
   }
 };
 
-
+const Typography1 = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== 'average'
+})(({ theme, average }) => ({
+  fontSize: '13px',
+  fontWeight: 700,
+  color: average >= 0 ? theme.palette.success.main : theme.palette.error.main,
+  margin: '10px'
+}));
 
 function getStyles(name, personName, theme) {
   return {
@@ -59,23 +68,31 @@ export default function MultilevelPieChart({
   chartConfig,
   name,
   filterTitle,
-  currentFilterStateData
+  currentFilterStateData,
+  average = null
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
-  const { group_by } = useSelector((state) => state.filterReducer);
+  const { group_by, selectedVechile } = useSelector((state) => state.filterReducer);
+  const filterState = useSelector((state) => state.filterReducer);
+
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [personName, setPersonName] = React.useState([]);
+
+  React.useEffect(() => {
+    setPersonName(
+      currentFilterStateData
+    )
+  }, [currentFilterStateData])
 
   const handleChange = (event) => {
     const {
       target: { value }
     } = event;
-    handleFilter(value, name);
     setPersonName(
       // On autofill we get a stringified value.
-      typeof value === 'string' ? value.split(',') : value
+      typeof value === 'string' ? value.split('|') : value
     );
   };
 
@@ -92,38 +109,74 @@ export default function MultilevelPieChart({
 
   const handleResetFilter = () => {
     setPersonName([]);
-    handleFilter([], name);
-
-    if (handleReset) {
-      handleReset();
-    }
+    dispatch(setFilter({ name: name, value: [] }));
+    dispatch(filterStart());
+    handleClose();
   };
   const handleSave = () => {
-    handleClose();
+
+    dispatch(setFilter({ name: name, value: personName }));
+
     dispatch(filterStart());
+    handleClose();
+
   };
   const chartClickEvent = (eventObj, dataObj, groupBy) => {
+    console.log('eventObj', eventObj, eventObj?.sender?.args?.dataSource, 'dataObj', dataObj)
 
     const label = eventObj?.data?.toolText?.split(',')[0] ?? '';
-    //prevent other chart click
-    if (label && (label.toLowerCase().includes('capacity') || label.toLowerCase().includes('size') || label.toLowerCase().includes('position') || label.toLowerCase().includes('capacity'))) {
-      dispatch(onClickChart(label, name));
 
+    //prevent click on chart center from activating action
+    if (
+      !eventObj?.data?.toolText.toLowerCase().includes('bin')
+
+    ) {
+      //check if category is clicked or outer layer is clicked(vechile,zone,city)
+
+      if (label
+        && (label.toLowerCase().includes('capacity') || label.toLowerCase().includes('size') || label.toLowerCase().includes('position') || label.toLowerCase().includes('color') || label.toLowerCase().includes('capacity'))) {
+
+        dispatch(onClickChart(label, name));
+      } else {
+        const getCategoryName = eventObj?.sender?.args?.dataSource?.category[0]?.category[0]?.label
+
+
+        if (groupBy && (groupBy?.name.toLowerCase().includes('vehicle'))) {
+
+          dispatch(onClickChart(label, 'selectedVechile', true));
+        }
+        if (groupBy && (groupBy?.name.toLowerCase().includes('city'))) {
+
+          dispatch(onClickChart(label, 'selectedCity', true));
+        }
+
+        if (groupBy && (groupBy?.name.toLowerCase().includes('zone'))) {
+
+          dispatch(onClickChart(label, 'selectedZone', true));
+        }
+        //set category
+        dispatch(onClickChart(getCategoryName, name));
+
+      }
     }
 
-
   };
-  const colors = ['#657798', '#6395F9', '#62DAAB', '#7239EA']
+
+  const allCategory = data.map(el => el?.category)
+  const allValue = data.map(el => el?.value)
   return (
-    <Card sx={{ maxWidth: 345, position: 'relative' }}>
+    <Card sx={{ maxWidth: 345, position: 'relative' }
+    } key={data && data[0] && data[0]?.category && `${allCategory[0].length} ${allValue.length} ${data[0]?.category[0]?.value}${data[0]?.category[0]?.label} ${data.length} ${filterState[name]} ${group_by?.name}`}>
       <CardContent>
-        <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
+        <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
           {title}
-        </Typography>
-        <Typography variant="h5">{total}</Typography>
-        <Typography variant="body2" color="text.secondary">
+        </MuiTypography>
+        <MuiTypography variant="h5">{total}</MuiTypography>
+        {(average !== null) && <Typography1 average={average} variant="h5">{'('}{average}{'%)'}</Typography1>}
+
+        <MuiTypography variant="body2" color="text.secondary">
           {filter && !!filter.length ? `From ${filter}` : ''}
-        </Typography>
+        </MuiTypography>
 
         <IconButton
           aria-label="bookmark"
@@ -137,7 +190,7 @@ export default function MultilevelPieChart({
         </IconButton>
       </CardContent>
 
-      <ReactFC
+      {<ReactFC
         type="multilevelpie"
         width="100%"
         height="300"
@@ -145,18 +198,24 @@ export default function MultilevelPieChart({
         dataSource={{
           chart: {
             ...chartConfig,
-            showLabels: '0',
             showValues: '0',
-            plotToolText: '$label, $dataValue <br> $percentValue of total'
-
+            plotToolText: '$label, $dataValue <br> $percentValue of total',
+            "showPlotBorder": "1",
+            "piefillalpha": "60",
+            "pieborderthickness": "2",
+            "hoverfillcolor": "#CCCCCC",
+            "piebordercolor": "#FFFFFF",
+            "labelPosition": "inside",
+            "baseFontSize": "12",
+            "piefillalpha": "100",
 
           },
-          "category":
-            data.map((elem, index) => { return { ...elem, color: colors[index] ?? '#DDDDDD' } })
 
+          "category": data
         }}
+
         fcEvent-dataplotClick={(el, d) => chartClickEvent(el, d, group_by)}
-      />
+      />}
 
       <Popover
         id={id}
@@ -171,9 +230,11 @@ export default function MultilevelPieChart({
           vertical: 'top',
           horizontal: 'right'
         }}
+        disableScrollLock={true}
+
       >
         <Box sx={{ p: 1 }}>
-          <Typography sx={{ p: 2 }}>Filter Option</Typography>
+          <MuiTypography sx={{ p: 2 }}>Filter Option</MuiTypography>
 
           <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
             <FormLabel>{filterTitle ?? 'Select Graph'}</FormLabel>
@@ -188,7 +249,7 @@ export default function MultilevelPieChart({
                   return <em>Placeholder</em>;
                 }
 
-                return selected.join(', ');
+                return selected.join('| ');
               }}
               MenuProps={MenuProps}
               inputProps={{ 'aria-label': 'Without label' }}
@@ -228,6 +289,7 @@ export default function MultilevelPieChart({
               aria-label="Explore Bahamas Islands"
               sx={{ ml: 'auto', fontWeight: 600 }}
               onClick={handleSave}
+              disabled={!!personName.length ? false : true}
             >
               Apply
             </Button>

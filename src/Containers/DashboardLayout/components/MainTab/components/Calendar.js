@@ -1,0 +1,632 @@
+import {
+  Chip,
+  IconButton,
+  styled,
+  Tab,
+  Tabs,
+  TextField,
+  Typography as MuiTypography
+} from '@mui/material';
+import { Box } from '@mui/system';
+import React, { Fragment, useEffect, useState } from 'react';
+import 'slick-carousel/slick/slick.css';
+import 'slick-carousel/slick/slick-theme.css';
+import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
+import Slider from 'react-slick';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import {
+  CalendarPicker,
+  LocalizationProvider,
+  StaticDateRangePicker,
+  DateRangePickerDay as PickersDay
+} from '../../../../../Components/DatePickers';
+import { AdapterMoment } from '../../../../../Components/DatePickers/AdapterMoment';
+import CloseIcon from '@mui/icons-material/Close';
+import DoneIcon from '@mui/icons-material/Done';
+import { useDispatch, useSelector } from 'react-redux';
+import { filterStart, setAllFilter, setFilter } from '../../../../../Redux/Action/filterAction';
+import moment from 'moment';
+import { StyledTab, StyledTabs } from '../../../../../Components/CustomTabs';
+
+const Typography = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== 'open'
+})(({ theme, open, expand }) => ({
+  fontSize: '15px',
+  fontWeight: 500,
+  lineHeight: '23.5px'
+}));
+
+const CustomPickersDay = styled(PickersDay, {
+  shouldForwardProp: (prop) =>
+    prop !== 'isExact' && prop !== 'isFirstDay' && prop !== 'isLastDay'
+})(({ theme, dayIsBetween, isFirstDay, isLastDay, isExact }) => ({
+  ...(!isExact && {
+    '.Mui-selected': {
+      background: '#8260CA',
+      color: '#fff'
+    },
+    '&.Mui-selected:hover': {
+      background: '#8260CA',
+      color: '#fff'
+    },
+    '&.Mui-selected:focus': {
+      background: '#8260CA',
+      color: '#fff'
+    },
+    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight':
+    {
+      background:
+        'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
+      color: '#fff',
+      '&>div>button': {
+        color: '#fff'
+      }
+    },
+    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:hover':
+    {
+      background:
+        'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
+      color: '#fff',
+      '&>div>button': {
+        color: '#fff'
+      }
+    },
+    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:focus':
+    {
+      background:
+        'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
+      color: '#fff',
+      '&>div>button': {
+        color: '#fff'
+      }
+    }
+  }),
+
+  ...(isExact && {
+    '.Mui-selected': {
+      background: '#000000',
+      color: '#fff'
+    },
+    '.Mui-selected:hover': {
+      background: '#000000',
+      color: '#fff'
+    },
+    '.Mui-selected:focus': {
+      background: '#000000',
+      color: '#fff'
+    },
+    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight':
+    {
+      background: '#F1F1F1',
+      color: '#000'
+    },
+    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval':
+    {
+      color: '#000'
+    },
+    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval:hover':
+    {
+      color: '#000'
+    },
+    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval:focus':
+    {
+      color: '#000'
+    }
+  })
+}));
+function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange, setStateSelectedRange,
+  stateIsFlexible, setStateIsFlexible,
+  stateIsDynamicDate, setStateIsDynamicDate,
+
+
+}) {
+  const dispatch = useDispatch();
+  const { selectedDate: { dateFrom, dateTo, name }, isFlexible, } = useSelector(state => state.filterReducer)
+
+  const [value, setValue] = useState(0);
+  const [date, setDate] = useState([null, null]);
+  const [selectedCalendarChip, setSelectedCalendarChip] = useState({
+    name: 'Exact Dates'
+  });
+  const calendarChip = [
+    {
+      name: 'Exact Dates'
+    },
+    {
+      name: 'Last Day',
+      value: [moment().subtract(1, 'days'), moment()]
+    },
+    {
+      name: 'Last 7 Days',
+      value: [moment().subtract(7, 'days'), moment()]
+    },
+    {
+      name: 'Last 14 Days',
+      value: [moment().subtract(14, 'days'), moment()]
+    },
+    {
+      name: 'Last 30 Days',
+      value: [moment().subtract(30, 'days'), moment()]
+    }
+  ];
+
+  useEffect(() => {
+    if (!isFlexible && dateTo && dateFrom) {
+      setDate([dateFrom, dateTo])
+      setSelectedCalendarChip({ name })
+      // setSelectedCalendarChip
+    }
+  }, [dateFrom, isFlexible]);
+
+  useEffect(() => {
+    if (stateIsFlexible) {
+      setValue(0)
+      setStateIsDynamicDate(false) //on flexible remove flexible condition
+    } else {
+      setValue(1)
+    }
+  }, [stateIsFlexible])
+
+
+  const handleChange = (event, newValue) => {
+    if (newValue === 0) {
+      setStateIsFlexible(true)
+
+    } else {
+      setStateIsFlexible(false)
+
+    }
+  };
+
+  const handleCalendarChipClick = (calendarData) => {
+    if (calendarData && calendarData?.value) {
+      setSelectedCalendarChip(calendarData);
+      setDate(calendarData?.value);
+      setStateIsDynamicDate(true)
+
+      handleSetSelectedDate({
+        name: calendarData?.name,
+        dateFrom: calendarData?.value[0].format('YYYY-MM-DD'),
+        dateTo: calendarData?.value[1].format('YYYY-MM-DD')
+      });
+    } else {
+      setSelectedCalendarChip({
+        name: calendarData?.name
+      });
+      setDate([null, null]);
+      setStateIsDynamicDate(false)
+
+      handleSetSelectedDate({
+        name: calendarData?.name,
+        dateFrom: calendarData?.value[0].format('YYYY-MM-DD'),
+        dateTo: calendarData?.value[1].format('YYYY-MM-DD')
+      });
+    }
+  };
+
+  const handleSetSelectedDate = (data, flexible) => {
+    setStateSelectedDate(data);
+    console.log('flexible', flexible)
+    if (flexible && data?.defaultDateFrom) {
+      console.log('data?.defaultDateFrom', data?.defaultDateFrom)
+      dispatch(setAllFilter({
+        defaultDateFrom: data?.defaultDateFrom,
+        defaultDateTo: data?.defaultDateTo
+      }))
+    }
+    // setStateSelectedRange(data);
+
+  };
+  const handleSetSelectedRange = (data) => {
+    setStateSelectedRange(data);
+  };
+
+  const renderWeekPickerDay = (day, DateRangeDayProps) => {
+    return (
+      <CustomPickersDay
+        isExact={selectedCalendarChip?.name?.includes('Exact')}
+        {...DateRangeDayProps}
+      />
+    );
+  };
+  return (
+    <Box>
+      <StyledTabs value={value} onChange={handleChange}>
+        <StyledTab label="Compare" />
+        <StyledTab label="Choose Start & End Date" />
+      </StyledTabs>
+      {value === 0 ? (
+        <Box>
+          <FlexibleDate
+            selected={date}
+            handleSetSelectedDate={handleSetSelectedDate}
+            stateSelectedDate={stateSelectedDate}
+            stateSelectedRange={stateSelectedRange} handleSetSelectedRange={handleSetSelectedRange}
+
+          />
+        </Box>
+      ) : (
+        <Box>
+          <LocalizationProvider dateAdapter={AdapterMoment}>
+            <Box display={'flex'} justifyContent={'center'} pt={'22px'}>
+              <StaticDateRangePicker
+                disableFuture
+                displayStaticWrapperAs="desktop"
+                value={date}
+                renderDay={renderWeekPickerDay}
+                onChange={(newValue) => {
+                  if (newValue[0] && !newValue[1]) {
+                    setDate([newValue[0], newValue[0]]);
+                    setSelectedCalendarChip({ name: 'Exact Dates' })
+
+                    handleSetSelectedDate({
+                      name: 'Exact Dates',
+                      dateFrom: newValue[0].format('YYYY-MM-DD'),
+                      dateTo: newValue[0].format('YYYY-MM-DD')
+                    });
+                  } else {
+                    setDate(newValue);
+                    setSelectedCalendarChip({ name: 'Exact Dates' })
+                    handleSetSelectedDate({
+                      name: 'Exact Dates',
+                      dateFrom: newValue[0].format('YYYY-MM-DD'),
+                      dateTo: newValue[1].format('YYYY-MM-DD')
+                    });
+                  }
+                }}
+                renderInput={(startProps, endProps) => (
+                  <React.Fragment>
+                    <TextField {...startProps} />
+                    <Box sx={{ mx: 2 }}> to </Box>
+                    <TextField {...endProps} />
+                  </React.Fragment>
+                )}
+              />
+            </Box>
+          </LocalizationProvider>
+          <Box
+            p={'16px 0'}
+            display={'flex'}
+            gap={'27px'}
+            justifyContent={'center'}
+            margin={'0 auto'}
+          >
+            {calendarChip.map((calendarData) => (
+              <Chip
+                onClick={() => handleCalendarChipClick(calendarData)}
+                sx={{
+                  opacity:
+                    calendarData?.name === selectedCalendarChip?.name
+                      ? '1'
+                      : '0.2',
+                  border: '1px solid #181C32'
+                }}
+                variant="outlined"
+                label={<Typography1>{calendarData?.name}</Typography1>}
+              />
+            ))}
+          </Box>
+        </Box>
+      )}
+    </Box>
+  );
+}
+
+const Typography1 = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== 'open'
+})(({ theme, open, expand }) => ({
+  fontSize: '16px',
+  fontWeight: 400,
+  lineHeight: '24px',
+  color: '#717171'
+}));
+
+const MonthTypo = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== 'open'
+})(({ theme, open, expand }) => ({
+  fontSize: '15px',
+  fontWeight: 400,
+  lineHeight: '23.4px',
+  color: 'text.primary',
+  paddingTop: '14px'
+}));
+const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedRange, handleSetSelectedRange }) => {
+  const dates = [
+    {
+      name: 'Last Week',
+      dateFrom: moment().subtract(1, 'weeks').startOf('isoWeek').format('YYYY-MM-DD'),
+      dateTo: moment().subtract(1, 'weeks').endOf('isoWeek').format('YYYY-MM-DD'),
+      defaultDateFrom: moment().startOf('weeks').format('YYYY-MM-DD'),
+      defaultDateTo: moment().endOf('weeks').format('YYYY-MM-DD')
+
+    },
+    {
+      name: 'Last Month',
+      dateFrom: moment().subtract(1, 'month').startOf('month').format('YYYY-MM-DD'),
+      dateTo: moment().subtract(1, 'month').endOf('month').format('YYYY-MM-DD'),
+      defaultDateFrom: moment().startOf('month').format('YYYY-MM-DD'),
+      defaultDateTo: moment().endOf('month').format('YYYY-MM-DD')
+
+    },
+    {
+      name: 'Last Quarter',
+      dateFrom: moment().subtract(1, 'quarter').startOf('quarter').format('YYYY-MM-DD'),
+      dateTo: moment().subtract(1, 'quarter').endOf('quarter').format('YYYY-MM-DD'),
+      defaultDateFrom: moment().startOf('quarter').format('YYYY-MM-DD'),
+      defaultDateTo: moment().endOf('quarter').format('YYYY-MM-DD')
+
+    },
+    {
+      name: 'Last Year',
+      dateFrom: moment().startOf('year').format('YYYY-MM-DD'),
+      dateTo: moment().endOf('year').format('YYYY-MM-DD'),
+      defaultDateFrom: moment().startOf('year').format('YYYY-MM-DD'),
+      defaultDateTo: moment().endOf('year').format('YYYY-MM-DD')
+
+    }
+  ]
+
+  const checkIfFuture = (dateToCheck) => {
+    return moment().isAfter(moment(dateToCheck))
+  }
+
+  const newYear = [moment().year(), moment().subtract('1', 'year').year()]
+
+  const month = () => {
+
+    let allMonths = []
+    newYear.forEach(year => {
+      moment.months().forEach((newMonth, index) => {
+        const data = {
+          name: newMonth,
+          year: year,
+          dateFrom: moment(`${year}-${index + 1}-01`).startOf('month').format('YYYY-MM-DD'),
+          dateTo: moment(`${year}-${index + 1}-01`).endOf('month').format('YYYY-MM-DD'),
+          type: 'Month',
+          defaultDateFrom: moment().startOf('month').format('YYYY-MM-DD'),
+          defaultDateTo: moment().endOf('month').format('YYYY-MM-DD')
+
+
+        }
+
+        allMonths.push(data)
+        return data
+      })
+      return year
+    })
+    return allMonths
+  }
+  const weeks = () => {
+
+
+    let allWeeks = []
+    newYear.forEach(year => {
+      Array.apply(null, Array(moment().isoWeeksInYear())).forEach((el, index) => {
+        const data = {
+          name: `Week ${index + 1}`,
+          year: year,
+          dateFrom: moment().year(year).week(index + 1).startOf('isoWeek').format('YYYY-MM-DD'),
+          dateTo: moment().year(year).week(index + 1).endOf('isoWeek').format('YYYY-MM-DD'),
+          type: 'Week',
+          defaultDateFrom: moment().startOf('isoWeek').format('YYYY-MM-DD'),
+          defaultDateTo: moment().endOf('isoWeek').format('YYYY-MM-DD')
+
+        }
+        allWeeks.push(data)
+
+        return data
+      })
+
+      return year
+    })
+    return allWeeks
+  }
+  const Quarters = () => {
+    const newYear = ['2023', '2022', '2021'];
+
+    let allQuarters = []
+    newYear.forEach(year => {
+      Array.apply(null, Array(4)).forEach((el, index) => {
+        const data = {
+          name: `Quarter ${index + 1}`,
+          year: year,
+          dateFrom: moment().year(year).quarters(index + 1).startOf('quarters').format('YYYY-MM-DD'),
+          dateTo: moment().year(year).quarters(index + 1).endOf('quarters').format('YYYY-MM-DD'),
+          type: 'Quarter',
+          defaultDateFrom: moment().startOf('quarters').format('YYYY-MM-DD'),
+          defaultDateTo: moment().endOf('quarters').format('YYYY-MM-DD')
+        }
+
+        allQuarters.push(data)
+        return data
+      })
+
+      return year
+    })
+    return allQuarters
+  }
+
+  const Years = () => {
+    const newYear = ['2017', '2018', '2019', '2020', '2021', '2022', '2023'];
+    let allYears = []
+    newYear.forEach(year => {
+      const data = {
+        name: year,
+        dateFrom: moment(`${year}-01-01`).startOf('year').format('YYYY-MM-DD'),
+        dateTo: moment(`${year}-01-01`).endOf('year').format('YYYY-MM-DD'),
+        type: 'Year',
+        defaultDateFrom: moment().startOf('year').format('YYYY-MM-DD'),
+        defaultDateTo: moment().endOf('year').format('YYYY-MM-DD')
+
+      }
+      allYears.push(data)
+
+      return year
+    })
+    return allYears
+  }
+
+
+
+
+
+
+  function SampleNextArrow(props) {
+    const { className, style, onClick } = props;
+    return (
+      <ArrowForwardIcon
+        className={className}
+        style={{ ...style, display: 'block', fill: '#000' }}
+        onClick={onClick}
+      />
+    );
+  }
+
+  function SamplePrevArrow(props) {
+    const { className, style, onClick } = props;
+    return (
+      <ArrowBackIcon
+        className={className}
+        style={{ ...style, display: 'block', fill: '#000' }}
+        onClick={onClick}
+      />
+    );
+  }
+  const settings = {
+    dots: false,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 5,
+    slidesToScroll: 1,
+    nextArrow: <SampleNextArrow />,
+    prevArrow: <SamplePrevArrow />
+  };
+
+
+  const [orderedType, setOrderedType] = useState(Years())
+
+  useEffect(() => {
+
+    if (orderedType && orderedType[0] && !orderedType[0]?.type.includes(stateSelectedRange?.name)) {
+      setOrderedType(
+        stateSelectedRange?.name?.includes('Week')
+          ? weeks()
+          : stateSelectedRange?.name?.includes('Month')
+            ? month()
+            : stateSelectedRange?.name?.includes('Quarter')
+              ? Quarters()
+              : Years())
+    }
+
+  }, [stateSelectedRange])
+
+
+  return (
+    <Box
+      display={'flex'}
+      justifyContent={'center'}
+      flexDirection={'column'}
+      alignItems={'center'}
+    >
+      {
+      }
+      <Box p={'21px 0'}>
+        <Typography>Choose dates to compare with</Typography>
+      </Box>
+      <Box p={'10px 0'} display={'flex'} gap={'27px'}>
+        {dates.map((date) => (
+          <Chip
+            onClick={() => {
+
+              handleSetSelectedRange(date)
+              handleSetSelectedDate(date, true);
+
+
+            }}
+            sx={{
+              opacity: date?.name === stateSelectedRange?.name ? '1' : '0.2',
+              border: '1px solid #181C32'
+            }}
+            variant="outlined"
+            label={<Typography1>{date?.name}</Typography1>}
+          />
+        ))}
+      </Box>
+      <Box width={'100%'} p={'55px 42px 10px'} key={stateSelectedRange?.name} >
+        <Slider {...settings}>
+          {orderedType && orderedType.map((data) => (
+            <div>
+              <Box
+                sx={{ cursor: 'pointer', opacity: checkIfFuture(data?.dateFrom) ? '1' : '0.4' }}
+                height={'124px'}
+                borderRadius={'12px'}
+                border={'1px solid #EBEBEB'}
+                width={'124px'}
+                display={'flex'}
+                justifyContent={'center'}
+                flexDirection={'column'}
+                alignItems={'center'}
+                bgcolor={checkIfFuture(data?.dateFrom) ? 'transparent' : '#f3f3f3'}
+
+
+                onClick={() => {
+                  if (checkIfFuture(data?.dateFrom)) {
+                    handleSetSelectedDate(data, true);
+
+                  }
+                }}
+              >
+                <Box
+                  display={'flex'}
+                  justifyContent={'space-between'}
+                  alignItems={'center'}
+                  flexDirection={'row'}
+                  width={'100%'}
+                  padding={'1px 6px'}
+                  height={'22px'}
+                >
+
+                  {stateSelectedDate?.dateFrom === data?.dateFrom && stateSelectedDate?.dateTo === data?.dateTo &&
+                    (
+                      <Fragment>
+                        <IconButton
+                          sx={{
+                            width: '20px',
+                            height: '20px',
+                            background: '#E6E6E6'
+                          }}
+                        >
+                          <CloseIcon sx={{ width: '16px ', height: '16px' }} />
+                        </IconButton>
+                        <IconButton
+                          sx={{
+                            width: '20px',
+                            height: '20px',
+                            bgcolor: 'success.main'
+                          }}
+                        >
+                          <DoneIcon
+                            sx={{
+                              width: '16px ',
+                              height: '16px',
+                              color: '#fff'
+                            }}
+                          />
+                        </IconButton>
+                      </Fragment>
+                    )}
+                </Box>
+                <CalendarTodayIcon />
+                <MonthTypo>{data?.name}</MonthTypo>
+                <MonthTypo>{data?.year}</MonthTypo>
+              </Box>
+            </div>
+          ))}
+        </Slider>
+      </Box>
+    </Box>
+  );
+};
+
+export default Calendar;
