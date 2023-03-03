@@ -20,7 +20,7 @@ import axios1 from '../../../../axiosConfig1';
 
 // import Test from '../../../../assets/images/Marker.png';
 import Header from './Header';
-import { isEmpty } from 'lodash';
+import { isEmpty, orderBy } from 'lodash';
 import { Avatar, CircularProgress, Tooltip } from '@mui/material';
 import moment from 'moment';
 import { Image } from '@mui/icons-material';
@@ -46,16 +46,20 @@ const StyledTypo = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  fontWeight: 600,
+  fontWeight: 300,
   fontSize: '12px',
-  lineHeight: '19px'
+  lineHeight: '20px',
+  color: '#7E8299'
 }));
 const Content = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
   fontSize: '12px',
-  lineHeight: '19px'
+  lineHeight: '20px',
+  color: '#3F4254',
+  fontWeight: 300,
+
 }));
 
 const CustomMarker = (props) => {
@@ -210,7 +214,7 @@ const CustomMarker1 = (props) => {
               <table>
                 <tr>
                   <th>
-                    <StyledTypo>Truck No</StyledTypo>
+                    <StyledTypo>Licence Plate :</StyledTypo>
                   </th>
                   <td>
                     <Content>{finalData?.plate_id}</Content>
@@ -410,6 +414,8 @@ export default function Index() {
   const dispatch = useDispatch();
   const [expanded, setExpanded] = React.useState(false);
   const [cityMode, setCityMode] = React.useState(true);
+  const [searchMode, setSearchMode] = React.useState(true);
+
   const [firstLoading, setFirstLoading] = React.useState(false);
   const [showPolygon, setShowPolygon] = React.useState(false);
   const [singleVehicleMode, setSingleVehicleMode] = React.useState(null);
@@ -681,51 +687,66 @@ export default function Index() {
 
         }
       })
-      // const { data: eventStart } = await axios1.get(`/api/event_start_point`, {
-      //   params: {
 
-      //     cid: authState?.AuthData?.user_id ?? undefined,
-      //     occurence_from: pickDate,
-      //     occurence_to: pickDate,
-      //     plate_id_list: `'${vehicle}'`
-
-      //   }
-      // })
-
-      const formattedMapRoute = mapRoute.map(el => ({
+      const newMap = mapRoute?.map(el => ({
         lat: Number(el?.LAT),
-        lng: Number(el?.LNG)
+        lng: Number(el?.LNG),
+        EVENT_START: new Date(el?.EVENT_START).getTime()
       }))
+      console.log('newMap', newMap)
+      const formattedMapMarkers = orderBy(newMap, 'EVENT_START')
+      const formattedMapRoute = orderBy(newMap, 'EVENT_START').map(el => {
+        return {
+          location: {
+            lat: Number(el?.lat),
+            lng: Number(el?.lng),
+            EVENT_START: el?.EVENT_START
 
-      setAllMarkers(formattedMapRoute)
+          }
+        }
+      })
+      // const { data } = await axios.get(`https://roads.googleapis.com/v1/snapToRoads?path=${formattedMapRoute.slice(0, 99).map(el => `${el?.lat},${el?.lng}`).join('|')}.&key=YOUR_API_KEY`)
 
-      for (var i = 0, parts = [], max = 6 - 1; i < formattedMapRoute.length; i = i + max)
+      // setLineCoord(formattedMapRoute)
+
+      setAllMarkers(formattedMapMarkers)
+
+      for (var i = 0, parts = [], max = 20; i < formattedMapRoute.length; i = i + max)
         parts.push(formattedMapRoute.slice(i, i + max + 1));
 
       const directionsService = new window.google.maps.DirectionsService();
 
       for (var i = 0; i < parts.length; i++) {
 
+        var lastIndex = parts[i].length - 1
+        var start = parts[i][0].location
+        var end = parts[i][lastIndex].location
+        console.log('test', lastIndex, start, end)
         // Waypoints does not include first station (origin) and last station (destination)
         var waypoints = [];
-        for (var j = 1; j < parts[i].length - 1; j++)
+        waypoints = parts[i]
+        waypoints = orderBy(parts[i], 'EVENT_START')
+        console.log('waypoints', waypoints)
 
-          waypoints.push({ location: { lat: parts[i][j]?.lat, lng: parts[i][j]?.lng }, stopover: false });
+        waypoints.splice(0, 1);
+        waypoints.splice(waypoints.length - 1, 1);
+        // for (var j = 1; j < parts[i].length - 1; j++) {
+        //   waypoints.push({ location: { lat: parts[i][j]?.lat, lng: parts[i][j]?.lng } });
+        // }
         // Service options
 
         // Send request
         directionsService.route({
-          origin: parts[i][0],
-          destination: parts[i][parts[i].length - 1],
+          origin: start,
+          destination: end,
           waypoints: waypoints,
-          optimizeWaypoints: true,
           travelMode: window.google.maps.TravelMode.DRIVING,
         },
           (result, status) => {
             setZoom(15);
             setCenter({
-              lat: formattedMapRoute[0]?.lat,
-              lng: formattedMapRoute[0]?.lng
+              lat: formattedMapRoute[0]?.location?.lat,
+              lng: formattedMapRoute[0]?.location?.lng
             })
 
             if (status === window.google.maps.DirectionsStatus.OK) {
@@ -748,17 +769,25 @@ export default function Index() {
 
   }
 
+  // React.useEffect(() => {
+  //   if (searchMode) {
+  //     setSingleVehicleMode(false)
+  //   }
+  //   if (singleVehicleMode) {
+  //     setSearchMode(false)
+  //   }
+  // }, [searchMode, singleVehicleMode])
+
+
   const handleSelectCity = async (city) => {
     setMapLoading(true)
     try {
       const finalVechile = !!vechilesList.length
         ? vechilesList.map(el => el?.name).reduce((f, s) => `${f}','${s}`)
         : undefined;
-      console.log('city', city)
       if (city?.geofence_radius) {
         const { data: mapEvents } = await axios1.get(`/radius_event_data_by_lat_lng`, {
           params: {
-
             cid: authState?.AuthData?.user_id ?? undefined,
             occurence_from: dateFrom,
             occurence_to: dateFrom,
@@ -783,11 +812,12 @@ export default function Index() {
       }
 
 
-
       setMapLoading(false)
+      setSearchMode(true)
 
     } catch {
       setMapLoading(false)
+
 
     }
   }
