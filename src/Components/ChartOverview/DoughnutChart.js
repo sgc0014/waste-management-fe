@@ -130,7 +130,7 @@ export default function CardOverview({
         {(average !== null) && <Typography1 average={average} variant="h5">{'('}{average}{'%)'}</Typography1>}
 
         <MuiTypography variant="body2" color="text.secondary">
-          {filter && !!filter.length ? `From ${filter}` : ''}
+          {filter && !!filter.length ? translate(`From ${filter}`) : ''}
         </MuiTypography>
 
         <IconButton
