@@ -26,7 +26,7 @@ function AverageChart(props) {
     currentValue === 'Average Bin' ? averageBin : averageLift;
   return (
     <BarChart
-      title="Avg"
+      title="Average"
       total="3489"
       filter="Last Week"
       chartConfig={chartSource.chart}
@@ -98,7 +98,7 @@ function TotalChart(props) {
     liftData
   return (
     <BarChart
-      title="Total Vehicle"
+      title="Total"
       total="3489"
       filter="Last Week"
       chartConfig={chartSource.chart}
