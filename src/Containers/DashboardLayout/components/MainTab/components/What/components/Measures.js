@@ -43,7 +43,6 @@ const MeasuresComponent = ({
       value: totalBins,
       label: 'Total Bins'
     },
-
   ]
 
   const handleAddFilterType = value => {

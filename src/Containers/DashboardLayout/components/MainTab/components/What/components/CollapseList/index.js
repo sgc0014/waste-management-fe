@@ -66,7 +66,6 @@ const CollapseList = ({
             alignItems={'center'}
             p={'16px 0'}
             gap={'10px'}
-
           >
             <Button
               color='inherit'

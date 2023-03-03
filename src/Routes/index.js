@@ -77,6 +77,8 @@ const Vehicles = loadable(() => import('../Pages/Vehicles'));
 const ZoneGroups = loadable(() => import('../Pages/ZoneGroups'));
 const ZoneTypes = loadable(() => import('../Pages/ZoneTypes'));
 const AddZone = loadable(() => import('../Pages/Zones/create'));
+const Workplan = loadable(() => import('../Pages/Workplan'));
+
 
 
 
