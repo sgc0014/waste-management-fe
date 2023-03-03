@@ -336,8 +336,8 @@ export const AddAndEditUserModal = ({
                                 inline
                                 type="checkbox"
                                 id="accountAdmin"
-                                checked={Role === data?.roles__id}
-                                onChange={() => setRole(data?.roles__id)}
+                                checked={Role === data?.roles__priority}
+                                onChange={() => setRole(data?.roles__priority)}
                               />
                             </div>
                             <div className="new-user-role-title">
@@ -352,7 +352,7 @@ export const AddAndEditUserModal = ({
                               </Form.Group>
                             </div>
                           </div>
-                          {Role === 3 && data.roles__id === 3 && (
+                          {Role === 3 && data.roles__priority === 3 && (
                             <Row>
                               <Col sm={1} className="my-3"></Col>
                               <Col sm={11} className="my-3">

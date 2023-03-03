@@ -118,8 +118,10 @@ const GeneralSettings = () => {
   useEffect(() => {
     let selectedCity = countryData?.find((x) => x.name === CompanyCountry);
     if (selectedCity) {
-      setTimezoneOptions(selectedCity?.timezones);
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
+      const timezone = [...selectedCity?.timezones];
+      if(!selectedCity?.timezones?.includes(CompanyTimezone)) timezone.push(CompanyTimezone)
+      setTimezoneOptions(timezone);
+    } 
   }, [CompanyCountry]);
 
   useEffect(() => {
@@ -345,7 +347,7 @@ const GeneralSettings = () => {
                             {countryOptions?.map((country, index) => (
                               <option
                                 value={country?.name}
-                                selected={index == CompanyCountry}
+                                selected={index === CompanyCountry}
                               >
                                 {country?.name} ({country?.alpha2Code})
                               </option>
@@ -442,6 +444,7 @@ const GeneralSettings = () => {
                         <Form.Label column sm={4}>
                           Time Zone
                         </Form.Label>
+                        {console.log('lol test',CompanyTimezone,timezoneOptions)}
                         <Col xl={9} xs={12}>
                           <Form.Select
                             aria-label="Default select example"
