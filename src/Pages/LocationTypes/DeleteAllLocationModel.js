@@ -4,6 +4,7 @@ import { deleteSelectedLocationTypes, setInitialVal } from '../../Redux/Action/l
 import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
 import { useEffect } from 'react';
+import { translate } from '../../helpers/common';
 
 function DeleteAllLocationTypeModel(props) {
     const { selectLocationTypes } = props;
@@ -32,35 +33,37 @@ function DeleteAllLocationTypeModel(props) {
     }
 
     return (
-        <Modal
-            className="delete-location"
-            show={props.visibility}
-            onHide={handleHideViewLocationDetailsModel}
-        >
-            <Modal.Header closeButton>
-                <Modal.Title>Delete Location Type</Modal.Title>
-            </Modal.Header>
-            <Modal.Body>
-                Are you sure you want to delete all selected Location types?
-            </Modal.Body>
-            <Modal.Footer>
-                <Button
-                    variant=""
-                    className="btn-null"
-                    onClick={handleCancelLocationTypeDetailsView}
-                >
-                    Cancel
-                </Button>
+      <Modal
+        className="delete-location"
+        show={props.visibility}
+        onHide={handleHideViewLocationDetailsModel}
+      >
+        <Modal.Header closeButton>
+          <Modal.Title>{translate("Delete Location Type")}</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          {translate(
+            "Are you sure you want to delete all selected Location types?"
+          )}
+        </Modal.Body>
+        <Modal.Footer>
+          <Button
+            variant=""
+            className="btn-null"
+            onClick={handleCancelLocationTypeDetailsView}
+          >
+            {translate("Cancel")}
+          </Button>
 
-                <Button
-                    variant=""
-                    className="delete"
-                    onClick={handleDeleteLocationTypeDetails}
-                >
-                    Delete
-                </Button>
-            </Modal.Footer>
-        </Modal>
+          <Button
+            variant=""
+            className="delete"
+            onClick={handleDeleteLocationTypeDetails}
+          >
+            {translate("Delete")}
+          </Button>
+        </Modal.Footer>
+      </Modal>
     );
 }
 

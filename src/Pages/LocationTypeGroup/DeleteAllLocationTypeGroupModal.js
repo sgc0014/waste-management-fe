@@ -5,6 +5,7 @@ import { useDispatch } from 'react-redux';
 import { useEffect } from 'react';
 import { toast } from 'react-toastify';
 import { useSelector } from 'react-redux';
+import { translate } from '../../helpers/common';
 
 function DeleteAllLocationTypeGroupModal(props) {
   const dispatch = useDispatch();
@@ -40,18 +41,16 @@ function DeleteAllLocationTypeGroupModal(props) {
       onHide={props.onHide}
     >
       <Modal.Header closeButton>
-        <Modal.Title>Delete Location Group</Modal.Title>
+        <Modal.Title>{translate("Delete Location Group")}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
-        Are you sure you want to delete all selected Location groups?
+        {translate(
+          "Are you sure you want to delete all selected Location groups?"
+        )}
       </Modal.Body>
       <Modal.Footer>
-        <Button
-          variant=""
-          className="btn-null"
-          onClick={props.onCancel}
-        >
-          Cancel
+        <Button variant="" className="btn-null" onClick={props.onCancel}>
+          {translate("Cancel")}
         </Button>
 
         <Button
@@ -59,11 +58,10 @@ function DeleteAllLocationTypeGroupModal(props) {
           className="delete"
           onClick={deleteLocationTypeGroupDetails}
         >
-          Delete
+          {translate("Delete")}
         </Button>
       </Modal.Footer>
     </Modal>
-
   );
 }
 

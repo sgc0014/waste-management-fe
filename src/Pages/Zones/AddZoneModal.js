@@ -12,6 +12,7 @@ import { toast } from "react-toastify";
 import { getZoneTypesList, saveZone } from "../../Redux/Action/zoneAction";
 import { getAllVehicles, getAllVehicleGroups, getAllVehicleByCustomer, getAllVehicleGroupByCustomer } from './../../Redux/Action/fleetAction';
 import { setInitialVal } from './../../Redux/Action/zoneAction';
+import { translate } from "../../helpers/common";
 
 export const AddZoneModal = (props) => {
   const dispatch = useDispatch();
@@ -136,9 +137,10 @@ export const AddZoneModal = (props) => {
     <Modal
       className="new-wastemgmt-model"
       show={props.visibility}
-      onHide={props.onHide}>
+      onHide={props.onHide}
+    >
       <Modal.Header closeButton>
-        <Modal.Title>Add New Zone</Modal.Title>
+        <Modal.Title>{translate("Add New Zone")}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <Form>
@@ -146,7 +148,8 @@ export const AddZoneModal = (props) => {
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>
-                  Zone Name <span className="require-star">*</span>{" "}
+                  {translate("Zone Name")}{" "}
+                  <span className="require-star">*</span>{" "}
                 </Form.Label>
                 <Form.Control
                   type="name"
@@ -159,7 +162,8 @@ export const AddZoneModal = (props) => {
             <Col lg={6}>
               <Form.Group className=" " controlId="">
                 <Form.Label>
-                  Zone Type <span className="require-star">*</span>{" "}
+                  {translate("Zone Type")}{" "}
+                  <span className="require-star">*</span>{" "}
                 </Form.Label>
                 <Form.Select
                   aria-label="Default select example"
@@ -169,8 +173,10 @@ export const AddZoneModal = (props) => {
                   <option value="">Select Type</option>
                   {allZoneType?.results?.map((data, index) => {
                     return (
-                      <option key={index} value={data.id}>{data.name}</option>
-                    )
+                      <option key={index} value={data.id}>
+                        {data.name}
+                      </option>
+                    );
                   })}
                 </Form.Select>
               </Form.Group>
@@ -179,7 +185,7 @@ export const AddZoneModal = (props) => {
             <Col lg={12}>
               <Form.Group className="location-select">
                 <Form.Label>
-                  Address <span className="require-star">*</span>{" "}
+                  {translate("Address")} <span className="require-star">*</span>{" "}
                 </Form.Label>
                 <GoogleSearchBox
                   handleAddressCoords={(data) => {
@@ -192,8 +198,9 @@ export const AddZoneModal = (props) => {
                 />
               </Form.Group>
               <p className="location-sub-text">
-                Drag the map marker to point location. Address field given above
-                can be used to search location.
+                {translate(
+                  "Drag the map marker to point location. Address field given above can be used to search location."
+                )}
               </p>
             </Col>
 
@@ -240,28 +247,28 @@ export const AddZoneModal = (props) => {
             </Col>
             <Row>
               <Col lg={12}>
-                {
-                  (CheckIsItAccessible("assignCustomer", "customer") && (
-                    <Form.Group
-                      className="mb-6 zone-type-created add-location-field"
-                      controlId=""
-                    >
-                      <Form.Label>Assign Customer(s) to Zone(s)</Form.Label>
-                      <CustomMultiSelect
-                        options={customersOptions}
-                        displayValue="name"
-                        selectedValues={selectedCustomer}
-                        onSelect={setSelectedCustomer}
-                        onRemove={setSelectedCustomer}
-                      />
-                    </Form.Group>
-                  ))
-                }
+                {CheckIsItAccessible("assignCustomer", "customer") && (
+                  <Form.Group
+                    className="mb-6 zone-type-created add-location-field"
+                    controlId=""
+                  >
+                    <Form.Label>
+                      {translate("Assign Customer(s) to Zone(s)")}
+                    </Form.Label>
+                    <CustomMultiSelect
+                      options={customersOptions}
+                      displayValue="name"
+                      selectedValues={selectedCustomer}
+                      onSelect={setSelectedCustomer}
+                      onRemove={setSelectedCustomer}
+                    />
+                  </Form.Group>
+                )}
                 <Form.Group
                   className="mb-3 zone-type-created add-location-field"
                   controlId=""
                 >
-                  <Form.Label>Add Vehicles to Zone</Form.Label>
+                  <Form.Label>{translate("Add Vehicles to Zone")}</Form.Label>
                   <CustomMultiSelect
                     options={vehicleOptions}
                     displayValue="name"
@@ -274,7 +281,9 @@ export const AddZoneModal = (props) => {
                   className="mb-3 zone-type-created add-location-field"
                   controlId=""
                 >
-                  <Form.Label>Add Vehicle Group(s) to Zone</Form.Label>
+                  <Form.Label>
+                    {translate("Add Vehicle Group(s) to Zone")}
+                  </Form.Label>
                   <CustomMultiSelect
                     options={vehicleGroupOptions}
                     displayValue="name"
@@ -293,10 +302,10 @@ export const AddZoneModal = (props) => {
 
         <div className="model-footer-right">
           <Button className="btn-null" variant="" onClick={props.onCancel}>
-            Cancel
+            {translate("Cancel")}
           </Button>
           <Button className="btn-fill" variant="" onClick={saveZoneDetails}>
-            Save
+            {translate("Save")}
           </Button>
         </div>
       </Modal.Footer>

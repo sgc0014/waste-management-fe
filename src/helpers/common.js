@@ -1,5 +1,6 @@
-// import { Localization } from '../Components/Localization';
+import { Localization } from '../Components/Localization';
 import axios from './../axiosConfig';
+import ReactDOMServer from 'react-dom/server';
 
 export const downloadFileFrom = (baseUrl) => {
     axios.get(baseUrl)
@@ -19,6 +20,15 @@ export const downloadFileFrom = (baseUrl) => {
         });
 }
 
-// export const translate= (text)=>{
-//     return <Localization text={text} />;
-// }
+export const getTranslate = (text) => {
+  return <Localization text={text} />;
+};
+
+export const translate=(val)=>{
+    let stringData = ReactDOMServer?.renderToString(getTranslate(val));
+    let output=""
+    if(stringData){
+      output=stringData?.split("<p>")?.[1]?.split("</p>")?.[0]
+    }
+    return output  
+  }

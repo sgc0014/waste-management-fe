@@ -15,6 +15,7 @@ import { validateLocationTypeDetails } from '../../helpers/Validation';
 import { updateSingleLocationTypeDetails } from './../../Redux/Action/locationAction';
 import { getAllCustomerNamesList, getAllCustomers } from './../../Redux/Action/userAction';
 import { EDIT_LOCATION_TYPE_REQUEST } from '../../Redux/Action/types';
+import { translate } from '../../helpers/common';
 
 function EditLocationTypeModal(props) {
   const dispatch = useDispatch();
@@ -108,7 +109,7 @@ function EditLocationTypeModal(props) {
       onHide={props.onHide}
     >
       <Modal.Header closeButton>
-        <Modal.Title>Edit Location Type </Modal.Title>
+        <Modal.Title>{translate("Edit Location Type")} </Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <Form>
@@ -116,7 +117,8 @@ function EditLocationTypeModal(props) {
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>
-                  Location Type Name <span className="require-star">*</span>{" "}
+                  {translate("Location Type Name")}{" "}
+                  <span className="require-star">*</span>{" "}
                 </Form.Label>
                 <Form.Control
                   type="text"
@@ -130,7 +132,7 @@ function EditLocationTypeModal(props) {
             <Col lg={6}>
               <Form.Group className=" " controlId="">
                 <Form.Label>
-                  Location Type Attribute{" "}
+                  {translate("Location Type Attribute")}{" "}
                   <span className="require-star">*</span>{" "}
                 </Form.Label>
                 <Form.Select
@@ -138,17 +140,23 @@ function EditLocationTypeModal(props) {
                   value={locationTypeAttribute}
                   onChange={(e) => setLocationTypeAttribute(e.target.value)}
                 >
-                  <option>Select Attribute</option>
+                  <option>{translate("Select Attribute")}</option>
 
-                  <option value="STARTING POINT">Starting Point</option>
-                  <option value="ENDING POINT">Ending Point</option>
-                  <option value="DUMPING STATION">Dumping Station</option>
+                  <option value="STARTING POINT">
+                    {translate("Starting Point")}
+                  </option>
+                  <option value="ENDING POINT">
+                    {translate("Ending Point")}
+                  </option>
+                  <option value="DUMPING STATION">
+                    {translate("Dumping Station")}
+                  </option>
                 </Form.Select>
               </Form.Group>
             </Col>
             <Col lg={12}>
               <Form.Group className="mb-3" controlId="">
-                <Form.Label>Description </Form.Label>
+                <Form.Label>{translate("Description")} </Form.Label>
                 <FloatingLabel controlId="floatingTextarea2">
                   <Form.Control
                     as="textarea"
@@ -161,7 +169,7 @@ function EditLocationTypeModal(props) {
               </Form.Group>
               {CheckIsItAccessible("assignCustomer", "customer") && (
                 <Col lg={12} className="my-3">
-                  <Form.Label>Assign Customer(s)</Form.Label>
+                  <Form.Label>{translate("Assign Customer(s)")}</Form.Label>
                   <CustomMultiSelect
                     options={allCustomerNamesList}
                     displayValue="customer_name"
@@ -174,7 +182,7 @@ function EditLocationTypeModal(props) {
             </Col>
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
-                <Form.Label>Created by</Form.Label>
+                <Form.Label>{translate("Created by")}</Form.Label>
                 <Form.Control type="text" value={createdBy} disabled />
               </Form.Group>
             </Col>
@@ -188,7 +196,7 @@ function EditLocationTypeModal(props) {
             variant=""
             onClick={handleCancelLocationTypeDetailsEdit}
           >
-            Cancel
+            {translate("Cancel")}
           </Button>
         </div>
         <div className="model-footer-right">
@@ -197,14 +205,14 @@ function EditLocationTypeModal(props) {
             variant=""
             onClick={handleDeleteLocationTypeDetails}
           >
-            Delete
+            {translate("Delete")}
           </Button>
           <Button
             className="btn-fill"
             variant=""
             onClick={handleSaveLocationTypeDetails}
           >
-            Save
+            {translate("Save")}
           </Button>
         </div>
       </Modal.Footer>

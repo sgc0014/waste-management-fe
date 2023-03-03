@@ -39,6 +39,7 @@ import { AddZoneModal } from "./AddZoneModal.js";
 import { getZoneTypesListByCustomer } from "./../../Redux/Action/zoneAction";
 import { CSVModule } from "../../Components/CSV/CSVModule.js";
 import { CustomizedButton } from "../../Components/index.js";
+import { translate } from "../../helpers/common.js";
 
 const Zones = () => {
   const browserLocation = useLocation();
@@ -462,34 +463,39 @@ const Zones = () => {
               <div className="zone-list-wrp cities-list-wrp">
                 <div className="zone-top">
                   <div className="d-flex col-12">
-                  {CheckIsItAccessible("add", "zone") && (
-                    <div className="d-flex col-12 justify-content-around">
-                  <div className="col-5">
-                      <Button className="zone-btn pe-2" onClick={showZoneModel}>
-                        {" "}
-                        + Add Zone
-                      </Button>
+                    {CheckIsItAccessible("add", "zone") && (
+                      <div className="d-flex col-12 justify-content-around">
+                        <div className="col-5">
+                          <Button
+                            className="zone-btn pe-2"
+                            onClick={showZoneModel}
+                          >
+                            {" "}
+                            + {translate("Add Zone")}
+                          </Button>
+                        </div>
+                        <div className="col-5">
+                          <CustomizedButton
+                            variant=""
+                            className="btn btn-opacity col-12"
+                            onClick={() => {
+                              setUploadCsvVisible(true);
+                            }}
+                            icon={csvUpload}
+                            name={translate("Import from CSV")}
+                          />
+                        </div>
                       </div>
-                      <div className="col-5">
-                      <CustomizedButton
-                        variant=""
-                        className="btn btn-opacity col-12"
-                        onClick={() => {
-                          setUploadCsvVisible(true);
-                        }}
-                        icon={csvUpload}
-                        name="Import from CSV"
-                      />
-                      </div>
-                    </div>
-                  )}
-                  <CSVModule
-                    visibility={uploadCsvVisible}
-                    setVisibility={setUploadCsvVisible}
-                    onSuccess={() => dispatch(getZoneList(1, PageSize, "", ""))}
-                    uploadURL={"/zone/uploadZoneCSV/"}
-                    downloadURL={"/zone/getSampleCSVFileForZone/"}
-                  />
+                    )}
+                    <CSVModule
+                      visibility={uploadCsvVisible}
+                      setVisibility={setUploadCsvVisible}
+                      onSuccess={() =>
+                        dispatch(getZoneList(1, PageSize, "", ""))
+                      }
+                      uploadURL={"/zone/uploadZoneCSV/"}
+                      downloadURL={"/zone/getSampleCSVFileForZone/"}
+                    />
                   </div>
                   <div className="zone-list-search-filter">
                     <Form.Group className="search-box" controlId="">
@@ -586,18 +592,19 @@ const Zones = () => {
               <div className="footer">
                 <div className="footer-left">
                   <p>
-                    Created by <button>Projaix</button>{" "}
+                    {translate("Created by")}{" "}
+                    <button>{translate("Projaix")}</button>{" "}
                   </p>
                 </div>
                 <div className="footer-right">
                   <button className="nav-link" tabIndex="0" href="#">
-                    About
+                    {translate("About")}
                   </button>
                   <button className="nav-link" tabIndex="0" href="#">
-                    Support
+                    {translate("Support")}
                   </button>
                   <button className="nav-link" tabIndex="0" href="#">
-                    Purchase
+                    {translate("Purchase")}
                   </button>
                 </div>
               </div>

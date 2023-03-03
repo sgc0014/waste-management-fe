@@ -3,6 +3,7 @@ import { CheckIsItAccessible } from "../../Helper";
 import { AiOutlineSetting } from "react-icons/ai";
 import { RiDeleteBin6Line } from "react-icons/ri";
 import CustomPagination from "../../CustomPagination";
+import { translate } from "../../helpers/common";
 
 export const ZoneList = ({
   allZone,
@@ -21,49 +22,51 @@ export const ZoneList = ({
           <li>
             <div className="left-items">
               {/* <Form.Check aria-label="option 1" /> */}
-              <p>Zone Name</p>
+              <p>{translate("Zone Name")}</p>
             </div>
           </li>
           {allZone?.results?.length > 0 &&
             allZone?.results?.map((data, index) => {
               return (
-                  <li key={index}>
-                    <div
-                      className="left-items"
-                      onClick={() => {
-                        if (CheckIsItAccessible("view", "zone")) {
+                <li key={index}>
+                  <div
+                    className="left-items"
+                    onClick={() => {
+                      if (CheckIsItAccessible("view", "zone")) {
+                        handleEditZone(data.id);
+                        setMapEditMode(false);
+                      }
+                    }}
+                    style={{ cursor: "pointer" }}
+                  >
+                    {/* <Form.Check aria-label="option 1" /> */}
+                    <p>{data.name}</p>
+                    <p>
+                      {data.no_of_vehicles} {translate("Vehicles")}
+                    </p>
+                  </div>
+                  <div className="right-items">
+                    {CheckIsItAccessible("change", "zone") && (
+                      <Nav.Link
+                        onClick={() => {
                           handleEditZone(data.id);
-                          setMapEditMode(false);
-                        }
-                      }}
-                      style={{ cursor: "pointer" }}
-                    >
-                      {/* <Form.Check aria-label="option 1" /> */}
-                      <p>{data.name}</p>
-                      <p>{data.no_of_vehicles} Vehicles</p>
-                    </div>
-                    <div className="right-items">
-                      {CheckIsItAccessible("change", "zone") && (
-                        <Nav.Link
-                          onClick={() => {
-                            handleEditZone(data.id);
-                            setMapEditMode(true);
-                          }}
-                        >
-                          <AiOutlineSetting />
-                        </Nav.Link>
-                      )}
-                      {CheckIsItAccessible("delete", "zone") && (
-                        <Nav.Link
-                          onClick={() => {
-                            handledeleteZone(data.id);
-                          }}
-                        >
-                          <RiDeleteBin6Line />
-                        </Nav.Link>
-                      )}
-                    </div>
-                  </li>
+                          setMapEditMode(true);
+                        }}
+                      >
+                        <AiOutlineSetting />
+                      </Nav.Link>
+                    )}
+                    {CheckIsItAccessible("delete", "zone") && (
+                      <Nav.Link
+                        onClick={() => {
+                          handledeleteZone(data.id);
+                        }}
+                      >
+                        <RiDeleteBin6Line />
+                      </Nav.Link>
+                    )}
+                  </div>
+                </li>
               );
             })}
         </ul>
@@ -71,7 +74,9 @@ export const ZoneList = ({
 
       <div className="zone-pagination">
         <div className="pagination-left">
-          <p className="total-zone">{total} Zones</p>
+          <p className="total-zone">
+            {total} {translate("Zones")}
+          </p>
         </div>
         <div className="pagination-right">
           <CustomPagination

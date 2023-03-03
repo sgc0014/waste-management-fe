@@ -33,6 +33,7 @@ import './custom.css';
 // import Test from '../../../assets/images/Marker.png';
 import { CircularProgress, IconButton, Popper } from '@mui/material';
 import PlacesWithStandaloneSearchBox from './searchBox';
+import { translate } from '../../../helpers/common';
 
 
 const ITEM_HEIGHT = 48;
@@ -500,37 +501,42 @@ export default function MapBox() {
         {/* Average */}
         <Grid item xs={6} md={2}>
           <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
-            Showing:
+            {translate("Showing")} :
           </Typography>
         </Grid>
         {/* Total Vehicle */}
         <Grid item xs={6} md={2}>
           <Typography variant="body2" color="text.secondary">
-            City: {selectedCity?.join(', ')}
+            {translate("City")} :
+            {selectedCity?.join(', ')}
           </Typography>
         </Grid>
         {/* Vehicle Performance */}
         <Grid item xs={6} md={2}>
           <Typography variant="body2" color="text.secondary">
-            Zones: {selectedZone?.join(', ')}
+            {translate("Zones")} :
+            {selectedZone?.join(', ')}
           </Typography>
         </Grid>
         <Grid item xs={6} md={2}>
           <Typography variant="body2" color="text.secondary">
-            Vehicles: {selectedVechile?.join(', ')}
+            {translate("Vehicles")} :
+            {selectedVechile?.join(', ')}
           </Typography>
         </Grid>
         <Grid item xs={6} md={2}>
           {selectedDate?.dateFrom && selectedDate?.dateTo && (
             <Typography variant="body2" color="text.secondary">
-              Date: {moment(selectedDate?.dateFrom).format('D MMM YYYY')} -{' '}
+              {translate("Date")} :
+              {moment(selectedDate?.dateFrom).format('D MMM YYYY')} -{' '}
               {moment(selectedDate?.dateTo).format('D MMM YYYY')}
             </Typography>
           )}
         </Grid>
+        {console.log(translate("Measure"))}
         <Grid item xs={6} md={1}>
           <Typography variant="body2" color="text.secondary">
-            Measure:{' '}
+            {translate("Measure")}:
             {selectedMeasures &&
               selectedMeasures
                 .map((el) =>

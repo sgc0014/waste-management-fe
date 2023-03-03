@@ -1,6 +1,7 @@
 import { Col, Form, Row } from "react-bootstrap"
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect"
 import { CheckIsItAccessible } from "../../Helper"
+import { translate } from "../../helpers/common";
 
 export const Filter = ({
   CustomersOptions,
@@ -18,13 +19,13 @@ export const Filter = ({
   return (
     <div className="filter-model filter-model-detail">
       <div className="filter-header">
-        <h3>Filter Options</h3>
+        <h3>{translate("Filter Options")}</h3>
       </div>
       <div className="filter-body">
         <Row>
           {CheckIsItAccessible("assignCustomer", "customer") && (
             <Col lg={12}>
-              <Form.Label>Customer(s)</Form.Label>
+              <Form.Label>{translate("Customer(s)")}</Form.Label>
               <CustomMultiSelect
                 options={CustomersOptions}
                 displayValue="customer_name"
@@ -35,7 +36,7 @@ export const Filter = ({
             </Col>
           )}
           <Col lg={12}>
-            <Form.Label>Zone Type(s)</Form.Label>
+            <Form.Label>{translate("Zone Type(s)")}</Form.Label>
             <CustomMultiSelect
               options={allZoneType?.results}
               displayValue="name"
@@ -45,13 +46,13 @@ export const Filter = ({
             />
           </Col>
           <Col lg={12} className="">
-            <Form.Label>Created By</Form.Label>
+            <Form.Label>{translate("Created By")}</Form.Label>
             <Form.Select
               aria-label="Default select example"
               defaultValue={CreatedByFilter}
               onChange={(e) => setCreatedByFilter(e.target.value)}
             >
-              <option value="">Select Created By</option>
+              <option value="">{translate("Select Created By")}</option>
               {createdByOfZoneList?.map((data) => (
                 <option value={data?.id}>{data?.created_by}</option>
               ))}
@@ -68,10 +69,10 @@ export const Filter = ({
             onClick={() => setZoneFilterModal(false)}
           >
             {" "}
-            Cancel{" "}
+            {translate("Cancel")}{" "}
           </button>
           <button type="button" className="btn-fill btn" onClick={applyFilter}>
-            Apply
+            {translate("Apply")}
           </button>
         </div>
       </div>

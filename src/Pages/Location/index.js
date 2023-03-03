@@ -243,7 +243,7 @@ function Location() {
 
   useEffect(() => {
     if (successUpdateLocation) {
-      toast.success("Location Updated Sucessfully.");
+      toast.success(translate("Location Updated Sucessfully."));
       dispatch(getLocationDetail(1, PageSize, "", ""));
       setVisibilityEditLocationModel(false);
       // it's for reseting object.
@@ -253,7 +253,7 @@ function Location() {
 
   useEffect(() => {
     if (successAddLocationToGroup?.id) {
-      toast.success("Location added to group Successfully.");
+      toast.success(translate("Location added to group Successfully."));
       setLocationGroup("");
       setshowGroupModal(false);
       // dispatch(setInitialVal());
@@ -317,7 +317,7 @@ function Location() {
 
   useEffect(() => {
     if (successAddLocation.status === 201) {
-      toast.success("Location Added Sucessfully.");
+      toast.success(translate("Location Added Sucessfully."));
       setCurrentPage(1);
       if (!(AddLocationBtnType === "save&add")) {
         setVisibilityAddLocationModel(false);
@@ -335,7 +335,7 @@ function Location() {
       successAddLocation.status === 400 ||
       successAddLocation.status === 500
     ) {
-      toast.error(successAddLocation.data.detail || "Something went wrong!");
+      toast.error(successAddLocation.data.detail || translate("Something went wrong!"));
       // dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddLocation]);
@@ -380,7 +380,7 @@ function Location() {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(showPosition);
     } else {
-      alert("Geolocation is not supported by this browser.");
+      alert(translate("Geolocation is not supported by this browser."));
     }
   };
 
@@ -400,7 +400,7 @@ function Location() {
       dispatch(getLocationDetail(1, PageSize, "", ""));
       // dispatch(setInitialVal());
       clearAllCheckbox();
-      toast.success("Location Successfully Deleted");
+      toast.success(translate("Location Successfully Deleted"));
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deleteLocationById]);
 
@@ -462,7 +462,7 @@ function Location() {
 
   useEffect(() => {
     if (successSelectedDeleteLocation === 204) {
-      toast.success("Location deleted successfully");
+      toast.success(translate("Location deleted successfully"));
       dispatch(getLocationDetail(1, PageSize, "", ""));
       handleMultipleDeleteModalClose();
       clearAllCheckbox();
@@ -565,7 +565,7 @@ function Location() {
                       <BiSearch />
                       <Form.Control
                         type="search"
-                        placeholder="Search"
+                        placeholder={translate("Search")}
                         value={searchString}
                         onChange={(e) => handleSearch(e.target.value)}
                       />
@@ -576,7 +576,7 @@ function Location() {
                         className="btn btn-filter"
                         onClick={handleFilterModal}
                       >
-                        <HiFilter /> Filter
+                        <HiFilter /> {translate("Filter")}
                       </Button>
                       {FilterModal && (
                         <FilterLocationModal
@@ -599,7 +599,7 @@ function Location() {
                     {buttonVisible ? (
                       <div className="delete-items">
                         <div>
-                          <span>{CheckboxListCount}</span> Selected
+                          <span>{CheckboxListCount}</span> {translate("Selected")}
                         </div>
                         {CheckIsItAccessible("delete", "location") && (
                           <Button
@@ -607,7 +607,7 @@ function Location() {
                             variant=""
                             onClick={() => setShowMultipleDeleteModal(true)}
                           >
-                            Delete Selected
+                            {translate("Delete Selected")}
                           </Button>
                         )}
                       </div>
@@ -620,7 +620,7 @@ function Location() {
                             setUploadCsvVisible(true);
                           }}
                           icon={csvUpload}
-                          name="Import from CSV"
+                          name={translate("Import from CSV")}
                         />
                         {CheckIsItAccessible("add", "locationgroup") && (
                           <CustomizedButton
@@ -629,7 +629,7 @@ function Location() {
                               setFilterModal(false);
                             }}
                             icon={addIconColor}
-                            name="Add Location Group"
+                            name={translate("Add Location Group")}
                           />
                         )}
                         {CheckIsItAccessible("add", "locationtype") && (
@@ -642,8 +642,8 @@ function Location() {
                               setFilterModal(false);
                             }}
                             icon={addIconColor}
-                            name="Add Location Type"
-                            // onClick={setshowDeleteModalLT}
+                            name={translate("Add Location Type")}
+                          // onClick={setshowDeleteModalLT}
                           />
                         )}
                         {CheckIsItAccessible("add", "location") && (
@@ -670,7 +670,7 @@ function Location() {
                                 setTypeModalStatus(false);
                               }}
                               icon={addIconColor}
-                              name="Add Location"
+                              name={translate("Add Location")}
                             />
                           </>
                         )}
@@ -689,16 +689,16 @@ function Location() {
                             onChange={(e) => handleAllChange(e)}
                           />
                         </th>
-                        <th>location Name</th>
-                        <th>TYPE</th>
-                        <th>ADDRESS</th>
+                        <th>{translate("location Name")}</th>
+                        <th>{translate("TYPE")}</th>
+                        <th>{translate("ADDRESS")}</th>
                         {CheckIsItAccessible("menu", "customer") && (
-                          <th>customer(s)</th>
+                          <th>{translate("customer(s)")}</th>
                         )}
-                        <th>DESCRIPTION (OPTIONAL)</th>
-                        <th>CREATED BY</th>
-                        <th>CREATED AT</th>
-                        <th>Actions</th>
+                        <th>{translate("DESCRIPTION (OPTIONAL)")}</th>
+                        <th>{translate("CREATED BY")}</th>
+                        <th>{translate("CREATED AT")}</th>
+                        <th>{translate("Actions")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -782,7 +782,7 @@ function Location() {
                                     id="dropdown-basic"
                                   >
                                     {" "}
-                                    Action{" "}
+                                    {translate("Action")}{" "}
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
                                     {CheckIsItAccessible("view", "location") ? (
@@ -795,7 +795,7 @@ function Location() {
                                           setshowGroupModal(false);
                                         }}
                                       >
-                                        View
+                                        {translate("View")}
                                       </Dropdown.Item>
                                     ) : (
                                       ""
@@ -812,7 +812,7 @@ function Location() {
                                           setTypeModalStatus(false);
                                         }}
                                       >
-                                        Edit{" "}
+                                        {translate("Edit")}{" "}
                                       </Dropdown.Item>
                                     ) : (
                                       ""
@@ -831,7 +831,7 @@ function Location() {
                                         }}
                                       >
                                         {" "}
-                                        Delete
+                                        {translate("Delete")}
                                       </Dropdown.Item>
                                     ) : (
                                       ""
@@ -846,7 +846,7 @@ function Location() {
                         <tr>
                           <td colSpan="9">
                             <div className="no-record-found">
-                              <p>no record found</p>
+                              <p>{translate("no record found")}</p>
                             </div>
                           </td>
                         </tr>
@@ -873,13 +873,13 @@ function Location() {
               <div className="footer">
                 <div className="footer-left">
                   <p>
-                    Created by <button>Projaix</button>
+                    {translate("Created by")} <button>{translate("Projaix")}</button>
                   </p>
                 </div>
                 <div className="footer-right">
-                  <Nav.Link>About</Nav.Link>
-                  <Nav.Link>Support</Nav.Link>
-                  <Nav.Link>Purchase</Nav.Link>
+                  <Nav.Link>{translate("About")}</Nav.Link>
+                  <Nav.Link>{translate("Support")}</Nav.Link>
+                  <Nav.Link>{translate("Purchase")}</Nav.Link>
                 </div>
               </div>
             </Col>
