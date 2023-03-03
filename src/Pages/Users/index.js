@@ -119,7 +119,6 @@ const Users = () => {
       dispatch(getAllServiceProviderAdmins());
       dispatch(getAllServiceProviderOwners());
       dispatch(getAllCustomerOwners());
-      console.log("lol test", localStorage.getItem("is_admin"));
       if (
         CheckIsItAccessible("assignCustomer", "customer") &&
         localStorage.getItem("is_admin") === "false"
@@ -381,7 +380,7 @@ const Users = () => {
                     )}
 
                     {!buttonVisible &&
-                    CheckIsItAccessible("add", "user_data") ? (
+                      CheckIsItAccessible("add", "user_data") ? (
                       <Button
                         variant=""
                         className="btn btn-fill"
@@ -461,7 +460,7 @@ const Users = () => {
                                 {CheckIsItAccessible("view", "user_data") && (
                                   <Dropdown.Item
                                     href={"/userdetails/" + data.id}
-                                    // onClick={userViewHandleShow}
+                                  // onClick={userViewHandleShow}
                                   >
                                     View
                                   </Dropdown.Item>

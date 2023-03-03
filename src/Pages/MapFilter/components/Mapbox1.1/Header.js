@@ -1,4 +1,4 @@
-import { Box, Collapse, Drawer, Fade, Grid, InputAdornment, SwipeableDrawer, Tab, Tabs, Typography } from '@mui/material';
+import { Box, Collapse, Drawer, Fade, Grid, InputAdornment, SwipeableDrawer, Tab, Tabs, Tooltip, Typography } from '@mui/material';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
@@ -12,7 +12,6 @@ import {
 
 import _, { groupBy } from 'lodash';
 import mapFilterSvg from '../../../../assets/images/mapFilter.svg';
-import { filterStart, setAllFilter } from '../../../../Redux/Action/filterAction';
 
 import '../custom.css';
 
@@ -25,10 +24,13 @@ import { styled } from '@mui/system';
 import VehicleList from './VehicleList';
 import VehicleRoute from './VehicleRoute';
 import ContainerRoute from './ContainerRoute';
-import { translate } from "../../../../helpers/common";
+import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction';
 
 
-function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, selectedMeasures, handleGetCity, newVechiles, setNewVechiles }) {
+function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, selectedMeasures, handleGetCity, newVechiles, setNewVechiles, setPickDate, handleSelectCity,
+  setVechilesList,
+  vechilesList,
+  pickDate, }) {
   return (
     <Grid
       container
@@ -42,7 +44,12 @@ function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, sel
           <Typography level="h2" fontSize="lg" sx={{ mb: 0.5, }}>
             Map
           </Typography>
-          <MapFilter handleGetCity={handleGetCity} newVechiles={newVechiles} setNewVechiles={setNewVechiles} />
+          <MapFilter setPickDate={setPickDate}
+            pickDate={pickDate} handleGetCity={handleGetCity} newVechiles={newVechiles} setNewVechiles={setNewVechiles}
+            setVechilesList={setVechilesList}
+            vechilesList={vechilesList}
+            handleSelectCity={handleSelectCity}
+          />
         </Box>
       </Grid>
       <Grid container spacing={3} item xs={9}>
@@ -55,29 +62,34 @@ function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, sel
             </Typography>
           </Grid>
           <Grid item xs={3}>
+            <Tooltip title={selectedCity.join(',')}>
+              <Typography variant="body2" color="grey.main">
+                City:<Typography color={'grey3.main'} component={'span'}>{' '}{selectedCity?.length}{' '}{'|'}</Typography>
+              </Typography>
+            </Tooltip>
 
-            <Typography variant="body2" color="grey.main">
-              City:<Typography color={'grey3.main'} component={'span'}>{' '}{selectedCity?.length}{' '}{'|'}</Typography>
-            </Typography>
           </Grid>
           <Grid item xs={3}>
+            <Tooltip title={selectedZone.join(',')}>
 
-            <Typography variant="body2" color="grey.main">
-              Zones:<Typography color={'grey3.main'} component={'span'}>{' '}{selectedZone?.length}{' '}{'|'}</Typography>
-            </Typography>
+              <Typography variant="body2" color="grey.main">
+                Zones:<Typography color={'grey3.main'} component={'span'}>{' '}{selectedZone?.length}{' '}{'|'}</Typography>
+              </Typography>
+            </Tooltip>
           </Grid>
           <Grid item xs={3}>
+            <Tooltip title={selectedVechile.join(',')}>
 
-            <Typography variant="body2" color="grey.main">
-              Vehicles:<Typography color={'grey3.main'} component={'span'}>{' '}{selectedVechile?.length}{' '}{'|'}</Typography>
-            </Typography>
+              <Typography variant="body2" color="grey.main">
+                Vehicles:<Typography color={'grey3.main'} component={'span'}>{' '}{selectedVechile?.length}{' '}{'|'}</Typography>
+              </Typography>
+            </Tooltip>
           </Grid>
         </Grid>
         <Grid item xs={4}>
           {selectedDate?.dateFrom && selectedDate?.dateTo && (
             <Typography variant="body2" color="text.secondary">
-              Date: {moment(selectedDate?.dateFrom).format('D MMM YYYY')} -{' '}
-              {moment(selectedDate?.dateTo).format('D MMM YYYY')}
+              Date: {moment(selectedDate?.dateFrom).format('D MMM YYYY')}
             </Typography>
           )}
         </Grid>
@@ -119,9 +131,15 @@ const StyledTab = styled(Tab, {
   }
 }));
 
-export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGetCity, newVechiles, setNewVechiles }) => {
+export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGetCity, newVechiles, setNewVechiles,
+  setPickDate,
+  pickDate,
+  setVechilesList,
+  vechilesList,
+  handleSelectCity
+}) => {
   const dispatch = useDispatch()
-  const { cityData, selectedCity, zones, locations, locationsData, zonesData, vechiles } = useSelector((state) => state.filterReducer);
+  const { cityData, selectedCity, zones, locations, locationsData, zonesData, vechiles } = useSelector((state) => state.mapReducer);
 
 
 
@@ -130,6 +148,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
   const [selectedStateVechile, setSelectedStateVechile] = useState([]);
   const [personName, setPersonName] = useState([]);
   const [mapSearch, setMapSearch] = useState('')
+
 
   useEffect(() => {
     if (selectedCity) {
@@ -211,6 +230,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
         }
       }), ...locationsData?.map(el => {
         return {
+          ...el,
           name: el?.address, type: 'location',
           lat: el?.latitude,
           lng: el?.longitude
@@ -230,30 +250,23 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
         mapSearchType === 'All' ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
           : mapSearchType.toLowerCase() === el?.type?.toLowerCase() && el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
       )
-      setFilteredList(data)
-      setGroubByData(groupBy(filteredList, 'type'))
+
+      var debounce_fun = _.debounce(function () {
+        setFilteredList(data)
+        setGroubByData(groupBy(filteredList, 'type'))
+      }, 2000);
+
+      debounce_fun();
 
     }
   }, [mapSearch, allList])
 
 
-  const handlelistClick = (data) => {
-    if (data?.type === 'city' || data?.type === 'location') {
-      handleGetCity(data)
-    }
-    if (data?.type === 'vehicle') {
-      dispatch(setAllFilter({
-        selectedVechile: [data?.name]
-      }))
-      dispatch(filterStart())
-    }
-  }
+
 
   useEffect(() => {
-    console.log("filteredList", filteredList)
     if (!!filteredList.length) {
       const latLngValue = filteredList.filter(el => el?.lat && el?.lng) ?? []
-      console.log("latLngValue", latLngValue)
 
       handleGetCity(latLngValue)
     } else {
@@ -404,7 +417,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
                   </Box>
                   <Box maxHeight={'82vh'} sx={{ overflowX: 'auto' }} >
                     {filteredList && filteredList.map(data => (
-                      <Box sx={{ cursor: 'pointer' }} onClick={() => handlelistClick(data)} p={'10px'} display={'flex'} alignItems={'center'} gap={'20px'}>
+                      <Box sx={{ cursor: 'pointer' }} onClick={() => handleSelectCity(data)} p={'10px'} display={'flex'} alignItems={'center'} gap={'20px'}>
 
                         <Box display={'flex'} gap={'14px'} alignItems={'center'}>
                           <RoomIcon sx={{ color: 'grey1.main' }} />
@@ -420,71 +433,26 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
               }
 
               <TabPanel value={value} index={1}>
-                <VehicleList newVechiles={newVechiles} setNewVechiles={setNewVechiles} />
+                <VehicleList newVechiles={newVechiles} setNewVechiles={setNewVechiles}
+                  setVechilesList={setVechilesList}
+                  vechilesList={vechilesList}
+                />
               </TabPanel>
               <TabPanel value={value} index={2}>
-                <VehicleRoute newVechiles={newVechiles} />
+                <VehicleRoute newVechiles={newVechiles} setPickDate={setPickDate}
+                  pickDate={pickDate}
+                  setVechilesList={setVechilesList}
+                  vechilesList={vechilesList}
+                />
               </TabPanel>
               <TabPanel value={value} index={3}>
                 <ContainerRoute />
               </TabPanel>
-              {/* <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>
-                  <Typography paddingBottom={'6px'} fontSize={'14px'}>
-                    {'Select Cities Polygons'}
-                  </Typography>
-                </FormLabel>
-                <Autocomplete
-                  multiple
-                  fullWidth
-                  options={destinations}
-                  autoHighlight
-                  getOptionLabel={(option) => option}
-                  value={selectedStateCity}
-                  onChange={(e, value) => {
-                    handleChange(value, true)
-                  }}
-                  sx={{ background: '#F5F8FA', boxShadow: 'none', '.MuiOutlinedInput-notchedOutline': { border: 0 } }}
-                  renderInput={(params) => (
-                    <TextField
-                      {...params}
-                      inputProps={{
-                        ...params.inputProps,
-                        placeholder: "Cities Polygons"
-
-                      }}
-                    />
-                  )}
-                />
-
-              </FormControl> */}
             </Box>
 
 
           </Box>
-          {/* <Box sx={{ display: 'flex', alignItems: 'flex-end' }}>
-            <Box sx={{ flexGrow: 1 }} />
-            <Button
-              variant="text"
-              size="sm"
-              color="primary"
-              aria-label="Explore Bahamas Islands"
-              sx={{ ml: 'auto' }}
-              onClick={handleResetFilter}
-            >
-              Reset
-            </Button>
-            <Button
-              variant="contained"
-              size="sm"
-              color="primary"
-              aria-label="Explore Bahamas Islands"
-              sx={{ ml: 'auto', fontWeight: 600 }}
-              onClick={handleSave}
-            >
-              Apply
-            </Button>
-          </Box> */}
+
 
         </Drawer>
       </Box >

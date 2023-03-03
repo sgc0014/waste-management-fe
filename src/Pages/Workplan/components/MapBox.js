@@ -1,40 +1,36 @@
-import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
-import { styled } from '@mui/material/styles';
-import Typography from '@mui/material/Typography';
 import * as React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import axios from '../../../../axiosConfig';
+import { styled } from '@mui/material/styles';
+import Box from '@mui/material/Box';
+import Card from '@mui/material/Card';
+import Typography from '@mui/material/Typography';
+import Grid from '@mui/material/Grid';
+import Avatar from '@mui/material/Avatar';
+import ImageIcon from '@mui/icons-material/Image';
+import RadioButtonUncheckedIcon from '@mui/icons-material/RadioButtonUnchecked';
+import moment from 'moment';
 
 import {
-  DirectionsService,
-  GoogleMap, InfoWindow, Marker, MarkerClusterer, Polygon, useJsApiLoader
+  GoogleMap,
+  useJsApiLoader,
+  Marker,
+  InfoWindow,
+  Polygon,
+  LoadScript,
+  MarkerClusterer,
+  Data
 } from '@react-google-maps/api';
 
-import { fetchMarker } from '../../../../Redux/Action/filterAction';
-
-import '../custom.css';
-import axios1 from '../../../../axiosConfig1';
-
-
-// import Test from '../../../../assets/images/Marker.png';
-import Header from './Header';
-import { isEmpty } from 'lodash';
-import { Avatar } from '@mui/material';
-import moment from 'moment';
-import { Image } from '@mui/icons-material';
+import './custom.css';
+import { useMemo } from 'react';
+import axios1 from '../../../axiosConfig1';
+import { find, isEmpty, truncate } from 'lodash';
+import { fetchMarker } from '../../../Redux/Action/filterAction';
+// import Test from '../../../assets/images/Marker.png';
+import { CircularProgress } from '@mui/material';
 
 
-const ITEM_HEIGHT = 48;
-const ITEM_PADDING_TOP = 8;
-const MenuProps = {
-  PaperProps: {
-    style: {
-      maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
-      width: 250
-    }
-  }
-};
+
 const containerStyle = {
   width: '100%',
   height: '400px'
@@ -57,26 +53,10 @@ const Content = styled((props) => {
 }));
 
 const CustomMarker = (props) => {
-
-  const { lat, lng, } = props;
-
-
-
-  return (
-    <Marker
-      position={{ lat, lng }}
-
-    >
-    </Marker>
-  );
-};
-
-const CustomMarker1 = (props) => {
-  const { selectLiftStatusOptions } = useSelector(state => state?.filterReducer)
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
   const [finalData, setFinalData] = React.useState(null);
 
-  const { lat, lng, id, selectedMarker, setSelectedMarker, clusterer, mark } = props;
+  const { lat, lng, id, selectedMarker, setSelectedMarker, clusterer } = props;
 
   const [loading, setLoading] = React.useState(false);
 
@@ -100,7 +80,7 @@ const CustomMarker1 = (props) => {
         lat: data?.lat,
         lng: data?.lng,
         plate_id: data?.PLATE_ID,
-        datetime: data?.EVENT_START,
+        datetime: data?.OCCURENCE_TIME,
         position: data?.POSITION_OPEN
           ? 'Open'
           : data?.POSITION_CLOSE
@@ -129,20 +109,14 @@ const CustomMarker1 = (props) => {
               : '',
         binCount: data?.BIN_UNIQUE,
 
-        img_url: data?.PREVIEW_PIC_URL
+        img_url: data?.PIC_URL
       };
     }
     return null;
   };
-
   const fetchMarkerData = async (id, hover) => {
     try {
-      const liftStatus = !!selectLiftStatusOptions.length
-        ? selectLiftStatusOptions.reduce((f, s) => `${f},${s}`)
-        : 'BEGIN';
-      const { data } = await axios1.get(`/api/preview_bin/${id}`, {
-        params: { preview_bin_lift_status: liftStatus }
-      });
+      const { data } = await axios1.get(`/api/preview_bin/${id}`);
       setLoading(false);
       if (!isEmpty(data)) {
         setFinalData(formatPopupData(data[0]));
@@ -167,15 +141,13 @@ const CustomMarker1 = (props) => {
     >
       {(showInfoWindow === id || selectedMarker === id) && (
         <InfoWindow
-          visible={mark && (showInfoWindow === id || selectedMarker === id)}
+          visible={showInfoWindow === id || selectedMarker === id}
           onCloseClick={() => {
             handleMouseExit();
             setShowInfoWindow(null);
             setSelectedMarker(null);
           }}
           options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
-          position={mark ? { lat, lng } : undefined}
-
         >
           {!finalData ? (
             <Box>
@@ -194,7 +166,7 @@ const CustomMarker1 = (props) => {
                 }}
                 variant="rounded"
               >
-                <Image />
+                <ImageIcon />
               </Avatar>
               <table>
                 <tr>
@@ -290,33 +262,11 @@ const CityMarker = (props) => {
     </Marker>
   );
 };
-const VechileMarker = (props) => {
-  const { lat, lng, data, handleClick } = props;
-  const svg = `
-  <svg width="24" height="24" viewBox="0 0 640 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 32C451.3 32 480 60.65 480 96V144H528.8C545.6 144 561.5 151.5 572.2 164.5L630.1 236.4C636.8 243.5 640 252.5 640 261.7V352C640 369.7 625.7 384 608 384H606.4C607.4 389.2 608 394.5 608 400C608 444.2 572.2 480 528 480C483.8 480 448 444.2 448 400C448 394.5 448.6 389.2 449.6 384H286.4C287.4 389.2 288 394.5 288 400C288 444.2 252.2 480 208 480C181.8 480 158.6 467.4 144 448C129.4 467.4 106.2 480 80 480C35.82 480 0 444.2 0 400V96C0 60.65 28.65 32 64 32H416zM535 194.9C533.5 193.1 531.2 192 528.8 192H480V256H584.1L535 194.9zM528 432C545.7 432 560 417.7 560 400C560 382.3 545.7 368 528 368C510.3 368 496 382.3 496 400C496 417.7 510.3 432 528 432zM208 368C190.3 368 176 382.3 176 400C176 417.7 190.3 432 208 432C225.7 432 240 417.7 240 400C240 382.3 225.7 368 208 368zM80 432C97.67 432 112 417.7 112 400C112 382.3 97.67 368 80 368C62.33 368 48 382.3 48 400C48 417.7 62.33 432 80 432z" fill="#1F9978"/></svg>`
-  return (
-    <Marker
-      position={{ lat, lng }}
-      onClick={() => {
-        handleClick(data)
-      }}
-      icon={{
-        // path: google.maps.SymbolPath.CIRCLE,
-        url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
-        fillColor: '#EB00FF',
-      }
-      }
-    >
-    </Marker>
-  );
-};
-export default function Index() {
+export default function MapBox() {
   const dispatch = useDispatch();
   const [expanded, setExpanded] = React.useState(false);
   const [cityMode, setCityMode] = React.useState(true);
   const [firstLoading, setFirstLoading] = React.useState(false);
-  const [showPolygon, setShowPolygon] = React.useState(false);
-
 
   const [zoom, setZoom] = React.useState(6);
   const [center, setCenter] = React.useState({
@@ -325,8 +275,6 @@ export default function Index() {
   });
   const [allMarkers, setAllMarkers] = React.useState([]);
   const [selectedMarker, setSelectedMarker] = React.useState(null);
-  const [cityMarkers, setCityMarkers] = React.useState([]);
-
 
   const { isLoaded } = useJsApiLoader({
     id: 'google-map-script',
@@ -342,42 +290,9 @@ export default function Index() {
     selectedDate,
     selectedMeasures,
     stateCluster,
-    mapLoading,
-    vechiles,
-    vss_plates
+    mapLoading
   } = useSelector((state) => state.filterReducer);
-  const [newVechiles, setNewVechiles] = React.useState([])
-  React.useEffect(() => {
-    let interval;
-    if (!!vss_plates.length) {
-      interval = setInterval(async () => {
-        let responses = []
-        vss_plates.map((v) => {
-          console.log('running')
-          const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
-          responses.push(response)
 
-        })
-
-        let final = await Promise.all(responses);
-        const finalVechile = final.map(el => el?.data)
-        setNewVechiles(vss_plates.map((el, i) => {
-          const data = finalVechile[i];
-          console.log(' newVechiles?.find(d => d?.name === el)?.show ', newVechiles)
-          return {
-            name: el,
-            ...data,
-            show:
-              !!newVechiles.length ? newVechiles?.find(d => d?.name === el)?.show :
-                true,
-          }
-        }))
-      }, 5000);
-    }
-
-    return () => clearInterval(interval); // This represents the unmount function, in which you need to clear your interval to prevent memory leaks.
-  }, [vss_plates, newVechiles])
-  
   React.useEffect(() => {
     if (zoom < 10) {
       setAllMarkers(stateCluster);
@@ -390,7 +305,6 @@ export default function Index() {
     setCityMode(true);
 
   }, [stateCluster]);
-
 
 
   const [map, setMap] = React.useState(null);
@@ -416,7 +330,6 @@ export default function Index() {
     if (isLoaded && map !== null && !loading) {
       const bounds = new window.google.maps.LatLngBounds();
 
-
       if (stateCluster.length) {
         //only use bound for first time loading to avoid too much zoom in one marker
         if (firstLoading) {
@@ -441,11 +354,16 @@ export default function Index() {
   const onUnmount = (map) => {
     setMap(null);
   };
+  console.log(zoom)
   function handleZoomChanged(e) {
     setZoom(this.getZoom());
   }
 
-
+  const handleExpandClick = () => {
+    setExpanded(!expanded);
+  };
+  const onClickMarker = (e) => {
+  };
 
   /* polygon */
   // const paths = [
@@ -467,7 +385,23 @@ export default function Index() {
   //   geodesic: false,
   //   zIndex: 1
   // }
-
+  const polygons =
+    !loading && !!selectedCity.length
+      ? cityPolygon?.map((el) => {
+        let coordinates = el?.geojson?.coordinates[0] ?? [];
+        let coordArr = [];
+        if (el?.geojson) {
+          if (!!coordinates.length) {
+            coordinates.map((coordinate) =>
+              coordArr.push({ lat: coordinate[1], lng: coordinate[0] })
+            );
+          }
+        } else {
+          coordArr = el?.CITY_POLYGON;
+        }
+        return coordArr;
+      })
+      : [];
 
   const handleCityClick = (city) => {
     // setCenter({
@@ -503,63 +437,64 @@ export default function Index() {
     );
   };
 
-   const polygons =
-    !loading && (!!selectedCity.length || showPolygon)
-      ? cityPolygon?.map((el) => {
-        let coordinates = el?.geojson?.type === "MultiPolygon" ? el?.geojson?.coordinates[0][0] : el?.geojson?.coordinates[0] ?? [];
-        let coordArr = [];
-        if (el?.geojson) {
-          if (!!coordinates.length) {
-            coordinates.map((coordinate) =>
-              coordArr.push({ lat: coordinate[1], lng: coordinate[0] })
-            );
-          }
-        } else {
-          coordArr = el?.CITY_POLYGON;
-        }
-        return coordArr;
-      })
-      : [];
-
- 
-  const handleGetCity = (cityList) => {
-    if (cityList) {
-      const bounds = new window.google.maps.LatLngBounds();
-      cityList.map(city => (
-        bounds.extend(new window.google.maps.LatLng(Number(city.lat), Number(city.lng)))
-      ))
-
-      map.fitBounds(bounds);
-      setCityMarkers(cityList)
-    } else {
-      setZoom(6);
-      setCenter({
-        lat: 32.0879994,
-        lng: 34.7622266
-      })
-      setCityMarkers([])
-
-    }
-  }
-
-  const onClickMarker = (e) => {
-
-  };
-
-
   return (
-    <Card >
-      <Header
-        selectedCity={selectedCity}
-        selectedDate={selectedDate}
-        selectedMeasures={selectedMeasures}
-        selectedVechile={selectedVechile}
-        selectedZone={selectedZone}
-        handleGetCity={handleGetCity}
-        newVechiles={newVechiles}
-        setNewVechiles={setNewVechiles}
-      />
-
+    <Card>
+      <Grid
+        container
+        spacing={2}
+        sx={{
+          padding: '1rem 0'
+        }}
+      >
+        {/* Average */}
+        <Grid item xs={6} md={2}>
+          <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
+            Showing:
+          </Typography>
+        </Grid>
+        {/* Total Vehicle */}
+        <Grid item xs={6} md={2}>
+          <Typography variant="body2" color="text.secondary">
+            City: {selectedCity?.join(', ')}
+          </Typography>
+        </Grid>
+        {/* Vehicle Performance */}
+        <Grid item xs={6} md={2}>
+          <Typography variant="body2" color="text.secondary">
+            Zones: {selectedZone?.join(', ')}
+          </Typography>
+        </Grid>
+        <Grid item xs={6} md={2}>
+          <Typography variant="body2" color="text.secondary">
+            Vehicles: {selectedVechile?.join(', ')}
+          </Typography>
+        </Grid>
+        <Grid item xs={6} md={2}>
+          {selectedDate?.dateFrom && selectedDate?.dateTo && (
+            <Typography variant="body2" color="text.secondary">
+              Date: {moment(selectedDate?.dateFrom).format('D MMM YYYY')} -{' '}
+              {moment(selectedDate?.dateTo).format('D MMM YYYY')}
+            </Typography>
+          )}
+        </Grid>
+        <Grid item xs={6} md={2}>
+          <Typography variant="body2" color="text.secondary">
+            Measure:{' '}
+            {selectedMeasures &&
+              selectedMeasures
+                .map((el) =>
+                  el.includes('Position')
+                    ? 'Position'
+                    : el.includes('Capacity')
+                      ? 'Capacity'
+                      : el.includes('Color')
+                        ? 'Color'
+                        : 'Size'
+                )
+                .join(', ')}
+          </Typography>
+        </Grid>
+      </Grid>
       {isLoaded ? (
         <GoogleMap
           mapContainerStyle={containerStyle}
@@ -569,7 +504,22 @@ export default function Index() {
           onUnmount={onUnmount}
           onZoomChanged={handleZoomChanged}
         >
-
+          {mapLoading && (
+            <Box
+              sx={{
+                position: 'absolute',
+                inset: 0,
+                background: '#fff',
+                zIndex: 999,
+                background: 'rgba(0, 0, 0, 0.5)',
+                display: 'flex'
+                , justifyContent: 'center',
+                alignItems: 'center'
+              }}
+            >
+              <CircularProgress />
+            </Box>
+          )}
           {
             cityMode ?
               allMarkers &&
@@ -616,7 +566,6 @@ export default function Index() {
                           // }
                           selectedMarker={selectedMarker}
                           setSelectedMarker={setSelectedMarker}
-                          mark={mark}
                         />
                       );
                     })
@@ -637,29 +586,6 @@ export default function Index() {
               }}
             />
           ))}
-          {
-            cityMarkers &&
-            cityMarkers?.map((mark) => {
-              return (
-                <CustomMarker
-                  lat={mark?.lat}
-                  lng={mark?.lng}
-                  data={mark}
-                />
-              );
-            })
-          }
-          {
-            newVechiles &&
-            newVechiles?.filter(el => el?.device_gps_data && el?.show).map((mark) => {
-              return (
-                <VechileMarker
-                  lat={mark?.device_gps_data[0].latitude}
-                  lng={mark?.device_gps_data[0].longitude}
-                />
-              );
-            })
-          }
         </GoogleMap>
       ) : (
         <Box sx={{ height: 400 }}></Box>
@@ -667,5 +593,3 @@ export default function Index() {
     </Card>
   );
 }
-
-
