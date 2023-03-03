@@ -1,6 +1,6 @@
 import { Box } from '@mui/material';
 import React from 'react';
-import LayoutContainer from '../../Containers/DashboardLayout';
+import LayoutContainer from '../../Containers/WorkplanLayout';
 import MapBox from './components/Mapbox1.1';
 
 
