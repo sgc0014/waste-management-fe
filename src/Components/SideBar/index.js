@@ -42,6 +42,9 @@ import backArrow from "../../../src/assets/images/back-arrow.svg";
 import { useNavigate, useLocation } from "react-router-dom";
 import ProjaxLogo from "../../../src/assets/images/projaxlogo.png";
 
+import workplanSvg from "../../assets/images/workplan.svg";
+import inactiveWorkplanSvg from "../../assets/images/inActivemapFilter.svg";
+
 // sidebar-view
 import { Accordion } from "react-bootstrap";
 import { BiSearch } from "react-icons/bi";
@@ -223,9 +226,9 @@ const SideBar = () => {
       Account Setting
     </Tooltip>
   );
-  const Workplantip = (props) => (
+  const WorkPlan = (props) => (
     <Tooltip id="button-tooltip" {...props}>
-      Workplan
+      Work Plan
     </Tooltip>
   );
   return (
@@ -400,7 +403,7 @@ const SideBar = () => {
                           <OverlayTrigger
                             placement="right"
                             delay={{ show: 250, hide: 400 }}
-                            overlay={Workplantip}
+                            overlay={UserTooltip}
                           >
                             <Nav.Link
                               onClick={() => navigate("/workplan")}

@@ -7,6 +7,8 @@ import {
   FAVORITE_DASHBOARD_FAIL,
   FAVORITE_DASHBOARD_START,
   FAVORITE_DASHBOARD_SUCCESS,
+  FETCH_AVERAGE_FILTER_DATA,
+  FETCH_AVERAGE_FILTER_DATA_START,
   FETCH_BIN_DATA_COUNT,
   FETCH_BIN_DATA_COUNT_FAIL,
   FETCH_BIN_DATA_COUNT_START,
@@ -22,6 +24,8 @@ import {
   FETCH_MARKER_FAIL,
   FETCH_MARKER_START,
   FETCH_MORE_WASTE_BIN,
+  FETCH_VSS_DATA_START,
+  FETCH_VSS_DATA_SUCCESS,
   FETCH_ZONE_POLYGON,
   FILTER_FAIL,
   FILTER_REPORT_FAIL,
@@ -39,6 +43,7 @@ import {
 } from './types';
 
 import axios from '../../axiosConfig1';
+import moment from 'moment';
 
 const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
   const getValueFromQueryString = (value) => {
@@ -223,7 +228,6 @@ export const fetchCity = (data) => ({
   type: FETCH_CITY_POLYGON,
   payload: data
 });
-
 export const fetchDefaultData = () => async (dispatch, getState) => {
   const authState = getState().authReducer;
 
@@ -261,7 +265,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     const cityPolygon = !!city_list.length
       ? city_list.map((data) => data?.city_coordinates)
       : [];
-
     dispatch(fetchCity(cityPolygon));
     dispatch(
       fetchDefaultSuccess({
@@ -271,7 +274,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         cityData: userFilterData?.data?.city_output,
         locations,
         locationsData: userFilterData?.data?.location_output,
-
+        zonesData: userFilterData?.data?.zone_output,
+        vss_plates: userFilterData?.data?.vss_plates
       })
     );
   } catch (error) {
@@ -280,11 +284,12 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   }
 };
 
-export const filterQueryParams = (authState, filterState) => {
+export const filterQueryParams = (authState, filterState, noQuery = false) => {
   const {
     zones,
     destinations,
     vechiles,
+    cityData,
     selectedDate,
     selectedCity,
     selectedZone,
@@ -296,6 +301,7 @@ export const filterQueryParams = (authState, filterState) => {
     selectedMeasures,
     group_by,
     selectedRange,
+    selectLiftStatusOptions,
     filterControl: {
       totalLifts,
       totalBins,
@@ -309,8 +315,11 @@ export const filterQueryParams = (authState, filterState) => {
     },
     favorite,
     isFlexible,
-    isDynamicDate
+    isDynamicDate,
+    defaultDateTo,
+    defaultDateFrom
   } = filterState;
+
   let queryParams = ({
     id: favorite ? favorite?._id : undefined,
     selectedZone: !!selectedZone.length ? selectedZone.join(':') : undefined,
@@ -337,7 +346,12 @@ export const filterQueryParams = (authState, filterState) => {
     totalVechile,
     vechilePerformance,
     isFlexible: isFlexible,
-    isDynamicDate
+    isDynamicDate,
+    selectLiftStatusOptions:
+      !!selectLiftStatusOptions.length ? selectLiftStatusOptions.join(':') : undefined,
+
+    defaultDateTo,
+    defaultDateFrom
   })
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)
@@ -350,16 +364,22 @@ export const filterQueryParams = (authState, filterState) => {
     window.location.host +
     window.location.pathname +
     `?${queryString}`;
-  //update query
-  window.history.pushState({ path: currentURL }, '', currentURL);
+  if (!noQuery) {
+    //update query
+    window.history.pushState({ path: currentURL }, '', currentURL);
+  }
 
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
-    : undefined;
-  const finalCity = !!selectedCity.length
-    ? selectedCity.reduce((f, s) => `${f}|${s}`)
-    : undefined;
+    : !!zones.length
+      ? zones.reduce((f, s) => `${f}','${s}`)
+      : undefined;
 
+  const finalCity = !!selectedCity.length
+    ? selectedCity.reduce((f, s) => `${f}','${s}`)
+    : !!destinations.length
+      ? destinations.reduce((f, s) => `${f}','${s}`)
+      : undefined;
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
     : !!vechiles.length
@@ -382,10 +402,13 @@ export const filterQueryParams = (authState, filterState) => {
   const finalShowPosition = !!selectBinPositionOptions.length
     ? selectBinPositionOptions.reduce((f, s) => `${f}','${s}`)
     : undefined;
+  const finalLiftStatus = !!selectLiftStatusOptions.length
+    ? selectLiftStatusOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
+    : undefined;
   const params = {
-    bin_type: 'Waste_Bin_Lift',
+    bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
     zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-    city_list: finalCity ? finalCity : undefined,
+    city_list: finalCity ? "'" + finalCity + "'" : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
     occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
     occurence_to: selectedDate?.dateTo ?? '2022-01-01',
@@ -424,7 +447,8 @@ export const filterQueryParams = (authState, filterState) => {
 
     show_only_size: finalShowSize ? "'" + finalShowSize + "'" : undefined,
 
-    group_by: group_by ? group_by?.value : undefined
+    group_by: group_by ? group_by?.value : undefined,
+    lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined
   };
 
   return params;
@@ -438,6 +462,8 @@ export const filterStart = () => async (dispatch, getState) => {
 
   try {
     const queryParams = filterQueryParams(authState, filterState);
+
+    const { selectedRange, isFlexible } = filterState
 
     const [
       liftResponse,
@@ -489,6 +515,18 @@ export const filterStart = () => async (dispatch, getState) => {
 
 
     ]);
+    if (isFlexible) {
+      dispatch(fetchAverageFilterData())
+    } else {
+      dispatch(fetchAverageFilterDataSuccess({
+        binAverageFilter: null,
+        liftAverageFilter: null,
+        positionAverageFilter: null,
+        sizeAverageFilter: null,
+        colorAverageFilter: null,
+        capacityAverageFilter: null
+      }))
+    }
 
     //vechile performance data sanitize
     let vechileBin = [];
@@ -596,8 +634,94 @@ export const filterStart = () => async (dispatch, getState) => {
   }
 };
 
+export const fetchAverageFilterData =
+  () =>
+    async (dispatch, getState) => {
+      try {
+        dispatch(fetchAverageFilterDataStart())
+        const filterState = getState().filterReducer;
+        const authState = getState().authReducer;
+        const { selectedRange, isFlexible, defaultDateFrom, defaultDateTo } = filterState
+
+        const dFrom = selectedRange?.name?.toLowerCase()?.includes('year') ?
+          moment(filterState?.selectedDate?.dateFrom).startOf('year').format('YYYY-MM-DD')
+          : selectedRange?.name?.toLowerCase()?.includes('month') ?
+            moment(filterState?.selectedDate?.dateFrom).startOf('month').format('YYYY-MM-DD') :
+            selectedRange?.name?.toLowerCase()?.includes('week') ?
+              moment(filterState?.selectedDate?.dateFrom).startOf('week').format('YYYY-MM-DD')
+              :
+              moment(filterState?.selectedDate?.dateFrom).startOf('quarter').format('YYYY-MM-DD')
+        const dTo = selectedRange?.name?.toLowerCase()?.includes('year') ?
+          moment(filterState?.selectedDate?.dateFrom).endOf('year').format('YYYY-MM-DD')
+          : selectedRange?.name?.toLowerCase()?.includes('month') ?
+            moment(filterState?.selectedDate?.dateFrom).endOf('month').format('YYYY-MM-DD') :
+            selectedRange?.name?.toLowerCase()?.includes('week') ?
+              moment(filterState?.selectedDate?.dateFrom).endOf('week').format('YYYY-MM-DD')
+              :
+              moment(filterState?.selectedDate?.dateFrom).endOf('quarter').format('YYYY-MM-DD')
+        const queryParams1 = filterQueryParams(authState, filterState, true);
+
+        const [
+          averageResponse
+        ] = await Promise.all([
+          axios.get(`api/get_average`, {
+            params: {
+              ...queryParams1,
+              cid: authState?.AuthData?.user_id ?? undefined,
+              occurence_to_prev: defaultDateTo,
+              occurence_from_prev: defaultDateFrom,
+              occurence_to_curr: dTo,
+              occurence_from_curr: dFrom,
+              prev_days: moment(defaultDateTo).diff(moment(defaultDateFrom), 'days') + 1,
+              curr_days: moment(dTo).diff(moment(dFrom), 'days') + 1,
+            }
+          })
+
+        ]);
+        const getPercentage = (curr, prev) => {
+          const finalValue = (Math.round((((curr - prev) / prev) * 100) * 100) / 100).toFixed(2)
+          return isNaN(finalValue) ? 0 : (finalValue);
+        }
+
+        const binAverageFilter = getPercentage(averageResponse?.data?.bin?.curr, averageResponse?.data?.bin?.prev)
+        const liftAverageFilter = getPercentage(averageResponse?.data?.lift?.curr, averageResponse?.data?.lift?.prev)
+        const positionAverageFilter = getPercentage(averageResponse?.data?.position?.curr, averageResponse?.data?.position?.prev)
+        const sizeAverageFilter = getPercentage(averageResponse?.data?.size?.curr, averageResponse?.data?.size?.prev)
+        const colorAverageFilter = getPercentage(averageResponse?.data?.color?.curr, averageResponse?.data?.color?.prev)
+        const capacityAverageFilter = getPercentage(averageResponse?.data?.capacity?.curr, averageResponse?.data?.capacity?.prev)
+
+        dispatch(fetchAverageFilterDataSuccess({
+          binAverageFilter,
+          liftAverageFilter,
+          positionAverageFilter,
+          sizeAverageFilter,
+          colorAverageFilter,
+          capacityAverageFilter
+        }))
+
+      } catch (error) {
+        dispatch(fetchAverageFilterDataSuccess({
+          binAverageFilter: null,
+          liftAverageFilter: null,
+          positionAverageFilter: null,
+          sizeAverageFilter: null,
+          colorAverageFilter: null,
+          capacityAverageFilter: null
+        }))
+      }
+    };
+
+export const fetchAverageFilterDataStart = (updatedDriver) => {
+  return { type: FETCH_AVERAGE_FILTER_DATA_START, payload: updatedDriver };
+};
+
+
+export const fetchAverageFilterDataSuccess = (updatedDriver) => {
+  return { type: FETCH_AVERAGE_FILTER_DATA, payload: updatedDriver };
+};
+
 export const filterReport =
-  (page = 1, offset = 10, order = 'desc', sort = 'START_TIME') =>
+  (page = 1, offset = 10, order = 'desc', sort = 'EVENT_START') =>
     async (dispatch, getState) => {
       const authState = getState().authReducer;
       const filterState = getState().filterReducer;
@@ -986,4 +1110,7 @@ export const fetchWasteBinMore =
         dispatch(fetchFavoriteDashboardFail(error));
       }
     };
+
+
+
 

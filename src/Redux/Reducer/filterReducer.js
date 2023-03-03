@@ -6,6 +6,8 @@ import {
   FAVORITE_DASHBOARD_FAIL,
   FAVORITE_DASHBOARD_START,
   FAVORITE_DASHBOARD_SUCCESS,
+  FETCH_AVERAGE_FILTER_DATA,
+  FETCH_AVERAGE_FILTER_DATA_START,
   FETCH_BIN_DATA_COUNT,
   FETCH_BIN_DATA_COUNT_FAIL,
   FETCH_BIN_DATA_COUNT_START,
@@ -21,6 +23,8 @@ import {
   FETCH_MARKER_FAIL,
   FETCH_MARKER_START,
   FETCH_MORE_WASTE_BIN,
+  FETCH_VSS_DATA_START,
+  FETCH_VSS_DATA_SUCCESS,
   FETCH_ZONE_POLYGON,
   FILTER_FAIL,
   FILTER_REPORT_FAIL,
@@ -51,6 +55,8 @@ const initialState = {
   ,
   locations: [],
   cityData: [],
+  zonesData: [],
+  vss_plates: [],
 
   filterBy: [
     { name: 'City', value: 'city' },
@@ -105,6 +111,10 @@ const initialState = {
   selectedZone: [],
   selectedVechile: [],
   selectedLocation: [],
+  selectedMapCity: [],
+  selectedMapZone: [],
+  selectedMapVechile: [],
+  selectedMapLocation: [],
   selectedRange: {
     name: 'Last Year'
   },
@@ -113,13 +123,16 @@ const initialState = {
     dateFrom: moment('2023-01-01').startOf('year').format('YYYY-MM-DD'),
     dateTo: moment('2023-01-01').endOf('year').format('YYYY-MM-DD')
   },
+
+  defaultDateFrom: moment().subtract(1, 'year').startOf('year').format('YYYY-MM-DD'),
+  defaultDateTo: moment().subtract(1, 'year').endOf('year').format('YYYY-MM-DD'),
   isFlexible: true,
   isDynamicDate: false,
   selectedCapacityOptions: [],
   selectBinPositionOptions: [],
   selectBinColorOptions: [],
   selectBinSizeOptions: [],
-
+  selectLiftStatusOptions: [],
   capacityOptions: [
     {
       name: 'capacity_0',
@@ -173,6 +186,20 @@ const initialState = {
       value: 'CLOSE'
     }
   ],
+  liftStatusOptions: [
+    {
+      name: 'BEGIN',
+      value: 'BEGIN'
+    },
+    {
+      name: 'MIDDLE',
+      value: 'MIDDLE'
+    },
+    {
+      name: 'END',
+      value: 'END'
+    }
+  ],
 
   averageData: {
     averageBin: [],
@@ -211,6 +238,12 @@ const initialState = {
   filterTabValue: 0,
   favoriteLoading: false,
   mapLoading: false,
+  binAverageFilter: null,
+  liftAverageFilter: null,
+  positionAverageFilter: null,
+  sizeAverageFilter: null,
+  colorAverageFilter: null,
+  capacityAverageFilter: null
 };
 
 const filterReducer = (state = initialState, action) => {
@@ -235,6 +268,12 @@ const filterReducer = (state = initialState, action) => {
         ...action.payload,
       }
 
+    case FETCH_AVERAGE_FILTER_DATA:
+      return {
+        ...state,
+        ...action.payload,
+        loading: false
+      }
 
     case FETCH_BIN_DATA_COUNT:
       return {
@@ -279,8 +318,11 @@ const filterReducer = (state = initialState, action) => {
         selectBinSizeOptions: initialState.selectBinSizeOptions,
         filterControl: initialState.filterControl,
         favorite: null,
-        filterTabValue: 0
-
+        filterTabValue: 0,
+        selectLiftStatusOptions: initialState.selectLiftStatusOptions,
+        defaultDateFrom: initialState.defaultDateFrom,
+        defaultDateTo: initialState.defaultDateTo,
+        isFlexible: true
       }
     case REMOVE_FILTER_DATA:
       return {
@@ -322,7 +364,8 @@ const filterReducer = (state = initialState, action) => {
         stateMarkers: [...state.stateMarkers, ...action.payload],
         loading: false
       };
-
+    case FETCH_VSS_DATA_START:
+    case FETCH_AVERAGE_FILTER_DATA_START:
     case FETCH_DEFAULT_DATA_START:
     case FETCH_BIN_DATA_COUNT_START:
     case FILTER_START:
@@ -331,6 +374,7 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         loading: true
       };
+    case FETCH_VSS_DATA_SUCCESS:
     case FETCH_DEFAULT_DATA_FAIL:
     case FETCH_BIN_DATA_COUNT_FAIL:
     case FILTER_FAIL:

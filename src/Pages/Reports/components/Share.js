@@ -16,6 +16,7 @@ import PropTypes from 'prop-types';
 import * as React from 'react';
 import axios1 from '../../../axiosConfig1';
 import { ToastContainer, toast } from 'react-toastify';
+import { useSelector } from 'react-redux';
 
 
 
@@ -83,9 +84,9 @@ function SimpleDialog(props) {
               label="Age"
               onChange={handleChange}
             >
-              <MenuItem value={'pdf'}>Share as .Pdf</MenuItem>
-              <MenuItem value={'csv'}>Share as .CSV</MenuItem>
               <MenuItem value={'xls'}>Share as .XLS</MenuItem>
+              <MenuItem value={'csv'}>Share as .CSV</MenuItem>
+              <MenuItem value={'pdf'}>Share as .Pdf</MenuItem>
             </Select>
             <Button
               sx={{
@@ -114,10 +115,18 @@ SimpleDialog.propTypes = {
   selectedValue: PropTypes.string.isRequired
 };
 
-export default function Share({ filterParamsData, selected, rows, headCells, allEvents }) {
+export default function Share({ filterParamsData, selected, rows, headCells, allEvents,
+  page,
+  order,
+  sort,
+  rowsPerPage,
+  detailedReports
+}) {
+  const { group_by } = useSelector(state => state.filterReducer)
+
   const [open, setOpen] = React.useState(false);
   const [email, setEmail] = React.useState('');
-  const [type, setType] = React.useState('csv');
+  const [type, setType] = React.useState('xls');
 
 
   const handleClickOpen = () => {
@@ -143,61 +152,95 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         :
         undefined;
 
-    const headers = headCells.map(el => {
-      if (el?.id.includes('EVENT_ID')) {
-        return {
-          ...el,
-          id: 'LIFT_ID'
-        }
+    // const headers = headCells.map(el => {
+    //   if (el?.id.includes('EVENT_ID')) {
+    //     return {
+    //       ...el,
+    //       id: 'LIFT_ID'
+    //     }
+    //   }
+    //   if (el?.id.includes('PLATE_ID')) {
+    //     return {
+    //       ...el,
+    //       id: 'LICENSE_PLATE_ID'
+    //     }
+    //   }
+    //   if (el?.id.includes('START_TIME')) {
+    //     return {
+    //       ...el,
+    //       id: 'EVENT_START'
+    //     }
+    //   }
+    //   if (el?.id.includes('END_TIME')) {
+    //     return {
+    //       ...el,
+    //       id: 'EVENT_END'
+    //     }
+    //   }
+    //   return el
+    // })
+    //   .filter(el => el?.visible).map(elem => elem?.id)
+    let headers = []
+
+    if (detailedReports) {
+      headers = [
+        "LIFT_ID",
+        "CITY",
+        "ZONE",
+        "LICENSE_PLATE_ID",
+        "EVENT_START",
+        "EVENT_END",
+        "ADDRESS",
+        "GPS_LOCATION",
+        "TOTAL_BINS",
+        "BEGIN_URL",
+        "MIDDLE_URL",
+        "END_URL",
+      ]
+    } else {
+
+      headers = [
+        "EVENT_START",
+        "TOTAL_LIFTS",
+        "TOTAL_BINS",
+        "POSITION_OPEN",
+        "POSITION_CLOSE",
+        "SIZE_240_360",
+        "SIZE_770_1100",
+        "COLOR_GREEN",
+        "COLOR_BLUE",
+        "COLOR_ORANGE",
+        "COLOR_UNKNOWN",
+        "CAPACITY_0",
+        "CAPACITY_50",
+        "CAPACITY_100",
+      ]
+
+      if (group_by?.name?.toLowerCase()?.includes('vehicle')) {
+
+        headers = ["PLATE_ID", "CITY", ...headers]
+      } else {
+        headers = ["CITY", "PLATE_ID", ...headers]
+
       }
-      if (el?.id.includes('PLATE_ID')) {
-        return {
-          ...el,
-          id: 'LICENSE_PLATE_ID'
-        }
-      }
-      if (el?.id.includes('START_TIME')) {
-        return {
-          ...el,
-          id: 'EVENT_START'
-        }
-      }
-      if (el?.id.includes('END_TIME')) {
-        return {
-          ...el,
-          id: 'EVENT_END'
-        }
-      }
-      return el
-    })
-      .filter(el => el?.visible).map(elem => elem?.id)
+    }
     const finalQuery = {
       ...filterQueryParams,
       event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
       export: allEvents ? 'queue' : undefined,
       offset: allEvents ? 500 : rows.length >= 500 ? 500 : rows.length,
-
       type: 'email',
       file_format: type,
       email,
-      columns_headers: [...headers,
-        "ADDRESS",
-        "BIN_UUID",
-        "PIC_URL",
-        "BIN_POSITION",
-        "BIN_POSITION_URL",
-        "BIN_COLOR",
-        "BIN_COLOR_URL",
-        "BIN_SIZE",
-        "BIN_SIZE_URL",
-        "BIN_CAPACITY",
-        "BIN_CAPACITY_URL"
-      ]
+      page: 1,
+      order,
+      sort,
+      columns_headers: headers
 
     }
 
     axios1
-      .post('api/get_doc_v2',
+      .post(detailedReports ? '/api/details_report' : '/api/summary_report',
         {
           ...finalQuery
         }
@@ -214,7 +257,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         variant="contained"
         onClick={handleClickOpen}
         endIcon={<ShareIcon />}
-        sx={{ ml: 2 }}
+        sx={{ ml: '8px' }}
       >
         Share
       </Button>

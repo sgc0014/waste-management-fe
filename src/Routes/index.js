@@ -4,6 +4,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Route, Routes, useLocation, } from 'react-router-dom';
 import loadable from '@loadable/component';
 import { fetchDefaultData, fetchFavoriteDashboard } from '../Redux/Action/filterAction';
+import { fetchDefaultData as fetchMapDefaultData } from '../Redux/Action/mapAction';
+
 import useSetFilterFromQuery from '../hooks/useSetFilterFromQuery';
 import { PrivateRoute } from './PrivateRoutes';
 import { PublicRoute } from './PublicRoutes';
@@ -52,6 +54,7 @@ const Contracts = loadable(() => import('../Pages/Contracts'));
 const Customers = loadable(() => import('../Pages/Customers'));
 const Customertypes = loadable(() => import('../Pages/Customertypes'));
 const Dashboard = loadable(() => import('../Pages/Dashboard1.1'));
+const MapDashboard = loadable(() => import('../Pages/MapFilter'));
 const Drivers = loadable(() => import('../Pages/Drivers'));
 const Location = loadable(() => import('../Pages/Location'));
 const LocationTypeGroup = loadable(() => import('../Pages/LocationTypeGroup'));
@@ -90,14 +93,35 @@ export default function RoutesWrapper() {
     loading
   } = useSelector((state) => state.filterReducer);
 
+  const {
+    vechiles: mapVechiles,
+    destinations: mapDestinations,
+    loading: mapLoading
+  } = useSelector((state) => state.mapReducer);
+
 
 
 
   useEffect(() => {
-    if (isEmpty(destinations) && isEmpty(vechiles) && !loading && isLoggedIn) {
-      dispatch(fetchFavoriteDashboard())
-      dispatch(fetchDefaultData());
+
+    if (router.pathname.includes('/workplan')) {
+
+      if (isEmpty(mapDestinations) && isEmpty(mapVechiles) && !mapLoading && isLoggedIn) {
+        console.log('router.pathname', router.pathname.includes('/workplan'))
+        dispatch(fetchMapDefaultData());
+
+      }
+
+    } else {
+      if (isEmpty(destinations) && isEmpty(vechiles) && !loading && isLoggedIn) {
+        dispatch(fetchFavoriteDashboard())
+        console.log('router.pathname1', router.pathname.includes('/workplan'))
+        dispatch(fetchDefaultData());
+
+
+      }
     }
+
   }, [router.pathname]);
 
 
@@ -125,7 +149,7 @@ export default function RoutesWrapper() {
           <Route path="/object/properties" element={<ObjectsProperties />} />
           <Route path="/object/types" element={<ObjectsTypes />} />
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/workplan" element={<Workplan />} />
+          <Route path="/workplan" element={<MapDashboard />} />
           <Route path="/reports" element={<Reports />} />
           <Route path="/drivers" element={<Drivers />} />
           <Route path="/userdetails/:id" element={<UserDetails />} />
