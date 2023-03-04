@@ -909,7 +909,6 @@ function Cities() {
                           {allCityOperators?.results?.map((cityOperator, index) => {
                             return (
                               <tr key={index}>
-                                {console.log("lol", cityOperator.id, selectedCityOperatorList)}
                                 {selectedCityOperatorList.includes(cityOperator.id)}
                                 <td>
                                   <Form.Check
