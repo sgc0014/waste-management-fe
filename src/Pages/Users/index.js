@@ -119,7 +119,6 @@ const Users = () => {
       dispatch(getAllServiceProviderAdmins());
       dispatch(getAllServiceProviderOwners());
       dispatch(getAllCustomerOwners());
-      console.log("lol test", localStorage.getItem("is_admin"));
       if (
         CheckIsItAccessible("assignCustomer", "customer") &&
         localStorage.getItem("is_admin") === "false"
