@@ -289,7 +289,6 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     zones,
     destinations,
     vechiles,
-    cityData,
     selectedDate,
     selectedCity,
     selectedZone,
@@ -371,15 +370,11 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
 
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
-    : !!zones.length
-      ? zones.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-
+    : undefined;
   const finalCity = !!selectedCity.length
-    ? selectedCity.reduce((f, s) => `${f}','${s}`)
-    : !!destinations.length
-      ? destinations.reduce((f, s) => `${f}','${s}`)
-      : undefined;
+    ? selectedCity.reduce((f, s) => `${f}|${s}`)
+    : undefined;
+
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
     : !!vechiles.length
@@ -407,8 +402,8 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     : undefined;
   const params = {
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
-    // zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-    city_list: finalCity ? "'" + finalCity + "'" : undefined,
+    zone_list: finalZone ? "'" + finalZone + "'" : undefined,
+    city_list: finalCity ? finalCity : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
     occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
     occurence_to: selectedDate?.dateTo ?? '2022-01-01',
@@ -1110,7 +1105,6 @@ export const fetchWasteBinMore =
         dispatch(fetchFavoriteDashboardFail(error));
       }
     };
-
 
 
 
