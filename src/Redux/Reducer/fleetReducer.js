@@ -22,8 +22,8 @@ import {
   GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_START,
   GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_ERROR,
   GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_SUCCESS,
-
-  GET_ALL_VEHICLE_REQUEST_FAIL
+  GET_ALL_VEHICLE_REQUEST_FAIL,
+  GET_VEHICLE_SCHEDULE
 } from "../Action/types.js";
 
 const initialState = {
@@ -40,7 +40,7 @@ const initialState = {
   successUpdatedVehicleGroup: {},
   deletedSingleVehicleGroup: {},
   deletedSelectedVehicleGroup: {},
-
+  vehicleSchedule : [],
   getVehicleListRequestFail: false
 };
 
@@ -222,6 +222,11 @@ const fleetReducer = (state = initialState, action) => {
         createdByVehicleGroupLoading: false,
         allCreatedByOfVehiclesGroupsError: null,
         createdByOfVehiclesGroupsList: action.createdByOfVehiclesGroupsList
+      };
+      case GET_VEHICLE_SCHEDULE:
+      return {
+        ...state,
+        vehicleSchedule : action.payload
       };
     default:
       return state;
