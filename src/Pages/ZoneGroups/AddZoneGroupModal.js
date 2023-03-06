@@ -37,7 +37,7 @@ export const AddZoneGroupModal = ({
                 </Form.Label>
                 <Form.Control
                   type="name"
-                  placeholder="Name Here"
+                  placeholder="Name_Here"
                   value={zoneGroupName}
                   onChange={(e) => setZoneGroupName(e.target.value)}
                 />
@@ -50,7 +50,7 @@ export const AddZoneGroupModal = ({
                 <FloatingLabel controlId="floatingTextarea2">
                   <Form.Control
                     as="textarea"
-                    placeholder="Short Description Here (50 words)"
+                    placeholder="Short_Description_Here_(50_words)"
                     style={{ height: "100px" }}
                     value={zoneGroupDescription}
                     onChange={(e) => setZoneGroupDescription(e.target.value)}

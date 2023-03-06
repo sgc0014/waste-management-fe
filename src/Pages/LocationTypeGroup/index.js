@@ -119,7 +119,7 @@ function LocationTypeGroup() {
 
   useEffect(() => {
     if (successAddLocation.status === 201) {
-      toast.success("Location Added Sucessfully.");
+      toast.success("Location_Added_Sucessfully.");
       if (!(AddLocationBtnType === "save&add")) {
         setVisibilityAddLocationModel(false);
       }
@@ -404,7 +404,7 @@ function LocationTypeGroup() {
                             variant=""
                             onClick={showDeleteAllLocationTypeGroupModel}
                           >
-                            {translate("Delete Selected")}
+                            {translate("delete_selected")}
                           </Button>
                         )}
                       </div>
@@ -417,7 +417,7 @@ function LocationTypeGroup() {
                               setVisibilityAddLocationTypeModel(true);
                             }}
                             icon={addIconColor}
-                            name={translate("Add Location Type")}
+                            name={translate("Add_Location_Type")}
                           />
                         )}
                         {CheckIsItAccessible("add", "location") && (
@@ -431,7 +431,7 @@ function LocationTypeGroup() {
                               ) && dispatch(getAllCustomerNamesList());
                             }}
                             icon={addIconColor}
-                            name={translate("Add Location")}
+                            name={translate("Add_Location")}
                           />
                         )}
                         {CheckIsItAccessible("add", "locationgroup") && (
@@ -442,7 +442,7 @@ function LocationTypeGroup() {
                               setVisibilityAddLocationTypeGroup(true)
                             }
                             icon={addIconColor}
-                            name={translate("Add Location Group")}
+                            name={translate("Add_Location_Group")}
                           />
                         )}
                       </>
@@ -463,11 +463,11 @@ function LocationTypeGroup() {
                             }}
                           />
                         </th>
-                        <th>{translate("location Type Group Name")}</th>
+                        <th>{translate("location_Type_Group_Name")}</th>
                         <th>{translate("DESCRIPTION")}</th>
-                        <th>{translate("grouped LOCATION TYPES")}</th>
-                        <th>{translate("CREATED BY")}</th>
-                        <th>{translate("CREATED AT")}</th>
+                        <th>{translate("grouped_LOCATION_TYPES")}</th>
+                        <th>{translate("CREATED_BY")}</th>
+                        <th>{translate("CREATED_AT")}</th>
                         <th>{translate("Actions")}</th>
                       </tr>
                     </thead>
@@ -587,7 +587,7 @@ function LocationTypeGroup() {
                         <tr>
                           <td colSpan="7">
                             <div className="no-record-found">
-                              <p>{translate("no record found")}</p>
+                              <p>{translate("no_record_found")}</p>
                             </div>
                           </td>
                         </tr>
@@ -614,7 +614,7 @@ function LocationTypeGroup() {
               <div className="footer">
                 <div className="footer-left">
                   <p>
-                    {translate("Created by")}{" "}
+                    {translate("Created_by")}{" "}
                     <button>{translate("Projaix")}</button>{" "}
                   </p>
                 </div>

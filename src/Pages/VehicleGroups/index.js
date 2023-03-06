@@ -833,7 +833,7 @@ function VehicleGroups() {
                           </Form.Label>
                           <Form.Control
                             type="name"
-                            placeholder="Name Here"
+                            placeholder="Name_Here"
                             readOnly={ActionType === "view"}
                             value={VehicleGroupName}
                             onChange={(e) =>

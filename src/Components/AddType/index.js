@@ -114,7 +114,7 @@ const AddType = (props) => {
                     <Form.Control
                       type="text"
                       name="nameLocationType"
-                      placeholder="Name Here"
+                      placeholder="Name_Here"
                       onChange={(e) => setnameLocationType(e.target.value)}
                       value={nameLocationType}
                     />
@@ -150,7 +150,7 @@ const AddType = (props) => {
                     <FloatingLabel controlId="floatingTextarea2">
                       <Form.Control
                         as="textarea"
-                        placeholder="Short Description Here (50 words)"
+                        placeholder="Short_Description_Here_(50_words)"
                         style={{ height: '150px' }}
                         onChange={(e) =>
                           setdescriptionLoationType(e.target.value)

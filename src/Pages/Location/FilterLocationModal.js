@@ -7,7 +7,7 @@ export default function FilterLocationModel(props) {
   return (
     <div className="filter-model filter-model-detail">
       <div className="filter-header">
-        <h3>{translate("Filter Options")}</h3>
+        <h3>{translate("Filter_Options")}</h3>
       </div>
       <div className="filter-body">
         <Row>
@@ -24,7 +24,7 @@ export default function FilterLocationModel(props) {
             </Col>
           )}
           <Col lg={12}>
-            <Form.Label>{translate("Location Type")}</Form.Label>
+            <Form.Label>{translate("Location_Type")}</Form.Label>
             <Form.Select
               aria-label="Default select example"
               defaultValue={props?.LocationTypeFilter}
@@ -41,7 +41,7 @@ export default function FilterLocationModel(props) {
             </Form.Select>
           </Col>
           <Col lg={12}>
-            <Form.Label>{translate("Created By")}</Form.Label>
+            <Form.Label>{translate("Created_By")}</Form.Label>
             <Form.Select
               aria-label="Default select example"
               defaultValue={props?.CreatedByFilter}

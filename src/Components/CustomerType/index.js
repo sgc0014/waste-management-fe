@@ -139,7 +139,7 @@ const CustomerType = (props) => {
                   </Form.Label>
                   <Form.Control
                     type="name"
-                    placeholder="Name Here"
+                    placeholder="Name_Here"
                     value={CustomerTypeName}
                     onChange={(e) => setCustomerTypeName(e.target.value)}
                     readOnly={props.ActionType === "view"}
@@ -152,7 +152,7 @@ const CustomerType = (props) => {
                 <FloatingLabel controlId="floatingTextarea2" className="mb-3">
                   <Form.Control
                     as="textarea"
-                    placeholder="Short Description Here (50 words)"
+                    placeholder="Short_Description_Here_(50_words)"
                     style={{ height: "150px" }}
                     value={CustomerTypeDesc}
                     onChange={(e) => setCustomerTypeDesc(e.target.value)}
