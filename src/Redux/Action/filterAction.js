@@ -30,6 +30,7 @@ import {
   FILTER_REPORT_START,
   FILTER_REPORT_SUCCESS,
   FILTER_START,
+  GET_VEHICLE_SCHEDULE,
   REMOVE_FILTER_DATA,
   RESET_FILTER,
   SELECT_FAVORITE,
@@ -1099,4 +1100,3 @@ export const fetchWasteBinMore =
         dispatch(fetchFavoriteDashboardFail(error));
       }
     };
-
