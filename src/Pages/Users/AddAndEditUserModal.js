@@ -120,7 +120,7 @@ export const AddAndEditUserModal = ({
         createData["contract"] = contract?.[0]?.id;
       }
     }
-    if (city.length > 0) {
+    if (city?.length > 0) {
       let cityData = [];
       city?.map((item) => {
         cityData.push(item?.id);
