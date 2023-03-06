@@ -26,6 +26,7 @@ import {
 
   GET_ALL_VEHICLE_GROUPS_REQUEST_FAIL,
   GET_ALL_VEHICLE_REQUEST_FAIL,
+  GET_VEHICLE_SCHEDULE,
 } from "./types.js";
 
 // Get all vehicles
@@ -314,4 +315,13 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: DELETE_SINGLE_VEHICLE_GROUPS, payload: {} }),
     dispatch({ type: DELETE_MULTIPLE_VEHICLE_GROUPS, payload: {} }),
   ]);
+};
+
+export const getVehicalSchedules = () => (dispatch) =>
+axios
+  .get(`/fleet/getVehicleSchedules/`)
+  .then((response) => dispatch(getVehicalSchedulesResponse(response?.data?.results)));
+
+export const getVehicalSchedulesResponse = (vehicleSchedule) => {
+return { type: GET_VEHICLE_SCHEDULE, payload: vehicleSchedule };
 };
