@@ -209,6 +209,7 @@ const Users = () => {
       addUserHandleClose();
       // dispatch(setInitialVal());
       toast.success("User Created Successfully.");
+      dispatch({ type: GET_SUCCESS_ADD_CUSTOMER_USER, payload: {} });
     } else {
       if (successAddCustomerUser?.data?.detail) {
         toast.error(successAddCustomerUser?.data?.detail);
@@ -380,7 +381,7 @@ const Users = () => {
                     )}
 
                     {!buttonVisible &&
-                    CheckIsItAccessible("add", "user_data") ? (
+                      CheckIsItAccessible("add", "user_data") ? (
                       <Button
                         variant=""
                         className="btn btn-fill"
@@ -460,7 +461,7 @@ const Users = () => {
                                 {CheckIsItAccessible("view", "user_data") && (
                                   <Dropdown.Item
                                     href={"/userdetails/" + data.id}
-                                    // onClick={userViewHandleShow}
+                                  // onClick={userViewHandleShow}
                                   >
                                     View
                                   </Dropdown.Item>

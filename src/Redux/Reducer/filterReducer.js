@@ -23,6 +23,8 @@ import {
   FETCH_MARKER_FAIL,
   FETCH_MARKER_START,
   FETCH_MORE_WASTE_BIN,
+  FETCH_VSS_DATA_START,
+  FETCH_VSS_DATA_SUCCESS,
   FETCH_ZONE_POLYGON,
   FILTER_FAIL,
   FILTER_REPORT_FAIL,
@@ -54,6 +56,8 @@ const initialState = {
   locations: [],
   cityData: [],
   zonesData: [],
+  vss_plates: [],
+
   filterBy: [
     { name: 'City', value: 'city' },
     { name: 'Vehicle', value: 'plate' },
@@ -119,6 +123,9 @@ const initialState = {
     dateFrom: moment('2023-01-01').startOf('year').format('YYYY-MM-DD'),
     dateTo: moment('2023-01-01').endOf('year').format('YYYY-MM-DD')
   },
+
+  defaultDateFrom: moment().subtract(1, 'year').startOf('year').format('YYYY-MM-DD'),
+  defaultDateTo: moment().subtract(1, 'year').endOf('year').format('YYYY-MM-DD'),
   isFlexible: true,
   isDynamicDate: false,
   selectedCapacityOptions: [],
@@ -313,8 +320,10 @@ const filterReducer = (state = initialState, action) => {
         filterControl: initialState.filterControl,
         favorite: null,
         filterTabValue: 0,
-        selectLiftStatusOptions: initialState.selectLiftStatusOptions
-
+        selectLiftStatusOptions: initialState.selectLiftStatusOptions,
+        defaultDateFrom: initialState.defaultDateFrom,
+        defaultDateTo: initialState.defaultDateTo,
+        isFlexible: true
       }
     case REMOVE_FILTER_DATA:
       return {
@@ -356,6 +365,7 @@ const filterReducer = (state = initialState, action) => {
         stateMarkers: [...state.stateMarkers, ...action.payload],
         loading: false
       };
+    case FETCH_VSS_DATA_START:
     case FETCH_AVERAGE_FILTER_DATA_START:
     case FETCH_DEFAULT_DATA_START:
     case FETCH_BIN_DATA_COUNT_START:
@@ -365,6 +375,7 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         loading: true
       };
+    case FETCH_VSS_DATA_SUCCESS:
     case FETCH_DEFAULT_DATA_FAIL:
     case FETCH_BIN_DATA_COUNT_FAIL:
     case FILTER_FAIL:

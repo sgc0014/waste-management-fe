@@ -1,0 +1,186 @@
+import { uniq } from 'lodash';
+import moment from 'moment';
+import {
+  FETCH_MAP_CITY_POLYGON,
+  FETCH_MAP_DEFAULT_DATA_FAIL,
+  FETCH_MAP_DEFAULT_DATA_START,
+  FETCH_MAP_DEFAULT_DATA_SUCCESS,
+  FETCH_MAP_MARKER,
+  FETCH_MAP_MARKER_CLUSTER,
+  FETCH_MAP_MARKER_FAIL,
+  FETCH_MAP_MARKER_START,
+  FETCH_MAP_ZONE_POLYGON, FETCH_VSS_DATA_START,
+  FETCH_VSS_DATA_SUCCESS, FILTER_MAP_FAIL,
+  FILTER_MAP_START, RESET_MAP_FILTER, SET_MAP_ALL_FILTER,
+  SET_MAP_FILTER
+} from '../Action/types.js';
+
+const initialState = {
+  destinations: [],
+
+  zones: [],
+
+  vechiles: [],
+  cityPolygon: null,
+  zonePolygon: null,
+  locationsData: []
+  ,
+  locations: [],
+  cityData: [],
+  zonesData: [],
+  vss_plates: [],
+
+  liftData: [
+
+  ],
+  binData: [
+
+  ],
+
+
+  selectedCity: [],
+  selectedZone: [],
+  selectedVechile: [],
+  selectedLocation: [],
+  selectedMapCity: [],
+  selectedMapZone: [],
+  selectedMapVechile: [],
+  selectedMapLocation: [],
+  stateMarkers: [],
+  stateCluster: [],
+  plate_event: [],
+  loading: false,
+
+  cityPolygon: null,
+  zonePolygon: null,
+  cityData: [],
+  mapLoading: false,
+  vssLoading: false,
+  group_by: { name: 'Vehicle', value: 'plate' },
+  selectedRange: {
+    name: 'Last Year'
+  },
+  selectedDate: {
+    name: '2023',
+    dateFrom: '2023-02-14',
+    dateTo: '2023-02-14'
+  },
+
+};
+
+const mapReducer = (state = initialState, action) => {
+  switch (action.type) {
+
+    case SET_MAP_FILTER:
+      return {
+        ...state,
+        [action?.payload?.name]: action?.payload?.value,
+        loading: false,
+
+      };
+    case SET_MAP_ALL_FILTER:
+      return {
+        ...state,
+        ...action.payload,
+      }
+
+
+    case FETCH_MAP_DEFAULT_DATA_SUCCESS:
+      return {
+        ...state,
+        ...action.payload,
+        loading: false
+      };
+
+
+    case RESET_MAP_FILTER:
+      return {
+        ...state,
+        selectedMeasures: initialState.selectedMeasures,
+        selectedCity: initialState.selectedCity,
+        selectedZone: initialState.selectedZone,
+        selectedVechile: initialState.selectedVechile,
+        selectedRange: {
+          name: 'Last Year'
+        },
+        selectedDate: {
+          name: '2023',
+          dateFrom: moment('2023-01-01').startOf('year').format('YYYY-MM-DD'),
+          dateTo: moment('2023-01-01').endOf('year').format('YYYY-MM-DD')
+        },
+        defaultDateFrom: initialState.defaultDateFrom,
+        defaultDateTo: initialState.defaultDateTo,
+        isFlexible: true
+      }
+
+    case FETCH_MAP_MARKER_START:
+      return {
+        ...state,
+        mapLoading: true
+      }
+    case FETCH_MAP_MARKER:
+      return {
+        ...state,
+        stateMarkers: uniq([...action.payload]),
+        loading: false,
+        mapLoading: false
+
+      };
+    case FETCH_MAP_MARKER_FAIL:
+      return {
+        ...state,
+        loading: false,
+        mapLoading: false,
+        error: action.payload
+
+      }
+    case FETCH_MAP_MARKER_CLUSTER:
+      return {
+        ...state,
+        stateCluster: uniq([...action.payload]),
+        loading: false
+      };
+
+    case FETCH_VSS_DATA_START:
+      return {
+        ...state,
+        vssLoading: true,
+
+      };
+    case FETCH_MAP_DEFAULT_DATA_START:
+    case FILTER_MAP_START:
+      return {
+        ...state,
+        loading: true,
+
+      };
+    case FETCH_VSS_DATA_SUCCESS:
+      return {
+        ...state,
+        vssLoading: false
+      };
+    case FETCH_MAP_DEFAULT_DATA_FAIL:
+    case FILTER_MAP_FAIL:
+      return {
+        ...state,
+        loading: false
+      };
+
+    case FETCH_MAP_ZONE_POLYGON:
+      return {
+        ...state,
+        loading: false,
+        zonePolygon: action.payload
+      };
+    case FETCH_MAP_CITY_POLYGON:
+      return {
+        ...state,
+        loading: false,
+        cityPolygon: action.payload
+      };
+
+    default:
+      return state;
+  }
+};
+export default mapReducer;

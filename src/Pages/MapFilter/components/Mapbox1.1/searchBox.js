@@ -27,7 +27,7 @@ export default function GoogleMaps({ isLoaded, handleGetCity }) {
 
   const {
     loading,
-  } = useSelector((state) => state.filterReducer);
+  } = useSelector((state) => state.mapReducer);
 
   React.useEffect(() => {
     //reset input value after filter 
