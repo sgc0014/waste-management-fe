@@ -145,6 +145,8 @@ const LayoutContainer = ({ children }) => {
     }, 200);
   };
   const { loading, favoriteLoading } = useSelector((state) => state.filterReducer);
+  const { loading: mapLoading, vssLoading } = useSelector((state) => state.mapReducer);
+
 
 
   const handleFilter = () => {
@@ -154,13 +156,13 @@ const LayoutContainer = ({ children }) => {
         selectedRange: stateSelectedRange,
         selectedCity: stateSelectedCity,
         selectedZone: stateSelectedZone
-        ,selectedVechile: stateSelectedVechile,
-        selectedLocation:stateSelectedLocation,
+        , selectedVechile: stateSelectedVechile,
+        selectedLocation: stateSelectedLocation,
         selectedMeasures: stateSelectedMeasure,
         isFlexible: stateIsFlexible,
         isDynamicDate: stateIsDynamicDate,
         group_by: stateGroupBy,
-        selectedLocation:stateSelectedLocation
+        selectedLocation: stateSelectedLocation
       })
     )
 
@@ -180,7 +182,7 @@ const LayoutContainer = ({ children }) => {
 
   return (
     <Box>
-      {(loading || favoriteLoading) && <Loader />
+      {(mapLoading || loading || favoriteLoading || vssLoading) && <Loader />
       }
 
       <ToastContainer />

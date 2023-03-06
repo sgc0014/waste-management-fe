@@ -31,6 +31,8 @@ import setting from "../../assets/images/settings.svg";
 import rightSideCaret from "../../assets/images/right-side-caret.svg";
 
 import accountcircle from "../../assets/images/account_circle.svg";
+import workplanSvg from "../../assets/images/workplan.svg";
+import inactiveWorkplanSvg from "../../assets/images/inActivemapFilter.svg";
 import basic_setup from "../../assets/images/basic_setup.png";
 import contractsIcon from "../../assets/images/Contracts.svg";
 import tune from "../../assets/images/tune.png";
@@ -42,8 +44,6 @@ import backArrow from "../../../src/assets/images/back-arrow.svg";
 import { useNavigate, useLocation } from "react-router-dom";
 import ProjaxLogo from "../../../src/assets/images/projaxlogo.png";
 
-import workplanSvg from "../../assets/images/workplan.svg";
-import inactiveWorkplanSvg from "../../assets/images/inActivemapFilter.svg";
 
 // sidebar-view
 import { Accordion } from "react-bootstrap";
@@ -403,7 +403,7 @@ const SideBar = () => {
                           ) : (
                             ""
                           )}
-                          {/* <OverlayTrigger
+                          <OverlayTrigger
                             placement="right"
                             delay={{ show: 250, hide: 400 }}
                             overlay={UserTooltip}
@@ -425,7 +425,7 @@ const SideBar = () => {
                                 alt=""
                               />
                             </Nav.Link>
-                          </OverlayTrigger> */}
+                          </OverlayTrigger>
                         </Nav>
                       </Navbar>
                     </div>

@@ -10,6 +10,8 @@ import objectReducer from "./objectReducer.js";
 import driverReducer from "./driverReducer";
 import contractReducer from "./contractReducer";
 import filterReducer from "./filterReducer";
+import mapReducer from "./mapReducer";
+
 
 
 import storage from "redux-persist/lib/storage";
@@ -33,6 +35,8 @@ const reducers = combineReducers({
   driverReducer,
   contractReducer,
   filterReducer,
+  mapReducer,
+
 });
 
 const persistedReducer = persistReducer(persistConfig, reducers);
