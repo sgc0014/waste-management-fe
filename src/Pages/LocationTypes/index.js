@@ -95,20 +95,20 @@ function LocationTypes() {
     allLocationType?.results?.forEach((locationTypeDetails) => {
       selectedItem[locationTypeDetails.id] = selectAllLocationType
     });
-    if (selectAllLocationType) {
-      let count = 0;
-      for (const key in selectedItem) {
-        const element = selectedItem[key];
-        if (element) {
-          count++;
-        }
-      }
-      setSelectedLocationTypeCount(count);
-    } else {
-      setSelectedLocationTypeCount(0);
-    }
+    setSelectedLocationTypeCount(0);
     setSelectedLocationTypeList(selectedItem);
   }, [selectAllLocationType]);
+
+  useEffect(() => {
+    let count = 0;
+    for (const key in selectedLocationTypeList) {
+      const element = selectedLocationTypeList[key];
+      if (element) {
+        count++;
+      }
+    }
+    setSelectedLocationTypeCount(count);
+  }, [selectedLocationTypeList])
 
   useEffect(() => {
     if (successAddLocation.status === 201) {
@@ -126,6 +126,7 @@ function LocationTypes() {
 
   useEffect(() => {
     dispatch(getLocationTypesList(1, PageSize, queryString, debouncedSearch));
+    setSelectedLocationTypeList({});
   }, [debouncedSearch])
 
   const handleSearch = (search) => {
@@ -150,6 +151,7 @@ function LocationTypes() {
     setQueryString(queryString)
     dispatch(getLocationTypesList(1, PageSize, queryString, searchString));
     setVisibilityFilterModel(false);
+    setSelectedLocationTypeList({});
   };
 
   function handleCreateNewLocationTypeShow(type) {
@@ -167,6 +169,7 @@ function LocationTypes() {
     if (page !== currentPage) {
       setCurrentPage(page)
       dispatch(getLocationTypesList(page, PageSize, queryString, searchString));
+      setSelectedLocationTypeList({});
     }
   }
 
@@ -201,6 +204,7 @@ function LocationTypes() {
                     setAddLocationTypeModelBase("");
                     setCurrentPage(1);
                     dispatch(getLocationTypesList(1, PageSize));
+                    setSelectedLocationTypeList({});
                   }}
                 />
               )}
@@ -228,6 +232,7 @@ function LocationTypes() {
                   onSave={() => {
                     dispatch(getLocationTypesList(1, PageSize));
                     setVisibilityEditLocationTypeModal(false);
+                    setSelectedLocationTypeList({});
                     // dispatch(setInitialVal());
                     setEditLocationTypeModelBase("");
                   }}
@@ -454,52 +459,52 @@ function LocationTypes() {
                                         "view",
                                         "locationtype"
                                       ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            setVisibilityViewLocationTypeModal(
-                                              true
-                                            );
-                                            setLocationTypeDetailsForView(data);
-                                          }}
-                                        >
-                                          {translate("View")}
-                                        </Dropdown.Item>
-                                      )}
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() => {
+                                              setVisibilityViewLocationTypeModal(
+                                                true
+                                              );
+                                              setLocationTypeDetailsForView(data);
+                                            }}
+                                          >
+                                            {translate("View")}
+                                          </Dropdown.Item>
+                                        )}
                                       {CheckIsItAccessible(
                                         "change",
                                         "locationtype"
                                       ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            setLocationTypeDetailsForEdit(data);
-                                            setVisibilityEditLocationTypeModal(
-                                              true
-                                            );
-                                          }}
-                                        >
-                                          {translate("Edit")}
-                                        </Dropdown.Item>
-                                      )}
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() => {
+                                              setLocationTypeDetailsForEdit(data);
+                                              setVisibilityEditLocationTypeModal(
+                                                true
+                                              );
+                                            }}
+                                          >
+                                            {translate("Edit")}
+                                          </Dropdown.Item>
+                                        )}
                                       {CheckIsItAccessible(
                                         "delete",
                                         "locationtype"
                                       ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            setVisibilityDeleteLocationTypeModal(
-                                              true
-                                            );
-                                            setLocationTypeDetailsForDelete(
-                                              data
-                                            );
-                                          }}
-                                        >
-                                          {translate("Delete")}
-                                        </Dropdown.Item>
-                                      )}
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() => {
+                                              setVisibilityDeleteLocationTypeModal(
+                                                true
+                                              );
+                                              setLocationTypeDetailsForDelete(
+                                                data
+                                              );
+                                            }}
+                                          >
+                                            {translate("Delete")}
+                                          </Dropdown.Item>
+                                        )}
                                     </Dropdown.Menu>
                                   </Dropdown>
                                 </td>
@@ -627,7 +632,8 @@ function LocationTypes() {
             onDelete={() => {
               setVisibilityDeleteLocationTypeModal(false);
               dispatch(getLocationTypesList(1, PageSize));
-              // dispatch(setInitialVal());
+              setSelectedLocationTypeList({});
+              dispatch(setInitialVal());
               setSelectAllLocationType(false);
             }}
             locationTypeDetails={locationTypeDetailsForDelete}
@@ -642,7 +648,7 @@ function LocationTypes() {
             onDelete={() => {
               setVisibilityDeleteAllLocationTypeModal(false);
               dispatch(getLocationTypesList(1, PageSize));
-              // dispatch(setInitialVal());
+              setSelectedLocationTypeList({});
               setSelectAllLocationType(false);
               setVisibilityDeleteButton(false);
             }}
