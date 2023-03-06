@@ -460,6 +460,7 @@ function Location() {
   const handleMultipleLocationDelete = () => {
     const Ids = SelectedLocation.join(",");
     dispatch(deleteSelectedLocations(Ids));
+    setSelectedLocation([]);
   };
 
   useEffect(() => {
@@ -468,7 +469,7 @@ function Location() {
       dispatch(getLocationDetail(1, PageSize, "", ""));
       handleMultipleDeleteModalClose();
       clearAllCheckbox();
-      // dispatch(setInitialVal());
+      dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successSelectedDeleteLocation]);
 
@@ -648,7 +649,7 @@ function Location() {
                             }}
                             icon={addIconColor}
                             name={translate("Add Location Type")}
-                            // onClick={setshowDeleteModalLT}
+                          // onClick={setshowDeleteModalLT}
                           />
                         )}
                         {CheckIsItAccessible("add", "location") && (
