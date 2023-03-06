@@ -111,8 +111,8 @@ const SideBar = () => {
   var profileImage = userProfile?.profile_image
     ? process.env.REACT_APP_FILE_URL + userProfile?.profile_image
     : profile_image
-      ? process.env.REACT_APP_FILE_URL + profile_image
-      : avatar;
+    ? process.env.REACT_APP_FILE_URL + profile_image
+    : avatar;
 
   useOutsideAlerter(myPorfileRef, setshowUserDetail);
 
@@ -149,7 +149,7 @@ const SideBar = () => {
       dispatch(deleteSingleContract(selectedContractID));
     }
   };
-
+  
   useEffect(() => {
     if (currentAction === "DELETE_SINGLE_CONTRACT") {
       if (deletedContractDetails.status === 204) {
@@ -297,7 +297,7 @@ const SideBar = () => {
                           </OverlayTrigger>
                         </Navbar.Brand>
                         <Nav className="">
-                          <OverlayTrigger
+                          { localStorage.getItem("can_acces_config") === 'true' && <OverlayTrigger
                             placement="right"
                             delay={{ show: 250, hide: 400 }}
                             overlay={DashboardTooltip}
@@ -321,35 +321,36 @@ const SideBar = () => {
                               {/* <MdOutlineWork /> */}
                             </Nav.Link>
                           </OverlayTrigger>
+}
                           {(localStorage.getItem("role") ===
                             "serviceProvider" ||
                             localStorage.getItem("role") === "admin") && (
-                              // {CheckIsItAccessible("menu", "contract") ? (
-                              <OverlayTrigger
-                                placement="right"
-                                delay={{ show: 250, hide: 400 }}
-                                overlay={ContractTooltip}
+                            // {CheckIsItAccessible("menu", "contract") ? (
+                            <OverlayTrigger
+                              placement="right"
+                              delay={{ show: 250, hide: 400 }}
+                              overlay={ContractTooltip}
+                            >
+                              <Nav.Link
+                                onClick={() => navigate("/contracts")}
+                                className={
+                                  location.pathname.includes("contracts")
+                                    ? "active"
+                                    : ""
+                                }
                               >
-                                <Nav.Link
-                                  onClick={() => navigate("/contracts")}
-                                  className={
+                                <img
+                                  src={
                                     location.pathname.includes("contracts")
-                                      ? "active"
-                                      : ""
+                                      ? listicon1
+                                      : listicon1_inactive
                                   }
-                                >
-                                  <img
-                                    src={
-                                      location.pathname.includes("contracts")
-                                        ? listicon1
-                                        : listicon1_inactive
-                                    }
-                                    alt=""
-                                  />
-                                  {/* <MdDashboard />{" "} */}
-                                </Nav.Link>
-                              </OverlayTrigger>
-                            )}
+                                  alt=""
+                                />
+                                {/* <MdDashboard />{" "} */}
+                              </Nav.Link>
+                            </OverlayTrigger>
+                          )}
                           <OverlayTrigger
                             placement="right"
                             delay={{ show: 250, hide: 400 }}
@@ -384,7 +385,7 @@ const SideBar = () => {
                                 onClick={() => navigate("/users")}
                                 className={
                                   location.pathname.includes("users") ||
-                                    location.pathname.includes("roles")
+                                  location.pathname.includes("roles")
                                     ? "active"
                                     : ""
                                 }
@@ -501,12 +502,13 @@ const SideBar = () => {
                                     return (
                                       <div
                                         key={index}
-                                        className={`${showAddNewContract &&
+                                        className={`${
+                                          showAddNewContract &&
                                           currentlySelectedContract?.id ===
-                                          data?.id
-                                          ? "active"
-                                          : ""
-                                          } contract-main d-flex align-items-center`}
+                                            data?.id
+                                            ? "active"
+                                            : ""
+                                        } contract-main d-flex align-items-center`}
                                       >
                                         <div
                                           className="d-flex"
@@ -532,9 +534,9 @@ const SideBar = () => {
                                         <div
                                           className={
                                             showAddNewContract &&
-                                              currentlySelectedContract?.id ===
+                                            currentlySelectedContract?.id ===
                                               data?.id &&
-                                              contractActionType === "edit"
+                                            contractActionType === "edit"
                                               ? "contract-detail-mouse-icon active"
                                               : "contract-detail-mouse-icon"
                                           }
@@ -666,51 +668,66 @@ const SideBar = () => {
                                   </div>
                                 </li>
                                 <li style={{ position: "relative" }}>
-                                  <div style={{
-                                    display: "flex",
-                                    justifyContent: "space-between",
-                                    cursor: "pointer"
-                                  }}
+                                  <div
+                                    style={{
+                                      display: "flex",
+                                      justifyContent: "space-between",
+                                      cursor: "pointer",
+                                    }}
                                     onClick={() => {
                                       setLanguagesPopup(!showLanguagePopup);
-                                    }}>
+                                    }}
+                                  >
                                     Language Selection
-                                    <img src={rightSideCaret} alt="settingIcon" />
+                                    <img
+                                      src={rightSideCaret}
+                                      alt="settingIcon"
+                                    />
                                   </div>
-                                  {
-                                    (showLanguagePopup)
-                                    &&
-                                    <div style={{
-                                      backgroundColor: "white",
-                                      position: "absolute",
-                                      left: "100%",
-                                      top: 0,
-                                      display: "block",
-                                      width: "136px",
-                                      padding: "0px",
-                                      margin: "0px"
-                                    }}>
-                                      <ul style={{ listStyle: "none", }}>
+                                  {showLanguagePopup && (
+                                    <div
+                                      style={{
+                                        backgroundColor: "white",
+                                        position: "absolute",
+                                        left: "100%",
+                                        top: 0,
+                                        display: "block",
+                                        width: "136px",
+                                        padding: "0px",
+                                        margin: "0px",
+                                      }}
+                                    >
+                                      <ul style={{ listStyle: "none" }}>
                                         <li style={{ cursor: "pointer" }}>
-                                          <div onClick={() => {
-                                            localStorage.setItem("language", "he");
-                                            window.location.reload();
-                                          }}>
+                                          <div
+                                            onClick={() => {
+                                              localStorage.setItem(
+                                                "language",
+                                                "he"
+                                              );
+                                              window.location.reload();
+                                            }}
+                                          >
                                             Hebrew
                                           </div>
                                         </li>
                                         <li style={{ cursor: "pointer" }}>
-                                          <div onClick={() => {
-                                            localStorage.setItem("language", "en");
-                                            window.location.reload();
-                                          }}>
+                                          <div
+                                            onClick={() => {
+                                              localStorage.setItem(
+                                                "language",
+                                                "en"
+                                              );
+                                              window.location.reload();
+                                            }}
+                                          >
                                             English
                                           </div>
                                         </li>
                                         {/* <li><div>Espanol</div></li> */}
                                       </ul>
                                     </div>
-                                  }
+                                  )}
                                 </li>
                               </ul>
                             </div>
@@ -750,14 +767,14 @@ const SideBar = () => {
                       ""
                     )}
                     {path !== "/" &&
-                      path !== "/register" &&
-                      path !== "/users" &&
-                      path !== "/roles" &&
-                      path !== "/myprofile" &&
-                      path !== "/generalSettings" &&
-                      path !== "/admin/setup" &&
-                      path !== "/admin/general" &&
-                      path.indexOf("userdetail") === -1 ? (
+                    path !== "/register" &&
+                    path !== "/users" &&
+                    path !== "/roles" &&
+                    path !== "/myprofile" &&
+                    path !== "/generalSettings" &&
+                    path !== "/admin/setup" &&
+                    path !== "/admin/general" &&
+                    path.indexOf("userdetail") === -1 ? (
                       <div>
                         {path !== "/contracts" && (
                           <>
@@ -775,13 +792,14 @@ const SideBar = () => {
                                       "MANAGEMENT"
                                     )}
                                   >
+                                    {/* iubuyi */}
                                     <Accordion.Item eventKey="0">
                                       <Accordion.Header>
                                         <img src={listicon5} alt="" />
                                         <Nav.Link
                                           className={
                                             path === "/location" ||
-                                              path === "/zones"
+                                            path === "/zones"
                                               ? "active"
                                               : ""
                                           }
@@ -916,10 +934,10 @@ const SideBar = () => {
                                       //   "serviceProviderAdmin") &&
                                       //   (
                                       CheckIsItAccessible("view", "customer") ||
-                                        CheckIsItAccessible(
-                                          "view",
-                                          "customer_type"
-                                        ) ? (
+                                      CheckIsItAccessible(
+                                        "view",
+                                        "customer_type"
+                                      ) ? (
                                         // )
                                         <Accordion.Item eventKey="1">
                                           <Accordion.Header>
@@ -986,11 +1004,11 @@ const SideBar = () => {
                                       )
                                     }
                                     {CheckIsItAccessible("view", "vehicle") ||
-                                      CheckIsItAccessible(
-                                        "view",
-                                        "vehiclegroup"
-                                      ) ||
-                                      CheckIsItAccessible("view", "driver") ? (
+                                    CheckIsItAccessible(
+                                      "view",
+                                      "vehiclegroup"
+                                    ) ||
+                                    CheckIsItAccessible("view", "driver") ? (
                                       <Accordion.Item eventKey="2">
                                         <Accordion.Header>
                                           <img src={listicon7} alt="" />
@@ -1065,7 +1083,7 @@ const SideBar = () => {
                                 </div>
                                 {(CheckIsItAccessible("view", "object") ||
                                   CheckIsItAccessible("view", "city")) &&
-                                  localStorage.getItem("role") === "admin" ? (
+                                localStorage.getItem("role") === "admin" ? (
                                   <p>Objects & Fields Properties</p>
                                 ) : (
                                   ""

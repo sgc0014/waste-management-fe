@@ -335,7 +335,9 @@ function Location() {
       successAddLocation.status === 400 ||
       successAddLocation.status === 500
     ) {
-      toast.error(successAddLocation.data.detail || translate("Something went wrong!"));
+      toast.error(
+        successAddLocation.data.detail || translate("Something went wrong!")
+      );
       // dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddLocation]);
@@ -549,13 +551,15 @@ function Location() {
               )}
             </Col>
           </Row>
-          <CSVModule
-            visibility={uploadCsvVisible}
-            setVisibility={setUploadCsvVisible}
-            onSuccess={() => dispatch(getLocationDetail(1, PageSize))}
-            uploadURL={"/location/uploadLocationCSV/"}
-            downloadURL={"/location/getSampleCSVFileForLocation/"}
-          />
+          {visibilityAddLocationModel && (
+            <CSVModule
+              visibility={uploadCsvVisible}
+              setVisibility={setUploadCsvVisible}
+              onSuccess={() => dispatch(getLocationDetail(1, PageSize))}
+              uploadURL={"/location/uploadLocationCSV/"}
+              downloadURL={"/location/getSampleCSVFileForLocation/"}
+            />
+          )}
           <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
@@ -599,7 +603,8 @@ function Location() {
                     {buttonVisible ? (
                       <div className="delete-items">
                         <div>
-                          <span>{CheckboxListCount}</span> {translate("Selected")}
+                          <span>{CheckboxListCount}</span>{" "}
+                          {translate("Selected")}
                         </div>
                         {CheckIsItAccessible("delete", "location") && (
                           <Button
@@ -643,7 +648,7 @@ function Location() {
                             }}
                             icon={addIconColor}
                             name={translate("Add Location Type")}
-                          // onClick={setshowDeleteModalLT}
+                            // onClick={setshowDeleteModalLT}
                           />
                         )}
                         {CheckIsItAccessible("add", "location") && (
@@ -873,7 +878,8 @@ function Location() {
               <div className="footer">
                 <div className="footer-left">
                   <p>
-                    {translate("Created by")} <button>{translate("Projaix")}</button>
+                    {translate("Created by")}{" "}
+                    <button>{translate("Projaix")}</button>
                   </p>
                 </div>
                 <div className="footer-right">
