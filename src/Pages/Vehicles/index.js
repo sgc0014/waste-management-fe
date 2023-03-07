@@ -28,6 +28,7 @@ import {
   deleteSingleVehicle,
   deleteSelectedVehicles,
   getAllCreatedByVehicles,
+  getVehicalSchedules,
 } from "../../Redux/Action/fleetAction.js";
 import { ToastContainer, toast } from "react-toastify";
 import CustomPagination from "../../CustomPagination";
@@ -54,8 +55,8 @@ import LayoutContainer from "../../Containers/LayoutContainer";
 import moment from "moment";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
-import { allZoneByCustomer } from './../../Redux/Action/zoneAction';
-import { setInitialVal } from './../../Redux/Action/locationAction';
+import { allZoneByCustomer } from "./../../Redux/Action/zoneAction";
+import { setInitialVal } from "./../../Redux/Action/locationAction";
 
 let PageSize = 10;
 
@@ -68,8 +69,6 @@ function Vehicles() {
   const { showLoader } = useSelector((state) => state.contractReducer);
   const isLoading = false;
   const [show, setShow] = useState(false);
-  const handleClose = () => setShow(false);
-  const handleShow = () => setShow(true);
   const { allLocation, allLocationType, allLocationByCustomer } = useSelector(
     (state) => state.locationReducer
   );
@@ -88,6 +87,7 @@ function Vehicles() {
     updateVehicleError,
     currentAction,
     createdByOfVehiclesList,
+    vehicleSchedule,
   } = useSelector((state) => state.fleetReducer);
   const { total = 0, page = 1 } = allVehicle;
   const [showDeleteModal, deleteModaSetShow] = useState(false);
@@ -170,7 +170,6 @@ function Vehicles() {
     setScheduleDataId(id);
   };
 
-
   useEffect(() => {
     dispatch(getAllVehicles(1, PageSize, queryString, debouncedSearch));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -191,7 +190,7 @@ function Vehicles() {
       dispatch(getZoneGroupList());
       setInitial(false);
     }
-  }, [allVehicle])
+  }, [allVehicle]);
 
   useEffect(() => {
     if (allZone?.results?.length > 0) {
@@ -199,8 +198,12 @@ function Vehicles() {
     }
   }, [allZone?.results]);
 
+  const handleClose = () => { setShow(false); resetForm() };
+  const handleShow = () => setShow(true);
+
   const handleAddVehicle = () => {
     handleShow();
+    dispatch(getVehicalSchedules());
     setActionType("add");
     setVehicleType("");
     // setVehicleDriver("");
@@ -306,6 +309,7 @@ function Vehicles() {
       vehicle_identification_number: VehicleIdentiNumber,
       status: VehicleStatus,
       schedule_name: ScheduleName,
+      selected_schedule: SelectedSchedule,
       schedule: scheduleData,
       vehicle_type: VehicleType,
       link_city: tempCities,
@@ -338,7 +342,8 @@ function Vehicles() {
     setVehicleName("");
     setScheduleName("");
     setAddVehicleWorkingHours(DefaultscheValue);
-  }
+    setSelectedSchedule('')
+  };
 
   useEffect(() => {
     if (currentAction === "ADD_NEW_VEHICLE_SUCCESS") {
@@ -346,7 +351,7 @@ function Vehicles() {
       if (ButtonType === "save") {
         handleClose();
       }
-      resetForm()
+      resetForm();
       dispatch(setInitialVal());
       dispatch(getAllVehicles(1, PageSize));
       clearAllCheckbox();
@@ -482,6 +487,7 @@ function Vehicles() {
   /* end store time state */
 
   const handleViewEditAction = (type, id, vehicle) => {
+    dispatch(getVehicalSchedules());
     setSingleVehicle(vehicle);
     setSingleVehicleDetails(vehicle);
     handleShow();
@@ -508,6 +514,12 @@ function Vehicles() {
       setLicensePlate(singleVehicle.licence_plate);
       setVehicleName(singleVehicle.vehicle_name);
       setScheduleName(singleVehicle.schedule_name);
+      vehicleSchedule.forEach((item) => {
+         if(item.id === singleVehicle.schedule_id){
+          setSelectedSchedule(item.id);
+         }
+        })
+
 
       AddVehicleWorkingHours &&
         Object.entries(AddVehicleWorkingHours).forEach(([key, val]) => {
@@ -625,6 +637,7 @@ function Vehicles() {
       vehicle_identification_number: VehicleIdentiNumber,
       status: VehicleStatus,
       schedule_name: ScheduleName,
+      selected_schedule: SelectedSchedule,
       schedule: scheduleData,
       vehicle_type: VehicleType,
       link_city: tempCities,
@@ -677,24 +690,32 @@ function Vehicles() {
   }, [allObject]);
 
   const handleSelectedSchedule = (e) => {
-    var scheduleVal = e.target.value;
-    setSelectedSchedule(e.target.value);
-    allVehicle?.results?.forEach((VehicleVal) => {
+    const schedule = DefaultscheValue
+    if (e.target.value === "Select schedule") {
+      setAnySelectedVal(false);
+      setSelectedSchedule(null);
+      setScheduleName('')
+      setAddVehicleWorkingHours(schedule)
+      return;
+    }
+    var scheduleVal = Number.parseInt(e.target.value);
+    setSelectedSchedule(scheduleVal);
+    vehicleSchedule?.forEach((VehicleVal) => {
       if (VehicleVal.id === scheduleVal) {
-        AddVehicleWorkingHours &&
-          Object.entries(AddVehicleWorkingHours).forEach(([key, val]) => {
+        schedule &&
+          Object.entries(schedule).forEach(([key, val]) => {
             VehicleVal.schedule &&
               Object.entries(VehicleVal.schedule).forEach(([key1, val1]) => {
                 if (key === key1) {
-                  AddVehicleWorkingHours[key].Checked = true;
-                  AddVehicleWorkingHours[key].split = val1.split;
-                  AddVehicleWorkingHours[key].working_hours =
+                  schedule[key].Checked = true;
+                  schedule[key].split = val1.split;
+                  schedule[key].working_hours =
                     val1.working_hours;
                 }
               });
           });
         let countChecked = 0;
-        Object.entries(AddVehicleWorkingHours).forEach(([key, val]) => {
+        Object.entries(schedule).forEach(([key, val]) => {
           if (val.Checked) {
             countChecked++;
           }
@@ -704,8 +725,8 @@ function Vehicles() {
         } else {
           setAnySelectedVal(false);
         }
-        setAddVehicleWorkingHours({ ...AddVehicleWorkingHours });
-        setScheduleName(VehicleVal.schedule_name);
+        setScheduleName(VehicleVal.name);
+        setAddVehicleWorkingHours({ ...schedule });
       }
     });
   };
@@ -789,16 +810,16 @@ function Vehicles() {
       const customerIds = VehicleCustomer.map((customer) => customer.id);
       dispatch(allZoneByCustomer(customerIds));
     }
-  }, [VehicleCustomer])
+  }, [VehicleCustomer]);
 
   const checkCustomerLinkedDisableField = () => {
-    if (ActionType === 'view') {
+    if (ActionType === "view") {
       return true;
     } else if (isCustomerAssign && !VehicleCustomer.length) {
       return true;
     }
     return false;
-  }
+  };
 
   return (
     <LayoutContainer>
@@ -1067,14 +1088,17 @@ function Vehicles() {
                               onChange={(e) => handleSelectedSchedule(e)}
                             >
                               <option>Select schedule</option>
-                              {allVehicle?.results?.map(
+                              {vehicleSchedule.map((item) => (
+                                <option value={item?.id}>{item.name}</option>
+                              ))}
+                              {/* {allVehicle?.results?.map(
                                 (singleVehicle) =>
                                   singleVehicle.schedule_name !== "" && (
                                     <option value={singleVehicle.id}>
                                       {singleVehicle.schedule_name}
                                     </option>
                                   )
-                              )}
+                              )} */}
                             </Form.Select>
                           </Form.Group>
                         </Col>
@@ -1129,7 +1153,7 @@ function Vehicles() {
                                                 )
                                               }
                                               value={
-                                                val?.working_hours?.[0]?.from
+                                                val?.working_hours?.[0]?.from || ''
                                               }
                                               readOnly={ActionType === "view"}
                                             />
@@ -1147,9 +1171,7 @@ function Vehicles() {
                                                   e.target.value
                                                 )
                                               }
-                                              value={
-                                                val?.working_hours?.[0]?.to
-                                              }
+                                            value={val?.working_hours?.[0]?.to || ''}
                                               readOnly={ActionType === "view"}
                                             />
                                           </Form.Group>
@@ -1169,12 +1191,9 @@ function Vehicles() {
                                                     )
                                                   }
                                                   value={
-                                                    val?.working_hours?.[1]
-                                                      ?.from
+                                                  val?.working_hours?.[1]?.from
                                                   }
-                                                  readOnly={
-                                                    ActionType === "view"
-                                                  }
+                                                readOnly={ActionType === "view"}
                                                 />
                                               </Form.Group>
                                               <Form.Group>
@@ -1193,9 +1212,7 @@ function Vehicles() {
                                                   value={
                                                     val?.working_hours?.[1]?.to
                                                   }
-                                                  readOnly={
-                                                    ActionType === "view"
-                                                  }
+                                                readOnly={ActionType === "view"}
                                                 />
                                               </Form.Group>
                                             </>
@@ -1227,8 +1244,7 @@ function Vehicles() {
                                                   )
                                                 }
                                               >
-                                                Split Services{" "}
-                                                <FiChevronRight />{" "}
+                                              Split Services <FiChevronRight />{" "}
                                               </Nav.Link>
                                             )
                                           ) : (
@@ -1300,7 +1316,7 @@ function Vehicles() {
                                       }
                                     )}
                                     <div className="working-schedule-bottom">
-                                      <Button
+                                      {/* <Button
                                         className="btn save-dark"
                                         variant=""
                                         onClick={() =>
@@ -1319,7 +1335,7 @@ function Vehicles() {
                                         disabled={ActionType === "view"}
                                       >
                                         edit
-                                      </Button>
+                                      </Button> */}
 
                                       <Form.Group
                                         className="working-schedule-name"
