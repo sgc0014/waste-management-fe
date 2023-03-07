@@ -375,7 +375,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
   }
 
   const checkIfPast = (dateToCheck) => {
-    const pastDate = moment('202-09-01');
+    const pastDate = moment('2022-09-01');
     return !moment(dateToCheck).isBefore(pastDate)
   }
 
