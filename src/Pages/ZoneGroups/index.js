@@ -42,6 +42,7 @@ import { allZoneByCustomer } from './../../Redux/Action/zoneAction';
 let PageSize = 10;
 
 function ZoneGroup() {
+  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
   const browserLocation = useLocation();
   const dispatch = useDispatch();
   const {
@@ -537,8 +538,10 @@ function ZoneGroup() {
                       </div>
                     ) : (
                       <>
-                        {CheckIsItAccessible("add", "zonegroup") && (
-                          <Button
+                        {
+                          !isExpired
+                          && CheckIsItAccessible("add", "zonegroup")
+                          && <Button
                             variant=""
                             className="btn btn-fill"
                             onClick={() => {
@@ -549,7 +552,7 @@ function ZoneGroup() {
                           >
                             <img src={addIconColor} alt="" /> Add Zone Group
                           </Button>
-                        )}
+                        }
                       </>
                     )}
                   </div>

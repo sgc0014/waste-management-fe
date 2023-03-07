@@ -59,6 +59,7 @@ import { GET_SUCCESS_SINGLE_VEHICLE_GROUP } from "../../Redux/Action/types";
 let PageSize = 10;
 
 function VehicleGroups() {
+  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
   const dispatch = useDispatch();
   const browserLocation = useLocation();
   const { allCity } = useSelector((state) => state.cityReducer);
@@ -1522,15 +1523,15 @@ function VehicleGroups() {
                         )}
                       </div>
                     ) : (
-                      CheckIsItAccessible("add", "vehiclegroup") && (
-                        <Button
-                          variant=""
-                          className="btn btn-fill"
-                          onClick={handleAddVehicleGroup}
-                        >
-                          <MdOutlineAdd /> Add Vehicle Group
-                        </Button>
-                      )
+                      !isExpired
+                      && CheckIsItAccessible("add", "vehiclegroup")
+                      && <Button
+                        variant=""
+                        className="btn btn-fill"
+                        onClick={handleAddVehicleGroup}
+                      >
+                        <MdOutlineAdd /> Add Vehicle Group
+                      </Button>
                     )}
                   </div>
                 </div>
