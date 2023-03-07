@@ -36,7 +36,7 @@ function FilterLocationTypeGroupModel(props) {
         show={props.visibility.toString()}
       >
         <div className="filter-header">
-          <h3>{translate("Filter Options")}</h3>
+          <h3>{translate("Filter_Options")}</h3>
         </div>
         <div className="filter-body">
           <Row>
@@ -65,13 +65,13 @@ function FilterLocationTypeGroupModel(props) {
               </Form.Group>
             </Col>
             <Col lg={12}>
-              <Form.Label>{translate("Created By")}</Form.Label>
+              <Form.Label>{translate("Created_By")}</Form.Label>
               <Form.Select
                 aria-label="Default select example"
                 defaultValue={props.selectedCreatedBy}
                 onChange={(e) => props.onSelectCreatedBy(e.target.value)}
               >
-                <option value="">{translate("Select Created By")}</option>
+                <option value="">{translate("Select_Created_By")}</option>
                 {createdByLocationGroupList?.map((data, key) => (
                   <option key={key} value={data?.id}>
                     {data?.username}

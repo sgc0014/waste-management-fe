@@ -41,11 +41,11 @@ function DeleteAllLocationTypeGroupModal(props) {
       onHide={props.onHide}
     >
       <Modal.Header closeButton>
-        <Modal.Title>{translate("Delete Location Group")}</Modal.Title>
+        <Modal.Title>{translate("Delete_Location_Group")}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         {translate(
-          "Are you sure you want to delete all selected Location groups?"
+          "Are_you_sure_you_want_to_delete_all_selected_Location_groups?"
         )}
       </Modal.Body>
       <Modal.Footer>

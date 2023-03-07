@@ -42,12 +42,14 @@ export const ZoneGroupList = ({
               <>
                 <tr>
                   <td>
-                    <Form.Check
-                      className="table-check-box"
-                      aria-label="option 1"
-                      onChange={(e) => handleSingleChecked(e, data.id)}
-                      checked={CheckboxList[data.id]}
-                    />
+                    {data.disable_action === false && (
+                      <Form.Check
+                        className="table-check-box"
+                        aria-label="option 1"
+                        onChange={(e) => handleSingleChecked(e, data.id)}
+                        checked={CheckboxList[data.id]}
+                      />
+                    )}
                   </td>
                   <td>{data.name}</td>
                   <td>
@@ -91,26 +93,28 @@ export const ZoneGroupList = ({
                             View
                           </Dropdown.Item>
                         )}
-                        {CheckIsItAccessible("change", "zonegroup") && (
-                          <Dropdown.Item
-                            href="#"
-                            onClick={() => {
-                              handleZoneGroupEdit("edit", data.id);
-                            }}
-                          >
-                            Edit
-                          </Dropdown.Item>
-                        )}
-                        {CheckIsItAccessible("delete", "zonegroup") && (
-                          <Dropdown.Item
-                            href="#"
-                            onClick={() => {
-                              handleLocationTypeGroupDelete(data.id);
-                            }}
-                          >
-                            Delete
-                          </Dropdown.Item>
-                        )}
+                        {data.disable_action === false &&
+                          CheckIsItAccessible("change", "zonegroup") && (
+                            <Dropdown.Item
+                              href="#"
+                              onClick={() => {
+                                handleZoneGroupEdit("edit", data.id);
+                              }}
+                            >
+                              Edit
+                            </Dropdown.Item>
+                          )}
+                        {data.disable_action === false &&
+                          CheckIsItAccessible("delete", "zonegroup") && (
+                            <Dropdown.Item
+                              href="#"
+                              onClick={() => {
+                                handleLocationTypeGroupDelete(data.id);
+                              }}
+                            >
+                              Delete
+                            </Dropdown.Item>
+                          )}
                       </Dropdown.Menu>
                     </Dropdown>
                   </td>

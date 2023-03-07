@@ -599,7 +599,7 @@ const Zones = () => {
               <div className="footer">
                 <div className="footer-left">
                   <p>
-                    {translate("Created by")}{" "}
+                    {translate("Created_by")}{" "}
                     <button>{translate("Projaix")}</button>{" "}
                   </p>
                 </div>

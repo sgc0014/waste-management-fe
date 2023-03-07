@@ -244,7 +244,7 @@ function Location() {
 
   useEffect(() => {
     if (successUpdateLocation) {
-      toast.success(translate("Location Updated Sucessfully."));
+      toast.success(translate("Location_Updated_Sucessfully."));
       dispatch(getLocationDetail(1, PageSize, "", ""));
       setVisibilityEditLocationModel(false);
       // it's for reseting object.
@@ -254,7 +254,7 @@ function Location() {
 
   useEffect(() => {
     if (successAddLocationToGroup?.id) {
-      toast.success(translate("Location added to group Successfully."));
+      toast.success(translate("Location_added_to_group_Successfully."));
       setLocationGroup("");
       setshowGroupModal(false);
       // dispatch(setInitialVal());
@@ -318,7 +318,7 @@ function Location() {
 
   useEffect(() => {
     if (successAddLocation.status === 201) {
-      toast.success(translate("Location Added Sucessfully."));
+      toast.success(translate("Location_Added_Sucessfully."));
       setCurrentPage(1);
       if (!(AddLocationBtnType === "save&add")) {
         setVisibilityAddLocationModel(false);
@@ -337,7 +337,7 @@ function Location() {
       successAddLocation.status === 500
     ) {
       toast.error(
-        successAddLocation.data.detail || translate("Something went wrong!")
+        successAddLocation.data.detail || translate("Something_went_wrong!")
       );
       // dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -363,7 +363,7 @@ function Location() {
         updateLocationDetail(locationDetailsForEdit?.id, locationDetailsJson)
       );
       // if (successUpdateLocation) {
-      //   toast.success("Location Updated Sucessfully.");
+      //   toast.success("Location_Updated_Sucessfully.");
       //   setVisibilityEditLocationModel(false);
       //   dispatch(getLocationDetail(1, PageSize, "", ""));
 
@@ -383,7 +383,7 @@ function Location() {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(showPosition);
     } else {
-      alert(translate("Geolocation is not supported by this browser."));
+      alert(translate("Geolocation_is_not_supported_by_this_browser."));
     }
   };
 
@@ -411,12 +411,14 @@ function Location() {
   const handleAllChange = (e) => {
     let newDatas = [];
     allLocation?.results?.forEach((data) => {
-      if (CheckboxList.length > 0) {
-        newDatas = CheckboxList?.forEach((Checkbox) => {
-          return { ...Checkbox, [data.id]: e.target.checked };
-        });
-      } else {
-        newDatas = { ...newDatas, [data.id]: e.target.checked };
+      if (data.disable_action === false) {
+        if (CheckboxList.length > 0) {
+          newDatas = CheckboxList?.forEach((Checkbox) => {
+            return { ...Checkbox, [data.id]: e.target.checked };
+          });
+        } else {
+          newDatas = { ...newDatas, [data.id]: e.target.checked };
+        }
       }
     });
     setCheckboxList(newDatas);
@@ -466,7 +468,7 @@ function Location() {
 
   useEffect(() => {
     if (successSelectedDeleteLocation === 204) {
-      toast.success(translate("Location deleted successfully"));
+      toast.success(translate("Location_deleted_successfully"));
       dispatch(getLocationDetail(1, PageSize, "", ""));
       handleMultipleDeleteModalClose();
       clearAllCheckbox();
@@ -614,7 +616,7 @@ function Location() {
                             variant=""
                             onClick={() => setShowMultipleDeleteModal(true)}
                           >
-                            {translate("Delete Selected")}
+                            {translate("delete_selected")}
                           </Button>
                         )}
                       </div>
@@ -641,7 +643,7 @@ function Location() {
                               setFilterModal(false);
                             }}
                             icon={addIconColor}
-                            name={translate("Add Location Group")}
+                            name={translate("Add_Location_Group")}
                           />
                         }
                         {
@@ -656,7 +658,7 @@ function Location() {
                               setFilterModal(false);
                             }}
                             icon={addIconColor}
-                            name={translate("Add Location Type")}
+                            name={translate("Add_Location_Type")}
                           // onClick={setshowDeleteModalLT}
                           />
                         }
@@ -706,15 +708,15 @@ function Location() {
                             onChange={(e) => handleAllChange(e)}
                           />
                         </th>
-                        <th>{translate("location Name")}</th>
+                        <th>{translate("location_name")}</th>
                         <th>{translate("TYPE")}</th>
                         <th>{translate("ADDRESS")}</th>
                         {CheckIsItAccessible("menu", "customer") && (
                           <th>{translate("customer(s)")}</th>
                         )}
-                        <th>{translate("DESCRIPTION (OPTIONAL)")}</th>
-                        <th>{translate("CREATED BY")}</th>
-                        <th>{translate("CREATED AT")}</th>
+                        <th>{translate("DESCRIPTION_(OPTIONAL)")}</th>
+                        <th>{translate("CREATED_BY")}</th>
+                        <th>{translate("CREATED_AT")}</th>
                         <th>{translate("Actions")}</th>
                       </tr>
                     </thead>
@@ -724,14 +726,16 @@ function Location() {
                           return (
                             <tr key={index}>
                               <td>
-                                <Form.Check
-                                  className="table-check-box"
-                                  aria-label="option 1"
-                                  onChange={(e) =>
-                                    handleSingleChecked(e, data.id)
-                                  }
-                                  checked={CheckboxList[data.id]}
-                                />
+                                {data.disable_action === false && (
+                                  <Form.Check
+                                    className="table-check-box"
+                                    aria-label="option 1"
+                                    onChange={(e) =>
+                                      handleSingleChecked(e, data.id)
+                                    }
+                                    checked={CheckboxList[data.id]}
+                                  />
+                                )}
                               </td>
                               <td>{data.name}</td>
                               <td>{data?.type?.["name"]}</td>
@@ -817,7 +821,8 @@ function Location() {
                                     ) : (
                                       ""
                                     )}
-                                    {CheckIsItAccessible(
+                                    {data.disable_action === false &&
+                                    CheckIsItAccessible(
                                       "change",
                                       "location"
                                     ) ? (
@@ -834,7 +839,8 @@ function Location() {
                                     ) : (
                                       ""
                                     )}
-                                    {CheckIsItAccessible(
+                                    {data.disable_action === false &&
+                                    CheckIsItAccessible(
                                       "delete",
                                       "location"
                                     ) ? (
@@ -863,7 +869,7 @@ function Location() {
                         <tr>
                           <td colSpan="9">
                             <div className="no-record-found">
-                              <p>{translate("no record found")}</p>
+                              <p>{translate("no_record_found")}</p>
                             </div>
                           </td>
                         </tr>
@@ -890,7 +896,7 @@ function Location() {
               <div className="footer">
                 <div className="footer-left">
                   <p>
-                    {translate("Created by")}{" "}
+                    {translate("Created_by")}{" "}
                     <button>{translate("Projaix")}</button>
                   </p>
                 </div>

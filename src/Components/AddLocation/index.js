@@ -139,7 +139,7 @@ function AddLocation(props) {
       onHide={props.onHide}
     >
       <Modal.Header closeButton>
-        <Modal.Title>{translate("Add First Location")}</Modal.Title>
+        <Modal.Title>{translate("Add_First_Location")}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <Form>
@@ -152,8 +152,8 @@ function AddLocation(props) {
                 </Form.Label>
                 <Form.Control
                   type="name"
-                  placeholder={translate("Name Here")}
-                  // placeholder="Name Here"
+                  placeholder={translate("Name_Here")}
+                  // placeholder="Name_Here"
                   value={locationName}
                   onChange={(e) => setLocationName(e.target.value)}
                 />
@@ -161,7 +161,7 @@ function AddLocation(props) {
             </Col>
             {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12} className="my-3">
-                <Form.Label>{translate("Assign Customer(s)")}</Form.Label>
+                <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
                 <CustomMultiSelect
                   options={allCustomerNamesList}
                   displayValue={translate("customer_name")}
@@ -176,7 +176,7 @@ function AddLocation(props) {
               <Form.Group className=" ">
                 <Form.Label>
                   {" "}
-                  {translate("Location Type")}
+                  {translate("Location_Type")}
                   <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Select
@@ -184,7 +184,7 @@ function AddLocation(props) {
                   value={locationType}
                   onChange={(e) => setLocationType(e.target.value)}
                 >
-                  <option>{translate("Select Type")}</option>
+                  <option>{translate("Select_Type")}</option>
                   {allLocationType?.results?.map((data, index) => {
                     return (
                       <option key={index} value={data.id}>
@@ -197,7 +197,7 @@ function AddLocation(props) {
               {CheckIsItAccessible("add", "locationtype") && (
                 <Form.Text className="text-muted my-2 d-block">
                   <Nav.Link onClick={() => props.createNewType("ADD_LOCATION")}>
-                    {translate("+ Create New Type")}
+                    {translate("+_Create_New_Type")}
                   </Nav.Link>
                 </Form.Text>
               )}
@@ -208,7 +208,7 @@ function AddLocation(props) {
                 <FloatingLabel controlId="floatingTextarea2">
                   <Form.Control
                     as="textarea"
-                    placeholder={translate("Short Description Here (50 words)")}
+                    placeholder={translate("Short_Description_Here_(50_words)")}
                     style={{ height: "150px" }}
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
@@ -227,7 +227,7 @@ function AddLocation(props) {
                   setAddress={setAddress}
                 />
                 <Button
-                  text="Allow access"
+                  text="Allow_access"
                   tone=""
                   onClick={requestLocation}
                   className="locationicon"
@@ -244,14 +244,14 @@ function AddLocation(props) {
             </Col>
 
             <Col lg={6} className="my-3">
-              <Form.Label>{translate("Geofence radius")}</Form.Label>
+              <Form.Label>{translate("Geofence_radius")}</Form.Label>
               <Form.Select
                 value={geofenceRadius}
                 onChange={(e) => setGeofenceRadius(parseInt(e.target.value))}
               >
-                <option value={500}>{translate("500 meters")}</option>
-                <option value={1000}>{translate("1000 meters")}</option>
-                <option value={1500}>{translate("1500 meters")}</option>
+                <option value={500}>{translate("500_meters")}</option>
+                <option value={1000}>{translate("1000_meters")}</option>
+                <option value={1500}>{translate("1500_meters")}</option>
               </Form.Select>
             </Col>
             <Col lg={6} className="my-3">
@@ -291,7 +291,7 @@ function AddLocation(props) {
               props?.setAddLocationBtnType("save&add");
             }}
           >
-            {translate("Save & Add Another")}
+            {translate("Save_&_Add_Another")}
           </Button>
           <Button
             className="btn-fill"
@@ -301,7 +301,7 @@ function AddLocation(props) {
               props?.setAddLocationBtnType("add");
             }}
           >
-            {translate("Save Place")}
+            {translate("Save_Place")}
           </Button>
         </div>
       </Modal.Footer>

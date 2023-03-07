@@ -100,7 +100,7 @@ function Objects() {
                           <div className="two-field-model">
                             <Form.Control
                               type="name"
-                              placeholder="Select Type"
+                              placeholder="Select_Type"
                             />
                             <Form.Control
                               className="custom-input"
@@ -116,7 +116,7 @@ function Objects() {
                           <div className="two-field-model">
                             <Form.Control
                               type="name"
-                              placeholder="Select Type"
+                              placeholder="Select_Type"
                             />
                            <Form.Select className="mb-0 custom-input">
                               <option>Default select</option>
@@ -335,7 +335,7 @@ function Objects() {
                                                 <div className="two-field-model">
                                                   <Form.Control
                                                     type="name"
-                                                    placeholder="Select Type"
+                                                    placeholder="Select_Type"
                                                   />
                                                   <Form.Control
                                                     className="custom-input"
@@ -356,7 +356,7 @@ function Objects() {
                                                 <div className="two-field-model">
                                                   <Form.Control
                                                     type="name"
-                                                    placeholder="Select Type"
+                                                    placeholder="Select_Type"
                                                   />
                                                   <Form.Control
                                                     className="custom-input"
@@ -548,7 +548,7 @@ function Objects() {
                                                 <div className="two-field-model">
                                                   <Form.Control
                                                     type="name"
-                                                    placeholder="Select Type"
+                                                    placeholder="Select_Type"
                                                   />
                                                   <Form.Control
                                                     className="custom-input"
@@ -569,7 +569,7 @@ function Objects() {
                                                 <div className="two-field-model">
                                                   <Form.Control
                                                     type="name"
-                                                    placeholder="Select Type"
+                                                    placeholder="Select_Type"
                                                   />
                                                   <Form.Control
                                                     className="custom-input"

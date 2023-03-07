@@ -43,7 +43,7 @@ export const ViewAndEditZoneGroup = ({
                 </Form.Label>
                 <Form.Control
                   type="name"
-                  placeholder="Name Here"
+                  placeholder="Name_Here"
                   value={EditZoneGroupName}
                   readOnly={ActionType === "view"}
                   onChange={(e) => setEditZoneGroupName(e.target.value)}
@@ -57,7 +57,7 @@ export const ViewAndEditZoneGroup = ({
                 <FloatingLabel controlId="floatingTextarea2">
                   <Form.Control
                     as="textarea"
-                    placeholder="Short Description Here (50 words)"
+                    placeholder="Short_Description_Here_(50_words)"
                     style={{ height: "100px" }}
                     value={EditZoneGroupDesc}
                     readOnly={ActionType === "view"}

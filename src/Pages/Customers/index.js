@@ -541,7 +541,7 @@ function Customers() {
                           </Form.Label>
                           <Form.Control
                             type="name"
-                            placeholder="Name Here"
+                            placeholder="Name_Here"
                             onChange={(e) => setCustName(e.target.value)}
                             value={CustName}
                             readOnly={ActionType === "view"}
