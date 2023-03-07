@@ -234,20 +234,10 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
   return (
     <Box>
       <StyledTabs value={value} onChange={handleChange}>
-        <StyledTab label={translate("Compare")} />
         <StyledTab label={translate("Choose Start & End Date")} />
+        <StyledTab label={translate("Compare")} />
       </StyledTabs>
       {value === 0 ? (
-        <Box>
-          <FlexibleDate
-            selected={date}
-            handleSetSelectedDate={handleSetSelectedDate}
-            stateSelectedDate={stateSelectedDate}
-            stateSelectedRange={stateSelectedRange} handleSetSelectedRange={handleSetSelectedRange}
-
-          />
-        </Box>
-      ) : (
         <Box>
           <LocalizationProvider dateAdapter={AdapterMoment}>
             <Box display={'flex'} justifyContent={'center'} pt={'22px'}>
@@ -308,6 +298,16 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
               />
             ))}
           </Box>
+        </Box>
+      ) : (
+        <Box>
+          <FlexibleDate
+            selected={date}
+            handleSetSelectedDate={handleSetSelectedDate}
+            stateSelectedDate={stateSelectedDate}
+            stateSelectedRange={stateSelectedRange} handleSetSelectedRange={handleSetSelectedRange}
+
+          />
         </Box>
       )}
     </Box>
