@@ -16,7 +16,7 @@ function DeleteAllLocationTypeModel(props) {
     useEffect(() => {
         if (successSelectedDeleteLocationType === 204) {
             dispatch(setInitialVal());
-            toast.success("Location Type Deleted Successfully.");
+            toast.success("Location_Type_Deleted_Successfully.");
             props.onDelete();
         }
     }, [successSelectedDeleteLocationType]);
@@ -39,11 +39,11 @@ function DeleteAllLocationTypeModel(props) {
         onHide={handleHideViewLocationDetailsModel}
       >
         <Modal.Header closeButton>
-          <Modal.Title>{translate("Delete Location Type")}</Modal.Title>
+          <Modal.Title>{translate("Delete_Location_Type")}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           {translate(
-            "Are you sure you want to delete all selected Location types?"
+            "Are_you_sure_you_want_to_delete_all_selected_Location_types?"
           )}
         </Modal.Body>
         <Modal.Footer>

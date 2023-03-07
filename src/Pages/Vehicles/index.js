@@ -86,7 +86,7 @@ function Vehicles() {
     updateVehicleError,
     currentAction,
     createdByOfVehiclesList,
-    vehicleSchedule,
+    vehicleSchedule
   } = useSelector((state) => state.fleetReducer);
   const { total = 0, page = 1 } = allVehicle;
   const [showDeleteModal, deleteModaSetShow] = useState(false);
@@ -516,8 +516,8 @@ function Vehicles() {
       setVehicleName(singleVehicle.vehicle_name);
       setScheduleName(singleVehicle.schedule_name);
       vehicleSchedule.forEach((item) => {
-         if(item.id === singleVehicle.schedule_id){
-          setSelectedSchedule(item.id);
+         if(item && item.id === singleVehicle?.schedule_id){
+          setSelectedSchedule(item?.id);
          }
         })
 
@@ -1192,7 +1192,7 @@ function Vehicles() {
                                                     )
                                                   }
                                                   value={
-                                                  val?.working_hours?.[1]?.from
+                                                  val?.working_hours?.[1]?.from || ''
                                                   }
                                                 readOnly={ActionType === "view"}
                                                 />
@@ -1211,7 +1211,7 @@ function Vehicles() {
                                                     )
                                                   }
                                                   value={
-                                                    val?.working_hours?.[1]?.to
+                                                    val?.working_hours?.[1]?.to || ''
                                                   }
                                                 readOnly={ActionType === "view"}
                                                 />

@@ -268,7 +268,7 @@ function Zones() {
       .then((response) => {
         setZoneTypes([response.data]);
         dispatch(getZoneTypesList(1, PageSize));
-        toast.success("Location Updated Sucessfully.");
+        toast.success("Location_Updated_Sucessfully.");
         handleEditClose();
       });
   };

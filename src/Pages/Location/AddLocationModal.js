@@ -109,7 +109,7 @@ function AddLocationModel(props) {
       onHide={props.onHide}
     >
       <Modal.Header closeButton>
-        <Modal.Title>{translate("Add First Location")}</Modal.Title>
+        <Modal.Title>{translate("Add_First_Location")}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <Form>
@@ -122,7 +122,7 @@ function AddLocationModel(props) {
                 </Form.Label>
                 <Form.Control
                   type="name"
-                  placeholder={translate("Name Here")}
+                  placeholder={translate("Name_Here")}
                   value={locationName}
                   onChange={(e) => setLocationName(e.target.value)}
                 />
@@ -130,7 +130,7 @@ function AddLocationModel(props) {
             </Col>
             {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12} className="my-3">
-                <Form.Label>{translate("Assign Customer(s)")}</Form.Label>
+                <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
                 <CustomMultiSelect
                   options={allCustomerNamesList}
                   displayValue={translate("customer_name")}
@@ -145,7 +145,7 @@ function AddLocationModel(props) {
               <Form.Group className=" ">
                 <Form.Label>
                   {" "}
-                  {translate("Location Type")}{" "}
+                  {translate("Location_Type")}{" "}
                   <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Select
@@ -153,7 +153,7 @@ function AddLocationModel(props) {
                   value={locationType}
                   onChange={(e) => setLocationType(e.target.value)}
                 >
-                  <option>{translate("Select Type")}</option>
+                  <option>{translate("Select_Type")}</option>
                   {locationTypeData.map((data, index) => {
                     return (
                       <option key={index} value={data.id}>
@@ -177,7 +177,7 @@ function AddLocationModel(props) {
                 <FloatingLabel controlId="floatingTextarea2">
                   <Form.Control
                     as="textarea"
-                    placeholder={translate("Short Description Here (50 words)")}
+                    placeholder={translate("Short_Description_Here_(50_words)")}
                     style={{ height: "150px" }}
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
@@ -196,7 +196,7 @@ function AddLocationModel(props) {
                   setAddress={setAddress}
                 />
                 <Button
-                  text={translate("Allow access")}
+                  text={translate("Allow_access")}
                   tone=""
                   onClick={requestLocation}
                   className="locationicon"
@@ -260,7 +260,7 @@ function AddLocationModel(props) {
               props?.setAddLocationBtnType("save&add");
             }}
           >
-            {translate("Save & Add Another")}
+            {translate("Save_&_Add_Another")}
           </Button>
           <Button
             className="btn-fill"
@@ -270,7 +270,7 @@ function AddLocationModel(props) {
               props?.setAddLocationBtnType("add");
             }}
           >
-            {translate("Save Place")}
+            {translate("Save_Place")}
           </Button>
         </div>
       </Modal.Footer>

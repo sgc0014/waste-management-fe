@@ -369,7 +369,7 @@ function Cities() {
 
   const handleSaveCityContact = () => {
     if (cityContactName === "") {
-      toast.error("Please Enter Name");
+      toast.error("Please_Enter_Name");
       return;
     }
     if (cityContactPosition === "") {
@@ -1445,7 +1445,7 @@ function Cities() {
                                                     </Form.Label>
                                                     <Form.Control
                                                       type="Text"
-                                                      placeholder="Name Here"
+                                                      placeholder="Name_Here"
                                                       value={cityContactName}
                                                       onChange={(e) =>
                                                         setCityContactName(

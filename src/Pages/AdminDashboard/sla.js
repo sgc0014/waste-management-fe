@@ -229,7 +229,7 @@ const SLA = () => {
                         {" "}
                         Creation Date <span className="require-star">*</span>
                       </Form.Label>
-                      <Form.Control type="name" placeholder="Name Here" />
+                      <Form.Control type="name" placeholder="Name_Here" />
                     </Form.Group>
                   </Col>
                   <Col lg={12}>
@@ -238,7 +238,7 @@ const SLA = () => {
                       <FloatingLabel controlId="floatingTextarea2">
                         <Form.Control
                           as="textarea"
-                          placeholder="Short Description Here (50 words)"
+                          placeholder="Short_Description_Here_(50_words)"
                           style={{ height: "100px" }}
                         />
                       </FloatingLabel>
@@ -850,7 +850,7 @@ const SLA = () => {
                         {" "}
                         Creation Date <span className="require-star">*</span>
                       </Form.Label>
-                      <Form.Control type="name" placeholder="Name Here" />
+                      <Form.Control type="name" placeholder="Name_Here" />
                     </Form.Group>
                   </Col>
                   <Col lg={12}>
@@ -859,7 +859,7 @@ const SLA = () => {
                       <FloatingLabel controlId="floatingTextarea2">
                         <Form.Control
                           as="textarea"
-                          placeholder="Short Description Here (50 words)"
+                          placeholder="Short_Description_Here_(50_words)"
                           style={{ height: "100px" }}
                         />
                       </FloatingLabel>

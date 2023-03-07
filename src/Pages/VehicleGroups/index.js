@@ -24,11 +24,11 @@ import {
   getAllVehicleGroups,
   getAllVehicles,
   AddVehicleGroup,
-  getSingleVehicleGroup,
   updateSingleVehicleGroup,
   deleteSingleVehicleGroup,
   deleteSelectedVehicleGroups,
   getAllCreatedByVehiclesGroups,
+  getVehicalSchedules,
 } from "../../Redux/Action/fleetAction.js";
 import { getAllCities } from "../../Redux/Action/cityAction.js";
 import { ToastContainer, toast } from "react-toastify";
@@ -79,6 +79,7 @@ function VehicleGroups() {
     deletedSingleVehicleGroup,
     deletedSelectedVehicleGroup,
     createdByOfVehiclesGroupsList,
+    vehicleSchedule,
   } = useSelector((state) => state.fleetReducer);
 
   const { total = 0, page = 1 } = allVehicleGroup;
@@ -264,6 +265,7 @@ function VehicleGroups() {
 
   const handleAddVehicleGroup = () => {
     setActionType("add");
+    dispatch(getVehicalSchedules());
     handleShow();
     setVehicleGroupName("");
     setVehicleZone([]);
@@ -276,6 +278,8 @@ function VehicleGroups() {
     setScheduleName("");
     setAddVehicleWorkingHours(DefaultscheValue);
     setSelectedVehicle([]);
+    setSelectedSchedule('')
+    setAnySelectedVal(false)
   };
 
   const validateVehicleGroupDetails = (vehicleGroupProps) => {
@@ -338,6 +342,7 @@ function VehicleGroups() {
       vehicles: tempVehicles,
       status: VehicleStatus,
       schedule_name: ScheduleName,
+      selected_schedule: SelectedSchedule,
       schedule: scheduleData,
       link_city: tempLinkCity,
       customer: tempCustomers,
@@ -600,6 +605,11 @@ function VehicleGroups() {
       setVehicleStatus(singleVehicleGroup.status);
       setVehicleCustomer([...tempcustomer]);
       setScheduleName(singleVehicleGroup.schedule_name);
+      vehicleSchedule.forEach((item) => {
+        if(item && item.id === singleVehicleGroup?.schedule_id){
+         setSelectedSchedule(item?.id);
+        }
+       })
 
       AddVehicleWorkingHours &&
         Object.entries(AddVehicleWorkingHours).forEach(([key, val]) => {
@@ -717,24 +727,31 @@ function VehicleGroups() {
   //END DELETE SELECTED  VEHICLE
 
   const handleSelectedSchedule = (e) => {
-    var scheduleVal = e.target.value;
-    setSelectedSchedule(e.target.value);
-    allVehicleGroup?.results?.forEach((VehicleVal) => {
+    const schedule = DefaultscheValue;
+    if (e.target.value === "Select schedule") {
+      setAnySelectedVal(false);
+      setSelectedSchedule(null);
+      setScheduleName("");
+      setAddVehicleWorkingHours(schedule);
+      return;
+    }
+    var scheduleVal = Number.parseInt(e.target.value);
+    setSelectedSchedule(scheduleVal);
+    vehicleSchedule?.forEach((VehicleVal) => {
       if (VehicleVal.id === scheduleVal) {
-        AddVehicleWorkingHours &&
-          Object.entries(AddVehicleWorkingHours).forEach(([key, val]) => {
+        schedule &&
+          Object.entries(schedule).forEach(([key, val]) => {
             VehicleVal.schedule &&
               Object.entries(VehicleVal.schedule).forEach(([key1, val1]) => {
                 if (key === key1) {
-                  AddVehicleWorkingHours[key].Checked = true;
-                  AddVehicleWorkingHours[key].split = val1.split;
-                  AddVehicleWorkingHours[key].working_hours =
-                    val1.working_hours;
+                  schedule[key].Checked = true;
+                  schedule[key].split = val1.split;
+                  schedule[key].working_hours = val1.working_hours;
                 }
               });
           });
         let countChecked = 0;
-        Object.entries(AddVehicleWorkingHours).forEach(([key, val]) => {
+        Object.entries(schedule).forEach(([key, val]) => {
           if (val.Checked) {
             countChecked++;
           }
@@ -744,8 +761,8 @@ function VehicleGroups() {
         } else {
           setAnySelectedVal(false);
         }
-        setAddVehicleWorkingHours({ ...AddVehicleWorkingHours });
-        setScheduleName(VehicleVal.schedule_name);
+        setAddVehicleWorkingHours({ ...schedule });
+        setScheduleName(VehicleVal.name);
       }
     });
   };
@@ -837,7 +854,7 @@ function VehicleGroups() {
                           </Form.Label>
                           <Form.Control
                             type="name"
-                            placeholder="Name Here"
+                            placeholder="Name_Here"
                             readOnly={ActionType === "view"}
                             value={VehicleGroupName}
                             onChange={(e) =>
@@ -1007,14 +1024,9 @@ function VehicleGroups() {
                               onChange={(e) => handleSelectedSchedule(e)}
                             >
                               <option>Select schedule</option>
-                              {allVehicleGroup?.results?.map(
-                                (singleVehicle) =>
-                                  singleVehicle.schedule_name !== "" && (
-                                    <option value={singleVehicle.id}>
-                                      {singleVehicle.schedule_name}
-                                    </option>
-                                  )
-                              )}
+                              {vehicleSchedule.map((item) => (
+                                <option value={item?.id}>{item.name}</option>
+                              ))}
                             </Form.Select>
                           </Form.Group>
                         </Col>
@@ -1079,7 +1091,7 @@ function VehicleGroups() {
                                                 )
                                               }
                                               value={
-                                                val?.working_hours?.[0]?.from
+                                                val?.working_hours?.[0]?.from || ''
                                               }
                                               readOnly={ActionType === "view"}
                                             />
@@ -1098,7 +1110,7 @@ function VehicleGroups() {
                                                 )
                                               }
                                               value={
-                                                val?.working_hours?.[0]?.to
+                                                val?.working_hours?.[0]?.to || ''
                                               }
                                               readOnly={ActionType === "view"}
                                             />
@@ -1118,10 +1130,7 @@ function VehicleGroups() {
                                                       e.target.value
                                                     )
                                                   }
-                                                  value={
-                                                    val?.working_hours?.[1]
-                                                      ?.from
-                                                  }
+                                                  value={ val?.working_hours?.[1]?.from || ""}
                                                   readOnly={
                                                     ActionType === "view"
                                                   }
@@ -1140,9 +1149,7 @@ function VehicleGroups() {
                                                       e.target.value
                                                     )
                                                   }
-                                                  value={
-                                                    val?.working_hours?.[1]?.to
-                                                  }
+                                                  value={ val?.working_hours?.[1]?.to || ""}
                                                   readOnly={
                                                     ActionType === "view"
                                                   }
@@ -1250,7 +1257,7 @@ function VehicleGroups() {
                                       }
                                     )}
                                     <div className="working-schedule-bottom">
-                                      <Button
+                                      {/* <Button
                                         className="btn save-dark"
                                         variant=""
                                         onClick={() =>
@@ -1269,7 +1276,7 @@ function VehicleGroups() {
                                         disabled={ActionType === "view"}
                                       >
                                         edit
-                                      </Button>
+                                      </Button> */}
 
                                       <Form.Group
                                         className="working-schedule-name"
@@ -1653,38 +1660,36 @@ function VehicleGroups() {
                                         View
                                       </Dropdown.Item>
                                     )}
-                                    {data.disable_action === false &&
-                                      CheckIsItAccessible(
-                                        "edit",
-                                        "vehiclegroup"
-                                      ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() =>
-                                            handleEditViewAction(
-                                              "edit",
-                                              data.id,
-                                              data
-                                            )
-                                          }
-                                        >
-                                          Edit
-                                        </Dropdown.Item>
-                                      )}
-                                    {data.disable_action === false &&
-                                      CheckIsItAccessible(
-                                        "delete",
-                                        "vehiclegroup"
-                                      ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() =>
-                                            handleDeleteAction(data.id)
-                                          }
-                                        >
-                                          Delete
-                                        </Dropdown.Item>
-                                      )}
+                                    {CheckIsItAccessible(
+                                      "edit",
+                                      "vehiclegroup"
+                                    ) && (
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() =>
+                                          handleEditViewAction(
+                                            "edit",
+                                            data.id,
+                                            data
+                                          )
+                                        }
+                                      >
+                                        Edit
+                                      </Dropdown.Item>
+                                    )}
+                                    {CheckIsItAccessible(
+                                      "delete",
+                                      "vehiclegroup"
+                                    ) && (
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() =>
+                                          handleDeleteAction(data.id)
+                                        }
+                                      >
+                                        Delete
+                                      </Dropdown.Item>
+                                    )}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>

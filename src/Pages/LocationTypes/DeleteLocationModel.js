@@ -17,7 +17,7 @@ function DeleteLocationTypeModel(props) {
 
     useEffect(() => {
         if (suceessDeleteLocationType === 204) {
-            toast.success("Location Type Deleted Successfully.");
+            toast.success("Location_Type_Deleted_Successfully.");
             dispatch({ type: DELETE_LOCATION_TYPE, payload: false })
             props.onDelete();
         }
@@ -34,10 +34,10 @@ function DeleteLocationTypeModel(props) {
         onHide={handleHideViewLocationDetailsModel}
       >
         <Modal.Header closeButton>
-          <Modal.Title>{translate("Delete Location Type")}</Modal.Title>
+          <Modal.Title>{translate("Delete_Location_Type")}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          {translate("Are you sure you want to delete this location type?")}
+          {translate("Are_you_sure_you_want_to_delete_this_location_type?")}
         </Modal.Body>
         <Modal.Footer>
           <Button

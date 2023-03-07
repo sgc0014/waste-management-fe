@@ -130,7 +130,7 @@ function LocationTypes() {
 
   useEffect(() => {
     if (successAddLocation.status === 201) {
-      toast.success("Location Added Sucessfully.");
+      toast.success("Location_Added_Sucessfully.");
       if (!(AddLocationBtnType === "save&add")) {
         setVisibilityAddLocationModel(false);
       }
@@ -354,7 +354,7 @@ function LocationTypes() {
                             setVisibilityDeleteAllLocationTypeModal(true);
                           }}
                         >
-                          {translate("Delete Selected")}
+                          {translate("delete_selected")}
                         </Button>
                       </div>
                     ) : (
@@ -366,14 +366,14 @@ function LocationTypes() {
                               setVisibilityLocationGroupModal(true);
                             }}
                             icon={addIconColor}
-                            name={translate("Add Group Type")}
+                            name={translate("Add_Group_Type")}
                           />
                         )}
 
                         {CheckIsItAccessible("add", "location") && (
                           <CustomizedButton
                             icon={addIconColor}
-                            name={translate("Add Location")}
+                            name={translate("Add_Location")}
                             onClick={() => {
                               setVisibilityFilterModel(false);
                               setVisibilityAddLocationModel(true);
@@ -388,7 +388,7 @@ function LocationTypes() {
                         {CheckIsItAccessible("add", "locationtype") ? (
                           <CustomizedButton
                             icon={addIconColor}
-                            name={translate("Add Location Type")}
+                            name={translate("Add_Location_Type")}
                             className="btn btn-fill"
                             onClick={() =>
                               setVisibilityAddLocationTypeModal(true)
@@ -414,11 +414,11 @@ function LocationTypes() {
                             }
                           />
                         </th>
-                        <th>{translate("Location Type Name")}</th>
+                        <th>{translate("Location_Type_Name")}</th>
                         <th>{translate("Attribute(opt.)")}</th>
                         <th>{translate("DESCRIPTION")}</th>
-                        <th>{translate("CREATED BY")}</th>
-                        <th>{translate("CREATED AT")}</th>
+                        <th>{translate("CREATED_BY")}</th>
+                        <th>{translate("CREATED_AT")}</th>
                         <th>{translate("Actions")}</th>
                       </tr>
                     </thead>
@@ -543,7 +543,7 @@ function LocationTypes() {
                         <tr>
                           <td colSpan="7">
                             <div className="no-record-found">
-                              <p>{translate("no record found")}</p>
+                              <p>{translate("no_record_found")}</p>
                             </div>
                           </td>
                         </tr>

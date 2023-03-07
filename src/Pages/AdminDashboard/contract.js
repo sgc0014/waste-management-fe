@@ -65,7 +65,7 @@ const AdminContract = () => {
                                 </Form.Label>
                                 <Form.Control
                                   type="name"
-                                  placeholder="Name Here"
+                                  placeholder="Name_Here"
                                 />
                               </Form.Group>
                             </Col>
@@ -182,7 +182,7 @@ const AdminContract = () => {
                                 <FloatingLabel controlId="floatingTextarea2">
                                   <Form.Control
                                     as="textarea"
-                                    placeholder="Short Description Here (50 words)"
+                                    placeholder="Short_Description_Here_(50_words)"
                                     style={{ height: "150px" }}
                                   />
                                 </FloatingLabel>
@@ -712,7 +712,7 @@ const AdminContract = () => {
                         {" "}
                         Creation Date <span className="require-star">*</span>
                       </Form.Label>
-                      <Form.Control type="name" placeholder="Name Here" />
+                      <Form.Control type="name" placeholder="Name_Here" />
                     </Form.Group>
                   </Col>
                   <Col lg={12}>
@@ -721,7 +721,7 @@ const AdminContract = () => {
                       <FloatingLabel controlId="floatingTextarea2">
                         <Form.Control
                           as="textarea"
-                          placeholder="Short Description Here (50 words)"
+                          placeholder="Short_Description_Here_(50_words)"
                           style={{ height: "100px" }}
                         />
                       </FloatingLabel>
@@ -1333,7 +1333,7 @@ const AdminContract = () => {
                         {" "}
                         Creation Date <span className="require-star">*</span>
                       </Form.Label>
-                      <Form.Control type="name" placeholder="Name Here" />
+                      <Form.Control type="name" placeholder="Name_Here" />
                     </Form.Group>
                   </Col>
                   <Col lg={12}>
@@ -1342,7 +1342,7 @@ const AdminContract = () => {
                       <FloatingLabel controlId="floatingTextarea2">
                         <Form.Control
                           as="textarea"
-                          placeholder="Short Description Here (50 words)"
+                          placeholder="Short_Description_Here_(50_words)"
                           style={{ height: "100px" }}
                         />
                       </FloatingLabel>
@@ -1653,7 +1653,7 @@ const AdminContract = () => {
                                             </Form.Label>
                                             <Form.Control
                                               type="name"
-                                              placeholder="Name Here"
+                                              placeholder="Name_Here"
                                             />
                                           </Form.Group>
                                         </Col>
@@ -1804,7 +1804,7 @@ const AdminContract = () => {
                                             <FloatingLabel controlId="floatingTextarea2">
                                               <Form.Control
                                                 as="textarea"
-                                                placeholder="Short Description Here (50 words)"
+                                                placeholder="Short_Description_Here_(50_words)"
                                                 style={{ height: "150px" }}
                                               />
                                             </FloatingLabel>

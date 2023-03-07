@@ -33,7 +33,7 @@ function ViewZoneTypeModal(props) {
                 </Form.Label>
                 <Form.Control
                   type="name"
-                  placeholder="Name Here"
+                  placeholder="Name_Here"
                   // defaultValue={nameEdit}
                   value={props.nameEdit}
                   onChange={(e) => props.setNameEdit(e.target.value)}
@@ -48,7 +48,7 @@ function ViewZoneTypeModal(props) {
                 <FloatingLabel controlId="floatingTextarea2">
                   <Form.Control
                     as="textarea"
-                    placeholder="Short Description Here (50 words)"
+                    placeholder="Short_Description_Here_(50_words)"
                     style={{ height: "100px" }}
                     // defaultValue={
                     //   nameDescriptionEdit
