@@ -38,11 +38,11 @@ import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import useDebounce from "../../Components/useDebounce/useDebounce";
-import AddZoneTypeModel from './AddZoneTypeModal';
-import DeleteZoneTypeModal from './DeleteZoneTypeModal';
-import ViewZoneTypeModal from './ViewZoneType';
+import AddZoneTypeModel from "./AddZoneTypeModal";
+import DeleteZoneTypeModal from "./DeleteZoneTypeModal";
+import ViewZoneTypeModal from "./ViewZoneType";
 import DeleteAllZoneTypeModal from "./DeleteAllZoneTypeModal";
-import FilterZoneTypeModal from './FilterZoneTypeModal';
+import FilterZoneTypeModal from "./FilterZoneTypeModal";
 
 let PageSize = 10;
 
@@ -51,10 +51,12 @@ function Zones() {
   const baseZoneTypesurl =
     process.env.REACT_APP_BASE_API_URL + `zone/addZoneType/`;
   const dispatch = useDispatch();
-  const { allZoneType, SuccessDeleteSelectedZoneType, createdByOfZoneTypeList } = useSelector(
-    (state) => state.zoneReducer
-  );
-  const { total = 0, page = 1 } = allZoneType
+  const {
+    allZoneType,
+    SuccessDeleteSelectedZoneType,
+    createdByOfZoneTypeList,
+  } = useSelector((state) => state.zoneReducer);
+  const { total = 0, page = 1 } = allZoneType;
   const { allCustomer, allCustomerNamesList } = useSelector(
     (state) => state.userReducer
   );
@@ -95,10 +97,10 @@ function Zones() {
   const [CustomersFilter, setCustomersFilter] = useState([]);
 
   const [currentPage, setCurrentPage] = useState(1);
-  const [queryString, setQueryString] = useState("")
-  const [searchString, setSearchString] = useState("")
-  const [paginationMode, setPaginationMode] = useState("")
-  const debouncedSearch = useDebounce(searchString, 600)
+  const [queryString, setQueryString] = useState("");
+  const [searchString, setSearchString] = useState("");
+  const [paginationMode, setPaginationMode] = useState("");
+  const debouncedSearch = useDebounce(searchString, 600);
 
   //Start  Display Data
   useEffect(() => {
@@ -106,10 +108,11 @@ function Zones() {
   }, [zoneTypes]);
 
   useEffect(() => {
-    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
-    dispatch(getAllCreatedByZoneType())
+    CheckIsItAccessible("assignCustomer", "customer") &&
+      dispatch(getAllCustomerNamesList());
+    dispatch(getAllCreatedByZoneType());
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, []);
 
   useEffect(() => {
     // dispatch(getZoneTypesList());
@@ -188,7 +191,7 @@ function Zones() {
     axios
       .delete(
         process.env.REACT_APP_BASE_API_URL +
-        `zone/deleteSingleZoneType/${locationTypedeleteId}`,
+          `zone/deleteSingleZoneType/${locationTypedeleteId}`,
         config
         // {
         //   headers: {
@@ -254,7 +257,7 @@ function Zones() {
     axios
       .put(
         process.env.REACT_APP_BASE_API_URL +
-        `zone/updateSingleZoneType/${editId}/`,
+          `zone/updateSingleZoneType/${editId}/`,
         {
           name: nameEdit,
           description: nameDescriptionEdit,
@@ -274,12 +277,14 @@ function Zones() {
   const handleAllChange = (e) => {
     let newDatas = [];
     allZoneType?.results?.forEach((data) => {
-      if (CheckboxList.length > 0) {
-        newDatas = CheckboxList?.forEach((Checkbox) => {
-          return { ...Checkbox, [data.id]: e.target.checked };
-        });
-      } else {
-        newDatas = { ...newDatas, [data.id]: e.target.checked };
+      if (data.disable_action === false) {
+        if (CheckboxList.length > 0) {
+          newDatas = CheckboxList?.forEach((Checkbox) => {
+            return { ...Checkbox, [data.id]: e.target.checked };
+          });
+        } else {
+          newDatas = { ...newDatas, [data.id]: e.target.checked };
+        }
       }
     });
     setCheckboxList(newDatas);
@@ -319,21 +324,21 @@ function Zones() {
 
   const handleSearch = (search) => {
     let value = search.toLowerCase();
-    setSearchString(value)
-  }
+    setSearchString(value);
+  };
 
   useEffect(() => {
     dispatch(getZoneTypesList(1, PageSize, queryString, debouncedSearch));
-    setPaginationMode("search")
+    setPaginationMode("search");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, browserLocation]);
 
   const handlePageChange = (page) => {
     if (page !== currentPage) {
-      setCurrentPage(page)
+      setCurrentPage(page);
       dispatch(getZoneTypesList(page, PageSize, queryString, searchString));
     }
-  }
+  };
 
   const handleMultipleZoneTypeDelete = () => {
     const Ids = SelectedZoneType.join(",");
@@ -341,18 +346,18 @@ function Zones() {
   };
 
   const applyFilter = () => {
-    setPaginationMode("filter")
+    setPaginationMode("filter");
     let tempCustomers = [];
     CustomersFilter &&
       CustomersFilter?.map((data) => tempCustomers.push(data.id));
     let queryString = "";
     if (CreatedByFilter !== "") {
-      queryString += '&created_by=' + CreatedByFilter;
+      queryString += "&created_by=" + CreatedByFilter;
     }
     if (tempCustomers.length > 0) {
-      queryString += '&customer=' + tempCustomers.join(",");
+      queryString += "&customer=" + tempCustomers.join(",");
     }
-    setQueryString(queryString)
+    setQueryString(queryString);
     dispatch(getZoneTypesList(1, PageSize, queryString, searchString));
     setFilterModal(false);
   };
@@ -384,7 +389,9 @@ function Zones() {
     }
   }, [allZoneType]);
 
-  useEffect(() => { setCurrentPage(page) }, [page])
+  useEffect(() => {
+    setCurrentPage(page);
+  }, [page]);
 
   return (
     <LayoutContainer>
@@ -498,14 +505,16 @@ function Zones() {
                             <>
                               <tr key={index}>
                                 <td>
-                                  <Form.Check
-                                    className="table-check-box"
-                                    aria-label="option 1"
-                                    onChange={(e) =>
-                                      handleSingleChecked(e, data.id)
-                                    }
-                                    checked={CheckboxList[data.id]}
-                                  />
+                                  {data.disable_action === false && (
+                                    <Form.Check
+                                      className="table-check-box"
+                                      aria-label="option 1"
+                                      onChange={(e) =>
+                                        handleSingleChecked(e, data.id)
+                                      }
+                                      checked={CheckboxList[data.id]}
+                                    />
+                                  )}
                                 </td>
                                 <td>{data.name}</td>
                                 <td>
@@ -534,38 +543,43 @@ function Zones() {
                                         "view",
                                         "zonetype"
                                       ) && (
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            handleLocationEdit(data.id, "View");
+                                          }}
+                                        >
+                                          View
+                                        </Dropdown.Item>
+                                      )}
+                                      {data.disable_action === false &&
+                                        CheckIsItAccessible(
+                                          "change",
+                                          "zonetype"
+                                        ) && (
                                           <Dropdown.Item
                                             href="#"
                                             onClick={() => {
-                                              handleLocationEdit(data.id, "View");
-                                            }}
-                                          >
-                                            View
-                                          </Dropdown.Item>
-                                        )}
-                                      {CheckIsItAccessible(
-                                        "change",
-                                        "zonetype"
-                                      ) && (
-                                          <Dropdown.Item
-                                            href="#"
-                                            onClick={() => {
-                                              handleLocationEdit(data.id, "Edit");
+                                              handleLocationEdit(
+                                                data.id,
+                                                "Edit"
+                                              );
                                             }}
                                           >
                                             Edit
                                           </Dropdown.Item>
                                         )}
-                                      {CheckIsItAccessible(
-                                        "delete",
-                                        "zonetype"
-                                      ) && (
+                                      {data.disable_action === false &&
+                                        CheckIsItAccessible(
+                                          "delete",
+                                          "zonetype"
+                                        ) && (
                                           <Dropdown.Item
                                             href="#"
                                             onClick={() => {
                                               handleLocationTypeDelete(data.id);
                                             }}
-                                          // onClick={setshowDeleteModal}
+                                            // onClick={setshowDeleteModal}
                                           >
                                             Delete
                                           </Dropdown.Item>

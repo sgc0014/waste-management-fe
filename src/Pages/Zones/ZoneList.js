@@ -46,25 +46,27 @@ export const ZoneList = ({
                     </p>
                   </div>
                   <div className="right-items">
-                    {CheckIsItAccessible("change", "zone") && (
-                      <Nav.Link
-                        onClick={() => {
-                          handleEditZone(data.id);
-                          setMapEditMode(true);
-                        }}
-                      >
-                        <AiOutlineSetting />
-                      </Nav.Link>
-                    )}
-                    {CheckIsItAccessible("delete", "zone") && (
-                      <Nav.Link
-                        onClick={() => {
-                          handledeleteZone(data.id);
-                        }}
-                      >
-                        <RiDeleteBin6Line />
-                      </Nav.Link>
-                    )}
+                    {data.disable_action === false &&
+                      CheckIsItAccessible("change", "zone") && (
+                        <Nav.Link
+                          onClick={() => {
+                            handleEditZone(data.id);
+                            setMapEditMode(true);
+                          }}
+                        >
+                          <AiOutlineSetting />
+                        </Nav.Link>
+                      )}
+                    {data.disable_action === false &&
+                      CheckIsItAccessible("delete", "zone") && (
+                        <Nav.Link
+                          onClick={() => {
+                            handledeleteZone(data.id);
+                          }}
+                        >
+                          <RiDeleteBin6Line />
+                        </Nav.Link>
+                      )}
                   </div>
                 </li>
               );

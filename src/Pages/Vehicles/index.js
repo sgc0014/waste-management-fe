@@ -366,6 +366,7 @@ function Vehicles() {
   const handleAllChange = (e) => {
     let newDatas = [];
     allVehicle?.results?.forEach((data) => {
+      if (data.disable_action === false) {
       if (CheckboxList.length > 0) {
         newDatas = CheckboxList?.map((Checkbox) => {
           return { ...Checkbox, [data.id]: e.target.checked };
@@ -373,6 +374,7 @@ function Vehicles() {
       } else {
         newDatas = { ...newDatas, [data.id]: e.target.checked };
       }
+    }
     });
     setCheckboxList(newDatas);
   };
@@ -1620,14 +1622,16 @@ function Vehicles() {
                             <>
                               <tr>
                                 <td>
-                                  <Form.Check
-                                    className="table-check-box"
-                                    aria-label="option 1"
-                                    onChange={(e) =>
-                                      handleSingleChecked(e, data.id)
-                                    }
-                                    checked={CheckboxList[data.id]}
-                                  />
+                                  {data.disable_action === false && (
+                                    <Form.Check
+                                      className="table-check-box"
+                                      aria-label="option 1"
+                                      onChange={(e) =>
+                                        handleSingleChecked(e, data.id)
+                                      }
+                                      checked={CheckboxList[data.id]}
+                                    />
+                                  )}
                                 </td>
                                 <td>
                                   <p className="name-key">
@@ -1732,36 +1736,38 @@ function Vehicles() {
                                           View{" "}
                                         </Dropdown.Item>
                                       )}
-                                      {CheckIsItAccessible(
-                                        "change",
-                                        "vehicle"
-                                      ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() =>
-                                            handleViewEditAction(
-                                              "edit",
-                                              data.id,
-                                              data
-                                            )
-                                          }
-                                        >
-                                          Edit
-                                        </Dropdown.Item>
-                                      )}
-                                      {CheckIsItAccessible(
-                                        "delete",
-                                        "vehicle"
-                                      ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() =>
-                                            handleDeleteVehicle(data.id)
-                                          }
-                                        >
-                                          Delete{" "}
-                                        </Dropdown.Item>
-                                      )}
+                                      {data.disable_action === false &&
+                                        CheckIsItAccessible(
+                                          "change",
+                                          "vehicle"
+                                        ) && (
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() =>
+                                              handleViewEditAction(
+                                                "edit",
+                                                data.id,
+                                                data
+                                              )
+                                            }
+                                          >
+                                            Edit
+                                          </Dropdown.Item>
+                                        )}
+                                      {data.disable_action === false &&
+                                        CheckIsItAccessible(
+                                          "delete",
+                                          "vehicle"
+                                        ) && (
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() =>
+                                              handleDeleteVehicle(data.id)
+                                            }
+                                          >
+                                            Delete{" "}
+                                          </Dropdown.Item>
+                                        )}
                                     </Dropdown.Menu>
                                   </Dropdown>
                                 </td>

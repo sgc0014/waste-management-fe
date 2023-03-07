@@ -1153,7 +1153,7 @@ function Cities() {
                                 <p>{data.name}</p>
                               </div>
                               <div className="right-items">
-                                {CheckIsItAccessible("edit", "city") && (
+                                {data.disable_action === false && CheckIsItAccessible("edit", "city") && (
                                   <Nav.Link
                                     onClick={() => {
                                       handleGetCityChange(data.id);
@@ -1163,7 +1163,7 @@ function Cities() {
                                     <AiOutlineSetting />
                                   </Nav.Link>
                                 )}
-                                {CheckIsItAccessible("delete", "city") && (
+                                {data.disable_action === false && CheckIsItAccessible("delete", "city") && (
                                   <Nav.Link
                                     onClick={() => handleDeleteCity(data.id)}
                                   >
