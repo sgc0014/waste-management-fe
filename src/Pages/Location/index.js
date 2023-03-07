@@ -410,12 +410,14 @@ function Location() {
   const handleAllChange = (e) => {
     let newDatas = [];
     allLocation?.results?.forEach((data) => {
-      if (CheckboxList.length > 0) {
-        newDatas = CheckboxList?.forEach((Checkbox) => {
-          return { ...Checkbox, [data.id]: e.target.checked };
-        });
-      } else {
-        newDatas = { ...newDatas, [data.id]: e.target.checked };
+      if (data.disable_action === false) {
+        if (CheckboxList.length > 0) {
+          newDatas = CheckboxList?.forEach((Checkbox) => {
+            return { ...Checkbox, [data.id]: e.target.checked };
+          });
+        } else {
+          newDatas = { ...newDatas, [data.id]: e.target.checked };
+        }
       }
     });
     setCheckboxList(newDatas);
@@ -649,7 +651,7 @@ function Location() {
                             }}
                             icon={addIconColor}
                             name={translate("Add Location Type")}
-                          // onClick={setshowDeleteModalLT}
+                            // onClick={setshowDeleteModalLT}
                           />
                         )}
                         {CheckIsItAccessible("add", "location") && (
@@ -713,14 +715,16 @@ function Location() {
                           return (
                             <tr key={index}>
                               <td>
-                                <Form.Check
-                                  className="table-check-box"
-                                  aria-label="option 1"
-                                  onChange={(e) =>
-                                    handleSingleChecked(e, data.id)
-                                  }
-                                  checked={CheckboxList[data.id]}
-                                />
+                                {data.disable_action === false && (
+                                  <Form.Check
+                                    className="table-check-box"
+                                    aria-label="option 1"
+                                    onChange={(e) =>
+                                      handleSingleChecked(e, data.id)
+                                    }
+                                    checked={CheckboxList[data.id]}
+                                  />
+                                )}
                               </td>
                               <td>{data.name}</td>
                               <td>{data?.type?.["name"]}</td>
@@ -806,7 +810,8 @@ function Location() {
                                     ) : (
                                       ""
                                     )}
-                                    {CheckIsItAccessible(
+                                    {data.disable_action === false &&
+                                    CheckIsItAccessible(
                                       "change",
                                       "location"
                                     ) ? (
@@ -823,7 +828,8 @@ function Location() {
                                     ) : (
                                       ""
                                     )}
-                                    {CheckIsItAccessible(
+                                    {data.disable_action === false &&
+                                    CheckIsItAccessible(
                                       "delete",
                                       "location"
                                     ) ? (

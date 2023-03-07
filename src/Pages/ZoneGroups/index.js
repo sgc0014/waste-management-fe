@@ -212,6 +212,7 @@ function ZoneGroup() {
   const handleAllChange = (e) => {
     let newDatas = [];
     allZoneGroups?.results?.forEach((data) => {
+      if (data.disable_action === false) {
       if (CheckboxList.length > 0) {
         newDatas = CheckboxList?.map((Checkbox) => {
           return { ...Checkbox, [data.id]: e.target.checked };
@@ -219,6 +220,7 @@ function ZoneGroup() {
       } else {
         newDatas = { ...newDatas, [data.id]: e.target.checked };
       }
+    }
     });
     setCheckboxList(newDatas);
   };
