@@ -482,7 +482,7 @@ const Zones = () => {
                               setUploadCsvVisible(true);
                             }}
                             icon={csvUpload}
-                            name={translate("Import from CSV")}
+                            name={translate("Import_from_CSV")}
                           />
                         </div>
                       </div>
@@ -592,7 +592,7 @@ const Zones = () => {
               <div className="footer">
                 <div className="footer-left">
                   <p>
-                    {translate("Created by")}{" "}
+                    {translate("Created_by")}{" "}
                     <button>{translate("Projaix")}</button>{" "}
                   </p>
                 </div>

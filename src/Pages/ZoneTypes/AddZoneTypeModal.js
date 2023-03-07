@@ -28,7 +28,7 @@ function AddZoneTypeModel(props) {
                                 </Form.Label>
                                 <Form.Control
                                     type="name"
-                                    placeholder="Name Here"
+                                    placeholder="Name_Here"
                                     value={props.zoneTypesName}
                                     onChange={(e) =>
                                         props.setZoneTypesName(e.target.value)
@@ -43,7 +43,7 @@ function AddZoneTypeModel(props) {
                                 <FloatingLabel controlId="floatingTextarea2">
                                     <Form.Control
                                         as="textarea"
-                                        placeholder="Short Description Here (50 words)"
+                                        placeholder="Short_Description_Here_(50_words)"
                                         style={{ height: "100px" }}
                                         value={props.zoneTypesDescription}
                                         onChange={(e) =>

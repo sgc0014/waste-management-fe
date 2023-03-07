@@ -19,7 +19,7 @@ export const Filter = ({
   return (
     <div className="filter-model filter-model-detail">
       <div className="filter-header">
-        <h3>{translate("Filter Options")}</h3>
+        <h3>{translate("Filter_Options")}</h3>
       </div>
       <div className="filter-body">
         <Row>
@@ -46,13 +46,13 @@ export const Filter = ({
             />
           </Col>
           <Col lg={12} className="">
-            <Form.Label>{translate("Created By")}</Form.Label>
+            <Form.Label>{translate("Created_By")}</Form.Label>
             <Form.Select
               aria-label="Default select example"
               defaultValue={CreatedByFilter}
               onChange={(e) => setCreatedByFilter(e.target.value)}
             >
-              <option value="">{translate("Select Created By")}</option>
+              <option value="">{translate("Select_Created_By")}</option>
               {createdByOfZoneList?.map((data) => (
                 <option value={data?.id}>{data?.created_by}</option>
               ))}

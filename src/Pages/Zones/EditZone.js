@@ -71,7 +71,7 @@ export const EditZone = ({
         <div className="zone-map-right">
           {CheckIsItAccessible("change", "zone") && (
             <Button variant="" className="btn-null" onClick={handleEditMode}>
-              {translate("Edit Mode")}
+              {translate("Edit_Mode")}
             </Button>
           )}
           <div className="zone-map-save-cancel">
@@ -103,10 +103,10 @@ export const EditZone = ({
             <Modal show={ModelShow} onHide={saveModelHandleClose}>
               <Modal.Header closeButton>
                 <Modal.Title className="save-zone">
-                  {translate("Save Zone?")}
+                  {translate("Save_Zone?")}
                 </Modal.Title>
               </Modal.Header>
-              <Modal.Body>{translate("Save zone before leaving?")}</Modal.Body>
+              <Modal.Body>{translate("Save_zone_before_leaving?")}</Modal.Body>
               <Modal.Footer>
                 <div className="model-footer-left"></div>
                 <div className="model-footer-right">
@@ -195,7 +195,7 @@ export const EditZone = ({
             className="my-3 zone-type-created add-location-field vehicle-label"
             controlId=""
           >
-            <Form.Label>{translate("Add Vehicles to Zone")}</Form.Label>
+            <Form.Label>{translate("Add_Vehicles_to_Zone")}</Form.Label>
             <CustomMultiSelect
               options={MultipleVehicle}
               displayValue="name"
@@ -209,7 +209,7 @@ export const EditZone = ({
             className="mb-3 zone-type-created add-location-field vehicle-label"
             controlId=""
           >
-            <Form.Label>{translate("Add Vehicle Group(s) to Zone")}</Form.Label>
+            <Form.Label>{translate("Add_Vehicle_Group(s)_to_Zone")}</Form.Label>
             <CustomMultiSelect
               options={VehicleGroupOptions}
               displayValue="name"
