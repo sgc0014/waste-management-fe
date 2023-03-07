@@ -373,6 +373,16 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
   const checkIfFuture = (dateToCheck) => {
     return !moment().isSame(moment(dateToCheck), orderedType[0]?.type.toLowerCase() ?? 'year') && moment().isAfter(moment(dateToCheck))
   }
+
+  const checkIfPast = (dateToCheck) => {
+    const pastDate = moment('202-09-01');
+    return !moment(dateToCheck).isBefore(pastDate)
+  }
+
+
+
+
+
   console.log('stateSelectedRange?.name.toLowerCase()', stateSelectedRange?.name.toLowerCase())
   const newYear = [moment().year(), moment().subtract('1', 'year').year()]
 
@@ -567,7 +577,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
               <Box
                 sx={{
                   cursor: 'pointer', opacity:
-                    checkIfFuture(data?.defaultDateFrom) ? '1' : '0.4'
+                    (checkIfFuture(data?.defaultDateFrom) && checkIfPast(data?.defaultDateFrom)) ? '1' : '0.4'
                 }}
                 height={'124px'}
                 borderRadius={'12px'}
@@ -577,11 +587,11 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
                 justifyContent={'center'}
                 flexDirection={'column'}
                 alignItems={'center'}
-                bgcolor={checkIfFuture(data?.defaultDateFrom) ? 'transparent' : '#f3f3f3'}
+                bgcolor={(checkIfFuture(data?.defaultDateFrom) && checkIfPast(data?.defaultDateFrom)) ? 'transparent' : '#f3f3f3'}
 
 
                 onClick={() => {
-                  if (checkIfFuture(data?.defaultDateFrom)) {
+                  if (checkIfFuture(data?.defaultDateFrom) && checkIfPast(data?.defaultDateFrom)) {
                     handleSetSelectedDate(data, true);
 
                   }
