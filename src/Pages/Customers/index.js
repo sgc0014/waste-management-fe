@@ -45,6 +45,7 @@ import useDebounce from "../../Components/useDebounce/useDebounce.js";
 
 let PageSize = 10;
 function Customers() {
+  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
   const browserLocation = useLocation();
   const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
@@ -876,8 +877,10 @@ function Customers() {
                       </div>
                     ) : (
                       <>
-                        {CheckIsItAccessible("add", "customer_type") && (
-                          <Button
+                        {
+                          !isExpired
+                          && CheckIsItAccessible("add", "customer_type")
+                          && <Button
                             variant=""
                             className="btn btn-opacity"
                             onClick={() => {
@@ -888,7 +891,7 @@ function Customers() {
                           >
                             <img src={addIconColor} alt="" /> Add Customer Type
                           </Button>
-                        )}
+                        }
                         {/* {CheckIsItAccessible("add", "customer") && (
                           <Button
                             variant=""

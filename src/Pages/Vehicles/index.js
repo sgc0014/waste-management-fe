@@ -60,6 +60,7 @@ import { setInitialVal } from './../../Redux/Action/locationAction';
 let PageSize = 10;
 
 function Vehicles() {
+  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
   const addAssignCustomerRef = React.createRef(null);
   const dispatch = useDispatch();
   const browserLocation = useLocation();
@@ -823,8 +824,8 @@ function Vehicles() {
                     {ActionType === "view"
                       ? "View"
                       : ActionType === "add"
-                      ? "Add New"
-                      : "Edit"}{" "}
+                        ? "Add New"
+                        : "Edit"}{" "}
                     Vehicle
                   </Modal.Title>
                 </Modal.Header>
@@ -1363,7 +1364,7 @@ function Vehicles() {
                   </div>
                   <div className="model-footer-right">
                     {(ActionType === "edit" || ActionType === "view") &&
-                    CheckIsItAccessible("delete", "vehicle") ? (
+                      CheckIsItAccessible("delete", "vehicle") ? (
                       <Button
                         className="btn-outline"
                         variant=""
@@ -1458,21 +1459,21 @@ function Vehicles() {
                                 "assignCustomer",
                                 "customer"
                               ) && (
-                                <Col lg={12}>
-                                  <Form.Label>Customer(s)</Form.Label>
-                                  <CustomMultiSelect
-                                    options={CustomersOptions}
-                                    displayValue="name"
-                                    selectedValues={CustomersFilter}
-                                    onSelect={(data) =>
-                                      setCustomersFilter(data)
-                                    }
-                                    onRemove={(data) =>
-                                      setCustomersFilter(data)
-                                    }
-                                  />
-                                </Col>
-                              )}
+                                  <Col lg={12}>
+                                    <Form.Label>Customer(s)</Form.Label>
+                                    <CustomMultiSelect
+                                      options={CustomersOptions}
+                                      displayValue="name"
+                                      selectedValues={CustomersFilter}
+                                      onSelect={(data) =>
+                                        setCustomersFilter(data)
+                                      }
+                                      onRemove={(data) =>
+                                        setCustomersFilter(data)
+                                      }
+                                    />
+                                  </Col>
+                                )}
                               <Col lg={12}>
                                 <Form.Label>Cities</Form.Label>
                                 <CustomMultiSelect
@@ -1568,19 +1569,25 @@ function Vehicles() {
                           <>
                             {CheckIsItAccessible("add", "vehicle") && (
                               <>
-                                <Button
-                                  variant=""
-                                  className="btn invite-user-btn"
-                                >
-                                  <img src={ImportCSV} alt="" /> Import from CSV
-                                </Button>
-                                <Button
-                                  variant=""
-                                  className="btn btn-fill"
-                                  onClick={handleAddVehicle}
-                                >
-                                  <MdOutlineAdd /> Add Vehicle
-                                </Button>
+                                {
+                                  !isExpired
+                                  && <Button
+                                    variant=""
+                                    className="btn invite-user-btn"
+                                  >
+                                    <img src={ImportCSV} alt="" /> Import from CSV
+                                  </Button>
+                                }
+                                {
+                                  !isExpired
+                                  && <Button
+                                    variant=""
+                                    className="btn btn-fill"
+                                    onClick={handleAddVehicle}
+                                  >
+                                    <MdOutlineAdd /> Add Vehicle
+                                  </Button>
+                                }
                               </>
                             )}
                           </>
@@ -1637,7 +1644,7 @@ function Vehicles() {
                                 <td>{data?.vehicle_type?.name}</td>
                                 <td>
                                   {data.schedule &&
-                                  Object.entries(data.schedule).length > 0 ? (
+                                    Object.entries(data.schedule).length > 0 ? (
                                     <div className="tableBadge">
                                       <Badge
                                         className="tableBadge-schedule"
@@ -1649,7 +1656,7 @@ function Vehicles() {
                                         See Schedule
                                       </Badge>
                                       {showText &&
-                                      ScheduleDataId === data.id ? (
+                                        ScheduleDataId === data.id ? (
                                         <div className="schedule-box">
                                           <ul>
                                             {data.schedule &&
@@ -1689,14 +1696,14 @@ function Vehicles() {
                                   "assignCustomer",
                                   "customer"
                                 ) && (
-                                  <td>
-                                    {data.customer.map((custData) => (
-                                      <div className="customer-detail">
-                                        <p>{custData?.customer_name}</p>
-                                      </div>
-                                    ))}
-                                  </td>
-                                )}
+                                    <td>
+                                      {data.customer.map((custData) => (
+                                        <div className="customer-detail">
+                                          <p>{custData?.customer_name}</p>
+                                        </div>
+                                      ))}
+                                    </td>
+                                  )}
                                 <td>{data?.created_by?.email}</td>
                                 <td>
                                   <p className="date-data">
@@ -1719,49 +1726,49 @@ function Vehicles() {
                                         "view",
                                         "vehicle"
                                       ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() =>
-                                            handleViewEditAction(
-                                              "view",
-                                              data.id,
-                                              data
-                                            )
-                                          }
-                                        >
-                                          View{" "}
-                                        </Dropdown.Item>
-                                      )}
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() =>
+                                              handleViewEditAction(
+                                                "view",
+                                                data.id,
+                                                data
+                                              )
+                                            }
+                                          >
+                                            View{" "}
+                                          </Dropdown.Item>
+                                        )}
                                       {CheckIsItAccessible(
                                         "change",
                                         "vehicle"
                                       ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() =>
-                                            handleViewEditAction(
-                                              "edit",
-                                              data.id,
-                                              data
-                                            )
-                                          }
-                                        >
-                                          Edit
-                                        </Dropdown.Item>
-                                      )}
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() =>
+                                              handleViewEditAction(
+                                                "edit",
+                                                data.id,
+                                                data
+                                              )
+                                            }
+                                          >
+                                            Edit
+                                          </Dropdown.Item>
+                                        )}
                                       {CheckIsItAccessible(
                                         "delete",
                                         "vehicle"
                                       ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() =>
-                                            handleDeleteVehicle(data.id)
-                                          }
-                                        >
-                                          Delete{" "}
-                                        </Dropdown.Item>
-                                      )}
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() =>
+                                              handleDeleteVehicle(data.id)
+                                            }
+                                          >
+                                            Delete{" "}
+                                          </Dropdown.Item>
+                                        )}
                                     </Dropdown.Menu>
                                   </Dropdown>
                                 </td>
@@ -1852,7 +1859,7 @@ function Vehicles() {
         </Container>
       </div>
       <ToastContainer />
-    </LayoutContainer>
+    </LayoutContainer >
   );
 }
 

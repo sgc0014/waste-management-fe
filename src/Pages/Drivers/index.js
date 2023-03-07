@@ -45,6 +45,7 @@ import useDebounce from "../../Components/useDebounce/useDebounce";
 let PageSize = 10;
 
 function Drivers() {
+  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
   const dispatch = useDispatch();
   const browserLocation = useLocation();
   const { allCustomer } = useSelector((state) => state.userReducer);
@@ -116,7 +117,7 @@ function Drivers() {
   useEffect(() => {
     dispatch(getAllVehicles());
     CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
-  },[])
+  }, [])
 
   useEffect(() => {
     dispatch(getDrivers(1, PageSize, "", debouncedSearch));
@@ -164,13 +165,13 @@ function Drivers() {
     DriverData.vehicle = tempVehicle;
 
     let tempCusomer = [];
-    if(!CheckIsItAccessible("assignCustomer", "customer")) {
+    if (!CheckIsItAccessible("assignCustomer", "customer")) {
       singleDriver?.customer?.map((data) => tempCusomer.push(data.id));
     } else {
-    EditDriverCustomer?.map((data) => tempCusomer.push(data.id));
+      EditDriverCustomer?.map((data) => tempCusomer.push(data.id));
     }
-    if(tempCusomer.length) {
-    DriverData.customer = tempCusomer;
+    if (tempCusomer.length) {
+      DriverData.customer = tempCusomer;
     }
     setEditDriverModalShow(false);
     setViewDriverModalShow(false);
@@ -736,25 +737,26 @@ function Drivers() {
                         </Button>
                       </div>
                     ) : (
-                      CheckIsItAccessible("add", "driver") && (
-                        <Button
-                          variant=""
-                          className="btn btn-fill"
-                          onClick={() => {
-                            addDriverHandleShow();
-                            setDriverData({
-                              email: "",
-                              first_name: "",
-                              last_name: "",
-                              phone: "",
-                              work_status: "Off Work",
-                              vehicle: [],
-                            });
-                          }}
-                        >
-                          <MdOutlineAdd /> Add Driver
-                        </Button>
-                      )
+                      !isExpired
+                      && CheckIsItAccessible("add", "driver")
+                      && <Button
+                        variant=""
+                        className="btn btn-fill"
+                        onClick={() => {
+                          addDriverHandleShow();
+                          setDriverData({
+                            email: "",
+                            first_name: "",
+                            last_name: "",
+                            phone: "",
+                            work_status: "Off Work",
+                            vehicle: [],
+                          });
+                        }}
+                      >
+                        <MdOutlineAdd /> Add Driver
+                      </Button>
+
                     )}
 
                     <Modal

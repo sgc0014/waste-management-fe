@@ -87,6 +87,7 @@ function LocationTypes() {
   const [AddLocationBtnType, setAddLocationBtnType] = useState("");
   const [typeModalStatus, setTypeModalStatus] = useState(false);
   const [visibilityDeleteButton, setVisibilityDeleteButton] = useState(false);
+  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
 
 
 
@@ -340,8 +341,10 @@ function LocationTypes() {
                       </div>
                     ) : (
                       <>
-                        {CheckIsItAccessible("add", "locationgroup") && (
-                          <CustomizedButton
+                        {
+                          !isExpired
+                          && CheckIsItAccessible("add", "locationgroup")
+                          && <CustomizedButton
                             onClick={() => {
                               setVisibilityFilterModel(false);
                               setVisibilityLocationGroupModal(true);
@@ -349,10 +352,12 @@ function LocationTypes() {
                             icon={addIconColor}
                             name={translate("Add Group Type")}
                           />
-                        )}
+                        }
 
-                        {CheckIsItAccessible("add", "location") && (
-                          <CustomizedButton
+                        {
+                          !isExpired
+                          && CheckIsItAccessible("add", "location")
+                          && <CustomizedButton
                             icon={addIconColor}
                             name={translate("Add Location")}
                             onClick={() => {
@@ -365,9 +370,11 @@ function LocationTypes() {
                               ) && dispatch(getAllCustomerNamesList());
                             }}
                           />
-                        )}
-                        {CheckIsItAccessible("add", "locationtype") ? (
-                          <CustomizedButton
+                        }
+                        {
+                          isExpired
+                          && CheckIsItAccessible("add", "locationtype")
+                          && <CustomizedButton
                             icon={addIconColor}
                             name={translate("Add Location Type")}
                             className="btn btn-fill"
@@ -375,9 +382,7 @@ function LocationTypes() {
                               setVisibilityAddLocationTypeModal(true)
                             }
                           />
-                        ) : (
-                          ""
-                        )}
+                        }
                       </>
                     )}
                   </div>
