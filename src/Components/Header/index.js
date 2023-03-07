@@ -28,7 +28,7 @@ const Header = () => {
   };
   const PlacesArray = [
     "Location",
-    "Location Type",
+    "Location_Type",
     "Location Group",
     "zones",
     "Zone Type",
@@ -68,7 +68,7 @@ const Header = () => {
     };
   }
   if (window.location.pathname === "/locationtypes") {
-    placesType = "Location Type";
+    placesType = "Location_Type";
     FirstheaderButton = { title: "Location", url: "/location" };
     SecondheaderButton = {
       title: "Location Groups",
@@ -175,7 +175,7 @@ const Header = () => {
                             ? "Users Management"
                             : AdminDashArray.indexOf(placesType) !== -1
                             ? "Admin Dashboard"
-                            : "Fleet & Customers Management"}
+                            : "Fleet_&_Customers_Management"}
                         </Nav.Link>
                       </li>
                     )}

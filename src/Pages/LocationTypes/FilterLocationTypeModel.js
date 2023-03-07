@@ -36,7 +36,7 @@ export default function FilterLocationTypeModel(props) {
   return (
     <div className="filter-model filter-model-detail" show={props.visibility}>
       <div className="filter-header">
-        <h3>{translate("Filter Options")}</h3>
+        <h3>{translate("Filter_Options")}</h3>
       </div>
       <div className="filter-body">
         <Row>
@@ -54,7 +54,7 @@ export default function FilterLocationTypeModel(props) {
           )}
 
           <Col lg={12}>
-            <Form.Label>{translate("Created By")}</Form.Label>
+            <Form.Label>{translate("Created_By")}</Form.Label>
             <Form.Select
               aria-label="Default select example"
               value={props.selectedCreatedBy}
@@ -75,13 +75,13 @@ export default function FilterLocationTypeModel(props) {
               value={props.selectedAttribute}
               onChange={(e) => props.onAttributeSelect(e.target.value)}
             >
-              <option value="">{translate("Select Attribute")}</option>
+              <option value="">{translate("Select_Attribute")}</option>
               <option value="STARTING POINT">
-                {translate("Starting Point")}
+                {translate("Starting_Point")}
               </option>
-              <option value="ENDING POINT">{translate("Ending Point")}</option>
+              <option value="ENDING POINT">{translate("Ending_Point")}</option>
               <option value="DUMPING STATION">
-                {translate("Dumping Station")}
+                {translate("Dumping_Station")}
               </option>
             </Form.Select>
           </Col>

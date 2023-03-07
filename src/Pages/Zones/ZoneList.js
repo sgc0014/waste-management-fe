@@ -22,7 +22,7 @@ export const ZoneList = ({
           <li>
             <div className="left-items">
               {/* <Form.Check aria-label="option 1" /> */}
-              <p>{translate("Zone Name")}</p>
+              <p>{translate("Zone_Name")}</p>
             </div>
           </li>
           {allZone?.results?.length > 0 &&
@@ -46,25 +46,27 @@ export const ZoneList = ({
                     </p>
                   </div>
                   <div className="right-items">
-                    {CheckIsItAccessible("change", "zone") && (
-                      <Nav.Link
-                        onClick={() => {
-                          handleEditZone(data.id);
-                          setMapEditMode(true);
-                        }}
-                      >
-                        <AiOutlineSetting />
-                      </Nav.Link>
-                    )}
-                    {CheckIsItAccessible("delete", "zone") && (
-                      <Nav.Link
-                        onClick={() => {
-                          handledeleteZone(data.id);
-                        }}
-                      >
-                        <RiDeleteBin6Line />
-                      </Nav.Link>
-                    )}
+                    {data.disable_action === false &&
+                      CheckIsItAccessible("change", "zone") && (
+                        <Nav.Link
+                          onClick={() => {
+                            handleEditZone(data.id);
+                            setMapEditMode(true);
+                          }}
+                        >
+                          <AiOutlineSetting />
+                        </Nav.Link>
+                      )}
+                    {data.disable_action === false &&
+                      CheckIsItAccessible("delete", "zone") && (
+                        <Nav.Link
+                          onClick={() => {
+                            handledeleteZone(data.id);
+                          }}
+                        >
+                          <RiDeleteBin6Line />
+                        </Nav.Link>
+                      )}
                   </div>
                 </li>
               );
