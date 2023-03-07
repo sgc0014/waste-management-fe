@@ -689,31 +689,32 @@ function Vehicles() {
   }, [allObject]);
 
   const handleSelectedSchedule = (e) => {
+    const schedule = DefaultscheValue
     if (e.target.value === "Select schedule") {
-      setAddVehicleWorkingHours(DefaultscheValue);
       setAnySelectedVal(false);
       setSelectedSchedule(null);
       setScheduleName('')
+      setAddVehicleWorkingHours(schedule)
       return;
     }
     var scheduleVal = Number.parseInt(e.target.value);
     setSelectedSchedule(scheduleVal);
     vehicleSchedule?.forEach((VehicleVal) => {
       if (VehicleVal.id === scheduleVal) {
-        AddVehicleWorkingHours &&
-          Object.entries(AddVehicleWorkingHours).forEach(([key, val]) => {
+        schedule &&
+          Object.entries(schedule).forEach(([key, val]) => {
             VehicleVal.schedule &&
               Object.entries(VehicleVal.schedule).forEach(([key1, val1]) => {
                 if (key === key1) {
-                  AddVehicleWorkingHours[key].Checked = true;
-                  AddVehicleWorkingHours[key].split = val1.split;
-                  AddVehicleWorkingHours[key].working_hours =
+                  schedule[key].Checked = true;
+                  schedule[key].split = val1.split;
+                  schedule[key].working_hours =
                     val1.working_hours;
                 }
               });
           });
         let countChecked = 0;
-        Object.entries(AddVehicleWorkingHours).forEach(([key, val]) => {
+        Object.entries(schedule).forEach(([key, val]) => {
           if (val.Checked) {
             countChecked++;
           }
@@ -724,7 +725,7 @@ function Vehicles() {
           setAnySelectedVal(false);
         }
         setScheduleName(VehicleVal.name);
-        setAddVehicleWorkingHours({ ...AddVehicleWorkingHours });
+        setAddVehicleWorkingHours({ ...schedule });
       }
     });
   };
@@ -1151,7 +1152,7 @@ function Vehicles() {
                                                 )
                                               }
                                               value={
-                                                val?.working_hours?.[0]?.from
+                                                val?.working_hours?.[0]?.from || ''
                                               }
                                               readOnly={ActionType === "view"}
                                             />
@@ -1169,7 +1170,7 @@ function Vehicles() {
                                                   e.target.value
                                                 )
                                               }
-                                            value={val?.working_hours?.[0]?.to}
+                                            value={val?.working_hours?.[0]?.to || ''}
                                               readOnly={ActionType === "view"}
                                             />
                                           </Form.Group>
