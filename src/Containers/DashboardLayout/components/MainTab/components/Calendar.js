@@ -233,85 +233,86 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
   return (
     <Box>
       <StyledTabs value={value} onChange={handleChange}>
-        <StyledTab label="Choose Start & End Date" />
+        <StyledTab label={<div>Choose Start &amp; End Date</div>} />
         <StyledTab label="Compare" />
       </StyledTabs>
-      {value === 0 ? (
-        <Box>
-          <LocalizationProvider dateAdapter={AdapterMoment}>
-            <Box display={'flex'} justifyContent={'center'} pt={'22px'}>
-              <StaticDateRangePicker
-                disableFuture
-                displayStaticWrapperAs="desktop"
-                value={date}
-                renderDay={renderWeekPickerDay}
-                onChange={(newValue) => {
+      {
+        value === 0 ? (
+          <Box>
+            <LocalizationProvider dateAdapter={AdapterMoment}>
+              <Box display={'flex'} justifyContent={'center'} pt={'22px'}>
+                <StaticDateRangePicker
+                  disableFuture
+                  displayStaticWrapperAs="desktop"
+                  value={date}
+                  renderDay={renderWeekPickerDay}
+                  onChange={(newValue) => {
 
-                  if (newValue[0] && !newValue[1]) {
-                    setDate([newValue[0], newValue[0]]);
-                    setSelectedCalendarChip({ name: 'Exact Dates' })
+                    if (newValue[0] && !newValue[1]) {
+                      setDate([newValue[0], newValue[0]]);
+                      setSelectedCalendarChip({ name: 'Exact Dates' })
 
-                    handleSetSelectedDate({
-                      name: 'Exact Dates',
-                      dateFrom: newValue[0].format('YYYY-MM-DD'),
-                      dateTo: newValue[0].format('YYYY-MM-DD')
-                    });
-                  } else {
-                    setDate(newValue);
-                    setSelectedCalendarChip({ name: 'Exact Dates' })
-                    handleSetSelectedDate({
-                      name: 'Exact Dates',
-                      dateFrom: newValue[0].format('YYYY-MM-DD'),
-                      dateTo: newValue[1].format('YYYY-MM-DD')
-                    });
-                  }
-                }}
-                renderInput={(startProps, endProps) => (
-                  <React.Fragment>
-                    <TextField {...startProps} />
-                    <Box sx={{ mx: 2 }}> to </Box>
-                    <TextField {...endProps} />
-                  </React.Fragment>
-                )}
-              />
+                      handleSetSelectedDate({
+                        name: 'Exact Dates',
+                        dateFrom: newValue[0].format('YYYY-MM-DD'),
+                        dateTo: newValue[0].format('YYYY-MM-DD')
+                      });
+                    } else {
+                      setDate(newValue);
+                      setSelectedCalendarChip({ name: 'Exact Dates' })
+                      handleSetSelectedDate({
+                        name: 'Exact Dates',
+                        dateFrom: newValue[0].format('YYYY-MM-DD'),
+                        dateTo: newValue[1].format('YYYY-MM-DD')
+                      });
+                    }
+                  }}
+                  renderInput={(startProps, endProps) => (
+                    <React.Fragment>
+                      <TextField {...startProps} />
+                      <Box sx={{ mx: 2 }}> to </Box>
+                      <TextField {...endProps} />
+                    </React.Fragment>
+                  )}
+                />
+              </Box>
+            </LocalizationProvider>
+            <Box
+              p={'16px 0'}
+              display={'flex'}
+              gap={'27px'}
+              justifyContent={'center'}
+              margin={'0 auto'}
+            >
+              {calendarChip.map((calendarData) => (
+                <Chip
+                  onClick={() => handleCalendarChipClick(calendarData)}
+                  sx={{
+                    opacity:
+                      calendarData?.name === selectedCalendarChip?.name
+                        ? '1'
+                        : '0.2',
+                    border: '1px solid #181C32'
+                  }}
+                  variant="outlined"
+                  label={<Typography1>{calendarData?.name}</Typography1>}
+                />
+              ))}
             </Box>
-          </LocalizationProvider>
-          <Box
-            p={'16px 0'}
-            display={'flex'}
-            gap={'27px'}
-            justifyContent={'center'}
-            margin={'0 auto'}
-          >
-            {calendarChip.map((calendarData) => (
-              <Chip
-                onClick={() => handleCalendarChipClick(calendarData)}
-                sx={{
-                  opacity:
-                    calendarData?.name === selectedCalendarChip?.name
-                      ? '1'
-                      : '0.2',
-                  border: '1px solid #181C32'
-                }}
-                variant="outlined"
-                label={<Typography1>{calendarData?.name}</Typography1>}
-              />
-            ))}
           </Box>
-        </Box>
-      ) : (
-        <Box>
-          <FlexibleDate
-            selected={date}
-            handleSetSelectedDate={handleSetSelectedDate}
-            stateSelectedDate={stateSelectedDate}
-            stateSelectedRange={stateSelectedRange} handleSetSelectedRange={handleSetSelectedRange}
-            defaultDateFrom={defaultDateFrom} defaultDateTo={defaultDateTo}
-
-          />
-        </Box>
-      )}
-    </Box>
+        ) : (
+          <Box>
+            <FlexibleDate
+              selected={date}
+              handleSetSelectedDate={handleSetSelectedDate}
+              stateSelectedDate={stateSelectedDate}
+              stateSelectedRange={stateSelectedRange} handleSetSelectedRange={handleSetSelectedRange}
+              defaultDateFrom={defaultDateFrom} defaultDateTo={defaultDateTo}
+            />
+          </Box>
+        )
+      }
+    </Box >
   );
 }
 
@@ -374,10 +375,6 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
     return !moment().isSame(moment(dateToCheck), orderedType[0]?.type.toLowerCase() ?? 'year') && moment().isAfter(moment(dateToCheck))
   }
 
-  const checkIfPast = (dateToCheck) => {
-    const pastDate = moment('2022-09-01');
-    return !moment(dateToCheck).isBefore(pastDate)
-  }
 
 
 
@@ -572,12 +569,11 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
         <Slider {...settings}>
           {orderedType && orderedType.map((data) => (
             <div>
-              {console.log('dasdasdas',
-                moment().isSame(moment(data?.defaultDateFrom), 'month'), data?.defaultDateFrom)}
+
               <Box
                 sx={{
                   cursor: 'pointer', opacity:
-                    (checkIfFuture(data?.defaultDateFrom) && checkIfPast(data?.defaultDateFrom)) ? '1' : '0.4'
+                    checkIfFuture(data?.defaultDateFrom) ? '1' : '0.4'
                 }}
                 height={'124px'}
                 borderRadius={'12px'}
@@ -587,11 +583,11 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
                 justifyContent={'center'}
                 flexDirection={'column'}
                 alignItems={'center'}
-                bgcolor={(checkIfFuture(data?.defaultDateFrom) && checkIfPast(data?.defaultDateFrom)) ? 'transparent' : '#f3f3f3'}
+                bgcolor={checkIfFuture(data?.defaultDateFrom) ? 'transparent' : '#f3f3f3'}
 
 
                 onClick={() => {
-                  if (checkIfFuture(data?.defaultDateFrom) && checkIfPast(data?.defaultDateFrom)) {
+                  if (checkIfFuture(data?.defaultDateFrom)) {
                     handleSetSelectedDate(data, true);
 
                   }
