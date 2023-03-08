@@ -443,6 +443,7 @@ export default function Index() {
     id: 'google-map-script',
     googleMapsApiKey: 'AIzaSyD41J5aqoRdhjqHy40gGuf_Yi6c2ducdyU'
   });
+
   const {
     stateMarkers,
     loading,
@@ -515,7 +516,6 @@ export default function Index() {
 
     return () => clearInterval(interval); // This represents the unmount function, in which you need to clear your interval to prevent memory leaks.
   }, [vss_plates, newVechiles])
-
   React.useEffect(() => {
     if (zoom < 10) {
       setCityMode(true);
@@ -839,6 +839,22 @@ export default function Index() {
         setVechilesList={setVechilesList}
         vechilesList={vechilesList}
         handleSelectCity={handleSelectCity}
+        singleVehicleMode={singleVehicleMode}
+        handleVehicleClick={(data) => {
+          if (data) {
+            handleVehicleClick(data)
+
+          } else {
+            setSingleVehicleMode(null)
+            setZoom(10);
+            setCenter({
+              lat: 32.0879994,
+              lng: 34.7622266
+            })
+
+          }
+        }}
+        isLoaded={isLoaded}
       />
 
       {isLoaded ? (
