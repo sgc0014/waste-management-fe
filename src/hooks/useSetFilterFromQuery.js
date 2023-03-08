@@ -50,6 +50,8 @@ export default function useSetFilterFromQuery() {
           name: getDataFromQuery('selectedDateName', false),
           dateFrom: getDataFromQuery('dateFrom', false),
           dateTo: getDataFromQuery('dateTo', false),
+          defaultDateTo: getDataFromQuery('defaultDateTo', false),
+          defaultDateFrom: getDataFromQuery('defaultDateFrom', false),
         } : null,
         filterControl: {
           binPosition: getDataFromQuery('binPosition', false, true),

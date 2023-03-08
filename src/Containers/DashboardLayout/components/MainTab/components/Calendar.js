@@ -396,9 +396,6 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
           type: 'Month',
           dateFrom: moment().startOf('month').format('YYYY-MM-DD'),
           dateTo: moment().endOf('month').format('YYYY-MM-DD'),
-
-
-
         }
 
         allMonths.push(data)
@@ -602,7 +599,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
                   padding={'1px 6px'}
                   height={'22px'}
                 >
-                  {console.log('defaultDateFrom', defaultDateFrom, 'data?.defaultDateFrom', data?.defaultDateFrom)}
+                
                   {stateIsFlexible && defaultDateFrom === data?.defaultDateFrom && defaultDateTo === data?.defaultDateTo &&
                     (
                       <Fragment>
