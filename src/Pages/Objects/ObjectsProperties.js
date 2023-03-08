@@ -80,7 +80,7 @@ function ObjectsProperties() {
                             Object Property Name
                             <span className="require-star">*</span>{" "}
                           </Form.Label>
-                          <Form.Control type="name" placeholder="Name Here" />
+                          <Form.Control type="name" placeholder="Name_Here" />
                         </Form.Group>
                       </Col>
                       <Col lg={12}>
@@ -234,7 +234,7 @@ function ObjectsProperties() {
                                                 </Form.Label>
                                                 <Form.Control
                                                   type="name"
-                                                  placeholder="Name Here"
+                                                  placeholder="Name_Here"
                                                 />
                                               </Form.Group>
                                             </Col>
@@ -334,7 +334,7 @@ function ObjectsProperties() {
                                                 </Form.Label>
                                                 <Form.Control
                                                   type="name"
-                                                  placeholder="Name Here"
+                                                  placeholder="Name_Here"
                                                 />
                                               </Form.Group>
                                             </Col>

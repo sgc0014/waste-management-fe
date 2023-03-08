@@ -42,7 +42,7 @@ const Roles = () => {
   const [Contract, setContract] = useState([]);
   const [AllRolesData] = useState({
     location: "Location",
-    location_type: "Location Type",
+    location_type: "Location_Type",
     location_group: "Location Group",
     zone: "Zone",
     zone_type: "Zone Type",

@@ -83,7 +83,7 @@ function ViewLocationModel(props) {
             props?.setshowGroupModal(true);
           }}
         >
-          {translate("+ Add to Group")}
+          {translate("+_Add_to_Group")}
         </Button>
       </Modal.Header>
       <Modal.Body>
@@ -104,7 +104,7 @@ function ViewLocationModel(props) {
                 </Form.Label>
                 <Form.Control
                   type="name"
-                  placeholder="Name Here"
+                  placeholder="Name_Here"
                   defaultValue={locationName}
                   value={locationName}
                   onChange={(e) => setLocationName(e.target.value)}
@@ -116,7 +116,7 @@ function ViewLocationModel(props) {
             {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12}>
                 <Form.Group className="mb-3">
-                  <Form.Label>{translate("Assign Customer(s)")}</Form.Label>
+                  <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
                   <div className="model-customer-box">
                     <ul>
                       {customerIds?.length > 0 &&
@@ -136,7 +136,7 @@ function ViewLocationModel(props) {
             <Col lg={12}>
               <Form.Group className=" ">
                 <Form.Label>
-                  {translate("Location Type")}{" "}
+                  {translate("Location_Type")}{" "}
                   <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Control
@@ -153,7 +153,7 @@ function ViewLocationModel(props) {
                 <FloatingLabel controlId="floatingTextarea2">
                   <Form.Control
                     as="textarea"
-                    placeholder="Short Description Here (50 words)"
+                    placeholder="Short_Description_Here_(50_words)"
                     style={{ height: "150px" }}
                     defaultValue={description}
                     value={description}
@@ -190,28 +190,28 @@ function ViewLocationModel(props) {
               </div>
             </Col>
             <Col lg={6} className="my-3">
-              <Form.Label>{translate("Geofence radius")} </Form.Label>
+              <Form.Label>{translate("Geofence_radius")} </Form.Label>
               <Form.Select
                 defaultValue={geofenceRadius}
                 value={geofenceRadius}
                 onChange={(e) => setGeofenceRadius(parseInt(e.target.value))}
                 disabled={true}
               >
-                <option value={500}>{translate("500 meters")}</option>
-                <option value={1000}>{translate("1000 meters")}</option>
-                <option value={1500}>{translate("1500 meters")}</option>
+                <option value={500}>{translate("500_meters")}</option>
+                <option value={1000}>{translate("1000_meters")}</option>
+                <option value={1500}>{translate("1500_meters")}</option>
               </Form.Select>
             </Col>
             <Col lg={6} className="my-3">
               <p className="model-text-details">
                 {translate(
-                  "The geofence radius is used to determine the location entries that are associated to this place."
+                  "The_geofence_radius_is_used_to_determine_the_location_entries_that_are_associated_to_this_place."
                 )}
               </p>
             </Col>
             <Col lg={6}>
               <Form.Group className="mb-3">
-                <Form.Label>{translate("Created by")}</Form.Label>
+                <Form.Label>{translate("Created_by")}</Form.Label>
                 <Form.Control
                   type="text"
                   placeholder=""
