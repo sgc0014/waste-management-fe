@@ -49,6 +49,14 @@ const Typography1 = styled(MuiTypography, {
   margin: '10px'
 }));
 
+const Typography2 = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== 'average'
+})(({ theme, average }) => ({
+  fontSize: '13px',
+  fontWeight: 700,
+  margin: '10px'
+}));
+
 function getStyles(name, personName, theme) {
   return {
     fontWeight:
@@ -70,7 +78,8 @@ export default function MultilevelPieChart({
   name,
   filterTitle,
   currentFilterStateData,
-  average = null
+  average = null,
+  current = null
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -174,7 +183,7 @@ export default function MultilevelPieChart({
         </MuiTypography>
         <MuiTypography variant="h5">{total}</MuiTypography>
         {(average !== null) && <Typography1 average={average} variant="h5">{'('}{average}{'%)'}</Typography1>}
-
+        {(average !== null) && (current !== null) && <Typography2>{'Average per day : '}{current}</Typography2>}
         <MuiTypography variant="body2" color="text.secondary">
           {filter && !!filter.length ? translate(`From ${filter}`) : ''}
 

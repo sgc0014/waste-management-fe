@@ -681,6 +681,12 @@ export const fetchAverageFilterData =
         const sizeAverageFilter = getPercentage(averageResponse?.data?.size?.curr, averageResponse?.data?.size?.prev)
         const colorAverageFilter = getPercentage(averageResponse?.data?.color?.curr, averageResponse?.data?.color?.prev)
         const capacityAverageFilter = getPercentage(averageResponse?.data?.capacity?.curr, averageResponse?.data?.capacity?.prev)
+        const binCurrPerDay = averageResponse?.data?.bin?.curr ?? null
+        const liftCurrPerDay = averageResponse?.data?.lift?.curr ?? null
+        const positionCurrPerDay = averageResponse?.data?.position?.curr ?? null
+        const sizeCurrPerDay = averageResponse?.data?.size?.curr ?? null
+        const colorCurrPerDay = averageResponse?.data?.color?.curr ?? null
+        const capacityCurrPerDay = averageResponse?.data?.capacity?.curr ?? null
 
         dispatch(fetchAverageFilterDataSuccess({
           binAverageFilter,
@@ -688,7 +694,13 @@ export const fetchAverageFilterData =
           positionAverageFilter,
           sizeAverageFilter,
           colorAverageFilter,
-          capacityAverageFilter
+          capacityAverageFilter,
+          binCurrPerDay,
+          liftCurrPerDay,
+          positionCurrPerDay,
+          sizeCurrPerDay,
+          colorCurrPerDay,
+          capacityCurrPerDay,
         }))
 
       } catch (error) {
@@ -698,7 +710,13 @@ export const fetchAverageFilterData =
           positionAverageFilter: null,
           sizeAverageFilter: null,
           colorAverageFilter: null,
-          capacityAverageFilter: null
+          capacityAverageFilter: null,
+          binCurrPerDay: null,
+          liftCurrPerDay: null,
+          positionCurrPerDay: null,
+          sizeCurrPerDay: null,
+          colorCurrPerDay: null,
+          capacityCurrPerDay: null,
         }))
       }
     };

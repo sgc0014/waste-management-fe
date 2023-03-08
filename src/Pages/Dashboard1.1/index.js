@@ -156,7 +156,13 @@ function Dashboard() {
     positionAverageFilter,
     sizeAverageFilter,
     colorAverageFilter,
-    capacityAverageFilter
+    capacityAverageFilter,
+    binCurrPerDay,
+    liftCurrPerDay,
+    positionCurrPerDay,
+    sizeCurrPerDay,
+    colorCurrPerDay,
+    capacityCurrPerDay,
   } = useSelector((state) => state.filterReducer);
   const colors = ['rgba(248, 189, 25, 0.6)', 'rgba(51, 204, 255, 0.6)', '#ffcccc', '#ccff66']
   const liftSource = {
@@ -172,7 +178,10 @@ function Dashboard() {
     data: liftData && liftData.map(el => {
       return { ...el, color: '#49ccff' }
     }),
-    average: liftAverageFilter ?? null
+    average: liftAverageFilter ?? null,
+    current:
+      liftCurrPerDay ?? null
+
   };
   const binSource = {
     chart: {
@@ -188,7 +197,10 @@ function Dashboard() {
     data: binData && binData.map(el => {
       return { ...el, color: '#f8bd19' }
     }),
-    average: binAverageFilter ?? null
+    average: binAverageFilter ?? null,
+    current:
+      binCurrPerDay ?? null
+
   };
   const positionSource = {
     chart: {
@@ -212,7 +224,9 @@ function Dashboard() {
       ,
       category: positionData.map((elem, index) => { return { ...elem, showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.category?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } }) } })
     }],
-    average: positionAverageFilter ?? null
+    average: positionAverageFilter ?? null,
+    current:
+      positionCurrPerDay ?? null
   };
   const colorSource = {
     chart: {
@@ -236,7 +250,9 @@ function Dashboard() {
 
       category: colorData.map((elem, index) => { return { ...elem, color: colors[index] ?? '#DDDDDD', showLabel: '1', category: elem?.category?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } }) } })
     }],
-    average: colorAverageFilter ?? null
+    average: colorAverageFilter ?? null,
+    current:
+      colorCurrPerDay ?? null
 
   };
   const sizeSource = {
@@ -261,7 +277,9 @@ function Dashboard() {
 
       category: sizeData.map((elem, index) => { return { ...elem, showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.category?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } }) } })
     }],
-    average: sizeAverageFilter ?? null
+    average: sizeAverageFilter ?? null,
+    current:
+      sizeCurrPerDay ?? null
 
   };
   const capacitySource = {
@@ -285,7 +303,9 @@ function Dashboard() {
       ,
       category: capacityData.map((elem, index) => { return { ...elem, showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.category?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } }) } })
     }],
-    average: capacityAverageFilter ?? null
+    average: capacityAverageFilter ?? null,
+    current:
+      capacityCurrPerDay ?? null
   };
 
 
@@ -345,6 +365,7 @@ function Dashboard() {
                 filterTitle={translate('Select Vechile')}
                 currentFilterStateData={selectedVechile}
                 average={liftSource?.average}
+                current={liftSource?.current}
               />
             </Grid>}
             {/* Total Bins */}
@@ -369,6 +390,7 @@ function Dashboard() {
                 filterTitle={'Select Vechile'}
                 currentFilterStateData={selectedVechile}
                 average={binSource?.average}
+                current={binSource?.current}
 
               />
             </Grid>}
@@ -393,6 +415,7 @@ function Dashboard() {
                 currentFilterStateData={selectBinPositionOptions}
                 type={'multilevel'}
                 average={positionSource?.average}
+                current={positionSource?.current}
 
               />
             </Grid>}
@@ -417,6 +440,7 @@ function Dashboard() {
                 currentFilterStateData={selectBinSizeOptions}
                 type={'multilevel'}
                 average={sizeSource?.average}
+                current={sizeSource?.current}
 
               />
             </Grid>}
@@ -441,6 +465,7 @@ function Dashboard() {
                 currentFilterStateData={selectBinColorOptions}
                 type={'multilevel'}
                 average={colorSource?.average}
+                current={colorSource?.current}
 
               />
             </Grid>}
@@ -465,6 +490,7 @@ function Dashboard() {
                 currentFilterStateData={selectedCapacityOptions}
                 type={'multilevel'}
                 average={capacitySource?.average}
+                current={capacitySource?.current}
 
               />
             </Grid>}
