@@ -1,12 +1,20 @@
 import React, { useEffect } from "react";
 
-import { Button, Nav, Dropdown, OverlayTrigger, Tooltip } from "react-bootstrap";
+import {
+  Button,
+  Nav,
+  Dropdown,
+  OverlayTrigger,
+  Tooltip,
+  Form,
+} from "react-bootstrap";
 import infoIcon from "../../assets/images/info.svg";
 import addIcon from "../../../src/assets/images/add.svg";
 import navigationBar from "../../../src/assets/images/global-navigation-bar.svg";
 import { logout } from "../../Redux/Action/authAction";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { translate } from "../../helpers/common";
 
 const Header = () => {
   const navigate = useNavigate();
@@ -20,7 +28,7 @@ const Header = () => {
   };
   const PlacesArray = [
     "Location",
-    "Location Type",
+    "Location_Type",
     "Location Group",
     "zones",
     "Zone Type",
@@ -55,12 +63,12 @@ const Header = () => {
     placesType = "Location";
     FirstheaderButton = { title: "Location Types", url: "/locationtypes" };
     SecondheaderButton = {
-      title: "Location Groups",
+      title: ("Location Groups"),
       url: "/locationtypegroup",
     };
   }
   if (window.location.pathname === "/locationtypes") {
-    placesType = "Location Type";
+    placesType = "Location_Type";
     FirstheaderButton = { title: "Location", url: "/location" };
     SecondheaderButton = {
       title: "Location Groups",
@@ -141,7 +149,6 @@ const Header = () => {
               <img src={navigationBar} alt="" />
             </Button>
             <div>
-
               <h3>
                 {placesType}{" "}
                 {window.location.pathname != "/myprofile" && "List"}
@@ -156,27 +163,28 @@ const Header = () => {
 
               <ul className="header-pagination">
                 {window.location.pathname != "/myprofile" &&
-                  window.location.pathname != "/generalSettings" ? (
+                window.location.pathname != "/generalSettings" ? (
                   <>
-                    {(placesType !== "Dashboard" && placesType !== "Reports") && (
+                    {placesType !== "Dashboard" && placesType !== "Reports" && (
                       <li>
                         <Nav.Link>
                           {ObjectsArray.indexOf(placesType) !== -1 ||
-                            CitiesArray.indexOf(placesType) !== -1
+                          CitiesArray.indexOf(placesType) !== -1
                             ? "Objects & Fields Properties"
                             : UsersArray.indexOf(placesType) !== -1
-                              ? "Users Management"
-                              : AdminDashArray.indexOf(placesType) !== -1
-                                ? "Admin Dashboard"
-                                : "Fleet & Customers Management"}
+                            ? "Users Management"
+                            : AdminDashArray.indexOf(placesType) !== -1
+                            ? "Admin Dashboard"
+                            : "Fleet_&_Customers_Management"}
                         </Nav.Link>
                       </li>
                     )}
                     {CitiesArray.indexOf(placesType) === -1 &&
-                      ObjectsArray.indexOf(placesType) === -1 &&
-                      UsersArray.indexOf(placesType) === -1 &&
-                      AdminDashArray.indexOf(placesType) === -1 &&
-                      (placesType !== "Dashboard" && placesType !== "Reports") ? (
+                    ObjectsArray.indexOf(placesType) === -1 &&
+                    UsersArray.indexOf(placesType) === -1 &&
+                    AdminDashArray.indexOf(placesType) === -1 &&
+                    placesType !== "Dashboard" &&
+                    placesType !== "Reports" ? (
                       <>
                         <li>/</li>
                         <li>
@@ -184,14 +192,14 @@ const Header = () => {
                             {PlacesArray.indexOf(placesType) !== -1
                               ? "Places"
                               : CustomersArray.indexOf(placesType) !== -1
-                                ? "Customers"
-                                : FleetsArray.indexOf(placesType) !== -1
-                                  ? "Fleet"
-                                  : ObjectsArray.indexOf(placesType) !== -1
-                                    ? "Objects"
-                                    : CitiesArray.indexOf(placesType) !== -1
-                                      ? "Cities"
-                                      : ""}
+                              ? "Customers"
+                              : FleetsArray.indexOf(placesType) !== -1
+                              ? "Fleet"
+                              : ObjectsArray.indexOf(placesType) !== -1
+                              ? "Objects"
+                              : CitiesArray.indexOf(placesType) !== -1
+                              ? "Cities"
+                              : ""}
                           </Nav.Link>
                         </li>
                       </>
@@ -204,7 +212,9 @@ const Header = () => {
                     <Nav.Link>User Account</Nav.Link>
                   </li>
                 )}
-                {(placesType !== "Dashboard" && placesType !== "Reports") && <li>/</li>}
+                {placesType !== "Dashboard" && placesType !== "Reports" && (
+                  <li>/</li>
+                )}
                 <li>
                   <Nav.Link>{placesType}</Nav.Link>
                 </li>
@@ -212,20 +222,20 @@ const Header = () => {
             </div>
           </div>
           {window.location.pathname != "/dashboard" &&
-            window.location.pathname != "/users" &&
-            window.location.pathname != "/roles" &&
-            window.location.pathname != "/cities" &&
-            FirstheaderButton?.title ? (
+          window.location.pathname != "/users" &&
+          window.location.pathname != "/roles" &&
+          window.location.pathname != "/cities" &&
+          FirstheaderButton?.title ? (
             <div className="view-zones">
               <Nav.Link onClick={() => navigate(FirstheaderButton?.url)}>
                 <Button className="btn view-header-btn">
-                  View {FirstheaderButton?.title}
+                  {translate("View")} {translate(FirstheaderButton?.title)}
                 </Button>
               </Nav.Link>
               {SecondheaderButton?.title ? (
                 <Nav.Link onClick={() => navigate(SecondheaderButton?.url)}>
                   <Button className="btn view-header-btn">
-                    View {SecondheaderButton?.title}
+                    {translate("View")} {SecondheaderButton?.title}
                   </Button>
                 </Nav.Link>
               ) : (
@@ -236,7 +246,29 @@ const Header = () => {
             ""
           )}
         </div>
-
+        {/* <Form.Select
+          onChange={(e) => {
+            localStorage.setItem("language", e?.target?.value);
+            window.location.reload();
+          }}
+          style={{ width: "100px" }}
+        >
+          <option
+            value="en"
+            selected={
+              localStorage.getItem("language") === "en" ||
+              !localStorage.getItem("language")
+            }
+          >
+            English
+          </option>
+          <option
+            value="he"
+            selected={localStorage.getItem("language") === "he"}
+          >
+            עברית
+          </option>
+        </Form.Select> */}
         <div className="header-right-items d-flex align-items-end">
           {/* {window.location.pathname === "/dashboard" ? (
             <div className="dashboard-header-right me-2">

@@ -23,25 +23,58 @@ import {
   GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_START,
   GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_ERROR,
   GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_SUCCESS,
+
+  GET_ALL_VEHICLE_GROUPS_REQUEST_FAIL,
+  GET_ALL_VEHICLE_REQUEST_FAIL,
+  GET_VEHICLE_SCHEDULE,
 } from "./types.js";
 
 // Get all vehicles
 export const getAllVehicles = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
-  let baseurl = `/fleet/allVehicles/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``);
+  const pageNo = (page - 1) * page_size;
+  let baseurl =
+    `/fleet/allVehicles/?` +
+    queryString +
+    (searchString ? `&q=${searchString}` : ``) +
+    (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
   axios
     .get(baseurl)
     .then((response) => dispatch(getAllVehiclesResponse(response.data)));
+}
+
+export const getAllVehicleByCustomer = (customerIds = []) => (dispatch) => {
+  let baseurl = `/fleet/allVehicleByCustomer/${customerIds.join(",")}`;
+  axios
+    .get(baseurl)
+    .then((response) => dispatch(getAllVehiclesResponse(response.data)))
+    .catch((error) => ({ type: GET_ALL_VEHICLE_REQUEST_FAIL, payload: error.response }));
 }
 
 export const getAllVehiclesResponse = (allVehicles) => {
   return { type: GET_ALL_VEHICLES, payload: allVehicles };
 };
 
-// Get all vehicle groups
-export const getAllVehicleGroups = (page, page_size, queryString = "", searchString = "") => (dispatch) =>
+// Get all vehicle groups by customer
+export const getAllVehicleGroupByCustomer = (customerIds = []) => (dispatch) =>
   axios
-    .get(`/fleet/allVehicleGroup/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page && page_size) ? `&page=${page}&page_size=${page_size}` : ``))
+    .get(`/fleet/allVehicleGroupByCustomer/${customerIds.join(",")}`)
+    .then((response) => {
+      dispatch(getAllVehicleGroupsResponse(response.data))
+    })
+    .catch((error) => ({ type: GET_ALL_VEHICLE_GROUPS_REQUEST_FAIL, payload: error.response }));
+
+// Get all vehicle groups
+export const getAllVehicleGroups = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
+  const pageNo = (page - 1) * page_size;
+  axios
+    .get(
+      `/fleet/allVehicleGroup/?` +
+      queryString +
+      (searchString ? `&q=${searchString}` : ``) +
+      (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
+    )
     .then((response) => dispatch(getAllVehicleGroupsResponse(response.data)));
+}
 
 export const getAllVehicleGroupsResponse = (allVehicleGroups) => {
   return { type: GET_ALL_VEHICLE_GROUPS, payload: allVehicleGroups };
@@ -83,7 +116,7 @@ export const getSingleVehicleGroupsResponse = (singleVehicleGroup) => {
 // Update single vehicle group
 export const updateSingleVehicleGroup = (data, id) => (dispatch) =>
   axios
-    .put(`/fleet/accessSingleVehicleGroup/${id}`, data)
+    .put(`/fleet/updateSingleVehicleGroup/${id}`, data)
     .then((response) =>
       dispatch(getSingleUpdatedVehicleResponse(response.status))
     );
@@ -98,7 +131,7 @@ export const getSingleUpdatedVehicleResponse = (SingleVehicleGroup) => {
 //delete single vehicle group
 export const deleteSingleVehicleGroup = (id) => (dispatch) =>
   axios
-    .delete(`/fleet/accessSingleVehicleGroup/${id}`)
+    .delete(`/fleet/deleteSingleVehicleGroup/${id}`)
     .then((response) => dispatch(deletedSingleVehicleGroupResponse(response)));
 
 export const deletedSingleVehicleGroupResponse = (deletedVehicle) => {
@@ -143,13 +176,13 @@ const updateVehicleError = (error) => ({
 export const updateVehicle = (data, id) => (dispatch) => {
   dispatch(updateVehicleRequest())
   axios
-    .patch(`/fleet/accessSingleVehicle/${id}`, data)
+    .patch(`/fleet/updateSingleVehicle/${id}`, data)
     .then((response) => {
       if (response.status === 200) {
-        dispatch(getSingleVehicleUpdateResponse(response.status))
-      } else dispatch(updateVehicleError(response))
+        dispatch(getSingleVehicleUpdateResponse(response.status));
+      } else dispatch(updateVehicleError(response));
     })
-    .catch((error) => dispatch(updateVehicleError(error.response)))
+    .catch((error) => dispatch(updateVehicleError(error.response)));
 }
 
 export const getSingleVehicleUpdateResponse = (SingleVehicle) => {
@@ -197,7 +230,7 @@ export const AddVehicle = (data) => (dispatch) => {
 //delete single vehicle
 export const deleteSingleVehicle = (id) => (dispatch) =>
   axios
-    .delete(`/fleet/accessSingleVehicle/${id}`)
+    .delete(`/fleet/deleteSingleVehicle/${id}`)
     .then((response) => dispatch(deletedSingleVehicle(response)));
 
 export const deletedSingleVehicle = (deletedVehicle) => {
@@ -282,4 +315,13 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: DELETE_SINGLE_VEHICLE_GROUPS, payload: {} }),
     dispatch({ type: DELETE_MULTIPLE_VEHICLE_GROUPS, payload: {} }),
   ]);
+};
+
+export const getVehicalSchedules = () => (dispatch) =>
+axios
+  .get(`/fleet/getVehicleSchedules/`)
+  .then((response) => dispatch(getVehicalSchedulesResponse(response?.data?.results)));
+
+export const getVehicalSchedulesResponse = (vehicleSchedule) => {
+return { type: GET_VEHICLE_SCHEDULE, payload: vehicleSchedule };
 };

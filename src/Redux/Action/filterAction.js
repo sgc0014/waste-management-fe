@@ -32,6 +32,7 @@ import {
   FILTER_REPORT_START,
   FILTER_REPORT_SUCCESS,
   FILTER_START,
+  GET_VEHICLE_SCHEDULE,
   REMOVE_FILTER_DATA,
   RESET_FILTER,
   SELECT_FAVORITE,
@@ -235,7 +236,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   try {
 
     const endpoint = 'http://150.136.100.81:8000/api/';
-
+    
     const userFilterData = await axios.get(
       endpoint + `user/user_live_data/`
     );
@@ -279,7 +280,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       })
     );
   } catch (error) {
-    console.log('error', error);
     dispatch(fetchDefaultFail());
   }
 };
@@ -585,7 +585,6 @@ export const filterStart = () => async (dispatch, getState) => {
 
         return { ...el, lat: Number(latLngData?.lat), lng: Number(latLngData?.lng), GPSLAT_POLYGON: Number(latLngData?.lat), GPSLNG_POLYGON: Number(latLngData?.lng) };
       })
-    console.log('finalData', finalData)
 
     dispatch(fetchMapCluster(finalData));
 
@@ -1123,6 +1122,3 @@ export const fetchWasteBinMore =
         dispatch(fetchFavoriteDashboardFail(error));
       }
     };
-
-
-

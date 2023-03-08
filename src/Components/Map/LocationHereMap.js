@@ -27,8 +27,8 @@ function LocationHereMap(props) {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(showPosition);
     } else {
-      // x.innerHTML = "Geolocation is not supported by this browser.";
-      alert("Geolocation is not supported by this browser.");
+      // x.innerHTML = "Geolocation_is_not_supported_by_this_browser.";
+      alert("Geolocation_is_not_supported_by_this_browser.");
     }
   };
 

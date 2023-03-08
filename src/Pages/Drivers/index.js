@@ -27,14 +27,19 @@ import { useDispatch, useSelector } from "react-redux";
 import {
   saveDriver,
   getDrivers,
-  setInitialVal,
+  // setInitialVal,
   getSingleDriver,
   deleteSingleDriver,
   updateSingleDriver,
   deleteMultipleDriver,
   getAllCreatedByOfDriver,
+  getAllDriverByCustomer,
+  setInitialVal,
 } from "../../Redux/Action/driverAction";
-import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
+import {
+  getAllVehicleByCustomer,
+  getAllVehicles,
+} from "../../Redux/Action/fleetAction.js";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
@@ -43,6 +48,7 @@ import useDebounce from "../../Components/useDebounce/useDebounce";
 let PageSize = 10;
 
 function Drivers() {
+  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
   const dispatch = useDispatch();
   const browserLocation = useLocation();
   const { allCustomer } = useSelector((state) => state.userReducer);
@@ -93,10 +99,10 @@ function Drivers() {
   const [VehicleCreatedByFilter, setVehicleCreatedByFilter] = useState([]);
 
   const [currentPage, setCurrentPage] = useState(1);
-  const [queryString, setQueryString] = useState("")
-  const [searchString, setSearchString] = useState("")
-  const [paginationMode, setPaginationMode] = useState("")
-  const debouncedSearch = useDebounce(searchString, 600)
+  const [queryString, setQueryString] = useState("");
+  const [searchString, setSearchString] = useState("");
+  const [paginationMode, setPaginationMode] = useState("");
+  const debouncedSearch = useDebounce(searchString, 600);
 
   const { allVehicle } = useSelector((state) => state.fleetReducer);
   const {
@@ -107,13 +113,18 @@ function Drivers() {
     SuccessDeleteDriver,
     addNewDriverError,
     currentAction,
-    createdByOfDriverList
+    createdByOfDriverList,
   } = useSelector((state) => state.driverReducer);
-  const { total = 0, page = 1 } = allDrivers
-  console.log('createdByOfDriverList', createdByOfDriverList)
+  const { total = 0, page = 1 } = allDrivers;
+
+  useEffect(() => {
+    dispatch(getAllVehicles());
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
+  }, [])
+
   useEffect(() => {
     dispatch(getDrivers(1, PageSize, "", debouncedSearch));
-    setPaginationMode("search")
+    setPaginationMode("search");
     // dispatch(getAllVehicles());
     // dispatch(getAllCustomers());
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -121,18 +132,18 @@ function Drivers() {
 
   const hanldePageChange = (page) => {
     if (page !== currentPage) {
-      setCurrentPage(page)
+      setCurrentPage(page);
       if (paginationMode === "search") {
         dispatch(getDrivers(page, PageSize, "", searchString));
-        return
+        return;
       }
       if (paginationMode === "filter") {
         dispatch(getDrivers(page, PageSize, queryString, ""));
-        return
+        return;
       }
       dispatch(getDrivers(page, PageSize));
     }
-  }
+  };
 
   // start update driver
   const editDriver = (id, DriverData) => {
@@ -157,9 +168,14 @@ function Drivers() {
     DriverData.vehicle = tempVehicle;
 
     let tempCusomer = [];
-    EditDriverCustomer &&
+    if (!CheckIsItAccessible("assignCustomer", "customer")) {
+      singleDriver?.customer?.map((data) => tempCusomer.push(data.id));
+    } else {
       EditDriverCustomer?.map((data) => tempCusomer.push(data.id));
-    DriverData.customer = tempCusomer;
+    }
+    if (tempCusomer.length) {
+      DriverData.customer = tempCusomer;
+    }
     setEditDriverModalShow(false);
     setViewDriverModalShow(false);
     dispatch(updateSingleDriver(id, DriverData));
@@ -173,6 +189,7 @@ function Drivers() {
       setViewDriverModalShow(false);
       setDriverID("");
       dispatch(setInitialVal());
+      dispatch(getDrivers(page, PageSize, ""));
       setDriverData({
         email: "",
         first_name: "",
@@ -181,7 +198,6 @@ function Drivers() {
         work_status: "Off Work",
         vehicle: [],
       });
-      dispatch(getDrivers());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [updatedDriver]);
   // end update driver
@@ -194,13 +210,13 @@ function Drivers() {
   useEffect(() => {
     if (deletedDriver === 204) {
       toast.success("Driver Deleted Successfully");
-      dispatch(getDrivers());
+      dispatch(getDrivers(page, PageSize, ""));
       setEditDriverModalShow(false);
       setDeleteDriverModalShow(false);
       setViewDriverModalShow(false);
       setEditDriverModalShow(false);
       setDriverID("");
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       setDriverData({
         email: "",
         first_name: "",
@@ -239,7 +255,8 @@ function Drivers() {
 
     setDriverID(driver_id);
     dispatch(getSingleDriver(driver_id));
-    dispatch(getAllCustomers());
+    CheckIsItAccessible("assignCustomer", "customer") &&
+      dispatch(getAllCustomers());
   };
 
   useEffect(() => {
@@ -356,7 +373,7 @@ function Drivers() {
     //   requiredCheck = true;
     // }
     dispatch(saveDriver(DriverData));
-
+    setCurrentPage(1);
     // addDriverHandleClose()
   };
 
@@ -377,8 +394,8 @@ function Drivers() {
       } else {
         addDriverHandleClose();
       }
-      dispatch(getDrivers());
-      dispatch(setInitialVal());
+      dispatch(getDrivers(page, PageSize, ""));
+      // dispatch(setInitialVal());
     }
     if (currentAction === "ADD_DRIVER_ERROR") {
       if (addNewDriverError?.data?.hasOwnProperty("detail")) {
@@ -427,12 +444,14 @@ function Drivers() {
   const handleAllChange = (e) => {
     let newDatas = [];
     allDrivers?.results?.forEach((data) => {
-      if (CheckboxList.length > 0) {
-        newDatas = CheckboxList?.forEach((Checkbox) => {
-          return { ...Checkbox, [data.id]: e.target.checked };
-        });
-      } else {
-        newDatas = { ...newDatas, [data.id]: e.target.checked };
+      if (data.disable_action === false) {
+        if (CheckboxList.length > 0) {
+          newDatas = CheckboxList?.forEach((Checkbox) => {
+            return { ...Checkbox, [data.id]: e.target.checked };
+          });
+        } else {
+          newDatas = { ...newDatas, [data.id]: e.target.checked };
+        }
       }
     });
     setCheckboxList(newDatas);
@@ -449,7 +468,7 @@ function Drivers() {
 
   /* end checkbox */
 
-  useEffect(() => { setCurrentPage(page) }, [allDrivers])
+  // useEffect(() => { setCurrentPage(page) }, [allDrivers])
 
   const handleMultipleDriverDelete = () => {
     const Ids = SelectedLocationGroup.join(",");
@@ -458,9 +477,9 @@ function Drivers() {
 
   useEffect(() => {
     if (SuccessDeleteDriver === 204) {
-      dispatch(getDrivers());
+      dispatch(getDrivers(page, PageSize, ""));
       setShowMultipleDeleteModal(false);
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success("Drivers Deleted Successfully");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -483,22 +502,21 @@ function Drivers() {
     CustomersFilter &&
       CustomersFilter?.map((data) => tempCustomers.push(data.id));
     let tempCities = [];
-    FilterVehicles &&
-      FilterVehicles?.map((data) => tempCities.push(data.id));
+    FilterVehicles && FilterVehicles?.map((data) => tempCities.push(data.id));
     let queryString = "";
     if (FilterVehicleStatus !== "") {
-      queryString += '&work_status=' + FilterVehicleStatus;
+      queryString += "&work_status=" + FilterVehicleStatus;
     }
     if (tempCities.length > 0) {
-      queryString += '&vehicle=' + tempCities.join(",");
+      queryString += "&vehicle=" + tempCities.join(",");
     }
     if (CreatedByFilter !== "") {
-      queryString += '&created_by=' + CreatedByFilter;
+      queryString += "&created_by=" + CreatedByFilter;
     }
     if (tempCustomers.length > 0) {
-      queryString += '&customer=' + tempCustomers.join(",");
+      queryString += "&customer=" + tempCustomers.join(",");
     }
-    setQueryString(queryString)
+    setQueryString(queryString);
     dispatch(getDrivers(1, PageSize, queryString));
     setShowFilterModal1(false);
   };
@@ -506,11 +524,26 @@ function Drivers() {
   const handleShowFilter = () => {
     if (!showFilterModal1) {
       setShowFilterModal1(true);
-      dispatch(getAllCustomers());
-      dispatch(getAllVehicles())
-      dispatch(getAllCreatedByOfDriver())
+      CheckIsItAccessible("assignCustomer", "customer") &&
+        dispatch(getAllCustomers());
+      dispatch(getAllVehicles());
+      dispatch(getAllCreatedByOfDriver());
     } else setShowFilterModal1(false);
-  }
+  };
+
+  useEffect(() => {
+    if (Customers && Customers.length) {
+      const customerIds = Customers.map((customer) => customer.id);
+      dispatch(getAllVehicleByCustomer(customerIds));
+    }
+  }, [Customers]);
+
+  useEffect(() => {
+    if (EditDriverCustomer && EditDriverCustomer.length) {
+      const customerIds = EditDriverCustomer.map((customer) => customer.id);
+      dispatch(getAllVehicleByCustomer(customerIds));
+    }
+  }, [EditDriverCustomer]);
 
   return (
     <LayoutContainer>
@@ -536,7 +569,9 @@ function Drivers() {
                         type="search"
                         value={searchString}
                         placeholder="Search Drivers"
-                        onChange={(e) => setSearchString(e.target.value.toLowerCase())}
+                        onChange={(e) =>
+                          setSearchString(e.target.value.toLowerCase())
+                        }
                       />
                     </Form.Group>
                     {/* <Button
@@ -562,16 +597,25 @@ function Drivers() {
                           </div>
                           <div className="filter-body filterScroll">
                             <Row>
-                              <Col lg={12}>
-                                <Form.Label>Customer(s)</Form.Label>
-                                <CustomMultiSelect
-                                  options={CustomersOptions}
-                                  displayValue="name"
-                                  selectedValues={CustomersFilter}
-                                  onSelect={(data) => setCustomersFilter(data)}
-                                  onRemove={(data) => setCustomersFilter(data)}
-                                />
-                              </Col>
+                              {CheckIsItAccessible(
+                                "assignCustomer",
+                                "customer"
+                              ) && (
+                                <Col lg={12}>
+                                  <Form.Label>Customer(s)</Form.Label>
+                                  <CustomMultiSelect
+                                    options={CustomersOptions}
+                                    displayValue="name"
+                                    selectedValues={CustomersFilter}
+                                    onSelect={(data) =>
+                                      setCustomersFilter(data)
+                                    }
+                                    onRemove={(data) =>
+                                      setCustomersFilter(data)
+                                    }
+                                  />
+                                </Col>
+                              )}
                               <Col lg={12}>
                                 <Form.Label>Vehicle</Form.Label>
                                 <CustomMultiSelect
@@ -585,7 +629,9 @@ function Drivers() {
                               <Col lg={12}>
                                 <Form.Label>Status</Form.Label>
                                 <Form.Select
-                                  onChange={(e) => setFilterVehicleStatus(e.target.value)}
+                                  onChange={(e) =>
+                                    setFilterVehicleStatus(e.target.value)
+                                  }
                                   defaultValue={FilterVehicleStatus}
                                   value={FilterVehicleStatus}
                                 >
@@ -618,12 +664,16 @@ function Drivers() {
                             <div className="model-footer-right">
                               <button
                                 type="button"
-                                class="btn-null btn"
+                                className="btn-null btn"
                                 onClick={() => setShowFilterModal1(false)}
                               >
                                 Cancel
                               </button>
-                              <button type="button" class="btn-fill btn" onClick={() => applyFilter()}>
+                              <button
+                                type="button"
+                                className="btn-fill btn"
+                                onClick={() => applyFilter()}
+                              >
                                 Apply
                               </button>
                             </div>
@@ -677,7 +727,7 @@ function Drivers() {
                           <Button
                             className="btn-fill"
                             variant=""
-                            onClick={() => { }}
+                            onClick={() => {}}
                           >
                             Apply
                           </Button>
@@ -700,27 +750,26 @@ function Drivers() {
                         </Button>
                       </div>
                     ) : (
-                      CheckIsItAccessible("add", "driver") && (
-                        <Button
-                          variant=""
-                          className="btn btn-fill"
-                          onClick={() => {
-                            addDriverHandleShow();
-                            setDriverData({
-                              email: "",
-                              first_name: "",
-                              last_name: "",
-                              phone: "",
-                              work_status: "Off Work",
-                              vehicle: [],
-                            });
-                            dispatch(getAllVehicles());
-                            dispatch(getAllCustomers());
-                          }}
-                        >
-                          <MdOutlineAdd /> Add Driver
-                        </Button>
-                      )
+                      !isExpired
+                      && CheckIsItAccessible("add", "driver")
+                      && <Button
+                        variant=""
+                        className="btn btn-fill"
+                        onClick={() => {
+                          addDriverHandleShow();
+                          setDriverData({
+                            email: "",
+                            first_name: "",
+                            last_name: "",
+                            phone: "",
+                            work_status: "Off Work",
+                            vehicle: [],
+                          });
+                        }}
+                      >
+                        <MdOutlineAdd /> Add Driver
+                      </Button>
+
                     )}
 
                     <Modal
@@ -819,6 +868,25 @@ function Drivers() {
                               </Form.Group>
                             </Col>
                             <Col lg={12}>
+                              {CheckIsItAccessible(
+                                "assignCustomer",
+                                "customer"
+                              ) && (
+                                <>
+                                  <br />
+                                  <Form.Group className="" controlId="">
+                                    <Form.Label>Assign Customer(s)</Form.Label>
+                                    <CustomMultiSelect
+                                      options={CustomersOptions}
+                                      displayValue="name"
+                                      selectedValues={Customers}
+                                      onSelect={(data) => setCustomers(data)}
+                                      onRemove={(data) => setCustomers(data)}
+                                      // disable={ActionType=='view'}
+                                    />
+                                  </Form.Group>
+                                </>
+                              )}
                               <Form.Group className="" controlId="">
                                 <Form.Label>Assign Vehicle(s)</Form.Label>
                                 <div className="custom-search">
@@ -831,25 +899,6 @@ function Drivers() {
                                   />
                                 </div>
                               </Form.Group>
-                              {CheckIsItAccessible(
-                                "assignCustomer",
-                                "zone_group"
-                              ) && (
-                                  <>
-                                    <br />
-                                    <Form.Group className="" controlId="">
-                                      <Form.Label>Assign Customer(s)</Form.Label>
-                                      <CustomMultiSelect
-                                        options={CustomersOptions}
-                                        displayValue="name"
-                                        selectedValues={Customers}
-                                        onSelect={(data) => setCustomers(data)}
-                                        onRemove={(data) => setCustomers(data)}
-                                      // disable={ActionType=='view'}
-                                      />
-                                    </Form.Group>
-                                  </>
-                                )}
                             </Col>
                           </Row>
                         </Form>
@@ -910,14 +959,16 @@ function Drivers() {
                           <>
                             <tr>
                               <td>
-                                <Form.Check
-                                  className="table-check-box"
-                                  aria-label="option 1"
-                                  onChange={(e) =>
-                                    handleSingleChecked(e, data.id)
-                                  }
-                                  checked={CheckboxList[data.id]}
-                                />
+                                {data.disable_action === false && (
+                                  <Form.Check
+                                    className="table-check-box"
+                                    aria-label="option 1"
+                                    onChange={(e) =>
+                                      handleSingleChecked(e, data.id)
+                                    }
+                                    checked={CheckboxList[data.id]}
+                                  />
+                                )}
                               </td>
                               <td>
                                 <p className="driver-name">
@@ -940,7 +991,7 @@ function Drivers() {
                               <td>{data?.created_by?.username}</td>
                               <td>
                                 <p className="date-data">
-                                  {moment(data.updatedAt).format(
+                                  {moment(data.updated_at).format(
                                     "DD-MM-YYYY hh:mm:ss"
                                   )}
                                 </p>
@@ -963,10 +1014,8 @@ function Drivers() {
                                         View
                                       </Dropdown.Item>
                                     )}
-                                    {CheckIsItAccessible(
-                                      "edit",
-                                      "driver"
-                                    ) && (
+                                    {data.disable_action === false &&
+                                      CheckIsItAccessible("edit", "driver") && (
                                         <Dropdown.Item
                                           onClick={() => {
                                             EditViewGroup("edit", data.id);
@@ -975,10 +1024,11 @@ function Drivers() {
                                           Edit
                                         </Dropdown.Item>
                                       )}
-                                    {CheckIsItAccessible(
-                                      "delete",
-                                      "driver"
-                                    ) && (
+                                    {data.disable_action === false &&
+                                      CheckIsItAccessible(
+                                        "delete",
+                                        "driver"
+                                      ) && (
                                         <Dropdown.Item
                                           onClick={() => {
                                             EditViewGroup("delete", data.id);
@@ -1113,6 +1163,22 @@ function Drivers() {
                 <Row>
                   {!viewAction && editAction ? (
                     <Col lg={12}>
+                      {CheckIsItAccessible("assignCustomer", "customer") && (
+                        <>
+                          <Form.Group className="" controlId="">
+                            <Form.Label>Assign Customer(s)</Form.Label>
+                            <CustomMultiSelect
+                              options={CustomersOptions}
+                              displayValue="name"
+                              selectedValues={EditDriverCustomer}
+                              onSelect={(data) => setEditDriverCustomer(data)}
+                              onRemove={(data) => setEditDriverCustomer(data)}
+                              disable={viewAction}
+                            />
+                          </Form.Group>
+                          <br />
+                        </>
+                      )}
                       <Form.Group className="" controlId="">
                         <Form.Label>Assign Vehicle(s)</Form.Label>
                         <div className="custom-search">
@@ -1125,22 +1191,6 @@ function Drivers() {
                           />
                         </div>
                       </Form.Group>
-                      {CheckIsItAccessible("assignCustomer", "zone_group") && (
-                        <>
-                          <br />
-                          <Form.Group className="" controlId="">
-                            <Form.Label>Assign Customer(s)</Form.Label>
-                            <CustomMultiSelect
-                              options={CustomersOptions}
-                              displayValue="name"
-                              selectedValues={EditDriverCustomer}
-                              onSelect={(data) => setEditDriverCustomer(data)}
-                              onRemove={(data) => setEditDriverCustomer(data)}
-                              disable={viewAction}
-                            />
-                          </Form.Group>
-                        </>
-                      )}
                     </Col>
                   ) : (
                     ""
@@ -1189,8 +1239,8 @@ function Drivers() {
                 </Button>
               )}
               {viewAction &&
-                !editAction &&
-                CheckIsItAccessible("edit", "driver") ? (
+              !editAction &&
+              CheckIsItAccessible("edit", "driver") ? (
                 <Button
                   className="btn-fill"
                   variant=""

@@ -1,4 +1,5 @@
 import { Button, Modal } from "react-bootstrap";
+import { translate } from "../../helpers/common";
 
 export default function DeleteAllLocationModel(props) {
   return (
@@ -9,11 +10,11 @@ export default function DeleteAllLocationModel(props) {
     >
       <Modal.Header closeButton>
         {" "}
-        <Modal.Title>Delete Location</Modal.Title>
+        <Modal.Title>{translate("Delete_Location")}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         {" "}
-        Are you sure you want to delete all selected Location?
+        {translate("Are_you_sure_you_want_to_delete_all_selected_Location?")}
       </Modal.Body>
       <Modal.Footer>
         <Button
@@ -22,7 +23,7 @@ export default function DeleteAllLocationModel(props) {
           onClick={props?.handleMultipleDeleteModalClose}
         >
           {" "}
-          Cancel
+          {translate("Cancel")}
         </Button>
         <Button
           variant=""
@@ -30,7 +31,7 @@ export default function DeleteAllLocationModel(props) {
           onClick={props?.handleMultipleLocationDelete}
         >
           {" "}
-          Delete
+          {translate("Delete")}
         </Button>
       </Modal.Footer>
     </Modal>

@@ -45,6 +45,7 @@ import useDebounce from "../../Components/useDebounce/useDebounce.js";
 
 let PageSize = 10;
 function Customers() {
+  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
   const browserLocation = useLocation();
   const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
@@ -60,9 +61,9 @@ function Customers() {
     SingleCustomer,
     successUpdatedCustomer,
     successAddCustomerType,
-    createdByCustomerList
+    createdByCustomerList,
   } = useSelector((state) => state.userReducer);
-  const { total = 0, page = 1 } = allCustomer
+  const { total = 0, page = 1 } = allCustomer;
   const { allCity } = useSelector((state) => state.cityReducer);
 
   // const [showFilterModal, setshowFilterModal] = useState(false);
@@ -93,12 +94,11 @@ function Customers() {
   const [CustomerCreatedByFilter, setCustomerCreatedByFilter] = useState([]);
   const [FilteredCustomers, setFilteredCustomers] = useState([]);
 
-
   const [currentPage, setCurrentPage] = useState(1);
-  const [queryString, setQueryString] = useState("")
-  const [searchString, setSearchString] = useState("")
-  const [paginationMode, setPaginationMode] = useState("")
-  const debouncedSearch = useDebounce(searchString, 600)
+  const [queryString, setQueryString] = useState("");
+  const [searchString, setSearchString] = useState("");
+  const [paginationMode, setPaginationMode] = useState("");
+  const debouncedSearch = useDebounce(searchString, 600);
 
   const deleteModalHandleClose = () => deleteModaSetShow(false);
   const deleteModalhandleShow = () => deleteModaSetShow(true);
@@ -276,9 +276,11 @@ function Customers() {
       toast.success("Customer deleted successfully");
       dispatch(getAllCustomers(1, PageSize));
       handleMultipleDeleteModalClose();
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
-    } // eslint-disable-next-line react-hooks/exhaustive-deps
+    } else if (successDeleteSelectedCustomer === 500) {
+      toast.error("Something went wrong!!");
+    }  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successDeleteSelectedCustomer]);
 
   useEffect(() => {
@@ -286,22 +288,24 @@ function Customers() {
       toast.success("Customer deleted successfully");
       deleteModalHandleClose();
       dispatch(getAllCustomers(1, PageSize));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       handleClose();
+    } else if (successDeleteCustomer === 500) {
+      toast.error("Something went wrong!!");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successDeleteCustomer]);
 
   useEffect(() => {
-    dispatch(getAllCustomers(1, PageSize, "", debouncedSearch));
-    setPaginationMode("search")
+    dispatch(getAllCustomers(1, PageSize, queryString, debouncedSearch));
+    setPaginationMode("search");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, browserLocation]);
 
   useEffect(() => {
-    dispatch(getAllCreatedByCustomer())
+    dispatch(getAllCreatedByCustomer());
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, []);
 
   const validateCustomerDetails = (customerProps) => {
     const { CustName, CustType, CustUserName, CustMobile, CustEmail } =
@@ -330,7 +334,7 @@ function Customers() {
   };
   const handleSaveCustomer = (buttonType) => {
     setButtonType(buttonType);
-    const validateStatus=validateCustomerDetails({
+    const validateStatus = validateCustomerDetails({
       CustName,
       CustType,
       CustUserName,
@@ -354,14 +358,17 @@ function Customers() {
       zones: tempZones,
       zone_group: tempZoneGroups,
     };
-    validateStatus && dispatch(AddCustomer(customerData));
+    if (validateStatus) {
+      dispatch(AddCustomer(customerData));
+      setCurrentPage(1);
+    }
   };
 
   useEffect(() => {
     if (successAddCustomer?.status === 201) {
       toast.success("Customer create successfully");
       dispatch(getAllCustomers(1, PageSize));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       if (ButtonType === "save") {
         handleClose();
@@ -378,15 +385,18 @@ function Customers() {
       }
     } else if (successAddCustomer?.status === 409) {
       toast.error(successAddCustomer.data);
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
     } else if (successAddCustomer?.status === 403) {
       toast.error(successAddCustomer.data);
-      // dispatch(setInitialVal());
+      // // dispatch(setInitialVal());
+    }
+    else if (successAddCustomer?.status === 500) {
+      toast.error("Something went wrong!!");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddCustomer]);
 
   const handleUpdateCustomer = () => {
-    const validateStatus=validateCustomerDetails({
+    const validateStatus = validateCustomerDetails({
       CustName,
       CustType,
       CustUserName,
@@ -417,17 +427,22 @@ function Customers() {
     if (successUpdatedCustomer === 200) {
       toast.success("Customer updated successfully");
       dispatch(getAllCustomers(1, PageSize));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       clearAllCheckbox();
       handleClose();
+    } else if (successUpdatedCustomer === 500) {
+      toast.error("Something went wrong!!");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successUpdatedCustomer]);
 
   useEffect(() => {
-    if (successAddCustomerType === 201) {
+    if (successAddCustomerType.status === 201) {
       toast.success("Customer type created successfully");
       dispatch(getAllCustomerTypes());
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
+    }
+    else if (successDeleteSelectedCustomer === 500) {
+      toast.error("Something went wrong!!");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successAddCustomerType]);
 
@@ -439,11 +454,11 @@ function Customers() {
 
   const handleSearch = (search) => {
     let value = search.toLowerCase();
-    setSearchString(value)
-  }
+    setSearchString(value);
+  };
 
   useEffect(() => {
-    setCurrentPage(page)
+    setCurrentPage(page);
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
     if (allCustomer?.results?.length > 0) {
@@ -464,40 +479,32 @@ function Customers() {
   }, [allCustomer]);
 
   const applyFilter = (event) => {
-    setPaginationMode("filter")
+    setPaginationMode("filter");
     let queryString = "";
     if (CreatedByFilter !== "") {
-      queryString += '&created_by=' + CreatedByFilter;
+      queryString += "&created_by=" + CreatedByFilter;
     }
     if (LocationTypeFilter != "") {
-      queryString += '&customer_type=' + LocationTypeFilter;
+      queryString += "&customer_type=" + LocationTypeFilter;
     }
-    setQueryString(queryString)
-    dispatch(getAllCustomers(1, PageSize, queryString));
+    setQueryString(queryString);
+    dispatch(getAllCustomers(1, PageSize, queryString, searchString));
     setFilterModal(false);
   };
 
   const hanldePageChange = (page) => {
     if (page !== currentPage) {
-      setCurrentPage(page)
-      if (paginationMode === "search") {
-        dispatch(getAllCustomers(page, PageSize, "", searchString));
-        return
-      }
-      if (paginationMode === "filter") {
-        dispatch(getAllCustomers(page, PageSize, queryString, ""));
-        return
-      }
-      dispatch(getAllCustomers(page, PageSize));
+      setCurrentPage(page);
+      dispatch(getAllCustomers(page, PageSize, queryString, searchString));
     }
-  }
+  };
 
   const handleFilterModal = () => {
     if (!FilterModal) {
       setFilterModal(true);
       dispatch(getAllCustomerTypes());
     } else setFilterModal(false);
-  }
+  };
 
   return (
     <LayoutContainer>
@@ -534,7 +541,7 @@ function Customers() {
                           </Form.Label>
                           <Form.Control
                             type="name"
-                            placeholder="Name Here"
+                            placeholder="Name_Here"
                             onChange={(e) => setCustName(e.target.value)}
                             value={CustName}
                             readOnly={ActionType === "view"}
@@ -590,7 +597,7 @@ function Customers() {
                           />
                         </Form.Group>
                       </Col>
-                      <Col lg={12}>
+                      {/* <Col lg={12}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Zone </Form.Label>
                           <CustomMultiSelect
@@ -603,7 +610,7 @@ function Customers() {
                             disable={ActionType === "view"}
                           />
                         </Form.Group>
-                      </Col>
+                      </Col> */}
 
                       <p className="model-fields-title">Contact information</p>
                       <Col lg={6}>
@@ -730,7 +737,7 @@ function Customers() {
                         Save
                       </Button>
                     ) : (
-                      CheckIsItAccessible("edit", "customer") && (
+                      CheckIsItAccessible("change", "customer") && (
                         <Button
                           className="btn-fill"
                           variant=""
@@ -756,7 +763,11 @@ function Customers() {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" onChange={(e) => handleSearch(e.target.value)} />
+                      <Form.Control
+                        type="search"
+                        placeholder="Search"
+                        onChange={(e) => handleSearch(e.target.value)}
+                      />
                     </Form.Group>
 
                     <div className="filter-box">
@@ -777,27 +788,34 @@ function Customers() {
                           </div>
                           <div className="filter-body">
                             <Row>
-                              <Col lg={12}>
-                                <Form.Label>Customer Type</Form.Label>
-                                <Form.Select
-                                  aria-label="Default select example"
-                                  defaultValue={LocationTypeFilter}
-                                  onChange={(e) =>
-                                    setLocationTypeFilter(e.target.value)
-                                  }
-                                >
-                                  <option value="">Select Type</option>
-                                  {allCustomerType?.results?.map((cusData) => {
-                                    return (
-                                      <>
-                                        <option value={cusData.id}>
-                                          {cusData.name}
-                                        </option>
-                                      </>
-                                    );
-                                  })}
-                                </Form.Select>
-                              </Col>
+                              {CheckIsItAccessible(
+                                "assignCustomer",
+                                "customer"
+                              ) && (
+                                  <Col lg={12}>
+                                    <Form.Label>Customer Type</Form.Label>
+                                    <Form.Select
+                                      aria-label="Default select example"
+                                      defaultValue={LocationTypeFilter}
+                                      onChange={(e) =>
+                                        setLocationTypeFilter(e.target.value)
+                                      }
+                                    >
+                                      <option value="">Select Type</option>
+                                      {allCustomerType?.results?.map(
+                                        (cusData) => {
+                                          return (
+                                            <>
+                                              <option value={cusData.id}>
+                                                {cusData.name}
+                                              </option>
+                                            </>
+                                          );
+                                        }
+                                      )}
+                                    </Form.Select>
+                                  </Col>
+                                )}
                               <Col lg={12}>
                                 <Form.Label>Created By</Form.Label>
                                 <Form.Select
@@ -809,10 +827,7 @@ function Customers() {
                                 >
                                   <option value="">Select Created By</option>
                                   {createdByCustomerList?.map((data, key) => (
-                                    <option
-                                      key={key}
-                                      value={data?.id}
-                                    >
+                                    <option key={key} value={data?.id}>
                                       {data?.username}
                                     </option>
                                   ))}
@@ -825,7 +840,7 @@ function Customers() {
                             <div className="model-footer-right">
                               <button
                                 type="button"
-                                class="btn-null btn"
+                                className="btn-null btn"
                                 onClick={() => setFilterModal(false)}
                               >
                                 {" "}
@@ -833,7 +848,7 @@ function Customers() {
                               </button>
                               <button
                                 type="button"
-                                class="btn-fill btn"
+                                className="btn-fill btn"
                                 onClick={() => applyFilter()}
                               >
                                 Apply
@@ -862,8 +877,10 @@ function Customers() {
                       </div>
                     ) : (
                       <>
-                        {CheckIsItAccessible("add", "customer_type") && (
-                          <Button
+                        {
+                          !isExpired
+                          && CheckIsItAccessible("add", "customer_type")
+                          && <Button
                             variant=""
                             className="btn btn-opacity"
                             onClick={() => {
@@ -874,7 +891,7 @@ function Customers() {
                           >
                             <img src={addIconColor} alt="" /> Add Customer Type
                           </Button>
-                        )}
+                        }
                         {/* {CheckIsItAccessible("add", "customer") && (
                           <Button
                             variant=""
@@ -932,7 +949,7 @@ function Customers() {
                               <td>{data?.customer_type?.name}</td>
                               <td>
                                 {data.city.length > 0 ? (
-                                  <span class="table-badge">
+                                  <span className="table-badge">
                                     {data?.city?.map((singleZone) => (
                                       <>
                                         {singleZone.name}
@@ -948,10 +965,10 @@ function Customers() {
                                 {/* Jhone | 23, street London +30 5678 445 454 */}
                                 {data.name} | {data.address} {data.mobile}
                               </td>
-                              <td>{data.created_by.email}</td>
+                              <td>{data?.created_by?.email}</td>
                               <td>
                                 <p className="date-data">
-                                  {moment(data.updatedAt).format(
+                                  {moment(data?.updated_at).format(
                                     "DD-MM-YYYY hh:mm:ss"
                                   )}
                                 </p>
@@ -979,7 +996,7 @@ function Customers() {
                                         </Dropdown.Item>
                                       )}
                                     {CheckIsItAccessible(
-                                      "edit",
+                                      "change",
                                       "customer"
                                     ) && (
                                         <Dropdown.Item
@@ -1059,10 +1076,10 @@ function Customers() {
         onHide={handleMultipleDeleteModalClose}
       >
         <Modal.Header closeButton>
-          <Modal.Title>Delete Location</Modal.Title>
+          <Modal.Title>Delete Customers</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          Are you sure you want to delete all selected Location?
+          Are you sure you want to delete all selected Customers?
         </Modal.Body>
         <Modal.Footer>
           <Button

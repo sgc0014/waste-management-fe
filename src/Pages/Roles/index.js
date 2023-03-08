@@ -42,7 +42,7 @@ const Roles = () => {
   const [Contract, setContract] = useState([]);
   const [AllRolesData] = useState({
     location: "Location",
-    location_type: "Location Type",
+    location_type: "Location_Type",
     location_group: "Location Group",
     zone: "Zone",
     zone_type: "Zone Type",
@@ -449,7 +449,7 @@ const Roles = () => {
             <Form>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>
-                  Role Name <span class="require-star">*</span>
+                  Role Name <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Control
                   type="text"

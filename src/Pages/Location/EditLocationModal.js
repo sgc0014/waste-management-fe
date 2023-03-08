@@ -18,10 +18,10 @@ import { getAllCustomerNamesList } from "../../Redux/Action/userAction";
 import { CheckIsItAccessible } from "../../Helper";
 import { getLocationTypesListByCustomer } from "../../Redux/Action/locationAction";
 import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
+import { translate } from "../../helpers/common";
 
 function EditLocationModel(props) {
   const { locationDetails } = props;
-
   const dispatch = useDispatch();
   const { allLocationType } = useSelector((state) => state.locationReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
@@ -36,14 +36,15 @@ function EditLocationModel(props) {
   const [customerIds, setCustomerIds] = useState([]);
   const [customerGroups, setCustomerGroups] = useState([]);
   useEffect(() => {
-    dispatch(getLocationTypesListByCustomer(customerIds?.join(",")));
+    if (customerIds?.length)
+      dispatch(getLocationTypesListByCustomer(customerIds?.join(",")));
   }, [customerIds]);
 
   useEffect(() => {
-    dispatch(getAllCustomerNamesList());
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
   }, []);
   useEffect(() => {
-    const customer_ids = locationDetails?.customers?.map((data) => data.id);
+    const customer_ids = locationDetails?.customer?.map((data) => data.id);
     setCustomerIds(customer_ids);
     setLocationName(locationDetails?.name);
     setLocationType(locationDetails?.type || "");
@@ -51,8 +52,8 @@ function EditLocationModel(props) {
     setAddress(locationDetails?.address);
     setCreatedBy(
       locationDetails?.created_by?.username +
-        " " +
-        moment(locationDetails?.createdAt).format("DD-MM-YYYY")
+      " " +
+      moment(locationDetails?.createdAt).format("DD-MM-YYYY")
     );
     setGeofenceRadius(500);
     setCoords({
@@ -79,10 +80,10 @@ function EditLocationModel(props) {
     );
     setCustomerIds(customerIds)
     if (
-      customerIds.length > 0 &&
-      CheckIsItAccessible("assignCustomer", "location")
+      customerIds?.length > 0 &&
+      CheckIsItAccessible("assignCustomer", "customer")
     ) {
-      dispatch(getLocationTypesListByCustomer(customerIds.join(",")));
+      dispatch(getLocationTypesListByCustomer(customerIds?.join(",")));
     }
   };
 
@@ -105,14 +106,14 @@ function EditLocationModel(props) {
   }
 
   const saveLocation = () => {
-    const locationId = locationType?.id || locationType ;
+    const locationId = locationType?.id || locationType;
     props.onSave({
       locationName,
       description,
       address,
       coords,
       geofenceRadius,
-      locationType:locationId,
+      locationType: locationId,
       customerIds,
     });
   };
@@ -124,7 +125,9 @@ function EditLocationModel(props) {
       onHide={props.onHide}
     >
       <Modal.Header closeButton>
-        <Modal.Title>Edit {locationDetails.name}</Modal.Title>
+        <Modal.Title>
+          {translate("Edit")} {locationDetails.name}
+        </Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <Form>
@@ -133,11 +136,11 @@ function EditLocationModel(props) {
               <Form.Group className="mb-3">
                 <Form.Label>
                   {" "}
-                  Name <span className="require-star">*</span>{" "}
+                  {translate("Name")} <span className="require-star">*</span>{" "}
                 </Form.Label>
                 <Form.Control
                   type="name"
-                  placeholder="Name Here"
+                  placeholder="Name_Here"
                   defaultValue={locationName}
                   value={locationName}
                   onChange={(e) => setLocationName(e.target.value)}
@@ -145,10 +148,10 @@ function EditLocationModel(props) {
               </Form.Group>
             </Col>
 
-            {CheckIsItAccessible("assignCustomer", "location") && (
+            {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12}>
                 <Form.Group className="mb-3">
-                  <Form.Label>Assign Customer(s)</Form.Label>
+                  <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
                   <CustomMultiSelect
                     options={allCustomerNamesList}
                     displayValue="customer_name"
@@ -163,7 +166,8 @@ function EditLocationModel(props) {
             <Col lg={12}>
               <Form.Group className=" ">
                 <Form.Label>
-                  Location Type <span className="require-star">*</span>
+                  {translate("Location_Type")}{" "}
+                  <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Select
                   aria-label="Default select example"
@@ -171,7 +175,7 @@ function EditLocationModel(props) {
                   value={locationType?.id}
                   onChange={(e) => setLocationType(e.target.value)}
                 >
-                  <option>Select Type</option>
+                  <option>{translate("Select_Type")}</option>
                   {allLocationType?.results?.map(
                     (locationTypeDetails, index) => {
                       return (
@@ -187,21 +191,25 @@ function EditLocationModel(props) {
                   )}
                 </Form.Select>
               </Form.Group>
-              {CheckIsItAccessible("add", "location_type") && (
+              {CheckIsItAccessible("add", "locationtype") && (
                 <Form.Text className="text-muted my-2 d-block">
-                  <Nav.Link onClick={props.createNewType}>
-                    + Create New Type
+                  <Nav.Link
+                    onClick={() => {
+                      props.createNewType("EDIT_LOCATION");
+                    }}
+                  >
+                    {translate("+_Create_New_Type")}
                   </Nav.Link>
                 </Form.Text>
               )}
             </Col>
             <Col lg={12}>
               <Form.Group className="mb-3">
-                <Form.Label>Description </Form.Label>
+                <Form.Label>{translate("Description")} </Form.Label>
                 <FloatingLabel controlId="floatingTextarea2">
                   <Form.Control
                     as="textarea"
-                    placeholder="Short Description Here (50 words)"
+                    placeholder="Short_Description_Here_(50_words)"
                     style={{ height: "150px" }}
                     defaultValue={description}
                     value={description}
@@ -213,7 +221,7 @@ function EditLocationModel(props) {
             <Col lg={12}>
               <div className="add-location mb-4">
                 <Form.Label>
-                  Address <span className="require-star">*</span>
+                  {translate("Address")} <span className="require-star">*</span>
                 </Form.Label>
                 <GoogleSearchBox
                   handleAddressCoords={handleAddressCoords}
@@ -241,26 +249,27 @@ function EditLocationModel(props) {
               </div>
             </Col>
             <Col lg={6} className="my-3">
-              <Form.Label>Geofence radius </Form.Label>
+              <Form.Label>{translate("Geofence_radius")} </Form.Label>
               <Form.Select
                 defaultValue={geofenceRadius}
                 value={geofenceRadius}
                 onChange={(e) => setGeofenceRadius(parseInt(e.target.value))}
               >
-                <option value={500}>500 meters</option>
-                <option value={1000}>1000 meters</option>
-                <option value={1500}>1500 meters</option>
+                <option value={500}>{translate("500_meters")}</option>
+                <option value={1000}>{translate("1000_meters")}</option>
+                <option value={1500}>{translate("1500_meters")}</option>
               </Form.Select>
             </Col>
             <Col lg={6} className="my-3">
               <p className="model-text-details">
-                The geofence radius is used to determine the location entries
-                that are associated to this place.
+                {translate(
+                  "The_geofence_radius_is_used_to_determine_the_location_entries_that_are_associated_to_this_place."
+                )}
               </p>
             </Col>
             <Col lg={6}>
               <Form.Group className="mb-3">
-                <Form.Label>Created by asd</Form.Label>
+                <Form.Label>{translate("Created_by")}</Form.Label>
                 <Form.Control
                   type="text"
                   placeholder=""
@@ -275,7 +284,7 @@ function EditLocationModel(props) {
       <Modal.Footer>
         <div className="model-footer-left">
           <Button className="btn-null" variant="" onClick={props.onCancel}>
-            Cancel
+            {translate("Cancel")}
           </Button>
         </div>
         <div className="model-footer-right">
@@ -285,11 +294,11 @@ function EditLocationModel(props) {
               variant=""
               onClick={() => props.onDelete(locationDetails)}
             >
-              Delete
+              {translate("Delete")}
             </Button>
           )}
           <Button className="btn-fill" variant="" onClick={saveLocation}>
-            Save
+            {translate("Save")}
           </Button>
         </div>
       </Modal.Footer>

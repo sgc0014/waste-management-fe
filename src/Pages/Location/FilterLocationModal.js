@@ -1,26 +1,30 @@
 import { Col, Form, Row } from "react-bootstrap";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
+import { CheckIsItAccessible } from './../../Helper';
+import { translate } from "../../helpers/common";
 
 export default function FilterLocationModel(props) {
   return (
     <div className="filter-model filter-model-detail">
       <div className="filter-header">
-        <h3>Filter Options</h3>
+        <h3>{translate("Filter_Options")}</h3>
       </div>
       <div className="filter-body">
         <Row>
+          {CheckIsItAccessible("assignCustomer", "customer") && (
+            <Col lg={12}>
+              <Form.Label>{translate("Customer(s)")}</Form.Label>
+              <CustomMultiSelect
+                options={props?.allCustomerNamesList}
+                displayValue={translate("customer_name")}
+                selectedValues={props?.CustomersFilter}
+                onSelect={(data) => props?.setCustomersFilter(data)}
+                onRemove={(data) => props?.setCustomersFilter(data)}
+              />
+            </Col>
+          )}
           <Col lg={12}>
-            <Form.Label>Customer(s)</Form.Label>
-            <CustomMultiSelect
-              options={props?.allCustomerNamesList}
-              displayValue="customer_name"
-              selectedValues={props?.CustomersFilter}
-              onSelect={(data) => props?.setCustomersFilter(data)}
-              onRemove={(data) => props?.setCustomersFilter(data)}
-            />
-          </Col>
-          <Col lg={12}>
-            <Form.Label>Location Type</Form.Label>
+            <Form.Label>{translate("Location_Type")}</Form.Label>
             <Form.Select
               aria-label="Default select example"
               defaultValue={props?.LocationTypeFilter}
@@ -37,7 +41,7 @@ export default function FilterLocationModel(props) {
             </Form.Select>
           </Col>
           <Col lg={12}>
-            <Form.Label>Created By</Form.Label>
+            <Form.Label>{translate("Created_By")}</Form.Label>
             <Form.Select
               aria-label="Default select example"
               defaultValue={props?.CreatedByFilter}
@@ -46,7 +50,7 @@ export default function FilterLocationModel(props) {
               <option value="">Select Created By</option>
               {props?.createdByLocationList?.map((data, key) => (
                 <option key={key} value={data?.id}>
-                  {data?.username}
+                  {data?.created_by}
                 </option>
               ))}
             </Form.Select>
@@ -58,17 +62,17 @@ export default function FilterLocationModel(props) {
         <div className="model-footer-right">
           <button
             type="button"
-            class="btn-null btn"
+            className="btn-null btn"
             onClick={() => props?.resetFilter()}
           >
-            Cancel
+            {translate("Cancel")}
           </button>
           <button
             type="button"
-            class="btn-fill btn"
+            className="btn-fill btn"
             onClick={() => props?.applyFilter()}
           >
-            Apply
+            {translate("Apply")}
           </button>
         </div>
       </div>

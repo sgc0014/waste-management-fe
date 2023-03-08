@@ -7,13 +7,8 @@ import {
   Container,
   Button,
   Nav,
-  Modal,
-  Table,
-  Dropdown,
 } from "react-bootstrap";
 import { CheckIsItAccessible } from "../../Helper.js";
-import moment from "moment";
-import FloatingLabel from "react-bootstrap/FloatingLabel";
 import Header from "../../Components/Header";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
@@ -34,14 +29,20 @@ import {
   getAllCreatedByZoneGroup,
 } from "../../Redux/Action/zoneAction.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
-import CustomPagination from "../../CustomPagination";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
-import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
+import { AddZoneGroupModal } from "./AddZoneGroupModal.js";
+import { ViewAndEditZoneGroup } from "./ViewAndEditZoneGroup.js";
+import { FilterZoneGroupModal } from "./FilterZoneGroupModal.js";
+import { SingleDeleteZoneModal } from "./SingleDeleteZoneModal.js";
+import { MultipleDeleteZoneModal } from "./MultipleDeleteZoneModal.js";
+import { ZoneGroupList } from "./ZoneGroupList.js";
+import { allZoneByCustomer } from './../../Redux/Action/zoneAction';
 let PageSize = 10;
 
 function ZoneGroup() {
+  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
   const browserLocation = useLocation();
   const dispatch = useDispatch();
   const {
@@ -63,8 +64,6 @@ function ZoneGroup() {
   const [EditZoneGroupedList, setEditZoneGroupedList] = useState([]);
   const [showDeleteModal, setshowDeleteModal] = useState(false);
   const [showViewModal, setshowViewModal] = useState(false);
-  // const [locationTypeGroup, setLocationTypeGroup] = React.useState(null);
-  // const [LocationTypeGroupData, setLocationTypeGroupData] = useState([]);
   const [zoneGroupDescription, setZoneGroupDescription] = useState("");
   const [locationTypeGroupLocation, setLocationTypeGroupLocation] = useState(
     []
@@ -88,8 +87,6 @@ function ZoneGroup() {
   const [ZoneGroupCreatedByFilter, setZoneGroupCreatedByFilter] = useState([]);
   const [CustomersFilter, setCustomersFilter] = useState([]);
   const [ZonesFilter, setZonesFilter] = useState([]);
-  // const { allCustomer } = useSelector((state) => state.userReducer);
-
   const [currentPage, setCurrentPage] = useState(1);
   const [queryString, setQueryString] = useState("")
   const [searchString, setSearchString] = useState("")
@@ -99,7 +96,6 @@ function ZoneGroup() {
   const addZoneHandleClose = () => addZonesetShow(false);
   const addZoneHandleShow = () => {
     dispatch(getZoneList());
-    dispatch(getAllCustomers());
     addZonesetShow(true);
   };
 
@@ -119,13 +115,8 @@ function ZoneGroup() {
   }, [allZone]);
 
   useEffect(() => {
-    // dispatch(getZoneList());
-    // dispatch(getZoneGroupList());
-
-    return () => {
-      dispatch(setInitialVal());
-    }; // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [browserLocation]);
+    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
+  }, []);
 
   // Start zone Group  Edit
   const handleZoneGroupEdit = (type, editId) => {
@@ -152,7 +143,7 @@ function ZoneGroup() {
             }
           });
         });
-      setEditCustomers(temp);
+      setEditCustomers(SingleZoneGroup.customer);
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SingleZoneGroup]);
   //End Location Type Group Edit
@@ -180,7 +171,7 @@ function ZoneGroup() {
       name: EditZoneGroupName,
       description: EditZoneGroupDesc,
       zones: tempZoneGroup,
-      customer: tempCustomers,
+      ...(tempCustomers && tempCustomers.length && { customer: tempCustomers }),
     };
     dispatch(updateZoneGroup(insertData, locationTypeGroupEditId));
   };
@@ -222,6 +213,7 @@ function ZoneGroup() {
   const handleAllChange = (e) => {
     let newDatas = [];
     allZoneGroups?.results?.forEach((data) => {
+      if (data.disable_action === false) {
       if (CheckboxList.length > 0) {
         newDatas = CheckboxList?.map((Checkbox) => {
           return { ...Checkbox, [data.id]: e.target.checked };
@@ -229,6 +221,7 @@ function ZoneGroup() {
       } else {
         newDatas = { ...newDatas, [data.id]: e.target.checked };
       }
+    }
     });
     setCheckboxList(newDatas);
   };
@@ -265,13 +258,13 @@ function ZoneGroup() {
   }, [CheckboxList]);
 
   useEffect(() => {
-    dispatch(getZoneGroupList(1, PageSize, "", debouncedSearch));
+    dispatch(getZoneGroupList(1, PageSize, queryString, debouncedSearch));
     setPaginationMode("search")
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, browserLocation]);
 
   useEffect(() => {
-    setCurrentPage(page)
+    // setCurrentPage(page)
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
     allZoneGroups?.results?.forEach((data) => {
@@ -301,7 +294,7 @@ function ZoneGroup() {
     if (SuccessDeleteSelectedZoneGroup === 204) {
       dispatch(getZoneGroupList(1, PageSize));
       handleMultipleDeleteModalClose();
-      dispatch(setInitialVal());
+      // // dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success("Zone Group Deleted Successfully");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -335,6 +328,7 @@ function ZoneGroup() {
       customer: tempCustomers,
     };
     dispatch(saveZoneGroup(insertData));
+    setCurrentPage(1);
   };
 
   const applyFilter = () => {
@@ -355,14 +349,14 @@ function ZoneGroup() {
       queryString += '&customer=' + tempCustomers.join(",");
     }
     setQueryString(queryString)
-    dispatch(getZoneGroupList(1, PageSize, queryString, ""));
+    dispatch(getZoneGroupList(1, PageSize, queryString, searchString));
     setFilterModal(false);
   };
 
   useEffect(() => {
     if (SuccessAddZoneGroup?.status === 201) {
       dispatch(getZoneGroupList(1, PageSize));
-      dispatch(setInitialVal());
+      // // dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success("Zone group created successfully");
       if (ZoneGroupBtnType === "Add another") {
@@ -377,6 +371,9 @@ function ZoneGroup() {
       }
     } else if (SuccessAddZoneGroup?.data?.detail) {
       toast.error(SuccessAddZoneGroup?.data?.detail);
+    }
+    else if (SuccessAddZoneGroup?.status === 500) {
+      toast.error("Something went wrong!!");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SuccessAddZoneGroup]);
 
@@ -385,7 +382,7 @@ function ZoneGroup() {
     allCustomer?.results?.forEach((data) => {
       temp.push({
         id: data.id,
-        name: data.customer_name,
+        customer_name: data.customer_name,
       });
     });
     setCustomersOptions(temp);
@@ -400,7 +397,7 @@ function ZoneGroup() {
   const handleFilterModal = () => {
     if (!FilterModal) {
       setFilterModal(true)
-      dispatch(getAllCustomers())
+      CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers())
       dispatch(getZoneList())
       dispatch(getAllCreatedByZoneGroup())
     } else setFilterModal(false)
@@ -409,17 +406,24 @@ function ZoneGroup() {
   const hanldePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page)
-      if (paginationMode === "search") {
-        dispatch(getZoneGroupList(page, PageSize, "", searchString));
-        return
-      }
-      if (paginationMode === "filter") {
-        dispatch(getZoneGroupList(page, PageSize, queryString, ""));
-        return
-      }
-      dispatch(getZoneGroupList(page, PageSize));
+      dispatch(getZoneGroupList(page, PageSize, queryString, searchString));
     }
   }
+
+
+  useEffect(() => {
+    if (Customers && Customers.length) {
+      const customerIds = Customers.map((customer) => customer.id);
+      dispatch(allZoneByCustomer(customerIds));
+    }
+  }, [Customers, EditCustomers])
+
+  useEffect(() => {
+    if (EditCustomers && EditCustomers.length) {
+      const customerIds = EditCustomers.map((customer) => customer.id);
+      dispatch(allZoneByCustomer(customerIds));
+    }
+  }, [EditCustomers])
 
   return (
     <LayoutContainer>
@@ -430,243 +434,41 @@ function ZoneGroup() {
               <Header />
             </Col>
             <Col lg={12}>
-              <Modal
-                show={addZoneShow}
-                className="new-wastemgmt-model"
-                onHide={addZoneHandleClose}
-              >
-                <Modal.Header closeButton>
-                  <Modal.Title>Add New Zone Group</Modal.Title>
-                </Modal.Header>
-                <Modal.Body>
-                  <Form>
-                    <Row>
-                      <Col lg={6}>
-                        <Form.Group className="zone-type-name" controlId="">
-                          <Form.Label>
-                            Zone Group Name
-                            <span className="require-star">*</span>
-                          </Form.Label>
-                          <Form.Control
-                            type="name"
-                            placeholder="Name Here"
-                            value={zoneGroupName}
-                            onChange={(e) => setZoneGroupName(e.target.value)}
-                          />
-                        </Form.Group>
-                      </Col>
+              <AddZoneGroupModal
+                addZoneShow={addZoneShow}
+                addZoneHandleClose={addZoneHandleClose}
+                zoneGroupName={zoneGroupName}
+                setZoneGroupName={setZoneGroupName}
+                zoneGroupDescription={zoneGroupDescription}
+                setZoneGroupDescription={setZoneGroupDescription}
+                zoneGorups={zoneGorups}
+                locationTypeGroupLocation={locationTypeGroupLocation}
+                setLocationTypeGroupLocation={setLocationTypeGroupLocation}
+                CustomersOptions={CustomersOptions}
+                Customers={Customers}
+                setCustomers={setCustomers}
+                handleCreateZoneGroup={handleCreateZoneGroup}
+              />
 
-                      <Col lg={12}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>Description </Form.Label>
-                          <FloatingLabel controlId="floatingTextarea2">
-                            <Form.Control
-                              as="textarea"
-                              placeholder="Short Description Here (50 words)"
-                              style={{ height: "100px" }}
-                              value={zoneGroupDescription}
-                              onChange={(e) =>
-                                setZoneGroupDescription(e.target.value)
-                              }
-                            />
-                          </FloatingLabel>
-                        </Form.Group>
-                      </Col>
-                      <Col lg={12} className="hide-option-preview">
-                        <Form.Group
-                          className="mb-3 zone-type-created add-location-field"
-                          controlId=""
-                        >
-                          <Form.Label>
-                            Add Zone(s)<span className="require-star">*</span>
-                          </Form.Label>
-                          <CustomMultiSelect
-                            options={zoneGorups}
-                            displayValue="name"
-                            selectedValues={locationTypeGroupLocation}
-                            onSelect={(data) =>
-                              setLocationTypeGroupLocation(data)
-                            }
-                          // onRemove={(data) =>
-                          //   setLocationTypeGroupLocation(data)
-                          // }
-                          />
-                        </Form.Group>
-                      </Col>
-
-                      {CheckIsItAccessible("assignCustomer", "zone_group") && (
-                        <Col lg={12} className="my-3">
-                          <Form.Label>Assign Customer(s)</Form.Label>
-                          <CustomMultiSelect
-                            options={CustomersOptions}
-                            displayValue="name"
-                            selectedValues={Customers}
-                            onSelect={(data) => setCustomers(data)}
-                            onRemove={(data) => setCustomers(data)}
-                          />
-                        </Col>
-                      )}
-                    </Row>
-                  </Form>
-                </Modal.Body>
-                <Modal.Footer>
-                  <div className="model-footer-left">
-                    <Button
-                      className="btn-null"
-                      variant=""
-                      onClick={addZoneHandleClose}
-                    >
-                      Cancel
-                    </Button>
-                  </div>
-                  <div className="model-footer-right">
-                    <Button
-                      className="btn-outline"
-                      variant=""
-                      onClick={(e) => handleCreateZoneGroup("Add another")}
-                    >
-                      Save & Add Another
-                    </Button>
-                    <Button
-                      className="btn-fill"
-                      variant=""
-                      onClick={(e) => handleCreateZoneGroup("Save")}
-                    >
-                      Save
-                    </Button>
-                  </div>
-                </Modal.Footer>
-              </Modal>
-
-              <Modal
-                show={showViewModal}
-                className="new-wastemgmt-model location-group-view-model"
-                onHide={handleViewModalClose}
-              >
-                <Modal.Header closeButton>
-                  <Modal.Title>
-                    {ActionType === "edit" ? "Edit" : "View"} New Zone Group
-                  </Modal.Title>
-                </Modal.Header>
-                <Modal.Body>
-                  <Form>
-                    <Row>
-                      <Col lg={6}>
-                        <Form.Group className="zone-type-name" controlId="">
-                          <Form.Label>
-                            Location Group Name
-                            <span className="require-star">*</span>
-                          </Form.Label>
-                          <Form.Control
-                            type="name"
-                            placeholder="Name Here"
-                            value={EditZoneGroupName}
-                            readOnly={ActionType === "view"}
-                            onChange={(e) =>
-                              setEditZoneGroupName(e.target.value)
-                            }
-                          />
-                        </Form.Group>
-                      </Col>
-
-                      <Col lg={12}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>Description </Form.Label>
-                          <FloatingLabel controlId="floatingTextarea2">
-                            <Form.Control
-                              as="textarea"
-                              placeholder="Short Description Here (50 words)"
-                              style={{ height: "100px" }}
-                              value={EditZoneGroupDesc}
-                              readOnly={ActionType === "view"}
-                              onChange={(e) =>
-                                setEditZoneGroupDesc(e.target.value)
-                              }
-                            />
-                          </FloatingLabel>
-                        </Form.Group>
-                      </Col>
-
-                      {ActionType === "edit" ? (
-                        <Col lg={12} className="hide-option-preview">
-                          <Form.Group
-                            className="mb-3 zone-type-created add-location-field"
-                            controlId=""
-                          >
-                            <Form.Label>
-                              Add Zone(s)<span className="require-star">*</span>
-                            </Form.Label>
-                            <CustomMultiSelect
-                              options={zoneGorups}
-                              displayValue="name"
-                              selectedValues={EditZoneGroupedList}
-                              onSelect={(data) => setEditZoneGroupedList(data)}
-                              onRemove={(data) => setEditZoneGroupedList(data)}
-                            />
-                          </Form.Group>
-                        </Col>
-                      ) : (
-                        ""
-                      )}
-
-                      {CheckIsItAccessible("assignCustomer", "zone_group") && (
-                        <Col lg={12} className="my-3">
-                          <Form.Label>Assign Customer(s)</Form.Label>
-                          <CustomMultiSelect
-                            options={CustomersOptions}
-                            displayValue="name"
-                            selectedValues={EditCustomers}
-                            onSelect={(data) => setEditCustomers(data)}
-                            onRemove={(data) => setEditCustomers(data)}
-                            disable={ActionType === "view"}
-                          />
-                        </Col>
-                      )}
-                    </Row>
-                  </Form>
-                </Modal.Body>
-                <Modal.Footer>
-                  <div className="model-footer-left">
-                    <Button
-                      className="btn-null"
-                      variant=""
-                      onClick={handleViewModalClose}
-                    >
-                      Cancel
-                    </Button>
-                  </div>
-                  <div className="model-footer-right">
-                    <Button
-                      className="btn-outline"
-                      variant=""
-                      onClick={() =>
-                        handleLocationTypeGroupDelete(locationTypeGroupEditId)
-                      }
-                    >
-                      Delete
-                    </Button>
-                    {ActionType === "edit" ? (
-                      <Button
-                        className="btn-fill"
-                        variant=""
-                        onClick={handleUpdateZoneGroup}
-                      >
-                        Save
-                      </Button>
-                    ) : (
-                      <Button
-                        className="btn-fill"
-                        variant=""
-                        onClick={() =>
-                          handleZoneGroupEdit("edit", locationTypeGroupEditId)
-                        }
-                      >
-                        Edit
-                      </Button>
-                    )}
-                  </div>
-                </Modal.Footer>
-              </Modal>
+              <ViewAndEditZoneGroup
+                showViewModal={showViewModal}
+                handleViewModalClose={handleViewModalClose}
+                ActionType={ActionType}
+                EditZoneGroupName={EditZoneGroupName}
+                setEditZoneGroupName={setEditZoneGroupName}
+                EditZoneGroupDesc={EditZoneGroupDesc}
+                setEditZoneGroupDesc={setEditZoneGroupDesc}
+                zoneGorups={zoneGorups}
+                EditZoneGroupedList={EditZoneGroupedList}
+                setEditZoneGroupedList={setEditZoneGroupedList}
+                CustomersOptions={CustomersOptions}
+                EditCustomers={EditCustomers}
+                setEditCustomers={setEditCustomers}
+                handleLocationTypeGroupDelete={handleLocationTypeGroupDelete}
+                handleUpdateZoneGroup={handleUpdateZoneGroup}
+                handleZoneGroupEdit={handleZoneGroupEdit}
+                locationTypeGroupEditId={locationTypeGroupEditId}
+              />
             </Col>
           </Row>
 
@@ -702,76 +504,19 @@ function ZoneGroup() {
                         <HiFilter /> Filter
                       </Button>
                       {FilterModal ? (
-                        <div
-                          className="filter-model filter-model-detail"
-                          show={FilterModal}
-                        >
-                          <div className="filter-header">
-                            <h3>Filter Options</h3>
-                          </div>
-                          <div className="filter-body">
-                            <Row>
-                              <Col lg={12}>
-                                <Form.Label>Customer(s)</Form.Label>
-                                <CustomMultiSelect
-                                  options={CustomersOptions}
-                                  displayValue="name"
-                                  selectedValues={CustomersFilter}
-                                  onSelect={(data) => setCustomersFilter(data)}
-                                  onRemove={(data) => setCustomersFilter(data)}
-                                />
-                              </Col>
-                              <Col lg={12}>
-                                <Form.Group className=" " controlId="">
-                                  <Form.Label>Zone(s)</Form.Label>
-                                  <CustomMultiSelect
-                                    options={allZone?.results}
-                                    displayValue="name"
-                                    selectedValues={ZonesFilter}
-                                    onSelect={(data) => setZonesFilter(data)}
-                                    onRemove={(data) => setZonesFilter(data)}
-                                  />
-                                </Form.Group>
-                              </Col>
-                              <Col lg={12}>
-                                <Form.Label>Created By</Form.Label>
-                                <Form.Select
-                                  aria-label="Default select example"
-                                  defaultValue={CreatedByFilter}
-                                  onChange={(e) =>
-                                    setCreatedByFilter(e.target.value)
-                                  }
-                                >
-                                  <option value="">Select Created By</option>
-                                  {createdByOfZoneGroupList?.map((data) => (
-                                    <option value={data?.id}>
-                                      {data?.username}
-                                    </option>
-                                  ))}
-                                </Form.Select>
-                              </Col>
-                            </Row>
-                          </div>
-                          <div className="filter-footer modal-footer">
-                            <div className="model-footer-left"></div>
-                            <div className="model-footer-right">
-                              <button
-                                type="button"
-                                class="btn-null btn"
-                                onClick={() => setFilterModal(false)}
-                              >
-                                Cancel
-                              </button>
-                              <button
-                                type="button"
-                                class="btn-fill btn"
-                                onClick={() => applyFilter()}
-                              >
-                                Apply
-                              </button>
-                            </div>
-                          </div>
-                        </div>
+                        <FilterZoneGroupModal
+                          CustomersOptions={CustomersOptions}
+                          CustomersFilter={CustomersFilter}
+                          setCustomersFilter={setCustomersFilter}
+                          allZone={allZone}
+                          ZonesFilter={ZonesFilter}
+                          setZonesFilter={setZonesFilter}
+                          CreatedByFilter={CreatedByFilter}
+                          setCreatedByFilter={setCreatedByFilter}
+                          createdByOfZoneGroupList={createdByOfZoneGroupList}
+                          setFilterModal={setFilterModal}
+                          applyFilter={applyFilter}
+                        />
                       ) : null}
                     </div>
                   </div>
@@ -781,7 +526,7 @@ function ZoneGroup() {
                         <div>
                           <span>{CheckboxListCount}</span> Selected
                         </div>
-                        {CheckIsItAccessible("delete", "zone_group") && (
+                        {CheckIsItAccessible("delete", "zonegroup") && (
                           <Button
                             className="btn-delete"
                             variant=""
@@ -793,8 +538,10 @@ function ZoneGroup() {
                       </div>
                     ) : (
                       <>
-                        {CheckIsItAccessible("add", "zone_group") && (
-                          <Button
+                        {
+                          !isExpired
+                          && CheckIsItAccessible("add", "zonegroup")
+                          && <Button
                             variant=""
                             className="btn btn-fill"
                             onClick={() => {
@@ -805,147 +552,23 @@ function ZoneGroup() {
                           >
                             <img src={addIconColor} alt="" /> Add Zone Group
                           </Button>
-                        )}
+                        }
                       </>
                     )}
                   </div>
                 </div>
-                <div className="dashboard-table location-type">
-                  <Table responsive>
-                    <thead>
-                      <tr>
-                        <th>
-                          {" "}
-                          <Form.Check
-                            className="table-check-box"
-                            aria-label="option 1"
-                            onChange={(e) => handleAllChange(e)}
-                          />
-                        </th>
-                        <th>ZONE Type Name</th>
-                        <th>DESCRIPTION</th>
-                        <th>Grouped zones</th>
-                        <th>CREATED BY</th>
-                        <th>CREATED AT</th>
-                        <th>Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {allZoneGroups?.results?.map((data, index) => {
-                        return (
-                          <>
-                            <tr>
-                              <td>
-                                <Form.Check
-                                  className="table-check-box"
-                                  aria-label="option 1"
-                                  onChange={(e) =>
-                                    handleSingleChecked(e, data.id)
-                                  }
-                                  checked={CheckboxList[data.id]}
-                                />
-                              </td>
-                              <td>{data.name}</td>
-                              <td>
-                                <p className="description-data">
-                                  {data.description}
-                                </p>
-                              </td>
-                              <td>
-                                {data.zones.length > 0 ? (
-                                  <span className="table-badge">
-                                    {data?.zones?.map((zonesdata) => (
-                                      <>
-                                        {zonesdata.name}
-                                        <br />
-                                      </>
-                                    ))}
-                                  </span>
-                                ) : (
-                                  ""
-                                )}
-
-                                {/* <span className="table-badge">Zone 1</span> */}
-                              </td>
-                              <td>{data?.created_by?.username}</td>
-                              <td>
-                                <p className="date-data">
-                                  {moment(data.updatedAt).format(
-                                    "DD-MM-YYYY hh:mm:ss"
-                                  )}
-                                </p>
-                              </td>
-                              <td>
-                                <Dropdown className="action-dropdown">
-                                  <Dropdown.Toggle
-                                    variant=""
-                                    id="dropdown-basic"
-                                  >
-                                    Action
-                                  </Dropdown.Toggle>
-                                  <Dropdown.Menu>
-                                    {CheckIsItAccessible(
-                                      "view",
-                                      "zone_group"
-                                    ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            handleZoneGroupEdit("view", data.id);
-                                          }}
-                                        >
-                                          View
-                                        </Dropdown.Item>
-                                      )}
-                                    {CheckIsItAccessible(
-                                      "edit",
-                                      "zone_group"
-                                    ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            handleZoneGroupEdit("edit", data.id);
-                                          }}
-                                        >
-                                          Edit
-                                        </Dropdown.Item>
-                                      )}
-                                    {CheckIsItAccessible(
-                                      "delete",
-                                      "zone_group"
-                                    ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            handleLocationTypeGroupDelete(
-                                              data.id
-                                            );
-                                          }}
-                                        >
-                                          Delete
-                                        </Dropdown.Item>
-                                      )}
-                                  </Dropdown.Menu>
-                                </Dropdown>
-                              </td>
-                            </tr>
-                          </>
-                        );
-                      })}
-                    </tbody>
-                  </Table>
-                  <Row>
-                    <Col lg={12}>
-                      <CustomPagination
-                        className="pagination-bar"
-                        currentPage={currentPage}
-                        totalCount={total}
-                        pageSize={PageSize}
-                        onPageChange={(page) => hanldePageChange(page)}
-                      />
-                    </Col>
-                  </Row>
-                </div>
+                <ZoneGroupList
+                  handleAllChange={handleAllChange}
+                  allZoneGroups={allZoneGroups}
+                  handleSingleChecked={handleSingleChecked}
+                  CheckboxList={CheckboxList}
+                  handleZoneGroupEdit={handleZoneGroupEdit}
+                  handleLocationTypeGroupDelete={handleLocationTypeGroupDelete}
+                  currentPage={currentPage}
+                  total={total}
+                  PageSize={PageSize}
+                  hanldePageChange={hanldePageChange}
+                />
               </div>
             </Col>
           </Row>
@@ -969,64 +592,16 @@ function ZoneGroup() {
         <ToastContainer />
       </div>
       <div className="table-models">
-        <Modal
-          className="delete-location"
-          show={showDeleteModal}
-          onHide={handleDeleteModalClose}
-        >
-          <Modal.Header closeButton>
-            <Modal.Title>Delete Zone Group</Modal.Title>
-          </Modal.Header>
-          <Modal.Body>
-            Are you sure you want to delete this Zone Group?
-          </Modal.Body>
-          <Modal.Footer>
-            <Button
-              variant=""
-              className="btn-null"
-              onClick={handleDeleteModalClose}
-            >
-              Cancel
-            </Button>
-
-            <Button
-              variant=""
-              className="delete"
-              onClick={deleteLocationTypeGroup}
-            >
-              Delete
-            </Button>
-          </Modal.Footer>
-        </Modal>
-        <Modal
-          className="delete-location"
-          show={ShowMultipleDeleteModal}
-          onHide={handleMultipleDeleteModalClose}
-        >
-          <Modal.Header closeButton>
-            <Modal.Title>Delete Zone Group</Modal.Title>
-          </Modal.Header>
-          <Modal.Body>
-            Are you sure you want to delete all selected Zone Groups?
-          </Modal.Body>
-          <Modal.Footer>
-            <Button
-              variant=""
-              className="btn-null"
-              onClick={handleMultipleDeleteModalClose}
-            >
-              Cancel
-            </Button>
-
-            <Button
-              variant=""
-              className="delete"
-              onClick={handleMultipleZoneGroupDelete}
-            >
-              Delete
-            </Button>
-          </Modal.Footer>
-        </Modal>
+        <SingleDeleteZoneModal
+          showDeleteModal={showDeleteModal}
+          handleDeleteModalClose={handleDeleteModalClose}
+          deleteLocationTypeGroup={deleteLocationTypeGroup}
+        />
+        <MultipleDeleteZoneModal
+          ShowMultipleDeleteModal={ShowMultipleDeleteModal}
+          handleMultipleDeleteModalClose={handleMultipleDeleteModalClose}
+          handleMultipleZoneGroupDelete={handleMultipleZoneGroupDelete}
+        />
       </div>
     </LayoutContainer>
   );

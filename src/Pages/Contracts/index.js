@@ -62,6 +62,7 @@ import { getAllRoles } from "../../Redux/Action/userAction.js";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import { logout } from "../../Redux/Action/authAction";
 import trashsolid from "../../assets/images/trash-solid.svg";
+import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
 function Contracts() {
   const location = useLocation();
   const dispatch = useDispatch();
@@ -299,6 +300,11 @@ function Contracts() {
       vehicles: Number(NumberOfVehicles),
       service_level_agreement: ServiceLever,
       services: Services,
+      owner: ContractCustomerEmail,
+      administrator: ContractAdminEmail,
+      address: Address,
+      country: Country,
+      timezone: TimeZone,
     };
     if (contractActionType === "edit") {
       dispatch(UpdateContract(ContractId, contractData));
@@ -311,7 +317,7 @@ function Contracts() {
     if (successValidateEmail) {
       if (successValidateEmail.status === 400) {
         toast.error(successValidateEmail?.data?.detail);
-        dispatch(setInitialVal());
+        // dispatch(setInitialVal());
       } else if (successValidateEmail.status === 200) {
         if (CurrentClickRole === "customer") {
           let customerInvitation = {
@@ -351,26 +357,26 @@ function Contracts() {
 
       /* second step */
       /* invite customer */
-      dispatch(
-        InviteServiceProvider(
-          {
-            ...ContractCustomerInvitation,
-            contract: successAddedContract?.data?.id,
-          },
-          ContractType
-        )
-      );
+      // dispatch(
+      //   InviteServiceProvider(
+      //     {
+      //       ...ContractCustomerInvitation,
+      //       contract: successAddedContract?.data?.id,
+      //     },
+      //     ContractType
+      //   )
+      // );
 
-      /* invite customer admin */
-      dispatch(
-        InvitedServiceProviderAdmin(
-          {
-            ...ContractAdminInvitation,
-            contract: successAddedContract?.data?.id,
-          },
-          ContractType
-        )
-      );
+      // /* invite customer admin */
+      // dispatch(
+      //   InvitedServiceProviderAdmin(
+      //     {
+      //       ...ContractAdminInvitation,
+      //       contract: successAddedContract?.data?.id,
+      //     },
+      //     ContractType
+      //   )
+      // );
 
       var newVal = ContactMembers;
       newVal?.forEach((row, inx) => {
@@ -415,7 +421,7 @@ function Contracts() {
         city: CityRegion,
       };
       dispatch(AddContractMapCoverage(mapData));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       toast.success("Contract created successfully");
       printDocument();
       dispatch(getAllContracts());
@@ -503,7 +509,7 @@ function Contracts() {
         city: CityRegion,
       };
       dispatch(UpdateContractMapCoverage(MapCoverageId, mapData));
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       toast.success("Contract updated successfully");
       dispatch(getAllContracts());
       dispatch(AddNewContract(false));
@@ -520,8 +526,8 @@ function Contracts() {
       var newmember = [];
       allInvitedCustomerUser.map((customerData) => {
         newmember.push({
-          email: customerData?.email,
-          oldemail: customerData?.email,
+          email: customerData?.user?.email,
+          oldemail: customerData?.user?.email,
           role: customerData?.role?.id,
           invited: true,
           added: true,
@@ -664,12 +670,12 @@ function Contracts() {
       existContactActionType === "resetPassword"
     ) {
       toast.success(successResetPassword.data.success);
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       dispatch(handleShowLoader(false));
       setexistContactActionType("");
     } else if (successResetPassword?.status === 400) {
       toast.error(successResetPassword?.data?.detail);
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       dispatch(handleShowLoader(false));
       setexistContactActionType("");
     }
@@ -683,7 +689,7 @@ function Contracts() {
       existContactActionType === "resend"
     ) {
       toast.success("Invitation resend successfully to contact member");
-      dispatch(setInitialVal());
+      // dispatch(setInitialVal());
       dispatch(handleShowLoader(false));
       setexistContactActionType("");
     }
@@ -696,12 +702,12 @@ function Contracts() {
         contractActionType === "edit"
       ) {
         toast.success("Invitation resend successfully to contact member");
-        dispatch(setInitialVal());
+        // dispatch(setInitialVal());
         dispatch(handleShowLoader(false));
         setexistContactActionType("");
       } else if (successInvitedContract?.status === 400) {
         toast.error(successInvitedContract?.data?.detail);
-        dispatch(setInitialVal());
+        // dispatch(setInitialVal());
         dispatch(handleShowLoader(false));
         setexistContactActionType("");
       }
@@ -715,11 +721,11 @@ function Contracts() {
         contractActionType === "edit"
       ) {
         toast.success("Invitation resend successfully to contact member");
-        dispatch(setInitialVal());
+        // dispatch(setInitialVal());
         dispatch(handleShowLoader(false));
       } else if (successInvitedContractAdmin?.status === 400) {
         toast.error(successInvitedContractAdmin?.data?.detail);
-        dispatch(setInitialVal());
+        // dispatch(setInitialVal());
         dispatch(handleShowLoader(false));
       }
     }
@@ -812,13 +818,13 @@ function Contracts() {
   }, [MapCoverageByContract]);
 
   useEffect(() => {
-    if (singleInvitedServicreProvider.length > 0) {
-      setContractCustomerEmail(singleInvitedServicreProvider[0]?.user?.email);
+    if (singleInvitedServicreProvider) {
+      setContractCustomerEmail(singleInvitedServicreProvider?.user?.email);
       setoldContractCustomerEmail(
-        singleInvitedServicreProvider[0]?.user?.email
+        singleInvitedServicreProvider?.user?.email
       );
       let customerInvitation = {
-        email: singleInvitedServicreProvider[0]?.user?.email,
+        email: singleInvitedServicreProvider?.user?.email,
         contract: ContractId,
         process: "update",
       };
@@ -853,38 +859,6 @@ function Contracts() {
   const handleLogout = () => {
     dispatch(logout());
     navigate("/");
-  };
-
-  const autosuggest = (val) => {
-    const APIkey = "Q390QS9ASUCs73oK0R_IwiOoAjQMk-U4mW396Np_XH4";
-    let searchString = val;
-    setAddress(searchString);
-    if (searchString !== "") {
-      fetch(
-        `https://autosuggest.search.hereapi.com/v1/autosuggest?apiKey=${APIkey}&at=33.738045,73.084488&limit=5&resultType=city&q=${searchString}&lang=en-US`
-      )
-        .then((res) => res.json())
-        .then((json) => {
-          var innerHTML = [];
-          if (json.length !== 0) {
-            json?.items?.forEach((item) => {
-              if ((item.position !== undefined) & (item.position !== ""))
-                innerHTML.push({
-                  lat: item.position.lat,
-                  lng: item.position.lng,
-                  title: item.title,
-                });
-              // innerHTMLEdit.push({
-              //   lat: item.position.lat,
-              //   lng: item.position.lng,
-              //   title: item.title,
-              // });
-            });
-          }
-          setAutocompleteList([...innerHTML]);
-          // setAutocompleteListEdit([...innerHTMLEdit]);
-        });
-    }
   };
 
   const addMarkerToMap = (lat, lng, title) => {
@@ -939,6 +913,11 @@ function Contracts() {
           setCitiesAutocompleteList([...filterGeoJsonType]);
         });
     }
+  };
+
+  const handleAddressCoords = (data) => {
+    setAddress(data.address);
+    setcoords({ lat: data.lat, lng: data.lng });
   };
 
   const addCitiesMarkerToMap = (data) => {
@@ -1085,7 +1064,7 @@ function Contracts() {
                                             <Form.Control
                                               readOnly={ContractReadOnly}
                                               type="name"
-                                              placeholder="Name Here"
+                                              placeholder="Name_Here"
                                               value={ContractName}
                                               onChange={(e) =>
                                                 setContractName(e.target.value)
@@ -1117,10 +1096,10 @@ function Contracts() {
                                               </option>
                                               {localStorage.getItem("role") !==
                                                 "serviceProvider" && (
-                                                <option value="service_provider">
-                                                  Service Provider
-                                                </option>
-                                              )}
+                                                  <option value="service_provider">
+                                                    Service Provider
+                                                  </option>
+                                                )}
                                               <option value="customer">
                                                 Customer
                                               </option>
@@ -1480,7 +1459,7 @@ function Contracts() {
                                                         parseInt(
                                                           ServiceLever
                                                         ) ===
-                                                          parseInt(data.id) &&
+                                                        parseInt(data.id) &&
                                                         SeviceLevelChecked
                                                       }
                                                       disabled={
@@ -1649,11 +1628,11 @@ function Contracts() {
                                                 placeholder="email"
                                                 readOnly={
                                                   contractActionType ===
-                                                    "view" ||
+                                                  "view" ||
                                                   ContractReadOnly ||
                                                   (ContractCustomerInvitation?.email &&
                                                     contractActionType ===
-                                                      "add")
+                                                    "add")
                                                 }
                                                 value={ContractCustomerEmail}
                                                 onChange={(e) => {
@@ -1867,10 +1846,10 @@ function Contracts() {
                                                   value={data.email}
                                                   readOnly={
                                                     contractActionType ===
-                                                      "view" ||
+                                                    "view" ||
                                                     (data.invited &&
                                                       contractActionType ===
-                                                        "add")
+                                                      "add")
                                                   }
                                                   onChange={(e) => {
                                                     var newVal = ContactMembers;
@@ -1891,10 +1870,10 @@ function Contracts() {
                                                 value={data.role}
                                                 disabled={
                                                   contractActionType ===
-                                                    "view" ||
+                                                  "view" ||
                                                   (data.invited &&
                                                     contractActionType ===
-                                                      "add")
+                                                    "add")
                                                 }
                                                 onChange={(e) => {
                                                   var newVal = ContactMembers;
@@ -1987,18 +1966,18 @@ function Contracts() {
                                       ContractCustomerInvitation?.email &&
                                       contractActionType === "add") ||
                                       contractActionType === "edit") && (
-                                      <Col lg={12}>
-                                        <Form.Text className="text-muted my-2 d-block">
-                                          <Nav.Link
-                                            onClick={() =>
-                                              InviteAnotherMember()
-                                            }
-                                          >
-                                            +invite another member
-                                          </Nav.Link>
-                                        </Form.Text>
-                                      </Col>
-                                    )}
+                                        <Col lg={12}>
+                                          <Form.Text className="text-muted my-2 d-block">
+                                            <Nav.Link
+                                              onClick={() =>
+                                                InviteAnotherMember()
+                                              }
+                                            >
+                                              +invite another member
+                                            </Nav.Link>
+                                          </Form.Text>
+                                        </Col>
+                                      )}
                                     <Row>
                                       <Col lg={12}>
                                         <div className="tab-bottom-btn">
@@ -2319,17 +2298,15 @@ function Contracts() {
                                               *
                                             </span>
                                           </Form.Label>
-                                          <Form.Control
-                                            readOnly={ContractReadOnly}
-                                            type="name"
-                                            placeholder="Address 01, Area"
-                                            value={Address}
-                                            onChange={(e) =>
-                                              autosuggest(e.target.value)
+                                          <GoogleSearchBox
+                                            handleAddressCoords={
+                                              handleAddressCoords
                                             }
+                                            address={Address}
+                                            setAddress={setAddress}
                                           />
                                           {AutocompleteList.length > 0 ? (
-                                            <div class="dropdowndiv">
+                                            <div className="dropdowndiv">
                                               <ul
                                                 className="dropdowndivul"
                                                 style={{ width: "100%" }}
@@ -2359,7 +2336,7 @@ function Contracts() {
                                         </Form.Group>
                                       </Col>
                                       <Col xl={4} lg={4}>
-                                        <p class="form-sub-text">
+                                        <p className="form-sub-text">
                                           Please enter the point of interest
                                         </p>
                                       </Col>
@@ -2384,7 +2361,7 @@ function Contracts() {
                                             value={CityRegion}
                                           />
                                           {CitiesAutocompleteList.length > 0 ? (
-                                            <div class="dropdowndiv">
+                                            <div className="dropdowndiv">
                                               <ul
                                                 className="dropdowndivul"
                                                 style={{ width: "100%" }}
@@ -2412,7 +2389,7 @@ function Contracts() {
                                         </Form.Group>
                                       </Col>
                                       <Col lg={4}>
-                                        <p class="form-sub-text">
+                                        <p className="form-sub-text">
                                           Please enter the area you would like
                                           to cover under this contract
                                         </p>
@@ -2590,10 +2567,10 @@ function Contracts() {
                                     <p className="date-add">
                                       Date :{" "}
                                       {contractActionType === "edit" ||
-                                      contractActionType === "view"
+                                        contractActionType === "view"
                                         ? moment(ContractCreatedAt).format(
-                                            "DD/MM/YYYY"
-                                          )
+                                          "DD/MM/YYYY"
+                                        )
                                         : moment().format("DD/MM/YYYY")}
                                     </p>
                                   </div>
@@ -2878,7 +2855,7 @@ function Contracts() {
                                                       placeholder="email"
                                                       readOnly={
                                                         contractActionType ===
-                                                          "view" ||
+                                                        "view" ||
                                                         ContractReadOnly ||
                                                         ContractAdminInvitation?.email
                                                       }
@@ -2955,7 +2932,7 @@ function Contracts() {
                                                   placeholder="email"
                                                   readOnly={
                                                     contractActionType ===
-                                                      "view" ||
+                                                    "view" ||
                                                     ContractReadOnly ||
                                                     ContractAdminInvitation?.email
                                                   }
