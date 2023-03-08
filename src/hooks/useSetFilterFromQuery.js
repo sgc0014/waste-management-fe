@@ -34,7 +34,7 @@ export default function useSetFilterFromQuery() {
 
       const queryParams = ({
         isDynamicDate: getDataFromQuery('isDynamicDate', false, true),
-        isFlexible: getDataFromQuery('isFlexible', false, true),
+        isFlexible: searchParams.get('isFlexible') === 'true' ? true : false,
         selectedZone: getDataFromQuery('selectedZone'),
         selectedCity: getDataFromQuery('selectedCity'),
         selectedVechile: getDataFromQuery('selectedVechile'),

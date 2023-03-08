@@ -115,14 +115,14 @@ const initialState = {
     name: 'Last Year'
   },
   selectedDate: {
-    name: '2023',
+    name: 'Exact Dates',
     dateFrom: moment('2023-01-01').startOf('year').format('YYYY-MM-DD'),
     dateTo: moment('2023-01-01').endOf('year').format('YYYY-MM-DD')
   },
   defaultDateFrom: moment().subtract(1, 'year').startOf('year').format('YYYY-MM-DD'),
   defaultDateTo: moment().subtract(1, 'year').endOf('year').format('YYYY-MM-DD'),
-  isFlexible: true,
-  isDynamicDate: false,
+  isFlexible: false,
+  isDynamicDate: true,
   selectedCapacityOptions: [],
   selectBinPositionOptions: [],
   selectBinColorOptions: [],
@@ -304,7 +304,7 @@ const filterReducer = (state = initialState, action) => {
           name: 'Last Year'
         },
         selectedDate: {
-          name: '2023',
+          name: 'Exact Dates',
           dateFrom: moment('2023-01-01').startOf('year').format('YYYY-MM-DD'),
           dateTo: moment('2023-01-01').endOf('year').format('YYYY-MM-DD')
         },
@@ -315,8 +315,10 @@ const filterReducer = (state = initialState, action) => {
         filterControl: initialState.filterControl,
         favorite: null,
         filterTabValue: 0,
-        selectLiftStatusOptions: initialState.selectLiftStatusOptions
-
+        selectLiftStatusOptions: initialState.selectLiftStatusOptions,
+        defaultDateFrom: initialState.defaultDateFrom,
+        defaultDateTo: initialState.defaultDateTo,
+        isFlexible: false
       }
     case REMOVE_FILTER_DATA:
       return {
