@@ -30,7 +30,10 @@ import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction';
 function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, selectedMeasures, handleGetCity, newVechiles, setNewVechiles, setPickDate, handleSelectCity,
   setVechilesList,
   vechilesList,
-  pickDate, }) {
+  pickDate,
+  singleVehicleMode,
+  handleVehicleClick,
+}) {
   return (
     <Grid
       container
@@ -49,6 +52,8 @@ function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, sel
             setVechilesList={setVechilesList}
             vechilesList={vechilesList}
             handleSelectCity={handleSelectCity}
+            singleVehicleMode={singleVehicleMode}
+            handleVehicleClick={handleVehicleClick}
           />
         </Box>
       </Grid>
@@ -136,7 +141,9 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
   pickDate,
   setVechilesList,
   vechilesList,
-  handleSelectCity
+  handleSelectCity,
+  singleVehicleMode,
+  handleVehicleClick,
 }) => {
   const dispatch = useDispatch()
   const { cityData, selectedCity, zones, locations, locationsData, zonesData, vechiles } = useSelector((state) => state.mapReducer);
@@ -443,6 +450,8 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
                   pickDate={pickDate}
                   setVechilesList={setVechilesList}
                   vechilesList={vechilesList}
+                  singleVehicleMode={singleVehicleMode}
+                  handleVehicleClick={handleVehicleClick}
                 />
               </TabPanel>
               <TabPanel value={value} index={3}>

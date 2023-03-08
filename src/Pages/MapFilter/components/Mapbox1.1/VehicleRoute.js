@@ -14,6 +14,8 @@ function VehicleRoute({ newVechiles, setPickDate,
   pickDate,
   setVechilesList,
   vechilesList,
+  singleVehicleMode,
+  handleVehicleClick
 }) {
   const dispatch = useDispatch()
   const [checked1, setchecked1] = useState(false)
@@ -96,6 +98,9 @@ function VehicleRoute({ newVechiles, setPickDate,
                       <Box display={'flex'} alignItems={'center'} gap={'10px'}>
                         <Typography fontSize={'small'} >{data?.name}</Typography>
                         <Typography color={'grey.main'} fontSize={'small'} >{((data?.device_gps_data && data?.device_gps_data[0]?.latitude) ? 'ONLINE' : 'OFFLINE') ?? 'OFFLINE'}</Typography>
+                        <FormGroup>
+                          <FormControlLabel control={<Checkbox checked={singleVehicleMode === data?.name} onChange={() => handleVehicleClick(singleVehicleMode === data?.name ? null : data?.name)} />} />
+                        </FormGroup>
                       </Box>
                     </Box>
                   </Grid>

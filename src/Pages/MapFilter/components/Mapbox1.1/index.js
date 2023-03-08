@@ -839,6 +839,8 @@ export default function Index() {
         setVechilesList={setVechilesList}
         vechilesList={vechilesList}
         handleSelectCity={handleSelectCity}
+        singleVehicleMode={singleVehicleMode}
+        handleVehicleClick={(data) => setSingleVehicleMode(data)}
       />
 
       {isLoaded ? (
