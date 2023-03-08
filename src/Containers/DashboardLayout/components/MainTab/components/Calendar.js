@@ -161,16 +161,16 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
 
   useEffect(() => {
     if (stateIsFlexible) {
-      setValue(0)
+      setValue(1)
       setStateIsDynamicDate(false) //on flexible remove flexible condition
     } else {
-      setValue(1)
+      setValue(0)
     }
   }, [stateIsFlexible])
 
-
+  console.log('stateIsFlexible', stateIsFlexible)
   const handleChange = (event, newValue) => {
-    if (newValue === 0) {
+    if (newValue !== 0) {
       setStateIsFlexible(true)
 
     } else {
@@ -334,7 +334,7 @@ const MonthTypo = styled(MuiTypography, {
   color: 'text.primary',
   paddingTop: '14px'
 }));
-const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedRange, handleSetSelectedRange, defaultDateFrom, defaultDateTo }) => {
+const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedRange, handleSetSelectedRange, defaultDateFrom, defaultDateTo, stateIsFlexible }) => {
   const dates = [
     {
       name: 'Last Week',
@@ -602,7 +602,8 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
                   padding={'1px 6px'}
                   height={'22px'}
                 >
-                  {defaultDateFrom === data?.defaultDateFrom && defaultDateTo === data?.defaultDateTo &&
+                  {console.log('defaultDateFrom', defaultDateFrom, 'data?.defaultDateFrom', data?.defaultDateFrom)}
+                  {stateIsFlexible && defaultDateFrom === data?.defaultDateFrom && defaultDateTo === data?.defaultDateTo &&
                     (
                       <Fragment>
                         <IconButton
