@@ -45,6 +45,13 @@ const Typography1 = styled(MuiTypography, {
   color: average >= 0 ? theme.palette.success.main : theme.palette.error.main,
   margin: '10px'
 }));
+const Typography2 = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== 'average'
+})(({ theme, average }) => ({
+  fontSize: '13px',
+  fontWeight: 700,
+  margin: '10px'
+}));
 function getStyles(name, personName, theme) {
   return {
     fontWeight:
@@ -66,7 +73,8 @@ export default function CardOverview({
   name,
   filterTitle,
   currentFilterStateData,
-  average = null
+  average = null,
+  current = null
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -126,6 +134,7 @@ export default function CardOverview({
         </MuiTypography>
         <MuiTypography variant="h5">{total}</MuiTypography>
         {(average !== null) && <Typography1 average={average} variant="h5">{'('}{average}{'%)'}</Typography1>}
+        {(average !== null) && (current !== null) && <Typography2>{'Average per day : '}{current}</Typography2>}
 
         <MuiTypography variant="body2" color="text.secondary">
           {filter && !!filter.length ? `From ${filter}` : ''}
@@ -241,6 +250,6 @@ export default function CardOverview({
           </Box>
         </Box>
       </Popover>
-    </Card>
+    </Card >
   );
 }

@@ -243,7 +243,13 @@ const initialState = {
   positionAverageFilter: null,
   sizeAverageFilter: null,
   colorAverageFilter: null,
-  capacityAverageFilter: null
+  capacityAverageFilter: null,
+  binCurrPerDay: null,
+  liftCurrPerDay: null,
+  positionCurrPerDay: null,
+  sizeCurrPerDay: null,
+  colorCurrPerDay: null,
+  capacityCurrPerDay: null,
 };
 
 const filterReducer = (state = initialState, action) => {
