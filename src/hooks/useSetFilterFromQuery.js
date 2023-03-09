@@ -3,7 +3,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation, useSearchParams } from 'react-router-dom';
 
 
-import { fetchFavoriteDashboard, fetchWasteBinMore, filterReport, filterStart, onSelectFavorite, setAllFilter } from '../Redux/Action/filterAction';
+import { filterReport, filterStart, onSelectFavorite, setAllFilter } from '../Redux/Action/filterAction';
+import { filterStart as mapFilterStart, } from '../Redux/Action/mapAction';
+
 import moment from 'moment';
 
 export default function useSetFilterFromQuery() {
@@ -12,6 +14,9 @@ export default function useSetFilterFromQuery() {
   const {
     vechiles
   } = useSelector((state) => state.filterReducer);
+  const {
+    vechiles: mapVechiles
+  } = useSelector((state) => state.mapReducer);
 
   let [searchParams, setSearchParams] = useSearchParams();
 
@@ -114,6 +119,17 @@ export default function useSetFilterFromQuery() {
       }
     }
   }, [vechiles, router.pathname]);
+  useEffect(() => {
+    if (mapVechiles.length) {
+
+      if (router.pathname.includes('/workplan')) {
+        if (mapVechiles.length) {
+          dispatch(mapFilterStart());
+          // dispatch(fetchWasteBinMore())
+        }
+      }
+    }
+  }, [mapVechiles, router.pathname]);
 
 
 
