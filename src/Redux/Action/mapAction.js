@@ -317,7 +317,7 @@ export const filterStart = () => async (dispatch, getState) => {
           occurence_from: queryParams?.occurence_from,
           occurence_to: queryParams?.occurence_to,
           cid: authState?.AuthData?.user_id ?? undefined,
-        }
+        } 
       })
     ])
     let plate_event = [];

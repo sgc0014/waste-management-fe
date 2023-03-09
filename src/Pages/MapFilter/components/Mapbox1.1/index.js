@@ -9,6 +9,7 @@ import axios from '../../../../axiosConfig';
 import { polyData } from './data'
 
 import {
+  Circle,
   DirectionsService,
   GoogleMap, InfoWindow, Marker, MarkerClusterer, Polygon, Polyline, useJsApiLoader
 } from '@react-google-maps/api';
@@ -109,196 +110,16 @@ const CustomMarker = (props) => {
 };
 
 const CustomMarker1 = (props) => {
-  const { selectLiftStatusOptions } = useSelector(state => state?.filterReducer)
-  const [showInfoWindow, setShowInfoWindow] = React.useState(false);
-  const [finalData, setFinalData] = React.useState(null);
 
-  const { lat, lng, id, selectedMarker, setSelectedMarker, clusterer, mark } = props;
+  const { lat, lng, } = props;
 
-  const [loading, setLoading] = React.useState(false);
 
-  const handleMouseOver = (e) => {
-    setShowInfoWindow(id);
-  };
-  const handleMouseExit = (e) => {
-    setShowInfoWindow(null);
-  };
-
-  React.useEffect(() => {
-    if (!finalData && (showInfoWindow || selectedMarker === id)) {
-      setLoading(true);
-      fetchMarkerData(id);
-    }
-  }, [showInfoWindow, selectedMarker]);
-
-  const formatPopupData = (data) => {
-    if (data) {
-      return {
-        lat: data?.lat,
-        lng: data?.lng,
-        plate_id: data?.PLATE_ID,
-        datetime: data?.EVENT_START,
-        position: data?.POSITION_OPEN
-          ? 'Open'
-          : data?.POSITION_CLOSE
-            ? 'Close'
-            : '',
-        size: data?.SIZE_240_360
-          ? '240/360'
-          : data?.SIZE_770_1100
-            ? '770/1100'
-            : '',
-        color: data?.COLOR_BLUE
-          ? 'BLUE'
-          : data?.COLOR_GREEN
-            ? 'GREEN'
-            : data?.COLOR_ORANGE
-              ? 'ORANGE'
-              : data?.COLOR_UNKNOWN
-                ? 'UNKNOWN'
-                : '',
-        capacity: data?.CAPACITY_0
-          ? '0%'
-          : data?.CAPACITY_50
-            ? '50%'
-            : data?.CAPACITY_100
-              ? '100%'
-              : '',
-        binCount: data?.BIN_UNIQUE,
-
-        img_url: data?.PREVIEW_PIC_URL
-      };
-    }
-    return null;
-  };
-
-  const fetchMarkerData = async (id, hover) => {
-    try {
-      const liftStatus = !!selectLiftStatusOptions.length
-        ? selectLiftStatusOptions.reduce((f, s) => `${f},${s}`)
-        : 'BEGIN';
-      const { data } = await axios1.get(`/api/preview_bin/${id}`, {
-        params: { preview_bin_lift_status: liftStatus }
-      });
-      setLoading(false);
-      if (!isEmpty(data)) {
-        setFinalData(formatPopupData(data[0]));
-      }
-    } catch (error) {
-      setLoading(false);
-
-      console.log(error);
-    }
-  };
 
   return (
     <Marker
       position={{ lat, lng }}
-      onMouseOver={handleMouseOver}
-      onMouseOut={handleMouseExit}
-      onClick={() => {
-        setShowInfoWindow(null);
-        setSelectedMarker(id);
-      }}
-      clusterer={clusterer}
     >
-      {(showInfoWindow === id || selectedMarker === id) && (
-        <InfoWindow
-          visible={mark && (showInfoWindow === id || selectedMarker === id)}
-          onCloseClick={() => {
-            handleMouseExit();
-            setShowInfoWindow(null);
-            setSelectedMarker(null);
-          }}
-          options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
-          position={mark ? { lat, lng } : undefined}
 
-        >
-          {!finalData ? (
-            <Box>
-              <StyledTypo>Loading</StyledTypo>
-            </Box>
-          ) : (
-            <Box>
-              <Avatar
-                alt={finalData?.plate_id}
-                src={finalData?.img_url}
-                sx={{
-                  width: '100%',
-                  height: 90,
-                  marginTop: '10px',
-                  marginBottom: '10px'
-                }}
-                variant="rounded"
-              >
-                <Image />
-              </Avatar>
-              <table>
-                <tr>
-                  <th>
-                    <StyledTypo>Licence Plate :</StyledTypo>
-                  </th>
-                  <td>
-                    <Content>{finalData?.plate_id}</Content>
-                  </td>
-                </tr>
-                <tr>
-                  <th>
-                    <StyledTypo>Date</StyledTypo>
-                  </th>
-                  <td>
-                    <Content>
-                      {moment(finalData?.datetime).format('YYYY-MM-DD')}
-                    </Content>
-                  </td>
-                </tr>
-                <tr>
-                  <th>
-                    <StyledTypo>Time</StyledTypo>
-                  </th>
-                  <td>
-                    <Content>
-                      {moment(finalData?.datetime).format('hh:mm:ss')}
-                    </Content>
-                  </td>
-                </tr>
-                <tr>
-                  <th>
-                    <StyledTypo>Color</StyledTypo>
-                  </th>
-                  <td>
-                    <Content>{finalData?.color}</Content>
-                  </td>
-                </tr>
-                <tr>
-                  <th>
-                    <StyledTypo>Size</StyledTypo>
-                  </th>
-                  <td>
-                    <Content>{finalData?.size}</Content>
-                  </td>
-                </tr>
-                <tr>
-                  <th>
-                    <StyledTypo>Capacity</StyledTypo>
-                  </th>
-                  <td>
-                    <Content>{finalData?.capcity ?? '-'}</Content>
-                  </td>
-                </tr>
-                <tr>
-                  <th>
-                    <StyledTypo>Bin Count</StyledTypo>
-                  </th>
-                  <td>
-                    <Content>{finalData?.binCount}</Content>
-                  </td>
-                </tr>
-              </table>
-            </Box>
-          )}
-        </InfoWindow>
-      )}
     </Marker>
   );
 };
@@ -443,6 +264,7 @@ export default function Index() {
   const [firstLoading, setFirstLoading] = React.useState(false);
   const [showPolygon, setShowPolygon] = React.useState(false);
   const [singleVehicleMode, setSingleVehicleMode] = React.useState(null);
+
   const [pickDate, setPickDate] = React.useState(moment().format('YYYY-MM-DD'));
 
 
@@ -545,6 +367,8 @@ export default function Index() {
       setCityMode(true);
       setSelectedMarker(null);
       setSingleVehicleMode(null);
+      setSearchMode(null);
+
       setLineCoord([]);
 
 
@@ -649,6 +473,7 @@ export default function Index() {
       })
     );
   };
+
 
   const polygons =
     !loading && (!!selectedCity.length || showPolygon)
@@ -846,6 +671,66 @@ export default function Index() {
     }
   }
 
+  const handleCitySearchClick = async (city) => {
+    // setCenter({
+    //   lat: Number(city?.lat),
+    //   lng: Number(city?.lng)
+    // });
+
+    const formattedCity = city[0]
+    setMapLoading(true)
+    try {
+      const finalVechile = !!vechilesList.length
+        ? vechilesList.map(el => el?.name).reduce((f, s) => `${f}','${s}`)
+        : undefined;
+      const { data } = await axios1.get(`/api/radius_event_data_by_lat_lng`, {
+        params: {
+          cid: authState?.AuthData?.user_id ?? undefined,
+          occurence_from: dateFrom,
+          occurence_to: dateFrom,
+          lat: formattedCity?.geometry?.location?.lat() ?? '',
+          lng: formattedCity?.geometry?.location?.lng() ?? '',
+          distance: 10000,
+          plate_id_list: `'${finalVechile}'` ?? ''
+        }
+      })
+      console.log(data)
+
+
+
+      setMapLoading(false)
+      setSearchMode({
+        lat: formattedCity?.geometry?.location?.lat() ?? '',
+        lng: formattedCity?.geometry?.location?.lng() ?? '',
+      })
+      const formattedLatLng = data.map(el => ({ lat: Number(el?.LAT), lng: Number(el?.LNG) }))
+      setAllMarkers(formattedLatLng)
+      const bounds = new window.google.maps.LatLngBounds();
+
+      if (formattedLatLng.length) {
+
+        formattedLatLng.slice(0, 1000).forEach((pos) => {
+          bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
+          map.fitBounds(bounds);
+
+        })
+      } else {
+        setCenter({
+          lat: formattedCity?.geometry?.location?.lat() ?? '',
+          lng: formattedCity?.geometry?.location?.lng() ?? '',
+        })
+      }
+    }
+    catch {
+      setMapLoading(false)
+
+      setCenter({
+        lat: formattedCity?.geometry?.location?.lat() ?? '',
+        lng: formattedCity?.geometry?.location?.lng() ?? '',
+      })
+    }
+  };
+  console.log('results==>1', allMarkers, searchMode)
 
   return (
     <Card >
@@ -879,6 +764,7 @@ export default function Index() {
           }
         }}
         isLoaded={isLoaded}
+        handleCitySearchClick={handleCitySearchClick}
       />
 
       {isLoaded ? (
@@ -959,47 +845,64 @@ export default function Index() {
 
               </>
               :
-              <>
+              searchMode ?
+                <>
+                  {allMarkers && allMarkers.map(
+                    (mark, i) => (
+                      <CustomMarker1
+                        key={mark['EVENT_ID']}
+                        lat={mark?.lat}
+                        lng={mark?.lng}
 
-                {
-                  vechilesList && vechilesList?.filter(el => el?.show).map(mark => (
-                    <CityMarker
-                      lat={Number(mark?.lat)}
-                      lng={Number(mark?.lng)}
-                      data={mark}
-                      handleClick={(data) => handleVehicleClick(data?.PLATE_ID)}
-                    />
-                  ))
-                }
-                {polygons?.map((path) => (
-                  <Polygon
-                    paths={path}
-                    options={{
-                      fillColor: '#E4E3E1',
-                      strokeColor: '#228B22',
-                      strokeWeight: 1
-                    }}
-                  />
-                ))}
-
-                {
-                  newVechiles &&
-                  newVechiles?.filter(el => el?.device_gps_data && el?.show).map((mark) => {
-                    return (
-                      <VechileMarker
-                        lat={mark?.device_gps_data[0].latitude}
-                        lng={mark?.device_gps_data[0].longitude}
-                        data={mark}
-                        handleClick={(name) => {
-                          handleVehicleClick(name)
-                        }}
-                        singleVehicleMode={singleVehicleMode}
-                        setSingleVehicleMode={setSingleVehicleMode}
                       />
-                    );
-                  })
-                }
-              </>
+                    )
+                  )
+
+                  }
+                  <Circle center={searchMode} radius={10000} />
+
+                </>
+                : <>
+
+                  {
+                    vechilesList && vechilesList?.filter(el => el?.show).map(mark => (
+                      <CityMarker
+                        lat={Number(mark?.lat)}
+                        lng={Number(mark?.lng)}
+                        data={mark}
+                        handleClick={(data) => handleVehicleClick(data?.PLATE_ID)}
+                      />
+                    ))
+                  }
+                  {polygons?.map((path) => (
+                    <Polygon
+                      paths={path}
+                      options={{
+                        fillColor: '#E4E3E1',
+                        strokeColor: '#228B22',
+                        strokeWeight: 1
+                      }}
+                    />
+                  ))}
+
+                  {
+                    newVechiles &&
+                    newVechiles?.filter(el => el?.device_gps_data && el?.show).map((mark) => {
+                      return (
+                        <VechileMarker
+                          lat={mark?.device_gps_data[0].latitude}
+                          lng={mark?.device_gps_data[0].longitude}
+                          data={mark}
+                          handleClick={(name) => {
+                            handleVehicleClick(name)
+                          }}
+                          singleVehicleMode={singleVehicleMode}
+                          setSingleVehicleMode={setSingleVehicleMode}
+                        />
+                      );
+                    })
+                  }
+                </>
 
           }
 
