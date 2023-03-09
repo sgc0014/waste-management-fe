@@ -308,6 +308,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
               stateSelectedDate={stateSelectedDate}
               stateSelectedRange={stateSelectedRange} handleSetSelectedRange={handleSetSelectedRange}
               defaultDateFrom={defaultDateFrom} defaultDateTo={defaultDateTo}
+              stateIsFlexible={stateIsFlexible}
             />
           </Box>
         )
@@ -380,7 +381,6 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
 
 
 
-  console.log('stateSelectedRange?.name.toLowerCase()', stateSelectedRange?.name.toLowerCase())
   const newYear = [moment().year(), moment().subtract('1', 'year').year()]
 
   const month = () => {
@@ -529,7 +529,6 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
 
   }, [stateSelectedRange])
 
-  console.log('month()', orderedType, defaultDateFrom, defaultDateTo)
   return (
     <Box
       display={'flex'}
@@ -599,7 +598,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
                   padding={'1px 6px'}
                   height={'22px'}
                 >
-                
+                 
                   {stateIsFlexible && defaultDateFrom === data?.defaultDateFrom && defaultDateTo === data?.defaultDateTo &&
                     (
                       <Fragment>
