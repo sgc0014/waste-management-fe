@@ -107,7 +107,7 @@ const LayoutContainer = ({ children }) => {
   const [stateSelectedVechile, setSelectedVechile] = useState([])
   const [stateSelectedLocation, setSelectedLocation] = useState([])
   const [stateSelectedMeasure, setSelectedMeasure] = useState([])
-  const [stateIsFlexible, setStateIsFlexible] = useState(true)
+  const [stateIsFlexible, setStateIsFlexible] = useState(false)
   const [stateIsDynamicDate, setStateIsDynamicDate] = useState(true)
   const [stateGroupBy, setStateGroupBy] = useState({ name: 'Vehicle', value: 'plate' })
 

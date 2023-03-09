@@ -24,6 +24,7 @@ import {
 } from "../../Redux/Action/userAction.js";
 import { CheckIsItAccessible } from "../../Helper.js";
 import { ToastContainer, toast } from "react-toastify";
+import { translate } from './../../helpers/common';
 
 const CustomerType = (props) => {
   const { show, handleClose, ActionId } = props;
@@ -139,7 +140,7 @@ const CustomerType = (props) => {
                   </Form.Label>
                   <Form.Control
                     type="name"
-                    placeholder="Name_Here"
+                    placeholder={translate("Name_Here")}
                     value={CustomerTypeName}
                     onChange={(e) => setCustomerTypeName(e.target.value)}
                     readOnly={props.ActionType === "view"}
