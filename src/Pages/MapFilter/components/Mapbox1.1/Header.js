@@ -10,14 +10,14 @@ import {
   ClickAwayListener, Divider, FormControl, FormLabel, TextField
 } from '@mui/material';
 
-import _, { groupBy } from 'lodash';
+import _, { debounce, groupBy } from 'lodash';
 import mapFilterSvg from '../../../../assets/images/mapFilter.svg';
 
 import '../custom.css';
 
 // import Test from '../../../../assets/images/Marker.png';
 import { IconButton, Popper } from '@mui/material';
-import { useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useEffect } from 'react';
 import { Check, Close, KeyboardArrowRight, Search, Settings } from '@mui/icons-material';
 import { styled } from '@mui/system';
@@ -30,7 +30,12 @@ import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction';
 function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, selectedMeasures, handleGetCity, newVechiles, setNewVechiles, setPickDate, handleSelectCity,
   setVechilesList,
   vechilesList,
-  pickDate, }) {
+  pickDate,
+  singleVehicleMode,
+  handleVehicleClick,
+  isLoaded,
+  handleCitySearchClick
+}) {
   return (
     <Grid
       container
@@ -49,6 +54,10 @@ function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, sel
             setVechilesList={setVechilesList}
             vechilesList={vechilesList}
             handleSelectCity={handleSelectCity}
+            singleVehicleMode={singleVehicleMode}
+            handleVehicleClick={handleVehicleClick}
+            isLoaded={isLoaded}
+            handleCitySearchClick={handleCitySearchClick}
           />
         </Box>
       </Grid>
@@ -131,12 +140,20 @@ const StyledTab = styled(Tab, {
   }
 }));
 
+
+const autocompleteService = { current: null };
+
+
 export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGetCity, newVechiles, setNewVechiles,
   setPickDate,
   pickDate,
   setVechilesList,
   vechilesList,
-  handleSelectCity
+  handleSelectCity,
+  singleVehicleMode,
+  handleVehicleClick,
+  isLoaded,
+  handleCitySearchClick
 }) => {
   const dispatch = useDispatch()
   const { cityData, selectedCity, zones, locations, locationsData, zonesData, vechiles } = useSelector((state) => state.mapReducer);
@@ -211,32 +228,32 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
 
   const [allList, setAllList] = useState([])
 
-  useEffect(() => {
-    setAllList([
-      ...cityData?.map(el => {
-        return {
-          name: el?.name, type: 'city',
-          lat: el?.city_coordinates?.lat,
-          lng: el?.city_coordinates?.lon
-        }
-      }),
-      ...vechiles?.map(el => { return { ...el, type: 'vehicle' } })
-      ,
-      ...zonesData?.map(el => {
-        return {
-          name: el?.name, type: 'zones',
-          lat: el?.city_coordinates?.lat,
-          lng: el?.city_coordinates?.lon
-        }
-      }), ...locationsData?.map(el => {
-        return {
-          ...el,
-          name: el?.address, type: 'location',
-          lat: el?.latitude,
-          lng: el?.longitude
-        }
-      })])
-  }, [cityData, vechiles, zonesData, locationsData])
+  // useEffect(() => {
+  //   setAllList([
+  //     ...cityData?.map(el => {
+  //       return {
+  //         name: el?.name, type: 'city',
+  //         lat: el?.city_coordinates?.lat,
+  //         lng: el?.city_coordinates?.lon
+  //       }
+  //     }),
+  //     ...vechiles?.map(el => { return { ...el, type: 'vehicle' } })
+  //     ,
+  //     ...zonesData?.map(el => {
+  //       return {
+  //         name: el?.name, type: 'zones',
+  //         lat: el?.city_coordinates?.lat,
+  //         lng: el?.city_coordinates?.lon
+  //       }
+  //     }), ...locationsData?.map(el => {
+  //       return {
+  //         ...el,
+  //         name: el?.address, type: 'location',
+  //         lat: el?.latitude,
+  //         lng: el?.longitude
+  //       }
+  //     })])
+  // }, [cityData, vechiles, zonesData, locationsData])
 
 
 
@@ -273,6 +290,86 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
       handleGetCity()
     }
   }, [filteredList])
+
+  const [placeValue, setPlaceValue] = useState(null);
+  const [inputValue, setInputValue] = useState('');
+  const [options, setOptions] = useState([]);
+  const loaded = useRef(false);
+
+  loaded.current = isLoaded;
+
+  const {
+    loading,
+  } = useSelector((state) => state.mapReducer);
+
+  useEffect(() => {
+    //reset input value after filter 
+    if (!loading) {
+      setPlaceValue(null)
+    }
+  }, [loading])
+
+
+  const fetch = useMemo(
+    () =>
+      debounce((request, callback) => {
+        autocompleteService.current.getPlacePredictions(request, callback);
+      }, 400),
+    [],
+  );
+
+  useEffect(() => {
+    let active = true;
+    if (!autocompleteService.current && window.google) {
+      autocompleteService.current =
+        new window.google.maps.places.AutocompleteService();
+    }
+    if (!autocompleteService.current) {
+      return undefined;
+    }
+
+    if (mapSearch === '') {
+      setOptions(value ? [value] : []);
+      return undefined;
+    }
+
+    fetch({ input: mapSearch }, (results) => {
+
+      if (active) {
+        let newOptions = [];
+
+        if (value) {
+          newOptions = [value];
+        }
+
+        if (results) {
+          newOptions = [...newOptions, ...results];
+        }
+
+        setOptions(newOptions);
+      }
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [value, mapSearch, fetch]);
+
+  const handleCityData = (data) => {
+
+    var geocoder = new window.google.maps.Geocoder();
+    geocoder.geocode({ 'address': data.description }, function (results, status) {
+
+      if (status === window.google.maps.GeocoderStatus.OK) {
+        handleCitySearchClick(results)
+
+      } else {
+        alert("Can't find address: " + status);
+      }
+    })
+
+
+  }
 
   return (
     <ClickAwayListener onClickAway={handleCloseFilter}>
@@ -415,13 +512,26 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
                     ))}
 
                   </Box>
-                  <Box maxHeight={'82vh'} sx={{ overflowX: 'auto' }} >
+                  {/* <Box maxHeight={'82vh'} sx={{ overflowX: 'auto' }} >
                     {filteredList && filteredList.map(data => (
                       <Box sx={{ cursor: 'pointer' }} onClick={() => handleSelectCity(data)} p={'10px'} display={'flex'} alignItems={'center'} gap={'20px'}>
 
                         <Box display={'flex'} gap={'14px'} alignItems={'center'}>
                           <RoomIcon sx={{ color: 'grey1.main' }} />
                           <Typography>{data?.name}</Typography>
+                        </Box>
+                        <KeyboardArrowRight />
+                      </Box>
+                    ))}
+
+
+                  </Box> */}
+                  <Box maxHeight={'82vh'} sx={{ overflowX: 'auto' }} >
+                    {options && options.map(data => (
+                      <Box sx={{ cursor: 'pointer' }} onClick={() => handleCityData(data)} p={'10px'} display={'flex'} alignItems={'center'} gap={'20px'}>
+                        <Box display={'flex'} gap={'14px'} alignItems={'center'}>
+                          <RoomIcon sx={{ color: 'grey1.main' }} />
+                          <Typography>{data?.description}</Typography>
                         </Box>
                         <KeyboardArrowRight />
                       </Box>
@@ -443,6 +553,8 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
                   pickDate={pickDate}
                   setVechilesList={setVechilesList}
                   vechilesList={vechilesList}
+                  singleVehicleMode={singleVehicleMode}
+                  handleVehicleClick={handleVehicleClick}
                 />
               </TabPanel>
               <TabPanel value={value} index={3}>

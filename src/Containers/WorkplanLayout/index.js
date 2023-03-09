@@ -131,6 +131,8 @@ const LayoutContainer = ({ children }) => {
     }, 200);
   };
   const { loading, favoriteLoading } = useSelector((state) => state.filterReducer);
+  const { loading: mapLoading } = useSelector((state) => state.mapReducer);
+
 
 
   const handleFilter = () => {
@@ -166,7 +168,7 @@ const LayoutContainer = ({ children }) => {
 
   return (
     <Box>
-      {(loading || favoriteLoading) && <Loader />
+      {(loading || favoriteLoading || mapLoading) && <Loader />
       }
 
       <ToastContainer />
