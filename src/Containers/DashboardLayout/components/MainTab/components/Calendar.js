@@ -123,7 +123,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
 
 }) {
   const dispatch = useDispatch();
-  const { selectedDate: { dateFrom, dateTo, name }, isFlexible, } = useSelector(state => state.filterReducer)
+  const { selectedDate: { dateFrom, dateTo, name }, isFlexible, defaultDateFrom, defaultDateTo } = useSelector(state => state.filterReducer)
 
   const [value, setValue] = useState(0);
   const [date, setDate] = useState([null, null]);
@@ -162,16 +162,16 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
 
   useEffect(() => {
     if (stateIsFlexible) {
-      setValue(0)
+      setValue(1)
       setStateIsDynamicDate(false) //on flexible remove flexible condition
     } else {
-      setValue(1)
+      setValue(0)
     }
   }, [stateIsFlexible])
 
-
+  console.log('stateIsFlexible', stateIsFlexible)
   const handleChange = (event, newValue) => {
-    if (newValue === 0) {
+    if (newValue !== 0) {
       setStateIsFlexible(true)
 
     } else {
@@ -307,6 +307,9 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
             handleSetSelectedDate={handleSetSelectedDate}
             stateSelectedDate={stateSelectedDate}
             stateSelectedRange={stateSelectedRange} handleSetSelectedRange={handleSetSelectedRange}
+            defaultDateFrom={defaultDateFrom}
+            defaultDateTo={defaultDateTo}
+            stateIsFlexible={stateIsFlexible}
 
           />
         </Box>
@@ -333,46 +336,47 @@ const MonthTypo = styled(MuiTypography, {
   color: 'text.primary',
   paddingTop: '14px'
 }));
-const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedRange, handleSetSelectedRange }) => {
+const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedRange, handleSetSelectedRange, defaultDateFrom, defaultDateTo, stateIsFlexible }) => {
   const dates = [
     {
       name: 'Last Week',
-      dateFrom: moment().subtract(1, 'weeks').startOf('isoWeek').format('YYYY-MM-DD'),
-      dateTo: moment().subtract(1, 'weeks').endOf('isoWeek').format('YYYY-MM-DD'),
-      defaultDateFrom: moment().startOf('weeks').format('YYYY-MM-DD'),
-      defaultDateTo: moment().endOf('weeks').format('YYYY-MM-DD')
+      defaultDateFrom: moment().subtract(1, 'weeks').startOf('week').format('YYYY-MM-DD'),
+      defaultDateTo: moment().subtract(1, 'weeks').endOf('week').format('YYYY-MM-DD'),
+      dateFrom: moment().startOf('weeks').format('YYYY-MM-DD'),
+      dateTo: moment().endOf('weeks').format('YYYY-MM-DD')
 
     },
     {
       name: 'Last Month',
-      dateFrom: moment().subtract(1, 'month').startOf('month').format('YYYY-MM-DD'),
-      dateTo: moment().subtract(1, 'month').endOf('month').format('YYYY-MM-DD'),
-      defaultDateFrom: moment().startOf('month').format('YYYY-MM-DD'),
-      defaultDateTo: moment().endOf('month').format('YYYY-MM-DD')
+      defaultDateFrom: moment().subtract(1, 'month').startOf('month').format('YYYY-MM-DD'),
+      defaultDateTo: moment().subtract(1, 'month').endOf('month').format('YYYY-MM-DD'),
+      dateFrom: moment().startOf('month').format('YYYY-MM-DD'),
+      dateTo: moment().endOf('month').format('YYYY-MM-DD')
 
     },
     {
       name: 'Last Quarter',
-      dateFrom: moment().subtract(1, 'quarter').startOf('quarter').format('YYYY-MM-DD'),
-      dateTo: moment().subtract(1, 'quarter').endOf('quarter').format('YYYY-MM-DD'),
-      defaultDateFrom: moment().startOf('quarter').format('YYYY-MM-DD'),
-      defaultDateTo: moment().endOf('quarter').format('YYYY-MM-DD')
+      defaultDateFrom: moment().subtract(1, 'quarter').startOf('quarter').format('YYYY-MM-DD'),
+      defaultDateTo: moment().subtract(1, 'quarter').endOf('quarter').format('YYYY-MM-DD'),
+      dateFrom: moment().startOf('quarter').format('YYYY-MM-DD'),
+      dateTo: moment().endOf('quarter').format('YYYY-MM-DD'),
+
 
     },
     {
       name: 'Last Year',
+      defaultDateFrom: moment().subtract(1, 'year').startOf('year').format('YYYY-MM-DD'),
+      defaultDateTo: moment().subtract(1, 'year').endOf('year').format('YYYY-MM-DD'),
       dateFrom: moment().startOf('year').format('YYYY-MM-DD'),
-      dateTo: moment().endOf('year').format('YYYY-MM-DD'),
-      defaultDateFrom: moment().startOf('year').format('YYYY-MM-DD'),
-      defaultDateTo: moment().endOf('year').format('YYYY-MM-DD')
+      dateTo: moment().endOf('year').format('YYYY-MM-DD')
 
     }
   ]
 
   const checkIfFuture = (dateToCheck) => {
-    return moment().isAfter(moment(dateToCheck))
+    return !moment().isSame(moment(dateToCheck), orderedType[0]?.type.toLowerCase() ?? 'year') && moment().isAfter(moment(dateToCheck))
   }
-
+  console.log('stateSelectedRange?.name.toLowerCase()', stateSelectedRange?.name.toLowerCase())
   const newYear = [moment().year(), moment().subtract('1', 'year').year()]
 
   const month = () => {
@@ -383,11 +387,12 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
         const data = {
           name: newMonth,
           year: year,
-          dateFrom: moment(`${year}-${index + 1}-01`).startOf('month').format('YYYY-MM-DD'),
-          dateTo: moment(`${year}-${index + 1}-01`).endOf('month').format('YYYY-MM-DD'),
+          defaultDateFrom: moment(`${year}-${index + 1}-01`).startOf('month').format('YYYY-MM-DD'),
+          defaultDateTo: moment(`${year}-${index + 1}-01`).endOf('month').format('YYYY-MM-DD'),
           type: 'Month',
-          defaultDateFrom: moment().startOf('month').format('YYYY-MM-DD'),
-          defaultDateTo: moment().endOf('month').format('YYYY-MM-DD')
+          dateFrom: moment().startOf('month').format('YYYY-MM-DD'),
+          dateTo: moment().endOf('month').format('YYYY-MM-DD'),
+
 
 
         }
@@ -404,15 +409,15 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
 
     let allWeeks = []
     newYear.forEach(year => {
-      Array.apply(null, Array(moment().isoWeeksInYear())).forEach((el, index) => {
+      Array.apply(null, Array(moment().weeksInYear())).forEach((el, index) => {
         const data = {
           name: translate(`Week ${index + 1}`),
           year: year,
-          dateFrom: moment().year(year).week(index + 1).startOf('isoWeek').format('YYYY-MM-DD'),
-          dateTo: moment().year(year).week(index + 1).endOf('isoWeek').format('YYYY-MM-DD'),
+          defaultDateFrom: moment().year(year).week(index + 1).startOf('week').format('YYYY-MM-DD'),
+          defaultDateTo: moment().year(year).week(index + 1).endOf('week').format('YYYY-MM-DD'),
           type: 'Week',
-          defaultDateFrom: moment().startOf('isoWeek').format('YYYY-MM-DD'),
-          defaultDateTo: moment().endOf('isoWeek').format('YYYY-MM-DD')
+          dateFrom: moment().startOf('week').format('YYYY-MM-DD'),
+          dateTo: moment().endOf('week').format('YYYY-MM-DD')
 
         }
         allWeeks.push(data)
@@ -433,11 +438,11 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
         const data = {
           name: translate(`Quarter ${index + 1}`),
           year: year,
-          dateFrom: moment().year(year).quarters(index + 1).startOf('quarters').format('YYYY-MM-DD'),
-          dateTo: moment().year(year).quarters(index + 1).endOf('quarters').format('YYYY-MM-DD'),
+          dateFrom: moment().startOf('quarters').format('YYYY-MM-DD'),
+          dateTo: moment().endOf('quarters').format('YYYY-MM-DD'),
           type: 'Quarter',
-          defaultDateFrom: moment().startOf('quarters').format('YYYY-MM-DD'),
-          defaultDateTo: moment().endOf('quarters').format('YYYY-MM-DD')
+          defaultDateFrom: moment().year(year).quarters(index + 1).startOf('quarters').format('YYYY-MM-DD'),
+          defaultDateTo: moment().year(year).quarters(index + 1).endOf('quarters').format('YYYY-MM-DD'),
         }
 
         allQuarters.push(data)
@@ -455,11 +460,11 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
     newYear.forEach(year => {
       const data = {
         name: year,
-        dateFrom: moment(`${year}-01-01`).startOf('year').format('YYYY-MM-DD'),
-        dateTo: moment(`${year}-01-01`).endOf('year').format('YYYY-MM-DD'),
+        defaultDateFrom: moment(`${year}-01-01`).startOf('year').format('YYYY-MM-DD'),
+        defaultDateTo: moment(`${year}-01-01`).endOf('year').format('YYYY-MM-DD'),
         type: 'Year',
-        defaultDateFrom: moment().startOf('year').format('YYYY-MM-DD'),
-        defaultDateTo: moment().endOf('year').format('YYYY-MM-DD')
+        dateFrom: moment().startOf('year').format('YYYY-MM-DD'),
+        dateTo: moment().endOf('year').format('YYYY-MM-DD')
 
       }
       allYears.push(data)
@@ -523,7 +528,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
 
   }, [stateSelectedRange])
 
-
+  console.log('month()', orderedType, defaultDateFrom, defaultDateTo)
   return (
     <Box
       display={'flex'}
@@ -556,11 +561,17 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
         ))}
       </Box>
       <Box width={'100%'} p={'55px 42px 10px'} key={stateSelectedRange?.name} >
+
         <Slider {...settings}>
           {orderedType && orderedType.map((data) => (
             <div>
+              {console.log('dasdasdas',
+                moment().isSame(moment(data?.defaultDateFrom), 'month'), data?.defaultDateFrom)}
               <Box
-                sx={{ cursor: 'pointer', opacity: checkIfFuture(data?.dateFrom) ? '1' : '0.4' }}
+                sx={{
+                  cursor: 'pointer', opacity:
+                    checkIfFuture(data?.defaultDateFrom) ? '1' : '0.4'
+                }}
                 height={'124px'}
                 borderRadius={'12px'}
                 border={'1px solid #EBEBEB'}
@@ -569,11 +580,11 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
                 justifyContent={'center'}
                 flexDirection={'column'}
                 alignItems={'center'}
-                bgcolor={checkIfFuture(data?.dateFrom) ? 'transparent' : '#f3f3f3'}
+                bgcolor={checkIfFuture(data?.defaultDateFrom) ? 'transparent' : '#f3f3f3'}
 
 
                 onClick={() => {
-                  if (checkIfFuture(data?.dateFrom)) {
+                  if (checkIfFuture(data?.defaultDateFrom)) {
                     handleSetSelectedDate(data, true);
 
                   }
@@ -588,8 +599,8 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
                   padding={'1px 6px'}
                   height={'22px'}
                 >
-
-                  {stateSelectedDate?.dateFrom === data?.dateFrom && stateSelectedDate?.dateTo === data?.dateTo &&
+                  {console.log('defaultDateFrom', defaultDateFrom, 'data?.defaultDateFrom', data?.defaultDateFrom)}
+                  {stateIsFlexible && defaultDateFrom === data?.defaultDateFrom && defaultDateTo === data?.defaultDateTo &&
                     (
                       <Fragment>
                         <IconButton

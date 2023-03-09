@@ -20,6 +20,7 @@ import "../../Css/Dashboard.css";
 import { getPowerAPIToken } from "../../Redux/Action/userAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import { translate } from './../../helpers/common';
 
 // const ReportId = "1b0c79ae-35f2-474a-81bb-150bd23b4971";
 
@@ -517,7 +518,7 @@ function Dashboard() {
                                       <Form.Control
                                         className="custom-input"
                                         type="text"
-                                        placeholder="Name here"
+                                        placeholder={translate("Name_Here")}
                                       />
                                     </Form.Group>
                                   </div>

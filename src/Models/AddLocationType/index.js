@@ -13,6 +13,7 @@ import {
   Dropdown,
 } from "react-bootstrap";
 import FloatingLabel from "react-bootstrap/FloatingLabel";
+import { translate } from './../../helpers/common';
 // const index = () => {
 //   return <div>index</div>;
 // };
@@ -47,7 +48,7 @@ function AddLocationTypeN(props) {
                       <Form.Control
                         type="text"
                         name="nameLocationType"
-                        placeholder="Name_Here"
+                        placeholder={translate("Name_Here")}
                       // onChange={(e) => setnameLocationType(e.target.value)}
                       // value={nameLocationType}
                       />

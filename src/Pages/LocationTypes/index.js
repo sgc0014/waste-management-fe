@@ -570,13 +570,13 @@ function LocationTypes() {
               <div className="footer">
                 <div className="footer-left">
                   <p>
-                    Created by <button>Projaix</button>{" "}
+                    {translate("Created_by")} <button>{translate("Projaix")}</button>{" "}
                   </p>
                 </div>
                 <div className="footer-right">
-                  <Nav.Link>About</Nav.Link>
-                  <Nav.Link>Support</Nav.Link>
-                  <Nav.Link>Purchase</Nav.Link>
+                  <Nav.Link>{translate("About")}</Nav.Link>
+                  <Nav.Link>{translate("Support")}</Nav.Link>
+                  <Nav.Link>{translate("Purchase")}</Nav.Link>
                 </div>
               </div>
             </Col>
