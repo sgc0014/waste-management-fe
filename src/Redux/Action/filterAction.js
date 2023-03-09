@@ -166,7 +166,6 @@ export const resetFilterAndFilter = (router) => async (dispatch, getState) => {
 export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
   const authState = getState().authReducer;
   const filterState = getState().filterReducer;
-
   try {
     dispatch(fetchMarkerStart())
     const queryParams = filterQueryParams(authState, filterState);
@@ -374,7 +373,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const finalCity = !!selectedCity.length
-    ? selectedCity.reduce((f, s) => `${f}|${s}`)
+    ? selectedCity.reduce((f, s) => `${f}','${s}`)
     : undefined;
 
   const finalVechile = !!selectedVechile.length
@@ -405,7 +404,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
   const params = {
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
     zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-    city_list: finalCity ? finalCity : undefined,
+    city_list: finalCity ? "'" + finalCity + "'" : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
     occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
     occurence_to: selectedDate?.dateTo ?? '2022-01-01',

@@ -202,9 +202,8 @@ export default function EnhancedTable() {
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
       : undefined;
     const finalCity = !!selectedCity.length
-      ? selectedCity.reduce((f, s) => `${f}|${s}`)
+      ? selectedCity.reduce((f, s) => `${f}','${s}`)
       : undefined;
-
     const finalVechile = !!selectedVechile.length
       ? selectedVechile.reduce((f, s) => `${f}','${s}`)
       : !!vechiles.length
@@ -230,7 +229,7 @@ export default function EnhancedTable() {
     const params = {
       bin_type: 'Waste_Bin_Lift',
       zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-      city_list: finalCity ? finalCity : undefined,
+      // city_list: finalCity ? "'" + finalCity + "'" : undefined,
       plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
       occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
       occurence_to: selectedDate?.dateTo ?? '2022-01-01',
