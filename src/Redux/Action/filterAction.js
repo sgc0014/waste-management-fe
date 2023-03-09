@@ -30,6 +30,7 @@ import {
   FILTER_REPORT_START,
   FILTER_REPORT_SUCCESS,
   FILTER_START,
+  GET_VEHICLE_SCHEDULE,
   REMOVE_FILTER_DATA,
   RESET_FILTER,
   SELECT_FAVORITE,
@@ -639,7 +640,7 @@ export const fetchAverageFilterData =
           : selectedRange?.name?.toLowerCase()?.includes('month') ?
             moment(filterState?.selectedDate?.dateFrom).startOf('month').format('YYYY-MM-DD') :
             selectedRange?.name?.toLowerCase()?.includes('week') ?
-              moment(filterState?.selectedDate?.dateFrom).startOf('isoWeek').format('YYYY-MM-DD')
+              moment(filterState?.selectedDate?.dateFrom).startOf('week').format('YYYY-MM-DD')
               :
               moment(filterState?.selectedDate?.dateFrom).startOf('quarter').format('YYYY-MM-DD')
         const dTo = selectedRange?.name?.toLowerCase()?.includes('year') ?
@@ -647,7 +648,7 @@ export const fetchAverageFilterData =
           : selectedRange?.name?.toLowerCase()?.includes('month') ?
             moment(filterState?.selectedDate?.dateFrom).endOf('month').format('YYYY-MM-DD') :
             selectedRange?.name?.toLowerCase()?.includes('week') ?
-              moment(filterState?.selectedDate?.dateFrom).endOf('isoWeek').format('YYYY-MM-DD')
+              moment(filterState?.selectedDate?.dateFrom).endOf('week').format('YYYY-MM-DD')
               :
               moment(filterState?.selectedDate?.dateFrom).endOf('quarter').format('YYYY-MM-DD')
         const queryParams1 = filterQueryParams(authState, filterState, true);
@@ -659,10 +660,12 @@ export const fetchAverageFilterData =
             params: {
               ...queryParams1,
               cid: authState?.AuthData?.user_id ?? undefined,
-              occurence_to_prev: dTo,
-              occurence_from_prev: dFrom,
-              occurence_to_curr: defaultDateTo,
-              occurence_from_curr: defaultDateFrom,
+              occurence_to_prev: defaultDateTo,
+              occurence_from_prev: defaultDateFrom,
+              occurence_to_curr: dTo,
+              occurence_from_curr: dFrom,
+              prev_days: moment(defaultDateTo).diff(moment(defaultDateFrom), 'days') + 1,
+              curr_days: moment(dTo).diff(moment(dFrom), 'days') + 1,
             }
           })
 
@@ -1099,4 +1102,3 @@ export const fetchWasteBinMore =
         dispatch(fetchFavoriteDashboardFail(error));
       }
     };
-

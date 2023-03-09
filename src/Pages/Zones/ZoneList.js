@@ -22,7 +22,7 @@ export const ZoneList = ({
           <li>
             <div className="left-items">
               {/* <Form.Check aria-label="option 1" /> */}
-              <p>{translate("Zone Name")}</p>
+              <p>{translate("Zone_Name")}</p>
             </div>
           </li>
           {allZone?.results?.length > 0 &&

@@ -57,7 +57,7 @@ function EditLocationTypeGroupModal(props) {
 
   useEffect(() => {
     if (successUpdatedSingleLocationGroup === 200) {
-      toast.success("Location Group Updated Sucessfully.");
+      toast.success("Location_Group_Updated_Sucessfully.");
       dispatch({ type: UPDATE_SINGLE_LOCATION_GROUP, payload: {} })
       props.onSave();
     } else if (successUpdatedSingleLocationGroup === 405
@@ -69,13 +69,13 @@ function EditLocationTypeGroupModal(props) {
   const validateLocationTypeGroupDetails = () => {
 
     if (!locationTypeGroupName) {
-      toast.error("Please Enter Name");
+      toast.error("Please_Enter_Name");
       return false;
     } else if (!selectedLocationList.length) {
-      toast.error("Please Select Location.");
+      toast.error("Please_Select_Location.");
       return false;
     } else if (!selectedLocationList.length) {
-      toast.error("Please Select Location.");
+      toast.error("Please_Select_Location.");
       return false;
     }
     return true;
@@ -109,7 +109,7 @@ function EditLocationTypeGroupModal(props) {
       onHide={props.onHide}
     >
       <Modal.Header closeButton>
-        <Modal.Title>{translate("Edit New Location Group")}</Modal.Title>
+        <Modal.Title>{translate("Edit_New_Location_Group")}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <Form>
@@ -117,12 +117,12 @@ function EditLocationTypeGroupModal(props) {
             <Col lg={6}>
               <Form.Group className="zone-type-name" controlId="">
                 <Form.Label>
-                  {translate("Location Group Name")}{" "}
+                  {translate("Location_Group_Name")}{" "}
                   <span className="require-star">*</span>{" "}
                 </Form.Label>
                 <Form.Control
                   type="name"
-                  placeholder="Name Here"
+                  placeholder="Name_Here"
                   value={locationTypeGroupName}
                   onChange={(e) => setLocationTypeGroupName(e.target.value)}
                 />
@@ -135,7 +135,7 @@ function EditLocationTypeGroupModal(props) {
                 <FloatingLabel controlId="floatingTextarea2">
                   <Form.Control
                     as="textarea"
-                    placeholder="Short Description Here (50 words)"
+                    placeholder="Short_Description_Here_(50_words)"
                     style={{ height: "100px" }}
                     value={locationTypeGroupDescription}
                     onChange={(e) =>
@@ -147,7 +147,7 @@ function EditLocationTypeGroupModal(props) {
             </Col>
             {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12}>
-                <Form.Label>{translate("Assign Customer(s)")}</Form.Label>
+                <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
                 <CustomMultiSelect
                   options={allCustomerNamesList}
                   displayValue="customer_name"
@@ -164,7 +164,7 @@ function EditLocationTypeGroupModal(props) {
                 controlId=""
               >
                 <Form.Label>
-                  {translate("Add Location(s)")}
+                  {translate("Add_Location(s)")}
                   <span className="require-star">*</span>{" "}
                 </Form.Label>
                 <CustomMultiSelect
@@ -179,7 +179,7 @@ function EditLocationTypeGroupModal(props) {
 
             <Col lg={6} style={{ marginTop: "15px" }}>
               <Form.Group className="mb-3 zone-type-created" controlId="">
-                <Form.Label>{translate("Created by")}</Form.Label>
+                <Form.Label>{translate("Created_by")}</Form.Label>
                 <Form.Control
                   type="text"
                   placeholder="Admin 24-08-2022"

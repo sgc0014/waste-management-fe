@@ -64,7 +64,7 @@ function ViewLocationTypeGroupModal(props) {
         onHide={props.onHide}
       >
         <Modal.Header closeButton>
-          <Modal.Title>{translate("View New Location Group")}</Modal.Title>
+          <Modal.Title>{translate("View_New_Location_Group")}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <Form>
@@ -72,12 +72,12 @@ function ViewLocationTypeGroupModal(props) {
               <Col lg={6}>
                 <Form.Group className="zone-type-name" controlId="">
                   <Form.Label>
-                    {translate("Location Type Group Name")}
+                    {translate("Location_Type_Group_Name")}
                     <span className="require-star">*</span>
                   </Form.Label>
                   <Form.Control
                     type="name"
-                    placeholder={"Name Here"}
+                    placeholder={"Name_Here"}
                     value={locationTypeGroupName}
                     disabled
                   />
@@ -90,7 +90,7 @@ function ViewLocationTypeGroupModal(props) {
                   <FloatingLabel controlId="floatingTextarea2">
                     <Form.Control
                       as="textarea"
-                      placeholder="Short Description Here (50 words)"
+                      placeholder="Short_Description_Here_(50_words)"
                       style={{ height: "100px" }}
                       value={locationTypeGroupDescription}
                       disabled
@@ -101,7 +101,7 @@ function ViewLocationTypeGroupModal(props) {
 
               <Col lg={12}>
                 <Form.Group className="mb-3 zone-type-created" controlId="">
-                  <Form.Label>{translate("Grouped Locations")}</Form.Label>
+                  <Form.Label>{translate("Grouped_Locations")}</Form.Label>
                   <div className="grouped-locations-box">
                     {selectedLocationList?.map((data, index) => (
                       <div className="grouped-locations-list" key={index}>
@@ -132,7 +132,7 @@ function ViewLocationTypeGroupModal(props) {
               </Col>
               <Col lg={6}>
                 <Form.Group className="mb-3 zone-type-created" controlId="">
-                  <Form.Label>{translate("Created by")}</Form.Label>
+                  <Form.Label>{translate("Created_by")}</Form.Label>
                   <Form.Control
                     type="text"
                     placeholder="Admin 24-08-2022"

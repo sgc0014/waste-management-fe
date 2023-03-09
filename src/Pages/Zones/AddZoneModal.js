@@ -148,12 +148,12 @@ export const AddZoneModal = (props) => {
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>
-                  {translate("Zone Name")}{" "}
+                  {translate("Zone_Name")}{" "}
                   <span className="require-star">*</span>{" "}
                 </Form.Label>
                 <Form.Control
                   type="name"
-                  placeholder="Name Here"
+                  placeholder="Name_Here"
                   onChange={(e) => setZoneName(e.target.value)}
                 />
               </Form.Group>
@@ -199,7 +199,7 @@ export const AddZoneModal = (props) => {
               </Form.Group>
               <p className="location-sub-text">
                 {translate(
-                  "Drag the map marker to point location. Address field given above can be used to search location."
+                  "Drag_the_map_marker_to_point_location._Address_field_given_above_can_be_used_to_search_location."
                 )}
               </p>
             </Col>
@@ -268,7 +268,7 @@ export const AddZoneModal = (props) => {
                   className="mb-3 zone-type-created add-location-field"
                   controlId=""
                 >
-                  <Form.Label>{translate("Add Vehicles to Zone")}</Form.Label>
+                  <Form.Label>{translate("Add_Vehicles_to_Zone")}</Form.Label>
                   <CustomMultiSelect
                     options={vehicleOptions}
                     displayValue="name"
@@ -282,7 +282,7 @@ export const AddZoneModal = (props) => {
                   controlId=""
                 >
                   <Form.Label>
-                    {translate("Add Vehicle Group(s) to Zone")}
+                    {translate("Add_Vehicle_Group(s)_to_Zone")}
                   </Form.Label>
                   <CustomMultiSelect
                     options={vehicleGroupOptions}

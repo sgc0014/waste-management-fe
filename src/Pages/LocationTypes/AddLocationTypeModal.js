@@ -87,7 +87,7 @@ function AddLocationTypeModal(props) {
         onHide={props.onHide}
       >
         <Modal.Header closeButton>
-          <Modal.Title>{translate("Add New Location Type")}</Modal.Title>
+          <Modal.Title>{translate("Add_New_Location_Type")}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <Form>
@@ -95,13 +95,13 @@ function AddLocationTypeModal(props) {
               <Col lg={6}>
                 <Form.Group className="mb-3" controlId="">
                   <Form.Label>
-                    {translate("Location Type Name")}{" "}
+                    {translate("Location_Type_Name")}{" "}
                     <span className="require-star">*</span>{" "}
                   </Form.Label>
                   <Form.Control
                     type="text"
                     name="nameLocationType"
-                    placeholder="Name Here"
+                    placeholder="Name_Here"
                     value={locationTypeName}
                     onChange={(e) => setLocationTypeName(e.target.value)}
                   />
@@ -110,7 +110,7 @@ function AddLocationTypeModal(props) {
               <Col lg={6}>
                 <Form.Group className=" " controlId="">
                   <Form.Label>
-                    {translate("Location Type Attribute")}
+                    {translate("Location_Type_Attribute")}
                     <span className="require-star">*</span>
                   </Form.Label>
                   <Form.Select
@@ -118,15 +118,15 @@ function AddLocationTypeModal(props) {
                     onChange={(e) => setLocationTypeAttribute(e.target.value)}
                     value={locationTypeAttribute}
                   >
-                    <option>{translate("select attribute")} </option>
+                    <option>{translate("select_attribute")} </option>
                     <option value="STARTING POINT">
-                      {translate("Starting Point")}
+                      {translate("Starting_Point")}
                     </option>
                     <option value="ENDING POINT">
-                      {translate("Ending Point")}
+                      {translate("Ending_Point")}
                     </option>
                     <option value="DUMPING STATION">
-                      {translate("Dumping Station")}
+                      {translate("Dumping_Station")}
                     </option>
                   </Form.Select>
                 </Form.Group>
@@ -137,7 +137,7 @@ function AddLocationTypeModal(props) {
                   <FloatingLabel controlId="floatingTextarea2">
                     <Form.Control
                       as="textarea"
-                      placeholder="Short Description Here (50 words)"
+                      placeholder="Short_Description_Here_(50_words)"
                       style={{ height: "150px" }}
                       value={locationDescription}
                       onChange={(e) => setLocationDescription(e.target.value)}
@@ -147,7 +147,7 @@ function AddLocationTypeModal(props) {
               </Col>
               {CheckIsItAccessible("assignCustomer", "customer") && (
                 <Col lg={12} className="my-3">
-                  <Form.Label>{translate("Assign Customer(s)")}</Form.Label>
+                  <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
                   <CustomMultiSelect
                     options={customersOptions}
                     displayValue="name"
@@ -175,7 +175,7 @@ function AddLocationTypeModal(props) {
                 createLocationTypes();
               }}
             >
-              {translate("Save & Add Another")}
+              {translate("Save_&_Add_Another")}
             </Button>
             <Button
               className="btn-fill"
