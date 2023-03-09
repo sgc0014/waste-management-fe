@@ -75,10 +75,11 @@ function VehicleRoute({ newVechiles, setPickDate,
       </Box>
       <Divider />
       <Box p={'10px 0'}>
-
         <Typography>Vehicle Route Duration</Typography>
+
         <Grid container>
           <Grid container item xs={6}></Grid>
+
           <Grid item xs={3}>
             <Typography fontSize={'small'} color={'grey.main'} >Total time
               Planned</Typography>
@@ -96,11 +97,12 @@ function VehicleRoute({ newVechiles, setPickDate,
                   <Grid item xs={6}>
                     <Box display={'flex'} flexDirection={'column'}>
                       <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-                        <Typography fontSize={'small'} >{data?.name}</Typography>
-                        <Typography color={'grey.main'} fontSize={'small'} >{((data?.device_gps_data && data?.device_gps_data[0]?.latitude) ? 'ONLINE' : 'OFFLINE') ?? 'OFFLINE'}</Typography>
                         <FormGroup>
                           <FormControlLabel control={<Checkbox checked={singleVehicleMode === data?.name} onChange={() => handleVehicleClick(singleVehicleMode === data?.name ? null : data?.name)} />} />
                         </FormGroup>
+                        <Typography fontSize={'small'} >{data?.name}</Typography>
+                        <Typography color={'grey.main'} fontSize={'small'} >{((data?.device_gps_data && data?.device_gps_data[0]?.latitude) ? 'ONLINE' : 'OFFLINE') ?? 'OFFLINE'}</Typography>
+
                       </Box>
                     </Box>
                   </Grid>

@@ -33,7 +33,8 @@ function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, sel
   pickDate,
   singleVehicleMode,
   handleVehicleClick,
-  isLoaded
+  isLoaded,
+  handleCitySearchClick
 }) {
   return (
     <Grid
@@ -56,6 +57,7 @@ function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, sel
             singleVehicleMode={singleVehicleMode}
             handleVehicleClick={handleVehicleClick}
             isLoaded={isLoaded}
+            handleCitySearchClick={handleCitySearchClick}
           />
         </Box>
       </Grid>
@@ -150,7 +152,8 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
   handleSelectCity,
   singleVehicleMode,
   handleVehicleClick,
-  isLoaded
+  isLoaded,
+  handleCitySearchClick
 }) => {
   const dispatch = useDispatch()
   const { cityData, selectedCity, zones, locations, locationsData, zonesData, vechiles } = useSelector((state) => state.mapReducer);
@@ -317,7 +320,6 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
 
   useEffect(() => {
     let active = true;
-    console.log('hello')
     if (!autocompleteService.current && window.google) {
       autocompleteService.current =
         new window.google.maps.places.AutocompleteService();
@@ -332,7 +334,6 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
     }
 
     fetch({ input: mapSearch }, (results) => {
-      console.log('hello1')
 
       if (active) {
         let newOptions = [];
@@ -353,7 +354,6 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
       active = false;
     };
   }, [value, mapSearch, fetch]);
-  console.log("results", mapSearch, options)
 
   const handleCityData = (data) => {
 
@@ -361,7 +361,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
     geocoder.geocode({ 'address': data.description }, function (results, status) {
 
       if (status === window.google.maps.GeocoderStatus.OK) {
-        console.log('results==>', results)
+        handleCitySearchClick(results)
 
       } else {
         alert("Can't find address: " + status);
@@ -529,7 +529,6 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
                   <Box maxHeight={'82vh'} sx={{ overflowX: 'auto' }} >
                     {options && options.map(data => (
                       <Box sx={{ cursor: 'pointer' }} onClick={() => handleCityData(data)} p={'10px'} display={'flex'} alignItems={'center'} gap={'20px'}>
-                        {console.log('data', data)}
                         <Box display={'flex'} gap={'14px'} alignItems={'center'}>
                           <RoomIcon sx={{ color: 'grey1.main' }} />
                           <Typography>{data?.description}</Typography>
