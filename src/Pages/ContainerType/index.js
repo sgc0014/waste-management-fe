@@ -16,8 +16,18 @@ import { CustomizedButton, Header } from "../../Components/index.js";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomPagination from "../../CustomPagination.js";
 import { CheckIsItAccessible } from "../../Helper.js";
+import { AddContainerTypeDialog } from "./AddContainerTypeDialog.js";
+import { EditContainerTypeDialog } from "./EditContainerTypeDialog.js";
+import { ViewContainerTypeDialog } from "./ViewContainerTypeDialog.js";
+import addIconColor from "../../assets/images/add-iconColor.svg";
 
 const Test = () => {
+  const [addContainerTypeDialogShow, setAddContainerTypeDialogShow] =
+    useState(false);
+  const [editContainerTypeDialogShow, setEditContainerTypeDialogShow] =
+    useState(false);
+  const [viewContainerTypeDialogShow, setViewContainerTypeDialogShow] =
+    useState(false);
   return (
     <LayoutContainer>
       <div className="cls dashboard-view">
@@ -30,10 +40,10 @@ const Test = () => {
 
           <Row>
             <Col lg={12}>
-              <div class="dashboard-table-box">
-                <div class="table-top">
-                  <div class="table-top-left">
-                    <div class="search-box">
+              <div className="dashboard-table-box">
+                <div className="table-top">
+                  <div className="table-top-left">
+                    <div className="search-box">
                       <svg
                         stroke="currentColor"
                         fill="currentColor"
@@ -48,12 +58,12 @@ const Test = () => {
                       <input
                         placeholder="Search"
                         type="search"
-                        class="form-control"
+                        className="form-control"
                         value=""
                       />
                     </div>
-                    <div class="filter-box">
-                      <button type="button" class="btn btn-filter btn">
+                    <div className="filter-box">
+                      <button type="button" className="btn btn-filter btn">
                         <svg
                           stroke="currentColor"
                           fill="currentColor"
@@ -73,62 +83,64 @@ const Test = () => {
                       </button>
                     </div>
                   </div>
-                  <div class="table-top-right">
-                    <button type="button" class="btn btn-opacity cc btn">
-                      <img alt="" />
-                      Add Container
-                    </button>
-                    <button type="button" class="btn btn-fill btn">
-                      <img alt="" /> + Add Container Type
-                    </button>
+                  <div className="table-top-right">
+                    <CustomizedButton
+                      variant=""
+                      className="btn btn-opacity"
+                      icon={addIconColor}
+                      name={"Add Container"}
+                    />
+                    <CustomizedButton
+                      variant=""
+                      className="btn btn-opacity"
+                      onClick={() => {
+                        setAddContainerTypeDialogShow(true)
+                      }}
+                      icon={addIconColor}
+                      name={"Add Container Type"}
+                    />
                   </div>
                 </div>
-                <div class="dashboard-table location-table">
-                  <div class="table-responsive">
-                    <table class="table">
+                <div className="dashboard-table location-table">
+                  <div className="table-responsive">
+                    <table className="table">
                       <thead>
                         <tr>
                           <th>
-                            <div class="table-check-box">
+                            <div className="table-check-box">
                               <input
                                 aria-label="option 1"
                                 type="checkbox"
-                                class="form-check-input"
+                                className="form-check-input"
                               />
                             </div>
                           </th>
                           <th>Container TYPE NAME</th>
                           <th>POSITION</th>
                           <th>CAPACITY</th>
-                          <th >description</th>
+                          <th>description</th>
                           <th>Created by</th>
-                          
-                         
+
                           <th>Actions</th>
                         </tr>
                       </thead>
                       <tbody>
                         <tr>
                           <td>
-                            <div class="table-check-box">
+                            <div className="table-check-box">
                               <input
                                 aria-label="option 1"
                                 type="checkbox"
-                                class="form-check-input"
+                                className="form-check-input"
                               />
                             </div>
                           </td>
                           <td>Surface - 660L</td>
                           <td>Surface</td>
-                          <td>
-                          660 L
-                          </td>
+                          <td>660 L</td>
                           <td>Please add here your description of the type </td>
-                          <td>
-                          Supervisor
-                          </td>
-                         
-                          
+                          <td>Supervisor</td>
+
                           <td>
                             <Dropdown className="action-dropdown">
                               <Dropdown.Toggle variant="" id="dropdown-basic">
@@ -137,12 +149,26 @@ const Test = () => {
                               </Dropdown.Toggle>
                               <Dropdown.Menu>
                                 {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item href="#">View</Dropdown.Item>
+                                  <Dropdown.Item
+                                    href="#"
+                                    onClick={() =>
+                                      setViewContainerTypeDialogShow(true)
+                                    }
+                                  >
+                                    View
+                                  </Dropdown.Item>
                                 ) : (
                                   ""
                                 )}
                                 {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item href="#">Edit </Dropdown.Item>
+                                  <Dropdown.Item
+                                    href="#"
+                                    onClick={() =>
+                                      setEditContainerTypeDialogShow(true)
+                                    }
+                                  >
+                                    Edit{" "}
+                                  </Dropdown.Item>
                                 ) : (
                                   ""
                                 )}
@@ -160,25 +186,20 @@ const Test = () => {
                         </tr>
                         <tr>
                           <td>
-                            <div class="table-check-box">
+                            <div className="table-check-box">
                               <input
                                 aria-label="option 1"
                                 type="checkbox"
-                                class="form-check-input"
+                                className="form-check-input"
                               />
                             </div>
                           </td>
                           <td>Surface - 660L</td>
                           <td>Surface</td>
-                          <td>
-                          660 L
-                          </td>
+                          <td>660 L</td>
                           <td>Please add here your description of the type </td>
-                          <td>
-                          Supervisor
-                          </td>
-                         
-                          
+                          <td>Supervisor</td>
+
                           <td>
                             <Dropdown className="action-dropdown">
                               <Dropdown.Toggle variant="" id="dropdown-basic">
@@ -187,12 +208,26 @@ const Test = () => {
                               </Dropdown.Toggle>
                               <Dropdown.Menu>
                                 {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item href="#">View</Dropdown.Item>
+                                  <Dropdown.Item
+                                    href="#"
+                                    onClick={() =>
+                                      setViewContainerTypeDialogShow(true)
+                                    }
+                                  >
+                                    View
+                                  </Dropdown.Item>
                                 ) : (
                                   ""
                                 )}
                                 {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item href="#">Edit </Dropdown.Item>
+                                  <Dropdown.Item
+                                    href="#"
+                                    onClick={() =>
+                                      setEditContainerTypeDialogShow(true)
+                                    }
+                                  >
+                                    Edit{" "}
+                                  </Dropdown.Item>
                                 ) : (
                                   ""
                                 )}
@@ -210,25 +245,20 @@ const Test = () => {
                         </tr>
                         <tr>
                           <td>
-                            <div class="table-check-box">
+                            <div className="table-check-box">
                               <input
                                 aria-label="option 1"
                                 type="checkbox"
-                                class="form-check-input"
+                                className="form-check-input"
                               />
                             </div>
                           </td>
                           <td>Surface - 660L</td>
                           <td>Surface</td>
-                          <td>
-                          660 L
-                          </td>
+                          <td>660 L</td>
                           <td>Please add here your description of the type </td>
-                          <td>
-                          Supervisor
-                          </td>
-                         
-                          
+                          <td>Supervisor</td>
+
                           <td>
                             <Dropdown className="action-dropdown">
                               <Dropdown.Toggle variant="" id="dropdown-basic">
@@ -237,12 +267,26 @@ const Test = () => {
                               </Dropdown.Toggle>
                               <Dropdown.Menu>
                                 {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item href="#">View</Dropdown.Item>
+                                  <Dropdown.Item
+                                    href="#"
+                                    onClick={() =>
+                                      setViewContainerTypeDialogShow(true)
+                                    }
+                                  >
+                                    View
+                                  </Dropdown.Item>
                                 ) : (
                                   ""
                                 )}
                                 {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item href="#">Edit </Dropdown.Item>
+                                  <Dropdown.Item
+                                    href="#"
+                                    onClick={() =>
+                                      setEditContainerTypeDialogShow(true)
+                                    }
+                                  >
+                                    Edit{" "}
+                                  </Dropdown.Item>
                                 ) : (
                                   ""
                                 )}
@@ -260,25 +304,20 @@ const Test = () => {
                         </tr>
                         <tr>
                           <td>
-                            <div class="table-check-box">
+                            <div className="table-check-box">
                               <input
                                 aria-label="option 1"
                                 type="checkbox"
-                                class="form-check-input"
+                                className="form-check-input"
                               />
                             </div>
                           </td>
                           <td>Surface - 660L</td>
                           <td>Surface</td>
-                          <td>
-                          660 L
-                          </td>
+                          <td>660 L</td>
                           <td>Please add here your description of the type </td>
-                          <td>
-                          Supervisor
-                          </td>
-                         
-                          
+                          <td>Supervisor</td>
+
                           <td>
                             <Dropdown className="action-dropdown">
                               <Dropdown.Toggle variant="" id="dropdown-basic">
@@ -287,12 +326,26 @@ const Test = () => {
                               </Dropdown.Toggle>
                               <Dropdown.Menu>
                                 {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item href="#">View</Dropdown.Item>
+                                  <Dropdown.Item
+                                    href="#"
+                                    onClick={() =>
+                                      setViewContainerTypeDialogShow(true)
+                                    }
+                                  >
+                                    View
+                                  </Dropdown.Item>
                                 ) : (
                                   ""
                                 )}
                                 {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item href="#">Edit </Dropdown.Item>
+                                  <Dropdown.Item
+                                    href="#"
+                                    onClick={() =>
+                                      setEditContainerTypeDialogShow(true)
+                                    }
+                                  >
+                                    Edit{" "}
+                                  </Dropdown.Item>
                                 ) : (
                                   ""
                                 )}
@@ -310,25 +363,20 @@ const Test = () => {
                         </tr>
                         <tr>
                           <td>
-                            <div class="table-check-box">
+                            <div className="table-check-box">
                               <input
                                 aria-label="option 1"
                                 type="checkbox"
-                                class="form-check-input"
+                                className="form-check-input"
                               />
                             </div>
                           </td>
                           <td>Surface - 660L</td>
                           <td>Surface</td>
-                          <td>
-                          660 L
-                          </td>
+                          <td>660 L</td>
                           <td>Please add here your description of the type </td>
-                          <td>
-                          Supervisor
-                          </td>
-                         
-                          
+                          <td>Supervisor</td>
+
                           <td>
                             <Dropdown className="action-dropdown">
                               <Dropdown.Toggle variant="" id="dropdown-basic">
@@ -337,12 +385,26 @@ const Test = () => {
                               </Dropdown.Toggle>
                               <Dropdown.Menu>
                                 {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item href="#">View</Dropdown.Item>
+                                  <Dropdown.Item
+                                    href="#"
+                                    onClick={() =>
+                                      setViewContainerTypeDialogShow(true)
+                                    }
+                                  >
+                                    View
+                                  </Dropdown.Item>
                                 ) : (
                                   ""
                                 )}
                                 {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item href="#">Edit </Dropdown.Item>
+                                  <Dropdown.Item
+                                    href="#"
+                                    onClick={() =>
+                                      setEditContainerTypeDialogShow(true)
+                                    }
+                                  >
+                                    Edit{" "}
+                                  </Dropdown.Item>
                                 ) : (
                                   ""
                                 )}
@@ -360,25 +422,20 @@ const Test = () => {
                         </tr>
                         <tr>
                           <td>
-                            <div class="table-check-box">
+                            <div className="table-check-box">
                               <input
                                 aria-label="option 1"
                                 type="checkbox"
-                                class="form-check-input"
+                                className="form-check-input"
                               />
                             </div>
                           </td>
                           <td>Surface - 660L</td>
                           <td>Surface</td>
-                          <td>
-                          660 L
-                          </td>
+                          <td>660 L</td>
                           <td>Please add here your description of the type </td>
-                          <td>
-                          Supervisor
-                          </td>
-                         
-                          
+                          <td>Supervisor</td>
+
                           <td>
                             <Dropdown className="action-dropdown">
                               <Dropdown.Toggle variant="" id="dropdown-basic">
@@ -387,12 +444,26 @@ const Test = () => {
                               </Dropdown.Toggle>
                               <Dropdown.Menu>
                                 {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item href="#">View</Dropdown.Item>
+                                  <Dropdown.Item
+                                    href="#"
+                                    onClick={() =>
+                                      setViewContainerTypeDialogShow(true)
+                                    }
+                                  >
+                                    View
+                                  </Dropdown.Item>
                                 ) : (
                                   ""
                                 )}
                                 {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item href="#">Edit </Dropdown.Item>
+                                  <Dropdown.Item
+                                    href="#"
+                                    onClick={() =>
+                                      setEditContainerTypeDialogShow(true)
+                                    }
+                                  >
+                                    Edit{" "}
+                                  </Dropdown.Item>
                                 ) : (
                                   ""
                                 )}
@@ -409,30 +480,30 @@ const Test = () => {
                           </td>
                         </tr>
 
-                        <tr>
+                        {/* <tr>
                           <td colspan="9">
-                            <div class="no-record-found">
+                            <div className="no-record-found">
                               <p>no record found</p>
                             </div>
                           </td>
-                        </tr>
+                        </tr> */}
                       </tbody>
                     </table>
                   </div>
-                  <div class="row">
-                    <div class="col-lg-12">
-                      <ul class="pagination">
-                        <li class="page-item disabled">
-                          <span class="page-link">Previous</span>
+                  <div className="row">
+                    <div className="col-lg-12">
+                      <ul className="pagination">
+                        <li className="page-item disabled">
+                          <span className="page-link">Previous</span>
                         </li>
-                        <li class="page-item active">
-                          <span class="page-link">
-                            1<span class="visually-hidden">(current)</span>
+                        <li className="page-item active">
+                          <span className="page-link">
+                            1<span className="visually-hidden">(current)</span>
                           </span>
                         </li>
-                        <li class="page-item">
+                        <li className="page-item">
                           <a
-                            class="page-link"
+                            className="page-link"
                             role="button"
                             tabindex="0"
                             href="#"
@@ -440,9 +511,9 @@ const Test = () => {
                             2
                           </a>
                         </li>
-                        <li class="page-item">
+                        <li className="page-item">
                           <a
-                            class="page-link"
+                            className="page-link"
                             role="button"
                             tabindex="0"
                             href="#"
@@ -450,9 +521,9 @@ const Test = () => {
                             3
                           </a>
                         </li>
-                        <li class="page-item">
+                        <li className="page-item">
                           <a
-                            class="page-link"
+                            className="page-link"
                             role="button"
                             tabindex="0"
                             href="#"
@@ -460,9 +531,9 @@ const Test = () => {
                             4
                           </a>
                         </li>
-                        <li class="page-item">
+                        <li className="page-item">
                           <a
-                            class="page-link"
+                            className="page-link"
                             role="button"
                             tabindex="0"
                             href="#"
@@ -470,9 +541,9 @@ const Test = () => {
                             5
                           </a>
                         </li>
-                        <li class="page-item">
+                        <li className="page-item">
                           <a
-                            class="page-link"
+                            className="page-link"
                             role="button"
                             tabindex="0"
                             href="#"
@@ -480,9 +551,9 @@ const Test = () => {
                             …
                           </a>
                         </li>
-                        <li class="page-item">
+                        <li className="page-item">
                           <a
-                            class="page-link"
+                            className="page-link"
                             role="button"
                             tabindex="0"
                             href="#"
@@ -490,9 +561,9 @@ const Test = () => {
                             7
                           </a>
                         </li>
-                        <li class="page-item">
+                        <li className="page-item">
                           <a
-                            class="page-link"
+                            className="page-link"
                             role="button"
                             tabindex="0"
                             href="#"
@@ -507,169 +578,28 @@ const Test = () => {
               </div>
               {/* ============================== */}
               {/* Add New Container Type start */}
-
-              {/* <div class="modal-dialog">
-    <div class="modal-content">
-        <div class="modal-header">
-            <div class="modal-title h4">Add New Container Type </div><button type="button" class="btn-close"
-                aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-            <form class="">
-                <div class="row">
-                    <div class="col-lg-6">
-                        <div class="mb-3"><label class="form-label" for="">Container Type Name* <span
-                                    class="require-star">*</span> </label><input name="nameLocationType"
-                                placeholder="Name Here" type="text" id="" class="form-control"
-                                value="Name Here"/></div>
-                    </div>
-                  
-                    <div className="row">
-                    <div class="col-lg-6">
-                        <div class="mb-3"><label class="form-label" for="">Container Position <span
-                                    class="require-star">*</span> </label><input name="nameLocationType"
-                                placeholder="Name Here" type="text" id="" class="form-control"
-                                value="Name Here"/></div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="mb-3"><label class="form-label" for="">Container Capacity<span
-                                    class="require-star">*</span> </label><input name="nameLocationType"
-                                placeholder="Name Here" type="text" id="" class="form-control"
-                                value="Name Here"/></div>
-                    </div>
-                    </div>
-                    <div class="col-lg-12">
-                        <div class="mb-3"><label class="form-label" for="">Description </label>
-                            <div class="form-floating"><textarea placeholder="Short Description Here (50 words)"
-                                    id="floatingTextarea2" class="form-control" ></textarea><label
-                                    for="floatingTextarea2"></label></div>
-                        </div>
-                        
-                    </div>
-                    
-                </div>
-            </form>
-        </div>
-        <div class="modal-footer">
-            <div class="model-footer-left"><button type="button" class="btn-null btn"></button></div>
-            <div class="model-footer-right"><button type="button" class="btn-outline btn">Save & Add Another</button><button
-                    type="button" class="btn-fill btn">Save</button></div>
-        </div>
-    </div>
-</div> */}
-
+              {addContainerTypeDialogShow && (
+                <AddContainerTypeDialog
+                  onHide={() => setAddContainerTypeDialogShow(false)}
+                />
+              )}
               {/* Add New Container Type end */}
               {/* ==================================== */}
               {/* Edit Container Type start */}
-
-              {/* <div class="modal-dialog">
-    <div class="modal-content">
-        <div class="modal-header">
-            <div class="modal-title h4">Edit Container Type </div><button type="button" class="btn-close"
-                aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-            <form class="">
-                <div class="row">
-                    <div class="col-lg-6">
-                        <div class="mb-3"><label class="form-label" for="">Container Type Name* <span
-                                    class="require-star">*</span> </label><input name="nameLocationType"
-                                placeholder="Name Here" type="text" id="" class="form-control"
-                                value="Name Here"/></div>
-                    </div>
-                  
-                    <div className="row">
-                    <div class="col-lg-6">
-                        <div class="mb-3"><label class="form-label" for="">Container Position <span
-                                    class="require-star">*</span> </label><input name="nameLocationType"
-                                placeholder="Name Here" type="text" id="" class="form-control"
-                                value="Name Here"/></div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="mb-3"><label class="form-label" for="">Container Capacity<span
-                                    class="require-star">*</span> </label><input name="nameLocationType"
-                                placeholder="Name Here" type="text" id="" class="form-control"
-                                value="Name Here"/></div>
-                    </div>
-                    </div>
-                    <div class="col-lg-12">
-                        <div class="mb-3"><label class="form-label" for="">Description<span
-                                    class="require-star">*</span> </label>
-                            <div class="form-floating"><textarea placeholder="Short Description Here (50 words)"
-                                    id="floatingTextarea2" class="form-control" ></textarea><label
-                                    for="floatingTextarea2"></label></div>
-                        </div>
-                        
-                    </div>
-                    
-                </div>
-            </form>
-        </div>
-        <div class="modal-footer">
-            <div class="model-footer-left"><button type="button" class="btn-null btn">Cancel</button></div>
-            <div class="model-footer-right"><button
-                    type="button" class="btn-fill btn">Save</button></div>
-        </div>
-    </div>
-</div> */}
-
+              {editContainerTypeDialogShow && (
+                <EditContainerTypeDialog
+                  onHide={() => setEditContainerTypeDialogShow(false)}
+                />
+              )}
               {/* Edit Container Type end */}
               {/* ================================ */}
               {/* View Container Type start */}
-              
-              {/* <div class="modal-dialog">
-    <div class="modal-content">
-        <div class="modal-header">
-            <div class="modal-title h4">View Container Type </div><button type="button" class="btn-close"
-                aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-            <form class="">
-                <div class="row">
-                    <div class="col-lg-6">
-                        <div class="mb-3"><label class="form-label" for="">Container Type Name <span
-                                    class="require-star">*</span> </label><input name="nameLocationType"
-                                placeholder="Name Here" type="text" id="" class="form-control"
-                                value="Surface"/></div>
-                    </div>
-                  
-                    <div className="row">
-                    <div class="col-lg-6">
-                        <div class="mb-3"><label class="form-label" for="">Container Position <span
-                                    class="require-star">*</span> </label><input name="nameLocationType"
-                                placeholder="Name Here" type="text" id="" class="form-control"
-                                value="Name Here"/></div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="mb-3"><label class="form-label" for="">Container Capacity<span
-                                    class="require-star">*</span> </label><input name="nameLocationType"
-                                placeholder="Name Here" type="text" id="" class="form-control"
-                                value="Capacity Here"/></div>
-                    </div>
-                    </div>
-                    <div class="col-lg-12">
-                        <div class="mb-3"><label class="form-label" for="">Description<span
-                                    class="require-star">*</span> </label>
-                            <div class="form-floating"><textarea placeholder="Short Description Here (50 words)"
-                                    id="floatingTextarea2" class="form-control" ></textarea><label
-                                    for="floatingTextarea2"></label></div>
-                        </div>
-                        
-                    </div>
-                    
-                </div>
-            </form>
-        </div>
-        <div class="modal-footer">
-            <div class="model-footer-left"><button type="button" class="btn-null btn">Cancel</button></div>
-            <div class="model-footer-right"><button
-                    type="button" class="btn-fill btn">Edit</button></div>
-        </div>
-    </div>
-</div> */}
-
+              {viewContainerTypeDialogShow && (
+                <ViewContainerTypeDialog
+                  onHide={() => setViewContainerTypeDialogShow(false)}
+                />
+              )}
               {/* View Container Type end */}
-
             </Col>
           </Row>
           <Row>

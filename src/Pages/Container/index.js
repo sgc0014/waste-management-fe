@@ -16,8 +16,16 @@ import { CustomizedButton, Header } from "../../Components/index.js";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomPagination from "../../CustomPagination.js";
 import { CheckIsItAccessible } from "../../Helper.js";
+import { ViewContainerDialog } from "./ViewContainerDialog.js";
+import { EditContainerDialog } from "./EditContainerDialog.js";
+import { AddContainerDialog } from "./AddContainerDialog.js";
+import addIconColor from "../../assets/images/add-iconColor.svg";
+import csvUpload from "../../assets/images/csv-upload.svg";
 
 const Test = () => {
+  const [addContainerDialogShow, setAddContainerDialogShow ]= useState(false);
+  const [editContainerDialogShow, setEditContainerDialogShow] = useState(false);
+  const [viewContainerDialogShow, setViewContainerDialogShow] = useState(false);
   return (
     <LayoutContainer>
       <div className="cls dashboard-view">
@@ -30,10 +38,10 @@ const Test = () => {
 
           <Row>
             <Col lg={12}>
-            <div class="dashboard-table-box">
-                <div class="table-top">
-                  <div class="table-top-left">
-                    <div class="search-box">
+              <div className="dashboard-table-box">
+                <div className="table-top">
+                  <div className="table-top-left">
+                    <div className="search-box">
                       <svg
                         stroke="currentColor"
                         fill="currentColor"
@@ -48,12 +56,12 @@ const Test = () => {
                       <input
                         placeholder="Search"
                         type="search"
-                        class="form-control"
+                        className="form-control"
                         value=""
                       />
                     </div>
-                    <div class="filter-box">
-                      <button type="button" class="btn btn-filter btn">
+                    <div className="filter-box">
+                      <button type="button" className="btn btn-filter btn">
                         <svg
                           stroke="currentColor"
                           fill="currentColor"
@@ -73,27 +81,38 @@ const Test = () => {
                       </button>
                     </div>
                   </div>
-                  <div class="table-top-right">
-                    <button type="button" class="btn btn-opacity cc btn">
-                      <img alt="" />
-                      Import from CSV
-                    </button>
-                    <button type="button" class="btn btn-fill btn">
-                      <img alt="" /> + Add Container
-                    </button>
+                  <div className="table-top-right">
+                    <CustomizedButton
+                      variant=""
+                      className="btn btn-opacity"
+                      onClick={() => {
+                        setAddContainerDialogShow(true);
+                      }}
+                      icon={csvUpload}
+                      name={"Import from CSV"}
+                    />
+                    <CustomizedButton
+                      variant=""
+                      className="btn btn-opacity"
+                      onClick={() => {
+                        setAddContainerDialogShow(true);
+                      }}
+                      icon={addIconColor}
+                      name={"Add Container"}
+                    />
                   </div>
                 </div>
-                <div class="dashboard-table location-table">
-                  <div class="table-responsive">
-                    <table class="table">
+                <div className="dashboard-table location-table">
+                  <div className="table-responsive">
+                    <table className="table">
                       <thead>
                         <tr>
                           <th>
-                            <div class="table-check-box">
+                            <div className="table-check-box">
                               <input
                                 aria-label="option 1"
                                 type="checkbox"
-                                class="form-check-input"
+                                className="form-check-input"
                               />
                             </div>
                           </th>
@@ -110,103 +129,27 @@ const Test = () => {
                       <tbody>
                         <tr>
                           <td>
-                            <div class="table-check-box">
+                            <div className="table-check-box">
                               <input
                                 aria-label="option 1"
                                 type="checkbox"
-                                class="form-check-input"
+                                className="form-check-input"
                               />
                             </div>
                           </td>
                           <td>B135</td>
                           <td>Surface - 660 L</td>
                           <td>
-                            <p class="address-data">Adress 41</p>
-                            <span class="tabel-zone">Zone, City</span>
+                            <p className="address-data">Adress 41</p>
+                            <span className="tabel-zone">Zone, City</span>
                           </td>
                           <td>1234</td>
                           <td>
-                            <div class="tableBadge">
-                              <span class="tableBadge-schedule badge">
-                              See update
-                              </span>
-                              {/* <div class="schedule-box">
-                                <ul>
-                                  <li>
-                                    Sunday : <span>22:00-12:00</span>
-                                  </li>
-                                  <li>
-                                    Monday : <span>09:00-11:00</span>
-                                  </li>
-                                </ul>
-                              </div> */}
-                            </div>
-                          </td>
-                          <td>
-                            <div class="progress">
-                              <div
-                                class="progress-bar bg-success "
-                                role="progressbar"
-                                aria-valuenow="100"
-                                aria-valuemin="0"
-                                aria-valuemax="100"
-                              ></div>
-                            </div>
-                            <span className="tabel-zone">100%</span>
-                          </td>
-                          <td>16 hours ago</td>
-                          <td>
-                            <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic">
-                                {" "}
-                                Action{" "}
-                              </Dropdown.Toggle>
-                              <Dropdown.Menu>
-                                {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item href="#">View</Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item href="#">Edit </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("delete", "location") ? (
-                                  <Dropdown.Item href="#">
-                                    {" "}
-                                    Delete
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                              </Dropdown.Menu>
-                            </Dropdown>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <div class="table-check-box">
-                              <input
-                                aria-label="option 1"
-                                type="checkbox"
-                                class="form-check-input"
-                              />
-                            </div>
-                          </td>
-                          <td>B135</td>
-                          <td>Surface - 660 L</td>
-                          <td>
-                            <p class="address-data">Adress 41</p>
-                            <span class="tabel-zone">Zone, City</span>
-                          </td>
-                          <td>1234</td>
-                          <td>
-                          <div class="tableBadge">
-                              <span class="tableBadge-schedule badge">
+                            <div className="tableBadge">
+                              <span className="tableBadge-schedule badge">
                                 See update
                               </span>
-                              {/* <div class="schedule-box">
+                              {/* <div className="schedule-box">
                                 <ul>
                                   <li>
                                     Sunday : <span>22:00-12:00</span>
@@ -219,9 +162,9 @@ const Test = () => {
                             </div>
                           </td>
                           <td>
-                            <div class="progress">
+                            <div className="progress">
                               <div
-                                class="progress-bar  bg-danger"
+                                className="progress-bar bg-success "
                                 role="progressbar"
                                 aria-valuenow="100"
                                 aria-valuemin="0"
@@ -239,12 +182,26 @@ const Test = () => {
                               </Dropdown.Toggle>
                               <Dropdown.Menu>
                                 {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item href="#">View</Dropdown.Item>
+                                  <Dropdown.Item
+                                    href="#"
+                                    onClick={() =>
+                                      setViewContainerDialogShow(true)
+                                    }
+                                  >
+                                    View
+                                  </Dropdown.Item>
                                 ) : (
                                   ""
                                 )}
                                 {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item href="#">Edit </Dropdown.Item>
+                                  <Dropdown.Item
+                                    href="#"
+                                    onClick={() =>
+                                      setEditContainerDialogShow(true)
+                                    }
+                                  >
+                                    Edit{" "}
+                                  </Dropdown.Item>
                                 ) : (
                                   ""
                                 )}
@@ -262,27 +219,117 @@ const Test = () => {
                         </tr>
                         <tr>
                           <td>
-                            <div class="table-check-box">
+                            <div className="table-check-box">
                               <input
                                 aria-label="option 1"
                                 type="checkbox"
-                                class="form-check-input"
+                                className="form-check-input"
                               />
                             </div>
                           </td>
                           <td>B135</td>
                           <td>Surface - 660 L</td>
                           <td>
-                            <p class="address-data">Adress 41</p>
-                            <span class="tabel-zone">Zone, City</span>
+                            <p className="address-data">Adress 41</p>
+                            <span className="tabel-zone">Zone, City</span>
+                          </td>
+                          <td>1234</td>
+                          <td>
+                            <div className="tableBadge">
+                              <span className="tableBadge-schedule badge">
+                                See update
+                              </span>
+                              {/* <div className="schedule-box">
+                                <ul>
+                                  <li>
+                                    Sunday : <span>22:00-12:00</span>
+                                  </li>
+                                  <li>
+                                    Monday : <span>09:00-11:00</span>
+                                  </li>
+                                </ul>
+                              </div> */}
+                            </div>
+                          </td>
+                          <td>
+                            <div className="progress">
+                              <div
+                                className="progress-bar  bg-danger"
+                                role="progressbar"
+                                aria-valuenow="100"
+                                aria-valuemin="0"
+                                aria-valuemax="100"
+                              ></div>
+                            </div>
+                            <span className="tabel-zone">100%</span>
+                          </td>
+                          <td>16 hours ago</td>
+                          <td>
+                            <Dropdown className="action-dropdown">
+                              <Dropdown.Toggle variant="" id="dropdown-basic">
+                                {" "}
+                                Action{" "}
+                              </Dropdown.Toggle>
+                              <Dropdown.Menu>
+                                {CheckIsItAccessible("view", "location") ? (
+                                  <Dropdown.Item
+                                    href="#"
+                                    onClick={() =>
+                                      setViewContainerDialogShow(true)
+                                    }
+                                  >
+                                    View
+                                  </Dropdown.Item>
+                                ) : (
+                                  ""
+                                )}
+                                {CheckIsItAccessible("change", "location") ? (
+                                  <Dropdown.Item
+                                    href="#"
+                                    onClick={() =>
+                                      setEditContainerDialogShow(true)
+                                    }
+                                  >
+                                    Edit{" "}
+                                  </Dropdown.Item>
+                                ) : (
+                                  ""
+                                )}
+                                {CheckIsItAccessible("delete", "location") ? (
+                                  <Dropdown.Item href="#">
+                                    {" "}
+                                    Delete
+                                  </Dropdown.Item>
+                                ) : (
+                                  ""
+                                )}
+                              </Dropdown.Menu>
+                            </Dropdown>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <div className="table-check-box">
+                              <input
+                                aria-label="option 1"
+                                type="checkbox"
+                                className="form-check-input"
+                              />
+                            </div>
+                          </td>
+                          <td>B135</td>
+                          <td>Surface - 660 L</td>
+                          <td>
+                            <p className="address-data">Adress 41</p>
+                            <span className="tabel-zone">Zone, City</span>
                           </td>
                           <td>1234</td>
                           <td className="customer-list mb-1">
-                          <div class="tableBadge">
-                              <span class="tableBadge-schedule badge">
+                            <div className="tableBadge">
+                              <span className="tableBadge-schedule badge">
                                 See update
                               </span>
-                              {/* <div class="schedule-box">
+                              {/* <div className="schedule-box">
                                 <ul>
                                   <li>
                                     Sunday : <span>22:00-12:00</span>
@@ -295,9 +342,9 @@ const Test = () => {
                             </div>
                           </td>
                           <td>
-                            <div class="progress">
+                            <div className="progress">
                               <div
-                                class="progress-bar bg-warning"
+                                className="progress-bar bg-warning"
                                 role="progressbar"
                                 aria-valuenow="100"
                                 aria-valuemin="0"
@@ -315,12 +362,26 @@ const Test = () => {
                               </Dropdown.Toggle>
                               <Dropdown.Menu>
                                 {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item href="#">View</Dropdown.Item>
+                                  <Dropdown.Item
+                                    href="#"
+                                    onClick={() =>
+                                      setViewContainerDialogShow(true)
+                                    }
+                                  >
+                                    View
+                                  </Dropdown.Item>
                                 ) : (
                                   ""
                                 )}
                                 {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item href="#">Edit </Dropdown.Item>
+                                  <Dropdown.Item
+                                    href="#"
+                                    onClick={() =>
+                                      setEditContainerDialogShow(true)
+                                    }
+                                  >
+                                    Edit{" "}
+                                  </Dropdown.Item>
                                 ) : (
                                   ""
                                 )}
@@ -338,27 +399,27 @@ const Test = () => {
                         </tr>
                         <tr>
                           <td>
-                            <div class="table-check-box">
+                            <div className="table-check-box">
                               <input
                                 aria-label="option 1"
                                 type="checkbox"
-                                class="form-check-input"
+                                className="form-check-input"
                               />
                             </div>
                           </td>
                           <td>B135</td>
                           <td>Surface - 660 L</td>
                           <td>
-                            <p class="address-data">Adress 41</p>
-                            <span class="tabel-zone">Zone, City</span>
+                            <p className="address-data">Adress 41</p>
+                            <span className="tabel-zone">Zone, City</span>
                           </td>
                           <td>1234</td>
                           <td>
-                          <div class="tableBadge">
-                              <span class="tableBadge-schedule badge">
+                            <div className="tableBadge">
+                              <span className="tableBadge-schedule badge">
                                 See update
                               </span>
-                              {/* <div class="schedule-box">
+                              {/* <div className="schedule-box">
                                 <ul>
                                   <li>
                                     Sunday : <span>22:00-12:00</span>
@@ -371,9 +432,9 @@ const Test = () => {
                             </div>
                           </td>
                           <td>
-                            <div class="progress">
+                            <div className="progress">
                               <div
-                                class="progress-bar bg-danger "
+                                className="progress-bar bg-danger "
                                 role="progressbar"
                                 aria-valuenow="100"
                                 aria-valuemin="0"
@@ -381,7 +442,6 @@ const Test = () => {
                               ></div>
                             </div>
                             <span className="tabel-zone">100%</span>
-
                           </td>
                           <td>16 hours ago</td>
                           <td>
@@ -392,12 +452,26 @@ const Test = () => {
                               </Dropdown.Toggle>
                               <Dropdown.Menu>
                                 {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item href="#">View</Dropdown.Item>
+                                  <Dropdown.Item
+                                    href="#"
+                                    onClick={() =>
+                                      setViewContainerDialogShow(true)
+                                    }
+                                  >
+                                    View
+                                  </Dropdown.Item>
                                 ) : (
                                   ""
                                 )}
                                 {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item href="#">Edit </Dropdown.Item>
+                                  <Dropdown.Item
+                                    href="#"
+                                    onClick={() =>
+                                      setEditContainerDialogShow(true)
+                                    }
+                                  >
+                                    Edit{" "}
+                                  </Dropdown.Item>
                                 ) : (
                                   ""
                                 )}
@@ -415,27 +489,27 @@ const Test = () => {
                         </tr>
                         <tr>
                           <td>
-                            <div class="table-check-box">
+                            <div className="table-check-box">
                               <input
                                 aria-label="option 1"
                                 type="checkbox"
-                                class="form-check-input"
+                                className="form-check-input"
                               />
                             </div>
                           </td>
                           <td>B135</td>
                           <td>Surface - 660 L</td>
                           <td>
-                            <p class="address-data">Adress 41</p>
-                            <span class="tabel-zone">Zone, City</span>
+                            <p className="address-data">Adress 41</p>
+                            <span className="tabel-zone">Zone, City</span>
                           </td>
                           <td>1234</td>
                           <td>
-                          <div class="tableBadge">
-                              <span class="tableBadge-schedule badge">
+                            <div className="tableBadge">
+                              <span className="tableBadge-schedule badge">
                                 See update
                               </span>
-                              {/* <div class="schedule-box">
+                              {/* <div className="schedule-box">
                                 <ul>
                                   <li>
                                     Sunday : <span>22:00-12:00</span>
@@ -448,15 +522,14 @@ const Test = () => {
                             </div>
                           </td>
                           <td>
-                            <div class="progress">
+                            <div className="progress">
                               <div
-                                class="progress-bar  bg-success"
+                                className="progress-bar  bg-success"
                                 role="progressbar"
                                 aria-valuenow="100"
                                 aria-valuemin="0"
                                 aria-valuemax="100"
                               ></div>
-                              
                             </div>
                             <span className="tabel-zone">100%</span>
                           </td>
@@ -469,12 +542,26 @@ const Test = () => {
                               </Dropdown.Toggle>
                               <Dropdown.Menu>
                                 {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item href="#">View</Dropdown.Item>
+                                  <Dropdown.Item
+                                    href="#"
+                                    onClick={() =>
+                                      setViewContainerDialogShow(true)
+                                    }
+                                  >
+                                    View
+                                  </Dropdown.Item>
                                 ) : (
                                   ""
                                 )}
                                 {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item href="#">Edit </Dropdown.Item>
+                                  <Dropdown.Item
+                                    href="#"
+                                    onClick={() =>
+                                      setEditContainerDialogShow(true)
+                                    }
+                                  >
+                                    Edit{" "}
+                                  </Dropdown.Item>
                                 ) : (
                                   ""
                                 )}
@@ -491,30 +578,30 @@ const Test = () => {
                           </td>
                         </tr>
 
-                        <tr>
+                        {/* <tr>
                           <td colspan="9">
-                            <div class="no-record-found">
+                            <div className="no-record-found">
                               <p>no record found</p>
                             </div>
                           </td>
-                        </tr>
+                        </tr> */}
                       </tbody>
                     </table>
                   </div>
-                  <div class="row">
-                    <div class="col-lg-12">
-                      <ul class="pagination">
-                        <li class="page-item disabled">
-                          <span class="page-link">Previous</span>
+                  <div className="row">
+                    <div className="col-lg-12">
+                      <ul className="pagination">
+                        <li className="page-item disabled">
+                          <span className="page-link">Previous</span>
                         </li>
-                        <li class="page-item active">
-                          <span class="page-link">
-                            1<span class="visually-hidden">(current)</span>
+                        <li className="page-item active">
+                          <span className="page-link">
+                            1<span className="visually-hidden">(current)</span>
                           </span>
                         </li>
-                        <li class="page-item">
+                        <li className="page-item">
                           <a
-                            class="page-link"
+                            className="page-link"
                             role="button"
                             tabindex="0"
                             href="#"
@@ -522,9 +609,9 @@ const Test = () => {
                             2
                           </a>
                         </li>
-                        <li class="page-item">
+                        <li className="page-item">
                           <a
-                            class="page-link"
+                            className="page-link"
                             role="button"
                             tabindex="0"
                             href="#"
@@ -532,9 +619,9 @@ const Test = () => {
                             3
                           </a>
                         </li>
-                        <li class="page-item">
+                        <li className="page-item">
                           <a
-                            class="page-link"
+                            className="page-link"
                             role="button"
                             tabindex="0"
                             href="#"
@@ -542,9 +629,9 @@ const Test = () => {
                             4
                           </a>
                         </li>
-                        <li class="page-item">
+                        <li className="page-item">
                           <a
-                            class="page-link"
+                            className="page-link"
                             role="button"
                             tabindex="0"
                             href="#"
@@ -552,9 +639,9 @@ const Test = () => {
                             5
                           </a>
                         </li>
-                        <li class="page-item">
+                        <li className="page-item">
                           <a
-                            class="page-link"
+                            className="page-link"
                             role="button"
                             tabindex="0"
                             href="#"
@@ -562,9 +649,9 @@ const Test = () => {
                             …
                           </a>
                         </li>
-                        <li class="page-item">
+                        <li className="page-item">
                           <a
-                            class="page-link"
+                            className="page-link"
                             role="button"
                             tabindex="0"
                             href="#"
@@ -572,9 +659,9 @@ const Test = () => {
                             7
                           </a>
                         </li>
-                        <li class="page-item">
+                        <li className="page-item">
                           <a
-                            class="page-link"
+                            className="page-link"
                             role="button"
                             tabindex="0"
                             href="#"
@@ -589,892 +676,27 @@ const Test = () => {
               </div>
               {/* =============================== */}
               {/* View Container start*/}
-
-              {/* <div class="modal-dialog">
-                <div class="modal-content">
-                  <div class="modal-header">
-                    <div class="modal-title h4">View Container</div>
-                    <button
-                      type="button"
-                      class="btn-close"
-                      aria-label="Close"
-                    ></button>
-                  </div>
-                  <div class="modal-body">
-                    <form class="">
-                      <div class="row">
-                        <div class="col-lg-6">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Container ID<span class="require-star">*</span>
-                            </label>
-                            <input
-                              placeholder=""
-                              type="name"
-                              readonly=""
-                              id=""
-                              class="form-control"
-                              value="B135"
-                            />
-                          </div>
-                        </div>
-                        <div class="col-lg-6">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Type <span class="require-star">*</span>{" "}
-                            </label>
-                            <input
-                              placeholder=""
-                              type="name"
-                              readonly=""
-                              id=""
-                              class="form-control"
-                              value="Surface - 660 L"
-                            />
-                          </div>
-                        </div>
-                        <div class="col-lg-6">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Sensor ID<span class="require-star">*</span>
-                            </label>
-                            <input
-                              placeholder=""
-                              type="name"
-                              readonly=""
-                              id=""
-                              class="form-control"
-                              value="4545-4564-5646"
-                            />
-                          </div>
-                        </div>
-                        <div class="col-lg-6">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Waste Fraction<span class="require-star">*</span>{" "}
-                            </label>
-                            <input
-                              placeholder=""
-                              type="name"
-                              readonly=""
-                              id=""
-                              class="form-control"
-                              value="Household"
-                            />
-                          </div>
-                        </div>
-                        <div class="col-lg-12 d-flex">
-                          <div className="col-lg-6 pe-2 ">
-                            <div class="mb-3 ">
-                              <label class="form-label" for="">
-                                Container Map{" "}
-                                <span class="require-star">*</span>{" "}
-                              </label>
-                            </div>
-                          </div>
-                          <div className="col-lg-6 ps-3">
-                            <div class="mb-3 ">
-                              <label class="form-label" for="">
-                                City<span class="require-star">*</span>{" "}
-                              </label>
-                              <input
-                                placeholder=""
-                                type="name"
-                                readonly=""
-                                id=""
-                                class="form-control"
-                                value="City"
-                              />
-                            </div>
-                            <div class="mb-3">
-                              <label class="form-label" for="">
-                                Zone<span class="require-star">*</span>{" "}
-                              </label>
-                              <input
-                                placeholder=""
-                                type="name"
-                                readonly=""
-                                id=""
-                                class="form-control"
-                                value="Zone"
-                              />
-                            </div>
-                            <div class="mb-3">
-                              <label class="form-label" for="">
-                                Location
-                                <span class="require-star">*</span>{" "}
-                              </label>
-                              <input
-                                placeholder=""
-                                type="name"
-                                readonly=""
-                                id=""
-                                class="form-control"
-                                value="Location"
-                              />
-                            </div>
-                            <div class="mb-3">
-                              <label class="form-label" for="">
-                                Address
-                                <span class="require-star">*</span>{" "}
-                              </label>
-                              <input
-                                placeholder=""
-                                type="name"
-                                readonly=""
-                                id=""
-                                class="form-control"
-                                value="Adress 43,56768"
-                              />
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-lg-6">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Linked Vehicle(S)
-                            </label>
-                            <input
-                              placeholder=""
-                              type="name"
-                              readonly=""
-                              id=""
-                              class="form-control"
-                              value="45GFHFFG,DSFSGRG, FSFSFSE"
-                            />
-                          </div>
-                        </div>
-                        <div class="col-lg-6">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Linked Customer(S)
-                            </label>
-                            <input
-                              placeholder=""
-                              type="name"
-                              readonly=""
-                              id=""
-                              class="form-control"
-                              value="Customer A"
-                            />
-                          </div>
-                        </div>
-                        <div class="row">
-                          <div class="col-lg-12">
-                            <div class="working-schedule-text mt-3">
-                              <p>COLLECTION LOG</p>
-                            </div>
-                            <div class="mb-3 row">
-                              <div class="col-lg-6">
-                                <div class="mb-3">
-                                  <label class="form-label" for="">
-                                    Last Collection
-                                  </label>
-                                  <input
-                                    placeholder=""
-                                    type="name"
-                                    readonly=""
-                                    id=""
-                                    class="form-control"
-                                    value="23/01/2023 12:00pm"
-                                  />
-                                </div>
-                              </div>
-                              <div class="col-lg-6">
-                                <div class="working-schedule-text pt-3">
-                                  <p className="mt-4">
-                                    0ne Day and 34 minutes ago
-                                  </p>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div class="col-lg-6">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              By Vehicle
-                            </label>
-                            <input
-                              placeholder=""
-                              type="name"
-                              readonly=""
-                              id=""
-                              class="form-control"
-                              value="4564646"
-                            />
-                          </div>
-                        </div>
-                        <div class="col-lg-6">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              By Driver
-                            </label>
-                            <input
-                              placeholder=""
-                              type="name"
-                              readonly=""
-                              id=""
-                              class="form-control"
-                              value="Mark Cuban"
-                            />
-                          </div>
-                        </div>
-                        <div class="col-lg-6">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Status
-                            </label>
-                            <div class="viwe progress">
-                              <div
-                                class="progress-bar bg-success "
-                                role="progressbar"
-                                aria-valuenow="100"
-                                aria-valuemin="0"
-                                aria-valuemax="100"
-                              ></div>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-lg-6">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Operational Status
-                            </label>
-                            <input
-                              placeholder=""
-                              type="name"
-                              readonly=""
-                              id=""
-                              class="form-control"
-                              value="Available"
-                            />
-                          </div>
-                        </div>
-                        <div class="col-lg-12">
-                          <div class="working-schedule-text mt-3">
-                            <p>workplan</p>
-                          </div>
-                          <div class="mb-3 row">
-                            <div class="col-lg-6">
-                              <div class="mb-3">
-                                <label class="form-label" for="">
-                                  Workplan
-                                </label>
-                                <input
-                                  placeholder=""
-                                  type="name"
-                                  readonly=""
-                                  id=""
-                                  class="form-control"
-                                  value="Workplan B135 plan A"
-                                />
-                              </div>
-                            </div>
-                            <div class="col-lg-6">
-                              <div class="working-schedule-text pt-3">
-                                <a href="#">
-                                  <img src="src/assets/images/Vector (1).png" />
-                                </a>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-lg-6">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Container Collection Days
-                            </label>
-                            <div class="col-lg-12">
-                              <ul class="weekblock">
-                                <li class="week-item active">
-                                  <span class="week-link">
-                                    s
-                                    
-                                  </span>
-                                </li>
-                                <li class="week-item active">
-                                  <span class="week-link">
-                                    M
-                                    
-                                  </span>
-                                </li>
-                                <li class="week-item active">
-                                  <span class="week-link">
-                                    T
-                                   
-                                  </span>
-                                </li>
-                                <li class="week-item active">
-                                  <span class="week-link">
-                                    W
-                                   
-                                  </span>
-                                </li>
-                                <li class="week-item active">
-                                  <span class="week-link">
-                                    T
-                                    
-                                  </span>
-                                </li>
-                                <li class="week-item active">
-                                  <span class="week-link">
-                                    F
-                                    
-                                  </span>
-                                </li>
-                                <li class="week-item active">
-                                  <span class="week-link">
-                                    S
-                                   
-                                  </span>
-                                </li>
-                              </ul>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </form>
-                  </div>
-                  <div class="modal-footer">
-                    <div class="model-footer-left">
-                      <button type="button" class="btn-null btn">
-                        Cancel
-                      </button>
-                    </div>
-                    <div class="model-footer-right">
-                      <button type="button" class="btn-outline btn">
-                        Delete
-                      </button>
-                      <button type="button" class="btn-fill btn">
-                        Edit
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div> */}
-
+              {viewContainerDialogShow && (
+                <ViewContainerDialog
+                  onHide={() => setViewContainerDialogShow(false)}
+                />
+              )}
               {/* View Container  end*/}
               {/* =================================================== */}
               {/* Edit Container start */}
-
-              {/* <div class="modal-dialog">
-                <div class="modal-content">
-                  <div class="modal-header">
-                    <div class="modal-title h4">Edit Container</div>
-                    <button
-                      type="button"
-                      class="btn-close"
-                      aria-label="Close"
-                    ></button>
-                  </div>
-                  <div class="modal-body">
-                    <form class="">
-                      <div class="row">
-                        <div class="col-lg-6">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Container ID<span class="require-star">*</span>
-                            </label>
-                            <input
-                              placeholder=""
-                              type="name"
-                              readonly=""
-                              id=""
-                              class="form-control"
-                              value="B135"
-                            />
-                          </div>
-                        </div>
-                        <div class="col-lg-6">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Type <span class="require-star">*</span>{" "}
-                            </label>
-                            <input
-                              placeholder=""
-                              type="name"
-                              readonly=""
-                              id=""
-                              class="form-control"
-                              value="Surface - 660 L"
-                            />
-                          </div>
-                        </div>
-                        <div class="col-lg-6">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Sensor ID<span class="require-star">*</span>
-                            </label>
-                            <input
-                              placeholder=""
-                              type="name"
-                              readonly=""
-                              id=""
-                              class="form-control"
-                              value="4545-4564-5646"
-                            />
-                          </div>
-                        </div>
-                        <div class="col-lg-6">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Waste Fraction<span class="require-star">*</span>{" "}
-                            </label>
-                            <input
-                              placeholder=""
-                              type="name"
-                              readonly=""
-                              id=""
-                              class="form-control"
-                              value="Household"
-                            />
-                          </div>
-                        </div>
-                        <div class="col-lg-12 d-flex">
-                          <div className="col-lg-6 pe-2 ">
-                            <div class="mb-3 ">
-                              <label class="form-label" for="">
-                                Container Map{" "}
-                                <span class="require-star">*</span>{" "}
-                              </label>
-                            </div>
-                          </div>
-                          <div className="col-lg-6 ps-3">
-                            <div class="mb-3 ">
-                              <label class="form-label" for="">
-                                City<span class="require-star">*</span>{" "}
-                              </label>
-                              <div class="CustomMultiSelect_custom_select_box__Dw+CY"><div class="CustomMultiSelect_selected_item_list__PLbn2"></div><input placeholder="Select" type="text" id="" class="CustomMultiSelect_custom_select_input__N-hNZ form-control" value=""/></div>
-                            </div>
-                            <div class="mb-3">
-                              <label class="form-label" for="">
-                                Zone<span class="require-star">*</span>{" "}
-                              </label>
-                              <div class="CustomMultiSelect_custom_select_box__Dw+CY"><div class="CustomMultiSelect_selected_item_list__PLbn2"></div><input placeholder="Select" type="text" id="" class="CustomMultiSelect_custom_select_input__N-hNZ form-control" value=""/></div>
-                            </div>
-                            <div class="mb-3">
-                              <label class="form-label" for="">
-                                Location
-                                <span class="require-star">*</span>{" "}
-                              </label>
-                              <div class="CustomMultiSelect_custom_select_box__Dw+CY"><div class="CustomMultiSelect_selected_item_list__PLbn2"></div><input placeholder="Select" type="text" id="" class="CustomMultiSelect_custom_select_input__N-hNZ form-control" value=""/></div>
-                            </div>
-                            <div class="mb-3">
-                              <label class="form-label" for="">
-                                Address
-                                <span class="require-star">*</span>{" "}
-                              </label>
-                              <input
-                                placeholder=""
-                                type="text"
-                                readonly=""
-                                id=""
-                                class="form-control"
-                                value="Adress 43,56768"
-                              />
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-lg-12">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Linked Vehicle(S)
-                            </label>
-                            <div class="CustomMultiSelect_custom_select_box__Dw+CY"><div class="CustomMultiSelect_selected_item_list__PLbn2"></div><input placeholder="Select" type="text" id="" class="CustomMultiSelect_custom_select_input__N-hNZ form-control" value=""/></div>
-                          </div>
-                        </div>
-                        <div class="col-lg-12">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Linked Customer(S)
-                            </label>
-                            <div class="CustomMultiSelect_custom_select_box__Dw+CY"><div class="CustomMultiSelect_selected_item_list__PLbn2"></div><input placeholder="Select" type="text" id="" class="CustomMultiSelect_custom_select_input__N-hNZ form-control" value=""/></div>
-                          </div>
-                        </div>
-                        <div className="col-lg-6 pe-2 ">
-                        <div class="mb-3"><label class="form-label" for="">Operational Status</label><select class="form-select" id=""><option value="">Select status</option><option value="">abc</option><option value="">abc</option><option value="">abc</option></select></div>
-                          </div>
-                        
-
-                  
-                        <div class="col-lg-12">
-                          <div class="working-schedule-text mt-3">
-                            <p>workplan</p>
-                          </div>
-                          <div class="mb-3 row">
-                            <div class="col-lg-6">
-                            <div class="mb-3"><label class="form-label" for="">Workplan</label><select class="form-select" id=""><option value="">Workplan B135 plan A</option><option value="">abc</option><option value="">abc</option><option value="">abc</option></select></div>
-                            </div>
-                            <div class="col-lg-6">
-                              <div class="working-schedule-text pt-3">
-                                <a href="#">
-                                  <img src="src/assets/images/Vector (1).png" />
-                                </a>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-lg-6">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Container Collection Days
-                            </label>
-                            <div class="col-lg-12">
-                              <ul class="weekblock">
-                                <li class="week-item active">
-                                  <span class="week-link">
-                                    s
-                                    
-                                  </span>
-                                </li>
-                                <li class="week-item active">
-                                  <span class="week-link">
-                                    M
-                                    
-                                  </span>
-                                </li>
-                                <li class="week-item active">
-                                  <span class="week-link">
-                                    T
-                                   
-                                  </span>
-                                </li>
-                                <li class="week-item active">
-                                  <span class="week-link">
-                                    W
-                                   
-                                  </span>
-                                </li>
-                                <li class="week-item active">
-                                  <span class="week-link">
-                                    T
-                                    
-                                  </span>
-                                </li>
-                                <li class="week-item active">
-                                  <span class="week-link">
-                                    F
-                                    
-                                  </span>
-                                </li>
-                                <li class="week-item active">
-                                  <span class="week-link">
-                                    S
-                                   
-                                  </span>
-                                </li>
-                              </ul>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </form>
-                  </div>
-                  <div class="modal-footer">
-                    <div class="model-footer-left">
-                      <button type="button" class="btn-null btn">
-                        Cancel
-                      </button>
-                    </div>
-                    <div class="model-footer-right">
-                      <button type="button" class="btn-outline btn">
-                        Delete
-                      </button>
-                      <button type="button" class="btn-fill btn">
-                        Edit
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div> */}
-
+              {editContainerDialogShow && (
+                <EditContainerDialog
+                  onHide={() => setEditContainerDialogShow(false)}
+                />
+              )}
               {/* Edit Container end */}
               {/* =================================================== */}
               {/* Add New Container  start */}
-
-              {/* <div class="modal-dialog">
-                <div class="modal-content">
-                  <div class="modal-header">
-                    <div class="modal-title h4">Add New Container</div>
-                    <button
-                      type="button"
-                      class="btn-close"
-                      aria-label="Close"
-                    ></button>
-                  </div>
-                  <div class="modal-body">
-                    <form class="">
-                      <div class="row">
-                        <div class="col-lg-6">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Container ID<span class="require-star">*</span>
-                            </label>
-                            <input
-                              placeholder=""
-                              type="name"
-                              readonly=""
-                              id=""
-                              class="form-control"
-                              value="B135"
-                            />
-                          </div>
-                        </div>
-                        <div class="col-lg-6">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Type <span class="require-star">*</span>{" "}
-                            </label>
-                            <input
-                              placeholder=""
-                              type="name"
-                              readonly=""
-                              id=""
-                              class="form-control"
-                              value="Surface - 660 L"
-                            />
-                          </div>
-                        </div>
-                        <div class="col-lg-6">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Sensor ID<span class="require-star">*</span>
-                            </label>
-                            <input
-                              placeholder=""
-                              type="name"
-                              readonly=""
-                              id=""
-                              class="form-control"
-                              value="4545-4564-5646"
-                            />
-                          </div>
-                        </div>
-                        <div class="col-lg-6">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Waste Fraction<span class="require-star">*</span>{" "}
-                            </label>
-                            <input
-                              placeholder=""
-                              type="name"
-                              readonly=""
-                              id=""
-                              class="form-control"
-                              value="Household"
-                            />
-                          </div>
-                        </div>
-                        <div class="col-lg-6">
-                          <div class="mb-3 ">
-                            <label class="form-label" for="">
-                              City<span class="require-star">*</span>{" "}
-                            </label>
-                            <div class="CustomMultiSelect_custom_select_box__Dw+CY">
-                              <div class="CustomMultiSelect_selected_item_list__PLbn2"></div>
-                              <input
-                                placeholder="Select"
-                                type="text"
-                                id=""
-                                class="CustomMultiSelect_custom_select_input__N-hNZ form-control"
-                                value=""
-                              />
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-lg-6">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Zone<span class="require-star">*</span>{" "}
-                            </label>
-                            <div class="CustomMultiSelect_custom_select_box__Dw+CY">
-                              <div class="CustomMultiSelect_selected_item_list__PLbn2"></div>
-                              <input
-                                placeholder="Select"
-                                type="text"
-                                id=""
-                                class="CustomMultiSelect_custom_select_input__N-hNZ form-control"
-                                value=""
-                              />
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-lg-6">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Location
-                              <span class="require-star">*</span>{" "}
-                            </label>
-                            <div class="CustomMultiSelect_custom_select_box__Dw+CY">
-                              <div class="CustomMultiSelect_selected_item_list__PLbn2"></div>
-                              <input
-                                placeholder="Select"
-                                type="text"
-                                id=""
-                                class="CustomMultiSelect_custom_select_input__N-hNZ form-control"
-                                value=""
-                              />
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-lg-12">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Container Map
-                              <span class="require-star">*</span>{" "}
-                            </label>
-                            <div class="CustomMultiSelect_custom_select_box__Dw+CY">
-                              <div class="CustomMultiSelect_selected_item_list__PLbn2"></div>
-                              <input
-                                placeholder="Select"
-                                type="text"
-                                id=""
-                                class=" form-control"
-                                value=""
-                              />
-                            </div>
-                          </div>
-                        </div>
-                        <p className="map-container">
-                          Drag n’ drop the pin on map to select address
-                        </p>
-
-                        <div class="form-floating col-lg-12">
-                          <textarea
-                            placeholder="Short Description Here (50 words)"
-                            id="floatingTextarea2"
-                            class="form-control"
-                          ></textarea>
-                          <label for="floatingTextarea2"></label>
-                        </div>
-                        <div class="col-lg-12">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Linked Vehicle(S)
-                            </label>
-                            <div class="CustomMultiSelect_custom_select_box__Dw+CY">
-                              <div class="CustomMultiSelect_selected_item_list__PLbn2"></div>
-                              <input
-                                placeholder="Select"
-                                type="text"
-                                id=""
-                                class="CustomMultiSelect_custom_select_input__N-hNZ form-control"
-                                value=""
-                              />
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-lg-12">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Linked Customer(S)
-                            </label>
-                            <div class="CustomMultiSelect_custom_select_box__Dw+CY">
-                              <div class="CustomMultiSelect_selected_item_list__PLbn2"></div>
-                              <input
-                                placeholder="Select"
-                                type="text"
-                                id=""
-                                class="CustomMultiSelect_custom_select_input__N-hNZ form-control"
-                                value=""
-                              />
-                            </div>
-                          </div>
-                        </div>
-                        <div className="col-lg-6 pe-2 ">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Operational Status
-                            </label>
-                            <select class="form-select" id="">
-                              <option value="">Select status</option>
-                              <option value="">abc</option>
-                              <option value="">abc</option>
-                              <option value="">abc</option>
-                            </select>
-                          </div>
-                        </div>
-
-                        <div class="col-lg-12">
-                          <div class="working-schedule-text mt-3">
-                            <p>workplan</p>
-                          </div>
-                          <div class="mb-3 row">
-                            <div class="col-lg-6">
-                              <div class="mb-3">
-                                <label class="form-label" for="">
-                                  Workplan
-                                </label>
-                                <select class="form-select" id="">
-                                  <option value="">Workplan B135 plan A</option>
-                                  <option value="">abc</option>
-                                  <option value="">abc</option>
-                                  <option value="">abc</option>
-                                </select>
-                              </div>
-                            </div>
-                            <div class="my-3 col-lg-6">
-                              <p class="model-text-details">
-                                Edit New Workplan>{" "}
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-                        <div class="col-lg-6">
-                          <div class="mb-3">
-                            <label class="form-label" for="">
-                              Container Collection Days
-                            </label>
-                            <div class="col-lg-12">
-                              <ul class="weekblock">
-                                <li class="week-item active">
-                                  <span class="week-link">s</span>
-                                </li>
-                                <li class="week-item active">
-                                  <span class="week-link">M</span>
-                                </li>
-                                <li class="week-item active">
-                                  <span class="week-link">T</span>
-                                </li>
-                                <li class="week-item active">
-                                  <span class="week-link">W</span>
-                                </li>
-                                <li class="week-item active">
-                                  <span class="week-link">T</span>
-                                </li>
-                                <li class="week-item active">
-                                  <span class="week-link">F</span>
-                                </li>
-                                <li class="week-item active">
-                                  <span class="week-link">S</span>
-                                </li>
-                              </ul>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </form>
-                  </div>
-                  <div class="modal-footer">
-                    <div class="model-footer-left">
-                      <button type="button" class="btn-null btn">
-                        Cancel
-                      </button>
-                    </div>
-                    <div class="model-footer-right">
-                      <button type="button" class="btn-outline btn">
-                        Delete
-                      </button>
-                      <button type="button" class="btn-fill btn">
-                        Edit
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div> */}
-
+              {addContainerDialogShow && (
+                <AddContainerDialog
+                  onHide={() => setAddContainerDialogShow(false)}
+                />
+              )}
               {/* Add New Container end */}
             </Col>
           </Row>

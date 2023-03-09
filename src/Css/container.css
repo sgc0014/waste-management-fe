@@ -55,3 +55,10 @@ ul.weekblock li a {
 .schedule-box{
   max-width: 150px;
 }
+.popblock{
+display: block;
+background: #00000070;
+}
+/* .popblock.fade.new-wastemgmt-model.modal.show {
+  display: block;
+} */
