@@ -44,6 +44,7 @@ import {
 
 import axios from '../../axiosConfig1';
 import moment from 'moment';
+import { logout } from './authAction';
 
 const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
   const getValueFromQueryString = (value) => {
@@ -281,6 +282,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   } catch (error) {
     console.log('error', error);
     dispatch(fetchDefaultFail());
+    dispatch(logout())
   }
 };
 
