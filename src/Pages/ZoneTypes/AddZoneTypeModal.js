@@ -3,6 +3,7 @@ import { Modal, Form, Row, Col, Button } from 'react-bootstrap';
 import FloatingLabel from 'react-bootstrap/FloatingLabel';
 import { CheckIsItAccessible } from './../../Helper';
 import CustomMultiSelect from './../../Components/CustomMultiSelect/CustomMultiSelect';
+import { translate } from '../../helpers/common';
 
 function AddZoneTypeModel(props) {
     return (
@@ -12,7 +13,7 @@ function AddZoneTypeModel(props) {
             onHide={props.handleClose}
         >
             <Modal.Header closeButton>
-                <Modal.Title>Add New Zone Type</Modal.Title>
+                <Modal.Title>{translate("Add_New_Zone_Type")}</Modal.Title>
             </Modal.Header>
             <Modal.Body>
                 <Form>
@@ -23,12 +24,12 @@ function AddZoneTypeModel(props) {
                                 controlId=""
                             >
                                 <Form.Label>
-                                    Zone Type Name
+                                    {translate("Zone_Type_Name")}
                                     <span className="require-star">*</span>
                                 </Form.Label>
                                 <Form.Control
                                     type="name"
-                                    placeholder="Name_Here"
+                                    placeholder={translate("Name_Here")}
                                     value={props.zoneTypesName}
                                     onChange={(e) =>
                                         props.setZoneTypesName(e.target.value)
@@ -39,7 +40,7 @@ function AddZoneTypeModel(props) {
 
                         <Col lg={12}>
                             <Form.Group className="mb-3" controlId="">
-                                <Form.Label>Description </Form.Label>
+                                <Form.Label>{translate("Description")} </Form.Label>
                                 <FloatingLabel controlId="floatingTextarea2">
                                     <Form.Control
                                         as="textarea"
@@ -59,7 +60,7 @@ function AddZoneTypeModel(props) {
                         ) && (
                                 <Col lg={12}>
                                     <Form.Label>
-                                        Assign Customer(s) to Zone(s)
+                                        {translate("Assign_Customer(s)_to_Zone(s)")}
                                     </Form.Label>
                                     <CustomMultiSelect
                                         options={props?.CustomersOptions}

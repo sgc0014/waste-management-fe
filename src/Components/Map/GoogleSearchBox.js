@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { translate } from './../../helpers/common';
 
 // const { compose, withProps, lifecycle } = require("recompose");
 // const {
@@ -98,7 +99,7 @@ class GoogleSearchBox extends React.Component {
   render() {
     return (
       <div>
-        <input ref={this.autocompleteInput} id="autocomplete" placeholder="Enter address" type="text"
+        <input ref={this.autocompleteInput} id="autocomplete" placeholder={translate("Enter_address")} type="text"
           value={this.props?.address}
           onChange={(e) => this.props?.setAddress(e.target.value)}
           style={{

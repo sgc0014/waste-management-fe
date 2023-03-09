@@ -12,6 +12,7 @@ import { CheckIsItAccessible } from "../../Helper.js";
 import addLocation from "../../assets/images/add_location.svg";
 import { getAllCustomers } from "../../Redux/Action/userAction";
 import CustomMultiSelect from '../CustomMultiSelect/CustomMultiSelect.js';
+import { translate } from './../../helpers/common';
 
 const AddType = (props) => {
   const { show, handleClose, handleAddLocation } = props;
@@ -114,7 +115,7 @@ const AddType = (props) => {
                     <Form.Control
                       type="text"
                       name="nameLocationType"
-                      placeholder="Name_Here"
+                      placeholder={translate("Name_Here")}
                       onChange={(e) => setnameLocationType(e.target.value)}
                       value={nameLocationType}
                     />
