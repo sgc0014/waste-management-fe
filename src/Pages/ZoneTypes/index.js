@@ -43,6 +43,7 @@ import DeleteZoneTypeModal from './DeleteZoneTypeModal';
 import ViewZoneTypeModal from './ViewZoneType';
 import DeleteAllZoneTypeModal from "./DeleteAllZoneTypeModal";
 import FilterZoneTypeModal from './FilterZoneTypeModal';
+import { translate } from './../../helpers/common';
 
 let PageSize = 10;
 
@@ -405,7 +406,7 @@ function Zones() {
                       <BiSearch />
                       <Form.Control
                         type="search"
-                        placeholder="Search"
+                        placeholder={translate("Search")}
                         onChange={(e) => handleSearch(e.target.value)}
                       />
                     </Form.Group>
@@ -426,7 +427,7 @@ function Zones() {
                     {buttonVisible ? (
                       <div className="delete-items">
                         <div>
-                          <span>{CheckboxListCount}</span> Selected
+                          <span>{CheckboxListCount}</span> {translate("Selected")}
                         </div>
                         {CheckIsItAccessible("delete", "zonetype") && (
                           <Button
@@ -434,7 +435,7 @@ function Zones() {
                             variant=""
                             onClick={() => setShowMultipleDeleteModal(true)}
                           >
-                            Delete Selected
+                            {translate("Delete_Selected")}
                           </Button>
                         )}
                       </div>
@@ -451,7 +452,7 @@ function Zones() {
                                 setCustomers([]);
                               }}
                             >
-                              <img src={addIconColor} alt="" /> Add Zone Type
+                              <img src={addIconColor} alt="" /> {translate("Add_Zone_Type")}
                             </Button>
                           </Nav.Link>
                         )}
@@ -484,11 +485,11 @@ function Zones() {
                             onChange={(e) => handleAllChange(e)}
                           />
                         </th>
-                        <th>ZONE Type Name</th>
-                        <th>DESCRIPTION</th>
-                        <th>CREATED BY</th>
-                        <th>CREATED AT</th>
-                        <th>Action</th>
+                        <th>{translate("Zone_Type_Name")}</th>
+                        <th>{translate("DESCRIPTION")}</th>
+                        <th>{translate("CREATED_BY")}</th>
+                        <th>{translate("CREATED_AT")}</th>
+                        <th>{translate("Action")}</th>
                       </tr>
                     </thead>
                     <tbody>

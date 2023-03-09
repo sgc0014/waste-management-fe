@@ -55,7 +55,7 @@ const Header = () => {
   let FirstheaderButton = {};
   let SecondheaderButton = {};
   if (window.location.pathname === "/zones") {
-    placesType = "zones";
+    placesType = translate("zones");
     FirstheaderButton = { title: "Zone Types", url: "/zonetypes" };
     SecondheaderButton = { title: "Zone Groups", url: "/zonegroups" };
   }
@@ -63,12 +63,12 @@ const Header = () => {
     placesType = translate("Location");
     FirstheaderButton = { title: "Location Types", url: "/locationtypes" };
     SecondheaderButton = {
-      title: ("Location Groups"),
+      title: "Location Groups",
       url: "/locationtypegroup",
     };
   }
   if (window.location.pathname === "/locationtypes") {
-    placesType = "Location_Type";
+    placesType = translate("Location_Type");
     FirstheaderButton = { title: "Location", url: "/location" };
     SecondheaderButton = {
       title: "Location Groups",
@@ -76,7 +76,7 @@ const Header = () => {
     };
   }
   if (window.location.pathname === "/locationtypegroup") {
-    placesType = "Location Group";
+    placesType = translate("Location_Group");
     FirstheaderButton = { title: "Location", url: "/location" };
     SecondheaderButton = {
       title: "Location Types",
