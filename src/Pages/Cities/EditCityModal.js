@@ -8,6 +8,7 @@ import delete_icon from "../../assets/images/delete.svg";
 import { validateCityDetails } from "../../helpers/Validation";
 import { useDispatch, useSelector } from "react-redux";
 import { updateCityDetails } from "../../Redux/Action/cityAction";
+import { translate } from "../../helpers/common";
 
 export const EditCityModal = ({
   visibility,
@@ -98,13 +99,13 @@ export const EditCityModal = ({
           onHide={onHide}
         >
           <Modal.Header closeButton>
-            <Modal.Title>Edit City</Modal.Title>
+            <Modal.Title>{translate("Edit_City")}</Modal.Title>
           </Modal.Header>
           <Modal.Body>
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>
-                  City Name <span className="require-star">*</span>{" "}
+                  {translate("City_Name")} <span className="require-star">*</span>{" "}
                 </Form.Label>
                 <Form.Control
                   type="name"
@@ -117,11 +118,11 @@ export const EditCityModal = ({
             <Col lg={12}>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>
-                  Location <span className="require-star">*</span>{" "}
+                  {translate("Location")} <span className="require-star">*</span>{" "}
                 </Form.Label>
                 <Form.Control
                   type="name"
-                  placeholder="Seach location"
+                  placeholder={translate("Search_location")}
                   onChange={(e) => handleCityName(e)}
                   value={CityLocation}
                 />
@@ -168,7 +169,7 @@ export const EditCityModal = ({
                   <Col lg={12}>
                     <Form.Group className="mb-3" controlId="">
                       <Form.Label>
-                        Assign to Customer{" "}
+                        {translate("Assign_to_Customer")}{" "}
                         <span className="require-star">*</span>{" "}
                       </Form.Label>
                       <CustomMultiSelect
@@ -189,14 +190,14 @@ export const EditCityModal = ({
 
             <div className="model-footer-right">
               <Button className="btn-null" variant="" onClick={onHide}>
-                Cancel
+                {translate("Cancel")}
               </Button>
               <Button
                 className="btn-fill"
                 variant=""
                 onClick={handleUpdateCity}
               >
-                Update city
+                {translate("Update_city")}
               </Button>
             </div>
           </Modal.Footer>

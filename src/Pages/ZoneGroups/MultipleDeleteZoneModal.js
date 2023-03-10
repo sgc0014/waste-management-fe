@@ -1,4 +1,5 @@
 import { Button, Modal } from "react-bootstrap";
+import { translate } from "../../helpers/common";
 
 export const MultipleDeleteZoneModal = ({
   ShowMultipleDeleteModal,
@@ -12,10 +13,10 @@ export const MultipleDeleteZoneModal = ({
       onHide={handleMultipleDeleteModalClose}
     >
       <Modal.Header closeButton>
-        <Modal.Title>Delete Zone Group</Modal.Title>
+        <Modal.Title>{translate("Delete_Zone_Group")}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
-        Are you sure you want to delete all selected Zone Groups?
+        {translate("Are_you_sure_you_want_to_delete_all_selected_Zone_Groups?")}
       </Modal.Body>
       <Modal.Footer>
         <Button
@@ -23,7 +24,7 @@ export const MultipleDeleteZoneModal = ({
           className="btn-null"
           onClick={handleMultipleDeleteModalClose}
         >
-          Cancel
+          {translate("Cancel")}
         </Button>
 
         <Button
@@ -31,7 +32,7 @@ export const MultipleDeleteZoneModal = ({
           className="delete"
           onClick={handleMultipleZoneGroupDelete}
         >
-          Delete
+          {translate("Delete")}
         </Button>
       </Modal.Footer>
     </Modal>

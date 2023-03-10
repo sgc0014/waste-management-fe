@@ -2,6 +2,7 @@ import { Col, Dropdown, Form, Row, Table } from "react-bootstrap";
 import { CheckIsItAccessible } from "../../Helper";
 import CustomPagination from "../../CustomPagination";
 import moment from "moment";
+import { translate } from "../../helpers/common";
 
 export const ZoneGroupList = ({
   handleAllChange,
@@ -28,12 +29,12 @@ export const ZoneGroupList = ({
                 onChange={(e) => handleAllChange(e)}
               />
             </th>
-            <th>ZONE Type Name</th>
-            <th>DESCRIPTION</th>
-            <th>Grouped zones</th>
-            <th>CREATED BY</th>
-            <th>CREATED AT</th>
-            <th>Actions</th>
+            <th>{translate("Zone_Type_Name")}</th>
+            <th>{translate("DESCRIPTION")}</th>
+            <th>{translate("Grouped_zones")}</th>
+            <th>{translate("CREATED_BY")}</th>
+            <th>{translate("CREATED _AT")}</th>
+            <th>{translate("Actions")}</th>
           </tr>
         </thead>
         <tbody>
@@ -80,7 +81,7 @@ export const ZoneGroupList = ({
                   <td>
                     <Dropdown className="action-dropdown">
                       <Dropdown.Toggle variant="" id="dropdown-basic">
-                        Action
+                        {translate("Action")}
                       </Dropdown.Toggle>
                       <Dropdown.Menu>
                         {CheckIsItAccessible("view", "zonegroup") && (
@@ -90,31 +91,29 @@ export const ZoneGroupList = ({
                               handleZoneGroupEdit("view", data.id);
                             }}
                           >
-                            View
+                            {translate("View")}
                           </Dropdown.Item>
                         )}
-                        {data.disable_action === false &&
-                          CheckIsItAccessible("change", "zonegroup") && (
-                            <Dropdown.Item
-                              href="#"
-                              onClick={() => {
-                                handleZoneGroupEdit("edit", data.id);
-                              }}
-                            >
-                              Edit
-                            </Dropdown.Item>
-                          )}
-                        {data.disable_action === false &&
-                          CheckIsItAccessible("delete", "zonegroup") && (
-                            <Dropdown.Item
-                              href="#"
-                              onClick={() => {
-                                handleLocationTypeGroupDelete(data.id);
-                              }}
-                            >
-                              Delete
-                            </Dropdown.Item>
-                          )}
+                        {CheckIsItAccessible("change", "zonegroup") && (
+                          <Dropdown.Item
+                            href="#"
+                            onClick={() => {
+                              handleZoneGroupEdit("edit", data.id);
+                            }}
+                          >
+                            {translate("Edit")}
+                          </Dropdown.Item>
+                        )}
+                        {CheckIsItAccessible("delete", "zonegroup") && (
+                          <Dropdown.Item
+                            href="#"
+                            onClick={() => {
+                              handleLocationTypeGroupDelete(data.id);
+                            }}
+                          >
+                            {translate("Delete")}
+                          </Dropdown.Item>
+                        )}
                       </Dropdown.Menu>
                     </Dropdown>
                   </td>

@@ -1,6 +1,7 @@
 import { Modal, Form, Row, Col, FloatingLabel, Button } from 'react-bootstrap';
 import { CheckIsItAccessible } from './../../Helper';
 import CustomMultiSelect from './../../Components/CustomMultiSelect/CustomMultiSelect';
+import { translate } from '../../helpers/common';
 
 function ViewZoneTypeModal(props) {
   return (
@@ -12,13 +13,13 @@ function ViewZoneTypeModal(props) {
       <Modal.Header closeButton>
         {props.viewAction && (
           <>
-            <Modal.Title>View Zone Type</Modal.Title>
+            <Modal.Title>{translate("View_Zone_Type")}</Modal.Title>
           </>
           //
         )}
         {props.editAction && (
           <>
-            <Modal.Title>Edit Zone Type</Modal.Title>
+            <Modal.Title>{translate("Edit_Zone_Type")}</Modal.Title>
           </>
           //
         )}
@@ -29,7 +30,8 @@ function ViewZoneTypeModal(props) {
             <Col lg={6}>
               <Form.Group className="zone-type-name" controlId="">
                 <Form.Label>
-                  Zone Type Name <span className="require-star">*</span>{" "}
+                  {translate("Zone_Type_Name")}
+                  <span className="require-star">*</span>{" "}
                 </Form.Label>
                 <Form.Control
                   type="name"
@@ -44,7 +46,7 @@ function ViewZoneTypeModal(props) {
 
             <Col lg={12}>
               <Form.Group className="mb-3" controlId="">
-                <Form.Label>Description </Form.Label>
+                <Form.Label>{translate("Description")} </Form.Label>
                 <FloatingLabel controlId="floatingTextarea2">
                   <Form.Control
                     as="textarea"
@@ -62,7 +64,9 @@ function ViewZoneTypeModal(props) {
             </Col>
             {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12}>
-                <Form.Label>Assign Customer(s) to Zone(s)</Form.Label>
+                <Form.Label>
+                  {translate("Assign_Customer(s)_to_Zone(s)")}
+                </Form.Label>
                 <CustomMultiSelect
                   options={props.allCustomerNamesList}
                   displayValue="customer_name"
@@ -74,7 +78,7 @@ function ViewZoneTypeModal(props) {
             )}
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
-                <Form.Label>Created by</Form.Label>
+                <Form.Label>{translate("Created_by")}</Form.Label>
                 <Form.Control
                   type="text"
                   placeholder="Admin 23-08-2022"
@@ -93,13 +97,13 @@ function ViewZoneTypeModal(props) {
             variant=""
             onClick={props.handleEditClose}
           >
-            Cancel
+            {translate("Cancel")}
           </Button>
         </div>
         <div className="model-footer-right">
           {!props.viewAction && !props.editAction ? (
             <Button className="btn-outline" variant="">
-              Save & Add Another
+              {translate("Save_&_Add_Another")}
             </Button>
           ) : (
             ""
@@ -110,7 +114,7 @@ function ViewZoneTypeModal(props) {
               variant=""
               onClick={() => props.handleLocationTypeDelete(props.editId)}
             >
-              Delete
+              {translate("Delete")}
             </Button>
           )}
           {!props.viewAction ? (
@@ -119,7 +123,7 @@ function ViewZoneTypeModal(props) {
               variant=""
               onClick={props.editZoneType}
             >
-              Save
+              {translate("Save")}
             </Button>
           ) : (
             CheckIsItAccessible("change", "zonetype") && (
@@ -130,7 +134,7 @@ function ViewZoneTypeModal(props) {
                   props.handleLocationEdit(props.editId, "Edit");
                 }}
               >
-                Edit
+                {translate("Edit")}
               </Button>
             )
           )}
