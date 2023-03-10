@@ -1,4 +1,5 @@
 import { Button, Modal } from "react-bootstrap";
+import { translate } from "../../helpers/common";
 
 export const SingleDeleteZoneModal = ({
   showDeleteModal,
@@ -12,20 +13,22 @@ export const SingleDeleteZoneModal = ({
       onHide={handleDeleteModalClose}
     >
       <Modal.Header closeButton>
-        <Modal.Title>Delete Zone Group</Modal.Title>
+        <Modal.Title>{translate("Delete_Zone_Group")}</Modal.Title>
       </Modal.Header>
-      <Modal.Body>Are you sure you want to delete this Zone Group?</Modal.Body>
+      <Modal.Body>
+        {translate("Are_you_sure_you_want_to_delete_this_Zone_Group?")}
+      </Modal.Body>
       <Modal.Footer>
         <Button
           variant=""
           className="btn-null"
           onClick={handleDeleteModalClose}
         >
-          Cancel
+          {translate("Cancel")}
         </Button>
 
         <Button variant="" className="delete" onClick={deleteLocationTypeGroup}>
-          Delete
+          {translate("Delete")}
         </Button>
       </Modal.Footer>
     </Modal>

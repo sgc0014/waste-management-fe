@@ -2,6 +2,7 @@ import { Button, Row, Col, Form } from "react-bootstrap";
 import { HiFilter } from "react-icons/hi";
 import { CheckIsItAccessible } from "../../Helper";
 import CustomMultiSelect from "./../../Components/CustomMultiSelect/CustomMultiSelect";
+import { translate } from "../../helpers/common";
 
 function FilterZoneTypeModal(props) {
   return (
@@ -11,7 +12,7 @@ function FilterZoneTypeModal(props) {
         className="btn btn-filter"
         onClick={() => props.setFilterModal(!props.FilterModal)}
       >
-        <HiFilter /> Filter
+        <HiFilter /> {translate("Filter")}
       </Button>
       {props.FilterModal ? (
         <div
@@ -19,13 +20,13 @@ function FilterZoneTypeModal(props) {
           show={props.FilterModal}
         >
           <div className="filter-header">
-            <h3>Filter Options</h3>
+            <h3>{translate("Filter_Options")}</h3>
           </div>
           <div className="filter-body">
             <Row>
               {CheckIsItAccessible("assignCustomer", "customer") && (
                 <Col lg={12}>
-                  <Form.Label>Customer(s)</Form.Label>
+                  <Form.Label>{translate("Customer(s)")}</Form.Label>
                   <CustomMultiSelect
                     options={props.CustomersOptions}
                     displayValue="customer_name"
@@ -36,7 +37,7 @@ function FilterZoneTypeModal(props) {
                 </Col>
               )}
               <Col lg={12}>
-                <Form.Label>Created By</Form.Label>
+                <Form.Label>{translate("Created_By")}</Form.Label>
                 <Form.Select
                   aria-label="Default select example"
                   defaultValue={props.CreatedByFilter}
@@ -58,14 +59,14 @@ function FilterZoneTypeModal(props) {
                 className="btn-null btn"
                 onClick={() => props.setFilterModal(false)}
               >
-                Cancel
+                {translate("Cancel")}
               </button>
               <button
                 type="button"
                 className="btn-fill btn"
                 onClick={() => props.applyFilter()}
               >
-                Apply
+                {translate("Apply")}
               </button>
             </div>
           </div>
