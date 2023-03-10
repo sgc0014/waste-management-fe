@@ -328,9 +328,9 @@ export default function Index() {
   React.useEffect(() => {
     let interval;
     if (!!vss_plates.length) {
-      if (newVechiles.length === 0) {
-        dispatch(fetchVssPlateDataStart())
-      }
+      // if (newVechiles.length === 0) {
+      //   dispatch(fetchVssPlateDataStart())
+      // }
       interval = setInterval(async () => {
         let responses = []
 
@@ -644,7 +644,7 @@ export default function Index() {
             occurence_to: dateFrom,
             lat: city?.lat ?? '',
             lng: city?.lng ?? '',
-            distance: 10000,
+            distance: 1000,
             plate_id_list: `'${finalVechile}'` ?? ''
           }
         })
@@ -711,7 +711,8 @@ export default function Index() {
         setAllMarkers(formattedLatLng)
         const bounds = new window.google.maps.LatLngBounds();
         console.log('formattedLatLng', formattedLatLng)
-        if (formattedLatLng.length) {
+        if (!!formattedLatLng.length) {
+          console.log('formattedLatLng', formattedLatLng)
 
           formattedLatLng.slice(0, 10).forEach((pos) => {
             bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
@@ -724,6 +725,8 @@ export default function Index() {
           })
           setZoom(12);
         } else {
+          console.log('formattedLatLng', formattedLatLng)
+
           setCenter({
             lat: formattedCity?.geometry?.location?.lat() ?? '',
             lng: formattedCity?.geometry?.location?.lng() ?? '',
@@ -742,7 +745,7 @@ export default function Index() {
             occurence_to: dateFrom,
             lat: formattedCity?.geometry?.location?.lat() ?? '',
             lng: formattedCity?.geometry?.location?.lng() ?? '',
-            distance: 10000,
+            distance: 1000,
           }
         })
         data = res
