@@ -281,15 +281,15 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
 
 
 
-  useEffect(() => {
-    if (!!filteredList.length) {
-      const latLngValue = filteredList.filter(el => el?.lat && el?.lng) ?? []
+  // useEffect(() => {
+  //   if (!!filteredList.length) {
+  //     const latLngValue = filteredList.filter(el => el?.lat && el?.lng) ?? []
 
-      handleGetCity(latLngValue)
-    } else {
-      handleGetCity()
-    }
-  }, [filteredList])
+  //     handleGetCity(latLngValue)
+  //   } else {
+  //     handleGetCity()
+  //   }
+  // }, [filteredList])
 
   const [placeValue, setPlaceValue] = useState(null);
   const [inputValue, setInputValue] = useState('');
