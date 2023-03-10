@@ -280,6 +280,8 @@ export default function Index() {
   const [cityMarkers, setCityMarkers] = React.useState([]);
 
   const [vechilesList, setVechilesList] = React.useState([]);
+  const [polygon, setPolygon] = React.useState([]);
+
 
 
 
@@ -326,38 +328,38 @@ export default function Index() {
   React.useEffect(() => {
     let interval;
     if (!!vss_plates.length) {
-      if (newVechiles.length === 0) {
-        dispatch(fetchVssPlateDataStart())
-      }
-      interval = setInterval(async () => {
-        let responses = []
+      // if (newVechiles.length === 0) {
+      //   dispatch(fetchVssPlateDataStart())
+      // }
+      // interval = setInterval(async () => {
+      //   let responses = []
 
-        vss_plates.map((v) => {
-          const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
-          responses.push(response)
+      //   vss_plates.map((v) => {
+      //     const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
+      //     responses.push(response)
 
-        })
+      //   })
 
-        let final = await Promise.all(responses);
-        const finalVechile = final.map(el => el?.data)
-        if (newVechiles.length === 0) {
-          dispatch(fetchVssPlateDataSuccess())
+      //   let final = await Promise.all(responses);
+      //   const finalVechile = final.map(el => el?.data)
+      //   if (newVechiles.length === 0) {
+      //     dispatch(fetchVssPlateDataSuccess())
 
-        }
-        setNewVechiles(prev => {
-          return vss_plates.map((el, i) => {
-            const data = finalVechile[i];
-            return {
-              name: el,
-              ...data,
-              show:
-                !!prev.length ? prev?.find(d => d?.name === el)?.show :
-                  true,
-            }
-          })
-        }
-        )
-      }, 5000);
+      //   }
+      //   setNewVechiles(prev => {
+      //     return vss_plates.map((el, i) => {
+      //       const data = finalVechile[i];
+      //       return {
+      //         name: el,
+      //         ...data,
+      //         show:
+      //           !!prev.length ? prev?.find(d => d?.name === el)?.show :
+      //             true,
+      //       }
+      //     })
+      //   }
+      //   )
+      // }, 5000);
     }
 
     return () => clearInterval(interval); // This represents the unmount function, in which you need to clear your interval to prevent memory leaks.
@@ -678,51 +680,102 @@ export default function Index() {
     // });
 
     const formattedCity = city[0]
+    console.log('formattedCity==>1', {
+      lat: formattedCity?.geometry?.location?.lat() ?? '',
+      lng: formattedCity?.geometry?.location?.lng() ?? '',
+    })
+
     setMapLoading(true)
     try {
-      const finalVechile = !!vechilesList.length
-        ? vechilesList.map(el => el?.name).reduce((f, s) => `${f}','${s}`)
-        : undefined;
-      const { data } = await axios1.get(`/api/radius_event_data_by_lat_lng`, {
-        params: {
-          cid: authState?.AuthData?.user_id ?? undefined,
-          occurence_from: dateFrom,
-          occurence_to: dateFrom,
-          lat: formattedCity?.geometry?.location?.lat() ?? '',
-          lng: formattedCity?.geometry?.location?.lng() ?? '',
-          distance: 10000,
-          plate_id_list: `'${finalVechile}'` ?? ''
+      let data;
+      if (formattedCity?.types.includes("locality")) {
+        const addressComponent = formattedCity?.address_components.find(el => {
+          if (el?.types.includes("locality")) {
+            return el
+          }
+          return undefined
         }
-      })
-      console.log(data)
-
-
-
-      setMapLoading(false)
-      setSearchMode({
-        lat: formattedCity?.geometry?.location?.lat() ?? '',
-        lng: formattedCity?.geometry?.location?.lng() ?? '',
-      })
-      const formattedLatLng = data.map(el => ({ lat: Number(el?.LAT), lng: Number(el?.LNG) }))
-      setAllMarkers(formattedLatLng)
-      const bounds = new window.google.maps.LatLngBounds();
-
-      if (formattedLatLng.length) {
-
-        formattedLatLng.slice(0, 1000).forEach((pos) => {
-          bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
-          map.fitBounds(bounds);
-
+        )
+        const { data: res } = await axios1.get(`/api/map_list_by_lat_lng`, {
+          params: {
+            cid: authState?.AuthData?.user_id ?? undefined,
+            occurence_from: dateFrom,
+            occurence_to: dateFrom,
+            lat: formattedCity?.geometry?.location?.lat() ?? '',
+            lng: formattedCity?.geometry?.location?.lng() ?? '',
+          }
         })
+        data = res
+
+        const formattedLatLng = data.map(el => ({ lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) }))
+        setAllMarkers(formattedLatLng)
+        const bounds = new window.google.maps.LatLngBounds();
+        console.log('formattedLatLng', formattedLatLng)
+        if (formattedLatLng.length) {
+
+          formattedLatLng.slice(0, 1000).forEach((pos) => {
+            bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
+            map.fitBounds(bounds);
+
+          })
+        } else {
+          setCenter({
+            lat: formattedCity?.geometry?.location?.lat() ?? '',
+            lng: formattedCity?.geometry?.location?.lng() ?? '',
+          })
+          setZoom(12);
+
+        }
+        setMapLoading(false)
+        setSearchMode(true)
+
       } else {
-        setCenter({
+        const { data: res } = await axios1.get(`/api/radius_event_data_by_lat_lng`, {
+          params: {
+            cid: authState?.AuthData?.user_id ?? undefined,
+            occurence_from: dateFrom,
+            occurence_to: dateFrom,
+            lat: formattedCity?.geometry?.location?.lat() ?? '',
+            lng: formattedCity?.geometry?.location?.lng() ?? '',
+            distance: 10000,
+          }
+        })
+        data = res
+
+        setMapLoading(false)
+        setSearchMode({
           lat: formattedCity?.geometry?.location?.lat() ?? '',
           lng: formattedCity?.geometry?.location?.lng() ?? '',
         })
+        const formattedLatLng = data.map(el => ({ lat: Number(el?.LAT), lng: Number(el?.LNG) }))
+        setAllMarkers(formattedLatLng)
+        const bounds = new window.google.maps.LatLngBounds();
+
+        if (formattedLatLng.length) {
+
+          formattedLatLng.slice(0, 1000).forEach((pos) => {
+            bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
+            map.fitBounds(bounds);
+
+          })
+        } else {
+          setCenter({
+            lat: formattedCity?.geometry?.location?.lat() ?? '',
+            lng: formattedCity?.geometry?.location?.lng() ?? '',
+          })
+          setZoom(12);
+
+        }
       }
+
+
+
+
+
     }
     catch {
       setMapLoading(false)
+      setZoom(12);
 
       setCenter({
         lat: formattedCity?.geometry?.location?.lat() ?? '',
@@ -730,7 +783,6 @@ export default function Index() {
       })
     }
   };
-  console.log('results==>1', allMarkers, searchMode)
 
   return (
     <Card >
@@ -859,7 +911,19 @@ export default function Index() {
                   )
 
                   }
-                  <Circle center={searchMode} radius={10000} />
+                  {searchMode?.lat && <Circle center={searchMode} radius={10000} />}
+
+                  {polygons?.map((path) => (
+                    <Polygon
+                      paths={path}
+                      options={{
+                        fillColor: '#E4E3E1',
+                        strokeColor: '#228B22',
+                        strokeWeight: 1
+                      }}
+                    />
+                  ))}
+
 
                 </>
                 : <>
@@ -874,16 +938,6 @@ export default function Index() {
                       />
                     ))
                   }
-                  {polygons?.map((path) => (
-                    <Polygon
-                      paths={path}
-                      options={{
-                        fillColor: '#E4E3E1',
-                        strokeColor: '#228B22',
-                        strokeWeight: 1
-                      }}
-                    />
-                  ))}
 
                   {
                     newVechiles &&

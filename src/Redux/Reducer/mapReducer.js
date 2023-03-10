@@ -62,8 +62,8 @@ const initialState = {
   },
   selectedDate: {
     name: '2023',
-    dateFrom: '2023-02-14',
-    dateTo: '2023-02-14'
+    dateFrom: moment().subtract(1,'days').format('YYYY-MM-DD'),
+    dateTo: moment().subtract(1,'days').format('YYYY-MM-DD')
   },
 
 };
