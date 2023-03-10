@@ -266,7 +266,7 @@ function Zones() {
       .then((response) => {
         setZoneTypes([response.data]);
         dispatch(getZoneTypesList(1, PageSize));
-        toast.success("Location_Updated_Sucessfully.");
+        toast.success("Zone Type Updated Successfully.");
         handleEditClose();
       });
   };
@@ -528,7 +528,7 @@ function Zones() {
                                       variant=""
                                       id="dropdown-basic"
                                     >
-                                      Action
+                                      {translate("Action")}
                                     </Dropdown.Toggle>
                                     <Dropdown.Menu>
                                       {CheckIsItAccessible(
@@ -541,7 +541,7 @@ function Zones() {
                                               handleLocationEdit(data.id, "View");
                                             }}
                                           >
-                                            View
+                                            {translate("View")}
                                           </Dropdown.Item>
                                         )}
                                       {CheckIsItAccessible(
@@ -554,7 +554,7 @@ function Zones() {
                                               handleLocationEdit(data.id, "Edit");
                                             }}
                                           >
-                                            Edit
+                                            {translate("Edit")}
                                           </Dropdown.Item>
                                         )}
                                       {CheckIsItAccessible(
@@ -568,7 +568,7 @@ function Zones() {
                                             }}
                                           // onClick={setshowDeleteModal}
                                           >
-                                            Delete
+                                            {translate("Delete")}
                                           </Dropdown.Item>
                                         )}
                                     </Dropdown.Menu>
@@ -582,7 +582,7 @@ function Zones() {
                         <tr>
                           <td colSpan="6">
                             <div className="no-record-found">
-                              <p>no record found</p>
+                              <p>{translate("no_record_found")}</p>
                             </div>
                           </td>
                         </tr>

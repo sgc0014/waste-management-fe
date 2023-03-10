@@ -1,6 +1,7 @@
 import { Button, Col, FloatingLabel, Form, Modal, Row } from "react-bootstrap";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { CheckIsItAccessible } from "../../Helper";
+import { translate } from "../../helpers/common";
 
 export const AddZoneGroupModal = ({
   addZoneShow,
@@ -24,7 +25,7 @@ export const AddZoneGroupModal = ({
       onHide={addZoneHandleClose}
     >
       <Modal.Header closeButton>
-        <Modal.Title>Add New Zone Group</Modal.Title>
+        <Modal.Title>{translate("Add_New_Zone_Group")}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <Form>
@@ -32,7 +33,7 @@ export const AddZoneGroupModal = ({
             <Col lg={6}>
               <Form.Group className="zone-type-name" controlId="">
                 <Form.Label>
-                  Zone Group Name
+                  {translate("Zone_Group_Name")}
                   <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Control
@@ -46,7 +47,7 @@ export const AddZoneGroupModal = ({
 
             <Col lg={12}>
               <Form.Group className="mb-3" controlId="">
-                <Form.Label>Description </Form.Label>
+                <Form.Label>{translate("Description")} </Form.Label>
                 <FloatingLabel controlId="floatingTextarea2">
                   <Form.Control
                     as="textarea"
@@ -60,7 +61,7 @@ export const AddZoneGroupModal = ({
             </Col>
             {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12} className="my-3">
-                <Form.Label>Assign Customer(s)</Form.Label>
+                <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
                 <CustomMultiSelect
                   options={CustomersOptions}
                   displayValue="name"
@@ -76,16 +77,17 @@ export const AddZoneGroupModal = ({
                 controlId=""
               >
                 <Form.Label>
-                  Add Zone(s)<span className="require-star">*</span>
+                  {translate("Add_Zone(s)")}
+                  <span className="require-star">*</span>
                 </Form.Label>
                 <CustomMultiSelect
                   options={zoneGorups}
                   displayValue="name"
                   selectedValues={locationTypeGroupLocation}
                   onSelect={(data) => setLocationTypeGroupLocation(data)}
-                // onRemove={(data) =>
-                //   setLocationTypeGroupLocation(data)
-                // }
+                  // onRemove={(data) =>
+                  //   setLocationTypeGroupLocation(data)
+                  // }
                 />
               </Form.Group>
             </Col>
@@ -95,7 +97,7 @@ export const AddZoneGroupModal = ({
       <Modal.Footer>
         <div className="model-footer-left">
           <Button className="btn-null" variant="" onClick={addZoneHandleClose}>
-            Cancel
+            {translate("Cancel")}
           </Button>
         </div>
         <div className="model-footer-right">
@@ -104,14 +106,14 @@ export const AddZoneGroupModal = ({
             variant=""
             onClick={(e) => handleCreateZoneGroup("Add another")}
           >
-            Save & Add Another
+            {translate("Save_&_Add_Another")}
           </Button>
           <Button
             className="btn-fill"
             variant=""
             onClick={(e) => handleCreateZoneGroup("Save")}
           >
-            Save
+            {translate("Save")}
           </Button>
         </div>
       </Modal.Footer>

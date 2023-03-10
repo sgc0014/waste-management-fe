@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { getAllCities } from "../../Redux/Action/cityAction";
+import { translate } from "../../helpers/common";
 
 export const FilterCityModal = ({
   onHide,
@@ -51,13 +52,13 @@ export const FilterCityModal = ({
   return (
     <div className="filter-model filter-model-detail">
       <div className="filter-header">
-        <h3>Filter Options</h3>
+        <h3>{translate("Filter_Options")}</h3>
       </div>
       <div className="filter-body">
         <Row>
           {CheckIsItAccessible("assignCustomer", "customer") && (
             <Col lg={12}>
-              <Form.Label>Customer(s)</Form.Label>
+              <Form.Label>{translate("Customer(s)")}</Form.Label>
               <CustomMultiSelect
                 options={CustomersOptions}
                 displayValue="name"
@@ -68,13 +69,13 @@ export const FilterCityModal = ({
             </Col>
           )}
           <Col lg={12} className="">
-            <Form.Label>Created By</Form.Label>
+            <Form.Label>{translate("Created_By")}</Form.Label>
             <Form.Select
               aria-label="Default select example"
               defaultValue={CreatedByFilter}
               onChange={(e) => setCreatedByFilter(e.target.value)}
             >
-              <option value="">Select Created By</option>
+              <option value="">{translate("Select_Created_By")}</option>
               {createdByOfCityList?.map((data) => (
                 <option value={data?.id}>{data?.created_by}</option>
               ))}
@@ -87,10 +88,10 @@ export const FilterCityModal = ({
         <div className="model-footer-right">
           <button type="button" className="btn-null btn" onClick={onHide}>
             {" "}
-            Cancel{" "}
+            {translate("Cancel")}{" "}
           </button>
           <button type="button" className="btn-fill btn" onClick={applyFilter}>
-            Apply
+            {translate("Apply")}
           </button>
         </div>
       </div>
