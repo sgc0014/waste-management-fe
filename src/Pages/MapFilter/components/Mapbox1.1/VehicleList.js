@@ -234,15 +234,24 @@ export const VehicleCollapse = ({ name, expanded, expandedValue, handleChange, d
   const [showAll, setShowAll] = React.useState(true);
   const [hideAll, setHideAll] = React.useState(false);
 
-  // React.useEffect(() => {
-  //   if (data.find(el => !el.show)) {
-  //     setShowAll(false)
-  //   }
-  
-  //   if (data.find(el => el.show)) {
-  //     setHideAll(false)
-  //   }
-  // }, [data])
+  React.useEffect(() => {
+    const isAllShow = data.find(el => !el.show) ? false : true
+    const isAllHide = data.find(el => el.show) ? false : true
+
+    if (!isAllShow && showAll) {
+      setShowAll(false)
+    }
+
+    if (!isAllHide && hideAll) {
+      setHideAll(false)
+    }
+    if (isAllHide && !hideAll && !isAllShow) {
+      setHideAll(true)
+    }
+  }, [data])
+
+
+
 
   const handleShowAll = (e) => {
     if (!showAll) {
