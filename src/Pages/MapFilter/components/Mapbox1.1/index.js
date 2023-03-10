@@ -328,38 +328,38 @@ export default function Index() {
   React.useEffect(() => {
     let interval;
     if (!!vss_plates.length) {
-      // if (newVechiles.length === 0) {
-      //   dispatch(fetchVssPlateDataStart())
-      // }
-      // interval = setInterval(async () => {
-      //   let responses = []
+      if (newVechiles.length === 0) {
+        dispatch(fetchVssPlateDataStart())
+      }
+      interval = setInterval(async () => {
+        let responses = []
 
-      //   vss_plates.map((v) => {
-      //     const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
-      //     responses.push(response)
+        vss_plates.map((v) => {
+          const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
+          responses.push(response)
 
-      //   })
+        })
 
-      //   let final = await Promise.all(responses);
-      //   const finalVechile = final.map(el => el?.data)
-      //   if (newVechiles.length === 0) {
-      //     dispatch(fetchVssPlateDataSuccess())
+        let final = await Promise.all(responses);
+        const finalVechile = final.map(el => el?.data)
+        if (newVechiles.length === 0) {
+          dispatch(fetchVssPlateDataSuccess())
 
-      //   }
-      //   setNewVechiles(prev => {
-      //     return vss_plates.map((el, i) => {
-      //       const data = finalVechile[i];
-      //       return {
-      //         name: el,
-      //         ...data,
-      //         show:
-      //           !!prev.length ? prev?.find(d => d?.name === el)?.show :
-      //             true,
-      //       }
-      //     })
-      //   }
-      //   )
-      // }, 5000);
+        }
+        setNewVechiles(prev => {
+          return vss_plates.map((el, i) => {
+            const data = finalVechile[i];
+            return {
+              name: el,
+              ...data,
+              show:
+                !!prev.length ? prev?.find(d => d?.name === el)?.show :
+                  true,
+            }
+          })
+        }
+        )
+      }, 5000);
     }
 
     return () => clearInterval(interval); // This represents the unmount function, in which you need to clear your interval to prevent memory leaks.
@@ -713,11 +713,16 @@ export default function Index() {
         console.log('formattedLatLng', formattedLatLng)
         if (formattedLatLng.length) {
 
-          formattedLatLng.slice(0, 1000).forEach((pos) => {
+          formattedLatLng.slice(0, 10).forEach((pos) => {
             bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
-            map.fitBounds(bounds);
+            // map.fitBounds(bounds);
 
           })
+          setCenter({
+            lat: formattedCity?.geometry?.location?.lat() ?? '',
+            lng: formattedCity?.geometry?.location?.lng() ?? '',
+          })
+          setZoom(12);
         } else {
           setCenter({
             lat: formattedCity?.geometry?.location?.lat() ?? '',
@@ -753,7 +758,7 @@ export default function Index() {
 
         if (formattedLatLng.length) {
 
-          formattedLatLng.slice(0, 1000).forEach((pos) => {
+          formattedLatLng.slice(0, 10).forEach((pos) => {
             bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
             map.fitBounds(bounds);
 
