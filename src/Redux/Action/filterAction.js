@@ -686,12 +686,12 @@ export const fetchAverageFilterData =
         const sizeAverageFilter = getPercentage(averageResponse?.data?.size?.curr, averageResponse?.data?.size?.prev)
         const colorAverageFilter = getPercentage(averageResponse?.data?.color?.curr, averageResponse?.data?.color?.prev)
         const capacityAverageFilter = getPercentage(averageResponse?.data?.capacity?.curr, averageResponse?.data?.capacity?.prev)
-        const binCurrPerDay = (averageResponse?.data?.bin?.curr ? averageResponse?.data?.bin?.curr.toFixed(2) : null) ?? null
-        const liftCurrPerDay = (averageResponse?.data?.lift?.curr ? averageResponse?.data?.lift?.curr.toFixed(2) : null) ?? null
-        const positionCurrPerDay = (averageResponse?.data?.position?.curr ? averageResponse?.data?.position?.curr.toFixed(2) : null) ?? null
-        const sizeCurrPerDay = (averageResponse?.data?.size?.curr ? averageResponse?.data?.size?.curr.toFixed(2) : null) ?? null
-        const colorCurrPerDay = (averageResponse?.data?.color?.curr ? averageResponse?.data?.color?.curr.toFixed(2) : null) ?? null
-        const capacityCurrPerDay = (averageResponse?.data?.capacity?.curr ? averageResponse?.data?.capacity?.curr.toFixed(2) : null) ?? null
+        const binCurrPerDay = (averageResponse?.data?.bin?.curr ? Number(averageResponse?.data?.bin?.curr).toFixed(2) : null) ?? null
+        const liftCurrPerDay = (averageResponse?.data?.lift?.curr ? Number(averageResponse?.data?.lift?.curr).toFixed(2) : null) ?? null
+        const positionCurrPerDay = (averageResponse?.data?.position?.curr ? Number(averageResponse?.data?.position?.curr).toFixed(2) : null) ?? null
+        const sizeCurrPerDay = (averageResponse?.data?.size?.curr ? Number(averageResponse?.data?.size?.curr).toFixed(2) : null) ?? null
+        const colorCurrPerDay = (averageResponse?.data?.color?.curr ? Number(averageResponse?.data?.color?.curr).toFixed(2) : null) ?? null
+        const capacityCurrPerDay = (averageResponse?.data?.capacity?.curr ? Number(averageResponse?.data?.capacity?.curr).toFixed(2) : null) ?? null
 
         dispatch(fetchAverageFilterDataSuccess({
           binAverageFilter,
