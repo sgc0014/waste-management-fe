@@ -331,7 +331,7 @@ function Dashboard() {
       <LayoutContainer>
         <Box
           sx={{
-            paddingTop: '3rem'
+            paddingTop: "3rem",
           }}
         >
           <MapBox />
@@ -340,7 +340,7 @@ function Dashboard() {
             container
             spacing={2}
             sx={{
-              padding: '2rem 0'
+              padding: "2rem 0",
             }}
           >
             {/* Total Lifts */}
@@ -501,41 +501,41 @@ function Dashboard() {
             container
             spacing={2}
             sx={{
-              padding: '2rem 0'
+              padding: "2rem 0",
             }}
           >
             {/* Average */}
-            {average && <Grid item xs={6} md={4}>
-              <AverageChart
-                averageBin={averageBin}
-                averageLift={averageLift}
-                name={name}
-
-              />
-            </Grid>}
+            {average && (
+              <Grid item xs={6} md={4}>
+                <AverageChart
+                  averageBin={averageBin}
+                  averageLift={averageLift}
+                  name={name}
+                />
+              </Grid>
+            )}
             {/* Total Vehicle */}
-            {totalVechile && <Grid item xs={6} md={4}>
-              <TotalChart
-                liftData={liftData}
-                name={name}
-
-              />
-            </Grid>}
+            {totalVechile && (
+              <Grid item xs={6} md={4}>
+                <TotalChart liftData={liftData} name={name} />
+              </Grid>
+            )}
             {/* Vehicle Performance */}
-            {vechilePerformance && <Grid item xs={6} md={4}>
-              <VechileChart
-                vechileBin={vechileBin}
-                vechileLift={vechileLift}
-                vechileWorkingDays={vechileWorkingDays}
-                vechileWorkingHours={vechileWorkingHours}
-                name={name}
-
-              />
-            </Grid>}
+            {vechilePerformance && (
+              <Grid item xs={6} md={4}>
+                <VechileChart
+                  vechileBin={vechileBin}
+                  vechileLift={vechileLift}
+                  vechileWorkingDays={vechileWorkingDays}
+                  vechileWorkingHours={vechileWorkingHours}
+                  name={name}
+                />
+              </Grid>
+            )}
           </Grid>
         </Box>
       </LayoutContainer>
-    </div >
+    </div>
   );
 }
 

@@ -42,7 +42,8 @@ import AddZoneTypeModel from "./AddZoneTypeModal";
 import DeleteZoneTypeModal from "./DeleteZoneTypeModal";
 import ViewZoneTypeModal from "./ViewZoneType";
 import DeleteAllZoneTypeModal from "./DeleteAllZoneTypeModal";
-import FilterZoneTypeModal from "./FilterZoneTypeModal";
+import FilterZoneTypeModal from './FilterZoneTypeModal';
+import { translate } from './../../helpers/common';
 
 let PageSize = 10;
 
@@ -192,7 +193,7 @@ function Zones() {
     axios
       .delete(
         process.env.REACT_APP_BASE_API_URL +
-          `zone/deleteSingleZoneType/${locationTypedeleteId}`,
+        `zone/deleteSingleZoneType/${locationTypedeleteId}`,
         config
         // {
         //   headers: {
@@ -258,7 +259,7 @@ function Zones() {
     axios
       .put(
         process.env.REACT_APP_BASE_API_URL +
-          `zone/updateSingleZoneType/${editId}/`,
+        `zone/updateSingleZoneType/${editId}/`,
         {
           name: nameEdit,
           description: nameDescriptionEdit,
@@ -269,7 +270,7 @@ function Zones() {
       .then((response) => {
         setZoneTypes([response.data]);
         dispatch(getZoneTypesList(1, PageSize));
-        toast.success("Location_Updated_Sucessfully.");
+        toast.success("Zone Type Updated Successfully.");
         handleEditClose();
       });
   };
@@ -413,7 +414,7 @@ function Zones() {
                       <BiSearch />
                       <Form.Control
                         type="search"
-                        placeholder="Search"
+                        placeholder={translate("Search")}
                         onChange={(e) => handleSearch(e.target.value)}
                       />
                     </Form.Group>
@@ -434,7 +435,7 @@ function Zones() {
                     {buttonVisible ? (
                       <div className="delete-items">
                         <div>
-                          <span>{CheckboxListCount}</span> Selected
+                          <span>{CheckboxListCount}</span> {translate("Selected")}
                         </div>
                         {CheckIsItAccessible("delete", "zonetype") && (
                           <Button
@@ -442,7 +443,7 @@ function Zones() {
                             variant=""
                             onClick={() => setShowMultipleDeleteModal(true)}
                           >
-                            Delete Selected
+                            {translate("Delete_Selected")}
                           </Button>
                         )}
                       </div>
@@ -461,7 +462,7 @@ function Zones() {
                                 setCustomers([]);
                               }}
                             >
-                              <img src={addIconColor} alt="" /> Add Zone Type
+                              <img src={addIconColor} alt="" /> {translate("Add_Zone_Type")}
                             </Button>
                           </Nav.Link>
                         }
@@ -494,11 +495,11 @@ function Zones() {
                             onChange={(e) => handleAllChange(e)}
                           />
                         </th>
-                        <th>ZONE Type Name</th>
-                        <th>DESCRIPTION</th>
-                        <th>CREATED BY</th>
-                        <th>CREATED AT</th>
-                        <th>Action</th>
+                        <th>{translate("Zone_Type_Name")}</th>
+                        <th>{translate("DESCRIPTION")}</th>
+                        <th>{translate("CREATED_BY")}</th>
+                        <th>{translate("CREATED_AT")}</th>
+                        <th>{translate("Action")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -539,22 +540,22 @@ function Zones() {
                                       variant=""
                                       id="dropdown-basic"
                                     >
-                                      Action
+                                      {translate("Action")}
                                     </Dropdown.Toggle>
                                     <Dropdown.Menu>
                                       {CheckIsItAccessible(
                                         "view",
                                         "zonetype"
                                       ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() => {
-                                            handleLocationEdit(data.id, "View");
-                                          }}
-                                        >
-                                          View
-                                        </Dropdown.Item>
-                                      )}
+                                          <Dropdown.Item
+                                            href="#"
+                                            onClick={() => {
+                                              handleLocationEdit(data.id, "View");
+                                            }}
+                                          >
+                                            {translate("View")}
+                                          </Dropdown.Item>
+                                        )}
                                       {data.disable_action === false &&
                                         CheckIsItAccessible(
                                           "change",
@@ -569,7 +570,7 @@ function Zones() {
                                               );
                                             }}
                                           >
-                                            Edit
+                                            {translate("Edit")}
                                           </Dropdown.Item>
                                         )}
                                       {data.disable_action === false &&
@@ -582,9 +583,9 @@ function Zones() {
                                             onClick={() => {
                                               handleLocationTypeDelete(data.id);
                                             }}
-                                            // onClick={setshowDeleteModal}
+                                          // onClick={setshowDeleteModal}
                                           >
-                                            Delete
+                                            {translate("Delete")}
                                           </Dropdown.Item>
                                         )}
                                     </Dropdown.Menu>
@@ -598,7 +599,7 @@ function Zones() {
                         <tr>
                           <td colSpan="6">
                             <div className="no-record-found">
-                              <p>no record found</p>
+                              <p>{translate("no_record_found")}</p>
                             </div>
                           </td>
                         </tr>
