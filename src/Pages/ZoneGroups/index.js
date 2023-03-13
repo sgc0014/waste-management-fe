@@ -186,7 +186,7 @@ function ZoneGroup() {
       toast.success("Zone group updated successfully");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SuccessUpdateZoneGroup]);
-  // End Edit Location Type Group function
+  // End Edit_Location_Type Group function
 
   // Start Location Type Group  Delete
   function handleLocationTypeGroupDelete(deleteId) {
@@ -550,7 +550,7 @@ function ZoneGroup() {
                               setFilterModal(false);
                               addZoneHandleShow();
                             }}
-                            name="Add Zone Group "
+                            name="Add_Zone Group "
                           >
                             <img src={addIconColor} alt="" />{" "}
                             {translate("Add_Zone_Group")}

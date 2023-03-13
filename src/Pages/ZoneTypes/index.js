@@ -136,7 +136,7 @@ function Zones() {
   }, [allCustomerNamesList]);
   //End  Display Data
 
-  // Start Add Zone Types
+  // Start Add_Zone Types
 
   function createZoneTypes(type) {
     let requiredCheck = false;
@@ -176,7 +176,7 @@ function Zones() {
       });
   }
 
-  // Edit Add Zone Types
+  // Edit Add_Zone Types
 
   // ==============================Start Delete Zone Type================================
   const [showDeleteModal, setshowDeleteModal] = useState(false);
