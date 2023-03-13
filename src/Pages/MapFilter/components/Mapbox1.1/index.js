@@ -650,53 +650,49 @@ export default function Index() {
           }
         })
         data = res
+        if (data?.CITY) {
+          const formattedLatLng = data.EVENTS.map(el => ({ lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) }))
 
-        const formattedLatLng = data.EVENTS.map(el => ({ lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) }))
-
-        const selectedCityPolygon = cityData?.find(el => el.name === data?.CITY)?.city_coordinates
-        console.log("selectedCityPolygon", selectedCityPolygon)
-        let coordArr = [];
-
-        if (selectedCityPolygon) {
-          let coordinates = selectedCityPolygon.geojson?.type === "MultiPolygon" ? selectedCityPolygon.geojson?.coordinates[0][0] : selectedCityPolygon.geojson?.coordinates[0] ?? [];
-          if (selectedCityPolygon.geojson) {
-            if (!!coordinates.length) {
-              coordinates.map((coordinate) =>
-                coordArr.push({ lat: coordinate[1], lng: coordinate[0] })
-              );
+          const selectedCityPolygon = cityData?.find(el => el.name === data?.CITY)?.city_coordinates
+          let coordArr = [];
+          if (selectedCityPolygon) {
+            let coordinates = selectedCityPolygon.geojson?.type === "MultiPolygon" ? selectedCityPolygon.geojson?.coordinates[0][0] : selectedCityPolygon.geojson?.coordinates[0] ?? [];
+            if (selectedCityPolygon.geojson) {
+              if (!!coordinates.length) {
+                coordinates.map((coordinate) =>
+                  coordArr.push({ lat: coordinate[1], lng: coordinate[0] })
+                );
+              }
+            } else {
+              coordArr = selectedCityPolygon.CITY_POLYGON;
             }
-          } else {
-            coordArr = selectedCityPolygon.CITY_POLYGON;
+
           }
-        }
-        setPolygon(coordArr)
+          console.log('coordArr', coordArr)
+          setPolygon(coordArr)
 
-        setAllMarkers(formattedLatLng)
-        const bounds = new window.google.maps.LatLngBounds();
-        console.log('formattedLatLng', formattedLatLng)
-        if (!!formattedLatLng.length) {
-          console.log('formattedLatLng', formattedLatLng)
 
-          formattedLatLng.slice(0, 10).forEach((pos) => {
-            bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
-            // map.fitBounds(bounds);
+          if (data.EVENTS && formattedLatLng) {
+            setAllMarkers(formattedLatLng)
 
-          })
-          setCenter({
-            lat: formattedCity?.geometry?.location?.lat() ?? '',
-            lng: formattedCity?.geometry?.location?.lng() ?? '',
-          })
-          setZoom(12);
+          } else {
+            setAllMarkers([])
+
+          }
+
+
+
         } else {
-          console.log('formattedLatLng', formattedLatLng)
+          setAllMarkers([])
+          setPolygon([])
 
-          setCenter({
-            lat: formattedCity?.geometry?.location?.lat() ?? '',
-            lng: formattedCity?.geometry?.location?.lng() ?? '',
-          })
-          setZoom(12);
 
         }
+        setCenter({
+          lat: formattedCity?.geometry?.location?.lat() ?? '',
+          lng: formattedCity?.geometry?.location?.lng() ?? '',
+        })
+        setZoom(12);
         setMapLoading(false)
         setSearchMode(true)
 
@@ -754,7 +750,6 @@ export default function Index() {
       })
     }
   };
-  console.log('polygons', polygons)
   return (
     <Card >
       <Header
@@ -884,18 +879,18 @@ export default function Index() {
                   }
                   {searchMode?.lat && <Circle center={searchMode} radius={10000} />}
 
-                  {polygons && 
-                  (
-                    <Polygon
-                      paths={polygons}
-                      options={{
-                        fillColor: '#E4E3E1',
-                        strokeColor: '#228B22',
-                        strokeWeight: 1
-                      }}
-                    />
-                  )
-                  
+                  {polygons &&
+                    (
+                      <Polygon
+                        paths={polygons}
+                        options={{
+                          fillColor: '#E4E3E1',
+                          strokeColor: '#228B22',
+                          strokeWeight: 1
+                        }}
+                      />
+                    )
+
                   }
 
 
