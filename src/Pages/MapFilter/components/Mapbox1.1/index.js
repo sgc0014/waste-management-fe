@@ -260,6 +260,8 @@ export default function Index() {
   const [expanded, setExpanded] = React.useState(false);
   const [cityMode, setCityMode] = React.useState(true);
   const [searchMode, setSearchMode] = React.useState(true);
+  const [mapSelectedCity, setMapSelectedCity] = React.useState(null);
+
 
   const [firstLoading, setFirstLoading] = React.useState(false);
   const [showPolygon, setShowPolygon] = React.useState(false);
@@ -367,6 +369,8 @@ export default function Index() {
       setSelectedMarker(null);
       setSingleVehicleMode(null);
       setSearchMode(null);
+      setMapSelectedCity(null)
+      setMapSelectedCity(null)
 
       setLineCoord([]);
 
@@ -379,9 +383,6 @@ export default function Index() {
 
 
 
-
-  // console.log('lineCoord', lineCoord.length)
-  // console.log('lineCoord', lineCoord)
 
   const [map, setMap] = React.useState(null);
 
@@ -472,6 +473,7 @@ export default function Index() {
   };
   const authState = useSelector(state => state.authReducer)
 
+  console.log("mapSelectedCity", mapSelectedCity, polygons)
   const handleVehicleClick = async (vehicle) => {
     setMapLoading(true)
     try {
@@ -482,7 +484,8 @@ export default function Index() {
           cid: authState?.AuthData?.user_id ?? undefined,
           occurence_from: dateFrom,
           occurence_to: dateFrom,
-          plate_id_list: `'${vehicle}'`
+          plate_id_list: `'${vehicle}'`,
+          city_list: mapSelectedCity ? "'" + mapSelectedCity?.name + "'" : undefined,
 
         }
       })
@@ -581,6 +584,7 @@ export default function Index() {
   const handleSelectCity = async (city) => {
     setMapLoading(true)
     try {
+
       const finalVechile = !!vechilesList.length
         ? vechilesList.map(el => el?.name).reduce((f, s) => `${f}','${s}`)
         : undefined;
@@ -692,6 +696,11 @@ export default function Index() {
           lat: formattedCity?.geometry?.location?.lat() ?? '',
           lng: formattedCity?.geometry?.location?.lng() ?? '',
         })
+        setMapSelectedCity({
+          name: data?.CITY,
+          lat: formattedCity?.geometry?.location?.lat() ?? '',
+          lng: formattedCity?.geometry?.location?.lng() ?? '',
+        })
         setZoom(12);
         setMapLoading(false)
         setSearchMode(true)
@@ -711,6 +720,11 @@ export default function Index() {
 
         setMapLoading(false)
         setSearchMode({
+          lat: formattedCity?.geometry?.location?.lat() ?? '',
+          lng: formattedCity?.geometry?.location?.lng() ?? '',
+        })
+        setMapSelectedCity({
+          name: '',
           lat: formattedCity?.geometry?.location?.lat() ?? '',
           lng: formattedCity?.geometry?.location?.lng() ?? '',
         })
@@ -745,6 +759,10 @@ export default function Index() {
       setZoom(12);
 
       setCenter({
+        lat: formattedCity?.geometry?.location?.lat() ?? '',
+        lng: formattedCity?.geometry?.location?.lng() ?? '',
+      })
+      setMapSelectedCity({
         lat: formattedCity?.geometry?.location?.lat() ?? '',
         lng: formattedCity?.geometry?.location?.lng() ?? '',
       })
@@ -860,7 +878,19 @@ export default function Index() {
                     );
                   })
                 }
+                {polygons &&
+                  (
+                    <Polygon
+                      paths={polygons}
+                      options={{
+                        fillColor: '#E4E3E1',
+                        strokeColor: '#228B22',
+                        strokeWeight: 1
+                      }}
+                    />
+                  )
 
+                }
               </>
               :
               searchMode ?
