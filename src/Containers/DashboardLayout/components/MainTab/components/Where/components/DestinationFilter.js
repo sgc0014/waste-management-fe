@@ -26,7 +26,7 @@ import darkBar from '../../../../../../../assets/images/darkBar.svg';
 import darkCharger from '../../../../../../../assets/images/darkCharger.svg';
 import successCharger from '../../../../../../../assets/images/successCharger.svg';
 import sucessBar from '../../../../../../../assets/images/sucessBar.svg';
-import { translate} from '../../../../../../../helpers/common';
+import { translate } from '../../../../../../../helpers/common';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -89,6 +89,8 @@ function DestinationFilter({
   );
 
   const handleSelectAll = (name, value) => {
+    console.log("hello", name, value)
+
     if (name.toLowerCase().includes('city')) {
       setSelectedCity(
         value?.filter((el) =>
@@ -217,7 +219,7 @@ function DestinationFilter({
                 endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}
               >
                 <Typography5 sx={{ color: '#717171' }}>
-                  { translate('Favorite list')}
+                  {translate('Favorite list')}
                 </Typography5>
               </Button>
             </Box>
@@ -410,7 +412,7 @@ const CitySection = ({
         options={destinations}
         value={searchCity}
         setValue={setSearchCity}
-        header={translate('Select city')}
+        header={'Select city'}
         buttonText={translate('Select All')}
         handleSelectAll={handleSelectAll}
       />
@@ -520,7 +522,7 @@ const ZoneSection = ({
         value={searchZone}
         setValue={setSearchZone}
         flexDirection={'column'}
-        header={translate('Select Zone')}
+        header={'Select Zone'}
         buttonText={'Select All'}
         handleSelectAll={handleSelectAll}
         selected={selectedZone}
@@ -621,7 +623,7 @@ const VehicleSection = ({
         value={searchVechile}
         setValue={setSearchVechile}
         flexDirection={'column'}
-        header={translate('Select Location')}
+        header={'Select Location'}
         buttonText={'Select All'}
         handleSelectAll={handleSelectAll}
         selected={selectedVechile}
@@ -740,15 +742,16 @@ const DestinationHeader = ({
         flexDirection={flexDirection ?? "row"}
         gap={"2px"}
       >
-        <Typography3>{header}</Typography3>
+        <Typography3>{translate(header)}</Typography3>
         <Button
           sx={{ padding: 0, marginTop: flexDirection ? "-10px" : "0" }}
           variant="text"
-          onClick={() =>
+          onClick={() => {
             handleSelectAll(
               header,
               selected.length === options.length ? [] : options
             )
+          }
           }
         >
           <Typography5 sx={{ padding: 0 }}>

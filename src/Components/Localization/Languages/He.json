@@ -163,6 +163,7 @@
   "Your Favorites": "המועדפים שלך",
   "Select city": "בחר עיר",
   "Select All": "בחר הכל",
+  "Deselect All": "הסר בחירה מהכל",
   "City selected": "ערים שנבחרו",
   "Source": "מקור",
   "Classes": "מחלקות",
@@ -269,7 +270,6 @@
   "capcity_0": "קיבולת 0",
   "capcity_50": "קיבולת 50",
   "capcity_100": "קיבלות 100",
-  "DESELECT ALL": "הסר בחירה מהכל",
   "Week": "שבוע",
   "OPEN": "פתוח",
   "CLOSE": "סגור",
@@ -283,5 +283,9 @@
   "From Last Year": "מהשנה שעברה",
   "From Last Month": "מהחודש עבר",
   "From Last Quarte": "מהרבעון שעבר",
-  "From Last Week": "מהשבוע שעבר"
+  "From Last Week": "מהשבוע שעבר",
+  "Select Position": "בחר מצב",
+  "Select Size": "בחר סוג",
+  "Select Color": "בחר צבע",
+  "Select Capacity": "בחר קיבולת"
 }
