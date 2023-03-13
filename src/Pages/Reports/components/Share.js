@@ -236,8 +236,8 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
       page: 1,
       order,
       sort,
-      columns_headers: headers
-
+      columns_headers: headers,
+      isHebrew: localStorage.getItem('language') ? localStorage.getItem('language') === 'he' ? true : false : false
     }
 
     axios1

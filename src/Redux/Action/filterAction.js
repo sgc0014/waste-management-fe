@@ -236,7 +236,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   try {
 
     const endpoint = 'http://150.136.100.81:8000/api/';
-    
     const userFilterData = await axios.get(
       endpoint + `user/user_live_data/`
     );
@@ -372,9 +371,12 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
     : undefined;
+
   const finalCity = !!selectedCity.length
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
-    : undefined;
+    : !!destinations.length
+      ? destinations.reduce((f, s) => `${f}','${s}`)
+      : undefined;
 
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
