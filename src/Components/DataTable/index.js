@@ -20,7 +20,7 @@ const DataTable = () => {
                 <HiFilter /> Filter
               </Button>
               <Button variant="" className="btn btn-fill">
-                <MdOutlineAdd /> Add Zone
+                <MdOutlineAdd /> Add_Zone
               </Button>
             </div>
           </div>

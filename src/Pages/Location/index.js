@@ -555,7 +555,7 @@ function Location() {
               )}
             </Col>
           </Row>
-          {visibilityAddLocationModel && (
+          {uploadCsvVisible && (
             <CSVModule
               visibility={uploadCsvVisible}
               setVisibility={setUploadCsvVisible}
