@@ -471,7 +471,7 @@ const Zones = () => {
                             onClick={showZoneModel}
                           >
                             {" "}
-                            + {translate("Add Zone")}
+                            + {translate("Add_Zone")}
                           </Button>
                         </div>
                         <div className="col-5">

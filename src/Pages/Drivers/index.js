@@ -44,6 +44,7 @@ import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import useDebounce from "../../Components/useDebounce/useDebounce";
+import { translate } from "../../helpers/common";
 
 let PageSize = 10;
 
@@ -568,7 +569,7 @@ function Drivers() {
                       <Form.Control
                         type="search"
                         value={searchString}
-                        placeholder="Search Drivers"
+                        placeholder={translate("Search_Drivers")}
                         onChange={(e) =>
                           setSearchString(e.target.value.toLowerCase())
                         }
@@ -588,12 +589,12 @@ function Drivers() {
                         className="btn btn-filter"
                         onClick={handleShowFilter}
                       >
-                        <HiFilter /> Filter
+                        <HiFilter /> {translate("Filter")}
                       </Button>
                       {showFilterModal1 === true ? (
                         <div className="filter-model filter-model-detail">
                           <div className="filter-header">
-                            <h3>Filter Options</h3>
+                            <h3>{translate("Filter_Options")}</h3>
                           </div>
                           <div className="filter-body filterScroll">
                             <Row>
@@ -602,7 +603,9 @@ function Drivers() {
                                 "customer"
                               ) && (
                                 <Col lg={12}>
-                                  <Form.Label>Customer(s)</Form.Label>
+                                  <Form.Label>
+                                    {translate("Customer(s)")}
+                                  </Form.Label>
                                   <CustomMultiSelect
                                     options={CustomersOptions}
                                     displayValue="name"
@@ -617,7 +620,7 @@ function Drivers() {
                                 </Col>
                               )}
                               <Col lg={12}>
-                                <Form.Label>Vehicle</Form.Label>
+                                <Form.Label>{translate("Vehicle")}</Form.Label>
                                 <CustomMultiSelect
                                   options={Vehicles}
                                   displayValue="name"
@@ -627,7 +630,7 @@ function Drivers() {
                                 />
                               </Col>
                               <Col lg={12}>
-                                <Form.Label>Status</Form.Label>
+                                <Form.Label>{translate("Status")}</Form.Label>
                                 <Form.Select
                                   onChange={(e) =>
                                     setFilterVehicleStatus(e.target.value)
@@ -635,13 +638,21 @@ function Drivers() {
                                   defaultValue={FilterVehicleStatus}
                                   value={FilterVehicleStatus}
                                 >
-                                  <option value="">Select status</option>
-                                  <option value="On Duty">On Duty</option>
-                                  <option value="Off Work">Off Work</option>
+                                  <option value="">
+                                    {translate("Select_status")}
+                                  </option>
+                                  <option value="On Duty">
+                                    {translate("On_Duty")}
+                                  </option>
+                                  <option value="Off Work">
+                                    {translate("Off_Work")}
+                                  </option>
                                 </Form.Select>
                               </Col>
                               <Col lg={12}>
-                                <Form.Label>Created By</Form.Label>
+                                <Form.Label>
+                                  {translate("Created_By")}
+                                </Form.Label>
                                 <Form.Select
                                   aria-label="Default select example"
                                   defaultValue={CreatedByFilter}
@@ -649,7 +660,9 @@ function Drivers() {
                                     setCreatedByFilter(e.target.value)
                                   }
                                 >
-                                  <option value="">Select Created By</option>
+                                  <option value="">
+                                    {translate("Select_Created_By")}
+                                  </option>
                                   {createdByOfDriverList?.map((data) => (
                                     <option value={data?.id}>
                                       {data?.username}
@@ -667,14 +680,14 @@ function Drivers() {
                                 className="btn-null btn"
                                 onClick={() => setShowFilterModal1(false)}
                               >
-                                Cancel
+                                {translate("Cancel")}
                               </button>
                               <button
                                 type="button"
                                 className="btn-fill btn"
                                 onClick={() => applyFilter()}
                               >
-                                Apply
+                                {translate("Apply")}
                               </button>
                             </div>
                           </div>
@@ -688,28 +701,32 @@ function Drivers() {
                       onHide={handleFilterModalClose}
                     >
                       <Modal.Header closeButton>
-                        <Modal.Title>Filter Options</Modal.Title>
+                        <Modal.Title>{translate("Filter_Options")}</Modal.Title>
                       </Modal.Header>
                       <Modal.Body>
                         <Form>
                           <Row>
                             <Col lg={12}>
                               <Form.Group className=" " controlId="">
-                                <Form.Label>Location Type</Form.Label>
+                                <Form.Label>
+                                  {translate("Location_Type")}
+                                </Form.Label>
                                 <Form.Select aria-label="Default select example">
-                                  <option>Select Type</option>
-                                  <option value="1">One</option>
-                                  <option value="2">Two</option>
-                                  <option value="3">Three</option>
+                                  <option>{translate("Select_Type")}</option>
+                                  <option value="1">{translate("One")}</option>
+                                  <option value="2">{translate("Two")}</option>
+                                  <option value="3">
+                                    {translate("Three")}
+                                  </option>
                                 </Form.Select>
                               </Form.Group>
                             </Col>
 
                             <Col lg={12} className="my-3">
-                              <Form.Label>Created By</Form.Label>
+                              <Form.Label>{translate("Created_By")}</Form.Label>
                               <Form.Select>
-                                <option>Select</option>
-                                <option>1</option>
+                                <option>{translate("Select")}</option>
+                                <option>{translate("1")}</option>
                               </Form.Select>
                             </Col>
                           </Row>
@@ -722,14 +739,14 @@ function Drivers() {
                             variant=""
                             onClick={() => handleFilterModalClose}
                           >
-                            Reset
+                            {translate("Reset")}
                           </Button>
                           <Button
                             className="btn-fill"
                             variant=""
                             onClick={() => {}}
                           >
-                            Apply
+                            {translate("Apply")}
                           </Button>
                         </div>
                       </Modal.Footer>
@@ -739,14 +756,15 @@ function Drivers() {
                     {buttonVisible ? (
                       <div className="delete-items">
                         <button>
-                          <span>{CheckboxListCount}</span> Selected
+                          <span>{CheckboxListCount}</span>{" "}
+                          {translate("Selected")}
                         </button>
                         <Button
                           className="btn-delete"
                           variant=""
                           onClick={() => setShowMultipleDeleteModal(true)}
                         >
-                          Delete Selected
+                          {translate("Delete_Selected")}
                         </Button>
                       </div>
                     ) : (
@@ -766,7 +784,7 @@ function Drivers() {
                             });
                           }}
                         >
-                          <MdOutlineAdd /> Add Driver
+                          <MdOutlineAdd /> {translate("Add_Driver")}
                         </Button>
                       )
                     )}
@@ -777,17 +795,19 @@ function Drivers() {
                       onHide={addDriverHandleClose}
                     >
                       <Modal.Header closeButton>
-                        <Modal.Title>Add New Driver</Modal.Title>
+                        <Modal.Title>{translate("Add_New_Driver")}</Modal.Title>
                       </Modal.Header>
                       <Modal.Body>
                         <Form>
                           <Row>
                             <Col lg={6}>
                               <Form.Group className="mb-3" controlId="">
-                                <Form.Label>First Name</Form.Label>
+                                <Form.Label>
+                                  {translate("First_Name")}
+                                </Form.Label>
                                 <Form.Control
                                   type="name"
-                                  placeholder="First Name Here"
+                                  placeholder={translate("First_Name_Here")}
                                   value={DriverData.first_name || ""}
                                   onChange={(e) =>
                                     setDriverData({
@@ -800,10 +820,12 @@ function Drivers() {
                             </Col>
                             <Col lg={6}>
                               <Form.Group className="mb-3" controlId="">
-                                <Form.Label>Last Name</Form.Label>
+                                <Form.Label>
+                                  {translate("Last_Name")}
+                                </Form.Label>
                                 <Form.Control
                                   type="name"
-                                  placeholder="Last Name Here"
+                                  placeholder={translate("Last_Name_Here")}
                                   value={DriverData.last_name || ""}
                                   onChange={(e) =>
                                     setDriverData({
@@ -816,10 +838,10 @@ function Drivers() {
                             </Col>
                             <Col lg={6}>
                               <Form.Group className="mb-3" controlId="">
-                                <Form.Label>Email</Form.Label>
+                                <Form.Label>{translate("Email")}</Form.Label>
                                 <Form.Control
                                   type="name"
-                                  placeholder="Email  Here"
+                                  placeholder={translate("Email_Here")}
                                   value={DriverData.email || ""}
                                   onChange={(e) =>
                                     setDriverData({
@@ -832,10 +854,10 @@ function Drivers() {
                             </Col>
                             <Col lg={6}>
                               <Form.Group className="mb-3" controlId="">
-                                <Form.Label>Phone</Form.Label>
+                                <Form.Label>{translate("Phone")}</Form.Label>
                                 <Form.Control
                                   type="name"
-                                  placeholder="Phone Here"
+                                  placeholder={translate("Phone_Here")}
                                   value={DriverData.phone || ""}
                                   onChange={(e) =>
                                     setDriverData({
@@ -848,7 +870,9 @@ function Drivers() {
                             </Col>
                             <Col lg={6}>
                               <Form.Group className="mb-3" controlId="">
-                                <Form.Label>Work Status</Form.Label>
+                                <Form.Label>
+                                  {translate("Work_Status")}
+                                </Form.Label>
                                 <Form.Select
                                   onChange={(e) =>
                                     setDriverData({
@@ -859,10 +883,14 @@ function Drivers() {
                                   value={DriverData?.work_status || ""}
                                 >
                                   <option disabled value="">
-                                    Select status
+                                    {translate("Select_status")}
                                   </option>
-                                  <option value="Off Work">Off Work</option>
-                                  <option value="On Duty">On Duty</option>
+                                  <option value="Off Work">
+                                    {translate("Off_Work")}
+                                  </option>
+                                  <option value="On Duty">
+                                    {translate("On_Duty")}
+                                  </option>
                                 </Form.Select>
                               </Form.Group>
                             </Col>
@@ -874,7 +902,9 @@ function Drivers() {
                                 <>
                                   <br />
                                   <Form.Group className="" controlId="">
-                                    <Form.Label>Assign Customer(s)</Form.Label>
+                                    <Form.Label>
+                                      {translate("Assign_Customer(s)")}
+                                    </Form.Label>
                                     <CustomMultiSelect
                                       options={CustomersOptions}
                                       displayValue="name"
@@ -887,7 +917,9 @@ function Drivers() {
                                 </>
                               )}
                               <Form.Group className="" controlId="">
-                                <Form.Label>Assign Vehicle(s)</Form.Label>
+                                <Form.Label>
+                                  {translate("Assign_Vehicle(s)")}
+                                </Form.Label>
                                 <div className="custom-search">
                                   <CustomMultiSelect
                                     options={Vehicles}
@@ -909,7 +941,7 @@ function Drivers() {
                             variant=""
                             onClick={addDriverHandleClose}
                           >
-                            Cancel
+                            {translate("Cancel")}
                           </Button>
                         </div>
                         <div className="model-footer-right">
@@ -918,14 +950,14 @@ function Drivers() {
                             variant=""
                             onClick={() => createDriver("saveandadd")}
                           >
-                            Save & Add Another
+                            {translate("Save_&_Add_Another")}
                           </Button>
                           <Button
                             className="btn-fill"
                             variant=""
                             onClick={() => createDriver("save")}
                           >
-                            Create
+                            {translate("Create")}
                           </Button>
                         </div>
                       </Modal.Footer>
@@ -943,13 +975,13 @@ function Drivers() {
                             onChange={(e) => handleAllChange(e)}
                           />{" "}
                         </th>
-                        <th>Driver Name</th>
-                        <th>Email</th>
-                        <th>Phone</th>
-                        <th>Work Status</th>
-                        <th>CREATED BY</th>
-                        <th>CREATED AT</th>
-                        <th>Action</th>
+                        <th>{translate("Driver_Name")}</th>
+                        <th>{translate("Email")}</th>
+                        <th>{translate("Phone")}</th>
+                        <th>{translate("Work_Status")}</th>
+                        <th>{translate("CREATED_BY")}</th>
+                        <th>{translate("CREATED_AT")}</th>
+                        <th>{translate("Action")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1001,7 +1033,7 @@ function Drivers() {
                                     variant=""
                                     id="dropdown-basic"
                                   >
-                                    Action
+                                    {translate("Action")}
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
                                     {CheckIsItAccessible("view", "driver") && (
@@ -1010,32 +1042,30 @@ function Drivers() {
                                           EditViewGroup("view", data.id);
                                         }}
                                       >
-                                        View
+                                        {translate("View")}
                                       </Dropdown.Item>
                                     )}
-                                    {data.disable_action === false &&
-                                      CheckIsItAccessible("edit", "driver") && (
-                                        <Dropdown.Item
-                                          onClick={() => {
-                                            EditViewGroup("edit", data.id);
-                                          }}
-                                        >
-                                          Edit
-                                        </Dropdown.Item>
-                                      )}
-                                    {data.disable_action === false &&
-                                      CheckIsItAccessible(
-                                        "delete",
-                                        "driver"
-                                      ) && (
-                                        <Dropdown.Item
-                                          onClick={() => {
-                                            EditViewGroup("delete", data.id);
-                                          }}
-                                        >
-                                          Delete
-                                        </Dropdown.Item>
-                                      )}
+                                    {CheckIsItAccessible("edit", "driver") && (
+                                      <Dropdown.Item
+                                        onClick={() => {
+                                          EditViewGroup("edit", data.id);
+                                        }}
+                                      >
+                                        {translate("Edit")}
+                                      </Dropdown.Item>
+                                    )}
+                                    {CheckIsItAccessible(
+                                      "delete",
+                                      "driver"
+                                    ) && (
+                                      <Dropdown.Item
+                                        onClick={() => {
+                                          EditViewGroup("delete", data.id);
+                                        }}
+                                      >
+                                        {translate("Delete")}
+                                      </Dropdown.Item>
+                                    )}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
@@ -1081,10 +1111,10 @@ function Drivers() {
               <Row>
                 <Col lg={6}>
                   <Form.Group className="mb-3" controlId="">
-                    <Form.Label>First Name</Form.Label>
+                    <Form.Label>{translate("First_Name")}</Form.Label>
                     <Form.Control
                       type="name"
-                      placeholder="First Name Here"
+                      placeholder={translate("First_Name_Here")}
                       value={DriverData?.first_name}
                       readOnly={viewAction}
                       defaultValue={DriverData?.first_name}
@@ -1097,10 +1127,10 @@ function Drivers() {
                 </Col>
                 <Col lg={6}>
                   <Form.Group className="mb-3" controlId="">
-                    <Form.Label>Last Name</Form.Label>
+                    <Form.Label>{translate("Last_Name")}</Form.Label>
                     <Form.Control
                       type="name"
-                      placeholder="Last Name Here"
+                      placeholder={"Last_Name_Here"}
                       value={DriverData?.last_name}
                       readOnly={viewAction}
                       defaultValue={DriverData?.last_name}
@@ -1113,10 +1143,10 @@ function Drivers() {
                 </Col>
                 <Col lg={6}>
                   <Form.Group className="mb-3" controlId="">
-                    <Form.Label>Email</Form.Label>
+                    <Form.Label>{translate("Email")}</Form.Label>
                     <Form.Control
                       type="name"
-                      placeholder="Email  Here"
+                      placeholder={translate("Email_Here")}
                       value={DriverData?.email}
                       readOnly={viewAction}
                       defaultValue={DriverData?.email}
@@ -1129,10 +1159,10 @@ function Drivers() {
                 </Col>
                 <Col lg={6}>
                   <Form.Group className="mb-3" controlId="">
-                    <Form.Label>Phone</Form.Label>
+                    <Form.Label>{translate("Phone")}</Form.Label>
                     <Form.Control
                       type="name"
-                      placeholder="Phone Here"
+                      placeholder={translate("Phone_Here")}
                       value={DriverData?.phone}
                       readOnly={viewAction}
                       defaultValue={DriverData?.phone}
@@ -1145,7 +1175,7 @@ function Drivers() {
                 </Col>
                 <Col lg={6}>
                   <Form.Group className="mb-3" controlId="">
-                    <Form.Label>Work Status</Form.Label>
+                    <Form.Label>{translate("Work_Status")}</Form.Label>
                     <Form.Select
                       onChange={(e) => {
                         DriverData.work_status = e.target.value;
@@ -1153,9 +1183,9 @@ function Drivers() {
                       }}
                       value={DriverData?.work_status}
                     >
-                      <option value="">Select status</option>
-                      <option value="Off Work">Off Work</option>
-                      <option value="On Duty">On Duty</option>
+                      <option value="">{translate("Select_status")}</option>
+                      <option value="Off Work">{translate("Off_Work")}</option>
+                      <option value="On Duty">{translate("On_Duty")}</option>
                     </Form.Select>
                   </Form.Group>
                 </Col>
@@ -1165,7 +1195,9 @@ function Drivers() {
                       {CheckIsItAccessible("assignCustomer", "customer") && (
                         <>
                           <Form.Group className="" controlId="">
-                            <Form.Label>Assign Customer(s)</Form.Label>
+                            <Form.Label>
+                              {translate("Assign_Customer(s)")}
+                            </Form.Label>
                             <CustomMultiSelect
                               options={CustomersOptions}
                               displayValue="name"
@@ -1179,7 +1211,9 @@ function Drivers() {
                         </>
                       )}
                       <Form.Group className="" controlId="">
-                        <Form.Label>Assign Vehicle(s)</Form.Label>
+                        <Form.Label>
+                          {translate("Assign_Vehicle(s)")}
+                        </Form.Label>
                         <div className="custom-search">
                           <CustomMultiSelect
                             options={Vehicles}
@@ -1197,7 +1231,7 @@ function Drivers() {
                 </Row>
                 <Col lg={6}>
                   <Form.Group className="my-3" controlId="">
-                    <Form.Label>Created by</Form.Label>
+                    <Form.Label>{translate("Created_by")}</Form.Label>
                     <Form.Control
                       className="custom-input"
                       type="name"
@@ -1222,7 +1256,7 @@ function Drivers() {
                 }}
               >
                 {" "}
-                Cancel{" "}
+                {translate("Cancel")}{" "}
               </Button>
             </div>
             <div className="model-footer-right">
@@ -1234,7 +1268,7 @@ function Drivers() {
                     setDeleteDriverModalShow(true);
                   }}
                 >
-                  Delete
+                  {translate("Delete")}
                 </Button>
               )}
               {viewAction &&
@@ -1251,7 +1285,7 @@ function Drivers() {
                   }}
                 >
                   {" "}
-                  Edit
+                  {translate("Edit")}
                 </Button>
               ) : (
                 ""
@@ -1265,7 +1299,7 @@ function Drivers() {
                   }}
                 >
                   {" "}
-                  Save
+                  {translate("Save")}
                 </Button>
               ) : (
                 ""
@@ -1281,11 +1315,11 @@ function Drivers() {
           onHide={() => setDeleteDriverModalShow(false)}
         >
           <Modal.Header closeButton>
-            <Modal.Title>Delete Driver Details</Modal.Title>
+            <Modal.Title>{translate("Delete_Driver_Details")}</Modal.Title>
           </Modal.Header>
           <Modal.Body>
             {" "}
-            Are you sure you want to delete this Driver?{" "}
+            {translate("Are_you_sure_you_want_to_delete_this_Driver?")}{" "}
           </Modal.Body>
           <Modal.Footer>
             <Button
@@ -1294,14 +1328,14 @@ function Drivers() {
               onClick={() => setDeleteDriverModalShow(false)}
             >
               {" "}
-              Cancel
+              {translate("Cancel")}
             </Button>
             <Button
               variant=""
               className="delete"
               onClick={() => deleteDriver(DriverID)}
             >
-              Delete
+              {translate("Delete")}
             </Button>
           </Modal.Footer>
         </Modal>
@@ -1312,10 +1346,10 @@ function Drivers() {
           onHide={handleMultipleDeleteModalClose}
         >
           <Modal.Header closeButton>
-            <Modal.Title>Delete Drivers</Modal.Title>
+            <Modal.Title>{translate("Delete Drivers")}</Modal.Title>
           </Modal.Header>
           <Modal.Body>
-            Are you sure you want to delete all selected Drivers?
+            {translate("Are you sure you want to delete all selected Drivers?")}
           </Modal.Body>
           <Modal.Footer>
             <Button
@@ -1323,7 +1357,7 @@ function Drivers() {
               className="btn-null"
               onClick={handleMultipleDeleteModalClose}
             >
-              Cancel
+              {translate("Cancel")}
             </Button>
 
             <Button
@@ -1331,7 +1365,7 @@ function Drivers() {
               className="delete"
               onClick={handleMultipleDriverDelete}
             >
-              Delete
+              {translate("Delete")}
             </Button>
           </Modal.Footer>
         </Modal>
