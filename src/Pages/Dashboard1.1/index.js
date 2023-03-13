@@ -362,7 +362,7 @@ function Dashboard() {
                 }))}
                 name={name}
                 handleFilter={handleFilter}
-                filterTitle={translate('Select Vechile')}
+                filterTitle={translate('Select Vehicle')}
                 currentFilterStateData={selectedVechile}
                 average={liftSource?.average}
                 current={liftSource?.current}
@@ -387,7 +387,7 @@ function Dashboard() {
                 }))}
                 name={name}
                 handleFilter={handleFilter}
-                filterTitle={'Select Vechile'}
+                filterTitle={translate('Select Vehicle')}
                 currentFilterStateData={selectedVechile}
                 average={binSource?.average}
                 current={binSource?.current}
@@ -411,7 +411,7 @@ function Dashboard() {
                     .value() ?? 0
                 }
                 handleFilter={handleFilter}
-                filterTitle={'Select Position'}
+                filterTitle={translate('Select Position')}
                 currentFilterStateData={selectBinPositionOptions}
                 type={'multilevel'}
                 average={positionSource?.average}
@@ -436,7 +436,8 @@ function Dashboard() {
                 chartConfig={sizeSource.chart}
                 name={'selectBinSizeOptions'}
                 handleFilter={handleFilter}
-                filterTitle={'Select Size'}
+                filterTitle={translate('Select Size')}
+
                 currentFilterStateData={selectBinSizeOptions}
                 type={'multilevel'}
                 average={sizeSource?.average}
@@ -461,7 +462,7 @@ function Dashboard() {
                 chartConfig={colorSource.chart}
                 name={'selectBinColorOptions'}
                 handleFilter={handleFilter}
-                filterTitle={'Select Color'}
+                filterTitle={translate('Select Color')}
                 currentFilterStateData={selectBinColorOptions}
                 type={'multilevel'}
                 average={colorSource?.average}
@@ -486,7 +487,7 @@ function Dashboard() {
                     .sum()
                     .value() ?? 0
                 }
-                filterTitle={'Select Capacity'}
+                filterTitle={translate('Select Capacity')}
                 currentFilterStateData={selectedCapacityOptions}
                 type={'multilevel'}
                 average={capacitySource?.average}
