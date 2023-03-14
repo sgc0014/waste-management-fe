@@ -58,6 +58,7 @@ import useDebounce from "../../Components/useDebounce/useDebounce.js";
 import { allZoneByCustomer } from "./../../Redux/Action/zoneAction";
 import { setInitialVal } from "./../../Redux/Action/locationAction";
 import { translate } from "./../../helpers/common";
+import { CSVModule } from "../../Components/CSV/CSVModule";
 
 let PageSize = 10;
 
@@ -133,7 +134,7 @@ function Vehicles() {
   const [queryString, setQueryString] = useState("");
   const [searchString, setSearchString] = useState("");
   const debouncedSearch = useDebounce(searchString, 600);
-
+  const [uploadCsvVisible, setUploadCsvVisible] = useState(false);
   const [singleVehicle, setSingleVehicle] = useState({});
   const [initial, setInitial] = useState(true);
 
@@ -376,14 +377,14 @@ function Vehicles() {
     let newDatas = [];
     allVehicle?.results?.forEach((data) => {
       if (data.disable_action === false) {
-      if (CheckboxList.length > 0) {
-        newDatas = CheckboxList?.map((Checkbox) => {
-          return { ...Checkbox, [data.id]: e.target.checked };
-        });
-      } else {
-        newDatas = { ...newDatas, [data.id]: e.target.checked };
+        if (CheckboxList.length > 0) {
+          newDatas = CheckboxList?.map((Checkbox) => {
+            return { ...Checkbox, [data.id]: e.target.checked };
+          });
+        } else {
+          newDatas = { ...newDatas, [data.id]: e.target.checked };
+        }
       }
-    }
     });
     setCheckboxList(newDatas);
   };
@@ -1652,6 +1653,9 @@ function Vehicles() {
                                 <Button
                                   variant=""
                                   className="btn invite-user-btn"
+                                  onClick={() => {
+                                    setUploadCsvVisible(true);
+                                  }}
                                 >
                                   <img src={ImportCSV} alt="" />{" "}
                                   {translate("Import_from_CSV")}
@@ -1871,6 +1875,13 @@ function Vehicles() {
             </Col>
           </Row>
 
+          <CSVModule
+            visibility={uploadCsvVisible}
+            setVisibility={setUploadCsvVisible}
+            onSuccess={() => dispatch(getLocationDetail(1, PageSize))}
+            uploadURL={"/fleet/uploadVehicleCSV/"}
+            downloadURL={"/fleet/getSampleCSVFileForVehicle/"}
+          />
           {/* Delete Single Vehicle Modal */}
           <Modal
             className="delete-location"
