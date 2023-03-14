@@ -13,7 +13,13 @@ import {
   InputAdornment,
   Typography as MuiTypography,
   TextField,
-  styled
+  styled,
+  FormControl,
+  Select,
+  OutlinedInput,
+  Checkbox,
+  ListItemText,
+  MenuItem
 } from '@mui/material';
 import { Box } from '@mui/system';
 import { isEmpty } from 'lodash';
@@ -21,12 +27,14 @@ import moment from 'moment';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
-import { favoriteDashboardDelete, onSelectFavorite, resetFilterAndFilter, setFilterTabValue } from '../../../../../../../Redux/Action/filterAction';
+import { favoriteDashboard, favoriteDashboardDelete, onSelectFavorite, resetFilterAndFilter, setFilterTabValue } from '../../../../../../../Redux/Action/filterAction';
 import darkBar from '../../../../../../../assets/images/darkBar.svg';
 import darkCharger from '../../../../../../../assets/images/darkCharger.svg';
 import successCharger from '../../../../../../../assets/images/successCharger.svg';
 import sucessBar from '../../../../../../../assets/images/sucessBar.svg';
 import { translate } from '../../../../../../../helpers/common';
+import { AccessTime } from '@mui/icons-material';
+import { toast } from 'react-toastify';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -38,6 +46,16 @@ const MenuProps = {
     }
   }
 };
+
+const StyledCheckbox = styled((props) => {
+  const { isActive, ...other } = props;
+  return <Checkbox {...other} />;
+})(({ theme, isActive }) => ({
+  borderRadius: '4px',
+  '&>svg': {
+    color: isActive ? theme.palette.success.main : theme.palette.grey.main,
+  }
+}));
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -232,19 +250,33 @@ function DestinationFilter({
 const FavoriteSection = () => {
   const dispatch = useDispatch()
   const router = useLocation()
-  const [personName, setPersonName] = React.useState([]);
+  const [schedule, setSchedule] = React.useState('Schedule to email');
   const { favoriteList, favorite: selectedFavorite } = useSelector((state) => state.filterReducer)
 
-  const handleChange = (event) => {
+  const handleChange = (event, favorite) => {
     const {
       target: { value }
     } = event;
-    setPersonName(
-      // On autofill we get a stringified value.
-      typeof value === 'string' ? value.split(',') : value
-    );
-  };
+    console.log(schedule, value)
+    if (schedule === value) {
+      setSchedule('Schedule to email');
+    } else {
+      setSchedule(value)
 
+      dispatch(favoriteDashboard({
+        name: favorite?.name,
+        type: 'filter',
+        schedule_time: schedule,
+        update: true,
+        _id: favorite?._id
+
+      }, successMessage))
+    }
+
+  };
+  const successMessage = () => {
+    toast.success('Filter scheduled successfully');
+  }
 
   const filteredFavoriteList = favoriteList
 
@@ -279,6 +311,12 @@ const FavoriteSection = () => {
     return favorite?.type === "filter" && getValueFromQueryString(favorite.value, name) && (`(${getValueFromQueryString(favorite.value, name).split(':').length}) ${name}`)
 
   }
+
+  const names = [
+    { value: 'Daily', name: 'Emaily every day' },
+    { value: 'Weekly', name: 'Emaily every week' },
+    { value: 'Monthly', name: 'Emaily every month' },
+  ]
   return (
     <Fragment>
       <FavoriteHeader favoriteList={filteredFavoriteList} />
@@ -354,25 +392,33 @@ const FavoriteSection = () => {
                 </Typography4>
               </Box>
             </Box>
-            {/* <FormControl sx={{ m: 1, width: 300 }}>
-                  <Select
-                    labelId="demo-multiple-checkbox-label"
-                    id="demo-multiple-checkbox"
-                    multiple
-                    value={personName}
-                    onChange={handleChange}
-                    input={<OutlinedInput label="Tag" />}
-                    renderValue={(selected) => selected.join(', ')}
-                    MenuProps={MenuProps}
-                  >
-                    {names.map((name) => (
-                      <MenuItem key={name} value={name}>
-                        <Checkbox checked={personName.indexOf(name) > -1} />
-                        <ListItemText primary={name} />
-                      </MenuItem>
-                    ))}
-                  </Select>
-                </FormControl> */}
+            <FormControl sx={{ m: 1, width: 200 }}>
+              <Select
+                labelId="demo-multiple-checkbox-label"
+                id="demo-multiple-checkbox"
+                value={schedule ?? 'Schedule to email'}
+                onChange={(e) => handleChange(e, favorite)}
+
+                input={<OutlinedInput
+                  style={{ color: schedule === 'Schedule to email' ? '#B5B5C3' : 'black', fontSize: '12px' }}
+                  startAdornment={<InputAdornment position="start"><AccessTime fontSize='small' /></InputAdornment>}
+                />}
+                renderValue={(selected) => {
+
+                  return selected
+                }}
+                MenuProps={MenuProps}
+
+
+              >
+                {names.map((name) => (
+                  <MenuItem disabled={false} key={name?.name} value={name?.name}>
+                    <ListItemText primary={<Typography fontSize={'14px'}>{name?.name}</Typography>} />
+                    <StyledCheckbox disabled={false} isActive={name?.value} checked={schedule === name?.name} />
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
           </Box>
         ))}
 

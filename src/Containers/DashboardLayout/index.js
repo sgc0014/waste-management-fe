@@ -139,6 +139,9 @@ const LayoutContainer = ({ children }) => {
   };
 
   const handleClickAway = (event) => {
+    if (event.target.localName === 'body') {
+      return;
+    }
 
     setActiveTab(null);
     setTimeout(() => {
@@ -219,7 +222,7 @@ const LayoutContainer = ({ children }) => {
                     alignItems={expand ? 'initial' : 'center'}
                   >
                     <Typography color={'text.primary'}>
-                    {favorite?.name ?? translate("Dashboard")}                    
+                      {favorite?.name ?? translate("Dashboard")}
                     </Typography>
 
                   </Box>
