@@ -203,8 +203,10 @@ export default function EnhancedTable() {
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
       : undefined;
       const finalCity = !!selectedCity.length
-      ? selectedCity.reduce((f, s) => `${f}|${s}`)
-      : undefined;
+      ? selectedCity.reduce((f, s) => `${f}','${s}`)
+      : !!destinations.length
+        ? destinations.reduce((f, s) => `${f}','${s}`)
+        : undefined;
     const finalVechile = !!selectedVechile.length
       ? selectedVechile.reduce((f, s) => `${f}','${s}`)
       : !!vechiles.length
