@@ -333,7 +333,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
       return undefined;
     }
 
-    fetch({ input: mapSearch }, (results) => {
+    fetch({ input: mapSearch, componentRestrictions: { country: "IL" } }, (results) => {
 
       if (active) {
         let newOptions = [];
