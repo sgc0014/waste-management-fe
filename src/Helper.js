@@ -1,3 +1,5 @@
+import { translate } from "./helpers/common";
+
 export function CheckIsItAccessible(type, module) {
   var permi = localStorage.getItem("permissions");
   var permissions = JSON.parse(permi);
@@ -39,37 +41,37 @@ export function CheckIsItAccessible(type, module) {
 
 var a = [
   "",
-  "One ",
-  "Two ",
-  "Three ",
-  "Four ",
-  "Five ",
-  "Six ",
-  "Seven ",
-  "Eight ",
-  "Nine ",
-  "Ten ",
-  "Eleven ",
-  "Twelve ",
-  "thirteen ",
-  "fourteen ",
-  "fifteen ",
-  "sixteen ",
-  "seventeen ",
-  "eighteen ",
-  "nineteen ",
+  "One",
+  "Two",
+  "Three",
+  "Four",
+  "Five",
+  "Six",
+  "Seven",
+  "Eight",
+  "Nine",
+  "Ten",
+  "Eleven",
+  "Twelve",
+  "Thirteen",
+  "Fourteen",
+  "Fifteen",
+  "Sixteen",
+  "Seventeen",
+  "Eighteen",
+  "Nineteen",
 ];
 var b = [
   "",
   "",
-  "twenty",
-  "thirty",
-  "forty",
-  "fifty",
-  "sixty",
-  "seventy",
-  "eighty",
-  "ninety",
+  "Twenty",
+  "Thirty",
+  "Forty",
+  "Fifty",
+  "Sixty",
+  "Seventy",
+  "Eighty",
+  "Ninety",
 ];
 
 export function inWords(num) {
@@ -98,8 +100,8 @@ export function inWords(num) {
   str +=
     n[5] != 0
       ? (str != "" ? "and " : "") +
-      (a[Number(n[5])] || b[n[5][0]] + " " + a[n[5][1]]) +
-      "only "
+      (translate(a[Number(n[5])]) || translate(b[n[5][0]]) + " " + translate(a[n[5][1]])) + " " +
+      translate("only")
       : "";
   return str;
 }

@@ -201,7 +201,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
 
 
 
-  const [value, setValue] = useState(1);
+  const [value, setValue] = useState(0);
 
   const handleChangeTab = (event, newValue) => {
     setValue(newValue);
@@ -333,7 +333,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
       return undefined;
     }
 
-    fetch({ input: mapSearch }, (results) => {
+    fetch({ input: mapSearch, componentRestrictions: { country: "IL" } }, (results) => {
 
       if (active) {
         let newOptions = [];
@@ -529,6 +529,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
                   <Box maxHeight={'82vh'} sx={{ overflowX: 'auto' }} >
                     {options && options.map(data => (
                       <Box sx={{ cursor: 'pointer' }} onClick={() => handleCityData(data)} p={'10px'} display={'flex'} alignItems={'center'} gap={'20px'}>
+                        {console.log('data', data)}
                         <Box display={'flex'} gap={'14px'} alignItems={'center'}>
                           <RoomIcon sx={{ color: 'grey1.main' }} />
                           <Typography>{data?.description}</Typography>
