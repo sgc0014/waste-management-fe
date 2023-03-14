@@ -369,9 +369,12 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
     : undefined;
+
   const finalCity = !!selectedCity.length
-    ? selectedCity.reduce((f, s) => `${f}|${s}`)
-    : undefined;
+    ? selectedCity.reduce((f, s) => `${f}','${s}`)
+    : !!destinations.length
+      ? destinations.reduce((f, s) => `${f}','${s}`)
+      : undefined;
 
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
@@ -401,7 +404,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
   const params = {
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
     zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-    city_list: finalCity ? finalCity : undefined,
+    city_list: finalCity ? "'" + finalCity + "'" : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
     occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
     occurence_to: selectedDate?.dateTo ?? '2022-01-01',
@@ -681,12 +684,12 @@ export const fetchAverageFilterData =
         const sizeAverageFilter = getPercentage(averageResponse?.data?.size?.curr, averageResponse?.data?.size?.prev)
         const colorAverageFilter = getPercentage(averageResponse?.data?.color?.curr, averageResponse?.data?.color?.prev)
         const capacityAverageFilter = getPercentage(averageResponse?.data?.capacity?.curr, averageResponse?.data?.capacity?.prev)
-        const binCurrPerDay = Math.round((averageResponse?.data?.bin?.curr)).toFixed(2) ?? null
-        const liftCurrPerDay = Math.round((averageResponse?.data?.lift?.curr)).toFixed(2) ?? null
-        const positionCurrPerDay = Math.round((averageResponse?.data?.position?.curr)).toFixed(2) ?? null
-        const sizeCurrPerDay = Math.round((averageResponse?.data?.size?.curr)).toFixed(2) ?? null
-        const colorCurrPerDay = Math.round((averageResponse?.data?.color?.curr)).toFixed(2) ?? null
-        const capacityCurrPerDay = Math.round((averageResponse?.data?.capacity?.curr)).toFixed(2) ?? null
+        const binCurrPerDay = (averageResponse?.data?.bin?.curr ? Number(averageResponse?.data?.bin?.curr).toFixed(2) : null) ?? null
+        const liftCurrPerDay = (averageResponse?.data?.lift?.curr ? Number(averageResponse?.data?.lift?.curr).toFixed(2) : null) ?? null
+        const positionCurrPerDay = (averageResponse?.data?.position?.curr ? Number(averageResponse?.data?.position?.curr).toFixed(2) : null) ?? null
+        const sizeCurrPerDay = (averageResponse?.data?.size?.curr ? Number(averageResponse?.data?.size?.curr).toFixed(2) : null) ?? null
+        const colorCurrPerDay = (averageResponse?.data?.color?.curr ? Number(averageResponse?.data?.color?.curr).toFixed(2) : null) ?? null
+        const capacityCurrPerDay = (averageResponse?.data?.capacity?.curr ? Number(averageResponse?.data?.capacity?.curr).toFixed(2) : null) ?? null
 
         dispatch(fetchAverageFilterDataSuccess({
           binAverageFilter,

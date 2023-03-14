@@ -136,10 +136,9 @@ export default function CardOverview({
         </MuiTypography>
         <MuiTypography variant="h5">{total}</MuiTypography>
         {(average !== null) && <Typography1 average={average} variant="h5">{'('}{average}{'%)'}</Typography1>}
-        {(average !== null) && (current !== null) && <Typography2>{'Average per day : '}<span style={{ fontWeight: 500 }}>{current}</span></Typography2>}
-
+        {(average !== null) && (current !== null) && <Typography2>{translate(`Average per day`)}{' : '}<span style={{ fontWeight: 500 }}>{current}</span></Typography2>}
         <MuiTypography variant="body2" color="text.secondary">
-          {filter && !!filter.length ? translate(`From ${filter}`) : ''}
+          {filter && !!filter.length ? `${translate(`From ${filter}`)}` : ''}
         </MuiTypography>
 
         <IconButton
