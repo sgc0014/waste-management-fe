@@ -90,7 +90,7 @@ function MainTab({ toggleExpand, expand,
     <Box display={"flex"} flexDirection={"column"} gridGap={"26px"}>
       <Box display={"flex"} justifyContent={"center"} gridGap={"32px"}>
         <Tabs value={filterTabValue} onChange={handleChange}>
-          <Tab label={"Dashboard"} color="black" />
+          <Tab label={translate("Dashboard")} color="black" />
           {favoriteList &&
             favoriteList?.map((favoriteItem) => (
               <Tab label={favoriteItem?.name ?? "Dashboard"} color="black" />

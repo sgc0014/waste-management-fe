@@ -466,32 +466,26 @@ const Zones = () => {
                   <div className="d-flex col-12">
                     {CheckIsItAccessible("add", "zone") && (
                       <div className="d-flex col-12 justify-content-around">
-                        {
-                          !isExpired
-                          && <div className="col-5">
-                            <Button
-                              className="zone-btn pe-2"
-                              onClick={showZoneModel}
-                            >
-                              {" "}
-                              + {translate("Add Zone")}
-                            </Button>
-                          </div>
-                        }
-                        {
-                          !isExpired
-                          && <div className="col-5">
-                            <CustomizedButton
-                              variant=""
-                              className="btn btn-opacity col-12"
-                              onClick={() => {
-                                setUploadCsvVisible(true);
-                              }}
-                              icon={csvUpload}
-                              name={translate("Import from CSV")}
-                            />
-                          </div>
-                        }
+                        <div className="col-5">
+                          <Button
+                            className="zone-btn pe-2"
+                            onClick={showZoneModel}
+                          >
+                            {" "}
+                            + {translate("Add_Zone")}
+                          </Button>
+                        </div>
+                        <div className="col-5">
+                          <CustomizedButton
+                            variant=""
+                            className="btn btn-opacity col-12"
+                            onClick={() => {
+                              setUploadCsvVisible(true);
+                            }}
+                            icon={csvUpload}
+                            name={translate("Import_from_CSV")}
+                          />
+                        </div>
                       </div>
                     )}
                     <CSVModule
