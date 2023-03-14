@@ -554,7 +554,6 @@ function Location() {
               )}
             </Col>
           </Row>
-          {uploadCsvVisible && (
             <CSVModule
               visibility={uploadCsvVisible}
               setVisibility={setUploadCsvVisible}
@@ -562,7 +561,6 @@ function Location() {
               uploadURL={"/location/uploadLocationCSV/"}
               downloadURL={"/location/getSampleCSVFileForLocation/"}
             />
-          )}
           <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
