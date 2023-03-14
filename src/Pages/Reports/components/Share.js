@@ -262,7 +262,6 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
       >
         {translate("Share")}
       </Button>
-      <ToastContainer />
       <SimpleDialog
         selectedValue={email}
         setSelectedValue={setEmail}

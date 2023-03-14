@@ -33,7 +33,7 @@ import { LazyLoadImage } from 'react-lazy-load-image-component';
 
 import { filterReport } from '../../Redux/Action/filterAction';
 
-import { FormControlLabel, FormGroup, IconButton, Popover, Typography } from '@mui/material';
+import { FormControlLabel, FormGroup, IconButton, Popover, Tab, Tabs, Typography } from '@mui/material';
 import { Stack } from '@mui/system';
 import _, { orderBy, uniq } from 'lodash';
 import LayoutContainer from '../../Containers/DashboardLayout';
@@ -41,12 +41,15 @@ import LayoutContainer from '../../Containers/DashboardLayout';
 import axios1, { API } from '../../axiosConfig1';
 import CustomSwitch from './components/CustomSwitch';
 import Share from './components/Share';
-import { ContentCopy } from '@mui/icons-material';
+import { CheckBox, ContentCopy, FilterAlt } from '@mui/icons-material';
 import { ToastContainer, toast } from 'react-toastify';
 
 import { CopyToClipboard } from 'react-copy-to-clipboard';
 import moment from 'moment';
 import { translate } from './../../helpers/common';
+import DetailedReport from './components/DetailedReport';
+import SummaryReport from './components/SummaryReport';
+import MainReport from './components/MainReport';
 
 
 
@@ -79,6 +82,25 @@ const CheckboxLabel = styled((props) => {
   textTransform: 'uppercase'
 }));
 
+function TabPanel(props) {
+  const { children, value, index, ...other } = props;
+
+  return (
+    <div
+      role="tabpanel"
+      hidden={value !== index}
+      id={`simple-tabpanel-${index}`}
+      aria-labelledby={`simple-tab-${index}`}
+      {...other}
+    >
+      {value === index && (
+        <Box maxWidth={'86vw'} sx={{ p: 3 }}>
+          {children}
+        </Box>
+      )}
+    </div>
+  );
+}
 export default function EnhancedTable() {
   const [order, setOrder] = React.useState('desc');
   const [orderBy, setOrderBy] = React.useState('EVENT_START');
@@ -169,6 +191,7 @@ export default function EnhancedTable() {
     // }
   ]
   )
+  const [tabValue, setTabValue] = React.useState(0);
 
 
   const {
@@ -202,7 +225,7 @@ export default function EnhancedTable() {
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
       : undefined;
-      const finalCity = !!selectedCity.length
+    const finalCity = !!selectedCity.length
       ? selectedCity.reduce((f, s) => `${f}','${s}`)
       : !!destinations.length
         ? destinations.reduce((f, s) => `${f}','${s}`)
@@ -348,54 +371,19 @@ export default function EnhancedTable() {
             order={order}
             orderBy={orderBy}
             rowsPerPage={rowsPerPage}
+            tabValue={tabValue}
+            setTabValue={setTabValue}
           />
-          <TableContainer>
-            <Table
-              sx={{ minWidth: 500 }}
-              aria-labelledby="tableTitle"
-              size={'medium'}
-            >
-              <EnhancedTableHead
-                numSelected={selected.length}
-                selected={selected}
-                reportsData={rows ? rows?.map(el => el?.EVENT_ID) : []}
+          <TabPanel value={tabValue} index={0}>
+            <SummaryReport />
+          </TabPanel>
+          <TabPanel value={tabValue} index={1}>
+            <MainReport />
+          </TabPanel>
+          <TabPanel value={tabValue} index={2}>
+            <DetailedReport />
+          </TabPanel>
 
-                order={order}
-                orderBy={orderBy}
-                onSelectAllClick={handleSelectAllClick}
-                onRequestSort={handleRequestSort}
-                rowCount={rows.length}
-                headCells={headCells}
-                setHeadCells={setHeadCells}
-                page={page}
-              />
-              <TableBody>
-                {rows.map((row, index) => {
-                  return (
-                    <TreeTable
-                      key={row['EVENT_ID']}
-                      row={row}
-                      onClick={handleClick}
-                      isItemSelected={isSelected(row['EVENT_ID'])}
-                      labelId={`enhanced-table-checkbox-${index}`}
-                      headCells={headCells}
-                      reportsData={reportsData?.data}
-
-                    />
-                  );
-                })}
-              </TableBody>
-            </Table>
-          </TableContainer>
-          <TablePagination
-            rowsPerPageOptions={[10, 25, 50]}
-            component="div"
-            count={reportsData.count}
-            rowsPerPage={rowsPerPage}
-            page={page - 1}
-            onPageChange={handleChangePage}
-            onRowsPerPageChange={handleChangeRowsPerPage}
-          />
         </Paper>
       </Box>
     </LayoutContainer>
@@ -403,7 +391,7 @@ export default function EnhancedTable() {
 }
 
 
-function EnhancedTableHead(props) {
+export function EnhancedTableHead(props) {
   const {
     onSelectAllClick,
     order,
@@ -489,12 +477,21 @@ function EnhancedTableToolbar(props) {
     order,
     orderBy,
     rowsPerPage,
-
+    tabValue,
+    setTabValue
   } = props;
-  const [allEvents, setAllEvents] = React.useState(false);
+  const [allEvents1, setAllEvents1] = React.useState(false);
+  const [allEvents2, setAllEvents2] = React.useState(false);
+  const [allEvents3, setAllEvents3] = React.useState(false);
+
   const [detailedReports, setDetailedReports] = React.useState(true);
 
   const { group_by } = useSelector(state => state.filterReducer)
+
+  let allEvents = tabValue === 0 ?
+    allEvents1 :
+    tabValue === 1 ? allEvents2
+      : allEvents3
   const generateDoc = async (type) => {
     setLoading(true)
     const filterQueryParams = props.filterParamsData();
@@ -655,6 +652,11 @@ function EnhancedTableToolbar(props) {
     }))
   }
   const isAllSelected = headCells?.find(el => !el?.visible)
+
+
+  const handleChange = (event, newValue) => {
+    setTabValue(newValue);
+  };
   return (
     <Toolbar
       sx={{
@@ -669,10 +671,13 @@ function EnhancedTableToolbar(props) {
         })
       }}
     >
-      <Button variant="outlined" startIcon={<FilterListIcon />}
+      <Button sx={{ background: (theme) => theme.palette.grey2.main }} startIcon={<FilterAlt />}
         onClick={handleClick}
       >
-        {translate("Filter")}
+        <Typography fontSize={'small'} textTransform={'capitalize'} >
+
+          {translate("Filter")}
+        </Typography>
       </Button>
       <Popover
         id={id}
@@ -726,20 +731,42 @@ function EnhancedTableToolbar(props) {
 
         </Box>
       </Popover>
-      <div style={{ flexGrow: 1 }} />
-      <FormGroup>
+      <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
+        <Tabs value={tabValue} onChange={handleChange} aria-label="basic tabs example">
+          <Tab label={
+            <Box display={'flex'} alignItems={'center'} >
+              <StyledCheckbox isActive={true} checked={tabValue === 0} />
+              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Summary Reports")}</Typography>
+            </Box>
+
+          } />
+          <Tab label={
+            <Box display={'flex'} alignItems={'center'} >
+              <StyledCheckbox isActive={true} checked={tabValue === 1} />
+              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Main Reports")}</Typography>
+            </Box>
+
+          } />
+          <Tab label={
+            <Box display={'flex'} alignItems={'center'} >
+              <StyledCheckbox isActive={true} checked={tabValue === 2} />
+              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Detailed Reports")}</Typography>
+            </Box>
+          } />
+        </Tabs>
+      </Box>
+      {/* <FormGroup>
         <Stack direction="row" spacing={1} alignItems="center">
-          <Typography fontSize={'small'}> {translate("Summary Reports")}</Typography>
 
           <CustomSwitch checked={detailedReports} onChange={() => {
             setDetailedReports(!detailedReports)
           }} inputProps={{ 'aria-label': 'ant design' }} />
-          <Typography fontSize={'small'}> {translate("Detailed Reports")}</Typography>
 
         </Stack>
-      </FormGroup>
+      </FormGroup> */}
+      <div style={{ flexGrow: 1 }} />
       <Box
-        width={'1px'}
+        wi dth={'1px'}
         height={'20px'}
         bgcolor={'black'}
         m={'0 8px'}>
@@ -748,14 +775,32 @@ function EnhancedTableToolbar(props) {
         <Stack direction="row" spacing={1} alignItems="center">
           <Typography fontSize={'small'}> {translate("Page events")}</Typography>
 
-          <CustomSwitch checked={allEvents} onChange={() => setAllEvents(!allEvents)} inputProps={{ 'aria-label': 'ant design' }} />
+          <CustomSwitch checked={
+            tabValue === 0 ?
+              allEvents1 :
+              tabValue === 1 ? allEvents2
+                : allEvents3
+          } onChange={() => {
+            tabValue === 0 ?
+              setAllEvents1(!allEvents1)
+              :
+              tabValue === 1 ?
+                setAllEvents2(!allEvents2)
+                :
+                setAllEvents3(!allEvents3)
+
+          }} inputProps={{ 'aria-label': 'ant design' }} />
           <Typography fontSize={'small'}> {translate("All events")}</Typography>
 
 
         </Stack>
       </FormGroup>
 
-      <Share allEvents={allEvents} filterParamsData={props.filterParamsData} selected={selected} headCells={headCells}
+      <Share allEvents={
+        tabValue === 0 ?
+          allEvents1 :
+          tabValue === 1 ? allEvents2
+            : allEvents3} filterParamsData={props.filterParamsData} selected={selected} headCells={headCells}
         rows={rows}
         page={page}
         order={order}
@@ -844,7 +889,7 @@ const ExpandMore = styled((props) => {
   }
 }));
 
-function TreeTable(props) {
+export function TreeTable(props) {
   const { row, onClick, isItemSelected, labelId, headCells, reportsData } = props;
 
   const [expanded, setExpanded] = React.useState(false);
