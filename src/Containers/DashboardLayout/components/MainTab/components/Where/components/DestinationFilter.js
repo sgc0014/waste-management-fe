@@ -459,7 +459,7 @@ const CitySection = ({
         value={searchCity}
         setValue={setSearchCity}
         header={'Select city'}
-        buttonText={translate('Select All')}
+        buttonText={translate('Select_All')}
         handleSelectAll={handleSelectAll}
       />
       <Grid
@@ -569,7 +569,7 @@ const ZoneSection = ({
         setValue={setSearchZone}
         flexDirection={'column'}
         header={'Select Zone'}
-        buttonText={'Select All'}
+        buttonText={'Select_All'}
         handleSelectAll={handleSelectAll}
         selected={selectedZone}
         options={zones}
@@ -802,8 +802,8 @@ const DestinationHeader = ({
         >
           <Typography5 sx={{ padding: 0 }}>
             {selected.length === options.length
-              ? translate("Deselect All")
-              : translate("Select All")}
+              ? translate("Deselect_All")
+              : translate("Select_All")}
           </Typography5>
         </Button>
       </Box>
