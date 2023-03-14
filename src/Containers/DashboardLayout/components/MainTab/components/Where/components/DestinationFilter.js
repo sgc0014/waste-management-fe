@@ -237,7 +237,7 @@ function DestinationFilter({
                 endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}
               >
                 <Typography5 sx={{ color: '#717171' }}>
-                  {translate('Favorite list')}
+                  {translate('Favorite_list')}
                 </Typography5>
               </Button>
             </Box>
