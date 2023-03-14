@@ -32,7 +32,6 @@ function AddLocation(props) {
   const [geofenceRadius, setGeofenceRadius] = useState(500);
   const [coords, setCoords] = useState({});
   const [customerGroups, setCustomerGroups] = useState([]);
-
   const resetForm = () => {
     setLocationName("");
     setLocationType("");
@@ -164,7 +163,7 @@ function AddLocation(props) {
                 <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
                 <CustomMultiSelect
                   options={allCustomerNamesList}
-                  displayValue={translate("customer_name")}
+                  displayValue={"customer_name"}
                   selectedValues={customerGroups}
                   onSelect={(data) => handleAssignCustomer(data)}
                   onRemove={(data) => handleAssignCustomer(data)}
