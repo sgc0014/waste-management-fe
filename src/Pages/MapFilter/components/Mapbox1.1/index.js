@@ -6,26 +6,23 @@ import * as React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import axios from '../../../../axiosConfig';
 
-import { polyData } from './data'
 
 import {
-  Circle,
-  DirectionsService,
-  GoogleMap, InfoWindow, Marker, MarkerClusterer, Polygon, Polyline, useJsApiLoader
+  Circle, GoogleMap, InfoWindow, Marker, Polygon, Polyline, useJsApiLoader
 } from '@react-google-maps/api';
 
 
-import '../custom.css';
 import axios1 from '../../../../axiosConfig1';
+import '../custom.css';
 
 
 // import Test from '../../../../assets/images/Marker.png';
-import Header from './Header';
-import { isEmpty, orderBy } from 'lodash';
-import { Avatar, CircularProgress, Tooltip } from '@mui/material';
+import { CircularProgress } from '@mui/material';
+import { orderBy } from 'lodash';
 import moment from 'moment';
-import { Image } from '@mui/icons-material';
-import { fetchMarker, fetchVssPlateDataStart, fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
+import { fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
+import Header from './Header';
+import { filterStart } from '../../../../Redux/Action/mapAction';
 
 
 const ITEM_HEIGHT = 48;
@@ -324,6 +321,8 @@ export default function Index() {
     }
   }, [plate_event])
 
+
+
   React.useEffect(() => {
     let interval;
     if (!!vss_plates.length) {
@@ -373,7 +372,6 @@ export default function Index() {
       setMapSelectedCity(null)
 
       setLineCoord([]);
-
 
     }
   }, [zoom]);
@@ -438,13 +436,6 @@ export default function Index() {
 
 
 
-
-
-
-
-
-
-
   const handleGetCity = (cityList) => {
     if (cityList) {
       const bounds = new window.google.maps.LatLngBounds();
@@ -472,12 +463,20 @@ export default function Index() {
 
   };
   const authState = useSelector(state => state.authReducer)
+  const filterState = useSelector(state => state.mapReducer)
+
 
   console.log("mapSelectedCity", mapSelectedCity, polygons)
   const handleVehicleClick = async (vehicle) => {
     setMapLoading(true)
     try {
       setSingleVehicleMode(vehicle)
+
+      const finalCity = !!filterState?.destinations.length
+        ? filterState?.destinations.reduce((f, s) => `${f}','${s}`)
+        : undefined;
+      const cityQuery = mapSelectedCity ? mapSelectedCity?.name ? "'" + mapSelectedCity?.name + "'" : undefined : "'" + finalCity + "'"
+
       const { data: mapRoute } = await axios1.get(`/api/event_route`, {
         params: {
 
@@ -485,12 +484,19 @@ export default function Index() {
           occurence_from: dateFrom,
           occurence_to: dateFrom,
           plate_id_list: `'${vehicle}'`,
-          city_list: mapSelectedCity ? "'" + mapSelectedCity?.name + "'" : undefined,
-
+          city: cityQuery,
+          lat: !cityQuery ? mapSelectedCity?.lat : undefined,
+          lng: !cityQuery ? mapSelectedCity?.lng : undefined,
+          distance: !cityQuery ? 1000 : undefined,
         }
       })
+      const cityList = Object.keys(mapRoute)
+      let allCityMarker = []
+      cityList?.forEach(city => (
+        allCityMarker = [...allCityMarker, ...mapRoute[city]]
+      ))
 
-      const newMap = mapRoute?.map(el => ({
+      const newMap = allCityMarker?.map(el => ({
         lat: Number(el?.LAT),
         lng: Number(el?.LNG),
         EVENT_START: new Date(el?.EVENT_START).getTime()
@@ -507,9 +513,7 @@ export default function Index() {
           }
         }
       })
-      // const { data } = await axios.get(`https://roads.googleapis.com/v1/snapToRoads?path=${formattedMapRoute.slice(0, 99).map(el => `${el?.lat},${el?.lng}`).join('|')}.&key=YOUR_API_KEY`)
 
-      // setLineCoord(formattedMapRoute)
 
       setAllMarkers(formattedMapMarkers)
 
@@ -630,20 +634,12 @@ export default function Index() {
     //   lat: Number(city?.lat),
     //   lng: Number(city?.lng)
     // });
-
     const formattedCity = city[0]
-
     setMapLoading(true)
     try {
       let data;
       if (formattedCity?.types.includes("locality")) {
-        const addressComponent = formattedCity?.address_components.find(el => {
-          if (el?.types.includes("locality")) {
-            return el
-          }
-          return undefined
-        }
-        )
+
         const { data: res } = await axios1.get(`/api/map_list_by_lat_lng`, {
           params: {
             cid: authState?.AuthData?.user_id ?? undefined,
@@ -672,7 +668,6 @@ export default function Index() {
             }
 
           }
-          console.log('coordArr', coordArr)
           setPolygon(coordArr)
 
 
@@ -701,6 +696,11 @@ export default function Index() {
           lat: formattedCity?.geometry?.location?.lat() ?? '',
           lng: formattedCity?.geometry?.location?.lng() ?? '',
         })
+        dispatch(filterStart({
+          name: data?.CITY,
+          lat: formattedCity?.geometry?.location?.lat() ?? '',
+          lng: formattedCity?.geometry?.location?.lng() ?? '',
+        }))
         setZoom(12);
         setMapLoading(false)
         setSearchMode(true)
@@ -728,6 +728,12 @@ export default function Index() {
           lat: formattedCity?.geometry?.location?.lat() ?? '',
           lng: formattedCity?.geometry?.location?.lng() ?? '',
         })
+
+        dispatch(filterStart({
+          name: '',
+          lat: formattedCity?.geometry?.location?.lat() ?? '',
+          lng: formattedCity?.geometry?.location?.lng() ?? '',
+        }))
         const formattedLatLng = data.map(el => ({ lat: Number(el?.LAT), lng: Number(el?.LNG) }))
         setAllMarkers(formattedLatLng)
         const bounds = new window.google.maps.LatLngBounds();
@@ -767,7 +773,10 @@ export default function Index() {
         lng: formattedCity?.geometry?.location?.lng() ?? '',
       })
     }
+
+
   };
+  console.log('mapSelectedCity', mapSelectedCity)
   return (
     <Card >
       <Header
