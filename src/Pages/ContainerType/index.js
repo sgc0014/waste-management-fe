@@ -1,33 +1,75 @@
-import React, { useEffect, useLayoutEffect, useState } from "react";
-import {
-  Button,
-  Col,
-  Container,
-  Dropdown,
-  Form,
-  Nav,
-  Row,
-  Table,
-} from "react-bootstrap";
-import { BiSearch } from "react-icons/bi";
-import { HiFilter } from "react-icons/hi";
+import React, { useEffect, useState } from "react";
+import { Col, Container, Dropdown, Nav, Row } from "react-bootstrap";
 import { CustomizedButton, Header } from "../../Components/index.js";
 
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
-import CustomPagination from "../../CustomPagination.js";
 import { CheckIsItAccessible } from "../../Helper.js";
-import { AddContainerTypeDialog } from "./AddContainerTypeDialog.js";
 import { EditContainerTypeDialog } from "./EditContainerTypeDialog.js";
 import { ViewContainerTypeDialog } from "./ViewContainerTypeDialog.js";
 import addIconColor from "../../assets/images/add-iconColor.svg";
+import {
+  DeleteSingleContainerType,
+  getAllContainerType,
+} from "../../API/Container/ContainerType.js";
+import { useDispatch, useSelector } from "react-redux";
+import CustomPagination from "../../CustomPagination.js";
+import {
+  Add_CONTAINER_TYPE,
+  DELETE_SINGLE_CONTAINER_TYPE_SUCCESS,
+  GET_ALL_CONTAINER_POSITION,
+  GET_ALL_CONTAINER_SUCCESS,
+  REMOVE_CONTAINER_TYPE,
+} from "../../Redux/Action/types.js";
+import { ToastContainer, toast } from "react-toastify";
+import { getAllCustomerNamesList } from "../../Redux/Action/userAction.js";
+import { AddContainerTypeDialog } from "./AddContainerTypeDialog.js";
 
 const Test = () => {
+  const dispatch = useDispatch();
+  const [currentPage, setCurrentPage] = useState(1);
+  const [singleContainerType, setSingleContainerTye]= useState({});
+  const { getAllContainer } = useSelector((state) => state.containerReducer);
   const [addContainerTypeDialogShow, setAddContainerTypeDialogShow] =
     useState(false);
   const [editContainerTypeDialogShow, setEditContainerTypeDialogShow] =
     useState(false);
   const [viewContainerTypeDialogShow, setViewContainerTypeDialogShow] =
     useState(false);
+
+  useEffect(() => {
+    getAllContainerTypeList();
+    dispatch(getAllCustomerNamesList());
+  }, []);
+  const getAllContainerTypeList = () => {
+    getAllContainerType(currentPage)
+      .then((response) => {
+        dispatch({
+          type: GET_ALL_CONTAINER_SUCCESS,
+          payload: response?.data?.results,
+        });
+      })
+      .catch((error) => {
+        toast.error("Something went wrong. Please try again!!");
+      });
+  };
+  const onSingleDelete = (id) => {
+    const deletedData=getAllContainer?.find(item => item?.id===id); 
+    dispatch({type: REMOVE_CONTAINER_TYPE, payload: id});
+    DeleteSingleContainerType(id)
+      .then((response) => {
+        dispatch({
+          type: DELETE_SINGLE_CONTAINER_TYPE_SUCCESS,
+          payload: response?.data?.results,
+        });
+      })
+      .catch((error) => {
+        dispatch({
+          type: Add_CONTAINER_TYPE,
+          payload: deletedData,
+        });
+        toast.error("Something went wrong. Please try again!!");
+      });
+  };
   return (
     <LayoutContainer>
       <div className="cls dashboard-view">
@@ -37,7 +79,6 @@ const Test = () => {
               <Header />
             </Col>
           </Row>
-
           <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
@@ -94,7 +135,7 @@ const Test = () => {
                       variant=""
                       className="btn btn-opacity"
                       onClick={() => {
-                        setAddContainerTypeDialogShow(true)
+                        setAddContainerTypeDialogShow(true);
                       }}
                       icon={addIconColor}
                       name={"Add Container Type"}
@@ -120,366 +161,80 @@ const Test = () => {
                           <th>CAPACITY</th>
                           <th>description</th>
                           <th>Created by</th>
-
                           <th>Actions</th>
                         </tr>
                       </thead>
                       <tbody>
-                        <tr>
-                          <td>
-                            <div className="table-check-box">
-                              <input
-                                aria-label="option 1"
-                                type="checkbox"
-                                className="form-check-input"
-                              />
-                            </div>
-                          </td>
-                          <td>Surface - 660L</td>
-                          <td>Surface</td>
-                          <td>660 L</td>
-                          <td>Please add here your description of the type </td>
-                          <td>Supervisor</td>
+                        {getAllContainer?.map((item, index) => (
+                          <tr>
+                            <td>
+                              <div className="table-check-box">
+                                <input
+                                  aria-label="option 1"
+                                  type="checkbox"
+                                  className="form-check-input"
+                                />
+                              </div>
+                            </td>
+                            <td>{item?.name}</td>
+                            <td>{item?.position?.title}</td>
+                            <td>{item?.capacity} L</td>
+                            <td>
+                              {item?.description ? item?.description : "-"}
+                            </td>
+                            <td>{item?.created_by?.username}</td>
 
-                          <td>
-                            <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic">
-                                {" "}
-                                Action{" "}
-                              </Dropdown.Toggle>
-                              <Dropdown.Menu>
-                                {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setViewContainerTypeDialogShow(true)
-                                    }
-                                  >
-                                    View
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setEditContainerTypeDialogShow(true)
-                                    }
-                                  >
-                                    Edit{" "}
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("delete", "location") ? (
-                                  <Dropdown.Item href="#">
-                                    {" "}
-                                    Delete
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                              </Dropdown.Menu>
-                            </Dropdown>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <div className="table-check-box">
-                              <input
-                                aria-label="option 1"
-                                type="checkbox"
-                                className="form-check-input"
-                              />
-                            </div>
-                          </td>
-                          <td>Surface - 660L</td>
-                          <td>Surface</td>
-                          <td>660 L</td>
-                          <td>Please add here your description of the type </td>
-                          <td>Supervisor</td>
-
-                          <td>
-                            <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic">
-                                {" "}
-                                Action{" "}
-                              </Dropdown.Toggle>
-                              <Dropdown.Menu>
-                                {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setViewContainerTypeDialogShow(true)
-                                    }
-                                  >
-                                    View
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setEditContainerTypeDialogShow(true)
-                                    }
-                                  >
-                                    Edit{" "}
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("delete", "location") ? (
-                                  <Dropdown.Item href="#">
-                                    {" "}
-                                    Delete
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                              </Dropdown.Menu>
-                            </Dropdown>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <div className="table-check-box">
-                              <input
-                                aria-label="option 1"
-                                type="checkbox"
-                                className="form-check-input"
-                              />
-                            </div>
-                          </td>
-                          <td>Surface - 660L</td>
-                          <td>Surface</td>
-                          <td>660 L</td>
-                          <td>Please add here your description of the type </td>
-                          <td>Supervisor</td>
-
-                          <td>
-                            <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic">
-                                {" "}
-                                Action{" "}
-                              </Dropdown.Toggle>
-                              <Dropdown.Menu>
-                                {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setViewContainerTypeDialogShow(true)
-                                    }
-                                  >
-                                    View
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setEditContainerTypeDialogShow(true)
-                                    }
-                                  >
-                                    Edit{" "}
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("delete", "location") ? (
-                                  <Dropdown.Item href="#">
-                                    {" "}
-                                    Delete
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                              </Dropdown.Menu>
-                            </Dropdown>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <div className="table-check-box">
-                              <input
-                                aria-label="option 1"
-                                type="checkbox"
-                                className="form-check-input"
-                              />
-                            </div>
-                          </td>
-                          <td>Surface - 660L</td>
-                          <td>Surface</td>
-                          <td>660 L</td>
-                          <td>Please add here your description of the type </td>
-                          <td>Supervisor</td>
-
-                          <td>
-                            <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic">
-                                {" "}
-                                Action{" "}
-                              </Dropdown.Toggle>
-                              <Dropdown.Menu>
-                                {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setViewContainerTypeDialogShow(true)
-                                    }
-                                  >
-                                    View
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setEditContainerTypeDialogShow(true)
-                                    }
-                                  >
-                                    Edit{" "}
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("delete", "location") ? (
-                                  <Dropdown.Item href="#">
-                                    {" "}
-                                    Delete
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                              </Dropdown.Menu>
-                            </Dropdown>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <div className="table-check-box">
-                              <input
-                                aria-label="option 1"
-                                type="checkbox"
-                                className="form-check-input"
-                              />
-                            </div>
-                          </td>
-                          <td>Surface - 660L</td>
-                          <td>Surface</td>
-                          <td>660 L</td>
-                          <td>Please add here your description of the type </td>
-                          <td>Supervisor</td>
-
-                          <td>
-                            <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic">
-                                {" "}
-                                Action{" "}
-                              </Dropdown.Toggle>
-                              <Dropdown.Menu>
-                                {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setViewContainerTypeDialogShow(true)
-                                    }
-                                  >
-                                    View
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setEditContainerTypeDialogShow(true)
-                                    }
-                                  >
-                                    Edit{" "}
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("delete", "location") ? (
-                                  <Dropdown.Item href="#">
-                                    {" "}
-                                    Delete
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                              </Dropdown.Menu>
-                            </Dropdown>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <div className="table-check-box">
-                              <input
-                                aria-label="option 1"
-                                type="checkbox"
-                                className="form-check-input"
-                              />
-                            </div>
-                          </td>
-                          <td>Surface - 660L</td>
-                          <td>Surface</td>
-                          <td>660 L</td>
-                          <td>Please add here your description of the type </td>
-                          <td>Supervisor</td>
-
-                          <td>
-                            <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic">
-                                {" "}
-                                Action{" "}
-                              </Dropdown.Toggle>
-                              <Dropdown.Menu>
-                                {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setViewContainerTypeDialogShow(true)
-                                    }
-                                  >
-                                    View
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setEditContainerTypeDialogShow(true)
-                                    }
-                                  >
-                                    Edit{" "}
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("delete", "location") ? (
-                                  <Dropdown.Item href="#">
-                                    {" "}
-                                    Delete
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                              </Dropdown.Menu>
-                            </Dropdown>
-                          </td>
-                        </tr>
-
+                            <td>
+                              <Dropdown className="action-dropdown">
+                                <Dropdown.Toggle variant="" id="dropdown-basic">
+                                  {" "}
+                                  Action{" "}
+                                </Dropdown.Toggle>
+                                <Dropdown.Menu>
+                                  {CheckIsItAccessible("view", "location") ? (
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() => {
+                                        setViewContainerTypeDialogShow(true);
+                                        setSingleContainerTye(item);
+                                      }}
+                                    >
+                                      View
+                                    </Dropdown.Item>
+                                  ) : (
+                                    ""
+                                  )}
+                                  {CheckIsItAccessible("change", "location") ? (
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() =>
+                                        setEditContainerTypeDialogShow(true)
+                                      }
+                                    >
+                                      Edit{" "}
+                                    </Dropdown.Item>
+                                  ) : (
+                                    ""
+                                  )}
+                                  {CheckIsItAccessible("delete", "location") ? (
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() => {
+                                        onSingleDelete(item?.id);
+                                        // getAllContainerTypeList();
+                                      }}
+                                    >
+                                      {" "}
+                                      Delete
+                                    </Dropdown.Item>
+                                  ) : (
+                                    ""
+                                  )}
+                                </Dropdown.Menu>
+                              </Dropdown>
+                            </td>
+                          </tr>
+                        ))}
                         {/* <tr>
                           <td colspan="9">
                             <div className="no-record-found">
@@ -490,90 +245,17 @@ const Test = () => {
                       </tbody>
                     </table>
                   </div>
-                  <div className="row">
-                    <div className="col-lg-12">
-                      <ul className="pagination">
-                        <li className="page-item disabled">
-                          <span className="page-link">Previous</span>
-                        </li>
-                        <li className="page-item active">
-                          <span className="page-link">
-                            1<span className="visually-hidden">(current)</span>
-                          </span>
-                        </li>
-                        <li className="page-item">
-                          <a
-                            className="page-link"
-                            role="button"
-                            tabindex="0"
-                            href="#"
-                          >
-                            2
-                          </a>
-                        </li>
-                        <li className="page-item">
-                          <a
-                            className="page-link"
-                            role="button"
-                            tabindex="0"
-                            href="#"
-                          >
-                            3
-                          </a>
-                        </li>
-                        <li className="page-item">
-                          <a
-                            className="page-link"
-                            role="button"
-                            tabindex="0"
-                            href="#"
-                          >
-                            4
-                          </a>
-                        </li>
-                        <li className="page-item">
-                          <a
-                            className="page-link"
-                            role="button"
-                            tabindex="0"
-                            href="#"
-                          >
-                            5
-                          </a>
-                        </li>
-                        <li className="page-item">
-                          <a
-                            className="page-link"
-                            role="button"
-                            tabindex="0"
-                            href="#"
-                          >
-                            …
-                          </a>
-                        </li>
-                        <li className="page-item">
-                          <a
-                            className="page-link"
-                            role="button"
-                            tabindex="0"
-                            href="#"
-                          >
-                            7
-                          </a>
-                        </li>
-                        <li className="page-item">
-                          <a
-                            className="page-link"
-                            role="button"
-                            tabindex="0"
-                            href="#"
-                          >
-                            Next
-                          </a>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
+                  {/* <Row>
+                    <Col lg={12}>
+                      <CustomPagination
+                        className="pagination-bar"
+                        currentPage={currentPage}
+                        totalCount={total}
+                        pageSize={PageSize}
+                        onPageChange={(page) => handlePageChange(page)}
+                      />
+                    </Col>
+                  </Row> */}
                 </div>
               </div>
               {/* ============================== */}
@@ -583,6 +265,7 @@ const Test = () => {
                   onHide={() => setAddContainerTypeDialogShow(false)}
                 />
               )}
+              <ToastContainer />
               {/* Add New Container Type end */}
               {/* ==================================== */}
               {/* Edit Container Type start */}
@@ -597,6 +280,7 @@ const Test = () => {
               {viewContainerTypeDialogShow && (
                 <ViewContainerTypeDialog
                   onHide={() => setViewContainerTypeDialogShow(false)}
+                  singleContainerType={singleContainerType}
                 />
               )}
               {/* View Container Type end */}
