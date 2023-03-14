@@ -1,4 +1,72 @@
+import { useEffect, useState } from "react";
+import { Col, Form } from "react-bootstrap";
+import { CheckIsItAccessible } from "../../Helper";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
+import { translate } from "../../helpers/common";
+import { useDispatch, useSelector } from "react-redux";
+import { Add_CONTAINER_TYPE, GET_ALL_CONTAINER_POSITION } from "../../Redux/Action/types";
+import { AddContainerType, getAllContainerPostion } from "../../API/Container/ContainerType";
+import { toast } from "react-toastify";
+
 export const AddContainerTypeDialog = (props) => {
+  const dispatch= useDispatch();
+  const [form, setForm] = useState({});
+  const { allCustomerNamesList } = useSelector((state) => state.userReducer);
+  const { getAllContainerPosition } = useSelector((state) => state.containerReducer);
+  const [customerGroups, setCustomerGroups] = useState([]);
+  const [positionGroups, setPositionGroups] = useState([]);
+  const onHandleChange = (name, value) => {
+    setForm({ ...form, [name]: value });
+  };
+  useEffect(()=>{
+    getAllContainerPostion().then((response) => {
+      dispatch({
+        type: GET_ALL_CONTAINER_POSITION,
+        action: response?.data?.results,
+      }).catch((error)=>{
+        toast.error("Something went wrong. Please try again!!");
+      });
+    });
+  },[])
+  const onHandleSubmit = (type) => {
+    // dispatch({type: Add_CONTAINER_TYPE, payload: form})
+    AddContainerType(form)
+      .then((response) => {
+        toast.success("Successfully Container type added!!");
+        if (type === "save") {
+          setForm({});
+          props?.onHide();
+        } else {
+          setForm({});
+        }
+      })
+      .catch((error) => {
+        toast.error("Something went wrong. Please try again!!");
+      });
+  };
+  const handleAssignCustomer = (selectedCustomerList = []) => {
+    setCustomerGroups(selectedCustomerList);
+
+    const customerIds = selectedCustomerList.map(
+      (selectedCustomerDetails) => selectedCustomerDetails.id
+    );
+    setForm({ ...form, ["customer"]: customerIds });
+    // if (
+    //   customerIds.length > 0 &&
+    //   CheckIsItAccessible("assignCustomer", "customer")
+    // ) {
+    //   dispatch(getLocationTypesListByCustomer(customerIds.join(",")));
+    //   setLocationTypeData(allLocationType?.results);
+    // }
+  };
+  const handleAssignPosition = (selectedPositionList = []) => {
+    setPositionGroups(selectedPositionList);
+
+    const positionIds = getAllContainerPosition.map(
+      (selectedPositionDetails) => selectedPositionDetails.id
+    );
+    setForm({ ...form, ["position"]: positionIds });
+  };
   return (
     <div
       role="dialog"
@@ -23,16 +91,19 @@ export const AddContainerTypeDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      Container Type Name*{" "}
+                      Container Type Name{" "}
                       <span className="require-star">*</span>{" "}
                     </label>
                     <input
-                      name="nameLocationType"
+                      name="name"
                       placeholder="Name Here"
                       type="text"
                       id=""
                       className="form-control"
-                      value="Name Here"
+                      value={form?.name}
+                      onChange={(e) =>
+                        onHandleChange(e?.target?.name, e?.target?.value)
+                      }
                     />
                   </div>
                 </div>
@@ -40,18 +111,31 @@ export const AddContainerTypeDialog = (props) => {
                 <div className="row">
                   <div className="col-lg-6">
                     <div className="mb-3">
-                      <label className="form-label" for="">
+                      <Col lg={12} className="my-3">
+                        <Form.Label>Container Position</Form.Label>
+                        <CustomMultiSelect
+                          options={getAllContainerPosition}
+                          displayValue={"name"}
+                          selectedValues={positionGroups}
+                          onSelect={(data) => handleAssignPosition(data)}
+                          onRemove={(data) => handleAssignPosition(data)}
+                        />
+                      </Col>
+                      {/* <label className="form-label" for="">
                         Container Position{" "}
                         <span className="require-star">*</span>{" "}
                       </label>
                       <input
-                        name="nameLocationType"
+                        name="position"
                         placeholder="Name Here"
                         type="text"
                         id=""
                         className="form-control"
-                        value="Name Here"
-                      />
+                        value={form?.position}
+                        onChange={(e) =>
+                          onHandleChange(e?.target?.name, e?.target?.value)
+                        }
+                      /> */}
                     </div>
                   </div>
                   <div className="col-lg-6">
@@ -61,12 +145,15 @@ export const AddContainerTypeDialog = (props) => {
                         <span className="require-star">*</span>{" "}
                       </label>
                       <input
-                        name="nameLocationType"
+                        name="capacity"
                         placeholder="Name Here"
                         type="text"
                         id=""
                         className="form-control"
-                        value="Name Here"
+                        value={form?.capacity}
+                        onChange={(e) =>
+                          onHandleChange(e?.target?.name, e?.target?.value)
+                        }
                       />
                     </div>
                   </div>
@@ -81,11 +168,28 @@ export const AddContainerTypeDialog = (props) => {
                         placeholder="Short Description Here (50 words)"
                         id="floatingTextarea2"
                         className="form-control"
+                        name="description"
+                        value={form?.description}
+                        onChange={(e) =>
+                          onHandleChange(e?.target?.name, e?.target?.value)
+                        }
                       ></textarea>
                       <label for="floatingTextarea2"></label>
                     </div>
                   </div>
                 </div>
+                {CheckIsItAccessible("assignCustomer", "customer") && (
+                  <Col lg={12} className="my-3">
+                    <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
+                    <CustomMultiSelect
+                      options={allCustomerNamesList}
+                      displayValue={"customer_name"}
+                      selectedValues={customerGroups}
+                      onSelect={(data) => handleAssignCustomer(data)}
+                      onRemove={(data) => handleAssignCustomer(data)}
+                    />
+                  </Col>
+                )}
               </div>
             </form>
           </div>
@@ -94,10 +198,18 @@ export const AddContainerTypeDialog = (props) => {
               <button type="button" className="btn-null btn"></button>
             </div>
             <div className="model-footer-right">
-              <button type="button" className="btn-outline btn">
+              <button
+                type="button"
+                className="btn-outline btn"
+                onClick={() => onHandleSubmit("save&another")}
+              >
                 Save & Add Another
               </button>
-              <button type="button" className="btn-fill btn">
+              <button
+                type="button"
+                className="btn-fill btn"
+                onClick={() => onHandleSubmit("save")}
+              >
                 Save
               </button>
             </div>

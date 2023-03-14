@@ -27,12 +27,13 @@ export const ViewContainerTypeDialog= (props)=>{
                         <span className="require-star">*</span>{" "}
                       </label>
                       <input
-                        name="nameLocationType"
+                        name="name"
                         placeholder="Name Here"
                         type="text"
                         id=""
                         className="form-control"
-                        value="Surface"
+                        value={props?.singleContainerType?.name}
+                        readOnly
                       />
                     </div>
                   </div>
@@ -50,7 +51,8 @@ export const ViewContainerTypeDialog= (props)=>{
                           type="text"
                           id=""
                           className="form-control"
-                          value="Name Here"
+                          value={props?.singleContainerType?.position?.title}
+                          readOnly
                         />
                       </div>
                     </div>
@@ -66,7 +68,8 @@ export const ViewContainerTypeDialog= (props)=>{
                           type="text"
                           id=""
                           className="form-control"
-                          value="Capacity Here"
+                          value={props?.singleContainerType?.capacity}
+                          readOnly
                         />
                       </div>
                     </div>
@@ -81,6 +84,8 @@ export const ViewContainerTypeDialog= (props)=>{
                           placeholder="Short Description Here (50 words)"
                           id="floatingTextarea2"
                           className="form-control"
+                          value={props?.singleContainerType?.description}
+                          readOnly
                         ></textarea>
                         <label for="floatingTextarea2"></label>
                       </div>

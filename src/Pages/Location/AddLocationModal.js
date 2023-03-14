@@ -133,7 +133,7 @@ function AddLocationModel(props) {
                 <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
                 <CustomMultiSelect
                   options={allCustomerNamesList}
-                  displayValue={translate("customer_name")}
+                  displayValue={"customer_name"}
                   selectedValues={customerGroups}
                   onSelect={(data) => handleAssignCustomer(data)}
                   onRemove={(data) => handleAssignCustomer(data)}
