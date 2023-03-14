@@ -1,4 +1,14 @@
+import { useState } from "react";
+
 export const EditContainerTypeDialog = (props) => {
+  const [form, setForm] = useState({});
+  const onHandleChange = (name, value) => {
+    setForm({ ...form, [name]: value });
+  };
+  const onHandleSubmit = (e) => {
+    e.preventDefault();
+    console.log("From--->", form);
+  };
   return (
     <div
       role="dialog"
@@ -27,12 +37,15 @@ export const EditContainerTypeDialog = (props) => {
                       <span className="require-star">*</span>{" "}
                     </label>
                     <input
-                      name="nameLocationType"
+                      name="name"
                       placeholder="Name Here"
                       type="text"
                       id=""
                       className="form-control"
-                      value="Name Here"
+                      value={form?.name}
+                      onChange={(e) =>
+                        onHandleChange(e?.target?.name, e?.target?.value)
+                      }
                     />
                   </div>
                 </div>
@@ -45,12 +58,15 @@ export const EditContainerTypeDialog = (props) => {
                         <span className="require-star">*</span>{" "}
                       </label>
                       <input
-                        name="nameLocationType"
+                        name="position"
                         placeholder="Name Here"
                         type="text"
                         id=""
                         className="form-control"
-                        value="Name Here"
+                        value={form?.position}
+                        onChange={(e) =>
+                          onHandleChange(e?.target?.name, e?.target?.value)
+                        }
                       />
                     </div>
                   </div>
@@ -61,12 +77,15 @@ export const EditContainerTypeDialog = (props) => {
                         <span className="require-star">*</span>{" "}
                       </label>
                       <input
-                        name="nameLocationType"
+                        name="capacity"
                         placeholder="Name Here"
                         type="text"
                         id=""
                         className="form-control"
-                        value="Name Here"
+                        value={form?.capacity}
+                        onChange={(e) =>
+                          onHandleChange(e?.target?.name, e?.target?.value)
+                        }
                       />
                     </div>
                   </div>
@@ -81,6 +100,11 @@ export const EditContainerTypeDialog = (props) => {
                         placeholder="Short Description Here (50 words)"
                         id="floatingTextarea2"
                         className="form-control"
+                        name="description"
+                        value={form?.description}
+                        onChange={(e) =>
+                          onHandleChange(e?.target?.name, e?.target?.value)
+                        }
                       ></textarea>
                       <label for="floatingTextarea2"></label>
                     </div>
@@ -100,7 +124,11 @@ export const EditContainerTypeDialog = (props) => {
               </button>
             </div>
             <div className="model-footer-right">
-              <button type="button" className="btn-fill btn">
+              <button
+                type="button"
+                className="btn-fill btn"
+                onClick={onHandleSubmit}
+              >
                 Save
               </button>
             </div>
