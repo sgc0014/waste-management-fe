@@ -6,26 +6,23 @@ import * as React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import axios from '../../../../axiosConfig';
 
-import { polyData } from './data'
 
 import {
-  Circle,
-  DirectionsService,
-  GoogleMap, InfoWindow, Marker, MarkerClusterer, Polygon, Polyline, useJsApiLoader
+  Circle, GoogleMap, InfoWindow, Marker, Polygon, Polyline, useJsApiLoader
 } from '@react-google-maps/api';
 
 
-import '../custom.css';
 import axios1 from '../../../../axiosConfig1';
+import '../custom.css';
 
 
 // import Test from '../../../../assets/images/Marker.png';
-import Header from './Header';
-import { isEmpty, orderBy } from 'lodash';
-import { Avatar, CircularProgress, Tooltip } from '@mui/material';
+import { CircularProgress } from '@mui/material';
+import { orderBy } from 'lodash';
 import moment from 'moment';
-import { Image } from '@mui/icons-material';
-import { fetchMarker, fetchVssPlateDataStart, fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
+import { fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
+import Header from './Header';
+import { filterStart } from '../../../../Redux/Action/mapAction';
 
 
 const ITEM_HEIGHT = 48;
@@ -324,6 +321,8 @@ export default function Index() {
     }
   }, [plate_event])
 
+
+
   React.useEffect(() => {
     let interval;
     if (!!vss_plates.length) {
@@ -373,7 +372,6 @@ export default function Index() {
       setMapSelectedCity(null)
 
       setLineCoord([]);
-
 
     }
   }, [zoom]);
@@ -438,13 +436,6 @@ export default function Index() {
 
 
 
-
-
-
-
-
-
-
   const handleGetCity = (cityList) => {
     if (cityList) {
       const bounds = new window.google.maps.LatLngBounds();
@@ -472,12 +463,20 @@ export default function Index() {
 
   };
   const authState = useSelector(state => state.authReducer)
+  const filterState = useSelector(state => state.mapReducer)
+
 
   console.log("mapSelectedCity", mapSelectedCity, polygons)
   const handleVehicleClick = async (vehicle) => {
     setMapLoading(true)
     try {
       setSingleVehicleMode(vehicle)
+
+      const finalCity = !!filterState?.destinations.length
+        ? filterState?.destinations.reduce((f, s) => `${f}','${s}`)
+        : undefined;
+      const cityQuery = mapSelectedCity ? mapSelectedCity?.name ? "'" + mapSelectedCity?.name + "'" : undefined : "'" + finalCity + "'"
+
       const { data: mapRoute } = await axios1.get(`/api/event_route`, {
         params: {
 
@@ -485,82 +484,122 @@ export default function Index() {
           occurence_from: dateFrom,
           occurence_to: dateFrom,
           plate_id_list: `'${vehicle}'`,
-          city_list: mapSelectedCity ? "'" + mapSelectedCity?.name + "'" : undefined,
-
+          city: cityQuery,
+          lat: !cityQuery ? mapSelectedCity?.lat : undefined,
+          lng: !cityQuery ? mapSelectedCity?.lng : undefined,
+          distance: !cityQuery ? 1000 : undefined,
         }
       })
+      const cityList = Object.keys(mapRoute)
+      let allCityMarker = []
+      cityList?.forEach(city => (
+        allCityMarker = [...allCityMarker, ...mapRoute[city]]
+      ))
 
-      const newMap = mapRoute?.map(el => ({
+      const newMap = allCityMarker?.map(el => ({
         lat: Number(el?.LAT),
         lng: Number(el?.LNG),
         EVENT_START: new Date(el?.EVENT_START).getTime()
       }))
       console.log('newMap', newMap)
-      const formattedMapMarkers = orderBy(newMap, 'EVENT_START')
-      const formattedMapRoute = orderBy(newMap, 'EVENT_START').map(el => {
-        return {
-          location: {
-            lat: Number(el?.lat),
-            lng: Number(el?.lng),
-            EVENT_START: el?.EVENT_START
 
-          }
+
+      let allLineCords = []
+      cityList?.forEach(city => {
+        let obj = {
+          name: city,
+          lineCoord: [],
+          markers: [],
+          polygon: []
         }
-      })
-      // const { data } = await axios.get(`https://roads.googleapis.com/v1/snapToRoads?path=${formattedMapRoute.slice(0, 99).map(el => `${el?.lat},${el?.lng}`).join('|')}.&key=YOUR_API_KEY`)
+        const newMap = allCityMarker?.map(el => ({
+          lat: Number(el?.LAT),
+          lng: Number(el?.LNG),
+          EVENT_START: new Date(el?.EVENT_START).getTime()
+        }))
+        //markers
+        const formattedMapMarkers = orderBy(newMap, 'EVENT_START')
+        obj.markers = formattedMapMarkers
+        const formattedMapRoute = orderBy(newMap, 'EVENT_START').map(el => {
+          return {
+            location: {
+              lat: Number(el?.lat),
+              lng: Number(el?.lng),
+              EVENT_START: el?.EVENT_START
 
-      // setLineCoord(formattedMapRoute)
-
-      setAllMarkers(formattedMapMarkers)
-
-      for (var i = 0, parts = [], max = 20; i < formattedMapRoute.length; i = i + max)
-        parts.push(formattedMapRoute.slice(i, i + max + 1));
-
-      const directionsService = new window.google.maps.DirectionsService();
-
-      for (var i = 0; i < parts.length; i++) {
-
-        var lastIndex = parts[i].length - 1
-        var start = parts[i][0].location
-        var end = parts[i][lastIndex].location
-        console.log('test', lastIndex, start, end)
-        // Waypoints does not include first station (origin) and last station (destination)
-        var waypoints = [];
-        waypoints = parts[i]
-        waypoints = orderBy(parts[i], 'EVENT_START')
-        console.log('waypoints', waypoints)
-
-        waypoints.splice(0, 1);
-        waypoints.splice(waypoints.length - 1, 1);
-        // for (var j = 1; j < parts[i].length - 1; j++) {
-        //   waypoints.push({ location: { lat: parts[i][j]?.lat, lng: parts[i][j]?.lng } });
-        // }
-        // Service options
-
-        // Send request
-        directionsService.route({
-          origin: start,
-          destination: end,
-          waypoints: waypoints,
-          travelMode: window.google.maps.TravelMode.DRIVING,
-        },
-          (result, status) => {
-            setZoom(15);
-            setCenter({
-              lat: formattedMapRoute[0]?.location?.lat,
-              lng: formattedMapRoute[0]?.location?.lng
-            })
-
-            if (status === window.google.maps.DirectionsStatus.OK) {
-              const overViewCoords = result.routes[0].overview_path;
-              setLineCoord(prev => {
-                return [...prev, ...overViewCoords]
-              })
-            } else {
-              console.warn(`error fetching directions ${status}`);
             }
-          });
-      }
+          }
+        })
+        //lineCoordinates
+        for (var i = 0, parts = [], max = 20; i < formattedMapRoute.length; i = i + max)
+          parts.push(formattedMapRoute.slice(i, i + max + 1));
+
+        const directionsService = new window.google.maps.DirectionsService();
+
+        for (var i = 0; i < parts.length; i++) {
+
+          var lastIndex = parts[i].length - 1
+          var start = parts[i][0].location
+          var end = parts[i][lastIndex].location
+          console.log('test', lastIndex, start, end)
+          // Waypoints does not include first station (origin) and last station (destination)
+          var waypoints = [];
+          waypoints = parts[i]
+          waypoints = orderBy(parts[i], 'EVENT_START')
+          console.log('waypoints', waypoints)
+
+          waypoints.splice(0, 1);
+          waypoints.splice(waypoints.length - 1, 1);
+          // for (var j = 1; j < parts[i].length - 1; j++) {
+          //   waypoints.push({ location: { lat: parts[i][j]?.lat, lng: parts[i][j]?.lng } });
+          // }
+          // Service options
+
+          // Send request
+          directionsService.route({
+            origin: start,
+            destination: end,
+            waypoints: waypoints,
+            travelMode: window.google.maps.TravelMode.DRIVING,
+          },
+            (result, status) => {
+              setZoom(15);
+              setCenter({
+                lat: formattedMapRoute[0]?.location?.lat,
+                lng: formattedMapRoute[0]?.location?.lng
+              })
+
+              if (status === window.google.maps.DirectionsStatus.OK) {
+                const overViewCoords = result.routes[0].overview_path;
+
+                obj.lineCoord = [...obj?.lineCoord, overViewCoords]
+              } else {
+                console.warn(`error fetching directions ${status}`);
+              }
+            });
+        }
+
+        //polygon
+        const selectedCityPolygon = cityData?.find(el => el.name === city)?.city_coordinates
+        let coordArr = [];
+        if (selectedCityPolygon) {
+          let coordinates = selectedCityPolygon.geojson?.type === "MultiPolygon" ? selectedCityPolygon.geojson?.coordinates[0][0] : selectedCityPolygon.geojson?.coordinates[0] ?? [];
+          if (selectedCityPolygon.geojson) {
+            if (!!coordinates.length) {
+              coordinates.map((coordinate) =>
+                coordArr.push({ lat: coordinate[1], lng: coordinate[0] })
+              );
+            }
+          } else {
+            coordArr = selectedCityPolygon.CITY_POLYGON;
+          }
+
+        }
+        obj.polygon = coordArr
+
+        allLineCords.push(obj)
+      })
+      setLineCoord(allLineCords)
       setMapLoading(false)
 
     } catch {
@@ -630,20 +669,12 @@ export default function Index() {
     //   lat: Number(city?.lat),
     //   lng: Number(city?.lng)
     // });
-
     const formattedCity = city[0]
-
     setMapLoading(true)
     try {
       let data;
       if (formattedCity?.types.includes("locality")) {
-        const addressComponent = formattedCity?.address_components.find(el => {
-          if (el?.types.includes("locality")) {
-            return el
-          }
-          return undefined
-        }
-        )
+
         const { data: res } = await axios1.get(`/api/map_list_by_lat_lng`, {
           params: {
             cid: authState?.AuthData?.user_id ?? undefined,
@@ -672,7 +703,6 @@ export default function Index() {
             }
 
           }
-          console.log('coordArr', coordArr)
           setPolygon(coordArr)
 
 
@@ -701,6 +731,11 @@ export default function Index() {
           lat: formattedCity?.geometry?.location?.lat() ?? '',
           lng: formattedCity?.geometry?.location?.lng() ?? '',
         })
+        dispatch(filterStart({
+          name: data?.CITY,
+          lat: formattedCity?.geometry?.location?.lat() ?? '',
+          lng: formattedCity?.geometry?.location?.lng() ?? '',
+        }))
         setZoom(12);
         setMapLoading(false)
         setSearchMode(true)
@@ -728,6 +763,12 @@ export default function Index() {
           lat: formattedCity?.geometry?.location?.lat() ?? '',
           lng: formattedCity?.geometry?.location?.lng() ?? '',
         })
+
+        dispatch(filterStart({
+          name: '',
+          lat: formattedCity?.geometry?.location?.lat() ?? '',
+          lng: formattedCity?.geometry?.location?.lng() ?? '',
+        }))
         const formattedLatLng = data.map(el => ({ lat: Number(el?.LAT), lng: Number(el?.LNG) }))
         setAllMarkers(formattedLatLng)
         const bounds = new window.google.maps.LatLngBounds();
@@ -767,7 +808,10 @@ export default function Index() {
         lng: formattedCity?.geometry?.location?.lng() ?? '',
       })
     }
+
+
   };
+  console.log('mapSelectedCity', mapSelectedCity)
   return (
     <Card >
       <Header
@@ -833,34 +877,50 @@ export default function Index() {
             singleVehicleMode ?
               <>
                 {
-                  lineCoord.length && <Polyline
-                    path={lineCoord}
-                    geodesic={false}
-                    options={{
-                      strokeColor: '#7854C2',
-                      strokeOpacity: 1,
-                      strokeWeight: 7,
-                    }}
-                  />
-                }
-                {allMarkers && allMarkers.map(
-                  (mark, i) => (
-                    <CustomMarker
-                      key={mark['EVENT_ID']}
-                      lat={mark?.lat}
-                      lng={mark?.lng}
-                      onClick={onClickMarker}
-                      id={mark['EVENT_ID']}
-                      num={i + 1}
-                      isLast={i + 1 === allMarkers.length}
-                      selectedMarker={selectedMarker}
-                      setSelectedMarker={setSelectedMarker}
-                      mark={mark}
-                    />
-                  )
-                )
+                  lineCoord.length &&
+                  lineCoord?.map(lineCord => (
+                    <>
+                      <Polyline
+                        path={lineCord?.lineCoord}
+                        geodesic={false}
+                        options={{
+                          strokeColor: '#7854C2',
+                          strokeOpacity: 1,
+                          strokeWeight: 7,
+                        }}
+                      />
+                      {lineCord?.markers.map((mark, i) => (
+                        <CustomMarker
+                          key={mark['EVENT_ID']}
+                          lat={mark?.lat}
+                          lng={mark?.lng}
+                          onClick={onClickMarker}
+                          id={mark['EVENT_ID']}
+                          num={i + 1}
+                          isLast={i + 1 === allMarkers.length}
+                          selectedMarker={selectedMarker}
+                          setSelectedMarker={setSelectedMarker}
+                          mark={mark}
+                        />)
+                      )}
+                      {lineCord?.polygon &&
+                        (
+                          <Polygon
+                            paths={lineCord?.polygon}
+                            options={{
+                              fillColor: '#E4E3E1',
+                              strokeColor: '#228B22',
+                              strokeWeight: 1
+                            }}
+                          />
+                        )
+
+                      }
+                    </>
+                  ))
 
                 }
+
                 {
                   newVechiles &&
                   newVechiles?.filter(el => el?.device_gps_data && el?.show).map((mark) => {
@@ -878,19 +938,7 @@ export default function Index() {
                     );
                   })
                 }
-                {polygons &&
-                  (
-                    <Polygon
-                      paths={polygons}
-                      options={{
-                        fillColor: '#E4E3E1',
-                        strokeColor: '#228B22',
-                        strokeWeight: 1
-                      }}
-                    />
-                  )
 
-                }
               </>
               :
               searchMode ?

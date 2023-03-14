@@ -54,8 +54,7 @@ const StyledCheckbox = styled((props) => {
   const { isActive, ...other } = props;
   return <Checkbox {...other} />;
 })(({ theme, isActive }) => ({
-  borderRadius: '4px'
-  ,
+  borderRadius: '4px',
   '&>svg': {
     color: isActive ? theme.palette.purple : theme.palette.grey.main,
   }
