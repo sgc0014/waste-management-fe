@@ -889,7 +889,7 @@ export function TreeTable(props) {
       >
         <TableCell padding="checkbox">
           <Checkbox
-            onClick={(event) => onClick(event, row.EVENT_ID)}
+            onClick={(event) => onClick(event, row.EVENT_ID ?? row.LIFT_ID)}
             color="primary"
             checked={isItemSelected}
             inputProps={{

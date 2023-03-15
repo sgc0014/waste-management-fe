@@ -92,7 +92,7 @@ function DetailedReport({
       id: 'GPS_LOCATION',
       numeric: true,
       disablePadding: false,
-      sortable: true,
+      sortable: false,
       label: translate('GPS_LOCATION'),
       visible: true,
       sortKey: 'GPS_LOCATION'
@@ -541,6 +541,7 @@ function DetailedReport({
   };
 
   const handleClick = (event, LIFT_ID) => {
+    console.log('LIFT_ID', LIFT_ID)
     const selectedIndex = selected.indexOf(LIFT_ID);
     let newSelected = [];
     if (selectedIndex === -1) {
