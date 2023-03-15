@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Col, Container, Dropdown, Nav, Row } from "react-bootstrap";
+import { Button, Col, Container, Dropdown, Nav, Row } from "react-bootstrap";
 import { CustomizedButton, Header } from "../../Components/index.js";
 
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
@@ -8,6 +8,7 @@ import { EditContainerTypeDialog } from "./EditContainerTypeDialog.js";
 import { ViewContainerTypeDialog } from "./ViewContainerTypeDialog.js";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import {
+  DeleteSelectedContainerType,
   DeleteSingleContainerType,
   getAllContainer,
 } from "../../API/Container/ContainerType.js";
@@ -23,19 +24,70 @@ import {
 import { ToastContainer, toast } from "react-toastify";
 import { getAllCustomerNamesList } from "../../Redux/Action/userAction.js";
 import { AddContainerTypeDialog } from "./AddContainerTypeDialog.js";
+import DeleteAllContainerModal from "./DeleteAllContainerModal.js";
 
 const Test = () => {
   const dispatch = useDispatch();
   const [currentPage, setCurrentPage] = useState(1);
-  const [singleContainerType, setSingleContainerTye]= useState({});
-  const { getAllContainerType } = useSelector((state) => state.containerReducer);
+
   const [addContainerTypeDialogShow, setAddContainerTypeDialogShow] =
     useState(false);
   const [editContainerTypeDialogShow, setEditContainerTypeDialogShow] =
     useState(false);
   const [viewContainerTypeDialogShow, setViewContainerTypeDialogShow] =
     useState(false);
+  const [singleContainerType, setSingleContainerTye] = useState({});
+  const { getAllContainerType } = useSelector(
+    (state) => state.containerReducer
+  );
+  const [buttonVisible, setbuttonVisible] = useState(false);
+  const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
+  const [CheckboxListCount, setCheckboxListCount] = useState(0);
+  const [CheckboxList, setCheckboxList] = useState([]);
+  const [SelectedLocation, setSelectedContainer] = useState([]);
 
+  const handleMultipleDeleteModalClose = () =>
+    setShowMultipleDeleteModal(false);
+
+  const handleAllChange = (e) => {
+    let newDatas = [];
+    getAllContainerType?.forEach((data) => {
+      if (data.disable_action === false) {
+        if (CheckboxList.length > 0) {
+          newDatas = CheckboxList?.forEach((Checkbox) => {
+            return { ...Checkbox, [data.id]: e.target.checked };
+          });
+        } else {
+          newDatas = { ...newDatas, [data.id]: e.target.checked };
+        }
+      }
+    });
+    setCheckboxList(newDatas);
+  };
+  const handleSingleChecked = (e, id) => {
+    setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
+  };
+  useEffect(() => {
+    if (CheckboxList) {
+      let checkeduserList = 0;
+      let selectedLocation = [];
+      Object.keys(CheckboxList).forEach((key, i) => {
+        if (CheckboxList[key]) {
+          selectedLocation.push(parseInt(key));
+          checkeduserList++;
+        }
+      });
+      if (checkeduserList > 0) {
+        setCheckboxListCount(checkeduserList);
+        setSelectedContainer(selectedLocation);
+        setbuttonVisible(true);
+      } else {
+        setbuttonVisible(false);
+      }
+    } else {
+      setbuttonVisible(false);
+    }
+  }, [CheckboxList]);
   useEffect(() => {
     getAllContainerTypeList();
     dispatch(getAllCustomerNamesList());
@@ -53,14 +105,15 @@ const Test = () => {
       });
   };
   const onSingleDelete = (id) => {
-    const deletedData=getAllContainerType?.find(item => item?.id===id); 
-    dispatch({type: REMOVE_CONTAINER_TYPE, payload: id});
+    const deletedData = getAllContainerType?.find((item) => item?.id === id);
+    dispatch({ type: REMOVE_CONTAINER_TYPE, payload: id });
     DeleteSingleContainerType(id)
       .then((response) => {
         dispatch({
           type: DELETE_SINGLE_CONTAINER_TYPE_SUCCESS,
           payload: response?.data?.results,
         });
+        toast.success("Container delete successfully!!");
       })
       .catch((error) => {
         dispatch({
@@ -70,6 +123,32 @@ const Test = () => {
         toast.error("Something went wrong. Please try again!!");
       });
   };
+  const handleMultipleLocationDelete = () => {
+    const Ids = SelectedLocation.join(",");
+    dispatch({ type: REMOVE_CONTAINER_TYPE, payload: SelectedLocation });
+    setShowMultipleDeleteModal(false);
+    setbuttonVisible(false);
+    setCheckboxList([]);
+    DeleteSelectedContainerType(Ids)
+      .then((response) => {
+        dispatch({
+          type: DELETE_SINGLE_CONTAINER_TYPE_SUCCESS,
+          payload: response?.data?.results,
+        });
+
+        toast.success("Container delete successfully!!");
+      })
+      .catch((error) => {
+        dispatch({
+          type: Add_CONTAINER_TYPE,
+          payload: getAllContainerType?.filter((item) =>
+            SelectedLocation?.includes(item?.id)
+          ),
+        });
+        toast.error("Something went wrong. Please try again!!");
+      });
+  };
+
   return (
     <LayoutContainer>
       <div className="cls dashboard-view">
@@ -124,23 +203,40 @@ const Test = () => {
                       </button>
                     </div>
                   </div>
-                  <div className="table-top-right">
-                    <CustomizedButton
-                      variant=""
-                      className="btn btn-opacity"
-                      icon={addIconColor}
-                      name={"Add Container"}
-                    />
-                    <CustomizedButton
-                      variant=""
-                      className="btn btn-opacity"
-                      onClick={() => {
-                        setAddContainerTypeDialogShow(true);
-                      }}
-                      icon={addIconColor}
-                      name={"Add Container Type"}
-                    />
-                  </div>
+                  {buttonVisible ? (
+                    <div className="delete-items">
+                      <div>
+                        <span>{CheckboxListCount}</span> {"Selected"}
+                      </div>
+                      {CheckIsItAccessible("delete", "location") && (
+                        <Button
+                          className="btn-delete"
+                          variant=""
+                          onClick={() => setShowMultipleDeleteModal(true)}
+                        >
+                          Delete Selected
+                        </Button>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="table-top-right">
+                      <CustomizedButton
+                        variant=""
+                        className="btn btn-opacity"
+                        icon={addIconColor}
+                        name={"Add Container"}
+                      />
+                      <CustomizedButton
+                        variant=""
+                        className="btn btn-opacity"
+                        onClick={() => {
+                          setAddContainerTypeDialogShow(true);
+                        }}
+                        icon={addIconColor}
+                        name={"Add Container Type"}
+                      />
+                    </div>
+                  )}
                 </div>
                 <div className="dashboard-table location-table">
                   <div className="table-responsive">
@@ -153,6 +249,7 @@ const Test = () => {
                                 aria-label="option 1"
                                 type="checkbox"
                                 className="form-check-input"
+                                onChange={(e) => handleAllChange(e)}
                               />
                             </div>
                           </th>
@@ -173,6 +270,10 @@ const Test = () => {
                                   aria-label="option 1"
                                   type="checkbox"
                                   className="form-check-input"
+                                  onChange={(e) =>
+                                    handleSingleChecked(e, item.id)
+                                  }
+                                  checked={CheckboxList[item.id]}
                                 />
                               </div>
                             </td>
@@ -304,6 +405,11 @@ const Test = () => {
           </Row>
         </Container>
       </div>
+      <DeleteAllContainerModal
+        ShowMultipleDeleteModal={ShowMultipleDeleteModal}
+        handleMultipleDeleteModalClose={handleMultipleDeleteModalClose}
+        handleMultipleLocationDelete={handleMultipleLocationDelete}
+      />
     </LayoutContainer>
   );
 };

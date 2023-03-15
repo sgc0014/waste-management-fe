@@ -7,7 +7,7 @@ import {
 
 const initialState = {
   getAllContainerType: [],
-  getAllContainerTypePosition: []
+  getAllContainerTypePosition: [],
 };
 
 const containerReducer = (state = initialState, action) => {
@@ -45,11 +45,11 @@ const containerReducer = (state = initialState, action) => {
         getAllContainerType: updatedValue,
       };
 
-    case GET_ALL_CONTAINER_POSITION: 
-        return {
-            ...state,
-            getAllContainerPosition: action.payload
-        }
+    case GET_ALL_CONTAINER_POSITION:
+      return {
+        ...state,
+        getAllContainerPosition: action.payload,
+      };
 
     default:
       return state;
