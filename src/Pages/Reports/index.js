@@ -340,7 +340,8 @@ export function EnhancedTableHead(props) {
     setHeadCells,
     page,
     reportsData,
-    selected
+    selected,
+    noCheckbox
   } = props;
 
   const createSortHandler = (property) => (event) => {
@@ -350,7 +351,7 @@ export function EnhancedTableHead(props) {
   return (
     <TableHead>
       <TableRow>
-        <TableCell padding="checkbox">
+        {!noCheckbox && <TableCell padding="checkbox">
           <Checkbox
             color="primary"
             indeterminate={numSelected > 0 && numSelected < rowCount}
@@ -362,7 +363,7 @@ export function EnhancedTableHead(props) {
               'aria-label': 'select all desserts'
             }}
           />
-        </TableCell>
+        </TableCell>}
         {headCells.filter(elem => elem?.visible).map((headCell) => (
           <TableCell
             key={headCell.id}
@@ -416,11 +417,11 @@ export function EnhancedTableToolbar(props) {
     rowsPerPage,
     tabValue,
     setTabValue,
+    altEvent
   } = props;
   const [allEvents1, setAllEvents1] = React.useState(false);
   const [allEvents2, setAllEvents2] = React.useState(false);
   const [allEvents3, setAllEvents3] = React.useState(false);
-
   const [detailedReports, setDetailedReports] = React.useState(true);
 
   const { group_by } = useSelector(state => state.filterReducer)
@@ -436,8 +437,7 @@ export function EnhancedTableToolbar(props) {
     const link = document.createElement('a');
     link.target = '_blank';
     link.download = 'report_' + new Date().getTime();
-    const rowsId = !selected.length && !!rows.length && rows.map(el => el?.EVENT_ID)
-
+    const rowsId = !selected.length && !!rows.length && rows.map(el => altEvent ? el?.LIFT_ID : el?.EVENT_ID)
     const finalEventId = !!selected.length
       ? selected.reduce(
         (f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`
@@ -745,6 +745,7 @@ export function EnhancedTableToolbar(props) {
         rowsPerPage={rowsPerPage}
         detailedReports={detailedReports}
         type={tabValue === 0 ? 'summary' : tabValue === 1 ? 'main' : 'detailed'}
+        altEvent={true}
       />
 
       {/* <Button variant="outlined" sx={{ ml: 2 }}

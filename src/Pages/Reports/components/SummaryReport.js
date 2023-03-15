@@ -23,7 +23,7 @@ function SummaryReport({
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('License Plate ID'),
+      label: translate('PLATE_ID'),
       visible: true,
       sortKey: 'PLATE_ID'
     },
@@ -32,7 +32,7 @@ function SummaryReport({
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('City'),
+      label: translate('CITY'),
       visible: true,
       sortKey: 'CITY'
 
@@ -43,7 +43,7 @@ function SummaryReport({
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('Event Start'),
+      label: translate('EVENT_START'),
       visible: true,
       sortKey: 'EVENT_START'
 
@@ -53,7 +53,7 @@ function SummaryReport({
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('Total Lifts'),
+      label: translate('TOTAL_LIFTS'),
       visible: true,
       sortKey: 'TOTAL_LIFTS'
 
@@ -64,7 +64,7 @@ function SummaryReport({
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('Total Bins'),
+      label: translate('TOTAL_BINS'),
       visible: true,
       sortKey: 'TOTAL_BINS'
 
@@ -75,7 +75,7 @@ function SummaryReport({
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('Position Open'),
+      label: translate('POSITION_OPEN'),
       visible: true,
       sortKey: 'POSITION_OPEN'
 
@@ -86,7 +86,7 @@ function SummaryReport({
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('Position Close'),
+      label: translate('POSITION_CLOSE'),
       visible: true,
       sortKey: 'POSITION_CLOSE'
 
@@ -119,7 +119,7 @@ function SummaryReport({
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: 'color_green',
+      label: translate('COLOR_GREEN'),
       visible: true,
       sortKey: 'COLOR_GREEN'
 
@@ -130,7 +130,7 @@ function SummaryReport({
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: 'color_blue',
+      label: translate('COLOR_BLUE'),
       visible: true,
       sortKey: 'COLOR_BLUE'
 
@@ -141,7 +141,7 @@ function SummaryReport({
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: 'color_orange',
+      label: translate('COLOR_ORANGE'),
       visible: true,
       sortKey: 'COLOR_ORANGE'
 
@@ -152,7 +152,7 @@ function SummaryReport({
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: 'color_unknown',
+      label: translate('COLOR_UNKNOWN'),
       visible: true,
       sortKey: 'COLOR_UNKNOWN'
 
@@ -163,7 +163,7 @@ function SummaryReport({
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: 'capacity_0',
+      label: translate('CAPACITY_0'),
       visible: true,
       sortKey: 'CAPACITY_0'
 
@@ -174,7 +174,7 @@ function SummaryReport({
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: 'capacity_50',
+      label: translate('CAPACITY_50'),
       visible: true,
       sortKey: 'CAPACITY_50'
 
@@ -185,7 +185,7 @@ function SummaryReport({
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: 'capacity_100',
+      label: translate('CAPACITY_100'),
       visible: true,
       sortKey: 'CAPACITY_100'
 
@@ -391,6 +391,8 @@ function SummaryReport({
             headCells={headCells}
             setHeadCells={setHeadCells}
             page={page}
+            noCheckbox={true}
+            
           />
           {console.log("rows", rows)}
           <TableBody>
