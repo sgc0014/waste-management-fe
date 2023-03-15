@@ -216,7 +216,7 @@ function MainReport({
     setOrderBy(property);
     setPage(1);
 
-    dispatch(filterReport(1, rowsPerPage, isAsc ? 'desc' : 'asc', property));
+    dispatch(filterReport(1, rowsPerPage, isAsc ? 'desc' : 'asc', property, 'main'));
   };
 
   const handleSelectAllClick = (event) => {
@@ -251,14 +251,14 @@ function MainReport({
   const handleChangePage = (event, newPage) => {
     newPage = newPage + 1;
     setPage(newPage);
-    dispatch(filterReport(newPage, rowsPerPage, order, orderBy));
+    dispatch(filterReport(newPage, rowsPerPage, order, orderBy, 'main'));
   };
 
   const handleChangeRowsPerPage = (event) => {
     const newRowsPerPage = parseInt(event.target.value, 10);
     setRowsPerPage(newRowsPerPage);
     setPage(1);
-    dispatch(filterReport(1, newRowsPerPage, order, orderBy));
+    dispatch(filterReport(1, newRowsPerPage, order, orderBy, 'main'));
   };
 
   const isSelected = (name) => selected.indexOf(name) !== -1;

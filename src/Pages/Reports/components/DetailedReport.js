@@ -7,7 +7,7 @@ import { translate } from '../../../helpers/common';
 import { filterReport } from '../../../Redux/Action/filterAction';
 
 function DetailedReport({
-   tabValue,
+  tabValue,
   setTabValue, }) {
   const [order, setOrder] = React.useState('desc');
   const [orderBy, setOrderBy] = React.useState('EVENT_START');
@@ -18,10 +18,10 @@ function DetailedReport({
 
   const [headCells, setHeadCells] = React.useState([
     {
-      id: 'EVENT_ID',
+      id: 'LIFT_ID',
       numeric: false,
       disablePadding: true,
-      sortable: true,
+      sortable: false,
       label: translate('Lift ID'),
       visible: true,
       sortKey: 'LIFT_ID'
@@ -49,7 +49,7 @@ function DetailedReport({
 
     },
     {
-      id: 'PLATE_ID',
+      id: 'LICENSE_PLATE_ID',
       numeric: true,
       disablePadding: false,
       sortable: true,
@@ -58,7 +58,7 @@ function DetailedReport({
       sortKey: 'LICENSE_PLATE_ID'
     },
     {
-      id: 'START_TIME',
+      id: 'EVENT_START',
       numeric: true,
       disablePadding: false,
       sortable: true,
@@ -68,7 +68,7 @@ function DetailedReport({
 
     },
     {
-      id: 'END_TIME',
+      id: 'EVENT_END',
       numeric: true,
       disablePadding: false,
       sortable: true,
@@ -92,7 +92,7 @@ function DetailedReport({
       id: 'GPS_LOCATION',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('GPS_LOCATION'),
       visible: true,
       sortKey: 'GPS_LOCATION'
@@ -104,7 +104,7 @@ function DetailedReport({
       id: 'TOTAL_BINS',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('Total Bins'),
       visible: true,
       sortKey: 'TOTAL_BINS'
@@ -148,7 +148,7 @@ function DetailedReport({
       id: 'BIN_POSITION_0',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_POSITION_0'),
       visible: true,
       sortKey: 'BIN_POSITION_0'
@@ -159,7 +159,7 @@ function DetailedReport({
       id: 'BIN_POSITION_1',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_POSITION_1'),
       visible: true,
       sortKey: 'BIN_POSITION_1'
@@ -170,7 +170,7 @@ function DetailedReport({
       id: 'BIN_POSITION_2',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_POSITION_2'),
       visible: true,
       sortKey: 'BIN_POSITION_2'
@@ -181,7 +181,7 @@ function DetailedReport({
       id: 'BIN_POSITION_3',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_POSITION_3'),
       visible: true,
       sortKey: 'BIN_POSITION_3'
@@ -192,7 +192,7 @@ function DetailedReport({
       id: 'BIN_POSITION_4',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_POSITION_4'),
       visible: true,
       sortKey: 'BIN_POSITION_4'
@@ -203,7 +203,7 @@ function DetailedReport({
       id: 'BIN_POSITION_5',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_POSITION_5'),
       visible: true,
       sortKey: 'BIN_POSITION_5'
@@ -214,7 +214,7 @@ function DetailedReport({
       id: 'BIN_COLOR_0',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_COLOR_0'),
       visible: true,
       sortKey: 'BIN_COLOR_0'
@@ -225,7 +225,7 @@ function DetailedReport({
       id: 'BIN_COLOR_1',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_COLOR_1'),
       visible: true,
       sortKey: 'BIN_COLOR_1'
@@ -236,7 +236,7 @@ function DetailedReport({
       id: 'BIN_COLOR_2',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_COLOR_2'),
       visible: true,
       sortKey: 'BIN_COLOR_2'
@@ -247,7 +247,7 @@ function DetailedReport({
       id: 'BIN_COLOR_3',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_COLOR_3'),
       visible: true,
       sortKey: 'BIN_COLOR_3'
@@ -258,7 +258,7 @@ function DetailedReport({
       id: 'BIN_COLOR_4',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_COLOR_4'),
       visible: true,
       sortKey: 'BIN_COLOR_4'
@@ -269,7 +269,7 @@ function DetailedReport({
       id: 'BIN_COLOR_5',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_COLOR_5'),
       visible: true,
       sortKey: 'BIN_COLOR_5'
@@ -280,7 +280,7 @@ function DetailedReport({
       id: 'BIN_CAPACITY_0',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_CAPACITY_0'),
       visible: true,
       sortKey: 'BIN_CAPACITY_0'
@@ -291,7 +291,7 @@ function DetailedReport({
       id: 'BIN_CAPACITY_1',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_CAPACITY_1'),
       visible: true,
       sortKey: 'BIN_CAPACITY_1'
@@ -302,7 +302,7 @@ function DetailedReport({
       id: 'BIN_CAPACITY_2',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_CAPACITY_2'),
       visible: true,
       sortKey: 'BIN_CAPACITY_2'
@@ -313,7 +313,7 @@ function DetailedReport({
       id: 'BIN_CAPACITY_3',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_CAPACITY_3'),
       visible: true,
       sortKey: 'BIN_CAPACITY_3'
@@ -324,7 +324,7 @@ function DetailedReport({
       id: 'BIN_CAPACITY_4',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_CAPACITY_4'),
       visible: true,
       sortKey: 'BIN_CAPACITY_4'
@@ -335,7 +335,7 @@ function DetailedReport({
       id: 'BIN_CAPACITY_5',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_CAPACITY_5'),
       visible: true,
       sortKey: 'BIN_CAPACITY_5'
@@ -346,7 +346,7 @@ function DetailedReport({
       id: 'BIN_SIZE_0',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_SIZE_0'),
       visible: true,
       sortKey: 'BIN_SIZE_0'
@@ -357,7 +357,7 @@ function DetailedReport({
       id: 'BIN_SIZE_1',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_SIZE_1'),
       visible: true,
       sortKey: 'BIN_SIZE_1'
@@ -368,7 +368,7 @@ function DetailedReport({
       id: 'BIN_SIZE_2',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_SIZE_2'),
       visible: true,
       sortKey: 'BIN_SIZE_2'
@@ -379,7 +379,7 @@ function DetailedReport({
       id: 'BIN_SIZE_3',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_SIZE_3'),
       visible: true,
       sortKey: 'BIN_SIZE_3'
@@ -390,7 +390,7 @@ function DetailedReport({
       id: 'BIN_SIZE_4',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_SIZE_4'),
       visible: true,
       sortKey: 'BIN_SIZE_4'
@@ -401,7 +401,7 @@ function DetailedReport({
       id: 'BIN_SIZE_5',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('BIN_SIZE_5'),
       visible: true,
       sortKey: 'BIN_SIZE_5'
@@ -433,8 +433,7 @@ function DetailedReport({
     group_by
   } = useSelector((state) => state.filterReducer);
 
-  const keyValues = Object.keys(reportsData?.data)
-  const rows = keyValues.map(key => reportsData?.data[key][0]) ?? [];
+  const rows = reportsData?.data ?? [];
 
   const authState = useSelector((state) => state.authReducer);
 
@@ -528,12 +527,12 @@ function DetailedReport({
     setOrderBy(property);
     setPage(1);
 
-    dispatch(filterReport(1, rowsPerPage, isAsc ? 'desc' : 'asc', property));
+    dispatch(filterReport(1, rowsPerPage, isAsc ? 'desc' : 'asc', property, 'detailed'));
   };
 
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
-      const newSelected = rows.map((n) => n['EVENT_ID']);
+      const newSelected = rows.map((n) => n['LIFT_ID']);
 
       setSelected(uniq([...selected, ...newSelected]));
       return;
@@ -541,11 +540,11 @@ function DetailedReport({
     setSelected([]);
   };
 
-  const handleClick = (event, EVENT_ID) => {
-    const selectedIndex = selected.indexOf(EVENT_ID);
+  const handleClick = (event, LIFT_ID) => {
+    const selectedIndex = selected.indexOf(LIFT_ID);
     let newSelected = [];
     if (selectedIndex === -1) {
-      newSelected = newSelected.concat(selected, EVENT_ID);
+      newSelected = newSelected.concat(selected, LIFT_ID);
     } else if (selectedIndex === 0) {
       newSelected = newSelected.concat(selected.slice(1));
     } else if (selectedIndex === selected.length - 1) {
@@ -563,14 +562,14 @@ function DetailedReport({
   const handleChangePage = (event, newPage) => {
     newPage = newPage + 1;
     setPage(newPage);
-    dispatch(filterReport(newPage, rowsPerPage, order, orderBy));
+    dispatch(filterReport(newPage, rowsPerPage, order, orderBy, 'detailed'));
   };
 
   const handleChangeRowsPerPage = (event) => {
     const newRowsPerPage = parseInt(event.target.value, 10);
     setRowsPerPage(newRowsPerPage);
     setPage(1);
-    dispatch(filterReport(1, newRowsPerPage, order, orderBy));
+    dispatch(filterReport(1, newRowsPerPage, order, orderBy, 'detailed'));
   };
 
   const isSelected = (name) => selected.indexOf(name) !== -1;
@@ -600,7 +599,7 @@ function DetailedReport({
           <EnhancedTableHead
             numSelected={selected.length}
             selected={selected}
-            reportsData={rows ? rows?.map(el => el?.EVENT_ID) : []}
+            reportsData={rows ? rows?.map(el => el?.LIFT_ID) : []}
 
             order={order}
             orderBy={orderBy}
@@ -615,10 +614,10 @@ function DetailedReport({
             {rows.map((row, index) => {
               return (
                 <TreeTable
-                  key={row['EVENT_ID']}
+                  key={row['LIFT_ID']}
                   row={row}
                   onClick={handleClick}
-                  isItemSelected={isSelected(row['EVENT_ID'])}
+                  isItemSelected={isSelected(row['LIFT_ID'])}
                   labelId={`enhanced-table-checkbox-${index}`}
                   headCells={headCells}
                   reportsData={reportsData?.data}
