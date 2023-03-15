@@ -471,31 +471,31 @@ function Dashboard() {
               />
             </Grid>}
             {/* Bin Capacity */}
-            {binCapacity && <Grid item xs={6} md={2}>
-              <CardOverview
-                title={translate("Bin Capacity")}
-                filter={selectedFilterRange}
-                data={capacitySource?.data}
-                options={capacityOptions}
-                chartConfig={capacitySource?.chart}
-                name={'selectedCapacityOptions'}
-                handleFilter={handleFilter}
-                total={
-                  _.chain(capacityData)
-                    .filter((item) => !_.isNil(item['value']))
-                    .map((item) => item['value'])
-                    .sum()
-                    .value() ?? 0
-                }
-                filterTitle={translate('Select Capacity')}
-                currentFilterStateData={selectedCapacityOptions}
-                type={'multilevel'}
-                average={capacitySource?.average}
-                current={capacitySource?.current}
-
-              />
-            </Grid>}
-
+            {binCapacity && (
+              <Grid item xs={6} md={2}>
+                <CardOverview
+                  title={translate("Bin Capacity")}
+                  filter={selectedFilterRange}
+                  data={capacitySource?.data}
+                  options={capacityOptions}
+                  chartConfig={capacitySource?.chart}
+                  name={"selectedCapacityOptions"}
+                  handleFilter={handleFilter}
+                  total={
+                    _.chain(capacityData)
+                      .filter((item) => !_.isNil(item["value"]))
+                      .map((item) => item["value"])
+                      .sum()
+                      .value() ?? 0
+                  }
+                  filterTitle={translate("Select_Capacity")}
+                  currentFilterStateData={selectedCapacityOptions}
+                  type={"multilevel"}
+                  average={capacitySource?.average}
+                  current={capacitySource?.current}
+                />
+              </Grid>
+            )}
           </Grid>
           <Grid
             container

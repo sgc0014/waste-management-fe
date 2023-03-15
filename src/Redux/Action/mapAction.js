@@ -1,4 +1,4 @@
-import _, { uniqBy } from 'lodash';
+import _, { add, uniqBy } from 'lodash';
 
 import {
   FETCH_DEFAULT_DATA_START, FETCH_MAP_CITY_POLYGON,
@@ -301,7 +301,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false, getSt
   return params;
 };
 
-export const filterStart = () => async (dispatch, getState) => {
+export const filterStart = (address) => async (dispatch, getState) => {
   const filterState = getState().mapReducer;
 
   const authState = getState().authReducer;
@@ -310,7 +310,11 @@ export const filterStart = () => async (dispatch, getState) => {
 
   try {
     const queryParams = filterQueryParams(authState, filterState, false, getState);
+    const finalCity = !!filterState?.destinations.length
+      ? filterState?.destinations.reduce((f, s) => `${f}','${s}`)
+      : undefined;
 
+    const cityQuery = address ? address?.name ? "'" + address?.name + "'" : undefined : "'" + finalCity + "'"
     const [vechileList] = await Promise.all([
 
       axios.get(`api/plate_id_list_by_event_date`, {
@@ -318,6 +322,13 @@ export const filterStart = () => async (dispatch, getState) => {
           occurence_from: queryParams?.occurence_from,
           occurence_to: queryParams?.occurence_to,
           cid: authState?.AuthData?.user_id ?? undefined,
+          city: cityQuery,
+          lat: !cityQuery ? address?.lat : undefined,
+          lng: !cityQuery ? address?.lng : undefined,
+          distance: !cityQuery ? 1000 : undefined,
+
+
+
         }
       })
     ])

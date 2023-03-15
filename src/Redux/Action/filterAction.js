@@ -916,6 +916,14 @@ export const fetchDefaultFail = () => {
   };
 };
 
+const serialize = function (obj) {
+  var str = [];
+  for (var p in obj)
+    if (obj.hasOwnProperty(p)) {
+      str.push(encodeURIComponent(p) + "=" + encodeURIComponent(obj[p]));
+    }
+  return str.join("&");
+}
 export const favoriteDashboard =
   (favData, cb) =>
     async (dispatch, getState) => {
@@ -928,20 +936,25 @@ export const favoriteDashboard =
 
       try {
         const power_filter_value = window.location.search.slice(1) //remove ? at begining
+        const queryParams = filterQueryParams(authState, filterState);
+
         let body = {};
         let edit = false;
         body['user_id'] = `${authState?.AuthData?.user_id}` ?? undefined;
+        body['email'] = authState?.AuthData?.email
         if (favData?.type === 'filter') {
           body['power_filter_name'] = favData?.name ?? `Favorite Power Filter ${!!favoriteList.length ? favoriteList?.filter(el => el.type === 'filter').length + 1 : 1}`;
           body['power_filter_value'] = power_filter_value
 
         }
-
+        console.log(favData)
         //if favorite is selected and type is same update it or else create
-        if (!favorite || favorite?.type !== favData?.type) {
+        if (!favData.update && (!favorite || favorite?.type !== favData?.type)) {
           const { data } = await axios.post(`api/favourite_dashboard_filter/create`,
             {
-              ...body
+              ...body,
+              ...queryParams,
+              type: 'email'
             }
           );
 
@@ -953,10 +966,14 @@ export const favoriteDashboard =
           }
         } else {
           edit = true
-          const { data } = await axios.put(`api/favourite_dashboard_filter/${favorite?._id}`,
+          const { data } = await axios.put(`api/favourite_dashboard_filter/${favData.update ? favData?._id : favorite?._id}`,
             {
               name: body?.dashboard_name ?? body?.power_filter_name,
-              value: body?.dashboard_value ?? body?.power_filter_value
+              value: body?.dashboard_value ?? body?.power_filter_value,
+              email: authState?.AuthData?.email,
+              schedule_time: favData?.schedule_time,
+              type: 'email',
+              ...queryParams
             }
           );
 

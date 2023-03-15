@@ -14,7 +14,7 @@ export const DeleteZonesModal = ({
         onHide={handleDeleteModalClose}
       >
         <Modal.Header closeButton>
-          <Modal.Title>{translate("Delete Zone")}</Modal.Title>
+          <Modal.Title>{translate("Delete_Zone")}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           {translate("Are you sure you want to delete this zone?")}

@@ -56,7 +56,7 @@ export default function VehicleList({ newVechiles, setNewVechiles,
   const { selectedVechile, vechiles, plate_event } = useSelector((state) => state.mapReducer);
   const dispatch = useDispatch()
 
-  const [expanded, setExpanded] = React.useState('panel1');
+  const [expanded, setExpanded] = React.useState(null);
 
 
 

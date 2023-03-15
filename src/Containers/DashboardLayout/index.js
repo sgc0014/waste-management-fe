@@ -23,6 +23,7 @@ import styles from './layout.module.css';
 import moment from 'moment';
 import { filterReport, filterStart, setAllFilter } from '../../Redux/Action/filterAction';
 import { useLocation } from 'react-router-dom';
+import { translate } from '../../helpers/common';
 
 const drawerWidth = 100;
 
@@ -138,6 +139,9 @@ const LayoutContainer = ({ children }) => {
   };
 
   const handleClickAway = (event) => {
+    if (event.target.localName === 'body') {
+      return;
+    }
 
     setActiveTab(null);
     setTimeout(() => {
@@ -218,7 +222,7 @@ const LayoutContainer = ({ children }) => {
                     alignItems={expand ? 'initial' : 'center'}
                   >
                     <Typography color={'text.primary'}>
-                      {favorite?.name ?? 'Dashboard'}
+                      {favorite?.name ?? translate("Dashboard")}
                     </Typography>
 
                   </Box>
