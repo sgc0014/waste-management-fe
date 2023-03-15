@@ -139,7 +139,7 @@ const LayoutContainer = ({ children }) => {
   };
 
   const handleClickAway = (event) => {
-    if (event.target.localName === 'body') {
+    if (event && event?.target?.localName === 'body') {
       return;
     }
 
