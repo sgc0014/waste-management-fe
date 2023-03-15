@@ -5,10 +5,11 @@ import MuiAccordion from '@mui/material/Accordion';
 import MuiAccordionSummary from '@mui/material/AccordionSummary';
 import MuiAccordionDetails from '@mui/material/AccordionDetails';
 import Typography from '@mui/material/Typography';
-import { Delete, DirectionsCar, LocationOn } from '@mui/icons-material';
-import { Box, Checkbox, FormControlLabel, FormGroup } from '@mui/material';
+import { AccountCircle, Delete, DirectionsCar, Filter, FilterAlt, LocationOn, Search } from '@mui/icons-material';
+import { Box, Button, Checkbox, FormControlLabel, FormGroup, Input, InputAdornment, MenuItem, Select, TextField } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction';
+import { StyledCheckbox } from '../../../../Components/StyledCheckbox';
 
 const Accordion = styled((props) => (
   <MuiAccordion disableGutters elevation={0} square {...props} />
@@ -142,6 +143,45 @@ export default function VehicleList({ newVechiles, setNewVechiles,
 
   return (
     <div>
+      <Box sx={{ border: theme => `1px solid ${theme.palette.grey.main}` }} padding={'5px'} borderRadius={'7px'} display={'flex'} alignItems={'center'}>
+        <FilterAlt fontSize='small' sx={{ opacity: '0.4' }} />
+        <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Filter by</Typography>
+        <Select
+          value={10}
+          onChange={() => {
+
+          }}
+          disableUnderline
+          variant='standard'
+          sx={{ border: 'none', boxShadow: 'none', '.MuiOutlinedInput-notchedOutline': { border: 0 }, paddingLeft: '10px', paddingTop: '4px' }}
+        >
+          <MenuItem value={10}> <Typography fontSize={'small'}>Country</Typography></MenuItem>
+          <MenuItem value={20}> <Typography fontSize={'small'}>Zone</Typography></MenuItem>
+          <MenuItem value={30}> <Typography fontSize={'small'}>Neighbourhood</Typography></MenuItem>
+        </Select>
+        <Typography fontSize={'small'}>: Israel</Typography>
+        <div style={{ flexGrow: 1 }} />
+        <Button >
+          <Typography textTransform={'capitalize'} fontSize={'small'} sx={{ color: (theme) => theme.palette.grey.main }}>Show</Typography>
+
+        </Button>
+
+      </Box>
+      <Box mt={'10px'} display={'flex'} alignItems={'center'} gap={'10px'} >
+
+        <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Results:</Typography>
+        <Typography fontSize={'small'}> 4 Vehicles | 4 Vehicle Lifts | 4</Typography>
+
+
+      </Box>
+      <Box mt={'10px'} display={'flex'} alignItems={'center'} gap={'10px'} >
+
+        <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Country:</Typography>
+        <Typography fontSize={'small'}> Israel</Typography>
+
+
+      </Box>
+
       <VehicleCollapse name={'Vehicle List'} data={newVechiles} onShowAll={handleShowAllList} onHideAll={handleHideAllList} expandedValue={'panel1'} expanded={expanded} handleChange={handleChange} handleShowHide={handleShowHideList} selectedVechile={selectedVechile} Icon={DirectionsCar} />
 
       <VehicleCollapse name={'Vehicle Lift'} data={vechilesList} onShowAll={handleShowAll} onHideAll={handleHideAll} expandedValue={'panel2'} expanded={expanded} handleChange={handleChange} handleShowHide={handleShowHide} selectedVechile={selectedVechile} Icon={LocationOn} />
@@ -297,6 +337,39 @@ export const VehicleCollapse = ({ name, expanded, expandedValue, handleChange, d
         </Box>
       </AccordionSummary>
       <AccordionDetails>
+        <Box pl={'20px'} display={'flex'} alignItems={'center'} justifyContent={'space-around'} >
+          <TextField
+            sx={{ maxWidth: "160px", mr: '10px' }}
+
+            variant="outlined"
+            placeholder="Search"
+            InputProps={{
+              startAdornment: <InputAdornment position="start"><Search /></InputAdornment>,
+              style: {
+                height: "35px",
+              },
+            }}
+
+          />
+          <FormGroup>
+            <FormControlLabel control={<StyledCheckbox checked={true} onChange={() => { }} />} label={
+              <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }} >ALL</Typography>
+
+            } />
+          </FormGroup>
+          <FormGroup>
+            <FormControlLabel control={<StyledCheckbox checked={false} onChange={() => { }} />} label={
+              <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }} >ONLINE</Typography>
+
+            } />
+          </FormGroup>
+          <FormGroup>
+            <FormControlLabel control={<StyledCheckbox color={'success'} checked={false} onChange={() => { }} />} label={
+              <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }} >OFFLINE</Typography>
+
+            } />
+          </FormGroup>
+        </Box>
         <Box maxHeight={'400px'} sx={{ overflowX: 'auto' }}>
 
           {data && data?.map(data => (
@@ -332,14 +405,14 @@ export const VehicleShow = ({ dispatch, selectedVechile, data, status, handleSho
         <Typography color={'grey.main'} fontSize={'small'} >{((data?.device_gps_data && data?.device_gps_data[0]?.latitude) ? 'ONLINE' : 'OFFLINE') ?? 'OFFLINE'}</Typography>
       </Box>
       <FormGroup>
-        <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} checked={show} onChange={handleShowHide} />} label={
-          <Typography fontSize={'small'} >Show</Typography>
+        <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<StyledCheckbox color={'success'} checked={show} onChange={handleShowHide} />} label={
+          <Typography sx={{ opacity: show ? 1 : '0.4' }} fontSize={'small'} >Show</Typography>
 
         } />
       </FormGroup>
       <FormGroup>
-        <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} checked={!show} onChange={handleShowHide} />} label={
-          <Typography fontSize={'small'} >Hide</Typography>
+        <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<StyledCheckbox color={'success'} checked={!show} onChange={handleShowHide} />} label={
+          <Typography sx={{ opacity: !show ? 1 : '0.4' }} fontSize={'small'} >Hide</Typography>
 
         } />
       </FormGroup>
