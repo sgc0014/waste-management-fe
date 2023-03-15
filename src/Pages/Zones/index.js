@@ -471,7 +471,7 @@ const Zones = () => {
                             onClick={showZoneModel}
                           >
                             {" "}
-                            + {translate("Add Zone")}
+                            + {translate("Add_Zone")}
                           </Button>
                         </div>
                         <div className="col-5">
@@ -502,7 +502,7 @@ const Zones = () => {
                       <BiSearch />
                       <Form.Control
                         type="search"
-                        placeholder="Search"
+                        placeholder={translate("Search")}
                         value={searchString}
                         onChange={(e) => handleSearch(e.target.value)}
                       />

@@ -17,6 +17,7 @@ import leftArrow from "../../assets/images/left-arrow-nav.svg";
 import GoogleCityPolygonMap from "../../Components/Map/GoogleCityPolygonMap";
 import serviceIcon from "../../assets/images/service.svg";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import { translate } from './../../helpers/common';
 
 const AdminContract = () => {
   const [showEditModal, setshowEditModal] = useState(false);
@@ -65,7 +66,7 @@ const AdminContract = () => {
                                 </Form.Label>
                                 <Form.Control
                                   type="name"
-                                  placeholder="Name_Here"
+                                  placeholder={translate("Name_Here")}
                                 />
                               </Form.Group>
                             </Col>
@@ -712,7 +713,7 @@ const AdminContract = () => {
                         {" "}
                         Creation Date <span className="require-star">*</span>
                       </Form.Label>
-                      <Form.Control type="name" placeholder="Name_Here" />
+                      <Form.Control type="name" placeholder={translate("Name_Here")} />
                     </Form.Group>
                   </Col>
                   <Col lg={12}>
@@ -1333,7 +1334,7 @@ const AdminContract = () => {
                         {" "}
                         Creation Date <span className="require-star">*</span>
                       </Form.Label>
-                      <Form.Control type="name" placeholder="Name_Here" />
+                      <Form.Control type="name" placeholder={translate("Name_Here")} />
                     </Form.Group>
                   </Col>
                   <Col lg={12}>
@@ -1653,7 +1654,7 @@ const AdminContract = () => {
                                             </Form.Label>
                                             <Form.Control
                                               type="name"
-                                              placeholder="Name_Here"
+                                              placeholder={translate("Name_Here")}
                                             />
                                           </Form.Group>
                                         </Col>

@@ -153,7 +153,7 @@ export const AddZoneModal = (props) => {
                 </Form.Label>
                 <Form.Control
                   type="name"
-                  placeholder="Name_Here"
+                  placeholder={translate("Name_Here")}
                   onChange={(e) => setZoneName(e.target.value)}
                 />
               </Form.Group>
@@ -162,15 +162,16 @@ export const AddZoneModal = (props) => {
             <Col lg={6}>
               <Form.Group className=" " controlId="">
                 <Form.Label>
-                  {translate("Zone Type")}{" "}
+                  {translate("Zone_Type")}{" "}
                   <span className="require-star">*</span>{" "}
                 </Form.Label>
                 <Form.Select
                   aria-label="Default select example"
                   onChange={(e) => setSelectedZoneType(e.target.value)}
                   value={selectedZoneType}
+                  placeholder={translate("Select")}
                 >
-                  <option value="">Select Type</option>
+                  <option value="">{translate("Select_Type")}</option>
                   {allZoneType?.results?.map((data, index) => {
                     return (
                       <option key={index} value={data.id}>
@@ -217,7 +218,7 @@ export const AddZoneModal = (props) => {
                       .click();
                   }}
                 >
-                  <img src={activityZone} alt="" /> Polygon Tool (P)
+                  <img src={activityZone} alt="" /> {translate("Polygon_Tool")} ({translate("P")})
                 </Button>
                 <Button
                   variant=""
@@ -230,7 +231,7 @@ export const AddZoneModal = (props) => {
                       .click();
                   }}
                 >
-                  <img src={activityZoneDelete} alt="" /> Delete Polygon
+                  <img src={activityZoneDelete} alt="" /> {translate("Delete_Polygon")}
                 </Button>
               </div>
             </Col>
@@ -275,6 +276,7 @@ export const AddZoneModal = (props) => {
                     selectedValues={selectedVehicles}
                     onSelect={setSelectedVehicle}
                     onRemove={setSelectedVehicle}
+                    placeholder={translate("Select")}
                   />
                 </Form.Group>
                 <Form.Group
@@ -290,6 +292,7 @@ export const AddZoneModal = (props) => {
                     selectedValues={selectedVehicleGroups}
                     onSelect={setSelectedVehicleGroups}
                     onRemove={setSelectedVehicleGroups}
+                    placeholder={translate("Select")}
                   />
                 </Form.Group>
               </Col>

@@ -1,6 +1,7 @@
 import { Col, Form, Row } from "react-bootstrap";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { CheckIsItAccessible } from "../../Helper";
+import { translate } from "../../helpers/common";
 
 export const FilterZoneGroupModal = ({
   CustomersOptions,
@@ -18,12 +19,12 @@ export const FilterZoneGroupModal = ({
   return (
     <div className="filter-model filter-model-detail">
       <div className="filter-header">
-        <h3>Filter Options</h3>
+        <h3>{translate("Filter_Options")}</h3>
       </div>
       <div className="filter-body">
         <Row>
           {CheckIsItAccessible("assignCustomer","customer") && <Col lg={12}>
-            <Form.Label>Customer(s)</Form.Label>
+            <Form.Label>{translate("Customer(s)")}</Form.Label>
             <CustomMultiSelect
               options={CustomersOptions}
               displayValue="name"
@@ -34,7 +35,7 @@ export const FilterZoneGroupModal = ({
           </Col>}
           <Col lg={12}>
             <Form.Group className=" " controlId="">
-              <Form.Label>Zone(s)</Form.Label>
+              <Form.Label>{translate("Zone(s)")}</Form.Label>
               <CustomMultiSelect
                 options={allZone?.results}
                 displayValue="name"
@@ -45,7 +46,7 @@ export const FilterZoneGroupModal = ({
             </Form.Group>
           </Col>
           <Col lg={12}>
-            <Form.Label>Created By</Form.Label>
+            <Form.Label>{translate("Created_By")}</Form.Label>
             <Form.Select
               aria-label="Default select example"
               defaultValue={CreatedByFilter}
@@ -67,14 +68,14 @@ export const FilterZoneGroupModal = ({
             className="btn-null btn"
             onClick={() => setFilterModal(false)}
           >
-            Cancel
+            {translate("Cancel")}
           </button>
           <button
             type="button"
             className="btn-fill btn"
             onClick={() => applyFilter()}
           >
-            Apply
+            {translate("Apply")}
           </button>
         </div>
       </div>

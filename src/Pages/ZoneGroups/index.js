@@ -39,6 +39,7 @@ import { SingleDeleteZoneModal } from "./SingleDeleteZoneModal.js";
 import { MultipleDeleteZoneModal } from "./MultipleDeleteZoneModal.js";
 import { ZoneGroupList } from "./ZoneGroupList.js";
 import { allZoneByCustomer } from './../../Redux/Action/zoneAction';
+import { translate } from "../../helpers/common.js";
 let PageSize = 10;
 
 function ZoneGroup() {
@@ -184,7 +185,7 @@ function ZoneGroup() {
       toast.success("Zone group updated successfully");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SuccessUpdateZoneGroup]);
-  // End Edit Location Type Group function
+  // End Edit_Location_Type Group function
 
   // Start Location Type Group  Delete
   function handleLocationTypeGroupDelete(deleteId) {
@@ -498,7 +499,7 @@ function ZoneGroup() {
                         className="btn btn-filter"
                         onClick={handleFilterModal}
                       >
-                        <HiFilter /> Filter
+                        <HiFilter /> {translate("Filter")}
                       </Button>
                       {FilterModal ? (
                         <FilterZoneGroupModal
@@ -521,7 +522,8 @@ function ZoneGroup() {
                     {buttonVisible ? (
                       <div className="delete-items">
                         <div>
-                          <span>{CheckboxListCount}</span> Selected
+                          <span>{CheckboxListCount}</span>{" "}
+                          {translate("Selected")}
                         </div>
                         {CheckIsItAccessible("delete", "zonegroup") && (
                           <Button
@@ -529,7 +531,7 @@ function ZoneGroup() {
                             variant=""
                             onClick={() => setShowMultipleDeleteModal(true)}
                           >
-                            Delete Selected
+                            {translate("delete_selected")}
                           </Button>
                         )}
                       </div>
@@ -543,9 +545,10 @@ function ZoneGroup() {
                               setFilterModal(false);
                               addZoneHandleShow();
                             }}
-                            name="Add Zone Group "
+                            name="Add_Zone Group "
                           >
-                            <img src={addIconColor} alt="" /> Add Zone Group
+                            <img src={addIconColor} alt="" />{" "}
+                            {translate("Add_Zone_Group")}
                           </Button>
                         )}
                       </>
@@ -572,13 +575,13 @@ function ZoneGroup() {
               <div className="footer">
                 <div className="footer-left">
                   <p>
-                    Created by <button>Projaix</button>{" "}
+                    {translate("Created_by")} <button>{translate("Projaix")}</button>{" "}
                   </p>
                 </div>
                 <div className="footer-right">
-                  <Nav.Link>About</Nav.Link>
-                  <Nav.Link>Support</Nav.Link>
-                  <Nav.Link>Purchase</Nav.Link>
+                  <Nav.Link>{translate("About")}</Nav.Link>
+                  <Nav.Link>{translate("Support")}</Nav.Link>
+                  <Nav.Link>{translate("Purchase")}</Nav.Link>
                 </div>
               </div>
             </Col>
