@@ -139,6 +139,9 @@ const LayoutContainer = ({ children }) => {
   };
 
   const handleClickAway = (event) => {
+    if (event && event?.target?.localName === 'body') {
+      return;
+    }
 
     setActiveTab(null);
     setTimeout(() => {
