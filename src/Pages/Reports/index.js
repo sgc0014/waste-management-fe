@@ -310,6 +310,7 @@ export default function EnhancedTable() {
             <SummaryReport tabValue={tabValue}
               setTabValue={setTabValue} />
           </TabPanel>
+
           <TabPanel value={tabValue} index={1}>
             <MainReport tabValue={tabValue}
               setTabValue={setTabValue} />
@@ -318,6 +319,7 @@ export default function EnhancedTable() {
             <DetailedReport tabValue={tabValue}
               setTabValue={setTabValue} />
           </TabPanel>
+
 
         </Paper>
       </Box>
@@ -826,7 +828,7 @@ const ExpandMore = styled((props) => {
 }));
 
 export function TreeTable(props) {
-  const { row, onClick, isItemSelected, labelId, headCells, reportsData } = props;
+  const { row, onClick, isItemSelected, labelId, headCells, reportsData, noCheckbox } = props;
 
   const [expanded, setExpanded] = React.useState(false);
 
@@ -887,16 +889,17 @@ export function TreeTable(props) {
         key={row.name}
         selected={isItemSelected}
       >
-        <TableCell padding="checkbox">
-          <Checkbox
-            onClick={(event) => onClick(event, row.EVENT_ID ?? row.LIFT_ID)}
-            color="primary"
-            checked={isItemSelected}
-            inputProps={{
-              'aria-labelledby': labelId
-            }}
-          />
-        </TableCell>
+        {!noCheckbox &&
+          <TableCell padding="checkbox">
+            <Checkbox
+              onClick={(event) => onClick(event, row.EVENT_ID ?? row.LIFT_ID)}
+              color="primary"
+              checked={isItemSelected}
+              inputProps={{
+                'aria-labelledby': labelId
+              }}
+            />
+          </TableCell>}
         {headCells?.filter(el => el?.visible).map(head => (
           head?.id === 'EVENT_ID' ?
             <TableCell component="th" id={labelId} scope="row" padding="none">
