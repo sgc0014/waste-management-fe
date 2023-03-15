@@ -10,6 +10,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { addCity } from "../../Redux/Action/cityAction";
 import { validateCityDetails } from "../../helpers/Validation";
+import { translate } from "../../helpers/common";
 
 export const AddCityModal = ({ visibility, onHide }) => {
   const dispatch = useDispatch();
@@ -72,17 +73,17 @@ export const AddCityModal = ({ visibility, onHide }) => {
   return (
     <Modal className="new-wastemgmt-model" show={visibility} onHide={onHide}>
       <Modal.Header closeButton>
-        <Modal.Title>Add New City</Modal.Title>
+        <Modal.Title>{translate("Add_New_City")}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <Col lg={6}>
           <Form.Group className="mb-3" controlId="">
             <Form.Label>
-              City Name <span className="require-star">*</span>{" "}
+              {translate("City_Name")} <span className="require-star">*</span>{" "}
             </Form.Label>
             <Form.Control
               type="name"
-              placeholder="Search City"
+              placeholder={translate("Search_City")}
               onChange={(e) => setCityName(e.target.value)}
               value={CityName}
             />
@@ -92,11 +93,11 @@ export const AddCityModal = ({ visibility, onHide }) => {
         <Col lg={12}>
           <Form.Group className="mb-3" controlId="">
             <Form.Label>
-              Location <span className="require-star">*</span>{" "}
+              {translate("Location")} <span className="require-star">*</span>{" "}
             </Form.Label>
             <Form.Control
               type="name"
-              placeholder="Seach location"
+              placeholder={translate("Search_location")}
               onChange={(e) => handleCityName(e)}
               value={CityLocation}
             />
@@ -145,7 +146,7 @@ export const AddCityModal = ({ visibility, onHide }) => {
               <Col lg={12}>
                 <Form.Group className="mb-3" controlId="">
                   <Form.Label>
-                    Assign to Customer <span className="require-star">*</span>{" "}
+                    {translate("Assign_to_Customer")} <span className="require-star">*</span>{" "}
                   </Form.Label>
                   <CustomMultiSelect
                     options={CustomerOptions}
@@ -165,10 +166,10 @@ export const AddCityModal = ({ visibility, onHide }) => {
 
         <div className="model-footer-right">
           <Button className="btn-null" variant="" onClick={onHide}>
-            Cancel
+            {translate("Cancel")}
           </Button>
           <Button className="btn-fill" variant="" onClick={handleSaveCity}>
-            Create new city
+            {translate("Create_new_city")}
           </Button>
         </div>
       </Modal.Footer>

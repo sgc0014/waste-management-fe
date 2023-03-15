@@ -109,7 +109,7 @@ function EditLocationTypeModal(props) {
       onHide={props.onHide}
     >
       <Modal.Header closeButton>
-        <Modal.Title>{translate("Edit Location Type")} </Modal.Title>
+        <Modal.Title>{translate("Edit_Location_Type")} </Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <Form>

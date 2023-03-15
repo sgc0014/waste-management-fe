@@ -5,7 +5,7 @@ import spreadsheetIcon from "../../assets/images/spreadsheet-icon.png";
 import { Form } from "react-bootstrap";
 import { toast } from "react-toastify";
 import "../../Css/csv.css";
-import { downloadFileFrom } from "../../helpers/common";
+import { downloadFileFrom, translate } from "../../helpers/common";
 
 const UploadCSV = (props) => {
   function handleDrop(event, flag) {
@@ -33,12 +33,12 @@ const UploadCSV = (props) => {
       onHide={props?.onHide}
     >
       <Modal.Header closeButton>
-        <Modal.Title className="model_title">Import CSV File</Modal.Title>
+        <Modal.Title className="model_title">{translate("Import_CSV_File")}</Modal.Title>
       </Modal.Header>
 
       <Modal.Body>
         <div className="model_body_title">
-          <h4>Import file from computer</h4>
+          <h4>{translate("Import_file_from_computer")}</h4>
         </div>
         <div
           className="upload_file_box"
@@ -55,28 +55,29 @@ const UploadCSV = (props) => {
             />
           </Form.Group>
           <img src={uploadIcon} alt="" />
-          <h6>Select a file or drag and drop here</h6>
+          <h6>{translate("Select_a_file_or_drag_and_drop_here")}</h6>
           <p>
-            CSV file according to <b>sample spreadsheet template</b>
+            {translate("CSV_file_according_to")} <b>{translate("sample_spreadsheet_template")}</b>
           </p>
 
-          <Button className="upload_csv_button">Select File</Button>
+          <Button className="upload_csv_button">{translate("Select_File")}</Button>
         </div>
         <p
           className="spreadsheet_text"
           onClick={() => downloadFileFrom(props?.downloadURL)}
         >
-          First download sample spreadsheet template{" "}
+          {translate("First_download_sample_spreadsheet_template")}{" "}
           <img src={spreadsheetIcon} alt="" />
         </p>
       </Modal.Body>
       <Modal.Footer>
         <Button className="cancel_button" onClick={props?.onHide}>
-          Close
+          {translate("Close")}
         </Button>
         {/* <Button className="import_button" variant="" onClick={()=> props?.setNext()}>
           import
-        </Button> */}
+        </import { translate } from './../../helpers/common';
+Button> */}
       </Modal.Footer>
     </Modal>
   );

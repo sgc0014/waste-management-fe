@@ -1,6 +1,7 @@
 import { Button, Col, FloatingLabel, Form, Modal, Row } from "react-bootstrap";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { CheckIsItAccessible } from "../../Helper";
+import { translate } from "../../helpers/common";
 
 export const ViewAndEditZoneGroup = ({
   showViewModal,
@@ -29,7 +30,9 @@ export const ViewAndEditZoneGroup = ({
     >
       <Modal.Header closeButton>
         <Modal.Title>
-          {ActionType === "edit" ? "Edit" : "View"} New Zone Group
+          {ActionType === "edit"
+            ? translate("Edit_Zone_Group")
+            : "View Zone Group"}
         </Modal.Title>
       </Modal.Header>
       <Modal.Body>
@@ -38,7 +41,7 @@ export const ViewAndEditZoneGroup = ({
             <Col lg={6}>
               <Form.Group className="zone-type-name" controlId="">
                 <Form.Label>
-                  Location Group Name
+                  {translate("Location_Group_Name")}
                   <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Control
@@ -53,7 +56,7 @@ export const ViewAndEditZoneGroup = ({
 
             <Col lg={12}>
               <Form.Group className="mb-3" controlId="">
-                <Form.Label>Description </Form.Label>
+                <Form.Label>{translate("Description")} </Form.Label>
                 <FloatingLabel controlId="floatingTextarea2">
                   <Form.Control
                     as="textarea"
@@ -74,7 +77,7 @@ export const ViewAndEditZoneGroup = ({
                   controlId=""
                 >
                   <Form.Label>
-                    Add Zone(s)<span className="require-star">*</span>
+                    {translate("Add_Zone(s)")}<span className="require-star">*</span>
                   </Form.Label>
                   <CustomMultiSelect
                     options={zoneGorups}
@@ -91,7 +94,7 @@ export const ViewAndEditZoneGroup = ({
 
             {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12} className="my-3">
-                <Form.Label>Assign Customer(s)</Form.Label>
+                <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
                 <CustomMultiSelect
                   options={CustomersOptions}
                   displayValue="customer_name"
@@ -112,7 +115,7 @@ export const ViewAndEditZoneGroup = ({
             variant=""
             onClick={handleViewModalClose}
           >
-            Cancel
+            {translate("Cancel")}
           </Button>
         </div>
         <div className="model-footer-right">
@@ -123,7 +126,7 @@ export const ViewAndEditZoneGroup = ({
               handleLocationTypeGroupDelete(locationTypeGroupEditId)
             }
           >
-            Delete
+            {translate("Delete")}
           </Button>
           {ActionType === "edit" ? (
             <Button
@@ -131,7 +134,7 @@ export const ViewAndEditZoneGroup = ({
               variant=""
               onClick={handleUpdateZoneGroup}
             >
-              Save
+              {translate("Save")}
             </Button>
           ) : (
             <Button
@@ -141,7 +144,7 @@ export const ViewAndEditZoneGroup = ({
                 handleZoneGroupEdit("edit", locationTypeGroupEditId)
               }
             >
-              Edit
+              {translate("Edit")}
             </Button>
           )}
         </div>

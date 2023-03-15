@@ -1,6 +1,7 @@
 import { Button, Modal } from "react-bootstrap";
 import { useDispatch } from "react-redux";
 import { deleteCity } from "../../Redux/Action/cityAction";
+import { translate } from "../../helpers/common";
 
 export const DeleteCityModal = ({ visibility, onHide, ActionId }) => {
   const dispatch = useDispatch();
@@ -10,15 +11,15 @@ export const DeleteCityModal = ({ visibility, onHide, ActionId }) => {
   return (
     <Modal className="delete-location" show={visibility} onHide={onHide}>
       <Modal.Header closeButton>
-        <Modal.Title>Delete City</Modal.Title>
+        <Modal.Title>{("Delete_City")}</Modal.Title>
       </Modal.Header>
-      <Modal.Body>Are you sure you want to delete this City?</Modal.Body>
+      <Modal.Body>{translate("Are you sure you want to delete this City?")}</Modal.Body>
       <Modal.Footer>
         <Button variant="" className="btn-null" onClick={onHide}>
-          Cancel
+          {translate("Cancel")}
         </Button>
         <Button variant="" className="delete" onClick={DeleteCity}>
-          Delete
+          {translate("Delete")}
         </Button>
       </Modal.Footer>
     </Modal>
