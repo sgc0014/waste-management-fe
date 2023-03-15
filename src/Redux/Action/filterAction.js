@@ -767,15 +767,14 @@ export const filterReport =
           limit: 10
         }
         if (type === 'All' || type === "detailed") {
-          detailedResponse = await axios.get(`api/event_raw_list`, {
-            params: {
-              ...queryParams,
-              page: page ?? reportsData.page,
-              offset: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined
-            }
+          detailedResponse = await axios.post(`api/details_report`, {
+
+            ...queryParams,
+            page: page ?? reportsData.page,
+            offset: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined
           });
           detailed = {
             count: detailedResponse.data.count,
@@ -787,18 +786,21 @@ export const filterReport =
             cid: authState?.AuthData?.user_id ?? undefined
 
           }
+          dispatch(
+            filterReportSuccess({
+              detailed,
+            })
+          );
         }
 
         if (type === 'All' || type === "summary") {
-          summaryResponse = await axios.get(`api/event_raw_list`, {
-            params: {
-              ...queryParams,
-              page: page ?? reportsData.page,
-              offset: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined
-            }
+          summaryResponse = await axios.post(`api/summary_report`, {
+            ...queryParams,
+            page: page ?? reportsData.page,
+            offset: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined
           });
           summary = {
             count: summaryResponse.data.count,
@@ -810,6 +812,11 @@ export const filterReport =
             cid: authState?.AuthData?.user_id ?? undefined
 
           }
+          dispatch(
+            filterReportSuccess({
+              summary,
+            })
+          );
         }
         if (type === 'All' || type === "main") {
           mainResponse = await axios.get(`api/event_raw_list`, {
@@ -832,19 +839,15 @@ export const filterReport =
             cid: authState?.AuthData?.user_id ?? undefined
 
           }
+          dispatch(
+            filterReportSuccess({
+
+              main,
+            })
+          );
         }
 
 
-
-
-
-        dispatch(
-          filterReportSuccess({
-            detailed,
-            summary,
-            main,
-          })
-        );
       } catch (error) {
         console.log('error', error);
         dispatch(filterReportFail());

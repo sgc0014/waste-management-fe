@@ -413,7 +413,7 @@ export function EnhancedTableToolbar(props) {
     orderBy,
     rowsPerPage,
     tabValue,
-    setTabValue
+    setTabValue,
   } = props;
   const [allEvents1, setAllEvents1] = React.useState(false);
   const [allEvents2, setAllEvents2] = React.useState(false);
@@ -742,6 +742,7 @@ export function EnhancedTableToolbar(props) {
         sort={orderBy}
         rowsPerPage={rowsPerPage}
         detailedReports={detailedReports}
+        type={tabValue === 0 ? 'summary' : tabValue === 1 ? 'main' : 'detailed'}
       />
 
       {/* <Button variant="outlined" sx={{ ml: 2 }}
@@ -968,7 +969,7 @@ export function TreeTable(props) {
                   </StyledMenu>
                 </TableCell>
                 :
-                head?.id.includes('START') || head?.id.includes('END') ?
+                head?.id.includes('START_TIME') || head?.id.includes('END_TIME') || head?.id.includes('EVENT_START') || head?.id.includes('EVENT_END') ?
                   <TableCell align="right">{moment(row[head?.id]).format('YYYY-MM-DD, HH:mm:ss')}</TableCell>
 
                   :

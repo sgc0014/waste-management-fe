@@ -121,7 +121,8 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
   order,
   sort,
   rowsPerPage,
-  detailedReports
+  detailedReports,
+  type: reportType
 }) {
   const { group_by } = useSelector(state => state.filterReducer)
 
@@ -183,7 +184,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
     //   .filter(el => el?.visible).map(elem => elem?.id)
     let headers = []
 
-    if (detailedReports) {
+    if (reportType === 'detailed') {
       headers = [
         "LIFT_ID",
         "CITY",
@@ -198,7 +199,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         "MIDDLE_URL",
         "END_URL",
       ]
-    } else {
+    } else if (reportType === 'summary') {
 
       headers = [
         "EVENT_START",
@@ -224,6 +225,8 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         headers = ["CITY", "PLATE_ID", ...headers]
 
       }
+    } else {
+      headers = []
     }
     const finalQuery = {
       ...filterQueryParams,
@@ -241,7 +244,13 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
     }
 
     axios1
-      .post(detailedReports ? '/api/export_details_report' : '/api/export_summary_report',
+      .post(reportType === 'detailed' ?
+        '/api/export_details_report' :
+        reportType === 'summary' ?
+          '/api/export_summary_report'
+          :
+          '/api/export_docs_v2'
+        ,
         {
           ...finalQuery
         }

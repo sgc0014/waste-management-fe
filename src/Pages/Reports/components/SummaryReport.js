@@ -25,7 +25,7 @@ function SummaryReport({
       sortable: true,
       label: translate('License Plate ID'),
       visible: true,
-      sortKey: 'LICENSE_PLATE_ID'
+      sortKey: 'PLATE_ID'
     },
     {
       id: 'CITY',
@@ -39,7 +39,7 @@ function SummaryReport({
 
     },
     {
-      id: 'START_TIME',
+      id: 'EVENT_START',
       numeric: true,
       disablePadding: false,
       sortable: true,
@@ -74,7 +74,7 @@ function SummaryReport({
       id: 'POSITION_OPEN',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('Position Open'),
       visible: true,
       sortKey: 'POSITION_OPEN'
@@ -85,7 +85,7 @@ function SummaryReport({
       id: 'POSITION_CLOSE',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('Position Close'),
       visible: true,
       sortKey: 'POSITION_CLOSE'
@@ -93,102 +93,101 @@ function SummaryReport({
 
     },
     {
-      id: 'size_240_360',
+      id: 'SIZE_240_360',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: '240/360',
       visible: true,
-      sortKey: 'size_240_360'
+      sortKey: 'SIZE_240_360'
 
 
     },
     {
-      id: 'size_770_1100',
+      id: 'SIZE_770_1100',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: '770/1100',
       visible: true,
-      sortKey: 'size_770_1100'
+      sortKey: 'SIZE_770_1100'
 
 
     },
     {
-      id: 'color_green',
+      id: 'COLOR_GREEN',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: 'color_green',
       visible: true,
-      sortKey: 'color_green'
+      sortKey: 'COLOR_GREEN'
 
 
     },
     {
-      id: 'color_blue',
+      id: 'COLOR_BLUE',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: 'color_blue',
       visible: true,
-      sortKey: 'color_blue'
+      sortKey: 'COLOR_BLUE'
 
 
     },
     {
-      id: 'color_orange',
+      id: 'COLOR_ORANGE',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: 'color_orange',
       visible: true,
-      sortKey: 'color_orange'
+      sortKey: 'COLOR_ORANGE'
 
 
     },
     {
-      id: 'color_unknown',
+      id: 'COLOR_UNKNOWN',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: 'color_unknown',
       visible: true,
-      sortKey: 'color_unknown'
+      sortKey: 'COLOR_UNKNOWN'
 
 
     },
     {
-      id: 'capacity_0',
+      id: 'CAPACITY_0',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: 'capacity_0',
       visible: true,
-      sortKey: 'capacity_0'
+      sortKey: 'CAPACITY_0'
 
 
     },
     {
-      id: 'capacity_50',
+      id: 'CAPACITY_50',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: 'capacity_50',
       visible: true,
-      sortKey: 'capacity_50'
+      sortKey: 'CAPACITY_50'
 
 
     },
     {
-      id: 'capacity_100',
+      id: 'CAPACITY_100',
       numeric: true,
       disablePadding: false,
       sortable: false,
       label: 'capacity_100',
       visible: true,
-      sortKey: 'capacity_100'
-
+      sortKey: 'CAPACITY_100'
 
     },
   ]
@@ -214,9 +213,8 @@ function SummaryReport({
     selectBinPositionOptions,
     group_by
   } = useSelector((state) => state.filterReducer);
-
   const keyValues = Object.keys(reportsData?.data)
-  const rows = keyValues.map(key => reportsData?.data[key][0]) ?? [];
+  const rows = reportsData?.data ?? [];
 
   const authState = useSelector((state) => state.authReducer);
 
@@ -310,12 +308,12 @@ function SummaryReport({
     setOrderBy(property);
     setPage(1);
 
-    dispatch(filterReport(1, rowsPerPage, isAsc ? 'desc' : 'asc', property));
+    dispatch(filterReport(1, rowsPerPage, isAsc ? 'desc' : 'asc', property, 'summary'));
   };
 
   const handleSelectAllClick = (event) => {
     if (event.target.checked) {
-      const newSelected = rows.map((n) => n['EVENT_ID']);
+      const newSelected = rows.map((n) => n['LIFT_ID']);
 
       setSelected(uniq([...selected, ...newSelected]));
       return;
@@ -323,11 +321,11 @@ function SummaryReport({
     setSelected([]);
   };
 
-  const handleClick = (event, EVENT_ID) => {
-    const selectedIndex = selected.indexOf(EVENT_ID);
+  const handleClick = (event, LIFT_ID) => {
+    const selectedIndex = selected.indexOf(LIFT_ID);
     let newSelected = [];
     if (selectedIndex === -1) {
-      newSelected = newSelected.concat(selected, EVENT_ID);
+      newSelected = newSelected.concat(selected, LIFT_ID);
     } else if (selectedIndex === 0) {
       newSelected = newSelected.concat(selected.slice(1));
     } else if (selectedIndex === selected.length - 1) {
@@ -345,16 +343,16 @@ function SummaryReport({
   const handleChangePage = (event, newPage) => {
     newPage = newPage + 1;
     setPage(newPage);
-    dispatch(filterReport(newPage, rowsPerPage, order, orderBy));
+    dispatch(filterReport(newPage, rowsPerPage, order, orderBy, 'summary'));
   };
 
   const handleChangeRowsPerPage = (event) => {
     const newRowsPerPage = parseInt(event.target.value, 10);
     setRowsPerPage(newRowsPerPage);
     setPage(1);
-    dispatch(filterReport(1, newRowsPerPage, order, orderBy));
+    dispatch(filterReport(1, newRowsPerPage, order, orderBy, 'summary'));
   };
-
+  console.log('selected', selected)
   const isSelected = (name) => selected.indexOf(name) !== -1;
 
   return (
@@ -383,7 +381,7 @@ function SummaryReport({
           <EnhancedTableHead
             numSelected={selected.length}
             selected={selected}
-            reportsData={rows ? rows?.map(el => el?.EVENT_ID) : []}
+            reportsData={rows ? rows?.map(el => el?.LIFT_ID) : []}
 
             order={order}
             orderBy={orderBy}
@@ -394,14 +392,15 @@ function SummaryReport({
             setHeadCells={setHeadCells}
             page={page}
           />
+          {console.log("rows", rows)}
           <TableBody>
             {rows.map((row, index) => {
               return (
                 <TreeTable
-                  key={row['EVENT_ID']}
+                  key={row['LIFT_ID']}
                   row={row}
                   onClick={handleClick}
-                  isItemSelected={isSelected(row['EVENT_ID'])}
+                  isItemSelected={isSelected(row['LIFT_ID'])}
                   labelId={`enhanced-table-checkbox-${index}`}
                   headCells={headCells}
                   reportsData={reportsData?.data}
