@@ -3,6 +3,7 @@ import {
   GET_ALL_CONTAINER_POSITION,
   GET_ALL_CONTAINER_TYPE_SUCCESS,
   REMOVE_CONTAINER_TYPE,
+  UPDATE_CONATINER_TYPE
 } from "../../Redux/Action/types";
 
 const initialState = {
@@ -50,6 +51,19 @@ const containerReducer = (state = initialState, action) => {
         ...state,
         getAllContainerPosition: action.payload,
       };
+    case UPDATE_CONATINER_TYPE:
+       const newValue = action.payload
+       const newData =  state.getAllContainerType?.map(item => {
+           if(item.id === newValue.id)
+                return newValue
+           else {
+            return item
+           }     
+       })
+        return {
+          ...state,
+          getAllContainerType: newData,
+        };
 
     default:
       return state;

@@ -24,7 +24,11 @@ export const AddContainerType = async (data) => {
   return response;
 };
 
-export const getAllContainerPostion= async () =>{
-    const response = await axios.get(`container/getContainerPositions`);
-    return response;
+export const getAllContainerPostion = async () => {
+  return await axios.get(`container/getContainerPositions/`);
+};
+
+
+export const updateSingleContainerType = async (id,data) => {
+  return await axios.patch(`container/updateSingleContainerType/${id}/`,data)
 }
