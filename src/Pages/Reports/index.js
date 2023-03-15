@@ -744,7 +744,7 @@ export function EnhancedTableToolbar(props) {
         rowsPerPage={rowsPerPage}
         detailedReports={detailedReports}
         type={tabValue === 0 ? 'summary' : tabValue === 1 ? 'main' : 'detailed'}
-        altEvent={true}
+        altEvent={altEvent}
       />
 
       {/* <Button variant="outlined" sx={{ ml: 2 }}

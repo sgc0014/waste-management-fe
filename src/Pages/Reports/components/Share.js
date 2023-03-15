@@ -131,7 +131,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
   const [email, setEmail] = React.useState('');
   const [type, setType] = React.useState('xls');
 
-
+  console.log('altEvent', altEvent, rows)
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -231,7 +231,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
     }
     const finalQuery = {
       ...filterQueryParams,
-      event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
+      event_ids: (reportType !== 'summary' && finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
       export: allEvents ? 'queue' : undefined,
       offset: allEvents ? 500 : rows.length >= 500 ? 500 : rows.length,
       type: 'email',
