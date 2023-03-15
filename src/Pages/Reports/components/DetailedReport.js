@@ -22,7 +22,7 @@ function DetailedReport({
       numeric: false,
       disablePadding: true,
       sortable: false,
-      label: translate('Lift ID'),
+      label: translate('LIFT_ID'),
       visible: true,
       sortKey: 'LIFT_ID'
     },
@@ -31,7 +31,7 @@ function DetailedReport({
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('City'),
+      label: translate('CITY'),
       visible: true,
       sortKey: 'CITY'
 
@@ -42,7 +42,7 @@ function DetailedReport({
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('Zone'),
+      label: translate('ZONE'),
       visible: true,
       sortKey: 'ZONE'
 
@@ -53,7 +53,7 @@ function DetailedReport({
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('License Plate ID'),
+      label: translate('LICENSE_PLATE_ID'),
       visible: true,
       sortKey: 'LICENSE_PLATE_ID'
     },
@@ -62,7 +62,7 @@ function DetailedReport({
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('Event Start'),
+      label: translate('EVENT_START'),
       visible: true,
       sortKey: 'EVENT_START'
 
@@ -72,7 +72,7 @@ function DetailedReport({
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('Event End'),
+      label: translate('EVENT_END'),
       visible: true,
       sortKey: 'EVENT_END'
     },
@@ -82,7 +82,7 @@ function DetailedReport({
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('Address'),
+      label: translate('ADDRESS'),
       visible: true,
       sortKey: 'ADDRESS'
 
@@ -105,7 +105,7 @@ function DetailedReport({
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('Total Bins'),
+      label: translate('TOTAL_BINS'),
       visible: true,
       sortKey: 'TOTAL_BINS'
 
@@ -116,7 +116,7 @@ function DetailedReport({
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('Begin Url'),
+      label: translate('BEGIN_URL'),
       visible: true,
       sortKey: 'BEGIN_URL'
 
@@ -127,7 +127,7 @@ function DetailedReport({
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('Middle Url'),
+      label: translate('MIDDLE_URL'),
       visible: true,
       sortKey: 'MIDDLE_URL'
 
@@ -138,7 +138,7 @@ function DetailedReport({
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('End Url'),
+      label: translate('END_URL'),
       visible: true,
       sortKey: 'END_URL'
 
@@ -590,6 +590,7 @@ function DetailedReport({
         rowsPerPage={rowsPerPage}
         tabValue={tabValue}
         setTabValue={setTabValue}
+        altEvent={true}
       />
       <TableContainer>
         <Table

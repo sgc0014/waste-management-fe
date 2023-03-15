@@ -122,7 +122,8 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
   sort,
   rowsPerPage,
   detailedReports,
-  type: reportType
+  type: reportType,
+  altEvent = false
 }) {
   const { group_by } = useSelector(state => state.filterReducer)
 
@@ -141,7 +142,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
   };
   const sendData = async () => {
     const filterQueryParams = filterParamsData();
-    const rowsId = !selected.length && !!rows.length && rows.map(el => el?.EVENT_ID)
+    const rowsId = !selected.length && !!rows.length && rows.map(el => altEvent ? el?.LIFT_ID : el?.EVENT_ID)
 
     const finalEventId = !!selected.length
       ? selected.reduce(

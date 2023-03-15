@@ -22,7 +22,7 @@ function MainReport({
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('Lift ID'),
+      label: translate('EVENT_ID'),
       visible: true,
       sortKey: 'LIFT_ID'
     },
@@ -31,7 +31,7 @@ function MainReport({
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('License Plate ID'),
+      label: translate('LICENSE_PLATE_ID'),
       visible: true,
       sortKey: 'LICENSE_PLATE_ID'
     },
@@ -40,7 +40,7 @@ function MainReport({
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('Event Start'),
+      label: translate('EVENT_START'),
       visible: true,
       sortKey: 'EVENT_START'
 
@@ -50,7 +50,7 @@ function MainReport({
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('Event End'),
+      label: translate('EVENT_END'),
       visible: true,
       sortKey: 'EVENT_END'
     },
@@ -70,7 +70,7 @@ function MainReport({
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('Zone'),
+      label: translate('ZONE'),
       visible: true,
       sortKey: 'ZONE'
 
@@ -82,7 +82,7 @@ function MainReport({
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('Total Bins'),
+      label: translate('TOTAL_BINS'),
       visible: true,
       sortKey: 'TOTAL_BINS'
 
