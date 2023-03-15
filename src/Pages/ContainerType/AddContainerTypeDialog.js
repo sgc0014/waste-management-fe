@@ -4,45 +4,68 @@ import { CheckIsItAccessible } from "../../Helper";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { translate } from "../../helpers/common";
 import { useDispatch, useSelector } from "react-redux";
-import { Add_CONTAINER_TYPE, GET_ALL_CONTAINER_POSITION } from "../../Redux/Action/types";
-import { AddContainerType, getAllContainerPostion } from "../../API/Container/ContainerType";
+import {
+  Add_CONTAINER_TYPE,
+  GET_ALL_CONTAINER_POSITION,
+  GET_ALL_CONTAINER_TYPE_SUCCESS,
+} from "../../Redux/Action/types";
+import {
+  AddContainerType,
+  getAllContainer,
+  getAllContainerPostion,
+} from "../../API/Container/ContainerType";
 import { toast } from "react-toastify";
 
 export const AddContainerTypeDialog = (props) => {
-  const dispatch= useDispatch();
+  const dispatch = useDispatch();
   const [form, setForm] = useState({});
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
-  const { getAllContainerPosition } = useSelector((state) => state.containerReducer);
+  const { getAllContainerPosition } = useSelector(
+    (state) => state.containerReducer
+  );
   const [customerGroups, setCustomerGroups] = useState([]);
   const [positionGroups, setPositionGroups] = useState([]);
+  const [disableSave , setDisableSave] = useState(false)
   const onHandleChange = (name, value) => {
     setForm({ ...form, [name]: value });
   };
-  useEffect(()=>{
-    getAllContainerPostion().then((response) => {
-      dispatch({
-        type: GET_ALL_CONTAINER_POSITION,
-        action: response?.data?.results,
-      }).catch((error)=>{
+
+  const getAllContainerTypeList = () => {
+    getAllContainer(1)
+      .then((response) => {
+        dispatch({
+          type: GET_ALL_CONTAINER_TYPE_SUCCESS,
+          payload: response?.data?.results,
+        });
+      })
+      .catch((error) => {
         toast.error("Something went wrong. Please try again!!");
       });
-    });
-  },[])
+  };
+
   const onHandleSubmit = (type) => {
-    // dispatch({type: Add_CONTAINER_TYPE, payload: form})
+    setDisableSave(true)
+    //validate data
     AddContainerType(form)
-      .then((response) => {
+      .then(async (response) => {
+        await getAllContainerTypeList();
         toast.success("Successfully Container type added!!");
         if (type === "save") {
           setForm({});
+          setDisableSave(false)
           props?.onHide();
         } else {
           setForm({});
         }
       })
       .catch((error) => {
-        toast.error("Something went wrong. Please try again!!");
+        setDisableSave(false)
+        toast.error(
+          error?.response?.data?.detail ||
+            "Something went wrong. Please try again!!"
+        );
       });
+      setDisableSave(false)
   };
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setCustomerGroups(selectedCustomerList);
@@ -51,13 +74,6 @@ export const AddContainerTypeDialog = (props) => {
       (selectedCustomerDetails) => selectedCustomerDetails.id
     );
     setForm({ ...form, ["customer"]: customerIds });
-    // if (
-    //   customerIds.length > 0 &&
-    //   CheckIsItAccessible("assignCustomer", "customer")
-    // ) {
-    //   dispatch(getLocationTypesListByCustomer(customerIds.join(",")));
-    //   setLocationTypeData(allLocationType?.results);
-    // }
   };
   const handleAssignPosition = (selectedPositionList = []) => {
     setPositionGroups(selectedPositionList);
@@ -65,7 +81,7 @@ export const AddContainerTypeDialog = (props) => {
     const positionIds = getAllContainerPosition.map(
       (selectedPositionDetails) => selectedPositionDetails.id
     );
-    setForm({ ...form, ["position"]: positionIds });
+    setForm({ ...form, ["position"]: positionIds?.toString() });
   };
   return (
     <div
@@ -115,7 +131,7 @@ export const AddContainerTypeDialog = (props) => {
                         <Form.Label>Container Position</Form.Label>
                         <CustomMultiSelect
                           options={getAllContainerPosition}
-                          displayValue={"name"}
+                          displayValue={"title"}
                           selectedValues={positionGroups}
                           onSelect={(data) => handleAssignPosition(data)}
                           onRemove={(data) => handleAssignPosition(data)}
@@ -202,6 +218,7 @@ export const AddContainerTypeDialog = (props) => {
                 type="button"
                 className="btn-outline btn"
                 onClick={() => onHandleSubmit("save&another")}
+                disabled={disableSave}
               >
                 Save & Add Another
               </button>
@@ -209,6 +226,7 @@ export const AddContainerTypeDialog = (props) => {
                 type="button"
                 className="btn-fill btn"
                 onClick={() => onHandleSubmit("save")}
+                disabled={disableSave}
               >
                 Save
               </button>

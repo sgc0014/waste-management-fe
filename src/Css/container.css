@@ -40,6 +40,9 @@ li.week-item.active .week-link {
   font-size: 14px;
   line-height: 21px;
   color: #5E6278;
+  border-radius: 6.175px;
+  padding: 7px 15px;
+  border: 1px solid #7239EA;
 }
 ul.weekblock li a {
   border: none;
