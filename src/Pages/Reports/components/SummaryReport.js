@@ -404,7 +404,7 @@ function SummaryReport({
                   labelId={`enhanced-table-checkbox-${index}`}
                   headCells={headCells}
                   reportsData={reportsData?.data}
-
+                  noCheckbox={true}
                 />
               );
             })}
@@ -414,7 +414,7 @@ function SummaryReport({
       <TablePagination
         rowsPerPageOptions={[10, 25, 50]}
         component="div"
-        count={reportsData.count}
+        count={'many'}
         rowsPerPage={rowsPerPage}
         page={page - 1}
         onPageChange={handleChangePage}
