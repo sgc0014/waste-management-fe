@@ -1,8 +1,10 @@
 import axios from "../../axiosConfig";
 
-export const getAllContainerType = async (page) => {
+export const getAllContainer = async (page,pageSize) => {
   const response = await axios.get(
-    `container/allContainerType/?page=${page}&page_size=10`
+    page && pageSize
+      ? `container/allContainerType/?page=${page}&page_size=${pageSize}`
+      : `container/allContainerType/`
   );
   return response;
 };
@@ -24,7 +26,11 @@ export const AddContainerType = async (data) => {
   return response;
 };
 
-export const getAllContainerPostion= async () =>{
-    const response = await axios.get(`container/getContainerPositions`);
-    return response;
+export const getAllContainerPostion = async () => {
+  return await axios.get(`container/getContainerPositions/`);
+};
+
+
+export const updateSingleContainerType = async (id,data) => {
+  return await axios.patch(`container/updateSingleContainerType/${id}/`,data)
 }

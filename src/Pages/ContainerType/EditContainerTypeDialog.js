@@ -1,14 +1,58 @@
 import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { updateSingleContainerType } from "../../API/Container/ContainerType";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
+import { UPDATE_CONATINER_TYPE } from "../../Redux/Action/types";
+import { toast } from "react-toastify";
 
 export const EditContainerTypeDialog = (props) => {
-  const [form, setForm] = useState({});
+  const dispatch= useDispatch();
+  const [form, setForm] = useState(props?.form);
+  const [positionGroups, setPositionGroups] = useState([props?.form?.position]);
+  const { getAllContainerPosition } = useSelector(
+    (state) => state.containerReducer
+  );
+
   const onHandleChange = (name, value) => {
     setForm({ ...form, [name]: value });
   };
+
   const onHandleSubmit = (e) => {
     e.preventDefault();
-    console.log("From--->", form);
+    const customer = [];
+    form?.customer?.map((item) => customer.push(item.id));
+    const data = {
+      name: form?.name,
+      capacity: form?.capacity,
+      description: form?.description,
+      position: form?.position?.id,
+      customer: customer,
+    };
+    dispatch({
+      type: UPDATE_CONATINER_TYPE,
+      payload: form,
+    });
+    updateSingleContainerType(form?.id, data)
+    .catch( error => {
+      toast.error("Something went wrong. Please try again!!");
+      dispatch({
+        type: UPDATE_CONATINER_TYPE,
+        payload: props?.form,
+      });
+    });
+    props?.onHide()
+
   };
+
+  const handleAssignPosition = (selectedPositionList = []) => {
+    setPositionGroups(selectedPositionList);
+
+    const positionIds = getAllContainerPosition.map(
+      (selectedPositionDetails) => selectedPositionDetails.id
+    );
+    setForm({ ...form, ["position"]: positionIds?.toString() });
+  };
+
   return (
     <div
       role="dialog"
@@ -33,7 +77,7 @@ export const EditContainerTypeDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      Container Type Name*{" "}
+                      Container Type Name{" "}
                       <span className="require-star">*</span>{" "}
                     </label>
                     <input
@@ -49,7 +93,6 @@ export const EditContainerTypeDialog = (props) => {
                     />
                   </div>
                 </div>
-
                 <div className="row">
                   <div className="col-lg-6">
                     <div className="mb-3">
@@ -57,16 +100,12 @@ export const EditContainerTypeDialog = (props) => {
                         Container Position{" "}
                         <span className="require-star">*</span>{" "}
                       </label>
-                      <input
-                        name="position"
-                        placeholder="Name Here"
-                        type="text"
-                        id=""
-                        className="form-control"
-                        value={form?.position}
-                        onChange={(e) =>
-                          onHandleChange(e?.target?.name, e?.target?.value)
-                        }
+                      <CustomMultiSelect
+                        options={getAllContainerPosition}
+                        displayValue={"title"}
+                        selectedValues={positionGroups}
+                        onSelect={(data) => handleAssignPosition(data)}
+                        onRemove={(data) => handleAssignPosition(data)}
                       />
                     </div>
                   </div>
