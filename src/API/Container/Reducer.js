@@ -1,7 +1,11 @@
 import {
   Add_CONTAINER_TYPE,
   GET_ALL_CONTAINER_POSITION,
+  GET_ALL_CONTAINER_SUCCESS,
   GET_ALL_CONTAINER_TYPE_SUCCESS,
+  GET_ALL_OPERATIONAL_STATUS_SUCCESS,
+  GET_ALL_WASTE_FRACTIONS_SUCCESS,
+  GET_ALL_WORK_PLAN_SUCCESS,
   REMOVE_CONTAINER_TYPE,
   UPDATE_CONATINER_TYPE
 } from "../../Redux/Action/types";
@@ -9,6 +13,11 @@ import {
 const initialState = {
   getAllContainerType: [],
   getAllContainerTypePosition: [],
+  allContainers: [],
+  allWasteFractions: [],
+  allOperationalStatus: [],
+  allWorkPlan: [],
+  addContainer: []
 };
 
 const containerReducer = (state = initialState, action) => {
@@ -50,6 +59,26 @@ const containerReducer = (state = initialState, action) => {
       return {
         ...state,
         getAllContainerPosition: action.payload,
+      };
+    case GET_ALL_CONTAINER_SUCCESS:
+      return {
+        ...state,
+        allContainers: action.payload,
+      };
+    case GET_ALL_WASTE_FRACTIONS_SUCCESS:
+      return {
+        ...state,
+        allWasteFractions: action.payload,
+      };
+    case GET_ALL_OPERATIONAL_STATUS_SUCCESS:
+      return {
+        ...state,
+        allOperationalStatus: action.payload,
+      };
+    case GET_ALL_WORK_PLAN_SUCCESS:
+      return {
+        ...state,
+        allWorkPlan: action.payload,
       };
     case UPDATE_CONATINER_TYPE:
        const newValue = action.payload

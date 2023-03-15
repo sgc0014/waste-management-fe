@@ -1,0 +1,31 @@
+import axios from "../../axiosConfig";
+
+export const getAllContainers = async (page, pageSize) => {
+  const response = await axios.get(
+    page && pageSize
+      ? `container/allContainers/?page=${page}&page_size=${pageSize}`
+      : `container/allContainers/`
+  );
+  return response;
+};
+
+export const getAllWasteFractions = async () => {
+  const response = await axios.get(`container/getWasteFractions/`);
+  return response;
+};
+
+
+export const getAllOerationalStatus = async () => {
+  const response = await axios.get(`container/getOperationalStatus/`);
+  return response;
+};
+
+export const getAllWorkPlan = async () => {
+  const response = await axios.get(`container/getWorkPlans/`);
+  return response;
+};
+
+export const addContainer = async (data) => {
+  const response = await axios.post(`container/addContainer/`,data);
+  return response;
+};
