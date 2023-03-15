@@ -1,6 +1,6 @@
 import axios from "../../axiosConfig";
 
-export const getAllContainerType = async (page) => {
+export const getAllContainer = async (page) => {
   const response = await axios.get(
     `container/allContainerType/?page=${page}&page_size=10`
   );
