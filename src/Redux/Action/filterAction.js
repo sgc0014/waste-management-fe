@@ -736,7 +736,7 @@ export const fetchAverageFilterDataSuccess = (updatedDriver) => {
 };
 
 export const filterReport =
-  (page = 1, offset = 10, order = 'desc', sort = 'EVENT_START') =>
+  (page = 1, offset = 10, order = 'desc', sort = 'EVENT_START', type = 'All') =>
     async (dispatch, getState) => {
       const authState = getState().authReducer;
       const filterState = getState().filterReducer;
@@ -747,29 +747,107 @@ export const filterReport =
 
       try {
         const queryParams = filterQueryParams(authState, filterState);
+        let detailedResponse = {}, summaryResponse = {}, mainResponse = {};
+        let detailed = {
+          count: 0,
+          data: [],
+          page: 1,
+          limit: 10
+        }
+        let summary = {
+          count: 0,
+          data: [],
+          page: 1,
+          limit: 10
+        }
+        let main = {
+          count: 0,
+          data: [],
+          page: 1,
+          limit: 10
+        }
+        if (type === 'All' || type === "detailed") {
+          detailedResponse = await axios.post(`api/details_report`, {
 
-        const response = await axios.get(`api/event_raw_list`, {
-          params: {
             ...queryParams,
             page: page ?? reportsData.page,
             offset: offset ?? reportsData.limit,
             order,
             sort,
             cid: authState?.AuthData?.user_id ?? undefined
-          }
-        });
-
-        dispatch(
-          filterReportSuccess({
-            count: response.data.count,
-            data: response.data.data,
+          });
+          detailed = {
+            count: detailedResponse.data.count,
+            data: detailedResponse.data.data,
             page: page ?? reportsData.page,
             limit: offset ?? reportsData.limit,
             order,
             sort,
             cid: authState?.AuthData?.user_id ?? undefined
-          })
-        );
+
+          }
+          dispatch(
+            filterReportSuccess({
+              detailed,
+            })
+          );
+        }
+
+        if (type === 'All' || type === "summary") {
+          summaryResponse = await axios.post(`api/summary_report`, {
+            ...queryParams,
+            page: page ?? reportsData.page,
+            offset: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined
+          });
+          summary = {
+            count: summaryResponse.data.count,
+            data: summaryResponse.data.data,
+            page: page ?? reportsData.page,
+            limit: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined
+
+          }
+          dispatch(
+            filterReportSuccess({
+              summary,
+            })
+          );
+        }
+        if (type === 'All' || type === "main") {
+          mainResponse = await axios.get(`api/event_raw_list`, {
+            params: {
+              ...queryParams,
+              page: page ?? reportsData.page,
+              offset: offset ?? reportsData.limit,
+              order,
+              sort,
+              cid: authState?.AuthData?.user_id ?? undefined
+            }
+          });
+          main = {
+            count: mainResponse.data.count,
+            data: mainResponse.data.data,
+            page: page ?? reportsData.page,
+            limit: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined
+
+          }
+          dispatch(
+            filterReportSuccess({
+
+              main,
+            })
+          );
+        }
+
+
       } catch (error) {
         console.log('error', error);
         dispatch(filterReportFail());

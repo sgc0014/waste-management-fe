@@ -121,7 +121,9 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
   order,
   sort,
   rowsPerPage,
-  detailedReports
+  detailedReports,
+  type: reportType,
+  altEvent = false
 }) {
   const { group_by } = useSelector(state => state.filterReducer)
 
@@ -140,7 +142,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
   };
   const sendData = async () => {
     const filterQueryParams = filterParamsData();
-    const rowsId = !selected.length && !!rows.length && rows.map(el => el?.EVENT_ID)
+    const rowsId = !selected.length && !!rows.length && rows.map(el => altEvent ? el?.LIFT_ID : el?.EVENT_ID)
 
     const finalEventId = !!selected.length
       ? selected.reduce(
@@ -183,7 +185,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
     //   .filter(el => el?.visible).map(elem => elem?.id)
     let headers = []
 
-    if (detailedReports) {
+    if (reportType === 'detailed') {
       headers = [
         "LIFT_ID",
         "CITY",
@@ -198,7 +200,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         "MIDDLE_URL",
         "END_URL",
       ]
-    } else {
+    } else if (reportType === 'summary') {
 
       headers = [
         "EVENT_START",
@@ -224,6 +226,8 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         headers = ["CITY", "PLATE_ID", ...headers]
 
       }
+    } else {
+      headers = []
     }
     const finalQuery = {
       ...filterQueryParams,
@@ -241,7 +245,13 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
     }
 
     axios1
-      .post(detailedReports ? '/api/details_report' : '/api/summary_report',
+      .post(reportType === 'detailed' ?
+        '/api/export_details_report' :
+        reportType === 'summary' ?
+          '/api/export_summary_report'
+          :
+          '/api/export_docs_v2'
+        ,
         {
           ...finalQuery
         }
@@ -262,7 +272,6 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
       >
         {translate("Share")}
       </Button>
-      <ToastContainer />
       <SimpleDialog
         selectedValue={email}
         setSelectedValue={setEmail}
