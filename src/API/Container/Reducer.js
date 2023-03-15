@@ -1,21 +1,21 @@
 import {
   Add_CONTAINER_TYPE,
   GET_ALL_CONTAINER_POSITION,
-  GET_ALL_CONTAINER_SUCCESS,
+  GET_ALL_CONTAINER_TYPE_SUCCESS,
   REMOVE_CONTAINER_TYPE,
 } from "../../Redux/Action/types";
 
 const initialState = {
-  getAllContainer: [],
-  getAllContainerPosition: []
+  getAllContainerType: [],
+  getAllContainerTypePosition: []
 };
 
 const containerReducer = (state = initialState, action) => {
   switch (action.type) {
-    case GET_ALL_CONTAINER_SUCCESS:
+    case GET_ALL_CONTAINER_TYPE_SUCCESS:
       return {
         ...state,
-        getAllContainer: action.payload,
+        getAllContainerType: action.payload,
       };
 
     case Add_CONTAINER_TYPE:
@@ -23,26 +23,26 @@ const containerReducer = (state = initialState, action) => {
       const data = isMultiple ? [...action.payload] : [action.payload];
       return {
         ...state,
-        getAllContainer: [...state.getAllContainer, ...data],
+        getAllContainerType: [...state.getAllContainerType, ...data],
       };
 
     case REMOVE_CONTAINER_TYPE:
       const removeIsMultiple = Array.isArray(action.payload);
       let updatedValue = [];
       if (removeIsMultiple) {
-        state.getAllContainer?.map((item) => {
+        state.getAllContainerType?.map((item) => {
           if (!action.payload.includes(item?.id)) {
             updatedValue.push(item);
           }
         });
       } else {
-        updatedValue = state.getAllContainer?.filter((item) => {
+        updatedValue = state.getAllContainerType?.filter((item) => {
           return item?.id !== action.payload;
         });
       }
       return {
         ...state,
-        getAllContainer: updatedValue,
+        getAllContainerType: updatedValue,
       };
 
     case GET_ALL_CONTAINER_POSITION: 

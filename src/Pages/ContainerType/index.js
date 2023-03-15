@@ -9,7 +9,7 @@ import { ViewContainerTypeDialog } from "./ViewContainerTypeDialog.js";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import {
   DeleteSingleContainerType,
-  getAllContainerType,
+  getAllContainer,
 } from "../../API/Container/ContainerType.js";
 import { useDispatch, useSelector } from "react-redux";
 import CustomPagination from "../../CustomPagination.js";
@@ -17,7 +17,7 @@ import {
   Add_CONTAINER_TYPE,
   DELETE_SINGLE_CONTAINER_TYPE_SUCCESS,
   GET_ALL_CONTAINER_POSITION,
-  GET_ALL_CONTAINER_SUCCESS,
+  GET_ALL_CONTAINER_TYPE_SUCCESS,
   REMOVE_CONTAINER_TYPE,
 } from "../../Redux/Action/types.js";
 import { ToastContainer, toast } from "react-toastify";
@@ -28,7 +28,7 @@ const Test = () => {
   const dispatch = useDispatch();
   const [currentPage, setCurrentPage] = useState(1);
   const [singleContainerType, setSingleContainerTye]= useState({});
-  const { getAllContainer } = useSelector((state) => state.containerReducer);
+  const { getAllContainerType } = useSelector((state) => state.containerReducer);
   const [addContainerTypeDialogShow, setAddContainerTypeDialogShow] =
     useState(false);
   const [editContainerTypeDialogShow, setEditContainerTypeDialogShow] =
@@ -41,10 +41,10 @@ const Test = () => {
     dispatch(getAllCustomerNamesList());
   }, []);
   const getAllContainerTypeList = () => {
-    getAllContainerType(currentPage)
+    getAllContainer(currentPage)
       .then((response) => {
         dispatch({
-          type: GET_ALL_CONTAINER_SUCCESS,
+          type: GET_ALL_CONTAINER_TYPE_SUCCESS,
           payload: response?.data?.results,
         });
       })
@@ -53,7 +53,7 @@ const Test = () => {
       });
   };
   const onSingleDelete = (id) => {
-    const deletedData=getAllContainer?.find(item => item?.id===id); 
+    const deletedData=getAllContainerType?.find(item => item?.id===id); 
     dispatch({type: REMOVE_CONTAINER_TYPE, payload: id});
     DeleteSingleContainerType(id)
       .then((response) => {
@@ -165,7 +165,7 @@ const Test = () => {
                         </tr>
                       </thead>
                       <tbody>
-                        {getAllContainer?.map((item, index) => (
+                        {getAllContainerType?.map((item, index) => (
                           <tr>
                             <td>
                               <div className="table-check-box">
