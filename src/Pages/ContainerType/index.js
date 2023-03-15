@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Button, Col, Container, Dropdown, Nav, Row } from "react-bootstrap";
 import { CustomizedButton, Header } from "../../Components/index.js";
-
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import { CheckIsItAccessible } from "../../Helper.js";
 import { EditContainerTypeDialog } from "./EditContainerTypeDialog.js";
@@ -25,18 +24,21 @@ import { ToastContainer, toast } from "react-toastify";
 import { getAllCustomerNamesList } from "../../Redux/Action/userAction.js";
 import { AddContainerTypeDialog } from "./AddContainerTypeDialog.js";
 import DeleteAllContainerModal from "./DeleteAllContainerModal.js";
+import {
+  AddContainerType,
+  getAllContainerPostion,
+} from "../../API/Container/ContainerType";
 
 const Test = () => {
   const dispatch = useDispatch();
   const [currentPage, setCurrentPage] = useState(1);
-
   const [addContainerTypeDialogShow, setAddContainerTypeDialogShow] =
     useState(false);
   const [editContainerTypeDialogShow, setEditContainerTypeDialogShow] =
     useState(false);
   const [viewContainerTypeDialogShow, setViewContainerTypeDialogShow] =
     useState(false);
-  const [singleContainerType, setSingleContainerTye] = useState({});
+  const [singleContainerType, setSingleContainerType] = useState({});
   const { getAllContainerType } = useSelector(
     (state) => state.containerReducer
   );
@@ -104,6 +106,20 @@ const Test = () => {
         toast.error("Something went wrong. Please try again!!");
       });
   };
+
+  const setALLContainerPosition = async () => {
+    try {
+      const response =  await getAllContainerPostion();
+        dispatch({
+          type: GET_ALL_CONTAINER_POSITION,
+          payload: response?.data?.results,
+        })
+    }
+    catch(error) {
+      toast.error(error?.detail || "Something went wrong. Please try again!!")
+    }
+  };
+
   const onSingleDelete = (id) => {
     const deletedData = getAllContainerType?.find((item) => item?.id === id);
     dispatch({ type: REMOVE_CONTAINER_TYPE, payload: id });
@@ -149,6 +165,12 @@ const Test = () => {
       });
   };
 
+
+  const openEditContainerTypeModal = (data) => {
+    setALLContainerPosition();
+    setSingleContainerType(data);
+    setEditContainerTypeDialogShow(true);
+  };
   return (
     <LayoutContainer>
       <div className="cls dashboard-view">
@@ -231,6 +253,7 @@ const Test = () => {
                         className="btn btn-opacity"
                         onClick={() => {
                           setAddContainerTypeDialogShow(true);
+                          setALLContainerPosition();
                         }}
                         icon={addIconColor}
                         name={"Add Container Type"}
@@ -297,7 +320,7 @@ const Test = () => {
                                       href="#"
                                       onClick={() => {
                                         setViewContainerTypeDialogShow(true);
-                                        setSingleContainerTye(item);
+                                        setSingleContainerType(item);
                                       }}
                                     >
                                       View
@@ -309,7 +332,7 @@ const Test = () => {
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() =>
-                                        setEditContainerTypeDialogShow(true)
+                                        openEditContainerTypeModal(item)
                                       }
                                     >
                                       Edit{" "}
@@ -372,6 +395,7 @@ const Test = () => {
               {/* Edit Container Type start */}
               {editContainerTypeDialogShow && (
                 <EditContainerTypeDialog
+                  form={singleContainerType}
                   onHide={() => setEditContainerTypeDialogShow(false)}
                 />
               )}
