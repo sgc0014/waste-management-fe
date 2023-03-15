@@ -278,6 +278,7 @@ function MainReport({
         rowsPerPage={rowsPerPage}
         tabValue={tabValue}
         setTabValue={setTabValue}
+        
       />
       <TableContainer>
         <Table
