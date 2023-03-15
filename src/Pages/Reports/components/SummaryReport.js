@@ -2,11 +2,14 @@ import { Box, Table, TableBody, TableContainer, TablePagination } from '@mui/mat
 import { uniq } from 'lodash';
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux';
-import { EnhancedTableHead, TreeTable } from '..';
+import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from '..';
 import { translate } from '../../../helpers/common';
 import { filterReport } from '../../../Redux/Action/filterAction';
 
-function SummaryReport() {
+function SummaryReport({
+  tabValue,
+  setTabValue,
+}) {
   const [order, setOrder] = React.useState('desc');
   const [orderBy, setOrderBy] = React.useState('EVENT_START');
   const [selected, setSelected] = React.useState([]);
@@ -204,7 +207,9 @@ function SummaryReport() {
     selectBinColorOptions,
     selectBinSizeOptions,
     selectedCapacityOptions,
-    reportsData,
+    reportsData: {
+      summary: reportsData
+    },
     selectedMeasures,
     selectBinPositionOptions,
     group_by
@@ -354,6 +359,20 @@ function SummaryReport() {
 
   return (
     <Box >
+      <EnhancedTableToolbar
+        numSelected={selected.length}
+        rows={rows}
+        filterParamsData={filterParamsData}
+        headCells={headCells}
+        setHeadCells={setHeadCells}
+        selected={selected}
+        page={page}
+        order={order}
+        orderBy={orderBy}
+        rowsPerPage={rowsPerPage}
+        tabValue={tabValue}
+        setTabValue={setTabValue}
+      />
       <TableContainer>
         <Table
           sx={{ minWidth: 500 }}

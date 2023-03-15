@@ -241,7 +241,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
     }
 
     axios1
-      .post(detailedReports ? '/api/details_report' : '/api/summary_report',
+      .post(detailedReports ? '/api/export_details_report' : '/api/export_summary_report',
         {
           ...finalQuery
         }

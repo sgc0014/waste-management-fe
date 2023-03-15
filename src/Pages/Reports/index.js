@@ -206,14 +206,11 @@ export default function EnhancedTable() {
     selectBinColorOptions,
     selectBinSizeOptions,
     selectedCapacityOptions,
-    reportsData,
     selectedMeasures,
     selectBinPositionOptions,
     group_by
   } = useSelector((state) => state.filterReducer);
 
-  const keyValues = Object.keys(reportsData?.data)
-  const rows = keyValues.map(key => reportsData?.data[key][0]) ?? [];
 
   const authState = useSelector((state) => state.authReducer);
 
@@ -301,58 +298,6 @@ export default function EnhancedTable() {
 
   };
 
-  const handleRequestSort = async (event, property) => {
-    const isAsc = orderBy === property && order === 'asc';
-    setOrder(isAsc ? 'desc' : 'asc');
-    setOrderBy(property);
-    setPage(1);
-
-    dispatch(filterReport(1, rowsPerPage, isAsc ? 'desc' : 'asc', property));
-  };
-
-  const handleSelectAllClick = (event) => {
-    if (event.target.checked) {
-      const newSelected = rows.map((n) => n['EVENT_ID']);
-
-      setSelected(uniq([...selected, ...newSelected]));
-      return;
-    }
-    setSelected([]);
-  };
-
-  const handleClick = (event, EVENT_ID) => {
-    const selectedIndex = selected.indexOf(EVENT_ID);
-    let newSelected = [];
-    if (selectedIndex === -1) {
-      newSelected = newSelected.concat(selected, EVENT_ID);
-    } else if (selectedIndex === 0) {
-      newSelected = newSelected.concat(selected.slice(1));
-    } else if (selectedIndex === selected.length - 1) {
-      newSelected = newSelected.concat(selected.slice(0, -1));
-    } else if (selectedIndex > 0) {
-      newSelected = newSelected.concat(
-        selected.slice(0, selectedIndex),
-        selected.slice(selectedIndex + 1)
-      );
-    }
-
-    setSelected(uniq(newSelected));
-  };
-
-  const handleChangePage = (event, newPage) => {
-    newPage = newPage + 1;
-    setPage(newPage);
-    dispatch(filterReport(newPage, rowsPerPage, order, orderBy));
-  };
-
-  const handleChangeRowsPerPage = (event) => {
-    const newRowsPerPage = parseInt(event.target.value, 10);
-    setRowsPerPage(newRowsPerPage);
-    setPage(1);
-    dispatch(filterReport(1, newRowsPerPage, order, orderBy));
-  };
-
-  const isSelected = (name) => selected.indexOf(name) !== -1;
 
   // Avoid a layout jump when reaching the last page with empty rows.
   // const emptyRows = page > 1 ? Math.max(0, (1 + page) * rowsPerPage - rows.length) : 0;
@@ -360,28 +305,18 @@ export default function EnhancedTable() {
     <LayoutContainer>
       <Box sx={{ width: '100%' }}>
         <Paper sx={{ width: '100%', mb: 2 }}>
-          <EnhancedTableToolbar
-            numSelected={selected.length}
-            rows={rows}
-            filterParamsData={filterParamsData}
-            headCells={headCells}
-            setHeadCells={setHeadCells}
-            selected={selected}
-            page={page}
-            order={order}
-            orderBy={orderBy}
-            rowsPerPage={rowsPerPage}
-            tabValue={tabValue}
-            setTabValue={setTabValue}
-          />
+
           <TabPanel value={tabValue} index={0}>
-            <SummaryReport />
+            <SummaryReport tabValue={tabValue}
+              setTabValue={setTabValue} />
           </TabPanel>
           <TabPanel value={tabValue} index={1}>
-            <MainReport />
+            <MainReport tabValue={tabValue}
+              setTabValue={setTabValue} />
           </TabPanel>
           <TabPanel value={tabValue} index={2}>
-            <DetailedReport />
+            <DetailedReport tabValue={tabValue}
+              setTabValue={setTabValue} />
           </TabPanel>
 
         </Paper>
@@ -467,7 +402,7 @@ EnhancedTableHead.propTypes = {
   rowCount: PropTypes.number.isRequired
 };
 
-function EnhancedTableToolbar(props) {
+export function EnhancedTableToolbar(props) {
   const { numSelected,
     headCells,
     setHeadCells,
