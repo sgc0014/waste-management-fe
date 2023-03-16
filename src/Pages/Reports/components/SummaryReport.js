@@ -49,7 +49,7 @@ function SummaryReport({
       disablePadding: false,
       sortable: true,
       label: translate('PLATE_ID'),
-      visible: rows && Object.keys(rows[0]).includes('PLATE_ID'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('PLATE_ID') : true) ?? true,
       sortKey: 'PLATE_ID'
     },
     {
@@ -58,7 +58,7 @@ function SummaryReport({
       disablePadding: true,
       sortable: true,
       label: translate('CITY'),
-      visible: rows && Object.keys(rows[0]).includes('CITY'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('CITY') : true) ?? true,
       sortKey: 'CITY'
 
 
@@ -69,7 +69,7 @@ function SummaryReport({
       disablePadding: false,
       sortable: true,
       label: translate('EVENT_START'),
-      visible: rows && Object.keys(rows[0]).includes('EVENT_START'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('EVENT_START') : true) ?? true,
       sortKey: 'EVENT_START'
 
     },
@@ -79,7 +79,7 @@ function SummaryReport({
       disablePadding: false,
       sortable: false,
       label: translate('TOTAL_LIFTS'),
-      visible: rows && Object.keys(rows[0]).includes('TOTAL_LIFTS'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('TOTAL_LIFTS') : true) ?? true,
       sortKey: 'TOTAL_LIFTS'
 
 
@@ -90,7 +90,7 @@ function SummaryReport({
       disablePadding: false,
       sortable: false,
       label: translate('TOTAL_BINS'),
-      visible: rows && Object.keys(rows[0]).includes('TOTAL_BINS'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('TOTAL_BINS') : true) ?? true,
       sortKey: 'TOTAL_BINS'
 
 
@@ -101,7 +101,7 @@ function SummaryReport({
       disablePadding: false,
       sortable: true,
       label: translate('POSITION_OPEN'),
-      visible: rows && Object.keys(rows[0]).includes('POSITION_OPEN'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('POSITION_OPEN') : true) ?? true,
       sortKey: 'POSITION_OPEN'
 
 
@@ -112,7 +112,7 @@ function SummaryReport({
       disablePadding: false,
       sortable: true,
       label: translate('POSITION_CLOSE'),
-      visible: rows && Object.keys(rows[0]).includes('POSITION_CLOSE'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('POSITION_CLOSE') : true) ?? true,
       sortKey: 'POSITION_CLOSE'
 
 
@@ -123,7 +123,7 @@ function SummaryReport({
       disablePadding: false,
       sortable: true,
       label: '240/360',
-      visible: rows && Object.keys(rows[0]).includes('SIZE_240_360'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('SIZE_240_360') : true) ?? true,
       sortKey: 'SIZE_240_360'
 
 
@@ -134,7 +134,7 @@ function SummaryReport({
       disablePadding: false,
       sortable: true,
       label: '770/1100',
-      visible: rows && Object.keys(rows[0]).includes('SIZE_770_1100'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('SIZE_770_1100') : true) ?? true,
       sortKey: 'SIZE_770_1100'
 
 
@@ -145,7 +145,7 @@ function SummaryReport({
       disablePadding: false,
       sortable: true,
       label: translate('COLOR_GREEN'),
-      visible: rows && Object.keys(rows[0]).includes('COLOR_GREEN'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('COLOR_GREEN') : true) ?? true,
       sortKey: 'COLOR_GREEN'
 
 
@@ -156,7 +156,7 @@ function SummaryReport({
       disablePadding: false,
       sortable: true,
       label: translate('COLOR_BLUE'),
-      visible: rows && Object.keys(rows[0]).includes('COLOR_BLUE'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('COLOR_BLUE') : true) ?? true,
       sortKey: 'COLOR_BLUE'
 
 
@@ -167,7 +167,7 @@ function SummaryReport({
       disablePadding: false,
       sortable: true,
       label: translate('COLOR_ORANGE'),
-      visible: rows && Object.keys(rows[0]).includes('COLOR_ORANGE'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('COLOR_ORANGE') : true) ?? true,
       sortKey: 'COLOR_ORANGE'
 
 
@@ -178,7 +178,7 @@ function SummaryReport({
       disablePadding: false,
       sortable: true,
       label: translate('COLOR_UNKNOWN'),
-      visible: rows && Object.keys(rows[0]).includes('COLOR_UNKNOWN'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('COLOR_UNKNOWN') : true) ?? true,
       sortKey: 'COLOR_UNKNOWN'
 
 
@@ -189,7 +189,7 @@ function SummaryReport({
       disablePadding: false,
       sortable: true,
       label: translate('CAPACITY_0'),
-      visible: rows && Object.keys(rows[0]).includes('CAPACITY_0'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('CAPACITY_0') : true) ?? true,
       sortKey: 'CAPACITY_0'
 
 
@@ -200,7 +200,7 @@ function SummaryReport({
       disablePadding: false,
       sortable: true,
       label: translate('CAPACITY_50'),
-      visible: rows && Object.keys(rows[0]).includes('CAPACITY_50'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('CAPACITY_50') : true) ?? true,
       sortKey: 'CAPACITY_50'
 
 
@@ -211,7 +211,7 @@ function SummaryReport({
       disablePadding: false,
       sortable: false,
       label: translate('CAPACITY_100'),
-      visible: rows && Object.keys(rows[0]).includes('CAPACITY_100'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('CAPACITY_100') : true) ?? true,
       sortKey: 'CAPACITY_100'
 
     },

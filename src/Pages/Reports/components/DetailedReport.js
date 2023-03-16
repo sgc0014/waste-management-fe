@@ -41,7 +41,7 @@ function DetailedReport({
   } = useSelector((state) => state.filterReducer);
 
   const rows = reportsData?.data ?? [];
- 
+
   const [headCells, setHeadCells] = React.useState([
     {
       id: 'LIFT_ID',
@@ -49,7 +49,7 @@ function DetailedReport({
       disablePadding: true,
       sortable: false,
       label: translate('LIFT_ID'),
-      visible: rows && Object.keys(rows[0]).includes('LIFT_ID'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('LIFT_ID') : true) ?? true,
 
       sortKey: 'LIFT_ID'
     },
@@ -59,7 +59,7 @@ function DetailedReport({
       disablePadding: true,
       sortable: true,
       label: translate('CITY'),
-      visible: rows && Object.keys(rows[0]).includes('CITY'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('CITY') : true) ?? true,
 
       sortKey: 'CITY'
 
@@ -71,7 +71,7 @@ function DetailedReport({
       disablePadding: true,
       sortable: true,
       label: translate('ZONE'),
-      visible: rows && Object.keys(rows[0]).includes('ZONE'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('ZONE') : true) ?? true,
 
       sortKey: 'ZONE'
 
@@ -83,7 +83,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('LICENSE_PLATE_ID'),
-      visible: rows && Object.keys(rows[0]).includes('LICENSE_PLATE_ID'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('LICENSE_PLATE_ID') : true) ?? true,
 
       sortKey: 'LICENSE_PLATE_ID'
     },
@@ -93,7 +93,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('EVENT_START'),
-      visible: rows && Object.keys(rows[0]).includes('EVENT_START'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('EVENT_START') : true) ?? true,
 
       sortKey: 'EVENT_START'
 
@@ -104,7 +104,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('EVENT_END'),
-      visible: rows && Object.keys(rows[0]).includes('EVENT_END'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('EVENT_END') : true) ?? true,
 
       sortKey: 'EVENT_END'
     },
@@ -115,7 +115,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: false,
       label: translate('ADDRESS'),
-      visible: rows && Object.keys(rows[0]).includes('ADDRESS'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('ADDRESS') : true) ?? true,
 
       sortKey: 'ADDRESS'
 
@@ -127,7 +127,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: false,
       label: translate('GPS_LOCATION'),
-      visible: rows && Object.keys(rows[0]).includes('GPS_LOCATION'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('GPS_LOCATION') : true) ?? true,
 
       sortKey: 'GPS_LOCATION'
 
@@ -140,7 +140,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('TOTAL_BINS'),
-      visible: rows && Object.keys(rows[0]).includes('TOTAL_BINS'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('TOTAL_BINS') : true) ?? true,
 
       sortKey: 'TOTAL_BINS'
 
@@ -152,7 +152,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: false,
       label: translate('BEGIN_URL'),
-      visible: rows && Object.keys(rows[0]).includes('BEGIN_URL'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BEGIN_URL') : true) ?? true,
 
       sortKey: 'BEGIN_URL'
 
@@ -164,7 +164,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: false,
       label: translate('MIDDLE_URL'),
-      visible: rows && Object.keys(rows[0]).includes('MIDDLE_URL'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('MIDDLE_URL') : true) ?? true,
 
       sortKey: 'MIDDLE_URL'
 
@@ -176,7 +176,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: false,
       label: translate('END_URL'),
-      visible: rows && Object.keys(rows[0]).includes('END_URL'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('END_URL') : true) ?? true,
 
       sortKey: 'END_URL'
 
@@ -188,7 +188,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_POSITION_0'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_POSITION_0'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_POSITION_0') : true) ?? true,
 
       sortKey: 'BIN_POSITION_0'
 
@@ -200,7 +200,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_POSITION_1'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_POSITION_1'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_POSITION_1') : true) ?? true,
 
       sortKey: 'BIN_POSITION_1'
 
@@ -212,7 +212,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_POSITION_2'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_POSITION_2'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_POSITION_2') : true) ?? true,
 
       sortKey: 'BIN_POSITION_2'
 
@@ -224,7 +224,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_POSITION_3'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_POSITION_3'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_POSITION_3') : true) ?? true,
 
       sortKey: 'BIN_POSITION_3'
 
@@ -236,7 +236,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_POSITION_4'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_POSITION_4'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_POSITION_4') : true) ?? true,
 
       sortKey: 'BIN_POSITION_4'
 
@@ -248,7 +248,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_POSITION_5'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_POSITION_5'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_POSITION_5') : true) ?? true,
 
       sortKey: 'BIN_POSITION_5'
 
@@ -260,7 +260,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_COLOR_0'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_COLOR_0'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_COLOR_0') : true) ?? true,
 
       sortKey: 'BIN_COLOR_0'
 
@@ -272,7 +272,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_COLOR_1'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_COLOR_1'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_COLOR_1') : true) ?? true,
 
       sortKey: 'BIN_COLOR_1'
 
@@ -284,7 +284,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_COLOR_2'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_COLOR_2'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_COLOR_2') : true) ?? true,
 
       sortKey: 'BIN_COLOR_2'
 
@@ -296,7 +296,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_COLOR_3'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_COLOR_3'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_COLOR_3') : true) ?? true,
 
       sortKey: 'BIN_COLOR_3'
 
@@ -308,7 +308,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_COLOR_4'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_COLOR_4'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_COLOR_4') : true) ?? true,
 
       sortKey: 'BIN_COLOR_4'
 
@@ -320,7 +320,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_COLOR_5'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_COLOR_5'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_COLOR_5') : true) ?? true,
 
       sortKey: 'BIN_COLOR_5'
 
@@ -332,7 +332,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_CAPACITY_0'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_CAPACITY_0'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_CAPACITY_0') : true) ?? true,
 
       sortKey: 'BIN_CAPACITY_0'
 
@@ -344,7 +344,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_CAPACITY_1'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_CAPACITY_1'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_CAPACITY_1') : true) ?? true,
 
       sortKey: 'BIN_CAPACITY_1'
 
@@ -356,7 +356,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_CAPACITY_2'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_CAPACITY_2'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_CAPACITY_2') : true) ?? true,
 
       sortKey: 'BIN_CAPACITY_2'
 
@@ -368,7 +368,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_CAPACITY_3'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_CAPACITY_3'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_CAPACITY_3') : true) ?? true,
 
       sortKey: 'BIN_CAPACITY_3'
 
@@ -380,7 +380,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_CAPACITY_4'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_CAPACITY_4'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_CAPACITY_4') : true) ?? true,
 
       sortKey: 'BIN_CAPACITY_4'
 
@@ -392,7 +392,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_CAPACITY_5'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_CAPACITY_5'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_CAPACITY_5') : true) ?? true,
 
       sortKey: 'BIN_CAPACITY_5'
 
@@ -404,7 +404,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_SIZE_0'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_SIZE_0'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_SIZE_0') : true) ?? true,
 
       sortKey: 'BIN_SIZE_0'
 
@@ -416,7 +416,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_SIZE_1'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_SIZE_1'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_SIZE_1') : true) ?? true,
 
       sortKey: 'BIN_SIZE_1'
 
@@ -428,7 +428,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_SIZE_2'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_SIZE_2'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_SIZE_2') : true) ?? true,
 
       sortKey: 'BIN_SIZE_2'
 
@@ -440,7 +440,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_SIZE_3'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_SIZE_3'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_SIZE_3') : true) ?? true,
 
       sortKey: 'BIN_SIZE_3'
 
@@ -452,7 +452,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_SIZE_4'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_SIZE_4'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_SIZE_4') : true) ?? true,
 
       sortKey: 'BIN_SIZE_4'
 
@@ -464,7 +464,7 @@ function DetailedReport({
       disablePadding: false,
       sortable: true,
       label: translate('BIN_SIZE_5'),
-      visible: rows && Object.keys(rows[0]).includes('BIN_SIZE_5'),
+      visible: (rows && !!rows.length ? Object.keys(rows[0]).includes('BIN_SIZE_5') : true) ?? true,
 
       sortKey: 'BIN_SIZE_5'
 
