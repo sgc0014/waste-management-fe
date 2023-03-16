@@ -1,3 +1,4 @@
+import { Headset } from '@mui/icons-material';
 import { Table, TableBody, TableContainer, TablePagination } from '@mui/material';
 import { uniq } from 'lodash';
 import React from 'react'
@@ -591,6 +592,7 @@ function DetailedReport({
         tabValue={tabValue}
         setTabValue={setTabValue}
         altEvent={true}
+        headers={headCells.filter(head => head?.visible).map(el => el?.id)}
       />
       <TableContainer>
         <Table
