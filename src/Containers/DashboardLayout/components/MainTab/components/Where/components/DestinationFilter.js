@@ -317,7 +317,7 @@ const FavoriteSection = () => {
 };
 
 const FavoriteList = ({ dispatch, favorite, checkIfSelected, selectFavorite, handleDelete, getValueFromQueryString, formatMomentDate, returnLength, names }) => {
-
+  console.log('')
   const [schedule, setSchedule] = React.useState('Schedule to email');
 
   const handleChange = (event, favorite) => {
@@ -327,12 +327,20 @@ const FavoriteList = ({ dispatch, favorite, checkIfSelected, selectFavorite, han
     console.log(schedule, value)
     if (schedule === value) {
       setSchedule('Schedule to email');
+      dispatch(favoriteDashboard({
+        name: favorite?.name,
+        type: 'filter',
+        schedule_time: 'none',
+        update: true,
+        _id: favorite?._id
+
+      }, successMessage))
     } else {
       setSchedule(value)
       console.log(favorite, {
         name: favorite?.name,
         type: 'filter',
-        schedule_time: schedule,
+        schedule_time: value,
         update: true,
         _id: favorite?._id
 
@@ -340,7 +348,7 @@ const FavoriteList = ({ dispatch, favorite, checkIfSelected, selectFavorite, han
       dispatch(favoriteDashboard({
         name: favorite?.name,
         type: 'filter',
-        schedule_time: schedule,
+        schedule_time: value.includes('day') ? 'daily' : value.includes('week') ? 'weekly' : 'monthly',
         update: true,
         _id: favorite?._id
 
