@@ -32,6 +32,9 @@ const palette = {
   },
   grey5: {
     main: '#B5B5C3'
+  },
+  grey6: {
+    main: '#5E6278'
   }
 
 };

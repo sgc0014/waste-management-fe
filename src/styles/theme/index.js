@@ -23,6 +23,14 @@ export const appTheme = createTheme({
             borderRadius: '6.17px',
             fontFamily: 'Poppins',
             boxShadow: 'none'
+          }),
+          ...(ownerState.variant === 'contained' &&
+            ownerState.color === 'info' && {
+            backgroundColor: '#009EF7',
+            color: '#FFF',
+            borderRadius: '6.17px',
+            fontFamily: 'Poppins',
+            boxShadow: 'none'
           })
         })
       }
