@@ -83,6 +83,8 @@ const Container = loadable(() => import("../Pages/Container"));
 const ContainerGroup = loadable(() => import("../Pages/ContainerGroup"));
 const ContainerType = loadable(() => import("../Pages/ContainerType"));
 const DriverLogin = loadable(() => import('../Pages/DriverLogin'));
+const DriverDashboard = loadable(() => import('../Pages/DriverDashboard'));
+
 
 
 
@@ -169,6 +171,8 @@ export default function RoutesWrapper() {
           <Route path="/containerGroup" element={<ContainerGroup />} />
           <Route path="/containerType" element={<ContainerType />} />
           <Route path="/driver-login" element={<DriverLogin />} />
+          <Route path="/driver-dashboard" element={<DriverDashboard />} />
+
 
         </Route>
         <Route element={<PublicRoute isLoggedIn={isLoggedIn} />}>
