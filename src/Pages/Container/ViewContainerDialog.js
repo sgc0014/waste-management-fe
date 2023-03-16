@@ -1,9 +1,23 @@
 import React, { useEffect, useState } from "react";
 import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
+import Vector from "../../assets/images/Vector.png";
 export const ViewContainerDialog = (props) => {
-  const [coords, setCoords] = useState({});
-  const [address, setAddress] = useState("");
-  const [geofenceRadius, setGeofenceRadius] = useState(500);
+  const data = props?.data;
+  const coords = {
+    lat: data?.latitude,
+    lng: data?.longitude,
+  };
+  const address = data?.address;
+  const geofenceRadius = data?.geofence_radius;
+  const vehicle = [];
+  data?.vehicles?.forEach((element) => {
+    vehicle.push(element?.vehicle_name);
+  });
+  const customer = [];
+  data?.customer?.forEach((element) => {
+    customer.push(element?.customer_name);
+  });
+
   return (
     <div
       role="dialog"
@@ -36,7 +50,7 @@ export const ViewContainerDialog = (props) => {
                       readonly=""
                       id=""
                       className="form-control"
-                      value="B135"
+                      value={data?.container_id}
                     />
                   </div>
                 </div>
@@ -51,7 +65,7 @@ export const ViewContainerDialog = (props) => {
                       readonly=""
                       id=""
                       className="form-control"
-                      value="Surface - 660 L"
+                      value={data?.container_type?.name}
                     />
                   </div>
                 </div>
@@ -66,7 +80,7 @@ export const ViewContainerDialog = (props) => {
                       readonly=""
                       id=""
                       className="form-control"
-                      value="4545-4564-5646"
+                      value={data?.sensor_id}
                     />
                   </div>
                 </div>
@@ -81,7 +95,7 @@ export const ViewContainerDialog = (props) => {
                       readonly=""
                       id=""
                       className="form-control"
-                      value="Household"
+                      value={data?.waste_fraction?.title}
                     />
                   </div>
                 </div>
@@ -114,7 +128,7 @@ export const ViewContainerDialog = (props) => {
                         readonly=""
                         id=""
                         className="form-control"
-                        value="City"
+                        value={data?.city?.name}
                       />
                     </div>
                     <div className="mb-3">
@@ -127,7 +141,7 @@ export const ViewContainerDialog = (props) => {
                         readonly=""
                         id=""
                         className="form-control"
-                        value="Zone"
+                        value={data?.zone?.name}
                       />
                     </div>
                     <div className="mb-3">
@@ -141,7 +155,7 @@ export const ViewContainerDialog = (props) => {
                         readonly=""
                         id=""
                         className="form-control"
-                        value="Location"
+                        value={data?.location?.name}
                       />
                     </div>
                     <div className="mb-3">
@@ -155,7 +169,7 @@ export const ViewContainerDialog = (props) => {
                         readonly=""
                         id=""
                         className="form-control"
-                        value="Adress 43,56768"
+                        value={data?.address}
                       />
                     </div>
                   </div>
@@ -171,7 +185,7 @@ export const ViewContainerDialog = (props) => {
                       readonly=""
                       id=""
                       className="form-control"
-                      value="45GFHFFG,DSFSGRG, FSFSFSE"
+                      value={vehicle?.toString()}
                     />
                   </div>
                 </div>
@@ -186,7 +200,7 @@ export const ViewContainerDialog = (props) => {
                       readonly=""
                       id=""
                       className="form-control"
-                      value="Customer A"
+                      value={customer?.toString()}
                     />
                   </div>
                 </div>
@@ -219,7 +233,6 @@ export const ViewContainerDialog = (props) => {
                     </div>
                   </div>
                 </div>
-
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label" for="">
@@ -277,7 +290,7 @@ export const ViewContainerDialog = (props) => {
                       readonly=""
                       id=""
                       className="form-control"
-                      value="Available"
+                      value={data?.operational_status?.title}
                     />
                   </div>
                 </div>
@@ -297,14 +310,14 @@ export const ViewContainerDialog = (props) => {
                           readonly=""
                           id=""
                           className="form-control"
-                          value="Workplan B135 plan A"
+                          value={data?.work_plan?.title}
                         />
                       </div>
                     </div>
                     <div className="col-lg-6">
-                      <div className="working-schedule-text pt-3">
+                      <div className="working-schedule-text pt-4 mt-3">
                         <a href="#">
-                          <img src="src/assets/images/Vector (1).png" />
+                          <img src={Vector} style={{ height: "21px" }} />
                         </a>
                       </div>
                     </div>
@@ -317,25 +330,57 @@ export const ViewContainerDialog = (props) => {
                     </label>
                     <div className="col-lg-12">
                       <ul className="weekblock">
-                        <li className="week-item active">
-                          <span className="week-link">s</span>
+                        <li
+                          className={`week-item ${
+                            data?.collection_day?.includes("sunday") && "active"
+                          }`}
+                        >
+                          <span className="week-link">S</span>
                         </li>
-                        <li className="week-item active">
+                        <li
+                          className={`week-item ${
+                            data?.collection_day?.includes("monday") && "active"
+                          }`}
+                        >
                           <span className="week-link">M</span>
                         </li>
-                        <li className="week-item active">
+                        <li
+                          className={`week-item ${
+                            data?.collection_day?.includes("tuesday") &&
+                            "active"
+                          }`}
+                        >
                           <span className="week-link">T</span>
                         </li>
-                        <li className="week-item active">
+                        <li
+                          className={`week-item ${
+                            data?.collection_day?.includes("thursday") &&
+                            "active"
+                          }`}
+                        >
                           <span className="week-link">W</span>
                         </li>
-                        <li className="week-item active">
+                        <li
+                          className={`week-item ${
+                            data?.collection_day?.includes("thursday") &&
+                            "active"
+                          }`}
+                        >
                           <span className="week-link">T</span>
                         </li>
-                        <li className="week-item active">
+                        <li
+                          className={`week-item ${
+                            data?.collection_day?.includes("friday") && "active"
+                          }`}
+                        >
                           <span className="week-link">F</span>
                         </li>
-                        <li className="week-item active">
+                        <li
+                          className={`week-item ${
+                            data?.collection_day?.includes("saturday") &&
+                            "active"
+                          }`}
+                        >
                           <span className="week-link">S</span>
                         </li>
                       </ul>

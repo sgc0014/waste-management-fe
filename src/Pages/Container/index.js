@@ -21,9 +21,20 @@ import { EditContainerDialog } from "./EditContainerDialog.js";
 import { AddContainerDialog } from "./AddContainerDialog.js";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import csvUpload from "../../assets/images/csv-upload.svg";
-import { getAllContainers, getAllOerationalStatus, getAllWasteFractions, getAllWorkPlan } from "../../API/Container/Container.js";
+import {
+  getAllContainers,
+  getAllOerationalStatus,
+  getAllWasteFractions,
+  getAllWorkPlan,
+} from "../../API/Container/Container.js";
 import { useDispatch, useSelector } from "react-redux";
-import { GET_ALL_CONTAINER_SUCCESS, GET_ALL_CONTAINER_TYPE_SUCCESS, GET_ALL_OPERATIONAL_STATUS_SUCCESS, GET_ALL_WASTE_FRACTIONS_SUCCESS, GET_ALL_WORK_PLAN_SUCCESS } from "../../Redux/Action/types.js";
+import {
+  GET_ALL_CONTAINER_SUCCESS,
+  GET_ALL_CONTAINER_TYPE_SUCCESS,
+  GET_ALL_OPERATIONAL_STATUS_SUCCESS,
+  GET_ALL_WASTE_FRACTIONS_SUCCESS,
+  GET_ALL_WORK_PLAN_SUCCESS,
+} from "../../Redux/Action/types.js";
 import { ToastContainer, toast } from "react-toastify";
 import { getAllContainer } from "../../API/Container/ContainerType.js";
 import { getAllCities } from "../../Redux/Action/cityAction.js";
@@ -33,13 +44,15 @@ import { getAllCustomerNamesList } from "../../Redux/Action/userAction.js";
 import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
 
 const Test = () => {
-  const dispatch= useDispatch();
-  const [addContainerDialogShow, setAddContainerDialogShow ]= useState(false);
+  const dispatch = useDispatch();
+  const [addContainerDialogShow, setAddContainerDialogShow] = useState(false);
   const [editContainerDialogShow, setEditContainerDialogShow] = useState(false);
   const [viewContainerDialogShow, setViewContainerDialogShow] = useState(false);
+  const [singleContainer, setSingleContainer] = useState({});
   const { allContainers } = useSelector((state) => state.containerReducer);
-  useEffect(()=>{
-    getAllContainers(1, 10)
+
+  useEffect(() => {
+    getAllContainers(0, 10)
       .then((response) => {
         dispatch({
           type: GET_ALL_CONTAINER_SUCCESS,
@@ -49,7 +62,7 @@ const Test = () => {
       .catch((error) => {
         toast.error("Something went wrong. Please try again!!");
       });
-    getAllContainer(1,10)
+    getAllContainer(0, 10)
       .then((response) => {
         dispatch({
           type: GET_ALL_CONTAINER_TYPE_SUCCESS,
@@ -66,7 +79,7 @@ const Test = () => {
       .then((response) => {
         dispatch({
           type: GET_ALL_WASTE_FRACTIONS_SUCCESS,
-          payload: response?.data?.results
+          payload: response?.data?.results,
         });
       })
       .catch((error) => {
@@ -94,7 +107,7 @@ const Test = () => {
       });
     dispatch(getAllCustomerNamesList());
     dispatch(getAllVehicles());
-  },[])
+  }, []);
   return (
     <LayoutContainer>
       <div className="cls dashboard-view">
@@ -207,12 +220,12 @@ const Test = () => {
                                 />
                               </div>
                             </td>
-                            <td>{item?.location}</td>
+                            <td>{item?.location?.name}</td>
                             <td>{item?.container_type?.name}</td>
                             <td>
                               <p className="address-data">{item?.address}</p>
                               <span className="tabel-zone">
-                                {item?.zone}, {item?.city}
+                                {item?.zone?.name}, {item?.city?.name}
                               </span>
                             </td>
                             <td>{item?.sensor_id}</td>
@@ -221,16 +234,6 @@ const Test = () => {
                                 <span className="tableBadge-schedule badge">
                                   See update
                                 </span>
-                                {/* <div className="schedule-box">
-                                <ul>
-                                  <li>
-                                    Sunday : <span>22:00-12:00</span>
-                                  </li>
-                                  <li>
-                                    Monday : <span>09:00-11:00</span>
-                                  </li>
-                                </ul>
-                              </div> */}
                               </div>
                             </td>
                             <td>
@@ -245,9 +248,7 @@ const Test = () => {
                               </div>
                               <span className="tabel-zone">100%</span>
                             </td>
-                            <td>
-                              {item?.updated_at}
-                            </td>
+                            <td>{item?.updated_at}</td>
                             <td>
                               <Dropdown className="action-dropdown">
                                 <Dropdown.Toggle variant="" id="dropdown-basic">
@@ -255,19 +256,20 @@ const Test = () => {
                                   Action{" "}
                                 </Dropdown.Toggle>
                                 <Dropdown.Menu>
-                                  {CheckIsItAccessible("view", "location") ? (
+                                  {CheckIsItAccessible("view", "container") ? (
                                     <Dropdown.Item
                                       href="#"
-                                      onClick={() =>
-                                        setViewContainerDialogShow(true)
-                                      }
+                                      onClick={() => {
+                                        setViewContainerDialogShow(true);
+                                        setSingleContainer(item);
+                                      }}
                                     >
                                       View
                                     </Dropdown.Item>
                                   ) : (
                                     ""
                                   )}
-                                  {CheckIsItAccessible("change", "location") ? (
+                                  {CheckIsItAccessible("change", "container") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() =>
@@ -279,7 +281,7 @@ const Test = () => {
                                   ) : (
                                     ""
                                   )}
-                                  {CheckIsItAccessible("delete", "location") ? (
+                                  {CheckIsItAccessible("delete", "container") ? (
                                     <Dropdown.Item href="#">
                                       {" "}
                                       Delete
@@ -754,6 +756,8 @@ const Test = () => {
               {viewContainerDialogShow && (
                 <ViewContainerDialog
                   onHide={() => setViewContainerDialogShow(false)}
+                  data={singleContainer}
+                  openEditContainer= {() =>setEditContainerDialogShow(true)}
                 />
               )}
               {/* View Container  end*/}

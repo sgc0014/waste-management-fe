@@ -297,6 +297,7 @@ const setAllConatinersData = () => {
                     </label>
                     <div className="CustomMultiSelect_custom_select_box__Dw+CY">
                       <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
+                      {console.log("lol ujhydugsdad",address)}
                       <GoogleSearchBox
                         handleAddressCoords={handleAddressCoords}
                         address={address}
