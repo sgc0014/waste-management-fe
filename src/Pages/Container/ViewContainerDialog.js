@@ -404,7 +404,14 @@ export const ViewContainerDialog = (props) => {
               <button type="button" className="btn-outline btn">
                 Delete
               </button>
-              <button type="button" className="btn-fill btn">
+              <button
+                type="button"
+                className="btn-fill btn"
+                onClick={() => {
+                  props?.openEditContainer()
+                  props?.onHide()
+                }}
+              >
                 Edit
               </button>
             </div>
