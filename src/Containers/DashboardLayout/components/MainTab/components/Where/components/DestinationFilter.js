@@ -332,7 +332,8 @@ const FavoriteList = ({ dispatch, favorite, checkIfSelected, selectFavorite, han
         type: 'filter',
         schedule_time: 'none',
         update: true,
-        _id: favorite?._id
+        _id: favorite?._id,
+        is_enable: false
 
       }, successMessage))
     } else {
@@ -350,7 +351,9 @@ const FavoriteList = ({ dispatch, favorite, checkIfSelected, selectFavorite, han
         type: 'filter',
         schedule_time: value.includes('day') ? 'daily' : value.includes('week') ? 'weekly' : 'monthly',
         update: true,
-        _id: favorite?._id
+        _id: favorite?._id,
+        is_enable: true
+
 
       }, successMessage))
     }
