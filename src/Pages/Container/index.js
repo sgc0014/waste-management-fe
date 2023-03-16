@@ -21,9 +21,25 @@ import { EditContainerDialog } from "./EditContainerDialog.js";
 import { AddContainerDialog } from "./AddContainerDialog.js";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import csvUpload from "../../assets/images/csv-upload.svg";
-import { getAllContainers, getAllOerationalStatus, getAllWasteFractions, getAllWorkPlan } from "../../API/Container/Container.js";
+import {
+  DeleteSelectedContainer,
+  DeleteSingleContainer,
+  getAllContainers,
+  getAllOerationalStatus,
+  getAllWasteFractions,
+  getAllWorkPlan,
+} from "../../API/Container/Container.js";
 import { useDispatch, useSelector } from "react-redux";
-import { GET_ALL_CONTAINER_SUCCESS, GET_ALL_CONTAINER_TYPE_SUCCESS, GET_ALL_OPERATIONAL_STATUS_SUCCESS, GET_ALL_WASTE_FRACTIONS_SUCCESS, GET_ALL_WORK_PLAN_SUCCESS } from "../../Redux/Action/types.js";
+import {
+  Add_CONTAINER,
+  DELETE_SINGLE_CONTAINER_SUCCESS,
+  GET_ALL_CONTAINER_SUCCESS,
+  GET_ALL_CONTAINER_TYPE_SUCCESS,
+  GET_ALL_OPERATIONAL_STATUS_SUCCESS,
+  GET_ALL_WASTE_FRACTIONS_SUCCESS,
+  GET_ALL_WORK_PLAN_SUCCESS,
+  REMOVE_CONTAINER,
+} from "../../Redux/Action/types.js";
 import { ToastContainer, toast } from "react-toastify";
 import { getAllContainer } from "../../API/Container/ContainerType.js";
 import { getAllCities } from "../../Redux/Action/cityAction.js";
@@ -31,14 +47,23 @@ import { getZoneList } from "../../Redux/Action/zoneAction.js";
 import { getLocationDetail } from "../../Redux/Action/locationAction.js";
 import { getAllCustomerNamesList } from "../../Redux/Action/userAction.js";
 import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
+import DeleteAllContainerModal from "./DeleteAllContainerModal.js";
 
 const Test = () => {
-  const dispatch= useDispatch();
-  const [addContainerDialogShow, setAddContainerDialogShow ]= useState(false);
+  const dispatch = useDispatch();
+  const [addContainerDialogShow, setAddContainerDialogShow] = useState(false);
   const [editContainerDialogShow, setEditContainerDialogShow] = useState(false);
   const [viewContainerDialogShow, setViewContainerDialogShow] = useState(false);
+  const [CheckboxList, setCheckboxList] = useState([]);
+  const [buttonVisible, setbuttonVisible] = useState(false);
+  const [CheckboxListCount, setCheckboxListCount] = useState(0);
+  const [selectedContainer, setSelectedContainer] = useState([]);
   const { allContainers } = useSelector((state) => state.containerReducer);
-  useEffect(()=>{
+  const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
+  const [singleContainer, setSingleContainer] = useState({});
+  const handleMultipleDeleteModalClose = () =>
+    setShowMultipleDeleteModal(false);
+  useEffect(() => {
     getAllContainers(1, 10)
       .then((response) => {
         dispatch({
@@ -49,7 +74,7 @@ const Test = () => {
       .catch((error) => {
         toast.error("Something went wrong. Please try again!!");
       });
-    getAllContainer(1,10)
+    getAllContainer(1, 10)
       .then((response) => {
         dispatch({
           type: GET_ALL_CONTAINER_TYPE_SUCCESS,
@@ -66,7 +91,7 @@ const Test = () => {
       .then((response) => {
         dispatch({
           type: GET_ALL_WASTE_FRACTIONS_SUCCESS,
-          payload: response?.data?.results
+          payload: response?.data?.results,
         });
       })
       .catch((error) => {
@@ -94,7 +119,95 @@ const Test = () => {
       });
     dispatch(getAllCustomerNamesList());
     dispatch(getAllVehicles());
-  },[])
+  }, []);
+  useEffect(() => {
+    if (CheckboxList) {
+      let checkeduserList = 0;
+      let selectedContainer = [];
+      Object.keys(CheckboxList).forEach((key, i) => {
+        if (CheckboxList[key]) {
+          selectedContainer.push(parseInt(key));
+          checkeduserList++;
+        }
+      });
+      if (checkeduserList > 0) {
+        setCheckboxListCount(checkeduserList);
+        setSelectedContainer(selectedContainer);
+        setbuttonVisible(true);
+      } else {
+        setbuttonVisible(false);
+      }
+    } else {
+      setbuttonVisible(false);
+    }
+  }, [CheckboxList]);
+  const onSingleDelete = (id) => {
+    const deletedData = allContainers?.find((item) => item?.id === id);
+    dispatch({ type: REMOVE_CONTAINER, payload: id });
+    DeleteSingleContainer(id)
+      .then((response) => {
+        dispatch({
+          type: DELETE_SINGLE_CONTAINER_SUCCESS,
+          payload: response?.data?.results,
+        });
+        toast.success("Container delete successfully!!");
+      })
+      .catch((error) => {
+        console.log("error--->", error);
+        dispatch({
+          type: Add_CONTAINER,
+          payload: deletedData,
+        });
+        toast.error("Something went wrong. Please try again!!");
+      });
+  };
+  const handleSingleChecked = (e, id) => {
+    setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
+  };
+  const handleAllChange = (e) => {
+    let newDatas = [];
+    allContainers?.forEach((data) => {
+      if (data.disable_action === false) {
+        if (CheckboxList.length > 0) {
+          newDatas = CheckboxList?.forEach((Checkbox) => {
+            return { ...Checkbox, [data.id]: e.target.checked };
+          });
+        } else {
+          newDatas = { ...newDatas, [data.id]: e.target.checked };
+        }
+      }
+    });
+    setCheckboxList(newDatas);
+  };
+  const handleMultipleLocationDelete = () => {
+    const Ids = selectedContainer.join(",");
+    dispatch({ type: REMOVE_CONTAINER, payload: selectedContainer });
+    setShowMultipleDeleteModal(false);
+    setbuttonVisible(false);
+    setCheckboxList([]);
+    DeleteSelectedContainer(Ids)
+      .then((response) => {
+        dispatch({
+          type: DELETE_SINGLE_CONTAINER_SUCCESS,
+          payload: response?.data?.results,
+        });
+
+        toast.success("Container delete successfully!!");
+      })
+      .catch((error) => {
+        dispatch({
+          type: Add_CONTAINER,
+          payload: allContainers?.filter((item) =>
+            selectedContainer?.includes(item?.id)
+          ),
+        });
+        toast.error("Something went wrong. Please try again!!");
+      });
+  };
+  const openEditContainerModal = (data) => {
+    setSingleContainer(data);
+    setEditContainerDialogShow(true);
+  };
   return (
     <LayoutContainer>
       <div className="cls dashboard-view">
@@ -150,26 +263,43 @@ const Test = () => {
                       </button>
                     </div>
                   </div>
-                  <div className="table-top-right">
-                    <CustomizedButton
-                      variant=""
-                      className="btn btn-opacity"
-                      onClick={() => {
-                        setAddContainerDialogShow(true);
-                      }}
-                      icon={csvUpload}
-                      name={"Import from CSV"}
-                    />
-                    <CustomizedButton
-                      variant=""
-                      className="btn btn-opacity"
-                      onClick={() => {
-                        setAddContainerDialogShow(true);
-                      }}
-                      icon={addIconColor}
-                      name={"Add Container"}
-                    />
-                  </div>
+                  {buttonVisible ? (
+                    <div className="delete-items">
+                      <div>
+                        <span>{CheckboxListCount}</span> {"Selected"}
+                      </div>
+                      {CheckIsItAccessible("delete", "location") && (
+                        <Button
+                          className="btn-delete"
+                          variant=""
+                          onClick={() => setShowMultipleDeleteModal(true)}
+                        >
+                          Delete Selected
+                        </Button>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="table-top-right">
+                      <CustomizedButton
+                        variant=""
+                        className="btn btn-opacity"
+                        onClick={() => {
+                          setAddContainerDialogShow(true);
+                        }}
+                        icon={csvUpload}
+                        name={"Import from CSV"}
+                      />
+                      <CustomizedButton
+                        variant=""
+                        className="btn btn-opacity"
+                        onClick={() => {
+                          setAddContainerDialogShow(true);
+                        }}
+                        icon={addIconColor}
+                        name={"Add Container"}
+                      />
+                    </div>
+                  )}
                 </div>
                 <div className="dashboard-table location-table">
                   <div className="table-responsive">
@@ -182,6 +312,7 @@ const Test = () => {
                                 aria-label="option 1"
                                 type="checkbox"
                                 className="form-check-input"
+                                onChange={(e) => handleAllChange(e)}
                               />
                             </div>
                           </th>
@@ -204,15 +335,19 @@ const Test = () => {
                                   aria-label="option 1"
                                   type="checkbox"
                                   className="form-check-input"
+                                  onChange={(e) =>
+                                    handleSingleChecked(e, item.id)
+                                  }
+                                  checked={CheckboxList[item.id]}
                                 />
                               </div>
                             </td>
-                            <td>{item?.location}</td>
+                            <td>{item?.location?.name}</td>
                             <td>{item?.container_type?.name}</td>
                             <td>
                               <p className="address-data">{item?.address}</p>
                               <span className="tabel-zone">
-                                {item?.zone}, {item?.city}
+                                {item?.zone?.name}, {item?.city?.name}
                               </span>
                             </td>
                             <td>{item?.sensor_id}</td>
@@ -245,9 +380,7 @@ const Test = () => {
                               </div>
                               <span className="tabel-zone">100%</span>
                             </td>
-                            <td>
-                              {item?.updated_at}
-                            </td>
+                            <td>{item?.updated_at}</td>
                             <td>
                               <Dropdown className="action-dropdown">
                                 <Dropdown.Toggle variant="" id="dropdown-basic">
@@ -271,7 +404,7 @@ const Test = () => {
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() =>
-                                        setEditContainerDialogShow(true)
+                                        openEditContainerModal(item)
                                       }
                                     >
                                       Edit{" "}
@@ -280,7 +413,13 @@ const Test = () => {
                                     ""
                                   )}
                                   {CheckIsItAccessible("delete", "location") ? (
-                                    <Dropdown.Item href="#">
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() => {
+                                        onSingleDelete(item?.id);
+                                        // getAllContainerTypeList();
+                                      }}
+                                    >
                                       {" "}
                                       Delete
                                     </Dropdown.Item>
@@ -761,6 +900,7 @@ const Test = () => {
               {/* Edit Container start */}
               {editContainerDialogShow && (
                 <EditContainerDialog
+                  form={singleContainer}
                   onHide={() => setEditContainerDialogShow(false)}
                 />
               )}
@@ -793,6 +933,11 @@ const Test = () => {
           </Row>
         </Container>
       </div>
+      <DeleteAllContainerModal
+        ShowMultipleDeleteModal={ShowMultipleDeleteModal}
+        handleMultipleDeleteModalClose={handleMultipleDeleteModalClose}
+        handleMultipleLocationDelete={handleMultipleLocationDelete}
+      />
     </LayoutContainer>
   );
 };
