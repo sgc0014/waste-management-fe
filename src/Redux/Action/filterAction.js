@@ -964,6 +964,8 @@ export const favoriteDashboard =
 
       try {
         const power_filter_value = window.location.search.slice(1) //remove ? at begining
+        const queryParams = filterQueryParams(authState, filterState);
+
         let body = {};
         let edit = false;
         body['user_id'] = `${authState?.AuthData?.user_id}` ?? undefined;
@@ -992,7 +994,12 @@ export const favoriteDashboard =
           const { data } = await axios.put(`api/favourite_dashboard_filter/${favorite?._id}`,
             {
               name: body?.dashboard_name ?? body?.power_filter_name,
-              value: body?.dashboard_value ?? body?.power_filter_value
+              value: body?.dashboard_value ?? body?.power_filter_value,
+              email: authState?.AuthData?.email,
+              schedule_time: favData?.schedule_time,
+              type: 'email',
+              is_enable: favData?.is_enable,
+              ...queryParams
             }
           );
 
