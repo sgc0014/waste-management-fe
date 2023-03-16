@@ -236,7 +236,7 @@ const Test = () => {
                       <div>
                         <span>{CheckboxListCount}</span> {"Selected"}
                       </div>
-                      {CheckIsItAccessible("delete", "location") && (
+                      {CheckIsItAccessible("delete", "contenttype") && (
                         <Button
                           className="btn-delete"
                           variant=""
@@ -247,6 +247,7 @@ const Test = () => {
                       )}
                     </div>
                   ) : (
+                     CheckIsItAccessible("view", "contenttype") && 
                     <div className="table-top-right">
                       <CustomizedButton
                         variant=""
@@ -265,6 +266,7 @@ const Test = () => {
                         name={"Add Container Type"}
                       />
                     </div>
+                      
                   )}
                 </div>
                 <div className="dashboard-table location-table">
@@ -321,7 +323,7 @@ const Test = () => {
                                   Action{" "}
                                 </Dropdown.Toggle>
                                 <Dropdown.Menu>
-                                  {CheckIsItAccessible("view", "location") ? (
+                                  {CheckIsItAccessible("view", "contenttype") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
@@ -334,7 +336,7 @@ const Test = () => {
                                   ) : (
                                     ""
                                   )}
-                                  {CheckIsItAccessible("change", "location") ? (
+                                  {CheckIsItAccessible("change", "contenttype") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() =>
@@ -346,7 +348,7 @@ const Test = () => {
                                   ) : (
                                     ""
                                   )}
-                                  {CheckIsItAccessible("delete", "location") ? (
+                                  {CheckIsItAccessible("delete", "contenttype") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
