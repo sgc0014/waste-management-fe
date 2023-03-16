@@ -401,7 +401,8 @@ const filterReducer = (state = initialState, action) => {
     case FILTER_REPORT_FAIL:
       return {
         ...state,
-        loading: false
+        loading: false,
+        reportsData: initialState.reportsData
       };
 
     case FETCH_ZONE_POLYGON:

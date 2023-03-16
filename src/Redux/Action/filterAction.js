@@ -860,26 +860,7 @@ export const filterReport =
               order,
               sort,
               cid: authState?.AuthData?.user_id ?? undefined,
-              columns_headers: [
-                "LIFT_ID",
-                "LICENSE_PLATE_ID",
-                "EVENT_START",
-                "EVENT_END",
-                "CITY",
-                "ZONE",
-                "TOTAL_BINS",
-                "BIN_UUID",
-                "LIFT_STATUS",
-                "PIC_URL",
-                "BIN_POSITION",
-                "BIN_POSITION_URL",
-                "BIN_COLOR",
-                "BIN_COLOR_URL",
-                "BIN_SIZE",
-                "BIN_SIZE_URL",
-                "BIN_CAPACITY",
-                "BIN_CAPACITY_URL"
-              ]
+
             }
           });
           main = {
