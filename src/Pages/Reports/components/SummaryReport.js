@@ -370,6 +370,8 @@ function SummaryReport({
         rowsPerPage={rowsPerPage}
         tabValue={tabValue}
         setTabValue={setTabValue}
+        headers={headCells.filter(head => head?.visible).map(el => el?.id)}
+
       />
       <TableContainer>
         <Table

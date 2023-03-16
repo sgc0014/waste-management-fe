@@ -123,7 +123,8 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
   rowsPerPage,
   detailedReports,
   type: reportType,
-  altEvent = false
+  altEvent = false,
+  headers = []
 }) {
   const { group_by } = useSelector(state => state.filterReducer)
 
@@ -155,79 +156,67 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         :
         undefined;
 
-    // const headers = headCells.map(el => {
-    //   if (el?.id.includes('EVENT_ID')) {
-    //     return {
-    //       ...el,
-    //       id: 'LIFT_ID'
-    //     }
-    //   }
-    //   if (el?.id.includes('PLATE_ID')) {
-    //     return {
-    //       ...el,
-    //       id: 'LICENSE_PLATE_ID'
-    //     }
-    //   }
-    //   if (el?.id.includes('START_TIME')) {
-    //     return {
-    //       ...el,
-    //       id: 'EVENT_START'
-    //     }
-    //   }
-    //   if (el?.id.includes('END_TIME')) {
-    //     return {
-    //       ...el,
-    //       id: 'EVENT_END'
-    //     }
-    //   }
-    //   return el
-    // })
-    //   .filter(el => el?.visible).map(elem => elem?.id)
-    let headers = []
+
+    let finalHeaders = headers
 
     if (reportType === 'detailed') {
-      headers = [
-        "LIFT_ID",
-        "CITY",
-        "ZONE",
-        "LICENSE_PLATE_ID",
-        "EVENT_START",
-        "EVENT_END",
-        "ADDRESS",
-        "GPS_LOCATION",
-        "TOTAL_BINS",
-        "BEGIN_URL",
-        "MIDDLE_URL",
-        "END_URL",
-      ]
+      // headers = [
+      //   "LIFT_ID",
+      //   "CITY",
+      //   "ZONE",
+      //   "LICENSE_PLATE_ID",
+      //   "EVENT_START",
+      //   "EVENT_END",
+      //   "ADDRESS",
+      //   "GPS_LOCATION",
+      //   "TOTAL_BINS",
+      //   "BEGIN_URL",
+      //   "MIDDLE_URL",
+      //   "END_URL",
+      // ]
     } else if (reportType === 'summary') {
 
-      headers = [
-        "EVENT_START",
-        "TOTAL_LIFTS",
-        "TOTAL_BINS",
-        "POSITION_OPEN",
-        "POSITION_CLOSE",
-        "SIZE_240_360",
-        "SIZE_770_1100",
-        "COLOR_GREEN",
-        "COLOR_BLUE",
-        "COLOR_ORANGE",
-        "COLOR_UNKNOWN",
-        "CAPACITY_0",
-        "CAPACITY_50",
-        "CAPACITY_100",
-      ]
+      // headers = [
+      //   "EVENT_START",
+      //   "TOTAL_LIFTS",
+      //   "TOTAL_BINS",
+      //   "POSITION_OPEN",
+      //   "POSITION_CLOSE",
+      //   "SIZE_240_360",
+      //   "SIZE_770_1100",
+      //   "COLOR_GREEN",
+      //   "COLOR_BLUE",
+      //   "COLOR_ORANGE",
+      //   "COLOR_UNKNOWN",
+      //   "CAPACITY_0",
+      //   "CAPACITY_50",
+      //   "CAPACITY_100",
+      // ]
 
       if (group_by?.name?.toLowerCase()?.includes('vehicle')) {
 
-        headers = ["PLATE_ID", "CITY", ...headers]
+        finalHeaders = ["PLATE_ID", "CITY", ...headers]
       } else {
-        headers = ["CITY", "PLATE_ID", ...headers]
+        finalHeaders = ["CITY", "PLATE_ID", ...headers]
 
       }
     } else {
-      headers = []
+      console.log("headers", headers)
+      finalHeaders = [...headers.map(el => {
+        if (el?.includes('EVENT_ID')) {
+          return 'LIFT_ID'
+        }
+        if (el?.includes('PLATE_ID')) {
+          return 'LICENSE_PLATE_ID'
+        }
+        if (el?.includes('START_TIME')) {
+          return 'EVENT_START'
+        }
+        if (el?.includes('END_TIME')) {
+          return 'EVENT_END'
+        }
+        return el
+      })]
     }
     const finalQuery = {
       ...filterQueryParams,
@@ -240,7 +229,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
       page: 1,
       order,
       sort,
-      columns_headers: headers,
+      columns_headers: finalHeaders,
       isHebrew: localStorage.getItem('language') ? localStorage.getItem('language') === 'he' ? true : false : false
     }
 
