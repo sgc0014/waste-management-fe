@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from "react";
 import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
-import { useSelector } from "react-redux";
-import { Form } from "react-bootstrap";
+import { useDispatch, useSelector } from "react-redux";
+import { Col, Form } from "react-bootstrap";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
-import { addContainer } from "../../API/Container/Container";
+import { addContainer, getAllContainers } from "../../API/Container/Container";
 import { toast } from "react-toastify";
+import { translate } from "../../helpers/common";
+import { GET_ALL_CONTAINER_SUCCESS } from "../../Redux/Action/types";
 
 export const AddContainerDialog = (props) => {
   const [coords, setCoords] = useState({});
@@ -20,8 +22,8 @@ export const AddContainerDialog = (props) => {
   const [operationalStatus, setOperationalStatus] = useState([]);
   const [workPlan, setWorkPlan] = useState([]);
   const [customerGroups, setCustomerGroups] = useState([]);
-  const [dayName, setDayName]= useState([]);
-  const [vehicles, setVehicles]= useState([]);
+  const [dayName, setDayName] = useState([]);
+  const [vehicles, setVehicles] = useState([]);
   const { getAllContainerType } = useSelector(
     (state) => state.containerReducer
   );
@@ -33,7 +35,8 @@ export const AddContainerDialog = (props) => {
   const { allWasteFractions, allOperationalStatus, allWorkPlan } = useSelector(
     (state) => state.containerReducer
   );
-  console.log("allVehicle--->", allVehicle);
+  const dispatch= useDispatch();
+
   const onHandleChange = (name, value) => {
     setForm({ ...form, [name]: value });
   };
@@ -101,7 +104,7 @@ export const AddContainerDialog = (props) => {
     const customerIds = selectedCustomerList.map(
       (selectedCustomerDetails) => selectedCustomerDetails.id
     );
-    setForm({ ...form, ["customer"]: customerIds[0] });
+    setForm({ ...form, ["customer"]: customerIds });
   };
   const handleAssignVehicle = (selectedVehicleList = []) => {
     setVehicles(selectedVehicleList);
@@ -109,39 +112,51 @@ export const AddContainerDialog = (props) => {
     const VehicleIds = selectedVehicleList.map(
       (selectedVehicleDetails) => selectedVehicleDetails.id
     );
-    setForm({ ...form, ["vehicles"]: VehicleIds[0] });
+    setForm({ ...form, ["vehicles"]: VehicleIds });
   };
-  const onHandleDayName=(day)=>{
+  const onHandleDayName = (day) => {
     let Days = [...dayName];
-    if(Days.includes(day))
-    {
-      let index=Days.indexOf(day);
+    if (Days.includes(day)) {
+      let index = Days.indexOf(day);
       delete Days[index];
-      Days=Days.filter((item) => item!==null)
-    }
-    else
-    {
+      Days = Days.filter((item) => item !== null);
+    } else {
       Days.push(day);
     }
     setDayName(Days);
-    setForm({...form, ["collection_day"]: Days})
-  }
+    setForm({ ...form, ["collection_day"]: Days });
+  };
 
   const handleAddressCoords = (data) => {
     setAddress(data.address);
     setCoords({ lat: data.lat, lng: data.lng });
+    setForm({ ...form, latitude: data.lat, longitude: data.lng ,address : data.address});
   };
-  
-  const onSubmit=(e)=>{
-    e.preventDefault();
-    form["address"]=address;
-    addContainer(form).then((res)=>{
-      toast.success("Successfully Container added!!");
-      props?.onHide();
-    }).catch((err)=>{
-      toast.error("Something went wrong. Please try again!!");
+const setAllConatinersData = () => {
+  getAllContainers(1, 10)
+  .then((response) => {
+    dispatch({
+      type: GET_ALL_CONTAINER_SUCCESS,
+      payload: response?.data?.results,
     });
-  }
+  })
+  .catch((error) => {
+    toast.error("Something went wrong. Please try again!!");
+  });
+}
+  const onSubmit = (e) => {
+    e.preventDefault();
+    form.geofence_radius = geofenceRadius
+    addContainer(form)
+      .then((res) => {
+        setAllConatinersData()
+        toast.success("Successfully Container added!!");
+        props?.onHide();
+      })
+      .catch((err) => {
+        toast.error(err?.response?.data?.detail || "Something went wrong. Please try again!!");
+      });
+  };
   return (
     <div
       role="dialog"
@@ -187,6 +202,7 @@ export const AddContainerDialog = (props) => {
                       Type<span className="require-star">*</span>
                     </Form.Label>
                     <CustomMultiSelect
+                      singleSelect
                       options={getAllContainerType}
                       displayValue={"name"}
                       selectedValues={types}
@@ -219,6 +235,7 @@ export const AddContainerDialog = (props) => {
                       Waste Fraction<span className="require-star">*</span>
                     </Form.Label>
                     <CustomMultiSelect
+                      singleSelect
                       options={allWasteFractions}
                       displayValue={"title"}
                       selectedValues={wasteFractions}
@@ -233,6 +250,7 @@ export const AddContainerDialog = (props) => {
                       City<span className="require-star">*</span>
                     </Form.Label>
                     <CustomMultiSelect
+                      singleSelect
                       options={allCity?.results}
                       displayValue={"name"}
                       selectedValues={cities}
@@ -247,6 +265,7 @@ export const AddContainerDialog = (props) => {
                       Zone<span className="require-star">*</span>
                     </Form.Label>
                     <CustomMultiSelect
+                      singleSelect
                       options={allZone?.results}
                       displayValue={"name"}
                       selectedValues={zones}
@@ -261,6 +280,7 @@ export const AddContainerDialog = (props) => {
                       Location<span className="require-star">*</span>
                     </Form.Label>
                     <CustomMultiSelect
+                      singleSelect
                       options={allLocation?.results}
                       displayValue={"name"}
                       selectedValues={locations}
@@ -285,9 +305,33 @@ export const AddContainerDialog = (props) => {
                     </div>
                   </div>
                 </div>
-                <p className="map-container">
+                <Col lg={6} className="my-3">
+                  <Form.Label>{translate("Geofence_radius")}</Form.Label>
+                  <Form.Select
+                    value={geofenceRadius}
+                    onChange={(e) => {
+                      setGeofenceRadius(parseInt(e.target.value));
+                      setForm({
+                        ...form,
+                        geofence_radius: parseInt(e.target.value),
+                      });
+                    }}
+                  >
+                    <option value={500}>{translate("500_meters")}</option>
+                    <option value={1000}>{translate("1000_meters")}</option>
+                    <option value={1500}>{translate("1500_meters")}</option>
+                  </Form.Select>
+                </Col>
+                <Col lg={6} className="my-3">
+                  <p className="model-text-details">
+                    {translate(
+                      `The geofence radius is used to determine the location entries that are associated to this place.`
+                    )}
+                  </p>
+                </Col>
+                {/* <p className="map-container">
                   Drag n’ drop the pin on map to select address
-                </p>
+                </p> */}
                 <div className="map-view">
                   <div className="map-control">
                     <GoogleCustomMap
@@ -345,6 +389,7 @@ export const AddContainerDialog = (props) => {
                   <div className="mb-3">
                     <Form.Label>Operational Status</Form.Label>
                     <CustomMultiSelect
+                      singleSelect
                       options={allOperationalStatus}
                       displayValue={"title"}
                       selectedValues={operationalStatus}
@@ -363,6 +408,7 @@ export const AddContainerDialog = (props) => {
                       <div className="mb-3">
                         <Form.Label>Work Plan</Form.Label>
                         <CustomMultiSelect
+                          singleSelect
                           options={allWorkPlan}
                           displayValue={"title"}
                           selectedValues={workPlan}
@@ -385,71 +431,71 @@ export const AddContainerDialog = (props) => {
                       <ul className="weekblock">
                         <li
                           className={
-                            dayName.includes("Sunday")
+                            dayName.includes("sunday")
                               ? "week-item active"
                               : "week-item"
                           }
-                          onClick={() => onHandleDayName("Sunday")}
+                          onClick={() => onHandleDayName("sunday")}
                         >
                           <span className="week-link">s</span>
                         </li>
                         <li
                           className={
-                            dayName.includes("Monday")
+                            dayName.includes("monday")
                               ? "week-item active"
                               : "week-item"
                           }
-                          onClick={() => onHandleDayName("Monday")}
+                          onClick={() => onHandleDayName("monday")}
                         >
                           <span className="week-link">M</span>
                         </li>
                         <li
                           className={
-                            dayName.includes("Tuesday")
+                            dayName.includes("tuesday")
                               ? "week-item active"
                               : "week-item"
                           }
-                          onClick={() => onHandleDayName("Tuesday")}
+                          onClick={() => onHandleDayName("tuesday")}
                         >
                           <span className="week-link">T</span>
                         </li>
                         <li
                           className={
-                            dayName.includes("Wednesday")
+                            dayName.includes("wednesday")
                               ? "week-item active"
                               : "week-item"
                           }
-                          onClick={() => onHandleDayName("Wednesday")}
+                          onClick={() => onHandleDayName("wednesday")}
                         >
                           <span className="week-link">W</span>
                         </li>
                         <li
                           className={
-                            dayName.includes("Thursday")
+                            dayName.includes("thursday")
                               ? "week-item active"
                               : "week-item"
                           }
-                          onClick={() => onHandleDayName("Thursday")}
+                          onClick={() => onHandleDayName("thursday")}
                         >
                           <span className="week-link">T</span>
                         </li>
                         <li
                           className={
-                            dayName.includes("Friday")
+                            dayName.includes("friday")
                               ? "week-item active"
                               : "week-item"
                           }
-                          onClick={() => onHandleDayName("Friday")}
+                          onClick={() => onHandleDayName("friday")}
                         >
                           <span className="week-link">F</span>
                         </li>
                         <li
                           className={
-                            dayName.includes("Saturday")
+                            dayName.includes("saturday")
                               ? "week-item active"
                               : "week-item"
                           }
-                          onClick={() => onHandleDayName("Saturday")}
+                          onClick={() => onHandleDayName("saturday")}
                         >
                           <span className="week-link">S</span>
                         </li>
