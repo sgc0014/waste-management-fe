@@ -663,7 +663,7 @@ const Test = () => {
                       </tbody>
                     </table>
                   </div>
-                  <div className="row">
+                  {/* <div className="row">
                     <div className="col-lg-12">
                       <ul className="pagination">
                         <li className="page-item disabled">
@@ -746,7 +746,7 @@ const Test = () => {
                         </li>
                       </ul>
                     </div>
-                  </div>
+                  </div> */}
                 </div>
               </div>
               {/* =============================== */}
