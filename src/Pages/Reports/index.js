@@ -309,13 +309,12 @@ export default function EnhancedTable() {
             <SummaryReport tabValue={tabValue}
               setTabValue={setTabValue} />
           </TabPanel>
-
           <TabPanel value={tabValue} index={1}>
-            <MainReport tabValue={tabValue}
+            <DetailedReport tabValue={tabValue}
               setTabValue={setTabValue} />
           </TabPanel>
           <TabPanel value={tabValue} index={2}>
-            <DetailedReport tabValue={tabValue}
+            <MainReport tabValue={tabValue}
               setTabValue={setTabValue} />
           </TabPanel>
 
@@ -745,7 +744,7 @@ export function EnhancedTableToolbar(props) {
         sort={orderBy}
         rowsPerPage={rowsPerPage}
         detailedReports={detailedReports}
-        type={tabValue === 0 ? 'summary' : tabValue === 1 ? 'main' : 'detailed'}
+        type={tabValue === 0 ? 'summary' : tabValue === 1 ? 'detailed' : 'main'}
         altEvent={altEvent}
         headers={headers}
       />
