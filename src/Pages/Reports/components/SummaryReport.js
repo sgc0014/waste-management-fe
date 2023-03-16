@@ -373,6 +373,7 @@ function SummaryReport({
         tabValue={tabValue}
         setTabValue={setTabValue}
         headers={headCells.filter(head => head?.visible).map(el => el?.id)}
+        hidePageEvents={true}
 
       />
       <TableContainer>

@@ -417,7 +417,8 @@ export function EnhancedTableToolbar(props) {
     tabValue,
     setTabValue,
     altEvent,
-    headers=[]
+    headers = [],
+    hidePageEvents = false
   } = props;
   const [allEvents1, setAllEvents1] = React.useState(false);
   const [allEvents2, setAllEvents2] = React.useState(false);
@@ -708,7 +709,7 @@ export function EnhancedTableToolbar(props) {
         bgcolor={'black'}
         m={'0 8px'}>
       </Box>
-      <FormGroup>
+      {!hidePageEvents && <FormGroup>
         <Stack direction="row" spacing={1} alignItems="center">
           <Typography fontSize={'small'}> {translate("Page events")}</Typography>
 
@@ -731,7 +732,7 @@ export function EnhancedTableToolbar(props) {
 
 
         </Stack>
-      </FormGroup>
+      </FormGroup>}
 
       <Share allEvents={
         tabValue === 0 ?
