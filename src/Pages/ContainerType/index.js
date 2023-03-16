@@ -47,6 +47,7 @@ const Test = () => {
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
   const [CheckboxList, setCheckboxList] = useState([]);
   const [SelectedLocation, setSelectedContainer] = useState([]);
+  const [totalLengthContainer, setTotalLengthContainer] = useState(0);
 
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
@@ -94,13 +95,14 @@ const Test = () => {
     getAllContainerTypeList();
     dispatch(getAllCustomerNamesList());
   }, []);
-  const getAllContainerTypeList = () => {
-    getAllContainer(currentPage)
+  const getAllContainerTypeList = (page) => {
+    getAllContainer(page ?? currentPage, 10)
       .then((response) => {
         dispatch({
           type: GET_ALL_CONTAINER_TYPE_SUCCESS,
           payload: response?.data?.results,
         });
+        setTotalLengthContainer(response?.data?.total);
       })
       .catch((error) => {
         toast.error("Something went wrong. Please try again!!");
@@ -109,14 +111,13 @@ const Test = () => {
 
   const setALLContainerPosition = async () => {
     try {
-      const response =  await getAllContainerPostion();
-        dispatch({
-          type: GET_ALL_CONTAINER_POSITION,
-          payload: response?.data?.results,
-        })
-    }
-    catch(error) {
-      toast.error(error?.detail || "Something went wrong. Please try again!!")
+      const response = await getAllContainerPostion();
+      dispatch({
+        type: GET_ALL_CONTAINER_POSITION,
+        payload: response?.data?.results,
+      });
+    } catch (error) {
+      toast.error(error?.detail || "Something went wrong. Please try again!!");
     }
   };
 
@@ -138,6 +139,12 @@ const Test = () => {
         });
         toast.error("Something went wrong. Please try again!!");
       });
+  };
+  const handlePageChange = (page) => {
+    if (page !== currentPage) {
+      setCurrentPage(page);
+      getAllContainerTypeList(page);
+    }
   };
   const handleMultipleLocationDelete = () => {
     const Ids = SelectedLocation.join(",");
@@ -164,7 +171,6 @@ const Test = () => {
         toast.error("Something went wrong. Please try again!!");
       });
   };
-
 
   const openEditContainerTypeModal = (data) => {
     setALLContainerPosition();
@@ -369,17 +375,17 @@ const Test = () => {
                       </tbody>
                     </table>
                   </div>
-                  {/* <Row>
+                  <Row style={{ display: "flex-end" }}>
                     <Col lg={12}>
                       <CustomPagination
                         className="pagination-bar"
                         currentPage={currentPage}
-                        totalCount={total}
-                        pageSize={PageSize}
+                        totalCount={totalLengthContainer}
+                        pageSize={10}
                         onPageChange={(page) => handlePageChange(page)}
                       />
                     </Col>
-                  </Row> */}
+                  </Row>
                 </div>
               </div>
               {/* ============================== */}
@@ -387,6 +393,7 @@ const Test = () => {
               {addContainerTypeDialogShow && (
                 <AddContainerTypeDialog
                   onHide={() => setAddContainerTypeDialogShow(false)}
+                  setCurrentPage={setCurrentPage}
                 />
               )}
               <ToastContainer />
