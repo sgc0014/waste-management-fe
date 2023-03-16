@@ -16,182 +16,7 @@ function SummaryReport({
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
-  const [headCells, setHeadCells] = React.useState([
 
-    {
-      id: 'PLATE_ID',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('PLATE_ID'),
-      visible: true,
-      sortKey: 'PLATE_ID'
-    },
-    {
-      id: 'CITY',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('CITY'),
-      visible: true,
-      sortKey: 'CITY'
-
-
-    },
-    {
-      id: 'EVENT_START',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('EVENT_START'),
-      visible: true,
-      sortKey: 'EVENT_START'
-
-    },
-    {
-      id: 'TOTAL_LIFTS',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('TOTAL_LIFTS'),
-      visible: true,
-      sortKey: 'TOTAL_LIFTS'
-
-
-    },
-    {
-      id: 'TOTAL_BINS',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('TOTAL_BINS'),
-      visible: true,
-      sortKey: 'TOTAL_BINS'
-
-
-    },
-    {
-      id: 'POSITION_OPEN',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('POSITION_OPEN'),
-      visible: true,
-      sortKey: 'POSITION_OPEN'
-
-
-    },
-    {
-      id: 'POSITION_CLOSE',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('POSITION_CLOSE'),
-      visible: true,
-      sortKey: 'POSITION_CLOSE'
-
-
-    },
-    {
-      id: 'SIZE_240_360',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: '240/360',
-      visible: true,
-      sortKey: 'SIZE_240_360'
-
-
-    },
-    {
-      id: 'SIZE_770_1100',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: '770/1100',
-      visible: true,
-      sortKey: 'SIZE_770_1100'
-
-
-    },
-    {
-      id: 'COLOR_GREEN',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('COLOR_GREEN'),
-      visible: true,
-      sortKey: 'COLOR_GREEN'
-
-
-    },
-    {
-      id: 'COLOR_BLUE',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('COLOR_BLUE'),
-      visible: true,
-      sortKey: 'COLOR_BLUE'
-
-
-    },
-    {
-      id: 'COLOR_ORANGE',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('COLOR_ORANGE'),
-      visible: true,
-      sortKey: 'COLOR_ORANGE'
-
-
-    },
-    {
-      id: 'COLOR_UNKNOWN',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('COLOR_UNKNOWN'),
-      visible: true,
-      sortKey: 'COLOR_UNKNOWN'
-
-
-    },
-    {
-      id: 'CAPACITY_0',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('CAPACITY_0'),
-      visible: true,
-      sortKey: 'CAPACITY_0'
-
-
-    },
-    {
-      id: 'CAPACITY_50',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('CAPACITY_50'),
-      visible: true,
-      sortKey: 'CAPACITY_50'
-
-
-    },
-    {
-      id: 'CAPACITY_100',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('CAPACITY_100'),
-      visible: true,
-      sortKey: 'CAPACITY_100'
-
-    },
-  ]
-  )
 
 
   const {
@@ -215,6 +40,183 @@ function SummaryReport({
   } = useSelector((state) => state.filterReducer);
   const keyValues = Object.keys(reportsData?.data)
   const rows = reportsData?.data ?? [];
+
+  const [headCells, setHeadCells] = React.useState([
+
+    {
+      id: 'PLATE_ID',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('PLATE_ID'),
+      visible: rows && Object.keys(rows[0]).includes('PLATE_ID'),
+      sortKey: 'PLATE_ID'
+    },
+    {
+      id: 'CITY',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate('CITY'),
+      visible: rows && Object.keys(rows[0]).includes('CITY'),
+      sortKey: 'CITY'
+
+
+    },
+    {
+      id: 'EVENT_START',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('EVENT_START'),
+      visible: rows && Object.keys(rows[0]).includes('EVENT_START'),
+      sortKey: 'EVENT_START'
+
+    },
+    {
+      id: 'TOTAL_LIFTS',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('TOTAL_LIFTS'),
+      visible: rows && Object.keys(rows[0]).includes('TOTAL_LIFTS'),
+      sortKey: 'TOTAL_LIFTS'
+
+
+    },
+    {
+      id: 'TOTAL_BINS',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('TOTAL_BINS'),
+      visible: rows && Object.keys(rows[0]).includes('TOTAL_BINS'),
+      sortKey: 'TOTAL_BINS'
+
+
+    },
+    {
+      id: 'POSITION_OPEN',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('POSITION_OPEN'),
+      visible: rows && Object.keys(rows[0]).includes('POSITION_OPEN'),
+      sortKey: 'POSITION_OPEN'
+
+
+    },
+    {
+      id: 'POSITION_CLOSE',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('POSITION_CLOSE'),
+      visible: rows && Object.keys(rows[0]).includes('POSITION_CLOSE'),
+      sortKey: 'POSITION_CLOSE'
+
+
+    },
+    {
+      id: 'SIZE_240_360',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: '240/360',
+      visible: rows && Object.keys(rows[0]).includes('SIZE_240_360'),
+      sortKey: 'SIZE_240_360'
+
+
+    },
+    {
+      id: 'SIZE_770_1100',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: '770/1100',
+      visible: rows && Object.keys(rows[0]).includes('SIZE_770_1100'),
+      sortKey: 'SIZE_770_1100'
+
+
+    },
+    {
+      id: 'COLOR_GREEN',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('COLOR_GREEN'),
+      visible: rows && Object.keys(rows[0]).includes('COLOR_GREEN'),
+      sortKey: 'COLOR_GREEN'
+
+
+    },
+    {
+      id: 'COLOR_BLUE',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('COLOR_BLUE'),
+      visible: rows && Object.keys(rows[0]).includes('COLOR_BLUE'),
+      sortKey: 'COLOR_BLUE'
+
+
+    },
+    {
+      id: 'COLOR_ORANGE',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('COLOR_ORANGE'),
+      visible: rows && Object.keys(rows[0]).includes('COLOR_ORANGE'),
+      sortKey: 'COLOR_ORANGE'
+
+
+    },
+    {
+      id: 'COLOR_UNKNOWN',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('COLOR_UNKNOWN'),
+      visible: rows && Object.keys(rows[0]).includes('COLOR_UNKNOWN'),
+      sortKey: 'COLOR_UNKNOWN'
+
+
+    },
+    {
+      id: 'CAPACITY_0',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('CAPACITY_0'),
+      visible: rows && Object.keys(rows[0]).includes('CAPACITY_0'),
+      sortKey: 'CAPACITY_0'
+
+
+    },
+    {
+      id: 'CAPACITY_50',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('CAPACITY_50'),
+      visible: rows && Object.keys(rows[0]).includes('CAPACITY_50'),
+      sortKey: 'CAPACITY_50'
+
+
+    },
+    {
+      id: 'CAPACITY_100',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('CAPACITY_100'),
+      visible: rows && Object.keys(rows[0]).includes('CAPACITY_100'),
+      sortKey: 'CAPACITY_100'
+
+    },
+  ]
+  )
 
   const authState = useSelector((state) => state.authReducer);
 
@@ -394,7 +396,7 @@ function SummaryReport({
             setHeadCells={setHeadCells}
             page={page}
             noCheckbox={true}
-            
+
           />
           {console.log("rows", rows)}
           <TableBody>
