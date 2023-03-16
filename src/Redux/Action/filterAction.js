@@ -1007,6 +1007,7 @@ export const favoriteDashboard =
               email: authState?.AuthData?.email,
               schedule_time: favData?.schedule_time,
               type: 'email',
+              is_enable: favData?.is_enable,
               ...queryParams
             }
           );
