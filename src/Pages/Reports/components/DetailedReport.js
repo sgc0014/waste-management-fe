@@ -17,401 +17,7 @@ function DetailedReport({
   const [totalPage, setTotalPage] = React.useState(1);
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
 
-  const [headCells, setHeadCells] = React.useState([
-    {
-      id: 'LIFT_ID',
-      numeric: false,
-      disablePadding: true,
-      sortable: false,
-      label: translate('LIFT_ID'),
-      visible: true,
-      sortKey: 'LIFT_ID'
-    },
-    {
-      id: 'CITY',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('CITY'),
-      visible: true,
-      sortKey: 'CITY'
 
-
-    },
-    {
-      id: 'ZONE',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('ZONE'),
-      visible: true,
-      sortKey: 'ZONE'
-
-
-    },
-    {
-      id: 'LICENSE_PLATE_ID',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('LICENSE_PLATE_ID'),
-      visible: true,
-      sortKey: 'LICENSE_PLATE_ID'
-    },
-    {
-      id: 'EVENT_START',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('EVENT_START'),
-      visible: true,
-      sortKey: 'EVENT_START'
-
-    },
-    {
-      id: 'EVENT_END',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('EVENT_END'),
-      visible: true,
-      sortKey: 'EVENT_END'
-    },
-
-    {
-      id: 'ADDRESS',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('ADDRESS'),
-      visible: true,
-      sortKey: 'ADDRESS'
-
-
-    },
-    {
-      id: 'GPS_LOCATION',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('GPS_LOCATION'),
-      visible: true,
-      sortKey: 'GPS_LOCATION'
-
-
-    },
-
-    {
-      id: 'TOTAL_BINS',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('TOTAL_BINS'),
-      visible: true,
-      sortKey: 'TOTAL_BINS'
-
-
-    },
-    {
-      id: 'BEGIN_URL',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('BEGIN_URL'),
-      visible: true,
-      sortKey: 'BEGIN_URL'
-
-
-    },
-    {
-      id: 'MIDDLE_URL',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('MIDDLE_URL'),
-      visible: true,
-      sortKey: 'MIDDLE_URL'
-
-
-    },
-    {
-      id: 'END_URL',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('END_URL'),
-      visible: true,
-      sortKey: 'END_URL'
-
-
-    },
-    {
-      id: 'BIN_POSITION_0',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_POSITION_0'),
-      visible: true,
-      sortKey: 'BIN_POSITION_0'
-
-
-    },
-    {
-      id: 'BIN_POSITION_1',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_POSITION_1'),
-      visible: true,
-      sortKey: 'BIN_POSITION_1'
-
-
-    },
-    {
-      id: 'BIN_POSITION_2',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_POSITION_2'),
-      visible: true,
-      sortKey: 'BIN_POSITION_2'
-
-
-    },
-    {
-      id: 'BIN_POSITION_3',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_POSITION_3'),
-      visible: true,
-      sortKey: 'BIN_POSITION_3'
-
-
-    },
-    {
-      id: 'BIN_POSITION_4',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_POSITION_4'),
-      visible: true,
-      sortKey: 'BIN_POSITION_4'
-
-
-    },
-    {
-      id: 'BIN_POSITION_5',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_POSITION_5'),
-      visible: true,
-      sortKey: 'BIN_POSITION_5'
-
-
-    },
-    {
-      id: 'BIN_COLOR_0',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_COLOR_0'),
-      visible: true,
-      sortKey: 'BIN_COLOR_0'
-
-
-    },
-    {
-      id: 'BIN_COLOR_1',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_COLOR_1'),
-      visible: true,
-      sortKey: 'BIN_COLOR_1'
-
-
-    },
-    {
-      id: 'BIN_COLOR_2',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_COLOR_2'),
-      visible: true,
-      sortKey: 'BIN_COLOR_2'
-
-
-    },
-    {
-      id: 'BIN_COLOR_3',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_COLOR_3'),
-      visible: true,
-      sortKey: 'BIN_COLOR_3'
-
-
-    },
-    {
-      id: 'BIN_COLOR_4',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_COLOR_4'),
-      visible: true,
-      sortKey: 'BIN_COLOR_4'
-
-
-    },
-    {
-      id: 'BIN_COLOR_5',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_COLOR_5'),
-      visible: true,
-      sortKey: 'BIN_COLOR_5'
-
-
-    },
-    {
-      id: 'BIN_CAPACITY_0',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_CAPACITY_0'),
-      visible: true,
-      sortKey: 'BIN_CAPACITY_0'
-
-
-    },
-    {
-      id: 'BIN_CAPACITY_1',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_CAPACITY_1'),
-      visible: true,
-      sortKey: 'BIN_CAPACITY_1'
-
-
-    },
-    {
-      id: 'BIN_CAPACITY_2',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_CAPACITY_2'),
-      visible: true,
-      sortKey: 'BIN_CAPACITY_2'
-
-
-    },
-    {
-      id: 'BIN_CAPACITY_3',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_CAPACITY_3'),
-      visible: true,
-      sortKey: 'BIN_CAPACITY_3'
-
-
-    },
-    {
-      id: 'BIN_CAPACITY_4',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_CAPACITY_4'),
-      visible: true,
-      sortKey: 'BIN_CAPACITY_4'
-
-
-    },
-    {
-      id: 'BIN_CAPACITY_5',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_CAPACITY_5'),
-      visible: true,
-      sortKey: 'BIN_CAPACITY_5'
-
-
-    },
-    {
-      id: 'BIN_SIZE_0',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_SIZE_0'),
-      visible: true,
-      sortKey: 'BIN_SIZE_0'
-
-
-    },
-    {
-      id: 'BIN_SIZE_1',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_SIZE_1'),
-      visible: true,
-      sortKey: 'BIN_SIZE_1'
-
-
-    },
-    {
-      id: 'BIN_SIZE_2',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_SIZE_2'),
-      visible: true,
-      sortKey: 'BIN_SIZE_2'
-
-
-    },
-    {
-      id: 'BIN_SIZE_3',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_SIZE_3'),
-      visible: true,
-      sortKey: 'BIN_SIZE_3'
-
-
-    },
-    {
-      id: 'BIN_SIZE_4',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_SIZE_4'),
-      visible: true,
-      sortKey: 'BIN_SIZE_4'
-
-
-    },
-    {
-      id: 'BIN_SIZE_5',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('BIN_SIZE_5'),
-      visible: true,
-      sortKey: 'BIN_SIZE_5'
-
-
-    },
-
-  ]
-  )
 
 
   const {
@@ -435,8 +41,439 @@ function DetailedReport({
   } = useSelector((state) => state.filterReducer);
 
   const rows = reportsData?.data ?? [];
+ 
+  const [headCells, setHeadCells] = React.useState([
+    {
+      id: 'LIFT_ID',
+      numeric: false,
+      disablePadding: true,
+      sortable: false,
+      label: translate('LIFT_ID'),
+      visible: rows && Object.keys(rows[0]).includes('LIFT_ID'),
 
-  const authState = useSelector((state) => state.authReducer);
+      sortKey: 'LIFT_ID'
+    },
+    {
+      id: 'CITY',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate('CITY'),
+      visible: rows && Object.keys(rows[0]).includes('CITY'),
+
+      sortKey: 'CITY'
+
+
+    },
+    {
+      id: 'ZONE',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate('ZONE'),
+      visible: rows && Object.keys(rows[0]).includes('ZONE'),
+
+      sortKey: 'ZONE'
+
+
+    },
+    {
+      id: 'LICENSE_PLATE_ID',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('LICENSE_PLATE_ID'),
+      visible: rows && Object.keys(rows[0]).includes('LICENSE_PLATE_ID'),
+
+      sortKey: 'LICENSE_PLATE_ID'
+    },
+    {
+      id: 'EVENT_START',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('EVENT_START'),
+      visible: rows && Object.keys(rows[0]).includes('EVENT_START'),
+
+      sortKey: 'EVENT_START'
+
+    },
+    {
+      id: 'EVENT_END',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('EVENT_END'),
+      visible: rows && Object.keys(rows[0]).includes('EVENT_END'),
+
+      sortKey: 'EVENT_END'
+    },
+
+    {
+      id: 'ADDRESS',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('ADDRESS'),
+      visible: rows && Object.keys(rows[0]).includes('ADDRESS'),
+
+      sortKey: 'ADDRESS'
+
+
+    },
+    {
+      id: 'GPS_LOCATION',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('GPS_LOCATION'),
+      visible: rows && Object.keys(rows[0]).includes('GPS_LOCATION'),
+
+      sortKey: 'GPS_LOCATION'
+
+
+    },
+
+    {
+      id: 'TOTAL_BINS',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('TOTAL_BINS'),
+      visible: rows && Object.keys(rows[0]).includes('TOTAL_BINS'),
+
+      sortKey: 'TOTAL_BINS'
+
+
+    },
+    {
+      id: 'BEGIN_URL',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('BEGIN_URL'),
+      visible: rows && Object.keys(rows[0]).includes('BEGIN_URL'),
+
+      sortKey: 'BEGIN_URL'
+
+
+    },
+    {
+      id: 'MIDDLE_URL',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('MIDDLE_URL'),
+      visible: rows && Object.keys(rows[0]).includes('MIDDLE_URL'),
+
+      sortKey: 'MIDDLE_URL'
+
+
+    },
+    {
+      id: 'END_URL',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('END_URL'),
+      visible: rows && Object.keys(rows[0]).includes('END_URL'),
+
+      sortKey: 'END_URL'
+
+
+    },
+    {
+      id: 'BIN_POSITION_0',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_POSITION_0'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_POSITION_0'),
+
+      sortKey: 'BIN_POSITION_0'
+
+
+    },
+    {
+      id: 'BIN_POSITION_1',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_POSITION_1'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_POSITION_1'),
+
+      sortKey: 'BIN_POSITION_1'
+
+
+    },
+    {
+      id: 'BIN_POSITION_2',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_POSITION_2'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_POSITION_2'),
+
+      sortKey: 'BIN_POSITION_2'
+
+
+    },
+    {
+      id: 'BIN_POSITION_3',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_POSITION_3'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_POSITION_3'),
+
+      sortKey: 'BIN_POSITION_3'
+
+
+    },
+    {
+      id: 'BIN_POSITION_4',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_POSITION_4'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_POSITION_4'),
+
+      sortKey: 'BIN_POSITION_4'
+
+
+    },
+    {
+      id: 'BIN_POSITION_5',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_POSITION_5'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_POSITION_5'),
+
+      sortKey: 'BIN_POSITION_5'
+
+
+    },
+    {
+      id: 'BIN_COLOR_0',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_COLOR_0'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_COLOR_0'),
+
+      sortKey: 'BIN_COLOR_0'
+
+
+    },
+    {
+      id: 'BIN_COLOR_1',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_COLOR_1'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_COLOR_1'),
+
+      sortKey: 'BIN_COLOR_1'
+
+
+    },
+    {
+      id: 'BIN_COLOR_2',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_COLOR_2'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_COLOR_2'),
+
+      sortKey: 'BIN_COLOR_2'
+
+
+    },
+    {
+      id: 'BIN_COLOR_3',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_COLOR_3'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_COLOR_3'),
+
+      sortKey: 'BIN_COLOR_3'
+
+
+    },
+    {
+      id: 'BIN_COLOR_4',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_COLOR_4'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_COLOR_4'),
+
+      sortKey: 'BIN_COLOR_4'
+
+
+    },
+    {
+      id: 'BIN_COLOR_5',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_COLOR_5'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_COLOR_5'),
+
+      sortKey: 'BIN_COLOR_5'
+
+
+    },
+    {
+      id: 'BIN_CAPACITY_0',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_CAPACITY_0'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_CAPACITY_0'),
+
+      sortKey: 'BIN_CAPACITY_0'
+
+
+    },
+    {
+      id: 'BIN_CAPACITY_1',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_CAPACITY_1'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_CAPACITY_1'),
+
+      sortKey: 'BIN_CAPACITY_1'
+
+
+    },
+    {
+      id: 'BIN_CAPACITY_2',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_CAPACITY_2'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_CAPACITY_2'),
+
+      sortKey: 'BIN_CAPACITY_2'
+
+
+    },
+    {
+      id: 'BIN_CAPACITY_3',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_CAPACITY_3'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_CAPACITY_3'),
+
+      sortKey: 'BIN_CAPACITY_3'
+
+
+    },
+    {
+      id: 'BIN_CAPACITY_4',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_CAPACITY_4'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_CAPACITY_4'),
+
+      sortKey: 'BIN_CAPACITY_4'
+
+
+    },
+    {
+      id: 'BIN_CAPACITY_5',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_CAPACITY_5'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_CAPACITY_5'),
+
+      sortKey: 'BIN_CAPACITY_5'
+
+
+    },
+    {
+      id: 'BIN_SIZE_0',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_SIZE_0'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_SIZE_0'),
+
+      sortKey: 'BIN_SIZE_0'
+
+
+    },
+    {
+      id: 'BIN_SIZE_1',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_SIZE_1'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_SIZE_1'),
+
+      sortKey: 'BIN_SIZE_1'
+
+
+    },
+    {
+      id: 'BIN_SIZE_2',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_SIZE_2'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_SIZE_2'),
+
+      sortKey: 'BIN_SIZE_2'
+
+
+    },
+    {
+      id: 'BIN_SIZE_3',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_SIZE_3'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_SIZE_3'),
+
+      sortKey: 'BIN_SIZE_3'
+
+
+    },
+    {
+      id: 'BIN_SIZE_4',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_SIZE_4'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_SIZE_4'),
+
+      sortKey: 'BIN_SIZE_4'
+
+
+    },
+    {
+      id: 'BIN_SIZE_5',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('BIN_SIZE_5'),
+      visible: rows && Object.keys(rows[0]).includes('BIN_SIZE_5'),
+
+      sortKey: 'BIN_SIZE_5'
+
+
+    },
+
+  ]
+  )
+
 
   const dispatch = useDispatch();
 
