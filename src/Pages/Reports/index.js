@@ -309,7 +309,6 @@ export default function EnhancedTable() {
             <SummaryReport tabValue={tabValue}
               setTabValue={setTabValue} />
           </TabPanel>
-
           <TabPanel value={tabValue} index={1}>
             <DetailedReport tabValue={tabValue}
               setTabValue={setTabValue} />
