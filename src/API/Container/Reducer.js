@@ -1,4 +1,5 @@
 import {
+  Add_CONTAINER,
   Add_CONTAINER_TYPE,
   GET_ALL_CONTAINER_POSITION,
   GET_ALL_CONTAINER_SUCCESS,
@@ -100,6 +101,14 @@ const containerReducer = (state = initialState, action) => {
         allWorkPlan: action.payload,
       };
 
+    case Add_CONTAINER:
+      const isMultipleContainer = Array.isArray(action.payload);
+      const containerData = isMultipleContainer ? [...action.payload] : [action.payload];
+      return {
+        ...state,
+        allContainers: [...state.allContainers, ...containerData],
+      };
+
     case REMOVE_CONTAINER:
       const removeIsMultipleContainer = Array.isArray(action.payload);
       let updatedContainerValue = [];
@@ -121,7 +130,6 @@ const containerReducer = (state = initialState, action) => {
 
     case UPDATE_CONATINER:
       const newValueContainer = action.payload;
-      console.log("newValueContainer--->", newValueContainer);
       const newDataContainer = state.allContainers?.map((item) => {
         if (item.id === newValueContainer.id) return newValueContainer;
         else {

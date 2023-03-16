@@ -31,7 +31,7 @@ export const AddContainerTypeDialog = (props) => {
   };
 
   const getAllContainerTypeList = () => {
-    getAllContainer(1)
+    getAllContainer(1,10)
       .then((response) => {
         dispatch({
           type: GET_ALL_CONTAINER_TYPE_SUCCESS,
@@ -41,6 +41,7 @@ export const AddContainerTypeDialog = (props) => {
       .catch((error) => {
         toast.error("Something went wrong. Please try again!!");
       });
+      props.setCurrentPage(1)
   };
 
   const onHandleSubmit = (type) => {

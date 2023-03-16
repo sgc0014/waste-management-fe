@@ -1,9 +1,10 @@
 import axios from "../../axiosConfig";
 
 export const getAllContainers = async (page, pageSize) => {
+  const pageNo = (page - 1) * pageSize;
   const response = await axios.get(
     page && pageSize
-      ? `container/allContainers/?page=${page}&page_size=${pageSize}`
+      ? `container/allContainers/?page=${pageNo}&page_size=${pageSize}`
       : `container/allContainers/`
   );
   return response;
