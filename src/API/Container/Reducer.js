@@ -1,4 +1,5 @@
 import {
+  Add_CONTAINER,
   Add_CONTAINER_TYPE,
   GET_ALL_CONTAINER_POSITION,
   GET_ALL_CONTAINER_SUCCESS,
@@ -6,8 +7,10 @@ import {
   GET_ALL_OPERATIONAL_STATUS_SUCCESS,
   GET_ALL_WASTE_FRACTIONS_SUCCESS,
   GET_ALL_WORK_PLAN_SUCCESS,
+  REMOVE_CONTAINER,
   REMOVE_CONTAINER_TYPE,
-  UPDATE_CONATINER_TYPE
+  UPDATE_CONATINER,
+  UPDATE_CONATINER_TYPE,
 } from "../../Redux/Action/types";
 
 const initialState = {
@@ -17,7 +20,7 @@ const initialState = {
   allWasteFractions: [],
   allOperationalStatus: [],
   allWorkPlan: [],
-  addContainer: []
+  addContainer: [],
 };
 
 const containerReducer = (state = initialState, action) => {
@@ -55,44 +58,88 @@ const containerReducer = (state = initialState, action) => {
         getAllContainerType: updatedValue,
       };
 
+    case UPDATE_CONATINER_TYPE:
+      const newValue = action.payload;
+      const newData = state.getAllContainerType?.map((item) => {
+        if (item.id === newValue.id) return newValue;
+        else {
+          return item;
+        }
+      });
+      return {
+        ...state,
+        getAllContainerType: newData,
+      };
+
     case GET_ALL_CONTAINER_POSITION:
       return {
         ...state,
         getAllContainerPosition: action.payload,
       };
+
     case GET_ALL_CONTAINER_SUCCESS:
       return {
         ...state,
         allContainers: action.payload,
       };
+
     case GET_ALL_WASTE_FRACTIONS_SUCCESS:
       return {
         ...state,
         allWasteFractions: action.payload,
       };
+
     case GET_ALL_OPERATIONAL_STATUS_SUCCESS:
       return {
         ...state,
         allOperationalStatus: action.payload,
       };
+
     case GET_ALL_WORK_PLAN_SUCCESS:
       return {
         ...state,
         allWorkPlan: action.payload,
       };
-    case UPDATE_CONATINER_TYPE:
-       const newValue = action.payload
-       const newData =  state.getAllContainerType?.map(item => {
-           if(item.id === newValue.id)
-                return newValue
-           else {
-            return item
-           }     
-       })
-        return {
-          ...state,
-          getAllContainerType: newData,
-        };
+
+    case Add_CONTAINER:
+      const isMultipleContainer = Array.isArray(action.payload);
+      const containerData = isMultipleContainer ? [...action.payload] : [action.payload];
+      return {
+        ...state,
+        allContainers: [...state.allContainers, ...containerData],
+      };
+
+    case REMOVE_CONTAINER:
+      const removeIsMultipleContainer = Array.isArray(action.payload);
+      let updatedContainerValue = [];
+      if (removeIsMultipleContainer) {
+        state.allContainers?.map((item) => {
+          if (!action.payload.includes(item?.id)) {
+            updatedContainerValue.push(item);
+          }
+        });
+      } else {
+        updatedContainerValue = state.allContainers?.filter((item) => {
+          return item?.id !== action.payload;
+        });
+      }
+      return {
+        ...state,
+        allContainers: updatedContainerValue,
+      };
+
+    case UPDATE_CONATINER:
+      const newValueContainer = action.payload;
+      const newDataContainer = state.allContainers?.map((item) => {
+        if (item.id === newValueContainer.id) return newValueContainer;
+        else {
+          return item;
+        }
+      });
+      return {
+        ...state,
+        allContainers: newDataContainer,
+      };
 
     default:
       return state;
