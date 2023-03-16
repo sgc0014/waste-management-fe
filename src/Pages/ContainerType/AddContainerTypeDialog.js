@@ -20,18 +20,17 @@ export const AddContainerTypeDialog = (props) => {
   const dispatch = useDispatch();
   const [form, setForm] = useState({});
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
-  const { getAllContainerPosition } = useSelector(
-    (state) => state.containerReducer
-  );
+  const { getAllContainerPosition } = useSelector( (state) => state.containerReducer);
   const [customerGroups, setCustomerGroups] = useState([]);
   const [positionGroups, setPositionGroups] = useState([]);
   const [disableSave , setDisableSave] = useState(false)
+
   const onHandleChange = (name, value) => {
     setForm({ ...form, [name]: value });
   };
 
   const getAllContainerTypeList = () => {
-    getAllContainer(1)
+    getAllContainer(1,10)
       .then((response) => {
         dispatch({
           type: GET_ALL_CONTAINER_TYPE_SUCCESS,
@@ -41,7 +40,19 @@ export const AddContainerTypeDialog = (props) => {
       .catch((error) => {
         toast.error("Something went wrong. Please try again!!");
       });
+      props.setCurrentPage(1)
   };
+
+  const resetForm = () => {
+    setForm({
+      name : '',
+      capacity : '',
+      description : ''
+    });
+    setCustomerGroups([]);
+    setPositionGroups([])
+    setDisableSave(false)
+  }
 
   const onHandleSubmit = (type) => {
     setDisableSave(true)
@@ -52,10 +63,9 @@ export const AddContainerTypeDialog = (props) => {
         toast.success("Successfully Container type added!!");
         if (type === "save") {
           setForm({});
-          setDisableSave(false)
           props?.onHide();
         } else {
-          setForm({});
+          resetForm()         
         }
       })
       .catch((error) => {
@@ -65,8 +75,8 @@ export const AddContainerTypeDialog = (props) => {
             "Something went wrong. Please try again!!"
         );
       });
-      setDisableSave(false)
   };
+
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setCustomerGroups(selectedCustomerList);
 
@@ -75,6 +85,7 @@ export const AddContainerTypeDialog = (props) => {
     );
     setForm({ ...form, ["customer"]: customerIds });
   };
+
   const handleAssignPosition = (selectedPositionList = []) => {
     setPositionGroups(selectedPositionList);
 
@@ -83,6 +94,7 @@ export const AddContainerTypeDialog = (props) => {
     );
     setForm({ ...form, ["position"]: positionIds?.toString() });
   };
+
   return (
     <div
       role="dialog"
