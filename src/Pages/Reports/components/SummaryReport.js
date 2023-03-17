@@ -38,7 +38,6 @@ function SummaryReport({
     selectBinPositionOptions,
     group_by
   } = useSelector((state) => state.filterReducer);
-  const keyValues = Object.keys(reportsData?.data)
   const rows = reportsData?.data ?? [];
 
   const [headCells, setHeadCells] = React.useState([
