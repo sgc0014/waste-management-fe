@@ -1,10 +1,15 @@
 import React from 'react'
 import Mapbox from './components/Mapbox'
+import LayoutContainer from '../../Containers/DashboardLayout';
+
 
 function DriverDashboard() {
   return (
     <div>
-      <Mapbox />
+      <LayoutContainer>
+
+        <Mapbox />
+      </LayoutContainer>
     </div>
   )
 }

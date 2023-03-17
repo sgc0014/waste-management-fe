@@ -24,7 +24,7 @@ import _, { isEmpty } from 'lodash';
 import mapFilterSvg from '../../../assets/images/mapFilter.svg';
 import axios1 from '../../../axiosConfig1';
 import { fetchMarker, filterStart, setAllFilter } from '../../../Redux/Action/filterAction';
-
+import CalendarSvg from '../../../assets/images/cal.svg'
 // import Test from '../../../assets/images/Marker.png';
 import { IconButton, Popper } from '@mui/material';
 
@@ -141,7 +141,14 @@ export default function MapBox() {
               <Button variant={'contained'} color={'info'}>Resume</Button>
             </Box>
           </Grid>
-
+          <Grid item xs={6}>
+            <Box p={'5px 9px'} borderRadius={'6px'} sx={{ background: '#fff' }} display={'inline-flex'} gap={'15px'} alignItems={'center'}>
+              <img src={CalendarSvg} alt={'calendar'} />
+              <Typography variant="body2" color="text.secondary">
+                Sunday 15 Aug 2022 - 09:56 p.m
+              </Typography>
+            </Box>
+          </Grid>
         </Grid>
 
 
