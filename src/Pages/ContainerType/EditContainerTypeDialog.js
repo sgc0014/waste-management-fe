@@ -4,9 +4,10 @@ import { updateSingleContainerType } from "../../API/Container/ContainerType";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { UPDATE_CONATINER_TYPE } from "../../Redux/Action/types";
 import { toast } from "react-toastify";
+import { validateContainerTypeDetails } from "../../helpers/Validation";
 
 export const EditContainerTypeDialog = (props) => {
-  const dispatch= useDispatch();
+  const dispatch = useDispatch();
   const [form, setForm] = useState(props?.form);
   const [positionGroups, setPositionGroups] = useState([props?.form?.position]);
   const { getAllContainerPosition } = useSelector(
@@ -19,38 +20,42 @@ export const EditContainerTypeDialog = (props) => {
 
   const onHandleSubmit = (e) => {
     e.preventDefault();
-    const customer = [];
-    form?.customer?.map((item) => customer.push(item.id));
-    const data = {
-      name: form?.name,
-      capacity: form?.capacity,
-      description: form?.description,
-      position: form?.position?.id,
-      customer: customer,
-    };
-    dispatch({
-      type: UPDATE_CONATINER_TYPE,
-      payload: form,
-    });
-    updateSingleContainerType(form?.id, data)
-    .catch( error => {
-      toast.error("Something went wrong. Please try again!!");
+    const validationStatus = validateContainerTypeDetails(form);
+    if (validationStatus) {
+      const customer = [];
+      form?.customer?.map((item) => customer.push(item.id));
+      const data = {
+        name: form?.name,
+        capacity: form?.capacity,
+        description: form?.description,
+        position: form?.position?.id,
+        customer: customer,
+      };
       dispatch({
         type: UPDATE_CONATINER_TYPE,
-        payload: props?.form,
+        payload: form,
       });
-    });
-    props?.onHide()
-
+      updateSingleContainerType(form?.id, data).catch((err) => {
+        toast.error(
+          (Object.keys(err?.response?.data)[0] === "detail"
+            ? err?.response?.data?.detail
+            : Object.keys(err?.response?.data)[0] +
+              ": " +
+              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+            "Something went wrong. Please try again!!"
+        );
+        dispatch({
+          type: UPDATE_CONATINER_TYPE,
+          payload: props?.form,
+        });
+      });
+      props?.onHide();
+    }
   };
 
   const handleAssignPosition = (selectedPositionList = []) => {
     setPositionGroups(selectedPositionList);
-
-    const positionIds = getAllContainerPosition.map(
-      (selectedPositionDetails) => selectedPositionDetails.id
-    );
-    setForm({ ...form, ["position"]: positionIds?.toString() });
+    setForm({ ...form, position: selectedPositionList?.[0] });
   };
 
   return (
@@ -98,7 +103,7 @@ export const EditContainerTypeDialog = (props) => {
                     <div className="mb-3">
                       <label className="form-label" for="">
                         Container Position{" "}
-                        <span className="require-star">*</span>{" "}
+                        {/* <span className="require-star">*</span>{" "} */}
                       </label>
                       <CustomMultiSelect
                         options={getAllContainerPosition}
@@ -106,6 +111,7 @@ export const EditContainerTypeDialog = (props) => {
                         selectedValues={positionGroups}
                         onSelect={(data) => handleAssignPosition(data)}
                         onRemove={(data) => handleAssignPosition(data)}
+                        singleSelect
                       />
                     </div>
                   </div>
@@ -132,7 +138,7 @@ export const EditContainerTypeDialog = (props) => {
                 <div className="col-lg-12">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      Description<span className="require-star">*</span>{" "}
+                      Description{" "}
                     </label>
                     <div className="form-floating">
                       <textarea

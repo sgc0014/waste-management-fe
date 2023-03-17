@@ -48,12 +48,15 @@ import { getLocationDetail } from "../../Redux/Action/locationAction.js";
 import { getAllCustomerNamesList } from "../../Redux/Action/userAction.js";
 import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
 import DeleteAllContainerModal from "./DeleteAllContainerModal.js";
+import { CSVModule } from "../../Components/CSV/CSVModule.js";
+import { initial } from "lodash";
 
 const ContainerList = () => {
   const dispatch = useDispatch();
   const [addContainerDialogShow, setAddContainerDialogShow] = useState(false);
   const [editContainerDialogShow, setEditContainerDialogShow] = useState(false);
   const [viewContainerDialogShow, setViewContainerDialogShow] = useState(false);
+  const [uploadCsvVisible, setUploadCsvVisible] = useState(false);
   const [CheckboxList, setCheckboxList] = useState([]);
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
@@ -62,7 +65,11 @@ const ContainerList = () => {
   const [totalLengthContainer, setTotalLengthContainer] = useState(0);
   const { allContainers } = useSelector((state) => state.containerReducer);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
+  const [deleteSelectedId, setDeleteSelectedId] = useState(null);
+
   const [singleContainer, setSingleContainer] = useState({});
+  
+  const [initial,setInitial]=useState(false);
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
     const getAllContainerList=(page)=>{
@@ -72,6 +79,7 @@ const ContainerList = () => {
             type: GET_ALL_CONTAINER_SUCCESS,
             payload: response?.data?.results,
           });
+          setInitial(true);
           setTotalLengthContainer(response?.data?.total);
         })
         .catch((error) => {
@@ -80,53 +88,56 @@ const ContainerList = () => {
     }
   useEffect(() => {
     getAllContainerList();
-    
-    getAllContainer()
-      .then((response) => {
-        dispatch({
-          type: GET_ALL_CONTAINER_TYPE_SUCCESS,
-          payload: response?.data?.results,
-        });
-      })
-      .catch((error) => {
-        toast.error("Something went wrong. Please try again!!");
-      });
-    dispatch(getAllCities());
-    dispatch(getZoneList());
-    dispatch(getLocationDetail());
-    getAllWasteFractions()
-      .then((response) => {
-        dispatch({
-          type: GET_ALL_WASTE_FRACTIONS_SUCCESS,
-          payload: response?.data?.results,
-        });
-      })
-      .catch((error) => {
-        toast.error("Something went wrong. Please try again!!");
-      });
-    getAllOerationalStatus()
-      .then((response) => {
-        dispatch({
-          type: GET_ALL_OPERATIONAL_STATUS_SUCCESS,
-          payload: response?.data?.results,
-        });
-      })
-      .catch((error) => {
-        toast.error("Something went wrong. Please try again!!");
-      });
-    getAllWorkPlan()
-      .then((response) => {
-        dispatch({
-          type: GET_ALL_WORK_PLAN_SUCCESS,
-          payload: response?.data?.results,
-        });
-      })
-      .catch((error) => {
-        toast.error("Something went wrong. Please try again!!");
-      });
-    dispatch(getAllCustomerNamesList());
-    dispatch(getAllVehicles());
   }, []);
+  useEffect(()=>{
+    if (initial) {
+      getAllContainer()
+        .then((response) => {
+          dispatch({
+            type: GET_ALL_CONTAINER_TYPE_SUCCESS,
+            payload: response?.data?.results,
+          });
+        })
+        .catch((error) => {
+          toast.error("Something went wrong. Please try again!!");
+        });
+      dispatch(getAllCities());
+      dispatch(getZoneList());
+      dispatch(getLocationDetail());
+      getAllWasteFractions()
+        .then((response) => {
+          dispatch({
+            type: GET_ALL_WASTE_FRACTIONS_SUCCESS,
+            payload: response?.data?.results,
+          });
+        })
+        .catch((error) => {
+          toast.error("Something went wrong. Please try again!!");
+        });
+      getAllOerationalStatus()
+        .then((response) => {
+          dispatch({
+            type: GET_ALL_OPERATIONAL_STATUS_SUCCESS,
+            payload: response?.data?.results,
+          });
+        })
+        .catch((error) => {
+          toast.error("Something went wrong. Please try again!!");
+        });
+      getAllWorkPlan()
+        .then((response) => {
+          dispatch({
+            type: GET_ALL_WORK_PLAN_SUCCESS,
+            payload: response?.data?.results,
+          });
+        })
+        .catch((error) => {
+          toast.error("Something went wrong. Please try again!!");
+        });
+      dispatch(getAllCustomerNamesList());
+      dispatch(getAllVehicles());
+    }
+  },[initial])
   useEffect(() => {
     if (CheckboxList) {
       let checkeduserList = 0;
@@ -148,7 +159,8 @@ const ContainerList = () => {
       setbuttonVisible(false);
     }
   }, [CheckboxList]);
-  const onSingleDelete = (id) => {
+  const singleDeleteData=()=>{
+    let id=deleteSelectedId
     const deletedData = allContainers?.find((item) => item?.id === id);
     dispatch({ type: REMOVE_CONTAINER, payload: id });
     DeleteSingleContainer(id)
@@ -160,13 +172,18 @@ const ContainerList = () => {
         toast.success("Container delete successfully!!");
       })
       .catch((error) => {
-        console.log("error--->", error);
         dispatch({
           type: Add_CONTAINER,
           payload: deletedData,
         });
         toast.error("Something went wrong. Please try again!!");
       });
+      setDeleteSelectedId(null)
+      setShowMultipleDeleteModal(false);
+  }
+  const onSingleDelete = (id) => {
+    setShowMultipleDeleteModal(true)
+    setDeleteSelectedId(id)
   };
   const handleSingleChecked = (e, id) => {
     setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
@@ -193,6 +210,10 @@ const ContainerList = () => {
     }
   };
   const handleMultipleLocationDelete = () => {
+    if(deleteSelectedId!=null){
+      singleDeleteData()
+      return
+    }
     const Ids = selectedContainer.join(",");
     dispatch({ type: REMOVE_CONTAINER, payload: selectedContainer });
     setShowMultipleDeleteModal(false);
@@ -231,6 +252,13 @@ const ContainerList = () => {
             </Col>
           </Row>
           <ToastContainer />
+          <CSVModule
+            visibility={uploadCsvVisible}
+            setVisibility={setUploadCsvVisible}
+            onSuccess={() => getAllContainerList(1)}
+            uploadURL={"/container/uploadContainerCSV/"}
+            downloadURL={"/container/getSampleCSVFileForContainer/"}
+          />
           <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
@@ -297,7 +325,7 @@ const ContainerList = () => {
                         variant=""
                         className="btn btn-opacity"
                         onClick={() => {
-                          setAddContainerDialogShow(true);
+                          setUploadCsvVisible(true);
                         }}
                         icon={csvUpload}
                         name={"Import from CSV"}
@@ -329,7 +357,7 @@ const ContainerList = () => {
                               />
                             </div>
                           </th>
-                          <th>location Name</th>
+                          <th>CONTAINER ID</th>
                           <th>TYPE</th>
                           <th>ADDRESS</th>
                           <th className="w-2">SENSOR ID</th>
@@ -355,7 +383,7 @@ const ContainerList = () => {
                                 />
                               </div>
                             </td>
-                            <td>{item?.location?.name}</td>
+                            <td>{item?.container_id}</td>
                             <td>{item?.container_type?.name}</td>
                             <td>
                               <p className="address-data">{item?.address}</p>

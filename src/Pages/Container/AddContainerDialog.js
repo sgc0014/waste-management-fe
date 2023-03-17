@@ -8,10 +8,21 @@ import { addContainer, getAllContainers } from "../../API/Container/Container";
 import { toast } from "react-toastify";
 import { translate } from "../../helpers/common";
 import { GET_ALL_CONTAINER_SUCCESS } from "../../Redux/Action/types";
+import { validateContainerDetails } from "../../helpers/Validation";
 
 export const AddContainerDialog = (props) => {
   const [coords, setCoords] = useState({});
-  const [form, setForm] = useState({});
+  const [form, setForm] = useState({
+    container_id: "",
+    sensor_id: "",
+    container_type: null,
+    city: null,
+    zone: null,
+    location: null,
+    waste_fraction: null,
+    address: "",
+    collection_day: [],
+  });
   const [address, setAddress] = useState("");
   const [geofenceRadius, setGeofenceRadius] = useState(500);
   const [types, setTypes] = useState([]);
@@ -24,6 +35,7 @@ export const AddContainerDialog = (props) => {
   const [customerGroups, setCustomerGroups] = useState([]);
   const [dayName, setDayName] = useState([]);
   const [vehicles, setVehicles] = useState([]);
+  const [disableSave, setDisableSave] = useState(false);
   const { getAllContainerType } = useSelector(
     (state) => state.containerReducer
   );
@@ -35,7 +47,7 @@ export const AddContainerDialog = (props) => {
   const { allWasteFractions, allOperationalStatus, allWorkPlan } = useSelector(
     (state) => state.containerReducer
   );
-  const dispatch= useDispatch();
+  const dispatch = useDispatch();
 
   const onHandleChange = (name, value) => {
     setForm({ ...form, [name]: value });
@@ -130,32 +142,47 @@ export const AddContainerDialog = (props) => {
   const handleAddressCoords = (data) => {
     setAddress(data.address);
     setCoords({ lat: data.lat, lng: data.lng });
-    setForm({ ...form, latitude: data.lat, longitude: data.lng ,address : data.address});
-  };
-const setAllConatinersData = () => {
-  getAllContainers(1, 10)
-  .then((response) => {
-    dispatch({
-      type: GET_ALL_CONTAINER_SUCCESS,
-      payload: response?.data?.results,
+    setForm({
+      ...form,
+      latitude: data.lat,
+      longitude: data.lng,
+      address: data.address,
     });
-  })
-  .catch((error) => {
-    toast.error("Something went wrong. Please try again!!");
-  });
-}
-  const onSubmit = (e) => {
-    e.preventDefault();
-    form.geofence_radius = geofenceRadius
-    addContainer(form)
-      .then((res) => {
-        setAllConatinersData()
-        toast.success("Successfully Container added!!");
-        props?.onHide();
+  };
+  const setAllConatinersData = () => {
+    getAllContainers(1, 10)
+      .then((response) => {
+        dispatch({
+          type: GET_ALL_CONTAINER_SUCCESS,
+          payload: response?.data?.results,
+        });
       })
-      .catch((err) => {
-        toast.error(err?.response?.data?.detail || "Something went wrong. Please try again!!");
+      .catch((error) => {
+        toast.error("Something went wrong. Please try again!!");
       });
+  };
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    const validationStatus = await validateContainerDetails(form);
+    if (validationStatus) {
+      setDisableSave(true);
+      form.geofence_radius = geofenceRadius;
+      addContainer(form)
+        .then((res) => {
+          setAllConatinersData();
+          toast.success("Successfully Container added!!");
+          props?.onHide();
+        })
+        .catch((err) => {
+          setDisableSave(false);
+          toast.error(
+            (Object.keys(err?.response?.data)[0]==="detail"
+              ? err?.response?.data?.detail
+              : Object.keys(err?.response?.data)[0]+": "+err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+                  "Something went wrong. Please try again!!"
+          );
+        });
+    }
   };
   return (
     <div
@@ -246,9 +273,7 @@ const setAllConatinersData = () => {
                 </div>
                 <div className="col-lg-6">
                   <div className="mb-3 ">
-                    <Form.Label>
-                      City<span className="require-star">*</span>
-                    </Form.Label>
+                    <Form.Label>City</Form.Label>
                     <CustomMultiSelect
                       singleSelect
                       options={allCity?.results}
@@ -261,9 +286,7 @@ const setAllConatinersData = () => {
                 </div>
                 <div className="col-lg-6">
                   <div className="mb-3">
-                    <Form.Label>
-                      Zone<span className="require-star">*</span>
-                    </Form.Label>
+                    <Form.Label>Zone</Form.Label>
                     <CustomMultiSelect
                       singleSelect
                       options={allZone?.results}
@@ -276,9 +299,7 @@ const setAllConatinersData = () => {
                 </div>
                 <div className="col-lg-6">
                   <div className="mb-3">
-                    <Form.Label>
-                      Location<span className="require-star">*</span>
-                    </Form.Label>
+                    <Form.Label>Location</Form.Label>
                     <CustomMultiSelect
                       singleSelect
                       options={allLocation?.results}
@@ -426,6 +447,7 @@ const setAllConatinersData = () => {
                   <div className="mb-3">
                     <label className="form-label" for="">
                       Container Collection Days
+                      <span className="require-star">*</span>
                     </label>
                     <div className="col-lg-12">
                       <ul className="weekblock">
@@ -520,7 +542,12 @@ const setAllConatinersData = () => {
               <button type="button" className="btn-outline btn">
                 Delete
               </button>
-              <button type="button" onClick={onSubmit} className="btn-fill btn">
+              <button
+                type="button"
+                onClick={onSubmit}
+                className="btn-fill btn"
+                disabled={disableSave}
+              >
                 Save
               </button>
             </div>
