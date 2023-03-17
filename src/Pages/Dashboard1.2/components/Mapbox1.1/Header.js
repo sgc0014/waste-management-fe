@@ -159,8 +159,12 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
 
   }
 
-  const handleCloseFilter = () => {
+  const handleCloseFilter = (event) => {
+    if (event && event?.target?.localName === 'body') {
+      return;
+    }
     setOpen(null)
+    
   }
 
 
