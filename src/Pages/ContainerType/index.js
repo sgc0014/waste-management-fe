@@ -48,6 +48,7 @@ const Test = () => {
   const [CheckboxList, setCheckboxList] = useState([]);
   const [SelectedLocation, setSelectedContainer] = useState([]);
   const [totalLengthContainer, setTotalLengthContainer] = useState(0);
+  const [deleteSelectedId, setDeleteSelectedId] = useState(null);
 
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
@@ -120,9 +121,9 @@ const Test = () => {
       toast.error(error?.detail || "Something went wrong. Please try again!!");
     }
   };
-
-  const onSingleDelete = (id) => {
-    const deletedData = getAllContainerType?.find((item) => item?.id === id);
+const singlDeleteContainerType=()=>{
+  let id=deleteSelectedId
+  const deletedData = getAllContainerType?.find((item) => item?.id === id);
     dispatch({ type: REMOVE_CONTAINER_TYPE, payload: id });
     DeleteSingleContainerType(id)
       .then((response) => {
@@ -139,6 +140,12 @@ const Test = () => {
         });
         toast.error("Something went wrong. Please try again!!");
       });
+      setDeleteSelectedId(null)
+      setShowMultipleDeleteModal(false);
+}
+  const onSingleDelete = (id) => {
+    setShowMultipleDeleteModal(true)
+    setDeleteSelectedId(id)
   };
   const handlePageChange = (page) => {
     if (page !== currentPage) {
@@ -147,6 +154,10 @@ const Test = () => {
     }
   };
   const handleMultipleLocationDelete = () => {
+    if(deleteSelectedId!=null){
+      singlDeleteContainerType()
+      return
+    }
     const Ids = SelectedLocation.join(",");
     dispatch({ type: REMOVE_CONTAINER_TYPE, payload: SelectedLocation });
     setShowMultipleDeleteModal(false);
@@ -415,6 +426,7 @@ const Test = () => {
                 <ViewContainerTypeDialog
                   onHide={() => setViewContainerTypeDialogShow(false)}
                   singleContainerType={singleContainerType}
+                  openEdit={() => setAddContainerTypeDialogShow(true)}
                 />
               )}
               {/* View Container Type end */}
