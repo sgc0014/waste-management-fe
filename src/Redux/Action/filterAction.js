@@ -42,6 +42,7 @@ import {
 } from './types';
 
 import axios from '../../axiosConfig1';
+import axios3 from '../../axiosConfig3';
 import moment from 'moment';
 
 const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
@@ -234,10 +235,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   dispatch(fetchDefaultStart());
   try {
 
-    const endpoint = 'https://ai-api.projaix.com/api/';
-
-    const userFilterData = await axios.get(
-      endpoint + `user/user_live_data/`
+    const userFilterData = await axios3.get(
+      `user/user_live_data/`
     );
     let city_list = [],
       zone_list = [],
