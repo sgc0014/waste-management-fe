@@ -1,5 +1,5 @@
 import { Table, TableBody, TableContainer, TablePagination } from '@mui/material';
-import { uniq } from 'lodash';
+import { isEmpty, uniq } from 'lodash';
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from '..';
@@ -121,8 +121,8 @@ function MainReport({
     group_by
   } = useSelector((state) => state.filterReducer);
 
-  const keyValues = !!reportsData?.data.length ? Object.keys(reportsData?.data) : []
-  const rows = !!keyValues.length ? (keyValues.map(key => reportsData?.data[key][0]) ?? []) : [];
+  const keyValues = !isEmpty(reportsData?.data) ? (Object.keys(reportsData?.data) ?? []) : []
+  const rows = keyValues.length > 0 ? (keyValues.map(key => reportsData?.data[key][0]) ?? []) : [];
 
   const authState = useSelector((state) => state.authReducer);
 
