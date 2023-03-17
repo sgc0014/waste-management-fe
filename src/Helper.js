@@ -97,7 +97,6 @@ export function inWords(num) {
     n[4] != 0
       ? (a[Number(n[4])] || b[n[4][0]] + " " + a[n[4][1]]) + "hundred "
       : "";
-  console.log('a[Number(n[5])])', a[Number(n[5])], ' b[n[5][0]]', b[n[5][0]], 'a[n[5][1]]', a[n[5][1]])
   str +=
     n[5] != 0
       ? (str != "" ? "and " : "") +
