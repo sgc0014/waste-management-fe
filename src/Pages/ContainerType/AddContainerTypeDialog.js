@@ -15,10 +15,11 @@ import {
   getAllContainerPostion,
 } from "../../API/Container/ContainerType";
 import { toast } from "react-toastify";
+import { validateContainerTypeDetails } from "../../helpers/Validation";
 
 export const AddContainerTypeDialog = (props) => {
   const dispatch = useDispatch();
-  const [form, setForm] = useState({});
+  const [form, setForm] = useState({name: "", capacity: ""});
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { getAllContainerPosition } = useSelector( (state) => state.containerReducer);
   const [customerGroups, setCustomerGroups] = useState([]);
@@ -54,27 +55,35 @@ export const AddContainerTypeDialog = (props) => {
     setDisableSave(false)
   }
 
-  const onHandleSubmit = (type) => {
-    setDisableSave(true)
-    //validate data
-    AddContainerType(form)
-      .then(async (response) => {
-        await getAllContainerTypeList();
-        toast.success("Successfully Container type added!!");
-        if (type === "save") {
-          setForm({});
-          props?.onHide();
-        } else {
-          resetForm()         
-        }
-      })
-      .catch((error) => {
-        setDisableSave(false)
-        toast.error(
-          error?.response?.data?.detail ||
-            "Something went wrong. Please try again!!"
-        );
-      });
+  const onHandleSubmit = async(type) => {
+    const validationStatus = await validateContainerTypeDetails(form);
+    if (validationStatus)
+    {
+      setDisableSave(true);
+      //validate data
+      AddContainerType(form)
+        .then(async (response) => {
+          await getAllContainerTypeList();
+          toast.success("Successfully Container type added!!");
+          if (type === "save") {
+            setForm({});
+            props?.onHide();
+          } else {
+            resetForm();
+          }
+        })
+        .catch((err) => {
+          setDisableSave(false);
+          toast.error(
+            (Object.keys(err?.response?.data)[0] === "detail"
+              ? err?.response?.data?.detail
+              : Object.keys(err?.response?.data)[0] +
+                ": " +
+                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+              "Something went wrong. Please try again!!"
+          );
+        });
+    } 
   };
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
@@ -138,7 +147,6 @@ export const AddContainerTypeDialog = (props) => {
 
                 <div className="row">
                   <div className="col-lg-6">
-                    <div className="mb-3">
                       <Col lg={12} className="my-3">
                         <Form.Label>Container Position</Form.Label>
                         <CustomMultiSelect
@@ -164,7 +172,6 @@ export const AddContainerTypeDialog = (props) => {
                           onHandleChange(e?.target?.name, e?.target?.value)
                         }
                       /> */}
-                    </div>
                   </div>
                   <div className="col-lg-6">
                     <div className="mb-3">
@@ -174,8 +181,8 @@ export const AddContainerTypeDialog = (props) => {
                       </label>
                       <input
                         name="capacity"
-                        placeholder="Name Here"
-                        type="text"
+                        placeholder="Capacity Here"
+                        type="number"
                         id=""
                         className="form-control"
                         value={form?.capacity}
