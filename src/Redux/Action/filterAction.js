@@ -236,8 +236,12 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   dispatch(fetchDefaultStart());
   try {
 
-    const userFilterData = await axios3.get(
-      `user/user_live_data/`
+    // const userFilterData = await axios3.get(
+    //   `user/user_live_data/`
+    // );
+    const endpoint = 'http://150.136.100.81:8000/api/';
+    const userFilterData = await axios.get(
+      endpoint + `user/user_live_data/`
     );
     let city_list = [],
       zone_list = [],
