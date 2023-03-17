@@ -121,8 +121,8 @@ function MainReport({
     group_by
   } = useSelector((state) => state.filterReducer);
 
-  const keyValues = Object.keys(reportsData?.data)
-  const rows = keyValues.map(key => reportsData?.data[key][0]) ?? [];
+  const keyValues = !!reportsData?.data.length ? Object.keys(reportsData?.data) : []
+  const rows = !!keyValues.length ? (keyValues.map(key => reportsData?.data[key][0]) ?? []) : [];
 
   const authState = useSelector((state) => state.authReducer);
 
@@ -279,7 +279,7 @@ function MainReport({
         tabValue={tabValue}
         setTabValue={setTabValue}
         headers={headCells.filter(head => head?.visible).map(el => el?.id)}
-        
+
       />
       <TableContainer>
         <Table
