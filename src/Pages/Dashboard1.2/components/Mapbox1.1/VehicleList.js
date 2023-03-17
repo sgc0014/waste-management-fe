@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 import { AccountCircle, Delete, DirectionsCar, Filter, FilterAlt, LocationOn, Search } from '@mui/icons-material';
 import { Box, Button, Checkbox, FormControlLabel, FormGroup, Input, InputAdornment, MenuItem, Select, TextField } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction';
+// import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction';
 import { StyledCheckbox } from '../../../../Components/StyledCheckbox';
 
 const Accordion = styled((props) => (
@@ -71,17 +71,17 @@ export default function VehicleList({ newVechiles, setNewVechiles,
   };
   const handleShowAll = (showAll) => {
 
-    if (showAll) {
-      dispatch(setAllFilter({
-        selectedVechile: []
-      }))
-      dispatch(filterStart())
-    } else {
-      dispatch(setAllFilter({
-        selectedVechile: vechiles
-      }))
-      dispatch(filterStart())
-    }
+    // if (showAll) {
+    //   dispatch(setAllFilter({
+    //     selectedVechile: []
+    //   }))
+    //   dispatch(filterStart())
+    // } else {
+    //   dispatch(setAllFilter({
+    //     selectedVechile: vechiles
+    //   }))
+    //   dispatch(filterStart())
+    // }
 
   }
   const handleHideAll = (e) => {
