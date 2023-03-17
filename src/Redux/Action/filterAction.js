@@ -44,6 +44,7 @@ import {
 } from './types';
 
 import axios from '../../axiosConfig1';
+import axios2 from '../../axiosConfig';
 import moment from 'moment';
 import { logout } from './authAction';
 
@@ -235,9 +236,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   dispatch(fetchDefaultStart());
   try {
 
-    const endpoint = 'http://150.136.100.81:8000/api/';
-    const userFilterData = await axios.get(
-      endpoint + `user/user_live_data/`
+    const userFilterData = await axios2.get(
+      `user/user_live_data/`
     );
     let city_list = [],
       zone_list = [],
