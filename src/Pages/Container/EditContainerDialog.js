@@ -15,10 +15,10 @@ import {
   GET_ALL_CONTAINER_SUCCESS,
   UPDATE_CONATINER,
 } from "../../Redux/Action/types";
+import { validateContainerDetails } from "../../helpers/Validation";
 
 export const EditContainerDialog = (props) => {
   const [form, setForm] = useState(props?.form);
-  console.log("form---->", props?.form);
   const [coords, setCoords] = useState({});
   const [address, setAddress] = useState(form?.address);
   const [geofenceRadius, setGeofenceRadius] = useState(500);
@@ -52,76 +52,41 @@ export const EditContainerDialog = (props) => {
   };
   const handleAssignTypes = (selectedTypeList = []) => {
     setTypes(selectedTypeList);
-    const typeIds = selectedTypeList.map(
-      (selectedTypeDetails) => selectedTypeDetails.id
-    );
-    setForm({ ...form, ["container_type"]: typeIds[0] });
+    setForm({ ...form, ["container_type"]: selectedTypeList[0] });
   };
   const handleAssignCities = (selectedTypeList = []) => {
     setCities(selectedTypeList);
-
-    const cityIds = selectedTypeList.map(
-      (selectedCityDetails) => selectedCityDetails.id
-    );
-    setForm({ ...form, ["city"]: cityIds[0] });
+    setForm({ ...form, city:selectedTypeList[0]});
   };
   const handleAssignZones = (selectedZoneList = []) => {
     setZones(selectedZoneList);
-
-    const ZoneIds = selectedZoneList.map(
-      (selectedZoneDetails) => selectedZoneDetails.id
-    );
-    setForm({ ...form, ["zone"]: ZoneIds[0] });
+    setForm({ ...form, ["zone"]: selectedZoneList[0] });
   };
   const handleAssignLocations = (selectedLocationList = []) => {
     setLocations(selectedLocationList);
-
-    const LocationIds = selectedLocationList.map(
-      (selectedLocationDetails) => selectedLocationDetails.id
-    );
-    setForm({ ...form, ["location"]: LocationIds[0] });
+    setForm({ ...form, ["location"]: selectedLocationList[0] });
   };
   const handleAssignWasteFractions = (selectedWasteFractionsList = []) => {
     setWasteFractions(selectedWasteFractionsList);
-
-    const WasteFractionsIds = selectedWasteFractionsList.map(
-      (selectedWasteFractionsDetails) => selectedWasteFractionsDetails.id
-    );
-    setForm({ ...form, ["waste_fraction"]: WasteFractionsIds[0] });
+    setForm({ ...form, ["waste_fraction"]: selectedWasteFractionsList[0] });
   };
   const handleAssignOperationalStatus = (
     selectedOperationalStatusList = []
   ) => {
     setOperationalStatus(selectedOperationalStatusList);
-
-    const OperationalStatusIds = selectedOperationalStatusList.map(
-      (selectedOperationalStatusDetails) => selectedOperationalStatusDetails.id
-    );
-    setForm({ ...form, ["operational_status"]: OperationalStatusIds[0] });
+    setForm({ ...form, ["operational_status"]: selectedOperationalStatusList[0] });
   };
   const handleAssignWorkPlan = (selectedWorkPlanList = []) => {
     setWorkPlan(selectedWorkPlanList);
-
-    const WorkPlanIds = selectedWorkPlanList.map(
-      (selectedWorkPlanDetails) => selectedWorkPlanDetails.id
-    );
-    setForm({ ...form, ["work_plan"]: WorkPlanIds[0] });
+    setForm({ ...form, ["work_plan"]: selectedWorkPlanList[0] });
   };
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setCustomerGroups(selectedCustomerList);
-
-    const customerIds = selectedCustomerList.map(
-      (selectedCustomerDetails) => selectedCustomerDetails.id
-    );
-    setForm({ ...form, ["customer"]: customerIds });
+    setForm({ ...form, ["customer"]: selectedCustomerList });
   };
   const handleAssignVehicle = (selectedVehicleList = []) => {
     setVehicles(selectedVehicleList);
-
-    const VehicleIds = selectedVehicleList.map(
-      (selectedVehicleDetails) => selectedVehicleDetails.id
-    );
-    setForm({ ...form, ["vehicles"]: VehicleIds });
+    setForm({ ...form, ["vehicles"]: selectedVehicleList });
   };
   const onHandleDayName = (day) => {
     let Days = [...dayName];
@@ -147,6 +112,8 @@ export const EditContainerDialog = (props) => {
     });
   };
   const onHandleSubmit = (e) => {
+    const validationStatus = validateContainerDetails(form);
+    if (validationStatus) {
     e.preventDefault();
     const customer = [];
     const vehicle = [];
@@ -161,7 +128,7 @@ export const EditContainerDialog = (props) => {
     formData["collection_day"] = dayName;
     formData["customer"]= customerGroups;
     formData["vehicles"] = vehicles;
-    form?.customer?.map((item) => customer.push(item.id));
+    customerGroups?.map((item) => customer.push(item.id));
     form?.vehicles?.map((item) => vehicle.push(item.id));
     form["customer"] = customer;
     form["vehicles"] = vehicle;
@@ -196,6 +163,7 @@ export const EditContainerDialog = (props) => {
         });
       });
     props?.onHide();
+    }
   };
   return (
     <div
@@ -287,7 +255,8 @@ export const EditContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3 ">
                     <Form.Label>
-                      City<span className="require-star">*</span>
+                      City 
+                      {/* <span className="require-star">*</span> */}
                     </Form.Label>
                     <CustomMultiSelect
                       singleSelect
@@ -302,7 +271,8 @@ export const EditContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <Form.Label>
-                      Zone<span className="require-star">*</span>
+                      Zone
+                      {/* <span className="require-star">*</span> */}
                     </Form.Label>
                     <CustomMultiSelect
                       singleSelect
@@ -465,7 +435,7 @@ export const EditContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      Container Collection Days
+                      Container Collection Days<span className="require-star">*</span>
                     </label>
                     <div className="col-lg-12">
                       <ul className="weekblock">

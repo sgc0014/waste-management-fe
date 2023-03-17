@@ -186,7 +186,7 @@ export const validateContainerDetails = (containerProps) => {
     toast.error("Please enter container ID");
     return false;
   }
-  if (container_type.length===0) {
+  if (!container_type) {
     toast.error("Please select container type");
     return false;
   }
@@ -194,11 +194,11 @@ export const validateContainerDetails = (containerProps) => {
     toast.error("Please enter container sensor ID");
     return false;
   }
-  if (waste_fraction.length === 0) {
+  if (!waste_fraction) {
     toast.error("Please select waste fraction");
     return false;
   }
-  if (city.length === 0 && zone.length === 0) {
+  if (!city && !zone) {
     toast.error("Please select any one from city or zone");
     return false;
   }

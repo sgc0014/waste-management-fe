@@ -65,7 +65,10 @@ const ContainerList = () => {
   const [totalLengthContainer, setTotalLengthContainer] = useState(0);
   const { allContainers } = useSelector((state) => state.containerReducer);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
+  const [deleteSelectedId, setDeleteSelectedId] = useState(null);
+
   const [singleContainer, setSingleContainer] = useState({});
+  
   const [initial,setInitial]=useState(false);
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
@@ -156,7 +159,8 @@ const ContainerList = () => {
       setbuttonVisible(false);
     }
   }, [CheckboxList]);
-  const onSingleDelete = (id) => {
+  const singleDeleteData=()=>{
+    let id=deleteSelectedId
     const deletedData = allContainers?.find((item) => item?.id === id);
     dispatch({ type: REMOVE_CONTAINER, payload: id });
     DeleteSingleContainer(id)
@@ -168,13 +172,18 @@ const ContainerList = () => {
         toast.success("Container delete successfully!!");
       })
       .catch((error) => {
-        console.log("error--->", error);
         dispatch({
           type: Add_CONTAINER,
           payload: deletedData,
         });
         toast.error("Something went wrong. Please try again!!");
       });
+      setDeleteSelectedId(null)
+      setShowMultipleDeleteModal(false);
+  }
+  const onSingleDelete = (id) => {
+    setShowMultipleDeleteModal(true)
+    setDeleteSelectedId(id)
   };
   const handleSingleChecked = (e, id) => {
     setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
@@ -201,6 +210,10 @@ const ContainerList = () => {
     }
   };
   const handleMultipleLocationDelete = () => {
+    if(deleteSelectedId!=null){
+      singleDeleteData()
+      return
+    }
     const Ids = selectedContainer.join(",");
     dispatch({ type: REMOVE_CONTAINER, payload: selectedContainer });
     setShowMultipleDeleteModal(false);

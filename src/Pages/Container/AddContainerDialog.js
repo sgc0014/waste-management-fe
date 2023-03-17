@@ -15,11 +15,11 @@ export const AddContainerDialog = (props) => {
   const [form, setForm] = useState({
     container_id: "",
     sensor_id: "",
-    container_type: [],
-    city: [],
-    zone: [],
-    location: [],
-    waste_fraction: [],
+    container_type: null,
+    city: null,
+    zone: null,
+    location: null,
+    waste_fraction: null,
     address: "",
     collection_day: [],
   });
