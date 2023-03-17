@@ -33,8 +33,15 @@ export const EditContainerTypeDialog = (props) => {
       payload: form,
     });
     updateSingleContainerType(form?.id, data)
-    .catch( error => {
-      toast.error("Something went wrong. Please try again!!");
+    .catch( err => {
+      toast.error(
+        (Object.keys(err?.response?.data)[0] === "detail"
+          ? err?.response?.data?.detail
+          : Object.keys(err?.response?.data)[0] +
+            ": " +
+            err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+          "Something went wrong. Please try again!!"
+      );
       dispatch({
         type: UPDATE_CONATINER_TYPE,
         payload: props?.form,

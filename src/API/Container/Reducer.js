@@ -130,6 +130,7 @@ const containerReducer = (state = initialState, action) => {
 
     case UPDATE_CONATINER:
       const newValueContainer = action.payload;
+      console.log("newValueContainer--->", newValueContainer);
       const newDataContainer = state.allContainers?.map((item) => {
         if (item.id === newValueContainer.id) return newValueContainer;
         else {

@@ -155,3 +155,63 @@ export const  validateCityDetails = (cityProps) => {
     }
     return true;
   };
+
+export const validateContainerTypeDetails = (containerTypeProps) => {
+  const { name, capacity } = containerTypeProps;
+  if (name === "") {
+    toast.error("Please enter container type name");
+    return false;
+  }
+  if (capacity === "") {
+    toast.error("Please enter container capacity");
+    return false;
+  }
+  return true;
+};
+
+
+export const validateContainerDetails = (containerProps) => {
+  const {
+    container_id,
+    sensor_id,
+    container_type,
+    city,
+    zone,
+    location,
+    waste_fraction,
+    address,
+    collection_day,
+  } = containerProps;
+  if (container_id === "") {
+    toast.error("Please enter container ID");
+    return false;
+  }
+  if (container_type.length===0) {
+    toast.error("Please select container type");
+    return false;
+  }
+  if (sensor_id === "") {
+    toast.error("Please enter container sensor ID");
+    return false;
+  }
+  if (waste_fraction.length === 0) {
+    toast.error("Please select waste fraction");
+    return false;
+  }
+  if (city.length === 0 && zone.length === 0) {
+    toast.error("Please select any one from city or zone");
+    return false;
+  }
+  
+  if (address === "") {
+    toast.error("Please enter container map");
+    return false;
+  }
+
+  if (collection_day.length === 0) {
+    toast.error("Please select container collection day");
+    return false;
+  }
+
+  return true;
+};

@@ -52,7 +52,6 @@ export const EditContainerDialog = (props) => {
   };
   const handleAssignTypes = (selectedTypeList = []) => {
     setTypes(selectedTypeList);
-
     const typeIds = selectedTypeList.map(
       (selectedTypeDetails) => selectedTypeDetails.id
     );
@@ -147,23 +146,21 @@ export const EditContainerDialog = (props) => {
       address: data.address,
     });
   };
-  const setAllConatinersData = () => {
-    getAllContainers(1, 10)
-      .then((response) => {
-        dispatch({
-          type: GET_ALL_CONTAINER_SUCCESS,
-          payload: response?.data?.results,
-        });
-      })
-      .catch((error) => {
-        toast.error("Something went wrong. Please try again!!");
-      });
-  };
   const onHandleSubmit = (e) => {
     e.preventDefault();
     const customer = [];
     const vehicle = [];
     const formData= {...form};
+    formData["container_type"]=types[0];
+    formData["city"] = cities[0];
+    formData["zone"] = zones[0];
+    formData["location"] = locations[0];
+    formData["waste_fraction"] = wasteFractions[0];
+    formData["operational_status"] = operationalStatus[0];
+    formData["work_plan"] = workPlan[0];
+    formData["collection_day"] = dayName;
+    formData["customer"]= customerGroups;
+    formData["vehicles"] = vehicles;
     form?.customer?.map((item) => customer.push(item.id));
     form?.vehicles?.map((item) => vehicle.push(item.id));
     form["customer"] = customer;
@@ -184,8 +181,15 @@ export const EditContainerDialog = (props) => {
       // .then((response)=>{
       //   toast.success("Container Updated Successfully!")
       // })
-      .catch((error) => {
-        toast.error("Something went wrong. Please try again!!");
+      .catch((err) => {
+        toast.error(
+          (Object.keys(err?.response?.data)[0] === "detail"
+            ? err?.response?.data?.detail
+            : Object.keys(err?.response?.data)[0] +
+              ": " +
+              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+            "Something went wrong. Please try again!!"
+        );
         dispatch({
           type: UPDATE_CONATINER,
           payload: props?.form,
