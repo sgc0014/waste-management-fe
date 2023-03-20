@@ -147,17 +147,17 @@ export const AddContainerTypeDialog = (props) => {
 
                 <div className="row">
                   <div className="col-lg-6">
-                      <Col lg={12} className="my-3">
-                        <Form.Label>Container Position</Form.Label>
-                        <CustomMultiSelect
-                          options={getAllContainerPosition}
-                          displayValue={"title"}
-                          selectedValues={positionGroups}
-                          onSelect={(data) => handleAssignPosition(data)}
-                          onRemove={(data) => handleAssignPosition(data)}
-                        />
-                      </Col>
-                      {/* <label className="form-label" for="">
+                    <Col lg={12} className="my-3">
+                      <Form.Label>Container Position</Form.Label>
+                      <CustomMultiSelect
+                        options={getAllContainerPosition}
+                        displayValue={"title"}
+                        selectedValues={positionGroups}
+                        onSelect={(data) => handleAssignPosition(data)}
+                        onRemove={(data) => handleAssignPosition(data)}
+                      />
+                    </Col>
+                    {/* <label className="form-label" for="">
                         Container Position{" "}
                         <span className="require-star">*</span>{" "}
                       </label>
@@ -191,6 +191,91 @@ export const AddContainerTypeDialog = (props) => {
                         }
                       />
                     </div>
+                  </div>
+                </div>
+                <div className="row">
+                  <div className="col-lg-6">
+                    <Col lg={12} className="my-3">
+                      <Form.Label>Manufacture</Form.Label>
+                      <CustomMultiSelect
+                        // options={getAllContainerPosition}
+                        displayValue={"title"}
+                        selectedValues={positionGroups}
+                        // onSelect={(data) => handleAssignPosition(data)}
+                        // onRemove={(data) => handleAssignPosition(data)}
+                      />
+                    </Col>
+                  </div>
+                  <div className="col-lg-6">
+                    <div className="mb-3">
+                      <label className="form-label" for="">
+                        Container Height
+                        <span className="require-star">*</span>{" "}
+                      </label>
+                      <input
+                        name="container_height"
+                        placeholder="Container Height Here"
+                        type="number"
+                        id=""
+                        className="form-control"
+                        // value={form?.capacity}
+                        // onChange={(e) =>
+                        //   onHandleChange(e?.target?.name, e?.target?.value)
+                        // }
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div className="row">
+                  <div className="col-lg-6">
+                    <div className="mb-3">
+                      <label className="form-label" for="">
+                        Container Volume
+                        <span className="require-star">*</span>{" "}
+                      </label>
+                      <input
+                        name="container_volumn"
+                        placeholder="Container Volumn Here"
+                        type="number"
+                        id=""
+                        className="form-control"
+                        // value={form?.capacity}
+                        // onChange={(e) =>
+                        //   onHandleChange(e?.target?.name, e?.target?.value)
+                        // }
+                      />
+                    </div>
+                  </div>
+                  <div className="col-lg-6">
+                    <div className="mb-3">
+                      <label className="form-label" for="">
+                        Container Weight
+                        <span className="require-star">*</span>{" "}
+                      </label>
+                      <input
+                        name="container_weight"
+                        placeholder="Container Weight Here"
+                        type="number"
+                        id=""
+                        className="form-control"
+                        // value={form?.capacity}
+                        // onChange={(e) =>
+                        //   onHandleChange(e?.target?.name, e?.target?.value)
+                        // }
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div className="col-lg-12">
+                  <div className="mb-3">
+                      <Form.Label>Container Shape</Form.Label>
+                      <CustomMultiSelect
+                        // options={getAllContainerPosition}
+                        displayValue={"title"}
+                        selectedValues={positionGroups}
+                        // onSelect={(data) => handleAssignPosition(data)}
+                        // onRemove={(data) => handleAssignPosition(data)}
+                      />
                   </div>
                 </div>
                 <div className="col-lg-12">

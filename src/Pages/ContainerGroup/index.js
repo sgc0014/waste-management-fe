@@ -20,14 +20,24 @@ import { AddContainerGroupDialog } from "./AddContainerGroupDialog.js";
 import { EditContainerGroupDialog } from "./EditContainerGroupDialog.js";
 import { ViewContainerGroupDialog } from "./ViewContainerGroupDialog.js";
 import addIconColor from "../../assets/images/add-iconColor.svg";
+import { useDispatch, useSelector } from "react-redux";
+// import { getAllContainerGroup } from "../../API/Container/ContainerGroup.js";
 
 const Test = () => {
+  const dispatch = useDispatch();
   const [addContainerGroupDialogShow, setAddContainerDialogShow] =
     useState(false);
   const [editContainerGroupDialogShow, setEditContainerGroupDialogShow] =
     useState(false);
   const [viewContainerGroupDialogShow, setViewContainerGroupDialogShow] =
     useState(false);
+  const { allContainerGroup } = useSelector((state) => state.containerReducer);
+
+  // console.log("allContainerGroup---->", allContainerGroup);
+
+  //   useEffect(()=>{
+  //     dispatch(getAllContainerGroup());
+  //   },[])
   return (
     <LayoutContainer>
       <div className="congroup dashboard-view">
