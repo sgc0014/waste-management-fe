@@ -31,6 +31,12 @@ export const appTheme = createTheme({
             borderRadius: '6.17px',
             fontFamily: 'Poppins',
             boxShadow: 'none'
+          }),
+          ...(ownerState.variant === 'contained' &&
+            ownerState.color === 'success' && {
+            color: '#FFF',
+            fontFamily: 'Poppins',
+            boxShadow: 'none',
           })
         })
       }

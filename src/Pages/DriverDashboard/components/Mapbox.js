@@ -25,6 +25,9 @@ import mapFilterSvg from '../../../assets/images/mapFilter.svg';
 import axios1 from '../../../axiosConfig1';
 import { fetchMarker, filterStart, setAllFilter } from '../../../Redux/Action/filterAction';
 import CalendarSvg from '../../../assets/images/cal.svg'
+import BellSvg from '../../../assets/images/bell.svg'
+import MessageSvg from '../../../assets/images/message.svg'
+
 // import Test from '../../../assets/images/Marker.png';
 import { IconButton, Popper } from '@mui/material';
 
@@ -41,23 +44,30 @@ const MenuProps = {
 };
 const containerStyle = {
   width: '100%',
-  height: '400px'
+  height: 'calc(95vh - 95px)'
 };
 
-const StyledTypo = styled((props) => {
+const StyledTypo1 = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  fontWeight: 600,
-  fontSize: '12px',
-  lineHeight: '19px'
+  color: '#3F4254',
+  fontSize: '13px',
+  lineHeight: '20.96px'
+
 }));
-const Content = styled((props) => {
+const StyledDivider = styled((props) => {
   const { ...other } = props;
-  return <Typography {...other} />;
+  return <Divider {...other} />;
 })(({ theme }) => ({
-  fontSize: '12px',
-  lineHeight: '19px'
+  width: '100%',
+  borderColor: '#c6c8cb'
+}));
+const StyledBox = styled((props) => {
+  const { ...other } = props;
+  return <Box {...other} />;
+})(({ theme }) => ({
+  width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'flex-start',
 }));
 
 
@@ -102,6 +112,8 @@ export default function MapBox() {
 
   return (
     <Box>
+
+
       <Grid
         container
         spacing={2}
@@ -110,8 +122,8 @@ export default function MapBox() {
         }}
       >
         {/* Average */}
-        <Grid container item xs={5} >
-          <Grid item xs={6}>
+        <Grid container item xs={4} >
+          <Grid item xs={12}>
             <Box display={'flex'} alignItems={'center'} gap={'10px'}>
 
               <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
@@ -124,8 +136,8 @@ export default function MapBox() {
           </Grid>
 
         </Grid>
-        <Grid container item xs={7} >
-          <Grid item xs={6}>
+        <Grid container item spacing={2} xs={8} >
+          <Grid item xs={4}>
             <Box display={'flex'} alignItems={'center'} gap={'10px'}>
 
               <Box display={'flex'} alignItems={'center'} gap={'10px'}>
@@ -141,13 +153,26 @@ export default function MapBox() {
               <Button variant={'contained'} color={'info'}>Resume</Button>
             </Box>
           </Grid>
-          <Grid item xs={6}>
-            <Box p={'5px 9px'} borderRadius={'6px'} sx={{ background: '#fff' }} display={'inline-flex'} gap={'15px'} alignItems={'center'}>
-              <img src={CalendarSvg} alt={'calendar'} />
-              <Typography variant="body2" color="text.secondary">
-                Sunday 15 Aug 2022 - 09:56 p.m
-              </Typography>
+          <Grid item xs={8}>
+            <Box display={'flex'} gap={'20px'} alignItems={'center'}>
+
+              <Box p={'5px 9px'} borderRadius={'6px'} sx={{ background: '#fff' }} display={'inline-flex'} gap={'15px'} alignItems={'center'}>
+                <img src={CalendarSvg} alt={'calendar'} />
+                <Typography variant="body2" color="text.secondary">
+                  Sunday 15 Aug 2022 - 09:56 p.m
+                </Typography>
+
+
+              </Box>
+              <Box p={'5px 9px'} borderRadius={'6px'} sx={{ background: '#fff' }} alignItems={'center'}>
+                <img src={MessageSvg} alt={'message'} />
+              </Box>
+              <Box p={'5px 9px'} borderRadius={'6px'} sx={{ background: '#fff' }} alignItems={'center'}>
+                <img src={BellSvg} alt={'bell'} />
+
+              </Box>
             </Box>
+
           </Grid>
         </Grid>
 
@@ -201,22 +226,74 @@ export default function MapBox() {
 
           </Grid>
         </Grid>
-        {isLoaded ? (
-          <GoogleMap
-            mapContainerStyle={containerStyle}
-            center={center}
-            zoom={zoom}
-            onLoad={onLoad}
-            onUnmount={onUnmount}
-            onZoomChanged={handleZoomChanged}
-          >
 
-          </GoogleMap>
+        {isLoaded ? (
+          <Box position={'relative'} >
+
+            <GoogleMap
+              mapContainerStyle={containerStyle}
+              center={center}
+              zoom={zoom}
+              onLoad={onLoad}
+              onUnmount={onUnmount}
+              onZoomChanged={handleZoomChanged}
+            >
+              <Box width={'172px'} position={'absolute'} right={6} top={8}>
+                <Card>
+
+                  <Box p={'11px'} alignItems={'flex-start'} display={'flex'} flexDirection={'column'}>
+                    <Box width={'100%'} pb={'10px'}>
+
+                      <Typography textAlign={'start'}>Workplan A</Typography>
+                      <StyledDivider />
+
+                    </Box>
+
+                    <StyledBox >
+                      <StyledTypo1><StyledTypo1 component={'span'} fontWeight={700} >0</StyledTypo1> /5</StyledTypo1>
+                      <Typography fontSize={'small'} color="grey">Completed</Typography>
+
+                      <StyledDivider />
+                    </StyledBox>
+
+                    <StyledBox >
+                      <StyledTypo1 fontWeight={700} >0</StyledTypo1>
+                      <Typography fontSize={'small'} color="grey">Missed</Typography>
+
+                      <StyledDivider />
+                    </StyledBox>
+
+                    <StyledBox >
+                      <StyledTypo1 fontWeight={700} >0</StyledTypo1>
+                      <Typography fontSize={'small'} color="grey">Running Late</Typography>
+
+                      <StyledDivider />
+                    </StyledBox>
+
+                    <StyledBox >
+                      <StyledTypo1 fontWeight={700} >0h</StyledTypo1>
+                      <Typography fontSize={'small'} color="grey">Time Worked</Typography>
+
+                      <StyledDivider />
+                    </StyledBox>
+
+                    <StyledBox >
+                      <StyledTypo1 fontWeight={700} >0km</StyledTypo1>
+                      <Typography fontSize={'small'} color="grey">Total Distance</Typography>
+
+                    </StyledBox>
+                  </Box>
+                </Card >
+              </Box>
+
+            </GoogleMap>
+          </Box>
+
         ) : (
           <Box sx={{ height: 400 }}></Box>
         )}
       </Card>
-    </Box>
+    </Box >
 
   );
 }
@@ -323,7 +400,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
 
               <Box >
                 <Typography sx={{ p: 2 }}>Filter Options</Typography>
-                <Divider />
+                <Divider sx={{ width: '100%' }} />
 
                 <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
                   <FormLabel>

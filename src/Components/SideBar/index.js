@@ -63,7 +63,9 @@ import avatar from "../../assets/images/Frame.svg";
 import ConfrimModal from "../ConfirmModal/ConfirmModal";
 import { toast } from "react-toastify";
 import { handleChangeSidebar } from "../../Redux/Action/uiAction";
-import { margin } from "@mui/system";
+import NavigateLogo from "../../../src/assets/images/nav.svg";
+import { Box, Typography, Button as MuiButton } from "@mui/material";
+import RoutePoint from "./components/RoutePoint";
 
 function useOutsideAlerter(ref, setState) {
   React.useEffect(() => {
@@ -183,7 +185,7 @@ const SideBar = () => {
       if (path.includes("location") || path.includes("zone")) return "0";
       if (path.includes("customer")) return "1";
       if (path.includes("vehicle") || path.includes("driver")) return "2";
-      if (path.includes("container") ) return "3";
+      if (path.includes("container")) return "3";
       else return null;
     } else if (key === "OBJECTS") {
       if (path.includes("object")) return "0";
@@ -503,10 +505,10 @@ const SideBar = () => {
                                       <div
                                         key={index}
                                         className={`${showAddNewContract &&
-                                            currentlySelectedContract?.id ===
-                                            data?.id
-                                            ? "active"
-                                            : ""
+                                          currentlySelectedContract?.id ===
+                                          data?.id
+                                          ? "active"
+                                          : ""
                                           } contract-main d-flex align-items-center`}
                                       >
                                         <div
@@ -775,6 +777,7 @@ const SideBar = () => {
                       path !== "/generalSettings" &&
                       path !== "/admin/setup" &&
                       path !== "/admin/general" &&
+                      path !== "/driver-dashboard" &&
                       path.indexOf("userdetail") === -1 ? (
                       <div>
                         {path !== "/contracts" && (
@@ -1078,42 +1081,42 @@ const SideBar = () => {
                                     </Accordion.Header>
                                     <Accordion.Body>
                                       <Nav className="">
-                                          <Nav.Link
-                                            onClick={() =>
-                                              navigate("/container")
-                                            }
-                                            className={
-                                              path === "/container"
-                                                ? "active"
-                                                : ""
-                                            }
-                                          >
-                                            Containers
-                                          </Nav.Link>
-                                          <Nav.Link
-                                            onClick={() =>
-                                              navigate("/containerType")
-                                            }
-                                            className={
-                                              path === "/containerType"
-                                                ? "active"
-                                                : ""
-                                            }
-                                          >
-                                            Container Types
-                                          </Nav.Link>
-                                          <Nav.Link
-                                            onClick={() =>
-                                              navigate("/containerGroup")
-                                            }
-                                            className={
-                                              path === "/containerGroup"
-                                                ? "active"
-                                                : ""
-                                            }
-                                          >
-                                            Contrainer Groups
-                                          </Nav.Link>
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/container")
+                                          }
+                                          className={
+                                            path === "/container"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          Containers
+                                        </Nav.Link>
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/containerType")
+                                          }
+                                          className={
+                                            path === "/containerType"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          Container Types
+                                        </Nav.Link>
+                                        <Nav.Link
+                                          onClick={() =>
+                                            navigate("/containerGroup")
+                                          }
+                                          className={
+                                            path === "/containerGroup"
+                                              ? "active"
+                                              : ""
+                                          }
+                                        >
+                                          Contrainer Groups
+                                        </Nav.Link>
                                       </Nav>
                                     </Accordion.Body>
                                   </Accordion.Item>
@@ -1239,54 +1242,91 @@ const SideBar = () => {
                       </div>
                     ) : path === "/users" ||
                       path === "/roles" ||
-                      path.indexOf("userdetail") !== -1 ? (
-                      <>
-                        <div className="sidebar-view">
-                          <div className="sidebar-view-page-title">
-                            <h6>Users Management</h6>
-                          </div>
-                          <div className="sidebar-view-sub-menu">
-                            <div className="subMenu-List">
-                              <Accordion defaultActiveKey="1">
-                                <Accordion.Item eventKey="1">
-                                  <Accordion.Header>
-                                    {/* <TiGroup /> */}
-                                    <img src={listicon6} alt="" />
-                                    <Nav.Link>Users & Roles</Nav.Link>
-                                  </Accordion.Header>
-                                  <Accordion.Body>
-                                    <Nav className="">
-                                      <Nav.Link
-                                        onClick={() => navigate("/users")}
-                                        className={
-                                          path === "/users" ? "active" : ""
-                                        }
-                                      >
-                                        User List
-                                      </Nav.Link>
-                                    </Nav>
-                                    {CheckIsItAccessible("view", "role") && (
+                      path.indexOf("userdetail") !== -1 &&
+                      path !== "/driver-dashboard"
+
+                      ? (
+                        <>
+                          <div className="sidebar-view">
+                            <div className="sidebar-view-page-title">
+                              <h6>Users Management</h6>
+                            </div>
+                            <div className="sidebar-view-sub-menu">
+                              <div className="subMenu-List">
+                                <Accordion defaultActiveKey="1">
+                                  <Accordion.Item eventKey="1">
+                                    <Accordion.Header>
+                                      {/* <TiGroup /> */}
+                                      <img src={listicon6} alt="" />
+                                      <Nav.Link>Users & Roles</Nav.Link>
+                                    </Accordion.Header>
+                                    <Accordion.Body>
                                       <Nav className="">
                                         <Nav.Link
-                                          onClick={() => navigate("/roles")}
+                                          onClick={() => navigate("/users")}
                                           className={
-                                            path === "/roles" ? "active" : ""
+                                            path === "/users" ? "active" : ""
                                           }
                                         >
-                                          Roles List
+                                          User List
                                         </Nav.Link>
                                       </Nav>
-                                    )}
-                                  </Accordion.Body>
-                                </Accordion.Item>
-                              </Accordion>
+                                      {CheckIsItAccessible("view", "role") && (
+                                        <Nav className="">
+                                          <Nav.Link
+                                            onClick={() => navigate("/roles")}
+                                            className={
+                                              path === "/roles" ? "active" : ""
+                                            }
+                                          >
+                                            Roles List
+                                          </Nav.Link>
+                                        </Nav>
+                                      )}
+                                    </Accordion.Body>
+                                  </Accordion.Item>
+                                </Accordion>
+                              </div>
                             </div>
                           </div>
-                        </div>
-                      </>
-                    ) : (
-                      ""
-                    )}
+                        </>
+                      ) :
+                      path === "/driver-dashboard" ?
+                        <>
+                          <div className="sidebar-view" style={{ padding: '9px 15px' }}>
+                            <div className="sidebar-view-page-title">
+                              <Box width={'100%'} p={2} borderRadius={'6px'} sx={{ background: theme => theme.palette.grey2.main }}  >
+                                <Typography variant="body2" >
+                                  Workplan A</Typography>
+                              </Box>
+                              <Box p={'10px 0'}>
+
+                                <Typography fontSize={'small'} textTransform={'uppercase'} variant="body2" >
+                                  today workplan  |  5 STOPS</Typography>
+                              </Box>
+                              <MuiButton
+                                color={'success'}
+                                variant={'contained'}
+                                sx={{ borderRadius: '40px' }}
+                                endIcon={<img src={NavigateLogo} alt={'nav'} />}>
+                                Navigate
+                              </MuiButton>
+                              <Box mt={'20px'} display={'flex'} flexDirection={'column'} gap={'5px'}>
+                                <RoutePoint />
+                                <RoutePoint />
+                                <RoutePoint />
+                                <RoutePoint />
+
+                              </Box>
+
+                            </div>
+
+                          </div>
+                        </>
+                        :
+                        (
+                          ""
+                        )}
                     {(path === "/myprofile" || path === "/generalSettings") && (
                       <>
                         <div className="sidebar-view">

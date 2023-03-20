@@ -1,6 +1,8 @@
-import React from 'react'
-import Mapbox from './components/Mapbox'
-import LayoutContainer from '../../Containers/DashboardLayout';
+import React from 'react';
+import "../../App.css";
+import LayoutContainer from '../../Containers/MiniLayout';
+import Mapbox from './components/Mapbox';
+
 
 
 function DriverDashboard() {
@@ -9,6 +11,7 @@ function DriverDashboard() {
       <LayoutContainer>
 
         <Mapbox />
+
       </LayoutContainer>
     </div>
   )
