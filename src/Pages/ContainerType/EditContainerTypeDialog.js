@@ -49,7 +49,11 @@ export const EditContainerTypeDialog = (props) => {
         type: UPDATE_CONATINER_TYPE,
         payload: form,
       });
-      updateSingleContainerType(form?.id, data).catch((err) => {
+      updateSingleContainerType(form?.id, data)
+      .then(()=>{
+        toast.success("Container Type Updated Successfully!")
+      })
+      .catch((err) => {
         toast.error(
           (Object.keys(err?.response?.data)[0] === "detail"
             ? err?.response?.data?.detail

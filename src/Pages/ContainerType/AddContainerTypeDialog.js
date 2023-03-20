@@ -19,19 +19,21 @@ import { validateContainerTypeDetails } from "../../helpers/Validation";
 
 export const AddContainerTypeDialog = (props) => {
   const dispatch = useDispatch();
-  const [form, setForm] = useState({name: "", capacity: ""});
+  const [form, setForm] = useState({ name: "", capacity: "" });
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
-  const { getAllContainerPosition } = useSelector( (state) => state.containerReducer);
+  const { getAllContainerPosition } = useSelector(
+    (state) => state.containerReducer
+  );
   const [customerGroups, setCustomerGroups] = useState([]);
   const [positionGroups, setPositionGroups] = useState([]);
-  const [disableSave , setDisableSave] = useState(false)
+  const [disableSave, setDisableSave] = useState(false);
 
   const onHandleChange = (name, value) => {
     setForm({ ...form, [name]: value });
   };
 
   const getAllContainerTypeList = () => {
-    getAllContainer(1,10)
+    getAllContainer(1, 10)
       .then((response) => {
         dispatch({
           type: GET_ALL_CONTAINER_TYPE_SUCCESS,
@@ -41,24 +43,23 @@ export const AddContainerTypeDialog = (props) => {
       .catch((error) => {
         toast.error("Something went wrong. Please try again!!");
       });
-      props.setCurrentPage(1)
+    props.setCurrentPage(1);
   };
 
   const resetForm = () => {
     setForm({
-      name : '',
-      capacity : '',
-      description : ''
+      name: "",
+      capacity: "",
+      description: "",
     });
     setCustomerGroups([]);
-    setPositionGroups([])
-    setDisableSave(false)
-  }
+    setPositionGroups([]);
+    setDisableSave(false);
+  };
 
-  const onHandleSubmit = async(type) => {
+  const onHandleSubmit = async (type) => {
     const validationStatus = await validateContainerTypeDetails(form);
-    if (validationStatus)
-    {
+    if (validationStatus) {
       setDisableSave(true);
       //validate data
       AddContainerType(form)
@@ -83,7 +84,7 @@ export const AddContainerTypeDialog = (props) => {
               "Something went wrong. Please try again!!"
           );
         });
-    } 
+    }
   };
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
@@ -268,14 +269,14 @@ export const AddContainerTypeDialog = (props) => {
                 </div>
                 <div className="col-lg-12">
                   <div className="mb-3">
-                      <Form.Label>Container Shape</Form.Label>
-                      <CustomMultiSelect
-                        // options={getAllContainerPosition}
-                        displayValue={"title"}
-                        selectedValues={positionGroups}
-                        // onSelect={(data) => handleAssignPosition(data)}
-                        // onRemove={(data) => handleAssignPosition(data)}
-                      />
+                    <Form.Label>Container Shape</Form.Label>
+                    <CustomMultiSelect
+                      // options={getAllContainerPosition}
+                      displayValue={"title"}
+                      selectedValues={positionGroups}
+                      // onSelect={(data) => handleAssignPosition(data)}
+                      // onRemove={(data) => handleAssignPosition(data)}
+                    />
                   </div>
                 </div>
                 <div className="col-lg-12">
@@ -315,7 +316,13 @@ export const AddContainerTypeDialog = (props) => {
           </div>
           <div className="modal-footer">
             <div className="model-footer-left">
-              <button type="button" className="btn-null btn"></button>
+              <button
+                type="button"
+                onClick={props?.onHide}
+                className="btn-null btn"
+              >
+                Cancel
+              </button>
             </div>
             <div className="model-footer-right">
               <button
