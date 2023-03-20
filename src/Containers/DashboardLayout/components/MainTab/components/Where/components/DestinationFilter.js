@@ -250,33 +250,9 @@ function DestinationFilter({
 const FavoriteSection = () => {
   const dispatch = useDispatch()
   const router = useLocation()
-  const [schedule, setSchedule] = React.useState('Schedule to email');
   const { favoriteList, favorite: selectedFavorite } = useSelector((state) => state.filterReducer)
 
-  const handleChange = (event, favorite) => {
-    const {
-      target: { value }
-    } = event;
-    console.log(schedule, value)
-    if (schedule === value) {
-      setSchedule('Schedule to email');
-    } else {
-      setSchedule(value)
 
-      dispatch(favoriteDashboard({
-        name: favorite?.name,
-        type: 'filter',
-        schedule_time: schedule,
-        update: true,
-        _id: favorite?._id
-
-      }, successMessage))
-    }
-
-  };
-  const successMessage = () => {
-    toast.success('Filter scheduled successfully');
-  }
 
   const filteredFavoriteList = favoriteList
 
@@ -330,102 +306,159 @@ const FavoriteSection = () => {
         }}
       >
         {filteredFavoriteList && filteredFavoriteList.map(favorite => (
-          <Box
-            display="flex"
-            alignItems={'center'}
-            justifyContent={'space-between'}
-            key={favorite?.id}
-          >
-            <Box display="flex" alignItems={'center'} gap={'12px'}>
-              <Box
-                display="flex"
-                justifyContent={'center'}
-                alignItems="center"
-                width="48px"
-                borderRadius={'12px'}
-                height="48px"
-                bgcolor="#F8F8F8"
-                sx={{
-                  border: '1px solid',
-                  borderColor: checkIfSelected(favorite) ? 'success.main' : 'grey.main',
-                  cursor: 'pointer'
-                }}
-                onClick={() => selectFavorite(favorite)}
-              >
-                <img
-                  src={checkIfSelected(favorite) ? (favorite?.type === 'dashboard' ? sucessBar : successCharger) : (favorite?.type === 'dashboard' ? darkBar : darkCharger)}
-                  sx={{
-                    color: checkIfSelected(favorite) ? 'success.main' : 'black',
-                    width: '90px',
-                    height: '40px'
-                  }}
-                  alt="favImg"
-                />
-              </Box>
-              <Box display={'flex'} flexDirection={'column'}>
-                <Box display={'flex'} alignItems={'center'} gap='4px'>
-                  <Box
-                    onClick={() => selectFavorite(favorite)}
-                    sx={{ cursor: 'pointer' }}
-                  >
-
-                    <Typography4 color={checkIfSelected(favorite) ? 'success.main' : 'black'}>{favorite?.name} </Typography4>
-                  </Box>
-                  <IconButton disableRipple sx={{ padding: 0 }} onClick={() => handleDelete(favorite)}>
-                    <Close fontSize='small' sx={{ fill: 'black', width: '14px', height: '14px', position: 'relative', bottom: '4px' }} />
-                  </IconButton>
-                </Box>
-                <Typography4
-                  sx={{ fontSize: '12px', fontWeight: '500' }}
-                  color={'grey1.main'}
-                >
-                  {favorite?.type === "filter" &&
-
-                    getValueFromQueryString(favorite.value, 'isDynamicDate') === 'true' ?
-                    `${getValueFromQueryString(favorite.value, 'selectedDateName')} `
-                    :
-                    (`${formatMomentDate(favorite.value, 'dateFrom', 'D MMM')}-${formatMomentDate(favorite.value, 'dateTo', 'D MMM')}. `)}
-                  {favorite?.type === "filter" && getValueFromQueryString(favorite.value, 'selectedCity') && (`(${getValueFromQueryString(favorite.value, 'selectedCity').split(':').length}) city`)}
-                  {returnLength(favorite, 'selectedCity', 'city')}
-                  {returnLength(favorite, 'selectedVechile', 'vehicle')}
-                  {favorite?.type === "dashboard" && favorite?.name}
-                </Typography4>
-              </Box>
-            </Box>
-            <FormControl sx={{ m: 1, width: 200 }}>
-              <Select
-                labelId="demo-multiple-checkbox-label"
-                id="demo-multiple-checkbox"
-                value={schedule ?? 'Schedule to email'}
-                onChange={(e) => handleChange(e, favorite)}
-
-                input={<OutlinedInput
-                  style={{ color: schedule === 'Schedule to email' ? '#B5B5C3' : 'black', fontSize: '12px' }}
-                  startAdornment={<InputAdornment position="start"><AccessTime fontSize='small' /></InputAdornment>}
-                />}
-                renderValue={(selected) => {
-
-                  return selected
-                }}
-                MenuProps={MenuProps}
-
-
-              >
-                {names.map((name) => (
-                  <MenuItem disabled={false} key={name?.name} value={name?.name}>
-                    <ListItemText primary={<Typography fontSize={'14px'}>{name?.name}</Typography>} />
-                    <StyledCheckbox disabled={false} isActive={name?.value} checked={schedule === name?.name} />
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-          </Box>
+          <FavoriteList
+            dispatch={dispatch} favorite={favorite} checkIfSelected={checkIfSelected} selectFavorite={selectFavorite} handleDelete={handleDelete} getValueFromQueryString={getValueFromQueryString} formatMomentDate={formatMomentDate} returnLength={returnLength} names={names}
+          />
         ))}
 
       </Box>
     </Fragment >
   );
 };
+
+const FavoriteList = ({ dispatch, favorite, checkIfSelected, selectFavorite, handleDelete, getValueFromQueryString, formatMomentDate, returnLength, names }) => {
+  console.log('')
+  const [schedule, setSchedule] = React.useState('Schedule to email');
+
+  const handleChange = (event, favorite) => {
+    const {
+      target: { value }
+    } = event;
+    console.log(schedule, value)
+    if (schedule === value) {
+      setSchedule('Schedule to email');
+      dispatch(favoriteDashboard({
+        name: favorite?.name,
+        type: 'filter',
+        schedule_time: 'none',
+        update: true,
+        _id: favorite?._id,
+        is_enable: false
+
+      }, successMessage))
+    } else {
+      setSchedule(value)
+      console.log(favorite, {
+        name: favorite?.name,
+        type: 'filter',
+        schedule_time: value,
+        update: true,
+        _id: favorite?._id
+
+      })
+      dispatch(favoriteDashboard({
+        name: favorite?.name,
+        type: 'filter',
+        schedule_time: value.includes('day') ? 'daily' : value.includes('week') ? 'weekly' : 'monthly',
+        update: true,
+        _id: favorite?._id,
+        is_enable: true
+
+
+      }, successMessage))
+    }
+
+  };
+  const successMessage = () => {
+    toast.success('Filter scheduled successfully');
+  }
+  return (
+    <Box
+      display="flex"
+      alignItems={'center'}
+      justifyContent={'space-between'}
+      key={favorite?.id}
+    >
+      <Box display="flex" alignItems={'center'} gap={'12px'}>
+        <Box
+          display="flex"
+          justifyContent={'center'}
+          alignItems="center"
+          width="48px"
+          borderRadius={'12px'}
+          height="48px"
+          bgcolor="#F8F8F8"
+          sx={{
+            border: '1px solid',
+            borderColor: checkIfSelected(favorite) ? 'success.main' : 'grey.main',
+            cursor: 'pointer'
+          }}
+          onClick={() => selectFavorite(favorite)}
+        >
+          <img
+            src={checkIfSelected(favorite) ? (favorite?.type === 'dashboard' ? sucessBar : successCharger) : (favorite?.type === 'dashboard' ? darkBar : darkCharger)}
+            sx={{
+              color: checkIfSelected(favorite) ? 'success.main' : 'black',
+              width: '90px',
+              height: '40px'
+            }}
+            alt="favImg"
+          />
+        </Box>
+        <Box display={'flex'} flexDirection={'column'}>
+          <Box display={'flex'} alignItems={'center'} gap='4px'>
+            <Box
+              onClick={() => selectFavorite(favorite)}
+              sx={{ cursor: 'pointer' }}
+            >
+
+              <Typography4 color={checkIfSelected(favorite) ? 'success.main' : 'black'}>{favorite?.name} </Typography4>
+            </Box>
+            <IconButton disableRipple sx={{ padding: 0 }} onClick={() => handleDelete(favorite)}>
+              <Close fontSize='small' sx={{ fill: 'black', width: '14px', height: '14px', position: 'relative', bottom: '4px' }} />
+            </IconButton>
+          </Box>
+          <Typography4
+            sx={{ fontSize: '12px', fontWeight: '500' }}
+            color={'grey1.main'}
+          >
+            {favorite?.type === "filter" &&
+
+              getValueFromQueryString(favorite.value, 'isDynamicDate') === 'true' ?
+              `${getValueFromQueryString(favorite.value, 'selectedDateName')} `
+              :
+              (`${formatMomentDate(favorite.value, 'dateFrom', 'D MMM')}-${formatMomentDate(favorite.value, 'dateTo', 'D MMM')}. `)}
+            {favorite?.type === "filter" && getValueFromQueryString(favorite.value, 'selectedCity') && (`(${getValueFromQueryString(favorite.value, 'selectedCity').split(':').length}) city`)}
+            {returnLength(favorite, 'selectedCity', 'city')}
+            {returnLength(favorite, 'selectedVechile', 'vehicle')}
+            {favorite?.type === "dashboard" && favorite?.name}
+          </Typography4>
+        </Box>
+      </Box>
+      <FormControl sx={{ m: 1, width: 200 }}>
+        <Select
+
+          labelId="demo-multiple-checkbox-label"
+          id="demo-multiple-checkbox"
+          value={schedule ?? 'Schedule to email'}
+          onChange={(e) => handleChange(e, favorite)}
+          input={<OutlinedInput
+            style={{ color: schedule === 'Schedule to email' ? '#B5B5C3' : 'black', fontSize: '12px' }}
+            startAdornment={<InputAdornment position="start"><AccessTime fontSize='small' /></InputAdornment>}
+          />}
+          renderValue={(selected) => {
+
+            return selected
+          }}
+          MenuProps={MenuProps}
+
+
+        >
+          {names.map((name) => (
+            <MenuItem onClick={() => {
+              if (schedule === name?.name) {
+                setSchedule('Schedule to email')
+              }
+            }} key={name?.name} value={name?.name}>
+              <ListItemText primary={<Typography fontSize={'14px'}>{name?.name}</Typography>} />
+              <StyledCheckbox disabled={false} isActive={name?.value} checked={schedule === name?.name} />
+            </MenuItem>
+          ))}
+        </Select>
+      </FormControl>
+    </Box >
+  )
+}
 
 const FavoriteHeader = ({ favoriteList }) => {
 

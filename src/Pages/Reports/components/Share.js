@@ -121,7 +121,10 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
   order,
   sort,
   rowsPerPage,
-  detailedReports
+  detailedReports,
+  type: reportType,
+  altEvent = false,
+  headers = []
 }) {
   const { group_by } = useSelector(state => state.filterReducer)
 
@@ -129,7 +132,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
   const [email, setEmail] = React.useState('');
   const [type, setType] = React.useState('xls');
 
-
+  console.log('altEvent', altEvent, rows)
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -140,7 +143,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
   };
   const sendData = async () => {
     const filterQueryParams = filterParamsData();
-    const rowsId = !selected.length && !!rows.length && rows.map(el => el?.EVENT_ID)
+    const rowsId = !selected.length && !!rows.length && rows.map(el => altEvent ? el?.LIFT_ID : el?.EVENT_ID)
 
     const finalEventId = !!selected.length
       ? selected.reduce(
@@ -153,81 +156,71 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         :
         undefined;
 
-    // const headers = headCells.map(el => {
-    //   if (el?.id.includes('EVENT_ID')) {
-    //     return {
-    //       ...el,
-    //       id: 'LIFT_ID'
-    //     }
-    //   }
-    //   if (el?.id.includes('PLATE_ID')) {
-    //     return {
-    //       ...el,
-    //       id: 'LICENSE_PLATE_ID'
-    //     }
-    //   }
-    //   if (el?.id.includes('START_TIME')) {
-    //     return {
-    //       ...el,
-    //       id: 'EVENT_START'
-    //     }
-    //   }
-    //   if (el?.id.includes('END_TIME')) {
-    //     return {
-    //       ...el,
-    //       id: 'EVENT_END'
-    //     }
-    //   }
-    //   return el
-    // })
-    //   .filter(el => el?.visible).map(elem => elem?.id)
-    let headers = []
 
-    if (detailedReports) {
-      headers = [
-        "LIFT_ID",
-        "CITY",
-        "ZONE",
-        "LICENSE_PLATE_ID",
-        "EVENT_START",
-        "EVENT_END",
-        "ADDRESS",
-        "GPS_LOCATION",
-        "TOTAL_BINS",
-        "BEGIN_URL",
-        "MIDDLE_URL",
-        "END_URL",
-      ]
-    } else {
+    let finalHeaders = headers
 
-      headers = [
-        "EVENT_START",
-        "TOTAL_LIFTS",
-        "TOTAL_BINS",
-        "POSITION_OPEN",
-        "POSITION_CLOSE",
-        "SIZE_240_360",
-        "SIZE_770_1100",
-        "COLOR_GREEN",
-        "COLOR_BLUE",
-        "COLOR_ORANGE",
-        "COLOR_UNKNOWN",
-        "CAPACITY_0",
-        "CAPACITY_50",
-        "CAPACITY_100",
-      ]
+    if (reportType === 'detailed') {
+      // headers = [
+      //   "LIFT_ID",
+      //   "CITY",
+      //   "ZONE",
+      //   "LICENSE_PLATE_ID",
+      //   "EVENT_START",
+      //   "EVENT_END",
+      //   "ADDRESS",
+      //   "GPS_LOCATION",
+      //   "TOTAL_BINS",
+      //   "BEGIN_URL",
+      //   "MIDDLE_URL",
+      //   "END_URL",
+      // ]
+    } else if (reportType === 'summary') {
+
+      // headers = [
+      //   "EVENT_START",
+      //   "TOTAL_LIFTS",
+      //   "TOTAL_BINS",
+      //   "POSITION_OPEN",
+      //   "POSITION_CLOSE",
+      //   "SIZE_240_360",
+      //   "SIZE_770_1100",
+      //   "COLOR_GREEN",
+      //   "COLOR_BLUE",
+      //   "COLOR_ORANGE",
+      //   "COLOR_UNKNOWN",
+      //   "CAPACITY_0",
+      //   "CAPACITY_50",
+      //   "CAPACITY_100",
+      // ]
 
       if (group_by?.name?.toLowerCase()?.includes('vehicle')) {
 
-        headers = ["PLATE_ID", "CITY", ...headers]
+        finalHeaders = ["PLATE_ID", "CITY", ...headers]
       } else {
-        headers = ["CITY", "PLATE_ID", ...headers]
+        finalHeaders = ["CITY", "PLATE_ID", ...headers]
 
       }
+    } else {
+      console.log("headers", headers)
+      finalHeaders = [...headers.map(el => {
+        if (el?.includes('EVENT_ID')) {
+          return 'LIFT_ID'
+        }
+        if (el?.includes('PLATE_ID')) {
+          return 'LICENSE_PLATE_ID'
+        }
+        if (el?.includes('START_TIME')) {
+          return 'EVENT_START'
+        }
+        if (el?.includes('END_TIME')) {
+          return 'EVENT_END'
+        }
+        return el
+      })]
     }
     const finalQuery = {
       ...filterQueryParams,
-      event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
+      event_ids: (reportType !== 'summary' && finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
       export: allEvents ? 'queue' : undefined,
       offset: allEvents ? 500 : rows.length >= 500 ? 500 : rows.length,
       type: 'email',
@@ -236,12 +229,18 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
       page: 1,
       order,
       sort,
-      columns_headers: headers,
+      columns_headers: finalHeaders,
       isHebrew: localStorage.getItem('language') ? localStorage.getItem('language') === 'he' ? true : false : false
     }
 
     axios1
-      .post(detailedReports ? '/api/details_report' : '/api/summary_report',
+      .post(reportType === 'detailed' ?
+        '/api/export_details_report' :
+        reportType === 'summary' ?
+          '/api/export_summary_report'
+          :
+          '/api/export_docs_v2'
+        ,
         {
           ...finalQuery
         }
@@ -262,7 +261,6 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
       >
         {translate("Share")}
       </Button>
-      <ToastContainer />
       <SimpleDialog
         selectedValue={email}
         setSelectedValue={setEmail}

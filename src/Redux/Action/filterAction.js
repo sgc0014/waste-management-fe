@@ -44,6 +44,7 @@ import {
 } from './types';
 
 import axios from '../../axiosConfig1';
+import axios3 from '../../axiosConfig3';
 import moment from 'moment';
 import { logout } from './authAction';
 
@@ -235,6 +236,9 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   dispatch(fetchDefaultStart());
   try {
 
+    // const userFilterData = await axios3.get(
+    //   `user/user_live_data/`
+    // );
     const endpoint = 'http://150.136.100.81:8000/api/';
     const userFilterData = await axios.get(
       endpoint + `user/user_live_data/`
@@ -736,7 +740,7 @@ export const fetchAverageFilterDataSuccess = (updatedDriver) => {
 };
 
 export const filterReport =
-  (page = 1, offset = 10, order = 'desc', sort = 'EVENT_START') =>
+  (page = 1, offset = 10, order = 'desc', sort = 'EVENT_START', type = 'All') =>
     async (dispatch, getState) => {
       const authState = getState().authReducer;
       const filterState = getState().filterReducer;
@@ -747,29 +751,141 @@ export const filterReport =
 
       try {
         const queryParams = filterQueryParams(authState, filterState);
+        let detailedResponse = {}, summaryResponse = {}, mainResponse = {};
+        let detailed = {
+          count: 0,
+          data: [],
+          page: 1,
+          limit: 10
+        }
+        let summary = {
+          count: 0,
+          data: [],
+          page: 1,
+          limit: 10
+        }
+        let main = {
+          count: 0,
+          data: [],
+          page: 1,
+          limit: 10
+        }
+        if (type === 'All' || type === "detailed") {
+          detailedResponse = await axios.post(`api/details_report`, {
 
-        const response = await axios.get(`api/event_raw_list`, {
-          params: {
             ...queryParams,
             page: page ?? reportsData.page,
             offset: offset ?? reportsData.limit,
             order,
             sort,
-            cid: authState?.AuthData?.user_id ?? undefined
-          }
-        });
-
-        dispatch(
-          filterReportSuccess({
-            count: response.data.count,
-            data: response.data.data,
+            cid: authState?.AuthData?.user_id ?? undefined,
+            columns_headers: [
+              "LIFT_ID",
+              "CITY",
+              "ZONE",
+              "LICENSE_PLATE_ID",
+              "EVENT_START",
+              "EVENT_END",
+              "ADDRESS",
+              "GPS_LOCATION",
+              "TOTAL_BINS",
+              "BEGIN_URL",
+              "MIDDLE_URL",
+              "END_URL",
+            ]
+          });
+          detailed = {
+            count: detailedResponse.data.count,
+            data: detailedResponse.data.data,
             page: page ?? reportsData.page,
             limit: offset ?? reportsData.limit,
             order,
             sort,
             cid: authState?.AuthData?.user_id ?? undefined
-          })
-        );
+
+          }
+          dispatch(
+            filterReportSuccess({
+              detailed,
+            })
+          );
+        }
+
+        if (type === 'All' || type === "summary") {
+          summaryResponse = await axios.post(`api/summary_report`, {
+            ...queryParams,
+            page: page ?? reportsData.page,
+            offset: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined,
+            columns_headers: [
+              "CITY",
+              "PLATE_ID",
+              "EVENT_START",
+              "TOTAL_LIFTS",
+              "TOTAL_BINS",
+              "POSITION_OPEN",
+              "POSITION_CLOSE",
+              "SIZE_240_360",
+              "SIZE_770_1100",
+              "COLOR_GREEN",
+              "COLOR_BLUE",
+              "COLOR_ORANGE",
+              "COLOR_UNKNOWN",
+              "CAPACITY_0",
+              "CAPACITY_50",
+              "CAPACITY_100"
+            ]
+
+          });
+          summary = {
+            count: summaryResponse.data.count,
+            data: summaryResponse.data.data,
+            page: page ?? reportsData.page,
+            limit: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined
+
+          }
+          dispatch(
+            filterReportSuccess({
+              summary,
+            })
+          );
+        }
+        if (type === 'All' || type === "main") {
+          mainResponse = await axios.get(`api/event_raw_list`, {
+            params: {
+              ...queryParams,
+              page: page ?? reportsData.page,
+              offset: offset ?? reportsData.limit,
+              order,
+              sort,
+              cid: authState?.AuthData?.user_id ?? undefined,
+
+            }
+          });
+          main = {
+            count: mainResponse.data.count,
+            data: mainResponse.data.data,
+            page: page ?? reportsData.page,
+            limit: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined
+
+          }
+          dispatch(
+            filterReportSuccess({
+
+              main,
+            })
+          );
+        }
+
+
       } catch (error) {
         console.log('error', error);
         dispatch(filterReportFail());
@@ -895,6 +1011,7 @@ export const favoriteDashboard =
               email: authState?.AuthData?.email,
               schedule_time: favData?.schedule_time,
               type: 'email',
+              is_enable: favData?.is_enable,
               ...queryParams
             }
           );

@@ -332,7 +332,14 @@ const MonthTypo = styled(MuiTypography, {
   fontWeight: 400,
   lineHeight: '23.4px',
   color: 'text.primary',
-  paddingTop: '14px'
+}));
+const Week2Typo = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== 'open'
+})(({ theme, open, expand }) => ({
+  fontSize: '12px',
+  fontWeight: 400,
+  lineHeight: '23.4px',
+  color: 'text.primary',
 }));
 const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedRange, handleSetSelectedRange, defaultDateFrom, defaultDateTo, stateIsFlexible }) => {
   const dates = [
@@ -429,6 +436,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
     })
     return allWeeks
   }
+  console.log('weeks', weeks())
   const Quarters = () => {
     const newYear = ['2023', '2022', '2021'];
 
@@ -597,7 +605,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
                   padding={'1px 6px'}
                   height={'22px'}
                 >
-                 
+
                   {stateIsFlexible && defaultDateFrom === data?.defaultDateFrom && defaultDateTo === data?.defaultDateTo &&
                     (
                       <Fragment>
@@ -629,8 +637,9 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
                     )}
                 </Box>
                 <CalendarTodayIcon />
-                <MonthTypo>{translate(data?.name)}</MonthTypo>
-                <MonthTypo>{data?.year}</MonthTypo>
+                <MonthTypo paddingTop={!stateSelectedRange?.name?.includes('Week') ? stateSelectedRange?.name?.includes('Year') ? '19px' : '7px' : 0}>{translate(data?.name)}</MonthTypo>
+                {stateSelectedRange?.name?.includes('Week') && <Week2Typo>{moment(data?.defaultDateFrom).format('D/M')}-{moment(data?.defaultDateTo).format('D/M')}</Week2Typo>}
+                <Week2Typo paddingTop={!stateSelectedRange?.name?.includes('Week') ? '4px' : 0} >{data?.year}</Week2Typo>
               </Box>
             </div>
           ))}
