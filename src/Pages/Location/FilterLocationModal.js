@@ -30,7 +30,7 @@ export default function FilterLocationModel(props) {
               defaultValue={props?.LocationTypeFilter}
               onChange={(e) => props?.setLocationTypeFilter(e.target.value)}
             >
-              <option value="">Select Type</option>
+              <option value="">{translate("Select_Type")}</option>
               {props?.allLocationType?.results?.map((data, index) => {
                 return (
                   <option key={index} value={data.id}>
@@ -47,7 +47,7 @@ export default function FilterLocationModel(props) {
               defaultValue={props?.CreatedByFilter}
               onChange={(e) => props?.setCreatedByFilter(e.target.value)}
             >
-              <option value="">Select Created By</option>
+              <option value="">{translate("Select_Created_By")}</option>
               {props?.createdByLocationList?.map((data, key) => (
                 <option key={key} value={data?.id}>
                   {data?.created_by}
