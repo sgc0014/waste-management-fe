@@ -5,17 +5,31 @@ import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSel
 import { UPDATE_CONATINER_TYPE } from "../../Redux/Action/types";
 import { toast } from "react-toastify";
 import { validateContainerTypeDetails } from "../../helpers/Validation";
+import { CheckIsItAccessible } from "../../Helper";
+import { Col, Form } from "react-bootstrap";
+import { translate } from "../../helpers/common";
+import { getAllCustomerNamesList } from "../../Redux/Action/userAction";
 
 export const EditContainerTypeDialog = (props) => {
   const dispatch = useDispatch();
   const [form, setForm] = useState(props?.form);
   const [positionGroups, setPositionGroups] = useState([props?.form?.position]);
+  const [customerGroups, setCustomerGroups] = useState(props?.form?.customer);
   const { getAllContainerPosition } = useSelector(
     (state) => state.containerReducer
   );
 
   const onHandleChange = (name, value) => {
     setForm({ ...form, [name]: value });
+  };
+
+  const handleAssignCustomer = (selectedCustomerList = []) => {
+    setCustomerGroups(selectedCustomerList);
+
+    const customerIds = selectedCustomerList.map(
+      (selectedCustomerDetails) => selectedCustomerDetails.id
+    );
+    setForm({ ...form, ["customer"]: customerIds });
   };
 
   const onHandleSubmit = (e) => {
@@ -35,7 +49,11 @@ export const EditContainerTypeDialog = (props) => {
         type: UPDATE_CONATINER_TYPE,
         payload: form,
       });
-      updateSingleContainerType(form?.id, data).catch((err) => {
+      updateSingleContainerType(form?.id, data)
+      .then(()=>{
+        toast.success("Container Type Updated Successfully!")
+      })
+      .catch((err) => {
         toast.error(
           (Object.keys(err?.response?.data)[0] === "detail"
             ? err?.response?.data?.detail
@@ -155,6 +173,18 @@ export const EditContainerTypeDialog = (props) => {
                     </div>
                   </div>
                 </div>
+                {CheckIsItAccessible("assignCustomer", "customer") && (
+                  <Col lg={12} className="my-3">
+                    <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
+                    <CustomMultiSelect
+                      options={getAllCustomerNamesList}
+                      displayValue={"customer_name"}
+                      selectedValues={customerGroups}
+                      onSelect={(data) => handleAssignCustomer(data)}
+                      onRemove={(data) => handleAssignCustomer(data)}
+                    />
+                  </Col>
+                )}
               </div>
             </form>
           </div>

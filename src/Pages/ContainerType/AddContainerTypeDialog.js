@@ -19,19 +19,21 @@ import { validateContainerTypeDetails } from "../../helpers/Validation";
 
 export const AddContainerTypeDialog = (props) => {
   const dispatch = useDispatch();
-  const [form, setForm] = useState({name: "", capacity: ""});
+  const [form, setForm] = useState({ name: "", capacity: "" });
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
-  const { getAllContainerPosition } = useSelector( (state) => state.containerReducer);
+  const { getAllContainerPosition } = useSelector(
+    (state) => state.containerReducer
+  );
   const [customerGroups, setCustomerGroups] = useState([]);
   const [positionGroups, setPositionGroups] = useState([]);
-  const [disableSave , setDisableSave] = useState(false)
+  const [disableSave, setDisableSave] = useState(false);
 
   const onHandleChange = (name, value) => {
     setForm({ ...form, [name]: value });
   };
 
   const getAllContainerTypeList = () => {
-    getAllContainer(1,10)
+    getAllContainer(1, 10)
       .then((response) => {
         dispatch({
           type: GET_ALL_CONTAINER_TYPE_SUCCESS,
@@ -41,24 +43,23 @@ export const AddContainerTypeDialog = (props) => {
       .catch((error) => {
         toast.error("Something went wrong. Please try again!!");
       });
-      props.setCurrentPage(1)
+    props.setCurrentPage(1);
   };
 
   const resetForm = () => {
     setForm({
-      name : '',
-      capacity : '',
-      description : ''
+      name: "",
+      capacity: "",
+      description: "",
     });
     setCustomerGroups([]);
-    setPositionGroups([])
-    setDisableSave(false)
-  }
+    setPositionGroups([]);
+    setDisableSave(false);
+  };
 
-  const onHandleSubmit = async(type) => {
+  const onHandleSubmit = async (type) => {
     const validationStatus = await validateContainerTypeDetails(form);
-    if (validationStatus)
-    {
+    if (validationStatus) {
       setDisableSave(true);
       //validate data
       AddContainerType(form)
@@ -83,7 +84,7 @@ export const AddContainerTypeDialog = (props) => {
               "Something went wrong. Please try again!!"
           );
         });
-    } 
+    }
   };
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
@@ -147,17 +148,17 @@ export const AddContainerTypeDialog = (props) => {
 
                 <div className="row">
                   <div className="col-lg-6">
-                      <Col lg={12} className="my-3">
-                        <Form.Label>Container Position</Form.Label>
-                        <CustomMultiSelect
-                          options={getAllContainerPosition}
-                          displayValue={"title"}
-                          selectedValues={positionGroups}
-                          onSelect={(data) => handleAssignPosition(data)}
-                          onRemove={(data) => handleAssignPosition(data)}
-                        />
-                      </Col>
-                      {/* <label className="form-label" for="">
+                    <Col lg={12} className="my-3">
+                      <Form.Label>Container Position</Form.Label>
+                      <CustomMultiSelect
+                        options={getAllContainerPosition}
+                        displayValue={"title"}
+                        selectedValues={positionGroups}
+                        onSelect={(data) => handleAssignPosition(data)}
+                        onRemove={(data) => handleAssignPosition(data)}
+                      />
+                    </Col>
+                    {/* <label className="form-label" for="">
                         Container Position{" "}
                         <span className="require-star">*</span>{" "}
                       </label>
@@ -191,6 +192,91 @@ export const AddContainerTypeDialog = (props) => {
                         }
                       />
                     </div>
+                  </div>
+                </div>
+                <div className="row">
+                  <div className="col-lg-6">
+                    <Col lg={12} className="my-3">
+                      <Form.Label>Manufacture</Form.Label>
+                      <CustomMultiSelect
+                        // options={getAllContainerPosition}
+                        displayValue={"title"}
+                        selectedValues={positionGroups}
+                        // onSelect={(data) => handleAssignPosition(data)}
+                        // onRemove={(data) => handleAssignPosition(data)}
+                      />
+                    </Col>
+                  </div>
+                  <div className="col-lg-6">
+                    <div className="mb-3">
+                      <label className="form-label" for="">
+                        Container Height
+                        <span className="require-star">*</span>{" "}
+                      </label>
+                      <input
+                        name="container_height"
+                        placeholder="Container Height Here"
+                        type="number"
+                        id=""
+                        className="form-control"
+                        // value={form?.capacity}
+                        // onChange={(e) =>
+                        //   onHandleChange(e?.target?.name, e?.target?.value)
+                        // }
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div className="row">
+                  <div className="col-lg-6">
+                    <div className="mb-3">
+                      <label className="form-label" for="">
+                        Container Volume
+                        <span className="require-star">*</span>{" "}
+                      </label>
+                      <input
+                        name="container_volumn"
+                        placeholder="Container Volumn Here"
+                        type="number"
+                        id=""
+                        className="form-control"
+                        // value={form?.capacity}
+                        // onChange={(e) =>
+                        //   onHandleChange(e?.target?.name, e?.target?.value)
+                        // }
+                      />
+                    </div>
+                  </div>
+                  <div className="col-lg-6">
+                    <div className="mb-3">
+                      <label className="form-label" for="">
+                        Container Weight
+                        <span className="require-star">*</span>{" "}
+                      </label>
+                      <input
+                        name="container_weight"
+                        placeholder="Container Weight Here"
+                        type="number"
+                        id=""
+                        className="form-control"
+                        // value={form?.capacity}
+                        // onChange={(e) =>
+                        //   onHandleChange(e?.target?.name, e?.target?.value)
+                        // }
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div className="col-lg-12">
+                  <div className="mb-3">
+                    <Form.Label>Container Shape</Form.Label>
+                    <CustomMultiSelect
+                      // options={getAllContainerPosition}
+                      displayValue={"title"}
+                      selectedValues={positionGroups}
+                      // onSelect={(data) => handleAssignPosition(data)}
+                      // onRemove={(data) => handleAssignPosition(data)}
+                    />
                   </div>
                 </div>
                 <div className="col-lg-12">
@@ -230,7 +316,13 @@ export const AddContainerTypeDialog = (props) => {
           </div>
           <div className="modal-footer">
             <div className="model-footer-left">
-              <button type="button" className="btn-null btn"></button>
+              <button
+                type="button"
+                onClick={props?.onHide}
+                className="btn-null btn"
+              >
+                Cancel
+              </button>
             </div>
             <div className="model-footer-right">
               <button

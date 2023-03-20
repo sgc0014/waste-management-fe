@@ -532,5 +532,9 @@
   "Are_you_sure_you_want_to_delete_this_Driver?": "Are you sure you want to delete this Driver?",
   "Are_you_sure_you_want_to_delete_all_selected_Drivers?": "Are you sure you want to delete all selected Drivers?",
   "Add_Driver": "Add Driver",
-  "Add_New": "Add New"
+  "Add_New": "Add New",
+  "Previous": "Previous",
+  "Next": "Next",
+  "Attribute": "Attribute",
+  "Drag_the_map_marker_to_point_location._Address_field_given_above__can_be_used_to_search_location.": "Drag the map marker to point location. Address field given above can be used to search location."
 }

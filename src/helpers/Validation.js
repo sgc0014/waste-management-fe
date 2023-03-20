@@ -213,5 +213,10 @@ export const validateContainerDetails = (containerProps) => {
     return false;
   }
 
+  if(!location){
+    toast.error("Please select container location");
+    return false;
+  }
+
   return true;
 };
