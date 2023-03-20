@@ -44,6 +44,7 @@ import {
 } from './types';
 
 import axios from '../../axiosConfig1';
+import axios3 from '../../axiosConfig3';
 import moment from 'moment';
 import { logout } from './authAction';
 
@@ -235,6 +236,9 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   dispatch(fetchDefaultStart());
   try {
 
+    // const userFilterData = await axios3.get(
+    //   `user/user_live_data/`
+    // );
     const endpoint = 'http://150.136.100.81:8000/api/';
     const userFilterData = await axios.get(
       endpoint + `user/user_live_data/`
@@ -1007,6 +1011,7 @@ export const favoriteDashboard =
               email: authState?.AuthData?.email,
               schedule_time: favData?.schedule_time,
               type: 'email',
+              is_enable: favData?.is_enable,
               ...queryParams
             }
           );
