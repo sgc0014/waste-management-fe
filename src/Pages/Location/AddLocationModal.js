@@ -206,8 +206,9 @@ function AddLocationModel(props) {
                 </Button>
               </div>
               <p className="location-sub-text">
-                {translate(`Drag the map marker to point location. Address field given above
-                can be used to search location.`)}
+                {translate(
+                  `Drag_the_map_marker_to_point_location._Address_field_given_above__can_be_used_to_search_location.`
+                )}
               </p>
             </Col>
 

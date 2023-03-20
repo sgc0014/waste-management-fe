@@ -112,7 +112,8 @@ export const EditContainerDialog = (props) => {
     });
   };
   const onHandleSubmit = (e) => {
-    const validationStatus = validateContainerDetails(form);
+    const DeepCopy = JSON.parse(JSON.stringify(form))
+    const validationStatus = validateContainerDetails(DeepCopy);
     if (validationStatus) {
     e.preventDefault();
     const customer = [];
@@ -145,9 +146,9 @@ export const EditContainerDialog = (props) => {
       payload: formData,
     });
     updateSingleContainer(form?.id, form)
-      // .then((response)=>{
-      //   toast.success("Container Updated Successfully!")
-      // })
+      .then((response)=>{
+        toast.success("Container Updated Successfully!")
+      })
       .catch((err) => {
         toast.error(
           (Object.keys(err?.response?.data)[0] === "detail"
