@@ -24,6 +24,8 @@ import {
   FETCH_MARKER_FAIL,
   FETCH_MARKER_START,
   FETCH_MORE_WASTE_BIN,
+  FETCH_VSS_DATA_START,
+  FETCH_VSS_DATA_SUCCESS,
   FETCH_ZONE_POLYGON,
   FILTER_FAIL,
   FILTER_REPORT_FAIL,
@@ -44,6 +46,7 @@ import {
 import axios from '../../axiosConfig1';
 import axios3 from '../../axiosConfig3';
 import moment from 'moment';
+import { logout } from './authAction';
 
 const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
   const getValueFromQueryString = (value) => {
@@ -165,7 +168,6 @@ export const resetFilterAndFilter = (router) => async (dispatch, getState) => {
 export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
   const authState = getState().authReducer;
   const filterState = getState().filterReducer;
-
   try {
     dispatch(fetchMarkerStart())
     const queryParams = filterQueryParams(authState, filterState);
@@ -228,7 +230,6 @@ export const fetchCity = (data) => ({
   type: FETCH_CITY_POLYGON,
   payload: data
 });
-
 export const fetchDefaultData = () => async (dispatch, getState) => {
   const authState = getState().authReducer;
 
@@ -278,11 +279,13 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         cityData: userFilterData?.data?.city_output,
         locations,
         locationsData: userFilterData?.data?.location_output,
-        zonesData: userFilterData?.data?.zone_output
+        zonesData: userFilterData?.data?.zone_output,
+        vss_plates: userFilterData?.data?.vss_plates
       })
     );
   } catch (error) {
     dispatch(fetchDefaultFail());
+    dispatch(logout())
   }
 };
 
@@ -952,6 +955,14 @@ export const fetchDefaultFail = () => {
   };
 };
 
+const serialize = function (obj) {
+  var str = [];
+  for (var p in obj)
+    if (obj.hasOwnProperty(p)) {
+      str.push(encodeURIComponent(p) + "=" + encodeURIComponent(obj[p]));
+    }
+  return str.join("&");
+}
 export const favoriteDashboard =
   (favData, cb) =>
     async (dispatch, getState) => {
@@ -969,17 +980,20 @@ export const favoriteDashboard =
         let body = {};
         let edit = false;
         body['user_id'] = `${authState?.AuthData?.user_id}` ?? undefined;
+        body['email'] = authState?.AuthData?.email
         if (favData?.type === 'filter') {
           body['power_filter_name'] = favData?.name ?? `Favorite Power Filter ${!!favoriteList.length ? favoriteList?.filter(el => el.type === 'filter').length + 1 : 1}`;
           body['power_filter_value'] = power_filter_value
 
         }
-
+        console.log(favData)
         //if favorite is selected and type is same update it or else create
-        if (!favorite || favorite?.type !== favData?.type) {
+        if (!favData.update && (!favorite || favorite?.type !== favData?.type)) {
           const { data } = await axios.post(`api/favourite_dashboard_filter/create`,
             {
-              ...body
+              ...body,
+              ...queryParams,
+              type: 'email'
             }
           );
 
@@ -991,7 +1005,7 @@ export const favoriteDashboard =
           }
         } else {
           edit = true
-          const { data } = await axios.put(`api/favourite_dashboard_filter/${favorite?._id}`,
+          const { data } = await axios.put(`api/favourite_dashboard_filter/${favData.update ? favData?._id : favorite?._id}`,
             {
               name: body?.dashboard_name ?? body?.power_filter_name,
               value: body?.dashboard_value ?? body?.power_filter_value,

@@ -34,7 +34,7 @@ import sucessBar from '../../../../../../../assets/images/sucessBar.svg';
 import { translate } from '../../../../../../../helpers/common';
 import { toast } from 'react-toastify';
 import { AccessTime } from '@mui/icons-material';
-import StyledCheckbox from '../../../../../../../Components/StyledCheckbox'
+import { StyledCheckbox } from '../../../../../../../Components/StyledCheckbox'
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
