@@ -8,7 +8,6 @@ import { validateContainerTypeDetails } from "../../helpers/Validation";
 import { CheckIsItAccessible } from "../../Helper";
 import { Col, Form } from "react-bootstrap";
 import { translate } from "../../helpers/common";
-import { getAllCustomerNamesList } from "../../Redux/Action/userAction";
 
 export const EditContainerTypeDialog = (props) => {
   const dispatch = useDispatch();
@@ -18,6 +17,7 @@ export const EditContainerTypeDialog = (props) => {
   const { getAllContainerPosition } = useSelector(
     (state) => state.containerReducer
   );
+  const { allCustomerNamesList } = useSelector((state) => state.userReducer);
 
   const onHandleChange = (name, value) => {
     setForm({ ...form, [name]: value });
@@ -25,11 +25,7 @@ export const EditContainerTypeDialog = (props) => {
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setCustomerGroups(selectedCustomerList);
-
-    const customerIds = selectedCustomerList.map(
-      (selectedCustomerDetails) => selectedCustomerDetails.id
-    );
-    setForm({ ...form, ["customer"]: customerIds });
+    setForm({ ...form, ["customer"]: selectedCustomerList });
   };
 
   const onHandleSubmit = (e) => {
@@ -177,7 +173,7 @@ export const EditContainerTypeDialog = (props) => {
                   <Col lg={12} className="my-3">
                     <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
                     <CustomMultiSelect
-                      options={getAllCustomerNamesList}
+                      options={allCustomerNamesList}
                       displayValue={"customer_name"}
                       selectedValues={customerGroups}
                       onSelect={(data) => handleAssignCustomer(data)}
