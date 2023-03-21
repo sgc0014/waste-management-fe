@@ -470,5 +470,6 @@
   "Previous": "הקודם",
   "Next": "הבא",
   "Attribute": "מאפיין",
-  "Drag_the_map_marker_to_point_location._Address_field_given_above__can_be_used_to_search_location.": "גרור את סמן המפה לנקודת המיקום. שדה הכתובת יכול לשמש עבור חיפוש מיקום"
+  "Drag_the_map_marker_to_point_location._Address_field_given_above__can_be_used_to_search_location.": "גרור את סמן המפה לנקודת המיקום. שדה הכתובת יכול לשמש עבור חיפוש מיקום",
+  "import":"import"
 }
