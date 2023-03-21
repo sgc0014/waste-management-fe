@@ -49,6 +49,7 @@ import { translate } from "../../helpers/common";
 let PageSize = 10;
 
 function Drivers() {
+  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
   const dispatch = useDispatch();
   const browserLocation = useLocation();
   const { allCustomer } = useSelector((state) => state.userReducer);
@@ -768,25 +769,26 @@ function Drivers() {
                         </Button>
                       </div>
                     ) : (
-                      CheckIsItAccessible("add", "driver") && (
-                        <Button
-                          variant=""
-                          className="btn btn-fill"
-                          onClick={() => {
-                            addDriverHandleShow();
-                            setDriverData({
-                              email: "",
-                              first_name: "",
-                              last_name: "",
-                              phone: "",
-                              work_status: "Off Work",
-                              vehicle: [],
-                            });
-                          }}
-                        >
-                          <MdOutlineAdd /> {translate("Add_Driver")}
-                        </Button>
-                      )
+                      !isExpired
+                      && CheckIsItAccessible("add", "driver")
+                      && <Button
+                        variant=""
+                        className="btn btn-fill"
+                        onClick={() => {
+                          addDriverHandleShow();
+                          setDriverData({
+                            email: "",
+                            first_name: "",
+                            last_name: "",
+                            phone: "",
+                            work_status: "Off Work",
+                            vehicle: [],
+                          });
+                        }}
+                      >
+                        <MdOutlineAdd /> Add Driver
+                      </Button>
+
                     )}
 
                     <Modal

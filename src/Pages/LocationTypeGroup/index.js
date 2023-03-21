@@ -129,10 +129,9 @@ function LocationTypeGroup() {
     useState(false);
   const [AddLocationBtnType, setAddLocationBtnType] = useState("");
 
-  const [visibilityAddLocationTypeModel, setVisibilityAddLocationTypeModel] =
-    useState(false);
-  const [addLocationTypeModelBase, setAddLocationTypeModelBase] =
-    useState(false);
+  const [visibilityAddLocationTypeModel, setVisibilityAddLocationTypeModel] = useState(false);
+  const [addLocationTypeModelBase, setAddLocationTypeModelBase] = useState(false);
+  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
 
   useEffect(() => {
     const selectedLocation = {};
@@ -460,8 +459,10 @@ function LocationTypeGroup() {
                       </div>
                     ) : (
                       <>
-                        {CheckIsItAccessible("add", "locationtype") && (
-                          <CustomizedButton
+                        {
+                          !isExpired
+                          && CheckIsItAccessible("add", "locationtype")
+                          && <CustomizedButton
                             variant=""
                             onClick={() => {
                               setVisibilityAddLocationTypeModel(true);
@@ -469,9 +470,11 @@ function LocationTypeGroup() {
                             icon={addIconColor}
                             name={translate("Add_Location_Type")}
                           />
-                        )}
-                        {CheckIsItAccessible("add", "location") && (
-                          <CustomizedButton
+                        }
+                        {
+                          !isExpired
+                          && CheckIsItAccessible("add", "location")
+                          && <CustomizedButton
                             variant=""
                             onClick={() => {
                               setVisibilityAddLocationModel(true);
@@ -483,9 +486,11 @@ function LocationTypeGroup() {
                             icon={addIconColor}
                             name={translate("Add_Location")}
                           />
-                        )}
-                        {CheckIsItAccessible("add", "locationgroup") && (
-                          <CustomizedButton
+                        }
+                        {
+                          !isExpired
+                          && CheckIsItAccessible("add", "locationgroup")
+                          && <CustomizedButton
                             variant=""
                             className="btn btn-fill"
                             onClick={() =>
@@ -494,7 +499,7 @@ function LocationTypeGroup() {
                             icon={addIconColor}
                             name={translate("Add_Location_Group")}
                           />
-                        )}
+                        }
                       </>
                     )}
                   </div>
