@@ -972,7 +972,7 @@ function Cities() {
               >
                 <Modal.Header closeButton>
                   <Modal.Title>
-                    {translate("Add Vehicle(s) to")}{" "}
+                    {translate("Add_Vehicle(s)_to")}{" "}
                     <span>{selectedCityDetails?.name}</span>
                   </Modal.Title>
                 </Modal.Header>

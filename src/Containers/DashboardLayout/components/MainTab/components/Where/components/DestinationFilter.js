@@ -178,7 +178,7 @@ function DestinationFilter({
                 endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}
               >
                 <Typography5 sx={{ color: '#717171' }}>
-                  {translate('Select City, Zone, Location')}
+                  {translate('Select_City,_Zone,_Location')}
                 </Typography5>
               </Button>
             </Box>
@@ -479,7 +479,7 @@ const FavoriteHeader = ({ favoriteList }) => {
       pb={'20px'}
       gap={'21px'}
     >
-      <Typography3>{translate("Your Favorites")} {favoriteList && !!favoriteList.length ? `(${favoriteList.length})` : ''}</Typography3>
+      <Typography3>{translate("Your_Favorites")} {favoriteList && !!favoriteList.length ? `(${favoriteList.length})` : ''}</Typography3>
 
     </Box>
   );
@@ -499,7 +499,7 @@ const CitySection = ({
         options={destinations}
         value={searchCity}
         setValue={setSearchCity}
-        header={'Select city'}
+        header={'Select_city'}
         buttonText={translate('Select_All')}
         handleSelectAll={handleSelectAll}
       />
@@ -589,7 +589,7 @@ const CitySection = ({
       </Grid>
       <Box pt={'26px'}>
         <Typography5 sx={{ color: '#717171' }}>
-          {selectedCity.length} {translate("City selected")} : {selectedCity?.join(',')}
+          {selectedCity.length} {translate("City_selected")} : {selectedCity?.join(',')}
         </Typography5>
       </Box>
     </Fragment>
@@ -609,7 +609,7 @@ const ZoneSection = ({
         value={searchZone}
         setValue={setSearchZone}
         flexDirection={'column'}
-        header={'Select Zone'}
+        header={'Select_Zone'}
         buttonText={'Select_All'}
         handleSelectAll={handleSelectAll}
         selected={selectedZone}
@@ -689,7 +689,7 @@ const ZoneSection = ({
       </Box>
       <Box pt={'26px'}>
         <Typography5 sx={{ color: '#717171' }}>
-          {selectedZone.length} {translate("Zone selected")} : {selectedZone?.join(',')}
+          {selectedZone.length} {translate("Zone_selected")} : {selectedZone?.join(',')}
         </Typography5>
       </Box>
     </Fragment>
@@ -710,7 +710,7 @@ const VehicleSection = ({
         value={searchVechile}
         setValue={setSearchVechile}
         flexDirection={'column'}
-        header={'Select Location'}
+        header={'Select_Location'}
         buttonText={'Select All'}
         handleSelectAll={handleSelectAll}
         selected={selectedVechile}
@@ -797,7 +797,7 @@ const VehicleSection = ({
       </Box>
       <Box pt={'26px'}>
         <Typography5 sx={{ color: '#717171' }}>
-          {selectedVechile.length} {translate("Location selected")} :{' '}
+          {selectedVechile.length} {translate("Location_selected")} :{' '}
           {selectedVechile?.join(',')}
         </Typography5>
       </Box>
