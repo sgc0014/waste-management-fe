@@ -272,6 +272,7 @@ const FavoriteSection = () => {
           ? selectedWorkplan?.zone_list
             .split(',') : []) ?? [],
         selectedLocation: (selectedWorkplan?.location_list ? selectedWorkplan?.location_list.split(',') : []) ?? [],
+        selectedContainers: (selectedWorkplan?.container_id ? selectedWorkplan?.container_id.split(',') : []) ?? [],
         "start_date": selectedWorkplan?.start_date ?? moment().format('YYYY-MM-DD'),
         "start_time": {
           hours: selectedWorkplan.start_time?.split(':')[0] ?? '12',

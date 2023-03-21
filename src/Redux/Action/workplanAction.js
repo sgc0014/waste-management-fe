@@ -470,7 +470,7 @@ export const saveWorkplanSave = () => async (dispatch, getState) => {
     if (!workplanState?.selectedWorkplan) {
       const { data } = await axios.post(`/api/work_plan/create`, {
         user_id: authState?.AuthData?.user_id ?? undefined,
-        "container_id": finalWorkplan,
+        "container_id": finalWorkplan ? finalWorkplan : undefined,
         "zone_list": finalZone ? finalZone : undefined,
         "city_list": finalCity ? finalCity : undefined,
         "location_list": finalLocation ? finalLocation : undefined,
@@ -486,10 +486,10 @@ export const saveWorkplanSave = () => async (dispatch, getState) => {
     } else {
       const { data } = await axios.put(`/api/work_plan/${workplanState?.selectedWorkplan?._id}`, {
         user_id: authState?.AuthData?.user_id ?? undefined,
-        "container_id": finalWorkplan,
-        "zone_list": finalZone ? "'" + finalZone + "'" : undefined,
-        "city_list": finalCity ? "'" + finalCity + "'" : undefined,
-        "location_list": finalLocation ? "'" + finalLocation + "'" : undefined,
+        "container_id": finalWorkplan ? finalWorkplan : undefined,
+        "zone_list": finalZone ? finalZone : undefined,
+        "city_list": finalCity ? finalCity : undefined,
+        "location_list": finalLocation ? finalLocation : undefined,
         "start_date": workplanState?.start_date,
         "start_time": `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
         "repeat": workplanState?.repeat,
