@@ -680,7 +680,7 @@ export function EnhancedTableToolbar(props) {
           <Tab label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 1} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Main Reports")}</Typography>
+              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Main_Reports")}</Typography>
             </Box>
 
           } />
