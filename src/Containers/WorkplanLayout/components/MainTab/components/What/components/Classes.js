@@ -39,7 +39,7 @@ const ClassesComponent = ({
   setSelectedMeasure
 }) => {
   const filterState = useSelector(state => state.workplanReducer)
-  const { selectedContainers, containersQuote } = filterState
+  const { selectedContainers, containers_quote } = filterState
   const dispatch = useDispatch()
   const checkifAlreadyExists = value => stateSelectedMeasure.includes(value)
 
@@ -150,7 +150,7 @@ const ClassesComponent = ({
           <Typography3>
             Containers {`(${selectedContainers.length})`}
             <Typography4 variant={'span'}>
-              {` <${containersQuote === 0 ? 'set' : containersQuote}>`}
+              {` <${containers_quote === 0 ? 'set' : containers_quote}>`}
             </Typography4>
 
             <DoneIcon
@@ -162,7 +162,7 @@ const ClassesComponent = ({
             <IconButton
               onClick={() => {
                 dispatch(setWorkplanAllFilter({
-                  containersQuote: containersQuote + 1
+                  containers_quote: containers_quote + 1
                 }))
               }
 
@@ -175,11 +175,11 @@ const ClassesComponent = ({
             >
               <AddIcon />
             </IconButton>
-            <Typography3 sx={{ padding: '0 5px' }}>{containersQuote}</Typography3>
+            <Typography3 sx={{ padding: '0 5px' }}>{containers_quote}</Typography3>
             <IconButton
               onClick={() => {
                 dispatch(setWorkplanAllFilter({
-                  containersQuote: containersQuote === 0 ? 0 : containersQuote - 1
+                  containers_quote: containers_quote === 0 ? 0 : containers_quote - 1
                 }))
               }
 

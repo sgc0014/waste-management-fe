@@ -21,11 +21,12 @@ import moment from 'moment';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
-import { favoriteDashboardDelete, onSelectFavorite, resetFilterAndFilter, setFilterTabValue } from '../../../../../../../Redux/Action/filterAction';
+import { favoriteDashboardDelete, onSelectFavorite, resetFilterAndFilter, setAllFilter, setFilterTabValue } from '../../../../../../../Redux/Action/filterAction';
 import darkBar from '../../../../../../../assets/images/darkBar.svg';
 import darkCharger from '../../../../../../../assets/images/darkCharger.svg';
 import successCharger from '../../../../../../../assets/images/successCharger.svg';
 import sucessBar from '../../../../../../../assets/images/sucessBar.svg';
+import { onSelectWorkplan, setWorkplanAllFilter, workplanDashboardDelete } from '../../../../../../../Redux/Action/workplanAction';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -70,20 +71,18 @@ const Typography4 = styled(MuiTypography, {
   lineHeight: '18.75px'
 }));
 function DestinationFilter({
-  selectedCity,
-  selectedZone,
-  selectedVechile,
   setSelectedCity,
   setSelectedZone,
   setSelectedVechile,
-  selectedLocation,
   setSelectedLocation
 }) {
+  const dispatch = useDispatch()
+
   const [searchCity, setSearchCity] = useState('');
   const [searchZone, setSearchZone] = useState('');
   const [searchVechile, setSearchVechile] = useState('');
 
-  const { destinations, zones, locations, favoriteList } = useSelector(
+  const { destinations, zones, locations, workplanList, selectedCity, selectedZone, selectedLocation } = useSelector(
     (state) => state.workplanReducer
   );
 
@@ -113,11 +112,10 @@ function DestinationFilter({
   const [favoriteMode, setFavoriteMode] = useState(false);
 
   useEffect(() => {
-    if (!isEmpty(favoriteList)) {
+    if (!isEmpty(workplanList)) {
       setFavoriteMode(true)
     }
-  }, [favoriteList])
-
+  }, [workplanList])
 
   return (
     <Grid container spacing={1}>
@@ -148,6 +146,7 @@ function DestinationFilter({
               setSearchCity={setSearchCity}
               handleSelectAll={handleSelectAll}
               setSelectedCity={setSelectedCity}
+              dispatch={dispatch}
             />
             <Box pt={'26px'} textAlign={'end'}>
               <Button
@@ -180,6 +179,7 @@ function DestinationFilter({
               setSearchCity={setSearchCity}
               handleSelectAll={handleSelectAll}
               setSelectedCity={setSelectedCity}
+              dispatch={dispatch}
             />
           </Grid>
           <Grid
@@ -197,16 +197,18 @@ function DestinationFilter({
               setSelectedZone={setSelectedZone}
               handleSelectAll={handleSelectAll}
               setSearchZone={setSearchZone}
+              dispatch={dispatch}
             />
           </Grid>
           <Grid item xs={4} sx={{ paddingRight: '15px' }}>
             <VehicleSection
-              selectedVechile={selectedLocation}
-              vechiles={locations}
+              selectedLocation={selectedLocation}
+              locations={locations}
               searchVechile={searchVechile}
               setSelectedVechile={setSelectedLocation}
               handleSelectAll={handleSelectAll}
               setSearchVechile={setSearchVechile}
+              dispatch={dispatch}
             />
             <Box pt={'26px'} textAlign={'end'}>
               <Button
@@ -230,7 +232,7 @@ const FavoriteSection = () => {
   const dispatch = useDispatch()
   const router = useLocation()
   const [personName, setPersonName] = React.useState([]);
-  const { favoriteList, favorite: selectedFavorite } = useSelector((state) => state.filterReducer)
+  const { workplanList, selectedWorkplan } = useSelector((state) => state.workplanReducer)
 
   const handleChange = (event) => {
     const {
@@ -243,42 +245,52 @@ const FavoriteSection = () => {
   };
 
 
-  const filteredFavoriteList = favoriteList
+  const filteredFavoriteList = workplanList
 
-  const getValueFromQueryString = (query, value) => {
-    const urlParams = new URLSearchParams(query);
-    const myParam = urlParams.get(value);
 
-    return myParam ?? ''
-  }
-  const formatMomentDate = (query, searchValue, format) => {
-    const urlParams = new URLSearchParams(query);
-    const myParam = urlParams.get(searchValue);
-    const date = getValueFromQueryString(query, searchValue)
-    return date ? moment(date).format(format ?? 'YYYY MM DD') : ''
-  }
   const handleDelete = (favorite) => {
-    dispatch(favoriteDashboardDelete(favorite?._id))
+    dispatch(workplanDashboardDelete(favorite?._id))
   }
   const selectFavorite = (favorite) => {
-    if (selectedFavorite && selectedFavorite?._id === favorite?._id) {
-      dispatch(resetFilterAndFilter())
-      dispatch(setFilterTabValue(0))
+    if (selectedWorkplan && selectedWorkplan?._id === favorite?._id) {
+
+      dispatch(onSelectWorkplan(null))
 
     } else {
-      dispatch(onSelectFavorite(favorite?._id, router))
+      dispatch(onSelectWorkplan(favorite?._id, router))
     }
   }
   const checkIfSelected = (favorite) => {
-    return favorite?._id === selectedFavorite?._id
+    return favorite?._id === selectedWorkplan?._id
   }
-  const returnLength = (favorite, fieldName, name) => {
-    return favorite?.type === "filter" && getValueFromQueryString(favorite.value, name) && (`(${getValueFromQueryString(favorite.value, name).split(':').length}) ${name}`)
 
-  }
+  useEffect(() => {
+    if (selectedWorkplan) {
+      dispatch(setWorkplanAllFilter({
+        selectedCity: (selectedWorkplan?.city_list ? selectedWorkplan?.city_list.split(',') : []) ?? [],
+        selectedZone: (selectedWorkplan?.zone_list
+          ? selectedWorkplan?.zone_list
+            .split(',') : []) ?? [],
+        selectedLocation: (selectedWorkplan?.location_list ? selectedWorkplan?.location_list.split(',') : []) ?? [],
+        "start_date": selectedWorkplan?.start_date ?? moment().format('YYYY-MM-DD'),
+        "start_time": {
+          hours: selectedWorkplan.start_time?.split(':')[0] ?? '12',
+          minutes: selectedWorkplan.start_time?.split(':')[1] ?? '00'
+
+        },
+        "repeat": selectedWorkplan?.repeat ?? 'daily',
+        "period": selectedWorkplan?.period ?? 3,
+        "day_week_month": selectedWorkplan?.day_week_month ?? 'sunday',
+        "containers_quote": selectedWorkplan?.containers_quote ?? 0,
+        "name": selectedWorkplan?.name ?? 'Workplan ' + workplanList.length
+
+      }))
+    }
+  }, [selectedWorkplan])
+
   return (
     <Fragment>
-      <FavoriteHeader favoriteList={filteredFavoriteList} />
+      <FavoriteHeader workplanList={filteredFavoriteList} />
       <Box
         display="flex"
         flexDirection={'column'}
@@ -288,6 +300,7 @@ const FavoriteSection = () => {
           overflow: 'auto'
         }}
       >
+        {console.log('filteredFavoriteList', filteredFavoriteList)}
         {filteredFavoriteList && filteredFavoriteList.map(favorite => (
           <Box
             display="flex"
@@ -328,7 +341,7 @@ const FavoriteSection = () => {
                     sx={{ cursor: 'pointer' }}
                   >
 
-                    <Typography4 color={checkIfSelected(favorite) ? 'success.main' : 'black'}>{favorite?.name} </Typography4>
+                    <Typography4 color={checkIfSelected(favorite) ? 'success.main' : 'black'}>{favorite?.name ?? 'Workplan'} </Typography4>
                   </Box>
                   <IconButton disableRipple sx={{ padding: 0 }} onClick={() => handleDelete(favorite)}>
                     <Close fontSize='small' sx={{ fill: 'black', width: '14px', height: '14px', position: 'relative', bottom: '4px' }} />
@@ -338,16 +351,7 @@ const FavoriteSection = () => {
                   sx={{ fontSize: '12px', fontWeight: '500' }}
                   color={'grey1.main'}
                 >
-                  {favorite?.type === "filter" &&
-
-                    getValueFromQueryString(favorite.value, 'isDynamicDate') === 'true' ?
-                    `${getValueFromQueryString(favorite.value, 'selectedDateName')} `
-                    :
-                    (`${formatMomentDate(favorite.value, 'dateFrom', 'D MMM')}-${formatMomentDate(favorite.value, 'dateTo', 'D MMM')}. `)}
-                  {favorite?.type === "filter" && getValueFromQueryString(favorite.value, 'selectedCity') && (`(${getValueFromQueryString(favorite.value, 'selectedCity').split(':').length}) city`)}
-                  {returnLength(favorite, 'selectedCity', 'city')}
-                  {returnLength(favorite, 'selectedVechile', 'vehicle')}
-                  {favorite?.type === "dashboard" && favorite?.name}
+                  Vehicle 134 . Last Update 45mins
                 </Typography4>
               </Box>
             </Box>
@@ -378,7 +382,7 @@ const FavoriteSection = () => {
   );
 };
 
-const FavoriteHeader = ({ favoriteList }) => {
+const FavoriteHeader = ({ workplanList }) => {
 
 
   return (
@@ -389,7 +393,7 @@ const FavoriteHeader = ({ favoriteList }) => {
       pb={'20px'}
       gap={'21px'}
     >
-      <Typography3>Your Favorites {favoriteList && !!favoriteList.length ? `(${favoriteList.length})` : ''}</Typography3>
+      <Typography3>My List {workplanList && !!workplanList.length ? `(${workplanList.length})` : ''}</Typography3>
 
     </Box>
   );
@@ -400,7 +404,8 @@ const CitySection = ({
   searchCity,
   setSearchCity,
   handleSelectAll,
-  setSelectedCity
+  setSelectedCity,
+  dispatch
 }) => {
   return (
     <Fragment>
@@ -443,12 +448,19 @@ const CitySection = ({
                     : 'none'
                 }}
                 onClick={() => {
+                  console.log('selectedCity', selectedCity, selectedCity.includes(item))
                   if (selectedCity.includes(item)) {
-                    setSelectedCity(
-                      selectedCity.filter((name) => name !== item)
-                    );
+                    dispatch(setWorkplanAllFilter({
+                      selectedCity: selectedCity.filter((name) => name !== item)
+
+                    }))
+
                   } else {
-                    setSelectedCity([...selectedCity, item]);
+                    dispatch(setWorkplanAllFilter({
+                      selectedCity: [...selectedCity, item]
+
+                    }))
+
                   }
                 }}
               >
@@ -511,7 +523,8 @@ const ZoneSection = ({
   searchZone,
   setSelectedZone,
   handleSelectAll,
-  setSearchZone
+  setSearchZone,
+  dispatch
 }) => {
   return (
     <Fragment>
@@ -541,12 +554,22 @@ const ZoneSection = ({
             <Box
               sx={{ cursor: 'pointer' }}
               onClick={() => {
+
                 if (selectedZone.includes(item)) {
-                  setSelectedZone(selectedZone.filter((name) => name !== item));
+                  dispatch(setWorkplanAllFilter({
+                    selectedZone: selectedZone.filter((name) => name !== item)
+
+                  }))
+
                 } else {
-                  setSelectedZone([...selectedZone, item]);
+                  dispatch(setWorkplanAllFilter({
+                    selectedZone: [...selectedZone, item]
+
+                  }))
+
                 }
               }}
+
             >
               <Box display="flex" alignItems={'center'} gap={'12px'}>
                 <Box
@@ -607,12 +630,13 @@ const ZoneSection = ({
 };
 
 const VehicleSection = ({
-  selectedVechile,
-  vechiles,
+  selectedLocation,
+  locations,
   searchVechile,
   setSelectedVechile,
   handleSelectAll,
-  setSearchVechile
+  setSearchVechile,
+  dispatch
 }) => {
   return (
     <Fragment>
@@ -623,8 +647,8 @@ const VehicleSection = ({
         header={'Select Location'}
         buttonText={'Select All'}
         handleSelectAll={handleSelectAll}
-        selected={selectedVechile}
-        options={vechiles}
+        selected={selectedLocation}
+        options={locations}
       />
 
       <Box
@@ -637,7 +661,7 @@ const VehicleSection = ({
         flexDirection={'column'}
         gap={'16px'}
       >
-        {vechiles
+        {locations
           ?.filter((el) =>
             el?.toLowerCase().includes(searchVechile.toLowerCase())
           )
@@ -645,12 +669,19 @@ const VehicleSection = ({
             <Box
               sx={{ cursor: 'pointer' }}
               onClick={() => {
-                if (selectedVechile.includes(item)) {
-                  setSelectedVechile(
-                    selectedVechile.filter((name) => name !== item)
-                  );
+
+                if (selectedLocation.includes(item)) {
+                  dispatch(setWorkplanAllFilter({
+                    selectedLocation: selectedLocation.filter((name) => name !== item)
+
+                  }))
+
                 } else {
-                  setSelectedVechile([...selectedVechile, item]);
+                  dispatch(setWorkplanAllFilter({
+                    selectedLocation: [...selectedLocation, item]
+
+                  }))
+
                 }
               }}
             >
@@ -664,17 +695,17 @@ const VehicleSection = ({
                   height="48px"
                   bgcolor="#F8F8F8"
                   sx={{
-                    border: selectedVechile.includes(item)
+                    border: selectedLocation.includes(item)
                       ? '1px solid'
                       : 'none',
-                    borderColor: selectedVechile.includes(item)
+                    borderColor: selectedLocation.includes(item)
                       ? 'success.main'
                       : 'none'
                   }}
                 >
                   <FlagOutlinedIcon
                     sx={{
-                      color: selectedVechile.includes(item)
+                      color: selectedLocation.includes(item)
                         ? 'success.main'
                         : 'black',
                       width: '12px',
@@ -684,19 +715,19 @@ const VehicleSection = ({
                 </Box>
                 <Typography4
                   color={
-                    selectedVechile.includes(item)
+                    selectedLocation.includes(item)
                       ? 'success.main'
                       : 'text.primary.main'
                   }
                 >
                   {item}
                 </Typography4>
-                {selectedVechile.includes(item) && (
+                {selectedLocation.includes(item) && (
                   <IconButton>
                     <DoneIcon sx={{ color: 'success.main' }} />
                   </IconButton>
                 )}
-                {selectedVechile.includes(item) && (
+                {selectedLocation.includes(item) && (
                   <IconButton sx={{ margin: '0 auto' }}>
                     <CloseIcon sx={{ width: '12px', height: '12px' }} />
                   </IconButton>
@@ -707,8 +738,8 @@ const VehicleSection = ({
       </Box>
       <Box pt={'26px'}>
         <Typography5 sx={{ color: '#717171' }}>
-          {selectedVechile.length} Location selected :{' '}
-          {selectedVechile?.join(',')}
+          {selectedLocation.length} Location selected :{' '}
+          {selectedLocation?.join(',')}
         </Typography5>
       </Box>
     </Fragment>

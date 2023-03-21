@@ -4,7 +4,7 @@ import {
   ClickAwayListener, Divider, Toolbar, Typography as MuiTypography
 } from '@mui/material';
 import { styled } from '@mui/system';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { SideBar } from "../../Components";
 import MainTab from './components/MainTab';
 
@@ -13,7 +13,7 @@ import moment from 'moment';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
-import { setWorkplanAllFilter } from '../../Redux/Action/workplanAction';
+import { fetchWorkplan, setWorkplanAllFilter } from '../../Redux/Action/workplanAction';
 import { filterReport, filterStart } from '../../Redux/Action/filterAction';
 
 import Loader from '../LayoutContainer/loader';
@@ -165,6 +165,10 @@ const LayoutContainer = ({ children }) => {
     }
     handleClickAway()
   }
+
+  useEffect(() => {
+    dispatch(fetchWorkplan())
+  }, [])
 
 
   return (

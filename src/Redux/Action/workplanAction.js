@@ -10,11 +10,14 @@ import {
   FETCH_MAP_MARKER_FAIL,
   FETCH_MAP_MARKER_START,
   FETCH_MAP_ZONE_POLYGON, FETCH_VSS_DATA_START,
-  FETCH_VSS_DATA_SUCCESS, FETCH_WORKPLAN_DEFAULT_DATA_FAIL, FETCH_WORKPLAN_DEFAULT_DATA_START, FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS, FILTER_MAP_FAIL,
-  FILTER_MAP_START, RESET_MAP_FILTER, RESET_WORKPLAN_FILTER, SET_MAP_ALL_FILTER,
+  FETCH_VSS_DATA_SUCCESS, FETCH_WORKPLAN_DEFAULT_DATA_FAIL, FETCH_WORKPLAN_DEFAULT_DATA_START, FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS, FETCH_WORKPLAN_FAIL, FETCH_WORKPLAN_START, FETCH_WORKPLAN_SUCCESS, FILTER_MAP_FAIL,
+  FILTER_MAP_START, RESET_MAP_FILTER, RESET_WORKPLAN_FILTER, SAVE_WORKPLAN_FAIL, SAVE_WORKPLAN_START, SAVE_WORKPLAN_SUCCESS, SELECT_WORKPLAN, SET_MAP_ALL_FILTER,
   SET_MAP_FILTER,
   SET_WORKPLAN_ALL_FILTER,
-  SET_WORKPLAN_FILTER
+  SET_WORKPLAN_FILTER,
+  WORKPLAN_DASHBOARD_DELETE_FAIL,
+  WORKPLAN_DASHBOARD_DELETE_START,
+  WORKPLAN_DASHBOARD_DELETE_SUCCESS
 } from './types';
 
 import axios from '../../axiosConfig1';
@@ -393,9 +396,6 @@ export const filterStart = (address) => async (dispatch, getState) => {
 };
 
 
-
-
-
 export const filterBegin = (updatedDriver) => {
   return {
     type: FILTER_MAP_START,
@@ -431,7 +431,6 @@ export const fetchDefaultFail = () => {
 };
 
 
-
 export const fetchVssPlateDataStart = (value) => {
   return {
     type: FETCH_VSS_DATA_START,
@@ -446,3 +445,189 @@ export const fetchVssPlateDataSuccess = (value) => {
   }
 }
 
+
+export const saveWorkplanSave = () => async (dispatch, getState) => {
+  try {
+    dispatch(saveWorkplanStart())
+
+    const workplanState = getState().workplanReducer;
+    const authState = getState().authReducer;
+
+    const finalWorkplan = !!workplanState?.selectedContainers.length
+      ? workplanState?.selectedContainers.reduce((f, s) => `${f},${s}`)
+      : undefined;
+
+    const finalZone = !!workplanState?.selectedZone.length
+      ? workplanState?.selectedZone.reduce((f, s) => `${f},${s}`)
+      : undefined;
+    const finalCity = !!workplanState?.selectedCity.length
+      ? workplanState?.selectedCity.reduce((f, s) => `${f},${s}`)
+      : undefined;
+    const finalLocation = !!workplanState?.selectedLocation.length
+      ? workplanState?.selectedLocation.reduce((f, s) => `${f},${s}`)
+      : undefined;
+
+    if (!workplanState?.selectedWorkplan) {
+      const { data } = await axios.post(`/api/work_plan/create`, {
+        user_id: authState?.AuthData?.user_id ?? undefined,
+        "container_id": finalWorkplan,
+        "zone_list": finalZone ? finalZone : undefined,
+        "city_list": finalCity ? finalCity : undefined,
+        "location_list": finalLocation ? finalLocation : undefined,
+        "start_date": workplanState?.start_date,
+        "start_time": `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+        "repeat": workplanState?.repeat,
+        "period": workplanState?.period,
+        "day_week_month": workplanState?.day_week_month,
+        "containers_quote": workplanState?.containers_quote,
+        "name": workplanState?.name ?? 'Workplan ' + workplanState?.workplanList.length
+      });
+      dispatch(saveWorkplanSuccess(data))
+    } else {
+      const { data } = await axios.put(`/api/work_plan/${workplanState?.selectedWorkplan?._id}`, {
+        user_id: authState?.AuthData?.user_id ?? undefined,
+        "container_id": finalWorkplan,
+        "zone_list": finalZone ? "'" + finalZone + "'" : undefined,
+        "city_list": finalCity ? "'" + finalCity + "'" : undefined,
+        "location_list": finalLocation ? "'" + finalLocation + "'" : undefined,
+        "start_date": workplanState?.start_date,
+        "start_time": `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+        "repeat": workplanState?.repeat,
+        "period": workplanState?.period,
+        "day_week_month": workplanState?.day_week_month,
+        "containers_quote": workplanState?.containers_quote,
+        "name": workplanState?.name ?? 'Workplan ' + workplanState?.workplanList.length
+      });
+      dispatch(saveWorkplanSuccess({ ...data, edit: true }))
+    }
+
+
+
+  } catch (error) {
+    console.log(error)
+    dispatch(saveWorkplanFail(error))
+  }
+
+}
+
+export const saveWorkplanStart = (value) => {
+  return {
+    type: SAVE_WORKPLAN_START,
+  };
+};
+
+export const saveWorkplanSuccess = (value) => {
+  return {
+    type: SAVE_WORKPLAN_SUCCESS,
+    payload: value
+  };
+};
+
+export const saveWorkplanFail = (value) => {
+  return {
+    type: SAVE_WORKPLAN_FAIL,
+  };
+};
+
+export const fetchWorkplan = () => async (dispatch, getState) => {
+  try {
+    const authState = getState().authReducer;
+
+    dispatch(fetchWorkplanStart())
+
+    const { data } = await axios.get(`/api/work_plan/list/${authState?.AuthData?.user_id}`);
+    dispatch(fetchWorkplanSuccess(data))
+
+
+  } catch (error) {
+    dispatch(fetchWorkplanFail(error))
+
+  }
+
+}
+
+export const fetchWorkplanStart = (value) => {
+  return {
+    type: FETCH_WORKPLAN_START,
+  };
+};
+
+export const fetchWorkplanSuccess = (value) => {
+  return {
+    type: FETCH_WORKPLAN_SUCCESS,
+    payload: value
+  };
+};
+
+export const fetchWorkplanFail = (value) => {
+  return {
+    type: FETCH_WORKPLAN_FAIL,
+    payload: value
+  };
+};
+
+export const workplanDashboardDelete =
+  (id) =>
+    async (dispatch, getState) => {
+
+
+
+
+      try {
+        dispatch(workplanDashboardDeleteStart());
+
+        const { data } = await axios.delete(`api/work_plan/${id}`);
+
+        dispatch(
+          workplanDashboardDeleteSuccess(id)
+        );
+      } catch (error) {
+        console.log('error', error);
+        dispatch(workplanDashboardDeleteFail(error));
+      }
+    };
+
+export const workplanDashboardDeleteStart = () => {
+  return {
+    type: WORKPLAN_DASHBOARD_DELETE_START,
+    payload: {}
+  };
+};
+
+export const workplanDashboardDeleteSuccess = (updatedDriver) => {
+  return { type: WORKPLAN_DASHBOARD_DELETE_SUCCESS, payload: updatedDriver };
+};
+
+export const workplanDashboardDeleteFail = () => {
+  return {
+    type: WORKPLAN_DASHBOARD_DELETE_FAIL,
+    payload: {}
+  };
+};
+
+export const onSelectWorkplan = (id, router) => async (dispatch, getState) => {
+  const { workplanList } = getState().workplanReducer;
+  if (id) {
+    const favorite = workplanList.find(el => el?._id === id)
+    if (favorite) {
+      dispatch(selectWorkplan(id))
+
+    }
+  } else {
+    dispatch(setWorkplanAllFilter({
+      selectedWorkplan: null
+    }))
+
+  }
+
+
+
+
+};
+
+export const selectWorkplan = (id) => {
+  return {
+    type: SELECT_WORKPLAN,
+    payload: id
+  };
+};

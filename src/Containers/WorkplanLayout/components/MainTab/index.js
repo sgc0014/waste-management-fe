@@ -1,16 +1,15 @@
-import { Button, Tab, Tabs, Typography, styled } from '@mui/material'
-import { Box } from '@mui/system'
-import React, { useState } from 'react'
-import Filter from './components/Filter';
-import { Favorite, FavoriteBorder, FavoriteOutlined } from '@mui/icons-material';
-import { useLocation, useSearchParams } from 'react-router-dom';
-import { favoriteDashboard, filterReport, filterStart, onSelectFavorite, resetFilterAndFilter, setAllFilter, setFilterTabValue } from '../../../../Redux/Action/filterAction';
+import { FavoriteBorder, FavoriteOutlined } from '@mui/icons-material';
+import { styled, Tab, Tabs, Typography } from '@mui/material';
+import { Box } from '@mui/system';
+import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { ToastContainer, toast } from 'react-toastify';
+import { useLocation } from 'react-router-dom';
+import { ToastContainer } from 'react-toastify';
+import { ReactComponent as WorkplanBtn } from '../../../../assets/images/workplanBtn.svg';
+import { saveWorkplanSave } from '../../../../Redux/Action/workplanAction';
 import FavoriteModal from '../FavoriteModal';
-import moment from 'moment';
-import { ReactComponent as WorkplanBtn } from '../../../../assets/images/workplanBtn.svg'
-import FavoriteButton from './components/FavoriteButton'
+import FavoriteButton from './components/FavoriteButton';
+import Filter from './components/Filter';
 
 const Typography1 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== 'isFavorite'
@@ -45,37 +44,19 @@ function MainTab({ toggleExpand, expand,
 
   const dispatch = useDispatch()
   const router = useLocation()
-  const { favorite, favoriteList, filterTabValue, vechiles } = useSelector(state => state.filterReducer)
+  const { selectedWorkplan } = useSelector(state => state.workplanReducer)
 
-  const handleChange = (event, newValue) => {
-    setActiveTab('where')
-    dispatch(setFilterTabValue(newValue))
-    if (newValue !== 0) {
-      const selectedFavorite = favoriteList[newValue - 1] ?? null
-      if (selectedFavorite) {
-        if (!favorite || favorite?._id !== selectedFavorite?._id) {
 
-          dispatch(onSelectFavorite(selectedFavorite?._id, router))
-        }
-      }
-
-    } else {
-      dispatch(resetFilterAndFilter())
-
-    }
-
-  };
   const handleFavorite = () => {
     setOpenFavModal(true)
     toggleExpand()
   }
   const handleSaveWorkplan = () => {
-   dispatch()
+    dispatch(saveWorkplanSave())
   }
 
 
 
-  const favoriteSelected = favorite && favorite.type === 'filter'
   return (
     <Box
       display={'flex'}
@@ -86,7 +67,7 @@ function MainTab({ toggleExpand, expand,
       <Box
 
         display={'flex'} justifyContent={'center'} gridGap={'32px'}>
-        <Tabs value={filterTabValue} onChange={handleChange}>
+        <Tabs value={0} >
           <Tab label={'Workplan'} color='black' />
 
         </Tabs>
@@ -125,15 +106,18 @@ function MainTab({ toggleExpand, expand,
           </FavoriteButton>
           <FavoriteButton
             sx={{}}
-            favoriteSelected={true}
-            onClick={handleFavorite}
+            favoriteSelected={selectedWorkplan}
+            onClick={handleSaveWorkplan}
             variant={'outlined'} color={'inherit'} startIcon={
-              <FavoriteBorder fontSize="small" sx={{ fill: '#fff' }} />
-
+              selectedWorkplan ? (
+                <FavoriteOutlined fontSize="small" />
+              ) : (
+                <FavoriteBorder fontSize="small" sx={{ fill: "#000" }} />
+              )
 
             }>
-            <Typography1 isFavorite={true}>
-              {favoriteSelected ? 'Save to My List' : 'Save to My List'}
+            <Typography1 isFavorite={selectedWorkplan}>
+              Save to My List
             </Typography1>
           </FavoriteButton>
 
