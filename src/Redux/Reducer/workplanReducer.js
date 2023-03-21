@@ -1,0 +1,232 @@
+import moment from 'moment';
+import {
+  FAVORITE_DASHBOARD_DELETE_START, FAVORITE_DASHBOARD_START,
+  FAVORITE_DASHBOARD_SUCCESS, FETCH_DEFAULT_DATA_FAIL, FETCH_FAVORITE_DASHBOARD_START, FETCH_WORKPLAN_DEFAULT_DATA_START,
+  FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS,
+  FETCH_WORKPLAN_FAIL,
+  FETCH_WORKPLAN_START, FETCH_WORKPLAN_SUCCESS, REMOVE_WORKPLAN_FILTER_DATA, RESET_WORKPLAN_FILTER,
+  SAVE_WORKPLAN_FAIL,
+  SAVE_WORKPLAN_START, SAVE_WORKPLAN_SUCCESS, SELECT_WORKPLAN, SET_FILTER_TAB_VALUE,
+  SET_WORKPLAN_ALL_FILTER,
+  SET_WORKPLAN_FILTER,
+  WORKPLAN_DASHBOARD_DELETE_FAIL,
+  WORKPLAN_DASHBOARD_DELETE_START,
+  WORKPLAN_DASHBOARD_DELETE_SUCCESS
+} from '../Action/types.js';
+
+const initialState = {
+  destinations: [],
+
+  zones: [],
+  containers: [],
+  vechiles: [],
+  cityPolygon: null,
+  zonePolygon: null,
+  userFilterData: null,
+  containersData: null,
+  locationsData: []
+  ,
+  locations: [],
+  cityData: [],
+  zonesData: [],
+  vss_plates: [],
+
+
+  liftData: [
+
+  ],
+  binData: [
+
+  ],
+  selectedContainers: [],
+  selectedCity: [],
+  selectedZone: [],
+  selectedVechile: [],
+  selectedLocation: [],
+  selectedMapCity: [],
+  selectedMapZone: [],
+  selectedMapVechile: [],
+  selectedMapLocation: [],
+  selectedRange: {
+    name: 'Last Year'
+  },
+  selectedDate: {
+    name: 'Exact Dates',
+    dateFrom: moment('2023-01-01').startOf('year').format('YYYY-MM-DD'),
+    dateTo: moment('2023-01-01').endOf('year').format('YYYY-MM-DD')
+  },
+  defaultDateFrom: moment().subtract(1, 'year').startOf('year').format('YYYY-MM-DD'),
+  defaultDateTo: moment().subtract(1, 'year').endOf('year').format('YYYY-MM-DD'),
+  isFlexible: false,
+  isDynamicDate: true,
+  selectedCapacityOptions: [],
+  selectBinPositionOptions: [],
+  selectBinColorOptions: [],
+  selectBinSizeOptions: [],
+  selectLiftStatusOptions: [],
+
+  loading: false,
+  filterTabValue: 0,
+  favoriteLoading: false,
+  mapLoading: false,
+  start_date: moment().format('YYYY-MM-DD'),
+  start_time: {
+    hours: '12',
+    minutes: '00'
+  },
+  repeat: "daily",
+  period: 3,
+  day_week_month: "sunday",
+  containers_quote: 0,
+  workplanList: [],
+  selectedWorkplan: null,
+  name: 'Workplan 0'
+
+
+};
+
+const workplanReducer = (state = initialState, action) => {
+  switch (action.type) {
+
+
+    case SET_WORKPLAN_FILTER:
+      return {
+        ...state,
+        [action?.payload?.name]: action?.payload?.value,
+        loading: false,
+
+      };
+    case SET_WORKPLAN_ALL_FILTER:
+      return {
+        ...state,
+        ...action.payload,
+      }
+
+
+
+    case RESET_WORKPLAN_FILTER:
+      return {
+        ...state,
+        selectedMeasures: initialState.selectedMeasures,
+        selectedCity: initialState.selectedCity,
+        selectedZone: initialState.selectedZone,
+        selectedVechile: initialState.selectedVechile,
+        selectedRange: {
+          name: 'Last Year'
+        },
+        selectedDate: {
+          name: 'Exact Dates',
+          dateFrom: moment('2023-01-01').startOf('year').format('YYYY-MM-DD'),
+          dateTo: moment('2023-01-01').endOf('year').format('YYYY-MM-DD')
+        },
+        selectedCapacityOptions: initialState.selectedCapacityOptions,
+        selectBinPositionOptions: initialState.selectBinPositionOptions,
+        selectBinColorOptions: initialState.selectBinColorOptions,
+        selectBinSizeOptions: initialState.selectBinSizeOptions,
+        filterControl: initialState.filterControl,
+        favorite: null,
+        filterTabValue: 0,
+        selectLiftStatusOptions: initialState.selectLiftStatusOptions,
+        defaultDateFrom: initialState.defaultDateFrom,
+        defaultDateTo: initialState.defaultDateTo,
+        isFlexible: false
+      }
+    case REMOVE_WORKPLAN_FILTER_DATA:
+      return {
+        ...initialState
+
+      }
+
+    case SAVE_WORKPLAN_START:
+    case FETCH_WORKPLAN_START:
+    case FETCH_WORKPLAN_DEFAULT_DATA_START:
+    case WORKPLAN_DASHBOARD_DELETE_START:
+      return {
+        ...state,
+        loading: true
+      };
+
+    case FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS:
+      return {
+        ...state,
+        ...action.payload,
+        loading: false
+      };
+    case FETCH_DEFAULT_DATA_FAIL:
+      return {
+        ...state,
+        loading: false,
+        reportsData: initialState.reportsData
+      };
+
+
+    case FAVORITE_DASHBOARD_DELETE_START:
+    case FETCH_FAVORITE_DASHBOARD_START:
+    case FAVORITE_DASHBOARD_START:
+
+      return {
+        ...state,
+        favoriteLoading: true
+      }
+    case FETCH_WORKPLAN_SUCCESS:
+      return {
+        ...state,
+        loading: false,
+        workplanList: action.payload
+      };
+
+    case SAVE_WORKPLAN_SUCCESS:
+      let finalWorkplan = state.workplanList
+      if (action.payload?.edit) {
+        finalWorkplan = finalWorkplan.map(elem => {
+          if (elem?._id === action?.payload?._id) {
+            return action?.payload
+          }
+          return elem
+        })
+      } else {
+        finalWorkplan = [...state.workplanList, action.payload];
+      }
+      return {
+        ...state,
+        loading: false,
+        workplanList: finalWorkplan,
+        selectedWorkplan: action.payload,
+      };
+    case SAVE_WORKPLAN_FAIL:
+    case FETCH_WORKPLAN_FAIL:
+    case WORKPLAN_DASHBOARD_DELETE_FAIL:
+
+      return {
+        ...state,
+        loading: false,
+        error: action.payload
+      };
+
+
+    case SET_FILTER_TAB_VALUE:
+      return {
+        ...state,
+        filterTabValue: action.payload
+      }
+    case WORKPLAN_DASHBOARD_DELETE_SUCCESS:
+      return {
+        ...state,
+        loading: false,
+        workplanList: state.workplanList.filter((elem) => elem?._id !== action.payload),
+        selectedWorkplan: action.payload === state.favorite?._id ? null : state?.favorite,
+
+      };
+    case SELECT_WORKPLAN:
+      const selected = state.workplanList.find(el => el?._id === action.payload)
+      return {
+        ...state,
+        selectedWorkplan:
+          selected,
+
+      }
+    default:
+      return state;
+  }
+};
+export default workplanReducer;

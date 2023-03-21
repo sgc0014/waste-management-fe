@@ -4,7 +4,7 @@ import {
   ClickAwayListener, Divider, Toolbar, Typography as MuiTypography
 } from '@mui/material';
 import { styled } from '@mui/system';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { SideBar } from "../../Components";
 import MainTab from './components/MainTab';
 
@@ -13,7 +13,9 @@ import moment from 'moment';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
-import { filterReport, filterStart, setAllFilter } from '../../Redux/Action/filterAction';
+import { fetchWorkplan, setWorkplanAllFilter } from '../../Redux/Action/workplanAction';
+import { filterReport, filterStart } from '../../Redux/Action/filterAction';
+
 import Loader from '../LayoutContainer/loader';
 import styles from './layout.module.css';
 import EditIcon from '@mui/icons-material/Edit';
@@ -130,14 +132,13 @@ const LayoutContainer = ({ children }) => {
       setExpand(false);
     }, 200);
   };
-  const { loading, favoriteLoading } = useSelector((state) => state.filterReducer);
-  const { loading: mapLoading } = useSelector((state) => state.mapReducer);
-
+  const { loading: mapLoading, } = useSelector((state) => state.mapReducer);
+  const { loading } = useSelector((state) => state.workplanReducer);
 
 
   const handleFilter = () => {
     dispatch(
-      setAllFilter({
+      setWorkplanAllFilter({
         selectedDate: stateSelectedDate,
         selectedRange: stateSelectedRange,
         selectedCity: stateSelectedCity,
@@ -165,10 +166,14 @@ const LayoutContainer = ({ children }) => {
     handleClickAway()
   }
 
+  useEffect(() => {
+    dispatch(fetchWorkplan())
+  }, [])
+
 
   return (
     <Box>
-      {(loading || favoriteLoading || mapLoading) && <Loader />
+      {(loading || mapLoading) && <Loader />
       }
 
       <ToastContainer />
