@@ -407,7 +407,7 @@ function LocationTypeGroup() {
                       <BiSearch />
                       <Form.Control
                         type="search"
-                        placeholder="Search"
+                        placeholder={translate("Search")}
                         onChange={(e) => handleSearch(e.target.value)}
                         // onKeyUp={(e) => setSearchFilter(e.target.value)}
                       />
