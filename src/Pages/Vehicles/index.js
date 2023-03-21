@@ -59,6 +59,7 @@ import { allZoneByCustomer } from "./../../Redux/Action/zoneAction";
 import { setInitialVal } from "./../../Redux/Action/locationAction";
 import { translate } from "./../../helpers/common";
 import { CSVModule } from "../../Components/CSV/CSVModule";
+import { getDrivers } from "../../Redux/Action/driverAction";
 
 let PageSize = 10;
 
@@ -78,6 +79,8 @@ function Vehicles() {
     (state) => state.userReducer
   );
   const { allCity } = useSelector((state) => state.cityReducer);
+  const { allDrivers } = useSelector((state) => state.driverReducer);
+  console.log("allDrivers--->", allDrivers);
   const {
     allVehicle,
     allVehicleType,
@@ -105,6 +108,7 @@ function Vehicles() {
   const [VehicleIdentiNumber, setVehicleIdentiNumber] = useState("");
   const [ScheduleDataId, setScheduleDataId] = useState("");
   const [VehicleCity, setVehicleCity] = useState([]);
+  const [VehicleDriver, setVehicleDriver] = useState([]);
   const [VehicleCustomer, setVehicleCustomer] = useState([]);
   const [VehicleStatus, setVehicleStatus] = useState("");
   const [VehicleObject, setVehicleObject] = useState(null);
@@ -184,6 +188,7 @@ function Vehicles() {
         dispatch(getAllCustomers());
         dispatch(getAllCustomerNamesList());
       }
+      dispatch(getDrivers());
       dispatch(getAllCities());
       dispatch(getLocationDetail());
       dispatch(getZoneList());
@@ -283,10 +288,12 @@ function Vehicles() {
       tempLinkLocation = [],
       tempLinkLocationType = [],
       tempObject = [];
+    let tempDriver = [];
     VehicleCity && VehicleCity?.forEach((data) => tempCities.push(data.id));
     VehicleCustomer &&
       VehicleCustomer?.forEach((data) => tempCustomers.push(data.id));
     VehicleZone && VehicleZone?.forEach((data) => tempZones.push(data.id));
+    VehicleDriver && VehicleDriver?.forEach((data)=> tempDriver.push(data?.id));
     // VehicleZoneGroup &&
     //   VehicleZoneGroup?.forEach((data) => tempZoneGroups.push(data.id));
     VehicleLocation &&
@@ -323,6 +330,7 @@ function Vehicles() {
       link_location_type: tempLinkLocationType,
       link_location: tempLinkLocation,
       link_object: tempObject,
+      link_driver: tempDriver,
     };
     if (validateStatus) {
       dispatch(AddVehicle(vehicleData));
@@ -1071,7 +1079,21 @@ function Vehicles() {
                           <div className="working-schedule-text mt-3">
                             <p>{translate("Driver_Information")}</p>
                           </div>
-                          <Form.Group
+                            <Form.Group className="mb-3" controlId="">
+                              <Form.Label>
+                                {translate("Select_Driver")}
+                              </Form.Label>
+                              <CustomMultiSelect
+                                options={allDrivers?.results}
+                                displayValue="first_name"
+                                selectedValues={VehicleDriver}
+                                onSelect={(data) => setVehicleDriver(data)}
+                                onRemove={(data) => setVehicleDriver(data)}
+                                // disablePreSelectedValues={ActionType === "view"}
+                                // disabled={checkCustomerLinkedDisableField()}
+                              />
+                            </Form.Group>
+                          {/* <Form.Group
                             className="mb-3 custom-select"
                             controlId=""
                           >
@@ -1092,7 +1114,7 @@ function Vehicles() {
                                 {translate("Working")}
                               </option>
                             </Form.Select>
-                          </Form.Group>
+                          </Form.Group> */}
                           <Link className="mb-3 d-block model-link">
                             + {translate("add_new_driver")}
                           </Link>
