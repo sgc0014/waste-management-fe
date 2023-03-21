@@ -135,6 +135,7 @@ function Location() {
   const [paginationMode, setPaginationMode] = useState("");
   const [uploadCsvVisible, setUploadCsvVisible] = useState(false);
   const debouncedSearch = useDebounce(searchString, 600);
+  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
 
   const handleSaveLocationGroup = () => {
     if (locationGroup !== "") {
@@ -619,17 +620,22 @@ function Location() {
                       </div>
                     ) : (
                       <>
-                        <CustomizedButton
-                          variant=""
-                          className="btn btn-opacity"
-                          onClick={() => {
-                            setUploadCsvVisible(true);
-                          }}
-                          icon={csvUpload}
-                          name={translate("Import_from_CSV")}
-                        />
-                        {CheckIsItAccessible("add", "locationgroup") && (
-                          <CustomizedButton
+                        {
+                          !isExpired
+                          && <CustomizedButton
+                            variant=""
+                            className="btn btn-opacity"
+                            onClick={() => {
+                              setUploadCsvVisible(true);
+                            }}
+                            icon={csvUpload}
+                            name={translate("Import from CSV")}
+                          />
+                        }
+                        {
+                          !isExpired
+                          && CheckIsItAccessible("add", "locationgroup")
+                          && <CustomizedButton
                             onClick={() => {
                               openLocationGroupModal();
                               setFilterModal(false);
@@ -637,9 +643,11 @@ function Location() {
                             icon={addIconColor}
                             name={translate("Add_Location_Group")}
                           />
-                        )}
-                        {CheckIsItAccessible("add", "locationtype") && (
-                          <CustomizedButton
+                        }
+                        {
+                          !isExpired
+                          && CheckIsItAccessible("add", "locationtype")
+                          && <CustomizedButton
                             variant=""
                             className="btn btn-opacity"
                             onClick={() => {
@@ -651,35 +659,38 @@ function Location() {
                             name={translate("Add_Location_Type")}
                           // onClick={setshowDeleteModalLT}
                           />
-                        )}
-                        {CheckIsItAccessible("add", "location") && (
-                          <>
-                            <CustomizedButton
-                              variant=""
-                              className="btn btn-fill"
-                              onClick={() => {
-                                setVisibilityAddLocationModel(true);
-                                if (
-                                  !CheckIsItAccessible(
+                        }
+                        {
+                          !isExpired && CheckIsItAccessible("add", "location") && (
+                            <>
+                              <CustomizedButton
+                                variant=""
+                                className="btn btn-fill"
+                                onClick={() => {
+                                  setVisibilityAddLocationModel(true);
+                                  if (
+                                    !CheckIsItAccessible(
+                                      "assignCustomer",
+                                      "customer"
+                                    )
+                                  ) {
+                                    dispatch(getLocationTypesList());
+                                  }
+                                  dispatch(getLocationGroupsList());
+                                  CheckIsItAccessible(
                                     "assignCustomer",
                                     "customer"
-                                  )
-                                ) {
-                                  dispatch(getLocationTypesList());
-                                }
-                                dispatch(getLocationGroupsList());
-                                CheckIsItAccessible(
-                                  "assignCustomer",
-                                  "customer"
-                                ) && dispatch(getAllCustomerNamesList());
-                                setFilterModal(false);
-                                setTypeModalStatus(false);
-                              }}
-                              icon={addIconColor}
-                              name={translate("Add_Location")}
-                            />
-                          </>
-                        )}
+                                  ) && dispatch(getAllCustomerNamesList());
+                                  setFilterModal(false);
+                                  setTypeModalStatus(false);
+                                }}
+                                icon={addIconColor}
+                                name={translate("Add Location")}
+                              />
+                            </>
+                          )
+                        }
+
                       </>
                     )}
                   </div>

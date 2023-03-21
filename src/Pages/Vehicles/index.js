@@ -63,6 +63,7 @@ import { CSVModule } from "../../Components/CSV/CSVModule";
 let PageSize = 10;
 
 function Vehicles() {
+  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
   const addAssignCustomerRef = React.createRef(null);
   const dispatch = useDispatch();
   const browserLocation = useLocation();
@@ -1430,7 +1431,7 @@ function Vehicles() {
                   </div>
                   <div className="model-footer-right">
                     {(ActionType === "edit" || ActionType === "view") &&
-                    CheckIsItAccessible("delete", "vehicle") ? (
+                      CheckIsItAccessible("delete", "vehicle") ? (
                       <Button
                         className="btn-outline"
                         variant=""
@@ -1650,23 +1651,25 @@ function Vehicles() {
                           <>
                             {CheckIsItAccessible("add", "vehicle") && (
                               <>
-                                <Button
-                                  variant=""
-                                  className="btn invite-user-btn"
-                                  onClick={() => {
-                                    setUploadCsvVisible(true);
-                                  }}
-                                >
-                                  <img src={ImportCSV} alt="" />{" "}
-                                  {translate("Import_from_CSV")}
-                                </Button>
-                                <Button
-                                  variant=""
-                                  className="btn btn-fill"
-                                  onClick={handleAddVehicle}
-                                >
-                                  <MdOutlineAdd /> {translate("Add_Vehicle")}
-                                </Button>
+                                {
+                                  !isExpired
+                                  && <Button
+                                    variant=""
+                                    className="btn invite-user-btn"
+                                  >
+                                    <img src={ImportCSV} alt="" /> {translate("Import_from_CSV")}
+                                  </Button>
+                                }
+                                {
+                                  !isExpired
+                                  && <Button
+                                    variant=""
+                                    className="btn btn-fill"
+                                    onClick={handleAddVehicle}
+                                  >
+                                    <MdOutlineAdd /> {translate("Add_Vehicle")}
+                                  </Button>
+                                }
                               </>
                             )}
                           </>
@@ -1725,7 +1728,7 @@ function Vehicles() {
                                 <td>{data?.vehicle_type?.name}</td>
                                 <td>
                                   {data.schedule &&
-                                  Object.entries(data.schedule).length > 0 ? (
+                                    Object.entries(data.schedule).length > 0 ? (
                                     <div className="tableBadge">
                                       <Badge
                                         className="tableBadge-schedule"
@@ -1737,7 +1740,7 @@ function Vehicles() {
                                         {translate("See_Schedule")}
                                       </Badge>
                                       {showText &&
-                                      ScheduleDataId === data.id ? (
+                                        ScheduleDataId === data.id ? (
                                         <div className="schedule-box">
                                           <ul>
                                             {data.schedule &&
@@ -1777,14 +1780,14 @@ function Vehicles() {
                                   "assignCustomer",
                                   "customer"
                                 ) && (
-                                  <td>
-                                    {data.customer.map((custData) => (
-                                      <div className="customer-detail">
-                                        <p>{custData?.customer_name}</p>
-                                      </div>
-                                    ))}
-                                  </td>
-                                )}
+                                    <td>
+                                      {data.customer.map((custData) => (
+                                        <div className="customer-detail">
+                                          <p>{custData?.customer_name}</p>
+                                        </div>
+                                      ))}
+                                    </td>
+                                  )}
                                 <td>{data?.created_by?.email}</td>
                                 <td>
                                   <p className="date-data">
@@ -1949,7 +1952,7 @@ function Vehicles() {
         </Container>
       </div>
       <ToastContainer />
-    </LayoutContainer>
+    </LayoutContainer >
   );
 }
 

@@ -48,6 +48,7 @@ import { translate } from './../../helpers/common';
 let PageSize = 10;
 
 function Zones() {
+  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
   const browserLocation = useLocation();
   const baseZoneTypesurl =
     process.env.REACT_APP_BASE_API_URL + `zone/addZoneType/`;
@@ -448,8 +449,10 @@ function Zones() {
                       </div>
                     ) : (
                       <>
-                        {CheckIsItAccessible("add", "zonetype") && (
-                          <Nav.Link>
+                        {
+                          !isExpired
+                          && CheckIsItAccessible("add", "zonetype")
+                          && <Nav.Link>
                             <Button
                               variant=""
                               className="btn btn-fill"
@@ -462,7 +465,7 @@ function Zones() {
                               <img src={addIconColor} alt="" /> {translate("Add_Zone_Type")}
                             </Button>
                           </Nav.Link>
-                        )}
+                        }
                       </>
                     )}
                     <AddZoneTypeModel
