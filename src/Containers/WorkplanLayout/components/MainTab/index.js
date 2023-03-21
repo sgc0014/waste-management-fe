@@ -69,6 +69,9 @@ function MainTab({ toggleExpand, expand,
     setOpenFavModal(true)
     toggleExpand()
   }
+  const handleSaveWorkplan = () => {
+   dispatch()
+  }
 
 
 

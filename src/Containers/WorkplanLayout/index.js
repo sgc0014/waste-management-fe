@@ -13,7 +13,9 @@ import moment from 'moment';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
-import { filterReport, filterStart, setAllFilter } from '../../Redux/Action/filterAction';
+import { setWorkplanAllFilter } from '../../Redux/Action/workplanAction';
+import { filterReport, filterStart } from '../../Redux/Action/filterAction';
+
 import Loader from '../LayoutContainer/loader';
 import styles from './layout.module.css';
 import EditIcon from '@mui/icons-material/Edit';
@@ -130,14 +132,13 @@ const LayoutContainer = ({ children }) => {
       setExpand(false);
     }, 200);
   };
-  const { loading, favoriteLoading } = useSelector((state) => state.filterReducer);
-  const { loading: mapLoading } = useSelector((state) => state.mapReducer);
-
+  const { loading: mapLoading, } = useSelector((state) => state.mapReducer);
+  const { loading } = useSelector((state) => state.workplanReducer);
 
 
   const handleFilter = () => {
     dispatch(
-      setAllFilter({
+      setWorkplanAllFilter({
         selectedDate: stateSelectedDate,
         selectedRange: stateSelectedRange,
         selectedCity: stateSelectedCity,
@@ -168,7 +169,7 @@ const LayoutContainer = ({ children }) => {
 
   return (
     <Box>
-      {(loading || favoriteLoading || mapLoading) && <Loader />
+      {(loading || mapLoading) && <Loader />
       }
 
       <ToastContainer />

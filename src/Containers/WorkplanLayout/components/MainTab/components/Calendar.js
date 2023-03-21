@@ -33,6 +33,7 @@ import { filterStart, setFilter } from '../../../../../Redux/Action/filterAction
 import moment from 'moment';
 import { StyledTab, StyledTabs } from '../../../../../Components/CustomTabs';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import { setWorkplanAllFilter, setWorkplanFilter } from '../../../../../Redux/Action/workplanAction';
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
 })(({ theme, open, expand }) => ({
@@ -134,7 +135,14 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
 
 }) {
   const dispatch = useDispatch();
-  const { selectedDate: { dateFrom, dateTo, name }, isFlexible, } = useSelector(state => state.filterReducer)
+  const { selectedDate: { dateFrom, dateTo, name },
+    isFlexible,
+    start_date,
+    start_time,
+    repeat,
+    period,
+    day_week_month
+  } = useSelector(state => state.workplanReducer)
 
   const [value, setValue] = useState(0);
   const [date, setDate] = useState([null, null]);
@@ -186,26 +194,34 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
 
 
   const handleSetSelectedDate = (data) => {
-    setStateSelectedDate(data);
-    // setStateSelectedRange(data);
+    dispatch(setWorkplanAllFilter({
+      day_week_month: data?.name
+    }))
 
   };
 
-  const [day, setDay] = React.useState('02');
-  const [hour, setHour] = React.useState('09');
-  const [minutes, setMinutes] = React.useState('10');
-
-  const [selectedDay, setSelectedDay] = React.useState('Daily');
 
 
   const handleChangeHour = (event) => {
-    setHour(event.target.value);
+    dispatch(setWorkplanAllFilter({
+      start_time: {
+        ...start_time,
+        hours: event.target.value
+      }
+    }))
   };
   const handleChangeMin = (event) => {
-    setMinutes(event.target.value);
+    dispatch(setWorkplanAllFilter({
+      start_time: {
+        ...start_time,
+        minutes: event.target.value
+      }
+    }))
   };
   const handleChangeDay = (event) => {
-    setDay(event.target.value);
+    dispatch(setWorkplanAllFilter({
+      period: event.target.value
+    }))
   };
 
   const month = () => {
@@ -299,14 +315,15 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
 
     setIsOpen(false);
   };
-  console.log('isoPEN', isOpen)
+
+
 
   return (
     <Box>
       <StyledTabs value={value} onChange={handleChange}>
         <StyledTab whereSection={true} label="Set Workplan Period" />
-        <StyledTab whereSection={true} label={`${selectedDay}: ${hour}:${minutes}`} />
-        <StyledTab whereSection={true} label="Every 2 Days" />
+        <StyledTab whereSection={true} label={`${repeat}: ${start_time?.hours}:${start_time?.minutes}`} />
+        <StyledTab whereSection={true} label={`Every ${period} Days`} />
       </StyledTabs>
       {value === 0 ? (
         <Box
@@ -336,9 +353,11 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
 
                     <DatePicker
                       ref={anchorRef}
-                      value={calendarDate}
+                      value={start_date}
                       onChange={(newValue) => {
-                        setCalendarDate(newValue)
+                        dispatch(setWorkplanAllFilter({
+                          start_date: moment(newValue).format('YYYY-MM-DD')
+                        }))
                         setIsOpen(false);
 
                       }}
@@ -380,20 +399,28 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                 <Typography>Start Time</Typography>
                 <Box display={'flex'} alignItems={'center'} gap={'6px'}>
                   <Select
-                    value={hour}
+                    value={start_time?.hours}
                     onChange={handleChangeHour}
                     disablePortal
                     style={{ height: '35px' }}
                     IconComponent={KeyboardArrowDownIcon}
                   >
-                    <MenuItem value={'09'}>09</MenuItem>
-                    <MenuItem value={'08'}>08</MenuItem>
-                    <MenuItem value={'07'}>07</MenuItem>
+                    <MenuItem value={'01'}>01</MenuItem>
+                    <MenuItem value={'02'}>02</MenuItem>
+                    <MenuItem value={'03'}>03</MenuItem>
+                    <MenuItem value={'04'}>04</MenuItem>
+                    <MenuItem value={'05'}>05</MenuItem>
                     <MenuItem value={'06'}>06</MenuItem>
-
+                    <MenuItem value={'07'}>07</MenuItem>
+                    <MenuItem value={'08'}>08</MenuItem>
+                    <MenuItem value={'09'}>09</MenuItem>
+                    <MenuItem value={'10'}>10</MenuItem>
+                    <MenuItem value={'11'}>11</MenuItem>
+                    <MenuItem value={'12'}>12</MenuItem>
                   </Select>
                   <Select
-                    value={minutes}
+                    value={start_time?.minutes}
+
                     onChange={handleChangeMin}
                     disablePortal
                     IconComponent={KeyboardArrowDownIcon}
@@ -403,6 +430,9 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                     <MenuItem value={'10'}>10</MenuItem>
                     <MenuItem value={'20'}>20</MenuItem>
                     <MenuItem value={'30'}>30</MenuItem>
+                    <MenuItem value={'40'}>40</MenuItem>
+                    <MenuItem value={'50'}>50</MenuItem>
+                    <MenuItem value={'60'}>60</MenuItem>
                   </Select>
                 </Box>
               </Box>
@@ -421,11 +451,13 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
 
                 <Chip
                   onClick={() => {
-                    setSelectedDay('Daily')
-
+                    dispatch(setWorkplanAllFilter({
+                      repeat: 'daily',
+                      day_week_month: null
+                    }))
                   }}
                   sx={{
-                    opacity: selectedDay === 'Daily' ? '1' : '0.2',
+                    opacity: repeat === 'daily' ? '1' : '0.2',
                     border: '1px solid #181C32'
                   }}
                   variant="outlined"
@@ -433,11 +465,12 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                 />
                 <Chip
                   onClick={() => {
-                    setSelectedDay('Weekly')
-
+                    dispatch(setWorkplanAllFilter({
+                      repeat: 'weekly'
+                    }))
                   }}
                   sx={{
-                    opacity: selectedDay === 'Weekly' ? '1' : '0.2',
+                    opacity: repeat === 'weekly' ? '1' : '0.2',
                     border: '1px solid #181C32'
                   }}
                   variant="outlined"
@@ -445,11 +478,12 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                 />
                 <Chip
                   onClick={() => {
-                    setSelectedDay('Monthly')
-
+                    dispatch(setWorkplanAllFilter({
+                      repeat: 'monthly'
+                    }))
                   }}
                   sx={{
-                    opacity: selectedDay === 'Monthly' ? '1' : '0.2',
+                    opacity: repeat === 'monthly' ? '1' : '0.2',
                     border: '1px solid #181C32'
                   }}
                   variant="outlined"
@@ -459,7 +493,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
               <Box display={'flex'} alignItems={'center'} gap={'5px'}>
                 <Typography4>Repeat every</Typography4>
                 <Select
-                  value={day}
+                  value={period}
                   label="Age"
                   onChange={handleChangeDay}
                   disablePortal
@@ -467,14 +501,21 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                   style={{ height: '35px' }}
 
                 >
-                  <MenuItem value={20}>20</MenuItem>
-                  <MenuItem value={30}>30</MenuItem>
+                  <MenuItem value={1}>1</MenuItem>
+                  <MenuItem value={2}>2</MenuItem>
+                  <MenuItem value={3}>3</MenuItem>
+                  <MenuItem value={4}>4</MenuItem>
+                  <MenuItem value={5}>5</MenuItem>
+
+
                 </Select>
-                <Typography4 variant={'caption'} >Days</Typography4>
+                <Typography4 variant={'caption'} >{repeat === 'daily' ? 'Days' :
+                  repeat === 'weekly' ? 'Weeks' : 'Months'
+                }</Typography4>
 
               </Box>
             </Box>
-            {selectedDay === 'Monthly' ?
+            {repeat === 'monthly' ?
               <Box position={'relative'} width={'100%'} p={'10px 42px 10px'}>
                 <Slider {...settings}>
                   {month().map((data) => (
@@ -489,14 +530,10 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                         justifyContent={'center'}
                         flexDirection={'column'}
                         alignItems={'center'}
-                        bgcolor={checkIfFuture(data?.dateFrom) ? 'transparent' : '#f3f3f3'}
-
-
+                        bgcolor={'transparent'}
                         onClick={() => {
-                          if (checkIfFuture(data?.dateFrom)) {
-                            handleSetSelectedDate(data);
+                          handleSetSelectedDate(data);
 
-                          }
                         }}
                       >
                         <Box
@@ -509,7 +546,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                           height={'22px'}
                         >
 
-                          {stateSelectedDate?.dateFrom === data?.dateFrom && stateSelectedDate?.dateTo === data?.dateTo &&
+                          {day_week_month === data?.name &&
                             (
                               <Fragment>
                                 <IconButton
@@ -548,7 +585,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                 </Slider>
               </Box>
               :
-              selectedDay === 'Weekly' ?
+              repeat === 'weekly' ?
                 <Box>
 
                   <Box display={'flex'} justifyContent={'center'} gap={'8px'} position={'relative'} width={'100%'} p={'10px 42px 10px'}>
@@ -583,7 +620,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                             top={'0px'}
                           >
 
-                            {stateSelectedDate?.dateFrom === data?.dateFrom && stateSelectedDate?.dateTo === data?.dateTo &&
+                            {day_week_month === data?.name &&
                               (
                                 <Fragment>
                                   <IconButton
@@ -651,7 +688,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                             top={'0px'}
                           >
 
-                            {stateSelectedDate?.dateFrom === data?.dateFrom && stateSelectedDate?.dateTo === data?.dateTo &&
+                            {day_week_month === data?.name &&
                               (
                                 <Fragment>
                                   <IconButton

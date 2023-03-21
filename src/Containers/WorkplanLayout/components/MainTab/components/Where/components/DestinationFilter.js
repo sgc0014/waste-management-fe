@@ -84,7 +84,7 @@ function DestinationFilter({
   const [searchVechile, setSearchVechile] = useState('');
 
   const { destinations, zones, locations, favoriteList } = useSelector(
-    (state) => state.filterReducer
+    (state) => state.workplanReducer
   );
 
   const handleSelectAll = (name, value) => {
