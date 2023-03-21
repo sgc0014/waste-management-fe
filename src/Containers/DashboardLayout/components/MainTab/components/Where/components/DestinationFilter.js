@@ -317,14 +317,13 @@ const FavoriteSection = () => {
 };
 
 const FavoriteList = ({ dispatch, favorite, checkIfSelected, selectFavorite, handleDelete, getValueFromQueryString, formatMomentDate, returnLength, names }) => {
-  console.log('')
   const [schedule, setSchedule] = React.useState('Schedule to email');
 
   const handleChange = (event, favorite) => {
     const {
       target: { value }
     } = event;
-    console.log(schedule, value)
+    console.log('schedule, value', schedule, value)
     if (schedule === value) {
       setSchedule('Schedule to email');
       dispatch(favoriteDashboard({
@@ -448,6 +447,15 @@ const FavoriteList = ({ dispatch, favorite, checkIfSelected, selectFavorite, han
             <MenuItem onClick={() => {
               if (schedule === name?.name) {
                 setSchedule('Schedule to email')
+                dispatch(favoriteDashboard({
+                  name: favorite?.name,
+                  type: 'filter',
+                  schedule_time: 'none',
+                  update: true,
+                  _id: favorite?._id,
+                  is_enable: false
+
+                }, successMessage))
               }
             }} key={name?.name} value={name?.name}>
               <ListItemText primary={<Typography fontSize={'14px'}>{name?.name}</Typography>} />

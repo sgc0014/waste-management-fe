@@ -992,7 +992,6 @@ export const favoriteDashboard =
             {
               ...body,
               ...queryParams,
-              type: 'email'
             }
           );
 
@@ -1010,7 +1009,6 @@ export const favoriteDashboard =
               value: body?.dashboard_value ?? body?.power_filter_value,
               email: authState?.AuthData?.email,
               schedule_time: favData?.schedule_time,
-              type: 'email',
               is_enable: favData?.is_enable,
               ...queryParams
             }

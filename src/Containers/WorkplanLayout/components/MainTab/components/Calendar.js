@@ -171,14 +171,6 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
     }
   }, [dateFrom, isFlexible]);
 
-  useEffect(() => {
-    if (stateIsFlexible) {
-      setValue(0)
-      setStateIsDynamicDate(false) //on flexible remove flexible condition
-    } else {
-      setValue(1)
-    }
-  }, [stateIsFlexible])
 
 
   const handleChange = (event, newValue) => {
@@ -191,49 +183,14 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
 
   };
 
-  const handleCalendarChipClick = (calendarData) => {
-    if (calendarData && calendarData?.value) {
-      setSelectedCalendarChip(calendarData);
-      setDate(calendarData?.value);
-      setStateIsDynamicDate(true)
 
-      handleSetSelectedDate({
-        name: calendarData?.name,
-        dateFrom: calendarData?.value[0].format('YYYY-MM-DD'),
-        dateTo: calendarData?.value[1].format('YYYY-MM-DD')
-      });
-    } else {
-      setSelectedCalendarChip({
-        name: calendarData?.name
-      });
-      setDate([null, null]);
-      setStateIsDynamicDate(false)
-
-      handleSetSelectedDate({
-        name: calendarData?.name,
-        dateFrom: calendarData?.value[0].format('YYYY-MM-DD'),
-        dateTo: calendarData?.value[1].format('YYYY-MM-DD')
-      });
-    }
-  };
 
   const handleSetSelectedDate = (data) => {
     setStateSelectedDate(data);
     // setStateSelectedRange(data);
 
   };
-  const handleSetSelectedRange = (data) => {
-    setStateSelectedRange(data);
-  };
 
-  const renderWeekPickerDay = (day, DateRangeDayProps) => {
-    return (
-      <CustomPickersDay
-        isExact={selectedCalendarChip?.name?.includes('Exact')}
-        {...DateRangeDayProps}
-      />
-    );
-  };
   const [day, setDay] = React.useState('02');
   const [hour, setHour] = React.useState('09');
   const [minutes, setMinutes] = React.useState('10');
