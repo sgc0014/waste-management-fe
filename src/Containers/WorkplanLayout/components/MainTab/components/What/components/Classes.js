@@ -13,6 +13,7 @@ import DoneIcon from '@mui/icons-material/Done'
 import ResetButton from '../../ResetButton'
 import CollapseList from './CollapseList'
 import { setFilter, setFilterControl } from '../../../../../../../Redux/Action/filterAction'
+import { setWorkplanAllFilter } from '../../../../../../../Redux/Action/workplanAction'
 
 
 const Typography3 = styled(MuiTypography, {
@@ -37,19 +38,8 @@ const ClassesComponent = ({
   stateSelectedMeasure,
   setSelectedMeasure
 }) => {
-  const filterState = useSelector(state => state.filterReducer)
-  const { filterControl: {
-    totalLifts,
-    totalBins,
-    binPosition,
-    binSize,
-    binColor,
-    binCapacity,
-    selectedCapacityOptions,
-    selectBinPositionOptions,
-    selectBinColorOptions,
-    selectBinSizeOptions,
-  }, measureOptions, capacityOptions, binColorOptions, binSizeOptions, binPositionOptions } = filterState
+  const filterState = useSelector(state => state.workplanReducer)
+  const { selectedContainers, containers_quote } = filterState
   const dispatch = useDispatch()
   const checkifAlreadyExists = value => stateSelectedMeasure.includes(value)
 
@@ -149,7 +139,6 @@ const ClassesComponent = ({
             </IconButton>
           </Box>
         </Box>
-
         <Box
           width={'100%'}
           display={'flex'}
@@ -159,9 +148,9 @@ const ClassesComponent = ({
           borderBottom={'1px solid #E2E2E2'}
         >
           <Typography3>
-            Container(3)
+            Containers {`(${selectedContainers.length})`}
             <Typography4 variant={'span'}>
-
+              {` <${containers_quote === 0 ? 'set' : containers_quote}>`}
             </Typography4>
 
             <DoneIcon
@@ -172,7 +161,9 @@ const ClassesComponent = ({
           <Box display={'flex'} gap={'4px'} alignItems={'center'}>
             <IconButton
               onClick={() => {
-
+                dispatch(setWorkplanAllFilter({
+                  containers_quote: containers_quote + 1
+                }))
               }
 
               }
@@ -184,10 +175,12 @@ const ClassesComponent = ({
             >
               <AddIcon />
             </IconButton>
-           
+            <Typography3 sx={{ padding: '0 5px' }}>{containers_quote}</Typography3>
             <IconButton
               onClick={() => {
-
+                dispatch(setWorkplanAllFilter({
+                  containers_quote: containers_quote === 0 ? 0 : containers_quote - 1
+                }))
               }
 
               }
@@ -201,6 +194,7 @@ const ClassesComponent = ({
             </IconButton>
           </Box>
         </Box>
+
         <Box
           width={'100%'}
           display={'flex'}
@@ -235,7 +229,7 @@ const ClassesComponent = ({
             >
               <AddIcon />
             </IconButton>
-           
+
             <IconButton
               onClick={() => {
 
@@ -286,7 +280,7 @@ const ClassesComponent = ({
             >
               <AddIcon />
             </IconButton>
-           
+
             <IconButton
               onClick={() => {
 

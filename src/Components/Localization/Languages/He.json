@@ -369,7 +369,7 @@
   "CAPACITY_0": "קיבולת 0%",
   "CAPACITY_50": "קיבולת 50%",
   "CAPACITY_100": "קיבולת 100%",
-  "One":"אחת", 
+  "One":"אחת",
   "Two": "שתיים",
   "Three": "שלוש",
   "Four": "ארבע",
@@ -535,5 +535,6 @@
   "Next": "הבא",
   "Attribute": "מאפיין",
   "Drag_the_map_marker_to_point_location._Address_field_given_above__can_be_used_to_search_location.": "גרור את סמן המפה לנקודת המיקום. שדה הכתובת יכול לשמש עבור חיפוש מיקום",
-  "import":"import"
+  "import":"import",
+  "Main_Reports": "דוח ראשי"
 }
