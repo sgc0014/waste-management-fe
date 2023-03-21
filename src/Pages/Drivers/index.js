@@ -175,9 +175,10 @@ function Drivers() {
     } else {
       EditDriverCustomer?.map((data) => tempCusomer.push(data.id));
     }
-    if (tempCusomer.length) {
-      DriverData.customer = tempCusomer;
-    }
+    DriverData["customer"] = tempCusomer;
+    // if (tempCusomer.length) {
+    //   DriverData.customer = tempCusomer;
+    // }
     setEditDriverModalShow(false);
     setViewDriverModalShow(false);
     dispatch(updateSingleDriver(id, DriverData));

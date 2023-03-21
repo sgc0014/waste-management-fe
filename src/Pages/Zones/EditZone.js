@@ -54,7 +54,7 @@ export const EditZone = ({
             onChange={(e) => setEditZoneType(e.target.value)}
             disabled={!MapEditMode}
           >
-            <option>{translate("Select Zone Type")}</option>
+            <option>{translate("Select_Zone_Type")}</option>
             {allZoneType?.results?.map((data, index) => {
               return (
                 <option
@@ -178,7 +178,7 @@ export const EditZone = ({
             controlId=""
           >
             <Form.Label>
-              {translate("Assign Customer(s) to Zone(s)")}
+              {translate("Assign_Customer(s)_to_Zone(s)")}
             </Form.Label>
             <CustomMultiSelect
               options={CustomersOptions}

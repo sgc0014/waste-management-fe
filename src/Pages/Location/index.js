@@ -629,7 +629,7 @@ function Location() {
                               setUploadCsvVisible(true);
                             }}
                             icon={csvUpload}
-                            name={translate("Import from CSV")}
+                            name={translate("Import_from_CSV")}
                           />
                         }
                         {
@@ -685,7 +685,7 @@ function Location() {
                                   setTypeModalStatus(false);
                                 }}
                                 icon={addIconColor}
-                                name={translate("Add Location")}
+                                name={translate("Add_Location")}
                               />
                             </>
                           )
