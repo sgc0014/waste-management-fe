@@ -36,7 +36,7 @@ export const Filter = ({
             </Col>
           )}
           <Col lg={12}>
-            <Form.Label>{translate("Zone Type(s)")}</Form.Label>
+            <Form.Label>{translate("Zone_Type(s)")}</Form.Label>
             <CustomMultiSelect
               options={allZoneType?.results}
               displayValue="name"

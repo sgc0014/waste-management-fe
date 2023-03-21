@@ -21,7 +21,6 @@ export const AddContainerTypeDialog = (props) => {
     setForm({ ...form, [name]: value });
   };
   const onHandleSubmit = (type) => {
-    // dispatch({type: Add_CONTAINER_TYPE, payload: form})
     AddContainerType(form)
       .then((response) => {
         toast.success("Successfully Container type added!!");
@@ -43,13 +42,6 @@ export const AddContainerTypeDialog = (props) => {
       (selectedCustomerDetails) => selectedCustomerDetails.id
     );
     setForm({ ...form, ["customer"]: customerIds });
-    // if (
-    //   customerIds.length > 0 &&
-    //   CheckIsItAccessible("assignCustomer", "customer")
-    // ) {
-    //   dispatch(getLocationTypesListByCustomer(customerIds.join(",")));
-    //   setLocationTypeData(allLocationType?.results);
-    // }
   };
   const handleAssignPosition = (selectedPositionList = []) => {
     setPositionGroups(selectedPositionList);

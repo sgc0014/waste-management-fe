@@ -113,7 +113,7 @@ export default function EnhancedTable() {
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('Lift ID'),
+      label: translate('Lift_ID'),
       visible: true,
       sortKey: 'LIFT_ID'
     },
@@ -122,7 +122,7 @@ export default function EnhancedTable() {
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('License Plate ID'),
+      label: translate('License_Plate_ID'),
       visible: true,
       sortKey: 'LICENSE_PLATE_ID'
     },
@@ -131,7 +131,7 @@ export default function EnhancedTable() {
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('Event Start'),
+      label: translate('Event_Start'),
       visible: true,
       sortKey: 'EVENT_START'
 
@@ -141,7 +141,7 @@ export default function EnhancedTable() {
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('Event End'),
+      label: translate('Event_End'),
       visible: true,
       sortKey: 'EVENT_END'
     },
@@ -173,7 +173,7 @@ export default function EnhancedTable() {
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('Total Bins'),
+      label: translate('Total_Bins'),
       visible: true,
       sortKey: 'TOTAL_BINS'
 
@@ -694,10 +694,12 @@ export function EnhancedTableToolbar(props) {
       </Box>
       {/* <FormGroup>
         <Stack direction="row" spacing={1} alignItems="center">
+          <Typography fontSize={'small'}> {translate("Summary_Reports")}</Typography>
 
           <CustomSwitch checked={detailedReports} onChange={() => {
             setDetailedReports(!detailedReports)
           }} inputProps={{ 'aria-label': 'ant design' }} />
+          <Typography fontSize={'small'}> {translate("Detailed_Reports")}</Typography>
 
         </Stack>
       </FormGroup> */}
@@ -710,7 +712,7 @@ export function EnhancedTableToolbar(props) {
       </Box>
       {!hidePageEvents && <FormGroup>
         <Stack direction="row" spacing={1} alignItems="center">
-          <Typography fontSize={'small'}> {translate("Page events")}</Typography>
+          <Typography fontSize={'small'}> {translate("Page_events")}</Typography>
 
           <CustomSwitch checked={
             tabValue === 0 ?
@@ -727,7 +729,7 @@ export function EnhancedTableToolbar(props) {
                 setAllEvents3(!allEvents3)
 
           }} inputProps={{ 'aria-label': 'ant design' }} />
-          <Typography fontSize={'small'}> {translate("All events")}</Typography>
+          <Typography fontSize={'small'}> {translate("All_events")}</Typography>
 
 
         </Stack>
@@ -1054,13 +1056,13 @@ export function TreeTable(props) {
               <Table>
                 <TableHead>
                   <TableRow>
-                    <TableCell>{translate("Lift Status")}</TableCell>
+                    <TableCell>{translate("Lift_Status")}</TableCell>
                     <TableCell>{translate("Position")}</TableCell>
                     <TableCell>{translate("Capacity")}</TableCell>
                     <TableCell>{translate("Color")}</TableCell>
                     <TableCell>{translate("Size")}</TableCell>
-                    <TableCell>{translate("Category Picture Url")}</TableCell>
-                    <TableCell>{translate("Category Video Url")}</TableCell>
+                    <TableCell>{translate("Category_Picture_Url")}</TableCell>
+                    <TableCell>{translate("Category_Video_Url")}</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>

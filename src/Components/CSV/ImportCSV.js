@@ -37,7 +37,7 @@ export const ImportCSV = (props) => {
           className="spreadsheet_text"
           onClick={() => downloadFileFrom(props?.downloadURL)}
         >
-          {translate("First download sample spreadsheet template")}{" "}
+          {translate("First_download_sample_spreadsheet_template")}{" "}
           <img src={spreadsheetIcon} alt="" />
         </p>
       </Modal.Body>

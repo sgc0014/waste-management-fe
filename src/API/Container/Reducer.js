@@ -11,6 +11,8 @@ import {
   REMOVE_CONTAINER_TYPE,
   UPDATE_CONATINER,
   UPDATE_CONATINER_TYPE,
+  GET_CONTAINER_MANUFACTURE,
+  GET_CONTAINER_SHAPE
 } from "../../Redux/Action/types";
 
 const initialState = {
@@ -21,6 +23,8 @@ const initialState = {
   allOperationalStatus: [],
   allWorkPlan: [],
   addContainer: [],
+  conatinerManufacture : [],
+  containerShape : []
 };
 
 const containerReducer = (state = initialState, action) => {
@@ -130,7 +134,6 @@ const containerReducer = (state = initialState, action) => {
 
     case UPDATE_CONATINER:
       const newValueContainer = action.payload;
-      console.log("newValueContainer--->", newValueContainer);
       const newDataContainer = state.allContainers?.map((item) => {
         if (item.id === newValueContainer.id) return newValueContainer;
         else {
@@ -140,6 +143,18 @@ const containerReducer = (state = initialState, action) => {
       return {
         ...state,
         allContainers: newDataContainer,
+      };
+
+      case GET_CONTAINER_MANUFACTURE: 
+      return {
+        ...state,
+        conatinerManufacture: action.payload,
+      };
+
+      case GET_CONTAINER_SHAPE: 
+      return {
+        ...state,
+        containerShape: action.payload,
       };
 
     default:

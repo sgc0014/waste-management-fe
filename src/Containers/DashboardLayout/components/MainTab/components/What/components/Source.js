@@ -55,7 +55,7 @@ const SourceComponent = ({
         handleRemoveData={handleRemoveVechile}
         enableTab={enableTab}
         handleReset={handleReset}
-        title={translate('Truck Disposals')}
+        title={translate('Truck_Disposals')}
         handleSetTab={handleSetTab}
         data={vechiles}
         handleAddParentData={() => { }}

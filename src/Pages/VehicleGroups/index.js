@@ -1565,15 +1565,15 @@ function VehicleGroups() {
                         )}
                       </div>
                     ) : (
-                      CheckIsItAccessible("add", "vehiclegroup") && (
-                        <Button
-                          variant=""
-                          className="btn btn-fill"
-                          onClick={handleAddVehicleGroup}
-                        >
-                          <MdOutlineAdd /> {translate("Add_Vehicle_Group")}
-                        </Button>
-                      )
+                      !isExpired
+                      && CheckIsItAccessible("add", "vehiclegroup")
+                      && <Button
+                        variant=""
+                        className="btn btn-fill"
+                        onClick={handleAddVehicleGroup}
+                      >
+                        <MdOutlineAdd /> Add Vehicle Group
+                      </Button>
                     )}
                   </div>
                 </div>

@@ -174,9 +174,10 @@ function Drivers() {
     } else {
       EditDriverCustomer?.map((data) => tempCusomer.push(data.id));
     }
-    if (tempCusomer.length) {
-      DriverData.customer = tempCusomer;
-    }
+    DriverData["customer"] = tempCusomer;
+    // if (tempCusomer.length) {
+    //   DriverData.customer = tempCusomer;
+    // }
     setEditDriverModalShow(false);
     setViewDriverModalShow(false);
     dispatch(updateSingleDriver(id, DriverData));
@@ -768,25 +769,26 @@ function Drivers() {
                         </Button>
                       </div>
                     ) : (
-                      CheckIsItAccessible("add", "driver") && (
-                        <Button
-                          variant=""
-                          className="btn btn-fill"
-                          onClick={() => {
-                            addDriverHandleShow();
-                            setDriverData({
-                              email: "",
-                              first_name: "",
-                              last_name: "",
-                              phone: "",
-                              work_status: "Off Work",
-                              vehicle: [],
-                            });
-                          }}
-                        >
-                          <MdOutlineAdd /> {translate("Add_Driver")}
-                        </Button>
-                      )
+                      !isExpired
+                      && CheckIsItAccessible("add", "driver")
+                      && <Button
+                        variant=""
+                        className="btn btn-fill"
+                        onClick={() => {
+                          addDriverHandleShow();
+                          setDriverData({
+                            email: "",
+                            first_name: "",
+                            last_name: "",
+                            phone: "",
+                            work_status: "Off Work",
+                            vehicle: [],
+                          });
+                        }}
+                      >
+                        <MdOutlineAdd /> Add Driver
+                      </Button>
+
                     )}
 
                     <Modal

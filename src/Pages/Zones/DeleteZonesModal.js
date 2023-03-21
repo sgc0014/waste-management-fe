@@ -17,7 +17,7 @@ export const DeleteZonesModal = ({
           <Modal.Title>{translate("Delete_Zone")}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          {translate("Are you sure you want to delete this zone?")}
+          {translate("Are_you_sure_you_want_to_delete_this_zone?")}
         </Modal.Body>
         <Modal.Footer>
           <Button
