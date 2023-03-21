@@ -40,6 +40,7 @@ export const Filter = ({
             <CustomMultiSelect
               options={allZoneType?.results}
               displayValue="name"
+              placeholder={translate("Select_Type")}
               selectedValues={ZoneTypeFilter}
               onSelect={(data) => setZoneTypeFilter(data)}
               onRemove={(data) => setZoneTypeFilter(data)}

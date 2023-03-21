@@ -3,6 +3,7 @@ import { Form } from "react-bootstrap"
 import styles from "./CustomMultiSelect.module.css"
 import closeIcon from "../../assets/images/close.svg";
 import { useState } from "react";
+import { translate } from "../../helpers/common";
 
 function useOutsideAlerter(ref, setState) {
     React.useEffect(() => {
@@ -61,7 +62,7 @@ const CustomMultiSelect = ({ options = [], selectedValues = [], onSelect = () =>
             <Form.Control
                 className={styles.custom_select_input}
                 type="text"
-                placeholder={placeholder || "Select"}
+                placeholder={placeholder || translate("Select")}
                 value={searchString}
                 disabled={disabled}
                 onChange={(e) => setSearchString(e.target.value)}

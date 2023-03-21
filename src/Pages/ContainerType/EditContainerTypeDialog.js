@@ -1,14 +1,77 @@
 import { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { updateSingleContainerType } from "../../API/Container/ContainerType";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
+import { UPDATE_CONATINER_TYPE } from "../../Redux/Action/types";
+import { toast } from "react-toastify";
+import { validateContainerTypeDetails } from "../../helpers/Validation";
+import { CheckIsItAccessible } from "../../Helper";
+import { Col, Form } from "react-bootstrap";
+import { translate } from "../../helpers/common";
 
 export const EditContainerTypeDialog = (props) => {
-  const [form, setForm] = useState({});
+  const dispatch = useDispatch();
+  const [form, setForm] = useState(props?.form);
+  const [positionGroups, setPositionGroups] = useState([props?.form?.position]);
+  const [customerGroups, setCustomerGroups] = useState(props?.form?.customer);
+  const { getAllContainerPosition } = useSelector(
+    (state) => state.containerReducer
+  );
+  const { allCustomerNamesList } = useSelector((state) => state.userReducer);
+
   const onHandleChange = (name, value) => {
     setForm({ ...form, [name]: value });
   };
+
+  const handleAssignCustomer = (selectedCustomerList = []) => {
+    setCustomerGroups(selectedCustomerList);
+    setForm({ ...form, ["customer"]: selectedCustomerList });
+  };
+
   const onHandleSubmit = (e) => {
     e.preventDefault();
-    console.log("From--->", form);
+    const validationStatus = validateContainerTypeDetails(form);
+    if (validationStatus) {
+      const customer = [];
+      form?.customer?.map((item) => customer.push(item.id));
+      const data = {
+        name: form?.name,
+        capacity: form?.capacity,
+        description: form?.description,
+        position: form?.position?.id,
+        customer: customer,
+      };
+      dispatch({
+        type: UPDATE_CONATINER_TYPE,
+        payload: form,
+      });
+      updateSingleContainerType(form?.id, data)
+      .then(()=>{
+        toast.success("Container Type Updated Successfully!")
+      })
+      .catch((err) => {
+        toast.error(
+          (Object.keys(err?.response?.data)[0] === "detail"
+            ? err?.response?.data?.detail
+            : Object.keys(err?.response?.data)[0] +
+              ": " +
+              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+            "Something went wrong. Please try again!!"
+        );
+        dispatch({
+          type: UPDATE_CONATINER_TYPE,
+          payload: props?.form,
+        });
+      });
+      props?.onHide();
+    }
   };
+
+  const handleAssignPosition = (selectedPositionList = []) => {
+    setPositionGroups(selectedPositionList);
+    setForm({ ...form, position: selectedPositionList?.[0] });
+  };
+
   return (
     <div
       role="dialog"
@@ -33,7 +96,7 @@ export const EditContainerTypeDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      Container Type Name*{" "}
+                      Container Type Name{" "}
                       <span className="require-star">*</span>{" "}
                     </label>
                     <input
@@ -49,24 +112,20 @@ export const EditContainerTypeDialog = (props) => {
                     />
                   </div>
                 </div>
-
                 <div className="row">
                   <div className="col-lg-6">
                     <div className="mb-3">
                       <label className="form-label" for="">
                         Container Position{" "}
-                        <span className="require-star">*</span>{" "}
+                        {/* <span className="require-star">*</span>{" "} */}
                       </label>
-                      <input
-                        name="position"
-                        placeholder="Name Here"
-                        type="text"
-                        id=""
-                        className="form-control"
-                        value={form?.position}
-                        onChange={(e) =>
-                          onHandleChange(e?.target?.name, e?.target?.value)
-                        }
+                      <CustomMultiSelect
+                        options={getAllContainerPosition}
+                        displayValue={"title"}
+                        selectedValues={positionGroups}
+                        onSelect={(data) => handleAssignPosition(data)}
+                        onRemove={(data) => handleAssignPosition(data)}
+                        singleSelect
                       />
                     </div>
                   </div>
@@ -93,7 +152,7 @@ export const EditContainerTypeDialog = (props) => {
                 <div className="col-lg-12">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      Description<span className="require-star">*</span>{" "}
+                      Description{" "}
                     </label>
                     <div className="form-floating">
                       <textarea
@@ -110,6 +169,18 @@ export const EditContainerTypeDialog = (props) => {
                     </div>
                   </div>
                 </div>
+                {CheckIsItAccessible("assignCustomer", "customer") && (
+                  <Col lg={12} className="my-3">
+                    <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
+                    <CustomMultiSelect
+                      options={allCustomerNamesList}
+                      displayValue={"customer_name"}
+                      selectedValues={customerGroups}
+                      onSelect={(data) => handleAssignCustomer(data)}
+                      onRemove={(data) => handleAssignCustomer(data)}
+                    />
+                  </Col>
+                )}
               </div>
             </form>
           </div>

@@ -77,7 +77,7 @@ export const ViewContainerTypeDialog= (props)=>{
                   <div className="col-lg-12">
                     <div className="mb-3">
                       <label className="form-label" for="">
-                        Description<span className="require-star">*</span>{" "}
+                        Description{" "}
                       </label>
                       <div className="form-floating">
                         <textarea
@@ -105,7 +105,7 @@ export const ViewContainerTypeDialog= (props)=>{
                 </button>
               </div>
               <div className="model-footer-right">
-                <button type="button" className="btn-fill btn">
+                <button type="button" className="btn-fill btn" onClick={()=> {props?.onHide() ;props?.openEdit()}}>
                   Edit
                 </button>
               </div>

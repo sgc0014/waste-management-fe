@@ -21,11 +21,227 @@ import { EditContainerDialog } from "./EditContainerDialog.js";
 import { AddContainerDialog } from "./AddContainerDialog.js";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import csvUpload from "../../assets/images/csv-upload.svg";
+import {
+  DeleteSelectedContainer,
+  DeleteSingleContainer,
+  getAllContainers,
+  getAllOerationalStatus,
+  getAllWasteFractions,
+  getAllWorkPlan,
+} from "../../API/Container/Container.js";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  Add_CONTAINER,
+  DELETE_SINGLE_CONTAINER_SUCCESS,
+  GET_ALL_CONTAINER_SUCCESS,
+  GET_ALL_CONTAINER_TYPE_SUCCESS,
+  GET_ALL_OPERATIONAL_STATUS_SUCCESS,
+  GET_ALL_WASTE_FRACTIONS_SUCCESS,
+  GET_ALL_WORK_PLAN_SUCCESS,
+  REMOVE_CONTAINER,
+} from "../../Redux/Action/types.js";
+import { ToastContainer, toast } from "react-toastify";
+import { getAllContainer } from "../../API/Container/ContainerType.js";
+import { getAllCities } from "../../Redux/Action/cityAction.js";
+import { getZoneList } from "../../Redux/Action/zoneAction.js";
+import { getLocationDetail } from "../../Redux/Action/locationAction.js";
+import { getAllCustomerNamesList } from "../../Redux/Action/userAction.js";
+import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
+import DeleteAllContainerModal from "./DeleteAllContainerModal.js";
+import { CSVModule } from "../../Components/CSV/CSVModule.js";
+import { initial } from "lodash";
 
-const Test = () => {
-  const [addContainerDialogShow, setAddContainerDialogShow ]= useState(false);
+const ContainerList = () => {
+  const dispatch = useDispatch();
+  const [addContainerDialogShow, setAddContainerDialogShow] = useState(false);
   const [editContainerDialogShow, setEditContainerDialogShow] = useState(false);
   const [viewContainerDialogShow, setViewContainerDialogShow] = useState(false);
+  const [uploadCsvVisible, setUploadCsvVisible] = useState(false);
+  const [CheckboxList, setCheckboxList] = useState([]);
+  const [buttonVisible, setbuttonVisible] = useState(false);
+  const [CheckboxListCount, setCheckboxListCount] = useState(0);
+  const [selectedContainer, setSelectedContainer] = useState([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalLengthContainer, setTotalLengthContainer] = useState(0);
+  const { allContainers } = useSelector((state) => state.containerReducer);
+  const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
+  const [deleteSelectedId, setDeleteSelectedId] = useState(null);
+
+  const [singleContainer, setSingleContainer] = useState({});
+  
+  const [initial,setInitial]=useState(false);
+  const handleMultipleDeleteModalClose = () =>
+    setShowMultipleDeleteModal(false);
+    const getAllContainerList=(page)=>{
+      getAllContainers(page ?? currentPage, 10)
+        .then((response) => {
+          dispatch({
+            type: GET_ALL_CONTAINER_SUCCESS,
+            payload: response?.data?.results,
+          });
+          setInitial(true);
+          setTotalLengthContainer(response?.data?.total);
+        })
+        .catch((error) => {
+          toast.error("Something went wrong. Please try again!!");
+        });
+    }
+  useEffect(() => {
+    getAllContainerList();
+  }, []);
+  useEffect(()=>{
+    if (initial) {
+      getAllContainer()
+        .then((response) => {
+          dispatch({
+            type: GET_ALL_CONTAINER_TYPE_SUCCESS,
+            payload: response?.data?.results,
+          });
+        })
+        .catch((error) => {
+          toast.error("Something went wrong. Please try again!!");
+        });
+      dispatch(getAllCities());
+      dispatch(getZoneList());
+      dispatch(getLocationDetail());
+      getAllWasteFractions()
+        .then((response) => {
+          dispatch({
+            type: GET_ALL_WASTE_FRACTIONS_SUCCESS,
+            payload: response?.data?.results,
+          });
+        })
+        .catch((error) => {
+          toast.error("Something went wrong. Please try again!!");
+        });
+      getAllOerationalStatus()
+        .then((response) => {
+          dispatch({
+            type: GET_ALL_OPERATIONAL_STATUS_SUCCESS,
+            payload: response?.data?.results,
+          });
+        })
+        .catch((error) => {
+          toast.error("Something went wrong. Please try again!!");
+        });
+      getAllWorkPlan()
+        .then((response) => {
+          dispatch({
+            type: GET_ALL_WORK_PLAN_SUCCESS,
+            payload: response?.data?.results,
+          });
+        })
+        .catch((error) => {
+          toast.error("Something went wrong. Please try again!!");
+        });
+      dispatch(getAllCustomerNamesList());
+      dispatch(getAllVehicles());
+    }
+  },[initial])
+  useEffect(() => {
+    if (CheckboxList) {
+      let checkeduserList = 0;
+      let selectedContainer = [];
+      Object.keys(CheckboxList).forEach((key, i) => {
+        if (CheckboxList[key]) {
+          selectedContainer.push(parseInt(key));
+          checkeduserList++;
+        }
+      });
+      if (checkeduserList > 0) {
+        setCheckboxListCount(checkeduserList);
+        setSelectedContainer(selectedContainer);
+        setbuttonVisible(true);
+      } else {
+        setbuttonVisible(false);
+      }
+    } else {
+      setbuttonVisible(false);
+    }
+  }, [CheckboxList]);
+  const singleDeleteData=()=>{
+    let id=deleteSelectedId
+    const deletedData = allContainers?.find((item) => item?.id === id);
+    dispatch({ type: REMOVE_CONTAINER, payload: id });
+    DeleteSingleContainer(id)
+      .then((response) => {
+        dispatch({
+          type: DELETE_SINGLE_CONTAINER_SUCCESS,
+          payload: response?.data?.results,
+        });
+        toast.success("Container delete successfully!!");
+      })
+      .catch((error) => {
+        dispatch({
+          type: Add_CONTAINER,
+          payload: deletedData,
+        });
+        toast.error("Something went wrong. Please try again!!");
+      });
+      setDeleteSelectedId(null)
+      setShowMultipleDeleteModal(false);
+  }
+  const onSingleDelete = (id) => {
+    setShowMultipleDeleteModal(true)
+    setDeleteSelectedId(id)
+  };
+  const handleSingleChecked = (e, id) => {
+    setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
+  };
+  const handleAllChange = (e) => {
+    let newDatas = [];
+    allContainers?.forEach((data) => {
+      if (data.disable_action === false) {
+        if (CheckboxList.length > 0) {
+          newDatas = CheckboxList?.forEach((Checkbox) => {
+            return { ...Checkbox, [data.id]: e.target.checked };
+          });
+        } else {
+          newDatas = { ...newDatas, [data.id]: e.target.checked };
+        }
+      }
+    });
+    setCheckboxList(newDatas);
+  };
+  const handlePageChange = (page) => {
+    if (page !== currentPage) {
+      setCurrentPage(page);
+      getAllContainerList(page);
+    }
+  };
+  const handleMultipleLocationDelete = () => {
+    if(deleteSelectedId!=null){
+      singleDeleteData()
+      return
+    }
+    const Ids = selectedContainer.join(",");
+    dispatch({ type: REMOVE_CONTAINER, payload: selectedContainer });
+    setShowMultipleDeleteModal(false);
+    setbuttonVisible(false);
+    setCheckboxList([]);
+    DeleteSelectedContainer(Ids)
+      .then((response) => {
+        dispatch({
+          type: DELETE_SINGLE_CONTAINER_SUCCESS,
+          payload: response?.data?.results,
+        });
+
+        toast.success("Container delete successfully!!");
+      })
+      .catch((error) => {
+        dispatch({
+          type: Add_CONTAINER,
+          payload: allContainers?.filter((item) =>
+            selectedContainer?.includes(item?.id)
+          ),
+        });
+        toast.error("Something went wrong. Please try again!!");
+      });
+  };
+  const openEditContainerModal = (data) => {
+    setSingleContainer(data);
+    setEditContainerDialogShow(true);
+  };
   return (
     <LayoutContainer>
       <div className="cls dashboard-view">
@@ -35,7 +251,14 @@ const Test = () => {
               <Header />
             </Col>
           </Row>
-
+          <ToastContainer />
+          <CSVModule
+            visibility={uploadCsvVisible}
+            setVisibility={setUploadCsvVisible}
+            onSuccess={() => getAllContainerList(1)}
+            uploadURL={"/container/uploadContainerCSV/"}
+            downloadURL={"/container/getSampleCSVFileForContainer/"}
+          />
           <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
@@ -81,26 +304,43 @@ const Test = () => {
                       </button>
                     </div>
                   </div>
-                  <div className="table-top-right">
-                    <CustomizedButton
-                      variant=""
-                      className="btn btn-opacity"
-                      onClick={() => {
-                        setAddContainerDialogShow(true);
-                      }}
-                      icon={csvUpload}
-                      name={"Import from CSV"}
-                    />
-                    <CustomizedButton
-                      variant=""
-                      className="btn btn-opacity"
-                      onClick={() => {
-                        setAddContainerDialogShow(true);
-                      }}
-                      icon={addIconColor}
-                      name={"Add Container"}
-                    />
-                  </div>
+                  {buttonVisible ? (
+                    <div className="delete-items">
+                      <div>
+                        <span>{CheckboxListCount}</span> {"Selected"}
+                      </div>
+                      {CheckIsItAccessible("delete", "location") && (
+                        <Button
+                          className="btn-delete"
+                          variant=""
+                          onClick={() => setShowMultipleDeleteModal(true)}
+                        >
+                          Delete Selected
+                        </Button>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="table-top-right">
+                      <CustomizedButton
+                        variant=""
+                        className="btn btn-opacity"
+                        onClick={() => {
+                          setUploadCsvVisible(true);
+                        }}
+                        icon={csvUpload}
+                        name={"Import from CSV"}
+                      />
+                      <CustomizedButton
+                        variant=""
+                        className="btn btn-opacity"
+                        onClick={() => {
+                          setAddContainerDialogShow(true);
+                        }}
+                        icon={addIconColor}
+                        name={"Add Container"}
+                      />
+                    </div>
+                  )}
                 </div>
                 <div className="dashboard-table location-table">
                   <div className="table-responsive">
@@ -113,10 +353,11 @@ const Test = () => {
                                 aria-label="option 1"
                                 type="checkbox"
                                 className="form-check-input"
+                                onChange={(e) => handleAllChange(e)}
                               />
                             </div>
                           </th>
-                          <th>location Name</th>
+                          <th>CONTAINER ID</th>
                           <th>TYPE</th>
                           <th>ADDRESS</th>
                           <th className="w-2">SENSOR ID</th>
@@ -127,551 +368,121 @@ const Test = () => {
                         </tr>
                       </thead>
                       <tbody>
-                        <tr>
-                          <td>
-                            <div className="table-check-box">
-                              <input
-                                aria-label="option 1"
-                                type="checkbox"
-                                className="form-check-input"
-                              />
-                            </div>
-                          </td>
-                          <td>B135</td>
-                          <td>Surface - 660 L</td>
-                          <td>
-                            <p className="address-data">Adress 41</p>
-                            <span className="tabel-zone">Zone, City</span>
-                          </td>
-                          <td>1234</td>
-                          <td>
-                            <div className="tableBadge">
-                              <span className="tableBadge-schedule badge">
-                                See update
+                        {allContainers?.map((item) => (
+                          <tr>
+                            <td>
+                              <div className="table-check-box">
+                                <input
+                                  aria-label="option 1"
+                                  type="checkbox"
+                                  className="form-check-input"
+                                  onChange={(e) =>
+                                    handleSingleChecked(e, item.id)
+                                  }
+                                  checked={CheckboxList[item.id]}
+                                />
+                              </div>
+                            </td>
+                            <td>{item?.container_id}</td>
+                            <td>{item?.container_type?.name}</td>
+                            <td>
+                              <p className="address-data">{item?.address}</p>
+                              <span className="tabel-zone">
+                                {item?.zone?.name}, {item?.city?.name}
                               </span>
-                              {/* <div className="schedule-box">
-                                <ul>
-                                  <li>
-                                    Sunday : <span>22:00-12:00</span>
-                                  </li>
-                                  <li>
-                                    Monday : <span>09:00-11:00</span>
-                                  </li>
-                                </ul>
-                              </div> */}
-                            </div>
-                          </td>
-                          <td>
-                            <div className="progress">
-                              <div
-                                className="progress-bar bg-success "
-                                role="progressbar"
-                                aria-valuenow="100"
-                                aria-valuemin="0"
-                                aria-valuemax="100"
-                              ></div>
-                            </div>
-                            <span className="tabel-zone">100%</span>
-                          </td>
-                          <td>16 hours ago</td>
-                          <td>
-                            <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic">
-                                {" "}
-                                Action{" "}
-                              </Dropdown.Toggle>
-                              <Dropdown.Menu>
-                                {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setViewContainerDialogShow(true)
-                                    }
-                                  >
-                                    View
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setEditContainerDialogShow(true)
-                                    }
-                                  >
-                                    Edit{" "}
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("delete", "location") ? (
-                                  <Dropdown.Item href="#">
-                                    {" "}
-                                    Delete
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                              </Dropdown.Menu>
-                            </Dropdown>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <div className="table-check-box">
-                              <input
-                                aria-label="option 1"
-                                type="checkbox"
-                                className="form-check-input"
-                              />
-                            </div>
-                          </td>
-                          <td>B135</td>
-                          <td>Surface - 660 L</td>
-                          <td>
-                            <p className="address-data">Adress 41</p>
-                            <span className="tabel-zone">Zone, City</span>
-                          </td>
-                          <td>1234</td>
-                          <td>
-                            <div className="tableBadge">
-                              <span className="tableBadge-schedule badge">
-                                See update
-                              </span>
-                              {/* <div className="schedule-box">
-                                <ul>
-                                  <li>
-                                    Sunday : <span>22:00-12:00</span>
-                                  </li>
-                                  <li>
-                                    Monday : <span>09:00-11:00</span>
-                                  </li>
-                                </ul>
-                              </div> */}
-                            </div>
-                          </td>
-                          <td>
-                            <div className="progress">
-                              <div
-                                className="progress-bar  bg-danger"
-                                role="progressbar"
-                                aria-valuenow="100"
-                                aria-valuemin="0"
-                                aria-valuemax="100"
-                              ></div>
-                            </div>
-                            <span className="tabel-zone">100%</span>
-                          </td>
-                          <td>16 hours ago</td>
-                          <td>
-                            <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic">
-                                {" "}
-                                Action{" "}
-                              </Dropdown.Toggle>
-                              <Dropdown.Menu>
-                                {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setViewContainerDialogShow(true)
-                                    }
-                                  >
-                                    View
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setEditContainerDialogShow(true)
-                                    }
-                                  >
-                                    Edit{" "}
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("delete", "location") ? (
-                                  <Dropdown.Item href="#">
-                                    {" "}
-                                    Delete
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                              </Dropdown.Menu>
-                            </Dropdown>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <div className="table-check-box">
-                              <input
-                                aria-label="option 1"
-                                type="checkbox"
-                                className="form-check-input"
-                              />
-                            </div>
-                          </td>
-                          <td>B135</td>
-                          <td>Surface - 660 L</td>
-                          <td>
-                            <p className="address-data">Adress 41</p>
-                            <span className="tabel-zone">Zone, City</span>
-                          </td>
-                          <td>1234</td>
-                          <td className="customer-list mb-1">
-                            <div className="tableBadge">
-                              <span className="tableBadge-schedule badge">
-                                See update
-                              </span>
-                              {/* <div className="schedule-box">
-                                <ul>
-                                  <li>
-                                    Sunday : <span>22:00-12:00</span>
-                                  </li>
-                                  <li>
-                                    Monday : <span>09:00-11:00</span>
-                                  </li>
-                                </ul>
-                              </div> */}
-                            </div>
-                          </td>
-                          <td>
-                            <div className="progress">
-                              <div
-                                className="progress-bar bg-warning"
-                                role="progressbar"
-                                aria-valuenow="100"
-                                aria-valuemin="0"
-                                aria-valuemax="100"
-                              ></div>
-                            </div>
-                            <span className="tabel-zone">100%</span>
-                          </td>
-                          <td>16 hours ago</td>
-                          <td>
-                            <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic">
-                                {" "}
-                                Action{" "}
-                              </Dropdown.Toggle>
-                              <Dropdown.Menu>
-                                {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setViewContainerDialogShow(true)
-                                    }
-                                  >
-                                    View
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setEditContainerDialogShow(true)
-                                    }
-                                  >
-                                    Edit{" "}
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("delete", "location") ? (
-                                  <Dropdown.Item href="#">
-                                    {" "}
-                                    Delete
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                              </Dropdown.Menu>
-                            </Dropdown>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <div className="table-check-box">
-                              <input
-                                aria-label="option 1"
-                                type="checkbox"
-                                className="form-check-input"
-                              />
-                            </div>
-                          </td>
-                          <td>B135</td>
-                          <td>Surface - 660 L</td>
-                          <td>
-                            <p className="address-data">Adress 41</p>
-                            <span className="tabel-zone">Zone, City</span>
-                          </td>
-                          <td>1234</td>
-                          <td>
-                            <div className="tableBadge">
-                              <span className="tableBadge-schedule badge">
-                                See update
-                              </span>
-                              {/* <div className="schedule-box">
-                                <ul>
-                                  <li>
-                                    Sunday : <span>22:00-12:00</span>
-                                  </li>
-                                  <li>
-                                    Monday : <span>09:00-11:00</span>
-                                  </li>
-                                </ul>
-                              </div> */}
-                            </div>
-                          </td>
-                          <td>
-                            <div className="progress">
-                              <div
-                                className="progress-bar bg-danger "
-                                role="progressbar"
-                                aria-valuenow="100"
-                                aria-valuemin="0"
-                                aria-valuemax="100"
-                              ></div>
-                            </div>
-                            <span className="tabel-zone">100%</span>
-                          </td>
-                          <td>16 hours ago</td>
-                          <td>
-                            <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic">
-                                {" "}
-                                Action{" "}
-                              </Dropdown.Toggle>
-                              <Dropdown.Menu>
-                                {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setViewContainerDialogShow(true)
-                                    }
-                                  >
-                                    View
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setEditContainerDialogShow(true)
-                                    }
-                                  >
-                                    Edit{" "}
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("delete", "location") ? (
-                                  <Dropdown.Item href="#">
-                                    {" "}
-                                    Delete
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                              </Dropdown.Menu>
-                            </Dropdown>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <div className="table-check-box">
-                              <input
-                                aria-label="option 1"
-                                type="checkbox"
-                                className="form-check-input"
-                              />
-                            </div>
-                          </td>
-                          <td>B135</td>
-                          <td>Surface - 660 L</td>
-                          <td>
-                            <p className="address-data">Adress 41</p>
-                            <span className="tabel-zone">Zone, City</span>
-                          </td>
-                          <td>1234</td>
-                          <td>
-                            <div className="tableBadge">
-                              <span className="tableBadge-schedule badge">
-                                See update
-                              </span>
-                              {/* <div className="schedule-box">
-                                <ul>
-                                  <li>
-                                    Sunday : <span>22:00-12:00</span>
-                                  </li>
-                                  <li>
-                                    Monday : <span>09:00-11:00</span>
-                                  </li>
-                                </ul>
-                              </div> */}
-                            </div>
-                          </td>
-                          <td>
-                            <div className="progress">
-                              <div
-                                className="progress-bar  bg-success"
-                                role="progressbar"
-                                aria-valuenow="100"
-                                aria-valuemin="0"
-                                aria-valuemax="100"
-                              ></div>
-                            </div>
-                            <span className="tabel-zone">100%</span>
-                          </td>
-                          <td>16 hours ago</td>
-                          <td>
-                            <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic">
-                                {" "}
-                                Action{" "}
-                              </Dropdown.Toggle>
-                              <Dropdown.Menu>
-                                {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setViewContainerDialogShow(true)
-                                    }
-                                  >
-                                    View
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setEditContainerDialogShow(true)
-                                    }
-                                  >
-                                    Edit{" "}
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("delete", "location") ? (
-                                  <Dropdown.Item href="#">
-                                    {" "}
-                                    Delete
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                              </Dropdown.Menu>
-                            </Dropdown>
-                          </td>
-                        </tr>
-
-                        {/* <tr>
-                          <td colspan="9">
-                            <div className="no-record-found">
-                              <p>no record found</p>
-                            </div>
-                          </td>
-                        </tr> */}
+                            </td>
+                            <td>{item?.sensor_id}</td>
+                            <td>
+                              <div className="tableBadge">
+                                <span className="tableBadge-schedule badge">
+                                  See update
+                                </span>
+                              </div>
+                            </td>
+                            <td>
+                              <div className="progress">
+                                <div
+                                  className="progress-bar bg-success "
+                                  role="progressbar"
+                                  aria-valuenow="100"
+                                  aria-valuemin="0"
+                                  aria-valuemax="100"
+                                ></div>
+                              </div>
+                              <span className="tabel-zone">100%</span>
+                            </td>
+                            <td>{item?.updated_at}</td>
+                            <td>
+                              <Dropdown className="action-dropdown">
+                                <Dropdown.Toggle variant="" id="dropdown-basic">
+                                  {" "}
+                                  Action{" "}
+                                </Dropdown.Toggle>
+                                <Dropdown.Menu>
+                                  {CheckIsItAccessible("view", "container") ? (
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() => {
+                                        setViewContainerDialogShow(true);
+                                        setSingleContainer(item);
+                                      }}
+                                    >
+                                      View
+                                    </Dropdown.Item>
+                                  ) : (
+                                    ""
+                                  )}
+                                  {CheckIsItAccessible(
+                                    "change",
+                                    "container"
+                                  ) ? (
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() =>
+                                        openEditContainerModal(item)
+                                      }
+                                    >
+                                      Edit{" "}
+                                    </Dropdown.Item>
+                                  ) : (
+                                    ""
+                                  )}
+                                  {CheckIsItAccessible(
+                                    "delete",
+                                    "container"
+                                  ) ? (
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() => {
+                                        onSingleDelete(item?.id);
+                                        // getAllContainerTypeList();
+                                      }}
+                                    >
+                                      {" "}
+                                      Delete
+                                    </Dropdown.Item>
+                                  ) : (
+                                    ""
+                                  )}
+                                </Dropdown.Menu>
+                              </Dropdown>
+                            </td>
+                          </tr>
+                        ))}
                       </tbody>
                     </table>
                   </div>
-                  <div className="row">
-                    <div className="col-lg-12">
-                      <ul className="pagination">
-                        <li className="page-item disabled">
-                          <span className="page-link">Previous</span>
-                        </li>
-                        <li className="page-item active">
-                          <span className="page-link">
-                            1<span className="visually-hidden">(current)</span>
-                          </span>
-                        </li>
-                        <li className="page-item">
-                          <a
-                            className="page-link"
-                            role="button"
-                            tabindex="0"
-                            href="#"
-                          >
-                            2
-                          </a>
-                        </li>
-                        <li className="page-item">
-                          <a
-                            className="page-link"
-                            role="button"
-                            tabindex="0"
-                            href="#"
-                          >
-                            3
-                          </a>
-                        </li>
-                        <li className="page-item">
-                          <a
-                            className="page-link"
-                            role="button"
-                            tabindex="0"
-                            href="#"
-                          >
-                            4
-                          </a>
-                        </li>
-                        <li className="page-item">
-                          <a
-                            className="page-link"
-                            role="button"
-                            tabindex="0"
-                            href="#"
-                          >
-                            5
-                          </a>
-                        </li>
-                        <li className="page-item">
-                          <a
-                            className="page-link"
-                            role="button"
-                            tabindex="0"
-                            href="#"
-                          >
-                            …
-                          </a>
-                        </li>
-                        <li className="page-item">
-                          <a
-                            className="page-link"
-                            role="button"
-                            tabindex="0"
-                            href="#"
-                          >
-                            7
-                          </a>
-                        </li>
-                        <li className="page-item">
-                          <a
-                            className="page-link"
-                            role="button"
-                            tabindex="0"
-                            href="#"
-                          >
-                            Next
-                          </a>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
+                  <Row style={{ display: "flex-end" }}>
+                    <Col lg={12}>
+                      <CustomPagination
+                        className="pagination-bar"
+                        currentPage={currentPage}
+                        totalCount={totalLengthContainer}
+                        pageSize={10}
+                        onPageChange={(page) => handlePageChange(page)}
+                      />
+                    </Col>
+                  </Row>
                 </div>
               </div>
               {/* =============================== */}
@@ -679,6 +490,8 @@ const Test = () => {
               {viewContainerDialogShow && (
                 <ViewContainerDialog
                   onHide={() => setViewContainerDialogShow(false)}
+                  data={singleContainer}
+                  openEditContainer={() => setEditContainerDialogShow(true)}
                 />
               )}
               {/* View Container  end*/}
@@ -686,6 +499,7 @@ const Test = () => {
               {/* Edit Container start */}
               {editContainerDialogShow && (
                 <EditContainerDialog
+                  form={singleContainer}
                   onHide={() => setEditContainerDialogShow(false)}
                 />
               )}
@@ -695,6 +509,7 @@ const Test = () => {
               {addContainerDialogShow && (
                 <AddContainerDialog
                   onHide={() => setAddContainerDialogShow(false)}
+                  setCurrentPage={setCurrentPage}
                 />
               )}
               {/* Add New Container end */}
@@ -718,8 +533,13 @@ const Test = () => {
           </Row>
         </Container>
       </div>
+      <DeleteAllContainerModal
+        ShowMultipleDeleteModal={ShowMultipleDeleteModal}
+        handleMultipleDeleteModalClose={handleMultipleDeleteModalClose}
+        handleMultipleLocationDelete={handleMultipleLocationDelete}
+      />
     </LayoutContainer>
   );
 };
 
-export default Test;
+export default ContainerList;
