@@ -305,6 +305,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     group_by,
     selectedRange,
     selectLiftStatusOptions,
+    selectLiftTypeOptions,
     filterControl: {
       totalLifts,
       totalBins,
@@ -352,7 +353,9 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     isDynamicDate,
     selectLiftStatusOptions:
       !!selectLiftStatusOptions.length ? selectLiftStatusOptions.join(':') : undefined,
-
+    selectLiftTypeOptions:
+      !!selectLiftTypeOptions.length ? selectLiftTypeOptions.join(':') : undefined,
+      
     defaultDateTo,
     defaultDateFrom
   })
@@ -407,6 +410,9 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
   const finalLiftStatus = !!selectLiftStatusOptions.length
     ? selectLiftStatusOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
     : undefined;
+  const finalLiftType = !!selectLiftTypeOptions.length
+    ? selectLiftTypeOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
+    : undefined;
   const params = {
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
     zone_list: finalZone ? "'" + finalZone + "'" : undefined,
@@ -450,7 +456,8 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     show_only_size: finalShowSize ? "'" + finalShowSize + "'" : undefined,
 
     group_by: group_by ? group_by?.value : undefined,
-    lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined
+    lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined,
+    lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined
   };
 
   return params;
@@ -464,7 +471,7 @@ export const filterStart = () => async (dispatch, getState) => {
 
   try {
     const queryParams = filterQueryParams(authState, filterState);
-    
+
     const { selectedRange, isFlexible } = filterState
 
     const [

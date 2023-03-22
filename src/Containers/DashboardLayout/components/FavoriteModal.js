@@ -49,7 +49,7 @@ function SimpleDialog(props) {
     <Dialog disableScrollLock={true} onClose={handleClose} open={open}>
       <Box sx={{ minWidth: '600px' }}>
         <Box p={'31px 29px 19px 29px'} display={'flex'} justifyContent={'space-between'}>
-          <Typography>{type === 'filter' ? translate('Save_to_favorite_Power_Filter') : translate('Save_to_Favorite_Dashboard')}</Typography>
+          <Typography>{type === 'filter' ? translate('Save to favorite Power Filter') : translate('Save to Favorite Dashboard')}</Typography>
           <IconButton onClick={handleClose}>
             <Close />
           </IconButton>

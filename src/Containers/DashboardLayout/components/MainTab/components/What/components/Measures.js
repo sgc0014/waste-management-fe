@@ -36,12 +36,12 @@ const MeasuresComponent = ({
     {
       name: 'totalLifts',
       value: totalLifts,
-      label: 'Total_Lifts'
+      label: 'Total Lifts'
     },
     {
       name: 'totalBins',
       value: totalBins,
-      label: 'Total_Bins'
+      label: 'Total Bins'
     },
 
   ]

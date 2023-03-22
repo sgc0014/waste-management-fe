@@ -164,7 +164,7 @@ function What({
 
             <StyledTab whatSection={true} label={translate('Classes')} />
             <StyledTab whatSection={true} label={translate('Measures')} />
-            <StyledTab whatSection={true} label={translate('Power_Analytics')} />
+            <StyledTab whatSection={true} label={translate('Power Analytics')} />
           </StyledTabs>
           <Box pt={'30px'}>
             {value === 0 ? (
