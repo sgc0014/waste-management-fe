@@ -306,6 +306,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     group_by,
     selectedRange,
     selectLiftStatusOptions,
+    selectLiftTypeOptions,
     filterControl: {
       totalLifts,
       totalBins,
@@ -355,7 +356,10 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
       !!selectLiftStatusOptions.length ? selectLiftStatusOptions.join(':') : undefined,
 
     defaultDateTo,
-    defaultDateFrom
+    defaultDateFrom,
+    selectLiftTypeOptions:
+      !!selectLiftTypeOptions.length ? selectLiftTypeOptions.join(':') : undefined,
+      
   })
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)
@@ -408,6 +412,9 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
   const finalLiftStatus = !!selectLiftStatusOptions.length
     ? selectLiftStatusOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
     : undefined;
+  const finalLiftType = !!selectLiftTypeOptions.length
+    ? selectLiftTypeOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
+    : undefined;
   const params = {
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
     zone_list: finalZone ? "'" + finalZone + "'" : undefined,
@@ -451,7 +458,8 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     show_only_size: finalShowSize ? "'" + finalShowSize + "'" : undefined,
 
     group_by: group_by ? group_by?.value : undefined,
-    lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined
+    lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined,
+    lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined
   };
 
   return params;
