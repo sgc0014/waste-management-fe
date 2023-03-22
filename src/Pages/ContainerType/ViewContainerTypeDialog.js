@@ -37,30 +37,29 @@ export const ViewContainerTypeDialog= (props)=>{
                       />
                     </div>
                   </div>
+                  <div className="col-lg-6">
+                    <div className="mb-3">
+                      <label className="form-label" for="">
+                        Container Position{" "}
+                        <span className="require-star">*</span>{" "}
+                      </label>
+                      <input
+                        name="nameLocationType"
+                        placeholder="Name Here"
+                        type="text"
+                        id=""
+                        className="form-control"
+                        value={props?.singleContainerType?.position?.title}
+                        readOnly
+                      />
+                    </div>
+                  </div>
 
                   <div className="row">
                     <div className="col-lg-6">
                       <div className="mb-3">
                         <label className="form-label" for="">
-                          Container Position{" "}
-                          <span className="require-star">*</span>{" "}
-                        </label>
-                        <input
-                          name="nameLocationType"
-                          placeholder="Name Here"
-                          type="text"
-                          id=""
-                          className="form-control"
-                          value={props?.singleContainerType?.position?.title}
-                          readOnly
-                        />
-                      </div>
-                    </div>
-                    <div className="col-lg-6">
-                      <div className="mb-3">
-                        <label className="form-label" for="">
                           Container Capacity
-                          <span className="require-star">*</span>{" "}
                         </label>
                         <input
                           name="nameLocationType"
@@ -69,6 +68,100 @@ export const ViewContainerTypeDialog= (props)=>{
                           id=""
                           className="form-control"
                           value={props?.singleContainerType?.capacity}
+                          readOnly
+                        />
+                      </div>
+                    </div>
+                    <div className="col-lg-6">
+                      <div className="mb-3">
+                        <label className="form-label" for="">
+                          Container Shape{" "}
+                          <span className="require-star">*</span>{" "}
+                        </label>
+                        <input
+                          name="nameLocationType"
+                          placeholder="Container Shape Here"
+                          type="text"
+                          id=""
+                          className="form-control"
+                          value={
+                            props?.singleContainerType?.container_shape?.title
+                          }
+                          readOnly
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="row">
+                    <div className="col-lg-6">
+                      <div className="mb-3">
+                        <label className="form-label" for="">
+                          Manufacture
+                          <span className="require-star">*</span>{" "}
+                        </label>
+                        <input
+                          name="nameLocationType"
+                          placeholder="Manufacture Here"
+                          type="text"
+                          id=""
+                          className="form-control"
+                          value={
+                            props?.singleContainerType?.container_manufacturer
+                              ?.title
+                          }
+                          readOnly
+                        />
+                      </div>
+                    </div>
+                    <div className="col-lg-6">
+                      <div className="mb-3">
+                        <label className="form-label" for="">
+                          Container Height(Meter)
+                          <span className="require-star">*</span>{" "}
+                        </label>
+                        <input
+                          name="nameLocationType"
+                          placeholder="Container Height Here"
+                          type="text"
+                          id=""
+                          className="form-control"
+                          value={props?.singleContainerType?.container_height}
+                          readOnly
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="row">
+                    <div className="col-lg-6">
+                      <div className="mb-3">
+                        <label className="form-label" for="">
+                          Container Volume(Liter)
+                          <span className="require-star">*</span>{" "}
+                        </label>
+                        <input
+                          name="nameLocationType"
+                          placeholder="Container Volume(Liter) Here"
+                          type="text"
+                          id=""
+                          className="form-control"
+                          value={props?.singleContainerType?.container_volume}
+                          readOnly
+                        />
+                      </div>
+                    </div>
+                    <div className="col-lg-6">
+                      <div className="mb-3">
+                        <label className="form-label" for="">
+                          Container Weight(Kilograms )
+                          <span className="require-star">*</span>{" "}
+                        </label>
+                        <input
+                          name="nameLocationType"
+                          placeholder="Container Weight(Kilograms) Here"
+                          type="text"
+                          id=""
+                          className="form-control"
+                          value={props?.singleContainerType?.container_weight}
                           readOnly
                         />
                       </div>
@@ -105,7 +198,14 @@ export const ViewContainerTypeDialog= (props)=>{
                 </button>
               </div>
               <div className="model-footer-right">
-                <button type="button" className="btn-fill btn" onClick={()=> {props?.onHide() ;props?.openEdit()}}>
+                <button
+                  type="button"
+                  className="btn-fill btn"
+                  onClick={() => {
+                    props?.onHide();
+                    props?.openEdit();
+                  }}
+                >
                   Edit
                 </button>
               </div>
