@@ -157,15 +157,46 @@ export const  validateCityDetails = (cityProps) => {
   };
 
 export const validateContainerTypeDetails = (containerTypeProps) => {
-  const { name, capacity } = containerTypeProps;
+  const {
+    name,
+    position,
+    capacity,
+    container_manufacturer,
+    container_height,
+    container_volume,
+    container_weight,
+  } = containerTypeProps;
   if (name === "") {
     toast.error("Please enter container type name");
     return false;
   }
+  if (!position || position.length === 0) {
+    toast.error("Please enter container position");
+    return false;
+  }
+
+  if (!container_manufacturer || container_manufacturer.length === 0) {
+    toast.error("Please enter container manufactuter");
+    return false;
+  }
+
   if (capacity === "") {
     toast.error("Please enter container capacity");
     return false;
   }
+  if (container_height === "") {
+    toast.error("Please enter container height");
+    return false;
+  }
+  if (container_volume === "") {
+    toast.error("Please enter container volumn");
+    return false;
+  }
+  if (container_weight === "") {
+    toast.error("Please enter container weight");
+    return false;
+  }
+  
   return true;
 };
 

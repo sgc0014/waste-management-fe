@@ -50,14 +50,14 @@ const Test = () => {
 
           <Row>
             <Col lg={12}>
-              <div class="dashboard-table-box">
-                <div class="table-top">
-                  <div class="table-top-left">
-                    <div class="search-box">
+              <div className="dashboard-table-box">
+                <div className="table-top">
+                  <div className="table-top-left">
+                    <div className="search-box">
                       <svg
                         stroke="currentColor"
                         fill="currentColor"
-                        stroke-width="0"
+                        strokeWidth="0"
                         viewBox="0 0 24 24"
                         height="1em"
                         width="1em"
@@ -68,32 +68,32 @@ const Test = () => {
                       <input
                         placeholder="Search"
                         type="search"
-                        class="form-control"
+                        className="form-control"
                         value=""
                       />
                     </div>
-                    <div class="filter-box">
-                      <button type="button" class="btn btn-filter btn">
+                    <div className="filter-box">
+                      <button type="button" className="btn btn-filter btn">
                         <svg
                           stroke="currentColor"
                           fill="currentColor"
-                          stroke-width="0"
+                          strokeWidth="0"
                           viewBox="0 0 20 20"
                           height="1em"
                           width="1em"
                           xmlns="http://www.w3.org/2000/svg"
                         >
                           <path
-                            fill-rule="evenodd"
+                            fillRule="evenodd"
                             d="M3 3a1 1 0 011-1h12a1 1 0 011 1v3a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-.293.707l-2 2A1 1 0 018 17v-5.586L3.293 6.707A1 1 0 013 6V3z"
-                            clip-rule="evenodd"
+                            clipRule="evenodd"
                           ></path>
                         </svg>{" "}
                         Filter
                       </button>
                     </div>
                   </div>
-                  <div class="table-top-right">
+                  <div className="table-top-right">
                     <CustomizedButton
                       variant=""
                       className="btn btn-opacity"
@@ -114,17 +114,17 @@ const Test = () => {
                     />
                   </div>
                 </div>
-                <div class="dashboard-table location-table">
-                  <div class="table-responsive">
-                    <table class="table">
+                <div className="dashboard-table location-table">
+                  <div className="table-responsive">
+                    <table className="table">
                       <thead>
                         <tr>
                           <th>
-                            <div class="table-check-box">
+                            <div className="table-check-box">
                               <input
                                 aria-label="option 1"
                                 type="checkbox"
-                                class="form-check-input"
+                                className="form-check-input"
                               />
                             </div>
                           </th>
@@ -140,26 +140,26 @@ const Test = () => {
                       <tbody>
                         <tr>
                           <td>
-                            <div class="table-check-box">
+                            <div className="table-check-box">
                               <input
                                 aria-label="option 1"
                                 type="checkbox"
-                                class="form-check-input"
+                                className="form-check-input"
                               />
                             </div>
                           </td>
                           <td>
-                            <span class="customer-list mb-1 ">Group A</span>
+                            <span className="customer-list mb-1 ">Group A</span>
                           </td>
 
                           <td>Please add here your description of the type </td>
                           <td>
-                            <div class="customer-box">
-                              <span class="customer-list mb-1 ">
+                            <div className="customer-box">
+                              <span className="customer-list mb-1 ">
                                 See update
                               </span>
                             </div>
-                            {/* <div class="schedule-box">
+                            {/* <div className="schedule-box">
                                 <ul>
                                   <li>
                                     Sunday : <span>22:00-12:00</span>
@@ -218,26 +218,26 @@ const Test = () => {
                         </tr>
                         <tr>
                           <td>
-                            <div class="table-check-box">
+                            <div className="table-check-box">
                               <input
                                 aria-label="option 1"
                                 type="checkbox"
-                                class="form-check-input"
+                                className="form-check-input"
                               />
                             </div>
                           </td>
                           <td>
-                            <span class="customer-list mb-1 ">Group A</span>
+                            <span className="customer-list mb-1 ">Group A</span>
                           </td>
 
                           <td>Please add here your description of the type </td>
                           <td>
-                            <div class="customer-box">
-                              <span class="customer-list mb-1 ">
+                            <div className="customer-box">
+                              <span className="customer-list mb-1 ">
                                 See update
                               </span>
                             </div>
-                            {/* <div class="schedule-box">
+                            {/* <div className="schedule-box">
                                 <ul>
                                   <li>
                                     Sunday : <span>22:00-12:00</span>
@@ -296,26 +296,26 @@ const Test = () => {
                         </tr>
                         <tr>
                           <td>
-                            <div class="table-check-box">
+                            <div className="table-check-box">
                               <input
                                 aria-label="option 1"
                                 type="checkbox"
-                                class="form-check-input"
+                                className="form-check-input"
                               />
                             </div>
                           </td>
                           <td>
-                            <span class="customer-list mb-1 ">Group A</span>
+                            <span className="customer-list mb-1 ">Group A</span>
                           </td>
 
                           <td>Surface - 660 L</td>
                           <td>
-                            <div class="customer-box">
-                              <span class="customer-list mb-1 ">
+                            <div className="customer-box">
+                              <span className="customer-list mb-1 ">
                                 See update
                               </span>
                             </div>
-                            {/* <div class="schedule-box">
+                            {/* <div className="schedule-box">
                                 <ul>
                                   <li>
                                     Sunday : <span>22:00-12:00</span>
@@ -374,26 +374,26 @@ const Test = () => {
                         </tr>
                         <tr>
                           <td>
-                            <div class="table-check-box">
+                            <div className="table-check-box">
                               <input
                                 aria-label="option 1"
                                 type="checkbox"
-                                class="form-check-input"
+                                className="form-check-input"
                               />
                             </div>
                           </td>
                           <td>
-                            <span class="customer-list mb-1 ">Group A</span>
+                            <span className="customer-list mb-1 ">Group A</span>
                           </td>
 
                           <td>Surface - 660 L</td>
                           <td>
-                            <div class="customer-box">
-                              <span class="customer-list mb-1 ">
+                            <div className="customer-box">
+                              <span className="customer-list mb-1 ">
                                 See update
                               </span>
                             </div>
-                            {/* <div class="schedule-box">
+                            {/* <div className="schedule-box">
                                 <ul>
                                   <li>
                                     Sunday : <span>22:00-12:00</span>
@@ -452,26 +452,26 @@ const Test = () => {
                         </tr>
                         <tr>
                           <td>
-                            <div class="table-check-box">
+                            <div className="table-check-box">
                               <input
                                 aria-label="option 1"
                                 type="checkbox"
-                                class="form-check-input"
+                                className="form-check-input"
                               />
                             </div>
                           </td>
                           <td>
-                            <span class="customer-list mb-1 ">Group A</span>
+                            <span className="customer-list mb-1 ">Group A</span>
                           </td>
 
                           <td>Surface - 660 L</td>
                           <td>
-                            <div class="customer-box">
-                              <span class="customer-list mb-1 ">
+                            <div className="customer-box">
+                              <span className="customer-list mb-1 ">
                                 See update
                               </span>
                             </div>
-                            {/* <div class="schedule-box">
+                            {/* <div className="schedule-box">
                                 <ul>
                                   <li>
                                     Sunday : <span>22:00-12:00</span>
@@ -530,26 +530,26 @@ const Test = () => {
                         </tr>
                         <tr>
                           <td>
-                            <div class="table-check-box">
+                            <div className="table-check-box">
                               <input
                                 aria-label="option 1"
                                 type="checkbox"
-                                class="form-check-input"
+                                className="form-check-input"
                               />
                             </div>
                           </td>
                           <td>
-                            <span class="customer-list mb-1 ">Group A</span>
+                            <span className="customer-list mb-1 ">Group A</span>
                           </td>
 
                           <td>Surface - 660 L</td>
                           <td>
-                            <div class="customer-box">
-                              <span class="customer-list mb-1 ">
+                            <div className="customer-box">
+                              <span className="customer-list mb-1 ">
                                 See update
                               </span>
                             </div>
-                            {/* <div class="schedule-box">
+                            {/* <div className="schedule-box">
                                 <ul>
                                   <li>
                                     Sunday : <span>22:00-12:00</span>
@@ -608,26 +608,26 @@ const Test = () => {
                         </tr>
                         <tr>
                           <td>
-                            <div class="table-check-box">
+                            <div className="table-check-box">
                               <input
                                 aria-label="option 1"
                                 type="checkbox"
-                                class="form-check-input"
+                                className="form-check-input"
                               />
                             </div>
                           </td>
                           <td>
-                            <span class="customer-list mb-1 ">Group A</span>
+                            <span className="customer-list mb-1 ">Group A</span>
                           </td>
 
                           <td>Surface - 660 L</td>
                           <td>
-                            <div class="customer-box">
-                              <span class="customer-list mb-1 ">
+                            <div className="customer-box">
+                              <span className="customer-list mb-1 ">
                                 See update
                               </span>
                             </div>
-                            {/* <div class="schedule-box">
+                            {/* <div className="schedule-box">
                                 <ul>
                                   <li>
                                     Sunday : <span>22:00-12:00</span>
@@ -687,7 +687,7 @@ const Test = () => {
 
                         {/* <tr>
                           <td colspan="9">
-                            <div class="no-record-found">
+                            <div className="no-record-found">
                               <p>no record found</p>
                             </div>
                           </td>
@@ -695,82 +695,82 @@ const Test = () => {
                       </tbody>
                     </table>
                   </div>
-                  <div class="row">
-                    <div class="col-lg-12">
-                      <ul class="pagination">
-                        <li class="page-item disabled">
-                          <span class="page-link">Previous</span>
+                  <div className="row">
+                    <div className="col-lg-12">
+                      <ul className="pagination">
+                        <li className="page-item disabled">
+                          <span className="page-link">Previous</span>
                         </li>
-                        <li class="page-item active">
-                          <span class="page-link">
-                            1<span class="visually-hidden">(current)</span>
+                        <li className="page-item active">
+                          <span className="page-link">
+                            1<span className="visually-hidden">(current)</span>
                           </span>
                         </li>
-                        <li class="page-item">
+                        <li className="page-item">
                           <a
-                            class="page-link"
+                            className="page-link"
                             role="button"
-                            tabindex="0"
+                            tabIndex="0"
                             href="#"
                           >
                             2
                           </a>
                         </li>
-                        <li class="page-item">
+                        <li className="page-item">
                           <a
-                            class="page-link"
+                            className="page-link"
                             role="button"
-                            tabindex="0"
+                            tabIndex="0"
                             href="#"
                           >
                             3
                           </a>
                         </li>
-                        <li class="page-item">
+                        <li className="page-item">
                           <a
-                            class="page-link"
+                            className="page-link"
                             role="button"
-                            tabindex="0"
+                            tabIndex="0"
                             href="#"
                           >
                             4
                           </a>
                         </li>
-                        <li class="page-item">
+                        <li className="page-item">
                           <a
-                            class="page-link"
+                            className="page-link"
                             role="button"
-                            tabindex="0"
+                            tabIndex="0"
                             href="#"
                           >
                             5
                           </a>
                         </li>
-                        <li class="page-item">
+                        <li className="page-item">
                           <a
-                            class="page-link"
+                            className="page-link"
                             role="button"
-                            tabindex="0"
+                            tabIndex="0"
                             href="#"
                           >
                             …
                           </a>
                         </li>
-                        <li class="page-item">
+                        <li className="page-item">
                           <a
-                            class="page-link"
+                            className="page-link"
                             role="button"
-                            tabindex="0"
+                            tabIndex="0"
                             href="#"
                           >
                             7
                           </a>
                         </li>
-                        <li class="page-item">
+                        <li className="page-item">
                           <a
-                            class="page-link"
+                            className="page-link"
                             role="button"
-                            tabindex="0"
+                            tabIndex="0"
                             href="#"
                           >
                             Next

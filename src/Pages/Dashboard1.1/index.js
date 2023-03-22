@@ -11,7 +11,7 @@ import BarChart from './components/BarChart';
 import MapBox from './components/Mapbox';
 
 function AverageChart(props) {
-  const [currentValue, setCurrentValue] = useState('Average Bin');
+  const [currentValue, setCurrentValue] = useState('Average_Bin');
 
   const { averageBin, averageLift, name } = props;
   const chartSource = {

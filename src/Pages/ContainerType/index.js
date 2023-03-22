@@ -206,7 +206,7 @@ const singlDeleteContainerType=()=>{
                       <svg
                         stroke="currentColor"
                         fill="currentColor"
-                        stroke-width="0"
+                        strokeWidth="0"
                         viewBox="0 0 24 24"
                         height="1em"
                         width="1em"
@@ -226,16 +226,16 @@ const singlDeleteContainerType=()=>{
                         <svg
                           stroke="currentColor"
                           fill="currentColor"
-                          stroke-width="0"
+                          strokeWidth="0"
                           viewBox="0 0 20 20"
                           height="1em"
                           width="1em"
                           xmlns="http://www.w3.org/2000/svg"
                         >
                           <path
-                            fill-rule="evenodd"
+                            fillRule="evenodd"
                             d="M3 3a1 1 0 011-1h12a1 1 0 011 1v3a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-.293.707l-2 2A1 1 0 018 17v-5.586L3.293 6.707A1 1 0 013 6V3z"
-                            clip-rule="evenodd"
+                            clipRule="evenodd"
                           ></path>
                         </svg>{" "}
                         Filter
@@ -258,26 +258,26 @@ const singlDeleteContainerType=()=>{
                       )}
                     </div>
                   ) : (
-                     CheckIsItAccessible("view", "contenttype") && 
-                    <div className="table-top-right">
-                      <CustomizedButton
-                        variant=""
-                        className="btn btn-opacity"
-                        icon={addIconColor}
-                        name={"Add Container"}
-                      />
-                      <CustomizedButton
-                        variant=""
-                        className="btn btn-opacity"
-                        onClick={() => {
-                          setAddContainerTypeDialogShow(true);
-                          setALLContainerPosition();
-                        }}
-                        icon={addIconColor}
-                        name={"Add Container Type"}
-                      />
-                    </div>
-                      
+                    CheckIsItAccessible("view", "contenttype") && (
+                      <div className="table-top-right">
+                        <CustomizedButton
+                          variant=""
+                          className="btn btn-opacity"
+                          icon={addIconColor}
+                          name={"Add Container"}
+                        />
+                        <CustomizedButton
+                          variant=""
+                          className="btn btn-opacity"
+                          onClick={() => {
+                            setAddContainerTypeDialogShow(true);
+                            setALLContainerPosition();
+                          }}
+                          icon={addIconColor}
+                          name={"Add Container Type"}
+                        />
+                      </div>
+                    )
                   )}
                 </div>
                 <div className="dashboard-table location-table">
@@ -305,7 +305,7 @@ const singlDeleteContainerType=()=>{
                       </thead>
                       <tbody>
                         {getAllContainerType?.map((item, index) => (
-                          <tr>
+                          <tr key={index}>
                             <td>
                               <div className="table-check-box">
                                 <input
@@ -334,7 +334,10 @@ const singlDeleteContainerType=()=>{
                                   Action{" "}
                                 </Dropdown.Toggle>
                                 <Dropdown.Menu>
-                                  {CheckIsItAccessible("view", "contenttype") ? (
+                                  {CheckIsItAccessible(
+                                    "view",
+                                    "contenttype"
+                                  ) ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
@@ -347,7 +350,10 @@ const singlDeleteContainerType=()=>{
                                   ) : (
                                     ""
                                   )}
-                                  {CheckIsItAccessible("change", "contenttype") ? (
+                                  {CheckIsItAccessible(
+                                    "change",
+                                    "contenttype"
+                                  ) ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() =>
@@ -359,7 +365,10 @@ const singlDeleteContainerType=()=>{
                                   ) : (
                                     ""
                                   )}
-                                  {CheckIsItAccessible("delete", "contenttype") ? (
+                                  {CheckIsItAccessible(
+                                    "delete",
+                                    "contenttype"
+                                  ) ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {

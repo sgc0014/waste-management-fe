@@ -87,8 +87,8 @@ function MainTab({ toggleExpand, expand,
 
   const favoriteSelected = favorite && favorite.type === 'filter'
   return (
-    <Box display={"flex"} flexDirection={"column"} gridGap={"26px"}>
-      <Box display={"flex"} justifyContent={"center"} gridGap={"32px"}>
+    <Box display={"flex"} flexDirection={"column"} gridgap={"26px"}>
+      <Box display={"flex"} justifyContent={"center"} gridgap={"32px"}>
         <Tabs value={filterTabValue} onChange={handleChange}>
           <Tab label={translate("Dashboard")} color="black" />
           {favoriteList &&
