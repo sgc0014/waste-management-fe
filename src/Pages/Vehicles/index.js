@@ -1678,6 +1678,9 @@ function Vehicles() {
                                   && <Button
                                     variant=""
                                     className="btn invite-user-btn"
+                                    onClick={() => {
+                                      setUploadCsvVisible(true);
+                                    }}
                                   >
                                     <img src={ImportCSV} alt="" /> {translate("Import_from_CSV")}
                                   </Button>
