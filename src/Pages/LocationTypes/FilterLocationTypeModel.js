@@ -60,7 +60,7 @@ export default function FilterLocationTypeModel(props) {
               value={props.selectedCreatedBy}
               onChange={(e) => props.onCreatedBySelect(e.target.value)}
             >
-              <option value=""> Select Created By </option>
+              <option value="">{translate("Select_Created_By")}</option>
               {createdByLocationTypeList?.map((data, key) => (
                 <option key={key} value={data?.id}>
                   {data?.created_by}
