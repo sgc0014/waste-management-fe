@@ -60,6 +60,7 @@ import { translate } from "./../../helpers/common";
 let PageSize = 10;
 
 function VehicleGroups() {
+  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
   const dispatch = useDispatch();
   const browserLocation = useLocation();
   const { allCity } = useSelector((state) => state.cityReducer);
@@ -663,12 +664,14 @@ function VehicleGroups() {
   const handleAllChange = (e) => {
     let newDatas = [];
     allVehicleGroup?.results?.forEach((data) => {
-      if (CheckboxList.length > 0) {
-        newDatas = CheckboxList?.forEach((Checkbox) => {
-          return { ...Checkbox, [data.id]: e.target.checked };
-        });
-      } else {
-        newDatas = { ...newDatas, [data.id]: e.target.checked };
+      if (data.disable_action === false) {
+        if (CheckboxList.length > 0) {
+          newDatas = CheckboxList?.forEach((Checkbox) => {
+            return { ...Checkbox, [data.id]: e.target.checked };
+          });
+        } else {
+          newDatas = { ...newDatas, [data.id]: e.target.checked };
+        }
       }
     });
     setCheckboxList(newDatas);
@@ -1562,15 +1565,15 @@ function VehicleGroups() {
                         )}
                       </div>
                     ) : (
-                      CheckIsItAccessible("add", "vehiclegroup") && (
-                        <Button
-                          variant=""
-                          className="btn btn-fill"
-                          onClick={handleAddVehicleGroup}
-                        >
-                          <MdOutlineAdd /> {translate("Add_Vehicle_Group")}
-                        </Button>
-                      )
+                      !isExpired
+                      && CheckIsItAccessible("add", "vehiclegroup")
+                      && <Button
+                        variant=""
+                        className="btn btn-fill"
+                        onClick={handleAddVehicleGroup}
+                      >
+                        <MdOutlineAdd /> Add Vehicle Group
+                      </Button>
                     )}
                   </div>
                 </div>
@@ -1603,14 +1606,16 @@ function VehicleGroups() {
                           <>
                             <tr>
                               <td>
-                                <Form.Check
-                                  className="table-check-box"
-                                  aria-label="option 1"
-                                  onChange={(e) =>
-                                    handleSingleChecked(e, data.id)
-                                  }
-                                  checked={CheckboxList[data.id]}
-                                />
+                                {data.disable_action === false && (
+                                  <Form.Check
+                                    className="table-check-box"
+                                    aria-label="option 1"
+                                    onChange={(e) =>
+                                      handleSingleChecked(e, data.id)
+                                    }
+                                    checked={CheckboxList[data.id]}
+                                  />
+                                )}
                               </td>
                               <td>
                                 <p className="name-key">

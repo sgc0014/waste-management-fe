@@ -66,7 +66,7 @@ function FilterMenu({ handleClose, selectedSort, setSelectedSort }) {
 
   return (
     <Box sx={{ p: 1 }}>
-      <Typography sx={{ p: 2 }}>{translate("Filter Option")}</Typography>
+      <Typography sx={{ p: 2 }}>{translate("Filter_Option")}</Typography>
       <Divider />
       <Grid container direction="column" spacing={2}>
 

@@ -43,6 +43,7 @@ import { translate } from "../../helpers/common.js";
 let PageSize = 10;
 
 function ZoneGroup() {
+  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
   const browserLocation = useLocation();
   const dispatch = useDispatch();
   const {
@@ -213,6 +214,7 @@ function ZoneGroup() {
   const handleAllChange = (e) => {
     let newDatas = [];
     allZoneGroups?.results?.forEach((data) => {
+      if (data.disable_action === false) {
       if (CheckboxList.length > 0) {
         newDatas = CheckboxList?.map((Checkbox) => {
           return { ...Checkbox, [data.id]: e.target.checked };
@@ -220,6 +222,7 @@ function ZoneGroup() {
       } else {
         newDatas = { ...newDatas, [data.id]: e.target.checked };
       }
+    }
     });
     setCheckboxList(newDatas);
   };
@@ -537,8 +540,10 @@ function ZoneGroup() {
                       </div>
                     ) : (
                       <>
-                        {CheckIsItAccessible("add", "zonegroup") && (
-                          <Button
+                        {
+                          !isExpired
+                          && CheckIsItAccessible("add", "zonegroup")
+                          && <Button
                             variant=""
                             className="btn btn-fill"
                             onClick={() => {
@@ -550,7 +555,7 @@ function ZoneGroup() {
                             <img src={addIconColor} alt="" />{" "}
                             {translate("Add_Zone_Group")}
                           </Button>
-                        )}
+                        }
                       </>
                     )}
                   </div>

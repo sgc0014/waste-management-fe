@@ -28,7 +28,10 @@ import {
   getAllCreatedByLocationGroup,
   getLocationTypesList,
 } from "../../Redux/Action/locationAction.js";
-import { getAllCustomerNamesList, getAllCustomers } from "../../Redux/Action/userAction.js";
+import {
+  getAllCustomerNamesList,
+  getAllCustomers,
+} from "../../Redux/Action/userAction.js";
 import { ToastContainer, toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
 import "react-toastify/dist/ReactToastify.css";
@@ -36,13 +39,13 @@ import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import useDebounce from "../../Components/useDebounce/useDebounce";
-import EditLocationTypeGroupModal from './EditLocationTypeGroupModal';
+import EditLocationTypeGroupModal from "./EditLocationTypeGroupModal";
 import DeleteLocationTypeGroupModal from "./DeleteLocationTypeGroupModal";
 import DeleteAllLocationTypeGroupModal from "./DeleteAllLocationTypeGroupModal";
-import ViewLocationTypeGroupModal from './ViewLocationTypeGroupModal';
-import AddLocationTypeGroupModal from './AddLocationTypeGroupModal';
-import FilterLocationTypeGroupModel from './FilterLocationTypeGroupModel';
-import AddLocationTypeModal from './../LocationTypes/AddLocationTypeModal';
+import ViewLocationTypeGroupModal from "./ViewLocationTypeGroupModal";
+import AddLocationTypeGroupModal from "./AddLocationTypeGroupModal";
+import FilterLocationTypeGroupModel from "./FilterLocationTypeGroupModel";
+import AddLocationTypeModal from "./../LocationTypes/AddLocationTypeModal";
 import { translate } from "../../helpers/common";
 let PageSize = 10;
 
@@ -50,10 +53,9 @@ function LocationTypeGroup() {
   const dispatch = useDispatch();
   const browserLocation = useLocation();
 
-  const {
-    allLocationGroup,
-    successAddLocation
-  } = useSelector((state) => state.locationReducer);
+  const { allLocationGroup, successAddLocation } = useSelector(
+    (state) => state.locationReducer
+  );
 
   const { total = 0, page = 1 } = allLocationGroup;
 
@@ -62,7 +64,6 @@ function LocationTypeGroup() {
   const [searchString, setSearchString] = useState("");
   const [typeModalStatus, setTypeModalStatus] = useState(false);
   const debouncedSearch = useDebounce(searchString, 600);
-
 
   //Start Location Type Group
   useEffect(() => {
@@ -76,47 +77,75 @@ function LocationTypeGroup() {
     setCurrentPage(page);
   }, [page]);
 
-  const [selectAllLocationTypeGroup, setSelectAllLocationTypeGroup] = useState(false);
-  const [selectedLocationTypeGroupList, setSelectedLocationTypeGroupList] = useState({});
-  const [selectedLocationTypeGroupCount, setSelectedLocationTypeGroupCount] = useState(0);
+  const [selectAllLocationTypeGroup, setSelectAllLocationTypeGroup] =
+    useState(false);
+  const [selectedLocationTypeGroupList, setSelectedLocationTypeGroupList] =
+    useState({});
+  const [selectedLocationTypeGroupCount, setSelectedLocationTypeGroupCount] =
+    useState(0);
 
-  const [visibilityFilterLocationTypeGroup, setVisibilityFilterLocationTypeGroup] = useState(false);
+  const [
+    visibilityFilterLocationTypeGroup,
+    setVisibilityFilterLocationTypeGroup,
+  ] = useState(false);
   const [selectedFilterCustomers, setSelectedFilterCustomers] = useState([]);
   const [selectedFilterLocations, setSelectedFilterLocations] = useState([]);
   const [selectedFilterCreatedBy, setSelectedFilterCreatedBy] = useState("");
 
-  const [visibilityAddLocationTypeGroup, setVisibilityAddLocationTypeGroup] = useState(false);
+  const [visibilityAddLocationTypeGroup, setVisibilityAddLocationTypeGroup] =
+    useState(false);
 
-  const [visibilityEditLocationTypeGroup, setVisibilityEditLocationTypeGroup] = useState(false);
-  const [editLocationTypeGroupModelBase, setEditLocationTypeGroupModelBase] = useState("");
-  const [locationTypeGroupDetailsForEdit, setLocationTypeGroupDetailsForEdit] = useState({});
+  const [visibilityEditLocationTypeGroup, setVisibilityEditLocationTypeGroup] =
+    useState(false);
+  const [editLocationTypeGroupModelBase, setEditLocationTypeGroupModelBase] =
+    useState("");
+  const [locationTypeGroupDetailsForEdit, setLocationTypeGroupDetailsForEdit] =
+    useState({});
 
-  const [visibilityViewLocationTypeGroup, setVisibilityViewLocationTypeGroup] = useState(false);
-  const [locationTypeGroupDetailsForView, setLocationTypeGroupDetailsForView] = useState({});
+  const [visibilityViewLocationTypeGroup, setVisibilityViewLocationTypeGroup] =
+    useState(false);
+  const [locationTypeGroupDetailsForView, setLocationTypeGroupDetailsForView] =
+    useState({});
 
-  const [visibilityDeleteLocationTypeGroup, setVisibilityDeleteLocationTypeGroup] = useState(false);
-  const [deleteLocationTypeGroupModelBase, setDeleteLocationTypeGroupModelBase] = useState("");
-  const [locationTypeGroupDetailsForDelete, setLocationTypeGroupDetailsForDelete] = useState({});
+  const [
+    visibilityDeleteLocationTypeGroup,
+    setVisibilityDeleteLocationTypeGroup,
+  ] = useState(false);
+  const [
+    deleteLocationTypeGroupModelBase,
+    setDeleteLocationTypeGroupModelBase,
+  ] = useState("");
+  const [
+    locationTypeGroupDetailsForDelete,
+    setLocationTypeGroupDetailsForDelete,
+  ] = useState({});
 
-  const [visibilityDeleteAllLocationTypeGroup, setVisibilityDeleteAllLocationTypeGroup] = useState(false);
+  const [
+    visibilityDeleteAllLocationTypeGroup,
+    setVisibilityDeleteAllLocationTypeGroup,
+  ] = useState(false);
 
-  const [visibilityAddLocationModel, setVisibilityAddLocationModel] = useState(false);
+  const [visibilityAddLocationModel, setVisibilityAddLocationModel] =
+    useState(false);
   const [AddLocationBtnType, setAddLocationBtnType] = useState("");
 
   const [visibilityAddLocationTypeModel, setVisibilityAddLocationTypeModel] = useState(false);
   const [addLocationTypeModelBase, setAddLocationTypeModelBase] = useState(false);
+  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
 
   useEffect(() => {
     const selectedLocation = {};
     allLocationGroup?.results?.map((data) => {
-      selectedLocation[data.id] = selectAllLocationTypeGroup;
+      if (data.disable_action === false) {
+        selectedLocation[data.id] = selectAllLocationTypeGroup;
+      }
     });
     setSelectedLocationTypeGroupCount(0);
     setSelectedLocationTypeGroupList(selectedLocation);
   }, [selectAllLocationTypeGroup]);
 
   useEffect(() => {
-    console.log({ selectedLocationTypeGroupList })
+    console.log({ selectedLocationTypeGroupList });
     let count = 0;
     for (let key in selectedLocationTypeGroupList) {
       if (selectedLocationTypeGroupList[key]) {
@@ -136,7 +165,8 @@ function LocationTypeGroup() {
       if (!CheckIsItAccessible("assignCustomer", "customer")) {
         dispatch(getLocationTypesList());
       }
-      CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
+      CheckIsItAccessible("assignCustomer", "customer") &&
+        dispatch(getAllCustomerNamesList());
       dispatch(getLocationDetail(1, PageSize, "", ""));
     } else if (
       successAddLocation.status === 409 ||
@@ -151,12 +181,12 @@ function LocationTypeGroup() {
 
   const showDeleteAllLocationTypeGroupModel = () => {
     setVisibilityDeleteAllLocationTypeGroup(true);
-  }
+  };
 
   const showViewLocationTypeGroupModel = (locationTypeGroupDetails) => {
     setLocationTypeGroupDetailsForView(locationTypeGroupDetails);
     setVisibilityViewLocationTypeGroup(true);
-  }
+  };
 
   const showEditLocationTypeGroupModel = (locationTypeGroupDetails, base) => {
     if (base === "VIEW") {
@@ -165,9 +195,12 @@ function LocationTypeGroup() {
     setEditLocationTypeGroupModelBase(base);
     setLocationTypeGroupDetailsForEdit(locationTypeGroupDetails);
     setVisibilityEditLocationTypeGroup(true);
-  }
+  };
 
-  const showDeleteLocationTypeGroupModel = (locationTypeGroupDetails, base = "") => {
+  const showDeleteLocationTypeGroupModel = (
+    locationTypeGroupDetails,
+    base = ""
+  ) => {
     if (base === "EDIT") {
       setVisibilityEditLocationTypeGroup(false);
     }
@@ -177,12 +210,11 @@ function LocationTypeGroup() {
     setDeleteLocationTypeGroupModelBase(base);
     setLocationTypeGroupDetailsForDelete(locationTypeGroupDetails);
     setVisibilityDeleteLocationTypeGroup(true);
-  }
-
+  };
 
   const closeDeleteAllLocationTypeGroupModal = () => {
     setVisibilityDeleteAllLocationTypeGroup(false);
-  }
+  };
 
   const closeViewLocationTypeGroupModal = () => {
     setVisibilityViewLocationTypeGroup(false);
@@ -207,7 +239,7 @@ function LocationTypeGroup() {
     setDeleteLocationTypeGroupModelBase("");
     setLocationTypeGroupDetailsForDelete({});
     setVisibilityDeleteLocationTypeGroup(false);
-  }
+  };
 
   const handleDeleteLocationTypeGroup = () => {
     dispatch(getLocationGroupsList(1, PageSize));
@@ -217,7 +249,7 @@ function LocationTypeGroup() {
     setLocationTypeGroupDetailsForDelete({});
     setVisibilityDeleteLocationTypeGroup(false);
     setSelectedLocationTypeGroupList({});
-  }
+  };
 
   const handleDeleteAllLocationTypeGroup = () => {
     dispatch(getLocationGroupsList(1, PageSize));
@@ -226,10 +258,10 @@ function LocationTypeGroup() {
     dispatch(setInitialVal());
     setVisibilityDeleteAllLocationTypeGroup(false);
     setSelectedLocationTypeGroupList({});
-  }
+  };
 
   const applyFilter = () => {
-    const customerIds = selectedFilterCustomers?.map(data => data.id);
+    const customerIds = selectedFilterCustomers?.map((data) => data.id);
     const locationIds = selectedFilterLocations?.map((data) => data.id);
 
     let queryString = "";
@@ -257,7 +289,9 @@ function LocationTypeGroup() {
   const hanldePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page);
-      dispatch(getLocationGroupsList(page, PageSize, queryString, searchString));
+      dispatch(
+        getLocationGroupsList(page, PageSize, queryString, searchString)
+      );
       setSelectedLocationTypeGroupList({});
     }
   };
@@ -372,9 +406,9 @@ function LocationTypeGroup() {
                       <BiSearch />
                       <Form.Control
                         type="search"
-                        placeholder="Search"
+                        placeholder={translate("Search")}
                         onChange={(e) => handleSearch(e.target.value)}
-                      // onKeyUp={(e) => setSearchFilter(e.target.value)}
+                        // onKeyUp={(e) => setSearchFilter(e.target.value)}
                       />
                     </Form.Group>
                     <div className="filter-box">
@@ -425,8 +459,10 @@ function LocationTypeGroup() {
                       </div>
                     ) : (
                       <>
-                        {CheckIsItAccessible("add", "locationtype") && (
-                          <CustomizedButton
+                        {
+                          !isExpired
+                          && CheckIsItAccessible("add", "locationtype")
+                          && <CustomizedButton
                             variant=""
                             onClick={() => {
                               setVisibilityAddLocationTypeModel(true);
@@ -434,9 +470,11 @@ function LocationTypeGroup() {
                             icon={addIconColor}
                             name={translate("Add_Location_Type")}
                           />
-                        )}
-                        {CheckIsItAccessible("add", "location") && (
-                          <CustomizedButton
+                        }
+                        {
+                          !isExpired
+                          && CheckIsItAccessible("add", "location")
+                          && <CustomizedButton
                             variant=""
                             onClick={() => {
                               setVisibilityAddLocationModel(true);
@@ -448,9 +486,11 @@ function LocationTypeGroup() {
                             icon={addIconColor}
                             name={translate("Add_Location")}
                           />
-                        )}
-                        {CheckIsItAccessible("add", "locationgroup") && (
-                          <CustomizedButton
+                        }
+                        {
+                          !isExpired
+                          && CheckIsItAccessible("add", "locationgroup")
+                          && <CustomizedButton
                             variant=""
                             className="btn btn-fill"
                             onClick={() =>
@@ -459,7 +499,7 @@ function LocationTypeGroup() {
                             icon={addIconColor}
                             name={translate("Add_Location_Group")}
                           />
-                        )}
+                        }
                       </>
                     )}
                   </div>
@@ -492,28 +532,30 @@ function LocationTypeGroup() {
                           return (
                             <tr key={index}>
                               <td>
-                                <Form.Check
-                                  className="table-check-box"
-                                  aria-label="option 1"
-                                  onChange={(e) => {
-                                    setSelectedLocationTypeGroupList({
-                                      ...selectedLocationTypeGroupList,
-                                      [data.id]: e.target.checked,
-                                    });
-                                    if (e.target.checked) {
-                                      setSelectedLocationTypeGroupCount(
-                                        selectedLocationTypeGroupCount + 1
-                                      );
-                                    } else {
-                                      setSelectedLocationTypeGroupCount(
-                                        selectedLocationTypeGroupCount - 1
-                                      );
+                                {data.disable_action === false && (
+                                  <Form.Check
+                                    className="table-check-box"
+                                    aria-label="option 1"
+                                    onChange={(e) => {
+                                      setSelectedLocationTypeGroupList({
+                                        ...selectedLocationTypeGroupList,
+                                        [data.id]: e.target.checked,
+                                      });
+                                      if (e.target.checked) {
+                                        setSelectedLocationTypeGroupCount(
+                                          selectedLocationTypeGroupCount + 1
+                                        );
+                                      } else {
+                                        setSelectedLocationTypeGroupCount(
+                                          selectedLocationTypeGroupCount - 1
+                                        );
+                                      }
+                                    }}
+                                    checked={
+                                      selectedLocationTypeGroupList[data.id]
                                     }
-                                  }}
-                                  checked={
-                                    selectedLocationTypeGroupList[data.id]
-                                  }
-                                />
+                                  />
+                                )}
                               </td>
                               <td>{data.name}</td>
                               <td>
@@ -558,19 +600,20 @@ function LocationTypeGroup() {
                                       "view",
                                       "locationgroup"
                                     ) && (
-                                        <Dropdown.Item
-                                          href="#"
-                                          onClick={() =>
-                                            showViewLocationTypeGroupModel(data)
-                                          }
-                                        >
-                                          {translate("View")}
-                                        </Dropdown.Item>
-                                      )}
-                                    {CheckIsItAccessible(
-                                      "change",
-                                      "locationgroup"
-                                    ) && (
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() =>
+                                          showViewLocationTypeGroupModel(data)
+                                        }
+                                      >
+                                        {translate("View")}
+                                      </Dropdown.Item>
+                                    )}
+                                    {data.disable_action === false &&
+                                      CheckIsItAccessible(
+                                        "change",
+                                        "locationgroup"
+                                      ) && (
                                         <Dropdown.Item
                                           onClick={() =>
                                             showEditLocationTypeGroupModel(data)
@@ -579,14 +622,17 @@ function LocationTypeGroup() {
                                           {translate("Edit")}
                                         </Dropdown.Item>
                                       )}
-                                    {CheckIsItAccessible(
-                                      "delete",
-                                      "locationgroup"
-                                    ) && (
+                                    {data.disable_action === false &&
+                                      CheckIsItAccessible(
+                                        "delete",
+                                        "locationgroup"
+                                      ) && (
                                         <Dropdown.Item
                                           href="#"
                                           onClick={() =>
-                                            showDeleteLocationTypeGroupModel(data)
+                                            showDeleteLocationTypeGroupModel(
+                                              data
+                                            )
                                           }
                                         >
                                           {translate("Delete")}

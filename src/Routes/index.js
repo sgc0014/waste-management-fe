@@ -38,6 +38,7 @@ import "../Css/Vehicles.css";
 import "../Css/Zones.css";
 import "../Css/ZonesGroups.css";
 import "../Css/ZoneTypes.css";
+import "../Css/container.css";
 
 
 
@@ -75,6 +76,9 @@ const Vehicles = loadable(() => import('../Pages/Vehicles'));
 const ZoneGroups = loadable(() => import('../Pages/ZoneGroups'));
 const ZoneTypes = loadable(() => import('../Pages/ZoneTypes'));
 const Zones = loadable(() => import('../Pages/Zones'));
+const Container = loadable(() => import("../Pages/Container"));
+const ContainerGroup = loadable(() => import("../Pages/ContainerGroup"));
+const ContainerType = loadable(() => import("../Pages/ContainerType"));
 
 
 
@@ -136,6 +140,9 @@ export default function RoutesWrapper() {
           <Route path="/admin/contract" element={<AdminContract />} />
           <Route path="/admin/customFields" element={<CustomFields />} />
           <Route path="/users" element={<Users />} />
+          <Route path="/container" element={<Container />} />
+          <Route path="/containerGroup" element={<ContainerGroup />} />
+          <Route path="/containerType" element={<ContainerType />} />
         </Route>
         <Route element={<PublicRoute isLoggedIn={isLoggedIn} />}>
           <Route index path="/" element={<Login />} />

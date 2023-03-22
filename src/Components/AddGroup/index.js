@@ -142,7 +142,7 @@ const AddGroup = (props) => {
                   <Form.Control
                     type="name"
                     value={locationTypeGroupName}
-                    placeholder="Name_Here"
+                    placeholder={translate("Name_Here")}
                     onChange={(e) => setLocationTypeGroupName(e.target.value)}
                   />
                 </Form.Group>

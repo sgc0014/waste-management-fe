@@ -29,14 +29,14 @@ import "../../Css/LocationTypes.css";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
-import AddLocationTypeModal from './AddLocationTypeModal';
-import EditLocationTypeModal from './EditLocationTypeModal';
-import ViewLocationTypeModel from './ViewLocationTypeModel';
+import AddLocationTypeModal from "./AddLocationTypeModal";
+import EditLocationTypeModal from "./EditLocationTypeModal";
+import ViewLocationTypeModel from "./ViewLocationTypeModel";
 import DeleteAllLocationTypeModel from "./DeleteAllLocationModel";
-import DeleteLocationTypeModel from './DeleteLocationModel';
+import DeleteLocationTypeModel from "./DeleteLocationModel";
 import FilterLocationTypeModel from "./FilterLocationTypeModel";
 import { getAllCustomerNamesList } from "../../Redux/Action/userAction";
-import { isEmpty } from 'lodash';
+import { isEmpty } from "lodash";
 import { translate } from "../../helpers/common";
 
 let PageSize = 10;
@@ -49,9 +49,9 @@ function LocationTypes() {
   const { total = 0, page = 1 } = allLocationType;
 
   const [currentPage, setCurrentPage] = useState(1);
-  const [queryString, setQueryString] = useState("")
-  const [searchString, setSearchString] = useState("")
-  const debouncedSearch = useDebounce(searchString, 600)
+  const [queryString, setQueryString] = useState("");
+  const [searchString, setSearchString] = useState("");
+  const debouncedSearch = useDebounce(searchString, 600);
 
   const [selectAllLocationType, setSelectAllLocationType] = useState(false);
   const [selectedLocationTypeList, setSelectedLocationTypeList] = useState({});
@@ -62,24 +62,42 @@ function LocationTypes() {
   const [filteredCreatedBy, setFilteredCreatedBy] = useState("");
   const [filteredAttribute, setFilteredAttribute] = useState("");
 
-  const [visibilityAddLocationModel, setVisibilityAddLocationModel] = useState(false);
-  const [visibilityLocationGroupModal, setVisibilityLocationGroupModal] = useState(false);
+  const [visibilityAddLocationModel, setVisibilityAddLocationModel] =
+    useState(false);
+  const [visibilityLocationGroupModal, setVisibilityLocationGroupModal] =
+    useState(false);
 
-  const [visibilityAddLocationTypeModal, setVisibilityAddLocationTypeModal] = useState(false);
+  const [visibilityAddLocationTypeModal, setVisibilityAddLocationTypeModal] =
+    useState(false);
   const [addLocationTypeModelBase, setAddLocationTypeModelBase] = useState("");
 
-  const [visibilityEditLocationTypeModal, setVisibilityEditLocationTypeModal] = useState(false);
-  const [locationTypeDetailsForEdit, setLocationTypeDetailsForEdit] = useState({});
-  const [editLocationTypeModelBase, setEditLocationTypeModelBase] = useState("");
+  const [visibilityEditLocationTypeModal, setVisibilityEditLocationTypeModal] =
+    useState(false);
+  const [locationTypeDetailsForEdit, setLocationTypeDetailsForEdit] = useState(
+    {}
+  );
+  const [editLocationTypeModelBase, setEditLocationTypeModelBase] =
+    useState("");
 
-  const [visibilityViewLocationTypeModal, setVisibilityViewLocationTypeModal] = useState(false);
-  const [locationTypeDetailsForView, setLocationTypeDetailsForView] = useState({});
+  const [visibilityViewLocationTypeModal, setVisibilityViewLocationTypeModal] =
+    useState(false);
+  const [locationTypeDetailsForView, setLocationTypeDetailsForView] = useState(
+    {}
+  );
 
-  const [visibilityDeleteLocationTypeModal, setVisibilityDeleteLocationTypeModal] = useState(false);
-  const [locationTypeDetailsForDelete, setLocationTypeDetailsForDelete] = useState({});
-  const [deleteLocationTypeModelBase, setDeleteLocationTypeModelBase] = useState("");
+  const [
+    visibilityDeleteLocationTypeModal,
+    setVisibilityDeleteLocationTypeModal,
+  ] = useState(false);
+  const [locationTypeDetailsForDelete, setLocationTypeDetailsForDelete] =
+    useState({});
+  const [deleteLocationTypeModelBase, setDeleteLocationTypeModelBase] =
+    useState("");
 
-  const [visibilityDeleteAllLocationTypeModal, setVisibilityDeleteAllLocationTypeModal] = useState(false);
+  const [
+    visibilityDeleteAllLocationTypeModal,
+    setVisibilityDeleteAllLocationTypeModal,
+  ] = useState(false);
   const [visibilityEditLocationModel, setVisibilityEditLocationModel] =
     useState(false);
   const [visibilityAddLocationTypeModel, setVisibilityAddLocationTypeModel] =
@@ -87,13 +105,14 @@ function LocationTypes() {
   const [AddLocationBtnType, setAddLocationBtnType] = useState("");
   const [typeModalStatus, setTypeModalStatus] = useState(false);
   const [visibilityDeleteButton, setVisibilityDeleteButton] = useState(false);
-
-
+  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
 
   useEffect(() => {
     const selectedItem = {};
     allLocationType?.results?.forEach((locationTypeDetails) => {
-      selectedItem[locationTypeDetails.id] = selectAllLocationType
+      if (locationTypeDetails.disable_action === false) {
+        selectedItem[locationTypeDetails.id] = selectAllLocationType;
+      }
     });
     setSelectedLocationTypeCount(0);
     setSelectedLocationTypeList(selectedItem);
@@ -108,7 +127,7 @@ function LocationTypes() {
       }
     }
     setSelectedLocationTypeCount(count);
-  }, [selectedLocationTypeList])
+  }, [selectedLocationTypeList]);
 
   useEffect(() => {
     if (successAddLocation.status === 201) {
@@ -127,28 +146,29 @@ function LocationTypes() {
   useEffect(() => {
     dispatch(getLocationTypesList(1, PageSize, queryString, debouncedSearch));
     setSelectedLocationTypeList({});
-  }, [debouncedSearch])
+  }, [debouncedSearch]);
 
   const handleSearch = (search) => {
     let value = search.toLowerCase();
-    setSearchString(value)
-  }
+    setSearchString(value);
+  };
 
   const applyFilter = () => {
-    const selectedCustomersIds = filteredCustomers && filteredCustomers?.map(data => data.id);
+    const selectedCustomersIds =
+      filteredCustomers && filteredCustomers?.map((data) => data.id);
 
     let queryString = "";
     if (filteredCreatedBy !== "") {
-      queryString += '&created_by=' + filteredCreatedBy;
+      queryString += "&created_by=" + filteredCreatedBy;
     }
     if (filteredAttribute !== "") {
-      queryString += '&attribute=' + filteredAttribute;
+      queryString += "&attribute=" + filteredAttribute;
     }
     if (filteredCustomers.length > 0) {
-      queryString += '&customer=' + selectedCustomersIds.join(",");
+      queryString += "&customer=" + selectedCustomersIds.join(",");
     }
 
-    setQueryString(queryString)
+    setQueryString(queryString);
     dispatch(getLocationTypesList(1, PageSize, queryString, searchString));
     setVisibilityFilterModel(false);
     setSelectedLocationTypeList({});
@@ -167,11 +187,11 @@ function LocationTypes() {
 
   const handlePageChange = (page) => {
     if (page !== currentPage) {
-      setCurrentPage(page)
+      setCurrentPage(page);
       dispatch(getLocationTypesList(page, PageSize, queryString, searchString));
       setSelectedLocationTypeList({});
     }
-  }
+  };
 
   return (
     <LayoutContainer>
@@ -290,7 +310,7 @@ function LocationTypes() {
                       <BiSearch />
                       <Form.Control
                         type="search"
-                        placeholder="Search"
+                        placeholder={translate("Search")}
                         onChange={(e) => handleSearch(e.target.value)}
                       />
                     </Form.Group>
@@ -340,8 +360,10 @@ function LocationTypes() {
                       </div>
                     ) : (
                       <>
-                        {CheckIsItAccessible("add", "locationgroup") && (
-                          <CustomizedButton
+                        {
+                          !isExpired
+                          && CheckIsItAccessible("add", "locationgroup")
+                          && <CustomizedButton
                             onClick={() => {
                               setVisibilityFilterModel(false);
                               setVisibilityLocationGroupModal(true);
@@ -349,10 +371,12 @@ function LocationTypes() {
                             icon={addIconColor}
                             name={translate("Add_Group_Type")}
                           />
-                        )}
+                        }
 
-                        {CheckIsItAccessible("add", "location") && (
-                          <CustomizedButton
+                        {
+                          !isExpired
+                          && CheckIsItAccessible("add", "location")
+                          && <CustomizedButton
                             icon={addIconColor}
                             name={translate("Add_Location")}
                             onClick={() => {
@@ -365,9 +389,11 @@ function LocationTypes() {
                               ) && dispatch(getAllCustomerNamesList());
                             }}
                           />
-                        )}
-                        {CheckIsItAccessible("add", "locationtype") ? (
-                          <CustomizedButton
+                        }
+                        {
+                          !isExpired
+                          && CheckIsItAccessible("add", "locationtype")
+                          && <CustomizedButton
                             icon={addIconColor}
                             name={translate("Add_Location_Type")}
                             className="btn btn-fill"
@@ -375,9 +401,7 @@ function LocationTypes() {
                               setVisibilityAddLocationTypeModal(true)
                             }
                           />
-                        ) : (
-                          ""
-                        )}
+                        }
                       </>
                     )}
                   </div>
@@ -410,26 +434,30 @@ function LocationTypes() {
                             <>
                               <tr key={data.id}>
                                 <td>
-                                  <Form.Check
-                                    className="table-check-box"
-                                    aria-label="option 1"
-                                    onChange={(e) => {
-                                      if (e.target.checked) {
-                                        setSelectedLocationTypeCount(
-                                          selectedLocationTypeCount + 1
-                                        );
-                                      } else {
-                                        setSelectedLocationTypeCount(
-                                          selectedLocationTypeCount - 1
-                                        );
+                                  {data.disable_action === false && (
+                                    <Form.Check
+                                      className="table-check-box"
+                                      aria-label="option 1"
+                                      onChange={(e) => {
+                                        if (e.target.checked) {
+                                          setSelectedLocationTypeCount(
+                                            selectedLocationTypeCount + 1
+                                          );
+                                        } else {
+                                          setSelectedLocationTypeCount(
+                                            selectedLocationTypeCount - 1
+                                          );
+                                        }
+                                        setSelectedLocationTypeList({
+                                          ...selectedLocationTypeList,
+                                          [data.id]: e.target.checked,
+                                        });
+                                      }}
+                                      checked={
+                                        selectedLocationTypeList[data.id]
                                       }
-                                      setSelectedLocationTypeList({
-                                        ...selectedLocationTypeList,
-                                        [data.id]: e.target.checked,
-                                      });
-                                    }}
-                                    checked={selectedLocationTypeList[data.id]}
-                                  />
+                                    />
+                                  )}
                                 </td>
                                 <td>{data.name}</td>
                                 <td>{data.attribute}</td>
@@ -459,26 +487,29 @@ function LocationTypes() {
                                         "view",
                                         "locationtype"
                                       ) && (
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            setVisibilityViewLocationTypeModal(
+                                              true
+                                            );
+                                            setLocationTypeDetailsForView(data);
+                                          }}
+                                        >
+                                          {translate("View")}
+                                        </Dropdown.Item>
+                                      )}
+                                      {data.disable_action === false &&
+                                        CheckIsItAccessible(
+                                          "change",
+                                          "locationtype"
+                                        ) && (
                                           <Dropdown.Item
                                             href="#"
                                             onClick={() => {
-                                              setVisibilityViewLocationTypeModal(
-                                                true
+                                              setLocationTypeDetailsForEdit(
+                                                data
                                               );
-                                              setLocationTypeDetailsForView(data);
-                                            }}
-                                          >
-                                            {translate("View")}
-                                          </Dropdown.Item>
-                                        )}
-                                      {CheckIsItAccessible(
-                                        "change",
-                                        "locationtype"
-                                      ) && (
-                                          <Dropdown.Item
-                                            href="#"
-                                            onClick={() => {
-                                              setLocationTypeDetailsForEdit(data);
                                               setVisibilityEditLocationTypeModal(
                                                 true
                                               );
@@ -487,10 +518,11 @@ function LocationTypes() {
                                             {translate("Edit")}
                                           </Dropdown.Item>
                                         )}
-                                      {CheckIsItAccessible(
-                                        "delete",
-                                        "locationtype"
-                                      ) && (
+                                      {data.disable_action === false &&
+                                        CheckIsItAccessible(
+                                          "delete",
+                                          "locationtype"
+                                        ) && (
                                           <Dropdown.Item
                                             href="#"
                                             onClick={() => {

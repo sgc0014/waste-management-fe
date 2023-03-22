@@ -33,7 +33,7 @@ export const ZoneGroupList = ({
             <th>{translate("DESCRIPTION")}</th>
             <th>{translate("Grouped_zones")}</th>
             <th>{translate("CREATED_BY")}</th>
-            <th>{translate("CREATED _AT")}</th>
+            <th>{translate("CREATED_AT")}</th>
             <th>{translate("Actions")}</th>
           </tr>
         </thead>
@@ -43,12 +43,14 @@ export const ZoneGroupList = ({
               <>
                 <tr>
                   <td>
-                    <Form.Check
-                      className="table-check-box"
-                      aria-label="option 1"
-                      onChange={(e) => handleSingleChecked(e, data.id)}
-                      checked={CheckboxList[data.id]}
-                    />
+                    {data.disable_action === false && (
+                      <Form.Check
+                        className="table-check-box"
+                        aria-label="option 1"
+                        onChange={(e) => handleSingleChecked(e, data.id)}
+                        checked={CheckboxList[data.id]}
+                      />
+                    )}
                   </td>
                   <td>{data.name}</td>
                   <td>
