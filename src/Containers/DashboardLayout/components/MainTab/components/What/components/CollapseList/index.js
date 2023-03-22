@@ -117,8 +117,8 @@ const CollapseList = ({
               data
                 .filter((el) =>
                   el?.name
-                    ? el?.name.toLowerCase().includes(search.toLowerCase())
-                    : el.toLowerCase().includes(search.toLowerCase())
+                    ? el?.name.toLowerCase().startsWith(search.toLowerCase())
+                    : el.toLowerCase().startsWith(search.toLowerCase())
                 )
                 .map((vechile) => {
                   const selected = selectedData.includes(
@@ -203,13 +203,12 @@ const CollapseList = ({
                   color={parentSelected ? "success.main" : "grey1.main"}
                 >
                   {selectedData.length > 0
-                    ? `(${
-                        showSelected
-                          ? selectedData &&
-                            showSelected &&
-                            findSelectedName(selectedData)
-                          : selectedData.length
-                      })`
+                    ? `(${showSelected
+                      ? selectedData &&
+                      showSelected &&
+                      findSelectedName(selectedData)
+                      : selectedData.length
+                    })`
                     : ""}
                 </Typography1>
               </Typography3>
