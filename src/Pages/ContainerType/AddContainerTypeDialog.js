@@ -5,14 +5,15 @@ import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSel
 import { translate } from "../../helpers/common";
 import { useDispatch, useSelector } from "react-redux";
 import {
-  Add_CONTAINER_TYPE,
-  GET_ALL_CONTAINER_POSITION,
   GET_ALL_CONTAINER_TYPE_SUCCESS,
+  GET_CONTAINER_MANUFACTURE,
+  GET_CONTAINER_SHAPE,
 } from "../../Redux/Action/types";
 import {
   AddContainerType,
   getAllContainer,
-  getAllContainerPostion,
+  getContainerShape,
+  getContainerManufacture,
 } from "../../API/Container/ContainerType";
 import { toast } from "react-toastify";
 import { validateContainerTypeDetails } from "../../helpers/Validation";
@@ -21,15 +22,46 @@ export const AddContainerTypeDialog = (props) => {
   const dispatch = useDispatch();
   const [form, setForm] = useState({ name: "", capacity: "" });
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
-  const { getAllContainerPosition } = useSelector(
-    (state) => state.containerReducer
-  );
+  const { getAllContainerPosition, conatinerManufacture, containerShape } =
+    useSelector((state) => state.containerReducer);
   const [customerGroups, setCustomerGroups] = useState([]);
   const [positionGroups, setPositionGroups] = useState([]);
+  const [selectedContainerShape, setSelectedContainerShape] = useState([]);
+  const [selectedContainerManufacture, setSelectedContainerManufacture] =
+    useState([]);
   const [disableSave, setDisableSave] = useState(false);
 
   const onHandleChange = (name, value) => {
     setForm({ ...form, [name]: value });
+  };
+  useEffect(() => {
+    setData();
+  }, []);
+  const setData = () => {
+    if (!containerShape?.length) {
+      getContainerShape()
+        .then((result) => {
+          dispatch({
+            type: GET_CONTAINER_SHAPE,
+            payload: result?.data?.results,
+          });
+        })
+        .catch((error) =>
+          toast.error("Something went wrong. Please try again!!")
+        );
+    }
+    if (!conatinerManufacture?.length) {
+      getContainerManufacture()
+        .then((result) => {
+          dispatch({
+            type: GET_CONTAINER_MANUFACTURE,
+            payload: result?.data?.results,
+          });
+        })
+        .catch((error) =>
+          toast.error("Something went wrong. Please try again!!")
+        );
+    }
   };
 
   const getAllContainerTypeList = () => {
@@ -105,6 +137,18 @@ export const AddContainerTypeDialog = (props) => {
     setForm({ ...form, ["position"]: positionIds?.toString() });
   };
 
+  const handleAssignContainerShape = (selectedPositionList = []) => {
+    setSelectedContainerShape(selectedPositionList);
+    const ID = containerShape.map((item) => item.id);
+    setForm({ ...form, ["container_shape"]: ID?.[0] });
+  };
+
+  const handleAssignContainerManufacture = (selectedPositionList = []) => {
+    setSelectedContainerManufacture(selectedPositionList);
+    const ID = containerShape.map((item) => item.id);
+    setForm({ ...form, ["container_manufacture"]: ID?.[0] });
+  };
+
   return (
     <div
       role="dialog"
@@ -126,29 +170,28 @@ export const AddContainerTypeDialog = (props) => {
           <div className="modal-body">
             <form className="">
               <div className="row">
-                <div className="col-lg-6">
-                  <div className="mb-3">
-                    <label className="form-label" for="">
-                      Container Type Name{" "}
-                      <span className="require-star">*</span>{" "}
-                    </label>
-                    <input
-                      name="name"
-                      placeholder="Name Here"
-                      type="text"
-                      id=""
-                      className="form-control"
-                      value={form?.name}
-                      onChange={(e) =>
-                        onHandleChange(e?.target?.name, e?.target?.value)
-                      }
-                    />
-                  </div>
-                </div>
-
                 <div className="row">
                   <div className="col-lg-6">
-                    <Col lg={12} className="my-3">
+                    <div className="mb-3">
+                      <label className="form-label" for="">
+                        Container Type Name{" "}
+                        <span className="require-star">*</span>{" "}
+                      </label>
+                      <input
+                        name="name"
+                        placeholder="Name Here"
+                        type="text"
+                        id=""
+                        className="form-control"
+                        value={form?.name}
+                        onChange={(e) =>
+                          onHandleChange(e?.target?.name, e?.target?.value)
+                        }
+                      />
+                    </div>
+                  </div>
+                  <div className="col-lg-6">
+                    <Col lg={12} className="mb-3">
                       <Form.Label>Container Position</Form.Label>
                       <CustomMultiSelect
                         options={getAllContainerPosition}
@@ -158,24 +201,45 @@ export const AddContainerTypeDialog = (props) => {
                         onRemove={(data) => handleAssignPosition(data)}
                       />
                     </Col>
-                    {/* <label className="form-label" for="">
-                        Container Position{" "}
-                        <span className="require-star">*</span>{" "}
-                      </label>
-                      <input
-                        name="position"
-                        placeholder="Name Here"
-                        type="text"
-                        id=""
-                        className="form-control"
-                        value={form?.position}
-                        onChange={(e) =>
-                          onHandleChange(e?.target?.name, e?.target?.value)
-                        }
-                      /> */}
                   </div>
+                </div>
+
+                <div className="row">
                   <div className="col-lg-6">
-                    <div className="mb-3">
+                    <div className="my-3">
+                      <Form.Label>Container Shape</Form.Label>
+                      <CustomMultiSelect
+                        options={containerShape}
+                        displayValue={"title"}
+                        selectedValues={selectedContainerShape}
+                        onSelect={(data) => handleAssignContainerShape(data)}
+                        onRemove={(data) => handleAssignContainerShape(data)}
+                        singleSelect
+                      />
+                    </div>
+                  </div>
+
+                  <div className="col-lg-6">
+                    <Col lg={12} className="my-3">
+                      <Form.Label>Manufacture</Form.Label>
+                      <CustomMultiSelect
+                        options={conatinerManufacture}
+                        displayValue={"title"}
+                        selectedValues={selectedContainerManufacture}
+                        onSelect={(data) =>
+                          handleAssignContainerManufacture(data)
+                        }
+                        onRemove={(data) =>
+                          handleAssignContainerManufacture(data)
+                        }
+                        singleSelect
+                      />
+                    </Col>
+                  </div>
+                </div>
+                <div className="row">
+                  <div className="col-lg-6">
+                    <div className="my-3">
                       <label className="form-label" for="">
                         Container Capacity
                         <span className="require-star">*</span>{" "}
@@ -193,24 +257,11 @@ export const AddContainerTypeDialog = (props) => {
                       />
                     </div>
                   </div>
-                </div>
-                <div className="row">
+
                   <div className="col-lg-6">
-                    <Col lg={12} className="my-3">
-                      <Form.Label>Manufacture</Form.Label>
-                      <CustomMultiSelect
-                        // options={getAllContainerPosition}
-                        displayValue={"title"}
-                        selectedValues={positionGroups}
-                        // onSelect={(data) => handleAssignPosition(data)}
-                        // onRemove={(data) => handleAssignPosition(data)}
-                      />
-                    </Col>
-                  </div>
-                  <div className="col-lg-6">
-                    <div className="mb-3">
+                    <div className="my-3">
                       <label className="form-label" for="">
-                        Container Height
+                        Container Height(Meter)
                         <span className="require-star">*</span>{" "}
                       </label>
                       <input
@@ -219,38 +270,38 @@ export const AddContainerTypeDialog = (props) => {
                         type="number"
                         id=""
                         className="form-control"
-                        // value={form?.capacity}
-                        // onChange={(e) =>
-                        //   onHandleChange(e?.target?.name, e?.target?.value)
-                        // }
+                        value={form?.container_height}
+                        onChange={(e) =>
+                          onHandleChange(e?.target?.name, e?.target?.value)
+                        }
                       />
                     </div>
                   </div>
                 </div>
                 <div className="row">
                   <div className="col-lg-6">
-                    <div className="mb-3">
+                    <div className="my-3">
                       <label className="form-label" for="">
-                        Container Volume
+                        Container Volume(Liter)
                         <span className="require-star">*</span>{" "}
                       </label>
                       <input
-                        name="container_volumn"
-                        placeholder="Container Volumn Here"
+                        name="container_volume"
+                        placeholder="Container Volume Here"
                         type="number"
                         id=""
                         className="form-control"
-                        // value={form?.capacity}
-                        // onChange={(e) =>
-                        //   onHandleChange(e?.target?.name, e?.target?.value)
-                        // }
+                        value={form?.container_volume}
+                        onChange={(e) =>
+                          onHandleChange(e?.target?.name, e?.target?.value)
+                        }
                       />
                     </div>
                   </div>
                   <div className="col-lg-6">
-                    <div className="mb-3">
+                    <div className="my-3">
                       <label className="form-label" for="">
-                        Container Weight
+                        Container Weight(Kilograms )
                         <span className="require-star">*</span>{" "}
                       </label>
                       <input
@@ -259,24 +310,12 @@ export const AddContainerTypeDialog = (props) => {
                         type="number"
                         id=""
                         className="form-control"
-                        // value={form?.capacity}
-                        // onChange={(e) =>
-                        //   onHandleChange(e?.target?.name, e?.target?.value)
-                        // }
+                        value={form?.container_weight}
+                        onChange={(e) =>
+                          onHandleChange(e?.target?.name, e?.target?.value)
+                        }
                       />
                     </div>
-                  </div>
-                </div>
-                <div className="col-lg-12">
-                  <div className="mb-3">
-                    <Form.Label>Container Shape</Form.Label>
-                    <CustomMultiSelect
-                      // options={getAllContainerPosition}
-                      displayValue={"title"}
-                      selectedValues={positionGroups}
-                      // onSelect={(data) => handleAssignPosition(data)}
-                      // onRemove={(data) => handleAssignPosition(data)}
-                    />
                   </div>
                 </div>
                 <div className="col-lg-12">

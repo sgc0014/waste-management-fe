@@ -26,6 +26,7 @@ export const getTranslate = (text) => {
 
 export const translate=(val)=>{
     let stringData = ReactDOMServer?.renderToString(getTranslate(val));
+    stringData = stringData.replace("&amp;","&");
     let output=""
     if(stringData){
       output=stringData?.split("<p>")?.[1]?.split("</p>")?.[0]

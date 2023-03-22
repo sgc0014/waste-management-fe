@@ -391,7 +391,7 @@ function LocationTypes() {
                           />
                         }
                         {
-                          isExpired
+                          !isExpired
                           && CheckIsItAccessible("add", "locationtype")
                           && <CustomizedButton
                             icon={addIconColor}
