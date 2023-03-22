@@ -155,8 +155,8 @@ function MainTab({ toggleExpand, expand,
           >
             <Typography1 isFavorite={favoriteSelected}>
               {favoriteSelected
-                ? translate("Edit_Favorite")
-                : translate("Add_to_Favorites")}
+                ? translate("Edit Favorite")
+                : translate("Add to Favorites")}
             </Typography1>
           </FavoriteButton>
           {/* <Form.Select

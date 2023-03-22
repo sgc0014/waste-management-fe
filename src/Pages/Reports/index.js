@@ -113,7 +113,7 @@ export default function EnhancedTable() {
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('Lift_ID'),
+      label: translate('Lift ID'),
       visible: true,
       sortKey: 'LIFT_ID'
     },
@@ -122,7 +122,7 @@ export default function EnhancedTable() {
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('License_Plate_ID'),
+      label: translate('License Plate ID'),
       visible: true,
       sortKey: 'LICENSE_PLATE_ID'
     },
@@ -131,7 +131,7 @@ export default function EnhancedTable() {
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('Event_Start'),
+      label: translate('Event Start'),
       visible: true,
       sortKey: 'EVENT_START'
 
@@ -141,7 +141,7 @@ export default function EnhancedTable() {
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('Event_End'),
+      label: translate('Event End'),
       visible: true,
       sortKey: 'EVENT_END'
     },
@@ -173,7 +173,7 @@ export default function EnhancedTable() {
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('Total_Bins'),
+      label: translate('Total Bins'),
       visible: true,
       sortKey: 'TOTAL_BINS'
 
@@ -207,7 +207,9 @@ export default function EnhancedTable() {
     selectedCapacityOptions,
     selectedMeasures,
     selectBinPositionOptions,
-    group_by
+    group_by,
+    selectLiftTypeOptions,
+    selectLiftStatusOptions
   } = useSelector((state) => state.filterReducer);
 
 
@@ -247,6 +249,12 @@ export default function EnhancedTable() {
       : undefined;
     const finalShowPosition = !!selectBinPositionOptions.length
       ? selectBinPositionOptions.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+    const finalLiftStatus = !!selectLiftStatusOptions.length
+      ? selectLiftStatusOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
+      : undefined;
+    const finalLiftType = !!selectLiftTypeOptions.length
+      ? selectLiftTypeOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
       : undefined;
     const params = {
       bin_type: 'Waste_Bin_Lift',
@@ -290,7 +298,13 @@ export default function EnhancedTable() {
 
       show_only_size: finalShowSize ? "'" + finalShowSize + "'" : undefined,
 
-      group_by: group_by ? group_by?.value : undefined
+      group_by: group_by ? group_by?.value : undefined,
+      selectLiftStatusOptions:
+        !!selectLiftStatusOptions.length ? selectLiftStatusOptions.join(':') : undefined,
+      selectLiftTypeOptions:
+        !!selectLiftTypeOptions.length ? selectLiftTypeOptions.join(':') : undefined,
+      lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined,
+      lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined
     };
 
     return params;
@@ -680,7 +694,7 @@ export function EnhancedTableToolbar(props) {
           <Tab label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 1} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Main_Reports")}</Typography>
+              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Main Reports")}</Typography>
             </Box>
 
           } />
@@ -694,12 +708,10 @@ export function EnhancedTableToolbar(props) {
       </Box>
       {/* <FormGroup>
         <Stack direction="row" spacing={1} alignItems="center">
-          <Typography fontSize={'small'}> {translate("Summary_Reports")}</Typography>
 
           <CustomSwitch checked={detailedReports} onChange={() => {
             setDetailedReports(!detailedReports)
           }} inputProps={{ 'aria-label': 'ant design' }} />
-          <Typography fontSize={'small'}> {translate("Detailed_Reports")}</Typography>
 
         </Stack>
       </FormGroup> */}
@@ -712,7 +724,7 @@ export function EnhancedTableToolbar(props) {
       </Box>
       {!hidePageEvents && <FormGroup>
         <Stack direction="row" spacing={1} alignItems="center">
-          <Typography fontSize={'small'}> {translate("Page_events")}</Typography>
+          <Typography fontSize={'small'}> {translate("Page events")}</Typography>
 
           <CustomSwitch checked={
             tabValue === 0 ?
@@ -729,7 +741,7 @@ export function EnhancedTableToolbar(props) {
                 setAllEvents3(!allEvents3)
 
           }} inputProps={{ 'aria-label': 'ant design' }} />
-          <Typography fontSize={'small'}> {translate("All_events")}</Typography>
+          <Typography fontSize={'small'}> {translate("All events")}</Typography>
 
 
         </Stack>
@@ -1056,13 +1068,13 @@ export function TreeTable(props) {
               <Table>
                 <TableHead>
                   <TableRow>
-                    <TableCell>{translate("Lift_Status")}</TableCell>
+                    <TableCell>{translate("Lift Status")}</TableCell>
                     <TableCell>{translate("Position")}</TableCell>
                     <TableCell>{translate("Capacity")}</TableCell>
                     <TableCell>{translate("Color")}</TableCell>
                     <TableCell>{translate("Size")}</TableCell>
-                    <TableCell>{translate("Category_Picture_Url")}</TableCell>
-                    <TableCell>{translate("Category_Video_Url")}</TableCell>
+                    <TableCell>{translate("Category Picture Url")}</TableCell>
+                    <TableCell>{translate("Category Video Url")}</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>

@@ -132,22 +132,22 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
   });
   const calendarChip = [
     {
-      name: 'Exact_Dates'
+      name: 'Exact Dates'
     },
     {
-      name: 'Last_Day',
+      name: 'Last Day',
       value: [moment().subtract(1, 'days'), moment()]
     },
     {
-      name: 'Last_7_Days',
+      name: 'Last 7 Days',
       value: [moment().subtract(7, 'days'), moment()]
     },
     {
-      name: 'Last_14_Days',
+      name: 'Last 14 Days',
       value: [moment().subtract(14, 'days'), moment()]
     },
     {
-      name: 'Last_30_Days',
+      name: 'Last 30 Days',
       value: [moment().subtract(30, 'days'), moment()]
     }
   ];
@@ -234,8 +234,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
   return (
     <Box>
       <StyledTabs value={value} onChange={handleChange}>
-        <StyledTab label={
-          translate("Choose_Start_End_Date")} />
+        <StyledTab label={translate("Choose Start End Date")} />
         <StyledTab label={translate("Compare")} />
       </StyledTabs>
       {
@@ -345,7 +344,7 @@ const Week2Typo = styled(MuiTypography, {
 const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedRange, handleSetSelectedRange, defaultDateFrom, defaultDateTo, stateIsFlexible }) => {
   const dates = [
     {
-      name: 'Last_Week',
+      name: 'Last Week',
       defaultDateFrom: moment().subtract(1, 'weeks').startOf('week').format('YYYY-MM-DD'),
       defaultDateTo: moment().subtract(1, 'weeks').endOf('week').format('YYYY-MM-DD'),
       dateFrom: moment().startOf('weeks').format('YYYY-MM-DD'),
@@ -353,7 +352,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
 
     },
     {
-      name: 'Last_Month',
+      name: 'Last Month',
       defaultDateFrom: moment().subtract(1, 'month').startOf('month').format('YYYY-MM-DD'),
       defaultDateTo: moment().subtract(1, 'month').endOf('month').format('YYYY-MM-DD'),
       dateFrom: moment().startOf('month').format('YYYY-MM-DD'),
@@ -370,7 +369,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
 
     },
     {
-      name: 'Last_Year',
+      name: 'Last Year',
       defaultDateFrom: moment().subtract(1, 'year').startOf('year').format('YYYY-MM-DD'),
       defaultDateTo: moment().subtract(1, 'year').endOf('year').format('YYYY-MM-DD'),
       dateFrom: moment().startOf('year').format('YYYY-MM-DD'),
@@ -547,7 +546,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
       {
       }
       <Box p={'21px 0'}>
-        <Typography>{translate("Choose_dates_to_compare_with")}</Typography>
+        <Typography>{translate("Choose dates to compare with")}</Typography>
       </Box>
       <Box p={'10px 0'} display={'flex'} gap={'27px'}>
         {dates.map((date) => (

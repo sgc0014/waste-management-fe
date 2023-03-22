@@ -46,7 +46,7 @@ const CollapseList = ({
   handleSetTab,
   data,
   handleAddParentData,
-  handleRemoveParentData,
+  handleRemoveParentData = null,
   parentSelected
 }) => {
   const [search, setSearch] = useState('')
@@ -228,7 +228,7 @@ const CollapseList = ({
               >
                 <AddIcon />
               </IconButton>
-              <IconButton
+              {handleRemoveParentData && <IconButton
                 onClick={() => {
                   handleRemoveParentData()
                 }}
@@ -240,7 +240,7 @@ const CollapseList = ({
                 }}
               >
                 <RemoveIcon />
-              </IconButton>
+              </IconButton>}
             </Box>
           </Box>
         </Box>

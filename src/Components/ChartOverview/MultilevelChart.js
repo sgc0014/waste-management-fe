@@ -184,7 +184,7 @@ export default function MultilevelPieChart({
         </MuiTypography>
         <MuiTypography variant="h5">{total}</MuiTypography>
         {(average !== null) && <Typography1 average={average} variant="h5">{'('}{average}{'%)'}</Typography1>}
-        {(average !== null) && (current !== null) && <Typography2>{translate(`Average_per_day`)}{' : '}<span style={{ fontWeight: 500 }}>{current}</span></Typography2>}
+        {(average !== null) && (current !== null) && <Typography2>{translate(`Average per day`)}{' : '}<span style={{ fontWeight: 500 }}>{current}</span></Typography2>}
         <MuiTypography variant="body2" color="text.secondary">
           {filter && !!filter.length ? translate(`From ${filter}`) : ''}
 
@@ -246,10 +246,10 @@ export default function MultilevelPieChart({
 
       >
         <Box sx={{ p: 1 }}>
-          <MuiTypography sx={{ p: 2 }}>{translate("Filter_Option")}</MuiTypography>
+          <MuiTypography sx={{ p: 2 }}>{translate("Filter Option")}</MuiTypography>
 
           <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-            <FormLabel>{filterTitle ?? translate('Select_Graph')}</FormLabel>
+            <FormLabel>{filterTitle ?? translate('Select Graph')}</FormLabel>
             <Select
               multiple
               displayEmpty

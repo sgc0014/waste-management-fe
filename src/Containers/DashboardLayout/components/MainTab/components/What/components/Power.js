@@ -20,12 +20,12 @@ const PowerComponent = () => {
     {
       name: 'totalVechile',
       value: totalVechile,
-      label: 'Total_Vehicle'
+      label: 'Total Vehicle'
     },
     {
       name: 'vechilePerformance',
       value: vechilePerformance,
-      label: 'Vehicle_Performance'
+      label: 'Vehicle Performance'
     }
   ]
   const handleReset = () => {

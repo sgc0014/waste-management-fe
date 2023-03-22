@@ -119,7 +119,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
                 {translate("Location")}
               </Typography2>
             ) : (
-              <Typography1 color="black">{translate("Search_Destination")}</Typography1>
+              <Typography1 color="black">{translate("Search Destination")}</Typography1>
             )}
           </Box>
         )}

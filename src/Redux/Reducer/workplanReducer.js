@@ -80,8 +80,14 @@ const initialState = {
   containers_quote: 0,
   workplanList: [],
   selectedWorkplan: null,
-  name: 'Workplan 0'
-
+  name: 'Workplan 0',
+  type: 'truck',
+  "lifts_quote": 0,
+  "bins_quote": 0,
+  "disposal_city": [],
+  "disposal_zone": [],
+  "driver": null,
+  "container_alarm": "Offline"
 
 };
 
