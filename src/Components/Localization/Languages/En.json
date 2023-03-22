@@ -156,9 +156,9 @@
   "Last Month": "Last Month",
   "Last Year": "Last Year",
   "From Exact Dates": "From Exact Dates",
-  "Exact Dates":"Exact Dates",
+  "Exact Dates": "Exact Dates",
   "Last Day": "Last Day",
-  "Last 7 Days":"Last 7 Days",
+  "Last 7 Days": "Last 7 Days",
   "Last 14 Days": "Last 14 Days",
   "Last 30 Days": "Last 30 Days",
   "From Last Day": "From Last Day",
@@ -249,7 +249,7 @@
   "Save to favorite Power Filter": "Save to favorite Power Filter",
   "Save to Favorite Dashboard": "Save to Favorite Dashboard",
   "Dashboard": "Dashboard",
-  "DASHBOARD":"DASHBOARD",
+  "DASHBOARD": "DASHBOARD",
   "Favorite": "Favorite",
   "Average Bin": "Average Bin",
   "Avg": "Average",
@@ -536,5 +536,7 @@
   "Previous": "Previous",
   "Next": "Next",
   "Attribute": "Attribute",
-  "Drag_the_map_marker_to_point_location._Address_field_given_above__can_be_used_to_search_location.": "Drag the map marker to point location. Address field given above can be used to search location."
+  "Drag_the_map_marker_to_point_location._Address_field_given_above__can_be_used_to_search_location.": "Drag the map marker to point location. Address field given above can be used to search location.",
+  "Main Reports": "Main Reports",
+  "EVENT_ID":"EVENT_ID"
 }
