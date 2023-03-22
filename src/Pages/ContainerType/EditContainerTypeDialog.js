@@ -127,7 +127,7 @@ export const EditContainerTypeDialog = (props) => {
       role="dialog"
       aria-modal="true"
       className="popblock fade new-wastemgmt-model modal show"
-      tabindex="-1"
+      tabIndex="-1"
     >
       <div className="modal-dialog">
         <div className="modal-content">

@@ -158,7 +158,7 @@
   "Last_7_Days": "ימים אחרונים 7",
   "Last_14_Days": "ימים אחרונים 14",
   "Last_30_Days": "ימים אחרונים 30",
-  "From_Exact_Dates": "תאריך מדויק",
+  "From Exact Dates": "תאריך מדויק",
   "From_Last_Day": "מיום קודם",
   "From_Last_7_Days": "מ7 ימים אחרונים",
   "From_Last_14_Days": "מ14 ימים אחרונים",
@@ -465,5 +465,12 @@
   "Previous": "הקודם",
   "Next": "הבא",
   "Attribute": "מאפיין",
-  "Drag_the_map_marker_to_point_location._Address_field_given_above__can_be_used_to_search_location.": "גרור את סמן המפה לנקודת המיקום. שדה הכתובת יכול לשמש עבור חיפוש מיקום"
+  "Drag_the_map_marker_to_point_location._Address_field_given_above__can_be_used_to_search_location.": "גרור את סמן המפה לנקודת המיקום. שדה הכתובת יכול לשמש עבור חיפוש מיקום",
+  "Zone_Types": "Zone Types",
+  "Zone_Groups": "Zone Groups",
+  "Location_Types": "Location Types",
+  "Zone_Group": "Zone Group",
+  "Customer_Types": "Customer Types",
+  "cities": "cities",
+  "Vehicle_Groups": "Vehicle Groups"
 }
