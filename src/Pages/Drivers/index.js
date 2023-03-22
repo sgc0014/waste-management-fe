@@ -49,6 +49,7 @@ import { translate } from "../../helpers/common";
 let PageSize = 10;
 
 function Drivers() {
+  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
   const dispatch = useDispatch();
   const browserLocation = useLocation();
   const { allCustomer } = useSelector((state) => state.userReducer);
@@ -174,9 +175,10 @@ function Drivers() {
     } else {
       EditDriverCustomer?.map((data) => tempCusomer.push(data.id));
     }
-    if (tempCusomer.length) {
-      DriverData.customer = tempCusomer;
-    }
+    DriverData["customer"] = tempCusomer;
+    // if (tempCusomer.length) {
+    //   DriverData.customer = tempCusomer;
+    // }
     setEditDriverModalShow(false);
     setViewDriverModalShow(false);
     dispatch(updateSingleDriver(id, DriverData));
@@ -445,12 +447,14 @@ function Drivers() {
   const handleAllChange = (e) => {
     let newDatas = [];
     allDrivers?.results?.forEach((data) => {
-      if (CheckboxList.length > 0) {
-        newDatas = CheckboxList?.forEach((Checkbox) => {
-          return { ...Checkbox, [data.id]: e.target.checked };
-        });
-      } else {
-        newDatas = { ...newDatas, [data.id]: e.target.checked };
+      if (data.disable_action === false) {
+        if (CheckboxList.length > 0) {
+          newDatas = CheckboxList?.forEach((Checkbox) => {
+            return { ...Checkbox, [data.id]: e.target.checked };
+          });
+        } else {
+          newDatas = { ...newDatas, [data.id]: e.target.checked };
+        }
       }
     });
     setCheckboxList(newDatas);
@@ -766,25 +770,26 @@ function Drivers() {
                         </Button>
                       </div>
                     ) : (
-                      CheckIsItAccessible("add", "driver") && (
-                        <Button
-                          variant=""
-                          className="btn btn-fill"
-                          onClick={() => {
-                            addDriverHandleShow();
-                            setDriverData({
-                              email: "",
-                              first_name: "",
-                              last_name: "",
-                              phone: "",
-                              work_status: "Off Work",
-                              vehicle: [],
-                            });
-                          }}
-                        >
-                          <MdOutlineAdd /> {translate("Add_Driver")}
-                        </Button>
-                      )
+                      !isExpired
+                      && CheckIsItAccessible("add", "driver")
+                      && <Button
+                        variant=""
+                        className="btn btn-fill"
+                        onClick={() => {
+                          addDriverHandleShow();
+                          setDriverData({
+                            email: "",
+                            first_name: "",
+                            last_name: "",
+                            phone: "",
+                            work_status: "Off Work",
+                            vehicle: [],
+                          });
+                        }}
+                      >
+                        <MdOutlineAdd /> Add Driver
+                      </Button>
+
                     )}
 
                     <Modal
@@ -988,14 +993,16 @@ function Drivers() {
                           <>
                             <tr>
                               <td>
-                                <Form.Check
-                                  className="table-check-box"
-                                  aria-label="option 1"
-                                  onChange={(e) =>
-                                    handleSingleChecked(e, data.id)
-                                  }
-                                  checked={CheckboxList[data.id]}
-                                />
+                                {data.disable_action === false && (
+                                  <Form.Check
+                                    className="table-check-box"
+                                    aria-label="option 1"
+                                    onChange={(e) =>
+                                      handleSingleChecked(e, data.id)
+                                    }
+                                    checked={CheckboxList[data.id]}
+                                  />
+                                )}
                               </td>
                               <td>
                                 <p className="driver-name">

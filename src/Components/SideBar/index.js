@@ -25,6 +25,7 @@ import listicon4_inactive from "../../../src/assets/images/listicon4_inactive.sv
 import listicon5 from "../../../src/assets/images/location.svg";
 import listicon6 from "../../../src/assets/images/groups.svg";
 import listicon7 from "../../../src/assets/images/car.svg";
+import listicon15 from "../../../src/assets/images/delete-sidebar-icon.svg";
 import listicon8 from "../../../src/assets/images/objects.svg";
 import listicon9 from "../../../src/assets/images/cities.svg";
 import setting from "../../assets/images/settings.svg";
@@ -183,6 +184,7 @@ const SideBar = () => {
       if (path.includes("location") || path.includes("zone")) return "0";
       if (path.includes("customer")) return "1";
       if (path.includes("vehicle") || path.includes("driver")) return "2";
+      if (path.includes("container") ) return "3";
       else return null;
     } else if (key === "OBJECTS") {
       if (path.includes("object")) return "0";
@@ -1071,6 +1073,52 @@ const SideBar = () => {
                                   ) : (
                                     ""
                                   )}
+                                  <Accordion.Item eventKey="3">
+                                    <Accordion.Header>
+                                      <img src={listicon15} style={{height:"14px"}} alt="" />
+                                      Containers
+                                    </Accordion.Header>
+                                    <Accordion.Body>
+                                      <Nav className="">
+                                          <Nav.Link
+                                            onClick={() =>
+                                              navigate("/container")
+                                            }
+                                            className={
+                                              path === "/container"
+                                                ? "active"
+                                                : ""
+                                            }
+                                          >
+                                            Containers
+                                          </Nav.Link>
+                                          <Nav.Link
+                                            onClick={() =>
+                                              navigate("/containerType")
+                                            }
+                                            className={
+                                              path === "/containerType"
+                                                ? "active"
+                                                : ""
+                                            }
+                                          >
+                                            Container Types
+                                          </Nav.Link>
+                                          <Nav.Link
+                                            onClick={() =>
+                                              navigate("/containerGroup")
+                                            }
+                                            className={
+                                              path === "/containerGroup"
+                                                ? "active"
+                                                : ""
+                                            }
+                                          >
+                                            Contrainer Groups
+                                          </Nav.Link>
+                                      </Nav>
+                                    </Accordion.Body>
+                                  </Accordion.Item>
                                 </Accordion>
                               </div>
                               {(CheckIsItAccessible("view", "object") ||

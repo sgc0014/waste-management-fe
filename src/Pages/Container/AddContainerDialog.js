@@ -1,0 +1,559 @@
+import React, { useEffect, useState } from "react";
+import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
+import { useDispatch, useSelector } from "react-redux";
+import { Col, Form } from "react-bootstrap";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
+import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
+import { addContainer, getAllContainers } from "../../API/Container/Container";
+import { toast } from "react-toastify";
+import { translate } from "../../helpers/common";
+import { GET_ALL_CONTAINER_SUCCESS } from "../../Redux/Action/types";
+import { validateContainerDetails } from "../../helpers/Validation";
+
+export const AddContainerDialog = (props) => {
+  const [coords, setCoords] = useState({});
+  const [form, setForm] = useState({
+    container_id: "",
+    sensor_id: "",
+    container_type: null,
+    city: null,
+    zone: null,
+    location: null,
+    waste_fraction: null,
+    address: "",
+    collection_day: [],
+  });
+  const [address, setAddress] = useState("");
+  const [geofenceRadius, setGeofenceRadius] = useState(500);
+  const [types, setTypes] = useState([]);
+  const [cities, setCities] = useState([]);
+  const [zones, setZones] = useState([]);
+  const [locations, setLocations] = useState([]);
+  const [wasteFractions, setWasteFractions] = useState([]);
+  const [operationalStatus, setOperationalStatus] = useState([]);
+  const [workPlan, setWorkPlan] = useState([]);
+  const [customerGroups, setCustomerGroups] = useState([]);
+  const [dayName, setDayName] = useState([]);
+  const [vehicles, setVehicles] = useState([]);
+  const [disableSave, setDisableSave] = useState(false);
+  const { getAllContainerType } = useSelector(
+    (state) => state.containerReducer
+  );
+  const { allVehicle } = useSelector((state) => state.fleetReducer);
+  const { allZone } = useSelector((state) => state.zoneReducer);
+  const { allCity } = useSelector((state) => state.cityReducer);
+  const { allLocation } = useSelector((state) => state.locationReducer);
+  const { allCustomerNamesList } = useSelector((state) => state.userReducer);
+  const { allWasteFractions, allOperationalStatus, allWorkPlan } = useSelector(
+    (state) => state.containerReducer
+  );
+  const dispatch = useDispatch();
+
+  const onHandleChange = (name, value) => {
+    setForm({ ...form, [name]: value });
+  };
+  const handleAssignTypes = (selectedTypeList = []) => {
+    setTypes(selectedTypeList);
+
+    const typeIds = selectedTypeList.map(
+      (selectedTypeDetails) => selectedTypeDetails.id
+    );
+    setForm({ ...form, ["container_type"]: typeIds[0] });
+  };
+  const handleAssignCities = (selectedTypeList = []) => {
+    setCities(selectedTypeList);
+
+    const cityIds = selectedTypeList.map(
+      (selectedCityDetails) => selectedCityDetails.id
+    );
+    setForm({ ...form, ["city"]: cityIds[0] });
+  };
+  const handleAssignZones = (selectedZoneList = []) => {
+    setZones(selectedZoneList);
+
+    const ZoneIds = selectedZoneList.map(
+      (selectedZoneDetails) => selectedZoneDetails.id
+    );
+    setForm({ ...form, ["zone"]: ZoneIds[0] });
+  };
+  const handleAssignLocations = (selectedLocationList = []) => {
+    setLocations(selectedLocationList);
+
+    const LocationIds = selectedLocationList.map(
+      (selectedLocationDetails) => selectedLocationDetails.id
+    );
+    setForm({ ...form, ["location"]: LocationIds[0] });
+  };
+  const handleAssignWasteFractions = (selectedWasteFractionsList = []) => {
+    setWasteFractions(selectedWasteFractionsList);
+
+    const WasteFractionsIds = selectedWasteFractionsList.map(
+      (selectedWasteFractionsDetails) => selectedWasteFractionsDetails.id
+    );
+    setForm({ ...form, ["waste_fraction"]: WasteFractionsIds[0] });
+  };
+  const handleAssignOperationalStatus = (
+    selectedOperationalStatusList = []
+  ) => {
+    setOperationalStatus(selectedOperationalStatusList);
+
+    const OperationalStatusIds = selectedOperationalStatusList.map(
+      (selectedOperationalStatusDetails) => selectedOperationalStatusDetails.id
+    );
+    setForm({ ...form, ["operational_status"]: OperationalStatusIds[0] });
+  };
+  const handleAssignWorkPlan = (selectedWorkPlanList = []) => {
+    setWorkPlan(selectedWorkPlanList);
+
+    const WorkPlanIds = selectedWorkPlanList.map(
+      (selectedWorkPlanDetails) => selectedWorkPlanDetails.id
+    );
+    setForm({ ...form, ["work_plan"]: WorkPlanIds[0] });
+  };
+  const handleAssignCustomer = (selectedCustomerList = []) => {
+    setCustomerGroups(selectedCustomerList);
+
+    const customerIds = selectedCustomerList.map(
+      (selectedCustomerDetails) => selectedCustomerDetails.id
+    );
+    setForm({ ...form, ["customer"]: customerIds });
+  };
+  const handleAssignVehicle = (selectedVehicleList = []) => {
+    setVehicles(selectedVehicleList);
+
+    const VehicleIds = selectedVehicleList.map(
+      (selectedVehicleDetails) => selectedVehicleDetails.id
+    );
+    setForm({ ...form, ["vehicles"]: VehicleIds });
+  };
+  const onHandleDayName = (day) => {
+    let Days = [...dayName];
+    if (Days.includes(day)) {
+      let index = Days.indexOf(day);
+      delete Days[index];
+      Days = Days.filter((item) => item !== null);
+    } else {
+      Days.push(day);
+    }
+    setDayName(Days);
+    setForm({ ...form, ["collection_day"]: Days });
+  };
+
+  const handleAddressCoords = (data) => {
+    setAddress(data.address);
+    setCoords({ lat: data.lat, lng: data.lng });
+    setForm({
+      ...form,
+      latitude: data.lat,
+      longitude: data.lng,
+      address: data.address,
+    });
+  };
+  const setAllConatinersData = () => {
+    getAllContainers(1, 10)
+      .then((response) => {
+        dispatch({
+          type: GET_ALL_CONTAINER_SUCCESS,
+          payload: response?.data?.results,
+        });
+      })
+      .catch((error) => {
+        toast.error("Something went wrong. Please try again!!");
+      });
+  };
+  const onSubmit = async (e) => {
+    e.preventDefault();
+    const validationStatus = await validateContainerDetails(form);
+    if (validationStatus) {
+      setDisableSave(true);
+      form.geofence_radius = geofenceRadius;
+      addContainer(form)
+        .then((res) => {
+          setAllConatinersData();
+          toast.success("Successfully Container added!!");
+          props?.onHide();
+        })
+        .catch((err) => {
+          setDisableSave(false);
+          toast.error(
+            (Object.keys(err?.response?.data)[0]==="detail"
+              ? err?.response?.data?.detail
+              : Object.keys(err?.response?.data)[0]+": "+err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+                  "Something went wrong. Please try again!!"
+          );
+        });
+    }
+  };
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      className="popblock fade new-wastemgmt-model modal show"
+      tabIndex="-1"
+    >
+      <div className="modal-dialog">
+        <div className="modal-content">
+          <div className="modal-header">
+            <div className="modal-title h4">Add New Container</div>
+            <button
+              type="button"
+              className="btn-close"
+              aria-label="Close"
+              onClick={props?.onHide}
+            ></button>
+          </div>
+          <div className="modal-body">
+            <form className="">
+              <div className="row">
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label" for="">
+                      Container ID<span className="require-star">*</span>
+                    </label>
+                    <input
+                      placeholder=""
+                      type="name"
+                      name="container_id"
+                      id=""
+                      className="form-control"
+                      value={form?.container_id}
+                      onChange={(e) =>
+                        onHandleChange(e.target.name, e.target.value)
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <Form.Label>
+                      Type<span className="require-star">*</span>
+                    </Form.Label>
+                    <CustomMultiSelect
+                      singleSelect
+                      options={getAllContainerType}
+                      displayValue={"name"}
+                      selectedValues={types}
+                      onSelect={(data) => handleAssignTypes(data)}
+                      onRemove={(data) => handleAssignTypes(data)}
+                    />
+                  </div>
+                </div>
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label" for="">
+                      Sensor ID<span className="require-star">*</span>
+                    </label>
+                    <input
+                      placeholder=""
+                      name="sensor_id"
+                      type="name"
+                      id=""
+                      className="form-control"
+                      value={form?.sensor_id}
+                      onChange={(e) =>
+                        onHandleChange(e.target.name, e.target.value)
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <Form.Label>
+                      Waste Fraction<span className="require-star">*</span>
+                    </Form.Label>
+                    <CustomMultiSelect
+                      singleSelect
+                      options={allWasteFractions}
+                      displayValue={"title"}
+                      selectedValues={wasteFractions}
+                      onSelect={(data) => handleAssignWasteFractions(data)}
+                      onRemove={(data) => handleAssignWasteFractions(data)}
+                    />
+                  </div>
+                </div>
+                <div className="col-lg-6">
+                  <div className="mb-3 ">
+                    <Form.Label>City</Form.Label>
+                    <CustomMultiSelect
+                      singleSelect
+                      options={allCity?.results}
+                      displayValue={"name"}
+                      selectedValues={cities}
+                      onSelect={(data) => handleAssignCities(data)}
+                      onRemove={(data) => handleAssignCities(data)}
+                    />
+                  </div>
+                </div>
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <Form.Label>Zone</Form.Label>
+                    <CustomMultiSelect
+                      singleSelect
+                      options={allZone?.results}
+                      displayValue={"name"}
+                      selectedValues={zones}
+                      onSelect={(data) => handleAssignZones(data)}
+                      onRemove={(data) => handleAssignZones(data)}
+                    />
+                  </div>
+                </div>
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <Form.Label>Location</Form.Label>
+                    <CustomMultiSelect
+                      singleSelect
+                      options={allLocation?.results}
+                      displayValue={"name"}
+                      selectedValues={locations}
+                      onSelect={(data) => handleAssignLocations(data)}
+                      onRemove={(data) => handleAssignLocations(data)}
+                    />
+                  </div>
+                </div>
+                <div className="col-lg-12">
+                  <div className="mb-3">
+                    <label className="form-label" for="">
+                      Container Map
+                      <span className="require-star">*</span>{" "}
+                    </label>
+                    <div className="CustomMultiSelect_custom_select_box__Dw+CY">
+                      <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
+                      <GoogleSearchBox
+                        handleAddressCoords={handleAddressCoords}
+                        address={address}
+                        setAddress={setAddress}
+                      />
+                    </div>
+                  </div>
+                </div>
+                <Col lg={6} className="my-3">
+                  <Form.Label>{translate("Geofence_radius")}</Form.Label>
+                  <Form.Select
+                    value={geofenceRadius}
+                    onChange={(e) => {
+                      setGeofenceRadius(parseInt(e.target.value));
+                      setForm({
+                        ...form,
+                        geofence_radius: parseInt(e.target.value),
+                      });
+                    }}
+                  >
+                    <option value={500}>{translate("500_meters")}</option>
+                    <option value={1000}>{translate("1000_meters")}</option>
+                    <option value={1500}>{translate("1500_meters")}</option>
+                  </Form.Select>
+                </Col>
+                <Col lg={6} className="my-3">
+                  <p className="model-text-details">
+                    {translate(
+                      `The geofence radius is used to determine the location entries that are associated to this place.`
+                    )}
+                  </p>
+                </Col>
+                {/* <p className="map-container">
+                  Drag n’ drop the pin on map to select address
+                </p> */}
+                <div className="map-view">
+                  <div className="map-control">
+                    <GoogleCustomMap
+                      type="location"
+                      coords={coords}
+                      address={address}
+                      geofenceRadius={geofenceRadius}
+                    />
+                  </div>
+                </div>
+
+                <div className="form-floating col-lg-12">
+                  <textarea
+                    placeholder="Short Description Here (50 words)"
+                    id="floatingTextarea2"
+                    className="form-control"
+                  ></textarea>
+                  <label for="floatingTextarea2"></label>
+                </div>
+                <div className="col-lg-12">
+                  <div className="mb-3">
+                    <label className="form-label" for="">
+                      Linked Vehicle(S)
+                    </label>
+                    <div className="CustomMultiSelect_custom_select_box__Dw+CY">
+                      <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
+                      <CustomMultiSelect
+                        options={allVehicle?.results}
+                        displayValue={"vehicle_name"}
+                        selectedValues={vehicles}
+                        onSelect={(data) => handleAssignVehicle(data)}
+                        onRemove={(data) => handleAssignVehicle(data)}
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div className="col-lg-12">
+                  <div className="mb-3">
+                    <label className="form-label" for="">
+                      Linked Customer(S)
+                    </label>
+                    <div className="CustomMultiSelect_custom_select_box__Dw+CY">
+                      <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
+                      <CustomMultiSelect
+                        options={allCustomerNamesList}
+                        displayValue={"customer_name"}
+                        selectedValues={customerGroups}
+                        onSelect={(data) => handleAssignCustomer(data)}
+                        onRemove={(data) => handleAssignCustomer(data)}
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div className="col-lg-6 pe-2 ">
+                  <div className="mb-3">
+                    <Form.Label>Operational Status</Form.Label>
+                    <CustomMultiSelect
+                      singleSelect
+                      options={allOperationalStatus}
+                      displayValue={"title"}
+                      selectedValues={operationalStatus}
+                      onSelect={(data) => handleAssignOperationalStatus(data)}
+                      onRemove={(data) => handleAssignOperationalStatus(data)}
+                    />
+                  </div>
+                </div>
+
+                <div className="col-lg-12">
+                  <div className="working-schedule-text mt-3">
+                    <p>workplan</p>
+                  </div>
+                  <div className="mb-3 row">
+                    <div className="col-lg-6">
+                      <div className="mb-3">
+                        <Form.Label>Work Plan</Form.Label>
+                        <CustomMultiSelect
+                          singleSelect
+                          options={allWorkPlan}
+                          displayValue={"title"}
+                          selectedValues={workPlan}
+                          onSelect={(data) => handleAssignWorkPlan(data)}
+                          onRemove={(data) => handleAssignWorkPlan(data)}
+                        />
+                      </div>
+                    </div>
+                    <div className="my-3 col-lg-6">
+                      <p className="model-text-details">Edit New Workplan </p>
+                    </div>
+                  </div>
+                </div>
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label" for="">
+                      Container Collection Days
+                      <span className="require-star">*</span>
+                    </label>
+                    <div className="col-lg-12">
+                      <ul className="weekblock">
+                        <li
+                          className={
+                            dayName.includes("sunday")
+                              ? "week-item active"
+                              : "week-item"
+                          }
+                          onClick={() => onHandleDayName("sunday")}
+                        >
+                          <span className="week-link">s</span>
+                        </li>
+                        <li
+                          className={
+                            dayName.includes("monday")
+                              ? "week-item active"
+                              : "week-item"
+                          }
+                          onClick={() => onHandleDayName("monday")}
+                        >
+                          <span className="week-link">M</span>
+                        </li>
+                        <li
+                          className={
+                            dayName.includes("tuesday")
+                              ? "week-item active"
+                              : "week-item"
+                          }
+                          onClick={() => onHandleDayName("tuesday")}
+                        >
+                          <span className="week-link">T</span>
+                        </li>
+                        <li
+                          className={
+                            dayName.includes("wednesday")
+                              ? "week-item active"
+                              : "week-item"
+                          }
+                          onClick={() => onHandleDayName("wednesday")}
+                        >
+                          <span className="week-link">W</span>
+                        </li>
+                        <li
+                          className={
+                            dayName.includes("thursday")
+                              ? "week-item active"
+                              : "week-item"
+                          }
+                          onClick={() => onHandleDayName("thursday")}
+                        >
+                          <span className="week-link">T</span>
+                        </li>
+                        <li
+                          className={
+                            dayName.includes("friday")
+                              ? "week-item active"
+                              : "week-item"
+                          }
+                          onClick={() => onHandleDayName("friday")}
+                        >
+                          <span className="week-link">F</span>
+                        </li>
+                        <li
+                          className={
+                            dayName.includes("saturday")
+                              ? "week-item active"
+                              : "week-item"
+                          }
+                          onClick={() => onHandleDayName("saturday")}
+                        >
+                          <span className="week-link">S</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div className="modal-footer">
+            <div className="model-footer-left">
+              <button
+                type="button"
+                onClick={props?.onHide}
+                className="btn-null btn"
+              >
+                Cancel
+              </button>
+            </div>
+            <div className="model-footer-right">
+              <button type="button" className="btn-outline btn">
+                Delete
+              </button>
+              <button
+                type="button"
+                onClick={onSubmit}
+                className="btn-fill btn"
+                disabled={disableSave}
+              >
+                Save
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

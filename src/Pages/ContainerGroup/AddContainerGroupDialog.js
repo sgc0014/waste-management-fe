@@ -1,0 +1,110 @@
+export const AddContainerGroupDialog = (props) => {
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      className="popblock fade new-wastemgmt-model modal show"
+      tabIndex="-1"
+    >
+      <div className="modal-dialog">
+        <div className="modal-content">
+          <div className="modal-header">
+            <div className="modal-title h4">Add New Container Group</div>
+            <button
+              type="button"
+              className="btn-close"
+              aria-label="Close"
+              onClick={props?.onHide}
+            ></button>
+          </div>
+          <div className="modal-body">
+            <form className="">
+              <div className="row">
+                <div className="col-lg-6">
+                  <div className="zone-type-name">
+                    <label className="form-label" for="">
+                      Container Group Name <span className="require-star">*</span>{" "}
+                    </label>
+                    <input
+                      placeholder="Name Here"
+                      type="name"
+                      id=""
+                      className="form-control"
+                      value="Name Here"
+                    />
+                  </div>
+                </div>
+                <div className="col-lg-12">
+                  <label className="form-label">Assign Customer(s)</label>
+                  <div className="CustomMultiSelect_custom_select_box__Dw+CY">
+                    <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
+                    <input
+                      placeholder="Select"
+                      type="text"
+                      className="CustomMultiSelect_custom_select_input__N-hNZ form-control"
+                      value=""
+                    />
+                  </div>
+                </div>
+                <div className="col-lg-12">
+                  <div className="mb-3">
+                    <label className="form-label" for="">
+                      Description{" "}
+                    </label>
+                    <div className="form-floating">
+                      <textarea
+                        placeholder="Short Description Here (50 words)"
+                        id="floatingTextarea2"
+                        className="form-control"
+                      >
+                        gnfgnf
+                      </textarea>
+                      <label for="floatingTextarea2"></label>
+                    </div>
+                  </div>
+                </div>
+
+                <br />
+                <div className="hide-option-preview col-lg-12">
+                  <div className="mb-3 zone-type-created add-location-field">
+                    <label className="form-label" for="">
+                      Select Workplan<span className="require-star">*</span>{" "}
+                    </label>
+                    <div className="CustomMultiSelect_custom_select_box__Dw+CY">
+                      <input
+                        placeholder="Select Workplant"
+                        type="text"
+                        id=""
+                        className=" form-control"
+                        value=""
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div className="modal-footer">
+            <div className="model-footer-left">
+              <button
+                type="button"
+                className="btn-null btn"
+                onClick={props?.onHide}
+              >
+                Cancel
+              </button>
+            </div>
+            <div className="model-footer-right">
+              <button type="button" className="btn-outline btn">
+                Save & Add Another
+              </button>
+              <button type="button" className="btn-fill btn">
+                Save
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};

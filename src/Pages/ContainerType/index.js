@@ -1,0 +1,471 @@
+import React, { useEffect, useState } from "react";
+import { Button, Col, Container, Dropdown, Nav, Row } from "react-bootstrap";
+import { CustomizedButton, Header } from "../../Components/index.js";
+import LayoutContainer from "../../Containers/LayoutContainer/index.js";
+import { CheckIsItAccessible } from "../../Helper.js";
+import { EditContainerTypeDialog } from "./EditContainerTypeDialog.js";
+import { ViewContainerTypeDialog } from "./ViewContainerTypeDialog.js";
+import addIconColor from "../../assets/images/add-iconColor.svg";
+import {
+  DeleteSelectedContainerType,
+  DeleteSingleContainerType,
+  getAllContainer,
+} from "../../API/Container/ContainerType.js";
+import { useDispatch, useSelector } from "react-redux";
+import CustomPagination from "../../CustomPagination.js";
+import {
+  Add_CONTAINER_TYPE,
+  DELETE_SINGLE_CONTAINER_TYPE_SUCCESS,
+  GET_ALL_CONTAINER_POSITION,
+  GET_ALL_CONTAINER_TYPE_SUCCESS,
+  REMOVE_CONTAINER_TYPE,
+} from "../../Redux/Action/types.js";
+import { ToastContainer, toast } from "react-toastify";
+import { getAllCustomerNamesList } from "../../Redux/Action/userAction.js";
+import { AddContainerTypeDialog } from "./AddContainerTypeDialog.js";
+import DeleteAllContainerModal from "./DeleteAllContainerModal.js";
+import {
+  AddContainerType,
+  getAllContainerPostion,
+} from "../../API/Container/ContainerType";
+
+const Test = () => {
+  const dispatch = useDispatch();
+  const [currentPage, setCurrentPage] = useState(1);
+  const [addContainerTypeDialogShow, setAddContainerTypeDialogShow] =
+    useState(false);
+  const [editContainerTypeDialogShow, setEditContainerTypeDialogShow] =
+    useState(false);
+  const [viewContainerTypeDialogShow, setViewContainerTypeDialogShow] =
+    useState(false);
+  const [singleContainerType, setSingleContainerType] = useState({});
+  const { getAllContainerType } = useSelector(
+    (state) => state.containerReducer
+  );
+  const [buttonVisible, setbuttonVisible] = useState(false);
+  const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
+  const [CheckboxListCount, setCheckboxListCount] = useState(0);
+  const [CheckboxList, setCheckboxList] = useState([]);
+  const [SelectedLocation, setSelectedContainer] = useState([]);
+  const [totalLengthContainer, setTotalLengthContainer] = useState(0);
+  const [deleteSelectedId, setDeleteSelectedId] = useState(null);
+
+  const handleMultipleDeleteModalClose = () =>
+    setShowMultipleDeleteModal(false);
+
+  const handleAllChange = (e) => {
+    let newDatas = [];
+    getAllContainerType?.forEach((data) => {
+      if (data.disable_action === false) {
+        if (CheckboxList.length > 0) {
+          newDatas = CheckboxList?.forEach((Checkbox) => {
+            return { ...Checkbox, [data.id]: e.target.checked };
+          });
+        } else {
+          newDatas = { ...newDatas, [data.id]: e.target.checked };
+        }
+      }
+    });
+    setCheckboxList(newDatas);
+  };
+  const handleSingleChecked = (e, id) => {
+    setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
+  };
+  useEffect(() => {
+    if (CheckboxList) {
+      let checkeduserList = 0;
+      let selectedLocation = [];
+      Object.keys(CheckboxList).forEach((key, i) => {
+        if (CheckboxList[key]) {
+          selectedLocation.push(parseInt(key));
+          checkeduserList++;
+        }
+      });
+      if (checkeduserList > 0) {
+        setCheckboxListCount(checkeduserList);
+        setSelectedContainer(selectedLocation);
+        setbuttonVisible(true);
+      } else {
+        setbuttonVisible(false);
+      }
+    } else {
+      setbuttonVisible(false);
+    }
+  }, [CheckboxList]);
+  useEffect(() => {
+    getAllContainerTypeList();
+    dispatch(getAllCustomerNamesList());
+  }, []);
+  const getAllContainerTypeList = (page) => {
+    getAllContainer(page ?? currentPage, 10)
+      .then((response) => {
+        dispatch({
+          type: GET_ALL_CONTAINER_TYPE_SUCCESS,
+          payload: response?.data?.results,
+        });
+        setTotalLengthContainer(response?.data?.total);
+      })
+      .catch((error) => {
+        toast.error("Something went wrong. Please try again!!");
+      });
+  };
+
+  const setALLContainerPosition = async () => {
+    try {
+      const response = await getAllContainerPostion();
+      dispatch({
+        type: GET_ALL_CONTAINER_POSITION,
+        payload: response?.data?.results,
+      });
+    } catch (error) {
+      toast.error(error?.detail || "Something went wrong. Please try again!!");
+    }
+  };
+const singlDeleteContainerType=()=>{
+  let id=deleteSelectedId
+  const deletedData = getAllContainerType?.find((item) => item?.id === id);
+    dispatch({ type: REMOVE_CONTAINER_TYPE, payload: id });
+    DeleteSingleContainerType(id)
+      .then((response) => {
+        dispatch({
+          type: DELETE_SINGLE_CONTAINER_TYPE_SUCCESS,
+          payload: response?.data?.results,
+        });
+        toast.success("Container delete successfully!!");
+      })
+      .catch((error) => {
+        dispatch({
+          type: Add_CONTAINER_TYPE,
+          payload: deletedData,
+        });
+        toast.error("Something went wrong. Please try again!!");
+      });
+      setDeleteSelectedId(null)
+      setShowMultipleDeleteModal(false);
+}
+  const onSingleDelete = (id) => {
+    setShowMultipleDeleteModal(true)
+    setDeleteSelectedId(id)
+  };
+  const handlePageChange = (page) => {
+    if (page !== currentPage) {
+      setCurrentPage(page);
+      getAllContainerTypeList(page);
+    }
+  };
+  const handleMultipleLocationDelete = () => {
+    if(deleteSelectedId!=null){
+      singlDeleteContainerType()
+      return
+    }
+    const Ids = SelectedLocation.join(",");
+    dispatch({ type: REMOVE_CONTAINER_TYPE, payload: SelectedLocation });
+    setShowMultipleDeleteModal(false);
+    setbuttonVisible(false);
+    setCheckboxList([]);
+    DeleteSelectedContainerType(Ids)
+      .then((response) => {
+        dispatch({
+          type: DELETE_SINGLE_CONTAINER_TYPE_SUCCESS,
+          payload: response?.data?.results,
+        });
+
+        toast.success("Container delete successfully!!");
+      })
+      .catch((error) => {
+        dispatch({
+          type: Add_CONTAINER_TYPE,
+          payload: getAllContainerType?.filter((item) =>
+            SelectedLocation?.includes(item?.id)
+          ),
+        });
+        toast.error("Something went wrong. Please try again!!");
+      });
+  };
+
+  const openEditContainerTypeModal = (data) => {
+    setALLContainerPosition();
+    setSingleContainerType(data);
+    setEditContainerTypeDialogShow(true);
+  };
+  return (
+    <LayoutContainer>
+      <div className="cls dashboard-view">
+        <Container fluid>
+          <Row>
+            <Col lg={12}>
+              <Header />
+            </Col>
+          </Row>
+          <Row>
+            <Col lg={12}>
+              <div className="dashboard-table-box">
+                <div className="table-top">
+                  <div className="table-top-left">
+                    <div className="search-box">
+                      <svg
+                        stroke="currentColor"
+                        fill="currentColor"
+                        strokeWidth="0"
+                        viewBox="0 0 24 24"
+                        height="1em"
+                        width="1em"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path d="M10 18a7.952 7.952 0 0 0 4.897-1.688l4.396 4.396 1.414-1.414-4.396-4.396A7.952 7.952 0 0 0 18 10c0-4.411-3.589-8-8-8s-8 3.589-8 8 3.589 8 8 8zm0-14c3.309 0 6 2.691 6 6s-2.691 6-6 6-6-2.691-6-6 2.691-6 6-6z"></path>
+                      </svg>
+                      <input
+                        placeholder="Search"
+                        type="search"
+                        className="form-control"
+                        value=""
+                      />
+                    </div>
+                    <div className="filter-box">
+                      <button type="button" className="btn btn-filter btn">
+                        <svg
+                          stroke="currentColor"
+                          fill="currentColor"
+                          strokeWidth="0"
+                          viewBox="0 0 20 20"
+                          height="1em"
+                          width="1em"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <path
+                            fillRule="evenodd"
+                            d="M3 3a1 1 0 011-1h12a1 1 0 011 1v3a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-.293.707l-2 2A1 1 0 018 17v-5.586L3.293 6.707A1 1 0 013 6V3z"
+                            clipRule="evenodd"
+                          ></path>
+                        </svg>{" "}
+                        Filter
+                      </button>
+                    </div>
+                  </div>
+                  {buttonVisible ? (
+                    <div className="delete-items">
+                      <div>
+                        <span>{CheckboxListCount}</span> {"Selected"}
+                      </div>
+                      {CheckIsItAccessible("delete", "contenttype") && (
+                        <Button
+                          className="btn-delete"
+                          variant=""
+                          onClick={() => setShowMultipleDeleteModal(true)}
+                        >
+                          Delete Selected
+                        </Button>
+                      )}
+                    </div>
+                  ) : (
+                    CheckIsItAccessible("view", "contenttype") && (
+                      <div className="table-top-right">
+                        <CustomizedButton
+                          variant=""
+                          className="btn btn-opacity"
+                          icon={addIconColor}
+                          name={"Add Container"}
+                        />
+                        <CustomizedButton
+                          variant=""
+                          className="btn btn-opacity"
+                          onClick={() => {
+                            setAddContainerTypeDialogShow(true);
+                            setALLContainerPosition();
+                          }}
+                          icon={addIconColor}
+                          name={"Add Container Type"}
+                        />
+                      </div>
+                    )
+                  )}
+                </div>
+                <div className="dashboard-table location-table">
+                  <div className="table-responsive">
+                    <table className="table">
+                      <thead>
+                        <tr>
+                          <th>
+                            <div className="table-check-box">
+                              <input
+                                aria-label="option 1"
+                                type="checkbox"
+                                className="form-check-input"
+                                onChange={(e) => handleAllChange(e)}
+                              />
+                            </div>
+                          </th>
+                          <th>Container TYPE NAME</th>
+                          <th>POSITION</th>
+                          <th>CAPACITY</th>
+                          <th>description</th>
+                          <th>Created by</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {getAllContainerType?.map((item, index) => (
+                          <tr key={index}>
+                            <td>
+                              <div className="table-check-box">
+                                <input
+                                  aria-label="option 1"
+                                  type="checkbox"
+                                  className="form-check-input"
+                                  onChange={(e) =>
+                                    handleSingleChecked(e, item.id)
+                                  }
+                                  checked={CheckboxList[item.id]}
+                                />
+                              </div>
+                            </td>
+                            <td>{item?.name}</td>
+                            <td>{item?.position?.title}</td>
+                            <td>{item?.capacity} L</td>
+                            <td>
+                              {item?.description ? item?.description : "-"}
+                            </td>
+                            <td>{item?.created_by?.username}</td>
+
+                            <td>
+                              <Dropdown className="action-dropdown">
+                                <Dropdown.Toggle variant="" id="dropdown-basic">
+                                  {" "}
+                                  Action{" "}
+                                </Dropdown.Toggle>
+                                <Dropdown.Menu>
+                                  {CheckIsItAccessible(
+                                    "view",
+                                    "contenttype"
+                                  ) ? (
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() => {
+                                        setViewContainerTypeDialogShow(true);
+                                        setSingleContainerType(item);
+                                      }}
+                                    >
+                                      View
+                                    </Dropdown.Item>
+                                  ) : (
+                                    ""
+                                  )}
+                                  {CheckIsItAccessible(
+                                    "change",
+                                    "contenttype"
+                                  ) ? (
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() =>
+                                        openEditContainerTypeModal(item)
+                                      }
+                                    >
+                                      Edit{" "}
+                                    </Dropdown.Item>
+                                  ) : (
+                                    ""
+                                  )}
+                                  {CheckIsItAccessible(
+                                    "delete",
+                                    "contenttype"
+                                  ) ? (
+                                    <Dropdown.Item
+                                      href="#"
+                                      onClick={() => {
+                                        onSingleDelete(item?.id);
+                                        // getAllContainerTypeList();
+                                      }}
+                                    >
+                                      {" "}
+                                      Delete
+                                    </Dropdown.Item>
+                                  ) : (
+                                    ""
+                                  )}
+                                </Dropdown.Menu>
+                              </Dropdown>
+                            </td>
+                          </tr>
+                        ))}
+                        {/* <tr>
+                          <td colspan="9">
+                            <div className="no-record-found">
+                              <p>no record found</p>
+                            </div>
+                          </td>
+                        </tr> */}
+                      </tbody>
+                    </table>
+                  </div>
+                  <Row style={{ display: "flex-end" }}>
+                    <Col lg={12}>
+                      <CustomPagination
+                        className="pagination-bar"
+                        currentPage={currentPage}
+                        totalCount={totalLengthContainer}
+                        pageSize={10}
+                        onPageChange={(page) => handlePageChange(page)}
+                      />
+                    </Col>
+                  </Row>
+                </div>
+              </div>
+              {/* ============================== */}
+              {/* Add New Container Type start */}
+              {addContainerTypeDialogShow && (
+                <AddContainerTypeDialog
+                  onHide={() => setAddContainerTypeDialogShow(false)}
+                  setCurrentPage={setCurrentPage}
+                />
+              )}
+              <ToastContainer />
+              {/* Add New Container Type end */}
+              {/* ==================================== */}
+              {/* Edit Container Type start */}
+              {editContainerTypeDialogShow && (
+                <EditContainerTypeDialog
+                  form={singleContainerType}
+                  onHide={() => setEditContainerTypeDialogShow(false)}
+                />
+              )}
+              {/* Edit Container Type end */}
+              {/* ================================ */}
+              {/* View Container Type start */}
+              {viewContainerTypeDialogShow && (
+                <ViewContainerTypeDialog
+                  onHide={() => setViewContainerTypeDialogShow(false)}
+                  singleContainerType={singleContainerType}
+                  openEdit={() => setAddContainerTypeDialogShow(true)}
+                />
+              )}
+              {/* View Container Type end */}
+            </Col>
+          </Row>
+          <Row>
+            <Col lg={12}>
+              <div className="footer">
+                <div className="footer-left">
+                  <p>
+                    Created by <button>Projaix</button>
+                  </p>
+                </div>
+                <div className="footer-right">
+                  <Nav.Link>About</Nav.Link>
+                  <Nav.Link>Support</Nav.Link>
+                  <Nav.Link>Purchase</Nav.Link>
+                </div>
+              </div>
+            </Col>
+          </Row>
+        </Container>
+      </div>
+      <DeleteAllContainerModal
+        ShowMultipleDeleteModal={ShowMultipleDeleteModal}
+        handleMultipleDeleteModalClose={handleMultipleDeleteModalClose}
+        handleMultipleLocationDelete={handleMultipleLocationDelete}
+      />
+    </LayoutContainer>
+  );
+};
+
+export default Test;

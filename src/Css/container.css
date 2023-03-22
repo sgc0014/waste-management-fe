@@ -1,0 +1,67 @@
+.tabel-zone {
+  font-size: 10px;
+  color: #B5B5C3;
+}
+
+.progress-bar {
+  width: 80%;
+}
+.viwe.progress {
+  width: 110px;
+}
+.progress {
+  height: 12px;
+  width: 80%;
+}
+th.w-2 {
+  width: 15% !important;
+}
+.tableBadge-schedule{
+ cursor:pointer;
+}
+.weekblock{
+  display: flex;
+    padding-left: 0;
+    list-style: none;
+}
+li.week-item.active .week-link {
+  background-color: #7239EA;
+  font-weight: 400;
+  font-size: 14px;
+  color: #fff;
+  line-height: 21px;
+  border-radius: 6.175px;
+  padding: 7px 15px;
+  margin: 2px
+}
+.week-item .week-link {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 21px;
+  color: #5E6278;
+  border-radius: 6.175px;
+  padding: 7px 15px;
+  border: 1px solid #7239EA;
+}
+ul.weekblock li a {
+  border: none;
+}
+.map-container{
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 21px;
+  color: #A1A5B7;
+}
+.schedule-box{
+  max-width: 150px;
+}
+.popblock{
+display: block;
+background: #00000070;
+}
+/* .popblock.fade.new-wastemgmt-model.modal.show {
+  display: block;
+} */

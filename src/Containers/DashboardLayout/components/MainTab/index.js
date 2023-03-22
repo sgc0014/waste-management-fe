@@ -87,8 +87,8 @@ function MainTab({ toggleExpand, expand,
 
   const favoriteSelected = favorite && favorite.type === 'filter'
   return (
-    <Box display={"flex"} flexDirection={"column"} gridGap={"26px"}>
-      <Box display={"flex"} justifyContent={"center"} gridGap={"32px"}>
+    <Box display={"flex"} flexDirection={"column"} gridgap={"26px"}>
+      <Box display={"flex"} justifyContent={"center"} gridgap={"32px"}>
         <Tabs value={filterTabValue} onChange={handleChange}>
           <Tab label={translate("Dashboard")} color="black" />
           {favoriteList &&
@@ -155,8 +155,8 @@ function MainTab({ toggleExpand, expand,
           >
             <Typography1 isFavorite={favoriteSelected}>
               {favoriteSelected
-                ? translate("Edit Favorite")
-                : translate("Add to Favorites")}
+                ? translate("Edit_Favorite")
+                : translate("Add_to_Favorites")}
             </Typography1>
           </FavoriteButton>
           {/* <Form.Select

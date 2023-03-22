@@ -43,7 +43,7 @@ function FilterZoneTypeModal(props) {
                   defaultValue={props.CreatedByFilter}
                   onChange={(e) => props.setCreatedByFilter(e.target.value)}
                 >
-                  <option value="">Select Created By</option>
+                  <option value="">{translate("Select_Created_By")}</option>
                   {props.createdByOfZoneTypeList?.map((data) => (
                     <option value={data?.id}>{data?.created_by}</option>
                   ))}

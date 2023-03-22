@@ -45,6 +45,7 @@ import { GET_SUCCESS_ADDED_CUSTOMER } from "../../Redux/Action/types.js";
 
 let PageSize = 10;
 function Customertypes() {
+  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
   const browserLocation = useLocation();
   const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
@@ -497,15 +498,17 @@ function Customertypes() {
                             <img src={addIconColor} alt="" /> Add Customer
                           </Button>
                         )} */}
-                        {CheckIsItAccessible("add", "customer_type") && (
-                          <Button
+                        {
+                          !isExpired
+                          && CheckIsItAccessible("add", "customer_type")
+                          && <Button
                             variant=""
                             className="btn btn-fill"
                             onClick={handleAddCustomerType}
                           >
                             <img src={addIconColor} alt="" /> Add Customer Type
                           </Button>
-                        )}
+                        }
                       </>
                     )}
                   </div>

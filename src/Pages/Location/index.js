@@ -135,6 +135,7 @@ function Location() {
   const [paginationMode, setPaginationMode] = useState("");
   const [uploadCsvVisible, setUploadCsvVisible] = useState(false);
   const debouncedSearch = useDebounce(searchString, 600);
+  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
 
   const handleSaveLocationGroup = () => {
     if (locationGroup !== "") {
@@ -410,12 +411,14 @@ function Location() {
   const handleAllChange = (e) => {
     let newDatas = [];
     allLocation?.results?.forEach((data) => {
-      if (CheckboxList.length > 0) {
-        newDatas = CheckboxList?.forEach((Checkbox) => {
-          return { ...Checkbox, [data.id]: e.target.checked };
-        });
-      } else {
-        newDatas = { ...newDatas, [data.id]: e.target.checked };
+      if (data.disable_action === false) {
+        if (CheckboxList.length > 0) {
+          newDatas = CheckboxList?.forEach((Checkbox) => {
+            return { ...Checkbox, [data.id]: e.target.checked };
+          });
+        } else {
+          newDatas = { ...newDatas, [data.id]: e.target.checked };
+        }
       }
     });
     setCheckboxList(newDatas);
@@ -552,7 +555,6 @@ function Location() {
               )}
             </Col>
           </Row>
-          {uploadCsvVisible && (
             <CSVModule
               visibility={uploadCsvVisible}
               setVisibility={setUploadCsvVisible}
@@ -560,7 +562,6 @@ function Location() {
               uploadURL={"/location/uploadLocationCSV/"}
               downloadURL={"/location/getSampleCSVFileForLocation/"}
             />
-          )}
           <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
@@ -619,17 +620,22 @@ function Location() {
                       </div>
                     ) : (
                       <>
-                        <CustomizedButton
-                          variant=""
-                          className="btn btn-opacity"
-                          onClick={() => {
-                            setUploadCsvVisible(true);
-                          }}
-                          icon={csvUpload}
-                          name={translate("Import_from_CSV")}
-                        />
-                        {CheckIsItAccessible("add", "locationgroup") && (
-                          <CustomizedButton
+                        {
+                          !isExpired
+                          && <CustomizedButton
+                            variant=""
+                            className="btn btn-opacity"
+                            onClick={() => {
+                              setUploadCsvVisible(true);
+                            }}
+                            icon={csvUpload}
+                            name={translate("Import_from_CSV")}
+                          />
+                        }
+                        {
+                          !isExpired
+                          && CheckIsItAccessible("add", "locationgroup")
+                          && <CustomizedButton
                             onClick={() => {
                               openLocationGroupModal();
                               setFilterModal(false);
@@ -637,9 +643,11 @@ function Location() {
                             icon={addIconColor}
                             name={translate("Add_Location_Group")}
                           />
-                        )}
-                        {CheckIsItAccessible("add", "locationtype") && (
-                          <CustomizedButton
+                        }
+                        {
+                          !isExpired
+                          && CheckIsItAccessible("add", "locationtype")
+                          && <CustomizedButton
                             variant=""
                             className="btn btn-opacity"
                             onClick={() => {
@@ -651,35 +659,38 @@ function Location() {
                             name={translate("Add_Location_Type")}
                           // onClick={setshowDeleteModalLT}
                           />
-                        )}
-                        {CheckIsItAccessible("add", "location") && (
-                          <>
-                            <CustomizedButton
-                              variant=""
-                              className="btn btn-fill"
-                              onClick={() => {
-                                setVisibilityAddLocationModel(true);
-                                if (
-                                  !CheckIsItAccessible(
+                        }
+                        {
+                          !isExpired && CheckIsItAccessible("add", "location") && (
+                            <>
+                              <CustomizedButton
+                                variant=""
+                                className="btn btn-fill"
+                                onClick={() => {
+                                  setVisibilityAddLocationModel(true);
+                                  if (
+                                    !CheckIsItAccessible(
+                                      "assignCustomer",
+                                      "customer"
+                                    )
+                                  ) {
+                                    dispatch(getLocationTypesList());
+                                  }
+                                  dispatch(getLocationGroupsList());
+                                  CheckIsItAccessible(
                                     "assignCustomer",
                                     "customer"
-                                  )
-                                ) {
-                                  dispatch(getLocationTypesList());
-                                }
-                                dispatch(getLocationGroupsList());
-                                CheckIsItAccessible(
-                                  "assignCustomer",
-                                  "customer"
-                                ) && dispatch(getAllCustomerNamesList());
-                                setFilterModal(false);
-                                setTypeModalStatus(false);
-                              }}
-                              icon={addIconColor}
-                              name={translate("Add_Location")}
-                            />
-                          </>
-                        )}
+                                  ) && dispatch(getAllCustomerNamesList());
+                                  setFilterModal(false);
+                                  setTypeModalStatus(false);
+                                }}
+                                icon={addIconColor}
+                                name={translate("Add_Location")}
+                              />
+                            </>
+                          )
+                        }
+
                       </>
                     )}
                   </div>
@@ -713,14 +724,16 @@ function Location() {
                           return (
                             <tr key={index}>
                               <td>
-                                <Form.Check
-                                  className="table-check-box"
-                                  aria-label="option 1"
-                                  onChange={(e) =>
-                                    handleSingleChecked(e, data.id)
-                                  }
-                                  checked={CheckboxList[data.id]}
-                                />
+                                {data.disable_action === false && (
+                                  <Form.Check
+                                    className="table-check-box"
+                                    aria-label="option 1"
+                                    onChange={(e) =>
+                                      handleSingleChecked(e, data.id)
+                                    }
+                                    checked={CheckboxList[data.id]}
+                                  />
+                                )}
                               </td>
                               <td>{data.name}</td>
                               <td>{data?.type?.["name"]}</td>
@@ -806,7 +819,8 @@ function Location() {
                                     ) : (
                                       ""
                                     )}
-                                    {CheckIsItAccessible(
+                                    {data.disable_action === false &&
+                                    CheckIsItAccessible(
                                       "change",
                                       "location"
                                     ) ? (
@@ -823,7 +837,8 @@ function Location() {
                                     ) : (
                                       ""
                                     )}
-                                    {CheckIsItAccessible(
+                                    {data.disable_action === false &&
+                                    CheckIsItAccessible(
                                       "delete",
                                       "location"
                                     ) ? (

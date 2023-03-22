@@ -100,7 +100,7 @@ function Dashboard() {
     },
 
     data: [{
-      label: 'Bin Position',
+      label: 'Bin_Position',
       value:
         _.chain(positionData)
           .filter((item) => !_.isNil(item['value']))
@@ -123,7 +123,7 @@ function Dashboard() {
       theme: 'fusion'
     },
     data: [{
-      label: 'Bin Color',
+      label: 'Bin_Color',
       value:
         _.chain(colorData)
           .filter((item) => !_.isNil(item['value']))
@@ -148,7 +148,7 @@ function Dashboard() {
       theme: 'fusion'
     },
     data: [{
-      label: 'Bin Size',
+      label: 'Bin_Size',
       value:
         _.chain(sizeData)
           .filter((item) => !_.isNil(item['value']))
@@ -173,7 +173,7 @@ function Dashboard() {
       theme: 'fusion'
     },
     data: [{
-      label: 'Bin Capacity',
+      label: 'Bin_Capacity',
       value:
         _.chain(capacityData)
           .filter((item) => !_.isNil(item['value']))
