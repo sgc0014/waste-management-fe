@@ -3,59 +3,59 @@ export const EditContainerGroupDialog=(props)=>{
       <div
         role="dialog"
         aria-modal="true"
-        class="popblock fade new-wastemgmt-model modal show"
-        tabindex="-1"
+        className="popblock fade new-wastemgmt-model modal show"
+        tabIndex="-1"
       >
-        <div class="modal-dialog">
-          <div class="modal-content">
-            <div class="modal-header">
-              <div class="modal-title h4">Edit Container Group</div>
+        <div className="modal-dialog">
+          <div className="modal-content">
+            <div className="modal-header">
+              <div className="modal-title h4">Edit Container Group</div>
               <button
                 type="button"
-                class="btn-close"
+                className="btn-close"
                 aria-label="Close"
                 onClick={props?.onHide}
               ></button>
             </div>
-            <div class="modal-body">
-              <form class="">
-                <div class="row">
-                  <div class="col-lg-6">
-                    <div class="zone-type-name">
-                      <label class="form-label" for="">
-                        Container Group Name <span class="require-star">*</span>{" "}
+            <div className="modal-body">
+              <form className="">
+                <div className="row">
+                  <div className="col-lg-6">
+                    <div className="zone-type-name">
+                      <label className="form-label" for="">
+                        Container Group Name <span className="require-star">*</span>{" "}
                       </label>
                       <input
                         placeholder="Name Here"
                         type="name"
                         id=""
-                        class="form-control"
+                        className="form-control"
                         value="Name Here"
                       />
                     </div>
                   </div>
-                  <div class="col-lg-12">
-                    <label class="form-label">Assign Customer(s)</label>
-                    <div class="CustomMultiSelect_custom_select_box__Dw+CY">
-                      <div class="CustomMultiSelect_selected_item_list__PLbn2"></div>
+                  <div className="col-lg-12">
+                    <label className="form-label">Assign Customer(s)</label>
+                    <div className="CustomMultiSelect_custom_select_box__Dw+CY">
+                      <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
                       <input
                         placeholder="Select"
                         type="text"
-                        class="CustomMultiSelect_custom_select_input__N-hNZ form-control"
+                        className="CustomMultiSelect_custom_select_input__N-hNZ form-control"
                         value=""
                       />
                     </div>
                   </div>
-                  <div class="col-lg-12">
-                    <div class="mb-3">
-                      <label class="form-label" for="">
+                  <div className="col-lg-12">
+                    <div className="mb-3">
+                      <label className="form-label" for="">
                         Description{" "}
                       </label>
-                      <div class="form-floating">
+                      <div className="form-floating">
                         <textarea
                           placeholder="Short Description Here (50 words)"
                           id="floatingTextarea2"
-                          class="form-control"
+                          className="form-control"
                         >
                           gnfgnf
                         </textarea>
@@ -66,14 +66,14 @@ export const EditContainerGroupDialog=(props)=>{
 
                   <br />
 
-                  <div class="col-lg-12">
-                    <div class=" ">
-                      <label class="form-label">
-                        Select Workplan <span class="require-star">*</span>
+                  <div className="col-lg-12">
+                    <div className=" ">
+                      <label className="form-label">
+                        Select Workplan <span className="require-star">*</span>
                       </label>
                       <select
                         aria-label="Default select example"
-                        class="form-select"
+                        className="form-select"
                       >
                         <option>Select Workplan</option>
                         <option value="389"> 123 </option>
@@ -83,18 +83,18 @@ export const EditContainerGroupDialog=(props)=>{
                 </div>
               </form>
             </div>
-            <div class="modal-footer">
-              <div class="model-footer-left">
+            <div className="modal-footer">
+              <div className="model-footer-left">
                 <button
                   type="button"
-                  class="btn-null btn"
+                  className="btn-null btn"
                   onClick={props?.onHide}
                 >
                   Cancel
                 </button>
               </div>
-              <div class="model-footer-right">
-                <button type="button" class="btn-fill btn">
+              <div className="model-footer-right">
+                <button type="button" className="btn-fill btn">
                   Save
                 </button>
               </div>

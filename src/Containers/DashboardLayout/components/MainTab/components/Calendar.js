@@ -355,7 +355,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
 
     },
     {
-      name: 'Last Quarter',
+      name: 'Last_Quarter',
       defaultDateFrom: moment().subtract(1, 'quarter').startOf('quarter').format('YYYY-MM-DD'),
       defaultDateTo: moment().subtract(1, 'quarter').endOf('quarter').format('YYYY-MM-DD'),
       dateFrom: moment().startOf('quarter').format('YYYY-MM-DD'),

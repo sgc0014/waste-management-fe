@@ -20,7 +20,15 @@ import { validateContainerTypeDetails } from "../../helpers/Validation";
 
 export const AddContainerTypeDialog = (props) => {
   const dispatch = useDispatch();
-  const [form, setForm] = useState({ name: "", capacity: "" });
+  const [form, setForm] = useState({
+    name: "",
+    capacity: "",
+    position: [],
+    container_manufacturer: [],
+    container_height: "",
+    container_volume: "",
+    container_weight: "",
+  });
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { getAllContainerPosition, conatinerManufacture, containerShape } =
     useSelector((state) => state.containerReducer);
@@ -137,16 +145,18 @@ export const AddContainerTypeDialog = (props) => {
     setForm({ ...form, ["position"]: positionIds?.toString() });
   };
 
-  const handleAssignContainerShape = (selectedPositionList = []) => {
-    setSelectedContainerShape(selectedPositionList);
-    const ID = containerShape.map((item) => item.id);
+  const handleAssignContainerShape = (selectedContainerShapeList = []) => {
+    setSelectedContainerShape(selectedContainerShapeList);
+    const ID = selectedContainerShapeList.map((item) => item.id);
     setForm({ ...form, ["container_shape"]: ID?.[0] });
   };
 
-  const handleAssignContainerManufacture = (selectedPositionList = []) => {
-    setSelectedContainerManufacture(selectedPositionList);
-    const ID = containerShape.map((item) => item.id);
-    setForm({ ...form, ["container_manufacture"]: ID?.[0] });
+  const handleAssignContainerManufacture = (
+    selectedContainerManufactureList = []
+  ) => {
+    setSelectedContainerManufacture(selectedContainerManufactureList);
+    const ID = selectedContainerManufactureList.map((item) => item.id);
+    setForm({ ...form, ["container_manufacturer"]: ID?.[0] });
   };
 
   return (
@@ -154,7 +164,7 @@ export const AddContainerTypeDialog = (props) => {
       role="dialog"
       aria-modal="true"
       className="popblock fade new-wastemgmt-model modal show"
-      tabindex="-1"
+      tabIndex="-1"
     >
       <div className="modal-dialog">
         <div className="modal-content">
@@ -192,7 +202,10 @@ export const AddContainerTypeDialog = (props) => {
                   </div>
                   <div className="col-lg-6">
                     <Col lg={12} className="mb-3">
-                      <Form.Label>Container Position</Form.Label>
+                      <Form.Label>
+                        Container Position{" "}
+                        <span className="require-star">*</span>
+                      </Form.Label>
                       <CustomMultiSelect
                         options={getAllContainerPosition}
                         displayValue={"title"}
@@ -207,7 +220,9 @@ export const AddContainerTypeDialog = (props) => {
                 <div className="row">
                   <div className="col-lg-6">
                     <div className="my-3">
-                      <Form.Label>Container Shape</Form.Label>
+                      <Form.Label>
+                        Container Shape
+                      </Form.Label>
                       <CustomMultiSelect
                         options={containerShape}
                         displayValue={"title"}
@@ -221,7 +236,9 @@ export const AddContainerTypeDialog = (props) => {
 
                   <div className="col-lg-6">
                     <Col lg={12} className="my-3">
-                      <Form.Label>Manufacture</Form.Label>
+                      <Form.Label>
+                        Manufacture <span className="require-star">*</span>
+                      </Form.Label>
                       <CustomMultiSelect
                         options={conatinerManufacture}
                         displayValue={"title"}
@@ -241,7 +258,7 @@ export const AddContainerTypeDialog = (props) => {
                   <div className="col-lg-6">
                     <div className="my-3">
                       <label className="form-label" for="">
-                        Container Capacity
+                        Container Capacity 
                         <span className="require-star">*</span>{" "}
                       </label>
                       <input

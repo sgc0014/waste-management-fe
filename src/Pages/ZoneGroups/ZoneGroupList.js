@@ -33,7 +33,7 @@ export const ZoneGroupList = ({
             <th>{translate("DESCRIPTION")}</th>
             <th>{translate("Grouped_zones")}</th>
             <th>{translate("CREATED_BY")}</th>
-            <th>{translate("CREATED _AT")}</th>
+            <th>{translate("CREATED_AT")}</th>
             <th>{translate("Actions")}</th>
           </tr>
         </thead>

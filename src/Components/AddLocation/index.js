@@ -237,7 +237,7 @@ function AddLocation(props) {
               </div>
               <p className="location-sub-text">
                 {translate(
-                  `Drag the map marker to point location. Address field given above can be used to search location.`
+                  `Drag_the_map_marker_to_point_location._Address_field_given_above_can_be_used_to_search_location.`
                 )}
               </p>
             </Col>
@@ -255,7 +255,9 @@ function AddLocation(props) {
             </Col>
             <Col lg={6} className="my-3">
               <p className="model-text-details">
-                {translate(`The geofence radius is used to determine the location entries that are associated to this place.`)}
+                {translate(
+                  `The_geofence_radius_is_used_to_determine_the_location_entries_that_are_associated_to_this_place.`
+                )}
               </p>
             </Col>
 
