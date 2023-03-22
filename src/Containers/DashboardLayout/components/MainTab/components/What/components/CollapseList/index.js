@@ -50,7 +50,8 @@ const CollapseList = ({
   handleRemoveParentData,
   parentSelected,
   showSelected = false,
-  disableMainTab
+  disableMainTab,
+  singleSelect = false
 }) => {
   const [search, setSearch] = useState('')
 
@@ -158,7 +159,7 @@ const CollapseList = ({
                         >
                           <AddIcon />
                         </IconButton>
-                        <IconButton
+                        {!singleSelect && <IconButton
                           disabled={!selected}
                           onClick={() => {
                             handleRemoveData(label);
@@ -170,7 +171,7 @@ const CollapseList = ({
                           }}
                         >
                           <RemoveIcon />
-                        </IconButton>
+                        </IconButton>}
                       </Box>
                     </Box>
                   );

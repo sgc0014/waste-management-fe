@@ -132,6 +132,7 @@ const initialState = {
   selectBinColorOptions: [],
   selectBinSizeOptions: [],
   selectLiftStatusOptions: [],
+  selectLiftTypeOptions: ['Qualified Lift'],
   capacityOptions: [
     {
       name: 'capacity_0',
@@ -197,6 +198,21 @@ const initialState = {
     {
       name: 'END',
       value: 'END'
+    }
+  ],
+
+  liftTypeOptions: [
+    {
+      name: 'Qualified Lift',
+      value: 'Qualified Lift'
+    },
+    {
+      name: 'Unqualified Lift',
+      value: 'Unqualified Lift'
+    },
+    {
+      name: 'Lift Without Bin',
+      value: 'Lift Without Bin'
     }
   ],
 
