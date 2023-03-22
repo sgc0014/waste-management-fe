@@ -66,30 +66,31 @@ const ContainerList = () => {
   const { allContainers } = useSelector((state) => state.containerReducer);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [deleteSelectedId, setDeleteSelectedId] = useState(null);
+  const [ScheduleDataId, setScheduleDataId] = useState("");
 
   const [singleContainer, setSingleContainer] = useState({});
-  
-  const [initial,setInitial]=useState(false);
+
+  const [initial, setInitial] = useState(false);
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
-    const getAllContainerList=(page)=>{
-      getAllContainers(page ?? currentPage, 10)
-        .then((response) => {
-          dispatch({
-            type: GET_ALL_CONTAINER_SUCCESS,
-            payload: response?.data?.results,
-          });
-          setInitial(true);
-          setTotalLengthContainer(response?.data?.total);
-        })
-        .catch((error) => {
-          toast.error("Something went wrong. Please try again!!");
+  const getAllContainerList = (page) => {
+    getAllContainers(page ?? currentPage, 10)
+      .then((response) => {
+        dispatch({
+          type: GET_ALL_CONTAINER_SUCCESS,
+          payload: response?.data?.results,
         });
-    }
+        setInitial(true);
+        setTotalLengthContainer(response?.data?.total);
+      })
+      .catch((error) => {
+        toast.error("Something went wrong. Please try again!!");
+      });
+  };
   useEffect(() => {
     getAllContainerList();
   }, []);
-  useEffect(()=>{
+  useEffect(() => {
     if (initial) {
       getAllContainer()
         .then((response) => {
@@ -137,7 +138,7 @@ const ContainerList = () => {
       dispatch(getAllCustomerNamesList());
       dispatch(getAllVehicles());
     }
-  },[initial])
+  }, [initial]);
   useEffect(() => {
     if (CheckboxList) {
       let checkeduserList = 0;
@@ -159,8 +160,8 @@ const ContainerList = () => {
       setbuttonVisible(false);
     }
   }, [CheckboxList]);
-  const singleDeleteData=()=>{
-    let id=deleteSelectedId
+  const singleDeleteData = () => {
+    let id = deleteSelectedId;
     const deletedData = allContainers?.find((item) => item?.id === id);
     dispatch({ type: REMOVE_CONTAINER, payload: id });
     DeleteSingleContainer(id)
@@ -178,12 +179,12 @@ const ContainerList = () => {
         });
         toast.error("Something went wrong. Please try again!!");
       });
-      setDeleteSelectedId(null)
-      setShowMultipleDeleteModal(false);
-  }
+    setDeleteSelectedId(null);
+    setShowMultipleDeleteModal(false);
+  };
   const onSingleDelete = (id) => {
-    setShowMultipleDeleteModal(true)
-    setDeleteSelectedId(id)
+    setShowMultipleDeleteModal(true);
+    setDeleteSelectedId(id);
   };
   const handleSingleChecked = (e, id) => {
     setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
@@ -210,9 +211,9 @@ const ContainerList = () => {
     }
   };
   const handleMultipleLocationDelete = () => {
-    if(deleteSelectedId!=null){
-      singleDeleteData()
-      return
+    if (deleteSelectedId != null) {
+      singleDeleteData();
+      return;
     }
     const Ids = selectedContainer.join(",");
     dispatch({ type: REMOVE_CONTAINER, payload: selectedContainer });
@@ -241,6 +242,11 @@ const ContainerList = () => {
   const openEditContainerModal = (data) => {
     setSingleContainer(data);
     setEditContainerDialogShow(true);
+  };
+
+  const setScheduleData = (id) => {
+    if (!ScheduleDataId) setScheduleDataId(id);
+    else setScheduleDataId("");
   };
   return (
     <LayoutContainer>
@@ -394,10 +400,45 @@ const ContainerList = () => {
                             <td>{item?.sensor_id}</td>
                             <td>
                               <div className="tableBadge">
-                                <span className="tableBadge-schedule badge">
+                                <span
+                                  onClick={() => {
+                                    setScheduleData(item?.id);
+                                  }}
+                                  className="tableBadge-schedule badge"
+                                >
                                   See update
                                 </span>
                               </div>
+                              {ScheduleDataId === item?.id &&
+                              item?.last_collections?.[0] ? (
+                                <div className="schedule-box">
+                                  <ul>
+                                    <li>
+                                      <span className="text-dark fw-bold">
+                                        Last Collection
+                                      </span>{" "}
+                                      :{" "}
+                                      {
+                                        item?.last_collections?.[0]
+                                          ?.collection_time
+                                      }
+                                    </li>
+                                    <li>
+                                      <span className="text-dark fw-bold">
+                                        {" "}
+                                        Vehicle
+                                      </span>{" "}
+                                      : {item?.last_collections?.[0]?.vehicle}
+                                    </li>
+                                    <li>
+                                      <span className="text-dark fw-bold">
+                                        Driver{" "}
+                                      </span>
+                                      : {item?.last_collections?.[0]?.driver}
+                                    </li>
+                                  </ul>
+                                </div>
+                              ) : null}
                             </td>
                             <td>
                               <div className="progress">
