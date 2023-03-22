@@ -32,57 +32,75 @@ const Typography3 = styled(MuiTypography, {
 }))
 const SourceComponent = ({
   handleReset,
-  selectedVechile,
-  setSelectedVechile
+
+
 }) => {
   const dispatch = useDispatch()
-  const { selectedContainers, containers } = useSelector(state => state.workplanReducer)
+  const { selectedContainers, containers, type, vechiles, selectedVechile } = useSelector(state => state.workplanReducer)
 
   const [enableTab, setEnableTab] = useState(null)
   const [mainTab, setMainTab] = useState(null)
 
-  const [selectedValue, setSelectedValue] = useState(null)
 
-  const handleAddVechile = vechile => {
-    setSelectedValue(vechile)
-    dispatch(setWorkplanAllFilter({
-      selectedContainers: [...selectedContainers, vechile]
-    }))
+  const handleAddVechile = (vechile, type) => {
+    if (type === 'container') {
+      dispatch(setWorkplanAllFilter({
+        selectedContainers: [...selectedContainers, vechile]
+      }))
+    } else {
+      dispatch(setWorkplanAllFilter({
+        selectedVechile: [...selectedVechile, vechile]
+      }))
+    }
+
   }
-  const handleRemoveVechile = vechile => {
-    dispatch(setWorkplanAllFilter({
-      selectedContainers: selectedContainers.filter(el => el !== vechile)
-    }))
+  const handleRemoveVechile = (vechile, type) => {
+    if (type === 'container') {
+      dispatch(setWorkplanAllFilter({
+        selectedContainers: selectedContainers.filter(el => el !== vechile)
+      }))
+    } else {
+      dispatch(setWorkplanAllFilter({
+        selectedVechile: selectedVechile.filter(el => el !== vechile)
+      }))
+    }
   }
   const handleSetTab = (value) => {
     setEnableTab(value)
   }
-  const test = [
-    {
-      name: 'Lifter',
-      length: 8,
-    },
-    {
-      name: 'Street Cleaner',
-      length: 3,
 
-    },
-  ]
+  const handleAddParentData = (value) => {
+    dispatch(setWorkplanAllFilter({
+      type: value
+    }))
+  }
   return (
     <Box>
       <CollapseList
         selectedData={selectedContainers}
-        handleAddData={handleAddVechile}
-        handleRemoveData={handleRemoveVechile}
+        handleAddData={(el) => handleAddVechile(el, 'container')}
+        handleRemoveData={(el) => handleRemoveVechile(el, 'container')}
         enableTab={enableTab}
         handleReset={handleReset}
         title={'Containers'}
         handleSetTab={handleSetTab}
         data={containers}
-        handleAddParentData={() => { }}
-        handleRemoveParentData={() => { }}
-        parentSelected={false}
+        handleAddParentData={() => { handleAddParentData('container') }}
+        parentSelected={type === 'container'}
         activeTab={'containers'}
+      />
+      <CollapseList
+        selectedData={selectedVechile}
+        handleAddData={(el) => handleAddVechile(el, 'truck')}
+        handleRemoveData={(el) => handleRemoveVechile(el, 'truck')}
+        enableTab={enableTab}
+        handleReset={handleReset}
+        title={'Truck Disposal'}
+        handleSetTab={handleSetTab}
+        data={vechiles}
+        handleAddParentData={() => { handleAddParentData('truck') }}
+        parentSelected={type === 'truck'}
+        activeTab={'truck'}
 
       />
 

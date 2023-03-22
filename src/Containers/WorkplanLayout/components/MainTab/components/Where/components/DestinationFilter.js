@@ -283,7 +283,16 @@ const FavoriteSection = () => {
         "period": selectedWorkplan?.period ?? 3,
         "day_week_month": selectedWorkplan?.day_week_month ?? 'sunday',
         "containers_quote": selectedWorkplan?.containers_quote ?? 0,
-        "name": selectedWorkplan?.name ?? 'Workplan ' + workplanList.length
+        "name": selectedWorkplan?.name ?? 'Workplan ' + workplanList.length,
+        "type": selectedWorkplan?.type ?? "truck",
+        "lifts_quote": selectedWorkplan?.lifts_quote ?? 20,
+        "bins_quote": selectedWorkplan?.bins_quote ?? 25,
+        "disposal_city": (selectedWorkplan?.disposal_city ? selectedWorkplan?.disposal_city.split(',') : []) ?? [],
+        "disposal_zone": (selectedWorkplan?.disposal_zone
+          ? selectedWorkplan?.disposal_zone
+            .split(',') : []) ?? [],
+        "driver": selectedWorkplan?.driver ?? "driver_001",
+        "container_alarm": selectedWorkplan?.container_alarm ?? "Offline"
 
       }))
     }
