@@ -121,9 +121,9 @@ const Test = () => {
       toast.error(error?.detail || "Something went wrong. Please try again!!");
     }
   };
-const singlDeleteContainerType=()=>{
-  let id=deleteSelectedId
-  const deletedData = getAllContainerType?.find((item) => item?.id === id);
+  const singlDeleteContainerType = () => {
+    let id = deleteSelectedId;
+    const deletedData = getAllContainerType?.find((item) => item?.id === id);
     dispatch({ type: REMOVE_CONTAINER_TYPE, payload: id });
     DeleteSingleContainerType(id)
       .then((response) => {
@@ -140,12 +140,12 @@ const singlDeleteContainerType=()=>{
         });
         toast.error("Something went wrong. Please try again!!");
       });
-      setDeleteSelectedId(null)
-      setShowMultipleDeleteModal(false);
-}
+    setDeleteSelectedId(null);
+    setShowMultipleDeleteModal(false);
+  };
   const onSingleDelete = (id) => {
-    setShowMultipleDeleteModal(true)
-    setDeleteSelectedId(id)
+    setShowMultipleDeleteModal(true);
+    setDeleteSelectedId(id);
   };
   const handlePageChange = (page) => {
     if (page !== currentPage) {
@@ -154,9 +154,9 @@ const singlDeleteContainerType=()=>{
     }
   };
   const handleMultipleLocationDelete = () => {
-    if(deleteSelectedId!=null){
-      singlDeleteContainerType()
-      return
+    if (deleteSelectedId != null) {
+      singlDeleteContainerType();
+      return;
     }
     const Ids = SelectedLocation.join(",");
     dispatch({ type: REMOVE_CONTAINER_TYPE, payload: SelectedLocation });
@@ -247,7 +247,7 @@ const singlDeleteContainerType=()=>{
                       <div>
                         <span>{CheckboxListCount}</span> {"Selected"}
                       </div>
-                      {CheckIsItAccessible("delete", "contenttype") && (
+                      {CheckIsItAccessible("delete", "containertype") && (
                         <Button
                           className="btn-delete"
                           variant=""
@@ -258,26 +258,27 @@ const singlDeleteContainerType=()=>{
                       )}
                     </div>
                   ) : (
-                    CheckIsItAccessible("view", "contenttype") && (
-                      <div className="table-top-right">
-                        <CustomizedButton
-                          variant=""
-                          className="btn btn-opacity"
-                          icon={addIconColor}
-                          name={"Add Container"}
-                        />
-                        <CustomizedButton
-                          variant=""
-                          className="btn btn-opacity"
-                          onClick={() => {
-                            setAddContainerTypeDialogShow(true);
-                            setALLContainerPosition();
-                          }}
-                          icon={addIconColor}
-                          name={"Add Container Type"}
-                        />
-                      </div>
-                    )
+                    <div className="table-top-right">
+                      CheckIsItAccessible("add", "container") && (
+                      <CustomizedButton
+                        variant=""
+                        className="btn btn-opacity"
+                        icon={addIconColor}
+                        name={"Add Container"}
+                      />
+                      ) CheckIsItAccessible("add", "containertype") && (
+                      <CustomizedButton
+                        variant=""
+                        className="btn btn-opacity"
+                        onClick={() => {
+                          setAddContainerTypeDialogShow(true);
+                          setALLContainerPosition();
+                        }}
+                        icon={addIconColor}
+                        name={"Add Container Type"}
+                      />
+                      )
+                    </div>
                   )}
                 </div>
                 <div className="dashboard-table location-table">
@@ -336,7 +337,7 @@ const singlDeleteContainerType=()=>{
                                 <Dropdown.Menu>
                                   {CheckIsItAccessible(
                                     "view",
-                                    "contenttype"
+                                    "containertype"
                                   ) ? (
                                     <Dropdown.Item
                                       href="#"
@@ -352,7 +353,7 @@ const singlDeleteContainerType=()=>{
                                   )}
                                   {CheckIsItAccessible(
                                     "change",
-                                    "contenttype"
+                                    "containertype"
                                   ) ? (
                                     <Dropdown.Item
                                       href="#"
@@ -367,7 +368,7 @@ const singlDeleteContainerType=()=>{
                                   )}
                                   {CheckIsItAccessible(
                                     "delete",
-                                    "contenttype"
+                                    "containertype"
                                   ) ? (
                                     <Dropdown.Item
                                       href="#"
