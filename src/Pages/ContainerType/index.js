@@ -259,25 +259,26 @@ const Test = () => {
                     </div>
                   ) : (
                     <div className="table-top-right">
-                      CheckIsItAccessible("add", "container") && (
-                      <CustomizedButton
-                        variant=""
-                        className="btn btn-opacity"
-                        icon={addIconColor}
-                        name={"Add Container"}
-                      />
-                      ) CheckIsItAccessible("add", "containertype") && (
-                      <CustomizedButton
-                        variant=""
-                        className="btn btn-opacity"
-                        onClick={() => {
-                          setAddContainerTypeDialogShow(true);
-                          setALLContainerPosition();
-                        }}
-                        icon={addIconColor}
-                        name={"Add Container Type"}
-                      />
-                      )
+                      {CheckIsItAccessible("add", "container") && (
+                        <CustomizedButton
+                          variant=""
+                          className="btn btn-opacity"
+                          icon={addIconColor}
+                          name={"Add Container"}
+                        />
+                      )}{" "}
+                      {CheckIsItAccessible("add", "containertype") && (
+                        <CustomizedButton
+                          variant=""
+                          className="btn btn-opacity"
+                          onClick={() => {
+                            setAddContainerTypeDialogShow(true);
+                            setALLContainerPosition();
+                          }}
+                          icon={addIconColor}
+                          name={"Add Container Type"}
+                        />
+                      )}
                     </div>
                   )}
                 </div>
