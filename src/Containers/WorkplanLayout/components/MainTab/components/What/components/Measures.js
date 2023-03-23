@@ -1,5 +1,5 @@
 import { Box } from '@mui/system'
-import React from 'react'
+import React, { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
 import ResetButton from '../../ResetButton'
@@ -8,6 +8,8 @@ import { IconButton, Typography as MuiTypography, styled } from '@mui/material'
 import DoneIcon from '@mui/icons-material/Done'
 import AddIcon from '@mui/icons-material/Add'
 import RemoveIcon from '@mui/icons-material/Remove'
+import CollapseList from '../../../../../../DashboardLayout/components/MainTab/components/What/components/CollapseList'
+import { setWorkplanFilter } from '../../../../../../../Redux/Action/workplanAction'
 
 
 const Typography3 = styled(MuiTypography, {
@@ -33,63 +35,97 @@ const MeasuresComponent = ({
   stateGroupBy,
   setStateGroupBy
 }) => {
-  const {
-    filterControl: {
-      totalLifts,
-      totalBins,
-      binPosition,
-      binSize,
-      binColor,
-      binCapacity
-    },
-    filterBy,
-    group_by
-  } = useSelector(state => state.filterReducer)
+
+
+  const filterState = useSelector(state => state.workplanReducer)
+  const { selectedContainers, containers_quote, lifts_quote, bins_quote, containerAlarmsOptions } = filterState
 
   const dispatch = useDispatch()
   // setFilterControl
-  const measureOptions = [
-    {
-      name: 'totalLifts',
-      value: totalLifts,
-      label: 'Total Lifts'
-    },
-    {
-      name: 'totalBins',
-      value: totalBins,
-      label: 'Total Bins'
-    },
-    {
-      name: 'binPosition',
-      value: binPosition,
-      label: 'Bin Position'
-    },
-    {
-      name: 'binSize',
-      value: binSize,
-      label: 'Bin Size'
-    },
-    {
-      name: 'binColor',
-      value: binColor,
-      label: 'Bin Color'
-    },
-    {
-      name: 'binCapacity',
-      value: binCapacity,
-      label: 'Bin Capacity'
-    }
-  ]
 
-  const handleAddFilterType = value => {
-    setStateGroupBy(value)
-  }
+  const [enableTab, setEnableTab] = useState(null);
+
+  const handleAddVechile = (option, showOnlyName, single = false) => {
+    if (!single) {
+
+      dispatch(
+        setWorkplanFilter({
+          name: showOnlyName,
+          value: [...filterState[showOnlyName], option]
+        })
+      );
+    }
+    else {
+      dispatch(
+        setWorkplanFilter({
+          name: showOnlyName,
+          value: [option]
+        })
+      );
+    }
+
+  };
+  const handleRemoveVechile = (option, showOnlyName) => {
+    dispatch(
+      setWorkplanFilter({
+        name: showOnlyName,
+        value: filterState[showOnlyName].filter((el) => el !== option)
+      })
+    );
+  };
+  const handleSetTab = (value) => {
+    console.log('enableTab', value);
+
+    setEnableTab(value);
+  };
+
+  const handleAddParentData = (option) => {
+    console.log(option);
+    dispatch(
+      setWorkplanFilter({
+        [option?.filterName]: true
+      })
+    );
+  };
+
+  const handleRemoveParentData = (option) => {
+    dispatch(
+      setWorkplanFilter({
+        [option?.filterName]: false
+      })
+    );
+   
+  };
+
+
 
   return (
     <Box maxHeight={'320px'} overflow={'auto'} pr={'12px'}>
       <ResetButton handleReset={handleReset} />
       <Box display={'flex'} flexDirection={'column'}>
-        <Box
+        <CollapseList
+          displaySelectedValue
+          selectedData={filterState['container_alarm']}
+          handleAddData={(data) =>
+            handleAddVechile(data, 'container_alarm', true)
+          }
+          handleRemoveData={(data) =>
+            handleRemoveVechile(data, 'container_alarm')
+          }
+          enableTab={enableTab}
+          handleReset={handleReset}
+          title={'Container Alarm'}
+          handleSetTab={handleSetTab}
+          data={containerAlarmsOptions}
+          activeTab={'Container Alarm'}
+          handleAddParentData={() => { }}
+          handleRemoveParentData={() => { }}
+          parentSelected={true}
+          showSelected={true}
+          disableMainTab={true}
+          singleSelect={true}
+        />
+        {/* <Box
           width={'100%'}
           display={'flex'}
           alignItems={'center'}
@@ -189,7 +225,7 @@ const MeasuresComponent = ({
               <RemoveIcon />
             </IconButton>
           </Box>
-        </Box>
+        </Box> */}
       </Box>
     </Box>
   )

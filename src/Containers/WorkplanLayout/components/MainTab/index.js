@@ -1,12 +1,13 @@
 import { FavoriteBorder, FavoriteOutlined } from '@mui/icons-material';
-import { styled, Tab, Tabs, Typography } from '@mui/material';
+import { Autocomplete, Button, Card, CardContent, ClickAwayListener, Fade, FormControl, InputLabel, Popper, styled, Tab, Tabs, TextField, Typography } from '@mui/material';
 import { Box } from '@mui/system';
-import React from 'react';
+import { isEmpty } from 'lodash';
+import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
 import { ReactComponent as WorkplanBtn } from '../../../../assets/images/workplanBtn.svg';
-import { saveWorkplanSave } from '../../../../Redux/Action/workplanAction';
+import { saveWorkplanSave, setWorkplanAllFilter } from '../../../../Redux/Action/workplanAction';
 import FavoriteModal from '../FavoriteModal';
 import FavoriteButton from './components/FavoriteButton';
 import Filter from './components/Filter';
@@ -44,7 +45,7 @@ function MainTab({ toggleExpand, expand,
 
   const dispatch = useDispatch()
   const router = useLocation()
-  const { selectedWorkplan } = useSelector(state => state.workplanReducer)
+  const { selectedWorkplan, destinations, driver, vechiles, disposal_city, type, driverList, disposal_vehicle } = useSelector(state => state.workplanReducer)
 
 
   const handleFavorite = () => {
@@ -55,7 +56,28 @@ function MainTab({ toggleExpand, expand,
     dispatch(saveWorkplanSave())
   }
 
+  const [open, setOpen] = React.useState(false);
+  const [anchorEl, setAnchorEl] = React.useState(null);
 
+  const handleClickAssign = (event) => {
+    if (expand) {
+      toggleExpand()
+    }
+    setAnchorEl(event.currentTarget);
+    setOpen((previousOpen) => !previousOpen);
+  };
+
+  const canBeOpen = open && Boolean(anchorEl);
+  const id = canBeOpen ? 'transition-popper' : undefined;
+
+
+  const clickAwayHandler = (e) => {
+    console.log(e, e?.target?.parentElement.id)
+    if (e?.target?.parentElement.id === 'assign' || e.target.id === 'assign') {
+      return
+    }
+    setOpen(false)
+  };
 
   return (
     <Box
@@ -95,15 +117,211 @@ function MainTab({ toggleExpand, expand,
 
 
           />
-          <FavoriteButton
+          {selectedWorkplan && <FavoriteButton
             sx={{}}
-            onClick={handleFavorite}
-            variant={'outlined'} color={'inherit'} startIcon={<WorkplanBtn fontSize="small" />
+            id={'assign'}
+            onClick={handleClickAssign}
+            variant={'outlined'} color={'inherit'} startIcon={<WorkplanBtn id="assign" fontSize="small" />
             }>
             <Typography1>
-              {'Assign to Vehicle / Driver'}
+              {type === 'truck' ?
+                (!isEmpty(disposal_city) || !isEmpty(disposal_vehicle)) ? 'Assigned to Vehicle / City' : 'Assign to Vehicle / City'
+                :
+                type === 'container' ?
+                  (!isEmpty(driver)) ? 'Assigned to Driver' : 'Assign to Driver'
+                  :
+                  'Assign to Driver'}
             </Typography1>
-          </FavoriteButton>
+          </FavoriteButton>}
+          <ClickAwayListener onClickAway={clickAwayHandler}>
+            <Popper
+
+              modifiers={[
+                {
+                  name: "offset",
+                  options: {
+                    offset: [0, 27],
+                  },
+                },
+              ]}
+              id={id} open={open} anchorEl={anchorEl} transition>
+              {({ TransitionProps }) => (
+                <Fade {...TransitionProps} timeout={350}>
+                  <Card>
+
+                    <CardContent>
+                      <Box sx={{ borderBottom: (theme) => `1px solid ${theme.palette.grey6.main}` }}>
+                        <Typography fontWeight={500}>
+                          Assign to Vehicle/Drivers
+                        </Typography>
+                      </Box>
+                      {console.log("type", type)}
+                      {type === 'truck' ?
+                        <Box pt={'20px'}>
+                          <Box>
+
+                            <InputLabel sx={{ paddingBottom: '10px' }}>
+                              <Typography fontSize={'14px'} color={'black'} > Assign Cities</Typography>
+                            </InputLabel>
+                            <FormControl >
+
+                              <Autocomplete
+                                id="google-map-demo"
+                                sx={{ width: 300 }}
+                                getOptionLabel={(option) =>
+                                  typeof option === 'string' ? option : option.description
+                                }
+                                options={destinations}
+                                autoComplete
+                                includeInputInList
+                                filterSelectedOptions
+                                value={disposal_city}
+                                noOptionsText="No City"
+
+                                onChange={(event, newValue) => {
+                                  console.log('newValue', newValue)
+                                  dispatch(setWorkplanAllFilter({
+                                    disposal_city: newValue
+                                  }))
+
+
+                                }}
+                                multiple
+                                renderInput={(params) => {
+                                  params.InputLabelProps['disableUnderline'] = true
+                                  params.InputLabelProps['padding'] = '13px 4px 4px 4px'
+
+                                  return (
+                                    <TextField {...params}
+                                      style={{ padding: '7px 9px', borderBottom: 'none' }}
+                                      variant={'standard'}
+                                      placeholder={'City'}
+
+
+                                      sx={{ background: (theme) => theme.palette.grey2.main }} fullWidth />
+
+                                  )
+                                }}
+
+                              />
+                            </FormControl>
+                          </Box>
+                          <Box pt={'15px'}>
+
+                            <InputLabel sx={{ paddingBottom: '10px' }} >
+                              <Typography fontSize={'14px'} color={'black'} > Assign Vehicle (S)</Typography>
+                            </InputLabel>
+                            <FormControl >
+                              <Autocomplete
+                                id="google-map-demo"
+                                sx={{ width: 300 }}
+                                getOptionLabel={(option) =>
+                                  typeof option === 'string' ? option : option.description
+                                }
+                                options={vechiles}
+                                autoComplete
+                                includeInputInList
+                                filterSelectedOptions
+                                value={disposal_vehicle}
+                                noOptionsText="No Vehicle"
+
+                                multiple
+                                onChange={(event, newValue) => {
+                                  dispatch(setWorkplanAllFilter({
+                                    disposal_vehicle: newValue
+                                  }))
+
+
+                                }}
+
+                                renderInput={(params) => {
+                                  params.InputLabelProps['disableUnderline'] = true
+                                  params.InputLabelProps['padding'] = '13px 4px 4px 4px'
+
+                                  return (
+                                    <TextField {...params}
+                                      style={{ padding: '7px 9px', borderBottom: 'none' }}
+                                      variant={'standard'}
+                                      placeholder={'Vehicle'}
+
+
+                                      sx={{ background: (theme) => theme.palette.grey2.main }} fullWidth />
+
+                                  )
+                                }}
+
+                              />
+                            </FormControl>
+                          </Box>
+
+                        </Box>
+                        :
+                        <Box pt={'20px'}>
+                          <Box>
+
+                            <InputLabel sx={{ paddingBottom: '10px' }}>
+                              <Typography fontSize={'14px'} color={'black'} >Assign Driver</Typography>
+                            </InputLabel>
+                            <FormControl >
+                              {console.log("driver", driver)}
+                              <Autocomplete
+                                id="google-map-demo"
+                                sx={{ width: 300 }}
+                                getOptionLabel={(option) =>
+                                  typeof option === 'string' ? option : option.first_name + " " + option.last_name
+                                }
+                                options={driverList}
+                                autoComplete
+                                includeInputInList
+                                filterSelectedOptions
+                                value={driver ?? null}
+                                noOptionsText="No driver"
+                                onClose={(e, reason) => {
+                                }}
+                                onChange={(event, newValue) => {
+                                  dispatch(setWorkplanAllFilter({
+                                    driver: newValue
+                                  }))
+
+
+                                }}
+
+                                renderInput={(params) => {
+                                  params.InputLabelProps['disableUnderline'] = true
+                                  params.InputLabelProps['padding'] = '13px 4px 4px 4px'
+
+                                  return (
+                                    <TextField {...params}
+                                      style={{ padding: '7px 9px', borderBottom: 'none' }}
+                                      variant={'standard'}
+                                      placeholder={'Driver'}
+
+
+                                      sx={{ background: (theme) => theme.palette.grey2.main }} fullWidth />
+
+                                  )
+                                }}
+
+                              />
+                            </FormControl>
+                          </Box>
+
+
+                        </Box>
+                      }
+                      <Box pt={'10px'}>
+
+                        <Button
+                          onClick={handleSaveWorkplan}
+                          color={'info'} variant={'contained'} ><Typography fontSize={'small'} textTransform={'capitalize'}>Assign</Typography> </Button>
+                      </Box>
+                    </CardContent>
+
+                  </Card>
+                </Fade>
+              )}
+            </Popper>
+          </ClickAwayListener>
           <FavoriteButton
             sx={{}}
             favoriteSelected={selectedWorkplan}

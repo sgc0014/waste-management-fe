@@ -282,17 +282,18 @@ const FavoriteSection = () => {
         "repeat": selectedWorkplan?.repeat ?? 'daily',
         "period": selectedWorkplan?.period ?? 3,
         "day_week_month": selectedWorkplan?.day_week_month ?? 'sunday',
-        "containers_quote": selectedWorkplan?.containers_quote ?? 0,
+        "containers_quote": (selectedWorkplan?.containers_quote ? Number(selectedWorkplan?.containers_quote) : 0) ?? 0,
         "name": selectedWorkplan?.name ?? 'Workplan ' + workplanList.length,
         "type": selectedWorkplan?.type ?? "truck",
-        "lifts_quote": selectedWorkplan?.lifts_quote ?? 20,
-        "bins_quote": selectedWorkplan?.bins_quote ?? 25,
+        "lifts_quote": (selectedWorkplan?.lifts_quote ? Number(selectedWorkplan?.lifts_quote) : 0) ?? 0,
+        "bins_quote": (selectedWorkplan?.bins_quote ? Number(selectedWorkplan?.bins_quote) : 0) ?? 0,
         "disposal_city": (selectedWorkplan?.disposal_city ? selectedWorkplan?.disposal_city.split(',') : []) ?? [],
+        "disposal_vehicle": (selectedWorkplan?.disposal_vehicle ? selectedWorkplan?.disposal_vehicle.split(',') : []) ?? [],
         "disposal_zone": (selectedWorkplan?.disposal_zone
           ? selectedWorkplan?.disposal_zone
             .split(',') : []) ?? [],
         "driver": selectedWorkplan?.driver ?? "driver_001",
-        "container_alarm": selectedWorkplan?.container_alarm ?? "Offline"
+        "container_alarm": (selectedWorkplan?.container_alarm ? [selectedWorkplan?.container_alarm] : ['Offline']) ?? "Offline"
 
       }))
     }
