@@ -5,13 +5,15 @@ import {
 } from '@mui/material'
 import { Box } from '@mui/system'
 import React, { useState } from 'react'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 
 import ResetButton from '../../ResetButton'
 import CollapseList from './CollapseList'
 import { ListItem } from './ListItem'
 import { MenuItem } from './MenuItem'
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
+import { translate } from '../../../../../../../helpers/common'
+import { setWorkplanAllFilter } from '../../../../../../../Redux/Action/workplanAction'
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: prop => prop !== 'active'
 })(({ theme, active }) => ({
@@ -30,86 +32,77 @@ const Typography3 = styled(MuiTypography, {
 }))
 const SourceComponent = ({
   handleReset,
-  selectedVechile,
-  setSelectedVechile
+
+
 }) => {
-  const { vechiles } = useSelector(state => state.filterReducer)
+  const dispatch = useDispatch()
+  const { selectedContainers, containers, type, vechiles, selectedVechile } = useSelector(state => state.workplanReducer)
 
   const [enableTab, setEnableTab] = useState(null)
   const [mainTab, setMainTab] = useState(null)
 
-  const [selectedValue, setSelectedValue] = useState(null)
 
-  const handleAddVechile = vechile => {
-    setSelectedValue(vechile)
+  const handleAddVechile = (vechile, type) => {
+    if (type === 'container') {
+      dispatch(setWorkplanAllFilter({
+        selectedContainers: [...selectedContainers, vechile]
+      }))
+    } else {
+      dispatch(setWorkplanAllFilter({
+        selectedVechile: [...selectedVechile, vechile]
+      }))
+    }
+
   }
-  const handleRemoveVechile = vechile => {
-    setSelectedValue(vechile)
-
+  const handleRemoveVechile = (vechile, type) => {
+    if (type === 'container') {
+      dispatch(setWorkplanAllFilter({
+        selectedContainers: selectedContainers.filter(el => el !== vechile)
+      }))
+    } else {
+      dispatch(setWorkplanAllFilter({
+        selectedVechile: selectedVechile.filter(el => el !== vechile)
+      }))
+    }
   }
   const handleSetTab = (value) => {
     setEnableTab(value)
   }
-  const test = [
-    {
-      name: 'Lifter',
-      length: 8,
-    },
-    {
-      name: 'Street Cleaner',
-      length: 3,
 
-    },
-  ]
+  const handleAddParentData = (value) => {
+    dispatch(setWorkplanAllFilter({
+      type: value
+    }))
+  }
   return (
     <Box>
-      {
-        !mainTab ?
+      <CollapseList
+        selectedData={selectedContainers}
+        handleAddData={(el) => handleAddVechile(el, 'container')}
+        handleRemoveData={(el) => handleRemoveVechile(el, 'container')}
+        enableTab={enableTab}
+        handleReset={handleReset}
+        title={'Containers'}
+        handleSetTab={handleSetTab}
+        data={containers}
+        handleAddParentData={() => { handleAddParentData('container') }}
+        parentSelected={type === 'container'}
+        activeTab={'containers'}
+      />
+      <CollapseList
+        selectedData={selectedVechile}
+        handleAddData={(el) => handleAddVechile(el, 'truck')}
+        handleRemoveData={(el) => handleRemoveVechile(el, 'truck')}
+        enableTab={enableTab}
+        handleReset={handleReset}
+        title={'Truck Disposal'}
+        handleSetTab={handleSetTab}
+        data={vechiles}
+        handleAddParentData={() => { handleAddParentData('truck') }}
+        parentSelected={type === 'truck'}
+        activeTab={'truck'}
 
-          <Box>
-            {test.map((item) => (
-              <MenuItem
-                handleAdd={() => { }}
-                handleRemove={() => { }}
-                handleLabelClick={() => { setMainTab('truck') }}
-                label={item?.name}
-                selected={false}
-              />
-            ))}
-          </Box>
-          :
-          <Box>
-            <Button onClick={() => setMainTab(null)}>
-              <Typography1 color={'black'} textTransform={'capitalize'}>
-                <ArrowBackIosNewIcon
-                  sx={{
-                    width: '12px',
-                    height: '12px',
-                    marginLeft: '5px',
-                    color: 'black'
-                  }}
-                />  Back to Truck
-              </Typography1>
-            </Button>
-            <CollapseList
-              selectedData={selectedVechile}
-              handleAddData={handleAddVechile}
-              handleRemoveData={handleRemoveVechile}
-              enableTab={enableTab}
-              handleReset={handleReset}
-              title={'Truck Disposals'}
-              handleSetTab={handleSetTab}
-              data={vechiles}
-              handleAddParentData={() => { }}
-              handleRemoveParentData={() => { }}
-              parentSelected={false}
-              activeTab={'vehicle'}
-
-            />
-          </Box>
-      }
-
-
+      />
 
 
 

@@ -140,7 +140,7 @@ export const AddZoneModal = (props) => {
       onHide={props.onHide}
     >
       <Modal.Header closeButton>
-        <Modal.Title>{translate("Add New Zone")}</Modal.Title>
+        <Modal.Title>{translate("Add_New_Zone")}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <Form>
@@ -254,7 +254,7 @@ export const AddZoneModal = (props) => {
                     controlId=""
                   >
                     <Form.Label>
-                      {translate("Assign Customer(s) to Zone(s)")}
+                      {translate("Assign_Customer(s)_to_Zone(s)")}
                     </Form.Label>
                     <CustomMultiSelect
                       options={customersOptions}

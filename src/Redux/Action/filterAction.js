@@ -305,6 +305,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     group_by,
     selectedRange,
     selectLiftStatusOptions,
+    selectLiftTypeOptions,
     filterControl: {
       totalLifts,
       totalBins,
@@ -352,7 +353,9 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     isDynamicDate,
     selectLiftStatusOptions:
       !!selectLiftStatusOptions.length ? selectLiftStatusOptions.join(':') : undefined,
-
+    selectLiftTypeOptions:
+      !!selectLiftTypeOptions.length ? selectLiftTypeOptions.join(':') : undefined,
+      
     defaultDateTo,
     defaultDateFrom
   })
@@ -407,6 +410,9 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
   const finalLiftStatus = !!selectLiftStatusOptions.length
     ? selectLiftStatusOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
     : undefined;
+  const finalLiftType = !!selectLiftTypeOptions.length
+    ? selectLiftTypeOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
+    : undefined;
   const params = {
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
     zone_list: finalZone ? "'" + finalZone + "'" : undefined,
@@ -450,7 +456,8 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     show_only_size: finalShowSize ? "'" + finalShowSize + "'" : undefined,
 
     group_by: group_by ? group_by?.value : undefined,
-    lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined
+    lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined,
+    lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined
   };
 
   return params;
@@ -992,7 +999,6 @@ export const favoriteDashboard =
             {
               ...body,
               ...queryParams,
-              type: 'email'
             }
           );
 
@@ -1010,7 +1016,6 @@ export const favoriteDashboard =
               value: body?.dashboard_value ?? body?.power_filter_value,
               email: authState?.AuthData?.email,
               schedule_time: favData?.schedule_time,
-              type: 'email',
               is_enable: favData?.is_enable,
               ...queryParams
             }
@@ -1162,6 +1167,8 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
     return null
   }
   const queryParams = ({
+    isDynamicDate: getDataFromQuery('isDynamicDate', false, true),
+    isFlexible: getDataFromQuery('isFlexible') === 'true' ? true : false,
     id: favorite?._id,
     selectedZone: getDataFromQuery('selectedZone') ? getDataFromQuery('selectedZone') : [],
     selectedCity: getDataFromQuery('selectedCity') ? getDataFromQuery('selectedCity') : [],
@@ -1192,6 +1199,33 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
 
     }
   })
+  if (queryParams?.isDynamicDate && !queryParams?.isFlexible && queryParams?.selectedDate
+    && !queryParams?.selectedDate?.name?.includes('Exact')) {
+
+    //set dynamic date for last day , last 7 day last 14 days...
+    let date0 = queryParams?.selectedDate?.dateFrom
+    let date1 = queryParams?.selectedDate?.dateTo
+    if (queryParams?.selectedDate?.name?.includes('7')) {
+      console.log('7')
+      date0 = moment().subtract(7, 'days').format('YYYY-MM-DD')
+      date1 = moment().format('YYYY-MM-DD')
+
+    } else if (queryParams?.selectedDate?.name?.includes('14')) {
+      date0 = moment().subtract(14, 'days').format('YYYY-MM-DD')
+      date1 = moment().format('YYYY-MM-DD')
+
+    } else if (queryParams?.selectedDate?.name?.includes('30')) {
+      date0 = moment().subtract(30, 'days').format('YYYY-MM-DD')
+      date1 = moment().format('YYYY-MM-DD')
+
+    } else {
+      date0 = moment().subtract(1, 'days').format('YYYY-MM-DD')
+      date1 = moment().format('YYYY-MM-DD')
+
+    }
+    queryParams.selectedDate.dateFrom = date0
+    queryParams.selectedDate.dateTo = date1
+  }
 
   let filteredNullValues = Object.fromEntries(
     Object.entries(queryParams).filter(([_, v]) => v != null)

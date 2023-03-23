@@ -207,7 +207,9 @@ export default function EnhancedTable() {
     selectedCapacityOptions,
     selectedMeasures,
     selectBinPositionOptions,
-    group_by
+    group_by,
+    selectLiftTypeOptions,
+    selectLiftStatusOptions
   } = useSelector((state) => state.filterReducer);
 
 
@@ -247,6 +249,12 @@ export default function EnhancedTable() {
       : undefined;
     const finalShowPosition = !!selectBinPositionOptions.length
       ? selectBinPositionOptions.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+    const finalLiftStatus = !!selectLiftStatusOptions.length
+      ? selectLiftStatusOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
+      : undefined;
+    const finalLiftType = !!selectLiftTypeOptions.length
+      ? selectLiftTypeOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
       : undefined;
     const params = {
       bin_type: 'Waste_Bin_Lift',
@@ -290,7 +298,13 @@ export default function EnhancedTable() {
 
       show_only_size: finalShowSize ? "'" + finalShowSize + "'" : undefined,
 
-      group_by: group_by ? group_by?.value : undefined
+      group_by: group_by ? group_by?.value : undefined,
+      selectLiftStatusOptions:
+        !!selectLiftStatusOptions.length ? selectLiftStatusOptions.join(':') : undefined,
+      selectLiftTypeOptions:
+        !!selectLiftTypeOptions.length ? selectLiftTypeOptions.join(':') : undefined,
+      lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined,
+      lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined
     };
 
     return params;

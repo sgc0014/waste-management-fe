@@ -762,7 +762,7 @@ function Cities() {
               >
                 <Modal.Header closeButton>
                   <Modal.Title>
-                    {translate("Add Customer(s) to")}{" "}
+                    {translate("Add_Customer(s)_to")}{" "}
                     <span>{selectedCityDetails?.name}</span>
                   </Modal.Title>
                 </Modal.Header>
@@ -972,7 +972,7 @@ function Cities() {
               >
                 <Modal.Header closeButton>
                   <Modal.Title>
-                    {translate("Add Vehicle(s) to")}{" "}
+                    {translate("Add_Vehicle(s)_to")}{" "}
                     <span>{selectedCityDetails?.name}</span>
                   </Modal.Title>
                 </Modal.Header>
@@ -1142,7 +1142,7 @@ function Cities() {
                   <ul className="zone-list-data">
                     <li>
                       <div className="left-items">
-                        <p>{translate("CITY Name")}</p>
+                        <p>{translate("CITY_Name")}</p>
                       </div>
                     </li>
                     {allCity?.results?.length > 0 &&
@@ -1161,23 +1161,25 @@ function Cities() {
                                 <p>{data.name}</p>
                               </div>
                               <div className="right-items">
-                                {data.disable_action === false && CheckIsItAccessible("edit", "city") && (
-                                  <Nav.Link
-                                    onClick={() => {
-                                      handleGetCityChange(data.id);
-                                      setActionType("edit");
-                                    }}
-                                  >
-                                    <AiOutlineSetting />
-                                  </Nav.Link>
-                                )}
-                                {data.disable_action === false && CheckIsItAccessible("delete", "city") && (
-                                  <Nav.Link
-                                    onClick={() => handleDeleteCity(data.id)}
-                                  >
-                                    <RiDeleteBin6Line />
-                                  </Nav.Link>
-                                )}
+                                {data.disable_action === false &&
+                                  CheckIsItAccessible("edit", "city") && (
+                                    <Nav.Link
+                                      onClick={() => {
+                                        handleGetCityChange(data.id);
+                                        setActionType("edit");
+                                      }}
+                                    >
+                                      <AiOutlineSetting />
+                                    </Nav.Link>
+                                  )}
+                                {data.disable_action === false &&
+                                  CheckIsItAccessible("delete", "city") && (
+                                    <Nav.Link
+                                      onClick={() => handleDeleteCity(data.id)}
+                                    >
+                                      <RiDeleteBin6Line />
+                                    </Nav.Link>
+                                  )}
                               </div>
                             </li>
                           </>
@@ -2076,7 +2078,9 @@ function Cities() {
                                                     <Row>
                                                       <Col lg={12}>
                                                         <Form.Label>
-                                                          {translate("Vehicles_Type")}
+                                                          {translate(
+                                                            "Vehicles_Type"
+                                                          )}
                                                         </Form.Label>
                                                         <Form.Select
                                                           aria-label="Default select example"
@@ -2090,7 +2094,9 @@ function Cities() {
                                                           }
                                                         >
                                                           <option value="">
-                                                            {translate("Select_Type")}
+                                                            {translate(
+                                                              "Select_Type"
+                                                            )}
                                                           </option>
                                                           {LocationTypeAndCreatedByFilter?.results?.map(
                                                             (data) => (
@@ -2110,7 +2116,9 @@ function Cities() {
                                                       </Col>
                                                       <Col lg={12} className="">
                                                         <Form.Label>
-                                                          {translate("Created_By")}
+                                                          {translate(
+                                                            "Created_By"
+                                                          )}
                                                         </Form.Label>
                                                         <Form.Select
                                                           aria-label="Default select example"
@@ -2124,7 +2132,9 @@ function Cities() {
                                                           }
                                                         >
                                                           <option value="">
-                                                            {translate("Select_Created_By")}
+                                                            {translate(
+                                                              "Select_Created_By"
+                                                            )}
                                                           </option>
                                                           {allCustomer?.results?.map(
                                                             (data) => (
@@ -2158,7 +2168,9 @@ function Cities() {
                                                         }
                                                       >
                                                         {" "}
-                                                        {translate("Cancel")}{" "}
+                                                        {translate(
+                                                          "Cancel"
+                                                        )}{" "}
                                                       </button>
                                                       <button
                                                         type="button"
@@ -2167,7 +2179,9 @@ function Cities() {
                                                           setFilterModal(false)
                                                         }
                                                       >
-                                                        {translate("Save_Place")}
+                                                        {translate(
+                                                          "Save_Place"
+                                                        )}
                                                       </button>
                                                     </div>
                                                   </div>
@@ -2201,10 +2215,14 @@ function Cities() {
                                                     aria-label="option 1"
                                                   />
                                                 </th>
-                                                <th>{translate("Vehicle_Name")}</th>
+                                                <th>
+                                                  {translate("Vehicle_Name")}
+                                                </th>
                                                 <th>{translate("TYPE")}</th>
                                                 <th>{translate("DRIVER")}</th>
-                                                <th>{translate("Created_by")}</th>
+                                                <th>
+                                                  {translate("Created_by")}
+                                                </th>
                                                 <th>{translate("Actions")}</th>
                                               </tr>
                                             </thead>
@@ -2278,7 +2296,9 @@ function Cities() {
                                 >
                                   <Row>
                                     <Col lg={6}>
-                                      <p className="tab-title">{translate("City_Operator")}</p>
+                                      <p className="tab-title">
+                                        {translate("City_Operator")}
+                                      </p>
                                     </Col>
                                   </Row>
                                   <Row>
@@ -2330,10 +2350,16 @@ function Cities() {
                                                     aria-label="option 1"
                                                   />
                                                 </th>
-                                                <th>{translate("First_Name")}</th>
-                                                <th>{translate("Last_Name")}</th>
+                                                <th>
+                                                  {translate("First_Name")}
+                                                </th>
+                                                <th>
+                                                  {translate("Last_Name")}
+                                                </th>
                                                 <th>{translate("Email")}</th>
-                                                <th>{translate("Created_by")}</th>
+                                                <th>
+                                                  {translate("Created_by")}
+                                                </th>
                                                 <th>{translate("Actions")}</th>
                                               </tr>
                                             </thead>

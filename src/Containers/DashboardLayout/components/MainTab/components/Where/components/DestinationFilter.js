@@ -289,9 +289,9 @@ const FavoriteSection = () => {
   }
 
   const names = [
-    { value: 'Daily', name: 'Emaily every day' },
-    { value: 'Weekly', name: 'Emaily every week' },
-    { value: 'Monthly', name: 'Emaily every month' },
+    { value: 'daily', name: 'Emaily every day' },
+    { value: 'weekly', name: 'Emaily every week' },
+    { value: 'monthly', name: 'Emaily every month' },
   ]
   return (
     <Fragment>
@@ -317,14 +317,20 @@ const FavoriteSection = () => {
 };
 
 const FavoriteList = ({ dispatch, favorite, checkIfSelected, selectFavorite, handleDelete, getValueFromQueryString, formatMomentDate, returnLength, names }) => {
-  console.log('')
   const [schedule, setSchedule] = React.useState('Schedule to email');
+  useEffect(() => {
+    if (favorite?.schedule_time) {
+      const selected = names.find(el => el?.value === favorite?.schedule_time)
+      setSchedule(selected ? selected?.name : 'Schedule to email')
+    } else {
+      setSchedule('Schedule to email')
+    }
+  }, [favorite?.schedule_time])
 
   const handleChange = (event, favorite) => {
     const {
       target: { value }
     } = event;
-    console.log(schedule, value)
     if (schedule === value) {
       setSchedule('Schedule to email');
       dispatch(favoriteDashboard({
@@ -346,10 +352,12 @@ const FavoriteList = ({ dispatch, favorite, checkIfSelected, selectFavorite, han
         _id: favorite?._id
 
       })
+      const selected = names.find(el => el?.name === value)
+      console.log('selected', selected)
       dispatch(favoriteDashboard({
         name: favorite?.name,
         type: 'filter',
-        schedule_time: value.includes('day') ? 'daily' : value.includes('week') ? 'weekly' : 'monthly',
+        schedule_time: selected?.value,
         update: true,
         _id: favorite?._id,
         is_enable: true
@@ -448,6 +456,15 @@ const FavoriteList = ({ dispatch, favorite, checkIfSelected, selectFavorite, han
             <MenuItem onClick={() => {
               if (schedule === name?.name) {
                 setSchedule('Schedule to email')
+                dispatch(favoriteDashboard({
+                  name: favorite?.name,
+                  type: 'filter',
+                  schedule_time: 'none',
+                  update: true,
+                  _id: favorite?._id,
+                  is_enable: false
+
+                }, successMessage))
               }
             }} key={name?.name} value={name?.name}>
               <ListItemText primary={<Typography fontSize={'14px'}>{name?.name}</Typography>} />

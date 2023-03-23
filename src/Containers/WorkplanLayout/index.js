@@ -1,10 +1,10 @@
 import {
   AppBar as MuiAppBar, Box,
   Button,
-  ClickAwayListener, Divider, Toolbar, Typography as MuiTypography
+  ClickAwayListener, Divider, IconButton, TextField, Toolbar, Typography as MuiTypography
 } from '@mui/material';
 import { styled } from '@mui/system';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { SideBar } from "../../Components";
 import MainTab from './components/MainTab';
 
@@ -13,10 +13,13 @@ import moment from 'moment';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
-import { filterReport, filterStart, setAllFilter } from '../../Redux/Action/filterAction';
+import { fetchWorkplan, setWorkplanAllFilter } from '../../Redux/Action/workplanAction';
+import { filterReport, filterStart } from '../../Redux/Action/filterAction';
+
 import Loader from '../LayoutContainer/loader';
 import styles from './layout.module.css';
 import EditIcon from '@mui/icons-material/Edit';
+import { isEmpty } from 'lodash';
 
 const drawerWidth = 100;
 
@@ -73,7 +76,7 @@ const AppBar = styled(MuiAppBar, {
 const LayoutContainer = ({ children }) => {
   const dispatch = useDispatch()
   const router = useLocation()
-  const { favorite, vechiles } = useSelector(state => state.filterReducer)
+  const { name, selectedCity, selectedZone, selectedLocation, start_date, repeat, period } = useSelector(state => state.workplanReducer)
 
 
   const [open, setOpen] = React.useState(false);
@@ -130,14 +133,13 @@ const LayoutContainer = ({ children }) => {
       setExpand(false);
     }, 200);
   };
-  const { loading, favoriteLoading } = useSelector((state) => state.filterReducer);
-  const { loading: mapLoading } = useSelector((state) => state.mapReducer);
-
+  const { loading: mapLoading, } = useSelector((state) => state.mapReducer);
+  const { loading } = useSelector((state) => state.workplanReducer);
 
 
   const handleFilter = () => {
     dispatch(
-      setAllFilter({
+      setWorkplanAllFilter({
         selectedDate: stateSelectedDate,
         selectedRange: stateSelectedRange,
         selectedCity: stateSelectedCity,
@@ -153,22 +155,19 @@ const LayoutContainer = ({ children }) => {
     )
 
 
-    if (router.pathname === '/dashboard') {
-      if (vechiles.length) {
-        dispatch(filterStart())
-      }
-    } else if (router.pathname === '/reports') {
-      if (vechiles.length) {
-        dispatch(filterReport())
-      }
-    }
+
     handleClickAway()
   }
 
+  useEffect(() => {
+    dispatch(fetchWorkplan())
+  }, [])
+
+  const [editName, setEditName] = useState(false);
 
   return (
     <Box>
-      {(loading || favoriteLoading || mapLoading) && <Loader />
+      {(loading || mapLoading) && <Loader />
       }
 
       <ToastContainer />
@@ -207,26 +206,63 @@ const LayoutContainer = ({ children }) => {
                     <Box display={'flex'} flexDirection={'column'} justifyContent={'flex-start'} alignItems={'flex-start'} gap={'10px'}>
 
                       <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-                        <Typography color={'text.primary'}>
-                          {favorite?.name ?? 'Workplan'}
-                        </Typography>
-                        {expand && <EditIcon fontSize="small" sx={{ fill: '#000' }} />}
+                        {editName ?
+                          <TextField value={name} autoFocus onChange={(e) => {
+                            dispatch(setWorkplanAllFilter({
+                              name: e.target.value
+                            }))
+                          }}
+                            onBlur={() => {
+                              setEditName(false)
+                            }}
+                          />
+                          :
+                          <Typography color={'text.primary'}>
+                            {name ?? 'Workplan'}
+                          </Typography>}
+                        {expand &&
+                          <IconButton onClick={() => setEditName(prev => !prev)}>
+
+                            <EditIcon fontSize="small" sx={{ fill: '#000' }} />
+                          </IconButton>
+
+                        }
                       </Box>
                       {expand &&
-                        <Box display={'flex'} flexDirection={'column'}>
-                          <Box display={'flex'} alignItem={'center'} gap={'5px'}>
-                            <Typography1 variant={'span'} fontWeight={'500'}>City{' '}</Typography1>
-                            <Typography1 variant={'span'} fontWeight={'400'}>Tel Aviv</Typography1>
+                        <Box display={'flex'} alignItems={'flex-start'} flexDirection={'column'}>
+                          {(!isEmpty(selectedCity) || !isEmpty(selectedZone) || !isEmpty(selectedLocation)) && <Box display={'flex'} alignItem={'center'} gap={'5px'}>
+                            {!isEmpty(selectedCity) &&
+                              <>
+                                <Typography1 variant={'span'} fontWeight={'500'}>City{' '}</Typography1>
+                                <Typography1 variant={'span'} fontWeight={'400'}>{selectedCity?.join(', ')}</Typography1>
+                              </>}
+
                             <Box sx={{ width: '2px', height: '18px', background: 'black' }} />
-                            <Typography1 variant={'span'} fontWeight={'500'}>Zone{' '}</Typography1>
-                            <Typography1 variant={'span'} fontWeight={'400'}>Tel Aviv</Typography1>
-
-                          </Box>
-                          <Box >
+                            {!isEmpty(selectedZone) &&
+                              <>
+                                <Typography1 variant={'span'} fontWeight={'500'}>Zone{' '}</Typography1>
+                                <Typography1 variant={'span'} fontWeight={'400'}>{selectedZone?.join(', ')}</Typography1>
+                              </>}
+                            {!isEmpty(selectedLocation) &&
+                              <>
+                                <Typography1 variant={'span'} fontWeight={'500'}>Location{' '}</Typography1>
+                                <Typography1 variant={'span'} fontWeight={'400'}>{selectedLocation?.join(', ')}</Typography1>
+                              </>}
+                          </Box>}
+                          {start_date && <Box >
                             <Typography1 variant={'span'} fontWeight={'500'}>Start{' '}</Typography1>
-                            <Typography1 variant={'span'} fontWeight={'400'}>Monday 23 January 2023</Typography1>
+                            <Typography1 variant={'span'} fontWeight={'400'}>{moment(start_date).format('ddd D MMM YYYY')} </Typography1>
 
-                          </Box>
+                          </Box>}
+                          {repeat && period && <Box >
+                            <Typography1 variant={'span'} fontWeight={'500'}>Repeat{' '}</Typography1>
+                            <Typography1 variant={'span'} textTransform={'capitalize'} fontWeight={'400'}>{repeat} every {period} {repeat === 'daily' ? 'Days' :
+                              repeat === 'weekly' ?
+                                'Weeks' : 'Months'
+                            }</Typography1>
+
+
+                          </Box>}
                           <Box textAlign={'start'}>
                             <Typography1 variant={'span'} fontWeight={'500'}>Source{' '}</Typography1>
 

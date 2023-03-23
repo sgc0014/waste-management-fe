@@ -132,6 +132,7 @@ const initialState = {
   selectBinColorOptions: [],
   selectBinSizeOptions: [],
   selectLiftStatusOptions: [],
+  selectLiftTypeOptions: ['Qualified Lift'],
   capacityOptions: [
     {
       name: 'capacity_0',
@@ -197,6 +198,21 @@ const initialState = {
     {
       name: 'END',
       value: 'END'
+    }
+  ],
+
+  liftTypeOptions: [
+    {
+      name: 'Qualified Lift',
+      value: 'Qualified Lift'
+    },
+    {
+      name: 'Unqualified Lift',
+      value: 'Unqualified Lift'
+    },
+    {
+      name: 'Lift Without Bin',
+      value: 'Lift Without Bin'
     }
   ],
 
@@ -342,7 +358,8 @@ const filterReducer = (state = initialState, action) => {
         selectLiftStatusOptions: initialState.selectLiftStatusOptions,
         defaultDateFrom: initialState.defaultDateFrom,
         defaultDateTo: initialState.defaultDateTo,
-        isFlexible: false
+        isFlexible: false,
+        selectLiftTypeOptions: initialState.selectLiftTypeOptions
       }
     case REMOVE_FILTER_DATA:
       return {
