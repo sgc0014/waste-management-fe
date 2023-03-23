@@ -315,7 +315,7 @@ const ContainerList = () => {
                       <div>
                         <span>{CheckboxListCount}</span> {"Selected"}
                       </div>
-                      {CheckIsItAccessible("delete", "location") && (
+                      {CheckIsItAccessible("delete", "container") && (
                         <Button
                           className="btn-delete"
                           variant=""
@@ -326,6 +326,7 @@ const ContainerList = () => {
                       )}
                     </div>
                   ) : (
+                    CheckIsItAccessible("add", "container") && (
                     <div className="table-top-right">
                       <CustomizedButton
                         variant=""
@@ -345,7 +346,7 @@ const ContainerList = () => {
                         icon={addIconColor}
                         name={"Add Container"}
                       />
-                    </div>
+                    </div>)
                   )}
                 </div>
                 <div className="dashboard-table location-table">
