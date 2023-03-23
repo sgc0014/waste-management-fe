@@ -1,7 +1,7 @@
-import _, { add, uniqBy } from 'lodash';
+import _, { add, isEmpty, uniqBy } from 'lodash';
 
 import {
-  FETCH_DEFAULT_DATA_START, FETCH_MAP_CITY_POLYGON,
+  FETCH_DEFAULT_DATA_START, FETCH_DRIVER_LIST_FAIL, FETCH_DRIVER_LIST_START, FETCH_DRIVER_LIST_SUCCESS, FETCH_MAP_CITY_POLYGON,
   FETCH_MAP_DEFAULT_DATA_FAIL,
   FETCH_MAP_DEFAULT_DATA_START,
   FETCH_MAP_DEFAULT_DATA_SUCCESS,
@@ -159,6 +159,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
 
 
   dispatch(fetchDefaultStart());
+  dispatch(fetchDriverList());
+
   try {
 
     const endpoint = 'http://150.136.100.81:8000/api/';
@@ -466,8 +468,8 @@ export const saveWorkplanSave = () => async (dispatch, getState) => {
     const finalLocation = !!workplanState?.selectedLocation.length
       ? workplanState?.selectedLocation.reduce((f, s) => `${f},${s}`)
       : undefined;
-
-    if (!workplanState?.selectedWorkplan) {
+    console.log("workplanState", workplanState?.selectedWorkplan)
+    if (isEmpty(workplanState?.selectedWorkplan)) {
       const { data } = await axios.post(`/api/work_plan/create`, {
         user_id: authState?.AuthData?.user_id ?? undefined,
         "container_id": finalWorkplan ? finalWorkplan : undefined,
@@ -480,10 +482,22 @@ export const saveWorkplanSave = () => async (dispatch, getState) => {
         "period": workplanState?.period,
         "day_week_month": workplanState?.day_week_month,
         "containers_quote": workplanState?.containers_quote,
-        "name": workplanState?.name ?? 'Workplan ' + workplanState?.workplanList.length
+        "name": workplanState?.name ?? 'Workplan ' + workplanState?.workplanList.length,
+        "type": workplanState?.type ?? "truck",
+
       });
       dispatch(saveWorkplanSuccess(data))
     } else {
+
+      const final_disposal_city = !!workplanState?.disposal_city.length
+        ? workplanState?.disposal_city.reduce((f, s) => `${f},${s}`)
+        : undefined;
+      const final_disposal_zone = !!workplanState?.disposal_zone.length
+        ? workplanState?.disposal_zone.reduce((f, s) => `${f},${s}`)
+        : undefined;
+      const final_disposal_vehicle = !!workplanState?.disposal_vehicle.length
+        ? workplanState?.disposal_vehicle.reduce((f, s) => `${f},${s}`)
+        : undefined;
       const { data } = await axios.put(`/api/work_plan/${workplanState?.selectedWorkplan?._id}`, {
         user_id: authState?.AuthData?.user_id ?? undefined,
         "container_id": finalWorkplan ? finalWorkplan : undefined,
@@ -496,7 +510,15 @@ export const saveWorkplanSave = () => async (dispatch, getState) => {
         "period": workplanState?.period,
         "day_week_month": workplanState?.day_week_month,
         "containers_quote": workplanState?.containers_quote,
-        "name": workplanState?.name ?? 'Workplan ' + workplanState?.workplanList.length
+        "name": workplanState?.name ?? 'Workplan ' + workplanState?.workplanList.length,
+        "type": workplanState?.type ?? "truck",
+        "lifts_quote": workplanState?.lifts_quote ?? 20,
+        "bins_quote": workplanState?.bins_quote ?? 25,
+        "disposal_city": final_disposal_city ? final_disposal_city : undefined,
+        "disposal_vehicle": final_disposal_vehicle ? final_disposal_vehicle : undefined,
+        "disposal_zone": final_disposal_zone ? final_disposal_zone : undefined,
+        "driver": workplanState?.driver ?? "driver_001",
+        "container_alarm": workplanState?.container_alarm.join('') ?? "Offline"
       });
       dispatch(saveWorkplanSuccess({ ...data, edit: true }))
     }
@@ -631,3 +653,30 @@ export const selectWorkplan = (id) => {
     payload: id
   };
 };
+
+export const fetchDriverList = () =>
+  async (dispatch, getState) => {
+    try {
+      dispatch(fetchDriverListStart());
+      const endpoint = 'http://150.136.100.81:8000/api/';
+
+      const { data } = await axios.get(endpoint + `fleet/driversNameListing/`)
+      dispatch(fetchDriverListSuccess(data?.results));
+
+    } catch (error) {
+      console.log('error', error);
+      fetchDriverListFail(error)
+    }
+
+  }
+export const fetchDriverListStart = (data) => ({
+  type: FETCH_DRIVER_LIST_START,
+});
+export const fetchDriverListFail = (data) => ({
+  type: FETCH_DRIVER_LIST_FAIL,
+  payload: data
+});
+export const fetchDriverListSuccess = (data) => ({
+  type: FETCH_DRIVER_LIST_SUCCESS,
+  payload: data
+});
