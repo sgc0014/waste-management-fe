@@ -260,7 +260,7 @@ export const AddContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <Form.Label>
-                      Waste Fraction<span className="require-star">*</span>
+                      Waste Fraction
                     </Form.Label>
                     <CustomMultiSelect
                       singleSelect
@@ -315,7 +315,6 @@ export const AddContainerDialog = (props) => {
                   <div className="mb-3">
                     <label className="form-label" for="">
                       Container Map
-                      <span className="require-star">*</span>{" "}
                     </label>
                     <div className="CustomMultiSelect_custom_select_box__Dw+CY">
                       <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
@@ -450,7 +449,6 @@ export const AddContainerDialog = (props) => {
                   <div className="mb-3">
                     <label className="form-label" for="">
                       Container Collection Days
-                      <span className="require-star">*</span>
                     </label>
                     <div className="col-lg-12">
                       <ul className="weekblock">
