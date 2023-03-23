@@ -636,6 +636,7 @@ function DetailedReport({
           sx={{ minWidth: 500 }}
           aria-labelledby="tableTitle"
           size={'medium'}
+          key={rows.length}
         >
           <EnhancedTableHead
             numSelected={selected.length}
@@ -652,6 +653,7 @@ function DetailedReport({
             page={page}
           />
           <TableBody>
+            {console.log("rows", rows)}
             {rows.map((row, index) => {
               return (
                 <TreeTable

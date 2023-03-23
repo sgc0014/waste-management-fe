@@ -382,6 +382,8 @@ function SummaryReport({
           aria-labelledby="tableTitle"
           size={'medium'}
           stickyHeader
+          key={rows.length}
+
         >
           <EnhancedTableHead
             numSelected={selected.length}
