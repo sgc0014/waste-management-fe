@@ -30,6 +30,7 @@ import {
   DELETE_CITY_CONTACT_REQUEST,
   PUT_UPDATE_CITY_CONTACT_REQUEST,
   GET_ALL_CITY_OPERATORS,
+  ALL_CITIES,
 } from "../Action/types.js";
 
 const initialState = {
@@ -37,7 +38,8 @@ const initialState = {
   successAddedCities: {},
   successDeletedCity: {},
   successUpdatedCity: {},
-  allCityOperators: []
+  allCityOperators: [],
+  Cities: {}
 };
 
 const cityReducer = (state = initialState, action) => {
@@ -287,6 +289,12 @@ const cityReducer = (state = initialState, action) => {
         currentAction: action.type,
         createdByOfCityList: action.createdByOfCityList
       }
+
+    case ALL_CITIES:
+      return {
+        ...state,
+        Cities: action?.payload
+      };
 
     default:
       return state;

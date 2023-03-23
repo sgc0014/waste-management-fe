@@ -42,9 +42,9 @@ import {
 } from "../../Redux/Action/types.js";
 import { ToastContainer, toast } from "react-toastify";
 import { getAllContainer } from "../../API/Container/ContainerType.js";
-import { getAllCities } from "../../Redux/Action/cityAction.js";
-import { getZoneList } from "../../Redux/Action/zoneAction.js";
-import { getLocationDetail } from "../../Redux/Action/locationAction.js";
+import { getAllCities, getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
+import { getAllZonesWithLimitedData, getZoneList } from "../../Redux/Action/zoneAction.js";
+import { getAllLocationWithLimitedData, getLocationDetail } from "../../Redux/Action/locationAction.js";
 import { getAllCustomerNamesList } from "../../Redux/Action/userAction.js";
 import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
 import DeleteAllContainerModal from "./DeleteAllContainerModal.js";
@@ -67,6 +67,9 @@ const ContainerList = () => {
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [deleteSelectedId, setDeleteSelectedId] = useState(null);
   const [ScheduleDataId, setScheduleDataId] = useState("");
+  const { Zones } = useSelector((state) => state.zoneReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
+  const { Locations } = useSelector((state) => state.locationReducer);
 
   const [singleContainer, setSingleContainer] = useState({});
 
@@ -102,9 +105,11 @@ const ContainerList = () => {
         .catch((error) => {
           toast.error("Something went wrong. Please try again!!");
         });
-      dispatch(getAllCities());
-      dispatch(getZoneList());
-      dispatch(getLocationDetail());
+      !(Object.keys(Cities)?.includes("results")) && dispatch(getAllCitiesWithLimitedData());
+      !Object.keys(Zones)?.includes("results") &&
+        dispatch(getAllZonesWithLimitedData());
+      !Object.keys(Locations)?.includes("results") &&
+        dispatch(getAllLocationWithLimitedData());
       getAllWasteFractions()
         .then((response) => {
           dispatch({

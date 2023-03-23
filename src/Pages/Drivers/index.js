@@ -45,11 +45,14 @@ import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import useDebounce from "../../Components/useDebounce/useDebounce";
 import { translate } from "../../helpers/common";
+import { CSVModule } from "../../Components/CSV/CSVModule.js";
+import csvUpload from "../../assets/images/csv-upload.svg";
+import { CustomizedButton } from "../../Components";
 
 let PageSize = 10;
 
 function Drivers() {
-  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
+  const isExpired = !!(localStorage.getItem("is_expired") === "true");
   const dispatch = useDispatch();
   const browserLocation = useLocation();
   const { allCustomer } = useSelector((state) => state.userReducer);
@@ -104,7 +107,7 @@ function Drivers() {
   const [searchString, setSearchString] = useState("");
   const [paginationMode, setPaginationMode] = useState("");
   const debouncedSearch = useDebounce(searchString, 600);
-
+  const [uploadCsvVisible, setUploadCsvVisible] = useState(false);
   const { allVehicle } = useSelector((state) => state.fleetReducer);
   const {
     allDrivers,
@@ -770,26 +773,38 @@ function Drivers() {
                         </Button>
                       </div>
                     ) : (
-                      !isExpired
-                      && CheckIsItAccessible("add", "driver")
-                      && <Button
-                        variant=""
-                        className="btn btn-fill"
-                        onClick={() => {
-                          addDriverHandleShow();
-                          setDriverData({
-                            email: "",
-                            first_name: "",
-                            last_name: "",
-                            phone: "",
-                            work_status: "Off Work",
-                            vehicle: [],
-                          });
-                        }}
-                      >
-                        <MdOutlineAdd /> Add Driver
-                      </Button>
-
+                      <>
+                        {!isExpired && (
+                          <CustomizedButton
+                            variant=""
+                            className="btn btn-opacity"
+                            onClick={() => {
+                              setUploadCsvVisible(true);
+                            }}
+                            icon={csvUpload}
+                            name={translate("Import_from_CSV")}
+                          />
+                        )}
+                        {!isExpired && CheckIsItAccessible("add", "driver") && (
+                          <Button
+                            variant=""
+                            className="btn btn-fill"
+                            onClick={() => {
+                              addDriverHandleShow();
+                              setDriverData({
+                                email: "",
+                                first_name: "",
+                                last_name: "",
+                                phone: "",
+                                work_status: "Off Work",
+                                vehicle: [],
+                              });
+                            }}
+                          >
+                            <MdOutlineAdd /> Add Driver
+                          </Button>
+                        )}
+                      </>
                     )}
 
                     <Modal
@@ -1094,6 +1109,13 @@ function Drivers() {
             </Col>
           </Row>
         </Container>
+        <CSVModule
+          visibility={uploadCsvVisible}
+          setVisibility={setUploadCsvVisible}
+          onSuccess={() => dispatch(getDrivers(1, PageSize))}
+          uploadURL={"/fleet/uploadDrivercsv/"}
+          downloadURL={"/fleet/getSampleCSVFileForDriver/"}
+        />
         <ToastContainer />
         {/* View Modal */}
         <Modal
@@ -1352,7 +1374,7 @@ function Drivers() {
             <Modal.Title>{translate("Delete Drivers")}</Modal.Title>
           </Modal.Header>
           <Modal.Body>
-            {translate("Are you sure you want to delete all selected Drivers?")}
+            {translate("Are_you_sure_you_want_to_delete_all_selected_Drivers?")}
           </Modal.Body>
           <Modal.Footer>
             <Button
