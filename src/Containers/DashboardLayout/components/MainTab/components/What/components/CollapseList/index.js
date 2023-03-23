@@ -147,7 +147,7 @@ const CollapseList = ({
                     borderBottom={"1px solid #E2E2E2"}
                   >
                     <Typography3 active={selected}>
-                      {vechile?.value ?? vechile}123
+                      {vechile?.value ?? vechile}
                       {selected && (
                         <DoneIcon
                           fontSize="small"
