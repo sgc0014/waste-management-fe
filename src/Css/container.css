@@ -3,8 +3,17 @@
   color: #B5B5C3;
 }
 
-.progress-bar {
+.progress-bar-success {
   width: 80%;
+}
+.progress-bar-warning {
+  width: 30%;
+}
+.progress-bar-primary {
+  width: 55%;
+}
+.progress-bar-danger {
+  width: 3%;
 }
 .viwe.progress {
   width: 110px;
