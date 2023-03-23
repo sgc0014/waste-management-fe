@@ -357,7 +357,7 @@ const FavoriteList = ({ dispatch, favorite, checkIfSelected, selectFavorite, han
       dispatch(favoriteDashboard({
         name: favorite?.name,
         type: 'filter',
-        schedule_time: selected?.name,
+        schedule_time: selected?.value,
         update: true,
         _id: favorite?._id,
         is_enable: true
