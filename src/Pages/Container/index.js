@@ -327,26 +327,27 @@ const ContainerList = () => {
                     </div>
                   ) : (
                     CheckIsItAccessible("add", "container") && (
-                    <div className="table-top-right">
-                      <CustomizedButton
-                        variant=""
-                        className="btn btn-opacity"
-                        onClick={() => {
-                          setUploadCsvVisible(true);
-                        }}
-                        icon={csvUpload}
-                        name={"Import from CSV"}
-                      />
-                      <CustomizedButton
-                        variant=""
-                        className="btn btn-opacity"
-                        onClick={() => {
-                          setAddContainerDialogShow(true);
-                        }}
-                        icon={addIconColor}
-                        name={"Add Container"}
-                      />
-                    </div>)
+                      <div className="table-top-right">
+                        <CustomizedButton
+                          variant=""
+                          className="btn btn-opacity"
+                          onClick={() => {
+                            setUploadCsvVisible(true);
+                          }}
+                          icon={csvUpload}
+                          name={"Import from CSV"}
+                        />
+                        <CustomizedButton
+                          variant=""
+                          className="btn btn-opacity"
+                          onClick={() => {
+                            setAddContainerDialogShow(true);
+                          }}
+                          icon={addIconColor}
+                          name={"Add Container"}
+                        />
+                      </div>
+                    )
                   )}
                 </div>
                 <div className="dashboard-table location-table">
@@ -444,14 +445,24 @@ const ContainerList = () => {
                             <td>
                               <div className="progress">
                                 <div
-                                  className="progress-bar bg-success "
+                                  className={
+                                    item?.status >= 0 && item?.status < 25
+                                      ? "progress-bar-danger bg-danger"
+                                      : item?.status >= 25 && item?.status < 50
+                                      ? "progress-bar-warning bg-warning"
+                                      : item?.status >= 50 && item?.status < 75
+                                      ? "progress-bar-primary bg-primary"
+                                      : "progress-bar-success bg-success"
+                                  }
                                   role="progressbar"
                                   aria-valuenow="100"
                                   aria-valuemin="0"
                                   aria-valuemax="100"
                                 ></div>
                               </div>
-                              <span className="tabel-zone">100%</span>
+                              <span className="tabel-zone">
+                                {item?.status ? item?.status + "%" : "0%"}
+                              </span>
                             </td>
                             <td>{item?.updated_at}</td>
                             <td>
@@ -565,11 +576,11 @@ const ContainerList = () => {
                     Created by <button>Projaix</button>
                   </p>
                 </div>
-                <div className="footer-right">
+                {/* <div className="footer-right">
                   <Nav.Link>About</Nav.Link>
                   <Nav.Link>Support</Nav.Link>
                   <Nav.Link>Purchase</Nav.Link>
-                </div>
+                </div> */}
               </div>
             </Col>
           </Row>
