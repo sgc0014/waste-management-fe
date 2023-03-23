@@ -9,6 +9,7 @@ import { toast } from "react-toastify";
 import { translate } from "../../helpers/common";
 import { GET_ALL_CONTAINER_SUCCESS } from "../../Redux/Action/types";
 import { validateContainerDetails } from "../../helpers/Validation";
+import { CheckIsItAccessible } from "../../Helper";
 
 export const AddContainerDialog = (props) => {
   const [coords, setCoords] = useState({});
@@ -389,6 +390,7 @@ export const AddContainerDialog = (props) => {
                     </div>
                   </div>
                 </div>
+                {CheckIsItAccessible("assignCustomer", "customer") && (
                 <div className="col-lg-12">
                   <div className="mb-3">
                     <label className="form-label" for="">
@@ -406,6 +408,7 @@ export const AddContainerDialog = (props) => {
                     </div>
                   </div>
                 </div>
+                )}
                 <div className="col-lg-6 pe-2 ">
                   <div className="mb-3">
                     <Form.Label>Operational Status</Form.Label>
