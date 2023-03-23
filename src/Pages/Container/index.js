@@ -42,9 +42,9 @@ import {
 } from "../../Redux/Action/types.js";
 import { ToastContainer, toast } from "react-toastify";
 import { getAllContainer } from "../../API/Container/ContainerType.js";
-import { getAllCities } from "../../Redux/Action/cityAction.js";
-import { getZoneList } from "../../Redux/Action/zoneAction.js";
-import { getLocationDetail } from "../../Redux/Action/locationAction.js";
+import { getAllCities, getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
+import { getAllZonesWithLimitedData, getZoneList } from "../../Redux/Action/zoneAction.js";
+import { getAllLocationWithLimitedData, getLocationDetail } from "../../Redux/Action/locationAction.js";
 import { getAllCustomerNamesList } from "../../Redux/Action/userAction.js";
 import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
 import DeleteAllContainerModal from "./DeleteAllContainerModal.js";
@@ -67,6 +67,9 @@ const ContainerList = () => {
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [deleteSelectedId, setDeleteSelectedId] = useState(null);
   const [ScheduleDataId, setScheduleDataId] = useState("");
+  const { Zones } = useSelector((state) => state.zoneReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
+  const { Locations } = useSelector((state) => state.locationReducer);
 
   const [singleContainer, setSingleContainer] = useState({});
 
@@ -102,9 +105,11 @@ const ContainerList = () => {
         .catch((error) => {
           toast.error("Something went wrong. Please try again!!");
         });
-      dispatch(getAllCities());
-      dispatch(getZoneList());
-      dispatch(getLocationDetail());
+      !(Object.keys(Cities)?.includes("results")) && dispatch(getAllCitiesWithLimitedData());
+      !Object.keys(Zones)?.includes("results") &&
+        dispatch(getAllZonesWithLimitedData());
+      !Object.keys(Locations)?.includes("results") &&
+        dispatch(getAllLocationWithLimitedData());
       getAllWasteFractions()
         .then((response) => {
           dispatch({
@@ -315,7 +320,7 @@ const ContainerList = () => {
                       <div>
                         <span>{CheckboxListCount}</span> {"Selected"}
                       </div>
-                      {CheckIsItAccessible("delete", "location") && (
+                      {CheckIsItAccessible("delete", "container") && (
                         <Button
                           className="btn-delete"
                           variant=""
@@ -326,26 +331,28 @@ const ContainerList = () => {
                       )}
                     </div>
                   ) : (
-                    <div className="table-top-right">
-                      <CustomizedButton
-                        variant=""
-                        className="btn btn-opacity"
-                        onClick={() => {
-                          setUploadCsvVisible(true);
-                        }}
-                        icon={csvUpload}
-                        name={"Import from CSV"}
-                      />
-                      <CustomizedButton
-                        variant=""
-                        className="btn btn-opacity"
-                        onClick={() => {
-                          setAddContainerDialogShow(true);
-                        }}
-                        icon={addIconColor}
-                        name={"Add Container"}
-                      />
-                    </div>
+                    CheckIsItAccessible("add", "container") && (
+                      <div className="table-top-right">
+                        <CustomizedButton
+                          variant=""
+                          className="btn btn-opacity"
+                          onClick={() => {
+                            setUploadCsvVisible(true);
+                          }}
+                          icon={csvUpload}
+                          name={"Import from CSV"}
+                        />
+                        <CustomizedButton
+                          variant=""
+                          className="btn btn-opacity"
+                          onClick={() => {
+                            setAddContainerDialogShow(true);
+                          }}
+                          icon={addIconColor}
+                          name={"Add Container"}
+                        />
+                      </div>
+                    )
                   )}
                 </div>
                 <div className="dashboard-table location-table">
@@ -443,14 +450,24 @@ const ContainerList = () => {
                             <td>
                               <div className="progress">
                                 <div
-                                  className="progress-bar bg-success "
+                                  className={
+                                    item?.status >= 0 && item?.status < 25
+                                      ? "progress-bar-danger bg-danger"
+                                      : item?.status >= 25 && item?.status < 50
+                                      ? "progress-bar-warning bg-warning"
+                                      : item?.status >= 50 && item?.status < 75
+                                      ? "progress-bar-primary bg-primary"
+                                      : "progress-bar-success bg-success"
+                                  }
                                   role="progressbar"
                                   aria-valuenow="100"
                                   aria-valuemin="0"
                                   aria-valuemax="100"
                                 ></div>
                               </div>
-                              <span className="tabel-zone">100%</span>
+                              <span className="tabel-zone">
+                                {item?.status ? item?.status + "%" : "0%"}
+                              </span>
                             </td>
                             <td>{item?.updated_at}</td>
                             <td>
@@ -564,11 +581,11 @@ const ContainerList = () => {
                     Created by <button>Projaix</button>
                   </p>
                 </div>
-                <div className="footer-right">
+                {/* <div className="footer-right">
                   <Nav.Link>About</Nav.Link>
                   <Nav.Link>Support</Nav.Link>
                   <Nav.Link>Purchase</Nav.Link>
-                </div>
+                </div> */}
               </div>
             </Col>
           </Row>

@@ -814,11 +814,11 @@ const Test = () => {
                     Created by <button>Projaix</button>
                   </p>
                 </div>
-                <div className="footer-right">
+                {/* <div className="footer-right">
                   <Nav.Link>About</Nav.Link>
                   <Nav.Link>Support</Nav.Link>
                   <Nav.Link>Purchase</Nav.Link>
-                </div>
+                </div> */}
               </div>
             </Col>
           </Row>

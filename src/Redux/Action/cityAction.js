@@ -27,23 +27,22 @@ import {
   POST_ADD_CITY_CONTACT_REQUEST,
   DELETE_CITY_CONTACT_REQUEST,
   PUT_UPDATE_CITY_CONTACT_REQUEST,
-
   GET_ALL_CITY_REQUEST_FAIL,
   GET_ALL_CITY_OPERATORS,
   ADD_OPERATOR_TO_CITY_REQUEST,
   ADD_OPERATOR_TO_CITY_ERROR,
   ADD_OPERATOR_TO_CITY_SUCCESS,
   GET_VEHICLE_SCHEDULE,
+  ALL_CITIES,
 } from "./types.js";
 
-
-export const getAllCityOperators = () => dispatch => {
+export const getAllCityOperators = () => (dispatch) => {
   axios
     .get(`city/getCityOperators/`)
-    .then(response => {
+    .then((response) => {
       dispatch({
         type: GET_ALL_CITY_OPERATORS,
-        payload: response.data
+        payload: response.data,
       });
     })
     .catch((error) => {
@@ -52,7 +51,7 @@ export const getAllCityOperators = () => dispatch => {
         allCityOperators: error,
       });
     });
-}
+};
 
 // Get one city details
 const getCityDetailsRequest = () => ({ type: GET_CITY_DETAILS_REQUEST });
@@ -112,10 +111,10 @@ export const getCityContacts = (id, page, page_size) => (dispatch) => {
   axios
     .get(
       `city/allContacts/${id}/?` +
-      (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
+        (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
     )
     .then((response) => dispatch(getCityContactsResponse(response.data)));
-}
+};
 
 export const getCityContactsResponse = (contacts) => {
   return { type: GET_CITY_CONTACTS, payload: contacts };
@@ -145,23 +144,40 @@ const getAllCitiesRequest = () => ({
   type: GET_ALL_CITIES_REQUEST,
 });
 
-export const getAllCities = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
-  dispatch(getAllCitiesRequest());
-  const pageNo = (page - 1) * page_size;
-  let baseurl = `/city/allCities/?` + queryString + (searchString ? `&q=${searchString}` : ``) + ((page || page_size) ? `&page=${pageNo}&page_size=${page_size}` : ``);
-  axios
-    .get(baseurl)
-    .then((response) => dispatch(getAllCitiesResponse(response.data)));
+export const getAllCities =
+  (page, page_size, queryString = "", searchString = "") =>
+  (dispatch) => {
+    dispatch(getAllCitiesRequest());
+    const pageNo = (page - 1) * page_size;
+    let baseurl =
+      `/city/allCities/?` +
+      queryString +
+      (searchString ? `&q=${searchString}` : ``) +
+      (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
+    axios
+      .get(baseurl)
+      .then((response) => dispatch(getAllCitiesResponse(response.data)));
+  };
+
+export const getAllCitiesWithLimitedData = () => (dispatch) => {
+  axios.get(`city/allCitiesLimited/`).then((response) => {
+    return dispatch({ type: ALL_CITIES, payload: response.data });
+  });
 };
 
-export const getAllCitiesByCustomer = (customerIds = []) => (dispatch) => {
-  dispatch(getAllCitiesRequest());
-  let baseurl = `/city/allCityByCustomer/${customerIds.join(",")}`;
-  axios
-    .get(baseurl)
-    .then((response) => ({ type: GET_ALL_CITIES, payload: response.data }))
-    .catch((error) => ({ type: GET_ALL_CITY_REQUEST_FAIL, payload: error.response }));
-};
+export const getAllCitiesByCustomer =
+  (customerIds = []) =>
+  (dispatch) => {
+    dispatch(getAllCitiesRequest());
+    let baseurl = `/city/allCityByCustomer/${customerIds.join(",")}`;
+    axios
+      .get(baseurl)
+      .then((response) => ({ type: GET_ALL_CITIES, payload: response.data }))
+      .catch((error) => ({
+        type: GET_ALL_CITY_REQUEST_FAIL,
+        payload: error.response,
+      }));
+  };
 
 export const getAllCitiesResponse = (allCities) => {
   return { type: GET_ALL_CITIES, payload: allCities };
@@ -190,11 +206,11 @@ export const getDeletedCityResponse = (deletedCities) => {
 
 // Add City Contact
 export const postAddCityContact = (data) => (dispatch) => {
-  dispatch({ type: POST_ADD_CITY_CONTACT_REQUEST })
+  dispatch({ type: POST_ADD_CITY_CONTACT_REQUEST });
   axios
     .post(`city/addContact/`, data)
     .then((response) => dispatch(postAddCityContactResponse(response)));
-}
+};
 
 const postAddCityContactResponse = (addedContactRes) => {
   return { type: POST_ADD_CITY_CONTACT, payload: addedContactRes };
@@ -202,11 +218,11 @@ const postAddCityContactResponse = (addedContactRes) => {
 
 // Update City Contact
 export const putUpdateCityContact = (id, data) => (dispatch) => {
-  dispatch({ type: PUT_UPDATE_CITY_CONTACT_REQUEST })
+  dispatch({ type: PUT_UPDATE_CITY_CONTACT_REQUEST });
   axios
     .put(`/city/updateSingleContact/${id}`, data)
     .then((response) => dispatch(putUpdateCityContactResponse(response)));
-}
+};
 
 const putUpdateCityContactResponse = (updatedContactRes) => {
   return { type: PUT_UPDATE_CITY_CONTACT, payload: updatedContactRes };
@@ -214,11 +230,11 @@ const putUpdateCityContactResponse = (updatedContactRes) => {
 
 // Delete City Contact
 export const deleteCityContact = (id) => (dispatch) => {
-  dispatch({ type: DELETE_CITY_CONTACT_REQUEST })
+  dispatch({ type: DELETE_CITY_CONTACT_REQUEST });
   axios
     .delete(`/city/deleteSingleContact/${id}`)
     .then((response) => dispatch(deleteCityContactResponse(response)));
-}
+};
 
 const deleteCityContactResponse = (deletedContactRes) => {
   return { type: DELETE_CITY_CONTACT, payload: deletedContactRes };

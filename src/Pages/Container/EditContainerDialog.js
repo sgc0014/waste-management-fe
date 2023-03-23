@@ -16,6 +16,7 @@ import {
   UPDATE_CONATINER,
 } from "../../Redux/Action/types";
 import { validateContainerDetails } from "../../helpers/Validation";
+import { CheckIsItAccessible } from "../../Helper";
 
 export const EditContainerDialog = (props) => {
   const [form, setForm] = useState(props?.form);
@@ -56,7 +57,7 @@ export const EditContainerDialog = (props) => {
   };
   const handleAssignCities = (selectedTypeList = []) => {
     setCities(selectedTypeList);
-    setForm({ ...form, city:selectedTypeList[0]});
+    setForm({ ...form, city: selectedTypeList[0] });
   };
   const handleAssignZones = (selectedZoneList = []) => {
     setZones(selectedZoneList);
@@ -74,7 +75,10 @@ export const EditContainerDialog = (props) => {
     selectedOperationalStatusList = []
   ) => {
     setOperationalStatus(selectedOperationalStatusList);
-    setForm({ ...form, ["operational_status"]: selectedOperationalStatusList[0] });
+    setForm({
+      ...form,
+      ["operational_status"]: selectedOperationalStatusList[0],
+    });
   };
   const handleAssignWorkPlan = (selectedWorkPlanList = []) => {
     setWorkPlan(selectedWorkPlanList);
@@ -112,58 +116,58 @@ export const EditContainerDialog = (props) => {
     });
   };
   const onHandleSubmit = (e) => {
-    const DeepCopy = JSON.parse(JSON.stringify(form))
+    const DeepCopy = JSON.parse(JSON.stringify(form));
     const validationStatus = validateContainerDetails(DeepCopy);
     if (validationStatus) {
-    e.preventDefault();
-    const customer = [];
-    const vehicle = [];
-    const formData= {...form};
-    formData["container_type"]=types[0];
-    formData["city"] = cities[0];
-    formData["zone"] = zones[0];
-    formData["location"] = locations[0];
-    formData["waste_fraction"] = wasteFractions[0];
-    formData["operational_status"] = operationalStatus[0];
-    formData["work_plan"] = workPlan[0];
-    formData["collection_day"] = dayName;
-    formData["customer"]= customerGroups;
-    formData["vehicles"] = vehicles;
-    customerGroups?.map((item) => customer.push(item.id));
-    form?.vehicles?.map((item) => vehicle.push(item.id));
-    form["customer"] = customer;
-    form["vehicles"] = vehicle;
-    form["container_type"] = form?.container_type?.id;
-    form["city"] = form?.city?.id;
-    form["zone"] = form?.zone?.id;
-    form["location"] = form?.location?.id;
-    form["waste_fraction"] = form?.waste_fraction?.id;
-    form["operational_status"] = form?.operational_status?.id;
-    form["work_plan"] = form?.work_plan?.id;
-    form["collection_day"] = form?.collection_day;
-    dispatch({
-      type: UPDATE_CONATINER,
-      payload: formData,
-    });
-    updateSingleContainer(form?.id, form)
-      .then((response)=>{
-        toast.success("Container Updated Successfully!")
-      })
-      .catch((err) => {
-        toast.error(
-          (Object.keys(err?.response?.data)[0] === "detail"
-            ? err?.response?.data?.detail
-            : Object.keys(err?.response?.data)[0] +
-              ": " +
-              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
-            "Something went wrong. Please try again!!"
-        );
-        dispatch({
-          type: UPDATE_CONATINER,
-          payload: props?.form,
-        });
+      e.preventDefault();
+      const customer = [];
+      const vehicle = [];
+      const formData = { ...form };
+      formData["container_type"] = types[0];
+      formData["city"] = cities[0];
+      formData["zone"] = zones[0];
+      formData["location"] = locations[0];
+      formData["waste_fraction"] = wasteFractions[0];
+      formData["operational_status"] = operationalStatus[0];
+      formData["work_plan"] = workPlan[0];
+      formData["collection_day"] = dayName;
+      formData["customer"] = customerGroups;
+      formData["vehicles"] = vehicles;
+      customerGroups?.map((item) => customer.push(item.id));
+      form?.vehicles?.map((item) => vehicle.push(item.id));
+      form["customer"] = customer;
+      form["vehicles"] = vehicle;
+      form["container_type"] = form?.container_type?.id;
+      form["city"] = form?.city?.id;
+      form["zone"] = form?.zone?.id;
+      form["location"] = form?.location?.id;
+      form["waste_fraction"] = form?.waste_fraction?.id;
+      form["operational_status"] = form?.operational_status?.id;
+      form["work_plan"] = form?.work_plan?.id;
+      form["collection_day"] = form?.collection_day;
+      dispatch({
+        type: UPDATE_CONATINER,
+        payload: formData,
       });
-    props?.onHide();
+      updateSingleContainer(form?.id, form)
+        .then((response) => {
+          toast.success("Container Updated Successfully!");
+        })
+        .catch((err) => {
+          toast.error(
+            (Object.keys(err?.response?.data)[0] === "detail"
+              ? err?.response?.data?.detail
+              : Object.keys(err?.response?.data)[0] +
+                ": " +
+                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+              "Something went wrong. Please try again!!"
+          );
+          dispatch({
+            type: UPDATE_CONATINER,
+            payload: props?.form,
+          });
+        });
+      props?.onHide();
     }
   };
   return (
@@ -256,7 +260,7 @@ export const EditContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3 ">
                     <Form.Label>
-                      City 
+                      City
                       {/* <span className="require-star">*</span> */}
                     </Form.Label>
                     <CustomMultiSelect
@@ -379,23 +383,25 @@ export const EditContainerDialog = (props) => {
                     </div>
                   </div>
                 </div>
-                <div className="col-lg-12">
-                  <div className="mb-3">
-                    <label className="form-label" for="">
-                      Linked Customer(S)
-                    </label>
-                    <div className="CustomMultiSelect_custom_select_box__Dw+CY">
-                      <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
-                      <CustomMultiSelect
-                        options={allCustomerNamesList}
-                        displayValue={"customer_name"}
-                        selectedValues={customerGroups}
-                        onSelect={(data) => handleAssignCustomer(data)}
-                        onRemove={(data) => handleAssignCustomer(data)}
-                      />
+                {CheckIsItAccessible("assignCustomer", "customer") && (
+                  <div className="col-lg-12">
+                    <div className="mb-3">
+                      <label className="form-label" for="">
+                        Linked Customer(S)
+                      </label>
+                      <div className="CustomMultiSelect_custom_select_box__Dw+CY">
+                        <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
+                        <CustomMultiSelect
+                          options={allCustomerNamesList}
+                          displayValue={"customer_name"}
+                          selectedValues={customerGroups}
+                          onSelect={(data) => handleAssignCustomer(data)}
+                          onRemove={(data) => handleAssignCustomer(data)}
+                        />
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
                 <div className="col-lg-6 pe-2 ">
                   <div className="mb-3">
                     <Form.Label>Operational Status</Form.Label>
@@ -436,7 +442,8 @@ export const EditContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      Container Collection Days<span className="require-star">*</span>
+                      Container Collection Days
+                      <span className="require-star">*</span>
                     </label>
                     <div className="col-lg-12">
                       <ul className="weekblock">
