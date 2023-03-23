@@ -41,9 +41,9 @@ export const AddContainerDialog = (props) => {
     (state) => state.containerReducer
   );
   const { allVehicle } = useSelector((state) => state.fleetReducer);
-  const { allZone } = useSelector((state) => state.zoneReducer);
-  const { allCity } = useSelector((state) => state.cityReducer);
-  const { allLocation } = useSelector((state) => state.locationReducer);
+  const { Zones } = useSelector((state) => state.zoneReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
+  const { Locations } = useSelector((state) => state.locationReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { allWasteFractions, allOperationalStatus, allWorkPlan } = useSelector(
     (state) => state.containerReducer
@@ -259,9 +259,7 @@ export const AddContainerDialog = (props) => {
                 </div>
                 <div className="col-lg-6">
                   <div className="mb-3">
-                    <Form.Label>
-                      Waste Fraction
-                    </Form.Label>
+                    <Form.Label>Waste Fraction</Form.Label>
                     <CustomMultiSelect
                       singleSelect
                       options={allWasteFractions}
@@ -277,7 +275,7 @@ export const AddContainerDialog = (props) => {
                     <Form.Label>City</Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={allCity?.results}
+                      options={Cities?.results}
                       displayValue={"name"}
                       selectedValues={cities}
                       onSelect={(data) => handleAssignCities(data)}
@@ -290,7 +288,7 @@ export const AddContainerDialog = (props) => {
                     <Form.Label>Zone</Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={allZone?.results}
+                      options={Zones?.results}
                       displayValue={"name"}
                       selectedValues={zones}
                       onSelect={(data) => handleAssignZones(data)}
@@ -303,7 +301,7 @@ export const AddContainerDialog = (props) => {
                     <Form.Label>Location</Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={allLocation?.results}
+                      options={Locations?.results}
                       displayValue={"name"}
                       selectedValues={locations}
                       onSelect={(data) => handleAssignLocations(data)}
@@ -390,23 +388,23 @@ export const AddContainerDialog = (props) => {
                   </div>
                 </div>
                 {CheckIsItAccessible("assignCustomer", "customer") && (
-                <div className="col-lg-12">
-                  <div className="mb-3">
-                    <label className="form-label" for="">
-                      Linked Customer(S)
-                    </label>
-                    <div className="CustomMultiSelect_custom_select_box__Dw+CY">
-                      <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
-                      <CustomMultiSelect
-                        options={allCustomerNamesList}
-                        displayValue={"customer_name"}
-                        selectedValues={customerGroups}
-                        onSelect={(data) => handleAssignCustomer(data)}
-                        onRemove={(data) => handleAssignCustomer(data)}
-                      />
+                  <div className="col-lg-12">
+                    <div className="mb-3">
+                      <label className="form-label" for="">
+                        Linked Customer(S)
+                      </label>
+                      <div className="CustomMultiSelect_custom_select_box__Dw+CY">
+                        <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
+                        <CustomMultiSelect
+                          options={allCustomerNamesList}
+                          displayValue={"customer_name"}
+                          selectedValues={customerGroups}
+                          onSelect={(data) => handleAssignCustomer(data)}
+                          onRemove={(data) => handleAssignCustomer(data)}
+                        />
+                      </div>
                     </div>
                   </div>
-                </div>
                 )}
                 <div className="col-lg-6 pe-2 ">
                   <div className="mb-3">
