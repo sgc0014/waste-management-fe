@@ -104,6 +104,7 @@ const initialState = {
       value: 'Offline'
     }
   ],
+  bestRoute: false
 
 };
 
