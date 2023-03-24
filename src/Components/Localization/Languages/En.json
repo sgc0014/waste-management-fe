@@ -429,7 +429,7 @@
   "Working_Shift": "Working Shift",
   "Customer": "Customer",
   "See_Schedule": "See Schedule",
-  "Delete_Vehicle": "",
+  "Delete_Vehicle": "Delete Vehicle",
   "Are_you_sure_you_want_to_delete_this_Vehicle?": "Are you sure you want to delete this Vehicle?",
   "Delete_Vehicles": "Delete Vehicles",
   "Are_you_sure_you_want_to_delete_all_selected_Vehicles?": "Are you sure you want to delete all selected Vehicles?",
@@ -472,5 +472,8 @@
   "Zone_Group": "Zone Group",
   "Customer_Types": "Customer Types",
   "cities": "cities",
-  "Vehicle_Groups": "Vehicle Groups"
+  "Vehicle_Groups": "Vehicle Groups",
+  "Delete_Drivers": "Delete Drivers",
+  "VIN": "VIN",
+  "Add_New_City_Contact": "Add New City Contact"
 }

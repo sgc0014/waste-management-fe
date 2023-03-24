@@ -48,6 +48,7 @@ import { translate } from "../../helpers/common";
 import { CSVModule } from "../../Components/CSV/CSVModule.js";
 import csvUpload from "../../assets/images/csv-upload.svg";
 import { CustomizedButton } from "../../Components";
+import validator from "validator";
 
 let PageSize = 10;
 
@@ -152,6 +153,7 @@ function Drivers() {
 
   // start update driver
   const editDriver = (id, DriverData) => {
+    const phoneValidation = new RegExp(/^[0-9]{10}$/);
     if (DriverData.first_name === "") {
       toast.error("Please Enter First Name!");
       return;
@@ -164,8 +166,17 @@ function Drivers() {
       toast.error("Please Enter Email!");
       return;
     }
+    if (DriverData.email && !validator.isEmail(DriverData.email)) {
+      toast.error("Please Enter Valid Email!");
+      return;
+    }
     if (DriverData.phone === "") {
       toast.error("Please Enter Phone!");
+      return;
+    }
+
+    if (DriverData.phone && !phoneValidation.test(parseInt(DriverData.phone))) {
+      toast.error("Please Enter valid Phone!");
       return;
     }
     let tempVehicle = [];
@@ -338,6 +349,7 @@ function Drivers() {
 
   const createDriver = (ButtonType) => {
     let requiredCheck = false;
+    const phoneValidation = new RegExp(/^[0-9]{10}$/);
     if (DriverData.first_name === "" || !DriverData.first_name) {
       toast.error("Please Enter First Name!");
       return;
@@ -350,8 +362,16 @@ function Drivers() {
       toast.error("Please Enter Email!");
       return;
     }
+    if (DriverData.email && !validator.isEmail(DriverData.email)) {
+      toast.error("Please Enter Valid Email!");
+      return;
+    }
     if (DriverData.phone === "" || !DriverData.phone) {
       toast.error("Please Enter Phone!");
+      return;
+    }
+    if (DriverData.phone && !phoneValidation.test(parseInt(DriverData.phone))) {
+      toast.error("Please Enter valid Phone!");
       return;
     }
     if (DriverData.work_status === "" || !DriverData.work_status) {
@@ -731,7 +751,7 @@ function Drivers() {
                               <Form.Label>{translate("Created_By")}</Form.Label>
                               <Form.Select>
                                 <option>{translate("Select")}</option>
-                                <option>{translate("1")}</option>
+                                <option>1</option>
                               </Form.Select>
                             </Col>
                           </Row>
@@ -1371,7 +1391,7 @@ function Drivers() {
           onHide={handleMultipleDeleteModalClose}
         >
           <Modal.Header closeButton>
-            <Modal.Title>{translate("Delete Drivers")}</Modal.Title>
+            <Modal.Title>{translate("Delete_Drivers")}</Modal.Title>
           </Modal.Header>
           <Modal.Body>
             {translate("Are_you_sure_you_want_to_delete_all_selected_Drivers?")}

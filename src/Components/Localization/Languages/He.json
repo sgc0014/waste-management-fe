@@ -472,5 +472,8 @@
   "Zone_Group": "Zone Group",
   "Customer_Types": "Customer Types",
   "cities": "cities",
-  "Vehicle_Groups": "Vehicle Groups"
+  "Vehicle_Groups": "Vehicle Groups",
+  "Delete_Drivers": "Delete Drivers",
+  "VIN": "VIN",
+  "Add_New_City_Contact": "Add New City Contact"
 }

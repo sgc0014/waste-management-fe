@@ -872,7 +872,7 @@ function Cities() {
               >
                 <Modal.Header closeButton>
                   <Modal.Title>
-                    {translate("Add City Operator(s) to")}
+                    {translate("Add_City_Operator(s)_to")}
                     <span>{selectedCityDetails?.name}</span>
                   </Modal.Title>
                 </Modal.Header>
@@ -1441,7 +1441,7 @@ function Cities() {
                                           <Modal.Header closeButton>
                                             <Modal.Title>
                                               {translate(
-                                                "Add New City Contact"
+                                                "Add_New_City_Contact"
                                               )}
                                             </Modal.Title>
                                           </Modal.Header>
