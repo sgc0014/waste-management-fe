@@ -47,7 +47,7 @@ const CollapseList = ({
   handleSetTab,
   data,
   handleAddParentData,
-  handleRemoveParentData,
+  handleRemoveParentData = null,
   parentSelected,
   showSelected = false,
   disableMainTab,
@@ -256,19 +256,21 @@ const CollapseList = ({
               >
                 <AddIcon />
               </IconButton>
-              <IconButton
+              {handleRemoveParentData && <IconButton
                 onClick={() => {
-                  handleRemoveParentData();
+                  handleRemoveParentData()
                 }}
                 disabled={!parentSelected || disableMainTab}
+
                 sx={{
-                  border: "1px solid #5E5E5E",
-                  width: "32px",
-                  height: "32px",
+                  border: '1px solid #5E5E5E',
+                  width: '32px',
+                  height: '32px'
                 }}
               >
                 <RemoveIcon />
-              </IconButton>
+              </IconButton>}
+
             </Box>
           </Box>
         </Box>

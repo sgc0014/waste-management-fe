@@ -1,19 +1,13 @@
 import {
-  Button,
-  Typography as MuiTypography,
-  styled
+  styled, Typography as MuiTypography
 } from '@mui/material'
 import { Box } from '@mui/system'
 import React, { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
-import ResetButton from '../../ResetButton'
-import CollapseList from './CollapseList'
-import { ListItem } from './ListItem'
-import { MenuItem } from './MenuItem'
-import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
-import { translate } from '../../../../../../../helpers/common'
 import { setWorkplanAllFilter } from '../../../../../../../Redux/Action/workplanAction'
+import CollapseList from '../../../../../../DashboardLayout/components/MainTab/components/What/components/CollapseList'
+import ResetButton from '../../ResetButton'
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: prop => prop !== 'active'
 })(({ theme, active }) => ({
