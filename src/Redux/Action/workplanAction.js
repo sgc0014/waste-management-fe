@@ -448,7 +448,7 @@ export const fetchVssPlateDataSuccess = (value) => {
 }
 
 
-export const saveWorkplanSave = () => async (dispatch, getState) => {
+export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
   try {
     dispatch(saveWorkplanStart())
 
@@ -517,13 +517,15 @@ export const saveWorkplanSave = () => async (dispatch, getState) => {
         "disposal_city": final_disposal_city ? final_disposal_city : undefined,
         "disposal_vehicle": final_disposal_vehicle ? final_disposal_vehicle : undefined,
         "disposal_zone": final_disposal_zone ? final_disposal_zone : undefined,
-        "driver": workplanState?.driver ?? "driver_001",
+        "driver": workplanState?.driver?.id ?? "driver_001",
         "container_alarm": workplanState?.container_alarm.join('') ?? "Offline"
       });
       dispatch(saveWorkplanSuccess({ ...data, edit: true }))
     }
 
-
+    if (cb) {
+      cb()
+    }
 
   } catch (error) {
     console.log(error)

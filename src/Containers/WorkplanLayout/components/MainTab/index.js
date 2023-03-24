@@ -5,7 +5,7 @@ import { isEmpty } from 'lodash';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
-import { ToastContainer } from 'react-toastify';
+import { toast, ToastContainer } from 'react-toastify';
 import { ReactComponent as WorkplanBtn } from '../../../../assets/images/workplanBtn.svg';
 import { saveWorkplanSave, setWorkplanAllFilter } from '../../../../Redux/Action/workplanAction';
 import FavoriteModal from '../FavoriteModal';
@@ -52,8 +52,14 @@ function MainTab({ toggleExpand, expand,
     setOpenFavModal(true)
     toggleExpand()
   }
-  const handleSaveWorkplan = () => {
-    dispatch(saveWorkplanSave())
+  const handleSaveWorkplan = (type = 'workplan') => {
+    dispatch(saveWorkplanSave(() => {
+      toast.success(type === 'workplan' ?
+        selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
+        :
+        'Workplan assigned successfully.'
+      )
+    }))
   }
 
   const [open, setOpen] = React.useState(false);
@@ -312,7 +318,7 @@ function MainTab({ toggleExpand, expand,
                       <Box pt={'10px'}>
 
                         <Button
-                          onClick={handleSaveWorkplan}
+                          onClick={() => handleSaveWorkplan('assign')}
                           color={'info'} variant={'contained'} ><Typography fontSize={'small'} textTransform={'capitalize'}>Assign</Typography> </Button>
                       </Box>
                     </CardContent>
