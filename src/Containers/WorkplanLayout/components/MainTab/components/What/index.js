@@ -19,6 +19,7 @@ import MeasuresComponent from './components/Measures'
 import PowerComponent from './components/Power'
 import SourceComponent from './components/Source'
 import Wrapper from '../Wrapper'
+import { useSelector } from 'react-redux'
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: prop => prop !== 'open'
@@ -57,6 +58,8 @@ function What({
   selectedVechile,
   setSelectedVechile
 }) {
+
+  const { type } = useSelector(state => state.workplanReducer)
   const anchorRef = React.useRef(null)
 
   const [value, setValue] = useState(0)
@@ -161,8 +164,15 @@ function What({
           >
             <StyledTab whatSection={true} label='Source' />
             <StyledTab whatSection={true} label='Target' />
-            <StyledTab whatSection={true} label='Threshold' />
-            <StyledTab whatSection={true} label='Logic' />
+            {type === 'container' &&
+
+              <StyledTab whatSection={true} label='Threshold' />
+
+            }
+            {type === 'container' &&
+
+              <StyledTab whatSection={true} label='Logic' />
+            }
           </StyledTabs>
           <Box pt={'30px'}>
             {value === 0 ? (
