@@ -50,6 +50,7 @@ import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
 import DeleteAllContainerModal from "./DeleteAllContainerModal.js";
 import { CSVModule } from "../../Components/CSV/CSVModule.js";
 import { initial } from "lodash";
+import { translate } from "../../helpers/common.js";
 
 const ContainerList = () => {
   const dispatch = useDispatch();
@@ -288,7 +289,7 @@ const ContainerList = () => {
                         <path d="M10 18a7.952 7.952 0 0 0 4.897-1.688l4.396 4.396 1.414-1.414-4.396-4.396A7.952 7.952 0 0 0 18 10c0-4.411-3.589-8-8-8s-8 3.589-8 8 3.589 8 8 8zm0-14c3.309 0 6 2.691 6 6s-2.691 6-6 6-6-2.691-6-6 2.691-6 6-6z"></path>
                       </svg>
                       <input
-                        placeholder="Search"
+                        placeholder={translate("Search")}
                         type="search"
                         className="form-control"
                         value=""
@@ -318,7 +319,7 @@ const ContainerList = () => {
                   {buttonVisible ? (
                     <div className="delete-items">
                       <div>
-                        <span>{CheckboxListCount}</span> {"Selected"}
+                        <span>{CheckboxListCount}</span> {translate("Selected")}
                       </div>
                       {CheckIsItAccessible("delete", "container") && (
                         <Button
@@ -326,7 +327,7 @@ const ContainerList = () => {
                           variant=""
                           onClick={() => setShowMultipleDeleteModal(true)}
                         >
-                          Delete Selected
+                          {translate("Delete_Selected")}
                         </Button>
                       )}
                     </div>
@@ -340,7 +341,7 @@ const ContainerList = () => {
                             setUploadCsvVisible(true);
                           }}
                           icon={csvUpload}
-                          name={"Import from CSV"}
+                          name={translate("Import_from_CSV")}
                         />
                         <CustomizedButton
                           variant=""
@@ -349,7 +350,7 @@ const ContainerList = () => {
                             setAddContainerDialogShow(true);
                           }}
                           icon={addIconColor}
-                          name={"Add Container"}
+                          name={translate("Add_Container")}
                         />
                       </div>
                     )
@@ -370,14 +371,14 @@ const ContainerList = () => {
                               />
                             </div>
                           </th>
-                          <th>CONTAINER ID</th>
-                          <th>TYPE</th>
-                          <th>ADDRESS</th>
-                          <th className="w-2">SENSOR ID</th>
-                          <th>LAST COLLECTION</th>
-                          <th>status</th>
-                          <th>LAST UPDATE</th>
-                          <th>Actions</th>
+                          <th>{translate("CONTAINER_ID")}</th>
+                          <th>{translate("TYPE")}</th>
+                          <th>{translate("ADDRESS")}</th>
+                          <th className="w-2">{translate("SENSOR_ID")}</th>
+                          <th>{translate("LAST_COLLECTION")}</th>
+                          <th>{translate("status")}</th>
+                          <th>{translate("LAST_UPDATE")}</th>
+                          <th>{translate("Actions")}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -413,7 +414,7 @@ const ContainerList = () => {
                                   }}
                                   className="tableBadge-schedule badge"
                                 >
-                                  See update
+                                  {translate("See_update")}
                                 </span>
                               </div>
                               {ScheduleDataId === item?.id &&
@@ -422,7 +423,7 @@ const ContainerList = () => {
                                   <ul>
                                     <li>
                                       <span className="text-dark fw-bold">
-                                        Last Collection
+                                        {translate("Last_Collection")}
                                       </span>{" "}
                                       :{" "}
                                       {
@@ -433,13 +434,13 @@ const ContainerList = () => {
                                     <li>
                                       <span className="text-dark fw-bold">
                                         {" "}
-                                        Vehicle
+                                        {translate("Vehicle")}
                                       </span>{" "}
                                       : {item?.last_collections?.[0]?.vehicle}
                                     </li>
                                     <li>
                                       <span className="text-dark fw-bold">
-                                        Driver{" "}
+                                        {translate("Driver")}{" "}
                                       </span>
                                       : {item?.last_collections?.[0]?.driver}
                                     </li>
@@ -474,7 +475,7 @@ const ContainerList = () => {
                               <Dropdown className="action-dropdown">
                                 <Dropdown.Toggle variant="" id="dropdown-basic">
                                   {" "}
-                                  Action{" "}
+                                  {translate("Action")}{" "}
                                 </Dropdown.Toggle>
                                 <Dropdown.Menu>
                                   {CheckIsItAccessible("view", "container") ? (
@@ -485,7 +486,7 @@ const ContainerList = () => {
                                         setSingleContainer(item);
                                       }}
                                     >
-                                      View
+                                      {translate("View")}
                                     </Dropdown.Item>
                                   ) : (
                                     ""
@@ -500,7 +501,7 @@ const ContainerList = () => {
                                         openEditContainerModal(item)
                                       }
                                     >
-                                      Edit{" "}
+                                      {translate("Edit")}{" "}
                                     </Dropdown.Item>
                                   ) : (
                                     ""
@@ -517,7 +518,7 @@ const ContainerList = () => {
                                       }}
                                     >
                                       {" "}
-                                      Delete
+                                      {translate("Delete")}
                                     </Dropdown.Item>
                                   ) : (
                                     ""
@@ -578,7 +579,7 @@ const ContainerList = () => {
               <div className="footer">
                 <div className="footer-left">
                   <p>
-                    Created by <button>Projaix</button>
+                    {translate("Created_by")} <button>{translate("Projaix")}</button>
                   </p>
                 </div>
                 {/* <div className="footer-right">

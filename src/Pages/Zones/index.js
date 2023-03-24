@@ -468,7 +468,7 @@ const Zones = () => {
                       <div className="d-flex col-12 justify-content-around">
                         {
                           !isExpired
-                          && <div className="col-5">
+                          && <div className="col-12">
                             <Button
                               className="zone-btn pe-2"
                               onClick={showZoneModel}
@@ -478,7 +478,7 @@ const Zones = () => {
                             </Button>
                           </div>
                         }
-                        {
+                        {/* {
                           !isExpired
                           && <div className="col-5">
                             <CustomizedButton
@@ -491,7 +491,7 @@ const Zones = () => {
                               name={translate("Import_from_CSV")}
                             />
                           </div>
-                        }
+                        } */}
                       </div>
                     )}
                     <CSVModule
