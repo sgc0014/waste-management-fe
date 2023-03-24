@@ -263,14 +263,14 @@ const LayoutContainer = ({ children }) => {
 
 
                           </Box>}
-                          <Box textAlign={'start'}>
+                          {/* <Box textAlign={'start'}>
                             <Typography1 variant={'span'} fontWeight={'500'}>Source{' '}</Typography1>
 
                           </Box>
                           <Box textAlign={'start'}>
                             <Typography1 variant={'span'} fontWeight={'500'}>Logic{' '}</Typography1>
 
-                          </Box>
+                          </Box> */}
                         </Box>
                       }
                     </Box>
