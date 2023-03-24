@@ -448,7 +448,7 @@ export const fetchVssPlateDataSuccess = (value) => {
 }
 
 
-export const saveWorkplanSave = () => async (dispatch, getState) => {
+export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
   try {
     dispatch(saveWorkplanStart())
 
@@ -523,7 +523,9 @@ export const saveWorkplanSave = () => async (dispatch, getState) => {
       dispatch(saveWorkplanSuccess({ ...data, edit: true }))
     }
 
-
+    if (cb) {
+      cb()
+    }
 
   } catch (error) {
     console.log(error)

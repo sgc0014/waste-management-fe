@@ -92,7 +92,7 @@ const MeasuresComponent = ({
         <ListItem handleToggle={() => { }} label={'Best Route'} name={'Best Route'} value={'value'} />
         <ListItem handleToggle={() => { }} label={'Fastest Route'} name={'Fastest Route'} value={'value'} />
 
-        <Box
+        {/* <Box
           width={'100%'}
           display={'flex'}
           alignItems={'center'}
@@ -346,7 +346,7 @@ const MeasuresComponent = ({
               <RemoveIcon />
             </IconButton>
           </Box>
-        </Box>
+        </Box> */}
       </Box>
     </Box>
   )
