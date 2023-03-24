@@ -11,6 +11,7 @@ import { toast } from "react-toastify";
 import { addCity } from "../../Redux/Action/cityAction";
 import { validateCityDetails } from "../../helpers/Validation";
 import { translate } from "../../helpers/common";
+import axios from "../../axiosConfig";
 
 export const AddCityModal = ({ visibility, onHide }) => {
   const dispatch = useDispatch();
@@ -33,18 +34,12 @@ export const AddCityModal = ({ visibility, onHide }) => {
     const cityVal = event.target.value;
     setCityLocation(cityVal);
     if (cityVal !== "") {
-      fetch(
-        `https://nominatim.openstreetmap.org/search.php?q=${cityVal}&polygon_geojson=1&format=json`
-      )
-        .then((res) => res.json())
-        .then((json) => {
-          let filterGeoJsonType = json.filter(function (data) {
-            return (
-              data.geojson.type === "MultiPolygon" ||
-              data.geojson.type === "Polygon"
-            );
-          });
-          setAutocompleteList(filterGeoJsonType);
+      axios.get(`city/getCityRecord/${cityVal}/`)
+        // .then((res) => res.json())
+        .then((result) => {
+          const cityData = result.data.results
+          let filterGeoJsonType = cityData?.[0]?.city_coordinates.filter((data) => (data?.geojson?.type === "MultiPolygon" || data?.geojson?.type === "Polygon"));
+          setAutocompleteList(filterGeoJsonType || []);
         });
     }
   };
