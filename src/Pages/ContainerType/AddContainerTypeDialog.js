@@ -286,6 +286,7 @@ export const AddContainerTypeDialog = (props) => {
                         id=""
                         className="form-control"
                         value={form?.container_height}
+                        step=".10"
                         onChange={(e) =>
                           onHandleChange(e?.target?.name, e?.target?.value)
                         }
