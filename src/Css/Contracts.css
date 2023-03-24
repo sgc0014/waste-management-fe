@@ -245,7 +245,7 @@ span.error-msg {
 
 
 
-
+/* 
 .dashboard-table.location-table .table thead tr th:nth-child(2) {
     width: 10%;
 }
@@ -264,7 +264,7 @@ span.error-msg {
 
 .dashboard-table.location-table .table thead tr th:nth-child(5) {
     width: 35%;
-}
+} */
 
 .dashboard-table.location-table .table tbody tr td:nth-child(2) {
     color: #3F4254;

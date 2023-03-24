@@ -195,7 +195,9 @@ export const AddContainerDialog = (props) => {
       <div className="modal-dialog">
         <div className="modal-content">
           <div className="modal-header">
-            <div className="modal-title h4">Add New Container</div>
+            <div className="modal-title h4">
+              {translate("Add_New_Container")}
+            </div>
             <button
               type="button"
               className="btn-close"
@@ -209,7 +211,8 @@ export const AddContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      Container ID<span className="require-star">*</span>
+                      {translate("Container_ID")}
+                      <span className="require-star">*</span>
                     </label>
                     <input
                       placeholder=""
@@ -227,7 +230,8 @@ export const AddContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <Form.Label>
-                      Type<span className="require-star">*</span>
+                      {translate("Type")}
+                      <span className="require-star">*</span>
                     </Form.Label>
                     <CustomMultiSelect
                       singleSelect
@@ -242,7 +246,8 @@ export const AddContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      Sensor ID<span className="require-star">*</span>
+                      {translate("Sensor_ID")}
+                      <span className="require-star">*</span>
                     </label>
                     <input
                       placeholder=""
@@ -259,7 +264,7 @@ export const AddContainerDialog = (props) => {
                 </div>
                 <div className="col-lg-6">
                   <div className="mb-3">
-                    <Form.Label>Waste Fraction</Form.Label>
+                    <Form.Label>{translate("Waste_Fraction")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
                       options={allWasteFractions}
@@ -272,7 +277,7 @@ export const AddContainerDialog = (props) => {
                 </div>
                 <div className="col-lg-6">
                   <div className="mb-3 ">
-                    <Form.Label>City</Form.Label>
+                    <Form.Label>{translate("City")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
                       options={Cities?.results}
@@ -285,7 +290,7 @@ export const AddContainerDialog = (props) => {
                 </div>
                 <div className="col-lg-6">
                   <div className="mb-3">
-                    <Form.Label>Zone</Form.Label>
+                    <Form.Label>{translate("Zone")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
                       options={Zones?.results}
@@ -298,7 +303,7 @@ export const AddContainerDialog = (props) => {
                 </div>
                 <div className="col-lg-6">
                   <div className="mb-3">
-                    <Form.Label>Location</Form.Label>
+                    <Form.Label>{translate("Location")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
                       options={Locations?.results}
@@ -312,7 +317,7 @@ export const AddContainerDialog = (props) => {
                 <div className="col-lg-12">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      Container Map
+                      {translate("Container_Map")}
                     </label>
                     <div className="CustomMultiSelect_custom_select_box__Dw+CY">
                       <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
@@ -344,7 +349,7 @@ export const AddContainerDialog = (props) => {
                 <Col lg={6} className="my-3">
                   <p className="model-text-details">
                     {translate(
-                      `The geofence radius is used to determine the location entries that are associated to this place.`
+                      `The_geofence_radius_is_used_to_determine_the_location_entries_that_are_associated_to_this_place.`
                     )}
                   </p>
                 </Col>
@@ -373,7 +378,7 @@ export const AddContainerDialog = (props) => {
                 <div className="col-lg-12">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      Linked Vehicle(S)
+                      {translate("Linked_Vehicle(S)")}
                     </label>
                     <div className="CustomMultiSelect_custom_select_box__Dw+CY">
                       <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
@@ -391,7 +396,7 @@ export const AddContainerDialog = (props) => {
                   <div className="col-lg-12">
                     <div className="mb-3">
                       <label className="form-label" for="">
-                        Linked Customer(S)
+                        {translate("Linked_Customer(S)")}
                       </label>
                       <div className="CustomMultiSelect_custom_select_box__Dw+CY">
                         <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
@@ -408,7 +413,7 @@ export const AddContainerDialog = (props) => {
                 )}
                 <div className="col-lg-6 pe-2 ">
                   <div className="mb-3">
-                    <Form.Label>Operational Status</Form.Label>
+                    <Form.Label>{translate("Operational_Status")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
                       options={allOperationalStatus}
@@ -422,12 +427,12 @@ export const AddContainerDialog = (props) => {
 
                 <div className="col-lg-12">
                   <div className="working-schedule-text mt-3">
-                    <p>workplan</p>
+                    <p>{translate("workplan")}</p>
                   </div>
                   <div className="mb-3 row">
                     <div className="col-lg-6">
                       <div className="mb-3">
-                        <Form.Label>Work Plan</Form.Label>
+                        <Form.Label>{translate("Work_Plan")}</Form.Label>
                         <CustomMultiSelect
                           singleSelect
                           options={allWorkPlan}
@@ -439,14 +444,16 @@ export const AddContainerDialog = (props) => {
                       </div>
                     </div>
                     <div className="my-3 col-lg-6">
-                      <p className="model-text-details">Edit New Workplan </p>
+                      <p className="model-text-details">
+                        {translate("Edit_New_Workplan")}{" "}
+                      </p>
                     </div>
                   </div>
                 </div>
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      Container Collection Days
+                      {translate("Container_Collection_Days")}
                     </label>
                     <div className="col-lg-12">
                       <ul className="weekblock">
@@ -458,7 +465,7 @@ export const AddContainerDialog = (props) => {
                           }
                           onClick={() => onHandleDayName("sunday")}
                         >
-                          <span className="week-link">s</span>
+                          <span className="week-link">{translate("S")}</span>
                         </li>
                         <li
                           className={
@@ -468,7 +475,7 @@ export const AddContainerDialog = (props) => {
                           }
                           onClick={() => onHandleDayName("monday")}
                         >
-                          <span className="week-link">M</span>
+                          <span className="week-link">{translate("M")}</span>
                         </li>
                         <li
                           className={
@@ -478,7 +485,7 @@ export const AddContainerDialog = (props) => {
                           }
                           onClick={() => onHandleDayName("tuesday")}
                         >
-                          <span className="week-link">T</span>
+                          <span className="week-link">{translate("T")}</span>
                         </li>
                         <li
                           className={
@@ -488,7 +495,7 @@ export const AddContainerDialog = (props) => {
                           }
                           onClick={() => onHandleDayName("wednesday")}
                         >
-                          <span className="week-link">W</span>
+                          <span className="week-link">{translate("W")}</span>
                         </li>
                         <li
                           className={
@@ -498,7 +505,7 @@ export const AddContainerDialog = (props) => {
                           }
                           onClick={() => onHandleDayName("thursday")}
                         >
-                          <span className="week-link">T</span>
+                          <span className="week-link">{translate("T")}</span>
                         </li>
                         <li
                           className={
@@ -508,7 +515,7 @@ export const AddContainerDialog = (props) => {
                           }
                           onClick={() => onHandleDayName("friday")}
                         >
-                          <span className="week-link">F</span>
+                          <span className="week-link">{translate("F")}</span>
                         </li>
                         <li
                           className={
@@ -518,7 +525,7 @@ export const AddContainerDialog = (props) => {
                           }
                           onClick={() => onHandleDayName("saturday")}
                         >
-                          <span className="week-link">S</span>
+                          <span className="week-link">{translate("S")}</span>
                         </li>
                       </ul>
                     </div>
@@ -534,12 +541,12 @@ export const AddContainerDialog = (props) => {
                 onClick={props?.onHide}
                 className="btn-null btn"
               >
-                Cancel
+                {translate("Cancel")}
               </button>
             </div>
             <div className="model-footer-right">
               <button type="button" className="btn-outline btn">
-                Delete
+                {translate("Delete")}
               </button>
               <button
                 type="button"
@@ -547,7 +554,7 @@ export const AddContainerDialog = (props) => {
                 className="btn-fill btn"
                 disabled={disableSave}
               >
-                Save
+                {translate("Save")}
               </button>
             </div>
           </div>
