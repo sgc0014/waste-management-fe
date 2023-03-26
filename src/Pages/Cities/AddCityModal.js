@@ -34,11 +34,29 @@ export const AddCityModal = ({ visibility, onHide }) => {
     const cityVal = event.target.value;
     setCityLocation(cityVal);
     if (cityVal !== "") {
+      // fetch(
+      //   `https://nominatim.openstreetmap.org/search.php?q=${cityVal}&polygon_geojson=1&format=json`
+      // )
+      //   .then((res) => res.json())
+      //   .then((json) => {
+      //     let filterGeoJsonType = json.filter(function (data) {
+      //       return (
+      //         data.geojson.type === "MultiPolygon" ||
+      //         data.geojson.type === "Polygon"
+      //       );
+      //     });
+      //     console.log("lol test 1",json)
+      //     setAutocompleteList(filterGeoJsonType);
+      //   });
       axios.get(`city/getCityRecord/${cityVal}/`)
-        // .then((res) => res.json())
         .then((result) => {
+          const filterGeoJsonType = []
           const cityData = result.data.results
-          let filterGeoJsonType = cityData?.[0]?.city_coordinates.filter((data) => (data?.geojson?.type === "MultiPolygon" || data?.geojson?.type === "Polygon"));
+          cityData.forEach((data) => {
+           if((data?.city_coordinates?.[0]?.geojson?.type === "MultiPolygon" || data?.city_coordinates?.[0]?.geojson?.type === "Polygon")){
+                   filterGeoJsonType.push(data?.city_coordinates?.[0])
+           }}
+          );
           setAutocompleteList(filterGeoJsonType || []);
         });
     }
