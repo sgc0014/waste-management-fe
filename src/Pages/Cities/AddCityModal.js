@@ -33,7 +33,7 @@ export const AddCityModal = ({ visibility, onHide }) => {
   const handleCityName = (event) => {
     const cityVal = event.target.value;
     setCityLocation(cityVal);
-    if (cityVal?.length > 2) {
+    if (cityVal !== "") {
       // fetch(
       //   `https://nominatim.openstreetmap.org/search.php?q=${cityVal}&polygon_geojson=1&format=json`
       // )
