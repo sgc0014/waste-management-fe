@@ -54,8 +54,8 @@ const GoogleCityPolygonMap = (props) => {
     map = new window.google.maps.Map(document.getElementById(divid), {
       // name: address,
       center: {
-        lat: coords?.lat ? coords?.lat : -6.226996,
-        lng: coords?.lng ? coords?.lng : 106.819894,
+        lat: coords?.lat ? coords?.lat : 31.046051,
+        lng: coords?.lng ? coords?.lng : 34.851612,
       },
       zoom: 10,
       // maxZoom: 10,
