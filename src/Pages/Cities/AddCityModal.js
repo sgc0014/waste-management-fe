@@ -53,8 +53,8 @@ export const AddCityModal = ({ visibility, onHide }) => {
           const filterGeoJsonType = []
           const cityData = result.data.results
           cityData.forEach((data) => {
-           if((data?.city_coordinates?.[0]?.geojson?.type === "MultiPolygon" || data?.city_coordinates?.[0]?.geojson?.type === "Polygon")){
-                   filterGeoJsonType.push(data?.city_coordinates?.[0])
+           if((data?.city_coordinates?.geojson?.type === "MultiPolygon" || data?.city_coordinates?.geojson?.type === "Polygon")){
+                   filterGeoJsonType.push(data?.city_coordinates)
            }}
           );
           setAutocompleteList(filterGeoJsonType || []);
