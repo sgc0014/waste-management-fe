@@ -33,7 +33,7 @@ export const AddCityModal = ({ visibility, onHide }) => {
   const handleCityName = (event) => {
     const cityVal = event.target.value;
     setCityLocation(cityVal);
-    if (cityVal !== "") {
+    if (cityVal?.length > 2) {
       // fetch(
       //   `https://nominatim.openstreetmap.org/search.php?q=${cityVal}&polygon_geojson=1&format=json`
       // )
@@ -114,7 +114,7 @@ export const AddCityModal = ({ visibility, onHide }) => {
               onChange={(e) => handleCityName(e)}
               value={CityLocation}
             />
-            {AutocompleteList.length > 0 ? (
+            {AutocompleteList.length > 0  && selectedOption?.display_name !== CityLocation ? (
               <div className="dropdowndiv">
                 <ul className="dropdowndivul">
                   {AutocompleteList.map((todo) => {
