@@ -61,7 +61,7 @@ export const AddContainerDialog = (props) => {
         if (results[0]) {
           var formattedAddress = results[0].formatted_address;
           setAddress(formattedAddress);
-          setForm(...form, { address: formattedAddress });
+          setForm({ ...form, ["address"]: formattedAddress });
         } else {
           console.log("No results found");
         }
@@ -177,7 +177,11 @@ export const AddContainerDialog = (props) => {
   };
 
   const handleAddressCoords = (data) => {
-    setLocationBy("address");
+    if (form?.address === "") {
+      setLocationBy("");
+    } else {
+      setLocationBy("address");
+    }
     setAddress(data.address);
     setCoords({ lat: data.lat, lng: data.lng });
     setForm({
@@ -369,9 +373,15 @@ export const AddContainerDialog = (props) => {
                             id=""
                             className="form-control"
                             value={form?.latitude}
-                            onChange={(e) =>
-                              onHandleChange(e.target.name, e.target.value)
-                            }
+                            onChange={(e) => {
+                              onHandleChange(e.target.name, e.target.value);
+                              if (
+                                e.target.value === "" &&
+                                form?.longitude === ""
+                              ) {
+                                setLocationBy("");
+                              }
+                            }}
                             readOnly={locationBy === "address"}
                           />
                         </div>
@@ -385,9 +395,15 @@ export const AddContainerDialog = (props) => {
                             id=""
                             className="form-control"
                             value={form?.longitude}
-                            onChange={(e) =>
-                              onHandleChange(e.target.name, e.target.value)
-                            }
+                            onChange={(e) => {
+                              onHandleChange(e.target.name, e.target.value);
+                              if (
+                                e.target.value === "" &&
+                                form?.longitude === ""
+                              ) {
+                                setLocationBy("");
+                              }
+                            }}
                             readOnly={locationBy === "address"}
                           />
                         </div>
