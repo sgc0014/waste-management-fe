@@ -1,19 +1,16 @@
 import AddIcon from '@mui/icons-material/Add'
 import RemoveIcon from '@mui/icons-material/Remove'
 import {
-  IconButton,
-  Typography as MuiTypography,
-  styled
+  IconButton, styled, Typography as MuiTypography
 } from '@mui/material'
 import { Box } from '@mui/system'
 import React, { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
 import DoneIcon from '@mui/icons-material/Done'
+import { setWorkplanAllFilter, setWorkplanFilter } from '../../../../../../../Redux/Action/workplanAction'
 import ResetButton from '../../ResetButton'
-import CollapseList from './CollapseList'
-import { setFilter, setFilterControl } from '../../../../../../../Redux/Action/filterAction'
-import { setWorkplanAllFilter } from '../../../../../../../Redux/Action/workplanAction'
+import CollapseList from '../../../../../../DashboardLayout/components/MainTab/components/What/components/CollapseList'
 
 
 const Typography3 = styled(MuiTypography, {
@@ -39,48 +36,8 @@ const ClassesComponent = ({
   setSelectedMeasure
 }) => {
   const filterState = useSelector(state => state.workplanReducer)
-  const { selectedContainers, containers_quote } = filterState
+  const { selectedContainers, containers_quote, lifts_quote, bins_quote, type } = filterState
   const dispatch = useDispatch()
-  const checkifAlreadyExists = value => stateSelectedMeasure.includes(value)
-
-  const [enableTab, setEnableTab] = useState(null)
-  console.log('enableTab', enableTab)
-  const handleAddVechile = (option, showOnlyName) => {
-    dispatch(setFilter({ name: showOnlyName, value: [...filterState[showOnlyName], option] }));
-
-
-
-  }
-  const handleRemoveVechile = (option, showOnlyName) => {
-    dispatch(setFilter({ name: showOnlyName, value: filterState[showOnlyName].filter(el => el !== option) }));
-
-
-  }
-  const handleSetTab = (value) => {
-    console.log('enableTab', value)
-
-    setEnableTab(value)
-  }
-
-  const handleAddParentData = (option) => {
-    console.log(option)
-    dispatch(setFilterControl({
-      [option?.filterName]: true
-    }))
-    setSelectedMeasure([...stateSelectedMeasure, option?.value])
-  }
-
-  const handleRemoveParentData = (option) => {
-    console.log(['as'])
-    dispatch(setFilterControl({
-      [option?.filterName]: false
-    }))
-    setSelectedMeasure(
-      stateSelectedMeasure?.filter(
-        value => value !== option?.value
-      ))
-  }
-
 
 
   return (
@@ -88,114 +45,180 @@ const ClassesComponent = ({
       <ResetButton handleReset={handleReset} />
 
       <Box display={'flex'} flexDirection={'column'}>
-        <Box
-          width={'100%'}
-          display={'flex'}
-          alignItems={'center'}
-          justifyContent={'space-between'}
-          p={'16px 0'}
-          borderBottom={'1px solid #E2E2E2'}
-        >
-          <Typography3>
-            Lift(3)
-            <Typography4 variant={'span'}>
-              {` <${'set'}>`}
-            </Typography4>
 
-            <DoneIcon
-              fontSize='small'
-              style={{ color: '#41C76D', marginLeft: '9px' }}
-            />
-          </Typography3>
-          <Box display={'flex'} gap={'4px'} alignItems={'center'}>
-            <IconButton
-              onClick={() => {
-
-              }
-
-              }
-              sx={{
-                border: '1px solid #5E5E5E',
-                width: '32px',
-                height: '32px'
-              }}
+        {type === 'truck' ?
+          <>
+            <Box
+              width={'100%'}
+              display={'flex'}
+              alignItems={'center'}
+              justifyContent={'space-between'}
+              p={'16px 0'}
+              borderBottom={'1px solid #E2E2E2'}
             >
-              <AddIcon />
-            </IconButton>
-            <Typography3 sx={{ padding: '0 5px' }}>0</Typography3>
-            <IconButton
-              onClick={() => {
+              <Typography3>
+                Bins
+                <Typography4 variant={'span'}>
+                  {` <${bins_quote === 0 ? 'set' : bins_quote}>`}
+                </Typography4>
 
-              }
+                <DoneIcon
+                  fontSize='small'
+                  style={{ color: '#41C76D', marginLeft: '9px' }}
+                />
+              </Typography3>
+              <Box display={'flex'} gap={'4px'} alignItems={'center'}>
+                <IconButton
+                  onClick={() => {
+                    dispatch(setWorkplanAllFilter({
+                      bins_quote: bins_quote + 1
+                    }))
+                  }
 
-              }
-              sx={{
-                border: '1px solid #5E5E5E',
-                width: '32px',
-                height: '32px'
-              }}
+                  }
+                  sx={{
+                    border: '1px solid #5E5E5E',
+                    width: '32px',
+                    height: '32px'
+                  }}
+                >
+                  <AddIcon />
+                </IconButton>
+                <Typography3 sx={{ padding: '0 5px' }}>{bins_quote}</Typography3>
+                <IconButton
+                  onClick={() => {
+                    dispatch(setWorkplanAllFilter({
+                      bins_quote: bins_quote === 0 ? 0 : bins_quote - 1
+                    }))
+                  }
+
+                  }
+                  sx={{
+                    border: '1px solid #5E5E5E',
+                    width: '32px',
+                    height: '32px'
+                  }}
+                >
+                  <RemoveIcon />
+                </IconButton>
+              </Box>
+            </Box>
+            <Box
+              width={'100%'}
+              display={'flex'}
+              alignItems={'center'}
+              justifyContent={'space-between'}
+              p={'16px 0'}
+              borderBottom={'1px solid #E2E2E2'}
             >
-              <RemoveIcon />
-            </IconButton>
+              <Typography3>
+                Lifts
+                <Typography4 variant={'span'}>
+                  {` <${lifts_quote === 0 ? 'set' : lifts_quote}>`}
+                </Typography4>
+
+                <DoneIcon
+                  fontSize='small'
+                  style={{ color: '#41C76D', marginLeft: '9px' }}
+                />
+              </Typography3>
+              <Box display={'flex'} gap={'4px'} alignItems={'center'}>
+                <IconButton
+                  onClick={() => {
+                    dispatch(setWorkplanAllFilter({
+                      lifts_quote: lifts_quote + 1
+                    }))
+                  }
+
+                  }
+                  sx={{
+                    border: '1px solid #5E5E5E',
+                    width: '32px',
+                    height: '32px'
+                  }}
+                >
+                  <AddIcon />
+                </IconButton>
+                <Typography3 sx={{ padding: '0 5px' }}>{lifts_quote}</Typography3>
+                <IconButton
+                  onClick={() => {
+                    dispatch(setWorkplanAllFilter({
+                      lifts_quote: lifts_quote === 0 ? 0 : lifts_quote - 1
+                    }))
+                  }
+
+                  }
+                  sx={{
+                    border: '1px solid #5E5E5E',
+                    width: '32px',
+                    height: '32px'
+                  }}
+                >
+                  <RemoveIcon />
+                </IconButton>
+              </Box>
+            </Box>
+          </>
+          :
+          <Box
+            width={'100%'}
+            display={'flex'}
+            alignItems={'center'}
+            justifyContent={'space-between'}
+            p={'16px 0'}
+            borderBottom={'1px solid #E2E2E2'}
+          >
+            <Typography3>
+              Containers {`(${selectedContainers.length})`}
+              <Typography4 variant={'span'}>
+                {` <${containers_quote === 0 ? 'set' : containers_quote}>`}
+              </Typography4>
+
+              <DoneIcon
+                fontSize='small'
+                style={{ color: '#41C76D', marginLeft: '9px' }}
+              />
+            </Typography3>
+            <Box display={'flex'} gap={'4px'} alignItems={'center'}>
+              <IconButton
+                onClick={() => {
+                  dispatch(setWorkplanAllFilter({
+                    containers_quote: containers_quote + 1
+                  }))
+                }
+
+                }
+                sx={{
+                  border: '1px solid #5E5E5E',
+                  width: '32px',
+                  height: '32px'
+                }}
+              >
+                <AddIcon />
+              </IconButton>
+              <Typography3 sx={{ padding: '0 5px' }}>{containers_quote}</Typography3>
+              <IconButton
+                onClick={() => {
+                  dispatch(setWorkplanAllFilter({
+                    containers_quote: containers_quote === 0 ? 0 : containers_quote - 1
+                  }))
+                }
+
+                }
+                sx={{
+                  border: '1px solid #5E5E5E',
+                  width: '32px',
+                  height: '32px'
+                }}
+              >
+                <RemoveIcon />
+              </IconButton>
+            </Box>
           </Box>
-        </Box>
-        <Box
-          width={'100%'}
-          display={'flex'}
-          alignItems={'center'}
-          justifyContent={'space-between'}
-          p={'16px 0'}
-          borderBottom={'1px solid #E2E2E2'}
-        >
-          <Typography3>
-            Containers {`(${selectedContainers.length})`}
-            <Typography4 variant={'span'}>
-              {` <${containers_quote === 0 ? 'set' : containers_quote}>`}
-            </Typography4>
+        }
 
-            <DoneIcon
-              fontSize='small'
-              style={{ color: '#41C76D', marginLeft: '9px' }}
-            />
-          </Typography3>
-          <Box display={'flex'} gap={'4px'} alignItems={'center'}>
-            <IconButton
-              onClick={() => {
-                dispatch(setWorkplanAllFilter({
-                  containers_quote: containers_quote + 1
-                }))
-              }
 
-              }
-              sx={{
-                border: '1px solid #5E5E5E',
-                width: '32px',
-                height: '32px'
-              }}
-            >
-              <AddIcon />
-            </IconButton>
-            <Typography3 sx={{ padding: '0 5px' }}>{containers_quote}</Typography3>
-            <IconButton
-              onClick={() => {
-                dispatch(setWorkplanAllFilter({
-                  containers_quote: containers_quote === 0 ? 0 : containers_quote - 1
-                }))
-              }
-
-              }
-              sx={{
-                border: '1px solid #5E5E5E',
-                width: '32px',
-                height: '32px'
-              }}
-            >
-              <RemoveIcon />
-            </IconButton>
-          </Box>
-        </Box>
-
-        <Box
+        {/* <Box
           width={'100%'}
           display={'flex'}
           alignItems={'center'}
@@ -296,7 +319,7 @@ const ClassesComponent = ({
               <RemoveIcon />
             </IconButton>
           </Box>
-        </Box>
+        </Box> */}
 
       </Box>
     </Box>

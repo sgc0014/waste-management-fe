@@ -38,6 +38,9 @@ const palette = {
   },
   grey7: {
     main: '#EEEEEE'
+  },
+  grey8: {
+    main: '#EFF2F5'
   }
 
 };

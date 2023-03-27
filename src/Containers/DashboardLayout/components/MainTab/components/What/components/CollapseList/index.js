@@ -9,7 +9,7 @@ import {
   styled
 } from '@mui/material'
 import { Box } from '@mui/system'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew'
@@ -47,19 +47,33 @@ const CollapseList = ({
   handleSetTab,
   data,
   handleAddParentData,
-  handleRemoveParentData,
+  handleRemoveParentData = null,
   parentSelected,
   showSelected = false,
   disableMainTab,
   singleSelect = false
 }) => {
   const [search, setSearch] = useState('')
-
+  const [filtered, setfiltered] = useState([])
   const findSelectedName = (selected) => {
     return selected.map(el => data.find(value => value?.name === el)?.value?.toLowerCase()).join(', ')
   }
+  useEffect(() => {
+    if (data) {
+      setfiltered(data
+        .filter((el) =>
+          el?.name
+            ? el?.name.toLowerCase().startsWith(search.toLowerCase())
+            : el.toLowerCase().startsWith(search.toLowerCase())
+        ))
+    } else {
+      setfiltered([])
+    }
+  }, [search, data, enableTab, activeTab])
+
+
   return (
-    <Box>
+    <Box >
       {enableTab === activeTab ? (
         <Box display={"flex"} flexDirection={"column"}>
           <Box
@@ -113,69 +127,65 @@ const CollapseList = ({
             flexDirection={"column"}
             maxHeight={"250px"}
             overflow={"auto"}
+            key={filtered.length}
           >
-            {data &&
-              data
-                .filter((el) =>
-                  el?.name
-                    ? el?.name.toLowerCase().startsWith(search.toLowerCase())
-                    : el.toLowerCase().startsWith(search.toLowerCase())
-                )
-                .map((vechile) => {
-                  const selected = selectedData.includes(
-                    vechile?.name ?? vechile
-                  );
-                  const label = vechile?.name ?? vechile;
-                  return (
-                    <Box
-                      key={label}
-                      width={"100%"}
-                      display={"flex"}
-                      alignItems={"center"}
-                      justifyContent={"space-between"}
-                      p={"16px 0"}
-                      borderBottom={"1px solid #E2E2E2"}
-                    >
-                      <Typography3 active={selected}>
-                        {vechile?.value ?? vechile}
-                        {selected && (
-                          <DoneIcon
-                            fontSize="small"
-                            style={{ color: "#41C76D", marginLeft: "9px" }}
-                          />
-                        )}
-                      </Typography3>
-                      <Box display={"flex"} gap={"4px"}>
-                        <IconButton
-                          disabled={selected}
-                          onClick={() => {
-                            handleAddData(label);
-                          }}
-                          sx={{
-                            border: "1px solid #5E5E5E",
-                            width: "32px",
-                            height: "32px",
-                          }}
-                        >
-                          <AddIcon />
-                        </IconButton>
-                        {!singleSelect && <IconButton
-                          disabled={!selected}
-                          onClick={() => {
-                            handleRemoveData(label);
-                          }}
-                          sx={{
-                            border: "1px solid #5E5E5E",
-                            width: "32px",
-                            height: "32px",
-                          }}
-                        >
-                          <RemoveIcon />
-                        </IconButton>}
-                      </Box>
+            {console.log(filtered)}
+            {filtered
+              .map((vechile) => {
+                const selected = selectedData.includes(
+                  vechile?.name ?? vechile
+                );
+                const label = vechile?.name ?? vechile;
+                return (
+                  <Box
+                    key={label}
+                    width={"100%"}
+                    display={"flex"}
+                    alignItems={"center"}
+                    justifyContent={"space-between"}
+                    p={"16px 0"}
+                    borderBottom={"1px solid #E2E2E2"}
+                  >
+                    <Typography3 active={selected}>
+                      {vechile?.value ?? vechile}
+                      {selected && (
+                        <DoneIcon
+                          fontSize="small"
+                          style={{ color: "#41C76D", marginLeft: "9px" }}
+                        />
+                      )}
+                    </Typography3>
+                    <Box display={"flex"} gap={"4px"}>
+                      <IconButton
+                        disabled={selected}
+                        onClick={() => {
+                          handleAddData(label);
+                        }}
+                        sx={{
+                          border: "1px solid #5E5E5E",
+                          width: "32px",
+                          height: "32px",
+                        }}
+                      >
+                        <AddIcon />
+                      </IconButton>
+                      <IconButton
+                        disabled={!selected}
+                        onClick={() => {
+                          handleRemoveData(label);
+                        }}
+                        sx={{
+                          border: "1px solid #5E5E5E",
+                          width: "32px",
+                          height: "32px",
+                        }}
+                      >
+                        <RemoveIcon />
+                      </IconButton>
                     </Box>
-                  );
-                })}
+                  </Box>
+                );
+              })}
           </Box>
         </Box>
       ) : enableTab === null ? (
@@ -246,19 +256,21 @@ const CollapseList = ({
               >
                 <AddIcon />
               </IconButton>
-              <IconButton
+              {handleRemoveParentData && <IconButton
                 onClick={() => {
-                  handleRemoveParentData();
+                  handleRemoveParentData()
                 }}
                 disabled={!parentSelected || disableMainTab}
+
                 sx={{
-                  border: "1px solid #5E5E5E",
-                  width: "32px",
-                  height: "32px",
+                  border: '1px solid #5E5E5E',
+                  width: '32px',
+                  height: '32px'
                 }}
               >
                 <RemoveIcon />
-              </IconButton>
+              </IconButton>}
+
             </Box>
           </Box>
         </Box>

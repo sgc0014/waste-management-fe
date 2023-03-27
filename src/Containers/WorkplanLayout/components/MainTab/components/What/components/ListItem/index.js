@@ -57,8 +57,9 @@ export const AltListItem = ({ value, handleAddFilterType, selected }) => {
     </Box>
   )
 }
-export const ListItem = ({ name, value, handleToggle, label }) => {
+export const ListItem = ({ name, value, handleAdd, label, handleRemove }) => {
   const dispatch = useDispatch()
+  console.log(value)
   return (
     <Box
       width={'100%'}
@@ -81,11 +82,7 @@ export const ListItem = ({ name, value, handleToggle, label }) => {
         <IconButton
           disabled={value}
           onClick={() =>
-            dispatch(
-              setFilterControl({
-                [name]: !value
-              })
-            )
+            handleAdd(value)
           }
           sx={{
             border: '1px solid #5E5E5E',
@@ -98,11 +95,8 @@ export const ListItem = ({ name, value, handleToggle, label }) => {
         <IconButton
           disabled={!value}
           onClick={() =>
-            dispatch(
-              setFilterControl({
-                [name]: !value
-              })
-            )
+            handleRemove(value)
+
           }
           sx={{
             border: '1px solid #5E5E5E',

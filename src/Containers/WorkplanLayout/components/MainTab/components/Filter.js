@@ -6,7 +6,7 @@ import When from './When'
 import Where from './Where'
 import styles from '../../../layout.module.css';
 import { useDispatch, useSelector } from 'react-redux'
-import { resetFilterAndFilter } from '../../../../../Redux/Action/filterAction'
+import { resetWorkplanFilter } from '../../../../../Redux/Action/workplanAction'
 import { useLocation } from 'react-router-dom'
 import moment from 'moment'
 
@@ -71,10 +71,8 @@ function Filter({ expand, toggleExpand,
 
 
   const handleReset = () => {
-    setSelectedCity([])
-    setSelectedZone([])
-    setSelectedVechile([])
-    dispatch(resetFilterAndFilter(router))
+
+    dispatch(resetWorkplanFilter(router))
     toggleExpand()
   }
   return (

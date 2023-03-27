@@ -1,7 +1,7 @@
 import moment from 'moment';
 import {
   FAVORITE_DASHBOARD_DELETE_START, FAVORITE_DASHBOARD_START,
-  FAVORITE_DASHBOARD_SUCCESS, FETCH_DEFAULT_DATA_FAIL, FETCH_FAVORITE_DASHBOARD_START, FETCH_WORKPLAN_DEFAULT_DATA_START,
+  FAVORITE_DASHBOARD_SUCCESS, FETCH_DEFAULT_DATA_FAIL, FETCH_DRIVER_LIST_FAIL, FETCH_DRIVER_LIST_START, FETCH_DRIVER_LIST_SUCCESS, FETCH_FAVORITE_DASHBOARD_START, FETCH_WORKPLAN_DEFAULT_DATA_START,
   FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS,
   FETCH_WORKPLAN_FAIL,
   FETCH_WORKPLAN_START, FETCH_WORKPLAN_SUCCESS, REMOVE_WORKPLAN_FILTER_DATA, RESET_WORKPLAN_FILTER,
@@ -16,7 +16,7 @@ import {
 
 const initialState = {
   destinations: [],
-
+  driverList: [],
   zones: [],
   containers: [],
   vechiles: [],
@@ -86,8 +86,25 @@ const initialState = {
   "bins_quote": 0,
   "disposal_city": [],
   "disposal_zone": [],
+  disposal_vehicle: [],
   "driver": null,
-  "container_alarm": "Offline"
+  "container_alarm": ["Offline"],
+
+  containerAlarmsOptions: [
+    {
+      name: 'Full',
+      value: 'Full'
+    },
+    {
+      name: 'Fall',
+      value: 'Fall'
+    },
+    {
+      name: 'Offline',
+      value: 'Offline'
+    }
+  ],
+  bestRoute: false
 
 };
 
@@ -111,12 +128,15 @@ const workplanReducer = (state = initialState, action) => {
 
 
     case RESET_WORKPLAN_FILTER:
+
       return {
         ...state,
         selectedMeasures: initialState.selectedMeasures,
         selectedCity: initialState.selectedCity,
         selectedZone: initialState.selectedZone,
         selectedVechile: initialState.selectedVechile,
+        selectedContainers: initialState.selectedContainers,
+        selectedLocation: initialState.selectedLocation,
         selectedRange: {
           name: 'Last Year'
         },
@@ -135,7 +155,13 @@ const workplanReducer = (state = initialState, action) => {
         selectLiftStatusOptions: initialState.selectLiftStatusOptions,
         defaultDateFrom: initialState.defaultDateFrom,
         defaultDateTo: initialState.defaultDateTo,
-        isFlexible: false
+        isFlexible: false,
+        selectedWorkplan: null,
+        disposal_city: initialState.disposal_city,
+        disposal_vehicle: initialState.disposal_vehicle,
+        disposal_zone: initialState.disposal_zone,
+        driver: null
+
       }
     case REMOVE_WORKPLAN_FILTER_DATA:
       return {
@@ -147,6 +173,7 @@ const workplanReducer = (state = initialState, action) => {
     case FETCH_WORKPLAN_START:
     case FETCH_WORKPLAN_DEFAULT_DATA_START:
     case WORKPLAN_DASHBOARD_DELETE_START:
+    case FETCH_DRIVER_LIST_START:
       return {
         ...state,
         loading: true
@@ -199,6 +226,7 @@ const workplanReducer = (state = initialState, action) => {
         workplanList: finalWorkplan,
         selectedWorkplan: action.payload,
       };
+    case FETCH_DRIVER_LIST_FAIL:
     case SAVE_WORKPLAN_FAIL:
     case FETCH_WORKPLAN_FAIL:
     case WORKPLAN_DASHBOARD_DELETE_FAIL:
@@ -229,6 +257,13 @@ const workplanReducer = (state = initialState, action) => {
         ...state,
         selectedWorkplan:
           selected,
+
+      }
+    case FETCH_DRIVER_LIST_SUCCESS:
+      return {
+        ...state,
+        driverList:
+          action.payload,
 
       }
     default:
