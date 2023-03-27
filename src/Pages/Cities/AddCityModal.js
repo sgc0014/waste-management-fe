@@ -50,13 +50,13 @@ export const AddCityModal = ({ visibility, onHide }) => {
       //   });
       axios.get(`city/getCityRecord/${cityVal}/`)
         .then((result) => {
-          const filterGeoJsonType = []
-          const cityData = result.data.results
-          cityData.forEach((data) => {
-           if((data?.city_coordinates?.geojson?.type === "MultiPolygon" || data?.city_coordinates?.geojson?.type === "Polygon")){
-                   filterGeoJsonType.push(data?.city_coordinates)
-           }}
-          );
+          const filterGeoJsonType = result?.data?.results || []
+          // const cityData = result.data.results
+          // cityData.forEach((data) => {
+          //  if((data?.city_coordinates?.geojson?.type === "MultiPolygon" || data?.city_coordinates?.geojson?.type === "Polygon")){
+          //          filterGeoJsonType.push(data?.city_coordinates)
+          //  }}
+          // );
           setAutocompleteList(filterGeoJsonType || []);
         });
     }
@@ -64,8 +64,10 @@ export const AddCityModal = ({ visibility, onHide }) => {
   const addMarkerToMap = (data) => {
     setCityLocation(data?.display_name);
     setAutocompleteList([]);
-    // setCityCoords(coords);
-    setselectedOption(data);
+    axios.post(`/city/getCityPolygon/`,{city_name: data?.display_name})
+    .then((result) => {
+    setselectedOption(result?.data?.result?.city_coordinates);
+    })
   };
 
   const handleSaveCity = () => {
