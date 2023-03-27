@@ -174,7 +174,7 @@ function Drivers() {
       return;
     }
 
-    if (DriverData.phone && !phoneValidation.test(parseInt(DriverData.phone))) {
+    if (DriverData.phone && !phoneValidation.test(DriverData.phone)) {
       toast.error("Please Enter valid Phone!");
       return;
     }
@@ -369,7 +369,7 @@ function Drivers() {
       toast.error("Please Enter Phone!");
       return;
     }
-    if (DriverData.phone && !phoneValidation.test(parseInt(DriverData.phone))) {
+    if (DriverData.phone && !phoneValidation.test(DriverData.phone)) {
       toast.error("Please Enter valid Phone!");
       return;
     }
