@@ -1,11 +1,19 @@
 import axios from "../../axiosConfig";
 
-export const getAllContainers = async (page, pageSize) => {
+export const getAllContainers = async (
+  page,
+  pageSize,
+  customerIds,
+  selectedContainerType,
+  createdBy
+) => {
   const pageNo = (page - 1) * pageSize;
+  let url = `container/allContainers/?page=${pageNo}&page_size=${pageSize}`;
+  if (customerIds) url += `&customer=${customerIds}`;
+  if (selectedContainerType) url += `&container_type=${selectedContainerType}`;
+  if (createdBy) url += `&created_by=${createdBy}`;
   const response = await axios.get(
-    page && pageSize
-      ? `container/allContainers/?page=${pageNo}&page_size=${pageSize}`
-      : `container/allContainers/`
+    page && pageSize ? url : `container/allContainers/`
   );
   return response;
 };
@@ -14,7 +22,6 @@ export const getAllWasteFractions = async () => {
   const response = await axios.get(`container/getWasteFractions/`);
   return response;
 };
-
 
 export const getAllOerationalStatus = async () => {
   const response = await axios.get(`container/getOperationalStatus/`);
@@ -27,7 +34,7 @@ export const getAllWorkPlan = async () => {
 };
 
 export const addContainer = async (data) => {
-  const response = await axios.post(`container/addContainer/`,data);
+  const response = await axios.post(`container/addContainer/`, data);
   return response;
 };
 
@@ -43,7 +50,14 @@ export const DeleteSelectedContainer = async (ids) => {
   return response;
 };
 
-
 export const updateSingleContainer = async (id, data) => {
   return await axios.patch(`container/updateSingleContainer/${id}/`, data);
+};
+
+export const getCustomer = async () => {
+  return await axios.get(`contract/getCustomersForFilter`);
+};
+
+export const getAllContainerUser = async () => {
+  return await axios.get(`container/allUserOfContainer`);
 };
