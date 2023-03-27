@@ -40,7 +40,7 @@ export const EditContainerTypeDialog = (props) => {
       form?.customer?.map((item) => customer.push(item.id));
       const data = {
         name: form?.name,
-        capacity: form?.capacity,
+        // capacity: form?.capacity,
         description: form?.description,
         position: form?.position?.id,
         customer: customer,
@@ -218,7 +218,7 @@ export const EditContainerTypeDialog = (props) => {
                   </div>
                 </div>
                 <div className="row">
-                  <div className="col-lg-6">
+                  {/* <div className="col-lg-6">
                     <div className="my-3">
                       <label className="form-label" for="">
                         Container Capacity
@@ -236,7 +236,7 @@ export const EditContainerTypeDialog = (props) => {
                         }
                       />
                     </div>
-                  </div>
+                  </div> */}
 
                   <div className="col-lg-6">
                     <div className="my-3">
