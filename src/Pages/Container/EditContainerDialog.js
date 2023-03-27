@@ -115,6 +115,36 @@ export const EditContainerDialog = (props) => {
       address: data.address,
     });
   };
+  useEffect(() => {
+    if (form?.latitude && form?.longitude) {
+      getAddressFromLatLng(form.latitude, form?.longitude);
+      setCoords({
+        lat: parseFloat(form.latitude),
+        lng: parseFloat(form.longitude),
+      });
+      setForm({
+        ...form,
+        geofence_radius: 0,
+      });
+    }
+  }, [form]);
+  const getAddressFromLatLng = (latitude, longitude) => {
+    var geocoder = new window.google.maps.Geocoder();
+    var latlng = new window.google.maps.LatLng(latitude, longitude);
+    geocoder.geocode({ latLng: latlng }, function (results, status) {
+      if (status === window.google.maps.GeocoderStatus.OK) {
+        if (results[0]) {
+          var formattedAddress = results[0].formatted_address;
+          setAddress(formattedAddress);
+          setForm(...form, { address: formattedAddress });
+        } else {
+          console.log("No results found");
+        }
+      } else {
+        console.log("Geocoder failed due to: " + status);
+      }
+    });
+  };
   const onHandleSubmit = (e) => {
     const DeepCopy = JSON.parse(JSON.stringify(form));
     const validationStatus = validateContainerDetails(DeepCopy);
@@ -314,7 +344,46 @@ export const EditContainerDialog = (props) => {
                 <div className="col-lg-12">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      {translate("Container_Map")}
+                      {translate("Container_Geolocation")}
+                    </label>
+                    <div className="row">
+                      <div className="col-lg-6">
+                        <div className="mb-3">
+                          <input
+                            placeholder={translate("Container_Lat")}
+                            name="latitude"
+                            type="name"
+                            id=""
+                            className="form-control"
+                            value={form?.latitude}
+                            onChange={(e) =>
+                              onHandleChange(e.target.name, e.target.value)
+                            }
+                          />
+                        </div>
+                      </div>
+                      <div className="col-lg-6">
+                        <div className="mb-3">
+                          <input
+                            placeholder={translate("Container_Lng")}
+                            name="longitude"
+                            type="name"
+                            id=""
+                            className="form-control"
+                            value={form?.longitude}
+                            onChange={(e) =>
+                              onHandleChange(e.target.name, e.target.value)
+                            }
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="col-lg-12">
+                  <div className="mb-3">
+                    <label className="form-label" for="">
+                      {translate("Container_Map_Address")}
                       <span className="require-star">*</span>{" "}
                     </label>
                     <div className="CustomMultiSelect_custom_select_box__Dw+CY">

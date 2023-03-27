@@ -104,11 +104,44 @@ export const ViewContainerDialog = (props) => {
                     />
                   </div>
                 </div>
+                <div className="col-lg-12">
+                  <div className="mb-3">
+                    <label className="form-label" for="">
+                      {translate("Container_Geolocation")}
+                    </label>
+                    <div className="row">
+                      <div className="col-lg-6">
+                        <div className="mb-3">
+                          <input
+                            placeholder={translate("Container_Lat")}
+                            name="latitude"
+                            type="name"
+                            id=""
+                            className="form-control"
+                            value={data?.latitude}
+                          />
+                        </div>
+                      </div>
+                      <div className="col-lg-6">
+                        <div className="mb-3">
+                          <input
+                            placeholder={translate("Container_Lng")}
+                            name="longitude"
+                            type="name"
+                            id=""
+                            className="form-control"
+                            value={data?.longitude}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
                 <div className="col-lg-12 d-flex">
                   <div className="col-lg-6 pe-2 ">
                     <div className="mb-3 ">
                       <label className="form-label" for="">
-                        {translate("Container_Map")}
+                        {translate("Container_Map_Address")}
                         <span className="require-star">*</span>{" "}
                       </label>
                       <div className="map-view">
@@ -235,7 +268,9 @@ export const ViewContainerDialog = (props) => {
                       </div>
                       <div className="col-lg-6">
                         <div className="working-schedule-text pt-3">
-                          <p className="mt-4">{translate("One_Day_and_34_minutes_ago")}</p>
+                          <p className="mt-4">
+                            {translate("One_Day_and_34_minutes_ago")}
+                          </p>
                         </div>
                       </div>
                     </div>
