@@ -136,7 +136,7 @@ export const EditContainerDialog = (props) => {
         if (results[0]) {
           var formattedAddress = results[0].formatted_address;
           setAddress(formattedAddress);
-          setForm(...form, { address: formattedAddress });
+          setForm({ ...form, ["address"]: formattedAddress });
         } else {
           console.log("No results found");
         }
