@@ -19,7 +19,8 @@ import MeasuresComponent from './components/Measures'
 import PowerComponent from './components/Power'
 import SourceComponent from './components/Source'
 import Wrapper from '../Wrapper'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
+import { setWorkplanAllFilter } from '../../../../../../Redux/Action/workplanAction'
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: prop => prop !== 'open'
@@ -54,18 +55,31 @@ function What({
   setSelectedMeasure,
   stateGroupBy,
   setStateGroupBy,
-  handleFilter,
+
   selectedVechile,
   setSelectedVechile
 }) {
+  const dispatch = useDispatch()
 
-  const { type } = useSelector(state => state.workplanReducer)
+  const { type, showWorkplanRoute } = useSelector(state => state.workplanReducer)
   const anchorRef = React.useRef(null)
 
   const [value, setValue] = useState(0)
 
   const handleChange = (event, newValue) => {
     setValue(newValue)
+  }
+
+  const handleShow = () => {
+    dispatch(setWorkplanAllFilter({
+      showWorkplanRoute: true
+    }))
+    toggleExpand()
+  }
+  const handleHide = () => {
+    dispatch(setWorkplanAllFilter({
+      showWorkplanRoute: false
+    }))
   }
   return (
     <div ref={anchorRef}>
@@ -91,7 +105,7 @@ function What({
             >
               <Typography color='black'>What</Typography>
               <IconButton
-                onClick={handleReset}
+                onClick={handleHide}
                 sx={{
                   background:
                     'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA'
@@ -133,7 +147,7 @@ function What({
                       'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA'
                   }}
                   variant='contained'
-                  onClick={handleFilter}
+                  onClick={handleShow}
                 >
                   <img src={charger} alt='charger' />
                   <Typography variant={'subtitle1'} sx={{ marginLeft: '6px' }}>

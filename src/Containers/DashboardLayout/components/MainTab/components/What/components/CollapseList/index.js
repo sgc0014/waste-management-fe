@@ -201,6 +201,10 @@ const CollapseList = ({
             <Button
               onClick={() => {
                 handleSetTab(activeTab);
+                if (handleAddParentData) {
+                  handleAddParentData()
+                }
+
               }}
             >
               <Typography3

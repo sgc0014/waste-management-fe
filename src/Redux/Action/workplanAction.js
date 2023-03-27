@@ -398,6 +398,7 @@ export const filterStart = (address) => async (dispatch, getState) => {
 };
 
 
+
 export const filterBegin = (updatedDriver) => {
   return {
     type: FILTER_MAP_START,
@@ -484,6 +485,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         "containers_quote": workplanState?.containers_quote,
         "name": workplanState?.name ?? 'Workplan ' + workplanState?.workplanList.length,
         "type": workplanState?.type ?? "truck",
+        bestRoute: workplanState.bestRoute ?? false
 
       });
       dispatch(saveWorkplanSuccess(data))
@@ -517,8 +519,10 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         "disposal_city": final_disposal_city ? final_disposal_city : undefined,
         "disposal_vehicle": final_disposal_vehicle ? final_disposal_vehicle : undefined,
         "disposal_zone": final_disposal_zone ? final_disposal_zone : undefined,
-        "driver": workplanState?.driver?.id ?? "driver_001",
-        "container_alarm": workplanState?.container_alarm.join('') ?? "Offline"
+        "driver": workplanState?.driver ?? "driver_001",
+        "container_alarm": workplanState?.container_alarm.join('') ?? "Offline",
+        bestRoute: workplanState.bestRoute ?? false
+
       });
       dispatch(saveWorkplanSuccess({ ...data, edit: true }))
     }

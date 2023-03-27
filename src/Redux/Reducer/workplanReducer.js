@@ -104,8 +104,8 @@ const initialState = {
       value: 'Offline'
     }
   ],
-  bestRoute: false
-
+  bestRoute: false,
+showWorkplanRoute: false
 };
 
 const workplanReducer = (state = initialState, action) => {

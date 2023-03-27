@@ -175,7 +175,6 @@ const LayoutContainer = ({ children }) => {
 
       <Box className={styles.root} sx={{ display: 'flex', flexDirection: 'row' }}>
         <ClickAwayListener onClickAway={handleClickAway}>
-
           <AppBar
             position="fixed"
             expand={expand}
