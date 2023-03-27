@@ -444,13 +444,13 @@ export const AddContainerDialog = (props) => {
                     <option value={1500}>{translate("1500_meters")}</option>
                   </Form.Select>
                 </Col> */}
-                <Col lg={6} className="my-3">
+                {/* <Col lg={6} className="my-3">
                   <p className="model-text-details">
                     {translate(
                       `The_geofence_radius_is_used_to_determine_the_location_entries_that_are_associated_to_this_place.`
                     )}
                   </p>
-                </Col>
+                </Col> */}
                 {/* <p className="map-container">
                   Drag n’ drop the pin on map to select address
                 </p> */}
