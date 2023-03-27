@@ -159,7 +159,7 @@ export default function RoutesWrapper() {
           <Route path="/object/properties" element={<ObjectsProperties />} />
           <Route path="/object/types" element={<ObjectsTypes />} />
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/workplan" element={<MapDashboard />} />
+          <Route path="/workplan" element={<Workplan />} />
           <Route path="/reports" element={<Reports />} />
           <Route path="/drivers" element={<Drivers />} />
           <Route path="/userdetails/:id" element={<UserDetails />} />
