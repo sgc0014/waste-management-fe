@@ -312,7 +312,12 @@ export default function Index() {
     if (showWorkplanRoute) {
 
       setRoutePolygon(polygonsList)
-      const lineCoord1 = getDirectionCoord(polygonsList)
+      const lineCoord1 = getDirectionCoord(
+
+        polygonsList.map(el => {
+          return { location: el.location }
+        })
+      )
       console.log('lineCoord1==>', lineCoord1)
     } else {
       setRoute([])
