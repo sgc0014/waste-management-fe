@@ -91,6 +91,7 @@ const SideBar = () => {
   const myPorfileRef = useRef(null);
   const { showSidebar = false } = useSelector((state) => state.uiReducer);
   const { AuthData, userProfile } = useSelector((state) => state.authReducer);
+  const { containerList } = useSelector((state) => state.workplanReducer);
   const { profile_image } = AuthData || {};
   const {
     showAddNewContract,
@@ -1077,7 +1078,7 @@ const SideBar = () => {
                                   )}
                                   <Accordion.Item eventKey="3">
                                     <Accordion.Header>
-                                      <img src={listicon15} style={{height:"14px"}} alt="" />
+                                      <img src={listicon15} style={{ height: "14px" }} alt="" />
                                       Containers
                                     </Accordion.Header>
                                     <Accordion.Body>
@@ -1313,10 +1314,13 @@ const SideBar = () => {
                                 Navigate
                               </MuiButton>
                               <Box mt={'20px'} display={'flex'} flexDirection={'column'} gap={'5px'}>
-                                <RoutePoint />
-                                <RoutePoint />
-                                <RoutePoint />
-                                <RoutePoint />
+                                {
+                                  containerList.map((container, index) => (
+                                    <RoutePoint container={container} num={index + 1} />
+
+                                  ))
+                                }
+
 
                               </Box>
 

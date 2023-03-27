@@ -240,7 +240,8 @@ export default function Index() {
       dateFrom
     },
     cityData,
-    showWorkplanRoute
+    showWorkplanRoute,
+    containerList: polygonsList
   } = useSelector((state) => state.workplanReducer);
 
 
@@ -306,43 +307,7 @@ export default function Index() {
   //   EVENT_START: el?.EVENT_START
 
   // }
-  const polygonsList =
-    [
-      {
-        location: {
-          lat: 31.783839,
-          lng: 34.636466
-        }
-      },
-      {
-        location:
-        {
-          lat: 31.783876,
-          lng: 34.636606
-        }
-      },
-      {
-        location:
-        {
-          lat: 31.8073,
-          lng: 34.650035
-        }
-      },
 
-      {
-        location:
-        {
-          lat: 31.777084,
-          lng: 34.631703
-        }
-      },
-      {
-        location:
-        {
-          lat: 31.778189,
-          lng: 34.63282
-        }
-      }]
   React.useEffect(() => {
     if (showWorkplanRoute) {
 

@@ -51,7 +51,8 @@ const CollapseList = ({
   parentSelected,
   showSelected = false,
   disableMainTab,
-  singleSelect = false
+  singleSelect = false,
+  handleSelectAll = null
 }) => {
   const [search, setSearch] = useState('')
   const [filtered, setfiltered] = useState([])
@@ -99,6 +100,12 @@ const CollapseList = ({
             <Typography1 sx={{ fontWeight: 400 }} color={"grey1.main"}>
               ({selectedData.length}){translate("Selected")}
             </Typography1>
+            {handleSelectAll && <Button onClick={() => handleSelectAll()}>
+              <Typography1 sx={{ fontWeight: 400 }} color={"grey1.main"}>
+                {selectedData.length === data.length ? translate("DeSelect All") : translate("Select All")}
+              </Typography1>
+            </Button>}
+
             {/* <Button variant={'outlined'} sx={{ borderRadius: '40px' }}>
               Apply
             </Button> */}
