@@ -562,7 +562,7 @@
   "Container_ID": "Container ID",
   "Sensor_ID": "Sensor ID",
   "Waste_Fraction": "Waste Fraction",
-  "Container_Map": "Container Map",
+  "Container_Map_Address": "Container Map Address",
   "Linked_Vehicle(S)": "Linked Vehicle(S)",
   "Linked_Customer(S)": "Linked Customer(S)",
   "Operational_Status": "Operational Status",
@@ -580,5 +580,8 @@
   "COLLECTION_LOG": "COLLECTION LOG",
   "One_Day_and_34_minutes_ago": "One Day and 34 minutes ago",
   "By_Vehicle": "By Vehicle",
-  "By_Driver": "By Driver"
+  "By_Driver": "By Driver",
+  "Container_Geolocation": "Container Geolocation",
+  "Container_Lat": "Container Lat",
+  "Container_Lng": "Container Lng"
 }
