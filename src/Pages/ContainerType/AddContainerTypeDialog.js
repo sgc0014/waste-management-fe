@@ -22,7 +22,7 @@ export const AddContainerTypeDialog = (props) => {
   const dispatch = useDispatch();
   const [form, setForm] = useState({
     name: "",
-    capacity: "",
+    // capacity: "",
     position: [],
     container_manufacturer: [],
     container_height: "",
@@ -89,7 +89,7 @@ export const AddContainerTypeDialog = (props) => {
   const resetForm = () => {
     setForm({
       name: "",
-      capacity: "",
+      // capacity: "",
       description: "",
     });
     setCustomerGroups([]);
@@ -254,7 +254,7 @@ export const AddContainerTypeDialog = (props) => {
                   </div>
                 </div>
                 <div className="row">
-                  <div className="col-lg-6">
+                  {/* <div className="col-lg-6">
                     <div className="my-3">
                       <label className="form-label" for="">
                         Container Capacity
@@ -271,7 +271,7 @@ export const AddContainerTypeDialog = (props) => {
                         }
                       />
                     </div>
-                  </div>
+                  </div> */}
 
                   <div className="col-lg-6">
                     <div className="my-3">

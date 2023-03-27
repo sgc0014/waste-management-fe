@@ -46,7 +46,8 @@ import {
   GET_ALL_CREATED_BY_USER_LIST_START,
   GET_ALL_CREATED_BY_USER_LIST_ERROR,
   GET_ALL_CREATED_BY_USER_LIST_SUCCESS,
-  GET_CUSTOMER_BY_CONTRACT_SUCCESS
+  GET_CUSTOMER_BY_CONTRACT_SUCCESS,
+  ALL_CUSTOMER
 } from "../Action/types.js";
 
 const initialState = {
@@ -86,6 +87,7 @@ const initialState = {
   allCustomerOwners: {},
   allCustomerAdmins: {},
   getAllCreatedByUser: [],
+  AllCustomer: {}
 };
 
 const userReducer = (state = initialState, action) => {
@@ -121,6 +123,13 @@ const userReducer = (state = initialState, action) => {
         allCustomerNamesListError: null,
         allCustomerNamesList: action.allCustomerNamesList,
         currentAction: action.type,
+      };
+    }
+
+    case ALL_CUSTOMER: {
+      return {
+        ...state,
+        AllCustomer: action.payload,
       };
     }
 
@@ -250,12 +259,12 @@ const userReducer = (state = initialState, action) => {
         allRoles: action.payload,
         currentAction: action.type,
       };
-      case GET_PERMITEED_ROLE_TO_ADD:
-        return {
-          ...state,
-          permittedRoles: action.payload,
-          currentAction: action.type,
-        };
+    case GET_PERMITEED_ROLE_TO_ADD:
+      return {
+        ...state,
+        permittedRoles: action.payload,
+        currentAction: action.type,
+      };
 
     case GET_SUCCESS_ADD_CUSTOMER_USER:
       return {
@@ -424,13 +433,13 @@ const userReducer = (state = initialState, action) => {
     case GET_ALL_CREATED_BY_USER_LIST_SUCCESS:
       return {
         ...state,
-        getAllCreatedByUser: action.payload
+        getAllCreatedByUser: action.payload,
       };
-    
+
     case GET_CUSTOMER_BY_CONTRACT_SUCCESS:
       return {
         ...state,
-        allCustomerNamesList: action?.payload?.customers
+        allCustomerNamesList: action?.payload?.customers,
       };
 
     default:

@@ -24,6 +24,7 @@ import csvUpload from "../../assets/images/csv-upload.svg";
 import {
   DeleteSelectedContainer,
   DeleteSingleContainer,
+  getAllContainerUser,
   getAllContainers,
   getAllOerationalStatus,
   getAllWasteFractions,
@@ -31,6 +32,8 @@ import {
 } from "../../API/Container/Container.js";
 import { useDispatch, useSelector } from "react-redux";
 import {
+  ALL_CONTAINER_TYPE,
+  ALL_CONTAINER_USER,
   Add_CONTAINER,
   DELETE_SINGLE_CONTAINER_SUCCESS,
   GET_ALL_CONTAINER_SUCCESS,
@@ -41,22 +44,24 @@ import {
   REMOVE_CONTAINER,
 } from "../../Redux/Action/types.js";
 import { ToastContainer, toast } from "react-toastify";
-import { getAllContainer } from "../../API/Container/ContainerType.js";
+import { getAllContainer, getContainerTypeLimited } from "../../API/Container/ContainerType.js";
 import { getAllCities, getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
 import { getAllZonesWithLimitedData, getZoneList } from "../../Redux/Action/zoneAction.js";
 import { getAllLocationWithLimitedData, getLocationDetail } from "../../Redux/Action/locationAction.js";
-import { getAllCustomerNamesList } from "../../Redux/Action/userAction.js";
+import { allCustomersList, getAllCustomerNamesList } from "../../Redux/Action/userAction.js";
 import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
 import DeleteAllContainerModal from "./DeleteAllContainerModal.js";
 import { CSVModule } from "../../Components/CSV/CSVModule.js";
 import { initial } from "lodash";
 import { translate } from "../../helpers/common.js";
+import { FilterContainerDialog } from "./FilterContainerDialog.js";
 
 const ContainerList = () => {
   const dispatch = useDispatch();
   const [addContainerDialogShow, setAddContainerDialogShow] = useState(false);
   const [editContainerDialogShow, setEditContainerDialogShow] = useState(false);
   const [viewContainerDialogShow, setViewContainerDialogShow] = useState(false);
+  const [filterContainerDialogShow, setFilterContainerDialogShow] = useState(false);
   const [uploadCsvVisible, setUploadCsvVisible] = useState(false);
   const [CheckboxList, setCheckboxList] = useState([]);
   const [buttonVisible, setbuttonVisible] = useState(false);
@@ -96,6 +101,16 @@ const ContainerList = () => {
   }, []);
   useEffect(() => {
     if (initial) {
+      dispatch(allCustomersList());
+      getContainerTypeLimited().then((response)=>{
+        dispatch({
+          type: ALL_CONTAINER_TYPE,
+          payload: response?.data
+        });
+      })
+        .catch((error) => {
+          toast.error("Something went wrong. Please try again!!");
+        });
       getAllContainer()
         .then((response) => {
           dispatch({
@@ -106,6 +121,16 @@ const ContainerList = () => {
         .catch((error) => {
           toast.error("Something went wrong. Please try again!!");
         });
+        getAllContainerUser()
+          .then((response) => {
+            dispatch({
+              type: ALL_CONTAINER_USER,
+              payload: response?.data?.results,
+            });
+          })
+          .catch((error) => {
+            toast.error("Something went wrong. Please try again!!");
+          });
       !(Object.keys(Cities)?.includes("results")) && dispatch(getAllCitiesWithLimitedData());
       !Object.keys(Zones)?.includes("results") &&
         dispatch(getAllZonesWithLimitedData());
@@ -254,6 +279,15 @@ const ContainerList = () => {
     if (!ScheduleDataId) setScheduleDataId(id);
     else setScheduleDataId("");
   };
+
+    const handleFilterModal = () => {
+      if (!filterContainerDialogShow) {
+        setFilterContainerDialogShow(true);
+      } else {
+        setFilterContainerDialogShow(false);
+      }
+    };
+
   return (
     <LayoutContainer>
       <div className="cls dashboard-view">
@@ -296,7 +330,11 @@ const ContainerList = () => {
                       />
                     </div>
                     <div className="filter-box">
-                      <button type="button" className="btn btn-filter btn">
+                      <Button
+                        type="button"
+                        className="btn btn-filter btn"
+                        onClick={handleFilterModal}
+                      >
                         <svg
                           stroke="currentColor"
                           fill="currentColor"
@@ -313,7 +351,12 @@ const ContainerList = () => {
                           ></path>
                         </svg>{" "}
                         Filter
-                      </button>
+                      </Button>
+                      {filterContainerDialogShow && (
+                        <FilterContainerDialog
+                          onHide={() => setFilterContainerDialogShow(false)}
+                        />
+                      )}
                     </div>
                   </div>
                   {buttonVisible ? (
@@ -579,7 +622,8 @@ const ContainerList = () => {
               <div className="footer">
                 <div className="footer-left">
                   <p>
-                    {translate("Created_by")} <button>{translate("Projaix")}</button>
+                    {translate("Created_by")}{" "}
+                    <button>{translate("Projaix")}</button>
                   </p>
                 </div>
                 {/* <div className="footer-right">

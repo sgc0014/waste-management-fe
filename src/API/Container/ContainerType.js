@@ -10,6 +10,10 @@ export const getAllContainer = async (page,pageSize) => {
   return response;
 };
 
+export const getContainerTypeLimited= async (page, pageSize) =>{
+  return await axios.get(`container/allContainerTypeLimited`);
+}
+
 export const DeleteSingleContainerType = async (id) => {
   const response = axios.delete(`container/deleteSingleContainerType/${id}/`);
   return response;
