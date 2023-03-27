@@ -20,7 +20,7 @@ import { CheckIsItAccessible } from "../../Helper";
 
 export const EditContainerDialog = (props) => {
   const [form, setForm] = useState(props?.form);
-  const [coords, setCoords] = useState({});
+  const [coords, setCoords] = useState({lat : parseFloat(props?.form?.latitude) , lng: parseFloat(props?.form?.longitude)});
   const [address, setAddress] = useState(form?.address);
   const [geofenceRadius, setGeofenceRadius] = useState(500);
   const [types, setTypes] = useState([form?.container_type]);
@@ -28,32 +28,37 @@ export const EditContainerDialog = (props) => {
   const [zones, setZones] = useState([form?.zone]);
   const [locations, setLocations] = useState([form?.location]);
   const [wasteFractions, setWasteFractions] = useState([form?.waste_fraction]);
-  const [operationalStatus, setOperationalStatus] = useState([
-    form?.operational_status,
-  ]);
+  const [operationalStatus, setOperationalStatus] = useState([form?.operational_status]);
   const [workPlan, setWorkPlan] = useState([form?.work_plan]);
   const [customerGroups, setCustomerGroups] = useState(form?.customer);
   const [dayName, setDayName] = useState(form?.collection_day);
   const [vehicles, setVehicles] = useState(form?.vehicles);
-  const { getAllContainerType } = useSelector(
-    (state) => state.containerReducer
-  );
+  const { getAllContainerType } = useSelector((state) => state.containerReducer);
   const { allVehicle } = useSelector((state) => state.fleetReducer);
   const { allZone } = useSelector((state) => state.zoneReducer);
   const { allCity } = useSelector((state) => state.cityReducer);
   const { allLocation } = useSelector((state) => state.locationReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
-  const { allWasteFractions, allOperationalStatus, allWorkPlan } = useSelector(
-    (state) => state.containerReducer
-  );
+  const { allWasteFractions, allOperationalStatus, allWorkPlan } = useSelector((state) => state.containerReducer);
   const dispatch = useDispatch();
 
   const onHandleChange = (name, value) => {
     setForm({ ...form, [name]: value });
   };
+
+  const hanndleLatLongChange = (name,value) => {
+    if(name === 'latitude'){
+     setCoords({...coords, lat : parseFloat(value) || ''})
+    }
+    if(name === 'longitude') {
+      setCoords({...coords, lng : parseFloat(value) || ''})
+    } 
+    setForm({ ...form, [name] :value });
+  };
+
   const handleAssignTypes = (selectedTypeList = []) => {
     setTypes(selectedTypeList);
-    setForm({ ...form, ["container_type"]: selectedTypeList[0] });
+    setForm({ ...form, container_type: selectedTypeList[0] });
   };
   const handleAssignCities = (selectedTypeList = []) => {
     setCities(selectedTypeList);
@@ -61,15 +66,15 @@ export const EditContainerDialog = (props) => {
   };
   const handleAssignZones = (selectedZoneList = []) => {
     setZones(selectedZoneList);
-    setForm({ ...form, ["zone"]: selectedZoneList[0] });
+    setForm({ ...form, zone: selectedZoneList[0] });
   };
   const handleAssignLocations = (selectedLocationList = []) => {
     setLocations(selectedLocationList);
-    setForm({ ...form, ["location"]: selectedLocationList[0] });
+    setForm({ ...form, location: selectedLocationList[0] });
   };
   const handleAssignWasteFractions = (selectedWasteFractionsList = []) => {
     setWasteFractions(selectedWasteFractionsList);
-    setForm({ ...form, ["waste_fraction"]: selectedWasteFractionsList[0] });
+    setForm({ ...form, waste_fraction: selectedWasteFractionsList[0] });
   };
   const handleAssignOperationalStatus = (
     selectedOperationalStatusList = []
@@ -77,20 +82,20 @@ export const EditContainerDialog = (props) => {
     setOperationalStatus(selectedOperationalStatusList);
     setForm({
       ...form,
-      ["operational_status"]: selectedOperationalStatusList[0],
+      operational_status: selectedOperationalStatusList[0],
     });
   };
   const handleAssignWorkPlan = (selectedWorkPlanList = []) => {
     setWorkPlan(selectedWorkPlanList);
-    setForm({ ...form, ["work_plan"]: selectedWorkPlanList[0] });
+    setForm({ ...form, work_plan: selectedWorkPlanList[0] });
   };
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setCustomerGroups(selectedCustomerList);
-    setForm({ ...form, ["customer"]: selectedCustomerList });
+    setForm({ ...form, customer: selectedCustomerList });
   };
   const handleAssignVehicle = (selectedVehicleList = []) => {
     setVehicles(selectedVehicleList);
-    setForm({ ...form, ["vehicles"]: selectedVehicleList });
+    setForm({ ...form, vehicles: selectedVehicleList });
   };
   const onHandleDayName = (day) => {
     let Days = [...dayName];
@@ -102,7 +107,7 @@ export const EditContainerDialog = (props) => {
       Days.push(day);
     }
     setDayName(Days);
-    setForm({ ...form, ["collection_day"]: Days });
+    setForm({ ...form, collection_day: Days });
   };
 
   const handleAddressCoords = (data) => {
@@ -116,18 +121,10 @@ export const EditContainerDialog = (props) => {
     });
   };
   useEffect(() => {
-    if (form?.latitude && form?.longitude) {
-      getAddressFromLatLng(form.latitude, form?.longitude);
-      setCoords({
-        lat: parseFloat(form.latitude),
-        lng: parseFloat(form.longitude),
-      });
-      setForm({
-        ...form,
-        geofence_radius: 0,
-      });
-    }
-  }, [form]);
+    if (coords?.lat && coords?.lng) {
+      getAddressFromLatLng(coords?.lat, coords?.lng);
+    }  }, [coords]);
+
   const getAddressFromLatLng = (latitude, longitude) => {
     var geocoder = new window.google.maps.Geocoder();
     var latlng = new window.google.maps.LatLng(latitude, longitude);
@@ -145,7 +142,9 @@ export const EditContainerDialog = (props) => {
       }
     });
   };
+
   const onHandleSubmit = (e) => {
+    form.geofence_radius = 0
     const DeepCopy = JSON.parse(JSON.stringify(form));
     const validationStatus = validateContainerDetails(DeepCopy);
     if (validationStatus) {
@@ -355,9 +354,9 @@ export const EditContainerDialog = (props) => {
                             type="name"
                             id=""
                             className="form-control"
-                            value={form?.latitude}
+                            value={coords?.lat}
                             onChange={(e) =>
-                              onHandleChange(e.target.name, e.target.value)
+                              hanndleLatLongChange(e.target.name, e.target.value)
                             }
                           />
                         </div>
@@ -370,9 +369,9 @@ export const EditContainerDialog = (props) => {
                             type="name"
                             id=""
                             className="form-control"
-                            value={form?.longitude}
+                            value={coords?.lng}
                             onChange={(e) =>
-                              onHandleChange(e.target.name, e.target.value)
+                              hanndleLatLongChange(e.target.name, e.target.value)
                             }
                           />
                         </div>
@@ -392,11 +391,12 @@ export const EditContainerDialog = (props) => {
                         handleAddressCoords={handleAddressCoords}
                         address={address}
                         setAddress={setAddress}
+                        disabled={coords?.lat || coords?.lng}
                       />
                     </div>
                   </div>
                 </div>
-                <Col lg={6} className="my-3">
+                {/* <Col lg={6} className="my-3">
                   <Form.Label>{translate("Geofence_radius")}</Form.Label>
                   <Form.Select
                     value={geofenceRadius}
@@ -412,14 +412,14 @@ export const EditContainerDialog = (props) => {
                     <option value={1000}>{translate("1000_meters")}</option>
                     <option value={1500}>{translate("1500_meters")}</option>
                   </Form.Select>
-                </Col>
-                <Col lg={6} className="my-3">
+                </Col> */}
+                {/* <Col lg={6} className="my-3">
                   <p className="model-text-details">
                     {translate(
                       `The_geofence_radius_is_used_to_determine_the_location_entries_that_are_associated_to_this_place.`
                     )}
                   </p>
-                </Col>
+                </Col> */}
                 {/* <p className="map-container">
                   Drag n’ drop the pin on map to select address
                 </p> */}

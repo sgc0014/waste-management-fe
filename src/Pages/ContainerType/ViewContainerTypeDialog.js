@@ -56,7 +56,7 @@ export const ViewContainerTypeDialog= (props)=>{
                   </div>
 
                   <div className="row">
-                    <div className="col-lg-6">
+                    {/* <div className="col-lg-6">
                       <div className="mb-3">
                         <label className="form-label" for="">
                           Container Capacity
@@ -71,7 +71,7 @@ export const ViewContainerTypeDialog= (props)=>{
                           readOnly
                         />
                       </div>
-                    </div>
+                    </div> */}
                     <div className="col-lg-6">
                       <div className="mb-3">
                         <label className="form-label" for="">
