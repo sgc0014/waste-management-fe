@@ -23,6 +23,8 @@ export const AddContainerDialog = (props) => {
     waste_fraction: null,
     address: "",
     collection_day: [],
+    latitude: "",
+    longitude: "",
   });
   const [address, setAddress] = useState("");
   const [geofenceRadius, setGeofenceRadius] = useState(500);
@@ -37,6 +39,7 @@ export const AddContainerDialog = (props) => {
   const [dayName, setDayName] = useState([]);
   const [vehicles, setVehicles] = useState([]);
   const [disableSave, setDisableSave] = useState(false);
+  const [locationBy, setLocationBy] = useState("");
   const { getAllContainerType } = useSelector(
     (state) => state.containerReducer
   );
@@ -49,6 +52,39 @@ export const AddContainerDialog = (props) => {
     (state) => state.containerReducer
   );
   const dispatch = useDispatch();
+
+  const getAddressFromLatLng = (latitude, longitude) => {
+    var geocoder = new window.google.maps.Geocoder();
+    var latlng = new window.google.maps.LatLng(latitude, longitude);
+    geocoder.geocode({ latLng: latlng }, function (results, status) {
+      if (status === window.google.maps.GeocoderStatus.OK) {
+        if (results[0]) {
+          var formattedAddress = results[0].formatted_address;
+          setAddress(formattedAddress);
+          setForm(...form, { address: formattedAddress });
+        } else {
+          console.log("No results found");
+        }
+      } else {
+        console.log("Geocoder failed due to: " + status);
+      }
+    });
+  };
+
+  useEffect(() => {
+    if (form?.latitude && form?.longitude && locationBy === "") {
+      getAddressFromLatLng(form.latitude, form?.longitude);
+      setCoords({
+        lat: parseFloat(form.latitude),
+        lng: parseFloat(form.longitude),
+      });
+      setForm({
+        ...form,
+        geofence_radius: 0,
+      });
+      setLocationBy("latlng");
+    }
+  }, [form]);
 
   const onHandleChange = (name, value) => {
     setForm({ ...form, [name]: value });
@@ -141,6 +177,7 @@ export const AddContainerDialog = (props) => {
   };
 
   const handleAddressCoords = (data) => {
+    setLocationBy("address");
     setAddress(data.address);
     setCoords({ lat: data.lat, lng: data.lng });
     setForm({
@@ -148,6 +185,7 @@ export const AddContainerDialog = (props) => {
       latitude: data.lat,
       longitude: data.lng,
       address: data.address,
+      geofence_radius: 0,
     });
   };
   const setAllConatinersData = () => {
@@ -177,10 +215,12 @@ export const AddContainerDialog = (props) => {
         .catch((err) => {
           setDisableSave(false);
           toast.error(
-            (Object.keys(err?.response?.data)[0]==="detail"
+            (Object.keys(err?.response?.data)[0] === "detail"
               ? err?.response?.data?.detail
-              : Object.keys(err?.response?.data)[0]+": "+err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
-                  "Something went wrong. Please try again!!"
+              : Object.keys(err?.response?.data)[0] +
+                ": " +
+                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+              "Something went wrong. Please try again!!"
           );
         });
     }
@@ -317,7 +357,48 @@ export const AddContainerDialog = (props) => {
                 <div className="col-lg-12">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      {translate("Container_Map")}
+                      {translate("Container_Geolocation")}
+                    </label>
+                    <div className="row">
+                      <div className="col-lg-6">
+                        <div className="mb-3">
+                          <input
+                            placeholder={translate("Container_Lat")}
+                            name="latitude"
+                            type="name"
+                            id=""
+                            className="form-control"
+                            value={form?.latitude}
+                            onChange={(e) =>
+                              onHandleChange(e.target.name, e.target.value)
+                            }
+                            readOnly={locationBy === "address"}
+                          />
+                        </div>
+                      </div>
+                      <div className="col-lg-6">
+                        <div className="mb-3">
+                          <input
+                            placeholder={translate("Container_Lng")}
+                            name="longitude"
+                            type="name"
+                            id=""
+                            className="form-control"
+                            value={form?.longitude}
+                            onChange={(e) =>
+                              onHandleChange(e.target.name, e.target.value)
+                            }
+                            readOnly={locationBy === "address"}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="col-lg-12">
+                  <div className="mb-3">
+                    <label className="form-label" for="">
+                      {translate("Container_Map_Address")}
                     </label>
                     <div className="CustomMultiSelect_custom_select_box__Dw+CY">
                       <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
@@ -325,11 +406,12 @@ export const AddContainerDialog = (props) => {
                         handleAddressCoords={handleAddressCoords}
                         address={address}
                         setAddress={setAddress}
+                        disabled={locationBy === "latlng"}
                       />
                     </div>
                   </div>
                 </div>
-                <Col lg={6} className="my-3">
+                {/* <Col lg={6} className="my-3">
                   <Form.Label>{translate("Geofence_radius")}</Form.Label>
                   <Form.Select
                     value={geofenceRadius}
@@ -345,7 +427,7 @@ export const AddContainerDialog = (props) => {
                     <option value={1000}>{translate("1000_meters")}</option>
                     <option value={1500}>{translate("1500_meters")}</option>
                   </Form.Select>
-                </Col>
+                </Col> */}
                 <Col lg={6} className="my-3">
                   <p className="model-text-details">
                     {translate(
