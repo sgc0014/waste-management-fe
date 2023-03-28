@@ -99,7 +99,12 @@ class GoogleSearchBox extends React.Component {
   render() {
     return (
       <div>
-        <input ref={this.autocompleteInput} id="autocomplete" placeholder={translate("Enter_address")} type="text"
+        <input
+          ref={this.autocompleteInput}
+          disabled={this.props.disabled}
+          id="autocomplete"
+          placeholder={translate("Enter_address")}
+          type="text"
           value={this.props?.address}
           onChange={(e) => this.props?.setAddress(e.target.value)}
           style={{
@@ -114,7 +119,8 @@ class GoogleSearchBox extends React.Component {
             fontSize: `14px`,
             outline: `none`,
             textOverflow: `ellipses`,
-          }} />
+          }}
+        />
       </div>
     );
   }

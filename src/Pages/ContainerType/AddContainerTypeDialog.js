@@ -22,7 +22,7 @@ export const AddContainerTypeDialog = (props) => {
   const dispatch = useDispatch();
   const [form, setForm] = useState({
     name: "",
-    capacity: "",
+    // capacity: "",
     position: [],
     container_manufacturer: [],
     container_height: "",
@@ -89,7 +89,7 @@ export const AddContainerTypeDialog = (props) => {
   const resetForm = () => {
     setForm({
       name: "",
-      capacity: "",
+      // capacity: "",
       description: "",
     });
     setCustomerGroups([]);
@@ -204,7 +204,6 @@ export const AddContainerTypeDialog = (props) => {
                     <Col lg={12} className="mb-3">
                       <Form.Label>
                         Container Position{" "}
-                        <span className="require-star">*</span>
                       </Form.Label>
                       <CustomMultiSelect
                         options={getAllContainerPosition}
@@ -237,7 +236,7 @@ export const AddContainerTypeDialog = (props) => {
                   <div className="col-lg-6">
                     <Col lg={12} className="my-3">
                       <Form.Label>
-                        Manufacture <span className="require-star">*</span>
+                        Manufacture
                       </Form.Label>
                       <CustomMultiSelect
                         options={conatinerManufacture}
@@ -255,11 +254,10 @@ export const AddContainerTypeDialog = (props) => {
                   </div>
                 </div>
                 <div className="row">
-                  <div className="col-lg-6">
+                  {/* <div className="col-lg-6">
                     <div className="my-3">
                       <label className="form-label" for="">
-                        Container Capacity 
-                        <span className="require-star">*</span>{" "}
+                        Container Capacity
                       </label>
                       <input
                         name="capacity"
@@ -273,7 +271,7 @@ export const AddContainerTypeDialog = (props) => {
                         }
                       />
                     </div>
-                  </div>
+                  </div> */}
 
                   <div className="col-lg-6">
                     <div className="my-3">
@@ -288,6 +286,7 @@ export const AddContainerTypeDialog = (props) => {
                         id=""
                         className="form-control"
                         value={form?.container_height}
+                        step=".10"
                         onChange={(e) =>
                           onHandleChange(e?.target?.name, e?.target?.value)
                         }
@@ -300,7 +299,6 @@ export const AddContainerTypeDialog = (props) => {
                     <div className="my-3">
                       <label className="form-label" for="">
                         Container Volume(Liter)
-                        <span className="require-star">*</span>{" "}
                       </label>
                       <input
                         name="container_volume"
@@ -318,8 +316,7 @@ export const AddContainerTypeDialog = (props) => {
                   <div className="col-lg-6">
                     <div className="my-3">
                       <label className="form-label" for="">
-                        Container Weight(Kilograms )
-                        <span className="require-star">*</span>{" "}
+                        Container Weight(Kilograms)
                       </label>
                       <input
                         name="container_weight"

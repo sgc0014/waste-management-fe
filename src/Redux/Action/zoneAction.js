@@ -26,6 +26,7 @@ import {
   GET_ALL_CREATEDBY_OF_ZONE_SUCCESS,
 
   GET_ALL_ZONE_TYPE_BY_CUSTOMER,
+  ALL_ZONES,
 } from "./types.js";
 
 export const getZoneTypesListByCustomer = (customerIds = []) => {
@@ -68,6 +69,12 @@ export const getZoneList = (page, page_size, queryString = "", searchString = ""
     .get(baseurl)
     .then((response) => dispatch(getAllZones(response.data)));
 }
+
+export const getAllZonesWithLimitedData = () => (dispatch) => {
+  axios.get(`zone/allZonesLimited/`).then((response) => {
+    return dispatch({ type: ALL_ZONES, payload: response.data });
+  });
+};
 
 export const allZoneByCustomer = (customerIds = []) => (dispatch) => {
   let baseurl =

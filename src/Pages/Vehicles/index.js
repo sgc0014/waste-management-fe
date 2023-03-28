@@ -81,7 +81,6 @@ function Vehicles() {
   );
   const { allCity } = useSelector((state) => state.cityReducer);
   const { allDrivers } = useSelector((state) => state.driverReducer);
-  console.log("allDrivers--->", allDrivers);
   const {
     allVehicle,
     allVehicleType,

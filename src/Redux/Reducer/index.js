@@ -10,7 +10,7 @@ import objectReducer from "./objectReducer.js";
 import driverReducer from "./driverReducer";
 import contractReducer from "./contractReducer";
 import filterReducer from "./filterReducer";
-import containerReducer from "../../API/Container/Reducer.js";
+import containerReducer from "./ContainerReducer.js";
 
 import storage from "redux-persist/lib/storage";
 import { persistReducer } from "redux-persist";

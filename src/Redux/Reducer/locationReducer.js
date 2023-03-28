@@ -32,10 +32,12 @@ import {
   GET_ALL_LOCATION_BY_CUSTOMER_REQUEST,
   GET_ALL_LOCATION_BY_CUSTOMER_SUCCESS,
   GET_ALL_LOCATION_BY_CUSTOMER_FAILURE,
+  ALL_LOCATIONS,
 } from "../Action/types.js";
 
 const initialState = {
   allLocation: {},
+  Locations: {},
   allLocationByCustomer: [],
   loading: false,
   allLocationGroup: [],
@@ -259,6 +261,11 @@ const locationReducer = (state = initialState, action) => {
       return {
         ...state,
         successUpdateLocationType: false,
+      };
+    case ALL_LOCATIONS:
+      return {
+        ...state,
+        Locations: action.payload,
       };
     default:
       return state;

@@ -12,8 +12,10 @@ import {
   UPDATE_CONATINER,
   UPDATE_CONATINER_TYPE,
   GET_CONTAINER_MANUFACTURE,
-  GET_CONTAINER_SHAPE
-} from "../../Redux/Action/types";
+  GET_CONTAINER_SHAPE,
+  ALL_CONTAINER_TYPE,
+  ALL_CONTAINER_USER
+} from "../Action/types";
 
 const initialState = {
   getAllContainerType: [],
@@ -24,7 +26,10 @@ const initialState = {
   allWorkPlan: [],
   addContainer: [],
   conatinerManufacture : [],
-  containerShape : []
+  containerShape : [],
+  customers: [],
+  allContainerType : {},
+  allContainerUser: []
 };
 
 const containerReducer = (state = initialState, action) => {
@@ -107,7 +112,9 @@ const containerReducer = (state = initialState, action) => {
 
     case Add_CONTAINER:
       const isMultipleContainer = Array.isArray(action.payload);
-      const containerData = isMultipleContainer ? [...action.payload] : [action.payload];
+      const containerData = isMultipleContainer
+        ? [...action.payload]
+        : [action.payload];
       return {
         ...state,
         allContainers: [...state.allContainers, ...containerData],
@@ -145,16 +152,28 @@ const containerReducer = (state = initialState, action) => {
         allContainers: newDataContainer,
       };
 
-      case GET_CONTAINER_MANUFACTURE: 
+    case GET_CONTAINER_MANUFACTURE:
       return {
         ...state,
         conatinerManufacture: action.payload,
       };
 
-      case GET_CONTAINER_SHAPE: 
+    case GET_CONTAINER_SHAPE:
       return {
         ...state,
         containerShape: action.payload,
+      };
+
+    case ALL_CONTAINER_TYPE:
+      return {
+        ...state,
+        allContainerType: action.payload,
+      };
+
+    case ALL_CONTAINER_USER:
+      return {
+        ...state,
+        allContainerUser: action.payload,
       };
 
     default:

@@ -115,9 +115,9 @@ function ZoneGroup() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [allZone]);
 
-  useEffect(() => {
-    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
-  }, []);
+  // useEffect(() => {
+  //   CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
+  // }, []);
 
   // Start zone Group  Edit
   const handleZoneGroupEdit = (type, editId) => {
