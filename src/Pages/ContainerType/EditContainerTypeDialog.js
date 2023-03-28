@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { updateSingleContainerType } from "../../API/Container/ContainerType";
+import { getContainerManufacture, getContainerShape, updateSingleContainerType } from "../../API/Container/ContainerType";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
-import { UPDATE_CONATINER_TYPE } from "../../Redux/Action/types";
+import { GET_CONTAINER_MANUFACTURE, GET_CONTAINER_SHAPE, UPDATE_CONATINER_TYPE } from "../../Redux/Action/types";
 import { toast } from "react-toastify";
 import { validateContainerTypeDetails } from "../../helpers/Validation";
 import { CheckIsItAccessible } from "../../Helper";
@@ -14,9 +14,13 @@ export const EditContainerTypeDialog = (props) => {
   const [form, setForm] = useState(props?.form);
   const [positionGroups, setPositionGroups] = useState([props?.form?.position]);
   const [customerGroups, setCustomerGroups] = useState(props?.form?.customer);
-  const { getAllContainerPosition } = useSelector(
-    (state) => state.containerReducer
-  );
+  const [selectedContainerShape, setSelectedContainerShape] = useState([
+    props?.form?.container_shape,
+  ]);
+  const [selectedContainerManufacture, setSelectedContainerManufacture] =
+    useState([props?.form?.container_manufacturer]);
+  const { getAllContainerPosition, conatinerManufacture, containerShape } =
+    useSelector((state) => state.containerReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
 
   const onHandleChange = (name, value) => {
@@ -36,10 +40,12 @@ export const EditContainerTypeDialog = (props) => {
       form?.customer?.map((item) => customer.push(item.id));
       const data = {
         name: form?.name,
-        capacity: form?.capacity,
+        // capacity: form?.capacity,
         description: form?.description,
         position: form?.position?.id,
         customer: customer,
+        container_shape: selectedContainerShape[0]?.id || "",
+        container_manufacturer: selectedContainerManufacture[0]?.id || "",
       };
       dispatch({
         type: UPDATE_CONATINER_TYPE,
@@ -72,12 +78,56 @@ export const EditContainerTypeDialog = (props) => {
     setForm({ ...form, position: selectedPositionList?.[0] });
   };
 
+  const handleAssignContainerShape = (selectedContainerShapeList = []) => {
+    setSelectedContainerShape(selectedContainerShapeList);
+    const ID = selectedContainerShapeList.map((item) => item.id);
+    setForm({ ...form, ["container_shape"]: (ID?.[0] || null) });
+  };
+
+  const handleAssignContainerManufacture = (
+    selectedContainerManufactureList = []
+  ) => {
+    setSelectedContainerManufacture(selectedContainerManufactureList);
+    const ID = selectedContainerManufactureList.map((item) => item.id);
+    setForm({ ...form, ["container_manufacturer"]: ID?.[0] || null });
+  };
+    useEffect(() => {
+      setData();
+    }, []);
+    const setData = () => {
+      if (!containerShape?.length) {
+        getContainerShape()
+          .then((result) => {
+            dispatch({
+              type: GET_CONTAINER_SHAPE,
+              payload: result?.data?.results,
+            });
+          })
+          .catch((error) =>
+            toast.error("Something went wrong. Please try again!!")
+          );
+      }
+      if (!conatinerManufacture?.length) {
+        getContainerManufacture()
+          .then((result) => {
+            dispatch({
+              type: GET_CONTAINER_MANUFACTURE,
+              payload: result?.data?.results,
+            });
+          })
+          .catch((error) =>
+            toast.error("Something went wrong. Please try again!!")
+          );
+      }
+    };
+
+
   return (
     <div
       role="dialog"
       aria-modal="true"
       className="popblock fade new-wastemgmt-model modal show"
-      tabindex="-1"
+      tabIndex="-1"
     >
       <div className="modal-dialog">
         <div className="modal-content">
@@ -117,7 +167,7 @@ export const EditContainerTypeDialog = (props) => {
                     <div className="mb-3">
                       <label className="form-label" for="">
                         Container Position{" "}
-                        {/* <span className="require-star">*</span>{" "} */}
+                        <span className="require-star">*</span>{" "}
                       </label>
                       <CustomMultiSelect
                         options={getAllContainerPosition}
@@ -129,19 +179,118 @@ export const EditContainerTypeDialog = (props) => {
                       />
                     </div>
                   </div>
+                </div>
+                <div className="row">
                   <div className="col-lg-6">
-                    <div className="mb-3">
+                    <div className="my-3">
+                      <Form.Label>
+                        Container Shape
+                      </Form.Label>
+                      <CustomMultiSelect
+                        options={containerShape}
+                        displayValue={"title"}
+                        selectedValues={selectedContainerShape}
+                        onSelect={(data) => handleAssignContainerShape(data)}
+                        onRemove={(data) => handleAssignContainerShape(data)}
+                        singleSelect
+                      />
+                    </div>
+                  </div>
+
+                  <div className="col-lg-6">
+                    <Col lg={12} className="my-3">
+                      <Form.Label>
+                        Manufacture <span className="require-star">*</span>
+                      </Form.Label>
+                      <CustomMultiSelect
+                        options={conatinerManufacture}
+                        displayValue={"title"}
+                        selectedValues={selectedContainerManufacture}
+                        onSelect={(data) =>
+                          handleAssignContainerManufacture(data)
+                        }
+                        onRemove={(data) =>
+                          handleAssignContainerManufacture(data)
+                        }
+                        singleSelect
+                      />
+                    </Col>
+                  </div>
+                </div>
+                <div className="row">
+                  {/* <div className="col-lg-6">
+                    <div className="my-3">
                       <label className="form-label" for="">
                         Container Capacity
                         <span className="require-star">*</span>{" "}
                       </label>
                       <input
                         name="capacity"
-                        placeholder="Name Here"
-                        type="text"
+                        placeholder="Capacity Here"
+                        type="number"
                         id=""
                         className="form-control"
                         value={form?.capacity}
+                        onChange={(e) =>
+                          onHandleChange(e?.target?.name, e?.target?.value)
+                        }
+                      />
+                    </div>
+                  </div> */}
+
+                  <div className="col-lg-6">
+                    <div className="my-3">
+                      <label className="form-label" for="">
+                        Container Height(Meter)
+                        <span className="require-star">*</span>{" "}
+                      </label>
+                      <input
+                        name="container_height"
+                        placeholder="Container Height Here"
+                        type="number"
+                        id=""
+                        className="form-control"
+                        value={form?.container_height}
+                        onChange={(e) =>
+                          onHandleChange(e?.target?.name, e?.target?.value)
+                        }
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div className="row">
+                  <div className="col-lg-6">
+                    <div className="my-3">
+                      <label className="form-label" for="">
+                        Container Volume(Liter)
+                        <span className="require-star">*</span>{" "}
+                      </label>
+                      <input
+                        name="container_volume"
+                        placeholder="Container Volume Here"
+                        type="number"
+                        id=""
+                        className="form-control"
+                        value={form?.container_volume}
+                        onChange={(e) =>
+                          onHandleChange(e?.target?.name, e?.target?.value)
+                        }
+                      />
+                    </div>
+                  </div>
+                  <div className="col-lg-6">
+                    <div className="my-3">
+                      <label className="form-label" for="">
+                        Container Weight(Kilograms )
+                        <span className="require-star">*</span>{" "}
+                      </label>
+                      <input
+                        name="container_weight"
+                        placeholder="Container Weight Here"
+                        type="number"
+                        id=""
+                        className="form-control"
+                        value={form?.container_weight}
                         onChange={(e) =>
                           onHandleChange(e?.target?.name, e?.target?.value)
                         }

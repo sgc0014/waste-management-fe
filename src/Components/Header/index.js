@@ -28,7 +28,7 @@ const Header = () => {
   };
   const PlacesArray = [
     "Location",
-    "Location_Type",
+    "Location Type",
     "Location Group",
     "zones",
     "Zone Type",
@@ -56,14 +56,14 @@ const Header = () => {
   let SecondheaderButton = {};
   if (window.location.pathname === "/zones") {
     placesType = translate("zones");
-    FirstheaderButton = { title: "Zone Types", url: "/zonetypes" };
-    SecondheaderButton = { title: "Zone Groups", url: "/zonegroups" };
+    FirstheaderButton = { title: "Zone_Types", url: "/zonetypes" };
+    SecondheaderButton = { title: "Zone_Groups", url: "/zonegroups" };
   }
   if (window.location.pathname === "/location") {
     placesType = translate("Location");
-    FirstheaderButton = { title: "Location Types", url: "/locationtypes" };
+    FirstheaderButton = { title: "Location_Types", url: "/locationtypes" };
     SecondheaderButton = {
-      title: "Location Groups",
+      title: "Location_Groups",
       url: "/locationtypegroup",
     };
   }
@@ -71,7 +71,7 @@ const Header = () => {
     placesType = translate("Location_Type");
     FirstheaderButton = { title: "Location", url: "/location" };
     SecondheaderButton = {
-      title: "Location Groups",
+      title: "Location_Groups",
       url: "/locationtypegroup",
     };
   }
@@ -79,33 +79,33 @@ const Header = () => {
     placesType = translate("Location_Group");
     FirstheaderButton = { title: "Location", url: "/location" };
     SecondheaderButton = {
-      title: "Location Types",
+      title: "Location_Types",
       url: "/locationtypes",
     };
   }
   if (window.location.pathname === "/zonetypes") {
-    placesType = "Zone Type";
+    placesType = translate("Zone_Type");
     FirstheaderButton = { title: "Zones", url: "/zones" };
-    SecondheaderButton = { title: "Zone Groups", url: "/zonegroups" };
+    SecondheaderButton = { title: "Zone_Groups", url: "/zonegroups" };
   }
   if (window.location.pathname === "/zonegroups") {
-    placesType = "Zone Group";
+    placesType = translate("Zone_Group");
     FirstheaderButton = { title: "Zones", url: "/zones" };
-    SecondheaderButton = { title: "Zone Types", url: "/zonetypes" };
+    SecondheaderButton = { title: "Zone_Types", url: "/zonetypes" };
   }
   if (window.location.pathname === "/customers") {
     // FirstheaderButton = { title: "Customers", url: "/customers" };
-    FirstheaderButton = { title: "Customer Types", url: "/customertypes" };
+    FirstheaderButton = { title: "Customer_Types", url: "/customertypes" };
   }
   if (window.location.pathname === "/customertypes") {
     FirstheaderButton = { title: "Customers", url: "/customers" };
     // SecondheaderButton = { title: "Customer Types", url: "/customertypes" };
   }
   if (window.location.pathname === "/cities") {
-    FirstheaderButton = { title: "cities", url: "/cities" };
+    FirstheaderButton = { title: "Cities", url: "/cities" };
   }
   if (window.location.pathname === "/vehicles") {
-    FirstheaderButton = { title: "Vehicle Groups", url: "/vehicleGroups" };
+    FirstheaderButton = { title: "Vehicle_Groups", url: "/vehicleGroups" };
   }
   if (window.location.pathname === "/vehicleGroups") {
     FirstheaderButton = { title: "Vehicles", url: "/vehicles" };
@@ -221,10 +221,10 @@ const Header = () => {
               </ul>
             </div>
           </div>
-          {window.location.pathname != "/dashboard" &&
-            window.location.pathname != "/users" &&
-            window.location.pathname != "/roles" &&
-            window.location.pathname != "/cities" &&
+          {window.location.pathname !== "/dashboard" &&
+            window.location.pathname !== "/users" &&
+            window.location.pathname !== "/roles" &&
+            window.location.pathname !== "/cities" &&
             FirstheaderButton?.title ? (
             <div className="view-zones">
               <Nav.Link onClick={() => navigate(FirstheaderButton?.url)}>
@@ -235,7 +235,7 @@ const Header = () => {
               {SecondheaderButton?.title ? (
                 <Nav.Link onClick={() => navigate(SecondheaderButton?.url)}>
                   <Button className="btn view-header-btn">
-                    {translate("View")} {SecondheaderButton?.title}
+                    {translate("View")} {translate(SecondheaderButton?.title)}
                   </Button>
                 </Nav.Link>
               ) : (

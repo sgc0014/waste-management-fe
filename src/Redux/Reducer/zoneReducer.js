@@ -23,13 +23,15 @@ import {
   GET_ALL_CREATEDBY_OF_ZONE_START,
   GET_ALL_CREATEDBY_OF_ZONE_ERROR,
   GET_ALL_CREATEDBY_OF_ZONE_SUCCESS,
-  GET_ALL_ZONE_TYPE_BY_CUSTOMER
+  GET_ALL_ZONE_TYPE_BY_CUSTOMER,
+  ALL_ZONES
 } from "../Action/types.js";
 
 const initialState = {
   allZoneType: {},
   allZoneGroups: {},
   allZone: {},
+  Zones: {},
   SuccessAddZone: {},
   SuccessDeleteZone: {},
   singleZone: {},
@@ -164,64 +166,70 @@ const zoneReducer = (state = initialState, action) => {
       return {
         ...state,
         createdByZoneTypeLoading: true,
-      }
+      };
 
     case GET_ALL_CREATEDBY_OF_ZONETYPE_ERROR:
       return {
         ...state,
         createdByZoneTypeLoading: true,
-        allCreatedByOfGroupTypeError: action.allCreatedByOfGroupTypeError
-      }
+        allCreatedByOfGroupTypeError: action.allCreatedByOfGroupTypeError,
+      };
 
     case GET_ALL_CREATEDBY_OF_ZONETYPE_SUCCESS:
       return {
         ...state,
         createdByZoneTypeLoading: true,
         allCreatedByOfGroupTypeError: null,
-        createdByOfZoneTypeList: action.createdByOfZoneTypeList
-      }
+        createdByOfZoneTypeList: action.createdByOfZoneTypeList,
+      };
 
     case GET_ALL_CREATEDBY_OF_ZONE_START:
       return {
         ...state,
         createdByOfZoneLoading: true,
-      }
+      };
 
     case GET_ALL_CREATEDBY_OF_ZONE_ERROR:
       return {
         ...state,
         createdByOfZoneLoading: true,
-        allCreatedByOfZoneError: action.allCreatedByOfZoneError
-      }
+        allCreatedByOfZoneError: action.allCreatedByOfZoneError,
+      };
 
     case GET_ALL_CREATEDBY_OF_ZONE_SUCCESS:
       return {
         ...state,
         createdByOfZoneLoading: true,
         allCreatedByOfZoneError: null,
-        createdByOfZoneList: action.createdByOfZoneList
-      }
+        createdByOfZoneList: action.createdByOfZoneList,
+      };
 
     case GET_ALL_CREATEDBY_OF_ZONEGROUP_START:
       return {
         ...state,
         createdByZoneGroupLoading: true,
-      }
+      };
 
     case GET_ALL_CREATEDBY_OF_ZONEGROUP_ERROR:
       return {
         ...state,
         createdByZoneGroupLoading: true,
-        allCreatedByOfZoneGroupError: action.allCreatedByOfZoneGroupError
-      }
+        allCreatedByOfZoneGroupError: action.allCreatedByOfZoneGroupError,
+      };
 
     case GET_ALL_CREATEDBY_OF_ZONEGROUP_SUCCESS:
       return {
         ...state,
         createdByZoneGroupLoading: true,
         allCreatedByOfZoneGroupError: null,
-        createdByOfZoneGroupList: action.createdByOfZoneGroupList
-      }
+        createdByOfZoneGroupList: action.createdByOfZoneGroupList,
+      };
+
+    case ALL_ZONES:
+      return {
+        ...state,
+        Zones: action?.payload,
+      };
 
     default:
       return state;

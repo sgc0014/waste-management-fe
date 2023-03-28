@@ -24,6 +24,7 @@ import csvUpload from "../../assets/images/csv-upload.svg";
 import {
   DeleteSelectedContainer,
   DeleteSingleContainer,
+  getAllContainerUser,
   getAllContainers,
   getAllOerationalStatus,
   getAllWasteFractions,
@@ -31,6 +32,8 @@ import {
 } from "../../API/Container/Container.js";
 import { useDispatch, useSelector } from "react-redux";
 import {
+  ALL_CONTAINER_TYPE,
+  ALL_CONTAINER_USER,
   Add_CONTAINER,
   DELETE_SINGLE_CONTAINER_SUCCESS,
   GET_ALL_CONTAINER_SUCCESS,
@@ -41,21 +44,24 @@ import {
   REMOVE_CONTAINER,
 } from "../../Redux/Action/types.js";
 import { ToastContainer, toast } from "react-toastify";
-import { getAllContainer } from "../../API/Container/ContainerType.js";
-import { getAllCities } from "../../Redux/Action/cityAction.js";
-import { getZoneList } from "../../Redux/Action/zoneAction.js";
-import { getLocationDetail } from "../../Redux/Action/locationAction.js";
-import { getAllCustomerNamesList } from "../../Redux/Action/userAction.js";
+import { getAllContainer, getContainerTypeLimited } from "../../API/Container/ContainerType.js";
+import { getAllCities, getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
+import { getAllZonesWithLimitedData, getZoneList } from "../../Redux/Action/zoneAction.js";
+import { getAllLocationWithLimitedData, getLocationDetail } from "../../Redux/Action/locationAction.js";
+import { allCustomersList, getAllCustomerNamesList } from "../../Redux/Action/userAction.js";
 import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
 import DeleteAllContainerModal from "./DeleteAllContainerModal.js";
 import { CSVModule } from "../../Components/CSV/CSVModule.js";
 import { initial } from "lodash";
+import { translate } from "../../helpers/common.js";
+import { FilterContainerDialog } from "./FilterContainerDialog.js";
 
 const ContainerList = () => {
   const dispatch = useDispatch();
   const [addContainerDialogShow, setAddContainerDialogShow] = useState(false);
   const [editContainerDialogShow, setEditContainerDialogShow] = useState(false);
   const [viewContainerDialogShow, setViewContainerDialogShow] = useState(false);
+  const [filterContainerDialogShow, setFilterContainerDialogShow] = useState(false);
   const [uploadCsvVisible, setUploadCsvVisible] = useState(false);
   const [CheckboxList, setCheckboxList] = useState([]);
   const [buttonVisible, setbuttonVisible] = useState(false);
@@ -66,31 +72,45 @@ const ContainerList = () => {
   const { allContainers } = useSelector((state) => state.containerReducer);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [deleteSelectedId, setDeleteSelectedId] = useState(null);
+  const [ScheduleDataId, setScheduleDataId] = useState("");
+  const { Zones } = useSelector((state) => state.zoneReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
+  const { Locations } = useSelector((state) => state.locationReducer);
 
   const [singleContainer, setSingleContainer] = useState({});
-  
-  const [initial,setInitial]=useState(false);
+
+  const [initial, setInitial] = useState(false);
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
-    const getAllContainerList=(page)=>{
-      getAllContainers(page ?? currentPage, 10)
-        .then((response) => {
-          dispatch({
-            type: GET_ALL_CONTAINER_SUCCESS,
-            payload: response?.data?.results,
-          });
-          setInitial(true);
-          setTotalLengthContainer(response?.data?.total);
-        })
-        .catch((error) => {
-          toast.error("Something went wrong. Please try again!!");
+  const getAllContainerList = (page) => {
+    getAllContainers(page ?? currentPage, 10)
+      .then((response) => {
+        dispatch({
+          type: GET_ALL_CONTAINER_SUCCESS,
+          payload: response?.data?.results,
         });
-    }
+        setInitial(true);
+        setTotalLengthContainer(response?.data?.total);
+      })
+      .catch((error) => {
+        toast.error("Something went wrong. Please try again!!");
+      });
+  };
   useEffect(() => {
     getAllContainerList();
   }, []);
-  useEffect(()=>{
+  useEffect(() => {
     if (initial) {
+      dispatch(allCustomersList());
+      getContainerTypeLimited().then((response)=>{
+        dispatch({
+          type: ALL_CONTAINER_TYPE,
+          payload: response?.data
+        });
+      })
+        .catch((error) => {
+          toast.error("Something went wrong. Please try again!!");
+        });
       getAllContainer()
         .then((response) => {
           dispatch({
@@ -101,9 +121,21 @@ const ContainerList = () => {
         .catch((error) => {
           toast.error("Something went wrong. Please try again!!");
         });
-      dispatch(getAllCities());
-      dispatch(getZoneList());
-      dispatch(getLocationDetail());
+        getAllContainerUser()
+          .then((response) => {
+            dispatch({
+              type: ALL_CONTAINER_USER,
+              payload: response?.data?.results,
+            });
+          })
+          .catch((error) => {
+            toast.error("Something went wrong. Please try again!!");
+          });
+      !(Object.keys(Cities)?.includes("results")) && dispatch(getAllCitiesWithLimitedData());
+      !Object.keys(Zones)?.includes("results") &&
+        dispatch(getAllZonesWithLimitedData());
+      !Object.keys(Locations)?.includes("results") &&
+        dispatch(getAllLocationWithLimitedData());
       getAllWasteFractions()
         .then((response) => {
           dispatch({
@@ -137,7 +169,7 @@ const ContainerList = () => {
       dispatch(getAllCustomerNamesList());
       dispatch(getAllVehicles());
     }
-  },[initial])
+  }, [initial]);
   useEffect(() => {
     if (CheckboxList) {
       let checkeduserList = 0;
@@ -159,8 +191,8 @@ const ContainerList = () => {
       setbuttonVisible(false);
     }
   }, [CheckboxList]);
-  const singleDeleteData=()=>{
-    let id=deleteSelectedId
+  const singleDeleteData = () => {
+    let id = deleteSelectedId;
     const deletedData = allContainers?.find((item) => item?.id === id);
     dispatch({ type: REMOVE_CONTAINER, payload: id });
     DeleteSingleContainer(id)
@@ -178,12 +210,12 @@ const ContainerList = () => {
         });
         toast.error("Something went wrong. Please try again!!");
       });
-      setDeleteSelectedId(null)
-      setShowMultipleDeleteModal(false);
-  }
+    setDeleteSelectedId(null);
+    setShowMultipleDeleteModal(false);
+  };
   const onSingleDelete = (id) => {
-    setShowMultipleDeleteModal(true)
-    setDeleteSelectedId(id)
+    setShowMultipleDeleteModal(true);
+    setDeleteSelectedId(id);
   };
   const handleSingleChecked = (e, id) => {
     setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
@@ -210,9 +242,9 @@ const ContainerList = () => {
     }
   };
   const handleMultipleLocationDelete = () => {
-    if(deleteSelectedId!=null){
-      singleDeleteData()
-      return
+    if (deleteSelectedId != null) {
+      singleDeleteData();
+      return;
     }
     const Ids = selectedContainer.join(",");
     dispatch({ type: REMOVE_CONTAINER, payload: selectedContainer });
@@ -242,6 +274,20 @@ const ContainerList = () => {
     setSingleContainer(data);
     setEditContainerDialogShow(true);
   };
+
+  const setScheduleData = (id) => {
+    if (!ScheduleDataId) setScheduleDataId(id);
+    else setScheduleDataId("");
+  };
+
+    const handleFilterModal = () => {
+      if (!filterContainerDialogShow) {
+        setFilterContainerDialogShow(true);
+      } else {
+        setFilterContainerDialogShow(false);
+      }
+    };
+
   return (
     <LayoutContainer>
       <div className="cls dashboard-view">
@@ -268,7 +314,7 @@ const ContainerList = () => {
                       <svg
                         stroke="currentColor"
                         fill="currentColor"
-                        stroke-width="0"
+                        strokeWidth="0"
                         viewBox="0 0 24 24"
                         height="1em"
                         width="1em"
@@ -277,69 +323,80 @@ const ContainerList = () => {
                         <path d="M10 18a7.952 7.952 0 0 0 4.897-1.688l4.396 4.396 1.414-1.414-4.396-4.396A7.952 7.952 0 0 0 18 10c0-4.411-3.589-8-8-8s-8 3.589-8 8 3.589 8 8 8zm0-14c3.309 0 6 2.691 6 6s-2.691 6-6 6-6-2.691-6-6 2.691-6 6-6z"></path>
                       </svg>
                       <input
-                        placeholder="Search"
+                        placeholder={translate("Search")}
                         type="search"
                         className="form-control"
                         value=""
                       />
                     </div>
                     <div className="filter-box">
-                      <button type="button" className="btn btn-filter btn">
+                      <Button
+                        type="button"
+                        className="btn btn-filter btn"
+                        onClick={handleFilterModal}
+                      >
                         <svg
                           stroke="currentColor"
                           fill="currentColor"
-                          stroke-width="0"
+                          strokeWidth="0"
                           viewBox="0 0 20 20"
                           height="1em"
                           width="1em"
                           xmlns="http://www.w3.org/2000/svg"
                         >
                           <path
-                            fill-rule="evenodd"
+                            fillRule="evenodd"
                             d="M3 3a1 1 0 011-1h12a1 1 0 011 1v3a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-.293.707l-2 2A1 1 0 018 17v-5.586L3.293 6.707A1 1 0 013 6V3z"
-                            clip-rule="evenodd"
+                            clipRule="evenodd"
                           ></path>
                         </svg>{" "}
                         Filter
-                      </button>
+                      </Button>
+                      {filterContainerDialogShow && (
+                        <FilterContainerDialog
+                          onHide={() => setFilterContainerDialogShow(false)}
+                        />
+                      )}
                     </div>
                   </div>
                   {buttonVisible ? (
                     <div className="delete-items">
                       <div>
-                        <span>{CheckboxListCount}</span> {"Selected"}
+                        <span>{CheckboxListCount}</span> {translate("Selected")}
                       </div>
-                      {CheckIsItAccessible("delete", "location") && (
+                      {CheckIsItAccessible("delete", "container") && (
                         <Button
                           className="btn-delete"
                           variant=""
                           onClick={() => setShowMultipleDeleteModal(true)}
                         >
-                          Delete Selected
+                          {translate("Delete_Selected")}
                         </Button>
                       )}
                     </div>
                   ) : (
-                    <div className="table-top-right">
-                      <CustomizedButton
-                        variant=""
-                        className="btn btn-opacity"
-                        onClick={() => {
-                          setUploadCsvVisible(true);
-                        }}
-                        icon={csvUpload}
-                        name={"Import from CSV"}
-                      />
-                      <CustomizedButton
-                        variant=""
-                        className="btn btn-opacity"
-                        onClick={() => {
-                          setAddContainerDialogShow(true);
-                        }}
-                        icon={addIconColor}
-                        name={"Add Container"}
-                      />
-                    </div>
+                    CheckIsItAccessible("add", "container") && (
+                      <div className="table-top-right">
+                        <CustomizedButton
+                          variant=""
+                          className="btn btn-opacity"
+                          onClick={() => {
+                            setUploadCsvVisible(true);
+                          }}
+                          icon={csvUpload}
+                          name={translate("Import_from_CSV")}
+                        />
+                        <CustomizedButton
+                          variant=""
+                          className="btn btn-opacity"
+                          onClick={() => {
+                            setAddContainerDialogShow(true);
+                          }}
+                          icon={addIconColor}
+                          name={translate("Add_Container")}
+                        />
+                      </div>
+                    )
                   )}
                 </div>
                 <div className="dashboard-table location-table">
@@ -357,14 +414,14 @@ const ContainerList = () => {
                               />
                             </div>
                           </th>
-                          <th>CONTAINER ID</th>
-                          <th>TYPE</th>
-                          <th>ADDRESS</th>
-                          <th className="w-2">SENSOR ID</th>
-                          <th>LAST COLLECTION</th>
-                          <th>status</th>
-                          <th>LAST UPDATE</th>
-                          <th>Actions</th>
+                          <th>{translate("CONTAINER_ID")}</th>
+                          <th>{translate("TYPE")}</th>
+                          <th>{translate("ADDRESS")}</th>
+                          <th className="w-2">{translate("SENSOR_ID")}</th>
+                          <th>{translate("LAST_COLLECTION")}</th>
+                          <th>{translate("status")}</th>
+                          <th>{translate("LAST_UPDATE")}</th>
+                          <th>{translate("Actions")}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -394,29 +451,74 @@ const ContainerList = () => {
                             <td>{item?.sensor_id}</td>
                             <td>
                               <div className="tableBadge">
-                                <span className="tableBadge-schedule badge">
-                                  See update
+                                <span
+                                  onClick={() => {
+                                    setScheduleData(item?.id);
+                                  }}
+                                  className="tableBadge-schedule badge"
+                                >
+                                  {translate("See_update")}
                                 </span>
                               </div>
+                              {ScheduleDataId === item?.id &&
+                              item?.last_collections?.[0] ? (
+                                <div className="schedule-box">
+                                  <ul>
+                                    <li>
+                                      <span className="text-dark fw-bold">
+                                        {translate("Last_Collection")}
+                                      </span>{" "}
+                                      :{" "}
+                                      {
+                                        item?.last_collections?.[0]
+                                          ?.collection_time
+                                      }
+                                    </li>
+                                    <li>
+                                      <span className="text-dark fw-bold">
+                                        {" "}
+                                        {translate("Vehicle")}
+                                      </span>{" "}
+                                      : {item?.last_collections?.[0]?.vehicle}
+                                    </li>
+                                    <li>
+                                      <span className="text-dark fw-bold">
+                                        {translate("Driver")}{" "}
+                                      </span>
+                                      : {item?.last_collections?.[0]?.driver}
+                                    </li>
+                                  </ul>
+                                </div>
+                              ) : null}
                             </td>
                             <td>
                               <div className="progress">
                                 <div
-                                  className="progress-bar bg-success "
+                                  className={
+                                    item?.status >= 0 && item?.status < 25
+                                      ? "progress-bar-danger bg-danger"
+                                      : item?.status >= 25 && item?.status < 50
+                                      ? "progress-bar-warning bg-warning"
+                                      : item?.status >= 50 && item?.status < 75
+                                      ? "progress-bar-primary bg-primary"
+                                      : "progress-bar-success bg-success"
+                                  }
                                   role="progressbar"
                                   aria-valuenow="100"
                                   aria-valuemin="0"
                                   aria-valuemax="100"
                                 ></div>
                               </div>
-                              <span className="tabel-zone">100%</span>
+                              <span className="tabel-zone">
+                                {item?.status ? item?.status + "%" : "0%"}
+                              </span>
                             </td>
                             <td>{item?.updated_at}</td>
                             <td>
                               <Dropdown className="action-dropdown">
                                 <Dropdown.Toggle variant="" id="dropdown-basic">
                                   {" "}
-                                  Action{" "}
+                                  {translate("Action")}{" "}
                                 </Dropdown.Toggle>
                                 <Dropdown.Menu>
                                   {CheckIsItAccessible("view", "container") ? (
@@ -427,7 +529,7 @@ const ContainerList = () => {
                                         setSingleContainer(item);
                                       }}
                                     >
-                                      View
+                                      {translate("View")}
                                     </Dropdown.Item>
                                   ) : (
                                     ""
@@ -442,7 +544,7 @@ const ContainerList = () => {
                                         openEditContainerModal(item)
                                       }
                                     >
-                                      Edit{" "}
+                                      {translate("Edit")}{" "}
                                     </Dropdown.Item>
                                   ) : (
                                     ""
@@ -459,7 +561,7 @@ const ContainerList = () => {
                                       }}
                                     >
                                       {" "}
-                                      Delete
+                                      {translate("Delete")}
                                     </Dropdown.Item>
                                   ) : (
                                     ""
@@ -520,14 +622,15 @@ const ContainerList = () => {
               <div className="footer">
                 <div className="footer-left">
                   <p>
-                    Created by <button>Projaix</button>
+                    {translate("Created_by")}{" "}
+                    <button>{translate("Projaix")}</button>
                   </p>
                 </div>
-                <div className="footer-right">
+                {/* <div className="footer-right">
                   <Nav.Link>About</Nav.Link>
                   <Nav.Link>Support</Nav.Link>
                   <Nav.Link>Purchase</Nav.Link>
-                </div>
+                </div> */}
               </div>
             </Col>
           </Row>

@@ -48,6 +48,7 @@ import {
   GET_ALL_CREATED_BY_USER_LIST_SUCCESS,
   GET_PERMITEED_ROLE_TO_ADD,
   GET_CUSTOMER_BY_CONTRACT_SUCCESS,
+  ALL_CUSTOMER,
 } from "./types.js";
 
 // Get all customers
@@ -91,6 +92,19 @@ export const getAllCustomerNamesList = () => (dispatch) => {
     .then((response) => {
       if (response.status === 200) {
         dispatch(getAllCustomerNamesSuccess(response?.data));
+      } else dispatch(getAllCustomerNamesError(response));
+    })
+    .catch((error) => {
+      dispatch(getAllCustomerNamesError(error.response));
+    });
+};
+
+export const allCustomersList = () => (dispatch) => {
+  axios
+    .get(`contract/getCustomersForFilter/`)
+    .then((response) => {
+      if (response.status === 200) {
+        return dispatch({ type: ALL_CUSTOMER, payload: response?.data });
       } else dispatch(getAllCustomerNamesError(response));
     })
     .catch((error) => {
@@ -467,12 +481,14 @@ export const getPermittedRolestoAdd = (customerSelected) => (dispatch) => {
         ? `/contract/permittedRolestoAdd/?customer=true`
         : `/contract/permittedRolestoAdd/`
     )
-    .then((response) => dispatch(getPermittedRolestoAddResponse(response.data)));
-}
+    .then((response) =>
+      dispatch(getPermittedRolestoAddResponse(response.data))
+    );
+};
 
 export const getPermittedRolestoAddResponse = (data) => {
-    return { type: GET_PERMITEED_ROLE_TO_ADD, payload: data };   
-}
+  return { type: GET_PERMITEED_ROLE_TO_ADD, payload: data };
+};
 
 export const getAllRolesResponse = (allCustomers) => {
   return { type: GET_ALL_ROLES, payload: allCustomers };
@@ -481,7 +497,6 @@ export const getAllRoles = () => (dispatch) =>
   axios
     .get("/contract/allRoles/")
     .then((response) => dispatch(getAllRolesResponse(response.data)));
-
 
 // Get single role
 export const getSingleRole = (id) => (dispatch) =>
