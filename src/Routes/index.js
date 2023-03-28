@@ -5,7 +5,7 @@ import { Route, Routes, useLocation, } from 'react-router-dom';
 import loadable from '@loadable/component';
 import { fetchDefaultData, fetchFavoriteDashboard } from '../Redux/Action/filterAction';
 import { fetchDefaultData as fetchMapDefaultData } from '../Redux/Action/mapAction';
-import { fetchDefaultData as fetchWorkplanDefaultData } from '../Redux/Action/workplanAction';
+import { fetchDefaultData as fetchWorkplanDefaultData, onFetchDriverContainer } from '../Redux/Action/workplanAction';
 
 
 import useSetFilterFromQuery from '../hooks/useSetFilterFromQuery';
@@ -122,7 +122,10 @@ export default function RoutesWrapper() {
 
       }
 
-    } else {
+    } else if (router.pathname.includes('/driver-dashboard')) {
+
+      dispatch(onFetchDriverContainer())
+    } {
       if (isEmpty(destinations) && isEmpty(vechiles) && !loading && isLoggedIn) {
         dispatch(fetchFavoriteDashboard())
         console.log('router.pathname1', router.pathname.includes('/workplan'))
