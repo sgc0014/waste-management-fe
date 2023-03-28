@@ -1,12 +1,21 @@
 import React, { useEffect, useState } from "react";
 import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
 import Vector from "../../assets/images/Vector.png";
+import { translate } from "../../helpers/common";
+import { Add_CONTAINER, DELETE_SINGLE_CONTAINER_SUCCESS, REMOVE_CONTAINER } from "../../Redux/Action/types";
+import { DeleteSingleContainer } from "../../API/Container/Container";
+import { toast } from "react-toastify";
+import { useDispatch, useSelector } from "react-redux";
 export const ViewContainerDialog = (props) => {
+  const dispatch = useDispatch();
   const data = props?.data;
   const coords = {
     lat: data?.latitude,
     lng: data?.longitude,
   };
+   const { allContainers } = useSelector(
+     (state) => state.containerReducer
+   );
   const address = data?.address;
   const geofenceRadius = data?.geofence_radius;
   const vehicle = [];
@@ -18,6 +27,28 @@ export const ViewContainerDialog = (props) => {
     customer.push(element?.customer_name);
   });
 
+    const handleDelete = () => {
+      let id = props?.data?.id;
+      const deletedData = allContainers?.find((item) => item?.id === id);
+      dispatch({ type: REMOVE_CONTAINER, payload: id });
+      DeleteSingleContainer(id)
+        .then((response) => {
+          dispatch({
+            type: DELETE_SINGLE_CONTAINER_SUCCESS,
+            payload: response?.data?.results,
+          });
+          toast.success("Container delete successfully!!");
+          props?.onHide();
+        })
+        .catch((error) => {
+          dispatch({
+            type: Add_CONTAINER,
+            payload: deletedData,
+          });
+          toast.error("Something went wrong. Please try again!!");
+        });
+    };
+
   return (
     <div
       role="dialog"
@@ -28,7 +59,7 @@ export const ViewContainerDialog = (props) => {
       <div className="modal-dialog">
         <div className="modal-content">
           <div className="modal-header">
-            <div className="modal-title h4">View Container</div>
+            <div className="modal-title h4">{translate("View_Container")}</div>
             <button
               type="button"
               className="btn-close"
@@ -42,7 +73,8 @@ export const ViewContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      Container ID<span className="require-star">*</span>
+                      {translate("Container_ID")}
+                      <span className="require-star">*</span>
                     </label>
                     <input
                       placeholder=""
@@ -57,7 +89,8 @@ export const ViewContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      Type <span className="require-star">*</span>{" "}
+                      {translate("Type")}{" "}
+                      <span className="require-star">*</span>{" "}
                     </label>
                     <input
                       placeholder=""
@@ -72,7 +105,8 @@ export const ViewContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      Sensor ID<span className="require-star">*</span>
+                      {translate("Sensor_ID")}
+                      <span className="require-star">*</span>
                     </label>
                     <input
                       placeholder=""
@@ -87,7 +121,8 @@ export const ViewContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      Waste Fraction<span className="require-star">*</span>{" "}
+                      {translate("Waste_Fraction")}
+                      <span className="require-star">*</span>{" "}
                     </label>
                     <input
                       placeholder=""
@@ -99,11 +134,45 @@ export const ViewContainerDialog = (props) => {
                     />
                   </div>
                 </div>
+                <div className="col-lg-12">
+                  <div className="mb-3">
+                    <label className="form-label" for="">
+                      {translate("Container_Geolocation")}
+                    </label>
+                    <div className="row">
+                      <div className="col-lg-6">
+                        <div className="mb-3">
+                          <input
+                            placeholder={translate("Container_Lat")}
+                            name="latitude"
+                            type="name"
+                            id=""
+                            className="form-control"
+                            value={data?.latitude}
+                          />
+                        </div>
+                      </div>
+                      <div className="col-lg-6">
+                        <div className="mb-3">
+                          <input
+                            placeholder={translate("Container_Lng")}
+                            name="longitude"
+                            type="name"
+                            id=""
+                            className="form-control"
+                            value={data?.longitude}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
                 <div className="col-lg-12 d-flex">
                   <div className="col-lg-6 pe-2 ">
                     <div className="mb-3 ">
                       <label className="form-label" for="">
-                        Container Map <span className="require-star">*</span>{" "}
+                        {translate("Container_Map_Address")}
+                        <span className="require-star">*</span>{" "}
                       </label>
                       <div className="map-view">
                         <div className="map-control">
@@ -120,7 +189,8 @@ export const ViewContainerDialog = (props) => {
                   <div className="col-lg-6 ps-3">
                     <div className="mb-3 ">
                       <label className="form-label" for="">
-                        City<span className="require-star">*</span>{" "}
+                        {translate("City")}
+                        <span className="require-star">*</span>{" "}
                       </label>
                       <input
                         placeholder=""
@@ -133,7 +203,8 @@ export const ViewContainerDialog = (props) => {
                     </div>
                     <div className="mb-3">
                       <label className="form-label" for="">
-                        Zone<span className="require-star">*</span>{" "}
+                        {translate("Zone")}
+                        <span className="require-star">*</span>{" "}
                       </label>
                       <input
                         placeholder=""
@@ -146,7 +217,7 @@ export const ViewContainerDialog = (props) => {
                     </div>
                     <div className="mb-3">
                       <label className="form-label" for="">
-                        Location
+                        {translate("Location")}
                         <span className="require-star">*</span>{" "}
                       </label>
                       <input
@@ -160,7 +231,7 @@ export const ViewContainerDialog = (props) => {
                     </div>
                     <div className="mb-3">
                       <label className="form-label" for="">
-                        Address
+                        {translate("Address")}
                         <span className="require-star">*</span>{" "}
                       </label>
                       <input
@@ -177,7 +248,7 @@ export const ViewContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      Linked Vehicle(S)
+                      {translate("Linked_Vehicle(S)")}
                     </label>
                     <input
                       placeholder=""
@@ -192,7 +263,7 @@ export const ViewContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      Linked Customer(S)
+                      {translate("Linked_Customer(S)")}
                     </label>
                     <input
                       placeholder=""
@@ -207,13 +278,13 @@ export const ViewContainerDialog = (props) => {
                 <div className="row">
                   <div className="col-lg-12">
                     <div className="working-schedule-text mt-3">
-                      <p>COLLECTION LOG</p>
+                      <p>{translate("COLLECTION_LOG")}</p>
                     </div>
                     <div className="mb-3 row">
                       <div className="col-lg-6">
                         <div className="mb-3">
                           <label className="form-label" for="">
-                            Last Collection
+                            {translate("Last_Collection")}
                           </label>
                           <input
                             placeholder=""
@@ -227,7 +298,9 @@ export const ViewContainerDialog = (props) => {
                       </div>
                       <div className="col-lg-6">
                         <div className="working-schedule-text pt-3">
-                          <p className="mt-4">0ne Day and 34 minutes ago</p>
+                          <p className="mt-4">
+                            {translate("One_Day_and_34_minutes_ago")}
+                          </p>
                         </div>
                       </div>
                     </div>
@@ -236,7 +309,7 @@ export const ViewContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      By Vehicle
+                      {translate("By_Vehicle")}
                     </label>
                     <input
                       placeholder=""
@@ -251,7 +324,7 @@ export const ViewContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      By Driver
+                      {translate("By_Driver")}
                     </label>
                     <input
                       placeholder=""
@@ -266,7 +339,7 @@ export const ViewContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      Status
+                      {translate("Status")}
                     </label>
                     <div className="viwe progress">
                       <div
@@ -282,7 +355,7 @@ export const ViewContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      Operational Status
+                      {translate("Operational_Status")}
                     </label>
                     <input
                       placeholder=""
@@ -296,13 +369,13 @@ export const ViewContainerDialog = (props) => {
                 </div>
                 <div className="col-lg-12">
                   <div className="working-schedule-text mt-3">
-                    <p>workplan</p>
+                    <p>{translate("workplan")}</p>
                   </div>
                   <div className="mb-3 row">
                     <div className="col-lg-6">
                       <div className="mb-3">
                         <label className="form-label" for="">
-                          Workplan
+                          {translate("Work_Plan")}
                         </label>
                         <input
                           placeholder=""
@@ -326,7 +399,7 @@ export const ViewContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label" for="">
-                      Container Collection Days
+                      {translate("Container_Collection_Days")}
                     </label>
                     <div className="col-lg-12">
                       <ul className="weekblock">
@@ -335,14 +408,14 @@ export const ViewContainerDialog = (props) => {
                             data?.collection_day?.includes("sunday") && "active"
                           }`}
                         >
-                          <span className="week-link">S</span>
+                          <span className="week-link">{translate("S")}</span>
                         </li>
                         <li
                           className={`week-item ${
                             data?.collection_day?.includes("monday") && "active"
                           }`}
                         >
-                          <span className="week-link">M</span>
+                          <span className="week-link">{translate("M")}</span>
                         </li>
                         <li
                           className={`week-item ${
@@ -350,7 +423,7 @@ export const ViewContainerDialog = (props) => {
                             "active"
                           }`}
                         >
-                          <span className="week-link">T</span>
+                          <span className="week-link">{translate("T")}</span>
                         </li>
                         <li
                           className={`week-item ${
@@ -358,7 +431,7 @@ export const ViewContainerDialog = (props) => {
                             "active"
                           }`}
                         >
-                          <span className="week-link">W</span>
+                          <span className="week-link">{translate("W")}</span>
                         </li>
                         <li
                           className={`week-item ${
@@ -366,14 +439,14 @@ export const ViewContainerDialog = (props) => {
                             "active"
                           }`}
                         >
-                          <span className="week-link">T</span>
+                          <span className="week-link">{translate("T")}</span>
                         </li>
                         <li
                           className={`week-item ${
                             data?.collection_day?.includes("friday") && "active"
                           }`}
                         >
-                          <span className="week-link">F</span>
+                          <span className="week-link">{translate("F")}</span>
                         </li>
                         <li
                           className={`week-item ${
@@ -381,7 +454,7 @@ export const ViewContainerDialog = (props) => {
                             "active"
                           }`}
                         >
-                          <span className="week-link">S</span>
+                          <span className="week-link">{translate("S")}</span>
                         </li>
                       </ul>
                     </div>
@@ -397,22 +470,26 @@ export const ViewContainerDialog = (props) => {
                 onClick={props?.onHide}
                 className="btn-null btn"
               >
-                Cancel
+                {translate("Cancel")}
               </button>
             </div>
             <div className="model-footer-right">
-              <button type="button" className="btn-outline btn">
-                Delete
+              <button
+                type="button"
+                className="btn-outline btn"
+                onClick={handleDelete}
+              >
+                {translate("Delete")}
               </button>
               <button
                 type="button"
                 className="btn-fill btn"
                 onClick={() => {
-                  props?.openEditContainer()
-                  props?.onHide()
+                  props?.openEditContainer();
+                  props?.onHide();
                 }}
               >
-                Edit
+                {translate("Edit")}
               </button>
             </div>
           </div>

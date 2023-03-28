@@ -4,6 +4,7 @@ import { ImportCSV } from "./ImportCSV";
 import { SuccessCSV } from "./SuccessCSV";
 import { ErrorCSV } from "./ErrorCSV";
 import axios1 from "../../axiosConfig";
+import { toast } from "react-toastify";
 
 export const CSVModule = (props) => {
   const [importCsvVisible, setImportCsvVisible] = useState(false);
@@ -31,6 +32,7 @@ export const CSVModule = (props) => {
             props?.onSuccess();
           })
           .catch((error) => {
+            toast.error(error?.response?.data?.message || "Something went wrong. Please try again!!");
             setProgress(0);
             setImportCsvVisible(false);
             setErrorCsvVisible(true);

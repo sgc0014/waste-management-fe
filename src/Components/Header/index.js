@@ -84,12 +84,12 @@ const Header = () => {
     };
   }
   if (window.location.pathname === "/zonetypes") {
-    placesType = "Zone_Type";
+    placesType = translate("Zone_Type");
     FirstheaderButton = { title: "Zones", url: "/zones" };
     SecondheaderButton = { title: "Zone_Groups", url: "/zonegroups" };
   }
   if (window.location.pathname === "/zonegroups") {
-    placesType = "Zone_Group";
+    placesType = translate("Zone_Group");
     FirstheaderButton = { title: "Zones", url: "/zones" };
     SecondheaderButton = { title: "Zone_Types", url: "/zonetypes" };
   }
@@ -102,7 +102,7 @@ const Header = () => {
     // SecondheaderButton = { title: "Customer Types", url: "/customertypes" };
   }
   if (window.location.pathname === "/cities") {
-    FirstheaderButton = { title: "cities", url: "/cities" };
+    FirstheaderButton = { title: "Cities", url: "/cities" };
   }
   if (window.location.pathname === "/vehicles") {
     FirstheaderButton = { title: "Vehicle_Groups", url: "/vehicleGroups" };

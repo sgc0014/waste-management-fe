@@ -1,14 +1,32 @@
 import axios from "../../axiosConfig";
 
-export const getAllContainer = async (page,pageSize) => {
+export const getAllContainer = async (
+  page,
+  pageSize,
+  customerIds,
+  position,
+  shape,
+  manufacture,
+  createdBy,
+  search
+) => {
   const pageNo = (page - 1) * pageSize;
+  let url = `container/allContainers/?page=${pageNo}&page_size=${pageSize}`;
+  if (customerIds) url += `&customer=${customerIds}`;
+  if (position) url += `&position=${position}`;
+  if (shape) url += `&shape=${shape}`;
+  if (manufacture) url += `&manufacture=${manufacture}`;
+  if (createdBy) url += `&created_by=${createdBy}`;
+  if (search) url += `&search=${search}`;
   const response = await axios.get(
-    page && pageSize ?
-       `container/allContainerType/?page=${pageNo}&page_size=${pageSize}`
-      : `container/allContainerType/`
+    page && pageSize ? url : `container/allContainerType/`
   );
   return response;
 };
+
+export const getContainerTypeLimited= async (page, pageSize) =>{
+  return await axios.get(`container/allContainerTypeLimited`);
+}
 
 export const DeleteSingleContainerType = async (id) => {
   const response = axios.delete(`container/deleteSingleContainerType/${id}/`);
@@ -43,3 +61,8 @@ export const getContainerManufacture = () => {
 export const getContainerShape = () => {
   return axios.get(`/container/getContainerShape/`);
 }
+
+export const getAllContainerTypeUser = async () => {
+  return await axios.get(`container/allUserOfContainerType/`);
+};
+
