@@ -70,6 +70,7 @@ import { CSVModule } from "../../Components/CSV/CSVModule.js";
 import { initial } from "lodash";
 import { translate } from "../../helpers/common.js";
 import { FilterContainerDialog } from "./FilterContainerDialog.js";
+import useDebounce from "../../Components/useDebounce/useDebounce.js";
 
 const ContainerList = () => {
   const dispatch = useDispatch();
@@ -90,11 +91,13 @@ const ContainerList = () => {
   const [selectedCustomer, setSelectedCustomer] = useState([]);
   const [selectedContainerType, setSelectedContainerType] = useState("");
   const [createdBy, setCreatedBy] = useState("");
+  const [searchString, setSearchString] = useState("");
   const [deleteSelectedId, setDeleteSelectedId] = useState(null);
   const [ScheduleDataId, setScheduleDataId] = useState("");
   const { Zones } = useSelector((state) => state.zoneReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
   const { Locations } = useSelector((state) => state.locationReducer);
+  const debouncedSearch = useDebounce(searchString, 600);
 
   const [singleContainer, setSingleContainer] = useState({});
 
@@ -212,6 +215,37 @@ const ContainerList = () => {
       setbuttonVisible(false);
     }
   }, [CheckboxList]);
+
+  useEffect(() => {
+    const customerIds = selectedCustomer.map(
+      (selectedWasteFractionsDetails) => selectedWasteFractionsDetails.id
+    );
+      getAllContainers(
+        1,
+        10,
+        customerIds.join(","),
+        selectedContainerType,
+        createdBy,
+        debouncedSearch
+      )
+        .then((response) => {
+          dispatch({
+            type: GET_ALL_CONTAINER_SUCCESS,
+            payload: response?.data?.results,
+          });
+          setFilterContainerDialogShow(false);
+        })
+        .catch((error) => {
+          toast.error("Something went wrong. Please try again!!");
+        });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedSearch]);
+
+  const handleSearch = (search) => {
+    let value = search.toLowerCase();
+    setSearchString(value);
+  };
+
   const singleDeleteData = () => {
     let id = deleteSelectedId;
     const deletedData = allContainers?.find((item) => item?.id === id);
@@ -318,7 +352,8 @@ const ContainerList = () => {
       10,
       customerIds.join(","),
       selectedContainerType,
-      createdBy
+      createdBy,
+      debouncedSearch
     )
       .then((response) => {
         dispatch({
@@ -370,7 +405,8 @@ const ContainerList = () => {
                         placeholder={translate("Search")}
                         type="search"
                         className="form-control"
-                        value=""
+                        value={searchString}
+                        onChange={(e) => handleSearch(e.target.value)}
                       />
                     </div>
                     <div className="filter-box">
