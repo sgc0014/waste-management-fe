@@ -21,13 +21,18 @@ import {
   REMOVE_CONTAINER_TYPE,
 } from "../../Redux/Action/types.js";
 import { ToastContainer, toast } from "react-toastify";
-import { getAllCustomerNamesList } from "../../Redux/Action/userAction.js";
+import {
+  allCustomersList,
+  getAllCustomerNamesList,
+} from "../../Redux/Action/userAction.js";
 import { AddContainerTypeDialog } from "./AddContainerTypeDialog.js";
 import DeleteAllContainerModal from "./DeleteAllContainerModal.js";
 import {
   AddContainerType,
   getAllContainerPostion,
 } from "../../API/Container/ContainerType";
+import { FilterContainerTypeDialog } from "./FilterContainerTypeDialog.js";
+import useDebounce from "../../Components/useDebounce/useDebounce.js";
 
 const Test = () => {
   const dispatch = useDispatch();
@@ -37,6 +42,8 @@ const Test = () => {
   const [editContainerTypeDialogShow, setEditContainerTypeDialogShow] =
     useState(false);
   const [viewContainerTypeDialogShow, setViewContainerTypeDialogShow] =
+    useState(false);
+  const [filterContainerTypeDialogShow, setFilterContainerTypeDialogShow] =
     useState(false);
   const [singleContainerType, setSingleContainerType] = useState({});
   const { getAllContainerType } = useSelector(
@@ -49,6 +56,14 @@ const Test = () => {
   const [SelectedLocation, setSelectedContainer] = useState([]);
   const [totalLengthContainer, setTotalLengthContainer] = useState(0);
   const [deleteSelectedId, setDeleteSelectedId] = useState(null);
+  const [selectedCustomer, setSelectedCustomer] = useState([]);
+  const [createdBy, setCreatedBy] = useState();
+  const { AllCustomer } = useSelector((state) => state.userReducer);
+  const [position, setPosition] = useState([]);
+  const [shape, setShape] = useState([]);
+  const [manufacture, setManufacture] = useState([]);
+  const [searchString, setSearchString] = useState("");
+  const debouncedSearch = useDebounce(searchString, 600);
 
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
@@ -92,9 +107,47 @@ const Test = () => {
       setbuttonVisible(false);
     }
   }, [CheckboxList]);
+
+  const handleSearch = (search) => {
+    let value = search.toLowerCase();
+    setSearchString(value);
+  };
+
+  useEffect(() => {
+    const customerIds = selectedCustomer.map(
+      (selectedWasteFractionsDetails) => selectedWasteFractionsDetails.id
+    );
+    const positionId = position.length > 0 ? position[0]?.id : "";
+    const shapeId = shape.length > 0 ? shape[0]?.id : "";
+    const manufactureId = manufacture.length > 0 ? manufacture[0]?.id : "";
+    getAllContainer(
+      1,
+      10,
+      customerIds.join(","),
+      positionId,
+      shapeId,
+      manufactureId,
+      createdBy,
+      debouncedSearch
+    )
+      .then((response) => {
+        dispatch({
+          type: GET_ALL_CONTAINER_TYPE_SUCCESS,
+          payload: response?.data?.results,
+        });
+        setTotalLengthContainer(response?.data?.total);
+      })
+      .catch((error) => {
+        toast.error("Something went wrong. Please try again!!");
+      });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedSearch]);
+
   useEffect(() => {
     getAllContainerTypeList();
     dispatch(getAllCustomerNamesList());
+    !Object.keys(AllCustomer)?.includes("results") &&
+      dispatch(allCustomersList());
   }, []);
   const getAllContainerTypeList = (page) => {
     getAllContainer(page ?? currentPage, 10)
@@ -188,6 +241,34 @@ const Test = () => {
     setSingleContainerType(data);
     setEditContainerTypeDialogShow(true);
   };
+  const handleApply = () => {
+    const positionId = position.length > 0 ? position[0]?.id : "";
+    const shapeId = shape.length > 0 ? shape[0]?.id : "";
+    const manufactureId = manufacture.length > 0 ? manufacture[0]?.id : "";
+    const customerIds = selectedCustomer.map(
+      (selectedWasteFractionsDetails) => selectedWasteFractionsDetails.id
+    );
+    getAllContainer(
+      1,
+      10,
+      customerIds.join(","),
+      positionId,
+      shapeId,
+      manufactureId,
+      createdBy,
+      debouncedSearch
+    )
+      .then((response) => {
+        dispatch({
+          type: GET_ALL_CONTAINER_TYPE_SUCCESS,
+          payload: response?.data?.results,
+        });
+        setFilterContainerTypeDialogShow(false);
+      })
+      .catch((error) => {
+        toast.error("Something went wrong. Please try again!!");
+      });
+  };
   return (
     <LayoutContainer>
       <div className="cls dashboard-view">
@@ -218,11 +299,19 @@ const Test = () => {
                         placeholder="Search"
                         type="search"
                         className="form-control"
-                        value=""
+                        value={searchString}
+                        onChange={(e) => handleSearch(e.target.value)}
                       />
                     </div>
                     <div className="filter-box">
-                      <button type="button" className="btn btn-filter btn">
+                      <button
+                        type="button"
+                        className="btn btn-filter btn"
+                        onClick={() => {
+                          setFilterContainerTypeDialogShow(true);
+                          setALLContainerPosition();
+                        }}
+                      >
                         <svg
                           stroke="currentColor"
                           fill="currentColor"
@@ -240,6 +329,22 @@ const Test = () => {
                         </svg>{" "}
                         Filter
                       </button>
+                      {filterContainerTypeDialogShow && (
+                        <FilterContainerTypeDialog
+                          onHide={() => setFilterContainerTypeDialogShow(false)}
+                          selectedCustomer={selectedCustomer}
+                          setSelectedCustomer={setSelectedCustomer}
+                          createdBy={createdBy}
+                          setCreatedBy={setCreatedBy}
+                          handleApply={handleApply}
+                          position={position}
+                          setPosition={setPosition}
+                          shape={shape}
+                          setShape={setShape}
+                          manufacture={manufacture}
+                          setManufacture={setManufacture}
+                        />
+                      )}
                     </div>
                   </div>
                   {buttonVisible ? (
@@ -321,7 +426,7 @@ const Test = () => {
                                 />
                               </div>
                             </td>
-                            <td>{item?.name}</td>
+                            <td>{item?.container_type?.name}</td>
                             <td>{item?.position?.title}</td>
                             <td>{item?.capacity} L</td>
                             <td>
