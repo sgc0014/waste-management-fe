@@ -37,7 +37,7 @@ function RoutePoint({ container, num }) {
         <Box width={'100%'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
 
           <Box display={'flex'} flexDirection={'column'} justifyContent={'center'}>
-            <StyledTypo>{container?.id}</StyledTypo>
+            <StyledTypo>{container?.container_id}</StyledTypo>
             <StyledTypo1>{container?.address}</StyledTypo1>
 
           </Box>

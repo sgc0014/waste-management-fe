@@ -360,7 +360,6 @@ export default function Index() {
         waypoints: waypoints,
         travelMode: window.google.maps.TravelMode.DRIVING,
         optimizeWaypoints: true
-
       },
 
         (result, status) => {

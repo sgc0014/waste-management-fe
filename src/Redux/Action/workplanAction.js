@@ -1,7 +1,7 @@
 import _, { add, isEmpty, uniqBy } from 'lodash';
 
 import {
-  FETCH_DEFAULT_DATA_START, FETCH_DRIVER_LIST_FAIL, FETCH_DRIVER_LIST_START, FETCH_DRIVER_LIST_SUCCESS, FETCH_MAP_CITY_POLYGON,
+  FETCH_DEFAULT_DATA_START, FETCH_DRIVER_CONTAINER, FETCH_DRIVER_CONTAINER_FAIL, FETCH_DRIVER_CONTAINER_SUCCESS, FETCH_DRIVER_LIST_FAIL, FETCH_DRIVER_LIST_START, FETCH_DRIVER_LIST_SUCCESS, FETCH_MAP_CITY_POLYGON,
   FETCH_MAP_DEFAULT_DATA_FAIL,
   FETCH_MAP_DEFAULT_DATA_START,
   FETCH_MAP_DEFAULT_DATA_SUCCESS,
@@ -519,7 +519,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         "disposal_city": final_disposal_city ? final_disposal_city : undefined,
         "disposal_vehicle": final_disposal_vehicle ? final_disposal_vehicle : undefined,
         "disposal_zone": final_disposal_zone ? final_disposal_zone : undefined,
-        "driver": workplanState?.driver ?? "driver_001",
+        "driver": Number(workplanState?.driver) ?? "driver_001",
         "container_alarm": workplanState?.container_alarm.join('') ?? "Offline",
         bestRoute: workplanState.bestRoute ?? false
 
@@ -684,5 +684,28 @@ export const fetchDriverListFail = (data) => ({
 });
 export const fetchDriverListSuccess = (data) => ({
   type: FETCH_DRIVER_LIST_SUCCESS,
+  payload: data
+});
+
+export const onFetchDriverContainer = () => async (dispatch, getState) => {
+  try {
+    dispatch(fetchDriverContainerStart());
+
+    const { data } = await axios.get(`api/container/list/${150}`)
+    dispatch(fetchDriverContainerSuccess(data));
+
+  } catch (error) {
+    dispatch(fetchDriverContainerFail(error))
+  }
+}
+export const fetchDriverContainerStart = (data) => ({
+  type: FETCH_DRIVER_CONTAINER,
+});
+export const fetchDriverContainerFail = (data) => ({
+  type: FETCH_DRIVER_CONTAINER_FAIL,
+  payload: data
+});
+export const fetchDriverContainerSuccess = (data) => ({
+  type: FETCH_DRIVER_CONTAINER_SUCCESS,
   payload: data
 });

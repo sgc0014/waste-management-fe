@@ -27,6 +27,12 @@ import { fetchMarker, filterStart, setAllFilter } from '../../../Redux/Action/fi
 import CalendarSvg from '../../../assets/images/cal.svg'
 import BellSvg from '../../../assets/images/bell.svg'
 import MessageSvg from '../../../assets/images/message.svg'
+import deleteDriver from '../../../assets/images/deleteDriver.svg'
+import alarmSvg from '../../../assets/images/alarm.svg'
+import thermostat from '../../../assets/images/thermostat.svg'
+
+
+
 
 // import Test from '../../../assets/images/Marker.png';
 import { IconButton, Popper } from '@mui/material';
@@ -56,6 +62,15 @@ const StyledTypo1 = styled((props) => {
   lineHeight: '20.96px'
 
 }));
+const StyledTypo2 = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  color: '#3F4254',
+  fontSize: '12px',
+  lineHeight: '20.96px'
+
+}));
 const StyledDivider = styled((props) => {
   const { ...other } = props;
   return <Divider {...other} />;
@@ -72,7 +87,7 @@ const StyledBox = styled((props) => {
 
 const CustomMarker = (props) => {
 
-  const { lat, lng, num, isLast } = props;
+  const { lat, lng, num, isLast, selectedPoint, setSelectedPoint, data } = props;
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
   const svg = `
   <svg width="50" height="50" viewBox="0 0 60 81" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -111,7 +126,76 @@ const CustomMarker = (props) => {
         fillColor: '#EB00FF',
       }
       }
+      onClick={() => {
+        if (!selectedPoint || selectedPoint?.id !== data?.id) {
+          setSelectedPoint(data)
+        } else {
+          setSelectedPoint(null)
+        }
+      }}
     >
+      {selectedPoint && selectedPoint.id === data.id &&
+        <InfoWindow
+          visible={selectedPoint}
+          onCloseClick={() => {
+            setSelectedPoint(null)
+          }}
+          options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
+          position={{ lat, lng }}
+
+        >
+          <Box>
+            <Box sx={{ borderBottom: theme => theme.palette.grey.main }}>
+              <Typography fontSize={'medium'} fontWeight={'300'}>Container:{' '}
+                <Typography component={'span'} fontSize={'medium'} fontWeight={'400'}>{data?.id}</Typography>
+
+              </Typography>
+
+            </Box>
+            <Box>
+              <StyledTypo2 fontSize={'small'} fontWeight={'400'}>{data?.address}</StyledTypo2>
+              <Box textAlign={'left'}>
+                <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>Type:{' '}
+                  <StyledTypo2 component={'span'} fontSize={'medium'} fontWeight={'400'}>Surface 660L</StyledTypo2>
+
+                </StyledTypo2>
+                <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>Sensor ID:{' '}
+                  <StyledTypo2 component={'span'} fontSize={'medium'} fontWeight={'400'}>34567</StyledTypo2>
+
+                </StyledTypo2>
+                <Box pt={'10px'} pb={'10px'}>
+
+                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>Last Pickup::{' '}
+                    <StyledTypo2 component={'span'} fontSize={'medium'} fontWeight={'400'}>23/01/2023, 08:45am</StyledTypo2>
+
+                  </StyledTypo2>
+                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>Next Pickup::{' '}
+                    <StyledTypo2 component={'span'} fontSize={'medium'} fontWeight={'400'}>23/01/2023, 08:45am</StyledTypo2>
+
+                  </StyledTypo2>
+                </Box>
+
+                <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>Visit Frequency:{' '}
+                  <StyledTypo2 component={'span'} fontSize={'medium'} fontWeight={'400'}>Once a week</StyledTypo2>
+
+                </StyledTypo2>
+              </Box>
+              <Box pt={'15px'} display={'flex'} alignItems={'center'} gap={'14px'}>
+                <Box display={'flex'} alignItems={'center'} sx={{ width: '33%', height: '58px', borderRadius: '6.18px', background: '#41C76D' }} justifyContent={'center'}>
+                  <img src={deleteDriver} alt={'del'} />
+                </Box>
+                <Box display={'flex'} alignItems={'center'} sx={{ width: '33%', height: '58px', borderRadius: '6.18px', background: '#E2963D' }} justifyContent={'center'}>
+                  <img src={thermostat} alt={'dthermostatel'} />
+                </Box>
+                <Box display={'flex'} alignItems={'center'} sx={{ width: '33%', height: '58px', borderRadius: '6.18px', background: '#FFB9BD' }} justifyContent={'center'}>
+                  <img src={alarmSvg} alt={'alarmSvg'} />
+                </Box>
+              </Box>
+            </Box>
+          </Box>
+        </InfoWindow>
+
+      }
     </Marker>
   );
 };
@@ -130,6 +214,8 @@ export default function MapBox() {
 
   const [route, setRoute] = React.useState([]);
   const [routePolygon, setRoutePolygon] = React.useState([]);
+  const [selectedPoint, setSelectedPoint] = React.useState([]);
+
   console.log('route', route, routePolygon)
 
   const { isLoaded } = useJsApiLoader({
@@ -166,7 +252,12 @@ export default function MapBox() {
       setRoutePolygon(containerList)
       getDirectionCoord(
         containerList.map(el => {
-          return { location: el.location }
+          return {
+            location: {
+              lat: Number(el?.latitude),
+              lng: Number(el?.longitude),
+            }
+          }
         }))
     } else {
       setRoute([])
@@ -407,18 +498,20 @@ export default function MapBox() {
                   </Box>
                 </Card >
               </Box>
+              {console.log('routePolygon', routePolygon)}
               {
                 routePolygon.map((marker, i) => (
                   <CustomMarker
                     lat={
-                      marker.location?.lat
+                      Number(marker.latitude)
                     }
                     lng={
-                      marker.location?.lng
+                      Number(marker.longitude)
                     }
                     num={i}
+                    data={marker}
                     isLast={i + 1 === routePolygon.length}
-
+                    selectedPoint={selectedPoint} setSelectedPoint={setSelectedPoint}
                   />
                 ))
               }
