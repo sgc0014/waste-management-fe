@@ -5,6 +5,7 @@ import { Col, Form } from "react-bootstrap";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
 import {
+  DeleteSingleContainer,
   addContainer,
   getAllContainers,
   updateSingleContainer,
@@ -12,7 +13,10 @@ import {
 import { toast } from "react-toastify";
 import { translate } from "../../helpers/common";
 import {
+  Add_CONTAINER,
+  DELETE_SINGLE_CONTAINER_SUCCESS,
   GET_ALL_CONTAINER_SUCCESS,
+  REMOVE_CONTAINER,
   UPDATE_CONATINER,
 } from "../../Redux/Action/types";
 import { validateContainerDetails } from "../../helpers/Validation";
@@ -20,7 +24,10 @@ import { CheckIsItAccessible } from "../../Helper";
 
 export const EditContainerDialog = (props) => {
   const [form, setForm] = useState(props?.form);
-  const [coords, setCoords] = useState({lat : parseFloat(props?.form?.latitude) , lng: parseFloat(props?.form?.longitude)});
+  const [coords, setCoords] = useState({
+    lat: parseFloat(props?.form?.latitude),
+    lng: parseFloat(props?.form?.longitude),
+  });
   const [address, setAddress] = useState(form?.address);
   const [geofenceRadius, setGeofenceRadius] = useState(500);
   const [types, setTypes] = useState([form?.container_type]);
@@ -28,32 +35,38 @@ export const EditContainerDialog = (props) => {
   const [zones, setZones] = useState([form?.zone]);
   const [locations, setLocations] = useState([form?.location]);
   const [wasteFractions, setWasteFractions] = useState([form?.waste_fraction]);
-  const [operationalStatus, setOperationalStatus] = useState([form?.operational_status]);
+  const [operationalStatus, setOperationalStatus] = useState([
+    form?.operational_status,
+  ]);
   const [workPlan, setWorkPlan] = useState([form?.work_plan]);
   const [customerGroups, setCustomerGroups] = useState(form?.customer);
   const [dayName, setDayName] = useState(form?.collection_day);
   const [vehicles, setVehicles] = useState(form?.vehicles);
-  const { getAllContainerType } = useSelector((state) => state.containerReducer);
+  const { getAllContainerType, allContainers } = useSelector(
+    (state) => state.containerReducer
+  );
   const { allVehicle } = useSelector((state) => state.fleetReducer);
   const { allZone } = useSelector((state) => state.zoneReducer);
   const { allCity } = useSelector((state) => state.cityReducer);
   const { allLocation } = useSelector((state) => state.locationReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
-  const { allWasteFractions, allOperationalStatus, allWorkPlan } = useSelector((state) => state.containerReducer);
+  const { allWasteFractions, allOperationalStatus, allWorkPlan } = useSelector(
+    (state) => state.containerReducer
+  );
   const dispatch = useDispatch();
 
   const onHandleChange = (name, value) => {
     setForm({ ...form, [name]: value });
   };
 
-  const hanndleLatLongChange = (name,value) => {
-    if(name === 'latitude'){
-     setCoords({...coords, lat : parseFloat(value) || ''})
+  const hanndleLatLongChange = (name, value) => {
+    if (name === "latitude") {
+      setCoords({ ...coords, lat: parseFloat(value) || "" });
     }
-    if(name === 'longitude') {
-      setCoords({...coords, lng : parseFloat(value) || ''})
-    } 
-    setForm({ ...form, [name] :value });
+    if (name === "longitude") {
+      setCoords({ ...coords, lng: parseFloat(value) || "" });
+    }
+    setForm({ ...form, [name]: value });
   };
 
   const handleAssignTypes = (selectedTypeList = []) => {
@@ -123,7 +136,8 @@ export const EditContainerDialog = (props) => {
   useEffect(() => {
     if (coords?.lat && coords?.lng) {
       getAddressFromLatLng(coords?.lat, coords?.lng);
-    }  }, [coords]);
+    }
+  }, [coords]);
 
   const getAddressFromLatLng = (latitude, longitude) => {
     var geocoder = new window.google.maps.Geocoder();
@@ -144,7 +158,7 @@ export const EditContainerDialog = (props) => {
   };
 
   const onHandleSubmit = (e) => {
-    form.geofence_radius = 0
+    form.geofence_radius = 0;
     const DeepCopy = JSON.parse(JSON.stringify(form));
     const validationStatus = validateContainerDetails(DeepCopy);
     if (validationStatus) {
@@ -198,6 +212,27 @@ export const EditContainerDialog = (props) => {
         });
       props?.onHide();
     }
+  };
+  const handleDelete = () => {
+        let id = form?.id;
+        const deletedData = allContainers?.find((item) => item?.id === id);
+        dispatch({ type: REMOVE_CONTAINER, payload: id });
+        DeleteSingleContainer(id)
+          .then((response) => {
+            dispatch({
+              type: DELETE_SINGLE_CONTAINER_SUCCESS,
+              payload: response?.data?.results,
+            });
+            toast.success("Container delete successfully!!");
+            props?.onHide();
+          })
+          .catch((error) => {
+            dispatch({
+              type: Add_CONTAINER,
+              payload: deletedData,
+            });
+            toast.error("Something went wrong. Please try again!!");
+          });
   };
   return (
     <div
@@ -356,7 +391,10 @@ export const EditContainerDialog = (props) => {
                             className="form-control"
                             value={coords?.lat}
                             onChange={(e) =>
-                              hanndleLatLongChange(e.target.name, e.target.value)
+                              hanndleLatLongChange(
+                                e.target.name,
+                                e.target.value
+                              )
                             }
                           />
                         </div>
@@ -371,7 +409,10 @@ export const EditContainerDialog = (props) => {
                             className="form-control"
                             value={coords?.lng}
                             onChange={(e) =>
-                              hanndleLatLongChange(e.target.name, e.target.value)
+                              hanndleLatLongChange(
+                                e.target.name,
+                                e.target.value
+                              )
                             }
                           />
                         </div>
@@ -613,7 +654,11 @@ export const EditContainerDialog = (props) => {
               </button>
             </div>
             <div className="model-footer-right">
-              <button type="button" className="btn-outline btn">
+              <button
+                type="button"
+                className="btn-outline btn"
+                onClick={handleDelete}
+              >
                 {translate("Delete")}
               </button>
               <button

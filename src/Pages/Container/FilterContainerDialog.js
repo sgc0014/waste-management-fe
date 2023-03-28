@@ -1,48 +1,24 @@
 import { Col, Form, Row } from "react-bootstrap";
 import { CheckIsItAccessible } from "../../Helper";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
-import { useState } from "react";
-import { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { getAllCities } from "../../Redux/Action/cityAction";
+import { useSelector } from "react-redux";
 import { translate } from "../../helpers/common";
-import { getAllContainers } from "../../API/Container/Container";
-import { GET_ALL_CONTAINER_SUCCESS } from "../../Redux/Action/types";
-import { toast } from "react-toastify";
 
 export const FilterContainerDialog = ({
   onHide,
+  selectedCustomer,
+  setSelectedCustomer,
+  selectedContainerType,
+  setSelectedContainerType,
+  createdBy,
+  setCreatedBy,
+  handleApply,
 }) => {
-  const dispatch = useDispatch();
   const { AllCustomer } = useSelector((state) => state.userReducer);
   const { allContainerType, allContainerUser } = useSelector(
     (state) => state.containerReducer
   );
-  const [selectedCustomer,setSelectedCustomer]=useState([]);
-  const [selectedContainerType, setSelectedContainerType] = useState("");
-  const [createdBy, setCreatedBy]= useState("");
-  
-  const handleApply = () => {
-    const customerIds = selectedCustomer.map(
-      (selectedWasteFractionsDetails) => selectedWasteFractionsDetails.id
-    );
-    getAllContainers(
-      1,
-      10,
-      customerIds.join(","),
-      selectedContainerType,
-      createdBy
-    )
-      .then((response) => {
-        dispatch({
-          type: GET_ALL_CONTAINER_SUCCESS,
-          payload: response?.data?.results,
-        });
-      })
-      .catch((error) => {
-        toast.error("Something went wrong. Please try again!!");
-      });
-  };
+
   return (
     <div className="filter-model filter-model-detail">
       <div className="filter-header">
