@@ -98,6 +98,7 @@ const ContainerList = () => {
   const { Cities } = useSelector((state) => state.cityReducer);
   const { Locations } = useSelector((state) => state.locationReducer);
   const debouncedSearch = useDebounce(searchString, 600);
+  const { AllCustomer } = useSelector((state) => state.userReducer);
 
   const [singleContainer, setSingleContainer] = useState({});
 
@@ -123,7 +124,8 @@ const ContainerList = () => {
   }, []);
   useEffect(() => {
     if (initial) {
-      dispatch(allCustomersList());
+      !Object.keys(AllCustomer)?.includes("results") &&
+        dispatch(allCustomersList());
       getContainerTypeLimited()
         .then((response) => {
           dispatch({
@@ -440,6 +442,7 @@ const ContainerList = () => {
                           selectedContainerType={selectedContainerType}
                           setSelectedContainerType={setSelectedContainerType}
                           createdBy={createdBy}
+                          setCreatedBy={setCreatedBy}
                           handleApply={handleApply}
                         />
                       )}
