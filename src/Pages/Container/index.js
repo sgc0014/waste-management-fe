@@ -1,18 +1,12 @@
-import React, { useEffect, useLayoutEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Button,
   Col,
   Container,
   Dropdown,
-  Form,
-  Nav,
   Row,
-  Table,
 } from "react-bootstrap";
-import { BiSearch } from "react-icons/bi";
-import { HiFilter } from "react-icons/hi";
 import { CustomizedButton, Header } from "../../Components/index.js";
-
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomPagination from "../../CustomPagination.js";
 import { CheckIsItAccessible } from "../../Helper.js";
@@ -49,16 +43,13 @@ import {
   getContainerTypeLimited,
 } from "../../API/Container/ContainerType.js";
 import {
-  getAllCities,
   getAllCitiesWithLimitedData,
 } from "../../Redux/Action/cityAction.js";
 import {
   getAllZonesWithLimitedData,
-  getZoneList,
 } from "../../Redux/Action/zoneAction.js";
 import {
   getAllLocationWithLimitedData,
-  getLocationDetail,
 } from "../../Redux/Action/locationAction.js";
 import {
   allCustomersList,
@@ -67,7 +58,6 @@ import {
 import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
 import DeleteAllContainerModal from "./DeleteAllContainerModal.js";
 import { CSVModule } from "../../Components/CSV/CSVModule.js";
-import { initial } from "lodash";
 import { translate } from "../../helpers/common.js";
 import { FilterContainerDialog } from "./FilterContainerDialog.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
@@ -105,23 +95,23 @@ const ContainerList = () => {
   const [initial, setInitial] = useState(false);
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
-  const getAllContainerList = (page) => {
-    getAllContainers(page ?? currentPage, 10)
+  const getAllContainerList = (page ,customerIds,selectedContainerType,createdBy,debouncedSearch) => {
+    getAllContainers(page ?? currentPage,10,customerIds,selectedContainerType,createdBy,debouncedSearch)
       .then((response) => {
+        setInitial(true);
         dispatch({
           type: GET_ALL_CONTAINER_SUCCESS,
           payload: response?.data?.results,
         });
-        setInitial(true);
         setTotalLengthContainer(response?.data?.total);
       })
       .catch((error) => {
         toast.error("Something went wrong. Please try again!!");
       });
   };
-  useEffect(() => {
-    getAllContainerList();
-  }, []);
+  // useEffect(() => {
+  //   getAllContainerList();
+  // }, []);
   useEffect(() => {
     if (initial) {
       !Object.keys(AllCustomer)?.includes("results") &&
@@ -196,6 +186,7 @@ const ContainerList = () => {
       dispatch(getAllVehicles());
     }
   }, [initial]);
+
   useEffect(() => {
     if (CheckboxList) {
       let checkeduserList = 0;
@@ -219,27 +210,14 @@ const ContainerList = () => {
   }, [CheckboxList]);
 
   useEffect(() => {
-    const customerIds = selectedCustomer.map(
-      (selectedWasteFractionsDetails) => selectedWasteFractionsDetails.id
-    );
-      getAllContainers(
+    const customerIds = selectedCustomer.map((item) => item.id);
+    getAllContainerList(
         1,
-        10,
         customerIds.join(","),
         selectedContainerType,
         createdBy,
         debouncedSearch
       )
-        .then((response) => {
-          dispatch({
-            type: GET_ALL_CONTAINER_SUCCESS,
-            payload: response?.data?.results,
-          });
-          setFilterContainerDialogShow(false);
-        })
-        .catch((error) => {
-          toast.error("Something went wrong. Please try again!!");
-        });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch]);
 
@@ -514,8 +492,8 @@ const ContainerList = () => {
                         </tr>
                       </thead>
                       <tbody>
-                        {allContainers?.map((item) => (
-                          <tr>
+                        {allContainers?.map((item,index) => (
+                          <tr key={index}>
                             <td>
                               <div className="table-check-box">
                                 <input
