@@ -133,6 +133,10 @@ const initialState = {
   selectBinSizeOptions: [],
   selectLiftStatusOptions: [],
   selectLiftTypeOptions: ['Qualified Lift'],
+  selectContainerCapacityOptions: [],
+  selectContainerWeightOptions: [],
+  selectContainerTypeOptions: [],
+  selectContainerStatusOptions: [],
   capacityOptions: [
     {
       name: 'capacity_0',
@@ -262,7 +266,6 @@ const initialState = {
     totalVechile: true,
     vechilePerformance: true
   },
-
   favorite: null,
   filterTabValue: 0,
   favoriteLoading: false,
@@ -279,6 +282,72 @@ const initialState = {
   sizeCurrPerDay: null,
   colorCurrPerDay: null,
   capacityCurrPerDay: null,
+  dashboardType: 'truck',
+  containerCapacityOptions: [
+    {
+      name: 'Empty',
+      value: 'CAPACITY_EMPTY'
+    },
+    {
+      name: 'Up to 50%',
+      value: 'CAPACITY_50'
+    },
+    {
+      name: 'Up to 80%',
+      value: 'CAPACITY_80'
+    },
+    {
+      name: 'Full',
+      value: 'CAPACITY_FULL'
+    }
+  ],
+  containerWeightOptions: [
+    {
+      name: '100 Litre',
+      value: '100'
+    },
+    {
+      name: '50 Litre',
+      value: '50'
+    },
+
+  ],
+  containerTypeOptions: [
+    {
+      name: 'A',
+      value: 'A'
+    },
+    {
+      name: 'B',
+      value: 'B'
+    },
+
+  ],
+  containerStatusOptions: [
+    {
+      name: 'Online',
+      value: 'Online'
+    },
+    {
+      name: 'Offline',
+      value: 'Offline'
+    },
+
+  ],
+  containers: [],
+  containersData: [],
+  selectedContainers: [],
+  totalResponse: [],
+  statusResponse: [],
+  capacityResponse: [],
+  containerReport: {
+    detailed: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10
+    }
+  }
 };
 
 const filterReducer = (state = initialState, action) => {

@@ -56,7 +56,11 @@ function What({
   setStateGroupBy,
   handleFilter,
   selectedVechile,
-  setSelectedVechile
+  setSelectedVechile,
+  stateDashboardType,
+  setStateDashboardType,
+  stateSelectedContainer, 
+  setSelectedContainer
 }) {
   const anchorRef = React.useRef(null)
 
@@ -174,12 +178,17 @@ function What({
                 setSelectedMeasure={setSelectedMeasure}
                 selectedVechile={selectedVechile}
                 setSelectedVechile={setSelectedVechile}
+                stateDashboardType={stateDashboardType}
+                setStateDashboardType={setStateDashboardType}
+                stateSelectedContainer={stateSelectedContainer} 
+                setSelectedContainer={setSelectedContainer}
               />
             ) : value === 1 ? (
               <ClassesComponent
                 handleReset={handleReset}
                 stateSelectedMeasure={stateSelectedMeasure}
                 setSelectedMeasure={setSelectedMeasure}
+                stateDashboardType={stateDashboardType}
               />
             ) : value === 2 ? (
               <MeasuresComponent

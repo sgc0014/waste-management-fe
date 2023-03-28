@@ -51,7 +51,11 @@ function MainTab({ toggleExpand, expand,
   stateIsDynamicDate, setStateIsDynamicDate,
   stateGroupBy, setStateGroupBy,
   stateSelectedLocation, setSelectedLocation,
-  handleFilter
+  handleFilter,
+  stateDashboardType, setStateDashboardType,
+  stateSelectedContainer,
+  setSelectedContainer
+
 }) {
 
   const [openFavModal, setOpenFavModal] = React.useState(false);
@@ -138,6 +142,11 @@ function MainTab({ toggleExpand, expand,
             setStateGroupBy={setStateGroupBy}
             stateSelectedLocation={stateSelectedLocation}
             setSelectedLocation={setSelectedLocation}
+            stateDashboardType={stateDashboardType}
+            setStateDashboardType={setStateDashboardType}
+            stateSelectedContainer={stateSelectedContainer} 
+            setSelectedContainer={setSelectedContainer}
+
           />
           <FavoriteButton
             sx={{}}

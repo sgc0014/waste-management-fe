@@ -23,13 +23,17 @@ function Filter({ expand, toggleExpand,
   stateIsDynamicDate, setStateIsDynamicDate,
   stateGroupBy, setStateGroupBy,
   stateSelectedLocation, setSelectedLocation,
-
-  handleFilter
+  stateDashboardType,
+  setStateDashboardType,
+  handleFilter,
+  stateSelectedContainer,
+  setSelectedContainer
 }) {
 
   const dispatch = useDispatch()
   const { selectedCity, selectedZone, selectedVechile, selectedRange, selectedDate, selectedMeasures,
     isFlexible, isDynamicDate,
+    dashboardType
   } = useSelector((state) => state.filterReducer);
 
   const router = useLocation()
@@ -67,6 +71,10 @@ function Filter({ expand, toggleExpand,
   useEffect(() => {
     setStateIsDynamicDate(isDynamicDate)
   }, [isDynamicDate])
+
+  useEffect(() => {
+    setStateDashboardType(dashboardType)
+  }, [dashboardType])
 
 
 
@@ -118,9 +126,11 @@ function Filter({ expand, toggleExpand,
         selectedVechile={stateSelectedVechile} setSelectedVechile={setSelectedVechile}
         stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
         stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
-
+        stateDashboardType={stateDashboardType}
+        setStateDashboardType={setStateDashboardType}
         handleFilter={handleFilter}
-
+        stateSelectedContainer={stateSelectedContainer}
+        setSelectedContainer={setSelectedContainer}
       />
       <Divider className={styles.divider} />
 

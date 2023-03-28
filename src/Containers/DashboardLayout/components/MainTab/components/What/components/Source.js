@@ -28,17 +28,32 @@ const Typography3 = styled(MuiTypography, {
 }))
 const SourceComponent = ({
   selectedVechile,
-  setSelectedVechile
+  setSelectedVechile,
+  stateDashboardType,
+  setStateDashboardType,
+  setSelectedContainer,
+  stateSelectedContainer
 }) => {
-  const { vechiles } = useSelector(state => state.filterReducer)
+  const { vechiles, containers } = useSelector(state => state.filterReducer)
 
   const [enableTab, setEnableTab] = useState(null)
 
-  const handleAddVechile = vechile => {
-    setSelectedVechile([...selectedVechile, vechile])
+  const handleAddVechile = (vechile, type = 'vehicle') => {
+    if (type === 'vehicle') {
+
+      setSelectedVechile([...selectedVechile, vechile])
+    } else {
+      setSelectedContainer([...stateSelectedContainer, vechile])
+
+    }
   }
-  const handleRemoveVechile = vechile => {
-    setSelectedVechile(selectedVechile.filter(el => el !== vechile))
+  const handleRemoveVechile = (vechile, type = 'vehicle') => {
+    if (type === 'vehicle') {
+
+      setSelectedVechile(selectedVechile.filter(el => el !== vechile))
+    } else {
+      setSelectedContainer(stateSelectedContainer.filter(el => el !== vechile))
+    }
   }
   const handleSetTab = (value) => {
     setEnableTab(value)
@@ -47,21 +62,39 @@ const SourceComponent = ({
     setSelectedVechile([])
 
   }
+  const handleAddParentData = type => {
+    setStateDashboardType(type)
+  }
+
   return (
     <Box>
       <CollapseList
         selectedData={selectedVechile}
-        handleAddData={handleAddVechile}
-        handleRemoveData={handleRemoveVechile}
+        handleAddData={(data) => handleAddVechile(data, 'vehicle')}
+        handleRemoveData={(data) => handleRemoveVechile(data, 'vehicle')}
         enableTab={enableTab}
         handleReset={handleReset}
         title={translate('Truck Disposals')}
         handleSetTab={handleSetTab}
         data={vechiles}
-        handleAddParentData={() => { }}
-        handleRemoveParentData={() => { }}
-        parentSelected={false}
+        handleAddParentData={() => { handleAddParentData('truck') }}
+        parentSelected={stateDashboardType === 'truck'}
         activeTab={'vehicle'}
+
+      />
+      <CollapseList
+        selectedData={stateSelectedContainer}
+        handleAddData={(data) => handleAddVechile(data, 'container')}
+        handleRemoveData={(data) => handleRemoveVechile(data, 'container')}
+        enableTab={enableTab}
+        handleReset={handleReset}
+        title={translate('Containers')}
+        handleSetTab={handleSetTab}
+        data={containers}
+        handleAddParentData={() => { handleAddParentData('container') }}
+        parentSelected={stateDashboardType === 'container'}
+        activeTab={'container'}
+
 
       />
       {/* <CollapseList
