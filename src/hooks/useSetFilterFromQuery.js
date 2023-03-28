@@ -72,7 +72,8 @@ export default function useSetFilterFromQuery() {
         },
         defaultDateTo: getDataFromQuery('defaultDateTo', false),
         defaultDateFrom: getDataFromQuery('defaultDateFrom', false),
-        selectLiftStatusOptions: getDataFromQuery('selectLiftStatusOptions')
+        selectLiftStatusOptions: getDataFromQuery('selectLiftStatusOptions'),
+        dashboardType: getDataFromQuery('dashboardType', false),
       })
       if (queryParams?.isDynamicDate && !queryParams?.isFlexible && queryParams?.selectedDate
         && !queryParams?.selectedDate?.name?.includes('Exact')) {

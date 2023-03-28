@@ -68,6 +68,17 @@ const SourceComponent = ({
       type: value
     }))
   }
+  const handleSelectAll = (type) => {
+    if (type === 'container' && selectedContainers.length !== containers.length) {
+      dispatch(setWorkplanAllFilter({
+        selectedContainers: containers.map(el => el?.name ?? el)
+      }))
+    } else {
+      dispatch(setWorkplanAllFilter({
+        selectedContainers: []
+      }))
+    }
+  }
   return (
     <Box>
       <CollapseList
@@ -82,6 +93,7 @@ const SourceComponent = ({
         handleAddParentData={() => { handleAddParentData('container') }}
         parentSelected={type === 'container'}
         activeTab={'containers'}
+        handleSelectAll={() => handleSelectAll('container')}
       />
       <CollapseList
         selectedData={selectedVechile}

@@ -1,13 +1,9 @@
 import { Box } from '@mui/material';
-import Grid from '@mui/material/Grid';
-import _ from 'lodash';
-import React, { useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import CardOverview from '../../Components/ChartOverview';
+import React from 'react';
+import { useDispatch } from 'react-redux';
 import LayoutContainer from '../../Containers/WorkplanLayout';
-import { setFilter } from '../../Redux/Action/filterAction';
-import BarChart from './components/BarChart';
-import MapBox from './components/MapBox';
+import Mapbox from './components/Mapbox1.1';
+
 
 
 function Dashboard() {
@@ -18,7 +14,7 @@ function Dashboard() {
   return (
     <div>
       <LayoutContainer>
-        <Box></Box>
+        <Mapbox />
       </LayoutContainer>
     </div >
   );

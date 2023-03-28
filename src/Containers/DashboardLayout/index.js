@@ -111,6 +111,10 @@ const LayoutContainer = ({ children }) => {
   const [stateIsFlexible, setStateIsFlexible] = useState(false)
   const [stateIsDynamicDate, setStateIsDynamicDate] = useState(true)
   const [stateGroupBy, setStateGroupBy] = useState({ name: 'Vehicle', value: 'plate' })
+  const [stateDashboardType, setStateDashboardType] = useState('truck')
+  const [stateSelectedContainer, setSelectedContainer] = useState([])
+
+
 
 
 
@@ -166,7 +170,8 @@ const LayoutContainer = ({ children }) => {
         isFlexible: stateIsFlexible,
         isDynamicDate: stateIsDynamicDate,
         group_by: stateGroupBy,
-        selectedLocation: stateSelectedLocation
+        dashboardType: stateDashboardType,
+        selectedContainer:stateSelectedContainer
       })
     )
 
@@ -243,8 +248,10 @@ const LayoutContainer = ({ children }) => {
                   stateSelectedLocation={stateSelectedLocation} setSelectedLocation={setSelectedLocation}
                   stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
                   handleFilter={handleFilter}
-
+                  stateDashboardType={stateDashboardType} setStateDashboardType={setStateDashboardType}
                   handleClickAway={handleClickAway}
+                  stateSelectedContainer={stateSelectedContainer} 
+                  setSelectedContainer={setSelectedContainer}
                 />
               </Box>
             </Toolbar>
