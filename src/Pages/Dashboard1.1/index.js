@@ -624,7 +624,7 @@ function Dashboard() {
                   handleFilter={handleFilter}
                   filterTitle={translate('Select Position')}
                   currentFilterStateData={selectBinPositionOptions}
-                  type={'multilevel'}
+                  type={'doughnut'}
                   average={containerCapacitySource?.average}
                   current={containerCapacitySource?.current}
 
