@@ -23,7 +23,7 @@ const Typography3 = styled(MuiTypography, {
   color: active ? theme.palette.success.main : 'black'
 }));
 
-const ClassesComponent = ({ stateSelectedMeasure, setSelectedMeasure }) => {
+const ClassesComponent = ({ stateSelectedMeasure, setSelectedMeasure, stateDashboardType }) => {
   const filterState = useSelector((state) => state.filterReducer);
   const {
     filterControl: {
@@ -177,77 +177,146 @@ const ClassesComponent = ({ stateSelectedMeasure, setSelectedMeasure }) => {
       })
     );
   };
-  console.log('checkifAlreadyExists', checkifAlreadyExists);
   return (
     <Box>
-      <Box display={'flex'} flexDirection={'column'}>
-        {newOptions.map((option, index) => (
+      {stateDashboardType === 'truck' ?
+        <Box display={'flex'} flexDirection={'column'}>
+          {newOptions.map((option, index) => (
+            <CollapseList
+              key={index}
+              displaySelectedValue
+              selectedData={filterState[option?.showOnlyName]}
+              handleAddData={(data) =>
+                handleAddVechile(data, option?.showOnlyName)
+              }
+              handleRemoveData={(data) =>
+                handleRemoveVechile(data, option?.showOnlyName)
+              }
+              enableTab={enableTab}
+              handleReset={handleReset}
+              title={option?.name}
+              handleSetTab={handleSetTab}
+              data={option?.options}
+              activeTab={option?.name}
+              handleAddParentData={() => handleAddParentData(option)}
+              handleRemoveParentData={() => handleRemoveParentData(option)}
+              parentSelected={checkifAlreadyExists(option?.value)}
+              showSelected={true}
+            />
+          ))}
           <CollapseList
-            key={index}
             displaySelectedValue
-            selectedData={filterState[option?.showOnlyName]}
+            selectedData={filterState['selectLiftStatusOptions']}
             handleAddData={(data) =>
-              handleAddVechile(data, option?.showOnlyName)
+              handleAddVechile(data, 'selectLiftStatusOptions')
             }
             handleRemoveData={(data) =>
-              handleRemoveVechile(data, option?.showOnlyName)
+              handleRemoveVechile(data, 'selectLiftStatusOptions')
             }
             enableTab={enableTab}
             handleReset={handleReset}
-            title={option?.name}
+            title={'Lift Status'}
             handleSetTab={handleSetTab}
-            data={option?.options}
-            activeTab={option?.name}
-            handleAddParentData={() => handleAddParentData(option)}
-            handleRemoveParentData={() => handleRemoveParentData(option)}
-            parentSelected={checkifAlreadyExists(option?.value)}
+            data={liftStatusOptions}
+            activeTab={'Lift Status'}
+            handleAddParentData={() => { }}
+            handleRemoveParentData={() => { }}
+            parentSelected={true}
             showSelected={true}
+            disableMainTab={true}
           />
-        ))}
-        <CollapseList
-          displaySelectedValue
-          selectedData={filterState['selectLiftStatusOptions']}
-          handleAddData={(data) =>
-            handleAddVechile(data, 'selectLiftStatusOptions')
-          }
-          handleRemoveData={(data) =>
-            handleRemoveVechile(data, 'selectLiftStatusOptions')
-          }
-          enableTab={enableTab}
-          handleReset={handleReset}
-          title={'Lift Status'}
-          handleSetTab={handleSetTab}
-          data={liftStatusOptions}
-          activeTab={'Lift Status'}
-          handleAddParentData={() => { }}
-          handleRemoveParentData={() => { }}
-          parentSelected={true}
-          showSelected={true}
-          disableMainTab={true}
-        />
-        <CollapseList
-          displaySelectedValue
-          selectedData={filterState['selectLiftTypeOptions']}
-          handleAddData={(data) =>
-            handleAddVechile(data, 'selectLiftTypeOptions',true)
-          }
-          handleRemoveData={(data) =>
-            handleRemoveVechile(data, 'selectLiftTypeOptions')
-          }
-          enableTab={enableTab}
-          handleReset={handleReset}
-          title={'Lift Type'}
-          handleSetTab={handleSetTab}
-          data={liftTypeOptions}
-          activeTab={'Lift Type'}
-          handleAddParentData={() => { }}
-          handleRemoveParentData={() => { }}
-          parentSelected={true}
-          showSelected={true}
-          disableMainTab={true}
-          singleSelect={true}
-        />
-      </Box>
+          <CollapseList
+            displaySelectedValue
+            selectedData={filterState['selectLiftTypeOptions']}
+            handleAddData={(data) =>
+              handleAddVechile(data, 'selectLiftTypeOptions', true)
+            }
+            handleRemoveData={(data) =>
+              handleRemoveVechile(data, 'selectLiftTypeOptions')
+            }
+            enableTab={enableTab}
+            handleReset={handleReset}
+            title={'Lift Type'}
+            handleSetTab={handleSetTab}
+            data={liftTypeOptions}
+            activeTab={'Lift Type'}
+            handleAddParentData={() => { }}
+            handleRemoveParentData={() => { }}
+            parentSelected={true}
+            showSelected={true}
+            disableMainTab={true}
+            singleSelect={true}
+          />
+        </Box> :
+        <Box display={'flex'} flexDirection={'column'}>
+          {newOptions.map((option, index) => (
+            <CollapseList
+              key={index}
+              displaySelectedValue
+              selectedData={filterState[option?.showOnlyName]}
+              handleAddData={(data) =>
+                handleAddVechile(data, option?.showOnlyName)
+              }
+              handleRemoveData={(data) =>
+                handleRemoveVechile(data, option?.showOnlyName)
+              }
+              enableTab={enableTab}
+              handleReset={handleReset}
+              title={option?.name}
+              handleSetTab={handleSetTab}
+              data={option?.options}
+              activeTab={option?.name}
+              handleAddParentData={() => handleAddParentData(option)}
+              handleRemoveParentData={() => handleRemoveParentData(option)}
+              parentSelected={checkifAlreadyExists(option?.value)}
+              showSelected={true}
+            />
+          ))}
+          <CollapseList
+            displaySelectedValue
+            selectedData={filterState['selectLiftStatusOptions']}
+            handleAddData={(data) =>
+              handleAddVechile(data, 'selectLiftStatusOptions')
+            }
+            handleRemoveData={(data) =>
+              handleRemoveVechile(data, 'selectLiftStatusOptions')
+            }
+            enableTab={enableTab}
+            handleReset={handleReset}
+            title={'Lift Status'}
+            handleSetTab={handleSetTab}
+            data={liftStatusOptions}
+            activeTab={'Lift Status'}
+            handleAddParentData={() => { }}
+            handleRemoveParentData={() => { }}
+            parentSelected={true}
+            showSelected={true}
+            disableMainTab={true}
+          />
+          <CollapseList
+            displaySelectedValue
+            selectedData={filterState['selectLiftTypeOptions']}
+            handleAddData={(data) =>
+              handleAddVechile(data, 'selectLiftTypeOptions', true)
+            }
+            handleRemoveData={(data) =>
+              handleRemoveVechile(data, 'selectLiftTypeOptions')
+            }
+            enableTab={enableTab}
+            handleReset={handleReset}
+            title={'Lift Type'}
+            handleSetTab={handleSetTab}
+            data={liftTypeOptions}
+            activeTab={'Lift Type'}
+            handleAddParentData={() => { }}
+            handleRemoveParentData={() => { }}
+            parentSelected={true}
+            showSelected={true}
+            disableMainTab={true}
+            singleSelect={true}
+          />
+        </Box>
+      }
       <ResetButton handleReset={handleReset} />
     </Box>
   );

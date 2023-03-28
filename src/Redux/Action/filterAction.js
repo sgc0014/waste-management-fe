@@ -243,10 +243,12 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     const userFilterData = await axios.get(
       endpoint + `user/user_live_data/`
     );
+
     let city_list = [],
       zone_list = [],
       vechiles = [],
-      locations = [];
+      locations = [],
+      containers = [];
 
     if (userFilterData?.data?.city_output) {
       city_list = userFilterData?.data?.city_output.map(elem => elem?.name);
@@ -265,6 +267,11 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       locations = userFilterData?.data?.location_output.map(elem => elem?.name);
 
     }
+    if (userFilterData?.data?.containers) {
+
+      containers = userFilterData?.data?.containers.map(elem => elem?.container_id);
+
+    }
 
     const cityPolygon = !!city_list.length
       ? city_list.map((data) => data?.city_coordinates)
@@ -279,7 +286,10 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         locations,
         locationsData: userFilterData?.data?.location_output,
         zonesData: userFilterData?.data?.zone_output,
-        vss_plates: userFilterData?.data?.vss_plates
+        vss_plates: userFilterData?.data?.vss_plates,
+        containers,
+        containersData: userFilterData?.data?.containers,
+
       })
     );
   } catch (error) {
@@ -321,7 +331,8 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     isFlexible,
     isDynamicDate,
     defaultDateTo,
-    defaultDateFrom
+    defaultDateFrom,
+    dashboardType
   } = filterState;
 
   let queryParams = ({
@@ -355,9 +366,10 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
       !!selectLiftStatusOptions.length ? selectLiftStatusOptions.join(':') : undefined,
     selectLiftTypeOptions:
       !!selectLiftTypeOptions.length ? selectLiftTypeOptions.join(':') : undefined,
-      
+
     defaultDateTo,
-    defaultDateFrom
+    defaultDateFrom,
+    dashboardType: dashboardType ? dashboardType : 'truck'
   })
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)
@@ -472,170 +484,227 @@ export const filterStart = () => async (dispatch, getState) => {
   try {
     const queryParams = filterQueryParams(authState, filterState);
 
-    const { selectedRange, isFlexible } = filterState
+    const { selectedRange, isFlexible, dashboardType } = filterState
+    if (dashboardType === 'truck') {
 
-    const [
-      liftResponse,
-      binResponse,
-      mapResponse,
-      filterResponse,
-      averageResponse,
-      vechilePerformanceResponse,
-    ] = await Promise.all([
-      axios.get(`api/lift_count`, {
-        params: {
-          ...queryParams,
-          cid: authState?.AuthData?.user_id ?? undefined
-        }
-      }),
-      axios.get(`api/bin_count`, {
-        params: {
-          ...queryParams,
-          cid: authState?.AuthData?.user_id ?? undefined
-        }
-      }),
-      axios.get(`api/bin_count_with_city`, {
-        params: {
-          ...queryParams,
-          page: 1,
-          offset: 100,
-          cid: authState?.AuthData?.user_id ?? undefined,
-          bin_type: undefined
-        }
-      }),
-      axios.get(`api/filter`, {
-        params: {
-          ...queryParams,
-          cid: authState?.AuthData?.user_id ?? undefined
-        }
-      }),
-      axios.get(`api/avg_bin_lift`, {
-        params: {
-          ...queryParams,
-          cid: authState?.AuthData?.user_id ?? undefined
-        }
-      }),
-      axios.get(`api/vehicle_performance`, {
-        params: {
-          ...queryParams,
-          cid: authState?.AuthData?.user_id ?? undefined
-        }
-      }),
+      const [
+        liftResponse,
+        binResponse,
+        mapResponse,
+        filterResponse,
+        averageResponse,
+        vechilePerformanceResponse,
+      ] = await Promise.all([
+        axios.get(`api/lift_count`, {
+          params: {
+            ...queryParams,
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
+        }),
+        axios.get(`api/bin_count`, {
+          params: {
+            ...queryParams,
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
+        }),
+        axios.get(`api/bin_count_with_city`, {
+          params: {
+            ...queryParams,
+            page: 1,
+            offset: 100,
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined
+          }
+        }),
+        axios.get(`api/filter`, {
+          params: {
+            ...queryParams,
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
+        }),
+        axios.get(`api/avg_bin_lift`, {
+          params: {
+            ...queryParams,
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
+        }),
+        axios.get(`api/vehicle_performance`, {
+          params: {
+            ...queryParams,
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
+        }),
 
 
-    ]);
-    if (isFlexible) {
-      dispatch(fetchAverageFilterData())
-    } else {
-      dispatch(fetchAverageFilterDataSuccess({
-        binAverageFilter: null,
-        liftAverageFilter: null,
-        positionAverageFilter: null,
-        sizeAverageFilter: null,
-        colorAverageFilter: null,
-        capacityAverageFilter: null
-      }))
-    }
+      ]);
+      if (isFlexible) {
+        dispatch(fetchAverageFilterData())
+      } else {
+        dispatch(fetchAverageFilterDataSuccess({
+          binAverageFilter: null,
+          liftAverageFilter: null,
+          positionAverageFilter: null,
+          sizeAverageFilter: null,
+          colorAverageFilter: null,
+          capacityAverageFilter: null
+        }))
+      }
 
-    //vechile performance data sanitize
-    let vechileBin = [];
-    let vechileLift = [];
-    let vechileWorkingDays = [];
-    let vechileWorkingHours = [];
+      //vechile performance data sanitize
+      let vechileBin = [];
+      let vechileLift = [];
+      let vechileWorkingDays = [];
+      let vechileWorkingHours = [];
 
-    if (vechilePerformanceResponse?.data) {
-      vechilePerformanceResponse?.data?.forEach((data) => {
-        vechileBin.push({
-          label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
-          value: data?.BINS
+      if (vechilePerformanceResponse?.data) {
+        vechilePerformanceResponse?.data?.forEach((data) => {
+          vechileBin.push({
+            label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
+            value: data?.BINS
+          });
+          vechileLift.push({
+            label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
+            value: data?.LIFTS
+          });
+          vechileWorkingDays.push({
+            label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
+            value: data?.WORKING_DAYS
+          });
+          vechileWorkingHours.push({
+            label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
+            value: data?.WORKING_HOURS
+          });
         });
-        vechileLift.push({
-          label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
-          value: data?.LIFTS
+      }
+
+      //average performance data sanitize
+      let averageBin = [];
+      let averageLift = [];
+
+      if (averageResponse?.data) {
+        averageResponse?.data?.forEach((data) => {
+          averageBin.push({
+            label: data?.LABEL,
+            value: data?.AVERAGE_BINS
+          });
+          averageLift.push({
+            label: data?.LABEL,
+            value: data?.AVERAGE_LIFTS
+          });
         });
-        vechileWorkingDays.push({
-          label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
-          value: data?.WORKING_DAYS
-        });
-        vechileWorkingHours.push({
-          label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
-          value: data?.WORKING_HOURS
-        });
-      });
-    }
+      }
 
-    //average performance data sanitize
-    let averageBin = [];
-    let averageLift = [];
+      let positionData = filterResponse?.data?.Position ?? [];
+      let colorData = filterResponse?.data?.Color ?? [];
+      let capacityData = filterResponse?.data?.Capacity ?? [];
+      let sizeData = filterResponse?.data?.Size ?? [];
 
-    if (averageResponse?.data) {
-      averageResponse?.data?.forEach((data) => {
-        averageBin.push({
-          label: data?.LABEL,
-          value: data?.AVERAGE_BINS
-        });
-        averageLift.push({
-          label: data?.LABEL,
-          value: data?.AVERAGE_LIFTS
-        });
-      });
-    }
+      const array = [{ lat: "31.729939350000002", lng: "35.06660631082383" }, { lat: "31.8768863", lng: "34.7382974" }, { lat: "29.5569348", lng: "34.9497949" }, { lat: "31.9085744", lng: "35.0069297" }]
+      const randomNumber = Math.floor(Math.random() * ((array.length - 1) - 0 + 1) + 0)
+      const finalData = mapResponse?.data.filter((el) => el?.GPSLAT_POLYGON !== 0)
+        .map((el) => {
+          if (el?.GPSLAT_POLYGON !== null) {
+            return { ...el, lat: Number(el?.GPSLAT_POLYGON), lng: Number(el?.GPSLNG_POLYGON) };
+          }
 
-    let positionData = filterResponse?.data?.Position ?? [];
-    let colorData = filterResponse?.data?.Color ?? [];
-    let capacityData = filterResponse?.data?.Capacity ?? [];
-    let sizeData = filterResponse?.data?.Size ?? [];
+          const latLngData = array[randomNumber]
+          console.log('latLngData', latLngData, Number(latLngData?.lat), randomNumber)
 
-    const array = [{ lat: "31.729939350000002", lng: "35.06660631082383" }, { lat: "31.8768863", lng: "34.7382974" }, { lat: "29.5569348", lng: "34.9497949" }, { lat: "31.9085744", lng: "35.0069297" }]
-    const randomNumber = Math.floor(Math.random() * ((array.length - 1) - 0 + 1) + 0)
-    const finalData = mapResponse?.data.filter((el) => el?.GPSLAT_POLYGON !== 0)
-      .map((el) => {
-        if (el?.GPSLAT_POLYGON !== null) {
-          return { ...el, lat: Number(el?.GPSLAT_POLYGON), lng: Number(el?.GPSLNG_POLYGON) };
-        }
+          return { ...el, lat: Number(latLngData?.lat), lng: Number(latLngData?.lng), GPSLAT_POLYGON: Number(latLngData?.lat), GPSLNG_POLYGON: Number(latLngData?.lng) };
+        })
 
-        const latLngData = array[randomNumber]
-        console.log('latLngData', latLngData, Number(latLngData?.lat), randomNumber)
+      dispatch(fetchMapCluster(finalData));
 
-        return { ...el, lat: Number(latLngData?.lat), lng: Number(latLngData?.lng), GPSLAT_POLYGON: Number(latLngData?.lat), GPSLNG_POLYGON: Number(latLngData?.lng) };
-      })
-
-    dispatch(fetchMapCluster(finalData));
-
-    // filterState?.destinations
-    const filteredCity =
-      !!filterState?.selectedCity.length && filterState?.cityData.length
-        ? _.filter(filterState?.cityData, (el) =>
-          filterState?.selectedCity.includes(el?.name)
-        )
+      // filterState?.destinations
+      const filteredCity =
+        !!filterState?.selectedCity.length && filterState?.cityData.length
+          ? _.filter(filterState?.cityData, (el) =>
+            filterState?.selectedCity.includes(el?.name)
+          )
+          : [];
+      const cityPolygon = !!filteredCity.length
+        ? filteredCity.map((data) => data?.city_coordinates)
         : [];
-    const cityPolygon = !!filteredCity.length
-      ? filteredCity.map((data) => data?.city_coordinates)
-      : [];
 
-    dispatch(fetchCity(cityPolygon));
+      dispatch(fetchCity(cityPolygon));
 
-    dispatch(
-      fetchBinDataCountSuccess({
-        liftData: liftResponse?.data,
-        binData: binResponse?.data,
-        binFilterData: filterResponse?.data,
-        averageData: {
-          averageBin,
-          averageLift
-        },
-        positionData,
-        colorData,
-        capacityData,
-        sizeData,
-        vechilePerformance: {
-          vechileBin,
-          vechileLift,
-          vechileWorkingDays,
-          vechileWorkingHours
-        }
-      })
-    );
+      dispatch(
+        fetchBinDataCountSuccess({
+          liftData: liftResponse?.data,
+          binData: binResponse?.data,
+          binFilterData: filterResponse?.data,
+          averageData: {
+            averageBin,
+            averageLift
+          },
+          positionData,
+          colorData,
+          capacityData,
+          sizeData,
+          vechilePerformance: {
+            vechileBin,
+            vechileLift,
+            vechileWorkingDays,
+            vechileWorkingHours
+          }
+        })
+      );
+    }
+    else {
+
+      const [
+        totalResponse,
+        statusResponse,
+        capacityResponse,
+
+      ] = await Promise.all([
+        axios.get(`api/container/total_containers_count`, {
+          params: {
+            ...queryParams,
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
+        }),
+        axios.get(`api/container/container_status`, {
+          params: {
+            ...queryParams,
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
+        }),
+        axios.get(`api/container/container_capacity`, {
+          params: {
+            ...queryParams,
+            page: 1,
+            offset: 100,
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined
+          }
+        }),
+
+      ]);
+
+
+      // filterState?.destinations
+      const filteredCity =
+        !!filterState?.selectedCity.length && filterState?.cityData.length
+          ? _.filter(filterState?.cityData, (el) =>
+            filterState?.selectedCity.includes(el?.name)
+          )
+          : [];
+      const cityPolygon = !!filteredCity.length
+        ? filteredCity.map((data) => data?.city_coordinates)
+        : [];
+
+      dispatch(fetchCity(cityPolygon));
+
+      dispatch(
+        fetchBinDataCountSuccess({
+          totalResponse: totalResponse?.data,
+          statusResponse: statusResponse?.data,
+          capacityResponse: capacityResponse?.data,
+
+        })
+      );
+    }
   } catch (error) {
     console.log('error', error);
     dispatch(filterFail());
@@ -754,52 +823,161 @@ export const filterReport =
 
       dispatch(filterReportStart());
 
-      const { reportsData } = filterState;
+      const { reportsData, dashboardType } = filterState;
 
       try {
         const queryParams = filterQueryParams(authState, filterState);
-        let detailedResponse = {}, summaryResponse = {}, mainResponse = {};
-        let detailed = {
-          count: 0,
-          data: [],
-          page: 1,
-          limit: 10
-        }
-        let summary = {
-          count: 0,
-          data: [],
-          page: 1,
-          limit: 10
-        }
-        let main = {
-          count: 0,
-          data: [],
-          page: 1,
-          limit: 10
-        }
-        if (type === 'All' || type === "detailed") {
-          detailedResponse = await axios.post(`api/details_report`, {
+        if (dashboardType === 'truck') {
+          let detailedResponse = {}, summaryResponse = {}, mainResponse = {};
+          let detailed = {
+            count: 0,
+            data: [],
+            page: 1,
+            limit: 10
+          }
+          let summary = {
+            count: 0,
+            data: [],
+            page: 1,
+            limit: 10
+          }
+          let main = {
+            count: 0,
+            data: [],
+            page: 1,
+            limit: 10
+          }
+          if (type === 'All' || type === "detailed") {
+            detailedResponse = await axios.post(`api/details_report`, {
 
-            ...queryParams,
+              ...queryParams,
+              page: page ?? reportsData.page,
+              offset: offset ?? reportsData.limit,
+              order,
+              sort,
+              cid: authState?.AuthData?.user_id ?? undefined,
+              columns_headers: [
+                "LIFT_ID",
+                "CITY",
+                "ZONE",
+                "LICENSE_PLATE_ID",
+                "EVENT_START",
+                "EVENT_END",
+                "ADDRESS",
+                "GPS_LOCATION",
+                "TOTAL_BINS",
+                "BEGIN_URL",
+                "MIDDLE_URL",
+                "END_URL",
+              ]
+            });
+            detailed = {
+              count: detailedResponse.data.count,
+              data: detailedResponse.data.data,
+              page: page ?? reportsData.page,
+              limit: offset ?? reportsData.limit,
+              order,
+              sort,
+              cid: authState?.AuthData?.user_id ?? undefined
+
+            }
+            dispatch(
+              filterReportSuccess({
+                detailed,
+              })
+            );
+          }
+
+          if (type === 'All' || type === "summary") {
+            summaryResponse = await axios.post(`api/summary_report`, {
+              ...queryParams,
+              page: page ?? reportsData.page,
+              offset: offset ?? reportsData.limit,
+              order,
+              sort,
+              cid: authState?.AuthData?.user_id ?? undefined,
+              columns_headers: [
+                "CITY",
+                "PLATE_ID",
+                "EVENT_START",
+                "TOTAL_LIFTS",
+                "TOTAL_BINS",
+                "POSITION_OPEN",
+                "POSITION_CLOSE",
+                "SIZE_240_360",
+                "SIZE_770_1100",
+                "COLOR_GREEN",
+                "COLOR_BLUE",
+                "COLOR_ORANGE",
+                "COLOR_UNKNOWN",
+                "CAPACITY_0",
+                "CAPACITY_50",
+                "CAPACITY_100"
+              ]
+
+            });
+            summary = {
+              count: summaryResponse.data.count,
+              data: summaryResponse.data.data,
+              page: page ?? reportsData.page,
+              limit: offset ?? reportsData.limit,
+              order,
+              sort,
+              cid: authState?.AuthData?.user_id ?? undefined
+
+            }
+            dispatch(
+              filterReportSuccess({
+                summary,
+              })
+            );
+          }
+          if (type === 'All' || type === "main") {
+            mainResponse = await axios.get(`api/event_raw_list`, {
+              params: {
+                ...queryParams,
+                page: page ?? reportsData.page,
+                offset: offset ?? reportsData.limit,
+                order,
+                sort,
+                cid: authState?.AuthData?.user_id ?? undefined,
+
+              }
+            });
+            main = {
+              count: mainResponse.data.count,
+              data: mainResponse.data.data,
+              page: page ?? reportsData.page,
+              limit: offset ?? reportsData.limit,
+              order,
+              sort,
+              cid: authState?.AuthData?.user_id ?? undefined
+
+            }
+            dispatch(
+              filterReportSuccess({
+
+                main,
+              })
+            );
+          }
+
+
+        } else {
+          let detailed = {
+            count: 0,
+            data: [],
+            page: 1,
+            limit: 10
+          }
+          let detailedResponse = {}
+          detailedResponse = await axios.post(`/api/container/main_report`, {
+
             page: page ?? reportsData.page,
             offset: offset ?? reportsData.limit,
             order,
-            sort,
-            cid: authState?.AuthData?.user_id ?? undefined,
-            columns_headers: [
-              "LIFT_ID",
-              "CITY",
-              "ZONE",
-              "LICENSE_PLATE_ID",
-              "EVENT_START",
-              "EVENT_END",
-              "ADDRESS",
-              "GPS_LOCATION",
-              "TOTAL_BINS",
-              "BEGIN_URL",
-              "MIDDLE_URL",
-              "END_URL",
-            ]
+            sort: 'HEIGHT',
+
           });
           detailed = {
             count: detailedResponse.data.count,
@@ -812,86 +990,14 @@ export const filterReport =
 
           }
           dispatch(
-            filterReportSuccess({
-              detailed,
+            setAllFilter({
+              containerReport: {
+                detailed
+              },
+              loading: false
             })
           );
         }
-
-        if (type === 'All' || type === "summary") {
-          summaryResponse = await axios.post(`api/summary_report`, {
-            ...queryParams,
-            page: page ?? reportsData.page,
-            offset: offset ?? reportsData.limit,
-            order,
-            sort,
-            cid: authState?.AuthData?.user_id ?? undefined,
-            columns_headers: [
-              "CITY",
-              "PLATE_ID",
-              "EVENT_START",
-              "TOTAL_LIFTS",
-              "TOTAL_BINS",
-              "POSITION_OPEN",
-              "POSITION_CLOSE",
-              "SIZE_240_360",
-              "SIZE_770_1100",
-              "COLOR_GREEN",
-              "COLOR_BLUE",
-              "COLOR_ORANGE",
-              "COLOR_UNKNOWN",
-              "CAPACITY_0",
-              "CAPACITY_50",
-              "CAPACITY_100"
-            ]
-
-          });
-          summary = {
-            count: summaryResponse.data.count,
-            data: summaryResponse.data.data,
-            page: page ?? reportsData.page,
-            limit: offset ?? reportsData.limit,
-            order,
-            sort,
-            cid: authState?.AuthData?.user_id ?? undefined
-
-          }
-          dispatch(
-            filterReportSuccess({
-              summary,
-            })
-          );
-        }
-        if (type === 'All' || type === "main") {
-          mainResponse = await axios.get(`api/event_raw_list`, {
-            params: {
-              ...queryParams,
-              page: page ?? reportsData.page,
-              offset: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
-
-            }
-          });
-          main = {
-            count: mainResponse.data.count,
-            data: mainResponse.data.data,
-            page: page ?? reportsData.page,
-            limit: offset ?? reportsData.limit,
-            order,
-            sort,
-            cid: authState?.AuthData?.user_id ?? undefined
-
-          }
-          dispatch(
-            filterReportSuccess({
-
-              main,
-            })
-          );
-        }
-
 
       } catch (error) {
         console.log('error', error);

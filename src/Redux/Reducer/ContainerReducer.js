@@ -14,8 +14,9 @@ import {
   GET_CONTAINER_MANUFACTURE,
   GET_CONTAINER_SHAPE,
   ALL_CONTAINER_TYPE,
-  ALL_CONTAINER_USER
-} from "../../Redux/Action/types";
+  ALL_CONTAINER_USER,
+  ALL_CONTAINER_TYPE_USER
+} from "../Action/types";
 
 const initialState = {
   getAllContainerType: [],
@@ -25,11 +26,12 @@ const initialState = {
   allOperationalStatus: [],
   allWorkPlan: [],
   addContainer: [],
-  conatinerManufacture : [],
-  containerShape : [],
+  conatinerManufacture: [],
+  containerShape: [],
   customers: [],
-  allContainerType : {},
-  allContainerUser: []
+  allContainerType: {},
+  allContainerUser: [],
+  allContainerTypeUser: []
 };
 
 const containerReducer = (state = initialState, action) => {
@@ -175,6 +177,12 @@ const containerReducer = (state = initialState, action) => {
         ...state,
         allContainerUser: action.payload,
       };
+    
+    case ALL_CONTAINER_TYPE_USER:
+      return {
+        ...state,
+        allContainerTypeUser: action.payload,
+      }
 
     default:
       return state;

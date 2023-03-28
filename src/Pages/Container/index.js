@@ -44,24 +44,41 @@ import {
   REMOVE_CONTAINER,
 } from "../../Redux/Action/types.js";
 import { ToastContainer, toast } from "react-toastify";
-import { getAllContainer, getContainerTypeLimited } from "../../API/Container/ContainerType.js";
-import { getAllCities, getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
-import { getAllZonesWithLimitedData, getZoneList } from "../../Redux/Action/zoneAction.js";
-import { getAllLocationWithLimitedData, getLocationDetail } from "../../Redux/Action/locationAction.js";
-import { allCustomersList, getAllCustomerNamesList } from "../../Redux/Action/userAction.js";
+import {
+  getAllContainer,
+  getContainerTypeLimited,
+} from "../../API/Container/ContainerType.js";
+import {
+  getAllCities,
+  getAllCitiesWithLimitedData,
+} from "../../Redux/Action/cityAction.js";
+import {
+  getAllZonesWithLimitedData,
+  getZoneList,
+} from "../../Redux/Action/zoneAction.js";
+import {
+  getAllLocationWithLimitedData,
+  getLocationDetail,
+} from "../../Redux/Action/locationAction.js";
+import {
+  allCustomersList,
+  getAllCustomerNamesList,
+} from "../../Redux/Action/userAction.js";
 import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
 import DeleteAllContainerModal from "./DeleteAllContainerModal.js";
 import { CSVModule } from "../../Components/CSV/CSVModule.js";
 import { initial } from "lodash";
 import { translate } from "../../helpers/common.js";
 import { FilterContainerDialog } from "./FilterContainerDialog.js";
+import useDebounce from "../../Components/useDebounce/useDebounce.js";
 
 const ContainerList = () => {
   const dispatch = useDispatch();
   const [addContainerDialogShow, setAddContainerDialogShow] = useState(false);
   const [editContainerDialogShow, setEditContainerDialogShow] = useState(false);
   const [viewContainerDialogShow, setViewContainerDialogShow] = useState(false);
-  const [filterContainerDialogShow, setFilterContainerDialogShow] = useState(false);
+  const [filterContainerDialogShow, setFilterContainerDialogShow] =
+    useState(false);
   const [uploadCsvVisible, setUploadCsvVisible] = useState(false);
   const [CheckboxList, setCheckboxList] = useState([]);
   const [buttonVisible, setbuttonVisible] = useState(false);
@@ -71,11 +88,17 @@ const ContainerList = () => {
   const [totalLengthContainer, setTotalLengthContainer] = useState(0);
   const { allContainers } = useSelector((state) => state.containerReducer);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
+  const [selectedCustomer, setSelectedCustomer] = useState([]);
+  const [selectedContainerType, setSelectedContainerType] = useState("");
+  const [createdBy, setCreatedBy] = useState("");
+  const [searchString, setSearchString] = useState("");
   const [deleteSelectedId, setDeleteSelectedId] = useState(null);
   const [ScheduleDataId, setScheduleDataId] = useState("");
   const { Zones } = useSelector((state) => state.zoneReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
   const { Locations } = useSelector((state) => state.locationReducer);
+  const debouncedSearch = useDebounce(searchString, 600);
+  const { AllCustomer } = useSelector((state) => state.userReducer);
 
   const [singleContainer, setSingleContainer] = useState({});
 
@@ -101,13 +124,15 @@ const ContainerList = () => {
   }, []);
   useEffect(() => {
     if (initial) {
-      dispatch(allCustomersList());
-      getContainerTypeLimited().then((response)=>{
-        dispatch({
-          type: ALL_CONTAINER_TYPE,
-          payload: response?.data
-        });
-      })
+      !Object.keys(AllCustomer)?.includes("results") &&
+        dispatch(allCustomersList());
+      getContainerTypeLimited()
+        .then((response) => {
+          dispatch({
+            type: ALL_CONTAINER_TYPE,
+            payload: response?.data,
+          });
+        })
         .catch((error) => {
           toast.error("Something went wrong. Please try again!!");
         });
@@ -121,17 +146,18 @@ const ContainerList = () => {
         .catch((error) => {
           toast.error("Something went wrong. Please try again!!");
         });
-        getAllContainerUser()
-          .then((response) => {
-            dispatch({
-              type: ALL_CONTAINER_USER,
-              payload: response?.data?.results,
-            });
-          })
-          .catch((error) => {
-            toast.error("Something went wrong. Please try again!!");
+      getAllContainerUser()
+        .then((response) => {
+          dispatch({
+            type: ALL_CONTAINER_USER,
+            payload: response?.data?.results,
           });
-      !(Object.keys(Cities)?.includes("results")) && dispatch(getAllCitiesWithLimitedData());
+        })
+        .catch((error) => {
+          toast.error("Something went wrong. Please try again!!");
+        });
+      !Object.keys(Cities)?.includes("results") &&
+        dispatch(getAllCitiesWithLimitedData());
       !Object.keys(Zones)?.includes("results") &&
         dispatch(getAllZonesWithLimitedData());
       !Object.keys(Locations)?.includes("results") &&
@@ -191,6 +217,37 @@ const ContainerList = () => {
       setbuttonVisible(false);
     }
   }, [CheckboxList]);
+
+  useEffect(() => {
+    const customerIds = selectedCustomer.map(
+      (selectedWasteFractionsDetails) => selectedWasteFractionsDetails.id
+    );
+      getAllContainers(
+        1,
+        10,
+        customerIds.join(","),
+        selectedContainerType,
+        createdBy,
+        debouncedSearch
+      )
+        .then((response) => {
+          dispatch({
+            type: GET_ALL_CONTAINER_SUCCESS,
+            payload: response?.data?.results,
+          });
+          setFilterContainerDialogShow(false);
+        })
+        .catch((error) => {
+          toast.error("Something went wrong. Please try again!!");
+        });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedSearch]);
+
+  const handleSearch = (search) => {
+    let value = search.toLowerCase();
+    setSearchString(value);
+  };
+
   const singleDeleteData = () => {
     let id = deleteSelectedId;
     const deletedData = allContainers?.find((item) => item?.id === id);
@@ -280,13 +337,37 @@ const ContainerList = () => {
     else setScheduleDataId("");
   };
 
-    const handleFilterModal = () => {
-      if (!filterContainerDialogShow) {
-        setFilterContainerDialogShow(true);
-      } else {
+  const handleFilterModal = () => {
+    if (!filterContainerDialogShow) {
+      setFilterContainerDialogShow(true);
+    } else {
+      setFilterContainerDialogShow(false);
+    }
+  };
+
+  const handleApply = () => {
+    const customerIds = selectedCustomer.map(
+      (selectedWasteFractionsDetails) => selectedWasteFractionsDetails.id
+    );
+    getAllContainers(
+      1,
+      10,
+      customerIds.join(","),
+      selectedContainerType,
+      createdBy,
+      debouncedSearch
+    )
+      .then((response) => {
+        dispatch({
+          type: GET_ALL_CONTAINER_SUCCESS,
+          payload: response?.data?.results,
+        });
         setFilterContainerDialogShow(false);
-      }
-    };
+      })
+      .catch((error) => {
+        toast.error("Something went wrong. Please try again!!");
+      });
+  };
 
   return (
     <LayoutContainer>
@@ -326,7 +407,8 @@ const ContainerList = () => {
                         placeholder={translate("Search")}
                         type="search"
                         className="form-control"
-                        value=""
+                        value={searchString}
+                        onChange={(e) => handleSearch(e.target.value)}
                       />
                     </div>
                     <div className="filter-box">
@@ -355,6 +437,13 @@ const ContainerList = () => {
                       {filterContainerDialogShow && (
                         <FilterContainerDialog
                           onHide={() => setFilterContainerDialogShow(false)}
+                          selectedCustomer={selectedCustomer}
+                          setSelectedCustomer={setSelectedCustomer}
+                          selectedContainerType={selectedContainerType}
+                          setSelectedContainerType={setSelectedContainerType}
+                          createdBy={createdBy}
+                          setCreatedBy={setCreatedBy}
+                          handleApply={handleApply}
                         />
                       )}
                     </div>
