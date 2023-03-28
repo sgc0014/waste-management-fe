@@ -426,7 +426,7 @@ const Test = () => {
                                 />
                               </div>
                             </td>
-                            <td>{item?.container_type?.name}</td>
+                            <td>{item?.name}</td>
                             <td>{item?.position?.title}</td>
                             <td>{item?.capacity} L</td>
                             <td>
