@@ -15,7 +15,7 @@ import {
   GET_CONTAINER_SHAPE,
   ALL_CONTAINER_TYPE,
   ALL_CONTAINER_USER
-} from "../../Redux/Action/types";
+} from "../Action/types";
 
 const initialState = {
   getAllContainerType: [],

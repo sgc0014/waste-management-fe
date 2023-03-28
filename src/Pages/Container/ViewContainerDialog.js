@@ -2,12 +2,20 @@ import React, { useEffect, useState } from "react";
 import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
 import Vector from "../../assets/images/Vector.png";
 import { translate } from "../../helpers/common";
+import { Add_CONTAINER, DELETE_SINGLE_CONTAINER_SUCCESS, REMOVE_CONTAINER } from "../../Redux/Action/types";
+import { DeleteSingleContainer } from "../../API/Container/Container";
+import { toast } from "react-toastify";
+import { useDispatch, useSelector } from "react-redux";
 export const ViewContainerDialog = (props) => {
+  const dispatch = useDispatch();
   const data = props?.data;
   const coords = {
     lat: data?.latitude,
     lng: data?.longitude,
   };
+   const { allContainers } = useSelector(
+     (state) => state.containerReducer
+   );
   const address = data?.address;
   const geofenceRadius = data?.geofence_radius;
   const vehicle = [];
@@ -18,6 +26,28 @@ export const ViewContainerDialog = (props) => {
   data?.customer?.forEach((element) => {
     customer.push(element?.customer_name);
   });
+
+    const handleDelete = () => {
+      let id = props?.data?.id;
+      const deletedData = allContainers?.find((item) => item?.id === id);
+      dispatch({ type: REMOVE_CONTAINER, payload: id });
+      DeleteSingleContainer(id)
+        .then((response) => {
+          dispatch({
+            type: DELETE_SINGLE_CONTAINER_SUCCESS,
+            payload: response?.data?.results,
+          });
+          toast.success("Container delete successfully!!");
+          props?.onHide();
+        })
+        .catch((error) => {
+          dispatch({
+            type: Add_CONTAINER,
+            payload: deletedData,
+          });
+          toast.error("Something went wrong. Please try again!!");
+        });
+    };
 
   return (
     <div
@@ -444,7 +474,11 @@ export const ViewContainerDialog = (props) => {
               </button>
             </div>
             <div className="model-footer-right">
-              <button type="button" className="btn-outline btn">
+              <button
+                type="button"
+                className="btn-outline btn"
+                onClick={handleDelete}
+              >
                 {translate("Delete")}
               </button>
               <button
