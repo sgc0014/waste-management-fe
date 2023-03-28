@@ -10,7 +10,7 @@ import {
   getContainerShape,
 } from "../../API/Container/ContainerType";
 import {
-    ALL_CONTAINER_TYPE_USER,
+  ALL_CONTAINER_TYPE_USER,
   GET_CONTAINER_MANUFACTURE,
   GET_CONTAINER_SHAPE,
 } from "../../Redux/Action/types";
@@ -80,7 +80,10 @@ export const FilterContainerTypeDialog = ({
       <div className="filter-header">
         <h3>{translate("Filter_Options")}</h3>
       </div>
-      <div className="filter-body">
+      <div
+        className="filter-body"
+        style={{ height: "345px", overflowY: "scroll" }}
+      >
         <Row>
           <Col lg={12} className="mb-3">
             <Form.Label>Container Position </Form.Label>
