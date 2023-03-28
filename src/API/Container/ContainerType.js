@@ -11,7 +11,7 @@ export const getAllContainer = async (
   search
 ) => {
   const pageNo = (page - 1) * pageSize;
-  let url = `container/allContainers/?page=${pageNo}&page_size=${pageSize}`;
+  let url = `container/allContainerType/?page=${pageNo}&page_size=${pageSize}`;
   if (customerIds) url += `&customer=${customerIds}`;
   if (position) url += `&position=${position}`;
   if (shape) url += `&shape=${shape}`;
