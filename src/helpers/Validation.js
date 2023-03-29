@@ -251,3 +251,22 @@ export const validateContainerDetails = (containerProps) => {
 
   return true;
 };
+
+export const validateContainerGroupDetails = (containerGroupProps) => {
+  const {
+    name,
+    work_plan,
+  } = containerGroupProps;
+
+  if (name === "") {
+    toast.error("Please enter container group name");
+    return false;
+  }
+
+  if (work_plan.length === 0) {
+    toast.error("Please select work plan");
+    return false;
+  }
+
+  return true;
+}

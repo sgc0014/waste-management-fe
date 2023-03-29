@@ -21,6 +21,32 @@ import { EditContainerGroupDialog } from "./EditContainerGroupDialog.js";
 import { ViewContainerGroupDialog } from "./ViewContainerGroupDialog.js";
 import addIconColor from "../../assets/images/add-iconColor.svg";
 import { useDispatch, useSelector } from "react-redux";
+import {
+  DeleteSelectedContainerGroup,
+  DeleteSingleContainerGroup,
+  getAllContainerGroup,
+  getAllContainerGroupUser,
+} from "../../API/Container/ContainerGroup.js";
+import { ToastContainer, toast } from "react-toastify";
+import {
+  ALL_CONTAINER,
+  ALL_CONTAINER_GROUP,
+  ALL_CONTAINER_GROUP_USER,
+  ALL_CONTAINER_TYPE,
+  Add_CONTAINER_GROUP,
+  GET_ALL_WORK_PLAN_SUCCESS,
+  REMOVE_CONTAINER_GROUP,
+  REMOVE_SINGLE_CONTAINER_GROUP_SUCCESS,
+} from "../../Redux/Action/types.js";
+import { allCustomersList } from "../../Redux/Action/userAction.js";
+import {
+  getAllWorkPlan,
+  getContainerLimited,
+} from "../../API/Container/Container.js";
+import DeleteAllContainerGroupDialog from "./DeleteAllContainerGroupDialog.js";
+import useDebounce from "../../Components/useDebounce/useDebounce.js";
+import { FilterContainerGroupDialog } from "./FilterContainerGroupDialog.js";
+import { getContainerTypeLimited } from "../../API/Container/ContainerType.js";
 // import { getAllContainerGroup } from "../../API/Container/ContainerGroup.js";
 
 const Test = () => {
@@ -31,13 +57,246 @@ const Test = () => {
     useState(false);
   const [viewContainerGroupDialogShow, setViewContainerGroupDialogShow] =
     useState(false);
-  const { allContainerGroup } = useSelector((state) => state.containerReducer);
+  const [filterContainerGroupDialogShow, setFilterContainerGroupDialogShow] =
+    useState(false);
+  const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
+  const [viewUpdateModal, setViewUpdateModal] = useState(false);
+  const { allContainerGroup, allContainerGroupUser } = useSelector(
+    (state) => state.containerReducer
+  );
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalLengthContainerGroup, setTotalLengthContainerGroup] = useState(0);
+  const { AllCustomer } = useSelector((state) => state.userReducer);
+  const [singleContainerGroup, setSingleContainerGroup] = useState({});
+  const [CheckboxList, setCheckboxList] = useState([]);
+  const [CheckboxListCount, setCheckboxListCount] = useState(0);
+  const { allWorkPlan, allContainersLimited } = useSelector(
+    (state) => state.containerReducer
+  );
+  const [buttonVisible, setbuttonVisible] = useState(false);
+  const [deleteSelectedId, setDeleteSelectedId] = useState(null);
+  const [SelectedContainerGroup, setSelectedContainerGroup] = useState([]);
+  const [searchString, setSearchString] = useState("");
+  const debouncedSearch = useDebounce(searchString, 600);
+  const [selectedCustomer, setSelectedCustomer] = useState([]);
+  const [selectedContainer, setSelectedContainer] = useState([]);
+  const [createdBy, setCreatedBy] = useState("");
 
-  // console.log("allContainerGroup---->", allContainerGroup);
+  const handleSearch = (search) => {
+    let value = search.toLowerCase();
+    setSearchString(value);
+  };
 
-  //   useEffect(()=>{
-  //     dispatch(getAllContainerGroup());
-  //   },[])
+  const handleMultipleDeleteModalClose = () =>
+    setShowMultipleDeleteModal(false);
+
+  const getAllContainerGroupList = (
+    page,
+    customer,
+    createdBy,
+    container,
+    search
+  ) => {
+    getAllContainerGroup(
+      page ?? currentPage,
+      10,
+      customer,
+      createdBy,
+      container,
+      search
+    )
+      .then((response) => {
+        dispatch({
+          type: ALL_CONTAINER_GROUP,
+          payload: response?.data?.results,
+        });
+        setTotalLengthContainerGroup(response?.data?.total);
+      })
+      .catch((error) => {
+        toast.error("Something went wrong. Please try again!!");
+      });
+  };
+  const handleAllChange = (e) => {
+    let newDatas = [];
+    allContainerGroup?.forEach((data) => {
+      if (data.disable_action === false) {
+        if (CheckboxList.length > 0) {
+          newDatas = CheckboxList?.forEach((Checkbox) => {
+            return { ...Checkbox, [data.id]: e.target.checked };
+          });
+        } else {
+          newDatas = { ...newDatas, [data.id]: e.target.checked };
+        }
+      }
+    });
+    setCheckboxList(newDatas);
+  };
+  useEffect(() => {
+    const customerIds = selectedCustomer.map(
+      (selectedWasteFractionsDetails) => selectedWasteFractionsDetails.id
+    );
+    const containerIds = selectedContainer.map((item) => item.id);
+    getAllContainerGroupList(
+      1,
+      customerIds.join(","),
+      createdBy,
+      containerIds.join(","),
+      debouncedSearch
+    );
+    setCurrentPage(1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedSearch]);
+  const handleSingleChecked = (e, id) => {
+    setCheckboxList({ ...CheckboxList, [id]: e.target.checked });
+  };
+  const handleMultipleContainerGroupDelete = () => {
+    if (deleteSelectedId != null) {
+      singlDeleteContainerGroup();
+      return;
+    }
+    const Ids = SelectedContainerGroup.join(",");
+    dispatch({
+      type: REMOVE_CONTAINER_GROUP,
+      payload: SelectedContainerGroup,
+    });
+    setShowMultipleDeleteModal(false);
+    setbuttonVisible(false);
+    setCheckboxList([]);
+    DeleteSelectedContainerGroup(Ids)
+      .then((response) => {
+        dispatch({
+          type: REMOVE_SINGLE_CONTAINER_GROUP_SUCCESS,
+          payload: response?.data?.results,
+        });
+
+        toast.success("Container Group delete successfully!!");
+      })
+      .catch((error) => {
+        dispatch({
+          type: Add_CONTAINER_GROUP,
+          payload: getAllContainerGroup?.filter((item) =>
+            SelectedContainerGroup?.includes(item?.id)
+          ),
+        });
+        toast.error("Something went wrong. Please try again!!");
+      });
+  };
+  const singlDeleteContainerGroup = () => {
+    let id = deleteSelectedId;
+    const deletedData = allContainerGroup?.find((item) => item?.id === id);
+    dispatch({ type: REMOVE_CONTAINER_GROUP, payload: id });
+    DeleteSingleContainerGroup(id)
+      .then((response) => {
+        dispatch({
+          type: REMOVE_SINGLE_CONTAINER_GROUP_SUCCESS,
+          payload: response?.data?.results,
+        });
+        toast.success("Container Group delete successfully!!");
+      })
+      .catch((error) => {
+        dispatch({
+          type: Add_CONTAINER_GROUP,
+          payload: deletedData,
+        });
+        toast.error("Something went wrong. Please try again!!");
+      });
+    setDeleteSelectedId(null);
+    setShowMultipleDeleteModal(false);
+  };
+  const onSingleDelete = (id) => {
+    setShowMultipleDeleteModal(true);
+    setDeleteSelectedId(id);
+  };
+  useEffect(() => {
+    // getAllContainerGroupList();
+    !Object.keys(allContainersLimited)?.includes("results") &&
+      getContainerLimited()
+        .then((response) => {
+          dispatch({
+            type: ALL_CONTAINER,
+            payload: response?.data,
+          });
+        })
+        .catch((error) => {
+          toast.error("Something went wrong. Please try again!!");
+        });
+    allContainerGroupUser.length === 0 &&
+      getAllContainerGroupUser()
+        .then((response) => {
+          dispatch({
+            type: ALL_CONTAINER_GROUP_USER,
+            payload: response?.data?.results,
+          });
+        })
+        .catch((error) => {
+          toast.error("Something went wrong. Please try again!!");
+        });
+    !Object.keys(AllCustomer)?.includes("results") &&
+      dispatch(allCustomersList());
+    allWorkPlan?.length === 0 &&
+      getAllWorkPlan()
+        .then((response) => {
+          dispatch({
+            type: GET_ALL_WORK_PLAN_SUCCESS,
+            payload: response?.data?.results,
+          });
+        })
+        .catch((error) => {
+          toast.error("Something went wrong. Please try again!!");
+        });
+  }, []);
+  const handlePageChange = (page) => {
+    if (page !== currentPage) {
+      setCurrentPage(page);
+      getAllContainerGroupList(page);
+    }
+  };
+  useEffect(() => {
+    if (CheckboxList) {
+      let checkeduserList = 0;
+      let selectedLocation = [];
+      Object.keys(CheckboxList).forEach((key, i) => {
+        if (CheckboxList[key]) {
+          selectedLocation.push(parseInt(key));
+          checkeduserList++;
+        }
+      });
+      if (checkeduserList > 0) {
+        setCheckboxListCount(checkeduserList);
+        setSelectedContainerGroup(selectedLocation);
+        setbuttonVisible(true);
+      } else {
+        setbuttonVisible(false);
+      }
+    } else {
+      setbuttonVisible(false);
+    }
+  }, [CheckboxList]);
+
+  const handleApply = () => {
+    const customerIds = selectedCustomer.map((item) => item.id);
+    const containerIds = selectedContainer.map((item) => item.id);
+    getAllContainerGroup(
+      1,
+      10,
+      customerIds.join(","),
+      createdBy,
+      containerIds.join(","),
+      debouncedSearch
+    )
+      .then((response) => {
+        dispatch({
+          type: ALL_CONTAINER_GROUP,
+          payload: response?.data?.results,
+        });
+        setFilterContainerGroupDialogShow(false);
+        setTotalLengthContainerGroup(response?.data?.total);
+        setCurrentPage(1);
+      })
+      .catch((error) => {
+        toast.error("Something went wrong. Please try again!!");
+      });
+  };
   return (
     <LayoutContainer>
       <div className="congroup dashboard-view">
@@ -47,7 +306,7 @@ const Test = () => {
               <Header />
             </Col>
           </Row>
-
+          <ToastContainer />
           <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
@@ -69,11 +328,16 @@ const Test = () => {
                         placeholder="Search"
                         type="search"
                         className="form-control"
-                        value=""
+                        value={searchString}
+                        onChange={(e) => handleSearch(e.target.value)}
                       />
                     </div>
                     <div className="filter-box">
-                      <button type="button" className="btn btn-filter btn">
+                      <button
+                        type="button"
+                        className="btn btn-filter btn"
+                        onClick={() => setFilterContainerGroupDialogShow(true)}
+                      >
                         <svg
                           stroke="currentColor"
                           fill="currentColor"
@@ -91,28 +355,59 @@ const Test = () => {
                         </svg>{" "}
                         Filter
                       </button>
+                      {filterContainerGroupDialogShow && (
+                        <FilterContainerGroupDialog
+                          onHide={() =>
+                            setFilterContainerGroupDialogShow(false)
+                          }
+                          selectedCustomer={selectedCustomer}
+                          setSelectedCustomer={setSelectedCustomer}
+                          selectedContainer={selectedContainer}
+                          setSelectedContainer={setSelectedContainer}
+                          createdBy={createdBy}
+                          setCreatedBy={setCreatedBy}
+                          handleApply={handleApply}
+                        />
+                      )}
                     </div>
                   </div>
-                  <div className="table-top-right">
-                    <CustomizedButton
-                      variant=""
-                      className="btn btn-opacity"
-                      onClick={() => {
-                        setAddContainerDialogShow(true);
-                      }}
-                      icon={addIconColor}
-                      name={"Add Container"}
-                    />
-                    <CustomizedButton
-                      variant=""
-                      className="btn btn-opacity"
-                      onClick={() => {
-                        setAddContainerDialogShow(true);
-                      }}
-                      icon={addIconColor}
-                      name={"Add Container Group"}
-                    />
-                  </div>
+                  {buttonVisible ? (
+                    <div className="delete-items">
+                      <div>
+                        <span>{CheckboxListCount}</span> {"Selected"}
+                      </div>
+                      {CheckIsItAccessible("delete", "containertype") && (
+                        <Button
+                          className="btn-delete"
+                          variant=""
+                          onClick={() => setShowMultipleDeleteModal(true)}
+                        >
+                          Delete Selected
+                        </Button>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="table-top-right">
+                      <CustomizedButton
+                        variant=""
+                        className="btn btn-opacity"
+                        onClick={() => {
+                          setAddContainerDialogShow(true);
+                        }}
+                        icon={addIconColor}
+                        name={"Add Container"}
+                      />
+                      <CustomizedButton
+                        variant=""
+                        className="btn btn-opacity"
+                        onClick={() => {
+                          setAddContainerDialogShow(true);
+                        }}
+                        icon={addIconColor}
+                        name={"Add Container Group"}
+                      />
+                    </div>
+                  )}
                 </div>
                 <div className="dashboard-table location-table">
                   <div className="table-responsive">
@@ -125,6 +420,7 @@ const Test = () => {
                                 aria-label="option 1"
                                 type="checkbox"
                                 className="form-check-input"
+                                onChange={(e) => handleAllChange(e)}
                               />
                             </div>
                           </th>
@@ -138,553 +434,115 @@ const Test = () => {
                         </tr>
                       </thead>
                       <tbody>
-                        <tr>
-                          <td>
-                            <div className="table-check-box">
-                              <input
-                                aria-label="option 1"
-                                type="checkbox"
-                                className="form-check-input"
-                              />
-                            </div>
-                          </td>
-                          <td>
-                            <span className="customer-list mb-1 ">Group A</span>
-                          </td>
+                        {allContainerGroup?.map((item) => {
+                          return (
+                            <tr key={item?.id}>
+                              <td>
+                                <div className="table-check-box">
+                                  <input
+                                    aria-label="option 1"
+                                    type="checkbox"
+                                    className="form-check-input"
+                                    onChange={(e) =>
+                                      handleSingleChecked(e, item.id)
+                                    }
+                                    checked={CheckboxList[item.id]}
+                                  />
+                                </div>
+                              </td>
+                              <td>
+                                <span className="customer-list mb-1 ">
+                                  {item?.name}
+                                </span>
+                              </td>
 
-                          <td>Please add here your description of the type </td>
-                          <td>
-                            <div className="customer-box">
-                              <span className="customer-list mb-1 ">
-                                See update
-                              </span>
-                            </div>
-                            {/* <div className="schedule-box">
-                                <ul>
-                                  <li>
-                                    Sunday : <span>22:00-12:00</span>
-                                  </li>
-                                  <li>
-                                    Monday : <span>09:00-11:00</span>
-                                  </li>
-                                </ul>
-                              </div> */}
-                          </td>
-                          <td>1234</td>
-                          <td>Supervisor</td>
-
-                          <td>
-                            <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic">
-                                {" "}
-                                Action{" "}
-                              </Dropdown.Toggle>
-                              <Dropdown.Menu>
-                                {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
+                              <td>{item?.description}</td>
+                              <td>
+                                {item?.containers?.length > 0 && (
+                                  <div
+                                    className="customer-box"
                                     onClick={() =>
-                                      setViewContainerGroupDialogShow(true)
+                                      setViewUpdateModal(!viewUpdateModal)
                                     }
                                   >
-                                    View
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
+                                    {item?.containers?.map((inner_item) => {
+                                      return (
+                                        <span
+                                          className="customer-list mb-1"
+                                          key={inner_item?.id}
+                                        >
+                                          {inner_item?.container_id}
+                                        </span>
+                                      );
+                                    })}
+                                  </div>
                                 )}
-                                {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setEditContainerGroupDialogShow(true)
-                                    }
+                              </td>
+                              <td>{item?.work_plan?.title}</td>
+                              <td>{item?.created_by?.username}</td>
+
+                              <td>
+                                <Dropdown className="action-dropdown">
+                                  <Dropdown.Toggle
+                                    variant=""
+                                    id="dropdown-basic"
                                   >
-                                    Edit{" "}
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("delete", "location") ? (
-                                  <Dropdown.Item href="#">
                                     {" "}
-                                    Delete
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                              </Dropdown.Menu>
-                            </Dropdown>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <div className="table-check-box">
-                              <input
-                                aria-label="option 1"
-                                type="checkbox"
-                                className="form-check-input"
-                              />
-                            </div>
-                          </td>
-                          <td>
-                            <span className="customer-list mb-1 ">Group A</span>
-                          </td>
-
-                          <td>Please add here your description of the type </td>
-                          <td>
-                            <div className="customer-box">
-                              <span className="customer-list mb-1 ">
-                                See update
-                              </span>
-                            </div>
-                            {/* <div className="schedule-box">
-                                <ul>
-                                  <li>
-                                    Sunday : <span>22:00-12:00</span>
-                                  </li>
-                                  <li>
-                                    Monday : <span>09:00-11:00</span>
-                                  </li>
-                                </ul>
-                              </div> */}
-                          </td>
-                          <td>1234</td>
-                          <td>Supervisor</td>
-
-                          <td>
-                            <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic">
-                                {" "}
-                                Action{" "}
-                              </Dropdown.Toggle>
-                              <Dropdown.Menu>
-                                {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setViewContainerGroupDialogShow(true)
-                                    }
-                                  >
-                                    View
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setEditContainerGroupDialogShow(true)
-                                    }
-                                  >
-                                    Edit{" "}
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("delete", "location") ? (
-                                  <Dropdown.Item href="#">
-                                    {" "}
-                                    Delete
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                              </Dropdown.Menu>
-                            </Dropdown>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <div className="table-check-box">
-                              <input
-                                aria-label="option 1"
-                                type="checkbox"
-                                className="form-check-input"
-                              />
-                            </div>
-                          </td>
-                          <td>
-                            <span className="customer-list mb-1 ">Group A</span>
-                          </td>
-
-                          <td>Surface - 660 L</td>
-                          <td>
-                            <div className="customer-box">
-                              <span className="customer-list mb-1 ">
-                                See update
-                              </span>
-                            </div>
-                            {/* <div className="schedule-box">
-                                <ul>
-                                  <li>
-                                    Sunday : <span>22:00-12:00</span>
-                                  </li>
-                                  <li>
-                                    Monday : <span>09:00-11:00</span>
-                                  </li>
-                                </ul>
-                              </div> */}
-                          </td>
-                          <td>1234</td>
-                          <td>Supervisor</td>
-
-                          <td>
-                            <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic">
-                                {" "}
-                                Action{" "}
-                              </Dropdown.Toggle>
-                              <Dropdown.Menu>
-                                {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setViewContainerGroupDialogShow(true)
-                                    }
-                                  >
-                                    View
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setEditContainerGroupDialogShow(true)
-                                    }
-                                  >
-                                    Edit{" "}
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("delete", "location") ? (
-                                  <Dropdown.Item href="#">
-                                    {" "}
-                                    Delete
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                              </Dropdown.Menu>
-                            </Dropdown>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <div className="table-check-box">
-                              <input
-                                aria-label="option 1"
-                                type="checkbox"
-                                className="form-check-input"
-                              />
-                            </div>
-                          </td>
-                          <td>
-                            <span className="customer-list mb-1 ">Group A</span>
-                          </td>
-
-                          <td>Surface - 660 L</td>
-                          <td>
-                            <div className="customer-box">
-                              <span className="customer-list mb-1 ">
-                                See update
-                              </span>
-                            </div>
-                            {/* <div className="schedule-box">
-                                <ul>
-                                  <li>
-                                    Sunday : <span>22:00-12:00</span>
-                                  </li>
-                                  <li>
-                                    Monday : <span>09:00-11:00</span>
-                                  </li>
-                                </ul>
-                              </div> */}
-                          </td>
-                          <td>1234</td>
-                          <td>Supervisor</td>
-
-                          <td>
-                            <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic">
-                                {" "}
-                                Action{" "}
-                              </Dropdown.Toggle>
-                              <Dropdown.Menu>
-                                {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setViewContainerGroupDialogShow(true)
-                                    }
-                                  >
-                                    View
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setEditContainerGroupDialogShow(true)
-                                    }
-                                  >
-                                    Edit{" "}
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("delete", "location") ? (
-                                  <Dropdown.Item href="#">
-                                    {" "}
-                                    Delete
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                              </Dropdown.Menu>
-                            </Dropdown>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <div className="table-check-box">
-                              <input
-                                aria-label="option 1"
-                                type="checkbox"
-                                className="form-check-input"
-                              />
-                            </div>
-                          </td>
-                          <td>
-                            <span className="customer-list mb-1 ">Group A</span>
-                          </td>
-
-                          <td>Surface - 660 L</td>
-                          <td>
-                            <div className="customer-box">
-                              <span className="customer-list mb-1 ">
-                                See update
-                              </span>
-                            </div>
-                            {/* <div className="schedule-box">
-                                <ul>
-                                  <li>
-                                    Sunday : <span>22:00-12:00</span>
-                                  </li>
-                                  <li>
-                                    Monday : <span>09:00-11:00</span>
-                                  </li>
-                                </ul>
-                              </div> */}
-                          </td>
-                          <td>1234</td>
-                          <td>Supervisor</td>
-
-                          <td>
-                            <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic">
-                                {" "}
-                                Action{" "}
-                              </Dropdown.Toggle>
-                              <Dropdown.Menu>
-                                {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setViewContainerGroupDialogShow(true)
-                                    }
-                                  >
-                                    View
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setEditContainerGroupDialogShow(true)
-                                    }
-                                  >
-                                    Edit{" "}
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("delete", "location") ? (
-                                  <Dropdown.Item href="#">
-                                    {" "}
-                                    Delete
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                              </Dropdown.Menu>
-                            </Dropdown>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <div className="table-check-box">
-                              <input
-                                aria-label="option 1"
-                                type="checkbox"
-                                className="form-check-input"
-                              />
-                            </div>
-                          </td>
-                          <td>
-                            <span className="customer-list mb-1 ">Group A</span>
-                          </td>
-
-                          <td>Surface - 660 L</td>
-                          <td>
-                            <div className="customer-box">
-                              <span className="customer-list mb-1 ">
-                                See update
-                              </span>
-                            </div>
-                            {/* <div className="schedule-box">
-                                <ul>
-                                  <li>
-                                    Sunday : <span>22:00-12:00</span>
-                                  </li>
-                                  <li>
-                                    Monday : <span>09:00-11:00</span>
-                                  </li>
-                                </ul>
-                              </div> */}
-                          </td>
-                          <td>1234</td>
-                          <td>Supervisor</td>
-
-                          <td>
-                            <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic">
-                                {" "}
-                                Action{" "}
-                              </Dropdown.Toggle>
-                              <Dropdown.Menu>
-                                {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setViewContainerGroupDialogShow(true)
-                                    }
-                                  >
-                                    View
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setEditContainerGroupDialogShow(true)
-                                    }
-                                  >
-                                    Edit{" "}
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("delete", "location") ? (
-                                  <Dropdown.Item href="#">
-                                    {" "}
-                                    Delete
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                              </Dropdown.Menu>
-                            </Dropdown>
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <div className="table-check-box">
-                              <input
-                                aria-label="option 1"
-                                type="checkbox"
-                                className="form-check-input"
-                              />
-                            </div>
-                          </td>
-                          <td>
-                            <span className="customer-list mb-1 ">Group A</span>
-                          </td>
-
-                          <td>Surface - 660 L</td>
-                          <td>
-                            <div className="customer-box">
-                              <span className="customer-list mb-1 ">
-                                See update
-                              </span>
-                            </div>
-                            {/* <div className="schedule-box">
-                                <ul>
-                                  <li>
-                                    Sunday : <span>22:00-12:00</span>
-                                  </li>
-                                  <li>
-                                    Monday : <span>09:00-11:00</span>
-                                  </li>
-                                </ul>
-                              </div> */}
-                          </td>
-                          <td>1234</td>
-                          <td>Supervisor</td>
-
-                          <td>
-                            <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic">
-                                {" "}
-                                Action{" "}
-                              </Dropdown.Toggle>
-                              <Dropdown.Menu>
-                                {CheckIsItAccessible("view", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setViewContainerGroupDialogShow(true)
-                                    }
-                                  >
-                                    View
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("change", "location") ? (
-                                  <Dropdown.Item
-                                    href="#"
-                                    onClick={() =>
-                                      setEditContainerGroupDialogShow(true)
-                                    }
-                                  >
-                                    Edit{" "}
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                                {CheckIsItAccessible("delete", "location") ? (
-                                  <Dropdown.Item href="#">
-                                    {" "}
-                                    Delete
-                                  </Dropdown.Item>
-                                ) : (
-                                  ""
-                                )}
-                              </Dropdown.Menu>
-                            </Dropdown>
-                          </td>
-                        </tr>
-
+                                    Action{" "}
+                                  </Dropdown.Toggle>
+                                  <Dropdown.Menu>
+                                    {CheckIsItAccessible("view", "location") ? (
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() => {
+                                          setSingleContainerGroup(item);
+                                          setViewContainerGroupDialogShow(true);
+                                        }}
+                                      >
+                                        View
+                                      </Dropdown.Item>
+                                    ) : (
+                                      ""
+                                    )}
+                                    {CheckIsItAccessible(
+                                      "change",
+                                      "location"
+                                    ) ? (
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() => {
+                                          setSingleContainerGroup(item);
+                                          setEditContainerGroupDialogShow(true);
+                                        }}
+                                      >
+                                        Edit{" "}
+                                      </Dropdown.Item>
+                                    ) : (
+                                      ""
+                                    )}
+                                    {CheckIsItAccessible(
+                                      "delete",
+                                      "location"
+                                    ) ? (
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() => {
+                                          onSingleDelete(item?.id);
+                                          // getAllContainerTypeList();
+                                        }}
+                                      >
+                                        {" "}
+                                        Delete
+                                      </Dropdown.Item>
+                                    ) : (
+                                      ""
+                                    )}
+                                  </Dropdown.Menu>
+                                </Dropdown>
+                              </td>
+                            </tr>
+                          );
+                        })}
                         {/* <tr>
                           <td colspan="9">
                             <div className="no-record-found">
@@ -695,90 +553,17 @@ const Test = () => {
                       </tbody>
                     </table>
                   </div>
-                  <div className="row">
-                    <div className="col-lg-12">
-                      <ul className="pagination">
-                        <li className="page-item disabled">
-                          <span className="page-link">Previous</span>
-                        </li>
-                        <li className="page-item active">
-                          <span className="page-link">
-                            1<span className="visually-hidden">(current)</span>
-                          </span>
-                        </li>
-                        <li className="page-item">
-                          <a
-                            className="page-link"
-                            role="button"
-                            tabIndex="0"
-                            href="#"
-                          >
-                            2
-                          </a>
-                        </li>
-                        <li className="page-item">
-                          <a
-                            className="page-link"
-                            role="button"
-                            tabIndex="0"
-                            href="#"
-                          >
-                            3
-                          </a>
-                        </li>
-                        <li className="page-item">
-                          <a
-                            className="page-link"
-                            role="button"
-                            tabIndex="0"
-                            href="#"
-                          >
-                            4
-                          </a>
-                        </li>
-                        <li className="page-item">
-                          <a
-                            className="page-link"
-                            role="button"
-                            tabIndex="0"
-                            href="#"
-                          >
-                            5
-                          </a>
-                        </li>
-                        <li className="page-item">
-                          <a
-                            className="page-link"
-                            role="button"
-                            tabIndex="0"
-                            href="#"
-                          >
-                            …
-                          </a>
-                        </li>
-                        <li className="page-item">
-                          <a
-                            className="page-link"
-                            role="button"
-                            tabIndex="0"
-                            href="#"
-                          >
-                            7
-                          </a>
-                        </li>
-                        <li className="page-item">
-                          <a
-                            className="page-link"
-                            role="button"
-                            tabIndex="0"
-                            href="#"
-                          >
-                            Next
-                          </a>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
+                  <Row style={{ display: "flex-end" }}>
+                    <Col lg={12}>
+                      <CustomPagination
+                        className="pagination-bar"
+                        currentPage={currentPage}
+                        totalCount={totalLengthContainerGroup}
+                        pageSize={10}
+                        onPageChange={(page) => handlePageChange(page)}
+                      />
+                    </Col>
+                  </Row>
                 </div>
               </div>
               {/* Add New Container Group start */}
@@ -793,6 +578,8 @@ const Test = () => {
               {editContainerGroupDialogShow && (
                 <EditContainerGroupDialog
                   onHide={() => setEditContainerGroupDialogShow(false)}
+                  singleContainerGroup={singleContainerGroup}
+                  setSingleContainerGroup={setSingleContainerGroup}
                 />
               )}
               {/*Edit Container Group end */}
@@ -801,6 +588,7 @@ const Test = () => {
               {viewContainerGroupDialogShow && (
                 <ViewContainerGroupDialog
                   onHide={() => setViewContainerGroupDialogShow(false)}
+                  singleContainerGroup={singleContainerGroup}
                 />
               )}
               {/*View Container Group end */}
@@ -824,6 +612,11 @@ const Test = () => {
           </Row>
         </Container>
       </div>
+      <DeleteAllContainerGroupDialog
+        ShowMultipleDeleteModal={ShowMultipleDeleteModal}
+        handleMultipleDeleteModalClose={handleMultipleDeleteModalClose}
+        handleMultipleContainerGroupDelete={handleMultipleContainerGroupDelete}
+      />
     </LayoutContainer>
   );
 };
