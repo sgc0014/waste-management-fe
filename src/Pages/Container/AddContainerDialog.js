@@ -641,9 +641,6 @@ export const AddContainerDialog = (props) => {
               </button>
             </div>
             <div className="model-footer-right">
-              <button type="button" className="btn-outline btn">
-                {translate("Delete")}
-              </button>
               <button
                 type="button"
                 onClick={onSubmit}
