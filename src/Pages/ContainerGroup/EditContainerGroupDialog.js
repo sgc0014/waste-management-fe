@@ -1,106 +1,196 @@
-export const EditContainerGroupDialog=(props)=>{
-    return (
-      <div
-        role="dialog"
-        aria-modal="true"
-        className="popblock fade new-wastemgmt-model modal show"
-        tabIndex="-1"
-      >
-        <div className="modal-dialog">
-          <div className="modal-content">
-            <div className="modal-header">
-              <div className="modal-title h4">Edit Container Group</div>
-              <button
-                type="button"
-                className="btn-close"
-                aria-label="Close"
-                onClick={props?.onHide}
-              ></button>
-            </div>
-            <div className="modal-body">
-              <form className="">
-                <div className="row">
-                  <div className="col-lg-6">
-                    <div className="zone-type-name">
-                      <label className="form-label" for="">
-                        Container Group Name <span className="require-star">*</span>{" "}
-                      </label>
-                      <input
-                        placeholder="Name Here"
-                        type="name"
-                        id=""
+import { useEffect, useState } from "react";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
+import { useDispatch, useSelector } from "react-redux";
+import { validateContainerGroupDetails } from "../../helpers/Validation";
+import { UPDATE_CONATINER_GROUP } from "../../Redux/Action/types";
+import { updateSingleContainerGroup } from "../../API/Container/ContainerGroup";
+import { toast } from "react-toastify";
+
+export const EditContainerGroupDialog = (props) => {
+  const dispatch = useDispatch();
+  const [form, setForm] = useState(props?.singleContainerGroup);
+  const { allWorkPlan, allContainersLimited } = useSelector(
+    (state) => state.containerReducer
+  );
+  const [workPlan, setWorkPlan] = useState([
+    props?.singleContainerGroup?.work_plan,
+  ]);
+  const [containerGroups, setContainerGroups] = useState(
+    props?.singleContainerGroup?.containers
+  );
+  const onHandleChange = (name, value) => {
+    setForm({ ...form, [name]: value });
+  };
+  const handleAssignWorkPlan = (selectedWorkPlanList = []) => {
+    setWorkPlan(selectedWorkPlanList);
+
+    const WorkPlanIds = selectedWorkPlanList.map(
+      (selectedWorkPlanDetails) => selectedWorkPlanDetails.id
+    );
+    setForm({ ...form, ["work_plan"]: WorkPlanIds[0] });
+  };
+   const handleAssignContainer = (selectedContainerList = []) => {
+     setContainerGroups(selectedContainerList);
+
+     const containerIds = selectedContainerList?.map((item) => item.id);
+     setForm({ ...form, ["containers"]: containerIds });
+   };
+  const onHandleSubmit = (e) => {
+    e.preventDefault();
+    const validationStatus = validateContainerGroupDetails(form);
+    if (validationStatus) {
+      let container = [];
+      if (form?.containers.includes("id")) {
+        form?.containers?.map((item) => container.push(item.id));
+      } else {
+        container = form?.containers;
+      }
+      form.containers= containerGroups;
+      const data = {
+        name: form?.name,
+        description: form?.description,
+        work_plan: form?.work_plan?.id,
+        containers: container,
+      };
+      dispatch({
+        type: UPDATE_CONATINER_GROUP,
+        payload: form,
+      });
+      updateSingleContainerGroup(form?.id, data)
+        .then(() => {
+          props?.setSingleContainerGroup({});
+          toast.success("Container Type Updated Successfully!");
+        })
+        .catch((err) => {
+          toast.error(
+            (Object.keys(err?.response?.data)[0] === "detail"
+              ? err?.response?.data?.detail
+              : Object.keys(err?.response?.data)[0] +
+                ": " +
+                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+              "Something went wrong. Please try again!!"
+          );
+          dispatch({
+            type: UPDATE_CONATINER_GROUP,
+            payload: props?.form,
+          });
+        });
+      props?.onHide();
+    }
+  };
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      className="popblock fade new-wastemgmt-model modal show"
+      tabIndex="-1"
+    >
+      <div className="modal-dialog">
+        <div className="modal-content">
+          <div className="modal-header">
+            <div className="modal-title h4">Edit Container Group</div>
+            <button
+              type="button"
+              className="btn-close"
+              aria-label="Close"
+              onClick={props?.onHide}
+            ></button>
+          </div>
+          <div className="modal-body">
+            <form className="">
+              <div className="row">
+                <div className="col-lg-6">
+                  <div className="zone-type-name">
+                    <label className="form-label" for="">
+                      Container Group Name{" "}
+                      <span className="require-star">*</span>{" "}
+                    </label>
+                    <input
+                      placeholder="Name Here"
+                      type="text"
+                      name="name"
+                      id=""
+                      className="form-control"
+                      onChange={(e) =>
+                        onHandleChange(e.target.name, e.target.value)
+                      }
+                      value={form?.name}
+                    />
+                  </div>
+                </div>
+                <div className="col-lg-12">
+                  <label className="form-label">Assign Container(s)</label>
+                  <CustomMultiSelect
+                    options={allContainersLimited?.results}
+                    displayValue={"container_id"}
+                    selectedValues={containerGroups}
+                    onSelect={(data) => handleAssignContainer(data)}
+                    onRemove={(data) => handleAssignContainer(data)}
+                  />
+                </div>
+                <div className="col-lg-12">
+                  <div className="mb-3">
+                    <label className="form-label" for="">
+                      Description{" "}
+                    </label>
+                    <div className="form-floating">
+                      <textarea
+                        placeholder="Short Description Here (50 words)"
+                        id="floatingTextarea2"
                         className="form-control"
-                        value="Name Here"
-                      />
-                    </div>
-                  </div>
-                  <div className="col-lg-12">
-                    <label className="form-label">Assign Customer(s)</label>
-                    <div className="CustomMultiSelect_custom_select_box__Dw+CY">
-                      <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
-                      <input
-                        placeholder="Select"
-                        type="text"
-                        className="CustomMultiSelect_custom_select_input__N-hNZ form-control"
-                        value=""
-                      />
-                    </div>
-                  </div>
-                  <div className="col-lg-12">
-                    <div className="mb-3">
-                      <label className="form-label" for="">
-                        Description{" "}
-                      </label>
-                      <div className="form-floating">
-                        <textarea
-                          placeholder="Short Description Here (50 words)"
-                          id="floatingTextarea2"
-                          className="form-control"
-                        >
-                          gnfgnf
-                        </textarea>
-                        <label for="floatingTextarea2"></label>
-                      </div>
-                    </div>
-                  </div>
-
-                  <br />
-
-                  <div className="col-lg-12">
-                    <div className=" ">
-                      <label className="form-label">
-                        Select Workplan <span className="require-star">*</span>
-                      </label>
-                      <select
-                        aria-label="Default select example"
-                        className="form-select"
-                      >
-                        <option>Select Workplan</option>
-                        <option value="389"> 123 </option>
-                      </select>
+                        name="description"
+                        onChange={(e) =>
+                          onHandleChange(e.target.name, e.target.value)
+                        }
+                        value={form?.description}
+                      ></textarea>
+                      <label for="floatingTextarea2"></label>
                     </div>
                   </div>
                 </div>
-              </form>
+
+                <br />
+
+                <div className="col-lg-12">
+                  <div className="mb-3 zone-type-created add-location-field">
+                    <label className="form-label" for="">
+                      Select Workplan<span className="require-star">*</span>{" "}
+                    </label>
+                    <CustomMultiSelect
+                      singleSelect
+                      options={allWorkPlan}
+                      displayValue={"title"}
+                      selectedValues={workPlan}
+                      onSelect={(data) => handleAssignWorkPlan(data)}
+                      onRemove={(data) => handleAssignWorkPlan(data)}
+                    />
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div className="modal-footer">
+            <div className="model-footer-left">
+              <button
+                type="button"
+                className="btn-null btn"
+                onClick={props?.onHide}
+              >
+                Cancel
+              </button>
             </div>
-            <div className="modal-footer">
-              <div className="model-footer-left">
-                <button
-                  type="button"
-                  className="btn-null btn"
-                  onClick={props?.onHide}
-                >
-                  Cancel
-                </button>
-              </div>
-              <div className="model-footer-right">
-                <button type="button" className="btn-fill btn">
-                  Save
-                </button>
-              </div>
+            <div className="model-footer-right">
+              <button
+                type="button"
+                className="btn-fill btn"
+                onClick={onHandleSubmit}
+              >
+                Save
+              </button>
             </div>
           </div>
         </div>
       </div>
-    );
-}
+    </div>
+  );
+};

@@ -29,7 +29,7 @@ export const AddContainerTypeDialog = (props) => {
     container_volume: "",
     container_weight: "",
   });
-  const { allCustomerNamesList } = useSelector((state) => state.userReducer);
+  const { AllCustomer } = useSelector((state) => state.userReducer);
   const { getAllContainerPosition, conatinerManufacture, containerShape } =
     useSelector((state) => state.containerReducer);
   const [customerGroups, setCustomerGroups] = useState([]);
@@ -202,9 +202,7 @@ export const AddContainerTypeDialog = (props) => {
                   </div>
                   <div className="col-lg-6">
                     <Col lg={12} className="mb-3">
-                      <Form.Label>
-                        Container Position{" "}
-                      </Form.Label>
+                      <Form.Label>Container Position </Form.Label>
                       <CustomMultiSelect
                         options={getAllContainerPosition}
                         displayValue={"title"}
@@ -219,9 +217,7 @@ export const AddContainerTypeDialog = (props) => {
                 <div className="row">
                   <div className="col-lg-6">
                     <div className="my-3">
-                      <Form.Label>
-                        Container Shape
-                      </Form.Label>
+                      <Form.Label>Container Shape</Form.Label>
                       <CustomMultiSelect
                         options={containerShape}
                         displayValue={"title"}
@@ -235,9 +231,7 @@ export const AddContainerTypeDialog = (props) => {
 
                   <div className="col-lg-6">
                     <Col lg={12} className="my-3">
-                      <Form.Label>
-                        Manufacture
-                      </Form.Label>
+                      <Form.Label>Manufacture</Form.Label>
                       <CustomMultiSelect
                         options={conatinerManufacture}
                         displayValue={"title"}
@@ -356,7 +350,7 @@ export const AddContainerTypeDialog = (props) => {
                   <Col lg={12} className="my-3">
                     <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
                     <CustomMultiSelect
-                      options={allCustomerNamesList}
+                      options={AllCustomer?.results}
                       displayValue={"customer_name"}
                       selectedValues={customerGroups}
                       onSelect={(data) => handleAssignCustomer(data)}

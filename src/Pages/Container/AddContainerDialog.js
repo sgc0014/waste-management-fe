@@ -40,18 +40,16 @@ export const AddContainerDialog = (props) => {
   const [vehicles, setVehicles] = useState([]);
   const [disableSave, setDisableSave] = useState(false);
   const [locationBy, setLocationBy] = useState("");
-  const { getAllContainerType } = useSelector(
-    (state) => state.containerReducer
-  );
+  const { allContainerType } = useSelector((state) => state.containerReducer);
   const { allVehicle } = useSelector((state) => state.fleetReducer);
   const { Zones } = useSelector((state) => state.zoneReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
   const { Locations } = useSelector((state) => state.locationReducer);
-  const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { allWasteFractions, allOperationalStatus, allWorkPlan } = useSelector(
     (state) => state.containerReducer
   );
   const dispatch = useDispatch();
+  const { AllCustomer } = useSelector((state) => state.userReducer);
 
   const getAddressFromLatLng = (latitude, longitude) => {
     var geocoder = new window.google.maps.Geocoder();
@@ -279,7 +277,7 @@ export const AddContainerDialog = (props) => {
                     </Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={getAllContainerType}
+                      options={allContainerType?.results}
                       displayValue={"name"}
                       selectedValues={types}
                       onSelect={(data) => handleAssignTypes(data)}
@@ -499,7 +497,7 @@ export const AddContainerDialog = (props) => {
                       <div className="CustomMultiSelect_custom_select_box__Dw+CY">
                         <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
                         <CustomMultiSelect
-                          options={allCustomerNamesList}
+                          options={AllCustomer?.results}
                           displayValue={"customer_name"}
                           selectedValues={customerGroups}
                           onSelect={(data) => handleAssignCustomer(data)}
@@ -643,9 +641,6 @@ export const AddContainerDialog = (props) => {
               </button>
             </div>
             <div className="model-footer-right">
-              <button type="button" className="btn-outline btn">
-                {translate("Delete")}
-              </button>
               <button
                 type="button"
                 onClick={onSubmit}
