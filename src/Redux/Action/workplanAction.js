@@ -469,6 +469,9 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
     const finalLocation = !!workplanState?.selectedLocation.length
       ? workplanState?.selectedLocation.reduce((f, s) => `${f},${s}`)
       : undefined;
+    const finalVehicle = !!workplanState?.selectedVechile.length
+      ? workplanState?.selectedVechile.reduce((f, s) => `${f},${s}`)
+      : undefined;
     console.log("workplanState", workplanState?.selectedWorkplan)
     if (isEmpty(workplanState?.selectedWorkplan)) {
       const { data } = await axios.post(`/api/work_plan/create`, {
@@ -476,6 +479,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         "container_id": finalWorkplan ? finalWorkplan : undefined,
         "zone_list": finalZone ? finalZone : undefined,
         "city_list": finalCity ? finalCity : undefined,
+        "vehicle_list": finalVehicle ? finalVehicle : undefined,
         "location_list": finalLocation ? finalLocation : undefined,
         "start_date": workplanState?.start_date,
         "start_time": `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
@@ -687,25 +691,3 @@ export const fetchDriverListSuccess = (data) => ({
   payload: data
 });
 
-export const onFetchDriverContainer = () => async (dispatch, getState) => {
-  try {
-    dispatch(fetchDriverContainerStart());
-
-    const { data } = await axios.get(`api/container/list/${150}`)
-    dispatch(fetchDriverContainerSuccess(data));
-
-  } catch (error) {
-    dispatch(fetchDriverContainerFail(error))
-  }
-}
-export const fetchDriverContainerStart = (data) => ({
-  type: FETCH_DRIVER_CONTAINER,
-});
-export const fetchDriverContainerFail = (data) => ({
-  type: FETCH_DRIVER_CONTAINER_FAIL,
-  payload: data
-});
-export const fetchDriverContainerSuccess = (data) => ({
-  type: FETCH_DRIVER_CONTAINER_SUCCESS,
-  payload: data
-});
