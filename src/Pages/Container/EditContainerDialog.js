@@ -42,7 +42,7 @@ export const EditContainerDialog = (props) => {
   const [customerGroups, setCustomerGroups] = useState(form?.customer);
   const [dayName, setDayName] = useState(form?.collection_day);
   const [vehicles, setVehicles] = useState(form?.vehicles);
-  const { getAllContainerType, allContainers } = useSelector(
+  const { allContainerType, allContainers } = useSelector(
     (state) => state.containerReducer
   );
   const { allVehicle } = useSelector((state) => state.fleetReducer);
@@ -284,7 +284,7 @@ export const EditContainerDialog = (props) => {
                     </Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={getAllContainerType}
+                      options={allContainerType?.results}
                       displayValue={"name"}
                       selectedValues={types}
                       onSelect={(data) => handleAssignTypes(data)}
