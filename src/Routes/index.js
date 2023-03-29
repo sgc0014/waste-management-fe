@@ -6,6 +6,7 @@ import loadable from '@loadable/component';
 import { fetchDefaultData, fetchFavoriteDashboard } from '../Redux/Action/filterAction';
 import { fetchDefaultData as fetchMapDefaultData } from '../Redux/Action/mapAction';
 import { fetchDefaultData as fetchWorkplanDefaultData } from '../Redux/Action/workplanAction';
+import { onFetchDriverContainer } from '../Redux/Action/workplanDriverAction';
 
 
 import useSetFilterFromQuery from '../hooks/useSetFilterFromQuery';
@@ -84,6 +85,9 @@ const Workplan = loadable(() => import('../Pages/Workplan'));
 const Container = loadable(() => import("../Pages/Container"));
 const ContainerGroup = loadable(() => import("../Pages/ContainerGroup"));
 const ContainerType = loadable(() => import("../Pages/ContainerType"));
+const DriverLogin = loadable(() => import('../Pages/DriverLogin'));
+const DriverDashboard = loadable(() => import('../Pages/DriverDashboard'));
+
 
 
 
@@ -119,7 +123,10 @@ export default function RoutesWrapper() {
 
       }
 
-    } else {
+    } else if (router.pathname.includes('/driver-dashboard')) {
+
+      dispatch(onFetchDriverContainer())
+    } {
       if (isEmpty(destinations) && isEmpty(vechiles) && !loading && isLoggedIn) {
         dispatch(fetchFavoriteDashboard())
         console.log('router.pathname1', router.pathname.includes('/workplan'))
@@ -156,7 +163,7 @@ export default function RoutesWrapper() {
           <Route path="/object/properties" element={<ObjectsProperties />} />
           <Route path="/object/types" element={<ObjectsTypes />} />
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/workplan" element={<MapDashboard />} />
+          <Route path="/workplan" element={<Workplan />} />
           <Route path="/reports" element={<Reports />} />
           <Route path="/drivers" element={<Drivers />} />
           <Route path="/userdetails/:id" element={<UserDetails />} />
@@ -171,11 +178,16 @@ export default function RoutesWrapper() {
           <Route path="/container" element={<Container />} />
           <Route path="/containerGroup" element={<ContainerGroup />} />
           <Route path="/containerType" element={<ContainerType />} />
+          <Route path="/driver-login" element={<DriverLogin />} />
+          <Route path="/driver-dashboard" element={<DriverDashboard />} />
+
+
         </Route>
         <Route element={<PublicRoute isLoggedIn={isLoggedIn} />}>
           <Route index path="/" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
+
         </Route>
         <Route path="/user/verify/:id" element={<UserVerify />} />
         <Route path="/reset/password/:id" element={<UserVerify />} />

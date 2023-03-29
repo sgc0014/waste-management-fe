@@ -1,24 +1,26 @@
 import { Box } from '@mui/material';
-import Grid from '@mui/material/Grid';
-import _ from 'lodash';
-import React, { useState } from 'react';
+import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import CardOverview from '../../Components/ChartOverview';
 import LayoutContainer from '../../Containers/WorkplanLayout';
-import { setFilter } from '../../Redux/Action/filterAction';
-import BarChart from './components/BarChart';
-import MapBox from './components/MapBox';
+import Mapbox from './components/Mapbox1.1';
+import Preview from './components/previewWorkplan';
+
 
 
 function Dashboard() {
-  const dispatch = useDispatch();
-
-
-
+  const { showWorkplanRoute, selectedWorkplan } = useSelector(state => state.workplanReducer)
   return (
     <div>
       <LayoutContainer>
-        <Box></Box>
+        {
+          (selectedWorkplan && !showWorkplanRoute) ?
+
+            <Preview />
+            :
+            selectedWorkplan ? <Mapbox />
+              : ''
+
+        }
       </LayoutContainer>
     </div >
   );

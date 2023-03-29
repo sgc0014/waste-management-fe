@@ -1,7 +1,7 @@
 import moment from 'moment';
 import {
   FAVORITE_DASHBOARD_DELETE_START, FAVORITE_DASHBOARD_START,
-  FAVORITE_DASHBOARD_SUCCESS, FETCH_DEFAULT_DATA_FAIL, FETCH_DRIVER_LIST_FAIL, FETCH_DRIVER_LIST_START, FETCH_DRIVER_LIST_SUCCESS, FETCH_FAVORITE_DASHBOARD_START, FETCH_WORKPLAN_DEFAULT_DATA_START,
+  FAVORITE_DASHBOARD_SUCCESS, FETCH_DEFAULT_DATA_FAIL, FETCH_DRIVER_CONTAINER, FETCH_DRIVER_CONTAINER_FAIL, FETCH_DRIVER_CONTAINER_SUCCESS, FETCH_DRIVER_LIST_FAIL, FETCH_DRIVER_LIST_START, FETCH_DRIVER_LIST_SUCCESS, FETCH_FAVORITE_DASHBOARD_START, FETCH_WORKPLAN_DEFAULT_DATA_START,
   FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS,
   FETCH_WORKPLAN_FAIL,
   FETCH_WORKPLAN_START, FETCH_WORKPLAN_SUCCESS, REMOVE_WORKPLAN_FILTER_DATA, RESET_WORKPLAN_FILTER,
@@ -104,8 +104,64 @@ const initialState = {
       value: 'Offline'
     }
   ],
-  bestRoute: false
+  bestRoute: false,
+  showWorkplanRoute: false,
+  containerList:
+    [
+      {
+        location: {
+          lat: 31.783839,
+          lng: 34.636466
+        },
+        address: "Sderot Herzl 50, Ashdod",
+        id:
+          "Herzl 5"
+      },
+      {
+        location:
+        {
+          lat: 31.783876,
+          lng: 34.636606
+        },
+        address: "Sderot Herzl 40, Ashdod",
 
+        id:
+          "Herzl 4"
+      },
+      {
+        location:
+        {
+          lat: 31.8073,
+          lng: 34.650035
+        },
+        address: "Sderot Herzl 30, Ashdod",
+
+        id:
+          "Herzl 3"
+      },
+
+      {
+        location:
+        {
+          lat: 31.777084,
+          lng: 34.631703
+        },
+        address: "Sderot Herzl 20, Ashdod",
+
+        id:
+          "Herzl 2"
+      },
+      {
+        location:
+        {
+          lat: 31.778189,
+          lng: 34.63282
+        },
+        address: "Sderot Herzl 10, Ashdod",
+
+        id:
+          "Herzl 1"
+      }].reverse()
 };
 
 const workplanReducer = (state = initialState, action) => {
@@ -168,7 +224,7 @@ const workplanReducer = (state = initialState, action) => {
         ...initialState
 
       }
-
+    case FETCH_DRIVER_CONTAINER:
     case SAVE_WORKPLAN_START:
     case FETCH_WORKPLAN_START:
     case FETCH_WORKPLAN_DEFAULT_DATA_START:
@@ -230,6 +286,7 @@ const workplanReducer = (state = initialState, action) => {
     case SAVE_WORKPLAN_FAIL:
     case FETCH_WORKPLAN_FAIL:
     case WORKPLAN_DASHBOARD_DELETE_FAIL:
+    case FETCH_DRIVER_CONTAINER_FAIL:
 
       return {
         ...state,
@@ -263,6 +320,13 @@ const workplanReducer = (state = initialState, action) => {
       return {
         ...state,
         driverList:
+          action.payload,
+
+      }
+    case FETCH_DRIVER_CONTAINER_SUCCESS:
+      return {
+        ...state,
+        containerList:
           action.payload,
 
       }

@@ -12,6 +12,7 @@ import contractReducer from "./contractReducer";
 import filterReducer from "./filterReducer";
 import mapReducer from "./mapReducer";
 import workplanReducer from "./workplanReducer";
+import workplanDriverReducer from "./workplanDriverReducer";
 import containerReducer from "./ContainerReducer.js";
 import storage from "redux-persist/lib/storage";
 import { persistReducer } from "redux-persist";
@@ -36,7 +37,9 @@ const reducers = combineReducers({
   filterReducer,
   mapReducer,
   containerReducer,
-  workplanReducer
+  workplanReducer,
+  workplanDriverReducer,
+
 });
 
 const persistedReducer = persistReducer(persistConfig, reducers);

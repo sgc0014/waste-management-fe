@@ -1,7 +1,7 @@
 import _, { add, isEmpty, uniqBy } from 'lodash';
 
 import {
-  FETCH_DEFAULT_DATA_START, FETCH_DRIVER_LIST_FAIL, FETCH_DRIVER_LIST_START, FETCH_DRIVER_LIST_SUCCESS, FETCH_MAP_CITY_POLYGON,
+  FETCH_DEFAULT_DATA_START, FETCH_DRIVER_CONTAINER, FETCH_DRIVER_CONTAINER_FAIL, FETCH_DRIVER_CONTAINER_SUCCESS, FETCH_DRIVER_LIST_FAIL, FETCH_DRIVER_LIST_START, FETCH_DRIVER_LIST_SUCCESS, FETCH_MAP_CITY_POLYGON,
   FETCH_MAP_DEFAULT_DATA_FAIL,
   FETCH_MAP_DEFAULT_DATA_START,
   FETCH_MAP_DEFAULT_DATA_SUCCESS,
@@ -398,6 +398,7 @@ export const filterStart = (address) => async (dispatch, getState) => {
 };
 
 
+
 export const filterBegin = (updatedDriver) => {
   return {
     type: FILTER_MAP_START,
@@ -468,6 +469,9 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
     const finalLocation = !!workplanState?.selectedLocation.length
       ? workplanState?.selectedLocation.reduce((f, s) => `${f},${s}`)
       : undefined;
+    const finalVehicle = !!workplanState?.selectedVechile.length
+      ? workplanState?.selectedVechile.reduce((f, s) => `${f},${s}`)
+      : undefined;
     console.log("workplanState", workplanState?.selectedWorkplan)
     if (isEmpty(workplanState?.selectedWorkplan)) {
       const { data } = await axios.post(`/api/work_plan/create`, {
@@ -475,6 +479,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         "container_id": finalWorkplan ? finalWorkplan : undefined,
         "zone_list": finalZone ? finalZone : undefined,
         "city_list": finalCity ? finalCity : undefined,
+        "vehicle_list": finalVehicle ? finalVehicle : undefined,
         "location_list": finalLocation ? finalLocation : undefined,
         "start_date": workplanState?.start_date,
         "start_time": `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
@@ -484,6 +489,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         "containers_quote": workplanState?.containers_quote,
         "name": workplanState?.name ?? 'Workplan ' + workplanState?.workplanList.length,
         "type": workplanState?.type ?? "truck",
+        bestRoute: workplanState.bestRoute ?? false
 
       });
       dispatch(saveWorkplanSuccess(data))
@@ -517,8 +523,10 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         "disposal_city": final_disposal_city ? final_disposal_city : undefined,
         "disposal_vehicle": final_disposal_vehicle ? final_disposal_vehicle : undefined,
         "disposal_zone": final_disposal_zone ? final_disposal_zone : undefined,
-        "driver": workplanState?.driver?.id ?? "driver_001",
-        "container_alarm": workplanState?.container_alarm.join('') ?? "Offline"
+        "driver": Number(workplanState?.driver) ?? "driver_001",
+        "container_alarm": workplanState?.container_alarm.join('') ?? "Offline",
+        bestRoute: workplanState.bestRoute ?? false
+
       });
       dispatch(saveWorkplanSuccess({ ...data, edit: true }))
     }
@@ -682,3 +690,4 @@ export const fetchDriverListSuccess = (data) => ({
   type: FETCH_DRIVER_LIST_SUCCESS,
   payload: data
 });
+

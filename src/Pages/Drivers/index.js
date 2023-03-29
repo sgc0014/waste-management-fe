@@ -53,7 +53,7 @@ import validator from "validator";
 let PageSize = 10;
 
 function Drivers() {
-  const isExpired = !!(localStorage.getItem("is_expired") === "true");
+  const isExpired = !!(localStorage.getItem("is_expired") === "true") ;
   const dispatch = useDispatch();
   const browserLocation = useLocation();
   const { allCustomer } = useSelector((state) => state.userReducer);

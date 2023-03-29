@@ -273,6 +273,7 @@ const FavoriteSection = () => {
             .split(',') : []) ?? [],
         selectedLocation: (selectedWorkplan?.location_list ? selectedWorkplan?.location_list.split(',') : []) ?? [],
         selectedContainers: (selectedWorkplan?.container_id ? selectedWorkplan?.container_id.split(',') : []) ?? [],
+        selectedVehicle: (selectedWorkplan?.selectedVehicle ? selectedWorkplan?.selectedVehicle.split(',') : []) ?? [],
         "start_date": selectedWorkplan?.start_date ?? moment().format('YYYY-MM-DD'),
         "start_time": {
           hours: selectedWorkplan.start_time?.split(':')[0] ?? '12',
@@ -292,7 +293,7 @@ const FavoriteSection = () => {
         "disposal_zone": (selectedWorkplan?.disposal_zone
           ? selectedWorkplan?.disposal_zone
             .split(',') : []) ?? [],
-        "driver": selectedWorkplan?.driver ?? "driver_001",
+        "driver": selectedWorkplan?.driver ?? null,
         "container_alarm": (selectedWorkplan?.container_alarm ? [selectedWorkplan?.container_alarm] : ['Offline']) ?? "Offline"
 
       }))

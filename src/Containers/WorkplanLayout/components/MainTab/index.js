@@ -52,15 +52,7 @@ function MainTab({ toggleExpand, expand,
     setOpenFavModal(true)
     toggleExpand()
   }
-  const handleSaveWorkplan = (type = 'workplan') => {
-    dispatch(saveWorkplanSave(() => {
-      toast.success(type === 'workplan' ?
-        selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
-        :
-        'Workplan assigned successfully.'
-      )
-    }))
-  }
+
 
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -76,7 +68,19 @@ function MainTab({ toggleExpand, expand,
   const canBeOpen = open && Boolean(anchorEl);
   const id = canBeOpen ? 'transition-popper' : undefined;
 
+  const handleSaveWorkplan = (type = 'workplan') => {
+    dispatch(saveWorkplanSave(() => {
+      toast.success(type === 'workplan' ?
+        selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
+        :
+        'Workplan assigned successfully.'
+      )
+      if (type === 'assign') {
+        setOpen(false)
+      }
 
+    }))
+  }
   const clickAwayHandler = (e) => {
     console.log(e, e?.target?.parentElement.id)
     if (e?.target?.parentElement.id === 'assign' || e.target.id === 'assign') {
@@ -134,7 +138,7 @@ function MainTab({ toggleExpand, expand,
                 (!isEmpty(disposal_city) || !isEmpty(disposal_vehicle)) ? 'Assigned to Vehicle / City' : 'Assign to Vehicle / City'
                 :
                 type === 'container' ?
-                  (!isEmpty(driver)) ? 'Assigned to Driver' : 'Assign to Driver'
+                  driver ? 'Assigned to Driver' : 'Assign to Driver'
                   :
                   'Assign to Driver'}
             </Typography1>
@@ -269,7 +273,7 @@ function MainTab({ toggleExpand, expand,
                               <Typography fontSize={'14px'} color={'black'} >Assign Driver</Typography>
                             </InputLabel>
                             <FormControl >
-                              {console.log("driver", driver)}
+
                               <Autocomplete
                                 id="google-map-demo"
                                 sx={{ width: 300 }}
@@ -280,13 +284,13 @@ function MainTab({ toggleExpand, expand,
                                 autoComplete
                                 includeInputInList
                                 filterSelectedOptions
-                                value={driver ?? null}
+                                value={(driver ? driverList.find(el => el?.id === Number(driver)) : null) ?? null}
                                 noOptionsText="No driver"
                                 onClose={(e, reason) => {
                                 }}
                                 onChange={(event, newValue) => {
                                   dispatch(setWorkplanAllFilter({
-                                    driver: newValue
+                                    driver: newValue.id
                                   }))
 
 
@@ -331,7 +335,7 @@ function MainTab({ toggleExpand, expand,
           <FavoriteButton
             sx={{}}
             favoriteSelected={selectedWorkplan}
-            onClick={handleSaveWorkplan}
+            onClick={() => handleSaveWorkplan('workplan')}
             variant={'outlined'} color={'inherit'} startIcon={
               selectedWorkplan ? (
                 <FavoriteOutlined fontSize="small" />
