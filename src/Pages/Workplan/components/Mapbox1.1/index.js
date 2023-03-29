@@ -309,7 +309,7 @@ export default function Index() {
   // }
 
   React.useEffect(() => {
-    if (showWorkplanRoute) {
+    if (showWorkplanRoute && polygonsList) {
 
       setRoutePolygon(polygonsList)
       const lineCoord1 = getDirectionCoord(

@@ -39,11 +39,14 @@ const SourceComponent = ({
   const handleAddVechile = (vechile, type) => {
     if (type === 'container') {
       dispatch(setWorkplanAllFilter({
-        selectedContainers: [...selectedContainers, vechile]
+        selectedContainers: [...selectedContainers, vechile],
+        selectedVechile: []
+
       }))
     } else {
       dispatch(setWorkplanAllFilter({
-        selectedVechile: [...selectedVechile, vechile]
+        selectedVechile: [...selectedVechile, vechile],
+        selectedContainers: []
       }))
     }
 
@@ -71,7 +74,7 @@ const SourceComponent = ({
   const handleSelectAll = (type) => {
     if (type === 'container' && selectedContainers.length !== containers.length) {
       dispatch(setWorkplanAllFilter({
-        selectedContainers: containers.map(el => el?.name ?? el)
+        selectedContainers: containers.map(el => el?.name ?? el),
       }))
     } else {
       dispatch(setWorkplanAllFilter({

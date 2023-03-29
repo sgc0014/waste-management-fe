@@ -67,6 +67,7 @@ import { handleChangeSidebar } from "../../Redux/Action/uiAction";
 import NavigateLogo from "../../../src/assets/images/nav.svg";
 import { Box, Typography, Button as MuiButton } from "@mui/material";
 import RoutePoint from "./components/RoutePoint";
+import { updateDriverContainerStart } from "../../Redux/Action/workplanDriverAction";
 
 function useOutsideAlerter(ref, setState) {
   React.useEffect(() => {
@@ -91,7 +92,7 @@ const SideBar = () => {
   const myPorfileRef = useRef(null);
   const { showSidebar = false } = useSelector((state) => state.uiReducer);
   const { AuthData, userProfile } = useSelector((state) => state.authReducer);
-  const { containerList } = useSelector((state) => state.workplanReducer);
+  const { containerList, navigate: navigateState } = useSelector((state) => state.workplanDriverReducer);
   const { profile_image } = AuthData || {};
   const {
     showAddNewContract,
@@ -1306,13 +1307,20 @@ const SideBar = () => {
                                 <Typography fontSize={'small'} textTransform={'uppercase'} variant="body2" >
                                   today workplan  |  5 STOPS</Typography>
                               </Box>
-                              <MuiButton
-                                color={'success'}
-                                variant={'contained'}
-                                sx={{ borderRadius: '40px' }}
-                                endIcon={<img src={NavigateLogo} alt={'nav'} />}>
-                                Navigate
-                              </MuiButton>
+                              {navigateState === false &&
+                                <MuiButton
+                                  color={'success'}
+                                  variant={'contained'}
+                                  sx={{ borderRadius: '40px' }}
+                                  disabled={navigateState}
+                                  onClick={() => {
+                                    dispatch(updateDriverContainerStart({
+                                      navigate: true
+                                    }))
+                                  }}
+                                  endIcon={<img src={NavigateLogo} alt={'nav'} />}>
+                                  Navigate
+                                </MuiButton>}
                               <Box mt={'20px'} display={'flex'} flexDirection={'column'} gap={'5px'}>
                                 {
                                   containerList.map((container, index) => (

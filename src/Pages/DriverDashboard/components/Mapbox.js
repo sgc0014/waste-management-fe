@@ -9,6 +9,7 @@ import Typography from '@mui/material/Typography';
 import moment from 'moment';
 import * as React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import axios from '../../../axiosConfig';
 
 import {
   Autocomplete,
@@ -202,15 +203,13 @@ const CustomMarker = (props) => {
 
 export default function MapBox() {
   const dispatch = useDispatch();
-  const { containerList } = useSelector(state => state.workplanReducer)
+  const { containerList, plate_id, navigate } = useSelector((state) => state.workplanDriverReducer);
 
   const [zoom, setZoom] = React.useState(6);
   const [center, setCenter] = React.useState({
     lat: 32.0879994,
     lng: 34.7622266
   });
-  const [allMarkers, setAllMarkers] = React.useState([]);
-  const [selectedMarker, setSelectedMarker] = React.useState(null);
 
   const [route, setRoute] = React.useState([]);
   const [routePolygon, setRoutePolygon] = React.useState([]);
@@ -224,19 +223,49 @@ export default function MapBox() {
   });
 
   const [map, setMap] = React.useState(null);
+  const [vehiclePosition, setVehiclePosition] = React.useState(null);
+
 
   const onLoad = (map) => {
-
-
     setMap(map);
   };
 
+
+
+
   React.useEffect(() => {
-    if (isLoaded && map !== null) {
+    let interval;
+    if (!!plate_id.length) {
+      // if (newVechiles.length === 0) {
+      //   dispatch(fetchVssPlateDataStart())
+      // }
+      interval = setInterval(async () => {
+        let responses = []
 
+        plate_id.map((v) => {
+          const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
+          responses.push(response)
 
+        })
+
+        let final = await Promise.all(responses);
+        const finalVechile = final.map(el => el?.data)
+
+        setVehiclePosition(prev => {
+          return plate_id.map((el, i) => {
+            const data = finalVechile[i];
+            return {
+              name: el,
+              ...data,
+            }
+          })
+        }
+        )
+      }, 5000);
     }
-  }, [isLoaded, map,]);
+
+    return () => clearInterval(interval); // This represents the unmount function, in which you need to clear your interval to prevent memory leaks.
+  }, [plate_id])
 
   const onUnmount = (map) => {
     setMap(null);
@@ -265,7 +294,7 @@ export default function MapBox() {
 
 
     }
-  }, [containerList])
+  }, [containerList, navigate])
 
   const getDirectionCoord = (formattedMapRoute) => {
     var routeCoord = []
@@ -293,13 +322,22 @@ export default function MapBox() {
       // Service options
 
       // Send request
-      directionsService.route({
+      let directionsConfig = {
         origin: start,
         destination: end,
         waypoints: waypoints,
         travelMode: window.google.maps.TravelMode.DRIVING,
-        optimizeWaypoints: true
+        optimizeWaypoints: true,
 
+      }
+      if (navigate) {
+        directionsConfig['drivingOptions'] = {
+          departureTime: new Date(Date.now() + 1),  // for the time N milliseconds from now.
+          trafficModel: 'optimistic'
+        };
+      }
+      directionsService.route({
+        ...directionsConfig
       },
 
         (result, status) => {
@@ -313,7 +351,7 @@ export default function MapBox() {
           if (status === window.google.maps.DirectionsStatus.OK) {
             const overViewCoords = result.routes[0].overview_path;
             console.log('overViewCoords', overViewCoords);
-            setRoute(...route, overViewCoords)
+            setRoute(overViewCoords)
           } else {
             console.warn(`error fetching directions ${status}`);
           }
@@ -322,7 +360,9 @@ export default function MapBox() {
     console.log('lineCoord', routeCoord)
     return routeCoord
   }
-
+  const lineSymbol = {
+    path: window.google.maps.SymbolPath.FORWARD_CLOSED_ARROW,
+  };
   return (
     <Box>
 
@@ -523,6 +563,7 @@ export default function MapBox() {
                     strokeColor: '#7854C2',
                     strokeOpacity: 1,
                     strokeWeight: 7,
+
                   }}
                 />}
 
