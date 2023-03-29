@@ -11,7 +11,6 @@ import { toast } from "react-toastify";
 import { addCity } from "../../Redux/Action/cityAction";
 import { validateCityDetails } from "../../helpers/Validation";
 import { translate } from "../../helpers/common";
-import axios from "../../axiosConfig";
 
 export const AddCityModal = ({ visibility, onHide }) => {
   const dispatch = useDispatch();
@@ -34,40 +33,26 @@ export const AddCityModal = ({ visibility, onHide }) => {
     const cityVal = event.target.value;
     setCityLocation(cityVal);
     if (cityVal !== "") {
-      // fetch(
-      //   `https://nominatim.openstreetmap.org/search.php?q=${cityVal}&polygon_geojson=1&format=json`
-      // )
-      //   .then((res) => res.json())
-      //   .then((json) => {
-      //     let filterGeoJsonType = json.filter(function (data) {
-      //       return (
-      //         data.geojson.type === "MultiPolygon" ||
-      //         data.geojson.type === "Polygon"
-      //       );
-      //     });
-      //     console.log("lol test 1",json)
-      //     setAutocompleteList(filterGeoJsonType);
-      //   });
-      axios.get(`city/getCityRecord/${cityVal}/`)
-        .then((result) => {
-          const filterGeoJsonType = result?.data?.results || []
-          // const cityData = result.data.results
-          // cityData.forEach((data) => {
-          //  if((data?.city_coordinates?.geojson?.type === "MultiPolygon" || data?.city_coordinates?.geojson?.type === "Polygon")){
-          //          filterGeoJsonType.push(data?.city_coordinates)
-          //  }}
-          // );
-          setAutocompleteList(filterGeoJsonType || []);
+      fetch(
+        `https://nominatim.openstreetmap.org/search.php?q=${cityVal}&polygon_geojson=1&format=json`
+      )
+        .then((res) => res.json())
+        .then((json) => {
+          let filterGeoJsonType = json.filter(function (data) {
+            return (
+              data.geojson.type === "MultiPolygon" ||
+              data.geojson.type === "Polygon"
+            );
+          });
+          setAutocompleteList(filterGeoJsonType);
         });
     }
   };
   const addMarkerToMap = (data) => {
     setCityLocation(data?.display_name);
     setAutocompleteList([]);
-    axios.post(`/city/getCityPolygon/`,{city_name: data?.display_name})
-    .then((result) => {
-    setselectedOption(result?.data?.result?.city_coordinates);
-    })
+    // setCityCoords(coords);
+    setselectedOption(data);
   };
 
   const handleSaveCity = () => {
@@ -116,7 +101,7 @@ export const AddCityModal = ({ visibility, onHide }) => {
               onChange={(e) => handleCityName(e)}
               value={CityLocation}
             />
-            {AutocompleteList.length > 0  && selectedOption?.display_name !== CityLocation ? (
+            {AutocompleteList.length > 0 && selectedOption?.display_name !== CityLocation ? (
               <div className="dropdowndiv">
                 <ul className="dropdowndivul">
                   {AutocompleteList.map((todo) => {

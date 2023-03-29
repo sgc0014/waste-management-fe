@@ -15,7 +15,13 @@ import {
   GET_CONTAINER_SHAPE,
   ALL_CONTAINER_TYPE,
   ALL_CONTAINER_USER,
-  ALL_CONTAINER_TYPE_USER
+  ALL_CONTAINER_TYPE_USER,
+  ALL_CONTAINER_GROUP,
+  Add_CONTAINER_GROUP,
+  REMOVE_CONTAINER_GROUP,
+  UPDATE_CONATINER_GROUP,
+  ALL_CONTAINER_GROUP_USER,
+  ALL_CONTAINER,
 } from "../Action/types";
 
 const initialState = {
@@ -31,7 +37,10 @@ const initialState = {
   customers: [],
   allContainerType: {},
   allContainerUser: [],
-  allContainerTypeUser: []
+  allContainerTypeUser: [],
+  allContainerGroup: [],
+  allContainerGroupUser: [],
+  allContainersLimited: []
 };
 
 const containerReducer = (state = initialState, action) => {
@@ -177,12 +186,73 @@ const containerReducer = (state = initialState, action) => {
         ...state,
         allContainerUser: action.payload,
       };
-    
+
     case ALL_CONTAINER_TYPE_USER:
       return {
         ...state,
         allContainerTypeUser: action.payload,
+      };
+
+    case ALL_CONTAINER_GROUP:
+      return {
+        ...state,
+        allContainerGroup: action.payload,
+      };
+
+    case Add_CONTAINER_GROUP:
+      const isMultipleContainerGroup = Array.isArray(action.payload);
+      const containerGroupData = isMultipleContainerGroup
+        ? [...action.payload]
+        : [action.payload];
+      return {
+        ...state,
+        allContainerGroup: [...state.allContainerGroup, ...containerGroupData],
+      };
+
+    case REMOVE_CONTAINER_GROUP:
+      const removeIsMultipleContainerGroup = Array.isArray(action.payload);
+      let updatedContainerGroupValue = [];
+      if (removeIsMultipleContainerGroup) {
+        state.allContainerGroup?.map((item) => {
+          if (!action.payload.includes(item?.id)) {
+            updatedContainerGroupValue.push(item);
+          }
+        });
+      } else {
+        updatedContainerGroupValue = state.allContainerGroup?.filter((item) => {
+          return item?.id !== action.payload;
+        });
       }
+      return {
+        ...state,
+        allContainerGroup: updatedContainerGroupValue,
+      };
+
+    case UPDATE_CONATINER_GROUP:
+      const newValueContainerGroup = action.payload;
+      const newDataContainerGroup = state.allContainerGroup?.map((item) => {
+        if (item.id === newValueContainerGroup.id)
+          return newValueContainerGroup;
+        else {
+          return item;
+        }
+      });
+      return {
+        ...state,
+        allContainerGroup: newDataContainerGroup,
+      };
+
+    case ALL_CONTAINER_GROUP_USER:
+      return {
+        ...state,
+        allContainerGroupUser: action.payload,
+      };
+
+    case ALL_CONTAINER:
+      return {
+        ...state,
+        allContainersLimited: action.payload,
+      };
 
     default:
       return state;

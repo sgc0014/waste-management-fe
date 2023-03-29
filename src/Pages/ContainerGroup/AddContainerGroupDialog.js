@@ -1,4 +1,93 @@
+import { useState } from "react";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  addContainerGroup,
+  getAllContainerGroup,
+} from "../../API/Container/ContainerGroup";
+import { toast } from "react-toastify";
+import { ALL_CONTAINER_GROUP } from "../../Redux/Action/types";
+import { validateContainerGroupDetails } from "../../helpers/Validation";
+
 export const AddContainerGroupDialog = (props) => {
+  const [form, setForm] = useState({name: "", work_plan: []});
+  const dispatch = useDispatch();
+  const { allWorkPlan, allContainersLimited } = useSelector(
+    (state) => state.containerReducer
+  );
+  const [workPlan, setWorkPlan] = useState([]);
+  const [containerGroups, setContainerGroups] = useState([]);
+  const onHandleChange = (name, value) => {
+    setForm({ ...form, [name]: value });
+  };
+  const [disableSave, setDisableSave] = useState(false);
+  const handleAssignWorkPlan = (selectedWorkPlanList = []) => {
+    setWorkPlan(selectedWorkPlanList);
+
+    const WorkPlanIds = selectedWorkPlanList.map(
+      (selectedWorkPlanDetails) => selectedWorkPlanDetails.id
+    );
+    setForm({ ...form, ["work_plan"]: WorkPlanIds[0] });
+  };
+  const handleAssignContainer = (selectedContainerList = []) => {
+    setContainerGroups(selectedContainerList);
+
+    const containerIds = selectedContainerList?.map((item) => item.id);
+    setForm({ ...form, ["containers"]: containerIds });
+  };
+
+  const getAllContainerGroupList = (page) => {
+    getAllContainerGroup(1, 10)
+      .then((response) => {
+        dispatch({
+          type: ALL_CONTAINER_GROUP,
+          payload: response?.data?.results,
+        });
+      })
+      .catch((error) => {
+        toast.error("Something went wrong. Please try again!!");
+      });
+  };
+  const resetForm = () => {
+    setForm({
+      name: "",
+      // capacity: "",
+      description: "",
+    });
+    setContainerGroups([]);
+    setWorkPlan([]);
+    setDisableSave(false);
+  };
+
+  const onHandleSubmit = async (type) => {
+    console.log("form--->",form);
+    const validationStatus = await validateContainerGroupDetails(form);
+    if (validationStatus) {
+      setDisableSave(true);
+      addContainerGroup(form)
+        .then(async (response) => {
+          await getAllContainerGroupList();
+          toast.success("Successfully Container group added!!");
+          if (type === "save") {
+            setForm({});
+            props?.onHide();
+          } else {
+            resetForm();
+          }
+        })
+        .catch((err) => {
+          setDisableSave(false);
+          toast.error(
+            (Object.keys(err?.response?.data)[0] === "detail"
+              ? err?.response?.data?.detail
+              : Object.keys(err?.response?.data)[0] +
+                ": " +
+                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+              "Something went wrong. Please try again!!"
+          );
+        });
+    }
+  };
   return (
     <div
       role="dialog"
@@ -23,28 +112,31 @@ export const AddContainerGroupDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="zone-type-name">
                     <label className="form-label" for="">
-                      Container Group Name <span className="require-star">*</span>{" "}
+                      Container Group Name{" "}
+                      <span className="require-star">*</span>{" "}
                     </label>
                     <input
                       placeholder="Name Here"
-                      type="name"
+                      type="text"
+                      name="name"
                       id=""
                       className="form-control"
-                      value="Name Here"
+                      onChange={(e) =>
+                        onHandleChange(e.target.name, e.target.value)
+                      }
+                      value={form?.name}
                     />
                   </div>
                 </div>
                 <div className="col-lg-12">
-                  <label className="form-label">Assign Customer(s)</label>
-                  <div className="CustomMultiSelect_custom_select_box__Dw+CY">
-                    <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
-                    <input
-                      placeholder="Select"
-                      type="text"
-                      className="CustomMultiSelect_custom_select_input__N-hNZ form-control"
-                      value=""
-                    />
-                  </div>
+                  <label className="form-label">Assign Container(s)</label>
+                  <CustomMultiSelect
+                    options={allContainersLimited?.results}
+                    displayValue={"container_id"}
+                    selectedValues={containerGroups}
+                    onSelect={(data) => handleAssignContainer(data)}
+                    onRemove={(data) => handleAssignContainer(data)}
+                  />
                 </div>
                 <div className="col-lg-12">
                   <div className="mb-3">
@@ -56,9 +148,12 @@ export const AddContainerGroupDialog = (props) => {
                         placeholder="Short Description Here (50 words)"
                         id="floatingTextarea2"
                         className="form-control"
-                      >
-                        gnfgnf
-                      </textarea>
+                        name="description"
+                        onChange={(e) =>
+                          onHandleChange(e.target.name, e.target.value)
+                        }
+                        value={form?.description}
+                      ></textarea>
                       <label for="floatingTextarea2"></label>
                     </div>
                   </div>
@@ -70,15 +165,14 @@ export const AddContainerGroupDialog = (props) => {
                     <label className="form-label" for="">
                       Select Workplan<span className="require-star">*</span>{" "}
                     </label>
-                    <div className="CustomMultiSelect_custom_select_box__Dw+CY">
-                      <input
-                        placeholder="Select Workplant"
-                        type="text"
-                        id=""
-                        className=" form-control"
-                        value=""
-                      />
-                    </div>
+                    <CustomMultiSelect
+                      singleSelect
+                      options={allWorkPlan}
+                      displayValue={"title"}
+                      selectedValues={workPlan}
+                      onSelect={(data) => handleAssignWorkPlan(data)}
+                      onRemove={(data) => handleAssignWorkPlan(data)}
+                    />
                   </div>
                 </div>
               </div>
@@ -95,10 +189,20 @@ export const AddContainerGroupDialog = (props) => {
               </button>
             </div>
             <div className="model-footer-right">
-              <button type="button" className="btn-outline btn">
+              <button
+                type="button"
+                className="btn-outline btn"
+                disabled={disableSave}
+                onClick={() => onHandleSubmit("save&another")}
+              >
                 Save & Add Another
               </button>
-              <button type="button" className="btn-fill btn">
+              <button
+                type="button"
+                className="btn-fill btn"
+                onClick={() => onHandleSubmit("save")}
+                disabled={disableSave}
+              >
                 Save
               </button>
             </div>

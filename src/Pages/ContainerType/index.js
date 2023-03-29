@@ -120,9 +120,8 @@ const Test = () => {
     const positionId = position.length > 0 ? position[0]?.id : "";
     const shapeId = shape.length > 0 ? shape[0]?.id : "";
     const manufactureId = manufacture.length > 0 ? manufacture[0]?.id : "";
-    getAllContainer(
+    getAllContainerTypeList(
       1,
-      10,
       customerIds.join(","),
       positionId,
       shapeId,
@@ -130,27 +129,17 @@ const Test = () => {
       createdBy,
       debouncedSearch
     )
-      .then((response) => {
-        dispatch({
-          type: GET_ALL_CONTAINER_TYPE_SUCCESS,
-          payload: response?.data?.results,
-        });
-        setTotalLengthContainer(response?.data?.total);
-      })
-      .catch((error) => {
-        toast.error("Something went wrong. Please try again!!");
-      });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch]);
 
   useEffect(() => {
-    getAllContainerTypeList();
-    dispatch(getAllCustomerNamesList());
+    // getAllContainerTypeList();
     !Object.keys(AllCustomer)?.includes("results") &&
       dispatch(allCustomersList());
   }, []);
-  const getAllContainerTypeList = (page) => {
-    getAllContainer(page ?? currentPage, 10)
+
+  const getAllContainerTypeList = (page, customerIds, positionId, shapeId, manufactureId, createdBy, debouncedSearch) => {
+    getAllContainer(page ?? currentPage, 10, customerIds, positionId, shapeId, manufactureId, createdBy, debouncedSearch)
       .then((response) => {
         dispatch({
           type: GET_ALL_CONTAINER_TYPE_SUCCESS,

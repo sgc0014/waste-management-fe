@@ -1,18 +1,6 @@
-import React, { useEffect, useLayoutEffect, useState } from "react";
-import {
-  Button,
-  Col,
-  Container,
-  Dropdown,
-  Form,
-  Nav,
-  Row,
-  Table,
-} from "react-bootstrap";
-import { BiSearch } from "react-icons/bi";
-import { HiFilter } from "react-icons/hi";
+import React, { useEffect, useState } from "react";
+import { Button, Col, Container, Dropdown, Row } from "react-bootstrap";
 import { CustomizedButton, Header } from "../../Components/index.js";
-
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomPagination from "../../CustomPagination.js";
 import { CheckIsItAccessible } from "../../Helper.js";
@@ -48,18 +36,9 @@ import {
   getAllContainer,
   getContainerTypeLimited,
 } from "../../API/Container/ContainerType.js";
-import {
-  getAllCities,
-  getAllCitiesWithLimitedData,
-} from "../../Redux/Action/cityAction.js";
-import {
-  getAllZonesWithLimitedData,
-  getZoneList,
-} from "../../Redux/Action/zoneAction.js";
-import {
-  getAllLocationWithLimitedData,
-  getLocationDetail,
-} from "../../Redux/Action/locationAction.js";
+import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
+import { getAllZonesWithLimitedData } from "../../Redux/Action/zoneAction.js";
+import { getAllLocationWithLimitedData } from "../../Redux/Action/locationAction.js";
 import {
   allCustomersList,
   getAllCustomerNamesList,
@@ -67,7 +46,6 @@ import {
 import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
 import DeleteAllContainerModal from "./DeleteAllContainerModal.js";
 import { CSVModule } from "../../Components/CSV/CSVModule.js";
-import { initial } from "lodash";
 import { translate } from "../../helpers/common.js";
 import { FilterContainerDialog } from "./FilterContainerDialog.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
@@ -86,7 +64,14 @@ const ContainerList = () => {
   const [selectedContainer, setSelectedContainer] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalLengthContainer, setTotalLengthContainer] = useState(0);
-  const { allContainers } = useSelector((state) => state.containerReducer);
+  const {
+    allContainers,
+    allContainerType,
+    allContainerUser,
+    allOperationalStatus,
+    allWorkPlan,
+    allWasteFractions,
+  } = useSelector((state) => state.containerReducer);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState([]);
   const [selectedContainerType, setSelectedContainerType] = useState("");
@@ -99,103 +84,112 @@ const ContainerList = () => {
   const { Locations } = useSelector((state) => state.locationReducer);
   const debouncedSearch = useDebounce(searchString, 600);
   const { AllCustomer } = useSelector((state) => state.userReducer);
-
+  const { allVehicle } = useSelector((state) => state.fleetReducer);
   const [singleContainer, setSingleContainer] = useState({});
 
   const [initial, setInitial] = useState(false);
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
-  const getAllContainerList = (page) => {
-    getAllContainers(page ?? currentPage, 10)
+  const getAllContainerList = (
+    page,
+    customerIds,
+    selectedContainerType,
+    createdBy,
+    debouncedSearch
+  ) => {
+    getAllContainers(
+      page ?? currentPage,
+      10,
+      customerIds,
+      selectedContainerType,
+      createdBy,
+      debouncedSearch
+    )
       .then((response) => {
+        setInitial(true);
         dispatch({
           type: GET_ALL_CONTAINER_SUCCESS,
           payload: response?.data?.results,
         });
-        setInitial(true);
         setTotalLengthContainer(response?.data?.total);
       })
       .catch((error) => {
         toast.error("Something went wrong. Please try again!!");
       });
   };
-  useEffect(() => {
-    getAllContainerList();
-  }, []);
+  // useEffect(() => {
+  //   getAllContainerList();
+  // }, []);
   useEffect(() => {
     if (initial) {
       !Object.keys(AllCustomer)?.includes("results") &&
         dispatch(allCustomersList());
-      getContainerTypeLimited()
-        .then((response) => {
-          dispatch({
-            type: ALL_CONTAINER_TYPE,
-            payload: response?.data,
+      !Object.keys(allContainerType)?.includes("results") &&
+        getContainerTypeLimited()
+          .then((response) => {
+            dispatch({
+              type: ALL_CONTAINER_TYPE,
+              payload: response?.data,
+            });
+          })
+          .catch((error) => {
+            toast.error("Something went wrong. Please try again!!");
           });
-        })
-        .catch((error) => {
-          toast.error("Something went wrong. Please try again!!");
-        });
-      getAllContainer()
-        .then((response) => {
-          dispatch({
-            type: GET_ALL_CONTAINER_TYPE_SUCCESS,
-            payload: response?.data?.results,
+      allContainerUser.length === 0 &&
+        getAllContainerUser()
+          .then((response) => {
+            dispatch({
+              type: ALL_CONTAINER_USER,
+              payload: response?.data?.results,
+            });
+          })
+          .catch((error) => {
+            toast.error("Something went wrong. Please try again!!");
           });
-        })
-        .catch((error) => {
-          toast.error("Something went wrong. Please try again!!");
-        });
-      getAllContainerUser()
-        .then((response) => {
-          dispatch({
-            type: ALL_CONTAINER_USER,
-            payload: response?.data?.results,
-          });
-        })
-        .catch((error) => {
-          toast.error("Something went wrong. Please try again!!");
-        });
       !Object.keys(Cities)?.includes("results") &&
         dispatch(getAllCitiesWithLimitedData());
       !Object.keys(Zones)?.includes("results") &&
         dispatch(getAllZonesWithLimitedData());
       !Object.keys(Locations)?.includes("results") &&
         dispatch(getAllLocationWithLimitedData());
-      getAllWasteFractions()
-        .then((response) => {
-          dispatch({
-            type: GET_ALL_WASTE_FRACTIONS_SUCCESS,
-            payload: response?.data?.results,
+      allWasteFractions?.length === 0 &&
+        getAllWasteFractions()
+          .then((response) => {
+            dispatch({
+              type: GET_ALL_WASTE_FRACTIONS_SUCCESS,
+              payload: response?.data?.results,
+            });
+          })
+          .catch((error) => {
+            toast.error("Something went wrong. Please try again!!");
           });
-        })
-        .catch((error) => {
-          toast.error("Something went wrong. Please try again!!");
-        });
-      getAllOerationalStatus()
-        .then((response) => {
-          dispatch({
-            type: GET_ALL_OPERATIONAL_STATUS_SUCCESS,
-            payload: response?.data?.results,
+      allOperationalStatus?.length === 0 &&
+        getAllOerationalStatus()
+          .then((response) => {
+            dispatch({
+              type: GET_ALL_OPERATIONAL_STATUS_SUCCESS,
+              payload: response?.data?.results,
+            });
+          })
+          .catch((error) => {
+            toast.error("Something went wrong. Please try again!!");
           });
-        })
-        .catch((error) => {
-          toast.error("Something went wrong. Please try again!!");
-        });
-      getAllWorkPlan()
-        .then((response) => {
-          dispatch({
-            type: GET_ALL_WORK_PLAN_SUCCESS,
-            payload: response?.data?.results,
+      allWorkPlan?.length === 0 &&
+        getAllWorkPlan()
+          .then((response) => {
+            dispatch({
+              type: GET_ALL_WORK_PLAN_SUCCESS,
+              payload: response?.data?.results,
+            });
+          })
+          .catch((error) => {
+            toast.error("Something went wrong. Please try again!!");
           });
-        })
-        .catch((error) => {
-          toast.error("Something went wrong. Please try again!!");
-        });
-      dispatch(getAllCustomerNamesList());
-      dispatch(getAllVehicles());
+      !Object.keys(allVehicle)?.includes("results") &&
+        dispatch(getAllVehicles());
     }
   }, [initial]);
+
   useEffect(() => {
     if (CheckboxList) {
       let checkeduserList = 0;
@@ -219,27 +213,14 @@ const ContainerList = () => {
   }, [CheckboxList]);
 
   useEffect(() => {
-    const customerIds = selectedCustomer.map(
-      (selectedWasteFractionsDetails) => selectedWasteFractionsDetails.id
+    const customerIds = selectedCustomer.map((item) => item.id);
+    getAllContainerList(
+      1,
+      customerIds.join(","),
+      selectedContainerType,
+      createdBy,
+      debouncedSearch
     );
-      getAllContainers(
-        1,
-        10,
-        customerIds.join(","),
-        selectedContainerType,
-        createdBy,
-        debouncedSearch
-      )
-        .then((response) => {
-          dispatch({
-            type: GET_ALL_CONTAINER_SUCCESS,
-            payload: response?.data?.results,
-          });
-          setFilterContainerDialogShow(false);
-        })
-        .catch((error) => {
-          toast.error("Something went wrong. Please try again!!");
-        });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch]);
 
@@ -363,6 +344,8 @@ const ContainerList = () => {
           payload: response?.data?.results,
         });
         setFilterContainerDialogShow(false);
+        setTotalLengthContainer(response?.data?.total);
+        setCurrentPage(1);
       })
       .catch((error) => {
         toast.error("Something went wrong. Please try again!!");
@@ -514,8 +497,8 @@ const ContainerList = () => {
                         </tr>
                       </thead>
                       <tbody>
-                        {allContainers?.map((item) => (
-                          <tr>
+                        {allContainers?.map((item, index) => (
+                          <tr key={index}>
                             <td>
                               <div className="table-check-box">
                                 <input

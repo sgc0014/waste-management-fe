@@ -588,5 +588,6 @@
   "Container_Lat": "Container Lat",
   "Container_Lng": "Container Lng",
   "Container_Type": "Container Type",
-  "Select_Container_Type": "Select Container Type"
+  "Select_Container_Type": "Select Container Type",
+  "Container": "Container"
 }
