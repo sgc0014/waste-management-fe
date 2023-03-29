@@ -134,7 +134,6 @@ const Test = () => {
 
   useEffect(() => {
     // getAllContainerTypeList();
-    dispatch(getAllCustomerNamesList());
     !Object.keys(AllCustomer)?.includes("results") &&
       dispatch(allCustomersList());
   }, []);
