@@ -2,10 +2,15 @@ import React, { useEffect, useState } from "react";
 import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
 import Vector from "../../assets/images/Vector.png";
 import { translate } from "../../helpers/common";
-import { Add_CONTAINER, DELETE_SINGLE_CONTAINER_SUCCESS, REMOVE_CONTAINER } from "../../Redux/Action/types";
+import {
+  Add_CONTAINER,
+  DELETE_SINGLE_CONTAINER_SUCCESS,
+  REMOVE_CONTAINER,
+} from "../../Redux/Action/types";
 import { DeleteSingleContainer } from "../../API/Container/Container";
 import { toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
+import { CheckIsItAccessible } from "../../Helper";
 export const ViewContainerDialog = (props) => {
   const dispatch = useDispatch();
   const data = props?.data;
@@ -13,9 +18,7 @@ export const ViewContainerDialog = (props) => {
     lat: data?.latitude,
     lng: data?.longitude,
   };
-   const { allContainers } = useSelector(
-     (state) => state.containerReducer
-   );
+  const { allContainers } = useSelector((state) => state.containerReducer);
   const address = data?.address;
   const geofenceRadius = data?.geofence_radius;
   const vehicle = [];
@@ -27,27 +30,27 @@ export const ViewContainerDialog = (props) => {
     customer.push(element?.customer_name);
   });
 
-    const handleDelete = () => {
-      let id = props?.data?.id;
-      const deletedData = allContainers?.find((item) => item?.id === id);
-      dispatch({ type: REMOVE_CONTAINER, payload: id });
-      DeleteSingleContainer(id)
-        .then((response) => {
-          dispatch({
-            type: DELETE_SINGLE_CONTAINER_SUCCESS,
-            payload: response?.data?.results,
-          });
-          toast.success("Container delete successfully!!");
-          props?.onHide();
-        })
-        .catch((error) => {
-          dispatch({
-            type: Add_CONTAINER,
-            payload: deletedData,
-          });
-          toast.error("Something went wrong. Please try again!!");
+  const handleDelete = () => {
+    let id = props?.data?.id;
+    const deletedData = allContainers?.find((item) => item?.id === id);
+    dispatch({ type: REMOVE_CONTAINER, payload: id });
+    DeleteSingleContainer(id)
+      .then((response) => {
+        dispatch({
+          type: DELETE_SINGLE_CONTAINER_SUCCESS,
+          payload: response?.data?.results,
         });
-    };
+        toast.success("Container delete successfully!!");
+        props?.onHide();
+      })
+      .catch((error) => {
+        dispatch({
+          type: Add_CONTAINER,
+          payload: deletedData,
+        });
+        toast.error("Something went wrong. Please try again!!");
+      });
+  };
 
   return (
     <div
@@ -260,21 +263,23 @@ export const ViewContainerDialog = (props) => {
                     />
                   </div>
                 </div>
-                <div className="col-lg-6">
-                  <div className="mb-3">
-                    <label className="form-label" for="">
-                      {translate("Linked_Customer(S)")}
-                    </label>
-                    <input
-                      placeholder=""
-                      type="name"
-                      readonly=""
-                      id=""
-                      className="form-control"
-                      value={customer?.toString()}
-                    />
+                {CheckIsItAccessible("assignCustomer", "customer") && (
+                  <div className="col-lg-6">
+                    <div className="mb-3">
+                      <label className="form-label" for="">
+                        {translate("Linked_Customer(S)")}
+                      </label>
+                      <input
+                        placeholder=""
+                        type="name"
+                        readonly=""
+                        id=""
+                        className="form-control"
+                        value={customer?.toString()}
+                      />
+                    </div>
                   </div>
-                </div>
+                )}
                 <div className="row">
                   <div className="col-lg-12">
                     <div className="working-schedule-text mt-3">

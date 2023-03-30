@@ -8,6 +8,7 @@ import {
 import { toast } from "react-toastify";
 import { ALL_CONTAINER_GROUP } from "../../Redux/Action/types";
 import { validateContainerGroupDetails } from "../../helpers/Validation";
+import { CheckIsItAccessible } from "../../Helper";
 
 export const AddContainerGroupDialog = (props) => {
   const [form, setForm] = useState({ name: "", work_plan: [] });
@@ -182,16 +183,18 @@ export const AddContainerGroupDialog = (props) => {
                     />
                   </div>
                 </div>
-                <div className="col-lg-12">
-                  <label className="form-label">Assign Customer(s)</label>
-                  <CustomMultiSelect
-                    options={AllCustomer?.results}
-                    displayValue={"customer_name"}
-                    selectedValues={customerGroups}
-                    onSelect={(data) => handleAssignCustomer(data)}
-                    onRemove={(data) => handleAssignCustomer(data)}
-                  />
-                </div>
+                {CheckIsItAccessible("assignCustomer", "customer") && (
+                  <div className="col-lg-12">
+                    <label className="form-label">Assign Customer(s)</label>
+                    <CustomMultiSelect
+                      options={AllCustomer?.results}
+                      displayValue={"customer_name"}
+                      selectedValues={customerGroups}
+                      onSelect={(data) => handleAssignCustomer(data)}
+                      onRemove={(data) => handleAssignCustomer(data)}
+                    />
+                  </div>
+                )}
               </div>
             </form>
           </div>
