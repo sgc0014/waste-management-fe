@@ -12,6 +12,10 @@ export const EditContainerGroupDialog = (props) => {
   const { allWorkPlan, allContainersLimited } = useSelector(
     (state) => state.containerReducer
   );
+  const [customerGroups, setCustomerGroups] = useState(
+    props?.singleContainerGroup?.customer
+  );
+  const { AllCustomer } = useSelector((state) => state.userReducer);
   const [workPlan, setWorkPlan] = useState([
     props?.singleContainerGroup?.work_plan,
   ]);
@@ -29,28 +33,44 @@ export const EditContainerGroupDialog = (props) => {
     );
     setForm({ ...form, ["work_plan"]: WorkPlanIds[0] });
   };
-   const handleAssignContainer = (selectedContainerList = []) => {
-     setContainerGroups(selectedContainerList);
+  const handleAssignContainer = (selectedContainerList = []) => {
+    setContainerGroups(selectedContainerList);
 
-     const containerIds = selectedContainerList?.map((item) => item.id);
-     setForm({ ...form, ["containers"]: containerIds });
-   };
+    const containerIds = selectedContainerList?.map((item) => item.id);
+    setForm({ ...form, ["containers"]: containerIds });
+  };
+
+  const handleAssignCustomer = (selectedCustomerList = []) => {
+    setCustomerGroups(selectedCustomerList);
+
+    const customerIds = selectedCustomerList?.map((item) => item.id);
+    setForm({ ...form, ["customer"]: customerIds });
+  };
+
   const onHandleSubmit = (e) => {
     e.preventDefault();
     const validationStatus = validateContainerGroupDetails(form);
     if (validationStatus) {
       let container = [];
-      if (form?.containers.includes("id")) {
+      if (form?.containers?.includes("id")) {
         form?.containers?.map((item) => container.push(item.id));
       } else {
         container = form?.containers;
       }
-      form.containers= containerGroups;
+      let customer = [];
+      if (form?.customer?.includes("id")) {
+        form?.customer?.map((item) => customer.push(item.id));
+      } else {
+        customer = form?.customer;
+      }
+
+      form.containers = containerGroups;
       const data = {
         name: form?.name,
         description: form?.description,
         work_plan: form?.work_plan?.id,
         containers: container,
+        customer: customer,
       };
       dispatch({
         type: UPDATE_CONATINER_GROUP,
@@ -99,8 +119,8 @@ export const EditContainerGroupDialog = (props) => {
           <div className="modal-body">
             <form className="">
               <div className="row">
-                <div className="col-lg-6">
-                  <div className="zone-type-name">
+                <div className="col-lg-12">
+                  <div className="mb-3">
                     <label className="form-label" for="">
                       Container Group Name{" "}
                       <span className="require-star">*</span>{" "}
@@ -149,8 +169,6 @@ export const EditContainerGroupDialog = (props) => {
                   </div>
                 </div>
 
-                <br />
-
                 <div className="col-lg-12">
                   <div className="mb-3 zone-type-created add-location-field">
                     <label className="form-label" for="">
@@ -165,6 +183,16 @@ export const EditContainerGroupDialog = (props) => {
                       onRemove={(data) => handleAssignWorkPlan(data)}
                     />
                   </div>
+                </div>
+                <div className="col-lg-12">
+                  <label className="form-label">Assign Customer(s)</label>
+                  <CustomMultiSelect
+                    options={AllCustomer?.results}
+                    displayValue={"customer_name"}
+                    selectedValues={customerGroups}
+                    onSelect={(data) => handleAssignCustomer(data)}
+                    onRemove={(data) => handleAssignCustomer(data)}
+                  />
                 </div>
               </div>
             </form>
