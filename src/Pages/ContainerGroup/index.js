@@ -388,24 +388,28 @@ const Test = () => {
                     </div>
                   ) : (
                     <div className="table-top-right">
-                      <CustomizedButton
-                        variant=""
-                        className="btn btn-opacity"
-                        onClick={() => {
-                          setAddContainerDialogShow(true);
-                        }}
-                        icon={addIconColor}
-                        name={"Add Container"}
-                      />
-                      <CustomizedButton
-                        variant=""
-                        className="btn btn-opacity"
-                        onClick={() => {
-                          setAddContainerDialogShow(true);
-                        }}
-                        icon={addIconColor}
-                        name={"Add Container Group"}
-                      />
+                      {CheckIsItAccessible("add", "container") && (
+                        <CustomizedButton
+                          variant=""
+                          className="btn btn-opacity"
+                          onClick={() => {
+                            setAddContainerDialogShow(true);
+                          }}
+                          icon={addIconColor}
+                          name={"Add Container"}
+                        />
+                      )}
+                      {CheckIsItAccessible("add", "containergroup") && (
+                        <CustomizedButton
+                          variant=""
+                          className="btn btn-opacity"
+                          onClick={() => {
+                            setAddContainerDialogShow(true);
+                          }}
+                          icon={addIconColor}
+                          name={"Add Container Group"}
+                        />
+                      )}
                     </div>
                   )}
                 </div>
@@ -491,7 +495,10 @@ const Test = () => {
                                     Action{" "}
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                    {CheckIsItAccessible("view", "location") ? (
+                                    {CheckIsItAccessible(
+                                      "view",
+                                      "containergroup"
+                                    ) ? (
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() => {
@@ -506,7 +513,7 @@ const Test = () => {
                                     )}
                                     {CheckIsItAccessible(
                                       "change",
-                                      "location"
+                                      "containergroup"
                                     ) ? (
                                       <Dropdown.Item
                                         href="#"
@@ -522,7 +529,7 @@ const Test = () => {
                                     )}
                                     {CheckIsItAccessible(
                                       "delete",
-                                      "location"
+                                      "containergroup"
                                     ) ? (
                                       <Dropdown.Item
                                         href="#"
