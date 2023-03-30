@@ -5,6 +5,7 @@ import { validateContainerGroupDetails } from "../../helpers/Validation";
 import { UPDATE_CONATINER_GROUP } from "../../Redux/Action/types";
 import { updateSingleContainerGroup } from "../../API/Container/ContainerGroup";
 import { toast } from "react-toastify";
+import { CheckIsItAccessible } from "../../Helper";
 
 export const EditContainerGroupDialog = (props) => {
   const dispatch = useDispatch();
@@ -52,16 +53,20 @@ export const EditContainerGroupDialog = (props) => {
     const validationStatus = validateContainerGroupDetails(form);
     if (validationStatus) {
       let container = [];
-      if (form?.containers?.includes("id")) {
-        form?.containers?.map((item) => container.push(item.id));
-      } else {
-        container = form?.containers;
+      if (form?.containers.length > 0) {
+        if (Object.keys(form?.containers[0])?.includes("id")) {
+          form?.containers?.map((item) => container.push(item.id));
+        } else {
+          container = form?.containers;
+        }
       }
       let customer = [];
-      if (form?.customer?.includes("id")) {
-        form?.customer?.map((item) => customer.push(item.id));
-      } else {
-        customer = form?.customer;
+      if (form?.customer.length > 0) {
+        if (Object.keys(form?.customer[0])?.includes("id")) {
+          form?.customer?.map((item) => customer.push(item.id));
+        } else {
+          customer = form?.customer;
+        }
       }
 
       form.containers = containerGroups;
@@ -184,16 +189,18 @@ export const EditContainerGroupDialog = (props) => {
                     />
                   </div>
                 </div>
-                <div className="col-lg-12">
-                  <label className="form-label">Assign Customer(s)</label>
-                  <CustomMultiSelect
-                    options={AllCustomer?.results}
-                    displayValue={"customer_name"}
-                    selectedValues={customerGroups}
-                    onSelect={(data) => handleAssignCustomer(data)}
-                    onRemove={(data) => handleAssignCustomer(data)}
-                  />
-                </div>
+                {CheckIsItAccessible("assignCustomer", "customer") && (
+                  <div className="col-lg-12">
+                    <label className="form-label">Assign Customer(s)</label>
+                    <CustomMultiSelect
+                      options={AllCustomer?.results}
+                      displayValue={"customer_name"}
+                      selectedValues={customerGroups}
+                      onSelect={(data) => handleAssignCustomer(data)}
+                      onRemove={(data) => handleAssignCustomer(data)}
+                    />
+                  </div>
+                )}
               </div>
             </form>
           </div>
