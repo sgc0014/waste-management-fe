@@ -53,16 +53,20 @@ export const EditContainerGroupDialog = (props) => {
     const validationStatus = validateContainerGroupDetails(form);
     if (validationStatus) {
       let container = [];
-      if (form?.containers?.includes("id")) {
-        form?.containers?.map((item) => container.push(item.id));
-      } else {
-        container = form?.containers;
+      if (form?.containers.length > 0) {
+        if (Object.keys(form?.containers[0])?.includes("id")) {
+          form?.containers?.map((item) => container.push(item.id));
+        } else {
+          container = form?.containers;
+        }
       }
       let customer = [];
-      if (form?.customer?.includes("id")) {
-        form?.customer?.map((item) => customer.push(item.id));
-      } else {
-        customer = form?.customer;
+      if (form?.customer.length > 0) {
+        if (Object.keys(form?.customer[0])?.includes("id")) {
+          form?.customer?.map((item) => customer.push(item.id));
+        } else {
+          customer = form?.customer;
+        }
       }
 
       form.containers = containerGroups;
