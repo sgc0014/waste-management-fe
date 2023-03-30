@@ -78,7 +78,8 @@ function What({
   }
   const handleHide = () => {
     dispatch(setWorkplanAllFilter({
-      showWorkplanRoute: false
+      showWorkplanRoute: false,
+      selectedWorkplan: null
     }))
   }
   return (

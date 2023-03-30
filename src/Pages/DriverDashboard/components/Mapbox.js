@@ -330,7 +330,6 @@ export default function MapBox() {
   const [selectedVehicle, setSelectedVehicle] = React.useState(null)
 
 
-  console.log('selectedVehicle', selectedVehicle, routePolygon)
 
   const { isLoaded } = useJsApiLoader({
     id: 'google-map-script',
@@ -376,6 +375,10 @@ export default function MapBox() {
         setSelectedVehicle(prev => {
           return plate_id.map((el, i) => {
             const data = finalVechile[i];
+            //ignore offline vehicle
+            if (data?.device_status && data?.device_status === 'offline') {
+              return null
+            }
             return {
               name: el,
               ...data,
@@ -393,12 +396,24 @@ export default function MapBox() {
 
           if (distance <= 10) {
             console.log('isVisited')
+            try {
+              const response = await axios1.post(`/api/container/update_container_stat`, {
+                "sensor_id": container?.sensor_id,
+                "driver_id": '150',
+                "plate_id": vehicle?.device_gps_data[0]?.deviceName
+              })
+              console.log('update_container_stat', response)
+            } catch (error) {
+              console.log("error while updating container")
+            }
+
+
 
           }
 
         }
 
-      }, 5000);
+      }, 3000);
     }
 
     return () => clearInterval(interval); // This represents the unmount function, in which you need to clear your interval to prevent memory leaks.
@@ -536,19 +551,30 @@ export default function MapBox() {
 
           if (status === window.google.maps.DirectionsStatus.OK) {
             const overViewCoords = result.routes[0].overview_path;
-            console.log('overViewCoords', overViewCoords);
             setRoute(overViewCoords)
           } else {
             console.warn(`error fetching directions ${status}`);
           }
         });
     }
-    console.log('lineCoord', routeCoord)
     return routeCoord
   }
   const lineSymbol = {
     path: window.google.maps.SymbolPath.FORWARD_CLOSED_ARROW,
   };
+
+  const handleToggleNavigate = () => {
+    if (navigate) {
+      dispatch(updateDriverContainerStart({
+        navigate: false
+      }))
+    } else {
+      dispatch(updateDriverContainerStart({
+        navigate: true
+      }))
+    }
+
+  }
   return (
     <Box>
 
@@ -585,11 +611,11 @@ export default function MapBox() {
                   Status:
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
-                  On Break
+                  {navigate ? 'On Route' : 'On Break'}
                 </Typography>
 
               </Box>
-              <Button variant={'contained'} color={'info'}>Resume</Button>
+              <Button onClick={handleToggleNavigate} variant={'contained'} color={'info'}>{navigate ? 'Pause for Break' : 'Resume'}</Button>
             </Box>
           </Grid>
           <Grid item xs={8}>
@@ -598,7 +624,7 @@ export default function MapBox() {
               <Box p={'5px 9px'} borderRadius={'6px'} sx={{ background: '#fff' }} display={'inline-flex'} gap={'15px'} alignItems={'center'}>
                 <img src={CalendarSvg} alt={'calendar'} />
                 <Typography variant="body2" color="text.secondary">
-                  Sunday 15 Aug 2022 - 09:56 p.m
+                  {moment().format('ddd D MMM YYYY - LT')}
                 </Typography>
 
 
