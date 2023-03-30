@@ -20,8 +20,8 @@ export const ViewContainerGroupDialog = (props) => {
           <div className="modal-body">
             <form className="">
               <div className="row">
-                <div className="col-lg-6">
-                  <div className="zone-type-name">
+                <div className="col-lg-12">
+                  <div className="mb-3">
                     <label className="form-label" for="">
                       Container Group Name{" "}
                       <span className="require-star">*</span>{" "}
@@ -88,6 +88,22 @@ export const ViewContainerGroupDialog = (props) => {
                     </div>
                   </div>
                 </div>
+                <div className="col-lg-12">
+                  <label className="form-label">Assign Customer(s)</label>
+                  <div className="model-customer-box">
+                    <ul>
+                      {props?.singleContainerGroup?.customer?.map(
+                        (row, key) => (
+                          <li key={key}>
+                            <span className="customer-list mb-1">
+                              {row.customer_name}
+                            </span>
+                          </li>
+                        )
+                      )}
+                    </ul>
+                  </div>
+                </div>
               </div>
             </form>
           </div>
@@ -102,7 +118,14 @@ export const ViewContainerGroupDialog = (props) => {
               </button>
             </div>
             <div className="model-footer-right">
-              <button type="button" className="btn-fill btn">
+              <button
+                type="button"
+                className="btn-fill btn"
+                onClick={() => {
+                  props?.onHide();
+                  props?.setEditContainerGroupDialogShow(true);
+                }}
+              >
                 Edit
               </button>
             </div>
