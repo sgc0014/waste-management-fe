@@ -33,13 +33,19 @@ import {
   ALL_CONTAINER_GROUP,
   ALL_CONTAINER_GROUP_USER,
   ALL_CONTAINER_TYPE,
+  ALL_CONTAINER_USER,
   Add_CONTAINER_GROUP,
+  GET_ALL_OPERATIONAL_STATUS_SUCCESS,
+  GET_ALL_WASTE_FRACTIONS_SUCCESS,
   GET_ALL_WORK_PLAN_SUCCESS,
   REMOVE_CONTAINER_GROUP,
   REMOVE_SINGLE_CONTAINER_GROUP_SUCCESS,
 } from "../../Redux/Action/types.js";
 import { allCustomersList } from "../../Redux/Action/userAction.js";
 import {
+  getAllContainerUser,
+  getAllOerationalStatus,
+  getAllWasteFractions,
   getAllWorkPlan,
   getContainerLimited,
 } from "../../API/Container/Container.js";
@@ -47,12 +53,18 @@ import DeleteAllContainerGroupDialog from "./DeleteAllContainerGroupDialog.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
 import { FilterContainerGroupDialog } from "./FilterContainerGroupDialog.js";
 import { getContainerTypeLimited } from "../../API/Container/ContainerType.js";
+import { AddContainerDialog } from "../Container/AddContainerDialog.js";
+import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
+import { getAllZonesWithLimitedData } from "../../Redux/Action/zoneAction.js";
+import { getAllLocationWithLimitedData } from "../../Redux/Action/locationAction.js";
+import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
 // import { getAllContainerGroup } from "../../API/Container/ContainerGroup.js";
 
 const Test = () => {
   const dispatch = useDispatch();
-  const [addContainerGroupDialogShow, setAddContainerDialogShow] =
+  const [addContainerGroupDialogShow, setAddContainerGroupDialogShow] =
     useState(false);
+  const [addContainerDialogShow, setAddContainerDialogShow] = useState(false);
   const [editContainerGroupDialogShow, setEditContainerGroupDialogShow] =
     useState(false);
   const [viewContainerGroupDialogShow, setViewContainerGroupDialogShow] =
@@ -70,9 +82,14 @@ const Test = () => {
   const [singleContainerGroup, setSingleContainerGroup] = useState({});
   const [CheckboxList, setCheckboxList] = useState([]);
   const [CheckboxListCount, setCheckboxListCount] = useState(0);
-  const { allWorkPlan, allContainersLimited } = useSelector(
-    (state) => state.containerReducer
-  );
+  const {
+    allContainerType,
+    allContainerUser,
+    allOperationalStatus,
+    allWorkPlan,
+    allWasteFractions,
+    allContainersLimited,
+  } = useSelector((state) => state.containerReducer);
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [deleteSelectedId, setDeleteSelectedId] = useState(null);
   const [SelectedContainerGroup, setSelectedContainerGroup] = useState([]);
@@ -81,6 +98,10 @@ const Test = () => {
   const [selectedCustomer, setSelectedCustomer] = useState([]);
   const [selectedContainer, setSelectedContainer] = useState([]);
   const [createdBy, setCreatedBy] = useState("");
+  const { Zones } = useSelector((state) => state.zoneReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
+  const { Locations } = useSelector((state) => state.locationReducer);
+  const { allVehicle } = useSelector((state) => state.fleetReducer);
 
   const handleSearch = (search) => {
     let value = search.toLowerCase();
@@ -297,6 +318,60 @@ const Test = () => {
         toast.error("Something went wrong. Please try again!!");
       });
   };
+  const onHandleAddContainerModalShow = () => {
+    setAddContainerDialogShow(true);
+    !Object.keys(allContainerType)?.includes("results") &&
+      getContainerTypeLimited()
+        .then((response) => {
+          dispatch({
+            type: ALL_CONTAINER_TYPE,
+            payload: response?.data,
+          });
+        })
+        .catch((error) => {
+          toast.error("Something went wrong. Please try again!!");
+        });
+    allContainerUser.length === 0 &&
+      getAllContainerUser()
+        .then((response) => {
+          dispatch({
+            type: ALL_CONTAINER_USER,
+            payload: response?.data?.results,
+          });
+        })
+        .catch((error) => {
+          toast.error("Something went wrong. Please try again!!");
+        });
+    !Object.keys(Cities)?.includes("results") &&
+      dispatch(getAllCitiesWithLimitedData());
+    !Object.keys(Zones)?.includes("results") &&
+      dispatch(getAllZonesWithLimitedData());
+    !Object.keys(Locations)?.includes("results") &&
+      dispatch(getAllLocationWithLimitedData());
+    allWasteFractions?.length === 0 &&
+      getAllWasteFractions()
+        .then((response) => {
+          dispatch({
+            type: GET_ALL_WASTE_FRACTIONS_SUCCESS,
+            payload: response?.data?.results,
+          });
+        })
+        .catch((error) => {
+          toast.error("Something went wrong. Please try again!!");
+        });
+    allOperationalStatus?.length === 0 &&
+      getAllOerationalStatus()
+        .then((response) => {
+          dispatch({
+            type: GET_ALL_OPERATIONAL_STATUS_SUCCESS,
+            payload: response?.data?.results,
+          });
+        })
+        .catch((error) => {
+          toast.error("Something went wrong. Please try again!!");
+        });
+    !Object.keys(allVehicle)?.includes("results") && dispatch(getAllVehicles());
+  };
   return (
     <LayoutContainer>
       <div className="congroup dashboard-view">
@@ -393,7 +468,7 @@ const Test = () => {
                           variant=""
                           className="btn btn-opacity"
                           onClick={() => {
-                            setAddContainerDialogShow(true);
+                            onHandleAddContainerModalShow();
                           }}
                           icon={addIconColor}
                           name={"Add Container"}
@@ -404,7 +479,7 @@ const Test = () => {
                           variant=""
                           className="btn btn-opacity"
                           onClick={() => {
-                            setAddContainerDialogShow(true);
+                            setAddContainerGroupDialogShow(true);
                           }}
                           icon={addIconColor}
                           name={"Add Container Group"}
@@ -576,10 +651,16 @@ const Test = () => {
               {/* Add New Container Group start */}
               {addContainerGroupDialogShow && (
                 <AddContainerGroupDialog
-                  onHide={() => setAddContainerDialogShow(false)}
+                  onHide={() => setAddContainerGroupDialogShow(false)}
                 />
               )}
               {/* Add New Container Group end */}
+              {addContainerDialogShow && (
+                <AddContainerDialog
+                  onHide={() => setAddContainerDialogShow(false)}
+                  setCurrentPage={setCurrentPage}
+                />
+              )}
               {/* ======================== */}
               {/* Edit Container Group start */}
               {editContainerGroupDialogShow && (
@@ -596,6 +677,9 @@ const Test = () => {
                 <ViewContainerGroupDialog
                   onHide={() => setViewContainerGroupDialogShow(false)}
                   singleContainerGroup={singleContainerGroup}
+                  setEditContainerGroupDialogShow={
+                    setEditContainerGroupDialogShow
+                  }
                 />
               )}
               {/*View Container Group end */}

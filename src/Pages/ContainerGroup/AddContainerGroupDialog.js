@@ -10,11 +10,13 @@ import { ALL_CONTAINER_GROUP } from "../../Redux/Action/types";
 import { validateContainerGroupDetails } from "../../helpers/Validation";
 
 export const AddContainerGroupDialog = (props) => {
-  const [form, setForm] = useState({name: "", work_plan: []});
+  const [form, setForm] = useState({ name: "", work_plan: [] });
   const dispatch = useDispatch();
   const { allWorkPlan, allContainersLimited } = useSelector(
     (state) => state.containerReducer
   );
+  const [customerGroups, setCustomerGroups] = useState([]);
+  const { AllCustomer } = useSelector((state) => state.userReducer);
   const [workPlan, setWorkPlan] = useState([]);
   const [containerGroups, setContainerGroups] = useState([]);
   const onHandleChange = (name, value) => {
@@ -34,6 +36,13 @@ export const AddContainerGroupDialog = (props) => {
 
     const containerIds = selectedContainerList?.map((item) => item.id);
     setForm({ ...form, ["containers"]: containerIds });
+  };
+
+  const handleAssignCustomer = (selectedCustomerList = []) => {
+    setCustomerGroups(selectedCustomerList);
+
+    const customerIds = selectedCustomerList?.map((item) => item.id);
+    setForm({ ...form, ["customer"]: customerIds });
   };
 
   const getAllContainerGroupList = (page) => {
@@ -60,7 +69,6 @@ export const AddContainerGroupDialog = (props) => {
   };
 
   const onHandleSubmit = async (type) => {
-    console.log("form--->",form);
     const validationStatus = await validateContainerGroupDetails(form);
     if (validationStatus) {
       setDisableSave(true);
@@ -109,8 +117,8 @@ export const AddContainerGroupDialog = (props) => {
           <div className="modal-body">
             <form className="">
               <div className="row">
-                <div className="col-lg-6">
-                  <div className="zone-type-name">
+                <div className="col-lg-12 mb-3">
+                  <div>
                     <label className="form-label" for="">
                       Container Group Name{" "}
                       <span className="require-star">*</span>{" "}
@@ -159,7 +167,6 @@ export const AddContainerGroupDialog = (props) => {
                   </div>
                 </div>
 
-                <br />
                 <div className="hide-option-preview col-lg-12">
                   <div className="mb-3 zone-type-created add-location-field">
                     <label className="form-label" for="">
@@ -174,6 +181,16 @@ export const AddContainerGroupDialog = (props) => {
                       onRemove={(data) => handleAssignWorkPlan(data)}
                     />
                   </div>
+                </div>
+                <div className="col-lg-12">
+                  <label className="form-label">Assign Customer(s)</label>
+                  <CustomMultiSelect
+                    options={AllCustomer?.results}
+                    displayValue={"customer_name"}
+                    selectedValues={customerGroups}
+                    onSelect={(data) => handleAssignCustomer(data)}
+                    onRemove={(data) => handleAssignCustomer(data)}
+                  />
                 </div>
               </div>
             </form>
