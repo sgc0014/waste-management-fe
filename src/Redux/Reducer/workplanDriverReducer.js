@@ -1,4 +1,5 @@
 import {
+  FETCH_DRIVER_CONTAINER,
   FETCH_DRIVER_CONTAINER_FAIL, FETCH_DRIVER_CONTAINER_SUCCESS,
   FETCH_DRIVER_LIST_SUCCESS,
   UPDATE_DRIVER_FILTER
@@ -7,7 +8,8 @@ import {
 const initialState = {
   navigate: false,
   containerList: [],
-  plate_id: ['65963701']
+  plate_id: ['65963701'],
+  loading: false
 
 };
 
@@ -17,6 +19,12 @@ const workplanDriverReducer = (state = initialState, action) => {
       return {
         ...state,
         ...action.payload
+      };
+
+    case FETCH_DRIVER_CONTAINER:
+      return {
+        ...state,
+        loading: true,
       };
     case FETCH_DRIVER_CONTAINER_FAIL:
       return {
