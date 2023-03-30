@@ -330,7 +330,6 @@ export default function MapBox() {
   const [selectedVehicle, setSelectedVehicle] = React.useState(null)
 
 
-  console.log('selectedVehicle', selectedVehicle, routePolygon)
 
   const { isLoaded } = useJsApiLoader({
     id: 'google-map-script',
@@ -393,12 +392,24 @@ export default function MapBox() {
 
           if (distance <= 10) {
             console.log('isVisited')
+            try {
+              const response = await axios1.post(`/api/container/update_container_stat`, {
+                "sensor_id": container?.sensor_id,
+                "driver_id": '150',
+                "plate_id": vehicle?.device_gps_data[0]?.deviceName
+              })
+              console.log('update_container_stat', response)
+            } catch (error) {
+              console.log("error while updating container")
+            }
+
+
 
           }
 
         }
 
-      }, 5000);
+      }, 3000);
     }
 
     return () => clearInterval(interval); // This represents the unmount function, in which you need to clear your interval to prevent memory leaks.
@@ -536,14 +547,12 @@ export default function MapBox() {
 
           if (status === window.google.maps.DirectionsStatus.OK) {
             const overViewCoords = result.routes[0].overview_path;
-            console.log('overViewCoords', overViewCoords);
             setRoute(overViewCoords)
           } else {
             console.warn(`error fetching directions ${status}`);
           }
         });
     }
-    console.log('lineCoord', routeCoord)
     return routeCoord
   }
   const lineSymbol = {
