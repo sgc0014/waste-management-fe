@@ -10,10 +10,12 @@ import styles from './layout.module.css';
 
 
 const LayoutContainer = ({ children }) => {
+  const { loading } = useSelector((state) => state.workplanDriverReducer);
 
   return (
     <Box>
-
+      {(loading) && <Loader />
+      }
 
       <ToastContainer />
       {/* <FavoriteModal  open={openFavModal} setOpen={setOpenFavModal} handleFilter={handleFilter} /> */}
