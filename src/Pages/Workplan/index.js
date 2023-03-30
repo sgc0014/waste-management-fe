@@ -1,9 +1,7 @@
-import { Box } from '@mui/material';
 import React from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import LayoutContainer from '../../Containers/WorkplanLayout';
 import Mapbox from './components/Mapbox1.1';
-import Preview from './components/previewWorkplan';
 
 
 
@@ -12,15 +10,7 @@ function Dashboard() {
   return (
     <div>
       <LayoutContainer>
-        {
-          (selectedWorkplan && !showWorkplanRoute) ?
-
-            <Preview />
-            :
-            selectedWorkplan ? <Mapbox />
-              : ''
-
-        }
+      <Mapbox />
       </LayoutContainer>
     </div >
   );

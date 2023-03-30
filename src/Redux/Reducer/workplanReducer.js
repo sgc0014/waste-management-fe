@@ -106,68 +106,13 @@ const initialState = {
   ],
   bestRoute: false,
   showWorkplanRoute: false,
-  containerList:
-    [
-      {
-        location: {
-          lat: 31.783839,
-          lng: 34.636466
-        },
-        address: "Sderot Herzl 50, Ashdod",
-        id:
-          "Herzl 5"
-      },
-      {
-        location:
-        {
-          lat: 31.783876,
-          lng: 34.636606
-        },
-        address: "Sderot Herzl 40, Ashdod",
+  containerList: []
 
-        id:
-          "Herzl 4"
-      },
-      {
-        location:
-        {
-          lat: 31.8073,
-          lng: 34.650035
-        },
-        address: "Sderot Herzl 30, Ashdod",
 
-        id:
-          "Herzl 3"
-      },
-
-      {
-        location:
-        {
-          lat: 31.777084,
-          lng: 34.631703
-        },
-        address: "Sderot Herzl 20, Ashdod",
-
-        id:
-          "Herzl 2"
-      },
-      {
-        location:
-        {
-          lat: 31.778189,
-          lng: 34.63282
-        },
-        address: "Sderot Herzl 10, Ashdod",
-
-        id:
-          "Herzl 1"
-      }].reverse()
 };
 
 const workplanReducer = (state = initialState, action) => {
   switch (action.type) {
-
-
     case SET_WORKPLAN_FILTER:
       return {
         ...state,

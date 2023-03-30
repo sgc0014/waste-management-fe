@@ -375,6 +375,10 @@ export default function MapBox() {
         setSelectedVehicle(prev => {
           return plate_id.map((el, i) => {
             const data = finalVechile[i];
+            //ignore offline vehicle
+            if (data?.device_status && data?.device_status === 'offline') {
+              return null
+            }
             return {
               name: el,
               ...data,
@@ -558,6 +562,19 @@ export default function MapBox() {
   const lineSymbol = {
     path: window.google.maps.SymbolPath.FORWARD_CLOSED_ARROW,
   };
+
+  const handleToggleNavigate = () => {
+    if (navigate) {
+      dispatch(updateDriverContainerStart({
+        navigate: false
+      }))
+    } else {
+      dispatch(updateDriverContainerStart({
+        navigate: true
+      }))
+    }
+
+  }
   return (
     <Box>
 
@@ -594,11 +611,11 @@ export default function MapBox() {
                   Status:
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
-                  On Break
+                  {navigate ? 'On Route' : 'On Break'}
                 </Typography>
 
               </Box>
-              <Button variant={'contained'} color={'info'}>Resume</Button>
+              <Button onClick={handleToggleNavigate} variant={'contained'} color={'info'}>{navigate ? 'Pause for Break' : 'Resume'}</Button>
             </Box>
           </Grid>
           <Grid item xs={8}>
@@ -607,7 +624,7 @@ export default function MapBox() {
               <Box p={'5px 9px'} borderRadius={'6px'} sx={{ background: '#fff' }} display={'inline-flex'} gap={'15px'} alignItems={'center'}>
                 <img src={CalendarSvg} alt={'calendar'} />
                 <Typography variant="body2" color="text.secondary">
-                  Sunday 15 Aug 2022 - 09:56 p.m
+                  {moment().format('ddd D MMM YYYY - LT')}
                 </Typography>
 
 
