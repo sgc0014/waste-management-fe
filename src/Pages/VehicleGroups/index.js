@@ -30,7 +30,7 @@ import {
   getAllCreatedByVehiclesGroups,
   getVehicalSchedules,
 } from "../../Redux/Action/fleetAction.js";
-import { getAllCities } from "../../Redux/Action/cityAction.js";
+import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
 import { ToastContainer, toast } from "react-toastify";
 import "../../Css/VehicleGroups.css";
 import {
@@ -63,7 +63,7 @@ function VehicleGroups() {
   const isExpired = !!(localStorage.getItem("is_expired") === 'true');
   const dispatch = useDispatch();
   const browserLocation = useLocation();
-  const { allCity } = useSelector((state) => state.cityReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
   const { allObject } = useSelector((state) => state.objectReducer);
   const { allLocation, allLocationType } = useSelector(
@@ -168,7 +168,7 @@ function VehicleGroups() {
     if (Object.keys(allVehicleGroup).includes("results") && initial) {
       dispatch(getAllCreatedByVehiclesGroups());
       dispatch(getAllVehicles());
-      dispatch(getAllCities());
+      Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
       dispatch(getAllCustomers());
       dispatch(getAllObjects());
       dispatch(getLocationTypesList());
@@ -538,7 +538,7 @@ function VehicleGroups() {
 
       singleVehicleGroup?.link_city &&
         singleVehicleGroup?.link_city.forEach((citydata) => {
-          allCity?.results?.forEach(
+          Cities.forEach(
             (data) =>
               data.id === citydata.id &&
               tempCity.push({ id: data.id, name: data.name })
@@ -804,7 +804,7 @@ function VehicleGroups() {
     if (!showFilterModal1) {
       setShowFilterModal1(true);
       dispatch(getAllCustomers());
-      dispatch(getAllCities());
+      Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
     } else setShowFilterModal1(false);
   };
 
@@ -919,7 +919,7 @@ function VehicleGroups() {
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>{translate("Link_City")}</Form.Label>
                           <CustomMultiSelect
-                            options={allCity?.results}
+                            options={Cities}
                             displayValue="name"
                             selectedValues={VehicleCity}
                             onSelect={(data) => setVehicleCity(data)}
@@ -1465,7 +1465,7 @@ function VehicleGroups() {
                               <Col lg={12}>
                                 <Form.Label>{translate("Cities")}</Form.Label>
                                 <CustomMultiSelect
-                                  options={allCity?.results}
+                                  options={Cities}
                                   displayValue="name"
                                   selectedValues={FilterVehicleCity}
                                   onSelect={(data) =>
@@ -1565,15 +1565,16 @@ function VehicleGroups() {
                         )}
                       </div>
                     ) : (
-                      !isExpired
-                      && CheckIsItAccessible("add", "vehiclegroup")
-                      && <Button
-                        variant=""
-                        className="btn btn-fill"
-                        onClick={handleAddVehicleGroup}
-                      >
-                        <MdOutlineAdd /> Add Vehicle Group
-                      </Button>
+                      !isExpired &&
+                      CheckIsItAccessible("add", "vehiclegroup") && (
+                        <Button
+                          variant=""
+                          className="btn btn-fill"
+                          onClick={handleAddVehicleGroup}
+                        >
+                          <MdOutlineAdd /> Add Vehicle Group
+                        </Button>
+                      )
                     )}
                   </div>
                 </div>

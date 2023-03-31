@@ -342,7 +342,7 @@ const Test = () => {
         .catch((error) => {
           toast.error("Something went wrong. Please try again!!");
         });
-    !Object.keys(Cities)?.includes("results") &&
+    Cities.length === 0 &&
       dispatch(getAllCitiesWithLimitedData());
     !Object.keys(Zones)?.includes("results") &&
       dispatch(getAllZonesWithLimitedData());

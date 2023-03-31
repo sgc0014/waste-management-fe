@@ -146,8 +146,7 @@ const ContainerList = () => {
           .catch((error) => {
             toast.error("Something went wrong. Please try again!!");
           });
-      !Object.keys(Cities)?.includes("results") &&
-        dispatch(getAllCitiesWithLimitedData());
+      Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
       !Object.keys(Zones)?.includes("results") &&
         dispatch(getAllZonesWithLimitedData());
       !Object.keys(Locations)?.includes("results") &&
