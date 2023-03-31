@@ -36,7 +36,7 @@ import {
   getZoneGroupList,
 } from "../../Redux/Action/zoneAction.js";
 import { CheckIsItAccessible } from "../../Helper.js";
-import { getAllCities } from "../../Redux/Action/cityAction.js";
+import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
@@ -61,7 +61,7 @@ function Customertypes() {
     createdByCustomerTypeList
   } = useSelector((state) => state.userReducer);
   const { total, page = 1 } = allCustomerType
-  const { allCity } = useSelector((state) => state.cityReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
   const { allZone } = useSelector((state) => state.zoneReducer);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
   const [ActionType, setActionType] = useState("");
@@ -323,7 +323,7 @@ function Customertypes() {
     dispatch(getAllCustomerTypes(1, PageSize, "", ""));
     dispatch(getZoneList());
     dispatch(getZoneGroupList());
-    dispatch(getAllCities());
+    Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
     setCustEmail("");
     setCustUserName("");
     setCustName("");
@@ -744,7 +744,7 @@ function Customertypes() {
                 <Form.Group className="mb-3" controlId="">
                   <Form.Label>City </Form.Label>
                   <CustomMultiSelect
-                    options={allCity?.results}
+                    options={Cities}
                     displayValue="name"
                     selectedValues={CustCity}
                     onSelect={(data) => setCustCity(data)}
