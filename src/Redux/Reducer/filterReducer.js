@@ -90,6 +90,25 @@ const initialState = {
       value: 'Home_Waste_Bin_Size'
     }
   ],
+  containerMeasureOptions: [
+
+    {
+      name: 'Capacity',
+      value: 'containerCapacity'
+    },
+    {
+      name: 'Weight',
+      value: 'containerWeight'
+    },
+    {
+      name: 'Type',
+      value: 'containerType'
+    },
+    {
+      name: 'Status',
+      value: 'containerStatus'
+    }
+  ],
 
   positionData: [
 
@@ -105,6 +124,12 @@ const initialState = {
     'Home_Waste_Bin_Capacity',
     'Home_Waste_Bin_Color',
     'Home_Waste_Bin_Size'
+  ],
+  selectedContainerMeasures: [
+    'containerCapacity',
+    'containerWeight',
+    'containerType',
+    'containerStatus'
   ],
 
   selectedCity: [],
@@ -283,54 +308,63 @@ const initialState = {
   colorCurrPerDay: null,
   capacityCurrPerDay: null,
   dashboardType: 'truck',
+  containerCapacity: true,
+  containerWeight: true,
+  containerStatus: true,
+  containerType: true,
+  selectContainerStatusOptions: [],
+  selectContainerTypeOptions: [],
+  selectedContainerCapacityOptions: [],
+  selectBinWeightOptions: [],
+  selectContainerTypeOptions: [],
   containerCapacityOptions: [
     {
-      name: 'Empty',
-      value: 'CAPACITY_EMPTY'
+      name: 'capacity_empty',
+      value: 'capacity_empty'
     },
     {
-      name: 'Up to 50%',
-      value: 'CAPACITY_50'
+      name: 'capacity_50',
+      value: 'capacity_50'
     },
     {
-      name: 'Up to 80%',
-      value: 'CAPACITY_80'
+      name: 'capacity_80',
+      value: 'capacity_80'
     },
     {
-      name: 'Full',
-      value: 'CAPACITY_FULL'
+      name: 'capacity_full',
+      value: 'capacity_full'
     }
   ],
   containerWeightOptions: [
     {
-      name: '100 Litre',
+      name: '100',
       value: '100'
     },
     {
-      name: '50 Litre',
+      name: '50',
       value: '50'
     },
 
   ],
   containerTypeOptions: [
     {
-      name: 'A',
-      value: 'A'
+      name: 'collected',
+      value: 'collected'
     },
     {
-      name: 'B',
-      value: 'B'
+      name: 'not_collected',
+      value: 'not_collected'
     },
 
   ],
   containerStatusOptions: [
     {
-      name: 'Online',
-      value: 'Online'
+      name: 'online',
+      value: 'online'
     },
     {
-      name: 'Offline',
-      value: 'Offline'
+      name: 'offline',
+      value: 'offline'
     },
 
   ],

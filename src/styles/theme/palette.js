@@ -47,7 +47,7 @@ const palette = {
   },
   grey9: {
     main: '#E1E3EA'
-  }
+  },
 
 };
 

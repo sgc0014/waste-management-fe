@@ -474,6 +474,148 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
 
   return params;
 };
+export const containerFilterQueryParams = (authState, filterState, noQuery = false) => {
+  const {
+    zones,
+    destinations,
+    vechiles,
+    selectedDate,
+    selectedCity,
+    selectedZone,
+    selectedVechile,
+    selectBinPositionOptions,
+    selectBinColorOptions,
+    selectBinSizeOptions,
+    selectedCapacityOptions,
+    selectedMeasures,
+    group_by,
+    selectedRange,
+    selectLiftStatusOptions,
+    selectLiftTypeOptions,
+    filterControl: {
+      totalLifts,
+      totalBins,
+      binPosition,
+      binSize,
+      binColor,
+      binCapacity,
+      average,
+      totalVechile,
+      vechilePerformance,
+    },
+    favorite,
+    isFlexible,
+    isDynamicDate,
+    defaultDateTo,
+    defaultDateFrom,
+    dashboardType,
+    containerCapacity,
+    containerWeight,
+    containerStatus,
+    containerType,
+    selectContainerStatusOptions,
+    selectedContainerCapacityOptions,
+    selectBinWeightOptions,
+    selectContainerTypeOptions,
+  } = filterState;
+
+  let queryParams = ({
+    id: favorite ? favorite?._id : undefined,
+    selectedZone: !!selectedZone.length ? selectedZone.join(':') : undefined,
+    selectedCity: !!selectedCity.length ? selectedCity.join(':') : undefined,
+    selectedVechile: !!selectedVechile.length ? selectedVechile.join(':') : undefined,
+    selectBinPositionOptions: !!selectBinPositionOptions.length ? selectBinPositionOptions.join(':') : undefined,
+    selectBinColorOptions: !!selectBinColorOptions.length ? selectBinColorOptions.join(':') : undefined,
+    selectedCapacityOptions: !!selectedCapacityOptions.length ? selectedCapacityOptions.join(':') : undefined,
+    dateFrom: selectedDate?.dateFrom ?? undefined,
+    dateTo: selectedDate?.dateTo ?? undefined,
+    selectedDateName: selectedDate?.name ?? undefined,
+    selectedRangeName: selectedRange?.name ?? undefined,
+    filterDashboardSeparator: true, //property below are dashboard query and above are filter query
+    groupByName: group_by?.name ?? undefined,
+    groupByValue: group_by?.value ?? undefined,
+    selectedMeasures: !!selectedMeasures.length ? selectedMeasures.join(':') : undefined,
+    totalLifts,
+    totalBins,
+    binPosition,
+    binSize,
+    binColor,
+    binCapacity,
+    average,
+    totalVechile,
+    vechilePerformance,
+    isFlexible: isFlexible,
+    isDynamicDate,
+    selectLiftStatusOptions:
+      !!selectLiftStatusOptions.length ? selectLiftStatusOptions.join(':') : undefined,
+    selectLiftTypeOptions:
+      !!selectLiftTypeOptions.length ? selectLiftTypeOptions.join(':') : undefined,
+
+    defaultDateTo,
+    defaultDateFrom,
+    dashboardType: dashboardType ? dashboardType : 'truck'
+  })
+  const queryString = Object.keys(queryParams)
+    .filter((key) => queryParams[key] !== undefined)
+    .map((key) => key + '=' + queryParams[key])
+    .join('&');
+  let currentURL =
+    window &&
+    window.location.protocol +
+    '//' +
+    window.location.host +
+    window.location.pathname +
+    `?${queryString}`;
+  if (!noQuery) {
+    //update query
+    window.history.pushState({ path: currentURL }, '', currentURL);
+  }
+
+  const finalZone = !!selectedZone.length
+    ? selectedZone.reduce((f, s) => `${f}','${s}`)
+    : undefined;
+
+  const finalCity = !!selectedCity.length
+    ? selectedCity.reduce((f, s) => `${f}','${s}`)
+    : !!destinations.length
+      ? destinations.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+
+  const finalVechile = !!selectedVechile.length
+    ? selectedVechile.reduce((f, s) => `${f}','${s}`)
+    : !!vechiles.length
+      ? vechiles.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+
+
+  const finalVolume = !!selectBinWeightOptions.length
+    ? selectBinWeightOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
+    : undefined;
+  const finalStatus = !!selectContainerStatusOptions.length
+    ? selectContainerStatusOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
+    : undefined;
+  const finalCapacity = !!selectedContainerCapacityOptions.length
+    ? selectedContainerCapacityOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
+    : undefined;
+  const finalContainerType = !!selectContainerTypeOptions.length
+    ? selectContainerTypeOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
+    : undefined;
+  const params = {
+    bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
+    zone_list: finalZone ? "'" + finalZone + "'" : undefined,
+    city_list: finalCity ? "'" + finalCity + "'" : undefined,
+    plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
+    occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
+    occurence_to: selectedDate?.dateTo ?? '2022-01-01',
+    total_volume: finalVolume ? "'" + finalVolume + "'" : undefined,
+    capacity: finalCapacity ? "'" + finalCapacity + "'" : undefined,
+    collect_not_collect: finalStatus ? "'" + finalStatus + "'" : undefined,
+    container_type: finalContainerType ? "'" + finalContainerType + "'" : "'" + 'SAGAR_TYPE' + "'",
+
+  };
+
+  return params;
+};
 
 export const filterStart = () => async (dispatch, getState) => {
   const filterState = getState().filterReducer;
@@ -651,7 +793,7 @@ export const filterStart = () => async (dispatch, getState) => {
       );
     }
     else {
-
+      const containerQuery = containerFilterQueryParams(authState, filterState)
       const [
         totalResponse,
         statusResponse,
@@ -660,7 +802,7 @@ export const filterStart = () => async (dispatch, getState) => {
       ] = await Promise.all([
         axios.get(`api/container/total_containers_count`, {
           params: {
-            ...queryParams,
+            ...containerQuery,
             cid: authState?.AuthData?.user_id ?? undefined,
             bin_type: undefined
 
@@ -668,7 +810,7 @@ export const filterStart = () => async (dispatch, getState) => {
         }),
         axios.get(`api/container/container_status`, {
           params: {
-            ...queryParams,
+            ...containerQuery,
             cid: authState?.AuthData?.user_id ?? undefined,
             bin_type: undefined
 
@@ -676,7 +818,7 @@ export const filterStart = () => async (dispatch, getState) => {
         }),
         axios.get(`api/container/container_capacity`, {
           params: {
-            ...queryParams,
+            ...containerQuery,
             page: 1,
             offset: 100,
             cid: authState?.AuthData?.user_id ?? undefined,
@@ -685,7 +827,7 @@ export const filterStart = () => async (dispatch, getState) => {
         }),
         axios.get(`/api/container/collected_not_collected`, {
           params: {
-            ...queryParams,
+            ...containerQuery,
             page: 1,
             offset: 100,
             cid: authState?.AuthData?.user_id ?? undefined,
@@ -714,7 +856,7 @@ export const filterStart = () => async (dispatch, getState) => {
           totalResponse: totalResponse?.data,
           statusResponse: statusResponse?.data,
           capacityResponse: capacityResponse?.data,
-          collectedResponse:collectedResponse?.data
+          collectedResponse: collectedResponse?.data
 
         })
       );
