@@ -322,7 +322,7 @@ export const AddContainerDialog = (props) => {
                     <Form.Label>{translate("City")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={Cities?.results}
+                      options={Cities}
                       displayValue={"name"}
                       selectedValues={cities}
                       onSelect={(data) => handleAssignCities(data)}
@@ -335,7 +335,7 @@ export const AddContainerDialog = (props) => {
                     <Form.Label>{translate("Zone")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={Zones?.results}
+                      options={Zones}
                       displayValue={"name"}
                       selectedValues={zones}
                       onSelect={(data) => handleAssignZones(data)}
@@ -348,7 +348,7 @@ export const AddContainerDialog = (props) => {
                     <Form.Label>{translate("Location")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={Locations?.results}
+                      options={Locations}
                       displayValue={"name"}
                       selectedValues={locations}
                       onSelect={(data) => handleAssignLocations(data)}

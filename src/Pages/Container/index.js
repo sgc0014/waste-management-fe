@@ -146,11 +146,10 @@ const ContainerList = () => {
           .catch((error) => {
             toast.error("Something went wrong. Please try again!!");
           });
-      !Object.keys(Cities)?.includes("results") &&
-        dispatch(getAllCitiesWithLimitedData());
-      !Object.keys(Zones)?.includes("results") &&
+      Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
+      Zones.length === 0 &&
         dispatch(getAllZonesWithLimitedData());
-      !Object.keys(Locations)?.includes("results") &&
+      Locations.length === 0 &&
         dispatch(getAllLocationWithLimitedData());
       allWasteFractions?.length === 0 &&
         getAllWasteFractions()

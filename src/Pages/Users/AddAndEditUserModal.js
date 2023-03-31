@@ -11,7 +11,9 @@ import {
 } from "../../Redux/Action/userAction";
 import { toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
-import { getAllCities } from "../../Redux/Action/cityAction";
+import {
+  getAllCitiesWithLimitedData,
+} from "../../Redux/Action/cityAction";
 
 export const AddAndEditUserModal = ({
   visibility,
@@ -36,7 +38,7 @@ export const AddAndEditUserModal = ({
   );
   const [customerOptionList, setCustomerOptionList] = useState([]);
   const { allContracts } = useSelector((state) => state.contractReducer);
-  const { allCity } = useSelector((state) => state.cityReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
 
   useEffect(() => {
     if (localStorage.getItem("is_admin") === "true") {
@@ -47,7 +49,9 @@ export const AddAndEditUserModal = ({
   }, [allCustomerNamesList]);
 
   useEffect(() => {
-    Role === 3 && dispatch(getAllCities());
+    Role === 3 &&
+      Cities.length === 0 &&
+      dispatch(getAllCitiesWithLimitedData());
   }, [Role]);
 
   useEffect(() => {
@@ -176,9 +180,7 @@ export const AddAndEditUserModal = ({
       });
       if (Role === 3) {
         createData["cities"] = cityData.length > 0 && cityData;
-      }
-      else
-      {
+      } else {
         createData["cities"] = [];
       }
     }
@@ -358,7 +360,7 @@ export const AddAndEditUserModal = ({
                               <Col sm={11} className="my-3">
                                 <Form.Label>Link City</Form.Label>
                                 <CustomMultiSelect
-                                  options={allCity?.results}
+                                  options={Cities}
                                   displayValue="name"
                                   selectedValues={city}
                                   onSelect={(data) => {
