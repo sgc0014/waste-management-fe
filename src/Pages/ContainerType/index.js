@@ -393,7 +393,7 @@ const Test = () => {
                           </th>
                           <th>Container TYPE NAME</th>
                           <th>POSITION</th>
-                          <th>CAPACITY</th>
+                          <th>VOLUME</th>
                           <th>description</th>
                           <th>Created by</th>
                           <th>Actions</th>
@@ -417,7 +417,7 @@ const Test = () => {
                             </td>
                             <td>{item?.name}</td>
                             <td>{item?.position?.title}</td>
-                            <td>{item?.capacity} L</td>
+                            <td>{item?.container_volume} L</td>
                             <td>
                               {item?.description ? item?.description : "-"}
                             </td>
