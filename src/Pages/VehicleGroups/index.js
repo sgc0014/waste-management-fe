@@ -40,7 +40,7 @@ import {
 import { getAllObjects } from "../../Redux/Action/objectAction.js";
 import {
   getLocationTypesList,
-  getLocationDetail,
+  getAllLocationWithLimitedData,
 } from "../../Redux/Action/locationAction.js";
 import { getAllZonesWithLimitedData } from "../../Redux/Action/zoneAction.js";
 import { useLocation } from "react-router-dom";
@@ -66,7 +66,7 @@ function VehicleGroups() {
   const { Cities } = useSelector((state) => state.cityReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
   const { allObject } = useSelector((state) => state.objectReducer);
-  const { allLocation, allLocationType } = useSelector(
+  const { Locations, allLocationType } = useSelector(
     (state) => state.locationReducer
   );
   const { Zones } = useSelector((state) => state.zoneReducer);
@@ -172,7 +172,7 @@ function VehicleGroups() {
       dispatch(getAllCustomers());
       dispatch(getAllObjects());
       dispatch(getLocationTypesList());
-      dispatch(getLocationDetail());
+      Locations.length === 0 && dispatch(getAllLocationWithLimitedData());
       Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
       setInitial(false);
     }
@@ -582,10 +582,10 @@ function VehicleGroups() {
 
       singleVehicleGroup?.link_location &&
         singleVehicleGroup?.link_location.forEach((locations) => {
-          allLocation?.results?.forEach(
+          Locations?.forEach(
             (data) =>
               data.id === locations.id &&
-              tempVehicleLocation.push({ id: data.id, name: data.name })
+              tempVehicleLocation.push(data)
           );
         });
 
@@ -981,7 +981,7 @@ function VehicleGroups() {
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>{translate("Link_Location")}</Form.Label>
                           <CustomMultiSelect
-                            options={allLocation?.results}
+                            options={Locations}
                             displayValue="name"
                             selectedValues={VehicleLocation}
                             onSelect={(data) => setVehicleLocation(data)}
