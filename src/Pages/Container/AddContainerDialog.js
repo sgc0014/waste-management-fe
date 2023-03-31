@@ -348,7 +348,7 @@ export const AddContainerDialog = (props) => {
                     <Form.Label>{translate("Location")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={Locations?.results}
+                      options={Locations}
                       displayValue={"name"}
                       selectedValues={locations}
                       onSelect={(data) => handleAssignLocations(data)}

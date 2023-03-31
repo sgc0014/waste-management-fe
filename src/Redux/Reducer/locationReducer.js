@@ -33,11 +33,14 @@ import {
   GET_ALL_LOCATION_BY_CUSTOMER_SUCCESS,
   GET_ALL_LOCATION_BY_CUSTOMER_FAILURE,
   ALL_LOCATIONS,
+  ADD_ALL_LOCATIONS,
+  REMOVE_ALL_LOCATIONS,
+  UPDATE_ALL_LOCATIONS,
 } from "../Action/types.js";
 
 const initialState = {
   allLocation: {},
-  Locations: {},
+  Locations: [],
   allLocationByCustomer: [],
   loading: false,
   allLocationGroup: [],
@@ -265,7 +268,44 @@ const locationReducer = (state = initialState, action) => {
     case ALL_LOCATIONS:
       return {
         ...state,
-        Locations: action.payload,
+        Locations: action.payload?.results,
+      };
+    case ADD_ALL_LOCATIONS:
+      return {
+        ...state,
+        Locations: [
+          ...state.Locations,
+          ...[
+            {
+              id: action?.payload?.data?.id,
+              name: action?.payload?.data?.name,
+            },
+          ],
+        ],
+      };
+
+    case REMOVE_ALL_LOCATIONS:
+      let updatedLocationData = [];
+      updatedLocationData = state.Locations?.filter((item) => {
+        return item?.id !== action?.payload;
+      });
+      return {
+        ...state,
+        Locations: updatedLocationData,
+      };
+
+    case UPDATE_ALL_LOCATIONS:
+      const newLocationValue = action.payload;
+      const newData = state.Locations?.map((item) => {
+        if (item.id === newLocationValue.id)
+          return { id: newLocationValue?.id, name: newLocationValue?.name };
+        else {
+          return item;
+        }
+      });
+      return {
+        ...state,
+        Locations: newData,
       };
     default:
       return state;

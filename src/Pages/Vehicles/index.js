@@ -35,8 +35,8 @@ import CustomPagination from "../../CustomPagination";
 import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
 import {
   getLocationTypesList,
-  getLocationDetail,
   getLocationByCustomer,
+  getAllLocationWithLimitedData,
 } from "../../Redux/Action/locationAction.js";
 import {
   getAllCustomerNamesList,
@@ -72,7 +72,7 @@ function Vehicles() {
   const { showLoader } = useSelector((state) => state.contractReducer);
   const isLoading = false;
   const [show, setShow] = useState(false);
-  const { allLocation, allLocationType, allLocationByCustomer } = useSelector(
+  const { Locations, allLocationType, allLocationByCustomer } = useSelector(
     (state) => state.locationReducer
   );
   const { Zones } = useSelector((state) => state.zoneReducer);
@@ -190,7 +190,7 @@ function Vehicles() {
       }
       dispatch(getDrivers());
       Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
-      dispatch(getLocationDetail());
+      Locations.length === 0 && dispatch(getAllLocationWithLimitedData());
       Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
       dispatch(getAllVehicleTypes());
       dispatch(getZoneGroupList());
@@ -1904,7 +1904,7 @@ function Vehicles() {
           <CSVModule
             visibility={uploadCsvVisible}
             setVisibility={setUploadCsvVisible}
-            onSuccess={() => dispatch(getLocationDetail(1, PageSize))}
+            onSuccess={() => dispatch(getAllVehicles(1, PageSize))}
             uploadURL={"/fleet/uploadVehicleCSV/"}
             downloadURL={"/fleet/getSampleCSVFileForVehicle/"}
           />
