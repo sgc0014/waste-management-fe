@@ -32,11 +32,11 @@ import moment from "moment";
 import { ToastContainer, toast } from "react-toastify";
 import { CustomerType } from "../../Components";
 import {
-  getZoneList,
   getZoneGroupList,
+  getAllZonesWithLimitedData,
 } from "../../Redux/Action/zoneAction.js";
 import { CheckIsItAccessible } from "../../Helper.js";
-import { getAllCities } from "../../Redux/Action/cityAction.js";
+import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
@@ -61,8 +61,8 @@ function Customertypes() {
     createdByCustomerTypeList
   } = useSelector((state) => state.userReducer);
   const { total, page = 1 } = allCustomerType
-  const { allCity } = useSelector((state) => state.cityReducer);
-  const { allZone } = useSelector((state) => state.zoneReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
+  const { Zones } = useSelector((state) => state.zoneReducer);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
   const [ActionType, setActionType] = useState("");
   const [ActionId, setActionId] = useState("");
@@ -321,9 +321,9 @@ function Customertypes() {
     setActionType("add");
     setshowAddCustomer(true);
     dispatch(getAllCustomerTypes(1, PageSize, "", ""));
-    dispatch(getZoneList());
+    Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
     dispatch(getZoneGroupList());
-    dispatch(getAllCities());
+    Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
     setCustEmail("");
     setCustUserName("");
     setCustName("");
@@ -744,7 +744,7 @@ function Customertypes() {
                 <Form.Group className="mb-3" controlId="">
                   <Form.Label>City </Form.Label>
                   <CustomMultiSelect
-                    options={allCity?.results}
+                    options={Cities}
                     displayValue="name"
                     selectedValues={CustCity}
                     onSelect={(data) => setCustCity(data)}
@@ -758,7 +758,7 @@ function Customertypes() {
                 <Form.Group className="mb-3" controlId="">
                   <Form.Label>Zone </Form.Label>
                   <CustomMultiSelect
-                    options={allZone?.results}
+                    options={Zones}
                     displayValue="name"
                     selectedValues={CustZone}
                     onSelect={(data) => setCustZone(data)}

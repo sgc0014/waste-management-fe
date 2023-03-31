@@ -30,7 +30,7 @@ import {
   getAllCreatedByVehiclesGroups,
   getVehicalSchedules,
 } from "../../Redux/Action/fleetAction.js";
-import { getAllCities } from "../../Redux/Action/cityAction.js";
+import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
 import { ToastContainer, toast } from "react-toastify";
 import "../../Css/VehicleGroups.css";
 import {
@@ -40,9 +40,9 @@ import {
 import { getAllObjects } from "../../Redux/Action/objectAction.js";
 import {
   getLocationTypesList,
-  getLocationDetail,
+  getAllLocationWithLimitedData,
 } from "../../Redux/Action/locationAction.js";
-import { getZoneList } from "../../Redux/Action/zoneAction.js";
+import { getAllZonesWithLimitedData } from "../../Redux/Action/zoneAction.js";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
@@ -63,13 +63,13 @@ function VehicleGroups() {
   const isExpired = !!(localStorage.getItem("is_expired") === 'true');
   const dispatch = useDispatch();
   const browserLocation = useLocation();
-  const { allCity } = useSelector((state) => state.cityReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
   const { allObject } = useSelector((state) => state.objectReducer);
-  const { allLocation, allLocationType } = useSelector(
+  const { Locations, allLocationType } = useSelector(
     (state) => state.locationReducer
   );
-  const { allZone } = useSelector((state) => state.zoneReducer);
+  const { Zones } = useSelector((state) => state.zoneReducer);
   const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
@@ -168,12 +168,12 @@ function VehicleGroups() {
     if (Object.keys(allVehicleGroup).includes("results") && initial) {
       dispatch(getAllCreatedByVehiclesGroups());
       dispatch(getAllVehicles());
-      dispatch(getAllCities());
+      Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
       dispatch(getAllCustomers());
       dispatch(getAllObjects());
       dispatch(getLocationTypesList());
-      dispatch(getLocationDetail());
-      dispatch(getZoneList());
+      Locations.length === 0 && dispatch(getAllLocationWithLimitedData());
+      Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
       setInitial(false);
     }
   }, [allVehicleGroup]);
@@ -538,7 +538,7 @@ function VehicleGroups() {
 
       singleVehicleGroup?.link_city &&
         singleVehicleGroup?.link_city.forEach((citydata) => {
-          allCity?.results?.forEach(
+          Cities.forEach(
             (data) =>
               data.id === citydata.id &&
               tempCity.push({ id: data.id, name: data.name })
@@ -556,7 +556,7 @@ function VehicleGroups() {
 
       singleVehicleGroup?.link_zone &&
         singleVehicleGroup?.link_zone.forEach((zonedata) => {
-          allZone?.results?.forEach(
+          Zones?.forEach(
             (data) =>
               data.id === zonedata.id &&
               tempzone.push({ id: data.id, name: data.name })
@@ -582,10 +582,10 @@ function VehicleGroups() {
 
       singleVehicleGroup?.link_location &&
         singleVehicleGroup?.link_location.forEach((locations) => {
-          allLocation?.results?.forEach(
+          Locations?.forEach(
             (data) =>
               data.id === locations.id &&
-              tempVehicleLocation.push({ id: data.id, name: data.name })
+              tempVehicleLocation.push(data)
           );
         });
 
@@ -804,7 +804,7 @@ function VehicleGroups() {
     if (!showFilterModal1) {
       setShowFilterModal1(true);
       dispatch(getAllCustomers());
-      dispatch(getAllCities());
+      Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
     } else setShowFilterModal1(false);
   };
 
@@ -919,7 +919,7 @@ function VehicleGroups() {
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>{translate("Link_City")}</Form.Label>
                           <CustomMultiSelect
-                            options={allCity?.results}
+                            options={Cities}
                             displayValue="name"
                             selectedValues={VehicleCity}
                             onSelect={(data) => setVehicleCity(data)}
@@ -981,7 +981,7 @@ function VehicleGroups() {
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>{translate("Link_Location")}</Form.Label>
                           <CustomMultiSelect
-                            options={allLocation?.results}
+                            options={Locations}
                             displayValue="name"
                             selectedValues={VehicleLocation}
                             onSelect={(data) => setVehicleLocation(data)}
@@ -1465,7 +1465,7 @@ function VehicleGroups() {
                               <Col lg={12}>
                                 <Form.Label>{translate("Cities")}</Form.Label>
                                 <CustomMultiSelect
-                                  options={allCity?.results}
+                                  options={Cities}
                                   displayValue="name"
                                   selectedValues={FilterVehicleCity}
                                   onSelect={(data) =>
@@ -1565,15 +1565,16 @@ function VehicleGroups() {
                         )}
                       </div>
                     ) : (
-                      !isExpired
-                      && CheckIsItAccessible("add", "vehiclegroup")
-                      && <Button
-                        variant=""
-                        className="btn btn-fill"
-                        onClick={handleAddVehicleGroup}
-                      >
-                        <MdOutlineAdd /> Add Vehicle Group
-                      </Button>
+                      !isExpired &&
+                      CheckIsItAccessible("add", "vehiclegroup") && (
+                        <Button
+                          variant=""
+                          className="btn btn-fill"
+                          onClick={handleAddVehicleGroup}
+                        >
+                          <MdOutlineAdd /> Add Vehicle Group
+                        </Button>
+                      )
                     )}
                   </div>
                 </div>
