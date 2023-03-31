@@ -492,6 +492,7 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
     selectedRange,
     selectLiftStatusOptions,
     selectLiftTypeOptions,
+    selectedContainer,
     filterControl: {
       totalLifts,
       totalBins,
@@ -586,6 +587,11 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
     : !!vechiles.length
       ? vechiles.reduce((f, s) => `${f}','${s}`)
       : undefined;
+  const finalContainer = !!selectedContainer.length
+    ? selectedContainer.reduce((f, s) => `${f}','${s}`)
+    : !!vechiles.length
+      ? vechiles.reduce((f, s) => `${f}','${s}`)
+      : undefined;
 
 
   const finalVolume = !!selectBinWeightOptions.length
@@ -598,12 +604,13 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
     ? selectedContainerCapacityOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
     : undefined;
   const finalContainerType = !!selectContainerTypeOptions.length
-    ? selectContainerTypeOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
+    ? selectContainerTypeOptions.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const params = {
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
     zone_list: finalZone ? "'" + finalZone + "'" : undefined,
     city_list: finalCity ? "'" + finalCity + "'" : undefined,
+    imei: finalContainerType ? "'" + finalContainerType + "'" : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
     occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
     occurence_to: selectedDate?.dateTo ?? '2022-01-01',
