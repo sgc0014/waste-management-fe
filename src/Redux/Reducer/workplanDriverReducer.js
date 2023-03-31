@@ -9,7 +9,8 @@ const initialState = {
   navigate: false,
   containerList: [],
   plate_id: ['65963701'],
-  loading: false
+  loading: false,
+  selectedContainer:null
 
 };
 

@@ -68,6 +68,8 @@ import NavigateLogo from "../../../src/assets/images/nav.svg";
 import { Box, Typography, Button as MuiButton } from "@mui/material";
 import RoutePoint from "./components/RoutePoint";
 import { updateDriverContainerStart } from "../../Redux/Action/workplanDriverAction";
+import SelectedRoutePoint from "./components/SelectedRoutePoint";
+import { isEmpty } from "lodash";
 
 function useOutsideAlerter(ref, setState) {
   React.useEffect(() => {
@@ -92,7 +94,7 @@ const SideBar = () => {
   const myPorfileRef = useRef(null);
   const { showSidebar = false } = useSelector((state) => state.uiReducer);
   const { AuthData, userProfile } = useSelector((state) => state.authReducer);
-  const { containerList, navigate: navigateState } = useSelector((state) => state.workplanDriverReducer);
+  const { containerList, navigate: navigateState, selectedContainer } = useSelector((state) => state.workplanDriverReducer);
   const { profile_image } = AuthData || {};
   const {
     showAddNewContract,
@@ -1307,7 +1309,7 @@ const SideBar = () => {
                                 <Typography fontSize={'small'} textTransform={'uppercase'} variant="body2" >
                                   today workplan  |  5 STOPS</Typography>
                               </Box>
-                              {navigateState === false &&
+                              {navigateState === false && isEmpty(selectedContainer) &&
                                 <MuiButton
                                   color={'success'}
                                   variant={'contained'}
@@ -1322,7 +1324,9 @@ const SideBar = () => {
                                   Navigate
                                 </MuiButton>}
                               <Box mt={'20px'} display={'flex'} flexDirection={'column'} gap={'5px'}>
-                                {
+                                {selectedContainer ?
+                                  <SelectedRoutePoint selectedContainer={selectedContainer} />
+                                  :
                                   containerList.map((container, index) => (
                                     <RoutePoint container={container} num={index + 1} />
 

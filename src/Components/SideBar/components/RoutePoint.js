@@ -2,6 +2,8 @@ import { Box, Divider, Typography } from '@mui/material'
 import { styled } from '@mui/system';
 import React from 'react'
 import backArrow from "../../../../src/assets/images/back-arrow.svg";
+import { useDispatch } from 'react-redux';
+import { updateDriverContainerStart } from '../../../Redux/Action/workplanDriverAction';
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -22,10 +24,15 @@ const StyledTypo1 = styled((props) => {
 
 }));
 function RoutePoint({ container, num }) {
-  return (
-    <div>
+  const dispatch = useDispatch()
+  const handleSelectContainer = () => {
 
-      <Box display={'flex'} gap={'16px'} alignItems={'center'} >
+    dispatch(updateDriverContainerStart({ selectedContainer: { ...container, num } }))
+  }
+  return (
+    <div >
+
+      <Box sx={{ cursor: 'pointer' }} onClick={() => handleSelectContainer()} display={'flex'} gap={'16px'} alignItems={'center'} >
         <Box width={'44px'} background={'44px'} sx={{ background: theme => theme.palette.grey7.main }} borderRadius={'4px'}>
 
           <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
