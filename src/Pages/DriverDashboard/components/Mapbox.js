@@ -559,10 +559,7 @@ export default function MapBox() {
     }
     return routeCoord
   }
-  const lineSymbol = {
-    path: window.google.maps.SymbolPath.FORWARD_CLOSED_ARROW,
-  };
-
+  console.log('route', route)
   const handleToggleNavigate = () => {
     if (navigate) {
       dispatch(updateDriverContainerStart({
