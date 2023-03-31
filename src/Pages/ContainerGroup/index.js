@@ -344,7 +344,7 @@ const Test = () => {
         });
     Cities.length === 0 &&
       dispatch(getAllCitiesWithLimitedData());
-    !Object.keys(Zones)?.includes("results") &&
+    Zones.length === 0 &&
       dispatch(getAllZonesWithLimitedData());
     !Object.keys(Locations)?.includes("results") &&
       dispatch(getAllLocationWithLimitedData());
