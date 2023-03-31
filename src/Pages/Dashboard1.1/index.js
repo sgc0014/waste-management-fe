@@ -167,6 +167,7 @@ function Dashboard() {
     totalResponse,
     statusResponse,
     capacityResponse,
+    collectedResponse
   } = useSelector((state) => state.filterReducer);
   const colors = ['rgba(248, 189, 25, 0.6)', 'rgba(51, 204, 255, 0.6)', '#ffcccc', '#ccff66']
   const liftSource = {
@@ -340,6 +341,23 @@ function Dashboard() {
       theme: 'fusion'
     },
     data: statusResponse && statusResponse.map(el => {
+      return { ...el, color: '#49ccff' }
+    }),
+    average: null,
+    current: null
+
+  };
+  const collectedSource = {
+    chart: {
+      showLabels: '0',
+      showLegend: '0',
+      showPercentValues: '1',
+      aligncaptionwithcanvas: '0',
+      captionpadding: '0',
+      decimals: '1',
+      theme: 'fusion'
+    },
+    data: collectedResponse && collectedResponse.map(el => {
       return { ...el, color: '#49ccff' }
     }),
     average: null,
@@ -594,15 +612,17 @@ function Dashboard() {
                   title={translate("Collected")}
                   total={0}
                   filter={selectedFilterRange}
-                  chartConfig={statusSource.chart}
-                  data={[]}
-                  options={[]}
+                  chartConfig={collectedSource.chart}
+                  data={collectedSource.data}
+                  options={collectedResponse?.map((el) => ({
+                    name: el['LABEL']
+                  }))}
                   name={name}
                   handleFilter={handleFilter}
                   filterTitle={translate('Select Vehicle')}
                   currentFilterStateData={selectedVechile}
-                  average={null}
-                  current={null}
+                  average={collectedSource?.average}
+                  current={collectedSource?.current}
 
                 />
               </Grid>

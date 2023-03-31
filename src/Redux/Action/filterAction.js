@@ -656,21 +656,34 @@ export const filterStart = () => async (dispatch, getState) => {
         totalResponse,
         statusResponse,
         capacityResponse,
-
+        collectedResponse,
       ] = await Promise.all([
         axios.get(`api/container/total_containers_count`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined
+
           }
         }),
         axios.get(`api/container/container_status`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined
+
           }
         }),
         axios.get(`api/container/container_capacity`, {
+          params: {
+            ...queryParams,
+            page: 1,
+            offset: 100,
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined
+          }
+        }),
+        axios.get(`/api/container/collected_not_collected`, {
           params: {
             ...queryParams,
             page: 1,
@@ -701,6 +714,7 @@ export const filterStart = () => async (dispatch, getState) => {
           totalResponse: totalResponse?.data,
           statusResponse: statusResponse?.data,
           capacityResponse: capacityResponse?.data,
+          collectedResponse:collectedResponse?.data
 
         })
       );

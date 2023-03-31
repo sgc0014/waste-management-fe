@@ -56,6 +56,8 @@ function MainTab({ toggleExpand, expand,
 
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const [tabValue, setTabValue] = React.useState(0);
+
 
   const handleClickAssign = (event) => {
     if (expand) {
@@ -89,6 +91,7 @@ function MainTab({ toggleExpand, expand,
     setOpen(false)
   };
 
+  let isCompareMode = tabValue === 1
   return (
     <Box
       display={'flex'}
@@ -99,8 +102,12 @@ function MainTab({ toggleExpand, expand,
       <Box
 
         display={'flex'} justifyContent={'center'} gridGap={'32px'}>
-        <Tabs value={0} >
+        <Tabs value={tabValue} onChange={(e, value) => {
+          setTabValue(value)
+        }} >
           <Tab label={'Workplan'} color='black' />
+          <Tab label={'Compare'} color='black' />
+
 
         </Tabs>
       </Box>
@@ -109,24 +116,45 @@ function MainTab({ toggleExpand, expand,
 
       <div role="tabpanel" >
         <Box display={'flex'} justifyContent={'center'} alignItems={'center'} mt={'33px'} gap={'25px'}>
+          {isCompareMode ?
 
-          <Filter
-            activeTab={activeTab} setActiveTab={setActiveTab}
-            handleFilter={handleFilter}
-            expand={expand} toggleExpand={toggleExpand}
-            stateSelectedCity={stateSelectedCity} setSelectedCity={setSelectedCity}
-            stateSelectedZone={stateSelectedZone} setSelectedZone={setSelectedZone}
-            stateSelectedVechile={stateSelectedVechile} setSelectedVechile={setSelectedVechile}
-            stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
-            stateSelectedDate={stateSelectedDate} setStateSelectedDate={setStateSelectedDate}
-            stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
-            stateIsFlexible={stateIsFlexible} setStateIsFlexible={setStateIsFlexible}
-            setStateIsDynamicDate={setStateIsDynamicDate} stateIsDynamicDate={stateIsDynamicDate}
-            stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
-            stateSelectedLocation={stateSelectedLocation} setSelectedLocation={setSelectedLocation}
+            <Filter
+              activeTab={activeTab} setActiveTab={setActiveTab}
+              handleFilter={handleFilter}
+              expand={expand} toggleExpand={toggleExpand}
+              stateSelectedCity={stateSelectedCity} setSelectedCity={setSelectedCity}
+              stateSelectedZone={stateSelectedZone} setSelectedZone={setSelectedZone}
+              stateSelectedVechile={stateSelectedVechile} setSelectedVechile={setSelectedVechile}
+              stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
+              stateSelectedDate={stateSelectedDate} setStateSelectedDate={setStateSelectedDate}
+              stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
+              stateIsFlexible={stateIsFlexible} setStateIsFlexible={setStateIsFlexible}
+              setStateIsDynamicDate={setStateIsDynamicDate} stateIsDynamicDate={stateIsDynamicDate}
+              stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
+              stateSelectedLocation={stateSelectedLocation} setSelectedLocation={setSelectedLocation}
 
 
-          />
+            />
+            :
+            <Filter
+              activeTab={activeTab} setActiveTab={setActiveTab}
+              handleFilter={handleFilter}
+              expand={expand} toggleExpand={toggleExpand}
+              stateSelectedCity={stateSelectedCity} setSelectedCity={setSelectedCity}
+              stateSelectedZone={stateSelectedZone} setSelectedZone={setSelectedZone}
+              stateSelectedVechile={stateSelectedVechile} setSelectedVechile={setSelectedVechile}
+              stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
+              stateSelectedDate={stateSelectedDate} setStateSelectedDate={setStateSelectedDate}
+              stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
+              stateIsFlexible={stateIsFlexible} setStateIsFlexible={setStateIsFlexible}
+              setStateIsDynamicDate={setStateIsDynamicDate} stateIsDynamicDate={stateIsDynamicDate}
+              stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
+              stateSelectedLocation={stateSelectedLocation} setSelectedLocation={setSelectedLocation}
+
+
+            />
+
+          }
           {selectedWorkplan && <FavoriteButton
             sx={{}}
             id={'assign'}
