@@ -42,7 +42,7 @@ import {
   getLocationTypesList,
   getLocationDetail,
 } from "../../Redux/Action/locationAction.js";
-import { getZoneList } from "../../Redux/Action/zoneAction.js";
+import { getAllZonesWithLimitedData } from "../../Redux/Action/zoneAction.js";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
@@ -69,7 +69,7 @@ function VehicleGroups() {
   const { allLocation, allLocationType } = useSelector(
     (state) => state.locationReducer
   );
-  const { allZone } = useSelector((state) => state.zoneReducer);
+  const { Zones } = useSelector((state) => state.zoneReducer);
   const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
@@ -173,7 +173,7 @@ function VehicleGroups() {
       dispatch(getAllObjects());
       dispatch(getLocationTypesList());
       dispatch(getLocationDetail());
-      dispatch(getZoneList());
+      Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
       setInitial(false);
     }
   }, [allVehicleGroup]);
@@ -556,7 +556,7 @@ function VehicleGroups() {
 
       singleVehicleGroup?.link_zone &&
         singleVehicleGroup?.link_zone.forEach((zonedata) => {
-          allZone?.results?.forEach(
+          Zones?.forEach(
             (data) =>
               data.id === zonedata.id &&
               tempzone.push({ id: data.id, name: data.name })

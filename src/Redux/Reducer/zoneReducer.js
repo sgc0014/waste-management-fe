@@ -24,14 +24,17 @@ import {
   GET_ALL_CREATEDBY_OF_ZONE_ERROR,
   GET_ALL_CREATEDBY_OF_ZONE_SUCCESS,
   GET_ALL_ZONE_TYPE_BY_CUSTOMER,
-  ALL_ZONES
+  ALL_ZONES,
+  ADD_ALL_ZONES,
+  REMOVE_ALL_ZONES,
+  UPDATE_ALL_ZONES,
 } from "../Action/types.js";
 
 const initialState = {
   allZoneType: {},
   allZoneGroups: {},
   allZone: {},
-  Zones: {},
+  Zones: [],
   SuccessAddZone: {},
   SuccessDeleteZone: {},
   singleZone: {},
@@ -229,6 +232,44 @@ const zoneReducer = (state = initialState, action) => {
       return {
         ...state,
         Zones: action?.payload,
+      };
+
+    case ADD_ALL_ZONES:
+      return {
+        ...state,
+        Zones: [
+          ...state.Zones,
+          ...[
+            {
+              id: action?.payload?.data?.id,
+              name: action?.payload?.data?.name,
+            },
+          ],
+        ],
+      };
+
+    case REMOVE_ALL_ZONES:
+      let updatedZoneData = [];
+      updatedZoneData = state.Zones?.filter((item) => {
+        return item?.id !== action?.payload;
+      });
+      return {
+        ...state,
+        Zones: updatedZoneData,
+      };
+
+    case UPDATE_ALL_ZONES:
+      const newZoneValue = action.payload;
+      const newData = state.Zones?.map((item) => {
+        if (item.id === newZoneValue.id)
+          return { id: newZoneValue?.id, name: newZoneValue?.name };
+        else {
+          return item;
+        }
+      });
+      return {
+        ...state,
+        Zones: newData,
       };
 
     default:

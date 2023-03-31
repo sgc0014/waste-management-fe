@@ -31,12 +31,10 @@ import {
   getAllCreatedByCustomer,
 } from "../../Redux/Action/userAction.js";
 import {
-  getZoneList,
   getZoneGroupList,
+  getAllZonesWithLimitedData,
 } from "../../Redux/Action/zoneAction.js";
-import {
-  getAllCitiesWithLimitedData,
-} from "../../Redux/Action/cityAction.js";
+import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
 import { useDispatch, useSelector } from "react-redux";
 import CustomPagination from "../../CustomPagination";
 import { ToastContainer, toast } from "react-toastify";
@@ -53,7 +51,7 @@ function Customers() {
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
   const dispatch = useDispatch();
-  const { allZone, allZoneGroups } = useSelector((state) => state.zoneReducer);
+  const { Zones, allZoneGroups } = useSelector((state) => state.zoneReducer);
   const {
     allCustomer,
     successDeleteCustomer,
@@ -118,7 +116,7 @@ function Customers() {
     setActionType(type);
     handleShow();
     dispatch(getAllCustomerTypes());
-    dispatch(getZoneList());
+    Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
     dispatch(getZoneGroupList());
     Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
     dispatch(getSingleCustomer(id));
@@ -148,12 +146,9 @@ function Customers() {
       if (SingleCustomer?.zones?.length > 0) {
         SingleCustomer?.zones &&
           SingleCustomer?.zones.forEach((custdata) => {
-            allZone?.results?.forEach((data) => {
+            Zones?.forEach((data) => {
               if (data.id === custdata.id) {
-                tempZones.push({
-                  id: data.id,
-                  name: data.name,
-                });
+                tempZones.push(data);
               }
             });
           });
@@ -162,12 +157,9 @@ function Customers() {
       if (SingleCustomer?.zone_group?.length > 0) {
         SingleCustomer?.zone_group &&
           SingleCustomer?.zone_group.forEach((custdata) => {
-            allZoneGroups?.results?.forEach((data) => {
+            Zones?.forEach((data) => {
               if (data.id === custdata.id) {
-                tempZoneGroups.push({
-                  id: data.id,
-                  name: data.name,
-                });
+                tempZoneGroups.push(data);
               }
             });
           });
@@ -254,7 +246,7 @@ function Customers() {
     setActionType("add");
     handleShow();
     dispatch(getAllCustomerTypes());
-    dispatch(getZoneList());
+    Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
     dispatch(getZoneGroupList());
     Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
     setCustEmail("");

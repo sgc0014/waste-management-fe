@@ -32,8 +32,8 @@ import moment from "moment";
 import { ToastContainer, toast } from "react-toastify";
 import { CustomerType } from "../../Components";
 import {
-  getZoneList,
   getZoneGroupList,
+  getAllZonesWithLimitedData,
 } from "../../Redux/Action/zoneAction.js";
 import { CheckIsItAccessible } from "../../Helper.js";
 import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
@@ -62,7 +62,7 @@ function Customertypes() {
   } = useSelector((state) => state.userReducer);
   const { total, page = 1 } = allCustomerType
   const { Cities } = useSelector((state) => state.cityReducer);
-  const { allZone } = useSelector((state) => state.zoneReducer);
+  const { Zones } = useSelector((state) => state.zoneReducer);
   const [showDeleteModal, deleteModaSetShow] = useState(false);
   const [ActionType, setActionType] = useState("");
   const [ActionId, setActionId] = useState("");
@@ -321,7 +321,7 @@ function Customertypes() {
     setActionType("add");
     setshowAddCustomer(true);
     dispatch(getAllCustomerTypes(1, PageSize, "", ""));
-    dispatch(getZoneList());
+    Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
     dispatch(getZoneGroupList());
     Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
     setCustEmail("");
@@ -758,7 +758,7 @@ function Customertypes() {
                 <Form.Group className="mb-3" controlId="">
                   <Form.Label>Zone </Form.Label>
                   <CustomMultiSelect
-                    options={allZone?.results}
+                    options={Zones}
                     displayValue="name"
                     selectedValues={CustZone}
                     onSelect={(data) => setCustZone(data)}

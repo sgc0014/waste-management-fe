@@ -43,8 +43,8 @@ import {
   getAllCustomers,
 } from "../../Redux/Action/userAction.js";
 import {
-  getZoneList,
   getZoneGroupList,
+  getAllZonesWithLimitedData,
 } from "../../Redux/Action/zoneAction.js";
 import { handleShowLoader } from "../../Redux/Action/contractAction.js";
 // import { getAllObjects } from "../../Redux/Action/objectAction.js";
@@ -75,7 +75,7 @@ function Vehicles() {
   const { allLocation, allLocationType, allLocationByCustomer } = useSelector(
     (state) => state.locationReducer
   );
-  const { allZone } = useSelector((state) => state.zoneReducer);
+  const { Zones } = useSelector((state) => state.zoneReducer);
   const { allCustomer, allCustomerNamesList } = useSelector(
     (state) => state.userReducer
   );
@@ -191,7 +191,7 @@ function Vehicles() {
       dispatch(getDrivers());
       Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
       dispatch(getLocationDetail());
-      dispatch(getZoneList());
+      Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
       dispatch(getAllVehicleTypes());
       dispatch(getZoneGroupList());
       setInitial(false);
@@ -199,10 +199,10 @@ function Vehicles() {
   }, [allVehicle]);
 
   useEffect(() => {
-    if (allZone?.results?.length > 0) {
-      setZoneData(allZone?.results);
+    if (Zones.length > 0) {
+      setZoneData(Zones);
     }
-  }, [allZone?.results]);
+  }, [Zones]);
 
   const handleClose = () => {
     setShow(false);

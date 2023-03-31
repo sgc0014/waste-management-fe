@@ -46,7 +46,7 @@ export const EditContainerDialog = (props) => {
     (state) => state.containerReducer
   );
   const { allVehicle } = useSelector((state) => state.fleetReducer);
-  const { allZone } = useSelector((state) => state.zoneReducer);
+  const { Zones } = useSelector((state) => state.zoneReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
   const { allLocation } = useSelector((state) => state.locationReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
@@ -351,7 +351,7 @@ export const EditContainerDialog = (props) => {
                     </Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={allZone?.results}
+                      options={Zones}
                       displayValue={"name"}
                       selectedValues={zones}
                       onSelect={(data) => handleAssignZones(data)}
