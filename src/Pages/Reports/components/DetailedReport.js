@@ -630,6 +630,7 @@ function DetailedReport({
         setTabValue={setTabValue}
         altEvent={true}
         headers={headCells.filter(head => head?.visible).map(el => el?.id)}
+        allowAll={true}
       />
       <TableContainer>
         <Table
