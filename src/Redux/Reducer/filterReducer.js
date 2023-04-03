@@ -63,6 +63,13 @@ const initialState = {
     { name: 'Vehicle', value: 'plate' },
     { name: 'Zone', value: 'zone' },
   ],
+  containerFilterBy: [
+    { name: 'City', value: 'city' },
+    { name: 'Vehicle', value: 'plate' },
+    { name: 'Collected', value: 'collected' },
+    { name: 'Not Collected', value: 'not_collected' },
+
+  ],
   group_by: { name: 'Vehicle', value: 'plate' }
   ,
 
@@ -336,13 +343,18 @@ const initialState = {
     }
   ],
   containerWeightOptions: [
+
     {
-      name: '100',
-      value: '100'
+      name: '1000',
+      value: '1000'
     },
     {
-      name: '50',
-      value: '50'
+      name: '2000',
+      value: '2000'
+    },
+    {
+      name: '3000',
+      value: '3000'
     },
 
   ],
@@ -359,12 +371,12 @@ const initialState = {
   ],
   containerStatusOptions: [
     {
-      name: 'online',
-      value: 'online'
+      name: 'CONTAINER_ONLINE',
+      value: 'CONTAINER_ONLINE'
     },
     {
-      name: 'offline',
-      value: 'offline'
+      name: 'CONTAINER_OFFLINE',
+      value: 'CONTAINER_OFFLINE'
     },
 
   ],
@@ -462,7 +474,14 @@ const filterReducer = (state = initialState, action) => {
         defaultDateFrom: initialState.defaultDateFrom,
         defaultDateTo: initialState.defaultDateTo,
         isFlexible: false,
-        selectLiftTypeOptions: initialState.selectLiftTypeOptions
+        selectLiftTypeOptions: initialState.selectLiftTypeOptions,
+        selectedContainers: initialState.selectedContainers,
+        selectContainerStatusOptions: initialState.selectContainerStatusOptions,
+        selectContainerTypeOptions: initialState.selectContainerTypeOptions,
+        selectedContainerCapacityOptions: initialState.selectedContainerCapacityOptions,
+        selectBinWeightOptions: initialState.selectBinWeightOptions,
+        selectContainerTypeOptions: initialState.selectContainerTypeOptions,
+
       }
     case REMOVE_FILTER_DATA:
       return {

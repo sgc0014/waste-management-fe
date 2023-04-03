@@ -200,6 +200,9 @@ function What({
                 handleReset={handleReset}
                 stateGroupBy={stateGroupBy}
                 setStateGroupBy={setStateGroupBy}
+                setStateDashboardType={setStateDashboardType}
+                stateDashboardType={stateDashboardType}
+
               />
             ) : (
               <PowerComponent handleReset={handleReset} />
