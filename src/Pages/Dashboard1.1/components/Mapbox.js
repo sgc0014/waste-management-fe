@@ -316,7 +316,9 @@ export default function MapBox() {
     selectedDate,
     selectedMeasures,
     stateCluster,
-    mapLoading
+    mapLoading,
+    dashboardType,
+    selectedContainerMeasures
   } = useSelector((state) => state.filterReducer);
 
   React.useEffect(() => {
@@ -537,7 +539,9 @@ export default function MapBox() {
         <Grid item xs={6} md={1}>
           <Typography variant="body2" color="text.secondary">
             {translate("Measure")}:
-            {selectedMeasures &&
+            {dashboardType === 'truck' ?
+
+              selectedMeasures &&
               selectedMeasures
                 .map((el) =>
                   el.includes('Position')
@@ -547,6 +551,19 @@ export default function MapBox() {
                       : el.includes('Color')
                         ? 'Color'
                         : 'Size'
+                )
+                .join(', ')
+              :
+              selectedContainerMeasures &&
+              selectedContainerMeasures
+                .map((el) =>
+                  el.includes('Weight')
+                    ? 'Weight'
+                    : el.includes('Capacity')
+                      ? 'Capacity'
+                      : el.includes('Type')
+                        ? 'Type'
+                        : 'Status'
                 )
                 .join(', ')}
           </Typography>

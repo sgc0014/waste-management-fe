@@ -24,8 +24,8 @@ const Typography3 = styled(MuiTypography, {
 }));
 
 const ClassesComponent = ({ stateSelectedMeasure, setSelectedMeasure, stateDashboardType,
-  stateSelectedContainerMeasures,
-   }) => {
+  stateSelectedContainerMeasures, setStateSelectedContainerMeasures
+}) => {
   const filterState = useSelector((state) => state.filterReducer);
   const {
     filterControl: {
@@ -98,7 +98,9 @@ const ClassesComponent = ({ stateSelectedMeasure, setSelectedMeasure, stateDashb
         [option?.filterName]: true
       })
     );
-    setSelectedMeasure([...stateSelectedMeasure, option?.value]);
+    stateDashboardType === 'truck' ?
+      setSelectedMeasure([...stateSelectedMeasure, option?.value]) :
+      setStateSelectedContainerMeasures([...stateSelectedContainerMeasures, option?.value]);
   };
 
   const handleRemoveParentData = (option) => {
@@ -107,9 +109,16 @@ const ClassesComponent = ({ stateSelectedMeasure, setSelectedMeasure, stateDashb
         [option?.filterName]: false
       })
     );
-    setSelectedMeasure(
-      stateSelectedMeasure?.filter((value) => value !== option?.value)
-    );
+    stateDashboardType === 'truck' ?
+      setSelectedMeasure(
+        stateSelectedMeasure?.filter((value) => value !== option?.value)
+      )
+      :
+      setStateSelectedContainerMeasures(
+        stateSelectedContainerMeasures?.filter((value) => value !== option?.value)
+
+      );
+
   };
 
   const newOptions = measureOptions?.map((el) => {
@@ -186,7 +195,9 @@ const ClassesComponent = ({ stateSelectedMeasure, setSelectedMeasure, stateDashb
         options: containerStatusOptions,
         filterName: 'containerStatus',
         filterValue: containerStatus,
-        showOnlyName: 'selectContainerStatusOptions'
+        showOnlyName: 'selectContainerStatusOptions',
+        singleSelect: true
+
       };
     }
     return el;
@@ -301,7 +312,7 @@ const ClassesComponent = ({ stateSelectedMeasure, setSelectedMeasure, stateDashb
               displaySelectedValue
               selectedData={filterState[option?.showOnlyName]}
               handleAddData={(data) =>
-                handleAddVechile(data, option?.showOnlyName)
+                handleAddVechile(data, option?.showOnlyName, option?.singleSelect ?? false)
               }
               handleRemoveData={(data) =>
                 handleRemoveVechile(data, option?.showOnlyName)

@@ -371,12 +371,12 @@ const initialState = {
   ],
   containerStatusOptions: [
     {
-      name: 'CONTAINER_ONLINE',
-      value: 'CONTAINER_ONLINE'
+      name: 'container_online',
+      value: 'container_online'
     },
     {
-      name: 'CONTAINER_OFFLINE',
-      value: 'CONTAINER_OFFLINE'
+      name: 'container_offline',
+      value: 'container_offline'
     },
 
   ],
