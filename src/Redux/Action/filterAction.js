@@ -24,15 +24,12 @@ import {
   FETCH_MARKER_FAIL,
   FETCH_MARKER_START,
   FETCH_MORE_WASTE_BIN,
-  FETCH_VSS_DATA_START,
-  FETCH_VSS_DATA_SUCCESS,
   FETCH_ZONE_POLYGON,
   FILTER_FAIL,
   FILTER_REPORT_FAIL,
   FILTER_REPORT_START,
   FILTER_REPORT_SUCCESS,
   FILTER_START,
-  GET_VEHICLE_SCHEDULE,
   REMOVE_FILTER_DATA,
   RESET_FILTER,
   SELECT_FAVORITE,
@@ -43,9 +40,8 @@ import {
   SET_FILTER_TAB_VALUE
 } from './types';
 
-import axios from '../../axiosConfig1';
-import axios3 from '../../axiosConfig3';
 import moment from 'moment';
+import axios from '../../axiosConfig1';
 import { logout } from './authAction';
 
 const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
@@ -604,13 +600,13 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
 
 
   const finalVolume = !!selectContainerWeightOptions.length
-    ? selectContainerWeightOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
+    ? selectContainerWeightOptions.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const finalStatus = !!selectContainerStatusOptions.length
-    ? selectContainerStatusOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
+    ? selectContainerStatusOptions.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const finalCapacity = !!selectedContainerCapacityOptions.length
-    ? selectedContainerCapacityOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
+    ? selectedContainerCapacityOptions.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const finalContainerType = !!selectContainerTypeOptions.length
     ? selectContainerTypeOptions.reduce((f, s) => `${f}','${s}`)
@@ -836,7 +832,7 @@ export const filterStart = () => async (dispatch, getState) => {
         axios.get(`api/container/container_capacity`, {
           params: {
             ...containerQuery,
-           
+
             cid: authState?.AuthData?.user_id ?? undefined,
             bin_type: undefined
           }
@@ -844,7 +840,7 @@ export const filterStart = () => async (dispatch, getState) => {
         axios.get(`/api/container/collected_not_collected`, {
           params: {
             ...containerQuery,
-           
+
             cid: authState?.AuthData?.user_id ?? undefined,
             bin_type: undefined
           }
