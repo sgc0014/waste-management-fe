@@ -430,7 +430,8 @@ export function EnhancedTableToolbar(props) {
     setTabValue,
     altEvent,
     headers = [],
-    hidePageEvents = false
+    hidePageEvents = false,
+    allowAll=false
   } = props;
   const [allEvents1, setAllEvents1] = React.useState(false);
   const [allEvents2, setAllEvents2] = React.useState(false);
@@ -760,6 +761,7 @@ export function EnhancedTableToolbar(props) {
         type={tabValue === 0 ? 'summary' : tabValue === 1 ? 'detailed' : 'main'}
         altEvent={altEvent}
         headers={headers}
+        allowAll={allowAll}
       />
 
       {/* <Button variant="outlined" sx={{ ml: 2 }}
