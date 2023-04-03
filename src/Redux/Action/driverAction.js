@@ -17,6 +17,7 @@ import {
   UPDATE_ALL_DRIVER,
   REMOVE_ALL_DRIVER,
   ADD_ALL_DRIVER,
+  RESET_CURRUNT_ACTION_DRIVER
 } from "../Action/types";
 
 export const getAllDriverByCustomer =
@@ -173,3 +174,7 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: DELETE_SELECTED_DRIVER, payload: {} }),
   ]);
 };
+
+export const resetCurruntAction = () => (dispatch) => {
+  dispatch({type: RESET_CURRUNT_ACTION_DRIVER , payload: {}})
+}

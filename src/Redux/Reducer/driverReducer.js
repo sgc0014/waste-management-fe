@@ -15,6 +15,7 @@ import {
   ADD_ALL_DRIVER,
   REMOVE_ALL_DRIVER,
   UPDATE_ALL_DRIVER,
+  RESET_CURRUNT_ACTION_DRIVER
 } from "../Action/types.js";
 
 const initialState = {
@@ -26,6 +27,7 @@ const initialState = {
   updatedDriver: {},
   SuccessDeleteDriver: {},
   getDriversListRequestFail: false,
+  currentAction : ''
 };
 
 const driverReducer = (state = initialState, action) => {
@@ -169,6 +171,12 @@ const driverReducer = (state = initialState, action) => {
         ...state,
         Drivers: newData,
       };
+
+    case RESET_CURRUNT_ACTION_DRIVER : 
+      return {
+        ...state,
+        currentAction : ''
+      }  
 
     default:
       return state;

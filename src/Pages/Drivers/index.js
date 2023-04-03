@@ -35,6 +35,8 @@ import {
   getAllCreatedByOfDriver,
   getAllDriverByCustomer,
   setInitialVal,
+  getDeletedSingleDriver,
+  getDeletedSelectedDriver,
 } from "../../Redux/Action/driverAction";
 import {
   getAllVehicleByCustomer,
@@ -50,7 +52,7 @@ import csvUpload from "../../assets/images/csv-upload.svg";
 import { CustomizedButton } from "../../Components";
 import validator from "validator";
 import { Switch } from "@mui/material";
-
+import {AddDriver} from "./AddDriver"
 let PageSize = 10;
 
 function Drivers(props) {
@@ -243,6 +245,7 @@ function Drivers(props) {
         work_status: "Off Work",
         vehicle: [],
       });
+      dispatch(getDeletedSingleDriver({}))
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deletedDriver]);
 
@@ -251,24 +254,20 @@ function Drivers(props) {
   const EditViewGroup = (type, driver_id) => {
     seteditAction(false);
     setviewAction(false);
+    setEditDriverModalShow(false);
+    setViewDriverModalShow(false);
+    setDeleteDriverModalShow(false);
+
     if (type === "edit") {
       setEditDriverModalShow(true);
-      setViewDriverModalShow(false);
-      setDeleteDriverModalShow(false);
       seteditAction(true);
-      setviewAction(false);
     }
     if (type === "view") {
-      setEditDriverModalShow(false);
       setViewDriverModalShow(true);
-      setDeleteDriverModalShow(false);
-      seteditAction(false);
       setviewAction(true);
     }
     if (type === "delete") {
       setDeleteDriverModalShow(true);
-      setEditDriverModalShow(false);
-      setViewDriverModalShow(false);
     }
 
     setDriverID(driver_id);
@@ -348,93 +347,93 @@ function Drivers(props) {
     customer: [],
   });
 
-  const createDriver = (ButtonType) => {
-    let requiredCheck = false;
-    const phoneValidation = new RegExp(/^[0-9]{10}$/);
-    if (DriverData.first_name === "" || !DriverData.first_name) {
-      toast.error("Please Enter First Name!");
-      return;
-    }
-    if (DriverData.last_name === "" || !DriverData.last_name) {
-      toast.error("Please Enter Last Name!");
-      return;
-    }
-    if (DriverData.email === "" || !DriverData.email) {
-      toast.error("Please Enter Email!");
-      return;
-    }
-    if (DriverData.email && !validator.isEmail(DriverData.email)) {
-      toast.error("Please Enter Valid Email!");
-      return;
-    }
-    if (DriverData.phone === "" || !DriverData.phone) {
-      toast.error("Please Enter Phone!");
-      return;
-    }
-    if (DriverData.phone && !phoneValidation.test(DriverData.phone)) {
-      toast.error("Please Enter valid Phone!");
-      return;
-    }
-    if (DriverData.work_status === "" || !DriverData.work_status) {
-      toast.error("Please Select Work Status!");
-      requiredCheck = true;
-    }
-    if (requiredCheck) {
-      return false;
-    }
-    setbuttonType(ButtonType);
-    let tempVehicle = [];
-    DriverVehicle && DriverVehicle?.map((data) => tempVehicle.push(data.id));
+  // const createDriver = (ButtonType) => {
+  //   let requiredCheck = false;
+  //   const phoneValidation = new RegExp(/^[0-9]{10}$/);
+  //   if (DriverData.first_name === "" || !DriverData.first_name) {
+  //     toast.error("Please Enter First Name!");
+  //     return;
+  //   }
+  //   if (DriverData.last_name === "" || !DriverData.last_name) {
+  //     toast.error("Please Enter Last Name!");
+  //     return;
+  //   }
+  //   if (DriverData.email === "" || !DriverData.email) {
+  //     toast.error("Please Enter Email!");
+  //     return;
+  //   }
+  //   if (DriverData.email && !validator.isEmail(DriverData.email)) {
+  //     toast.error("Please Enter Valid Email!");
+  //     return;
+  //   }
+  //   if (DriverData.phone === "" || !DriverData.phone) {
+  //     toast.error("Please Enter Phone!");
+  //     return;
+  //   }
+  //   if (DriverData.phone && !phoneValidation.test(DriverData.phone)) {
+  //     toast.error("Please Enter valid Phone!");
+  //     return;
+  //   }
+  //   if (DriverData.work_status === "" || !DriverData.work_status) {
+  //     toast.error("Please Select Work Status!");
+  //     requiredCheck = true;
+  //   }
+  //   if (requiredCheck) {
+  //     return false;
+  //   }
+  //   setbuttonType(ButtonType);
+  //   let tempVehicle = [];
+  //   DriverVehicle && DriverVehicle?.map((data) => tempVehicle.push(data.id));
 
-    DriverData.vehicle = tempVehicle;
+  //   DriverData.vehicle = tempVehicle;
 
-    let tempCustomers = [];
-    Customers && Customers?.map((data) => tempCustomers.push(data.id));
-    DriverData.customer = tempCustomers;
-    // if (AssignVehicle === []) {
-    //   toast.error("Please Select Assign Vehicle!");
-    //   requiredCheck = true;
-    // }
-    // if (GroupVehicle === []) {work_status: "Off Work",
-    //   toast.error("Please Select Group Vehicle!");
-    //   requiredCheck = true;
-    // }
-    dispatch(saveDriver(DriverData));
-    setCurrentPage(1);
-    // addDriverHandleClose()
-  };
+  //   let tempCustomers = [];
+  //   Customers && Customers?.map((data) => tempCustomers.push(data.id));
+  //   DriverData.customer = tempCustomers;
+  //   // if (AssignVehicle === []) {
+  //   //   toast.error("Please Select Assign Vehicle!");
+  //   //   requiredCheck = true;
+  //   // }
+  //   // if (GroupVehicle === []) {work_status: "Off Work",
+  //   //   toast.error("Please Select Group Vehicle!");
+  //   //   requiredCheck = true;
+  //   // }
+  //   dispatch(saveDriver(DriverData));
+  //   setCurrentPage(1);
+  //   // addDriverHandleClose()
+  // };
 
-  useEffect(() => {
-    if (currentAction === "ADD_DRIVER_SUCCESS") {
-      toast.success("Driver Added Sucessfully.");
-      if (buttonType === "saveandadd") {
-        setDriverVehicle([]);
-        setDriverData({
-          email: "",
-          first_name: "",
-          last_name: "",
-          phone: "",
-          work_status: "Off Work",
-          vehicle: [],
-          customer: [],
-        });
-      } else {
-        addDriverHandleClose();
-      }
-      dispatch(getDrivers(page, PageSize, ""));
-      // dispatch(setInitialVal());
-    }
-    if (currentAction === "ADD_DRIVER_ERROR") {
-      if (addNewDriverError?.data?.hasOwnProperty("detail")) {
-        toast.error(addNewDriverError.data.detail);
-      } else if (Object.keys(addNewDriverError?.data).length > 0) {
-        Object.values(addNewDriverError?.data).forEach((item) => {
-          if (Array.isArray(item)) toast.error(item.at(0));
-        });
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentAction]);
+  // useEffect(() => {
+  //   if (currentAction === "ADD_DRIVER_SUCCESS") {
+  //     toast.success("Driver Added Sucessfully.");
+  //     if (buttonType === "saveandadd") {
+  //       setDriverVehicle([]);
+  //       setDriverData({
+  //         email: "",
+  //         first_name: "",
+  //         last_name: "",
+  //         phone: "",
+  //         work_status: "Off Work",
+  //         vehicle: [],
+  //         customer: [],
+  //       });
+  //     } else {
+  //       addDriverHandleClose();
+  //     }
+  //     dispatch(getDrivers(page, PageSize, ""));
+  //     // dispatch(setInitialVal());
+  //   }
+  //   if (currentAction === "ADD_DRIVER_ERROR") {
+  //     if (addNewDriverError?.data?.hasOwnProperty("detail")) {
+  //       toast.error(addNewDriverError.data.detail);
+  //     } else if (Object.keys(addNewDriverError?.data).length > 0) {
+  //       Object.values(addNewDriverError?.data).forEach((item) => {
+  //         if (Array.isArray(item)) toast.error(item.at(0));
+  //       });
+  //     }
+  //   }
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [currentAction]);
 
   useEffect(() => {
     if (CheckboxList) {
@@ -509,6 +508,7 @@ function Drivers(props) {
       // dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success("Drivers Deleted Successfully");
+      dispatch(getDeletedSelectedDriver({}))
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SuccessDeleteDriver]);
 
@@ -830,8 +830,8 @@ function Drivers(props) {
                         )}
                       </>
                     )}
-
-                    <Modal
+                    {addDriverShow && <AddDriver setShowPopup={addDriverSetShow} /> }
+                    {/* <Modal
                       className="new-wastemgmt-model"
                       show={addDriverShow}
                       onHide={addDriverHandleClose}
@@ -1003,7 +1003,7 @@ function Drivers(props) {
                           </Button>
                         </div>
                       </Modal.Footer>
-                    </Modal>
+                    </Modal> */}  
                   </div>
                 </div>
                 <div className="dashboard-table driver-list-table">
