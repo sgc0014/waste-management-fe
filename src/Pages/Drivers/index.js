@@ -49,10 +49,11 @@ import { CSVModule } from "../../Components/CSV/CSVModule.js";
 import csvUpload from "../../assets/images/csv-upload.svg";
 import { CustomizedButton } from "../../Components";
 import validator from "validator";
+import { Switch } from "@mui/material";
 
 let PageSize = 10;
 
-function Drivers() {
+function Drivers(props) {
   const isExpired = !!(localStorage.getItem("is_expired") === "true");
   const dispatch = useDispatch();
   const browserLocation = useLocation();
@@ -570,6 +571,7 @@ function Drivers() {
       dispatch(getAllVehicleByCustomer(customerIds));
     }
   }, [EditDriverCustomer]);
+  const label = { inputProps: { 'aria-label': 'Size switch demo', color:"#7239EA" } };
 
   return (
     <LayoutContainer>
@@ -719,7 +721,9 @@ function Drivers() {
                         </div>
                       ) : null}
                     </div>
-
+                    {props?.isFromUser&&<>Drivers <Switch {...label}   
+                      onChange={()=>props.setChange()}
+                        />Users List</>}
                     <Modal
                       show={showFilterModal}
                       className="new-wastemgmt-model filter"
