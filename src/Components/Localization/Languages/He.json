@@ -589,5 +589,6 @@
   "Container_Lng": "Container Lng",
   "Container_Type": "Container Type",
   "Select_Container_Type": "Select Container Type",
-  "Container": "Container"
+  "Container": "Container",
+  "+_Add_New_Driver": "+ Add New Driver"
 }
