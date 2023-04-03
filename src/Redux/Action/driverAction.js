@@ -12,16 +12,24 @@ import {
   GET_ALL_CREATEDBY_OF_DRIVER_START,
   GET_ALL_CREATEDBY_OF_DRIVER_ERROR,
   GET_ALL_CREATEDBY_OF_DRIVER_SUCCESS,
-
-  GET_ALL_DRIVER_REQUEST_FAIL
+  GET_ALL_DRIVER_REQUEST_FAIL,
+  ALL_DRIVER,
+  UPDATE_ALL_DRIVER,
+  REMOVE_ALL_DRIVER,
+  ADD_ALL_DRIVER,
 } from "../Action/types";
 
-export const getAllDriverByCustomer = (customerIds = []) => (dispatch) => {
-  axios
-    .get(`/fleet/allDriverByCustomer/${customerIds.join(",")}`)
-    .then((response) => dispatch(getAllDrivers(response.data)))
-    .catch((error) => ({ type: GET_ALL_DRIVER_REQUEST_FAIL, payload: error.response }));
-}
+export const getAllDriverByCustomer =
+  (customerIds = []) =>
+  (dispatch) => {
+    axios
+      .get(`/fleet/allDriverByCustomer/${customerIds.join(",")}`)
+      .then((response) => dispatch(getAllDrivers(response.data)))
+      .catch((error) => ({
+        type: GET_ALL_DRIVER_REQUEST_FAIL,
+        payload: error.response,
+      }));
+  };
 
 //ADD NEW DRIVER
 const addNewDriverRequest = () => ({
@@ -39,26 +47,38 @@ const addNewVehicleSucess = (response) => ({
 });
 
 export const saveDriver = (data) => (dispatch) => {
-  dispatch(addNewDriverRequest())
-  axios.post("/fleet/AddDriver/", data).then((response) => {
-    if (response.status === 200 || response.status === 201) {
-      dispatch(addNewVehicleSucess(response));
-    } else dispatch(addNewDriverError(response))
-  }).catch((error) => dispatch(addNewDriverError(error.response)))
+  dispatch(addNewDriverRequest());
+  axios
+    .post("/fleet/AddDriver/", data)
+    .then((response) => {
+      if (response.status === 200 || response.status === 201) {
+        dispatch({ type: ADD_ALL_DRIVER, payload: response });
+        dispatch(addNewVehicleSucess(response));
+      } else dispatch(addNewDriverError(response));
+    })
+    .catch((error) => dispatch(addNewDriverError(error.response)));
 };
 
 //GET ALL DRIVERS
-export const getDrivers = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
-  const pageNo = (page - 1) * page_size;
-  axios
-    .get(
-      `/fleet/allDriver/?` +
-      queryString +
-      (searchString ? `&q=${searchString}` : ``) +
-      (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
-    )
-    .then((response) => dispatch(getAllDrivers(response.data)));
-}
+export const getDrivers =
+  (page, page_size, queryString = "", searchString = "") =>
+  (dispatch) => {
+    const pageNo = (page - 1) * page_size;
+    axios
+      .get(
+        `/fleet/allDriver/?` +
+          queryString +
+          (searchString ? `&q=${searchString}` : ``) +
+          (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
+      )
+      .then((response) => dispatch(getAllDrivers(response.data)));
+  };
+
+export const getLimitedDriver = () => (dispatch) => {
+  axios.get(`/fleet/driversNameListing/`).then((response) => {
+    return dispatch({ type: ALL_DRIVER, payload: response?.data });
+  });
+};
 
 export const getAllDrivers = (allDrivers) => {
   return { type: GET_ALL_DRIVER, payload: allDrivers };
@@ -78,9 +98,12 @@ export const getSingleDriverDetails = (singleDriverDetails) => {
 
 // Delete Driver by id
 export const deleteSingleDriver = (id) => (dispatch) =>
-  axios
-    .delete(`fleet/deleteSingleDriver/${id}`)
-    .then((response) => dispatch(getDeletedSingleDriver(response.status)));
+  axios.delete(`fleet/deleteSingleDriver/${id}`).then((response) => {
+    if (response?.status === 204) {
+      dispatch({ type: REMOVE_ALL_DRIVER, payload: id });
+    }
+    dispatch(getDeletedSingleDriver(response.status));
+  });
 
 export const getDeletedSingleDriver = (deletedDriver) => {
   return { type: DELETE_DRIVER, payload: deletedDriver };
@@ -99,9 +122,14 @@ export const getDeletedSelectedDriver = (deletedDriver) => {
 //Update Driver by id
 
 export const updateSingleDriver = (id, data) => (dispatch) =>
-  axios
-    .put(`fleet/updateSingleDriver/${id}`, data)
-    .then((response) => dispatch(updateSingleDriverData(response.status)));
+  axios.put(`fleet/updateSingleDriver/${id}`, data).then((response) => {
+    if (response.status === 200) {
+      let updatedData = data;
+      updatedData["id"] = id;
+      dispatch({ type: UPDATE_ALL_DRIVER, payload: updatedData });
+    }
+    dispatch(updateSingleDriverData(response.status));
+  });
 
 export const updateSingleDriverData = (updatedDriver) => {
   return { type: UPDATE_DRIVER, payload: updatedDriver };
