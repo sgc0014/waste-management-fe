@@ -319,11 +319,9 @@ const initialState = {
   containerWeight: true,
   containerStatus: true,
   containerType: true,
-  selectContainerStatusOptions: [],
   selectContainerTypeOptions: [],
   selectedContainerCapacityOptions: [],
   selectBinWeightOptions: [],
-  selectContainerTypeOptions: [],
   containerCapacityOptions: [
     {
       name: 'capacity_empty',
@@ -480,7 +478,7 @@ const filterReducer = (state = initialState, action) => {
         selectContainerTypeOptions: initialState.selectContainerTypeOptions,
         selectedContainerCapacityOptions: initialState.selectedContainerCapacityOptions,
         selectBinWeightOptions: initialState.selectBinWeightOptions,
-        selectContainerTypeOptions: initialState.selectContainerTypeOptions,
+        selectContainerWeightOptions: initialState.selectContainerWeightOptions,
 
       }
     case REMOVE_FILTER_DATA:
