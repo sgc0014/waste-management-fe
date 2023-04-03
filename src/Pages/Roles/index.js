@@ -132,7 +132,7 @@ const Roles = () => {
           });
         });
       setContract(tempCustomers);
-    }     // eslint-disable-next-line react-hooks/exhaustive-deps
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [singleRole]);
 
   const handleRolePermissionUpdate = (module, permission, val) => {
@@ -189,14 +189,18 @@ const Roles = () => {
               <Row>
                 {allRoles?.results?.map((data) => {
                   var roleCount = 0;
-                  Object.entries(data?.role_permissions).forEach(([key, val]) => {
-                    if (
-                      isEmpty(data?.role_permissions?.[key]) &&
-                      data?.role_permissions?.[key]
-                    ) {
-                      roleCount += 1;
-                    }
-                  });
+                  data?.role_permissions &&
+                    Object.entries(data?.role_permissions).length > 0 &&
+                    Object.entries(data?.role_permissions).forEach(
+                      ([key, val]) => {
+                        if (
+                          isEmpty(data?.role_permissions?.[key]) &&
+                          data?.role_permissions?.[key]
+                        ) {
+                          roleCount += 1;
+                        }
+                      }
+                    );
                   return (
                     <>
                       <Col xl={5} lg={6} className="mb-3">
@@ -215,7 +219,7 @@ const Roles = () => {
                           <p>Total users with this role: {roleCount}</p>
                           <ul>
                             {isEmpty(data?.role_permissions?.location) &&
-                              data?.role_permissions?.location ? (
+                            data?.role_permissions?.location ? (
                               <li>
                                 {data?.role_permissions?.location?.add
                                   ? "Add"
@@ -235,7 +239,7 @@ const Roles = () => {
                               ""
                             )}
                             {isEmpty(data?.role_permissions?.location_type) &&
-                              data?.role_permissions?.location_type ? (
+                            data?.role_permissions?.location_type ? (
                               <li>
                                 {data?.role_permissions?.location_type?.add
                                   ? "Add"
@@ -255,7 +259,7 @@ const Roles = () => {
                               ""
                             )}
                             {isEmpty(data?.role_permissions?.location_group) &&
-                              data?.role_permissions?.location_group ? (
+                            data?.role_permissions?.location_group ? (
                               <li>
                                 {data?.role_permissions?.location_group?.add
                                   ? "Add"
@@ -275,7 +279,7 @@ const Roles = () => {
                               ""
                             )}
                             {isEmpty(data?.role_permissions?.zone) &&
-                              data?.role_permissions?.zone ? (
+                            data?.role_permissions?.zone ? (
                               <li>
                                 {data?.role_permissions?.zone?.add ? "Add" : ""}{" "}
                                 {data?.role_permissions?.zone?.edit
@@ -293,7 +297,7 @@ const Roles = () => {
                               ""
                             )}
                             {isEmpty(data?.role_permissions?.zone_type) &&
-                              data?.role_permissions?.zone_type ? (
+                            data?.role_permissions?.zone_type ? (
                               <li>
                                 {data?.role_permissions?.zone_type?.add
                                   ? "Add"
@@ -313,7 +317,7 @@ const Roles = () => {
                               ""
                             )}
                             {isEmpty(data?.role_permissions?.zone_group) &&
-                              data?.role_permissions?.zone_group ? (
+                            data?.role_permissions?.zone_group ? (
                               <li>
                                 {data?.role_permissions?.zone_group?.add
                                   ? "Add"
@@ -333,7 +337,7 @@ const Roles = () => {
                               ""
                             )}
                             {isEmpty(data?.role_permissions?.vehicle) &&
-                              data?.role_permissions?.vehicle ? (
+                            data?.role_permissions?.vehicle ? (
                               <li>
                                 {data?.role_permissions?.vehicle?.add
                                   ? "Add"
@@ -353,7 +357,7 @@ const Roles = () => {
                               ""
                             )}
                             {isEmpty(data?.role_permissions?.vehicle_type) &&
-                              data?.role_permissions?.vehicle_type ? (
+                            data?.role_permissions?.vehicle_type ? (
                               <li>
                                 {data?.role_permissions?.vehicle_type?.add
                                   ? "Add"
@@ -373,7 +377,7 @@ const Roles = () => {
                               ""
                             )}
                             {isEmpty(data?.role_permissions?.vehicle_group) &&
-                              data?.role_permissions?.vehicle_group ? (
+                            data?.role_permissions?.vehicle_group ? (
                               <li>
                                 {data?.role_permissions?.vehicle_group?.add
                                   ? "Add"
@@ -393,7 +397,7 @@ const Roles = () => {
                               ""
                             )}
                             {isEmpty(data?.role_permissions?.driver) &&
-                              data?.role_permissions?.driver ? (
+                            data?.role_permissions?.driver ? (
                               <li>
                                 {data?.role_permissions?.driver?.add
                                   ? "Add"
@@ -413,7 +417,7 @@ const Roles = () => {
                               ""
                             )}
                             {isEmpty(data?.role_permissions?.city) &&
-                              data?.role_permissions?.city ? (
+                            data?.role_permissions?.city ? (
                               <li>
                                 {data?.role_permissions?.city?.add ? "Add" : ""}{" "}
                                 {data?.role_permissions?.city?.edit
@@ -470,7 +474,7 @@ const Roles = () => {
                             type="checkbox"
                             label="Select All"
                             onChange={(e) => {
-                              handleSelectAll(e.target.checked)
+                              handleSelectAll(e.target.checked);
                             }}
                           />
                         </td>
