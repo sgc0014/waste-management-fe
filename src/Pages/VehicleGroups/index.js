@@ -71,7 +71,6 @@ function VehicleGroups() {
   const { Locations, allLocationType } = useSelector(
     (state) => state.locationReducer
   );
-  console.log("Drivers--->", Drivers);
   const { Zones } = useSelector((state) => state.zoneReducer);
   const [show, setShow] = useState(false);
   const handleClose = () => setShow(false);
