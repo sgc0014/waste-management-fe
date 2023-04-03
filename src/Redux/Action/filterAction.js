@@ -492,7 +492,7 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
     selectedRange,
     selectLiftStatusOptions,
     selectLiftTypeOptions,
-    selectedContainer,
+    selectedContainers,
     filterControl: {
       totalLifts,
       totalBins,
@@ -518,6 +518,9 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
     selectedContainerCapacityOptions,
     selectBinWeightOptions,
     selectContainerTypeOptions,
+    selectContainerWeightOptions,
+    containers,
+    containersData
   } = filterState;
 
   let queryParams = ({
@@ -587,15 +590,21 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
     : !!vechiles.length
       ? vechiles.reduce((f, s) => `${f}','${s}`)
       : undefined;
-  const finalContainer = !!selectedContainer.length
-    ? selectedContainer.reduce((f, s) => `${f}','${s}`)
-    : !!vechiles.length
-      ? vechiles.reduce((f, s) => `${f}','${s}`)
+
+  const getSensorId = (array = []) => {
+    return containersData.filter(el => array.includes(el?.container_id)).map(data => {
+      return data?.sensor_id
+    })
+  }
+  const finalContainer = !!selectedContainers.length
+    ? getSensorId(selectedContainers).reduce((f, s) => `${f}','${s}`)
+    : !!containers.length
+      ? getSensorId(containers).reduce((f, s) => `${f}','${s}`)
       : undefined;
 
 
-  const finalVolume = !!selectBinWeightOptions.length
-    ? selectBinWeightOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
+  const finalVolume = !!selectContainerWeightOptions.length
+    ? selectContainerWeightOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
     : undefined;
   const finalStatus = !!selectContainerStatusOptions.length
     ? selectContainerStatusOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
@@ -610,15 +619,16 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
     zone_list: finalZone ? "'" + finalZone + "'" : undefined,
     city_list: finalCity ? "'" + finalCity + "'" : undefined,
-    imei: finalContainerType ? "'" + finalContainerType + "'" : undefined,
+    imei: finalContainer ? "'" + finalContainer + "'" : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
     occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
     occurence_to: selectedDate?.dateTo ?? '2022-01-01',
     total_volume: finalVolume ? "'" + finalVolume + "'" : undefined,
     capacity: finalCapacity ? "'" + finalCapacity + "'" : undefined,
-    collect_not_collect: finalStatus ? "'" + finalStatus + "'" : undefined,
-    container_type: finalContainerType ? "'" + finalContainerType + "'" : "'" + 'SAGAR_TYPE' + "'",
-
+    collect_not_collect: finalContainerType ? "'" + finalContainerType + "'" : undefined,
+    container_type: "'" + 'SAGAR_TYPE' + "'",
+    status: finalStatus ? "'" + finalStatus + "'" : undefined,
+    group_by: group_by ? group_by?.value : undefined,
   };
 
   return params;
@@ -826,8 +836,7 @@ export const filterStart = () => async (dispatch, getState) => {
         axios.get(`api/container/container_capacity`, {
           params: {
             ...containerQuery,
-            page: 1,
-            offset: 100,
+           
             cid: authState?.AuthData?.user_id ?? undefined,
             bin_type: undefined
           }
@@ -835,8 +844,7 @@ export const filterStart = () => async (dispatch, getState) => {
         axios.get(`/api/container/collected_not_collected`, {
           params: {
             ...containerQuery,
-            page: 1,
-            offset: 100,
+           
             cid: authState?.AuthData?.user_id ?? undefined,
             bin_type: undefined
           }
