@@ -319,9 +319,29 @@ const initialState = {
   containerWeight: true,
   containerStatus: true,
   containerType: true,
-  selectContainerTypeOptions: [],
   selectedContainerCapacityOptions: [],
   selectBinWeightOptions: [],
+  selectPickup: [],
+  pickupReasonChart: true,
+  pickupOptions: [
+    {
+      name: 'Full',
+      value: 'Full'
+    },
+    {
+      name: 'Fall',
+      value: 'Fall'
+    },
+    {
+      name: 'Offline',
+      value: 'Offline'
+    },
+    {
+      name: 'Fixed',
+      value: 'Fixed'
+    }
+
+  ],
   containerCapacityOptions: [
     {
       name: 'capacity_empty',

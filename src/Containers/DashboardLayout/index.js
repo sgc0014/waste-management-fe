@@ -114,6 +114,8 @@ const LayoutContainer = ({ children }) => {
   const [stateGroupBy, setStateGroupBy] = useState({ name: 'Vehicle', value: 'plate' })
   const [stateDashboardType, setStateDashboardType] = useState('truck')
   const [stateSelectedContainer, setSelectedContainer] = useState([])
+  const [stateSelectedPickup, setSelectedPickup] = useState([])
+
 
 
   console.log('stateSelectedContainerMeasures', stateSelectedContainerMeasures)
@@ -174,7 +176,8 @@ const LayoutContainer = ({ children }) => {
         group_by: stateGroupBy,
         dashboardType: stateDashboardType,
         selectedContainer: stateSelectedContainer,
-        selectedContainerMeasures: stateSelectedContainerMeasures
+        selectedContainerMeasures: stateSelectedContainerMeasures,
+        selectPickup:stateSelectedPickup
       })
     )
 
@@ -257,6 +260,7 @@ const LayoutContainer = ({ children }) => {
                   setSelectedContainer={setSelectedContainer}
                   stateSelectedContainerMeasures={stateSelectedContainerMeasures}
                   setStateSelectedContainerMeasures={setStateSelectedContainerMeasures}
+                  stateSelectedPickup={stateSelectedPickup} setSelectedPickup={setSelectedPickup}
                 />
               </Box>
             </Toolbar>
