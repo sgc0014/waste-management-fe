@@ -63,6 +63,8 @@ function What({
   setSelectedContainer,
   stateSelectedContainerMeasures,
   setStateSelectedContainerMeasures,
+  stateSelectedPickup, setSelectedPickup,
+
 }) {
 
   const anchorRef = React.useRef(null)
@@ -205,7 +207,10 @@ function What({
 
               />
             ) : (
-              <PowerComponent handleReset={handleReset} />
+              <PowerComponent handleReset={handleReset}
+                stateSelectedPickup={stateSelectedPickup} setSelectedPickup={setSelectedPickup}
+
+              />
             )}
           </Box>
         </Box>

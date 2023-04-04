@@ -57,6 +57,7 @@ function MainTab({ toggleExpand, expand,
   setSelectedContainer,
   stateSelectedContainerMeasures,
   setStateSelectedContainerMeasures,
+  stateSelectedPickup, setSelectedPickup,
 
 }) {
 
@@ -150,6 +151,8 @@ function MainTab({ toggleExpand, expand,
             setSelectedContainer={setSelectedContainer}
             stateSelectedContainerMeasures={stateSelectedContainerMeasures}
             setStateSelectedContainerMeasures={setStateSelectedContainerMeasures}
+            stateSelectedPickup={stateSelectedPickup} setSelectedPickup={setSelectedPickup}
+
           />
           <FavoriteButton
             sx={{}}

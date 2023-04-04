@@ -167,7 +167,8 @@ function Dashboard() {
     totalResponse,
     statusResponse,
     capacityResponse,
-    collectedResponse
+    collectedResponse,
+    pickupReasonChart
   } = useSelector((state) => state.filterReducer);
   const colors = ['rgba(248, 189, 25, 0.6)', 'rgba(51, 204, 255, 0.6)', '#ffcccc', '#ccff66']
   const liftSource = {
@@ -695,7 +696,7 @@ function Dashboard() {
               </Grid>}
               {/* Bin Position */}
 
-              <Grid item xs={6} md={2}>
+              {pickupReasonChart && <Grid item xs={6} md={2}>
                 <CardOverview
                   title={translate("Pickup Reason")}
                   total={0}
@@ -711,7 +712,7 @@ function Dashboard() {
                   current={null}
 
                 />
-              </Grid>
+              </Grid>}
             </Grid>
           }
           {dashboardType === 'truck' && <Grid
