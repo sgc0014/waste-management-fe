@@ -24,6 +24,7 @@ export const AddDriver = ({ setShowPopup }) => {
   const [Customers, setCustomers] = useState([]);
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [Vehicles, setVehicles] = useState([]);
+  const [password, setPassword] = useState("");
   const { currentAction, addNewDriverError } = useSelector(
     (state) => state.driverReducer
   );
@@ -78,6 +79,10 @@ export const AddDriver = ({ setShowPopup }) => {
     }
     if (DriverData.email === "" || !DriverData.email) {
       toast.error("Please Enter Email!");
+      return requiredCheck;
+    }
+    if (DriverData.pass === "" || !DriverData.pass) {
+      toast.error("Please Enter Password!");
       return requiredCheck;
     }
     if (DriverData.email && !validator.isEmail(DriverData.email)) {
@@ -210,6 +215,22 @@ export const AddDriver = ({ setShowPopup }) => {
                     setDriverData({
                       ...DriverData,
                       email: e.target.value,
+                    })
+                  }
+                />
+              </Form.Group>
+            </Col>
+            <Col lg={6}>
+              <Form.Group className="mb-3" controlId="">
+                <Form.Label>{translate("Password")}</Form.Label>
+                <Form.Control
+                  type="name"
+                  placeholder={translate("Password_Here")}
+                  value={DriverData.pass || ""}
+                  onChange={(e) =>
+                    setDriverData({
+                      ...DriverData,
+                      pass: e.target.value,
                     })
                   }
                 />
