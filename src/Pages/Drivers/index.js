@@ -1145,12 +1145,12 @@ function Drivers(props) {
                                   <td>
                                     <span
                                       className={
-                                        data?.is_online !== "Active"
+                                        data?.is_online 
                                           ? "status-invited"
                                           : "status-active"
                                       }
                                     >
-                                     {data?.is_online === "Active"? "Active" : 'Offline'}
+                                     {data?.is_online ? "Active" : 'Offline'}
                                     </span>
                                   </td>
                                   <td>
