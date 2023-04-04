@@ -46,13 +46,13 @@ import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import useDebounce from "../../Components/useDebounce/useDebounce";
-import { translate } from "../../helpers/common";
+import { dateConversion, translate } from "../../helpers/common";
 import { CSVModule } from "../../Components/CSV/CSVModule.js";
 import csvUpload from "../../assets/images/csv-upload.svg";
 import { CustomizedButton } from "../../Components";
 import validator from "validator";
 import { Switch } from "@mui/material";
-import {AddDriver} from "./AddDriver"
+import { AddDriver } from "./AddDriver";
 let PageSize = 10;
 
 function Drivers(props) {
@@ -66,6 +66,7 @@ function Drivers(props) {
   const [showFilterModal, setshowFilterModal] = useState(false);
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [Customers, setCustomers] = useState([]);
+  const [primaryInvited, setPrimaryInvited] = useState("");
   // const [EditCustomers, setEditCustomers] = useState([]);
   const handleFilterModalClose = () => setshowFilterModal(false);
 
@@ -244,7 +245,7 @@ function Drivers(props) {
         work_status: "Off Work",
         vehicle: [],
       });
-      dispatch(getDeletedSingleDriver({}))
+      dispatch(getDeletedSingleDriver({}));
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deletedDriver]);
 
@@ -507,7 +508,7 @@ function Drivers(props) {
       // dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success("Drivers Deleted Successfully");
-      dispatch(getDeletedSelectedDriver({}))
+      dispatch(getDeletedSelectedDriver({}));
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SuccessDeleteDriver]);
 
@@ -570,7 +571,9 @@ function Drivers(props) {
       dispatch(getAllVehicleByCustomer(customerIds));
     }
   }, [EditDriverCustomer]);
-  const label = { inputProps: { 'aria-label': 'Size switch demo', color:"#7239EA" } };
+  const label = {
+    inputProps: { "aria-label": "Size switch demo", color: "#7239EA" },
+  };
 
   return (
     <LayoutContainer>
@@ -720,9 +723,13 @@ function Drivers(props) {
                         </div>
                       ) : null}
                     </div>
-                    {props?.isFromUser&&<>Drivers <Switch {...label}   
-                      onChange={()=>props.setChange()}
-                        />Users List</>}
+                    {props?.isFromUser && (
+                      <>
+                        Drivers{" "}
+                        <Switch {...label} onChange={() => props.setChange()} />
+                        Users List
+                      </>
+                    )}
                     <Modal
                       show={showFilterModal}
                       className="new-wastemgmt-model filter"
@@ -829,7 +836,9 @@ function Drivers(props) {
                         )}
                       </>
                     )}
-                    {addDriverShow && <AddDriver setShowPopup={addDriverSetShow} /> }
+                    {addDriverShow && (
+                      <AddDriver setShowPopup={addDriverSetShow} />
+                    )}
                     {/* <Modal
                       className="new-wastemgmt-model"
                       show={addDriverShow}
@@ -891,6 +900,34 @@ function Drivers(props) {
                                     })
                                   }
                                 />
+                                <div
+                                  className="d-flex"
+                                  style={{ alignItems: "center" }}
+                                >
+                                  <input
+                                    type="radio"
+                                    name="invite"
+                                    id="email_primary"
+                                  />
+                                  <Form.Label
+                                    style={{
+                                      marginLeft: "10px",
+                                      marginBottom: "0px",
+                                      fontSize: "12px",
+                                    }}
+                                    className={
+                                      primaryInvited === "email"
+                                        ? "primary-checked-color"
+                                        : "primary-default-color"
+                                    }
+                                    for="email_primary"
+                                    onClick={() => setPrimaryInvited("email")}
+                                    defaultChecked={primaryInvited === "email"}
+                                  >
+                                    {" "}
+                                    Primary Contact{" "}
+                                  </Form.Label>
+                                </div>
                               </Form.Group>
                             </Col>
                             <Col lg={6}>
@@ -907,6 +944,38 @@ function Drivers(props) {
                                     })
                                   }
                                 />
+                                <div
+                                  className="d-flex"
+                                  style={{ alignItems: "center" }}
+                                >
+                                  <input
+                                    type="radio"
+                                    name="invite"
+                                    id="phone_primary"
+                                  />
+                                  <Form.Label
+                                    style={{
+                                      marginLeft: "10px",
+                                      marginBottom: "0px",
+                                      fontSize: "12px",
+                                    }}
+                                    className={
+                                      primaryInvited === "phone_no"
+                                        ? "primary-checked-color"
+                                        : "primary-default-color"
+                                    }
+                                    for="phone_primary"
+                                    onClick={() =>
+                                      setPrimaryInvited("phone_no")
+                                    }
+                                    defaultChecked={
+                                      primaryInvited === "phone_no"
+                                    }
+                                  >
+                                    {" "}
+                                    Make Primary Contact{" "}
+                                  </Form.Label>
+                                </div>
                               </Form.Group>
                             </Col>
                             <Col lg={6}>
@@ -1000,9 +1069,16 @@ function Drivers(props) {
                           >
                             {translate("Create")}
                           </Button>
+                          <Button
+                            className="btn-fill"
+                            variant=""
+                            // onClick={() => createDriver("save")}
+                          >
+                            Create & Invite
+                          </Button>
                         </div>
                       </Modal.Footer>
-                    </Modal> */}  
+                    </Modal> */}
                   </div>
                 </div>
                 <div className="dashboard-table driver-list-table">
@@ -1016,13 +1092,26 @@ function Drivers(props) {
                             onChange={(e) => handleAllChange(e)}
                           />{" "}
                         </th>
-                        <th>{translate("Driver_Name")}</th>
-                        <th>{translate("Email")}</th>
-                        <th>{translate("Phone")}</th>
-                        <th>{translate("Work_Status")}</th>
-                        <th>{translate("CREATED_BY")}</th>
-                        <th>{translate("CREATED_AT")}</th>
-                        <th>{translate("Action")}</th>
+                        {props?.isFromUser ? (
+                          <>
+                            <th>{translate("Driver_Name")}</th>
+                            <th>{translate("Phone")}</th>
+                            <th>{translate("Status")}</th>
+                            <th>{translate("Last_Updated")}</th>
+                            <th>{translate("Joined_Date")}</th>
+                            <th>{translate("Action")}</th>
+                          </>
+                        ) : (
+                          <>
+                            <th>{translate("Driver_Name")}</th>
+                            <th>{translate("Email")}</th>
+                            <th>{translate("Phone")}</th>
+                            <th>{translate("Work_Status")}</th>
+                            <th>{translate("CREATED_BY")}</th>
+                            <th>{translate("CREATED_AT")}</th>
+                            <th>{translate("Action")}</th>
+                          </>
+                        )}
                       </tr>
                     </thead>
                     <tbody>
@@ -1042,32 +1131,77 @@ function Drivers(props) {
                                   />
                                 )}
                               </td>
-                              <td>
-                                <p className="driver-name">
-                                  {data?.first_name}
-                                </p>
-                              </td>
-                              <td>{data?.email}</td>
-                              <td>{data?.phone}</td>
-                              <td>
-                                <span
-                                  className={
-                                    data?.work_status === "Off Work"
-                                      ? "work-status-badge work-off"
-                                      : "work-status-badge work-on"
-                                  }
-                                >
-                                  {data?.work_status}
-                                </span>
-                              </td>
-                              <td>{data?.created_by?.username}</td>
-                              <td>
-                                <p className="date-data">
-                                  {moment(data.updated_at).format(
-                                    "DD-MM-YYYY hh:mm:ss"
-                                  )}
-                                </p>
-                              </td>
+                              {props?.isFromUser ? (
+                                <>
+                                  <td>
+                                    <p>
+                                      {data?.first_name + " " + data?.last_name}
+                                    </p>
+                                    <p>
+                                      {data?.email}
+                                    </p>
+                                  </td>
+                                  <td>{data?.phone}</td>
+                                  <td>
+                                    <span
+                                      className={
+                                        data?.is_online !== "Active"
+                                          ? "status-invited"
+                                          : "status-active"
+                                      }
+                                    >
+                                     {data?.is_online === "Active"? "Active" : 'Offline'}
+                                    </span>
+                                  </td>
+                                  <td>
+                                    <p className="date-data">
+                                      {data?.dates?.last_login}
+                                    </p>
+                                  </td>
+                                  <td>
+                                    <p className="date-data">
+                                      {dateConversion(
+                                        moment(data?.dates?.date_joined).format(
+                                          "DD-MM-YYYY"
+                                        )
+                                      ) +
+                                        ", " +
+                                        moment(data?.dates?.date_joined).format(
+                                          "hh:mm"
+                                        )}
+                                    </p>
+                                  </td>
+                                </>
+                              ) : (
+                                <>
+                                  <td>
+                                    <p className="driver-name">
+                                      {data?.first_name}
+                                    </p>
+                                  </td>
+                                  <td>{data?.email}</td>
+                                  <td>{data?.phone}</td>
+                                  <td>
+                                    <span
+                                      className={
+                                        data?.work_status === "Off Work"
+                                          ? "work-status-badge work-off"
+                                          : "work-status-badge work-on"
+                                      }
+                                    >
+                                      {data?.work_status}
+                                    </span>
+                                  </td>
+                                  <td>{data?.created_by?.username}</td>
+                                  <td>
+                                    <p className="date-data">
+                                      {moment(data.updated_at).format(
+                                        "DD-MM-YYYY hh:mm:ss"
+                                      )}
+                                    </p>
+                                  </td>
+                                </>
+                              )}
                               <td>
                                 <Dropdown className="action-dropdown">
                                   <Dropdown.Toggle
