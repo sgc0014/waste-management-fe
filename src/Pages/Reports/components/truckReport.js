@@ -447,8 +447,9 @@ export function EnhancedTableToolbar(props) {
     tabValue === 1 ? allEvents2
       : allEvents3
 
-  console.log('test')
   const generateDoc = async (type) => {
+    console.log('test', selected)
+
     setLoading(true)
     const filterQueryParams = props.filterParamsData();
 
@@ -456,6 +457,7 @@ export function EnhancedTableToolbar(props) {
     link.target = '_blank';
     link.download = 'report_' + new Date().getTime();
     const rowsId = !selected.length && !!rows.length && rows.map(el => altEvent ? el?.LIFT_ID : el?.EVENT_ID)
+
     const finalEventId = !!selected.length
       ? selected.reduce(
         (f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`
@@ -466,7 +468,6 @@ export function EnhancedTableToolbar(props) {
         )
         :
         undefined;
-
 
     let finalHeaders = []
     if (group_by?.name?.toLowerCase()?.includes('vehicle')) {
@@ -480,15 +481,9 @@ export function EnhancedTableToolbar(props) {
       .post('/api/export_summary_report',
         {
           ...filterQueryParams,
-          event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
-          offset: allEvents ? 5000 : rows.length >= 500 ? 500 : rows.length,
-          occurence_from
-            :
-            allEvents ? moment().subtract(1, 'days').format('YYYY-MM-DD') : undefined,
-          occurence_to
-            :
-            allEvents ? moment().format('YYYY-MM-DD') : undefined,
-
+          offset: 5000,
+          occurence_from: moment().subtract(1, 'days').format('YYYY-MM-DD'),
+          occurence_to: moment().format('YYYY-MM-DD'),
           file_format: type,
           page: page,
           order: order,
@@ -496,20 +491,11 @@ export function EnhancedTableToolbar(props) {
           columns_headers: finalHeaders
 
         },
-        { responseType: allEvents ? 'json' : 'blob' }
+        { responseType: 'json' }
       )
       .then((res) => {
-        if (allEvents) {
-          //remove / from api url and push to it
-          console.log(res.data)
-          setPendingTask(res.data)
-          // window.open(API.slice(0, -1) + res?.data, '_blank');
-        } else {
-          link.href = URL.createObjectURL(
-            new Blob([res.data], { type: 'text/csv' })
-          );
-          link.click();
-        }
+        setPendingTask(res.data)
+
         setLoading(false)
 
       }).catch((err) => {
