@@ -56,15 +56,18 @@ import {
 import { setInitialVal } from "./../../Redux/Action/userAction";
 import { GET_SUCCESS_SINGLE_VEHICLE_GROUP } from "../../Redux/Action/types";
 import { translate } from "./../../helpers/common";
+import { getLimitedDriver } from "../../Redux/Action/driverAction";
+import { AddDriver } from "../Drivers/AddDriver";
 
 let PageSize = 10;
 
 function VehicleGroups() {
-  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
+  const isExpired = !!(localStorage.getItem("is_expired") === "true");
   const dispatch = useDispatch();
   const browserLocation = useLocation();
   const { Cities } = useSelector((state) => state.cityReducer);
   const { allCustomer } = useSelector((state) => state.userReducer);
+  const { Drivers } = useSelector((state) => state.driverReducer);
   const { allObject } = useSelector((state) => state.objectReducer);
   const { Locations, allLocationType } = useSelector(
     (state) => state.locationReducer
@@ -104,6 +107,7 @@ function VehicleGroups() {
   const [ScheduleName, setScheduleName] = useState("");
   const [VehicleStatus, setVehicleStatus] = useState("");
   const [VehicleGroupName, setVehicleGroupName] = useState("");
+  const [driver, setDriver] = useState("");
   const [ScheduleDataId, setScheduleDataId] = useState("");
   const [ButtonType, setButtonType] = useState("");
   const [ActionType, setActionType] = useState("");
@@ -124,6 +128,7 @@ function VehicleGroups() {
   const [searchString, setSearchString] = useState("");
   const [paginationMode, setPaginationMode] = useState("");
   const [initial, setInitial] = useState(true);
+  const [addDriverShow, setAddDriverShow] = useState(false);
 
   const debouncedSearch = useDebounce(searchString, 600);
 
@@ -174,6 +179,7 @@ function VehicleGroups() {
       dispatch(getLocationTypesList());
       Locations.length === 0 && dispatch(getAllLocationWithLimitedData());
       Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
+      Drivers.length === 0 && dispatch(getLimitedDriver());
       setInitial(false);
     }
   }, [allVehicleGroup]);
@@ -353,6 +359,7 @@ function VehicleGroups() {
       link_location_type: tempLocationType,
       link_location: tempLocation,
       link_object: tempObject,
+      driver: driver,
     };
     validateStatus && dispatch(AddVehicleGroup(vehicleData));
   };
@@ -440,6 +447,7 @@ function VehicleGroups() {
       link_location_type: tempLocationType,
       link_location: tempLocation,
       link_object: tempObject,
+      driver: driver,
     };
     validateStatus && dispatch(updateSingleVehicleGroup(vehicleData, ActionId));
   };
@@ -583,9 +591,7 @@ function VehicleGroups() {
       singleVehicleGroup?.link_location &&
         singleVehicleGroup?.link_location.forEach((locations) => {
           Locations?.forEach(
-            (data) =>
-              data.id === locations.id &&
-              tempVehicleLocation.push(data)
+            (data) => data.id === locations.id && tempVehicleLocation.push(data)
           );
         });
 
@@ -612,6 +618,7 @@ function VehicleGroups() {
           setSelectedSchedule(item?.id);
         }
       });
+      setDriver(singleVehicleGroup?.driver?.id);
 
       AddVehicleWorkingHours &&
         Object.entries(AddVehicleWorkingHours).forEach(([key, val]) => {
@@ -856,7 +863,7 @@ function VehicleGroups() {
                           </Form.Label>
                           <Form.Control
                             type="name"
-                            placeholder="Name_Here"
+                            placeholder={translate("Name_Here")}
                             readOnly={ActionType === "view"}
                             value={VehicleGroupName}
                             onChange={(e) =>
@@ -989,6 +996,40 @@ function VehicleGroups() {
                           />
                         </Form.Group>
                       </Col>
+                      <Row className="mb-3">
+                        <Col lg={6}>
+                          <div className="working-schedule-text mt-3">
+                            <p>{translate("Driver_Information")}</p>
+                          </div>
+                          <Form.Group className="mb-3" controlId="">
+                            <Form.Label>
+                              {translate("Select_Driver")}
+                            </Form.Label>
+                            <Form.Select
+                              onChange={(e) => setDriver(e.target.value)}
+                            >
+                              <option value=""></option>
+                              {Drivers?.map((item) => {
+                                return (
+                                  <option
+                                    value={item?.id}
+                                    selected={driver === item?.id}
+                                  >
+                                    {item?.first_name + " " + item?.last_name}
+                                  </option>
+                                );
+                              })}
+                            </Form.Select>
+                          </Form.Group>
+                          {CheckIsItAccessible("add", "driver") && (
+                            <Form.Text className="text-muted my-2 d-block">
+                              <Nav.Link onClick={() => setAddDriverShow(true)}>
+                                {translate("+_Add_New_Driver")}
+                              </Nav.Link>
+                            </Form.Text>
+                          )}
+                        </Col>
+                      </Row>
                       {/* <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link Zone</Form.Label>
@@ -1405,7 +1446,7 @@ function VehicleGroups() {
               </Modal>
             </Col>
           </Row>
-
+          {addDriverShow && <AddDriver setShowPopup={setAddDriverShow} />}
           <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">
@@ -1596,8 +1637,8 @@ function VehicleGroups() {
                           <th>{translate("Customer")}</th>
                         )}
                         {/* <th>Driver</th> */}
+                        <th>{translate("Driver")}</th>
                         <th>{translate("CREATED_BY")}</th>
-                        <th>{translate("CREATED_AT")}</th>
                         <th>{translate("Action")}</th>
                       </tr>
                     </thead>
@@ -1624,36 +1665,19 @@ function VehicleGroups() {
                                 </p>
                               </td>
                               <td>
-                                {data.vehicles.length > 0 ? (
-                                  <>
-                                    <div className="tableBadge">
-                                      <Badge
-                                        className="tableBadge-vehicles"
-                                        bg=""
-                                        onClick={() => schedule(data.id)}
-                                      >
-                                        {translate("See_Vehicles")} (
-                                        {data.vehicles.length})
-                                      </Badge>
-                                      {showText &&
-                                      ScheduleDataId === data.id ? (
-                                        <div className="schedule-box">
-                                          <ul>
-                                            {data.vehicles.length > 0 &&
-                                              data.vehicles.map(
-                                                (vehicleData) => {
-                                                  return (
-                                                    <li>{vehicleData.name}</li>
-                                                  );
-                                                }
-                                              )}
-                                          </ul>
-                                        </div>
-                                      ) : null}
-                                    </div>
-                                  </>
-                                ) : (
-                                  ""
+                                {data?.vehicles?.length > 0 && (
+                                  <div className="customer-box">
+                                    {data?.vehicles?.map((inner_item) => {
+                                      return (
+                                        <span
+                                          className="customer-list mb-1"
+                                          key={inner_item?.id}
+                                        >
+                                          {inner_item?.name}
+                                        </span>
+                                      );
+                                    })}
+                                  </div>
                                 )}
                               </td>
                               {CheckIsItAccessible(
@@ -1671,14 +1695,23 @@ function VehicleGroups() {
                               {/* <td>
                                 <span className="driver-name">Andrew Thjomaski</span>{" "}
                               </td> */}
-                              <td>{data?.created_by?.email}</td>
                               <td>
-                                <p className="date-data">
-                                  {moment(data.updated_at).format(
-                                    "DD-MM-YYYY hh:mm:ss"
-                                  )}
-                                </p>
+                                {data.driver && (
+                                  <p
+                                    className="date-data"
+                                    style={{
+                                      background: "#FFFFFF",
+                                      border: "1px solid #E9E9ED",
+                                      width: "135px",
+                                      alignContent: "center",
+                                    }}
+                                  >
+                                    {data?.driver?.email}
+                                  </p>
+                                )}
                               </td>
+                              <td>{data?.created_by?.email}</td>
+
                               <td>
                                 <Dropdown className="action-dropdown">
                                   <Dropdown.Toggle
