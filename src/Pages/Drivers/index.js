@@ -1097,7 +1097,7 @@ function Drivers(props) {
                             <th>{translate("Driver_Name")}</th>
                             <th>{translate("Phone")}</th>
                             <th>{translate("Status")}</th>
-                            <th>{translate("Last_Updated")}</th>
+                            <th>{translate("Last_Login")}</th>
                             <th>{translate("Joined_Date")}</th>
                             <th>{translate("Action")}</th>
                           </>
@@ -1145,12 +1145,12 @@ function Drivers(props) {
                                   <td>
                                     <span
                                       className={
-                                        data?.is_online !== "Active"
+                                        data?.is_online 
                                           ? "status-invited"
                                           : "status-active"
                                       }
                                     >
-                                     {data?.is_online === "Active"? "Active" : 'Offline'}
+                                     {data?.is_online ? "Active" : 'Offline'}
                                     </span>
                                   </td>
                                   <td>

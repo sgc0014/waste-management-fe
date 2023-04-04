@@ -1,4 +1,4 @@
-.dashboard-table.user-list-table .table thead tr th:first-child {
+/* .dashboard-table.user-list-table .table thead tr th:first-child {
     width: 5%;
 }
 
@@ -24,7 +24,7 @@
 
 .dashboard-table.user-list-table .table thead tr th:nth-child(7) {
     width: 15%;
-}
+} */
 
 .active-status {
     color: #41C76D;
