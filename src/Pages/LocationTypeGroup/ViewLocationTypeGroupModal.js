@@ -4,7 +4,7 @@ import { Modal } from 'react-bootstrap';
 import { Form } from 'react-bootstrap';
 import { Row } from 'react-bootstrap';
 import { Col } from 'react-bootstrap';
-import { getLocationDetail } from '../../Redux/Action/locationAction';
+// import { getLocationDetail } from '../../Redux/Action/locationAction';
 import { getAllCustomers } from '../../Redux/Action/userAction';
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -28,13 +28,13 @@ function ViewLocationTypeGroupModal(props) {
     const [createdBy, setCreatedBy] = useState([]);
 
 
-    const [locationList, setLocationList] = useState([]);
-    const { allLocation, successUpdatedSingleLocationGroup, successSelectedDeleteLocationGroup } = useSelector((state) => state.locationReducer);
+    // const [locationList, setLocationList] = useState([]);
+    const { successUpdatedSingleLocationGroup, successSelectedDeleteLocationGroup } = useSelector((state) => state.locationReducer);
     const [customerList, setCustomerList] = useState([]);
     const { allCustomer } = useSelector((state) => state.userReducer);
 
     useEffect(() => {
-        dispatch(getLocationDetail());
+        // dispatch(getLocationDetail());
         CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
         setLocationTypeGroupName(locationTypeGroupDetails.name);
         setLocationTypeGroupDescription(locationTypeGroupDetails.description);
@@ -43,9 +43,9 @@ function ViewLocationTypeGroupModal(props) {
         setCreatedBy(`${locationTypeGroupDetails.created_by?.username} ${moment(locationTypeGroupDetails?.created_at).format("DD-MM-YYYY")}`);
     }, [])
 
-    useEffect(() => {
-        setLocationList(allLocation?.results?.map((data) => ({ id: data.id, name: data.name, address: data.address })));
-    }, [allLocation]);
+    // useEffect(() => {
+    //     setLocationList(allLocation?.results?.map((data) => ({ id: data.id, name: data.name, address: data.address })));
+    // }, [allLocation]);
 
     useEffect(() => {
         setCustomerList(allCustomer?.results?.map((data) => ({ id: data.id, name: data.customer_name })));
