@@ -76,11 +76,12 @@ const MeasuresComponent = ({
         ))}
       </Box>
 
-      <Box display={'flex'} flexDirection={'column'}>
-        {measureOptions.map(option => (
-          <ListItem {...option} />
-        ))}
-      </Box>
+      {stateDashboardType === 'truck' &&
+        <Box display={'flex'} flexDirection={'column'}>
+          {measureOptions.map(option => (
+            <ListItem {...option} />
+          ))}
+        </Box>}
       <ResetButton handleReset={handleReset} />
 
     </Box>
