@@ -1093,12 +1093,26 @@ function Drivers(props) {
                             onChange={(e) => handleAllChange(e)}
                           />{" "}
                         </th>
-                        <th>{translate("Driver_Name")}</th>
-                        <th>{translate("Phone")}</th>
-                        <th>{translate("Status")}</th>
-                        <th>{translate("Last_Updated")}</th>
-                        <th>{translate("Joined_Date")}</th>
-                        <th>{translate("Action")}</th>
+                        {props?.isFromUser ? (
+                          <>
+                            <th>{translate("Driver_Name")}</th>
+                            <th>{translate("Phone")}</th>
+                            <th>{translate("Status")}</th>
+                            <th>{translate("Last_Updated")}</th>
+                            <th>{translate("Joined_Date")}</th>
+                            <th>{translate("Action")}</th>
+                          </>
+                        ) : (
+                          <>
+                            <th>{translate("Driver_Name")}</th>
+                            <th>{translate("Email")}</th>
+                            <th>{translate("Phone")}</th>
+                            <th>{translate("Work_Status")}</th>
+                            <th>{translate("CREATED_BY")}</th>
+                            <th>{translate("CREATED_AT")}</th>
+                            <th>{translate("Action")}</th>
+                          </>
+                        )}
                       </tr>
                     </thead>
                     <tbody>
@@ -1118,41 +1132,74 @@ function Drivers(props) {
                                   />
                                 )}
                               </td>
-                              <td>
-                                <p className="driver-name">
-                                  {data?.first_name + " " + data?.last_name}
-                                </p>
-                              </td>
-                              <td>{data?.phone}</td>
-                              <td>
-                                <span
-                                  className={
-                                    data?.work_status === "Off Work"
-                                      ? "status-invited"
-                                      : "status-active"
-                                  }
-                                >
-                                  Active
-                                </span>
-                              </td>
-                              <td>
-                                <p className="date-data">
-                                  {data?.dates?.last_login}
-                                </p>
-                              </td>
-                              <td>
-                                <p className="date-data">
-                                  {dateConversion(
-                                    moment(data?.dates?.date_joined).format(
-                                      "DD-MM-YYYY"
-                                    )
-                                  ) +
-                                    ", " +
-                                    moment(data?.dates?.date_joined).format(
-                                      "hh:mm"
-                                    )}
-                                </p>
-                              </td>
+                              {props?.isFromUser ? (
+                                <>
+                                  <td>
+                                    <p className="driver-name">
+                                      {data?.first_name + " " + data?.last_name}
+                                    </p>
+                                  </td>
+                                  <td>{data?.phone}</td>
+                                  <td>
+                                    <span
+                                      className={
+                                        data?.work_status === "Off Work"
+                                          ? "status-invited"
+                                          : "status-active"
+                                      }
+                                    >
+                                      Active
+                                    </span>
+                                  </td>
+                                  <td>
+                                    <p className="date-data">
+                                      {data?.dates?.last_login}
+                                    </p>
+                                  </td>
+                                  <td>
+                                    <p className="date-data">
+                                      {dateConversion(
+                                        moment(data?.dates?.date_joined).format(
+                                          "DD-MM-YYYY"
+                                        )
+                                      ) +
+                                        ", " +
+                                        moment(data?.dates?.date_joined).format(
+                                          "hh:mm"
+                                        )}
+                                    </p>
+                                  </td>
+                                </>
+                              ) : (
+                                <>
+                                  <td>
+                                    <p className="driver-name">
+                                      {data?.first_name}
+                                    </p>
+                                  </td>
+                                  <td>{data?.email}</td>
+                                  <td>{data?.phone}</td>
+                                  <td>
+                                    <span
+                                      className={
+                                        data?.work_status === "Off Work"
+                                          ? "work-status-badge work-off"
+                                          : "work-status-badge work-on"
+                                      }
+                                    >
+                                      {data?.work_status}
+                                    </span>
+                                  </td>
+                                  <td>{data?.created_by?.username}</td>
+                                  <td>
+                                    <p className="date-data">
+                                      {moment(data.updated_at).format(
+                                        "DD-MM-YYYY hh:mm:ss"
+                                      )}
+                                    </p>
+                                  </td>
+                                </>
+                              )}
                               <td>
                                 <Dropdown className="action-dropdown">
                                   <Dropdown.Toggle
