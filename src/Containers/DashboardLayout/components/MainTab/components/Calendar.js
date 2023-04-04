@@ -149,6 +149,10 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
     {
       name: 'Last 30 Days',
       value: [moment().subtract(30, 'days'), moment()]
+    },
+    {
+      name: 'Last Month',
+      value: [moment().subtract(1, 'months').startOf('month'), moment().subtract(1, 'months').endOf('month')]
     }
   ];
 
