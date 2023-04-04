@@ -86,7 +86,7 @@ export const AddDriver = ({ setShowPopup }) => {
       return requiredCheck;
     }
      if (DriverData.login_type==="") {
-       toast.error("Please Enter Login Type!");
+       toast.error("Please Select Primary Contact!");
        return requiredCheck;
      }
     if (DriverData.password === "" || !DriverData.password) {
@@ -106,6 +106,10 @@ export const AddDriver = ({ setShowPopup }) => {
       toast.error("Please Select Work Status!");
       return requiredCheck;
     }
+     if( !Customers?.length &&  CheckIsItAccessible("assignCustomer", "customer")) {
+      toast.error("Please Select Customer");
+      return requiredCheck;
+     }
     return false;
   };
   const createDriver = (type) => {

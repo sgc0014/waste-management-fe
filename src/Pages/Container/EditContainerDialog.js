@@ -245,7 +245,7 @@ export const EditContainerDialog = (props) => {
         <div className="modal-content">
           <div className="modal-header">
             <div className="modal-title h4">
-              {translate("Edit_New_Container")}
+              {translate("Edit_Container")}
             </div>
             <button
               type="button"

@@ -1135,8 +1135,11 @@ function Drivers(props) {
                               {props?.isFromUser ? (
                                 <>
                                   <td>
-                                    <p className="driver-name">
+                                    <p>
                                       {data?.first_name + " " + data?.last_name}
+                                    </p>
+                                    <p>
+                                      {data?.email}
                                     </p>
                                   </td>
                                   <td>{data?.phone}</td>
