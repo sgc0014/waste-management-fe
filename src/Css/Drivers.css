@@ -61,4 +61,39 @@ span.work-status-badge.work-on{
     border: 1px solid #E9E9ED;
     background-color: transparent;
 } */
+
+input[type="radio"] {
+  display: none;
+}
+
+input[type="radio"] + label {
+  display: inline-block;
+  position: relative;
+  padding-left: 25px; /* adjust as needed */
+  cursor: pointer;
+}
+
+input[type="radio"] + label::before {
+  content: "";
+  display: inline-block;
+  position: absolute;
+  left: 0;
+  top: 2px; /* adjust as needed */
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+}
+
+input[type="radio"]:checked + label::before {
+  background-color: #7239EA; /* change to the desired color */
+}
+
+.primary-default-color{
+    color: #A1A5B7 !important;
+}
+
+.primary-checked-color{
+    color: #7239EA !important;
+}
   

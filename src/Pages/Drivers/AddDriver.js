@@ -24,7 +24,6 @@ export const AddDriver = ({ setShowPopup }) => {
   const [Customers, setCustomers] = useState([]);
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [Vehicles, setVehicles] = useState([]);
-  const [password, setPassword] = useState("");
   const { currentAction, addNewDriverError } = useSelector(
     (state) => state.driverReducer
   );
@@ -37,6 +36,7 @@ export const AddDriver = ({ setShowPopup }) => {
     work_status: "Off Work",
     vehicle: [],
     customer: [],
+    login_type: "",
   });
   useEffect(() => {
     !allVehicle?.results?.length && dispatch(getAllVehicles());
@@ -81,14 +81,19 @@ export const AddDriver = ({ setShowPopup }) => {
       toast.error("Please Enter Email!");
       return requiredCheck;
     }
-    if (DriverData.pass === "" || !DriverData.pass) {
-      toast.error("Please Enter Password!");
-      return requiredCheck;
-    }
     if (DriverData.email && !validator.isEmail(DriverData.email)) {
       toast.error("Please Enter Valid Email!");
       return requiredCheck;
     }
+     if (DriverData.login_type || !DriverData.login_type) {
+       toast.error("Please Enter Login Type!");
+       return requiredCheck;
+     }
+    if (DriverData.password === "" || !DriverData.password) {
+      toast.error("Please Enter Password!");
+      return requiredCheck;
+    }
+    
     if (DriverData.phone === "" || !DriverData.phone) {
       toast.error("Please Enter Phone!");
       return requiredCheck;
@@ -114,6 +119,7 @@ export const AddDriver = ({ setShowPopup }) => {
     const customerId = [];
     Customers && Customers?.map((data) => customerId.push(data.id));
     DriverData.customer = customerId;
+    DriverData.is_invited = false;
     dispatch(saveDriver(DriverData));
     if (type === "saveandadd") {
     }
@@ -218,22 +224,34 @@ export const AddDriver = ({ setShowPopup }) => {
                     })
                   }
                 />
-              </Form.Group>
-            </Col>
-            <Col lg={6}>
-              <Form.Group className="mb-3" controlId="">
-                <Form.Label>{translate("Password")}</Form.Label>
-                <Form.Control
-                  type="name"
-                  placeholder={translate("Password_Here")}
-                  value={DriverData.pass || ""}
-                  onChange={(e) =>
-                    setDriverData({
-                      ...DriverData,
-                      pass: e.target.value,
-                    })
-                  }
-                />
+                <div className="d-flex" style={{ alignItems: "center" }}>
+                  <input type="radio" name="invite" id="email_primary" />
+                  <Form.Label
+                    style={{
+                      marginLeft: "10px",
+                      marginBottom: "0px",
+                      fontSize: "12px",
+                    }}
+                    className={
+                      DriverData?.login_type === 0
+                        ? "primary-checked-color"
+                        : "primary-default-color"
+                    }
+                    for="email_primary"
+                    onClick={() =>
+                      setDriverData({
+                        ...DriverData,
+                        login_type: 0,
+                      })
+                    }
+                    defaultChecked={DriverData?.login_type === 0}
+                  >
+                    {" "}
+                    {DriverData?.login_type === 1
+                      ? "Make Primary Contact"
+                      : "Primary Contact"}
+                  </Form.Label>
+                </div>
               </Form.Group>
             </Col>
             <Col lg={6}>
@@ -250,8 +268,52 @@ export const AddDriver = ({ setShowPopup }) => {
                     })
                   }
                 />
+                <div className="d-flex" style={{ alignItems: "center" }}>
+                  <input type="radio" name="invite" id="phone_primary" />
+                  <Form.Label
+                    style={{
+                      marginLeft: "10px",
+                      marginBottom: "0px",
+                      fontSize: "12px",
+                    }}
+                    className={
+                      DriverData?.login_type === 1
+                        ? "primary-checked-color"
+                        : "primary-default-color"
+                    }
+                    for="phone_primary"
+                    onClick={() =>
+                      setDriverData({
+                        ...DriverData,
+                        login_type: 1,
+                      })
+                    }
+                    defaultChecked={DriverData?.login_type === 1}
+                  >
+                    {DriverData?.login_type === 0
+                      ? "Make Primary Contact"
+                      : "Primary Contact"}
+                  </Form.Label>
+                </div>
               </Form.Group>
             </Col>
+            <Col lg={6}>
+              <Form.Group className="mb-3" controlId="">
+                <Form.Label>{translate("Password")}</Form.Label>
+                <Form.Control
+                  type="name"
+                  placeholder={translate("Password_Here")}
+                  value={DriverData.password || ""}
+                  onChange={(e) =>
+                    setDriverData({
+                      ...DriverData,
+                      password: e.target.value,
+                    })
+                  }
+                />
+              </Form.Group>
+            </Col>
+
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>{translate("Work_Status")}</Form.Label>
@@ -331,6 +393,13 @@ export const AddDriver = ({ setShowPopup }) => {
             onClick={() => createDriver("save")}
           >
             {translate("Create")}
+          </Button>
+          <Button
+            className="btn-fill"
+            variant=""
+            // onClick={() => createDriver("save")}
+          >
+            Create & Invite
           </Button>
         </div>
       </Modal.Footer>
