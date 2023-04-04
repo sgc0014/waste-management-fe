@@ -518,5 +518,7 @@
   "Container": "Container",
   "+_Add_New_Driver": "+ Add New Driver",
   "Password_Here": "Password Here",
-  "Password": "Password"
+  "Password": "Password",
+  "Last_Updated": "Last Updated",
+  "Joined_Date": "Joined Date"
 }
