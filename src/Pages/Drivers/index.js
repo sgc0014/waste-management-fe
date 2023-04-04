@@ -1136,15 +1136,21 @@ function Drivers(props) {
                                 </span>
                               </td>
                               <td>
-                                <p className="date-data">3 days ago</p>
+                                <p className="date-data">
+                                  {data?.dates?.last_login}
+                                </p>
                               </td>
                               <td>
                                 <p className="date-data">
                                   {dateConversion(
-                                    moment(data.created_at).format("DD-MM-YYYY")
+                                    moment(data?.dates?.date_joined).format(
+                                      "DD-MM-YYYY"
+                                    )
                                   ) +
                                     ", " +
-                                    moment(data.created_at).format("hh:mm")}
+                                    moment(data?.dates?.date_joined).format(
+                                      "hh:mm"
+                                    )}
                                 </p>
                               </td>
                               <td>
