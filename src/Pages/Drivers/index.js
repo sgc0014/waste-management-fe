@@ -1097,7 +1097,7 @@ function Drivers(props) {
                             <th>{translate("Driver_Name")}</th>
                             <th>{translate("Phone")}</th>
                             <th>{translate("Status")}</th>
-                            <th>{translate("Last_Updated")}</th>
+                            <th>{translate("Last_Login")}</th>
                             <th>{translate("Joined_Date")}</th>
                             <th>{translate("Action")}</th>
                           </>
