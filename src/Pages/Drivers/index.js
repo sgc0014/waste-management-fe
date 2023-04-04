@@ -1146,8 +1146,8 @@ function Drivers(props) {
                                     <span
                                       className={
                                         data?.is_online 
-                                          ? "status-invited"
-                                          : "status-active"
+                                          ? "status-active"
+                                          : "status-invited"
                                       }
                                     >
                                      {data?.is_online ? "Active" : 'Offline'}
