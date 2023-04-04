@@ -481,9 +481,9 @@ export function EnhancedTableToolbar(props) {
       .post('/api/export_summary_report',
         {
           ...filterQueryParams,
-          offset: 5000,
-          occurence_from: moment().subtract(1, 'days').format('YYYY-MM-DD'),
-          occurence_to: moment().format('YYYY-MM-DD'),
+          offset: allEvents ? 5000 : rowsPerPage,
+          occurence_from: allEvents ? moment().subtract(1, 'days').format('YYYY-MM-DD') : filterQueryParams?.occurence_from,
+          occurence_to: allEvents ? moment().format('YYYY-MM-DD') : filterQueryParams?.occurence_to,
           file_format: type,
           page: page,
           order: order,
