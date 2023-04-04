@@ -102,6 +102,10 @@ const initialState = {
     {
       name: 'Offline',
       value: 'Offline'
+    },
+    {
+      name: 'Fixed',
+      value: 'Fixed'
     }
   ],
   bestRoute: false,
