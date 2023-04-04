@@ -57,6 +57,7 @@ import { setInitialVal } from "./../../Redux/Action/userAction";
 import { GET_SUCCESS_SINGLE_VEHICLE_GROUP } from "../../Redux/Action/types";
 import { translate } from "./../../helpers/common";
 import { getLimitedDriver } from "../../Redux/Action/driverAction";
+import { AddDriver } from "../Drivers/AddDriver";
 
 let PageSize = 10;
 
@@ -127,6 +128,7 @@ function VehicleGroups() {
   const [searchString, setSearchString] = useState("");
   const [paginationMode, setPaginationMode] = useState("");
   const [initial, setInitial] = useState(true);
+  const [addDriverShow, setAddDriverShow] = useState(false);
 
   const debouncedSearch = useDebounce(searchString, 600);
 
@@ -1021,7 +1023,7 @@ function VehicleGroups() {
                           </Form.Group>
                           {CheckIsItAccessible("add", "driver") && (
                             <Form.Text className="text-muted my-2 d-block">
-                              <Nav.Link>
+                              <Nav.Link onClick={() => setAddDriverShow(true)}>
                                 {translate("+_Add_New_Driver")}
                               </Nav.Link>
                             </Form.Text>
@@ -1444,7 +1446,7 @@ function VehicleGroups() {
               </Modal>
             </Col>
           </Row>
-
+          {addDriverShow && <AddDriver setShowPopup={setAddDriverShow} />}
           <Row>
             <Col lg={12}>
               <div className="dashboard-table-box">

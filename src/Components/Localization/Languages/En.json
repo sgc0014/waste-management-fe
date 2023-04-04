@@ -574,7 +574,7 @@
   "T": "T",
   "W": "W",
   "F": "F",
-  "Edit_New_Container": "Edit New Container",
+  "Edit_Container": "Edit Container",
   "Edit_New_Workplan": "Edit New Workplan",
   "View_Container": "View Container",
   "COLLECTION_LOG": "COLLECTION LOG",
@@ -587,5 +587,9 @@
   "Container_Type": "Container Type",
   "Select_Container_Type": "Select Container Type",
   "Container": "Container",
-  "+_Add_New_Driver": "+ Add New Driver"
+  "+_Add_New_Driver": "+ Add New Driver",
+  "Password_Here": "Password Here",
+  "Password": "Password",
+  "Last_Updated": "Last Updated",
+  "Joined_Date": "Joined Date"
 }
