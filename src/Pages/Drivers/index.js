@@ -66,6 +66,7 @@ function Drivers(props) {
   const [showFilterModal, setshowFilterModal] = useState(false);
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [Customers, setCustomers] = useState([]);
+  const [primaryInvited, setPrimaryInvited] = useState("");
   // const [EditCustomers, setEditCustomers] = useState([]);
   const handleFilterModalClose = () => setshowFilterModal(false);
 
@@ -900,6 +901,34 @@ function Drivers(props) {
                                     })
                                   }
                                 />
+                                <div
+                                  className="d-flex"
+                                  style={{ alignItems: "center" }}
+                                >
+                                  <input
+                                    type="radio"
+                                    name="invite"
+                                    id="email_primary"
+                                  />
+                                  <Form.Label
+                                    style={{
+                                      marginLeft: "10px",
+                                      marginBottom: "0px",
+                                      fontSize: "12px",
+                                    }}
+                                    className={
+                                      primaryInvited === "email"
+                                        ? "primary-checked-color"
+                                        : "primary-default-color"
+                                    }
+                                    for="email_primary"
+                                    onClick={() => setPrimaryInvited("email")}
+                                    defaultChecked={primaryInvited === "email"}
+                                  >
+                                    {" "}
+                                    Primary Contact{" "}
+                                  </Form.Label>
+                                </div>
                               </Form.Group>
                             </Col>
                             <Col lg={6}>
@@ -916,6 +945,38 @@ function Drivers(props) {
                                     })
                                   }
                                 />
+                                <div
+                                  className="d-flex"
+                                  style={{ alignItems: "center" }}
+                                >
+                                  <input
+                                    type="radio"
+                                    name="invite"
+                                    id="phone_primary"
+                                  />
+                                  <Form.Label
+                                    style={{
+                                      marginLeft: "10px",
+                                      marginBottom: "0px",
+                                      fontSize: "12px",
+                                    }}
+                                    className={
+                                      primaryInvited === "phone_no"
+                                        ? "primary-checked-color"
+                                        : "primary-default-color"
+                                    }
+                                    for="phone_primary"
+                                    onClick={() =>
+                                      setPrimaryInvited("phone_no")
+                                    }
+                                    defaultChecked={
+                                      primaryInvited === "phone_no"
+                                    }
+                                  >
+                                    {" "}
+                                    Make Primary Contact{" "}
+                                  </Form.Label>
+                                </div>
                               </Form.Group>
                             </Col>
                             <Col lg={6}>
@@ -1008,6 +1069,13 @@ function Drivers(props) {
                             onClick={() => createDriver("save")}
                           >
                             {translate("Create")}
+                          </Button>
+                          <Button
+                            className="btn-fill"
+                            variant=""
+                            // onClick={() => createDriver("save")}
+                          >
+                            Create & Invite
                           </Button>
                         </div>
                       </Modal.Footer>
