@@ -202,6 +202,7 @@ const ClassesComponent = ({ stateSelectedMeasure, setSelectedMeasure, stateDashb
     }
     return el;
   });
+  
   const handleReset = () => {
     let finalFilterControl = {};
     let filterFinalControl = {};

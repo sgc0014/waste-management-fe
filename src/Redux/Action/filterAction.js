@@ -236,15 +236,29 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     //   `user/user_live_data/`
     // );
     const endpoint = 'http://150.136.100.81:8000/api/';
-    const userFilterData = await axios.get(
-      endpoint + `user/user_live_data/`
-    );
-
+    const [userFilterData, containerTypeResponse] = await Promise.all([
+      axios.get(
+        endpoint + `user/user_live_data/`
+      ),
+      axios.get(
+        endpoint + `container/allContainerTypeLimitedDashboard/`
+      ),
+    ])
+    console.log('containerTypeResponse', containerTypeResponse)
     let city_list = [],
       zone_list = [],
       vechiles = [],
       locations = [],
-      containers = [];
+      containers = [],
+      containerWeightOptions = [],
+      containerTypeOptions = [],
+      containerTypeData = []
+      ;
+    if (containerTypeResponse?.data?.results) {
+      containerTypeOptions = containerTypeResponse?.data?.results.map(elem => ({ name: elem?.name, value: elem?.name }))
+      // containerWeightOptions = containerTypeResponse?.data?.results.map(elem => ({ name: `${elem?.container_weight}`, value: `${elem?.container_weight}` }))
+      containerTypeData = containerTypeResponse?.data
+    }
 
     if (userFilterData?.data?.city_output) {
       city_list = userFilterData?.data?.city_output.map(elem => elem?.name);
@@ -285,10 +299,14 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         vss_plates: userFilterData?.data?.vss_plates,
         containers,
         containersData: userFilterData?.data?.containers,
+        // containerWeightOptions,
+        containerTypeOptions,
+        containerTypeData
 
       })
     );
   } catch (error) {
+    console.log('error==>', error)
     dispatch(fetchDefaultFail());
     dispatch(logout())
   }
@@ -621,8 +639,8 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
     occurence_to: selectedDate?.dateTo ?? '2022-01-01',
     total_volume: finalVolume ? "'" + finalVolume + "'" : undefined,
     capacity: finalCapacity ? "'" + finalCapacity + "'" : undefined,
-    collect_not_collect: finalContainerType ? "'" + finalContainerType + "'" : undefined,
-    container_type: "'" + 'SAGAR_TYPE' + "'",
+    // collect_not_collect: finalContainerType ? "'" + finalContainerType + "'" : undefined,
+    container_type: finalContainerType ? "'" + finalContainerType + "'" : "'" + 'SAGAR_TYPE' + "'",
     status: finalStatus ? "'" + finalStatus + "'" : undefined,
     group_by: group_by ? group_by?.value : undefined,
   };
