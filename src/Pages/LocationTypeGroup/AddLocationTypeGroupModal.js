@@ -8,8 +8,8 @@ import { useEffect } from "react";
 import { toast } from "react-toastify";
 import {
   getAllLocationByCustomer,
+  getAllLocationWithLimitedData,
   getLocationByCustomer,
-  getLocationDetail,
   saveLocationGroup,
   setInitialVal,
 } from "../../Redux/Action/locationAction";
@@ -28,25 +28,19 @@ function AddLocationTypeGroupModal(props) {
   const [selectedCustomerList, setSelectedCustomerList] = useState([]);
 
   const [locationList, setLocationList] = useState([]);
-  const { allLocation, successAddLocationGroup, allLocationByCustomer } =
+  const { Locations, successAddLocationGroup, allLocationByCustomer } =
     useSelector((state) => state.locationReducer);
   const [customerList, setCustomerList] = useState([]);
   const { allCustomer } = useSelector((state) => state.userReducer);
 
   useEffect(() => {
     CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
-    dispatch(getLocationDetail());
+    Locations.length===0 && dispatch(getAllLocationWithLimitedData());
   }, []);
 
   useEffect(() => {
-    setLocationList(
-      allLocation?.results?.map((data) => ({
-        id: data.id,
-        name: data.name,
-        address: data.address,
-      }))
-    );
-  }, [allLocation]);
+    Locations.length>0 && setLocationList(Locations);
+  }, [Locations]);
 
   useEffect(() => {
     setCustomerList(
@@ -181,7 +175,7 @@ function AddLocationTypeGroupModal(props) {
                 <CustomMultiSelect
                   options={
                     selectedCustomerList.length === 0
-                      ? allLocation?.results
+                      ? Locations
                       : allLocationByCustomer
                   }
                   displayValue="name"
