@@ -32,6 +32,15 @@ span.work-status-badge.work-off{
     border: 1px solid #F1416C;
     text-align: center;
 }
+
+.status-active{
+    color: #41C76D;
+}
+
+.status-invited{
+    color: #3292EB;
+}
+
 span.work-status-badge.work-on{
     color: #3292EB;
     border: 1px solid #3292EB;
