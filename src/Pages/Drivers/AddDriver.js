@@ -85,7 +85,7 @@ export const AddDriver = ({ setShowPopup }) => {
       toast.error("Please Enter Valid Email!");
       return requiredCheck;
     }
-     if (DriverData.login_type || !DriverData.login_type) {
+     if (DriverData.login_type==="") {
        toast.error("Please Enter Login Type!");
        return requiredCheck;
      }
