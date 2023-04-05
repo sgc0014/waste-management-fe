@@ -209,7 +209,7 @@ function What({
             ) : (
               <PowerComponent handleReset={handleReset}
                 stateSelectedPickup={stateSelectedPickup} setSelectedPickup={setSelectedPickup}
-
+                stateDashboardType={stateDashboardType}
               />
             )}
           </Box>

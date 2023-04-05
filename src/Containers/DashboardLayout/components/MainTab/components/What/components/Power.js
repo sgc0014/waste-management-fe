@@ -10,7 +10,7 @@ import { setAllFilter } from '../../../../../../../Redux/Action/filterAction'
 
 const PowerComponent = ({
   stateSelectedPickup, setSelectedPickup,
-
+  stateDashboardType
 }) => {
   const {
     filterControl: { average, totalVechile, vechilePerformance },
@@ -72,7 +72,7 @@ const PowerComponent = ({
     <Box>
 
       <Box display={'flex'} flexDirection={'column'}>
-        <CollapseList
+        {stateDashboardType !== 'truck' && <CollapseList
           displaySelectedValue
           selectedData={stateSelectedPickup}
           handleAddData={(data) => {
@@ -94,7 +94,7 @@ const PowerComponent = ({
           parentSelected={pickupReasonChart}
           showSelected={false}
           disableMainTab={false}
-        />
+        />}
         {enableTab === null && measureOptions.map(option => (
           <ListItem {...option} />
         ))}

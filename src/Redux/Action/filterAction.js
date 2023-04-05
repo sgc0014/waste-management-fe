@@ -534,7 +534,8 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
     selectContainerTypeOptions,
     selectContainerWeightOptions,
     containers,
-    containersData
+    containersData,
+    selectPickup
   } = filterState;
 
   let queryParams = ({
@@ -568,6 +569,8 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
       !!selectLiftStatusOptions.length ? selectLiftStatusOptions.join(':') : undefined,
     selectLiftTypeOptions:
       !!selectLiftTypeOptions.length ? selectLiftTypeOptions.join(':') : undefined,
+    selectPickup:
+      !!selectPickup.length ? selectPickup.join(':') : undefined,
 
     defaultDateTo,
     defaultDateFrom,
@@ -629,6 +632,9 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
   const finalContainerType = !!selectContainerTypeOptions.length
     ? selectContainerTypeOptions.reduce((f, s) => `${f}','${s}`)
     : undefined;
+  const finalPickup = !!selectPickup.length
+    ? selectPickup.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
+    : undefined;
   const params = {
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
     zone_list: finalZone ? "'" + finalZone + "'" : undefined,
@@ -643,6 +649,7 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
     container_type: finalContainerType ? "'" + finalContainerType + "'" : "'" + 'SAGAR_TYPE' + "'",
     status: finalStatus ? "'" + finalStatus + "'" : undefined,
     group_by: group_by ? group_by?.value : undefined,
+    finalPickup: finalPickup ? "'" + finalPickup + "'" : undefined
   };
 
   return params;
@@ -830,6 +837,7 @@ export const filterStart = () => async (dispatch, getState) => {
         statusResponse,
         capacityResponse,
         collectedResponse,
+        pickupReason,
       ] = await Promise.all([
         axios.get(`api/container/total_containers_count`, {
           params: {
@@ -863,10 +871,18 @@ export const filterStart = () => async (dispatch, getState) => {
             bin_type: undefined
           }
         }),
+        axios.get(`/api/container/pickup_reason`, {
+          params: {
+            ...containerQuery,
+
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined
+          }
+        }),
 
       ]);
 
-
+      console.log('pickupReason', pickupReason)
       // filterState?.destinations
       const filteredCity =
         !!filterState?.selectedCity.length && filterState?.cityData.length
@@ -885,7 +901,8 @@ export const filterStart = () => async (dispatch, getState) => {
           totalResponse: totalResponse?.data,
           statusResponse: statusResponse?.data,
           capacityResponse: capacityResponse?.data,
-          collectedResponse: collectedResponse?.data
+          collectedResponse: collectedResponse?.data,
+          pickupReason: pickupReason?.data
 
         })
       );

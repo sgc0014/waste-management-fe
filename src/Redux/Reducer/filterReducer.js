@@ -325,20 +325,20 @@ const initialState = {
   pickupReasonChart: true,
   pickupOptions: [
     {
-      name: 'Full',
-      value: 'Full'
+      name: 'full',
+      value: 'full'
     },
     {
-      name: 'Fall',
-      value: 'Fall'
+      name: 'fall',
+      value: 'fall'
     },
     {
-      name: 'Offline',
-      value: 'Offline'
+      name: 'offline',
+      value: 'offline'
     },
     {
-      name: 'Fixed',
-      value: 'Fixed'
+      name: 'fixed',
+      value: 'fixed'
     }
 
   ],
@@ -404,6 +404,7 @@ const initialState = {
   totalResponse: [],
   statusResponse: [],
   capacityResponse: [],
+  pickupReason:[],
   containerReport: {
     detailed: {
       count: 0,
