@@ -65,7 +65,7 @@ export const AddDriver = ({ setShowPopup }) => {
     Vehicles.length > 0 && setVehicleData(Vehicles);
   }, [Vehicles]);
 
-  const showError = () => {
+  const showError = (type) => {
     let requiredCheck = true;
     const phoneValidation = new RegExp(/^[0-9]{10}$/);
     if (DriverData.first_name === "" || !DriverData.first_name) {
@@ -88,11 +88,10 @@ export const AddDriver = ({ setShowPopup }) => {
       toast.error("Please Select Primary Contact!");
       return requiredCheck;
     }
-    if (DriverData.password === "" || !DriverData.password) {
+    if ((DriverData.password === "" || !DriverData.password) && type !== 'createAndInvite') {
       toast.error("Please Enter Password!");
       return requiredCheck;
     }
-
     if (DriverData.phone === "" || !DriverData.phone) {
       toast.error("Please Enter Phone!");
       return requiredCheck;
@@ -114,9 +113,10 @@ export const AddDriver = ({ setShowPopup }) => {
     }
     return false;
   };
+
   const createDriver = (type) => {
     setType(type);
-    if (showError()) {
+    if (showError(type)) {
       return;
     }
     const vehicalId = [];
@@ -126,12 +126,7 @@ export const AddDriver = ({ setShowPopup }) => {
     Customers && Customers?.map((data) => customerId.push(data.id));
     DriverData.customer = customerId;
     DriverData.is_invited = false;
-    dispatch(saveDriver(DriverData));
-    if (type === "saveandadd") {
-    }
-    // else {
-    //   setShowPopup(false);
-    // }
+    dispatch(saveDriver(DriverData,type));
   };
 
   const resetForm = () => {
@@ -147,6 +142,7 @@ export const AddDriver = ({ setShowPopup }) => {
     setCustomers([]);
     setDriverVehicle([]);
   };
+
   useEffect(() => {
     if (currentAction === "ADD_DRIVER_SUCCESS") {
       dispatch(getDrivers(1, 10, ""));
@@ -403,7 +399,7 @@ export const AddDriver = ({ setShowPopup }) => {
           <Button
             className="btn-fill"
             variant=""
-            // onClick={() => createDriver("save")}
+            onClick={() => createDriver("createAndInvite")}
           >
             Create & Invite
           </Button>

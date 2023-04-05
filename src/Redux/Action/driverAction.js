@@ -47,10 +47,11 @@ const addNewVehicleSucess = (response) => ({
   addNewVehicleSucess: response,
 });
 
-export const saveDriver = (data) => (dispatch) => {
+export const saveDriver = (data,type) => (dispatch) => {
   dispatch(addNewDriverRequest());
+  const url = type === "createAndInvite" ? '/fleet/AddDriver/?invited=1' : '/fleet/AddDriver/'
   axios
-    .post("/fleet/AddDriver/", data)
+    .post(url, data)
     .then((response) => {
       if (response.status === 200 || response.status === 201) {
         dispatch({ type: ADD_ALL_DRIVER, payload: response });
