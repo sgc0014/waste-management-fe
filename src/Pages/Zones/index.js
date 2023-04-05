@@ -24,6 +24,7 @@ import {
   getAllVehicleGroups,
   getAllVehicleByCustomer,
   getAllVehicleGroupByCustomer,
+  getAllVehicleLimited,
 } from "../../Redux/Action/fleetAction.js";
 import { handleShowLoader } from "../../Redux/Action/contractAction.js";
 import { useDispatch, useSelector } from "react-redux";
@@ -54,7 +55,7 @@ const Zones = () => {
     currentAction,
     createdByOfZoneList,
   } = useSelector((state) => state.zoneReducer);
-  const { allVehicle, allVehicleGroup } = useSelector(
+  const { Vehicles, allVehicleGroup } = useSelector(
     (state) => state.fleetReducer
   );
   const { total = 0, page = 1 } = allZone;
@@ -103,7 +104,7 @@ const Zones = () => {
   const [CustomersFilter, setCustomersFilter] = useState([]);
   const [ZoneTypeFilter, setZoneTypeFilter] = useState([]);
   const debouncedSearch = useDebounce(searchString, 600);
-  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
+  const isExpired = !!(localStorage.getItem("is_expired") === "true");
 
   const saveModelHandleClose = () => setModalShow(false);
   const saveModelHandleShow = () => setModalShow(true);
@@ -197,12 +198,9 @@ const Zones = () => {
       let tempVehicles = [];
       singleZone?.vehicles &&
         singleZone?.vehicles.forEach((customerdata) => {
-          allVehicle?.results?.forEach((data) => {
+          Vehicles?.forEach((data) => {
             if (data.id === customerdata) {
-              tempVehicles.push({
-                id: data.id,
-                name: data.vehicle_name,
-              });
+              tempVehicles.push(data);
             }
           });
         });
@@ -227,12 +225,9 @@ const Zones = () => {
     let tempVehicles = [];
     singleZone?.vehicles &&
       singleZone?.vehicles.forEach((customerdata) => {
-        allVehicle?.results?.forEach((data) => {
+        Vehicles.forEach((data) => {
           if (data.id === customerdata) {
-            tempVehicles.push({
-              id: data.id,
-              name: data.vehicle_name,
-            });
+            tempVehicles.push(data);
           }
         });
       });
@@ -249,7 +244,7 @@ const Zones = () => {
       });
     });
     seteditSelectedVehicleGroups(tempVehicleGroups);
-  }, [allVehicle, allVehicleGroup, singleZone]);
+  }, [Vehicles, allVehicleGroup, singleZone]);
 
   const handleEditZoneClose = () => {
     setZoneEdit(false);
@@ -328,14 +323,10 @@ const Zones = () => {
   }, [currentAction]);
 
   useEffect(() => {
-    if (allVehicle?.results?.length > 0) {
-      let temp = [];
-      allVehicle?.results?.forEach((data) => {
-        temp.push({ id: data.id, name: data.vehicle_name });
-      });
-      setMultipleVehicle(temp);
+    if (Vehicles.length > 0) {
+      setMultipleVehicle(Vehicles);
     } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [allVehicle]);
+  }, [Vehicles]);
 
   useEffect(() => {
     if (allVehicleGroup?.results?.length > 0) {
@@ -425,7 +416,8 @@ const Zones = () => {
 
   useLayoutEffect(() => {
     if (!(Customers.length || EditCustomers.length)) {
-      dispatch(getAllVehicles());
+      Vehicles?.length === 0 && dispatch(getAllVehicleLimited());
+
       dispatch(getAllVehicleGroups());
     }
   }, [Customers, EditCustomers]);
@@ -466,9 +458,8 @@ const Zones = () => {
                   <div className="d-flex col-12">
                     {CheckIsItAccessible("add", "zone") && (
                       <div className="d-flex col-12 justify-content-around">
-                        {
-                          !isExpired
-                          && <div className="col-12">
+                        {!isExpired && (
+                          <div className="col-12">
                             <Button
                               className="zone-btn pe-2"
                               onClick={showZoneModel}
@@ -477,7 +468,7 @@ const Zones = () => {
                               + {translate("Add_Zone")}
                             </Button>
                           </div>
-                        }
+                        )}
                         {/* {
                           !isExpired
                           && <div className="col-5">

@@ -14,16 +14,19 @@ import validator from "validator";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { useEffect } from "react";
 import { getAllCustomers } from "../../Redux/Action/userAction";
-import { getAllVehicles } from "../../Redux/Action/fleetAction";
+import {
+  getAllVehicleLimited,
+  getAllVehicles,
+} from "../../Redux/Action/fleetAction";
 
 export const AddDriver = ({ setShowPopup }) => {
   const dispatch = useDispatch();
   const { allCustomer } = useSelector((state) => state.userReducer);
-  const { allVehicle } = useSelector((state) => state.fleetReducer);
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
   const [DriverVehicle, setDriverVehicle] = useState([]);
   const [Customers, setCustomers] = useState([]);
   const [CustomersOptions, setCustomersOptions] = useState([]);
-  const [Vehicles, setVehicles] = useState([]);
+  const [VehicleData, setVehicleData] = useState([]);
   const { currentAction, addNewDriverError } = useSelector(
     (state) => state.driverReducer
   );
@@ -39,7 +42,7 @@ export const AddDriver = ({ setShowPopup }) => {
     login_type: "",
   });
   useEffect(() => {
-    !allVehicle?.results?.length && dispatch(getAllVehicles());
+    VehicleData?.length === 0 && dispatch(getAllVehicleLimited());
     if (
       !allCustomer?.results?.length &&
       CheckIsItAccessible("assignCustomer", "customer")
@@ -59,12 +62,8 @@ export const AddDriver = ({ setShowPopup }) => {
   }, [allCustomer]);
 
   useEffect(() => {
-    let temp = [];
-    allVehicle?.results?.forEach((data) => {
-      temp.push({ id: data.id, name: data.vehicle_name });
-    });
-    setVehicles(temp);
-  }, [allVehicle]);
+    Vehicles.length > 0 && setVehicleData(Vehicles);
+  }, [Vehicles]);
 
   const showError = () => {
     let requiredCheck = true;
@@ -85,15 +84,15 @@ export const AddDriver = ({ setShowPopup }) => {
       toast.error("Please Enter Valid Email!");
       return requiredCheck;
     }
-     if (DriverData.login_type==="") {
-       toast.error("Please Select Primary Contact!");
-       return requiredCheck;
-     }
+    if (DriverData.login_type === "") {
+      toast.error("Please Select Primary Contact!");
+      return requiredCheck;
+    }
     if (DriverData.password === "" || !DriverData.password) {
       toast.error("Please Enter Password!");
       return requiredCheck;
     }
-    
+
     if (DriverData.phone === "" || !DriverData.phone) {
       toast.error("Please Enter Phone!");
       return requiredCheck;
@@ -106,10 +105,13 @@ export const AddDriver = ({ setShowPopup }) => {
       toast.error("Please Select Work Status!");
       return requiredCheck;
     }
-     if( !Customers?.length &&  CheckIsItAccessible("assignCustomer", "customer")) {
+    if (
+      !Customers?.length &&
+      CheckIsItAccessible("assignCustomer", "customer")
+    ) {
       toast.error("Please Select Customer");
       return requiredCheck;
-     }
+    }
     return false;
   };
   const createDriver = (type) => {
@@ -359,8 +361,8 @@ export const AddDriver = ({ setShowPopup }) => {
                 <Form.Label>{translate("Assign_Vehicle(s)")}</Form.Label>
                 <div className="custom-search">
                   <CustomMultiSelect
-                    options={Vehicles}
-                    displayValue="name"
+                    options={VehicleData}
+                    displayValue="vehicle_name"
                     selectedValues={DriverVehicle}
                     onSelect={(data) => setDriverVehicle(data)}
                     onRemove={(data) => setDriverVehicle(data)}

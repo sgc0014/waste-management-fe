@@ -41,7 +41,7 @@ export const AddContainerDialog = (props) => {
   const [disableSave, setDisableSave] = useState(false);
   const [locationBy, setLocationBy] = useState("");
   const { allContainerType } = useSelector((state) => state.containerReducer);
-  const { allVehicle } = useSelector((state) => state.fleetReducer);
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
   const { Zones } = useSelector((state) => state.zoneReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
   const { Locations } = useSelector((state) => state.locationReducer);
@@ -479,7 +479,7 @@ export const AddContainerDialog = (props) => {
                     <div className="CustomMultiSelect_custom_select_box__Dw+CY">
                       <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
                       <CustomMultiSelect
-                        options={allVehicle?.results}
+                        options={Vehicles}
                         displayValue={"vehicle_name"}
                         selectedValues={vehicles}
                         onSelect={(data) => handleAssignVehicle(data)}

@@ -29,6 +29,7 @@ import {
   deleteSelectedVehicleGroups,
   getAllCreatedByVehiclesGroups,
   getVehicalSchedules,
+  getAllVehicleLimited,
 } from "../../Redux/Action/fleetAction.js";
 import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
 import { ToastContainer, toast } from "react-toastify";
@@ -78,7 +79,7 @@ function VehicleGroups() {
   const handleShow = () => setShow(true);
   const {
     allVehicleGroup,
-    allVehicle,
+    Vehicles,
     successAddedVehicleGroup,
     successUpdatedVehicleGroup,
     deletedSingleVehicleGroup,
@@ -92,7 +93,7 @@ function VehicleGroups() {
   // const [viewVehicleShow, setViewShow] = useState(false);
   const [singleVehicleGroup, setSingleVehicleGroup] = useState({});
   const [showText, setShowText] = useState(false);
-  const [Vehicles, setVehicles] = useState([]);
+  const [VehicleData, setVehicleData] = useState([]);
   const [SelectedVehicle, setSelectedVehicle] = useState([]);
   const [VehicleCity, setVehicleCity] = useState([]);
   const [CustomerOptions, setCustomerOptions] = useState([]);
@@ -172,7 +173,7 @@ function VehicleGroups() {
   useEffect(() => {
     if (Object.keys(allVehicleGroup).includes("results") && initial) {
       dispatch(getAllCreatedByVehiclesGroups());
-      dispatch(getAllVehicles());
+      Vehicles?.length === 0 && dispatch(getAllVehicleLimited());
       Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
       dispatch(getAllCustomers());
       dispatch(getAllObjects());
@@ -211,12 +212,8 @@ function VehicleGroups() {
   };
 
   useEffect(() => {
-    let temp = [];
-    allVehicle?.results?.forEach((data) => {
-      temp.push({ id: data.id, name: data.vehicle_name });
-    });
-    setVehicles(temp);
-  }, [allVehicle]);
+    setVehicleData(Vehicles);
+  }, [Vehicles]);
 
   // const handleRemoveGroupedVehicle = (id) => {
   //   setSelectedVehicle((locationTypeGroupLocation) =>
@@ -555,10 +552,8 @@ function VehicleGroups() {
 
       singleVehicleGroup?.vehicles &&
         singleVehicleGroup?.vehicles.forEach((vehicledata) => {
-          allVehicle?.results?.forEach(
-            (data) =>
-              data.id === vehicledata.id &&
-              tempVehicles.push({ id: data.id, name: data.vehicle_name })
+          Vehicles?.forEach(
+            (data) => data.id === vehicledata.id && tempVehicles.push(data)
           );
         });
 
@@ -911,8 +906,8 @@ function VehicleGroups() {
                               </Form.Label>{" "}
                               <span className="require-star">*</span>{" "}
                               <CustomMultiSelect
-                                options={Vehicles}
-                                displayValue="name"
+                                options={VehicleData}
+                                displayValue="vehicle_name"
                                 selectedValues={SelectedVehicle}
                                 onSelect={(data) => setSelectedVehicle(data)}
                                 onRemove={(data) => setSelectedVehicle(data)}
@@ -1632,7 +1627,7 @@ function VehicleGroups() {
                           />
                         </th>
                         <th>{translate("Group_Name")}</th>
-                        <th>{translate("Vehicles")}</th>
+                        <th>{translate("VehicleData")}</th>
                         {CheckIsItAccessible("assignCustomer", "customer") && (
                           <th>{translate("Customer")}</th>
                         )}

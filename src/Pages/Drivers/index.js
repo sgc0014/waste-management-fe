@@ -40,6 +40,7 @@ import {
 } from "../../Redux/Action/driverAction";
 import {
   getAllVehicleByCustomer,
+  getAllVehicleLimited,
   getAllVehicles,
 } from "../../Redux/Action/fleetAction.js";
 import { useLocation } from "react-router-dom";
@@ -96,7 +97,7 @@ function Drivers(props) {
 
   const [buttonType, setbuttonType] = useState("");
   const [DriverVehicle, setDriverVehicle] = useState([]);
-  const [Vehicles, setVehicles] = useState([]);
+  const [VehicleData, setVehicleData] = useState([]);
   const [EditDriverCustomer, setEditDriverCustomer] = useState([]);
   // const [DriverCustomer, setDriverCustomer] = useState([]);
   const [CreatedByVal, setCreatedByVal] = useState("");
@@ -113,7 +114,7 @@ function Drivers(props) {
   const [paginationMode, setPaginationMode] = useState("");
   const debouncedSearch = useDebounce(searchString, 600);
   const [uploadCsvVisible, setUploadCsvVisible] = useState(false);
-  const { allVehicle } = useSelector((state) => state.fleetReducer);
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
   const {
     allDrivers,
     singleDriver,
@@ -127,7 +128,7 @@ function Drivers(props) {
   const { total = 0, page = 1 } = allDrivers;
 
   useEffect(() => {
-    dispatch(getAllVehicles());
+    Vehicles?.length === 0 && dispatch(getAllVehicleLimited());
     CheckIsItAccessible("assignCustomer", "customer") &&
       dispatch(getAllCustomers());
   }, []);
@@ -135,7 +136,6 @@ function Drivers(props) {
   useEffect(() => {
     dispatch(getDrivers(1, PageSize, "", debouncedSearch));
     setPaginationMode("search");
-    // dispatch(getAllVehicles());
     // dispatch(getAllCustomers());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, browserLocation]);
@@ -278,12 +278,8 @@ function Drivers(props) {
   };
 
   useEffect(() => {
-    let temp = [];
-    allVehicle?.results?.forEach((data) => {
-      temp.push({ id: data.id, name: data.vehicle_name });
-    });
-    setVehicles(temp);
-  }, [allVehicle]);
+    Vehicles.length>0 && setVehicleData(Vehicles);
+  }, [Vehicles]);
 
   useEffect(() => {
     if (singleDriver) {
@@ -300,12 +296,9 @@ function Drivers(props) {
       let temp = [];
       singleDriver?.vehicle &&
         singleDriver?.vehicle.forEach((vehicledata) => {
-          allVehicle?.results?.forEach((data) => {
+          Vehicles?.forEach((data) => {
             if (data.id === vehicledata.id) {
-              temp.push({
-                id: data?.id,
-                name: data?.vehicle_name,
-              });
+              temp.push(data);
             }
           });
         });
@@ -554,7 +547,7 @@ function Drivers(props) {
       setShowFilterModal1(true);
       CheckIsItAccessible("assignCustomer", "customer") &&
         dispatch(getAllCustomers());
-      dispatch(getAllVehicles());
+      Vehicles?.length === 0 && dispatch(getAllVehicleLimited());
       dispatch(getAllCreatedByOfDriver());
     } else setShowFilterModal1(false);
   };
@@ -652,8 +645,8 @@ function Drivers(props) {
                               <Col lg={12}>
                                 <Form.Label>{translate("Vehicle")}</Form.Label>
                                 <CustomMultiSelect
-                                  options={Vehicles}
-                                  displayValue="name"
+                                  options={VehicleData}
+                                  displayValue="vehicle_name"
                                   selectedValues={FilterVehicles}
                                   onSelect={(data) => setFilterVehicles(data)}
                                   onRemove={(data) => setFilterVehicles(data)}
@@ -1033,7 +1026,7 @@ function Drivers(props) {
                                 </Form.Label>
                                 <div className="custom-search">
                                   <CustomMultiSelect
-                                    options={Vehicles}
+                                    options={VehicleData}
                                     displayValue="name"
                                     selectedValues={DriverVehicle}
                                     onSelect={(data) => setDriverVehicle(data)}
@@ -1138,20 +1131,18 @@ function Drivers(props) {
                                     <p>
                                       {data?.first_name + " " + data?.last_name}
                                     </p>
-                                    <p>
-                                      {data?.email}
-                                    </p>
+                                    <p>{data?.email}</p>
                                   </td>
                                   <td>{data?.phone}</td>
                                   <td>
                                     <span
                                       className={
-                                        data?.is_online 
+                                        data?.is_online
                                           ? "status-active"
                                           : "status-invited"
                                       }
                                     >
-                                     {data?.is_online ? "Active" : 'Offline'}
+                                      {data?.is_online ? "Active" : "Offline"}
                                     </span>
                                   </td>
                                   <td>
@@ -1399,7 +1390,7 @@ function Drivers(props) {
                         </Form.Label>
                         <div className="custom-search">
                           <CustomMultiSelect
-                            options={Vehicles}
+                            options={VehicleData}
                             displayValue="name"
                             selectedValues={DriverVehicle}
                             onSelect={(data) => setDriverVehicle(data)}
