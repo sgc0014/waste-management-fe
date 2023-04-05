@@ -168,7 +168,8 @@ function Dashboard() {
     statusResponse,
     capacityResponse,
     collectedResponse,
-    pickupReasonChart
+    pickupReasonChart,
+    pickupReason
   } = useSelector((state) => state.filterReducer);
   const colors = ['rgba(248, 189, 25, 0.6)', 'rgba(51, 204, 255, 0.6)', '#ffcccc', '#ccff66']
   const liftSource = {
@@ -376,6 +377,23 @@ function Dashboard() {
       theme: 'fusion'
     },
     data: capacityResponse && capacityResponse.map(el => {
+      return { ...el, color: '#49ccff' }
+    }),
+    average: null,
+    current: null
+
+  };
+  const pickupReasonSource = {
+    chart: {
+      showLabels: '0',
+      showLegend: '0',
+      showPercentValues: '1',
+      aligncaptionwithcanvas: '0',
+      captionpadding: '0',
+      decimals: '1',
+      theme: 'fusion'
+    },
+    data: pickupReason && pickupReason.map(el => {
       return { ...el, color: '#49ccff' }
     }),
     average: null,
@@ -696,14 +714,22 @@ function Dashboard() {
               </Grid>}
               {/* Bin Position */}
 
-              {pickupReasonChart && <Grid item xs={6} md={2}>
+              {pickupReasonChart && pickupReason && <Grid item xs={6} md={2}>
                 <CardOverview
                   title={translate("Pickup Reason")}
-                  total={0}
+                  total={
+                    _.chain(pickupReason)
+                      .filter((item) => !_.isNil(item['VALUE']))
+                      .map((item) => item['VALUE'])
+                      .sum()
+                      .value() ?? 0
+                  }
                   filter={selectedFilterRange}
-                  chartConfig={statusSource.chart}
-                  data={[]}
-                  options={[]}
+                  chartConfig={pickupReasonSource.chart}
+                  data={pickupReasonSource?.data}
+                  options={pickupReason?.map((el) => ({
+                    name: el['LABEL']
+                  }))}
                   name={name}
                   handleFilter={handleFilter}
                   filterTitle={translate('Select Vehicle')}
