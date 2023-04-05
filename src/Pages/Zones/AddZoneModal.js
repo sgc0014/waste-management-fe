@@ -7,19 +7,28 @@ import activityZone from "../../assets/images/zone-polygon.svg";
 import activityZoneDelete from "../../assets/images/zone-delete-polygon.svg";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { getAllCustomers } from './../../Redux/Action/userAction';
+import { getAllCustomers } from "./../../Redux/Action/userAction";
 import { toast } from "react-toastify";
 import { getZoneTypesList, saveZone } from "../../Redux/Action/zoneAction";
-import { getAllVehicles, getAllVehicleGroups, getAllVehicleByCustomer, getAllVehicleGroupByCustomer } from './../../Redux/Action/fleetAction';
-import { setInitialVal } from './../../Redux/Action/zoneAction';
+import {
+  getAllVehicles,
+  getAllVehicleGroups,
+  getAllVehicleByCustomer,
+  getAllVehicleGroupByCustomer,
+} from "./../../Redux/Action/fleetAction";
+import { setInitialVal } from "./../../Redux/Action/zoneAction";
 import { translate } from "../../helpers/common";
 
 export const AddZoneModal = (props) => {
   const dispatch = useDispatch();
 
-  const { allZoneType, SuccessAddZone } = useSelector((state) => state.zoneReducer);
+  const { allZoneType, SuccessAddZone } = useSelector(
+    (state) => state.zoneReducer
+  );
   const { allCustomer } = useSelector((state) => state.userReducer);
-  const { allVehicle, allVehicleGroup } = useSelector((state) => state.fleetReducer);
+  const { Vehicles, allVehicleGroup } = useSelector(
+    (state) => state.fleetReducer
+  );
 
   const [zoneName, setZoneName] = useState("");
   const [selectedZoneType, setSelectedZoneType] = useState("");
@@ -47,28 +56,39 @@ export const AddZoneModal = (props) => {
     setSelectedCustomer([]);
     setSelectedVehicle([]);
     setSelectedVehicleGroups([]);
-  }
+  };
 
   useEffect(() => {
-    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers())
+    CheckIsItAccessible("assignCustomer", "customer") &&
+      dispatch(getAllCustomers());
     dispatch(getZoneTypesList());
   }, []);
 
   useEffect(() => {
     if (allCustomer?.results?.length > 0) {
-      setCustomersOptions(allCustomer?.results?.map((data) => ({ id: data.id, name: data.customer_name })));
+      setCustomersOptions(
+        allCustomer?.results?.map((data) => ({
+          id: data.id,
+          name: data.customer_name,
+        }))
+      );
     }
   }, [allCustomer]);
 
   useEffect(() => {
-    if (allVehicle?.results?.length > 0) {
-      setVehicleOptions(allVehicle?.results?.map((data) => ({ id: data.id, name: data.vehicle_name })));
+    if (Vehicles?.length > 0) {
+      setVehicleOptions(Vehicles);
     }
-  }, [allVehicle]);
+  }, [Vehicles]);
 
   useEffect(() => {
     if (allVehicleGroup?.results?.length > 0) {
-      setVehicleGroupOptions(allVehicleGroup?.results?.map((data) => ({ id: data.id, name: data.vehicle_group_name })));
+      setVehicleGroupOptions(
+        allVehicleGroup?.results?.map((data) => ({
+          id: data.id,
+          name: data.vehicle_group_name,
+        }))
+      );
     }
   }, [allVehicleGroup]);
 
@@ -78,7 +98,7 @@ export const AddZoneModal = (props) => {
       dispatch(getAllVehicleByCustomer(customerIds));
       dispatch(getAllVehicleGroupByCustomer(customerIds));
     }
-  }, [selectedCustomer])
+  }, [selectedCustomer]);
 
   useEffect(() => {
     if (SuccessAddZone.status === 201) {
@@ -89,7 +109,6 @@ export const AddZoneModal = (props) => {
     } else if (SuccessAddZone?.data?.detail) {
       toast.error(SuccessAddZone?.data?.detail);
     }
-
   }, [SuccessAddZone]);
 
   const validateZoneDetails = (zoneProps) => {
@@ -114,7 +133,12 @@ export const AddZoneModal = (props) => {
   };
 
   const saveZoneDetails = () => {
-    let validateStatus = validateZoneDetails({ address, zoneName, selectedZoneType, polygonFeature });
+    let validateStatus = validateZoneDetails({
+      address,
+      zoneName,
+      selectedZoneType,
+      polygonFeature,
+    });
 
     let cordinates_data = {
       polygon_latlng: polygonFeature,
@@ -130,8 +154,7 @@ export const AddZoneModal = (props) => {
       vehicle_groups: selectedVehicleGroups?.map((data) => data.id),
     };
     validateStatus && dispatch(saveZone(usersData));
-  }
-
+  };
 
   return (
     <Modal
@@ -218,7 +241,8 @@ export const AddZoneModal = (props) => {
                       .click();
                   }}
                 >
-                  <img src={activityZone} alt="" /> {translate("Polygon_Tool")} ({translate("P")})
+                  <img src={activityZone} alt="" /> {translate("Polygon_Tool")}{" "}
+                  ({translate("P")})
                 </Button>
                 <Button
                   variant=""
@@ -231,7 +255,8 @@ export const AddZoneModal = (props) => {
                       .click();
                   }}
                 >
-                  <img src={activityZoneDelete} alt="" /> {translate("Delete_Polygon")}
+                  <img src={activityZoneDelete} alt="" />{" "}
+                  {translate("Delete_Polygon")}
                 </Button>
               </div>
             </Col>
@@ -272,7 +297,7 @@ export const AddZoneModal = (props) => {
                   <Form.Label>{translate("Add_Vehicles_to_Zone")}</Form.Label>
                   <CustomMultiSelect
                     options={vehicleOptions}
-                    displayValue="name"
+                    displayValue="vehicle_name"
                     selectedValues={selectedVehicles}
                     onSelect={setSelectedVehicle}
                     onRemove={setSelectedVehicle}
@@ -315,4 +340,3 @@ export const AddZoneModal = (props) => {
     </Modal>
   );
 };
-
