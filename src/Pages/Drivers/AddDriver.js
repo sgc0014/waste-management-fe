@@ -14,16 +14,19 @@ import validator from "validator";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { useEffect } from "react";
 import { getAllCustomers } from "../../Redux/Action/userAction";
-import { getAllVehicles } from "../../Redux/Action/fleetAction";
+import {
+  getAllVehicleLimited,
+  getAllVehicles,
+} from "../../Redux/Action/fleetAction";
 
 export const AddDriver = ({ setShowPopup }) => {
   const dispatch = useDispatch();
   const { allCustomer } = useSelector((state) => state.userReducer);
-  const { allVehicle } = useSelector((state) => state.fleetReducer);
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
   const [DriverVehicle, setDriverVehicle] = useState([]);
   const [Customers, setCustomers] = useState([]);
   const [CustomersOptions, setCustomersOptions] = useState([]);
-  const [Vehicles, setVehicles] = useState([]);
+  const [VehicleData, setVehicleData] = useState([]);
   const { currentAction, addNewDriverError } = useSelector(
     (state) => state.driverReducer
   );
@@ -39,7 +42,7 @@ export const AddDriver = ({ setShowPopup }) => {
     login_type: "",
   });
   useEffect(() => {
-    !allVehicle?.results?.length && dispatch(getAllVehicles());
+    VehicleData?.length === 0 && dispatch(getAllVehicleLimited());
     if (
       !allCustomer?.results?.length &&
       CheckIsItAccessible("assignCustomer", "customer")
@@ -59,14 +62,10 @@ export const AddDriver = ({ setShowPopup }) => {
   }, [allCustomer]);
 
   useEffect(() => {
-    let temp = [];
-    allVehicle?.results?.forEach((data) => {
-      temp.push({ id: data.id, name: data.vehicle_name });
-    });
-    setVehicles(temp);
-  }, [allVehicle]);
+    Vehicles.length > 0 && setVehicleData(Vehicles);
+  }, [Vehicles]);
 
-  const showError = () => {
+  const showError = (type) => {
     let requiredCheck = true;
     const phoneValidation = new RegExp(/^[0-9]{10}$/);
     if (DriverData.first_name === "" || !DriverData.first_name) {
@@ -85,15 +84,14 @@ export const AddDriver = ({ setShowPopup }) => {
       toast.error("Please Enter Valid Email!");
       return requiredCheck;
     }
-     if (DriverData.login_type==="") {
-       toast.error("Please Select Primary Contact!");
-       return requiredCheck;
-     }
-    if (DriverData.password === "" || !DriverData.password) {
+    if (DriverData.login_type === "") {
+      toast.error("Please Select Primary Contact!");
+      return requiredCheck;
+    }
+    if ((DriverData.password === "" || !DriverData.password) && type !== 'createAndInvite') {
       toast.error("Please Enter Password!");
       return requiredCheck;
     }
-    
     if (DriverData.phone === "" || !DriverData.phone) {
       toast.error("Please Enter Phone!");
       return requiredCheck;
@@ -106,15 +104,19 @@ export const AddDriver = ({ setShowPopup }) => {
       toast.error("Please Select Work Status!");
       return requiredCheck;
     }
-     if( !Customers?.length &&  CheckIsItAccessible("assignCustomer", "customer")) {
+    if (
+      !Customers?.length &&
+      CheckIsItAccessible("assignCustomer", "customer")
+    ) {
       toast.error("Please Select Customer");
       return requiredCheck;
-     }
+    }
     return false;
   };
+
   const createDriver = (type) => {
     setType(type);
-    if (showError()) {
+    if (showError(type)) {
       return;
     }
     const vehicalId = [];
@@ -124,12 +126,7 @@ export const AddDriver = ({ setShowPopup }) => {
     Customers && Customers?.map((data) => customerId.push(data.id));
     DriverData.customer = customerId;
     DriverData.is_invited = false;
-    dispatch(saveDriver(DriverData));
-    if (type === "saveandadd") {
-    }
-    // else {
-    //   setShowPopup(false);
-    // }
+    dispatch(saveDriver(DriverData,type));
   };
 
   const resetForm = () => {
@@ -145,6 +142,7 @@ export const AddDriver = ({ setShowPopup }) => {
     setCustomers([]);
     setDriverVehicle([]);
   };
+
   useEffect(() => {
     if (currentAction === "ADD_DRIVER_SUCCESS") {
       dispatch(getDrivers(1, 10, ""));
@@ -359,8 +357,8 @@ export const AddDriver = ({ setShowPopup }) => {
                 <Form.Label>{translate("Assign_Vehicle(s)")}</Form.Label>
                 <div className="custom-search">
                   <CustomMultiSelect
-                    options={Vehicles}
-                    displayValue="name"
+                    options={VehicleData}
+                    displayValue="vehicle_name"
                     selectedValues={DriverVehicle}
                     onSelect={(data) => setDriverVehicle(data)}
                     onRemove={(data) => setDriverVehicle(data)}
@@ -401,7 +399,7 @@ export const AddDriver = ({ setShowPopup }) => {
           <Button
             className="btn-fill"
             variant=""
-            // onClick={() => createDriver("save")}
+            onClick={() => createDriver("createAndInvite")}
           >
             Create & Invite
           </Button>

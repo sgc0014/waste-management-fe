@@ -23,11 +23,16 @@ import {
   GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_ERROR,
   GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_SUCCESS,
   GET_ALL_VEHICLE_REQUEST_FAIL,
-  GET_VEHICLE_SCHEDULE
+  GET_VEHICLE_SCHEDULE,
+  ALL_VEHICLE,
+  ADD_ALL_VEHICLE,
+  UPDATE_ALL_VEHICLE,
+  REMOVE_ALL_VEHICLE,
 } from "../Action/types.js";
 
 const initialState = {
   allVehicle: {},
+  Vehicles: [],
   allVehicleType: {},
   successAddedVehicle: {},
   allVehicleGroup: {},
@@ -40,8 +45,8 @@ const initialState = {
   successUpdatedVehicleGroup: {},
   deletedSingleVehicleGroup: {},
   deletedSelectedVehicleGroup: {},
-  vehicleSchedule : [],
-  getVehicleListRequestFail: false
+  vehicleSchedule: [],
+  getVehicleListRequestFail: false,
 };
 
 const fleetReducer = (state = initialState, action) => {
@@ -116,14 +121,14 @@ const fleetReducer = (state = initialState, action) => {
         ...state,
         updatingVehicle: true,
         currentAction: action.type,
-      }
+      };
     case UPDATE_VEHICLE_ERROR:
       return {
         ...state,
         updatingVehicle: false,
         updateVehicleError: action.updateVehicleError,
         currentAction: action.type,
-      }
+      };
     case GET_SUCCESS_SINGLE_VEHICLE_UPDATE:
       return {
         ...state,
@@ -185,14 +190,14 @@ const fleetReducer = (state = initialState, action) => {
     case GET_ALL_CREATEDBY_OF_VEHICLE_START:
       return {
         ...state,
-        createdByVehicleLoading: true
+        createdByVehicleLoading: true,
       };
 
     case GET_ALL_CREATEDBY_OF_VEHICLE_ERROR:
       return {
         ...state,
         createdByVehicleLoading: false,
-        allCreatedByOfVehiclesError: action.allCreatedByOfVehiclesError
+        allCreatedByOfVehiclesError: action.allCreatedByOfVehiclesError,
       };
 
     case GET_ALL_CREATEDBY_OF_VEHICLE_SUCCESS:
@@ -200,20 +205,21 @@ const fleetReducer = (state = initialState, action) => {
         ...state,
         createdByVehicleLoading: false,
         allCreatedByOfVehiclesError: null,
-        createdByOfVehiclesList: action.createdByOfVehiclesList
+        createdByOfVehiclesList: action.createdByOfVehiclesList,
       };
 
     case GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_START:
       return {
         ...state,
-        createdByVehicleGroupLoading: true
+        createdByVehicleGroupLoading: true,
       };
 
     case GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_ERROR:
       return {
         ...state,
         createdByVehicleGroupLoading: false,
-        allCreatedByOfVehiclesGroupsError: action.allCreatedByOfVehiclesGroupsError
+        allCreatedByOfVehiclesGroupsError:
+          action.allCreatedByOfVehiclesGroupsError,
       };
 
     case GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_SUCCESS:
@@ -221,13 +227,59 @@ const fleetReducer = (state = initialState, action) => {
         ...state,
         createdByVehicleGroupLoading: false,
         allCreatedByOfVehiclesGroupsError: null,
-        createdByOfVehiclesGroupsList: action.createdByOfVehiclesGroupsList
+        createdByOfVehiclesGroupsList: action.createdByOfVehiclesGroupsList,
       };
-      case GET_VEHICLE_SCHEDULE:
+    case GET_VEHICLE_SCHEDULE:
       return {
         ...state,
-        vehicleSchedule : action.payload
+        vehicleSchedule: action.payload,
       };
+    case ALL_VEHICLE:
+      return {
+        ...state,
+        Vehicles: action.payload.results,
+      };
+    case ADD_ALL_VEHICLE:
+      return {
+        ...state,
+        Vehicles: [
+          ...state.Vehicles,
+          ...[
+            {
+              id: action?.payload?.data?.id,
+              vehicle_name: action?.payload?.data?.vehicle_name,
+            },
+          ],
+        ],
+      };
+
+    case REMOVE_ALL_VEHICLE:
+      let updatedVehicleData = [];
+      updatedVehicleData = state.Vehicles?.filter((item) => {
+        return item?.id !== action?.payload;
+      });
+      return {
+        ...state,
+        Vehicles: updatedVehicleData,
+      };
+
+    case UPDATE_ALL_VEHICLE:
+      const newVehicleValue = action.payload;
+      const newData = state.Vehicles?.map((item) => {
+        if (item.id === newVehicleValue.id)
+          return {
+            id: newVehicleValue?.id,
+            vehicle_name: newVehicleValue?.vehicle_name,
+          };
+        else {
+          return item;
+        }
+      });
+      return {
+        ...state,
+        Vehicles: newData,
+      };
+
     default:
       return state;
   }
