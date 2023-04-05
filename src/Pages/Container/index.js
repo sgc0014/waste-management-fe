@@ -43,7 +43,10 @@ import {
   allCustomersList,
   getAllCustomerNamesList,
 } from "../../Redux/Action/userAction.js";
-import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
+import {
+  getAllVehicleLimited,
+  getAllVehicles,
+} from "../../Redux/Action/fleetAction.js";
 import DeleteAllContainerModal from "./DeleteAllContainerModal.js";
 import { CSVModule } from "../../Components/CSV/CSVModule.js";
 import { translate } from "../../helpers/common.js";
@@ -84,7 +87,7 @@ const ContainerList = () => {
   const { Locations } = useSelector((state) => state.locationReducer);
   const debouncedSearch = useDebounce(searchString, 600);
   const { AllCustomer } = useSelector((state) => state.userReducer);
-  const { allVehicle } = useSelector((state) => state.fleetReducer);
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
   const [singleContainer, setSingleContainer] = useState({});
 
   const [initial, setInitial] = useState(false);
@@ -147,10 +150,8 @@ const ContainerList = () => {
             toast.error("Something went wrong. Please try again!!");
           });
       Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
-      Zones.length === 0 &&
-        dispatch(getAllZonesWithLimitedData());
-      Locations.length === 0 &&
-        dispatch(getAllLocationWithLimitedData());
+      Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
+      Locations.length === 0 && dispatch(getAllLocationWithLimitedData());
       allWasteFractions?.length === 0 &&
         getAllWasteFractions()
           .then((response) => {
@@ -184,8 +185,7 @@ const ContainerList = () => {
           .catch((error) => {
             toast.error("Something went wrong. Please try again!!");
           });
-      !Object.keys(allVehicle)?.includes("results") &&
-        dispatch(getAllVehicles());
+      Vehicles?.length === 0 && dispatch(getAllVehicleLimited());
     }
   }, [initial]);
 

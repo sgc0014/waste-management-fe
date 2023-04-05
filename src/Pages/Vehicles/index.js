@@ -59,7 +59,7 @@ import { allZoneByCustomer } from "./../../Redux/Action/zoneAction";
 import { setInitialVal } from "./../../Redux/Action/locationAction";
 import { translate } from "./../../helpers/common";
 import { CSVModule } from "../../Components/CSV/CSVModule";
-import { getDrivers } from "../../Redux/Action/driverAction";
+import { getLimitedDriver } from "../../Redux/Action/driverAction";
 
 let PageSize = 10;
 
@@ -80,7 +80,7 @@ function Vehicles() {
     (state) => state.userReducer
   );
   const { Cities } = useSelector((state) => state.cityReducer);
-  const { allDrivers } = useSelector((state) => state.driverReducer);
+  const { Drivers } = useSelector((state) => state.driverReducer);
   const {
     allVehicle,
     allVehicleType,
@@ -188,7 +188,7 @@ function Vehicles() {
         dispatch(getAllCustomers());
         dispatch(getAllCustomerNamesList());
       }
-      dispatch(getDrivers());
+      Drivers.length === 0 && dispatch(getLimitedDriver());
       Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
       Locations.length === 0 && dispatch(getAllLocationWithLimitedData());
       Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
@@ -1084,7 +1084,7 @@ function Vehicles() {
                               {translate("Select_Driver")}
                             </Form.Label>
                             <CustomMultiSelect
-                              options={allDrivers?.results}
+                              options={Drivers}
                               displayValue="first_name"
                               selectedValues={VehicleDriver}
                               onSelect={(data) => setVehicleDriver(data)}
