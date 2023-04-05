@@ -45,7 +45,7 @@ export const EditContainerDialog = (props) => {
   const { allContainerType, allContainers } = useSelector(
     (state) => state.containerReducer
   );
-  const { allVehicle } = useSelector((state) => state.fleetReducer);
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
   const { Zones } = useSelector((state) => state.zoneReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
   const { allLocation } = useSelector((state) => state.locationReducer);
@@ -244,9 +244,7 @@ export const EditContainerDialog = (props) => {
       <div className="modal-dialog">
         <div className="modal-content">
           <div className="modal-header">
-            <div className="modal-title h4">
-              {translate("Edit_Container")}
-            </div>
+            <div className="modal-title h4">{translate("Edit_Container")}</div>
             <button
               type="button"
               className="btn-close"
@@ -491,7 +489,7 @@ export const EditContainerDialog = (props) => {
                     <div className="CustomMultiSelect_custom_select_box__Dw+CY">
                       <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
                       <CustomMultiSelect
-                        options={allVehicle?.results}
+                        options={Vehicles}
                         displayValue={"vehicle_name"}
                         selectedValues={vehicles}
                         onSelect={(data) => handleAssignVehicle(data)}

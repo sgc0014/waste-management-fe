@@ -57,7 +57,7 @@ import { AddContainerDialog } from "../Container/AddContainerDialog.js";
 import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
 import { getAllZonesWithLimitedData } from "../../Redux/Action/zoneAction.js";
 import { getAllLocationWithLimitedData } from "../../Redux/Action/locationAction.js";
-import { getAllVehicles } from "../../Redux/Action/fleetAction.js";
+import { getAllVehicleLimited, getAllVehicles } from "../../Redux/Action/fleetAction.js";
 // import { getAllContainerGroup } from "../../API/Container/ContainerGroup.js";
 
 const Test = () => {
@@ -101,7 +101,7 @@ const Test = () => {
   const { Zones } = useSelector((state) => state.zoneReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
   const { Locations } = useSelector((state) => state.locationReducer);
-  const { allVehicle } = useSelector((state) => state.fleetReducer);
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
 
   const handleSearch = (search) => {
     let value = search.toLowerCase();
@@ -367,7 +367,7 @@ const Test = () => {
         .catch((error) => {
           toast.error("Something went wrong. Please try again!!");
         });
-    !Object.keys(allVehicle)?.includes("results") && dispatch(getAllVehicles());
+    Vehicles?.length === 0 && dispatch(getAllVehicleLimited());
   };
   return (
     <LayoutContainer>
