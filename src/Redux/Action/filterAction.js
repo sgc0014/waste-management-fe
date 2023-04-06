@@ -535,7 +535,8 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
     selectContainerWeightOptions,
     containers,
     containersData,
-    selectPickup
+    selectPickup,
+    containerTypeOptions
   } = filterState;
 
   let queryParams = ({
@@ -574,7 +575,8 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
 
     defaultDateTo,
     defaultDateFrom,
-    dashboardType: dashboardType ? dashboardType : 'truck'
+    dashboardType: dashboardType ? dashboardType : 'truck',
+
   })
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)
@@ -631,7 +633,10 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
     : undefined;
   const finalContainerType = !!selectContainerTypeOptions.length
     ? selectContainerTypeOptions.reduce((f, s) => `${f}','${s}`)
-    : undefined;
+    : !!containerTypeOptions.length
+      ? containerTypeOptions.map(el => el?.name).reduce((f, s) => `${f}','${s}`)
+      : undefined;
+
   const finalPickup = !!selectPickup.length
     ? selectPickup.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
     : undefined;
