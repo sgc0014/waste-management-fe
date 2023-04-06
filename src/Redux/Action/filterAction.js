@@ -968,7 +968,6 @@ export const favoriteDashboard =
     async (dispatch, getState) => {
       const authState = getState().authReducer;
       const filterState = getState().filterReducer;
-
       dispatch(favoriteDashboardStart());
 
       const { favoriteList, favorite } = filterState;
@@ -981,6 +980,33 @@ export const favoriteDashboard =
         let edit = false;
         body['user_id'] = `${authState?.AuthData?.user_id}` ?? undefined;
         body['email'] = authState?.AuthData?.email
+        if (filterState?.selectedDate
+        ) {
+
+
+          if (filterState?.selectedDate?.name?.includes('7')) {
+            body['schedule_type'] = 'LAST_7_DAY'
+
+          } else if (filterState?.selectedDate?.name?.includes('14')) {
+            body['schedule_type'] = 'LAST_14_DAYS'
+
+          } else if (filterState?.selectedDate?.name?.includes('30')) {
+            body['schedule_type'] = 'LAST_30_DAYS'
+
+          } else if (filterState?.selectedDate?.name?.includes('Exact')) {
+            body['schedule_type'] = 'EXACT_DAY'
+
+
+          } else if (filterState?.selectedDate?.name?.includes('Last Day')) {
+            body['schedule_type'] = 'LAST_DAY'
+
+          }
+          else {
+            body['schedule_type'] = 'LAST_MONTHS'
+
+          }
+
+        }
         if (favData?.type === 'filter') {
           body['power_filter_name'] = favData?.name ?? `Favorite Power Filter ${!!favoriteList.length ? favoriteList?.filter(el => el.type === 'filter').length + 1 : 1}`;
           body['power_filter_value'] = power_filter_value
@@ -1013,6 +1039,7 @@ export const favoriteDashboard =
               schedule_time: favData?.schedule_time,
               type: 'email',
               is_enable: favData?.is_enable,
+              schedule_type: body?.schedule_type,
               ...queryParams
             }
           );
