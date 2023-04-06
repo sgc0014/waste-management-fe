@@ -92,6 +92,38 @@ export const ViewContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label" for="">
+                      {translate("Container_Name")}
+                      <span className="require-star"></span>
+                    </label>
+                    <input
+                      placeholder=""
+                      type="text"
+                      name="container_name"
+                      id=""
+                      className="form-control"
+                      value={data?.container_name}
+                    />
+                  </div>
+                </div>
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label" for="">
+                      {translate("Container_Cost")}
+                      <span className="require-star"></span>
+                    </label>
+                    <input
+                      placeholder=""
+                      type="number"
+                      name="container_cost"
+                      id=""
+                      className="form-control"
+                      value={data?.container_cost}
+                    />
+                  </div>
+                </div>
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label" for="">
                       {translate("Type")}{" "}
                       <span className="require-star">*</span>{" "}
                     </label>

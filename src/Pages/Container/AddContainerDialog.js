@@ -258,11 +258,49 @@ export const AddContainerDialog = (props) => {
                     </label>
                     <input
                       placeholder=""
-                      type="name"
+                      type="text"
                       name="container_id"
                       id=""
                       className="form-control"
                       value={form?.container_id}
+                      onChange={(e) =>
+                        onHandleChange(e.target.name, e.target.value)
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label" for="">
+                      {translate("Container_Name")}
+                      <span className="require-star"></span>
+                    </label>
+                    <input
+                      placeholder=""
+                      type="text"
+                      name="container_name"
+                      id=""
+                      className="form-control"
+                      value={form?.container_name}
+                      onChange={(e) =>
+                        onHandleChange(e.target.name, e.target.value)
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label" for="">
+                      {translate("Container_Cost")}
+                      <span className="require-star"></span>
+                    </label>
+                    <input
+                      placeholder=""
+                      type="number"
+                      name="container_cost"
+                      id=""
+                      className="form-control"
+                      value={form?.container_cost}
                       onChange={(e) =>
                         onHandleChange(e.target.name, e.target.value)
                       }
