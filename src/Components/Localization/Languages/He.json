@@ -595,5 +595,7 @@
   "Password_Here": "Password Here",
   "Password": "Password",
   "Last_Login": "Last Login",
-  "Joined_Date": "Joined Date"
+  "Joined_Date": "Joined Date",
+  "Container_Name": "Container Name",
+  "Container_Cost": "Container Cost"
 }
