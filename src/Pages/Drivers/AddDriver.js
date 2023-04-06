@@ -88,7 +88,10 @@ export const AddDriver = ({ setShowPopup }) => {
       toast.error("Please Select Primary Contact!");
       return requiredCheck;
     }
-    if ((DriverData.password === "" || !DriverData.password) && type !== 'createAndInvite') {
+    if (
+      (DriverData.password === "" || !DriverData.password) &&
+      type !== "createAndInvite"
+    ) {
       toast.error("Please Enter Password!");
       return requiredCheck;
     }
@@ -126,7 +129,7 @@ export const AddDriver = ({ setShowPopup }) => {
     Customers && Customers?.map((data) => customerId.push(data.id));
     DriverData.customer = customerId;
     DriverData.is_invited = false;
-    dispatch(saveDriver(DriverData,type));
+    dispatch(saveDriver(DriverData, type));
   };
 
   const resetForm = () => {
@@ -334,6 +337,22 @@ export const AddDriver = ({ setShowPopup }) => {
                   <option value="Off Work">{translate("Off_Work")}</option>
                   <option value="On Duty">{translate("On_Duty")}</option>
                 </Form.Select>
+              </Form.Group>
+            </Col>
+            <Col lg={6}>
+              <Form.Group className="mb-3" controlId="">
+                <Form.Label>{translate("Hourly_Cost")}</Form.Label>
+                <Form.Control
+                  type="text"
+                  placeholder={translate("Hourly_Cost_Here")}
+                  value={DriverData.hourly_cost}
+                  onChange={(e) => {
+                    setDriverData({
+                      ...DriverData,
+                      hourly_cost: e.target.value,
+                    });
+                  }}
+                />
               </Form.Group>
             </Col>
             <Col lg={12}>

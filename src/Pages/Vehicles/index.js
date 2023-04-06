@@ -64,7 +64,7 @@ import { getLimitedDriver } from "../../Redux/Action/driverAction";
 let PageSize = 10;
 
 function Vehicles() {
-  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
+  const isExpired = !!(localStorage.getItem("is_expired") === "true");
   const addAssignCustomerRef = React.createRef(null);
   const dispatch = useDispatch();
   const browserLocation = useLocation();
@@ -104,6 +104,7 @@ function Vehicles() {
   const [buttonVisible, setbuttonVisible] = useState(false);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [VehicleName, setVehicleName] = useState("");
+  const [hourlyCost, setHourlyCost] = useState("");
   const [LicensePlate, setLicensePlate] = useState("");
   const [VehicleIdentiNumber, setVehicleIdentiNumber] = useState("");
   const [ScheduleDataId, setScheduleDataId] = useState("");
@@ -293,7 +294,8 @@ function Vehicles() {
     VehicleCustomer &&
       VehicleCustomer?.forEach((data) => tempCustomers.push(data.id));
     VehicleZone && VehicleZone?.forEach((data) => tempZones.push(data.id));
-    VehicleDriver && VehicleDriver?.forEach((data)=> tempDriver.push(data?.id));
+    VehicleDriver &&
+      VehicleDriver?.forEach((data) => tempDriver.push(data?.id));
     // VehicleZoneGroup &&
     //   VehicleZoneGroup?.forEach((data) => tempZoneGroups.push(data.id));
     VehicleLocation &&
@@ -331,6 +333,7 @@ function Vehicles() {
       link_location: tempLinkLocation,
       link_object: tempObject,
       link_driver: tempDriver,
+      hourly_cost: hourlyCost,
     };
     if (validateStatus) {
       dispatch(AddVehicle(vehicleData));
@@ -528,6 +531,7 @@ function Vehicles() {
       setLicensePlate(singleVehicle.licence_plate);
       setVehicleName(singleVehicle.vehicle_name);
       setScheduleName(singleVehicle.schedule_name);
+      setHourlyCost(singleVehicle.hourly_cost);
       vehicleSchedule.forEach((item) => {
         if (item && item.id === singleVehicle?.schedule_id) {
           setSelectedSchedule(item?.id);
@@ -660,6 +664,7 @@ function Vehicles() {
       link_location_type: tempLinkLocationType,
       link_location: tempLinkLocation,
       link_object: tempObject,
+      hourly_cost: hourlyCost,
     };
     validateStatus && dispatch(updateVehicle(vehicleData, ActionId));
   };
@@ -1069,6 +1074,20 @@ function Vehicles() {
                                 onSelect={(data) => setVehicleObject(data)}
                                 onRemove={(data) => setVehicleObject(data)}
                                 disable={ActionType === "view"}
+                              />
+                            </Form.Group>
+                          </Col>
+                          <Col lg={6}>
+                            <Form.Group className="mb-3" controlId="">
+                              <Form.Label>
+                                {translate("Hourly_Cost")}
+                              </Form.Label>
+                              <Form.Control
+                                type="text"
+                                value={hourlyCost}
+                                onChange={(e) => {
+                                  setHourlyCost(e.target.value);
+                                }}
                               />
                             </Form.Group>
                           </Col>
