@@ -297,12 +297,12 @@ export const AddContainerDialog = (props) => {
                     <input
                       placeholder=""
                       type="number"
-                      name="container_cost"
+                      name="collection_cost"
                       id=""
                       className="form-control"
-                      value={form?.container_cost}
+                      value={form?.collection_cost }
                       onChange={(e) =>
-                        onHandleChange(e.target.name, e.target.value)
+                        onHandleChange(e.target.name, Number.parseFloat(e.target.value))
                       }
                     />
                   </div>
