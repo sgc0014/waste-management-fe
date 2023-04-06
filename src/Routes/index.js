@@ -47,6 +47,7 @@ import "../Css/container.css";
 
 
 
+
 const AdminContract = loadable(() => import('../Pages/AdminDashboard/contract'));
 const CustomFields = loadable(() => import('../Pages/AdminDashboard/customfields'));
 const General = loadable(() => import('../Pages/AdminDashboard/general'));
@@ -89,6 +90,7 @@ const DriverLogin = loadable(() => import('../Pages/DriverLogin'));
 const DriverDashboard = loadable(() => import('../Pages/DriverDashboard'));
 
 
+const SetPassword = loadable(() => import("../Pages/Users/SetPassword"));
 
 
 export default function RoutesWrapper() {
@@ -191,6 +193,7 @@ export default function RoutesWrapper() {
         </Route>
         <Route path="/user/verify/:id" element={<UserVerify />} />
         <Route path="/reset/password/:id" element={<UserVerify />} />
+        <Route path="/driver/setPassword/:id" element={<SetPassword />} />
       </Routes>
     </div>
   );
