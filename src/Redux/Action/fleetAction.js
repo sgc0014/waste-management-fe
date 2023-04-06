@@ -30,6 +30,7 @@ import {
   ADD_ALL_VEHICLE,
   REMOVE_ALL_VEHICLE,
   UPDATE_ALL_VEHICLE,
+  SET_DRIVER_PASSWORD,
 } from "./types.js";
 
 // Get all vehicles
@@ -52,6 +53,7 @@ export const getAllVehicleLimited = () => (dispatch) => {
     return dispatch({ type: ALL_VEHICLE, payload: response.data });
   });
 };
+
 
 export const getAllVehicleByCustomer =
   (customerIds = []) =>
@@ -109,6 +111,14 @@ export const AddVehicleGroup = (data) => (dispatch) =>
     .post("/fleet/addVehicleGroup/", data)
     .then((response) => dispatch(getAddedVehicleGroupsResponse(response)))
     .catch((e) => dispatch(getAddVehicleGroupErrorResponse(e.response)));
+
+export const setDriverPassword = (data) => (dispatch) =>
+  axios
+    .post("/fleet/setDriverPassword/", data)
+    .then((response) => {return dispatch({type: SET_DRIVER_PASSWORD, payload: response.data})})
+    .catch((e) => {
+      return dispatch({ type: SET_DRIVER_PASSWORD, payload: e.response });
+    });
 
 export const getAddedVehicleGroupsResponse = (AddedVehicle) => {
   return {

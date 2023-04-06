@@ -28,6 +28,7 @@ import {
   ADD_ALL_VEHICLE,
   UPDATE_ALL_VEHICLE,
   REMOVE_ALL_VEHICLE,
+  SET_DRIVER_PASSWORD,
 } from "../Action/types.js";
 
 const initialState = {
@@ -47,6 +48,7 @@ const initialState = {
   deletedSelectedVehicleGroup: {},
   vehicleSchedule: [],
   getVehicleListRequestFail: false,
+  DriverPassword: {},
 };
 
 const fleetReducer = (state = initialState, action) => {
@@ -275,9 +277,15 @@ const fleetReducer = (state = initialState, action) => {
           return item;
         }
       });
+
       return {
         ...state,
         Vehicles: newData,
+      };
+    case SET_DRIVER_PASSWORD:
+      return {
+        ...state,
+        DriverPassword: action.payload
       };
 
     default:
