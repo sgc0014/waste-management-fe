@@ -1363,6 +1363,20 @@ function Drivers(props) {
                     </Form.Select>
                   </Form.Group>
                 </Col>
+                <Col lg={6}>
+                  <Form.Group className="mb-3" controlId="">
+                    <Form.Label>{translate("Hourly_Cost")}</Form.Label>
+                    <Form.Control
+                      type="number"
+                      placeholder={translate("Hourly_Cost_Here")}
+                      value={DriverData.hourly_cost || ""}
+                      onChange={(e) =>{
+                        DriverData.hourly_cost = e.target.value;
+                        setDriverData({ ...DriverData });
+                      }}
+                    />
+                  </Form.Group>
+                </Col>
                 <Row>
                   {!viewAction && editAction ? (
                     <Col lg={12}>
