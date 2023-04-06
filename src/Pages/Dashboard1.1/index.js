@@ -629,7 +629,11 @@ function Dashboard() {
               <Grid item xs={6} md={2}>
                 <CardOverview
                   title={translate("Collected")}
-                  total={0}
+                  total={_.chain(collectedResponse)
+                    .filter((item) => !_.isNil(item['VALUE']))
+                    .map((item) => item['VALUE'])
+                    .sum()
+                    .value() ?? 0}
                   filter={selectedFilterRange}
                   chartConfig={collectedSource.chart}
                   data={collectedSource.data}
