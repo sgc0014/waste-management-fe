@@ -18,6 +18,7 @@ import {
   getAllVehicleLimited,
   getAllVehicles,
 } from "../../Redux/Action/fleetAction";
+import { CurrencyInput } from "../../Components/Currency";
 
 export const AddDriver = ({ setShowPopup }) => {
   const dispatch = useDispatch();
@@ -342,17 +343,33 @@ export const AddDriver = ({ setShowPopup }) => {
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>{translate("Hourly_Cost")}</Form.Label>
-                <Form.Control
-                  type="text"
-                  placeholder={translate("Hourly_Cost_Here")}
-                  value={DriverData.hourly_cost}
-                  onChange={(e) => {
-                    setDriverData({
-                      ...DriverData,
-                      hourly_cost: e.target.value,
-                    });
-                  }}
-                />
+                <div className="d-flex">
+                  <Col lg={6}>
+                    <Form.Control
+                      type="number"
+                      placeholder={translate("Hourly_Cost_Here")}
+                      value={DriverData.hourly_cost}
+                      onChange={(e) => {
+                        setDriverData({
+                          ...DriverData,
+                          hourly_cost: Number.parseFloat(e.target.value),
+                        });
+                      }}
+                    />
+                  </Col>
+                  <Col lg={1} />
+                  <Col lg={5}>
+                    <CurrencyInput
+                      currency={DriverData?.currency}
+                      setCurrency={(key, value) =>
+                        setDriverData({
+                          ...DriverData,
+                          [key]: value,
+                        })
+                      }
+                    />
+                  </Col>
+                </div>
               </Form.Group>
             </Col>
             <Col lg={12}>
