@@ -320,6 +320,7 @@ export default function TruckReport() {
         <Paper sx={{ width: '100%', mb: 2 }}>
 
           <TabPanel value={tabValue} index={0}>
+           
             <SummaryReport tabValue={tabValue}
               setTabValue={setTabValue} filterParamsData={filterParamsData} />
           </TabPanel>
@@ -565,6 +566,7 @@ export function EnhancedTableToolbar(props) {
   const handleChange = (event, newValue) => {
     setTabValue(newValue);
   };
+
   return (
     <Toolbar
       sx={{
