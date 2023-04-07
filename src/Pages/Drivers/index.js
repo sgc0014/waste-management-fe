@@ -54,6 +54,7 @@ import { CustomizedButton } from "../../Components";
 import validator from "validator";
 import { Switch } from "@mui/material";
 import { AddDriver } from "./AddDriver";
+import { CurrencyInput } from "../../Components/Currency";
 let PageSize = 10;
 
 function Drivers(props) {
@@ -194,6 +195,7 @@ function Drivers(props) {
       EditDriverCustomer?.map((data) => tempCusomer.push(data.id));
     }
     DriverData["customer"] = tempCusomer;
+    DriverData["login_type"]=singleDriver?.login_type;
     // if (tempCusomer.length) {
     //   DriverData.customer = tempCusomer;
     // }
@@ -278,7 +280,7 @@ function Drivers(props) {
   };
 
   useEffect(() => {
-    Vehicles.length>0 && setVehicleData(Vehicles);
+    Vehicles.length > 0 && setVehicleData(Vehicles);
   }, [Vehicles]);
 
   useEffect(() => {
@@ -317,6 +319,8 @@ function Drivers(props) {
           });
         });
       DriverData.customer = tempcustomers;
+      DriverData.currency = singleDriver?.currency;
+      DriverData.hourly_cost = singleDriver?.hourly_cost;
       setEditDriverCustomer(tempcustomers);
       setDriverData({ ...DriverData });
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -339,6 +343,8 @@ function Drivers(props) {
     work_status: "Off Work",
     vehicle: [],
     customer: [],
+    currency: "",
+    hourly_cost:undefined
   });
 
   // const createDriver = (ButtonType) => {
@@ -914,7 +920,7 @@ function Drivers(props) {
                                         ? "primary-checked-color"
                                         : "primary-default-color"
                                     }
-                                    for="email_primary"
+                                    htmlFor="email_primary"
                                     onClick={() => setPrimaryInvited("email")}
                                     defaultChecked={primaryInvited === "email"}
                                   >
@@ -958,7 +964,7 @@ function Drivers(props) {
                                         ? "primary-checked-color"
                                         : "primary-default-color"
                                     }
-                                    for="phone_primary"
+                                    htmlFor="phone_primary"
                                     onClick={() =>
                                       setPrimaryInvited("phone_no")
                                     }
@@ -1366,15 +1372,32 @@ function Drivers(props) {
                 <Col lg={6}>
                   <Form.Group className="mb-3" controlId="">
                     <Form.Label>{translate("Hourly_Cost")}</Form.Label>
-                    <Form.Control
-                      type="number"
-                      placeholder={translate("Hourly_Cost_Here")}
-                      value={DriverData.hourly_cost || ""}
-                      onChange={(e) =>{
-                        DriverData.hourly_cost = e.target.value;
-                        setDriverData({ ...DriverData });
-                      }}
-                    />
+                    <div className="d-flex">
+                      <Col lg={6}>
+                        {console.log("===>",DriverData)}
+                        <Form.Control
+                          type="number"
+                          placeholder={translate("Hourly_Cost_Here")}
+                          value={DriverData.hourly_cost || ""}
+                          onChange={(e) => {
+                            DriverData.hourly_cost = Number.parseFloat(e.target.value);
+                            setDriverData({ ...DriverData });
+                          }}
+                          readOnly={viewAction}
+                        />
+                      </Col>
+                      <Col lg={1} />
+                      <Col lg={5}>
+                        <CurrencyInput
+                          currency={DriverData?.currency}
+                          setCurrency={(key, value) => {
+                            DriverData.currency = value;
+                            setDriverData({ ...DriverData });
+                          }}
+                          disabled={viewAction}
+                        />
+                      </Col>
+                    </div>
                   </Form.Group>
                 </Col>
                 <Row>

@@ -577,7 +577,6 @@
   "T": "שלישי",
   "W": "רביעי",
   "F": "שישי",
-  "Edit_New_Container": "ערוך מיכל אשפה",
   "Edit_Container": "Edit Container",
   "Edit_New_Workplan": "ערוך תוכנית עבודה",
   "View_Container": "הצג מיכל אשפה",
@@ -597,5 +596,8 @@
   "Last_Login": "Last Login",
   "Joined_Date": "Joined Date",
   "Container_Name": "Container Name",
-  "Container_Cost": "Container Cost"
+  "Collection_Cost": "Collection Cost",
+  "Hourly_Cost": "Hourly Cost",
+  "Hourly_Cost_Here": "Hourly Cost Here",
+  "Select_Currency": "Select Currency"
 }
