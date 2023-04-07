@@ -2,13 +2,14 @@ import { Table, TableBody, TableContainer, TablePagination } from '@mui/material
 import { isEmpty, uniq } from 'lodash';
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux';
-import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from '..';
+import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from './truckReport'
 import { translate } from '../../../helpers/common';
 import { filterReport } from '../../../Redux/Action/filterAction';
 
 function MainReport({
   tabValue,
   setTabValue,
+  filterParamsData
 }) {
   const [order, setOrder] = React.useState('desc');
   const [orderBy, setOrderBy] = React.useState('EVENT_START');
@@ -102,23 +103,11 @@ function MainReport({
 
 
   const {
-    zones,
-    destinations,
-    vechiles,
-    selectedDate,
-    selectedCity,
-    selectedZone,
-    selectedVechile,
-    selectBinPosition,
-    selectBinColorOptions,
-    selectBinSizeOptions,
-    selectedCapacityOptions,
+
     reportsData: {
       main: reportsData
     },
-    selectedMeasures,
-    selectBinPositionOptions,
-    group_by
+
   } = useSelector((state) => state.filterReducer);
 
   const keyValues = !isEmpty(reportsData?.data) ? (Object.keys(reportsData?.data) ?? []) : []
@@ -130,85 +119,6 @@ function MainReport({
 
 
 
-  const filterParamsData = () => {
-    const finalZone = !!selectedZone.length
-      ? selectedZone.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const finalCity = !!selectedCity.length
-      ? selectedCity.reduce((f, s) => `${f}','${s}`)
-      : !!destinations.length
-        ? destinations.reduce((f, s) => `${f}','${s}`)
-        : undefined;
-    const finalVechile = !!selectedVechile.length
-      ? selectedVechile.reduce((f, s) => `${f}','${s}`)
-      : !!vechiles.length
-        ? vechiles.reduce((f, s) => `${f}','${s}`)
-        : undefined;
-    const finalMeasure = !!selectedMeasures.length
-      ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-
-
-    const finalShowColor = !!selectBinColorOptions.length
-      ? selectBinColorOptions.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const finalShowSize = !!selectBinSizeOptions.length
-      ? selectBinSizeOptions.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const finalShowCapacity = !!selectedCapacityOptions.length
-      ? selectedCapacityOptions.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const finalShowPosition = !!selectBinPositionOptions.length
-      ? selectBinPositionOptions.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const params = {
-      bin_type: 'Waste_Bin_Lift',
-      zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-      city_list: finalCity ? "'" + finalCity + "'" : undefined,
-      plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
-      occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
-      occurence_to: selectedDate?.dateTo ?? '2022-01-01',
-      blue_count: selectBinColorOptions?.includes('color_blue') ? 1 : undefined,
-      green_count: selectBinColorOptions?.includes('color_green') ? 1 : undefined,
-      orange_count: selectBinColorOptions?.includes('color_orange')
-        ? 1
-        : undefined,
-      unknown_count: selectBinColorOptions?.includes('color_unknown')
-        ? 1
-        : undefined,
-      position_open: selectBinPositionOptions?.includes('position_open')
-        ? 1
-        : undefined,
-      position_close: selectBinPositionOptions?.includes('position_close')
-        ? 1
-        : undefined,
-      size_240_360: selectBinSizeOptions?.includes('size_240_360')
-        ? 1
-        : undefined,
-      size_770_1100: selectBinSizeOptions?.includes('size_770_1100')
-        ? 1
-        : undefined,
-      capacity_0: selectedCapacityOptions?.includes('capacity_0') ? 1 : undefined,
-      capacity_50: selectedCapacityOptions?.includes('capacity_50')
-        ? 1
-        : undefined,
-      capacity_100: selectedCapacityOptions?.includes('capacity_100')
-        ? 1
-        : undefined,
-      measures: finalMeasure ? "'" + finalMeasure + "'" : undefined,
-      show_only_color: finalShowColor ? "'" + finalShowColor + "'" : undefined,
-      show_only_position: finalShowPosition ? "'" + finalShowPosition + "'" : undefined,
-
-      show_only_capacity: finalShowCapacity ? "'" + finalShowCapacity + "'" : undefined,
-
-      show_only_size: finalShowSize ? "'" + finalShowSize + "'" : undefined,
-
-      group_by: group_by ? group_by?.value : undefined
-    };
-
-    return params;
-
-  };
 
   const handleRequestSort = async (event, property) => {
     const isAsc = orderBy === property && order === 'asc';

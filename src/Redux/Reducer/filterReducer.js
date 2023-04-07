@@ -128,6 +128,7 @@ const initialState = {
   selectBinColorOptions: [],
   selectBinSizeOptions: [],
   selectLiftStatusOptions: [],
+  selectLiftTypeOptions: [],
   capacityOptions: [
     {
       name: 'capacity_0',
