@@ -22,7 +22,8 @@ export const appTheme = createTheme({
             color: '#7E8299',
             borderRadius: '6.17px',
             fontFamily: 'Poppins',
-            boxShadow: 'none'
+            boxShadow: 'none',
+            textTransform: 'capitalize'
           }),
           ...(ownerState.variant === 'contained' &&
             ownerState.color === 'info' && {

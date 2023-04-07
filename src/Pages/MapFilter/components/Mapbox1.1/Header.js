@@ -34,7 +34,9 @@ function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, sel
   singleVehicleMode,
   handleVehicleClick,
   isLoaded,
-  handleCitySearchClick
+  handleCitySearchClick,
+  containersList,
+  setContainersList,
 }) {
   return (
     <Grid
@@ -58,6 +60,8 @@ function Header({ selectedCity, selectedZone, selectedVechile, selectedDate, sel
             handleVehicleClick={handleVehicleClick}
             isLoaded={isLoaded}
             handleCitySearchClick={handleCitySearchClick}
+            containersList={containersList}
+            setContainersList={setContainersList}
           />
         </Box>
       </Grid>
@@ -153,7 +157,9 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
   singleVehicleMode,
   handleVehicleClick,
   isLoaded,
-  handleCitySearchClick
+  handleCitySearchClick,
+  containersList,
+  setContainersList,
 }) => {
   const dispatch = useDispatch()
   const { cityData, selectedCity, zones, locations, locationsData, zonesData, vechiles } = useSelector((state) => state.mapReducer);
@@ -200,7 +206,7 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
       return;
     }
     setOpen(null)
-    
+
   }
 
 
@@ -551,6 +557,8 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
                 <VehicleList newVechiles={newVechiles} setNewVechiles={setNewVechiles}
                   setVechilesList={setVechilesList}
                   vechilesList={vechilesList}
+                  containersList={containersList}
+                  setContainersList={setContainersList}
                 />
               </TabPanel>
               <TabPanel value={value} index={2}>
@@ -560,10 +568,15 @@ export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom, handleGet
                   vechilesList={vechilesList}
                   singleVehicleMode={singleVehicleMode}
                   handleVehicleClick={handleVehicleClick}
+                  containersList={containersList}
+                  setContainersList={setContainersList}
                 />
               </TabPanel>
               <TabPanel value={value} index={3}>
-                <ContainerRoute />
+                <ContainerRoute
+                  containersList={containersList}
+                  setContainersList={setContainersList}
+                />
               </TabPanel>
             </Box>
 

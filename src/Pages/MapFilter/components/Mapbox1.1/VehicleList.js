@@ -10,6 +10,20 @@ import { Box, Button, Checkbox, FormControlLabel, FormGroup, Input, InputAdornme
 import { useDispatch, useSelector } from 'react-redux';
 import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction';
 import { StyledCheckbox } from '../../../../Components/StyledCheckbox';
+import containerSvg from '../../../../assets/images/container.svg';
+import onlineContainer from '../../../../assets/images/onlineContainer.svg';
+import offlineContainer from '../../../../assets/images/offlineContainer.svg';
+import onlineVehicle from '../../../../assets/images/onlineVehicle.svg';
+import offlineVehicle from '../../../../assets/images/offlineVehicle.svg';
+import offlineLift from '../../../../assets/images/offlineLift.svg';
+import onlineLift from '../../../../assets/images/onlineLift.svg';
+
+
+
+
+
+
+
 
 const Accordion = styled((props) => (
   <MuiAccordion disableGutters elevation={0} square {...props} />
@@ -53,8 +67,11 @@ const AccordionDetails = styled(MuiAccordionDetails)(({ theme }) => ({
 export default function VehicleList({ newVechiles, setNewVechiles,
   setVechilesList,
   vechilesList,
+  containersList,
+  setContainersList
 }) {
   const { selectedVechile, vechiles, plate_event } = useSelector((state) => state.mapReducer);
+
   const dispatch = useDispatch()
 
   const [expanded, setExpanded] = React.useState(null);
@@ -84,25 +101,53 @@ export default function VehicleList({ newVechiles, setNewVechiles,
     }
 
   }
+
   const handleHideAll = (e) => {
     const updatedList = vechilesList.map(vechile => {
       return { ...vechile, show: false }
     })
     setVechilesList(updatedList)
   }
-  const handleShowHide = (show, name) => {
-    const updatedList = vechilesList.map(vechile => {
-      if (vechile?.name === name) {
-        return { ...vechile, show: !vechile?.show }
-      }
-      return vechile
+  const handleShowAllContainer = (showAll) => {
+    const updatedList = containersList.map(vechile => {
+      return { ...vechile, show: true }
     })
-    console.log('updatedList', updatedList)
-    setVechilesList(updatedList)
-
+    setContainersList(updatedList)
 
 
   }
+
+  const handleHideAllContainer = (e) => {
+    const updatedList = containersList.map(vechile => {
+      return { ...vechile, show: false }
+    })
+    setContainersList(updatedList)
+
+
+  }
+
+  const handleShowHide = (show, name, type = 'vehicle') => {
+    if (type === 'vehicle') {
+      const updatedList = vechilesList.map(vechile => {
+        if (vechile?.name === name) {
+          return { ...vechile, show: !vechile?.show }
+        }
+        return vechile
+      })
+      setVechilesList(updatedList)
+    } else {
+      const updatedList = containersList.map(vechile => {
+        if (vechile?.name === name) {
+
+          return { ...vechile, show: !vechile.show }
+        }
+        return vechile
+
+      })
+      setContainersList(updatedList)
+    }
+  }
+
 
   const handleShowHideList = (show, name) => {
 
@@ -123,6 +168,7 @@ export default function VehicleList({ newVechiles, setNewVechiles,
     }
     // dispatch(filterStart())
   }
+
   const handleShowAllList = (showAllList) => {
     const updatedList = newVechiles.map(vechile => {
       return { ...vechile, show: true }
@@ -133,6 +179,7 @@ export default function VehicleList({ newVechiles, setNewVechiles,
 
 
   }
+
   const handleHideAllList = (hideAllList) => {
     const updatedList = newVechiles.map(vechile => {
       return { ...vechile, show: false }
@@ -182,11 +229,15 @@ export default function VehicleList({ newVechiles, setNewVechiles,
 
       </Box>
 
-      <VehicleCollapse name={'Vehicle List'} data={newVechiles} onShowAll={handleShowAllList} onHideAll={handleHideAllList} expandedValue={'panel1'} expanded={expanded} handleChange={handleChange} handleShowHide={handleShowHideList} selectedVechile={selectedVechile} Icon={DirectionsCar} />
+      <VehicleCollapse listType={'vehicle'} name={'Vehicle List'} data={newVechiles} onShowAll={handleShowAllList} onHideAll={handleHideAllList} expandedValue={'panel1'} expanded={expanded} handleChange={handleChange} handleShowHide={handleShowHideList} selectedVechile={selectedVechile} Icon={<DirectionsCar />} />
 
-      <VehicleCollapse name={'Vehicle Lift'} data={vechilesList} onShowAll={handleShowAll} onHideAll={handleHideAll} expandedValue={'panel2'} expanded={expanded} handleChange={handleChange} handleShowHide={handleShowHide} selectedVechile={selectedVechile} Icon={LocationOn} />
+      <VehicleCollapse listType={'lift'} name={'Vehicle Lift'} data={vechilesList} onShowAll={handleShowAll} onHideAll={handleHideAll} expandedValue={'panel2'} expanded={expanded} handleChange={handleChange} handleShowHide={handleShowHide} selectedVechile={selectedVechile} Icon={<LocationOn />} />
 
-      <Accordion expanded={expanded === 'panel3'} onChange={handleChange('panel3')}>
+      <VehicleCollapse listType={'container'} name={'Containers Lift'} data={containersList} onShowAll={handleShowAllContainer} onHideAll={handleHideAllContainer} expandedValue={'panel3'} expanded={expanded} handleChange={handleChange} handleShowHide={
+        (show, name) => handleShowHide(show, name, 'container')} selectedVechile={selectedVechile} Icon={
+          <img src={containerSvg} alt={'img'} />} />
+
+      {/* <Accordion expanded={expanded === 'panel3'} onChange={handleChange('panel3')}>
         <AccordionSummary aria-controls="panel1d-content" id="panel1d-header">
 
           <Box pl={'5px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
@@ -263,16 +314,18 @@ export default function VehicleList({ newVechiles, setNewVechiles,
             </FormGroup>
           </Box>
         </AccordionDetails>
-      </Accordion>
+      </Accordion> */}
 
     </div>
   );
 }
 
-export const VehicleCollapse = ({ name, expanded, expandedValue, handleChange, data, onShowAll, onHideAll, selectedVechile, handleShowHide, Icon }) => {
+export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expandedValue, handleChange, data, onShowAll, onHideAll, selectedVechile, handleShowHide, Icon }) => {
   const dispatch = useDispatch()
   const [showAll, setShowAll] = React.useState(true);
   const [hideAll, setHideAll] = React.useState(false);
+  const [type, setType] = React.useState('All');
+
 
   React.useEffect(() => {
     const isAllShow = data.find(el => !el.show) ? false : true
@@ -314,12 +367,17 @@ export const VehicleCollapse = ({ name, expanded, expandedValue, handleChange, d
     }
 
   }
+
+  const isOnline = (data) => (data?.device_gps_data && data?.device_gps_data[0]?.latitude) || (!!data?.latitude);
+
+  const filteredData = data.filter(el => type === 'All' ? true :
+    type === 'Online' ? isOnline(el) : !isOnline(el))
   return (
     <Accordion expanded={expanded === expandedValue} onChange={handleChange(expandedValue)}>
       <AccordionSummary aria-controls="panel1d-content" id="panel1d-header">
         <Box pl={'5px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
 
-          <Icon />
+          {Icon}
           <Typography fontSize={'small'} >{name ?? 'Vehicle'} {`(${data.length})`}</Typography>
           <FormGroup>
             <FormControlLabel sx={{ flexDirection: 'row-reverse', marginLeft: 'auto' }} control={<Checkbox color={'success'} checked={showAll} onChange={handleShowAll} />} label={
@@ -352,19 +410,21 @@ export const VehicleCollapse = ({ name, expanded, expandedValue, handleChange, d
 
           />
           <FormGroup>
-            <FormControlLabel control={<StyledCheckbox checked={true} onChange={() => { }} />} label={
+            <FormControlLabel control={<StyledCheckbox checked={type === 'All'} onChange={() => { setType('All') }} />} label={
               <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }} >ALL</Typography>
 
             } />
           </FormGroup>
           <FormGroup>
-            <FormControlLabel control={<StyledCheckbox checked={false} onChange={() => { }} />} label={
+            <FormControlLabel control={<StyledCheckbox checked={type === 'Online'} onChange={() => { setType('Online') }} />} label={
               <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }} >ONLINE</Typography>
 
             } />
           </FormGroup>
           <FormGroup>
-            <FormControlLabel control={<StyledCheckbox color={'success'} checked={false} onChange={() => { }} />} label={
+            <FormControlLabel control={<StyledCheckbox color={'success'} checked={type === 'Offline'} onChange={() => {
+              setType('Offline')
+            }} />} label={
               <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }} >OFFLINE</Typography>
 
             } />
@@ -372,16 +432,16 @@ export const VehicleCollapse = ({ name, expanded, expandedValue, handleChange, d
         </Box>
         <Box maxHeight={'400px'} sx={{ overflowX: 'auto' }}>
 
-          {data && data?.map(data => (
+          {data && filteredData?.map(data => (
 
-            <VehicleShow dispatch={dispatch} selectedVechile={selectedVechile} handleShowHide={handleShowHide} data={data} showAll={showAll} hideAll={hideAll} />
+            <VehicleShow listType={listType} dispatch={dispatch} selectedVechile={selectedVechile} handleShowHide={handleShowHide} data={data} showAll={showAll} hideAll={hideAll} />
           ))}
         </Box>
       </AccordionDetails>
     </Accordion>
   )
 }
-export const VehicleShow = ({ dispatch, selectedVechile, data, status, handleShowHide: handleShowHideAll, }) => {
+export const VehicleShow = ({ dispatch, selectedVechile, data, status, handleShowHide: handleShowHideAll, listType }) => {
   const name = data?.name ?? ''
   const [show, setShow] = React.useState(true)
 
@@ -398,11 +458,20 @@ export const VehicleShow = ({ dispatch, selectedVechile, data, status, handleSho
 
 
   }
+
+  const isOnline = (data?.device_gps_data && data?.device_gps_data[0]?.latitude) || (!!data?.latitude);
+
+  const logo = listType === 'vehicle' ? (isOnline ? onlineVehicle : offlineVehicle) :
+    listType === 'container' ? (isOnline ? onlineContainer : offlineContainer) :
+      (isOnline ? onlineLift : offlineLift)
+
+
   return (
     <Box pl={'20px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
       <Box display={'flex'} alignItems={'center'} gap={'10px'}>
+        <img src={logo} alt="logo-img" />
         <Typography fontSize={'small'} >{name ?? ''}</Typography>
-        <Typography color={'grey.main'} fontSize={'small'} >{((data?.device_gps_data && data?.device_gps_data[0]?.latitude) ? 'ONLINE' : 'OFFLINE') ?? 'OFFLINE'}</Typography>
+        <Typography color={'grey.main'} fontSize={'small'} >{(isOnline ? 'ONLINE' : 'OFFLINE') ?? 'OFFLINE'}</Typography>
       </Box>
       <FormGroup>
         <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<StyledCheckbox color={'success'} checked={show} onChange={handleShowHide} />} label={

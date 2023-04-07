@@ -47,6 +47,7 @@ const initialState = {
   selectedMapZone: [],
   selectedMapVechile: [],
   selectedMapLocation: [],
+  editWorkplan:null,
   selectedRange: {
     name: 'Last Year'
   },
