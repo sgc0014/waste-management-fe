@@ -24,7 +24,7 @@ export const ViewContainerGroupDialog = (props) => {
               <div className="row">
                 <div className="col-lg-12">
                   <div className="mb-3">
-                    <label className="form-label" for="">
+                    <label className="form-label" >
                       Container Group Name{" "}
                       <span className="require-star">*</span>{" "}
                     </label>
@@ -56,7 +56,7 @@ export const ViewContainerGroupDialog = (props) => {
                 </div>
                 <div className="col-lg-12">
                   <div className="mb-3">
-                    <label className="form-label" for="">
+                    <label className="form-label" >
                       Description{" "}
                     </label>
                     <div className="form-floating">
@@ -67,7 +67,7 @@ export const ViewContainerGroupDialog = (props) => {
                         value={props?.singleContainerGroup?.description}
                         readOnly={true}
                       ></textarea>
-                      <label for="floatingTextarea2"></label>
+                      <label htmlFor="floatingTextarea2"></label>
                     </div>
                   </div>
                 </div>
@@ -75,7 +75,7 @@ export const ViewContainerGroupDialog = (props) => {
                 <br />
                 <div className="hide-option-preview col-lg-12">
                   <div className="mb-3 zone-type-created add-location-field">
-                    <label className="form-label" for="">
+                    <label className="form-label" >
                       Select Workplan<span className="require-star">*</span>{" "}
                     </label>
                     <div className="CustomMultiSelect_custom_select_box__Dw+CY">

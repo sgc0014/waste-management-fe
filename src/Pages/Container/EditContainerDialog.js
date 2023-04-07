@@ -551,7 +551,7 @@ export const EditContainerDialog = (props) => {
                       id="floatingTextarea2"
                       className="form-control"
                     ></textarea>
-                    <label for="floatingTextarea2"></label>
+                    <label htmlFor="floatingTextarea2"></label>
                   </div>
                   <div className="col-lg-12">
                     <div className="mb-3">
