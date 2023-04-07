@@ -522,7 +522,8 @@
   "Last_Login": "Last Login",
   "Joined_Date": "Joined Date",
   "Container_Name": "Container Name", 
-  "Container_Cost": "Container Cost",
+  "Collection_Cost": "Collection Cost",
   "Hourly_Cost": "Hourly Cost",
-  "Hourly_Cost_Here": "Hourly Cost Here"
+  "Hourly_Cost_Here": "Hourly Cost Here",
+  "Select_Currency": "Select Currency"
 }

@@ -1,0 +1,41 @@
+import { Form } from "react-bootstrap";
+import { translate } from "../../helpers/common";
+
+export const CurrencyInput = (props) => {
+  const currencies = [
+    "USD ($)",
+    "EUR (€)",
+    "GBP (£)",
+    "JPY (¥)",
+    "CAD ($)",
+    "AUD ($)",
+    "CHF (Fr)",
+    "CNY (¥)",
+    "HKD ($)",
+    "INR (₹)",
+    "SGD ($)",
+    "KRW (₩)",
+    "BRL (R$)",
+    "MXN ($)",
+    "RUB (₽)",
+    "ZAR (R)",
+    "NZD ($)",
+    "TRY (₺)",
+    "NOK (kr)",
+    "SEK (kr)",
+  ];
+  return (
+    <Form.Select
+      aria-label="Default select example"
+      value={props?.currency}
+      name="currency"
+      onChange={(e) => props?.setCurrency(e.target.name, e.target.value)}
+      disabled={props?.disabled}
+    >
+      <option>{translate("Select_Currency")}</option>
+      {currencies?.map((data, index) => {
+        return <option key={index}>{data}</option>;
+      })}
+    </Form.Select>
+  );
+};
