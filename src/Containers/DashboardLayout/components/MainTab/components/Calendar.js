@@ -190,23 +190,36 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
       setDate(calendarData?.value);
       setStateIsDynamicDate(true)
 
-      handleSetSelectedDate({
-        name: calendarData?.name,
-        dateFrom: calendarData?.value[0].format('YYYY-MM-DD'),
-        dateTo: calendarData?.value[1].format('YYYY-MM-DD')
-      });
+      if (calendarData?.value && calendarData?.value[0] && calendarData?.value[1]) {
+        handleSetSelectedDate({
+          name: calendarData?.name,
+          dateFrom: calendarData?.value[0].format('YYYY-MM-DD') ?? '',
+          dateTo: calendarData?.value[1].format('YYYY-MM-DD') ?? ''
+        });
+      } else {
+        handleSetSelectedDate({
+          name: calendarData?.name,
+        })
+      }
+
     } else {
       setSelectedCalendarChip({
         name: calendarData?.name
       });
       setDate([null, null]);
       setStateIsDynamicDate(false)
+      if (calendarData?.value && calendarData?.value[0] && calendarData?.value[1]) {
 
-      handleSetSelectedDate({
-        name: calendarData?.name,
-        dateFrom: calendarData?.value[0].format('YYYY-MM-DD'),
-        dateTo: calendarData?.value[1].format('YYYY-MM-DD')
-      });
+        handleSetSelectedDate({
+          name: calendarData?.name,
+          dateFrom: calendarData?.value[0].format('YYYY-MM-DD'),
+          dateTo: calendarData?.value[1].format('YYYY-MM-DD')
+        });
+      } else {
+        handleSetSelectedDate({
+          name: calendarData?.name,
+        })
+      }
     }
   };
 

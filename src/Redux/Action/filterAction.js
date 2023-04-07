@@ -988,10 +988,10 @@ export const favoriteDashboard =
             body['schedule_type'] = 'LAST_7_DAY'
 
           } else if (filterState?.selectedDate?.name?.includes('14')) {
-            body['schedule_type'] = 'LAST_14_DAYS'
+            body['schedule_type'] = 'LAST_14_DAY'
 
           } else if (filterState?.selectedDate?.name?.includes('30')) {
-            body['schedule_type'] = 'LAST_30_DAYS'
+            body['schedule_type'] = 'LAST_30_DAY'
 
           } else if (filterState?.selectedDate?.name?.includes('Exact')) {
             body['schedule_type'] = 'EXACT_DAY'
