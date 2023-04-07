@@ -72,7 +72,8 @@ function What({
 
   const handleShow = () => {
     dispatch(setWorkplanAllFilter({
-      showWorkplanRoute: true
+      showWorkplanRoute: true,
+      editWorkplan: null
     }))
     toggleExpand()
   }

@@ -20,7 +20,7 @@ import '../custom.css';
 import { CircularProgress } from '@mui/material';
 import { orderBy } from 'lodash';
 import moment from 'moment';
-import { fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
+import { fetchVssPlateDataStart, fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
 import Header from './Header';
 import { filterStart } from '../../../../Redux/Action/mapAction';
 
@@ -380,9 +380,9 @@ export default function Index() {
   React.useEffect(() => {
     let interval;
     if (!!vss_plates.length) {
-      // if (newVechiles.length === 0) {
-      //   dispatch(fetchVssPlateDataStart())
-      // }
+      if (newVechiles.length === 0) {
+        dispatch(fetchVssPlateDataStart())
+      }
       interval = setInterval(async () => {
         let responses = []
 
@@ -411,7 +411,7 @@ export default function Index() {
           })
         }
         )
-      }, 5000);
+      }, 3000);
     }
 
     return () => clearInterval(interval); // This represents the unmount function, in which you need to clear your interval to prevent memory leaks.

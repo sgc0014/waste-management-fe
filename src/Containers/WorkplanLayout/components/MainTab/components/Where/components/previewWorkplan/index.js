@@ -1,20 +1,26 @@
-import { Box, Card, TextField, Typography } from '@mui/material'
+import { Box, Button, Card, TextField, Typography } from '@mui/material'
 import React from 'react'
-import calSvg from '../../../../../../../../assets/images/cal.svg'
-import CustomAccordion from './components/CustomAccordion'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { isEmpty } from 'lodash'
 import moment from 'moment'
+import { setWorkplanAllFilter } from '../../../../../../../../Redux/Action/workplanAction'
+import CustomAccordion from '../../../../../../../../Pages/Workplan/components/previewWorkplan/components/CustomAccordion'
 
 function Preview() {
   const { selectedWorkplan } = useSelector(state => state.workplanReducer)
+  const dispatch = useDispatch()
 
+  const selectWorkplan = () => {
+    dispatch(setWorkplanAllFilter({
+      editWorkplan: selectedWorkplan
+    }))
+  }
   return (
     <Box maxWidth={'1140px'} margin={'0 auto'}>
       <Box textAlign={'left'} p={'10px'}>
         <Box>
 
-          <Box pt={'20px'}>
+          <Box maxHeight={'300px'} overflow={'auto'} pt={'20px'}>
 
             <CustomAccordion title={'Where'} >
               <Where />
@@ -29,6 +35,9 @@ function Preview() {
             </CustomAccordion>
 
 
+          </Box>
+          <Box pt={'40px'} textAlign={'end'}>
+            <Button onClick={selectWorkplan} color={'primary'}>Edit</Button>
           </Box>
 
         </Box>
