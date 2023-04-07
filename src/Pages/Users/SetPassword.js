@@ -94,7 +94,9 @@ function SetPassword() {
 
   useEffect(() => {
     if (Object.keys(DriverPassword).length > 0) {
-      navigate("/login");
+      
+      // navigate("/login");
+      window.location.href="http://132.145.156.171/"
       dispatch({ type: SET_DRIVER_PASSWORD, payload: {} });
     }
   }, [DriverPassword]);
@@ -110,10 +112,10 @@ function SetPassword() {
                   <div className="new-password-inner">
                     <div className="password-text">
                       <h1 className="page-title">Setup New Password</h1>
-                      <p>
+                      {/* <p>
                         Have you already reset the password ?{" "}
                         <Link>Sign in</Link>{" "}
-                      </p>
+                      </p> */}
                     </div>
                     <Form id="NewPassword" onSubmit={handleSubmit}>
                       <Form.Group as={Col} className="mb-3">

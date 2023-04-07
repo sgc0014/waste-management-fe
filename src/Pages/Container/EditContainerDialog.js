@@ -272,7 +272,7 @@ export const EditContainerDialog = (props) => {
                     <div className="mb-3">
                       <label className="form-label">
                         {translate("Container_Name")}
-                        <span className="require-star"></span>
+                        <span className="require-star">*</span>
                       </label>
                       <input
                         placeholder=""

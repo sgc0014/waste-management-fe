@@ -27,6 +27,7 @@ export const CurrencyInput = (props) => {
   return (
     <Form.Select
       aria-label="Default select example"
+      style={{fontSize:"12px"}}
       value={props?.currency}
       name="currency"
       onChange={(e) => props?.setCurrency(e.target.name, e.target.value)}
