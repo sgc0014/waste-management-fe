@@ -21,7 +21,7 @@ import {
   Marker, Polyline, useJsApiLoader
 } from '@react-google-maps/api';
 
-import _, { isEmpty, orderBy } from 'lodash';
+import _, { isEmpty, orderBy, shuffle } from 'lodash';
 import mapFilterSvg from '../../../assets/images/mapFilter.svg';
 import axios1 from '../../../axiosConfig1';
 import { fetchMarker, filterStart, setAllFilter } from '../../../Redux/Action/filterAction';
@@ -37,6 +37,7 @@ import thermostat from '../../../assets/images/thermostat.svg'
 
 // import Test from '../../../assets/images/Marker.png';
 import { IconButton, Popper } from '@mui/material';
+import { updateDriverContainerStart } from '../../../Redux/Action/workplanDriverAction';
 
 
 const ITEM_HEIGHT = 48;
@@ -119,88 +120,200 @@ const CustomMarker = (props) => {
   `
 
   return (
+    <>
+      <Marker
+        position={{ lat, lng }}
+        icon={{
+          // path: google.maps.SymbolPath.CIRCLE,
+          url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(isLast ? flagSVG : svg),
+          fillColor: '#EB00FF',
+        }
+        }
+        onClick={() => {
+          if (!selectedPoint || selectedPoint?.id !== data?.id) {
+            setSelectedPoint(data)
+          } else {
+            setSelectedPoint(null)
+          }
+        }}
+      >
+        {selectedPoint && selectedPoint.id === data.id &&
+          <InfoWindow
+            visible={selectedPoint}
+            onCloseClick={() => {
+              setSelectedPoint(null)
+            }}
+            options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
+            position={{ lat, lng }}
+
+          >
+            <Box>
+              <Box sx={{ borderBottom: theme => theme.palette.grey.main }}>
+                <Typography fontSize={'medium'} fontWeight={'300'}>Container:{' '}
+                  <Typography component={'span'} fontSize={'medium'} fontWeight={'400'}>{data?.id}</Typography>
+
+                </Typography>
+
+              </Box>
+              <Box>
+                <StyledTypo2 fontSize={'small'} fontWeight={'400'}>{data?.address}</StyledTypo2>
+                <Box textAlign={'left'}>
+                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>Type:{' '}
+                    <StyledTypo2 component={'span'} fontSize={'medium'} fontWeight={'400'}>Surface 660L</StyledTypo2>
+
+                  </StyledTypo2>
+                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>Sensor ID:{' '}
+                    <StyledTypo2 component={'span'} fontSize={'medium'} fontWeight={'400'}>34567</StyledTypo2>
+
+                  </StyledTypo2>
+                  <Box pt={'10px'} pb={'10px'}>
+
+                    <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>Last Pickup::{' '}
+                      <StyledTypo2 component={'span'} fontSize={'medium'} fontWeight={'400'}>23/01/2023, 08:45am</StyledTypo2>
+
+                    </StyledTypo2>
+                    <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>Next Pickup::{' '}
+                      <StyledTypo2 component={'span'} fontSize={'medium'} fontWeight={'400'}>23/01/2023, 08:45am</StyledTypo2>
+
+                    </StyledTypo2>
+                  </Box>
+
+                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>Visit Frequency:{' '}
+                    <StyledTypo2 component={'span'} fontSize={'medium'} fontWeight={'400'}>Once a week</StyledTypo2>
+
+                  </StyledTypo2>
+                </Box>
+                <Box pt={'15px'} display={'flex'} alignItems={'center'} gap={'14px'}>
+                  <Box display={'flex'} alignItems={'center'} sx={{ width: '33%', height: '58px', borderRadius: '6.18px', background: '#41C76D' }} justifyContent={'center'}>
+                    <img src={deleteDriver} alt={'del'} />
+                  </Box>
+                  <Box display={'flex'} alignItems={'center'} sx={{ width: '33%', height: '58px', borderRadius: '6.18px', background: '#E2963D' }} justifyContent={'center'}>
+                    <img src={thermostat} alt={'dthermostatel'} />
+                  </Box>
+                  <Box display={'flex'} alignItems={'center'} sx={{ width: '33%', height: '58px', borderRadius: '6.18px', background: '#FFB9BD' }} justifyContent={'center'}>
+                    <img src={alarmSvg} alt={'alarmSvg'} />
+                  </Box>
+                </Box>
+              </Box>
+            </Box>
+          </InfoWindow>
+
+        }
+      </Marker>
+      {isLast && <Marker
+        position={{ lat, lng }}
+        icon={{
+          // path: google.maps.SymbolPath.CIRCLE,
+          url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
+          fillColor: '#EB00FF',
+        }
+        }
+        onClick={() => {
+          if (!selectedPoint || selectedPoint?.id !== data?.id) {
+            setSelectedPoint(data)
+          } else {
+            setSelectedPoint(null)
+          }
+        }}
+      >
+        {selectedPoint && selectedPoint.id === data.id &&
+          <InfoWindow
+            visible={selectedPoint}
+            onCloseClick={() => {
+              setSelectedPoint(null)
+            }}
+            options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
+            position={{ lat, lng }}
+
+          >
+            <Box>
+              <Box sx={{ borderBottom: theme => theme.palette.grey.main }}>
+                <Typography fontSize={'medium'} fontWeight={'300'}>Container:{' '}
+                  <Typography component={'span'} fontSize={'medium'} fontWeight={'400'}>{data?.id}</Typography>
+
+                </Typography>
+
+              </Box>
+              <Box>
+                <StyledTypo2 fontSize={'small'} fontWeight={'400'}>{data?.address}</StyledTypo2>
+                <Box textAlign={'left'}>
+                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>Type:{' '}
+                    <StyledTypo2 component={'span'} fontSize={'medium'} fontWeight={'400'}>Surface 660L</StyledTypo2>
+
+                  </StyledTypo2>
+                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>Sensor ID:{' '}
+                    <StyledTypo2 component={'span'} fontSize={'medium'} fontWeight={'400'}>34567</StyledTypo2>
+
+                  </StyledTypo2>
+                  <Box pt={'10px'} pb={'10px'}>
+
+                    <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>Last Pickup::{' '}
+                      <StyledTypo2 component={'span'} fontSize={'medium'} fontWeight={'400'}>23/01/2023, 08:45am</StyledTypo2>
+
+                    </StyledTypo2>
+                    <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>Next Pickup::{' '}
+                      <StyledTypo2 component={'span'} fontSize={'medium'} fontWeight={'400'}>23/01/2023, 08:45am</StyledTypo2>
+
+                    </StyledTypo2>
+                  </Box>
+
+                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>Visit Frequency:{' '}
+                    <StyledTypo2 component={'span'} fontSize={'medium'} fontWeight={'400'}>Once a week</StyledTypo2>
+
+                  </StyledTypo2>
+                </Box>
+                <Box pt={'15px'} display={'flex'} alignItems={'center'} gap={'14px'}>
+                  <Box display={'flex'} alignItems={'center'} sx={{ width: '33%', height: '58px', borderRadius: '6.18px', background: '#41C76D' }} justifyContent={'center'}>
+                    <img src={deleteDriver} alt={'del'} />
+                  </Box>
+                  <Box display={'flex'} alignItems={'center'} sx={{ width: '33%', height: '58px', borderRadius: '6.18px', background: '#E2963D' }} justifyContent={'center'}>
+                    <img src={thermostat} alt={'dthermostatel'} />
+                  </Box>
+                  <Box display={'flex'} alignItems={'center'} sx={{ width: '33%', height: '58px', borderRadius: '6.18px', background: '#FFB9BD' }} justifyContent={'center'}>
+                    <img src={alarmSvg} alt={'alarmSvg'} />
+                  </Box>
+                </Box>
+              </Box>
+            </Box>
+          </InfoWindow>
+
+        }
+      </Marker>}
+    </>
+  );
+};
+
+const VechileMarker = (props) => {
+  const { lat, lng, } = props;
+
+
+
+
+
+  const svg = `
+  <svg width="24" height="24" viewBox="0 0 640 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 32C451.3 32 480 60.65 480 96V144H528.8C545.6 144 561.5 151.5 572.2 164.5L630.1 236.4C636.8 243.5 640 252.5 640 261.7V352C640 369.7 625.7 384 608 384H606.4C607.4 389.2 608 394.5 608 400C608 444.2 572.2 480 528 480C483.8 480 448 444.2 448 400C448 394.5 448.6 389.2 449.6 384H286.4C287.4 389.2 288 394.5 288 400C288 444.2 252.2 480 208 480C181.8 480 158.6 467.4 144 448C129.4 467.4 106.2 480 80 480C35.82 480 0 444.2 0 400V96C0 60.65 28.65 32 64 32H416zM535 194.9C533.5 193.1 531.2 192 528.8 192H480V256H584.1L535 194.9zM528 432C545.7 432 560 417.7 560 400C560 382.3 545.7 368 528 368C510.3 368 496 382.3 496 400C496 417.7 510.3 432 528 432zM208 368C190.3 368 176 382.3 176 400C176 417.7 190.3 432 208 432C225.7 432 240 417.7 240 400C240 382.3 225.7 368 208 368zM80 432C97.67 432 112 417.7 112 400C112 382.3 97.67 368 80 368C62.33 368 48 382.3 48 400C48 417.7 62.33 432 80 432z" fill="#1F9978"/></svg>`
+
+
+  return (
+
+
     <Marker
       position={{ lat, lng }}
       icon={{
         // path: google.maps.SymbolPath.CIRCLE,
-        url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(isLast ? flagSVG : svg),
+        url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
         fillColor: '#EB00FF',
       }
       }
-      onClick={() => {
-        if (!selectedPoint || selectedPoint?.id !== data?.id) {
-          setSelectedPoint(data)
-        } else {
-          setSelectedPoint(null)
-        }
-      }}
     >
-      {selectedPoint && selectedPoint.id === data.id &&
-        <InfoWindow
-          visible={selectedPoint}
-          onCloseClick={() => {
-            setSelectedPoint(null)
-          }}
-          options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
-          position={{ lat, lng }}
 
-        >
-          <Box>
-            <Box sx={{ borderBottom: theme => theme.palette.grey.main }}>
-              <Typography fontSize={'medium'} fontWeight={'300'}>Container:{' '}
-                <Typography component={'span'} fontSize={'medium'} fontWeight={'400'}>{data?.id}</Typography>
 
-              </Typography>
-
-            </Box>
-            <Box>
-              <StyledTypo2 fontSize={'small'} fontWeight={'400'}>{data?.address}</StyledTypo2>
-              <Box textAlign={'left'}>
-                <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>Type:{' '}
-                  <StyledTypo2 component={'span'} fontSize={'medium'} fontWeight={'400'}>Surface 660L</StyledTypo2>
-
-                </StyledTypo2>
-                <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>Sensor ID:{' '}
-                  <StyledTypo2 component={'span'} fontSize={'medium'} fontWeight={'400'}>34567</StyledTypo2>
-
-                </StyledTypo2>
-                <Box pt={'10px'} pb={'10px'}>
-
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>Last Pickup::{' '}
-                    <StyledTypo2 component={'span'} fontSize={'medium'} fontWeight={'400'}>23/01/2023, 08:45am</StyledTypo2>
-
-                  </StyledTypo2>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>Next Pickup::{' '}
-                    <StyledTypo2 component={'span'} fontSize={'medium'} fontWeight={'400'}>23/01/2023, 08:45am</StyledTypo2>
-
-                  </StyledTypo2>
-                </Box>
-
-                <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>Visit Frequency:{' '}
-                  <StyledTypo2 component={'span'} fontSize={'medium'} fontWeight={'400'}>Once a week</StyledTypo2>
-
-                </StyledTypo2>
-              </Box>
-              <Box pt={'15px'} display={'flex'} alignItems={'center'} gap={'14px'}>
-                <Box display={'flex'} alignItems={'center'} sx={{ width: '33%', height: '58px', borderRadius: '6.18px', background: '#41C76D' }} justifyContent={'center'}>
-                  <img src={deleteDriver} alt={'del'} />
-                </Box>
-                <Box display={'flex'} alignItems={'center'} sx={{ width: '33%', height: '58px', borderRadius: '6.18px', background: '#E2963D' }} justifyContent={'center'}>
-                  <img src={thermostat} alt={'dthermostatel'} />
-                </Box>
-                <Box display={'flex'} alignItems={'center'} sx={{ width: '33%', height: '58px', borderRadius: '6.18px', background: '#FFB9BD' }} justifyContent={'center'}>
-                  <img src={alarmSvg} alt={'alarmSvg'} />
-                </Box>
-              </Box>
-            </Box>
-          </Box>
-        </InfoWindow>
-
-      }
     </Marker>
+
+
+
   );
 };
-
 export default function MapBox() {
   const dispatch = useDispatch();
   const { containerList, plate_id, navigate } = useSelector((state) => state.workplanDriverReducer);
@@ -214,8 +327,9 @@ export default function MapBox() {
   const [route, setRoute] = React.useState([]);
   const [routePolygon, setRoutePolygon] = React.useState([]);
   const [selectedPoint, setSelectedPoint] = React.useState([]);
+  const [selectedVehicle, setSelectedVehicle] = React.useState(null)
 
-  console.log('route', route, routePolygon)
+
 
   const { isLoaded } = useJsApiLoader({
     id: 'google-map-script',
@@ -223,7 +337,6 @@ export default function MapBox() {
   });
 
   const [map, setMap] = React.useState(null);
-  const [vehiclePosition, setVehiclePosition] = React.useState(null);
 
 
   const onLoad = (map) => {
@@ -235,10 +348,12 @@ export default function MapBox() {
 
   React.useEffect(() => {
     let interval;
-    if (!!plate_id.length) {
-      // if (newVechiles.length === 0) {
-      //   dispatch(fetchVssPlateDataStart())
-      // }
+    if (plate_id && !!containerList.length) {
+      if (isEmpty(selectedVehicle)) {
+        dispatch(updateDriverContainerStart({
+          loading: true
+        }))
+      }
       interval = setInterval(async () => {
         let responses = []
 
@@ -251,9 +366,19 @@ export default function MapBox() {
         let final = await Promise.all(responses);
         const finalVechile = final.map(el => el?.data)
 
-        setVehiclePosition(prev => {
+        if (isEmpty(selectedVehicle)) {
+          dispatch(updateDriverContainerStart({
+            loading: false
+          }))
+        }
+
+        setSelectedVehicle(prev => {
           return plate_id.map((el, i) => {
             const data = finalVechile[i];
+            //ignore offline vehicle
+            if (data?.device_status && data?.device_status === 'offline') {
+              return null
+            }
             return {
               name: el,
               ...data,
@@ -261,11 +386,38 @@ export default function MapBox() {
           })
         }
         )
-      }, 5000);
+
+        //check if vehicle is atleast 10m within any container
+        for (let index = 0; index < containerList.length; index++) {
+          let container = containerList[index];
+          const vehicle = finalVechile[0]
+          const distance = window.google.maps.geometry.spherical.computeDistanceBetween(new window.google.maps.LatLng(Number(container.latitude), Number(container.longitude)), new window.google.maps.LatLng(Number(vehicle?.device_gps_data[0].latitude), Number(vehicle?.device_gps_data[0].longitude)));
+
+
+          if (distance <= 10) {
+            console.log('isVisited')
+            try {
+              const response = await axios1.post(`/api/container/update_container_stat`, {
+                "sensor_id": container?.sensor_id,
+                "driver_id": '150',
+                "plate_id": vehicle?.device_gps_data[0]?.deviceName
+              })
+              console.log('update_container_stat', response)
+            } catch (error) {
+              console.log("error while updating container")
+            }
+
+
+
+          }
+
+        }
+
+      }, 3000);
     }
 
     return () => clearInterval(interval); // This represents the unmount function, in which you need to clear your interval to prevent memory leaks.
-  }, [plate_id])
+  }, [plate_id, containerList])
 
   const onUnmount = (map) => {
     setMap(null);
@@ -277,17 +429,33 @@ export default function MapBox() {
 
   React.useEffect(() => {
     if (containerList) {
+      let orderedContainerList = containerList;
 
-      setRoutePolygon(containerList)
+      if (navigate && selectedVehicle) {
+
+        orderedContainerList.sort((a, b) => {
+          const distA = getDistanceFromLatLonInKm(Number(selectedVehicle[0].device_gps_data[0].latitude), Number(selectedVehicle[0].device_gps_data[0].longitude), parseFloat(Number(a.latitude)), parseFloat(Number(a.longitude)));
+          const distB = getDistanceFromLatLonInKm(Number(selectedVehicle[0].device_gps_data[0].latitude), Number(selectedVehicle[0].device_gps_data[0].longitude), parseFloat(Number(b.latitude)), parseFloat(Number(b.longitude)));
+          return distA - distB;
+        });
+        dispatch(updateDriverContainerStart({
+          containerList: orderedContainerList
+        }))
+      }
+
+      setRoutePolygon(orderedContainerList)
+
+      const formattedforDirection = []
+
       getDirectionCoord(
-        containerList.map(el => {
+        (orderedContainerList.map(el => {
           return {
             location: {
               lat: Number(el?.latitude),
               lng: Number(el?.longitude),
             }
           }
-        }))
+        })))
     } else {
       setRoute([])
       setRoutePolygon([])
@@ -296,9 +464,43 @@ export default function MapBox() {
     }
   }, [containerList, navigate])
 
-  const getDirectionCoord = (formattedMapRoute) => {
+
+  function deg2rad(deg) {
+    return deg * (Math.PI / 180)
+  }
+
+  function getDistanceFromLatLonInKm(lat1, lon1, lat2, lon2) {
+    var R = 6371; // Radius of the earth in km
+    var dLat = deg2rad(lat2 - lat1);  // deg2rad below
+    var dLon = deg2rad(lon2 - lon1);
+    var a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(deg2rad(lat1)) * Math.cos(deg2rad(lat2)) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2)
+      ;
+    var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    var d = R * c; // Distance in km
+    return d;
+  }
+
+
+
+  const getDirectionCoord = (finalWaypoints) => {
+    let formattedMapRoute = finalWaypoints
     var routeCoord = []
+
+    if (navigate && selectedVehicle) {
+      formattedMapRoute = [
+        {
+          location: {
+            lat: Number(selectedVehicle[0].device_gps_data[0].latitude),
+            lng: Number(selectedVehicle[0].device_gps_data[0].longitude)
+          }
+        }
+        , ...formattedMapRoute]
+    }
     console.log('formattedMapRoute', formattedMapRoute)
+
     //lineCoordinates
     for (var i = 0, parts = [], max = 20; i < formattedMapRoute.length; i = i + max)
       parts.push(formattedMapRoute.slice(i, i + max + 1));
@@ -328,9 +530,8 @@ export default function MapBox() {
         waypoints: waypoints,
         travelMode: window.google.maps.TravelMode.DRIVING,
         optimizeWaypoints: true,
-
       }
-      if (navigate) {
+      if (navigate && selectedVehicle) {
         directionsConfig['drivingOptions'] = {
           departureTime: new Date(Date.now() + 1),  // for the time N milliseconds from now.
           trafficModel: 'optimistic'
@@ -350,19 +551,27 @@ export default function MapBox() {
 
           if (status === window.google.maps.DirectionsStatus.OK) {
             const overViewCoords = result.routes[0].overview_path;
-            console.log('overViewCoords', overViewCoords);
             setRoute(overViewCoords)
           } else {
             console.warn(`error fetching directions ${status}`);
           }
         });
     }
-    console.log('lineCoord', routeCoord)
     return routeCoord
   }
-  const lineSymbol = {
-    path: window.google.maps.SymbolPath.FORWARD_CLOSED_ARROW,
-  };
+  console.log('route', route)
+  const handleToggleNavigate = () => {
+    if (navigate) {
+      dispatch(updateDriverContainerStart({
+        navigate: false
+      }))
+    } else {
+      dispatch(updateDriverContainerStart({
+        navigate: true
+      }))
+    }
+
+  }
   return (
     <Box>
 
@@ -399,11 +608,11 @@ export default function MapBox() {
                   Status:
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
-                  On Break
+                  {navigate ? 'On Route' : 'On Break'}
                 </Typography>
 
               </Box>
-              <Button variant={'contained'} color={'info'}>Resume</Button>
+              <Button onClick={handleToggleNavigate} variant={'contained'} color={'info'}>{navigate ? 'Pause for Break' : 'Resume'}</Button>
             </Box>
           </Grid>
           <Grid item xs={8}>
@@ -412,7 +621,7 @@ export default function MapBox() {
               <Box p={'5px 9px'} borderRadius={'6px'} sx={{ background: '#fff' }} display={'inline-flex'} gap={'15px'} alignItems={'center'}>
                 <img src={CalendarSvg} alt={'calendar'} />
                 <Typography variant="body2" color="text.secondary">
-                  Sunday 15 Aug 2022 - 09:56 p.m
+                  {moment().format('ddd D MMM YYYY - LT')}
                 </Typography>
 
 
@@ -538,7 +747,6 @@ export default function MapBox() {
                   </Box>
                 </Card >
               </Box>
-              {console.log('routePolygon', routePolygon)}
               {
                 routePolygon.map((marker, i) => (
                   <CustomMarker
@@ -548,11 +756,27 @@ export default function MapBox() {
                     lng={
                       Number(marker.longitude)
                     }
-                    num={i}
+                    num={i + 1}
                     data={marker}
                     isLast={i + 1 === routePolygon.length}
                     selectedPoint={selectedPoint} setSelectedPoint={setSelectedPoint}
                   />
+                ))
+              }
+              {selectedVehicle &&
+                selectedVehicle.map((marker, i) => (
+                  <>
+                    <VechileMarker
+                      lat={
+                        Number(marker?.device_gps_data[0]?.latitude)
+                      }
+                      lng={
+                        Number(marker?.device_gps_data[0]?.longitude)
+                      }
+                      num={i}
+                    />
+                  </>
+
                 ))
               }
               {route.length > 0 &&

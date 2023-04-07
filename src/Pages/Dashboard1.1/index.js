@@ -167,6 +167,9 @@ function Dashboard() {
     totalResponse,
     statusResponse,
     capacityResponse,
+    collectedResponse,
+    pickupReasonChart,
+    pickupReason
   } = useSelector((state) => state.filterReducer);
   const colors = ['rgba(248, 189, 25, 0.6)', 'rgba(51, 204, 255, 0.6)', '#ffcccc', '#ccff66']
   const liftSource = {
@@ -346,6 +349,23 @@ function Dashboard() {
     current: null
 
   };
+  const collectedSource = {
+    chart: {
+      showLabels: '0',
+      showLegend: '0',
+      showPercentValues: '1',
+      aligncaptionwithcanvas: '0',
+      captionpadding: '0',
+      decimals: '1',
+      theme: 'fusion'
+    },
+    data: collectedResponse && collectedResponse.map(el => {
+      return { ...el, color: '#49ccff' }
+    }),
+    average: null,
+    current: null
+
+  };
   const containerCapacitySource = {
     chart: {
       showLabels: '0',
@@ -357,6 +377,23 @@ function Dashboard() {
       theme: 'fusion'
     },
     data: capacityResponse && capacityResponse.map(el => {
+      return { ...el, color: '#49ccff' }
+    }),
+    average: null,
+    current: null
+
+  };
+  const pickupReasonSource = {
+    chart: {
+      showLabels: '0',
+      showLegend: '0',
+      showPercentValues: '1',
+      aligncaptionwithcanvas: '0',
+      captionpadding: '0',
+      decimals: '1',
+      theme: 'fusion'
+    },
+    data: pickupReason && pickupReason.map(el => {
       return { ...el, color: '#49ccff' }
     }),
     average: null,
@@ -592,17 +629,23 @@ function Dashboard() {
               <Grid item xs={6} md={2}>
                 <CardOverview
                   title={translate("Collected")}
-                  total={0}
+                  total={_.chain(collectedResponse)
+                    .filter((item) => !_.isNil(item['VALUE']))
+                    .map((item) => item['VALUE'])
+                    .sum()
+                    .value() ?? 0}
                   filter={selectedFilterRange}
-                  chartConfig={statusSource.chart}
-                  data={[]}
-                  options={[]}
+                  chartConfig={collectedSource.chart}
+                  data={collectedSource.data}
+                  options={collectedResponse?.map((el) => ({
+                    name: el['LABEL']
+                  }))}
                   name={name}
                   handleFilter={handleFilter}
                   filterTitle={translate('Select Vehicle')}
                   currentFilterStateData={selectedVechile}
-                  average={null}
-                  current={null}
+                  average={collectedSource?.average}
+                  current={collectedSource?.current}
 
                 />
               </Grid>
@@ -675,14 +718,22 @@ function Dashboard() {
               </Grid>}
               {/* Bin Position */}
 
-              <Grid item xs={6} md={2}>
+              {pickupReasonChart && pickupReason && <Grid item xs={6} md={2}>
                 <CardOverview
                   title={translate("Pickup Reason")}
-                  total={0}
+                  total={
+                    _.chain(pickupReason)
+                      .filter((item) => !_.isNil(item['VALUE']))
+                      .map((item) => item['VALUE'])
+                      .sum()
+                      .value() ?? 0
+                  }
                   filter={selectedFilterRange}
-                  chartConfig={statusSource.chart}
-                  data={[]}
-                  options={[]}
+                  chartConfig={pickupReasonSource.chart}
+                  data={pickupReasonSource?.data}
+                  options={pickupReason?.map((el) => ({
+                    name: el['LABEL']
+                  }))}
                   name={name}
                   handleFilter={handleFilter}
                   filterTitle={translate('Select Vehicle')}
@@ -691,7 +742,7 @@ function Dashboard() {
                   current={null}
 
                 />
-              </Grid>
+              </Grid>}
             </Grid>
           }
           {dashboardType === 'truck' && <Grid

@@ -149,6 +149,10 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
     {
       name: 'Last 30 Days',
       value: [moment().subtract(30, 'days'), moment()]
+    },
+    {
+      name: 'Last Month',
+      value: [moment().subtract(1, 'months').startOf('month'), moment().subtract(1, 'months').endOf('month')]
     }
   ];
 
@@ -186,23 +190,36 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
       setDate(calendarData?.value);
       setStateIsDynamicDate(true)
 
-      handleSetSelectedDate({
-        name: calendarData?.name,
-        dateFrom: calendarData?.value[0].format('YYYY-MM-DD'),
-        dateTo: calendarData?.value[1].format('YYYY-MM-DD')
-      });
+      if (calendarData?.value && calendarData?.value[0] && calendarData?.value[1]) {
+        handleSetSelectedDate({
+          name: calendarData?.name,
+          dateFrom: calendarData?.value[0].format('YYYY-MM-DD') ?? '',
+          dateTo: calendarData?.value[1].format('YYYY-MM-DD') ?? ''
+        });
+      } else {
+        handleSetSelectedDate({
+          name: calendarData?.name,
+        })
+      }
+
     } else {
       setSelectedCalendarChip({
         name: calendarData?.name
       });
       setDate([null, null]);
       setStateIsDynamicDate(false)
+      if (calendarData?.value && calendarData?.value[0] && calendarData?.value[1]) {
 
-      handleSetSelectedDate({
-        name: calendarData?.name,
-        dateFrom: calendarData?.value[0].format('YYYY-MM-DD'),
-        dateTo: calendarData?.value[1].format('YYYY-MM-DD')
-      });
+        handleSetSelectedDate({
+          name: calendarData?.name,
+          dateFrom: calendarData?.value[0].format('YYYY-MM-DD'),
+          dateTo: calendarData?.value[1].format('YYYY-MM-DD')
+        });
+      } else {
+        handleSetSelectedDate({
+          name: calendarData?.name,
+        })
+      }
     }
   };
 
@@ -520,21 +537,35 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
 
 
   const [orderedType, setOrderedType] = useState(Years())
+  const [sliderRef, setsliderRef] = useState(null)
+  const [slideIndex, setSlideIndex] = useState(0)
+
+
 
   useEffect(() => {
 
-    if (orderedType && orderedType[0] && !orderedType[0]?.type.includes(stateSelectedRange?.name)) {
-      setOrderedType(
-        stateSelectedRange?.name?.includes('Week')
-          ? weeks()
-          : stateSelectedRange?.name?.includes('Month')
-            ? month()
-            : stateSelectedRange?.name?.includes('Quarter')
-              ? Quarters()
-              : Years())
+    if (sliderRef !== null && orderedType && orderedType[0] && !orderedType[0]?.type.includes(stateSelectedRange?.name)) {
+      const selected = stateSelectedRange?.name?.includes('Week')
+        ? weeks()
+        : stateSelectedRange?.name?.includes('Month')
+          ? month()
+          : stateSelectedRange?.name?.includes('Quarter')
+            ? Quarters()
+            : Years()
+      setOrderedType(selected)
+      const index = selected.findIndex(el => defaultDateFrom === el?.defaultDateFrom)
+      if (sliderRef !== null) {
+        if (index !== -1) {
+
+          sliderRef?.slickGoTo(index)
+        } else {
+          sliderRef?.slickGoTo(0)
+
+        }
+      }
     }
 
-  }, [stateSelectedRange])
+  }, [stateSelectedRange, sliderRef])
 
   return (
     <Box
@@ -567,9 +598,9 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
           />
         ))}
       </Box>
-      <Box width={'100%'} p={'55px 42px 10px'} key={stateSelectedRange?.name} >
+      <Box width={'100%'} p={'55px 42px 10px'}>
+        <Slider   {...settings} ref={slider => setsliderRef(slider)}>
 
-        <Slider {...settings}>
           {orderedType && orderedType.map((data) => (
             <div>
 

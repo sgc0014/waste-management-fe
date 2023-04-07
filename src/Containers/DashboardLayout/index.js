@@ -108,13 +108,17 @@ const LayoutContainer = ({ children }) => {
   const [stateSelectedVechile, setSelectedVechile] = useState([])
   const [stateSelectedLocation, setSelectedLocation] = useState([])
   const [stateSelectedMeasure, setSelectedMeasure] = useState([])
+  const [stateSelectedContainerMeasures, setStateSelectedContainerMeasures] = useState([])
   const [stateIsFlexible, setStateIsFlexible] = useState(false)
   const [stateIsDynamicDate, setStateIsDynamicDate] = useState(true)
   const [stateGroupBy, setStateGroupBy] = useState({ name: 'Vehicle', value: 'plate' })
   const [stateDashboardType, setStateDashboardType] = useState('truck')
   const [stateSelectedContainer, setSelectedContainer] = useState([])
+  const [stateSelectedPickup, setSelectedPickup] = useState([])
 
 
+
+  console.log('stateSelectedContainerMeasures', stateSelectedContainerMeasures)
 
 
 
@@ -171,7 +175,9 @@ const LayoutContainer = ({ children }) => {
         isDynamicDate: stateIsDynamicDate,
         group_by: stateGroupBy,
         dashboardType: stateDashboardType,
-        selectedContainer:stateSelectedContainer
+        selectedContainer: stateSelectedContainer,
+        selectedContainerMeasures: stateSelectedContainerMeasures,
+        selectPickup:stateSelectedPickup
       })
     )
 
@@ -250,8 +256,11 @@ const LayoutContainer = ({ children }) => {
                   handleFilter={handleFilter}
                   stateDashboardType={stateDashboardType} setStateDashboardType={setStateDashboardType}
                   handleClickAway={handleClickAway}
-                  stateSelectedContainer={stateSelectedContainer} 
+                  stateSelectedContainer={stateSelectedContainer}
                   setSelectedContainer={setSelectedContainer}
+                  stateSelectedContainerMeasures={stateSelectedContainerMeasures}
+                  setStateSelectedContainerMeasures={setStateSelectedContainerMeasures}
+                  stateSelectedPickup={stateSelectedPickup} setSelectedPickup={setSelectedPickup}
                 />
               </Box>
             </Toolbar>

@@ -63,6 +63,13 @@ const initialState = {
     { name: 'Vehicle', value: 'plate' },
     { name: 'Zone', value: 'zone' },
   ],
+  containerFilterBy: [
+    { name: 'City', value: 'city' },
+    { name: 'Vehicle', value: 'plate' },
+    { name: 'Collected', value: 'collected' },
+    { name: 'Not Collected', value: 'not_collected' },
+
+  ],
   group_by: { name: 'Vehicle', value: 'plate' }
   ,
 
@@ -90,6 +97,25 @@ const initialState = {
       value: 'Home_Waste_Bin_Size'
     }
   ],
+  containerMeasureOptions: [
+
+    {
+      name: 'Capacity',
+      value: 'containerCapacity'
+    },
+    {
+      name: 'Weight',
+      value: 'containerWeight'
+    },
+    {
+      name: 'Type',
+      value: 'containerType'
+    },
+    {
+      name: 'Status',
+      value: 'containerStatus'
+    }
+  ],
 
   positionData: [
 
@@ -105,6 +131,12 @@ const initialState = {
     'Home_Waste_Bin_Capacity',
     'Home_Waste_Bin_Color',
     'Home_Waste_Bin_Size'
+  ],
+  selectedContainerMeasures: [
+    'containerCapacity',
+    'containerWeight',
+    'containerType',
+    'containerStatus'
   ],
 
   selectedCity: [],
@@ -283,54 +315,86 @@ const initialState = {
   colorCurrPerDay: null,
   capacityCurrPerDay: null,
   dashboardType: 'truck',
+  containerCapacity: true,
+  containerWeight: true,
+  containerStatus: true,
+  containerType: true,
+  selectedContainerCapacityOptions: [],
+  selectBinWeightOptions: [],
+  selectPickup: [],
+  pickupReasonChart: true,
+  pickupOptions: [
+    {
+      name: 'full',
+      value: 'full'
+    },
+    {
+      name: 'fall',
+      value: 'fall'
+    },
+    {
+      name: 'offline',
+      value: 'offline'
+    },
+    {
+      name: 'fixed',
+      value: 'fixed'
+    }
+
+  ],
   containerCapacityOptions: [
     {
-      name: 'Empty',
-      value: 'CAPACITY_EMPTY'
+      name: 'capacity_empty',
+      value: 'capacity_empty'
     },
     {
-      name: 'Up to 50%',
-      value: 'CAPACITY_50'
+      name: 'capacity_50',
+      value: 'capacity_50'
     },
     {
-      name: 'Up to 80%',
-      value: 'CAPACITY_80'
+      name: 'capacity_80',
+      value: 'capacity_80'
     },
     {
-      name: 'Full',
-      value: 'CAPACITY_FULL'
+      name: 'capacity_full',
+      value: 'capacity_full'
     }
   ],
   containerWeightOptions: [
+
     {
-      name: '100 Litre',
-      value: '100'
+      name: '1000',
+      value: '1000'
     },
     {
-      name: '50 Litre',
-      value: '50'
+      name: '2000',
+      value: '2000'
+    },
+    {
+      name: '3000',
+      value: '3000'
     },
 
   ],
   containerTypeOptions: [
     {
-      name: 'A',
-      value: 'A'
+      name: 'collected',
+      value: 'collected'
     },
     {
-      name: 'B',
-      value: 'B'
+      name: 'not_collected',
+      value: 'not_collected'
     },
 
   ],
   containerStatusOptions: [
     {
-      name: 'Online',
-      value: 'Online'
+      name: 'container_online',
+      value: 'container_online'
     },
     {
-      name: 'Offline',
-      value: 'Offline'
+      name: 'container_offline',
+      value: 'container_offline'
     },
 
   ],
@@ -340,6 +404,7 @@ const initialState = {
   totalResponse: [],
   statusResponse: [],
   capacityResponse: [],
+  pickupReason:[],
   containerReport: {
     detailed: {
       count: 0,
@@ -428,7 +493,14 @@ const filterReducer = (state = initialState, action) => {
         defaultDateFrom: initialState.defaultDateFrom,
         defaultDateTo: initialState.defaultDateTo,
         isFlexible: false,
-        selectLiftTypeOptions: initialState.selectLiftTypeOptions
+        selectLiftTypeOptions: initialState.selectLiftTypeOptions,
+        selectedContainers: initialState.selectedContainers,
+        selectContainerStatusOptions: initialState.selectContainerStatusOptions,
+        selectContainerTypeOptions: initialState.selectContainerTypeOptions,
+        selectedContainerCapacityOptions: initialState.selectedContainerCapacityOptions,
+        selectBinWeightOptions: initialState.selectBinWeightOptions,
+        selectContainerWeightOptions: initialState.selectContainerWeightOptions,
+
       }
     case REMOVE_FILTER_DATA:
       return {

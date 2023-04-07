@@ -22,11 +22,11 @@ import React, { Fragment, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 import { favoriteDashboardDelete, onSelectFavorite, resetFilterAndFilter, setAllFilter, setFilterTabValue } from '../../../../../../../Redux/Action/filterAction';
-import darkBar from '../../../../../../../assets/images/darkBar.svg';
-import darkCharger from '../../../../../../../assets/images/darkCharger.svg';
-import successCharger from '../../../../../../../assets/images/successCharger.svg';
+import darkWork from '../../../../../../../assets/images/work.svg';
+import successWork from '../../../../../../../assets/images/activeWork.svg';
 import sucessBar from '../../../../../../../assets/images/sucessBar.svg';
 import { onSelectWorkplan, setWorkplanAllFilter, workplanDashboardDelete } from '../../../../../../../Redux/Action/workplanAction';
+import Preview from './previewWorkplan';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -82,7 +82,7 @@ function DestinationFilter({
   const [searchZone, setSearchZone] = useState('');
   const [searchVechile, setSearchVechile] = useState('');
 
-  const { destinations, zones, locations, workplanList, selectedCity, selectedZone, selectedLocation } = useSelector(
+  const { destinations, zones, locations, workplanList, selectedCity, selectedZone, selectedLocation, selectedWorkplan } = useSelector(
     (state) => state.workplanReducer
   );
 
@@ -136,30 +136,38 @@ function DestinationFilter({
             xs={6}
             sx={{
               borderRight: '1px solid #EBEBEB',
-              paddingRight: '15px'
+              paddingRight: '15px',
+              maxHeight: '400px',
+              overflow: 'auto'
             }}
           >
-            <CitySection
-              selectedCity={selectedCity}
-              destinations={destinations}
-              searchCity={searchCity}
-              setSearchCity={setSearchCity}
-              handleSelectAll={handleSelectAll}
-              setSelectedCity={setSelectedCity}
-              dispatch={dispatch}
-            />
-            <Box pt={'26px'} textAlign={'end'}>
-              <Button
-                onClick={() => {
-                  setFavoriteMode(!favoriteMode);
-                }}
-                endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}
-              >
-                <Typography5 sx={{ color: '#717171' }}>
-                  Select City, Zone, Location
-                </Typography5>
-              </Button>
-            </Box>
+            {selectedWorkplan ?
+              <Preview />
+              :
+              <>
+                <CitySection
+                  selectedCity={selectedCity}
+                  destinations={destinations}
+                  searchCity={searchCity}
+                  setSearchCity={setSearchCity}
+                  handleSelectAll={handleSelectAll}
+                  setSelectedCity={setSelectedCity}
+                  dispatch={dispatch}
+                />
+                <Box pt={'26px'} textAlign={'end'}>
+                  <Button
+                    onClick={() => {
+                      setFavoriteMode(!favoriteMode);
+                    }}
+                    endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}
+                  >
+                    <Typography5 sx={{ color: '#717171' }}>
+                      Select City, Zone, Location
+                    </Typography5>
+                  </Button>
+                </Box>
+              </>
+            }
           </Grid>
         </Fragment>
       ) : (
@@ -256,8 +264,15 @@ const FavoriteSection = () => {
 
       dispatch(onSelectWorkplan(null))
 
+      dispatch(setWorkplanAllFilter({
+        showWorkplanRoute: false
+      }))
     } else {
+      dispatch(setWorkplanAllFilter({
+        showWorkplanRoute: true
+      }))
       dispatch(onSelectWorkplan(favorite?._id, router))
+
     }
   }
   const checkIfSelected = (favorite) => {
@@ -336,8 +351,9 @@ const FavoriteSection = () => {
                 }}
                 onClick={() => selectFavorite(favorite)}
               >
+
                 <img
-                  src={checkIfSelected(favorite) ? (favorite?.type === 'dashboard' ? sucessBar : successCharger) : (favorite?.type === 'dashboard' ? darkBar : darkCharger)}
+                  src={checkIfSelected(favorite) ? successWork : darkWork}
                   sx={{
                     color: checkIfSelected(favorite) ? 'success.main' : 'black',
                     width: '90px',

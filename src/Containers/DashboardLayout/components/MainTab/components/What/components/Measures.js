@@ -15,7 +15,8 @@ const MeasuresComponent = ({
   value,
   handleToggle,
   stateGroupBy,
-  setStateGroupBy
+  setStateGroupBy,
+  stateDashboardType
 }) => {
   const {
     filterControl: {
@@ -27,7 +28,8 @@ const MeasuresComponent = ({
       binCapacity
     },
     filterBy,
-    group_by
+    group_by,
+    containerFilterBy
   } = useSelector(state => state.filterReducer)
 
   const dispatch = useDispatch()
@@ -61,10 +63,11 @@ const MeasuresComponent = ({
       })
     )
   }
+  const filterByList = stateDashboardType === 'truck' ? filterBy : containerFilterBy
   return (
     <Box maxHeight={'320px'} overflow={'auto'} pr={'12px'}>
       <Box>
-        {filterBy?.map(filter => (
+        {filterByList?.map(filter => (
           <AltListItem
             selected={stateGroupBy}
             value={filter}
@@ -73,11 +76,12 @@ const MeasuresComponent = ({
         ))}
       </Box>
 
-      <Box display={'flex'} flexDirection={'column'}>
-        {measureOptions.map(option => (
-          <ListItem {...option} />
-        ))}
-      </Box>
+      {stateDashboardType === 'truck' &&
+        <Box display={'flex'} flexDirection={'column'}>
+          {measureOptions.map(option => (
+            <ListItem {...option} />
+          ))}
+        </Box>}
       <ResetButton handleReset={handleReset} />
 
     </Box>

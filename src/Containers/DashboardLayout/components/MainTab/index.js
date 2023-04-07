@@ -54,7 +54,10 @@ function MainTab({ toggleExpand, expand,
   handleFilter,
   stateDashboardType, setStateDashboardType,
   stateSelectedContainer,
-  setSelectedContainer
+  setSelectedContainer,
+  stateSelectedContainerMeasures,
+  setStateSelectedContainerMeasures,
+  stateSelectedPickup, setSelectedPickup,
 
 }) {
 
@@ -144,8 +147,11 @@ function MainTab({ toggleExpand, expand,
             setSelectedLocation={setSelectedLocation}
             stateDashboardType={stateDashboardType}
             setStateDashboardType={setStateDashboardType}
-            stateSelectedContainer={stateSelectedContainer} 
+            stateSelectedContainer={stateSelectedContainer}
             setSelectedContainer={setSelectedContainer}
+            stateSelectedContainerMeasures={stateSelectedContainerMeasures}
+            setStateSelectedContainerMeasures={setStateSelectedContainerMeasures}
+            stateSelectedPickup={stateSelectedPickup} setSelectedPickup={setSelectedPickup}
 
           />
           <FavoriteButton

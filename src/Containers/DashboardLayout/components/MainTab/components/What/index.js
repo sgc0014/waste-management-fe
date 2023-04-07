@@ -59,9 +59,14 @@ function What({
   setSelectedVechile,
   stateDashboardType,
   setStateDashboardType,
-  stateSelectedContainer, 
-  setSelectedContainer
+  stateSelectedContainer,
+  setSelectedContainer,
+  stateSelectedContainerMeasures,
+  setStateSelectedContainerMeasures,
+  stateSelectedPickup, setSelectedPickup,
+
 }) {
+
   const anchorRef = React.useRef(null)
 
   const [value, setValue] = useState(0)
@@ -180,7 +185,7 @@ function What({
                 setSelectedVechile={setSelectedVechile}
                 stateDashboardType={stateDashboardType}
                 setStateDashboardType={setStateDashboardType}
-                stateSelectedContainer={stateSelectedContainer} 
+                stateSelectedContainer={stateSelectedContainer}
                 setSelectedContainer={setSelectedContainer}
               />
             ) : value === 1 ? (
@@ -189,15 +194,23 @@ function What({
                 stateSelectedMeasure={stateSelectedMeasure}
                 setSelectedMeasure={setSelectedMeasure}
                 stateDashboardType={stateDashboardType}
+                stateSelectedContainerMeasures={stateSelectedContainerMeasures}
+                setStateSelectedContainerMeasures={setStateSelectedContainerMeasures}
               />
             ) : value === 2 ? (
               <MeasuresComponent
                 handleReset={handleReset}
                 stateGroupBy={stateGroupBy}
                 setStateGroupBy={setStateGroupBy}
+                setStateDashboardType={setStateDashboardType}
+                stateDashboardType={stateDashboardType}
+
               />
             ) : (
-              <PowerComponent handleReset={handleReset} />
+              <PowerComponent handleReset={handleReset}
+                stateSelectedPickup={stateSelectedPickup} setSelectedPickup={setSelectedPickup}
+                stateDashboardType={stateDashboardType}
+              />
             )}
           </Box>
         </Box>

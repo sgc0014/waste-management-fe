@@ -13,6 +13,9 @@ const palette = {
   success: {
     main: "#41C76D"
   },
+  error: {
+    main: '#EF0C1A'
+  },
   purple: primary,
   grey: {
     main: '#D6D6D6',
@@ -44,7 +47,7 @@ const palette = {
   },
   grey9: {
     main: '#E1E3EA'
-  }
+  },
 
 };
 

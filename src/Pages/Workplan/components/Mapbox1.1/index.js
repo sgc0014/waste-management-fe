@@ -197,27 +197,11 @@ export default function Index() {
   const [searchMode, setSearchMode] = React.useState(true);
   const [mapSelectedCity, setMapSelectedCity] = React.useState(null);
 
-
-  const [firstLoading, setFirstLoading] = React.useState(false);
-  const [showPolygon, setShowPolygon] = React.useState(false);
-  const [singleVehicleMode, setSingleVehicleMode] = React.useState(null);
-
-  const [pickDate, setPickDate] = React.useState(moment().format('YYYY-MM-DD'));
-
-
-
-
   const [zoom, setZoom] = React.useState(6);
   const [center, setCenter] = React.useState({
     lat: 32.0879994,
     lng: 34.7622266
   });
-  const [selectedMarker, setSelectedMarker] = React.useState(null);
-  const [cityMarkers, setCityMarkers] = React.useState([]);
-
-  const [vechilesList, setVechilesList] = React.useState([]);
-  const [polygons, setPolygon] = React.useState([]);
-
 
   const { isLoaded } = useJsApiLoader({
     id: 'google-map-script',
@@ -241,13 +225,11 @@ export default function Index() {
     },
     cityData,
     showWorkplanRoute,
-    containerList: polygonsList
+    selectedContainers,
+    containersData
   } = useSelector((state) => state.workplanReducer);
 
 
-  const [newVechiles, setNewVechiles] = React.useState([])
-
-  const [lineCoord, setLineCoord] = React.useState([]);
   const [mapLoading, setMapLoading] = React.useState(false);
   const [route, setRoute] = React.useState([]);
   const [routePolygon, setRoutePolygon] = React.useState([]);
@@ -296,26 +278,21 @@ export default function Index() {
   }
 
 
-
-
-  const authState = useSelector(state => state.authReducer)
-  const filterState = useSelector(state => state.workplanReducer)
-
-  // const location = {
-  //   lat: Number(el?.lat),
-  //   lng: Number(el?.lng),
-  //   EVENT_START: el?.EVENT_START
-
-  // }
-
   React.useEffect(() => {
-    if (showWorkplanRoute && polygonsList) {
+    if (showWorkplanRoute && selectedContainers) {
 
+      let polygonsList = containersData.filter(el => selectedContainers.includes(el?.container_id))
       setRoutePolygon(polygonsList)
       const lineCoord1 = getDirectionCoord(
 
         polygonsList.map(el => {
-          return { location: el.location }
+          return {
+            location: {
+              lat: Number(el?.latitude),
+              lng: Number(el?.longitude),
+
+            }
+          }
         })
       )
       console.log('lineCoord1==>', lineCoord1)
@@ -325,7 +302,7 @@ export default function Index() {
 
 
     }
-  }, [showWorkplanRoute])
+  }, [showWorkplanRoute, selectedContainers])
 
   const getDirectionCoord = (formattedMapRoute) => {
     var routeCoord = []
@@ -372,8 +349,8 @@ export default function Index() {
 
           if (status === window.google.maps.DirectionsStatus.OK) {
             const overViewCoords = result.routes[0].overview_path;
-            console.log('overViewCoords', overViewCoords);
-            setRoute(...route, overViewCoords)
+            console.log('overViewCoords', overViewCoords, route);
+            setRoute(overViewCoords)
           } else {
             console.warn(`error fetching directions ${status}`);
           }
@@ -385,7 +362,7 @@ export default function Index() {
 
 
 
-  console.log('mapSelectedCity', mapSelectedCity)
+  console.log('route', route)
   return (
     <Card >
       <Header
@@ -429,10 +406,10 @@ export default function Index() {
             routePolygon.map((marker, i) => (
               <CustomMarker
                 lat={
-                  marker.location?.lat
+                  Number(marker.latitude)
                 }
                 lng={
-                  marker.location?.lng
+                  Number(marker.longitude)
                 }
                 num={i}
                 isLast={i + 1 === routePolygon.length}
@@ -440,7 +417,6 @@ export default function Index() {
               />
             ))
           }
-          {console.log('route', route, showWorkplanRoute)}
           {route.length > 0 &&
             <Polyline
               path={route}

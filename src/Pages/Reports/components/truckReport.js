@@ -303,7 +303,8 @@ export default function TruckReport() {
       selectLiftTypeOptions:
         !!selectLiftTypeOptions.length ? selectLiftTypeOptions.join(':') : undefined,
       lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined,
-      lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined
+      lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined,
+
     };
 
     return params;
@@ -320,15 +321,15 @@ export default function TruckReport() {
 
           <TabPanel value={tabValue} index={0}>
             <SummaryReport tabValue={tabValue}
-              setTabValue={setTabValue} />
+              setTabValue={setTabValue} filterParamsData={filterParamsData} />
           </TabPanel>
           <TabPanel value={tabValue} index={1}>
             <DetailedReport tabValue={tabValue}
-              setTabValue={setTabValue} />
+              setTabValue={setTabValue} filterParamsData={filterParamsData} />
           </TabPanel>
           <TabPanel value={tabValue} index={2}>
             <MainReport tabValue={tabValue}
-              setTabValue={setTabValue} />
+              setTabValue={setTabValue} filterParamsData={filterParamsData} />
           </TabPanel>
 
 
@@ -430,12 +431,14 @@ export function EnhancedTableToolbar(props) {
     setTabValue,
     altEvent,
     headers = [],
-    hidePageEvents = false
+    hidePageEvents = false,
+    allowAll = false
   } = props;
   const [allEvents1, setAllEvents1] = React.useState(false);
   const [allEvents2, setAllEvents2] = React.useState(false);
   const [allEvents3, setAllEvents3] = React.useState(false);
   const [detailedReports, setDetailedReports] = React.useState(true);
+  const [pendingTask, setPendingTask] = React.useState(null)
 
   const { group_by } = useSelector(state => state.filterReducer)
 
@@ -443,7 +446,10 @@ export function EnhancedTableToolbar(props) {
     allEvents1 :
     tabValue === 1 ? allEvents2
       : allEvents3
+
   const generateDoc = async (type) => {
+    console.log('test', selected)
+
     setLoading(true)
     const filterQueryParams = props.filterParamsData();
 
@@ -451,6 +457,7 @@ export function EnhancedTableToolbar(props) {
     link.target = '_blank';
     link.download = 'report_' + new Date().getTime();
     const rowsId = !selected.length && !!rows.length && rows.map(el => altEvent ? el?.LIFT_ID : el?.EVENT_ID)
+
     const finalEventId = !!selected.length
       ? selected.reduce(
         (f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`
@@ -461,104 +468,34 @@ export function EnhancedTableToolbar(props) {
         )
         :
         undefined;
-    // const headers = headCells.map(el => {
-    //   if (el?.id.includes('EVENT_ID')) {
-    //     return {
-    //       ...el,
-    //       id: 'LIFT_ID'
-    //     }
-    //   }
-    //   if (el?.id.includes('PLATE_ID')) {
-    //     return {
-    //       ...el,
-    //       id: 'LICENSE_PLATE_ID'
-    //     }
-    //   }
-    //   if (el?.id.includes('START_TIME')) {
-    //     return {
-    //       ...el,
-    //       id: 'EVENT_START'
-    //     }
-    //   }
-    //   if (el?.id.includes('END_TIME')) {
-    //     return {
-    //       ...el,
-    //       id: 'EVENT_END'
-    //     }
-    //   }
-    //   return el
-    // })
-    //   .filter(el => el?.visible).map(elem => elem?.id)
-    // console.log('filterQueryParams', filterQueryParams)
 
-    let headers = []
+    let finalHeaders = []
+    if (group_by?.name?.toLowerCase()?.includes('vehicle')) {
 
-    if (detailedReports) {
-      headers = [
-        "LIFT_ID",
-        "CITY",
-        "ZONE",
-        "LICENSE_PLATE_ID",
-        "EVENT_START",
-        "EVENT_END",
-        "ADDRESS",
-        "GPS_LOCATION",
-        "TOTAL_BINS",
-        "BEGIN_URL",
-        "MIDDLE_URL",
-        "END_URL",
-      ]
+      finalHeaders = ["PLATE_ID", "CITY", ...headers]
     } else {
-      headers = [
-        "EVENT_START",
-        "TOTAL_LIFTS",
-        "TOTAL_BINS",
-        "POSITION_OPEN",
-        "POSITION_CLOSE",
-        "SIZE_240_360",
-        "SIZE_770_1100",
-        "COLOR_GREEN",
-        "COLOR_BLUE",
-        "COLOR_ORANGE",
-        "COLOR_UNKNOWN",
-        "CAPACITY_0",
-        "CAPACITY_50",
-        "CAPACITY_100",
-      ]
-      if (group_by?.name?.toLowerCase()?.includes('vehicle')) {
+      finalHeaders = ["CITY", "PLATE_ID", ...headers]
 
-        headers = ["PLATE_ID", "CITY", ...headers]
-      } else {
-        headers = ["CITY", "PLATE_ID", ...headers]
-
-      }
     }
-    axios1
-      .post(detailedReports ? '/api/details_report' : '/api/summary_report',
+    await axios1
+      .post('/api/export_summary_report',
         {
           ...filterQueryParams,
-          event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
-          offset: allEvents ? 500 : rows.length >= 500 ? 500 : rows.length,
-          export: allEvents ? 'queue' : undefined,
+          offset: allEvents ? 6000 : rowsPerPage,
+          occurence_from: filterQueryParams?.occurence_from,
+          occurence_to: filterQueryParams?.occurence_to,
           file_format: type,
           page: page,
           order: order,
           sort: orderBy,
-          columns_headers: headers
+          columns_headers: finalHeaders
 
         },
-        { responseType: allEvents ? 'json' : 'blob' }
+        { responseType: 'json' }
       )
       .then((res) => {
-        if (allEvents) {
-          //remove / from api url and push to it
-          window.open(API.slice(0, -1) + res?.data, '_blank');
-        } else {
-          link.href = URL.createObjectURL(
-            new Blob([res.data], { type: type === 'pdf' ? 'application/pdf' : 'text/csv' })
-          );
-          link.click();
-        }
+        setPendingTask(res.data)
+
         setLoading(false)
 
       }).catch((err) => {
@@ -573,6 +510,27 @@ export function EnhancedTableToolbar(props) {
 
 
 
+  React.useEffect(() => {
+    if (pendingTask) {
+      toast.info('Please wait preparing your file.')
+
+      getLinkForPending()
+    }
+  }, [pendingTask])
+
+  const getLinkForPending = async () => {
+    const status = await axios1
+      .get(`/api/${pendingTask?.task_id}/status`)
+    if (status?.data?.state === 'SUCCESS') {
+      setPendingTask(null)
+      window.open(API.slice(0, -1) + pendingTask?.path, '_blank');
+
+    } else {
+      setTimeout(() => {
+        getLinkForPending()
+      }, 5000);
+    }
+  }
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -721,7 +679,7 @@ export function EnhancedTableToolbar(props) {
         bgcolor={'black'}
         m={'0 8px'}>
       </Box>
-      {!hidePageEvents && <FormGroup>
+      {<FormGroup>
         <Stack direction="row" spacing={1} alignItems="center">
           <Typography fontSize={'small'}> {translate("Page events")}</Typography>
 
@@ -760,6 +718,7 @@ export function EnhancedTableToolbar(props) {
         type={tabValue === 0 ? 'summary' : tabValue === 1 ? 'detailed' : 'main'}
         altEvent={altEvent}
         headers={headers}
+        allowAll={allowAll}
       />
 
       {/* <Button variant="outlined" sx={{ ml: 2 }}
@@ -769,14 +728,14 @@ export function EnhancedTableToolbar(props) {
         Save as PDF
       </Button> */}
 
-      {/* <Button
+      {tabValue === 0 && <Button
         variant="outlined"
         sx={{ ml: 2, textDecoration: 'none' }}
         onClick={() => generateDoc()}
-        disabled={loading}
+        disabled={loading || pendingTask}
       >
-        Save as CSV
-      </Button> */}
+        {pendingTask ? 'Generating' : 'Save as CSV'}
+      </Button>}
     </Toolbar >
   );
 }

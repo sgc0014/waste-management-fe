@@ -24,15 +24,12 @@ import {
   FETCH_MARKER_FAIL,
   FETCH_MARKER_START,
   FETCH_MORE_WASTE_BIN,
-  FETCH_VSS_DATA_START,
-  FETCH_VSS_DATA_SUCCESS,
   FETCH_ZONE_POLYGON,
   FILTER_FAIL,
   FILTER_REPORT_FAIL,
   FILTER_REPORT_START,
   FILTER_REPORT_SUCCESS,
   FILTER_START,
-  GET_VEHICLE_SCHEDULE,
   REMOVE_FILTER_DATA,
   RESET_FILTER,
   SELECT_FAVORITE,
@@ -43,9 +40,8 @@ import {
   SET_FILTER_TAB_VALUE
 } from './types';
 
-import axios from '../../axiosConfig1';
-import axios3 from '../../axiosConfig3';
 import moment from 'moment';
+import axios from '../../axiosConfig1';
 import { logout } from './authAction';
 
 const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
@@ -240,15 +236,29 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     //   `user/user_live_data/`
     // );
     const endpoint = 'http://150.136.100.81:8000/api/';
-    const userFilterData = await axios.get(
-      endpoint + `user/user_live_data/`
-    );
-
+    const [userFilterData, containerTypeResponse] = await Promise.all([
+      axios.get(
+        endpoint + `user/user_live_data/`
+      ),
+      axios.get(
+        endpoint + `container/allContainerTypeLimitedDashboard/`
+      ),
+    ])
+    console.log('containerTypeResponse', containerTypeResponse)
     let city_list = [],
       zone_list = [],
       vechiles = [],
       locations = [],
-      containers = [];
+      containers = [],
+      containerWeightOptions = [],
+      containerTypeOptions = [],
+      containerTypeData = []
+      ;
+    if (containerTypeResponse?.data?.results) {
+      containerTypeOptions = containerTypeResponse?.data?.results.map(elem => ({ name: elem?.name, value: elem?.name }))
+      // containerWeightOptions = containerTypeResponse?.data?.results.map(elem => ({ name: `${elem?.container_weight}`, value: `${elem?.container_weight}` }))
+      containerTypeData = containerTypeResponse?.data
+    }
 
     if (userFilterData?.data?.city_output) {
       city_list = userFilterData?.data?.city_output.map(elem => elem?.name);
@@ -289,10 +299,14 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         vss_plates: userFilterData?.data?.vss_plates,
         containers,
         containersData: userFilterData?.data?.containers,
+        // containerWeightOptions,
+        containerTypeOptions,
+        containerTypeData
 
       })
     );
   } catch (error) {
+    console.log('error==>', error)
     dispatch(fetchDefaultFail());
     dispatch(logout())
   }
@@ -474,6 +488,177 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
 
   return params;
 };
+export const containerFilterQueryParams = (authState, filterState, noQuery = false) => {
+  const {
+    zones,
+    destinations,
+    vechiles,
+    selectedDate,
+    selectedCity,
+    selectedZone,
+    selectedVechile,
+    selectBinPositionOptions,
+    selectBinColorOptions,
+    selectBinSizeOptions,
+    selectedCapacityOptions,
+    selectedMeasures,
+    group_by,
+    selectedRange,
+    selectLiftStatusOptions,
+    selectLiftTypeOptions,
+    selectedContainers,
+    filterControl: {
+      totalLifts,
+      totalBins,
+      binPosition,
+      binSize,
+      binColor,
+      binCapacity,
+      average,
+      totalVechile,
+      vechilePerformance,
+    },
+    favorite,
+    isFlexible,
+    isDynamicDate,
+    defaultDateTo,
+    defaultDateFrom,
+    dashboardType,
+    containerCapacity,
+    containerWeight,
+    containerStatus,
+    containerType,
+    selectContainerStatusOptions,
+    selectedContainerCapacityOptions,
+    selectBinWeightOptions,
+    selectContainerTypeOptions,
+    selectContainerWeightOptions,
+    containers,
+    containersData,
+    selectPickup,
+    containerTypeOptions
+  } = filterState;
+
+  let queryParams = ({
+    id: favorite ? favorite?._id : undefined,
+    selectedZone: !!selectedZone.length ? selectedZone.join(':') : undefined,
+    selectedCity: !!selectedCity.length ? selectedCity.join(':') : undefined,
+    selectedVechile: !!selectedVechile.length ? selectedVechile.join(':') : undefined,
+    selectBinPositionOptions: !!selectBinPositionOptions.length ? selectBinPositionOptions.join(':') : undefined,
+    selectBinColorOptions: !!selectBinColorOptions.length ? selectBinColorOptions.join(':') : undefined,
+    selectedCapacityOptions: !!selectedCapacityOptions.length ? selectedCapacityOptions.join(':') : undefined,
+    dateFrom: selectedDate?.dateFrom ?? undefined,
+    dateTo: selectedDate?.dateTo ?? undefined,
+    selectedDateName: selectedDate?.name ?? undefined,
+    selectedRangeName: selectedRange?.name ?? undefined,
+    filterDashboardSeparator: true, //property below are dashboard query and above are filter query
+    groupByName: group_by?.name ?? undefined,
+    groupByValue: group_by?.value ?? undefined,
+    selectedMeasures: !!selectedMeasures.length ? selectedMeasures.join(':') : undefined,
+    totalLifts,
+    totalBins,
+    binPosition,
+    binSize,
+    binColor,
+    binCapacity,
+    average,
+    totalVechile,
+    vechilePerformance,
+    isFlexible: isFlexible,
+    isDynamicDate,
+    selectLiftStatusOptions:
+      !!selectLiftStatusOptions.length ? selectLiftStatusOptions.join(':') : undefined,
+    selectLiftTypeOptions:
+      !!selectLiftTypeOptions.length ? selectLiftTypeOptions.join(':') : undefined,
+    selectPickup:
+      !!selectPickup.length ? selectPickup.join(':') : undefined,
+
+    defaultDateTo,
+    defaultDateFrom,
+    dashboardType: dashboardType ? dashboardType : 'truck',
+
+  })
+  const queryString = Object.keys(queryParams)
+    .filter((key) => queryParams[key] !== undefined)
+    .map((key) => key + '=' + queryParams[key])
+    .join('&');
+  let currentURL =
+    window &&
+    window.location.protocol +
+    '//' +
+    window.location.host +
+    window.location.pathname +
+    `?${queryString}`;
+  if (!noQuery) {
+    //update query
+    window.history.pushState({ path: currentURL }, '', currentURL);
+  }
+
+  const finalZone = !!selectedZone.length
+    ? selectedZone.reduce((f, s) => `${f}','${s}`)
+    : undefined;
+
+  const finalCity = !!selectedCity.length
+    ? selectedCity.reduce((f, s) => `${f}','${s}`)
+    : !!destinations.length
+      ? destinations.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+
+  const finalVechile = !!selectedVechile.length
+    ? selectedVechile.reduce((f, s) => `${f}','${s}`)
+    : !!vechiles.length
+      ? vechiles.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+
+  const getSensorId = (array = []) => {
+    return containersData.filter(el => array.includes(el?.container_id)).map(data => {
+      return data?.sensor_id
+    })
+  }
+  const finalContainer = !!selectedContainers.length
+    ? getSensorId(selectedContainers).reduce((f, s) => `${f}','${s}`)
+    : !!containers.length
+      ? getSensorId(containers).reduce((f, s) => `${f}','${s}`)
+      : undefined;
+
+
+  const finalVolume = !!selectContainerWeightOptions.length
+    ? selectContainerWeightOptions.reduce((f, s) => `${f}','${s}`)
+    : undefined;
+  const finalStatus = !!selectContainerStatusOptions.length
+    ? selectContainerStatusOptions.reduce((f, s) => `${f}','${s}`)
+    : undefined;
+  const finalCapacity = !!selectedContainerCapacityOptions.length
+    ? selectedContainerCapacityOptions.reduce((f, s) => `${f}','${s}`)
+    : undefined;
+  const finalContainerType = !!selectContainerTypeOptions.length
+    ? selectContainerTypeOptions.reduce((f, s) => `${f}','${s}`)
+    : !!containerTypeOptions.length
+      ? containerTypeOptions.map(el => el?.name).reduce((f, s) => `${f}','${s}`)
+      : undefined;
+
+  const finalPickup = !!selectPickup.length
+    ? selectPickup.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
+    : undefined;
+  const params = {
+    bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
+    zone_list: finalZone ? "'" + finalZone + "'" : undefined,
+    city_list: finalCity ? "'" + finalCity + "'" : undefined,
+    imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+    plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
+    occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
+    occurence_to: selectedDate?.dateTo ?? '2022-01-01',
+    total_volume: finalVolume ? "'" + finalVolume + "'" : undefined,
+    capacity: finalCapacity ? "'" + finalCapacity + "'" : undefined,
+    // collect_not_collect: finalContainerType ? "'" + finalContainerType + "'" : undefined,
+    container_type: finalContainerType ? "'" + finalContainerType + "'" : "'" + 'SAGAR_TYPE' + "'",
+    status: finalStatus ? "'" + finalStatus + "'" : undefined,
+    group_by: group_by ? group_by?.value : undefined,
+    finalPickup: finalPickup ? "'" + finalPickup + "'" : undefined
+  };
+
+  return params;
+};
 
 export const filterStart = () => async (dispatch, getState) => {
   const filterState = getState().filterReducer;
@@ -651,30 +836,50 @@ export const filterStart = () => async (dispatch, getState) => {
       );
     }
     else {
-
+      const containerQuery = containerFilterQueryParams(authState, filterState)
       const [
         totalResponse,
         statusResponse,
         capacityResponse,
-
+        collectedResponse,
+        pickupReason,
       ] = await Promise.all([
         axios.get(`api/container/total_containers_count`, {
           params: {
-            ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined
+            ...containerQuery,
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined
+
           }
         }),
         axios.get(`api/container/container_status`, {
           params: {
-            ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined
+            ...containerQuery,
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined
+
           }
         }),
         axios.get(`api/container/container_capacity`, {
           params: {
-            ...queryParams,
-            page: 1,
-            offset: 100,
+            ...containerQuery,
+
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined
+          }
+        }),
+        axios.get(`/api/container/collected_not_collected`, {
+          params: {
+            ...containerQuery,
+
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined
+          }
+        }),
+        axios.get(`/api/container/pickup_reason`, {
+          params: {
+            ...containerQuery,
+
             cid: authState?.AuthData?.user_id ?? undefined,
             bin_type: undefined
           }
@@ -682,7 +887,7 @@ export const filterStart = () => async (dispatch, getState) => {
 
       ]);
 
-
+      console.log('pickupReason', pickupReason)
       // filterState?.destinations
       const filteredCity =
         !!filterState?.selectedCity.length && filterState?.cityData.length
@@ -701,6 +906,8 @@ export const filterStart = () => async (dispatch, getState) => {
           totalResponse: totalResponse?.data,
           statusResponse: statusResponse?.data,
           capacityResponse: capacityResponse?.data,
+          collectedResponse: collectedResponse?.data,
+          pickupReason: pickupReason?.data
 
         })
       );
@@ -1080,7 +1287,6 @@ export const favoriteDashboard =
     async (dispatch, getState) => {
       const authState = getState().authReducer;
       const filterState = getState().filterReducer;
-
       dispatch(favoriteDashboardStart());
 
       const { favoriteList, favorite } = filterState;
@@ -1093,6 +1299,33 @@ export const favoriteDashboard =
         let edit = false;
         body['user_id'] = `${authState?.AuthData?.user_id}` ?? undefined;
         body['email'] = authState?.AuthData?.email
+        if (filterState?.selectedDate
+        ) {
+
+
+          if (filterState?.selectedDate?.name?.includes('7')) {
+            body['schedule_type'] = 'LAST_7_DAY'
+
+          } else if (filterState?.selectedDate?.name?.includes('14')) {
+            body['schedule_type'] = 'LAST_14_DAY'
+
+          } else if (filterState?.selectedDate?.name?.includes('30')) {
+            body['schedule_type'] = 'LAST_30_DAY'
+
+          } else if (filterState?.selectedDate?.name?.includes('Exact')) {
+            body['schedule_type'] = 'EXACT_DAY'
+
+
+          } else if (filterState?.selectedDate?.name?.includes('Last Day')) {
+            body['schedule_type'] = 'LAST_DAY'
+
+          }
+          else {
+            body['schedule_type'] = 'LAST_MONTHS'
+
+          }
+
+        }
         if (favData?.type === 'filter') {
           body['power_filter_name'] = favData?.name ?? `Favorite Power Filter ${!!favoriteList.length ? favoriteList?.filter(el => el.type === 'filter').length + 1 : 1}`;
           body['power_filter_value'] = power_filter_value
@@ -1123,6 +1356,7 @@ export const favoriteDashboard =
               email: authState?.AuthData?.email,
               schedule_time: favData?.schedule_time,
               is_enable: favData?.is_enable,
+              schedule_type: body?.schedule_type,
               ...queryParams
             }
           );

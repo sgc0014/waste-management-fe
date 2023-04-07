@@ -18,6 +18,7 @@ import axios1 from '../../../axiosConfig1';
 import { ToastContainer, toast } from 'react-toastify';
 import { useSelector } from 'react-redux';
 import { translate } from './../../../helpers/common';
+import moment from 'moment';
 
 
 
@@ -124,7 +125,8 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
   detailedReports,
   type: reportType,
   altEvent = false,
-  headers = []
+  headers = [],
+  allowAll = false
 }) {
   const { group_by } = useSelector(state => state.filterReducer)
 
@@ -221,8 +223,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
     const finalQuery = {
       ...filterQueryParams,
       event_ids: (reportType !== 'summary' && finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
-      export: allEvents ? 'queue' : undefined,
-      offset: allEvents ? 500 : rows.length >= 500 ? 500 : rows.length,
+      offset: allEvents ? allowAll && type === 'csv' ? 6000 : 500 : rows.length >= 500 ? 500 : rows.length,
       type: 'email',
       file_format: type,
       email,
@@ -242,7 +243,13 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
           '/api/export_docs_v2'
         ,
         {
-          ...finalQuery
+          ...finalQuery,
+          occurence_from
+            :
+            allowAll && allEvents && type === 'csv' ? moment().subtract(1, 'days').format('YYYY-MM-DD') : finalQuery?.occurence_from,
+          occurence_to
+            :
+            allowAll && allEvents && type === 'csv' ? moment().format('YYYY-MM-DD') : finalQuery?.occurence_to,
         }
       )
       .then((res) => {

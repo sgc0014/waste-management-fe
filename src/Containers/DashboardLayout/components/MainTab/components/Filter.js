@@ -27,13 +27,18 @@ function Filter({ expand, toggleExpand,
   setStateDashboardType,
   handleFilter,
   stateSelectedContainer,
-  setSelectedContainer
-}) {
+  setSelectedContainer,
+  stateSelectedContainerMeasures,
+  setStateSelectedContainerMeasures,
+  stateSelectedPickup, setSelectedPickup,
 
+}) {
   const dispatch = useDispatch()
   const { selectedCity, selectedZone, selectedVechile, selectedRange, selectedDate, selectedMeasures,
     isFlexible, isDynamicDate,
-    dashboardType
+    dashboardType,
+    selectedContainerMeasures,
+    selectPickup
   } = useSelector((state) => state.filterReducer);
 
   const router = useLocation()
@@ -76,7 +81,17 @@ function Filter({ expand, toggleExpand,
     setStateDashboardType(dashboardType)
   }, [dashboardType])
 
+  useEffect(() => {
+    setStateSelectedContainerMeasures(selectedContainerMeasures ?? [])
 
+  }, [selectedContainerMeasures])
+  useEffect(() => {
+   setSelectedPickup(selectPickup)
+
+  }, [selectPickup])
+
+
+  console.log('stateDashboardType', stateDashboardType)
 
   const handleReset = () => {
     setSelectedCity([])
@@ -131,6 +146,10 @@ function Filter({ expand, toggleExpand,
         handleFilter={handleFilter}
         stateSelectedContainer={stateSelectedContainer}
         setSelectedContainer={setSelectedContainer}
+        stateSelectedContainerMeasures={stateSelectedContainerMeasures}
+        setStateSelectedContainerMeasures={setStateSelectedContainerMeasures}
+  stateSelectedPickup={stateSelectedPickup} setSelectedPickup={setSelectedPickup}
+
       />
       <Divider className={styles.divider} />
 
