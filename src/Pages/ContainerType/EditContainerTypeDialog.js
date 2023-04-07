@@ -145,7 +145,7 @@ export const EditContainerTypeDialog = (props) => {
               <div className="row">
                 <div className="col-lg-6">
                   <div className="mb-3">
-                    <label className="form-label" for="">
+                    <label className="form-label" >
                       Container Type Name{" "}
                       <span className="require-star">*</span>{" "}
                     </label>
@@ -165,7 +165,7 @@ export const EditContainerTypeDialog = (props) => {
                 <div className="row">
                   <div className="col-lg-6">
                     <div className="mb-3">
-                      <label className="form-label" for="">
+                      <label className="form-label" >
                         Container Position{" "}
                         <span className="require-star">*</span>{" "}
                       </label>
@@ -220,7 +220,7 @@ export const EditContainerTypeDialog = (props) => {
                 <div className="row">
                   {/* <div className="col-lg-6">
                     <div className="my-3">
-                      <label className="form-label" for="">
+                      <label className="form-label" >
                         Container Capacity
                         <span className="require-star">*</span>{" "}
                       </label>
@@ -240,7 +240,7 @@ export const EditContainerTypeDialog = (props) => {
 
                   <div className="col-lg-6">
                     <div className="my-3">
-                      <label className="form-label" for="">
+                      <label className="form-label" >
                         Container Height(Meter)
                         <span className="require-star">*</span>{" "}
                       </label>
@@ -261,7 +261,7 @@ export const EditContainerTypeDialog = (props) => {
                 <div className="row">
                   <div className="col-lg-6">
                     <div className="my-3">
-                      <label className="form-label" for="">
+                      <label className="form-label" >
                         Container Volume(Liter)
                         <span className="require-star">*</span>{" "}
                       </label>
@@ -280,7 +280,7 @@ export const EditContainerTypeDialog = (props) => {
                   </div>
                   <div className="col-lg-6">
                     <div className="my-3">
-                      <label className="form-label" for="">
+                      <label className="form-label" >
                         Container Weight(Kilograms )
                         <span className="require-star">*</span>{" "}
                       </label>
@@ -300,7 +300,7 @@ export const EditContainerTypeDialog = (props) => {
                 </div>
                 <div className="col-lg-12">
                   <div className="mb-3">
-                    <label className="form-label" for="">
+                    <label className="form-label" >
                       Description{" "}
                     </label>
                     <div className="form-floating">
@@ -314,7 +314,7 @@ export const EditContainerTypeDialog = (props) => {
                           onHandleChange(e?.target?.name, e?.target?.value)
                         }
                       ></textarea>
-                      <label for="floatingTextarea2"></label>
+                      <label htmlFor="floatingTextarea2"></label>
                     </div>
                   </div>
                 </div>

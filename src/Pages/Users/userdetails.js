@@ -230,7 +230,7 @@ const UserDetails = () => {
                         <p>{singleUser?.first_name?.charAt(0).toUpperCase()}</p>
                         {/* <img src={userprofile} /> */}
                         <div className="profile_edit_img">
-                          <label for="edit">
+                          <label htmlFor="edit">
                             <img src={pencil} alt="pencilIcon" />
                           </label>
                           <Form.Check type="file" id="edit" />
@@ -620,7 +620,7 @@ const UserDetails = () => {
                                     <Row>
                                       <Col lg={12}>
                                         <div className="security-options-heading">
-                                          <label className="form-label" for="">
+                                          <label className="form-label" >
                                             Login Sessions
                                           </label>
                                         </div>
@@ -663,7 +663,7 @@ const UserDetails = () => {
                                         <div className="events">
                                           <div className="e_heading">
                                             <div className="security-options-heading">
-                                              <label className="form-label" for="">
+                                              <label className="form-label" >
                                                 Events
                                               </label>
                                             </div>
