@@ -85,7 +85,7 @@ function MainTab({ toggleExpand, expand,
 
 
 
-  const favoriteSelected = favorite && favorite.type === 'filter'
+  const favoriteSelected = favorite
   return (
     <Box display={"flex"} flexDirection={"column"} gridgap={"26px"}>
       <Box display={"flex"} justifyContent={"center"} gridgap={"32px"}>
