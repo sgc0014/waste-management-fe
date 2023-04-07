@@ -917,7 +917,7 @@ function Drivers(props) {
                                         ? "primary-checked-color"
                                         : "primary-default-color"
                                     }
-                                    for="email_primary"
+                                    htmlFor="email_primary"
                                     onClick={() => setPrimaryInvited("email")}
                                     defaultChecked={primaryInvited === "email"}
                                   >
@@ -961,7 +961,7 @@ function Drivers(props) {
                                         ? "primary-checked-color"
                                         : "primary-default-color"
                                     }
-                                    for="phone_primary"
+                                    htmlFor="phone_primary"
                                     onClick={() =>
                                       setPrimaryInvited("phone_no")
                                     }

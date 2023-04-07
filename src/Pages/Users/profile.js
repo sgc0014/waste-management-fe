@@ -338,7 +338,7 @@ const Profile = (props) => {
                         />
                         {/* <img src ={avatar}/> */}
                         <div className="profile_edit_img">
-                          <label for="edit">
+                          <label htmlFor="edit">
                             <img src={pencil} alt="pencilIcon" />
                           </label>
                           <Form.Check
@@ -1626,7 +1626,7 @@ const Profile = (props) => {
                                     <Row>
                                       <Col lg={12}>
                                         <div className="security-options-heading">
-                                          <label className="form-label" for="">
+                                          <label className="form-label" >
                                             Login Sessions
                                           </label>
                                         </div>
@@ -1672,7 +1672,7 @@ const Profile = (props) => {
                                         <div className="events">
                                           <div className="e_heading">
                                             <div className="security-options-heading">
-                                              <label className="form-label" for="">
+                                              <label className="form-label" >
                                                 Events
                                               </label>
                                             </div>

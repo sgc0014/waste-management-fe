@@ -243,7 +243,7 @@ export const AddDriver = ({ setShowPopup }) => {
                         ? "primary-checked-color"
                         : "primary-default-color"
                     }
-                    for="email_primary"
+                    htmlFor="email_primary"
                     onClick={() =>
                       setDriverData({
                         ...DriverData,
@@ -287,7 +287,7 @@ export const AddDriver = ({ setShowPopup }) => {
                         ? "primary-checked-color"
                         : "primary-default-color"
                     }
-                    for="phone_primary"
+                    htmlFor="phone_primary"
                     onClick={() =>
                       setDriverData({
                         ...DriverData,

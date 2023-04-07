@@ -22,7 +22,7 @@ export const ViewContainerTypeDialog= (props)=>{
                 <div className="row">
                   <div className="col-lg-6">
                     <div className="mb-3">
-                      <label className="form-label" for="">
+                      <label className="form-label" >
                         Container Type Name{" "}
                         <span className="require-star">*</span>{" "}
                       </label>
@@ -39,7 +39,7 @@ export const ViewContainerTypeDialog= (props)=>{
                   </div>
                   <div className="col-lg-6">
                     <div className="mb-3">
-                      <label className="form-label" for="">
+                      <label className="form-label" >
                         Container Position{" "}
                         <span className="require-star">*</span>{" "}
                       </label>
@@ -58,7 +58,7 @@ export const ViewContainerTypeDialog= (props)=>{
                   <div className="row">
                     {/* <div className="col-lg-6">
                       <div className="mb-3">
-                        <label className="form-label" for="">
+                        <label className="form-label" >
                           Container Capacity
                         </label>
                         <input
@@ -74,7 +74,7 @@ export const ViewContainerTypeDialog= (props)=>{
                     </div> */}
                     <div className="col-lg-6">
                       <div className="mb-3">
-                        <label className="form-label" for="">
+                        <label className="form-label" >
                           Container Shape{" "}
                           <span className="require-star">*</span>{" "}
                         </label>
@@ -95,7 +95,7 @@ export const ViewContainerTypeDialog= (props)=>{
                   <div className="row">
                     <div className="col-lg-6">
                       <div className="mb-3">
-                        <label className="form-label" for="">
+                        <label className="form-label" >
                           Manufacture
                           <span className="require-star">*</span>{" "}
                         </label>
@@ -115,7 +115,7 @@ export const ViewContainerTypeDialog= (props)=>{
                     </div>
                     <div className="col-lg-6">
                       <div className="mb-3">
-                        <label className="form-label" for="">
+                        <label className="form-label" >
                           Container Height(Meter)
                           <span className="require-star">*</span>{" "}
                         </label>
@@ -134,7 +134,7 @@ export const ViewContainerTypeDialog= (props)=>{
                   <div className="row">
                     <div className="col-lg-6">
                       <div className="mb-3">
-                        <label className="form-label" for="">
+                        <label className="form-label" >
                           Container Volume(Liter)
                           <span className="require-star">*</span>{" "}
                         </label>
@@ -151,7 +151,7 @@ export const ViewContainerTypeDialog= (props)=>{
                     </div>
                     <div className="col-lg-6">
                       <div className="mb-3">
-                        <label className="form-label" for="">
+                        <label className="form-label" >
                           Container Weight(Kilograms )
                           <span className="require-star">*</span>{" "}
                         </label>
@@ -169,7 +169,7 @@ export const ViewContainerTypeDialog= (props)=>{
                   </div>
                   <div className="col-lg-12">
                     <div className="mb-3">
-                      <label className="form-label" for="">
+                      <label className="form-label" >
                         Description{" "}
                       </label>
                       <div className="form-floating">
@@ -180,7 +180,7 @@ export const ViewContainerTypeDialog= (props)=>{
                           value={props?.singleContainerType?.description}
                           readOnly
                         ></textarea>
-                        <label for="floatingTextarea2"></label>
+                        <label htmlFor="floatingTextarea2"></label>
                       </div>
                     </div>
                   </div>
