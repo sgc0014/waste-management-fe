@@ -54,6 +54,7 @@ import { CustomizedButton } from "../../Components";
 import validator from "validator";
 import { Switch } from "@mui/material";
 import { AddDriver } from "./AddDriver";
+import { CurrencyInput } from "../../Components/Currency";
 let PageSize = 10;
 
 function Drivers(props) {
@@ -278,7 +279,7 @@ function Drivers(props) {
   };
 
   useEffect(() => {
-    Vehicles.length>0 && setVehicleData(Vehicles);
+    Vehicles.length > 0 && setVehicleData(Vehicles);
   }, [Vehicles]);
 
   useEffect(() => {
@@ -317,6 +318,7 @@ function Drivers(props) {
           });
         });
       DriverData.customer = tempcustomers;
+      DriverData.currency = singleDriver?.currency;
       setEditDriverCustomer(tempcustomers);
       setDriverData({ ...DriverData });
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -339,6 +341,7 @@ function Drivers(props) {
     work_status: "Off Work",
     vehicle: [],
     customer: [],
+    currency: ""
   });
 
   // const createDriver = (ButtonType) => {
@@ -1366,15 +1369,31 @@ function Drivers(props) {
                 <Col lg={6}>
                   <Form.Group className="mb-3" controlId="">
                     <Form.Label>{translate("Hourly_Cost")}</Form.Label>
-                    <Form.Control
-                      type="number"
-                      placeholder={translate("Hourly_Cost_Here")}
-                      value={DriverData.hourly_cost || ""}
-                      onChange={(e) =>{
-                        DriverData.hourly_cost = e.target.value;
-                        setDriverData({ ...DriverData });
-                      }}
-                    />
+                    <div className="d-flex">
+                      <Col lg={6}>
+                        <Form.Control
+                          type="number"
+                          placeholder={translate("Hourly_Cost_Here")}
+                          value={DriverData.hourly_cost || ""}
+                          onChange={(e) => {
+                            DriverData.hourly_cost = Number.parseFloat(e.target.value);
+                            setDriverData({ ...DriverData });
+                          }}
+                          readOnly={viewAction}
+                        />
+                      </Col>
+                      <Col lg={1} />
+                      <Col lg={5}>
+                        <CurrencyInput
+                          currency={DriverData?.currency}
+                          setCurrency={(key, value) => {
+                            DriverData.currency = value;
+                            setDriverData({ ...DriverData });
+                          }}
+                          disabled={viewAction}
+                        />
+                      </Col>
+                    </div>
                   </Form.Group>
                 </Col>
                 <Row>
