@@ -195,6 +195,7 @@ function Drivers(props) {
       EditDriverCustomer?.map((data) => tempCusomer.push(data.id));
     }
     DriverData["customer"] = tempCusomer;
+    DriverData["login_type"]=singleDriver?.login_type;
     // if (tempCusomer.length) {
     //   DriverData.customer = tempCusomer;
     // }
@@ -319,6 +320,7 @@ function Drivers(props) {
         });
       DriverData.customer = tempcustomers;
       DriverData.currency = singleDriver?.currency;
+      DriverData.hourly_cost = singleDriver?.hourly_cost;
       setEditDriverCustomer(tempcustomers);
       setDriverData({ ...DriverData });
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -341,7 +343,8 @@ function Drivers(props) {
     work_status: "Off Work",
     vehicle: [],
     customer: [],
-    currency: ""
+    currency: "",
+    hourly_cost:undefined
   });
 
   // const createDriver = (ButtonType) => {
@@ -1371,6 +1374,7 @@ function Drivers(props) {
                     <Form.Label>{translate("Hourly_Cost")}</Form.Label>
                     <div className="d-flex">
                       <Col lg={6}>
+                        {console.log("===>",DriverData)}
                         <Form.Control
                           type="number"
                           placeholder={translate("Hourly_Cost_Here")}

@@ -15,6 +15,7 @@ import { CurrencyInput } from "../../Components/Currency";
 export const AddContainerDialog = (props) => {
   const [coords, setCoords] = useState({});
   const [form, setForm] = useState({
+    container_name:"",
     container_id: "",
     sensor_id: "",
     container_type: null,
@@ -255,7 +256,7 @@ export const AddContainerDialog = (props) => {
                   <div className="mb-3">
                     <label className="form-label">
                       {translate("Container_Name")}
-                      <span className="require-star"></span>
+                      <span className="require-star">*</span>
                     </label>
                     <input
                       placeholder=""

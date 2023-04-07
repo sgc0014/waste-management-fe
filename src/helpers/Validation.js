@@ -203,6 +203,7 @@ export const validateContainerTypeDetails = (containerTypeProps) => {
 
 export const validateContainerDetails = (containerProps) => {
   const {
+    container_name,
     container_id,
     sensor_id,
     container_type,
@@ -213,7 +214,11 @@ export const validateContainerDetails = (containerProps) => {
     // address,
     // collection_day,
   } = containerProps;
-  if (container_id === "") {
+  if (!container_name) {
+    toast.error("Please enter container name");
+    return false;
+  }
+  if (!container_id) {
     toast.error("Please enter container ID");
     return false;
   }
@@ -221,7 +226,7 @@ export const validateContainerDetails = (containerProps) => {
     toast.error("Please select container type");
     return false;
   }
-  if (sensor_id === "") {
+  if (!sensor_id) {
     toast.error("Please enter container sensor ID");
     return false;
   }
