@@ -1,3 +1,6 @@
+import { CurrencyInput } from "../../Components/Currency";
+import { translate } from "../../helpers/common";
+
 export const ViewContainerTypeDialog= (props)=>{
     return (
       <div
@@ -22,7 +25,7 @@ export const ViewContainerTypeDialog= (props)=>{
                 <div className="row">
                   <div className="col-lg-6">
                     <div className="mb-3">
-                      <label className="form-label" >
+                      <label className="form-label">
                         Container Type Name{" "}
                         <span className="require-star">*</span>{" "}
                       </label>
@@ -39,7 +42,7 @@ export const ViewContainerTypeDialog= (props)=>{
                   </div>
                   <div className="col-lg-6">
                     <div className="mb-3">
-                      <label className="form-label" >
+                      <label className="form-label">
                         Container Position{" "}
                         <span className="require-star">*</span>{" "}
                       </label>
@@ -74,7 +77,7 @@ export const ViewContainerTypeDialog= (props)=>{
                     </div> */}
                     <div className="col-lg-6">
                       <div className="mb-3">
-                        <label className="form-label" >
+                        <label className="form-label">
                           Container Shape{" "}
                           <span className="require-star">*</span>{" "}
                         </label>
@@ -95,7 +98,7 @@ export const ViewContainerTypeDialog= (props)=>{
                   <div className="row">
                     <div className="col-lg-6">
                       <div className="mb-3">
-                        <label className="form-label" >
+                        <label className="form-label">
                           Manufacture
                           <span className="require-star">*</span>{" "}
                         </label>
@@ -115,7 +118,7 @@ export const ViewContainerTypeDialog= (props)=>{
                     </div>
                     <div className="col-lg-6">
                       <div className="mb-3">
-                        <label className="form-label" >
+                        <label className="form-label">
                           Container Height(Meter)
                           <span className="require-star">*</span>{" "}
                         </label>
@@ -130,11 +133,38 @@ export const ViewContainerTypeDialog= (props)=>{
                         />
                       </div>
                     </div>
+                    <div className="col-lg-6">
+                      <div className="mb-3">
+                        <label className="form-label">
+                          {translate("Collection_Cost")}
+                          <span className="require-star"></span>
+                        </label>
+                        <div className="d-flex">
+                          <div className="col-lg-6">
+                            <input
+                              placeholder=""
+                              type="number"
+                              name="collection_cost"
+                              className="form-control"
+                              value={props?.singleContainerType?.collection_cost}
+                              readonly=""
+                            />
+                          </div>
+                          <div className="col-lg-1"></div>
+                          <div className="col-lg-5">
+                            <CurrencyInput
+                              currency={props?.singleContainerType?.currency}
+                              disabled={true}
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </div>
                   <div className="row">
                     <div className="col-lg-6">
                       <div className="mb-3">
-                        <label className="form-label" >
+                        <label className="form-label">
                           Container Volume(Liter)
                           <span className="require-star">*</span>{" "}
                         </label>
@@ -151,7 +181,7 @@ export const ViewContainerTypeDialog= (props)=>{
                     </div>
                     <div className="col-lg-6">
                       <div className="mb-3">
-                        <label className="form-label" >
+                        <label className="form-label">
                           Container Weight(Kilograms )
                           <span className="require-star">*</span>{" "}
                         </label>
@@ -169,9 +199,7 @@ export const ViewContainerTypeDialog= (props)=>{
                   </div>
                   <div className="col-lg-12">
                     <div className="mb-3">
-                      <label className="form-label" >
-                        Description{" "}
-                      </label>
+                      <label className="form-label">Description </label>
                       <div className="form-floating">
                         <textarea
                           placeholder="Short Description Here (50 words)"
