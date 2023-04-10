@@ -36,7 +36,7 @@ pipeline {
         stage('BuildServer'){
         steps{
             script {
-                sshagent(['genio-oci-credentials']) {
+                sshagent(['genio-oci-credentials-Pre-QA-test']) {
             try{
                 
                 sh 'ssh -o StrictHostKeyChecking=no ubuntu@132.145.186.226 sudo docker container stop waste_mgmt_fe_container'
