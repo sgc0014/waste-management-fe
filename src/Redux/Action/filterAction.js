@@ -410,7 +410,6 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     : !!destinations.length
       ? destinations.reduce((f, s) => `${f}','${s}`)
       : undefined;
-
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
     : !!vechiles.length
