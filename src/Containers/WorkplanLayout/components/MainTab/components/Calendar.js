@@ -218,6 +218,14 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
       }
     }))
   };
+  const handleChangeType = (event) => {
+    dispatch(setWorkplanAllFilter({
+      start_time: {
+        ...start_time,
+        type: event.target.value
+      }
+    }))
+  };
   const handleChangeDay = (event) => {
     dispatch(setWorkplanAllFilter({
       period: event.target.value
@@ -437,7 +445,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                   <Select
                     value={start_time?.type}
 
-                    onChange={handleChangeMin}
+                    onChange={handleChangeType}
                     disablePortal
                     IconComponent={KeyboardArrowDownIcon}
                     style={{ height: '35px' }}
