@@ -167,33 +167,60 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
   try {
     dispatch(fetchMarkerStart())
     const queryParams = filterQueryParams(authState, filterState);
+    if (filterState.dashboardType === 'truck') {
+      const { data } = await axios.get(`api/map_list`, {
+        params: {
+          ...queryParams,
+          page: 1,
+          offset: 9999999,
+          cid: authState?.AuthData?.user_id ?? undefined,
+          city_list: cityData?.CITY,
 
-    const { data } = await axios.get(`api/map_list`, {
-      params: {
-        ...queryParams,
-        page: 1,
-        offset: 9999999,
-        cid: authState?.AuthData?.user_id ?? undefined,
-        city_list: cityData?.CITY,
+        }
+      })
 
+      const uniqData = uniqBy(data.filter((el) => el?.GPSLAT !== 0 && el?.GPSLAT !== '0' && el?.GPSLAT !== null)
+        .map((el) => {
+          return { ...el, lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) };
+        }), 'EVENT_ID')
+      if (cb) {
+
+        cb(uniqData, cityData)
       }
-    })
-
-    const uniqData = uniqBy(data.filter((el) => el?.GPSLAT !== 0 && el?.GPSLAT !== '0' && el?.GPSLAT !== null)
-      .map((el) => {
-        return { ...el, lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) };
-      }), 'EVENT_ID')
 
 
-    if (cb) {
+      dispatch(
+        fetchMarkerSuccess(uniqData)
+      )
 
-      cb(uniqData, cityData)
+    } else {
+      const { data } = await axios.get(`api/container/container_over_partition`, {
+        params: {
+          ...queryParams,
+          page: 1,
+          offset: 9999999,
+          cid: authState?.AuthData?.user_id ?? undefined,
+          city_list: "'" + cityData?.CITY + "'",
+
+        }
+      })
+
+      const uniqData = uniqBy(data.filter((el) => el?.CONTAINER_LAT !== 0 && el?.CONTAINER_LAT !== '0' && el?.CONTAINER_LAT !== null)
+        .map((el) => {
+          return { ...el, lat: Number(el?.CONTAINER_LAT), lng: Number(el?.CONTAINER_LNG) };
+        }), 'ID')
+      if (cb) {
+
+        cb(uniqData, cityData)
+      }
+
+
+      dispatch(
+        fetchMarkerSuccess(uniqData)
+      )
     }
 
 
-    dispatch(
-      fetchMarkerSuccess(uniqData)
-    )
 
   }
   catch (error) {
@@ -676,6 +703,22 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
   return params;
 };
 
+
+const santizeMapData = (arrayToSanitize) => {
+  const array = [{ lat: "31.729939350000002", lng: "35.06660631082383" }, { lat: "31.8768863", lng: "34.7382974" }, { lat: "29.5569348", lng: "34.9497949" }, { lat: "31.9085744", lng: "35.0069297" }]
+
+  const randomNumber = Math.floor(Math.random() * ((array.length - 1) - 0 + 1) + 0)
+  return arrayToSanitize.filter((el) => el?.GPSLAT_POLYGON !== 0)
+    .map((el) => {
+      if (el?.GPSLAT_POLYGON !== null) {
+        return { ...el, lat: Number(el?.GPSLAT_POLYGON), lng: Number(el?.GPSLNG_POLYGON) };
+      }
+
+      const latLngData = array[randomNumber]
+
+      return { ...el, lat: Number(latLngData?.lat), lng: Number(latLngData?.lng), GPSLAT_POLYGON: Number(latLngData?.lat), GPSLNG_POLYGON: Number(latLngData?.lng) };
+    })
+}
 export const filterStart = () => async (dispatch, getState) => {
   const filterState = getState().filterReducer;
   const authState = getState().authReducer;
@@ -802,17 +845,8 @@ export const filterStart = () => async (dispatch, getState) => {
 
       const array = [{ lat: "31.729939350000002", lng: "35.06660631082383" }, { lat: "31.8768863", lng: "34.7382974" }, { lat: "29.5569348", lng: "34.9497949" }, { lat: "31.9085744", lng: "35.0069297" }]
       const randomNumber = Math.floor(Math.random() * ((array.length - 1) - 0 + 1) + 0)
-      const finalData = mapResponse?.data.filter((el) => el?.GPSLAT_POLYGON !== 0)
-        .map((el) => {
-          if (el?.GPSLAT_POLYGON !== null) {
-            return { ...el, lat: Number(el?.GPSLAT_POLYGON), lng: Number(el?.GPSLNG_POLYGON) };
-          }
+      const finalData = santizeMapData(mapResponse?.data)
 
-          const latLngData = array[randomNumber]
-          console.log('latLngData', latLngData, Number(latLngData?.lat), randomNumber)
-
-          return { ...el, lat: Number(latLngData?.lat), lng: Number(latLngData?.lng), GPSLAT_POLYGON: Number(latLngData?.lat), GPSLNG_POLYGON: Number(latLngData?.lng) };
-        })
 
       dispatch(fetchMapCluster(finalData));
 
@@ -859,6 +893,7 @@ export const filterStart = () => async (dispatch, getState) => {
         capacityResponse,
         collectedResponse,
         pickupReason,
+        containerMapResponse
       ] = await Promise.all([
         axios.get(`api/container/total_containers_count`, {
           params: {
@@ -900,6 +935,14 @@ export const filterStart = () => async (dispatch, getState) => {
             bin_type: undefined
           }
         }),
+        axios.get(`/api/container/container_lat_lng`, {
+          params: {
+            ...containerQuery,
+
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined
+          }
+        }),
 
       ]);
 
@@ -916,6 +959,10 @@ export const filterStart = () => async (dispatch, getState) => {
         : [];
 
       dispatch(fetchCity(cityPolygon));
+      const finalData = santizeMapData(containerMapResponse?.data)
+
+
+      dispatch(fetchMapCluster(finalData));
 
       dispatch(
         fetchBinDataCountSuccess({
@@ -923,7 +970,8 @@ export const filterStart = () => async (dispatch, getState) => {
           statusResponse: statusResponse?.data,
           capacityResponse: capacityResponse?.data,
           collectedResponse: collectedResponse?.data,
-          pickupReason: pickupReason?.data
+          pickupReason: pickupReason?.data,
+          containerMapResponse: containerMapResponse?.data
 
         })
       );
