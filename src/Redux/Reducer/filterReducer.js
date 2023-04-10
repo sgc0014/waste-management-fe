@@ -408,6 +408,7 @@ const initialState = {
   statusResponse: [],
   capacityResponse: [],
   pickupReason: [],
+  containerMapResponse:[],
   containerReport: {
     detailed: {
       count: 0,
