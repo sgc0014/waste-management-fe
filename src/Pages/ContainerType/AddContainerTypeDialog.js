@@ -17,6 +17,7 @@ import {
 } from "../../API/Container/ContainerType";
 import { toast } from "react-toastify";
 import { validateContainerTypeDetails } from "../../helpers/Validation";
+import { CurrencyInput } from "../../Components/Currency";
 
 export const AddContainerTypeDialog = (props) => {
   const dispatch = useDispatch();
@@ -183,7 +184,7 @@ export const AddContainerTypeDialog = (props) => {
                 <div className="row">
                   <div className="col-lg-6">
                     <div className="mb-3">
-                      <label className="form-label" >
+                      <label className="form-label">
                         Container Type Name{" "}
                         <span className="require-star">*</span>{" "}
                       </label>
@@ -269,7 +270,7 @@ export const AddContainerTypeDialog = (props) => {
 
                   <div className="col-lg-6">
                     <div className="my-3">
-                      <label className="form-label" >
+                      <label className="form-label">
                         Container Height(Meter)
                         <span className="require-star">*</span>{" "}
                       </label>
@@ -287,11 +288,47 @@ export const AddContainerTypeDialog = (props) => {
                       />
                     </div>
                   </div>
+                  <div className="col-lg-6">
+                    <div className="mb-3">
+                      <label className="form-label">
+                        {translate("Collection_Cost")}
+                        <span className="require-star"></span>
+                      </label>
+                      <div className="d-flex">
+                        <div className="col-lg-6">
+                          <input
+                            placeholder=""
+                            type="number"
+                            name="collection_cost"
+                            id=""
+                            className="form-control"
+                            value={form?.collection_cost}
+                            onChange={(e) =>
+                              onHandleChange(
+                                e.target.name,
+                                Number.parseFloat(e.target.value)
+                              )
+                            }
+                          />
+                        </div>
+                        <div className="col-lg-1"></div>
+                        <div className="col-lg-5">
+                          <CurrencyInput
+                            currency={form?.currency}
+                            setCurrency={(key, value) =>
+                              onHandleChange(key, value)
+                            }
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
+
                 <div className="row">
                   <div className="col-lg-6">
                     <div className="my-3">
-                      <label className="form-label" >
+                      <label className="form-label">
                         Container Volume(Liter)
                       </label>
                       <input
@@ -309,7 +346,7 @@ export const AddContainerTypeDialog = (props) => {
                   </div>
                   <div className="col-lg-6">
                     <div className="my-3">
-                      <label className="form-label" >
+                      <label className="form-label">
                         Container Weight(Kilograms)
                       </label>
                       <input
@@ -328,9 +365,7 @@ export const AddContainerTypeDialog = (props) => {
                 </div>
                 <div className="col-lg-12">
                   <div className="mb-3">
-                    <label className="form-label" >
-                      Description{" "}
-                    </label>
+                    <label className="form-label">Description </label>
                     <div className="form-floating">
                       <textarea
                         placeholder="Short Description Here (50 words)"

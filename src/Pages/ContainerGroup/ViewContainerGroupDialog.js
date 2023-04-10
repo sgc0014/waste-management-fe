@@ -1,4 +1,6 @@
+import { CurrencyInput } from "../../Components/Currency";
 import { CheckIsItAccessible } from "../../Helper";
+import { translate } from "../../helpers/common";
 
 export const ViewContainerGroupDialog = (props) => {
   return (
@@ -22,9 +24,9 @@ export const ViewContainerGroupDialog = (props) => {
           <div className="modal-body">
             <form className="">
               <div className="row">
-                <div className="col-lg-12">
+                <div className="col-lg-6">
                   <div className="mb-3">
-                    <label className="form-label" >
+                    <label className="form-label">
                       Container Group Name{" "}
                       <span className="require-star">*</span>{" "}
                     </label>
@@ -36,6 +38,33 @@ export const ViewContainerGroupDialog = (props) => {
                       value={props?.singleContainerGroup?.name}
                       readOnly={true}
                     />
+                  </div>
+                </div>
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label">
+                      {translate("Collection_Cost")}
+                      <span className="require-star"></span>
+                    </label>
+                    <div className="d-flex">
+                      <div className="col-lg-6">
+                        <input
+                          placeholder=""
+                          type="number"
+                          name="collection_cost"
+                          className="form-control"
+                          value={props?.singleContainerGroup?.collection_cost}
+                          readonly=""
+                        />
+                      </div>
+                      <div className="col-lg-1"></div>
+                      <div className="col-lg-5">
+                        <CurrencyInput
+                          currency={props?.singleContainerGroup?.currency}
+                          disabled={true}
+                        />
+                      </div>
+                    </div>
                   </div>
                 </div>
                 <div className="col-lg-12">
@@ -56,9 +85,7 @@ export const ViewContainerGroupDialog = (props) => {
                 </div>
                 <div className="col-lg-12">
                   <div className="mb-3">
-                    <label className="form-label" >
-                      Description{" "}
-                    </label>
+                    <label className="form-label">Description </label>
                     <div className="form-floating">
                       <textarea
                         placeholder="Short Description Here (50 words)"
@@ -75,7 +102,7 @@ export const ViewContainerGroupDialog = (props) => {
                 <br />
                 <div className="hide-option-preview col-lg-12">
                   <div className="mb-3 zone-type-created add-location-field">
-                    <label className="form-label" >
+                    <label className="form-label">
                       Select Workplan<span className="require-star">*</span>{" "}
                     </label>
                     <div className="CustomMultiSelect_custom_select_box__Dw+CY">
