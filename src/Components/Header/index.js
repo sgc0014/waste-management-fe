@@ -27,18 +27,27 @@ const Header = () => {
     );
   };
   const PlacesArray = [
-    "Location",
-    "Location Type",
-    "Location Group",
-    "zones",
-    "Zone Type",
-    "Zone Group",
+    translate("Location"),
+    translate("Location_Type"),
+    translate("Location_Group"),
+    translate("zones"),
+    translate("Zone_Type"),
+    translate("Zone_Group"),
   ];
-  const CustomersArray = ["Customers", "Customertypes"];
-  const FleetsArray = ["Vehicles", "Vehiclegroups", "Drivers"];
+  const CustomersArray = [translate("Customer"), translate("Customer_Types")];
+  const FleetsArray = [
+    translate("Vehicles"),
+    translate("Vehicle_Group"),
+    translate("Driver"),
+  ];
   const ObjectsArray = ["Objects", "Object"];
-  const CitiesArray = ["Cities"];
+  const CitiesArray = [translate("Cities")];
   const UsersArray = ["Users", "Roles"];
+  const containersArray = [
+    translate("Container"),
+    translate("Container_Type"),
+    translate("Container_Group"),
+  ];
   const AdminDashArray = ["Admin"];
 
   const countSlashes = windowsFullPath.count("/");
@@ -59,6 +68,22 @@ const Header = () => {
     FirstheaderButton = { title: "Zone_Types", url: "/zonetypes" };
     SecondheaderButton = { title: "Zone_Groups", url: "/zonegroups" };
   }
+
+  if (window.location.pathname === "/container") {
+    placesType = translate("Container");
+    FirstheaderButton = { title: "Container", url: "/container" };
+  }
+
+  if (window.location.pathname === "/containerType") {
+    placesType = translate("Container_Type");
+    FirstheaderButton = { title: "Container_Type", url: "/containerType" };
+  }
+
+  if (window.location.pathname === "/containerGroup") {
+    placesType = translate("Container_Group");
+    FirstheaderButton = { title: "Container_Group", url: "/containerGroup" };
+  }
+
   if (window.location.pathname === "/location") {
     placesType = translate("Location");
     FirstheaderButton = { title: "Location_Types", url: "/locationtypes" };
@@ -94,21 +119,34 @@ const Header = () => {
     SecondheaderButton = { title: "Zone_Types", url: "/zonetypes" };
   }
   if (window.location.pathname === "/customers") {
+    placesType = translate("Customer");
     // FirstheaderButton = { title: "Customers", url: "/customers" };
     FirstheaderButton = { title: "Customer_Types", url: "/customertypes" };
   }
   if (window.location.pathname === "/customertypes") {
+    placesType = translate("Customer_Types");
     FirstheaderButton = { title: "Customers", url: "/customers" };
     // SecondheaderButton = { title: "Customer Types", url: "/customertypes" };
   }
   if (window.location.pathname === "/cities") {
+    placesType = translate("Cities");
     FirstheaderButton = { title: "Cities", url: "/cities" };
   }
   if (window.location.pathname === "/vehicles") {
-    FirstheaderButton = { title: "Vehicle_Groups", url: "/vehicleGroups" };
+    placesType = translate("Vehicles");
+    FirstheaderButton = {
+      title: "Vehicles",
+      url: "/vehicles",
+    };
   }
   if (window.location.pathname === "/vehicleGroups") {
-    FirstheaderButton = { title: "Vehicles", url: "/vehicles" };
+    placesType = translate("Vehicle_Group");
+    FirstheaderButton = { title: "Vehicles", url: "/vehicleGroups" };
+  }
+
+  if (window.location.pathname === "/drivers") {
+    placesType = translate("Driver");
+    FirstheaderButton = { title: "Driver", url: "/drivers" };
   }
 
   const handleLogout = () => {
@@ -163,28 +201,28 @@ const Header = () => {
 
               <ul className="header-pagination">
                 {window.location.pathname != "/myprofile" &&
-                  window.location.pathname != "/generalSettings" ? (
+                window.location.pathname != "/generalSettings" ? (
                   <>
                     {placesType !== "Dashboard" && placesType !== "Reports" && (
                       <li>
                         <Nav.Link>
                           {ObjectsArray.indexOf(placesType) !== -1 ||
-                            CitiesArray.indexOf(placesType) !== -1
-                            ? "Objects & Fields Properties"
+                          CitiesArray.indexOf(placesType) !== -1
+                            ? translate("Objects_&_Fields_Properties")
                             : UsersArray.indexOf(placesType) !== -1
-                              ? "Users Management"
-                              : AdminDashArray.indexOf(placesType) !== -1
-                                ? "Admin Dashboard"
-                                : translate("Fleet_&_Customers_Management")}
+                            ? translate("Users_Management")
+                            : AdminDashArray.indexOf(placesType) !== -1
+                            ? translate("Admin_Dashboard")
+                            : translate("Fleet_&_Customers_Management")}
                         </Nav.Link>
                       </li>
                     )}
                     {CitiesArray.indexOf(placesType) === -1 &&
-                      ObjectsArray.indexOf(placesType) === -1 &&
-                      UsersArray.indexOf(placesType) === -1 &&
-                      AdminDashArray.indexOf(placesType) === -1 &&
-                      placesType !== "Dashboard" &&
-                      placesType !== "Reports" ? (
+                    ObjectsArray.indexOf(placesType) === -1 &&
+                    UsersArray.indexOf(placesType) === -1 &&
+                    AdminDashArray.indexOf(placesType) === -1 &&
+                    placesType !== "Dashboard" &&
+                    placesType !== "Reports" ? (
                       <>
                         <li>/</li>
                         <li>
@@ -192,14 +230,16 @@ const Header = () => {
                             {PlacesArray.indexOf(placesType) !== -1
                               ? translate("Places")
                               : CustomersArray.indexOf(placesType) !== -1
-                                ? "Customers"
-                                : FleetsArray.indexOf(placesType) !== -1
-                                  ? "Fleet"
-                                  : ObjectsArray.indexOf(placesType) !== -1
-                                    ? "Objects"
-                                    : CitiesArray.indexOf(placesType) !== -1
-                                      ? "Cities"
-                                      : ""}
+                              ? translate("Customers")
+                              : FleetsArray.indexOf(placesType) !== -1
+                              ? translate("Fleet")
+                              : ObjectsArray.indexOf(placesType) !== -1
+                              ? translate("Objects")
+                              : CitiesArray.indexOf(placesType) !== -1
+                              ? translate("Cities")
+                              : containersArray.indexOf(placesType) !== -1
+                              ? translate("Containers")
+                              : ""}
                           </Nav.Link>
                         </li>
                       </>
@@ -216,20 +256,26 @@ const Header = () => {
                   <li>/</li>
                 )}
                 <li>
-                  <Nav.Link>{placesType}</Nav.Link>
+                  <Nav.Link>
+                    {placesType}{" "}
+                    {(window.location.pathname === "/vehicleGroups" ||
+                      window.location.pathname === "/container" ||
+                      window.location.pathname === "/containerGroup") &&
+                      translate("List")}
+                  </Nav.Link>
                 </li>
               </ul>
             </div>
           </div>
           {window.location.pathname !== "/dashboard" &&
-            window.location.pathname !== "/users" &&
-            window.location.pathname !== "/roles" &&
-            window.location.pathname !== "/cities" &&
-            FirstheaderButton?.title ? (
+          window.location.pathname !== "/users" &&
+          window.location.pathname !== "/roles" &&
+          window.location.pathname !== "/cities" &&
+          FirstheaderButton?.title ? (
             <div className="view-zones">
               <Nav.Link onClick={() => navigate(FirstheaderButton?.url)}>
                 <Button className="btn view-header-btn">
-                  {translate("View")} {translate(FirstheaderButton?.title)}
+                  {translate("View")} {translate(FirstheaderButton?.title)}{" "}
                 </Button>
               </Nav.Link>
               {SecondheaderButton?.title ? (
