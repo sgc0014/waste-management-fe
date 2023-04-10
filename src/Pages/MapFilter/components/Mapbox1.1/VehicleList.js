@@ -325,6 +325,7 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
   const [showAll, setShowAll] = React.useState(true);
   const [hideAll, setHideAll] = React.useState(false);
   const [type, setType] = React.useState('All');
+  const [search, setSearch] = React.useState('')
 
 
   React.useEffect(() => {
@@ -369,9 +370,11 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
   }
 
   const isOnline = (data) => (data?.device_gps_data && data?.device_gps_data[0]?.latitude) || (!!data?.latitude);
-
   const filteredData = data.filter(el => type === 'All' ? true :
-    type === 'Online' ? isOnline(el) : !isOnline(el))
+    type === 'Online' ? isOnline(el) : !isOnline(el)).filter(el => !!search.length
+      ? el?.deviceName?.toLowerCase()?.startsWith(search?.toLowerCase()) || el?.name?.toLowerCase()?.startsWith(search?.toLowerCase())
+      : true
+    )
   return (
     <Accordion expanded={expanded === expandedValue} onChange={handleChange(expandedValue)}>
       <AccordionSummary aria-controls="panel1d-content" id="panel1d-header">
@@ -395,10 +398,15 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
         </Box>
       </AccordionSummary>
       <AccordionDetails>
-        <Box pl={'20px'} display={'flex'} alignItems={'center'} justifyContent={'space-around'} >
+        <Box display={'flex'} alignItems={'center'} justifyContent={'space-around'} >
           <TextField
-            sx={{ maxWidth: "160px", mr: '10px' }}
-
+            sx={{
+              maxWidth: "160px", mr: '10px',
+            
+            }}
+            value={search}
+            onChange={(e) => setSearch(e.target
+              .value)}
             variant="outlined"
             placeholder="Search"
             InputProps={{

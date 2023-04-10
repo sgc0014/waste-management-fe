@@ -20,7 +20,7 @@ import '../custom.css';
 import { CircularProgress } from '@mui/material';
 import { orderBy } from 'lodash';
 import moment from 'moment';
-import { fetchVssPlateDataStart, fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
+import { fetchVssPlateDataFail, fetchVssPlateDataStart, fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
 import Header from './Header';
 import { filterStart } from '../../../../Redux/Action/mapAction';
 
@@ -385,32 +385,37 @@ export default function Index() {
       }
       interval = setInterval(async () => {
         let responses = []
+        try {
 
-        vss_plates.map((v) => {
-          const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
-          responses.push(response)
+          vss_plates.map((v) => {
+            const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
+            responses.push(response)
 
-        })
-
-        let final = await Promise.all(responses);
-        const finalVechile = final.map(el => el?.data)
-        if (newVechiles.length === 0) {
-          dispatch(fetchVssPlateDataSuccess())
-
-        }
-        setNewVechiles(prev => {
-          return vss_plates.map((el, i) => {
-            const data = finalVechile[i];
-            return {
-              name: el,
-              ...data,
-              show:
-                !!prev.length ? prev?.find(d => d?.name === el)?.show :
-                  true,
-            }
           })
+
+          let final = await Promise.all(responses);
+          const finalVechile = final.map(el => el?.data)
+          if (newVechiles.length === 0) {
+            dispatch(fetchVssPlateDataSuccess())
+
+          }
+          setNewVechiles(prev => {
+            return vss_plates.map((el, i) => {
+              const data = finalVechile[i];
+              return {
+                name: el,
+                ...data,
+                show:
+                  !!prev.length ? prev?.find(d => d?.name === el)?.show :
+                    true,
+              }
+            })
+          }
+          )
+        } catch (error) {
+          dispatch(fetchVssPlateDataFail())
+
         }
-        )
       }, 3000);
     }
 
@@ -902,6 +907,7 @@ export default function Index() {
         containersList={containersList}
         setContainersList={setContainersList}
       />
+
 
       {isLoaded ? (
         <GoogleMap

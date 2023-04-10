@@ -9,7 +9,7 @@ import {
   FETCH_MAP_MARKER_CLUSTER,
   FETCH_MAP_MARKER_FAIL,
   FETCH_MAP_MARKER_START,
-  FETCH_MAP_ZONE_POLYGON, FETCH_VSS_DATA_START,
+  FETCH_MAP_ZONE_POLYGON, FETCH_VSS_DATA_FAIL, FETCH_VSS_DATA_START,
   FETCH_VSS_DATA_SUCCESS, FILTER_MAP_FAIL,
   FILTER_MAP_START, RESET_MAP_FILTER, SET_MAP_ALL_FILTER,
   SET_MAP_FILTER
@@ -430,6 +430,13 @@ export const fetchVssPlateDataStart = (value) => {
 export const fetchVssPlateDataSuccess = (value) => {
   return {
     type: FETCH_VSS_DATA_SUCCESS,
+
+  }
+}
+
+export const fetchVssPlateDataFail = (value) => {
+  return {
+    type: FETCH_VSS_DATA_FAIL,
 
   }
 }

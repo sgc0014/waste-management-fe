@@ -9,7 +9,7 @@ import {
   FETCH_MAP_MARKER_CLUSTER,
   FETCH_MAP_MARKER_FAIL,
   FETCH_MAP_MARKER_START,
-  FETCH_MAP_ZONE_POLYGON, FETCH_VSS_DATA_START,
+  FETCH_MAP_ZONE_POLYGON, FETCH_VSS_DATA_FAIL, FETCH_VSS_DATA_START,
   FETCH_VSS_DATA_SUCCESS, FILTER_MAP_FAIL,
   FILTER_MAP_START, RESET_MAP_FILTER, SET_MAP_ALL_FILTER,
   SET_MAP_FILTER
@@ -55,7 +55,7 @@ const initialState = {
   zonePolygon: null,
   cityData: [],
   mapLoading: false,
-  vssLoading: false,
+  vssLoading: true,
   group_by: { name: 'Vehicle', value: 'plate' },
   selectedRange: {
     name: 'Last Year'
@@ -155,6 +155,11 @@ const mapReducer = (state = initialState, action) => {
 
       };
     case FETCH_VSS_DATA_SUCCESS:
+      return {
+        ...state,
+        vssLoading: false
+      };
+    case FETCH_VSS_DATA_FAIL:
       return {
         ...state,
         vssLoading: false
