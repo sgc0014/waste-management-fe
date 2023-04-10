@@ -169,7 +169,12 @@ function Dashboard() {
     capacityResponse,
     collectedResponse,
     pickupReasonChart,
-    pickupReason
+    pickupReason,
+    containerCollectedOptions,
+    containerStatusOptions,
+    containerCapacityOptions,
+    pickupOptions
+
   } = useSelector((state) => state.filterReducer);
   const colors = ['rgba(248, 189, 25, 0.6)', 'rgba(51, 204, 255, 0.6)', '#ffcccc', '#ccff66']
   const liftSource = {
@@ -637,12 +642,12 @@ function Dashboard() {
                   filter={selectedFilterRange}
                   chartConfig={collectedSource.chart}
                   data={collectedSource.data}
-                  options={collectedResponse?.map((el) => ({
-                    name: el['LABEL']
+                  options={containerCollectedOptions?.map((el) => ({
+                    name: el['name'].toUpperCase()
                   }))}
-                  name={name}
+                  name={'show_only_collected_not_collected'}
                   handleFilter={handleFilter}
-                  filterTitle={translate('Select Vehicle')}
+                  filterTitle={translate('Select Type')}
                   currentFilterStateData={selectedVechile}
                   average={collectedSource?.average}
                   current={collectedSource?.current}
@@ -655,8 +660,10 @@ function Dashboard() {
                   filter={selectedFilterRange}
                   data={containerCapacitySource?.data}
                   chartConfig={containerCapacitySource.chart}
-                  name={'selectBinPositionOptions'}
-                  options={binPositionOptions}
+                  name={'show_only_capacity'}
+                  options={containerCapacityOptions?.map((el) => ({
+                    name: el['name'].toUpperCase()
+                  }))}
                   total={
                     _.chain(capacityResponse)
                       .filter((item) => !_.isNil(item['VALUE']))
@@ -665,11 +672,12 @@ function Dashboard() {
                       .value() ?? 0
                   }
                   handleFilter={handleFilter}
-                  filterTitle={translate('Select Position')}
+                  filterTitle={translate('Select Capacity')}
                   currentFilterStateData={selectBinPositionOptions}
                   type={'doughnut'}
                   average={containerCapacitySource?.average}
                   current={containerCapacitySource?.current}
+
 
                 />
               </Grid>}
@@ -679,11 +687,12 @@ function Dashboard() {
                   total={0}
                   filter={selectedFilterRange}
                   chartConfig={statusSource.chart}
+
                   data={[]}
                   options={[]}
                   name={name}
                   handleFilter={handleFilter}
-                  filterTitle={translate('Select Vehicle')}
+                  filterTitle={translate('Select Size')}
                   currentFilterStateData={selectedVechile}
                   average={null}
                   current={null}
@@ -702,12 +711,12 @@ function Dashboard() {
                       .value() ?? 0
                   }
                   filter={selectedFilterRange}
+                  name={'show_only_status'}
                   chartConfig={statusSource.chart}
                   data={statusSource?.data}
-                  options={statusResponse?.map((el) => ({
-                    name: el['LABEL']
+                  options={containerStatusOptions?.map((el) => ({
+                    name: el['name'].toUpperCase()
                   }))}
-                  name={name}
                   handleFilter={handleFilter}
                   filterTitle={translate('Select Vehicle')}
                   currentFilterStateData={selectedVechile}
@@ -731,10 +740,11 @@ function Dashboard() {
                   filter={selectedFilterRange}
                   chartConfig={pickupReasonSource.chart}
                   data={pickupReasonSource?.data}
-                  options={pickupReason?.map((el) => ({
-                    name: el['LABEL']
+                  options={pickupOptions?.map((el) => ({
+                    //GET value instead of name as its value is different from others
+                    name: el['value'].toUpperCase()
                   }))}
-                  name={name}
+                  name={'show_only_pickup_reason'}
                   handleFilter={handleFilter}
                   filterTitle={translate('Select Vehicle')}
                   currentFilterStateData={selectedVechile}

@@ -127,7 +127,7 @@ export default function CardOverview({
 
     dispatch(onClickChart(label, name, false, true));
   };
-
+  console.log('chartClickEvent', name)
   return (
     <Card sx={{ maxWidth: 345, position: 'relative' }} key={`${total} ${group_by?.name}`}>
       <CardContent>

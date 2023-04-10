@@ -535,7 +535,11 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
     containers,
     containersData,
     selectPickup,
-    containerTypeOptions
+    containerTypeOptions,
+    show_only_pickup_reason,
+    show_only_collected_not_collected,
+    show_only_capacity,
+    show_only_status,
   } = filterState;
 
   let queryParams = ({
@@ -639,6 +643,15 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
   const finalPickup = !!selectPickup.length
     ? selectPickup.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
     : undefined;
+  const finalShowPickup = show_only_pickup_reason && show_only_pickup_reason.length ?
+    show_only_pickup_reason.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`) : undefined
+  const finalShowCollected = show_only_collected_not_collected && show_only_collected_not_collected.length ?
+    show_only_collected_not_collected.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`) : undefined
+  const finalShowcapacity = show_only_capacity && show_only_capacity.length ?
+    show_only_capacity.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`) : undefined
+  const finalShowStatus = show_only_status && show_only_status.length ?
+    show_only_status.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`) : undefined
+
   const params = {
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
     zone_list: finalZone ? "'" + finalZone + "'" : undefined,
@@ -653,7 +666,11 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
     container_type: finalContainerType ? "'" + finalContainerType + "'" : "'" + 'SAGAR_TYPE' + "'",
     status: finalStatus ? "'" + finalStatus + "'" : undefined,
     group_by: group_by ? group_by?.value : undefined,
-    finalPickup: finalPickup ? "'" + finalPickup + "'" : undefined
+    finalPickup: finalPickup ? "'" + finalPickup + "'" : undefined,
+    show_only_pickup_reason: finalShowPickup ? "'" + finalShowPickup + "'" : undefined,
+    show_only_collected_not_collected: finalShowCollected ? "'" + finalShowCollected + "'" : undefined,
+    show_only_capacity: finalShowcapacity ? "'" + finalShowcapacity + "'" : undefined,
+    show_only_status: finalShowStatus ? "'" + finalShowStatus + "'" : undefined,
   };
 
   return params;
