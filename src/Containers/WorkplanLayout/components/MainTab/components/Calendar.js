@@ -434,6 +434,18 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                     <MenuItem value={'50'}>50</MenuItem>
                     <MenuItem value={'60'}>60</MenuItem>
                   </Select>
+                  <Select
+                    value={start_time?.type}
+
+                    onChange={handleChangeMin}
+                    disablePortal
+                    IconComponent={KeyboardArrowDownIcon}
+                    style={{ height: '35px' }}
+                  >
+                    <MenuItem value={'am'}>AM</MenuItem>
+                    <MenuItem value={'pm'}>PM</MenuItem>
+
+                  </Select>
                 </Box>
               </Box>
             </Box>
