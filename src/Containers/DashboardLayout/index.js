@@ -177,7 +177,7 @@ const LayoutContainer = ({ children }) => {
         dashboardType: stateDashboardType,
         selectedContainer: stateSelectedContainer,
         selectedContainerMeasures: stateSelectedContainerMeasures,
-        selectPickup:stateSelectedPickup
+        selectPickup: stateSelectedPickup
       })
     )
 
@@ -197,7 +197,7 @@ const LayoutContainer = ({ children }) => {
 
   return (
     <Box>
-      {(mapLoading || loading || favoriteLoading || vssLoading) && <Loader />
+      {(mapLoading || loading || favoriteLoading) && <Loader />
       }
 
       <ToastContainer />
