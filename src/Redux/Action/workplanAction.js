@@ -1,7 +1,14 @@
 import _, { add, isEmpty, uniqBy } from 'lodash';
 
 import {
-  FETCH_DEFAULT_DATA_START, FETCH_DRIVER_CONTAINER, FETCH_DRIVER_CONTAINER_FAIL, FETCH_DRIVER_CONTAINER_SUCCESS, FETCH_DRIVER_LIST_FAIL, FETCH_DRIVER_LIST_START, FETCH_DRIVER_LIST_SUCCESS, FETCH_MAP_CITY_POLYGON,
+  FETCH_DEFAULT_DATA_START,
+  FETCH_DRIVER_CONTAINER,
+  FETCH_DRIVER_CONTAINER_FAIL,
+  FETCH_DRIVER_CONTAINER_SUCCESS,
+  FETCH_DRIVER_LIST_FAIL,
+  FETCH_DRIVER_LIST_START,
+  FETCH_DRIVER_LIST_SUCCESS,
+  FETCH_MAP_CITY_POLYGON,
   FETCH_MAP_DEFAULT_DATA_FAIL,
   FETCH_MAP_DEFAULT_DATA_START,
   FETCH_MAP_DEFAULT_DATA_SUCCESS,
@@ -9,9 +16,24 @@ import {
   FETCH_MAP_MARKER_CLUSTER,
   FETCH_MAP_MARKER_FAIL,
   FETCH_MAP_MARKER_START,
-  FETCH_MAP_ZONE_POLYGON, FETCH_VSS_DATA_START,
-  FETCH_VSS_DATA_SUCCESS, FETCH_WORKPLAN_DEFAULT_DATA_FAIL, FETCH_WORKPLAN_DEFAULT_DATA_START, FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS, FETCH_WORKPLAN_FAIL, FETCH_WORKPLAN_START, FETCH_WORKPLAN_SUCCESS, FILTER_MAP_FAIL,
-  FILTER_MAP_START, RESET_MAP_FILTER, RESET_WORKPLAN_FILTER, SAVE_WORKPLAN_FAIL, SAVE_WORKPLAN_START, SAVE_WORKPLAN_SUCCESS, SELECT_WORKPLAN, SET_MAP_ALL_FILTER,
+  FETCH_MAP_ZONE_POLYGON,
+  FETCH_VSS_DATA_START,
+  FETCH_VSS_DATA_SUCCESS,
+  FETCH_WORKPLAN_DEFAULT_DATA_FAIL,
+  FETCH_WORKPLAN_DEFAULT_DATA_START,
+  FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS,
+  FETCH_WORKPLAN_FAIL,
+  FETCH_WORKPLAN_START,
+  FETCH_WORKPLAN_SUCCESS,
+  FILTER_MAP_FAIL,
+  FILTER_MAP_START,
+  RESET_MAP_FILTER,
+  RESET_WORKPLAN_FILTER,
+  SAVE_WORKPLAN_FAIL,
+  SAVE_WORKPLAN_START,
+  SAVE_WORKPLAN_SUCCESS,
+  SELECT_WORKPLAN,
+  SET_MAP_ALL_FILTER,
   SET_MAP_FILTER,
   SET_WORKPLAN_ALL_FILTER,
   SET_WORKPLAN_FILTER,
@@ -27,23 +49,21 @@ const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
     const urlParams = new URLSearchParams(favValue);
     const myParam = urlParams.get(value);
 
-    return myParam ?? ''
-  }
-  const data = getValueFromQueryString(name)
+    return myParam ?? '';
+  };
+  const data = getValueFromQueryString(name);
   if (data || boolean) {
     if (multiple) {
-      return data.split(':')
+      return data.split(':');
     }
     if (boolean) {
-      return data === 'false' ? false : true
+      return data === 'false' ? false : true;
     }
 
-    return data
+    return data;
   }
-  return null
-}
-
-
+  return null;
+};
 
 export const setWorkplanFilter = (data) => {
   return (dispatch, getState) => {
@@ -55,8 +75,6 @@ export const setWorkplanFilter = (data) => {
     const filterState = getState().mapReducer;
     //add filter data to url
     filterQueryParams(authState, filterState, false, getState);
-
-
   };
 };
 
@@ -70,11 +88,8 @@ export const setWorkplanAllFilter = (data) => {
     const filterState = getState().mapReducer;
     //add filter data to url
     filterQueryParams(authState, filterState, false, getState);
-
-
   };
 };
-
 
 export const resetWorkplanFilter = () => ({
   type: RESET_WORKPLAN_FILTER,
@@ -84,7 +99,6 @@ export const resetWorkplanFilter = () => ({
 export const resetFilterAndFilter = (router) => async (dispatch, getState) => {
   dispatch(resetWorkplanFilter());
   dispatch(filterStart());
-
 };
 
 export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
@@ -92,8 +106,13 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
   const filterState = getState().mapReducer;
 
   try {
-    dispatch(fetchMarkerStart())
-    const queryParams = filterQueryParams(authState, filterState, false, getState);
+    dispatch(fetchMarkerStart());
+    const queryParams = filterQueryParams(
+      authState,
+      filterState,
+      false,
+      getState
+    );
 
     const { data } = await axios.get(`api/map_list`, {
       params: {
@@ -101,37 +120,32 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
         page: 1,
         offset: 9999999,
         cid: authState?.AuthData?.user_id ?? undefined,
-        city_list: cityData?.CITY,
-
+        city_list: cityData?.CITY
       }
-    })
+    });
 
-    const uniqData = uniqBy(data.filter((el) => el?.GPSLAT !== 0 && el?.GPSLAT !== '0' && el?.GPSLAT !== null)
-      .map((el) => {
-        return { ...el, lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) };
-      }), 'EVENT_ID')
-
+    const uniqData = uniqBy(
+      data
+        .filter(
+          (el) => el?.GPSLAT !== 0 && el?.GPSLAT !== '0' && el?.GPSLAT !== null
+        )
+        .map((el) => {
+          return { ...el, lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) };
+        }),
+      'EVENT_ID'
+    );
 
     if (cb) {
-
-      cb(uniqData, cityData)
+      cb(uniqData, cityData);
     }
 
-
-    dispatch(
-      fetchMarkerSuccess(uniqData)
-    )
-
+    dispatch(fetchMarkerSuccess(uniqData));
+  } catch (error) {
+    dispatch(fetchMarkerFail(error));
   }
-  catch (error) {
-    dispatch(fetchMarkerFail(error))
-
-  }
-
-
 };
 export const fetchMarkerStart = (data) => ({
-  type: FETCH_MAP_MARKER_START,
+  type: FETCH_MAP_MARKER_START
 });
 export const fetchMarkerFail = (data) => ({
   type: FETCH_MAP_MARKER_FAIL,
@@ -157,22 +171,22 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   const authState = getState().authReducer;
   const filterState = getState().mapReducer;
 
-
   dispatch(fetchDefaultStart());
   dispatch(fetchDriverList());
 
   try {
+    const endpoint = 'http://132.145.186.226:8000/api/';
 
-    const endpoint = 'http://150.136.100.81:8000/api/';
+    const queryParams = filterQueryParams(
+      authState,
+      filterState,
+      false,
+      getState
+    );
 
-    const queryParams = filterQueryParams(authState, filterState, false, getState);
-
-    const [userFilterData,] = await Promise.all([
-      axios.get(
-        endpoint + `user/user_live_data/`
-      ),
-
-    ])
+    const [userFilterData] = await Promise.all([
+      axios.get(endpoint + `user/user_live_data/`)
+    ]);
 
     let city_list = [],
       zone_list = [],
@@ -192,26 +206,23 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     // }
 
     if (userFilterData?.data?.city_output) {
-      city_list = userFilterData?.data?.city_output.map(elem => elem?.name);
+      city_list = userFilterData?.data?.city_output.map((elem) => elem?.name);
     }
     if (userFilterData?.data?.zone_output) {
-
-      zone_list = userFilterData?.data?.zone_output.map(elem => elem?.name);
+      zone_list = userFilterData?.data?.zone_output.map((elem) => elem?.name);
     }
     if (userFilterData?.data?.liscense_plate) {
-
       vechiles = userFilterData?.data?.liscense_plate;
-
     }
     if (userFilterData?.data?.location_output) {
-
-      locations = userFilterData?.data?.location_output.map(elem => elem?.name);
-
+      locations = userFilterData?.data?.location_output.map(
+        (elem) => elem?.name
+      );
     }
     if (userFilterData?.data?.containers) {
-
-      containers = userFilterData?.data?.containers.map(elem => elem?.container_id);
-
+      containers = userFilterData?.data?.containers.map(
+        (elem) => elem?.container_id
+      );
     }
 
     const cityPolygon = !!city_list.length
@@ -230,8 +241,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         vss_plates: userFilterData?.data?.vss_plates,
         plate_event,
         containers,
-        containersData: userFilterData?.data?.containers,
-
+        containersData: userFilterData?.data?.containers
       })
     );
   } catch (error) {
@@ -240,8 +250,12 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   }
 };
 
-export const filterQueryParams = (authState, filterState, noQuery = false, getState) => {
-
+export const filterQueryParams = (
+  authState,
+  filterState,
+  noQuery = false,
+  getState
+) => {
   const {
     zones,
     destinations,
@@ -252,17 +266,19 @@ export const filterQueryParams = (authState, filterState, noQuery = false, getSt
     selectedRange,
     selectLiftStatusOptions,
     group_by,
-    selectedDate, isFlexible,
+    selectedDate,
+    isFlexible,
     isDynamicDate,
     defaultDateTo,
-    defaultDateFrom,
+    defaultDateFrom
   } = filterState;
 
-
-  let queryParams = ({
+  let queryParams = {
     selectedZone: !!selectedZone.length ? selectedZone.join(':') : undefined,
     selectedCity: !!selectedCity.length ? selectedCity.join(':') : undefined,
-    selectedVechile: !!selectedVechile.length ? selectedVechile.join(':') : undefined,
+    selectedVechile: !!selectedVechile.length
+      ? selectedVechile.join(':')
+      : undefined,
     dateFrom: selectedDate?.dateFrom ?? undefined,
     dateTo: selectedDate?.dateTo ?? undefined,
     selectedDateName: selectedDate?.name ?? undefined,
@@ -272,7 +288,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false, getSt
     isDynamicDate,
     defaultDateTo,
     defaultDateFrom
-  })
+  };
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)
     .map((key) => key + '=' + queryParams[key])
@@ -280,10 +296,10 @@ export const filterQueryParams = (authState, filterState, noQuery = false, getSt
   let currentURL =
     window &&
     window.location.protocol +
-    '//' +
-    window.location.host +
-    window.location.pathname +
-    `?${queryString}`;
+      '//' +
+      window.location.host +
+      window.location.pathname +
+      `?${queryString}`;
   if (!noQuery) {
     //update query
     window.history.pushState({ path: currentURL }, '', currentURL);
@@ -299,9 +315,9 @@ export const filterQueryParams = (authState, filterState, noQuery = false, getSt
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
     : !!vechiles.length
-      ? vechiles.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-  console.log('finalVechile', finalVechile, vechiles, selectedVechile)
+    ? vechiles.reduce((f, s) => `${f}','${s}`)
+    : undefined;
+  console.log('finalVechile', finalVechile, vechiles, selectedVechile);
 
   const params = {
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
@@ -312,7 +328,6 @@ export const filterQueryParams = (authState, filterState, noQuery = false, getSt
     occurence_to: selectedDate?.dateTo ?? '2022-01-01',
     group_by: group_by ? group_by?.value : undefined,
     measures: `'Home_Waste_Bin_Position', 'Home_Waste_Bin_Capacity', 'Home_Waste_Bin_Color', 'Home_Waste_Bin_Size'`
-
   };
 
   return params;
@@ -326,14 +341,22 @@ export const filterStart = (address) => async (dispatch, getState) => {
   dispatch(filterBegin());
 
   try {
-    const queryParams = filterQueryParams(authState, filterState, false, getState);
+    const queryParams = filterQueryParams(
+      authState,
+      filterState,
+      false,
+      getState
+    );
     const finalCity = !!filterState?.destinations.length
       ? filterState?.destinations.reduce((f, s) => `${f}','${s}`)
       : undefined;
 
-    const cityQuery = address ? address?.name ? "'" + address?.name + "'" : undefined : "'" + finalCity + "'"
+    const cityQuery = address
+      ? address?.name
+        ? "'" + address?.name + "'"
+        : undefined
+      : "'" + finalCity + "'";
     const [vechileList] = await Promise.all([
-
       axios.get(`api/plate_id_list_by_event_date`, {
         params: {
           occurence_from: queryParams?.occurence_from,
@@ -342,26 +365,29 @@ export const filterStart = (address) => async (dispatch, getState) => {
           city: cityQuery,
           lat: !cityQuery ? address?.lat : undefined,
           lng: !cityQuery ? address?.lng : undefined,
-          distance: !cityQuery ? 1000 : undefined,
-
-
-
+          distance: !cityQuery ? 1000 : undefined
         }
       })
-    ])
+    ]);
     let plate_event = [];
     if (vechileList?.data) {
-      const formattedValue = vechileList?.data.map(el => ({
+      const formattedValue = vechileList?.data.map((el) => ({
         ...el,
         lat: Number(el?.LAT),
-        lng: Number(el?.LNG),
-
-      }))
-      plate_event = formattedValue
+        lng: Number(el?.LNG)
+      }));
+      plate_event = formattedValue;
     }
 
-    const array = [{ lat: "31.729939350000002", lng: "35.06660631082383" }, { lat: "31.8768863", lng: "34.7382974" }, { lat: "29.5569348", lng: "34.9497949" }, { lat: "31.9085744", lng: "35.0069297" }]
-    const randomNumber = Math.floor(Math.random() * ((array.length - 1) - 0 + 1) + 0)
+    const array = [
+      { lat: '31.729939350000002', lng: '35.06660631082383' },
+      { lat: '31.8768863', lng: '34.7382974' },
+      { lat: '29.5569348', lng: '34.9497949' },
+      { lat: '31.9085744', lng: '35.0069297' }
+    ];
+    const randomNumber = Math.floor(
+      Math.random() * (array.length - 1 - 0 + 1) + 0
+    );
     // const finalData = mapResponse?.data.filter((el) => el?.GPSLAT_POLYGON !== 0)
     //   .map((el) => {
     //     if (el?.GPSLAT_POLYGON !== null) {
@@ -376,28 +402,24 @@ export const filterStart = (address) => async (dispatch, getState) => {
 
     // dispatch(fetchMapCluster(finalData));
 
-
     // filterState?.destinations
     const filteredCity =
       !!filterState?.selectedCity.length && filterState?.cityData.length
         ? _.filter(filterState?.cityData, (el) =>
-          filterState?.selectedCity.includes(el?.name)
-        )
+            filterState?.selectedCity.includes(el?.name)
+          )
         : [];
     const cityPolygon = !!filteredCity.length
       ? filteredCity.map((data) => data?.city_coordinates)
       : [];
 
     dispatch(fetchCity(cityPolygon));
-    dispatch(setWorkplanAllFilter({ plate_event }))
-
+    dispatch(setWorkplanAllFilter({ plate_event }));
   } catch (error) {
     console.log('error', error);
     dispatch(filterFail());
   }
 };
-
-
 
 export const filterBegin = (updatedDriver) => {
   return {
@@ -412,8 +434,6 @@ export const filterFail = (updatedDriver) => {
     payload: {}
   };
 };
-
-
 
 export const fetchDefaultStart = () => {
   return {
@@ -433,25 +453,21 @@ export const fetchDefaultFail = () => {
   };
 };
 
-
 export const fetchVssPlateDataStart = (value) => {
   return {
-    type: FETCH_VSS_DATA_START,
+    type: FETCH_VSS_DATA_START
   };
 };
 
-
 export const fetchVssPlateDataSuccess = (value) => {
   return {
-    type: FETCH_VSS_DATA_SUCCESS,
-
-  }
-}
-
+    type: FETCH_VSS_DATA_SUCCESS
+  };
+};
 
 export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
   try {
-    dispatch(saveWorkplanStart())
+    dispatch(saveWorkplanStart());
 
     const workplanState = getState().workplanReducer;
     const authState = getState().authReducer;
@@ -472,29 +488,29 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
     const finalVehicle = !!workplanState?.selectedVechile.length
       ? workplanState?.selectedVechile.reduce((f, s) => `${f},${s}`)
       : undefined;
-    console.log("workplanState", workplanState?.selectedWorkplan)
+    console.log('workplanState', workplanState?.selectedWorkplan);
     if (isEmpty(workplanState?.selectedWorkplan)) {
       const { data } = await axios.post(`/api/work_plan/create`, {
         user_id: authState?.AuthData?.user_id ?? undefined,
-        "container_id": finalWorkplan ? finalWorkplan : undefined,
-        "zone_list": finalZone ? finalZone : undefined,
-        "city_list": finalCity ? finalCity : undefined,
-        "vehicle_list": finalVehicle ? finalVehicle : undefined,
-        "location_list": finalLocation ? finalLocation : undefined,
-        "start_date": workplanState?.start_date,
-        "start_time": `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
-        "repeat": workplanState?.repeat,
-        "period": workplanState?.period,
-        "day_week_month": workplanState?.day_week_month,
-        "containers_quote": workplanState?.containers_quote,
-        "name": workplanState?.name ?? 'Workplan ' + workplanState?.workplanList.length,
-        "type": workplanState?.type ?? "truck",
+        container_id: finalWorkplan ? finalWorkplan : undefined,
+        zone_list: finalZone ? finalZone : undefined,
+        city_list: finalCity ? finalCity : undefined,
+        vehicle_list: finalVehicle ? finalVehicle : undefined,
+        location_list: finalLocation ? finalLocation : undefined,
+        start_date: workplanState?.start_date,
+        start_time: `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+        repeat: workplanState?.repeat,
+        period: workplanState?.period,
+        day_week_month: workplanState?.day_week_month,
+        containers_quote: workplanState?.containers_quote,
+        name:
+          workplanState?.name ??
+          'Workplan ' + workplanState?.workplanList.length,
+        type: workplanState?.type ?? 'truck',
         bestRoute: workplanState.bestRoute ?? false
-
       });
-      dispatch(saveWorkplanSuccess(data))
+      dispatch(saveWorkplanSuccess(data));
     } else {
-
       const final_disposal_city = !!workplanState?.disposal_city.length
         ? workplanState?.disposal_city.reduce((f, s) => `${f},${s}`)
         : undefined;
@@ -504,47 +520,51 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       const final_disposal_vehicle = !!workplanState?.disposal_vehicle.length
         ? workplanState?.disposal_vehicle.reduce((f, s) => `${f},${s}`)
         : undefined;
-      const { data } = await axios.put(`/api/work_plan/${workplanState?.selectedWorkplan?._id}`, {
-        user_id: authState?.AuthData?.user_id ?? undefined,
-        "container_id": finalWorkplan ? finalWorkplan : undefined,
-        "zone_list": finalZone ? finalZone : undefined,
-        "city_list": finalCity ? finalCity : undefined,
-        "location_list": finalLocation ? finalLocation : undefined,
-        "start_date": workplanState?.start_date,
-        "start_time": `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
-        "repeat": workplanState?.repeat,
-        "period": workplanState?.period,
-        "day_week_month": workplanState?.day_week_month,
-        "containers_quote": workplanState?.containers_quote,
-        "name": workplanState?.name ?? 'Workplan ' + workplanState?.workplanList.length,
-        "type": workplanState?.type ?? "truck",
-        "lifts_quote": workplanState?.lifts_quote ?? 20,
-        "bins_quote": workplanState?.bins_quote ?? 25,
-        "disposal_city": final_disposal_city ? final_disposal_city : undefined,
-        "disposal_vehicle": final_disposal_vehicle ? final_disposal_vehicle : undefined,
-        "disposal_zone": final_disposal_zone ? final_disposal_zone : undefined,
-        "driver": Number(workplanState?.driver) ?? "driver_001",
-        "container_alarm": workplanState?.container_alarm.join('') ?? "Offline",
-        bestRoute: workplanState.bestRoute ?? false
-
-      });
-      dispatch(saveWorkplanSuccess({ ...data, edit: true }))
+      const { data } = await axios.put(
+        `/api/work_plan/${workplanState?.selectedWorkplan?._id}`,
+        {
+          user_id: authState?.AuthData?.user_id ?? undefined,
+          container_id: finalWorkplan ? finalWorkplan : undefined,
+          zone_list: finalZone ? finalZone : undefined,
+          city_list: finalCity ? finalCity : undefined,
+          location_list: finalLocation ? finalLocation : undefined,
+          start_date: workplanState?.start_date,
+          start_time: `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+          repeat: workplanState?.repeat,
+          period: workplanState?.period,
+          day_week_month: workplanState?.day_week_month,
+          containers_quote: workplanState?.containers_quote,
+          name:
+            workplanState?.name ??
+            'Workplan ' + workplanState?.workplanList.length,
+          type: workplanState?.type ?? 'truck',
+          lifts_quote: workplanState?.lifts_quote ?? 20,
+          bins_quote: workplanState?.bins_quote ?? 25,
+          disposal_city: final_disposal_city ? final_disposal_city : undefined,
+          disposal_vehicle: final_disposal_vehicle
+            ? final_disposal_vehicle
+            : undefined,
+          disposal_zone: final_disposal_zone ? final_disposal_zone : undefined,
+          driver: Number(workplanState?.driver) ?? 'driver_001',
+          container_alarm: workplanState?.container_alarm.join('') ?? 'Offline',
+          bestRoute: workplanState.bestRoute ?? false
+        }
+      );
+      dispatch(saveWorkplanSuccess({ ...data, edit: true }));
     }
 
     if (cb) {
-      cb()
+      cb();
     }
-
   } catch (error) {
-    console.log(error)
-    dispatch(saveWorkplanFail(error))
+    console.log(error);
+    dispatch(saveWorkplanFail(error));
   }
-
-}
+};
 
 export const saveWorkplanStart = (value) => {
   return {
-    type: SAVE_WORKPLAN_START,
+    type: SAVE_WORKPLAN_START
   };
 };
 
@@ -557,7 +577,7 @@ export const saveWorkplanSuccess = (value) => {
 
 export const saveWorkplanFail = (value) => {
   return {
-    type: SAVE_WORKPLAN_FAIL,
+    type: SAVE_WORKPLAN_FAIL
   };
 };
 
@@ -565,22 +585,20 @@ export const fetchWorkplan = () => async (dispatch, getState) => {
   try {
     const authState = getState().authReducer;
 
-    dispatch(fetchWorkplanStart())
+    dispatch(fetchWorkplanStart());
 
-    const { data } = await axios.get(`/api/work_plan/list/${authState?.AuthData?.user_id}`);
-    dispatch(fetchWorkplanSuccess(data))
-
-
+    const { data } = await axios.get(
+      `/api/work_plan/list/${authState?.AuthData?.user_id}`
+    );
+    dispatch(fetchWorkplanSuccess(data));
   } catch (error) {
-    dispatch(fetchWorkplanFail(error))
-
+    dispatch(fetchWorkplanFail(error));
   }
-
-}
+};
 
 export const fetchWorkplanStart = (value) => {
   return {
-    type: FETCH_WORKPLAN_START,
+    type: FETCH_WORKPLAN_START
   };
 };
 
@@ -598,26 +616,18 @@ export const fetchWorkplanFail = (value) => {
   };
 };
 
-export const workplanDashboardDelete =
-  (id) =>
-    async (dispatch, getState) => {
+export const workplanDashboardDelete = (id) => async (dispatch, getState) => {
+  try {
+    dispatch(workplanDashboardDeleteStart());
 
+    const { data } = await axios.delete(`api/work_plan/${id}`);
 
-
-
-      try {
-        dispatch(workplanDashboardDeleteStart());
-
-        const { data } = await axios.delete(`api/work_plan/${id}`);
-
-        dispatch(
-          workplanDashboardDeleteSuccess(id)
-        );
-      } catch (error) {
-        console.log('error', error);
-        dispatch(workplanDashboardDeleteFail(error));
-      }
-    };
+    dispatch(workplanDashboardDeleteSuccess(id));
+  } catch (error) {
+    console.log('error', error);
+    dispatch(workplanDashboardDeleteFail(error));
+  }
+};
 
 export const workplanDashboardDeleteStart = () => {
   return {
@@ -640,21 +650,17 @@ export const workplanDashboardDeleteFail = () => {
 export const onSelectWorkplan = (id, router) => async (dispatch, getState) => {
   const { workplanList } = getState().workplanReducer;
   if (id) {
-    const favorite = workplanList.find(el => el?._id === id)
+    const favorite = workplanList.find((el) => el?._id === id);
     if (favorite) {
-      dispatch(selectWorkplan(id))
-
+      dispatch(selectWorkplan(id));
     }
   } else {
-    dispatch(setWorkplanAllFilter({
-      selectedWorkplan: null
-    }))
-
+    dispatch(
+      setWorkplanAllFilter({
+        selectedWorkplan: null
+      })
+    );
   }
-
-
-
-
 };
 
 export const selectWorkplan = (id) => {
@@ -664,23 +670,20 @@ export const selectWorkplan = (id) => {
   };
 };
 
-export const fetchDriverList = () =>
-  async (dispatch, getState) => {
-    try {
-      dispatch(fetchDriverListStart());
-      const endpoint = 'http://150.136.100.81:8000/api/';
+export const fetchDriverList = () => async (dispatch, getState) => {
+  try {
+    dispatch(fetchDriverListStart());
+    const endpoint = 'http://132.145.186.226:8000/api/';
 
-      const { data } = await axios.get(endpoint + `fleet/driversNameListing/`)
-      dispatch(fetchDriverListSuccess(data?.results));
-
-    } catch (error) {
-      console.log('error', error);
-      fetchDriverListFail(error)
-    }
-
+    const { data } = await axios.get(endpoint + `fleet/driversNameListing/`);
+    dispatch(fetchDriverListSuccess(data?.results));
+  } catch (error) {
+    console.log('error', error);
+    fetchDriverListFail(error);
   }
+};
 export const fetchDriverListStart = (data) => ({
-  type: FETCH_DRIVER_LIST_START,
+  type: FETCH_DRIVER_LIST_START
 });
 export const fetchDriverListFail = (data) => ({
   type: FETCH_DRIVER_LIST_FAIL,
@@ -690,4 +693,3 @@ export const fetchDriverListSuccess = (data) => ({
   type: FETCH_DRIVER_LIST_SUCCESS,
   payload: data
 });
-
