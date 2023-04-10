@@ -326,19 +326,19 @@ const initialState = {
   pickupOptions: [
     {
       name: 'full',
-      value: 'full'
+      value: 'PICKUP_FULL'
     },
     {
       name: 'fall',
-      value: 'fall'
+      value: 'PICKUP_FALL'
     },
     {
       name: 'offline',
-      value: 'offline'
+      value: 'PICKUP_OFFLINE'
     },
     {
       name: 'fixed',
-      value: 'fixed'
+      value: 'PICKUP_FIXED'
     }
 
   ],
@@ -377,14 +377,7 @@ const initialState = {
 
   ],
   containerTypeOptions: [
-    {
-      name: 'collected',
-      value: 'collected'
-    },
-    {
-      name: 'not_collected',
-      value: 'not_collected'
-    },
+
 
   ],
   containerStatusOptions: [
@@ -398,13 +391,23 @@ const initialState = {
     },
 
   ],
+  containerCollectedOptions: [
+    {
+      name: 'collected',
+      value: 'collected'
+    },
+    {
+      name: 'not_collected',
+      value: 'not_collected'
+    },
+  ],
   containers: [],
   containersData: [],
   selectedContainers: [],
   totalResponse: [],
   statusResponse: [],
   capacityResponse: [],
-  pickupReason:[],
+  pickupReason: [],
   containerReport: {
     detailed: {
       count: 0,
@@ -412,7 +415,11 @@ const initialState = {
       page: 1,
       limit: 10
     }
-  }
+  },
+  show_only_pickup_reason: [],
+  show_only_collected_not_collected: [],
+  show_only_capacity: [],
+  show_only_status: []
 };
 
 const filterReducer = (state = initialState, action) => {
