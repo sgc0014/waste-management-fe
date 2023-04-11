@@ -409,6 +409,7 @@ const initialState = {
   capacityResponse: [],
   pickupReason: [],
   containerMapResponse:[],
+  containerWeightResponse:[],
   containerReport: {
     detailed: {
       count: 0,

@@ -645,6 +645,7 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
       return data?.sensor_id
     })
   }
+  
   const finalContainer = !!selectedContainers.length
     ? getSensorId(selectedContainers).reduce((f, s) => `${f}','${s}`)
     : !!containers.length
@@ -893,7 +894,9 @@ export const filterStart = () => async (dispatch, getState) => {
         capacityResponse,
         collectedResponse,
         pickupReason,
-        containerMapResponse
+        containerMapResponse,
+        containerWeightResponse
+
       ] = await Promise.all([
         axios.get(`api/container/total_containers_count`, {
           params: {
@@ -943,10 +946,18 @@ export const filterStart = () => async (dispatch, getState) => {
             bin_type: undefined
           }
         }),
+        axios.get(`/api/container/container_weight`, {
+          params: {
+            ...containerQuery,
+
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined
+          }
+        }),
 
       ]);
 
-      console.log('pickupReason', pickupReason)
+      console.log('containerWeightResponse', containerWeightResponse)
       // filterState?.destinations
       const filteredCity =
         !!filterState?.selectedCity.length && filterState?.cityData.length
@@ -971,7 +982,8 @@ export const filterStart = () => async (dispatch, getState) => {
           capacityResponse: capacityResponse?.data,
           collectedResponse: collectedResponse?.data,
           pickupReason: pickupReason?.data,
-          containerMapResponse: containerMapResponse?.data
+          containerMapResponse: containerMapResponse?.data,
+          containerWeightResponse: containerWeightResponse?.data
 
         })
       );

@@ -173,7 +173,9 @@ function Dashboard() {
     containerCollectedOptions,
     containerStatusOptions,
     containerCapacityOptions,
-    pickupOptions
+    pickupOptions,
+    containerWeightResponse,
+    containerWeightOptions
 
   } = useSelector((state) => state.filterReducer);
   const colors = ['rgba(248, 189, 25, 0.6)', 'rgba(51, 204, 255, 0.6)', '#ffcccc', '#ccff66']
@@ -405,6 +407,23 @@ function Dashboard() {
     current: null
 
   };
+  const containerWeightResponseSource = {
+    chart: {
+      showLabels: '0',
+      showLegend: '0',
+      showPercentValues: '1',
+      aligncaptionwithcanvas: '0',
+      captionpadding: '0',
+      decimals: '1',
+      theme: 'fusion'
+    },
+    data: containerWeightResponse && containerWeightResponse.map(el => {
+      return { ...el, color: '#49ccff' }
+    }),
+    average: null,
+    current: null
+
+  };
 
   const handleFilter = (value, name) => {
     dispatch(
@@ -623,7 +642,7 @@ function Dashboard() {
                     options={totalResponse?.map((el) => ({
                       name: el['LABEL']
                     }))}
-                    name={name}
+                    name={'selectedContainers'}
                     handleFilter={handleFilter}
                     filterTitle={translate('Select Vehicle')}
                     currentFilterStateData={selectedVechile}
@@ -684,18 +703,25 @@ function Dashboard() {
               <Grid item xs={6} md={2}>
                 <CardOverview
                   title={translate("Container Weight")}
-                  total={0}
+                  total={
+                    _.chain(containerWeightResponse)
+                      .filter((item) => !_.isNil(item['VALUE']))
+                      .map((item) => item['VALUE'])
+                      .sum()
+                      .value() ?? 0
+                  }
                   filter={selectedFilterRange}
-                  chartConfig={statusSource.chart}
-
-                  data={[]}
-                  options={[]}
+                  chartConfig={containerWeightResponseSource.chart}
+                  data={containerWeightResponseSource?.data}
+                  options={containerWeightOptions?.map((el) => ({
+                    name: el['name'].toUpperCase()
+                  }))}
                   name={name}
                   handleFilter={handleFilter}
                   filterTitle={translate('Select Size')}
                   currentFilterStateData={selectedVechile}
-                  average={null}
-                  current={null}
+                  average={containerWeightResponseSource?.average}
+                  current={containerWeightResponseSource?.current}
 
                 />
               </Grid>
