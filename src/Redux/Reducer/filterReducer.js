@@ -421,7 +421,8 @@ const initialState = {
   show_only_pickup_reason: [],
   show_only_collected_not_collected: [],
   show_only_capacity: [],
-  show_only_status: []
+  show_only_status: [],
+  dateMode:false
 };
 
 const filterReducer = (state = initialState, action) => {
