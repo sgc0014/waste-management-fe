@@ -44,20 +44,33 @@ const ClassesComponent = ({ stateSelectedMeasure, setSelectedMeasure }) => {
     binColorOptions,
     binSizeOptions,
     binPositionOptions,
-    liftStatusOptions
+    liftStatusOptions,
+    liftTypeOptions
   } = filterState;
   const dispatch = useDispatch();
   const checkifAlreadyExists = (value) => stateSelectedMeasure.includes(value);
 
   const [enableTab, setEnableTab] = useState(null);
   console.log('enableTab', enableTab);
-  const handleAddVechile = (option, showOnlyName) => {
-    dispatch(
-      setFilter({
-        name: showOnlyName,
-        value: [...filterState[showOnlyName], option]
-      })
-    );
+  const handleAddVechile = (option, showOnlyName, single = false) => {
+    if (!single) {
+
+      dispatch(
+        setFilter({
+          name: showOnlyName,
+          value: [...filterState[showOnlyName], option]
+        })
+      );
+    }
+    else {
+      dispatch(
+        setFilter({
+          name: showOnlyName,
+          value: [option]
+        })
+      );
+    }
+
   };
   const handleRemoveVechile = (option, showOnlyName) => {
     dispatch(
@@ -211,6 +224,28 @@ const ClassesComponent = ({ stateSelectedMeasure, setSelectedMeasure }) => {
           parentSelected={true}
           showSelected={true}
           disableMainTab={true}
+        />
+        <CollapseList
+          displaySelectedValue
+          selectedData={filterState['selectLiftTypeOptions']}
+          handleAddData={(data) =>
+            handleAddVechile(data, 'selectLiftTypeOptions',true)
+          }
+          handleRemoveData={(data) =>
+            handleRemoveVechile(data, 'selectLiftTypeOptions')
+          }
+          enableTab={enableTab}
+          handleReset={handleReset}
+          title={'Lift Type'}
+          handleSetTab={handleSetTab}
+          data={liftTypeOptions}
+          activeTab={'Lift Type'}
+          handleAddParentData={() => { }}
+          handleRemoveParentData={() => { }}
+          parentSelected={true}
+          showSelected={true}
+          disableMainTab={true}
+          singleSelect={true}
         />
       </Box>
       <ResetButton handleReset={handleReset} />
