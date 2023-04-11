@@ -17,7 +17,8 @@ import {
   UPDATE_ALL_DRIVER,
   REMOVE_ALL_DRIVER,
   ADD_ALL_DRIVER,
-  RESET_CURRUNT_ACTION_DRIVER
+  RESET_CURRUNT_ACTION_DRIVER,
+  INVITE_DRIVER
 } from "../Action/types";
 
 export const getAllDriverByCustomer =
@@ -60,6 +61,15 @@ export const saveDriver = (data,type) => (dispatch) => {
     })
     .catch((error) => dispatch(addNewDriverError(error.response)));
 };
+
+export const inviteDriver = (id) => (dispatch)=>{
+  axios
+    .post(`/fleet/sendDriverPasswordUpdateLink/${id}/`)
+    .then((response) => {
+      dispatch({ type: INVITE_DRIVER, payload: response });
+    })
+    .catch((error) => dispatch({ type: INVITE_DRIVER, payload: error.response }));
+} 
 
 //GET ALL DRIVERS
 export const getDrivers =

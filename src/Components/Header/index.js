@@ -271,6 +271,9 @@ const Header = () => {
           window.location.pathname !== "/users" &&
           window.location.pathname !== "/roles" &&
           window.location.pathname !== "/cities" &&
+          window.location.pathname !== "/container" &&
+          window.location.pathname !== "/containerType" &&
+          window.location.pathname !== "/containerGroup" &&
           FirstheaderButton?.title ? (
             <div className="view-zones">
               <Nav.Link onClick={() => navigate(FirstheaderButton?.url)}>
