@@ -41,6 +41,7 @@ export const AddDriver = ({ setShowPopup }) => {
     vehicle: [],
     customer: [],
     login_type: "",
+    currency: ""
   });
   useEffect(() => {
     VehicleData?.length === 0 && dispatch(getAllVehicleLimited());
@@ -108,6 +109,10 @@ export const AddDriver = ({ setShowPopup }) => {
       toast.error("Please Select Work Status!");
       return requiredCheck;
     }
+    if (DriverData.hourly_cost && !DriverData.currency) {
+      toast.error("Please select currency");
+      return requiredCheck;
+    }
     if (
       !Customers?.length &&
       CheckIsItAccessible("assignCustomer", "customer")
@@ -115,6 +120,7 @@ export const AddDriver = ({ setShowPopup }) => {
       toast.error("Please Select Customer");
       return requiredCheck;
     }
+    
     return false;
   };
 
@@ -142,6 +148,7 @@ export const AddDriver = ({ setShowPopup }) => {
       work_status: "Off Work",
       vehicle: [],
       customer: [],
+      currency: ""
     });
     setCustomers([]);
     setDriverVehicle([]);

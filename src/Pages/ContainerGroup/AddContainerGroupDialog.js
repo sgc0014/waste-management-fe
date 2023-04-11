@@ -13,7 +13,11 @@ import { translate } from "../../helpers/common";
 import { CurrencyInput } from "../../Components/Currency";
 
 export const AddContainerGroupDialog = (props) => {
-  const [form, setForm] = useState({ name: "", work_plan: [] });
+  const [form, setForm] = useState({
+    name: "",
+    work_plan: [],
+    currency: "",
+  });
   const dispatch = useDispatch();
   const { allWorkPlan, allContainersLimited } = useSelector(
     (state) => state.containerReducer

@@ -37,11 +37,13 @@ import {
   setInitialVal,
   getDeletedSingleDriver,
   getDeletedSelectedDriver,
+  inviteDriver,
 } from "../../Redux/Action/driverAction";
 import {
   getAllVehicleByCustomer,
   getAllVehicleLimited,
   getAllVehicles,
+  setDriverPassword,
 } from "../../Redux/Action/fleetAction.js";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
@@ -55,6 +57,7 @@ import validator from "validator";
 import { Switch } from "@mui/material";
 import { AddDriver } from "./AddDriver";
 import { CurrencyInput } from "../../Components/Currency";
+import { INVITE_DRIVER, SET_DRIVER_PASSWORD } from "../../Redux/Action/types";
 let PageSize = 10;
 
 function Drivers(props) {
@@ -90,11 +93,14 @@ function Drivers(props) {
   const [EditDriverModalShow, setEditDriverModalShow] = useState(false);
   const [ViewDriverModalShow, setViewDriverModalShow] = useState(false);
   const [DeleteDriverModalShow, setDeleteDriverModalShow] = useState(false);
+  const [passwordChangeModalShow, setPasswordChangeModalShow] = useState(false);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [SelectedLocationGroup, setSelectedLocationGroup] = useState([]);
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
   const [DriverID, setDriverID] = useState("");
+  const { InviteDriver } = useSelector((state) => state.driverReducer);
+  const { DriverPassword } = useSelector((state) => state.fleetReducer);
 
   const [buttonType, setbuttonType] = useState("");
   const [DriverVehicle, setDriverVehicle] = useState([]);
@@ -113,6 +119,9 @@ function Drivers(props) {
   const [queryString, setQueryString] = useState("");
   const [searchString, setSearchString] = useState("");
   const [paginationMode, setPaginationMode] = useState("");
+  const [password, setPassword] = useState("");
+  const [cnfpassword, setCnfPassword] = useState("");
+  const [error, setError] = useState("");
   const debouncedSearch = useDebounce(searchString, 600);
   const [uploadCsvVisible, setUploadCsvVisible] = useState(false);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
@@ -135,6 +144,16 @@ function Drivers(props) {
   }, []);
 
   useEffect(() => {
+    if (InviteDriver?.status===200)
+    {
+      toast.success(InviteDriver?.data?.details);
+      dispatch({type: INVITE_DRIVER, payload: {}})
+      setPasswordChangeModalShow(false);
+    } 
+      
+  }, [InviteDriver]);
+
+  useEffect(() => {
     dispatch(getDrivers(1, PageSize, "", debouncedSearch));
     setPaginationMode("search");
     // dispatch(getAllCustomers());
@@ -155,6 +174,50 @@ function Drivers(props) {
       dispatch(getDrivers(page, PageSize));
     }
   };
+
+  const handleUpdatePasswordSubmit = (e) => {
+    e.preventDefault();
+    if (password === "" || !password) {
+      toast.error("Please enter a password.");
+      return;
+    }
+    if (cnfpassword === "" || !cnfpassword) {
+      toast.error("Please enter a confirm password.");
+      return;
+    }
+    if (
+      !(
+        password.match(/([a-z].*[A-Z])|([A-Z].*[a-z])/) &&
+        password.match(/([0-9])/) &&
+        password.match(/([!,%,&,@,#,$,^,*,?,_,~])/)
+      )
+    ) {
+      setError(
+        "Use 8 or more characters with a mix of letters, numbers & symbols."
+      );
+      toast.error("Please enter a strong password.");
+      return;
+    }
+    if (password !== cnfpassword) {
+      setError("");
+      toast.error("The password and its confirm are not the same.");
+      return;
+    }
+    let setPasswordPayload = {
+      user_id: DriverID,
+      password: password,
+      confirm_password: cnfpassword,
+    };
+    dispatch(setDriverPassword(setPasswordPayload));
+  };
+
+    useEffect(() => {
+      if (Object.keys(DriverPassword).length > 0) {
+        toast.success("Password updated successfully!!");
+        setPasswordChangeModalShow(false);
+        dispatch({ type: SET_DRIVER_PASSWORD, payload: {} });
+      }
+    }, [DriverPassword]);
 
   // start update driver
   const editDriver = (id, DriverData) => {
@@ -184,6 +247,11 @@ function Drivers(props) {
       toast.error("Please Enter valid Phone!");
       return;
     }
+
+    if (DriverData.hourly_cost && !DriverData.currency) {
+      toast.error("Please select currency!");
+      return;
+    }
     let tempVehicle = [];
     DriverVehicle && DriverVehicle?.map((data) => tempVehicle.push(data.id));
     DriverData.vehicle = tempVehicle;
@@ -195,7 +263,7 @@ function Drivers(props) {
       EditDriverCustomer?.map((data) => tempCusomer.push(data.id));
     }
     DriverData["customer"] = tempCusomer;
-    DriverData["login_type"]=singleDriver?.login_type;
+    DriverData["login_type"] = singleDriver?.login_type;
     // if (tempCusomer.length) {
     //   DriverData.customer = tempCusomer;
     // }
@@ -344,7 +412,7 @@ function Drivers(props) {
     vehicle: [],
     customer: [],
     currency: "",
-    hourly_cost:undefined
+    hourly_cost: "",
   });
 
   // const createDriver = (ButtonType) => {
@@ -573,6 +641,11 @@ function Drivers(props) {
   }, [EditDriverCustomer]);
   const label = {
     inputProps: { "aria-label": "Size switch demo", color: "#7239EA" },
+  };
+
+  const handlePassowrdChange = (event) => {
+    let password = event.target.value;
+    setPassword(password);
   };
 
   return (
@@ -1374,13 +1447,14 @@ function Drivers(props) {
                     <Form.Label>{translate("Hourly_Cost")}</Form.Label>
                     <div className="d-flex">
                       <Col lg={6}>
-                        {console.log("===>",DriverData)}
                         <Form.Control
                           type="number"
                           placeholder={translate("Hourly_Cost_Here")}
                           value={DriverData.hourly_cost || ""}
                           onChange={(e) => {
-                            DriverData.hourly_cost = Number.parseFloat(e.target.value);
+                            DriverData.hourly_cost = Number.parseFloat(
+                              e.target.value
+                            );
                             setDriverData({ ...DriverData });
                           }}
                           readOnly={viewAction}
@@ -1470,7 +1544,18 @@ function Drivers(props) {
                 {translate("Cancel")}{" "}
               </Button>
             </div>
+
             <div className="model-footer-right">
+              <Button
+                className="btn-outline"
+                variant=""
+                onClick={() => {
+                  setPasswordChangeModalShow(true);
+                  setEditDriverModalShow(false);
+                }}
+              >
+                {translate("Security")}
+              </Button>
               {CheckIsItAccessible("delete", "driver") && (
                 <Button
                   className="btn-outline"
@@ -1550,6 +1635,77 @@ function Drivers(props) {
             </Button>
           </Modal.Footer>
         </Modal>
+
+        {passwordChangeModalShow && (
+          <Modal
+            className="delete-location"
+            show={passwordChangeModalShow}
+            onHide={() => setPasswordChangeModalShow(false)}
+          >
+            <Modal.Header closeButton>
+              <Modal.Title>{translate("Change_Password")}</Modal.Title>
+            </Modal.Header>
+            <Modal.Body>
+              <Form.Group as={Col} className="mb-3">
+                <Form.Label>New Password</Form.Label>
+                <Form.Control
+                  type="password"
+                  id="exampleInputPassword1"
+                  placeholder="Password"
+                  onChange={(event) => handlePassowrdChange(event)}
+                />
+                {error && (
+                  <>
+                    <Form.Text className="password-instruction">
+                      {error}
+                    </Form.Text>
+                  </>
+                )}
+              </Form.Group>
+              <Form.Group as={Col} className="mb-3">
+                <Form.Label>Confirm New Password</Form.Label>
+                <Form.Control
+                  type="password"
+                  className="form-control"
+                  id="exampleInputPassword1"
+                  placeholder="Password"
+                  onChange={(event) => setCnfPassword(event.target.value)}
+                />
+              </Form.Group>
+            </Modal.Body>
+            <Modal.Footer>
+              <div className="model-footer-left">
+                <Button
+                  className="btn-fill"
+                  variant=""
+                  onClick={handleUpdatePasswordSubmit}
+                  style={{ marginRight: "10px" }}
+                >
+                  {translate("Update")}
+                </Button>
+                <Button
+                  className="btn-null"
+                  variant=""
+                  onClick={() => {
+                    setPasswordChangeModalShow(false);
+                  }}
+                >
+                  {translate("Cancel")}
+                </Button>
+              </div>
+              <div className="model-footer-right">
+                <Button
+                  variant=""
+                  className="btn-outline"
+                  onClick={() => dispatch(inviteDriver(DriverID))}
+                >
+                  {" "}
+                  {translate("Reset_Password")}
+                </Button>
+              </div>
+            </Modal.Footer>
+          </Modal>
+        )}
 
         <Modal
           className="delete-location"

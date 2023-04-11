@@ -29,6 +29,7 @@ export const AddContainerTypeDialog = (props) => {
     container_height: "",
     container_volume: "",
     container_weight: "",
+    currency: "",
   });
   const { AllCustomer } = useSelector((state) => state.userReducer);
   const { getAllContainerPosition, conatinerManufacture, containerShape } =
@@ -170,7 +171,9 @@ export const AddContainerTypeDialog = (props) => {
       <div className="modal-dialog">
         <div className="modal-content">
           <div className="modal-header">
-            <div className="modal-title h4">Add New Container Type </div>
+            <div className="modal-title h4">
+              {translate("Add_New_Container_Type")}{" "}
+            </div>
             <button
               type="button"
               className="btn-close"
@@ -185,12 +188,12 @@ export const AddContainerTypeDialog = (props) => {
                   <div className="col-lg-6">
                     <div className="mb-3">
                       <label className="form-label">
-                        Container Type Name{" "}
+                        {translate("Container_Type_Name")}{" "}
                         <span className="require-star">*</span>{" "}
                       </label>
                       <input
                         name="name"
-                        placeholder="Name Here"
+                        placeholder={translate("Name_Here")}
                         type="text"
                         id=""
                         className="form-control"
@@ -203,7 +206,9 @@ export const AddContainerTypeDialog = (props) => {
                   </div>
                   <div className="col-lg-6">
                     <Col lg={12} className="mb-3">
-                      <Form.Label>Container Position </Form.Label>
+                      <Form.Label>
+                        {translate("Container_Position")}{" "}
+                      </Form.Label>
                       <CustomMultiSelect
                         options={getAllContainerPosition}
                         displayValue={"title"}
@@ -218,7 +223,7 @@ export const AddContainerTypeDialog = (props) => {
                 <div className="row">
                   <div className="col-lg-6">
                     <div className="my-3">
-                      <Form.Label>Container Shape</Form.Label>
+                      <Form.Label>{translate("Container_Shape")}</Form.Label>
                       <CustomMultiSelect
                         options={containerShape}
                         displayValue={"title"}
@@ -232,7 +237,7 @@ export const AddContainerTypeDialog = (props) => {
 
                   <div className="col-lg-6">
                     <Col lg={12} className="my-3">
-                      <Form.Label>Manufacture</Form.Label>
+                      <Form.Label>{translate("Manufacture")}</Form.Label>
                       <CustomMultiSelect
                         options={conatinerManufacture}
                         displayValue={"title"}
@@ -269,14 +274,14 @@ export const AddContainerTypeDialog = (props) => {
                   </div> */}
 
                   <div className="col-lg-6">
-                    <div className="my-3">
+                    <Col lg={12} className="my-3">
                       <label className="form-label">
-                        Container Height(Meter)
+                        {translate("Container_Height(Meter)")}
                         <span className="require-star">*</span>{" "}
                       </label>
                       <input
                         name="container_height"
-                        placeholder="Container Height Here"
+                        placeholder={translate("Container_Height_Here")}
                         type="number"
                         id=""
                         className="form-control"
@@ -286,10 +291,10 @@ export const AddContainerTypeDialog = (props) => {
                           onHandleChange(e?.target?.name, e?.target?.value)
                         }
                       />
-                    </div>
+                    </Col>
                   </div>
                   <div className="col-lg-6">
-                    <div className="mb-3">
+                    <div className="my-3">
                       <label className="form-label">
                         {translate("Collection_Cost")}
                         <span className="require-star"></span>
@@ -329,11 +334,11 @@ export const AddContainerTypeDialog = (props) => {
                   <div className="col-lg-6">
                     <div className="my-3">
                       <label className="form-label">
-                        Container Volume(Liter)
+                        {translate("Container_Volume(Liter)")}
                       </label>
                       <input
                         name="container_volume"
-                        placeholder="Container Volume Here"
+                        placeholder={translate("Container_Volume_Here")}
                         type="number"
                         id=""
                         className="form-control"
@@ -347,11 +352,11 @@ export const AddContainerTypeDialog = (props) => {
                   <div className="col-lg-6">
                     <div className="my-3">
                       <label className="form-label">
-                        Container Weight(Kilograms)
+                        {translate("Container_Weight(Kilograms)")}
                       </label>
                       <input
                         name="container_weight"
-                        placeholder="Container Weight Here"
+                        placeholder={translate("Container_Weight_Here")}
                         type="number"
                         id=""
                         className="form-control"
@@ -365,10 +370,14 @@ export const AddContainerTypeDialog = (props) => {
                 </div>
                 <div className="col-lg-12">
                   <div className="mb-3">
-                    <label className="form-label">Description </label>
+                    <label className="form-label">
+                      {translate("Description")}{" "}
+                    </label>
                     <div className="form-floating">
                       <textarea
-                        placeholder="Short Description Here (50 words)"
+                        placeholder={translate(
+                          "Short_Description_Here_(50_words)"
+                        )}
                         id="floatingTextarea2"
                         className="form-control"
                         name="description"
@@ -403,7 +412,7 @@ export const AddContainerTypeDialog = (props) => {
                 onClick={props?.onHide}
                 className="btn-null btn"
               >
-                Cancel
+                {translate("Cancel")}
               </button>
             </div>
             <div className="model-footer-right">
@@ -413,7 +422,7 @@ export const AddContainerTypeDialog = (props) => {
                 onClick={() => onHandleSubmit("save&another")}
                 disabled={disableSave}
               >
-                Save & Add Another
+                {translate("Save_&_Add_Another")}
               </button>
               <button
                 type="button"
@@ -421,7 +430,7 @@ export const AddContainerTypeDialog = (props) => {
                 onClick={() => onHandleSubmit("save")}
                 disabled={disableSave}
               >
-                Save
+                {translate("Save")}
               </button>
             </div>
           </div>
