@@ -266,7 +266,7 @@ export const EditContainerTypeDialog = (props) => {
                     </div>
                   </div>
                   <div className="col-lg-6">
-                    <div className="mb-3">
+                    <div className="my-3">
                       <label className="form-label">
                         {translate("Collection_Cost")}
                         <span className="require-star"></span>
