@@ -533,5 +533,24 @@
   "Fleet": "Fleet",
   "Objects": "Objects",
   "Containers": "Containers",
-  "Vehicle_Group_List": "Vehicle Group List"
+  "Vehicle_Group_List": "Vehicle Group List",
+  "Add_Container_Type": "Add Container Type",
+  "Container_Type_Name": "Container Type Name",
+  "POSITION": "POSITION",
+  "VOLUME": "VOLUME",
+  "description": "description",
+  "Add_New_Container_Type": "Add New Container Type",
+  "Container_Position": "Container Position",
+  "Container_Shape": "Container Shape",
+  "Manufacture": "Manufacture",
+  "Container_Height(Meter)": "Container Height(Meter)",
+  "Container_Height_Here": "Container Height Here",
+  "Container_Volume(Liter)": "Container Volume(Liter)",
+  "Container_Weight(Kilograms)": "Container Weight(Kilograms)",
+  "Container_Weight_Here": "Container Weight Here",
+  "Delete_Container_Type": "Delete Container Type",
+  "Are_you_sure_you_want_to_delete_all_selected_Containers_Type?": "Are you sure you want to delete all selected Containers Type?",
+  "Edit_Container_Type": "Edit Container Type",
+  "Container_Volume_Here": "Container Volume Here"
+  
 }
