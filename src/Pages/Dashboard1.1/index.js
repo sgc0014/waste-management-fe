@@ -656,7 +656,7 @@ function Dashboard() {
               </Grid>
               {capacityResponse && <Grid item xs={6} md={2}>
                 <CardOverview
-                  title={translate("Container Capacity")}
+                  title={translate("Container Volume")}
                   filter={selectedFilterRange}
                   data={containerCapacitySource?.data}
                   chartConfig={containerCapacitySource.chart}
@@ -683,7 +683,7 @@ function Dashboard() {
               </Grid>}
               <Grid item xs={6} md={2}>
                 <CardOverview
-                  title={translate("Container Size")}
+                  title={translate("Container Weight")}
                   total={0}
                   filter={selectedFilterRange}
                   chartConfig={statusSource.chart}
