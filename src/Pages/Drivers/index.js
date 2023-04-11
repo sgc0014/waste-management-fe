@@ -184,6 +184,11 @@ function Drivers(props) {
       toast.error("Please Enter valid Phone!");
       return;
     }
+
+    if (DriverData.hourly_cost && !DriverData.currency) {
+      toast.error("Please select currency!");
+      return;
+    }
     let tempVehicle = [];
     DriverVehicle && DriverVehicle?.map((data) => tempVehicle.push(data.id));
     DriverData.vehicle = tempVehicle;
@@ -195,7 +200,7 @@ function Drivers(props) {
       EditDriverCustomer?.map((data) => tempCusomer.push(data.id));
     }
     DriverData["customer"] = tempCusomer;
-    DriverData["login_type"]=singleDriver?.login_type;
+    DriverData["login_type"] = singleDriver?.login_type;
     // if (tempCusomer.length) {
     //   DriverData.customer = tempCusomer;
     // }
@@ -344,7 +349,7 @@ function Drivers(props) {
     vehicle: [],
     customer: [],
     currency: "",
-    hourly_cost:undefined
+    hourly_cost: "",
   });
 
   // const createDriver = (ButtonType) => {
@@ -1374,13 +1379,14 @@ function Drivers(props) {
                     <Form.Label>{translate("Hourly_Cost")}</Form.Label>
                     <div className="d-flex">
                       <Col lg={6}>
-                        {console.log("===>",DriverData)}
                         <Form.Control
                           type="number"
                           placeholder={translate("Hourly_Cost_Here")}
                           value={DriverData.hourly_cost || ""}
                           onChange={(e) => {
-                            DriverData.hourly_cost = Number.parseFloat(e.target.value);
+                            DriverData.hourly_cost = Number.parseFloat(
+                              e.target.value
+                            );
                             setDriverData({ ...DriverData });
                           }}
                           readOnly={viewAction}

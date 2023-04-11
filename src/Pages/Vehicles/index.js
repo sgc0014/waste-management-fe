@@ -248,6 +248,8 @@ function Vehicles() {
       LicensePlate,
       VehicleIdentiNumber,
       VehicleCustomer,
+      hourlyCost,
+      currency,
     } = vehicleProps;
     if (VehicleName === "") {
       toast.error("Please enter vehicle name");
@@ -272,6 +274,10 @@ function Vehicles() {
       toast.error("Please select customer");
       return false;
     }
+    if (hourlyCost && !currency) {
+      toast.error("Please select currency");
+      return false;
+    }
     return true;
   };
 
@@ -283,6 +289,8 @@ function Vehicles() {
       LicensePlate,
       VehicleIdentiNumber,
       VehicleCustomer,
+      hourlyCost,
+      currency,
     });
     let tempCities = [],
       tempCustomers = [],
@@ -620,6 +628,8 @@ function Vehicles() {
       LicensePlate,
       VehicleIdentiNumber,
       VehicleCustomer,
+      hourlyCost,
+      currency
     });
     let tempCities = [];
     let tempCustomers = [];

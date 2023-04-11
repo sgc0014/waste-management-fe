@@ -29,6 +29,7 @@ export const AddContainerTypeDialog = (props) => {
     container_height: "",
     container_volume: "",
     container_weight: "",
+    currency: "",
   });
   const { AllCustomer } = useSelector((state) => state.userReducer);
   const { getAllContainerPosition, conatinerManufacture, containerShape } =
