@@ -27,6 +27,7 @@ export const AddContainerDialog = (props) => {
     collection_day: [],
     latitude: "",
     longitude: "",
+    currency: ""
   });
   const [address, setAddress] = useState("");
   const [geofenceRadius, setGeofenceRadius] = useState(500);
