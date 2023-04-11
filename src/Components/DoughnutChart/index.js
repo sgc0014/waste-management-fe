@@ -22,7 +22,7 @@ import Doughnut2D from 'fusioncharts/viz/doughnut2d';
 import ReactFC from 'react-fusioncharts';
 import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
 import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, onClickChart, onClickChart1 } from '../../Redux/Action/filterAction';
+import { filterStart, onClickChart, onClickChart1, setAllFilter } from '../../Redux/Action/filterAction';
 import { translate } from '../../helpers/common';
 import { HiTranslate } from 'react-icons/hi';
 
@@ -76,7 +76,8 @@ export default function CardOverview({
   filterTitle,
   currentFilterStateData,
   average = null,
-  current = null
+  current = null,
+  specialDateMode = false
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -124,8 +125,21 @@ export default function CardOverview({
   };
   const chartClickEvent = (eventObj, dataObj) => {
     let label = dataObj?.categoryLabel;
+    console.log('label', label)
+    if (specialDateMode) {
+      dispatch(setAllFilter({
+        selectedDate: {
+          name: 'Exact Dates',
+          dateFrom: label,
+          dateTo: label
+        }
+      }))
+      dispatch(filterStart())
+    } else {
 
-    dispatch(onClickChart(label, name, false, true));
+      dispatch(onClickChart(label, name, false, true));
+    }
+
   };
   console.log('chartClickEvent', name)
   return (
@@ -134,7 +148,7 @@ export default function CardOverview({
         <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
           {title}
         </MuiTypography>
-        <MuiTypography variant="h5">{total}</MuiTypography>
+        <MuiTypography sx={{ height: '33px' }} variant="h5">{total}</MuiTypography>
         {(average !== null) && <Typography1 average={average} variant="h5">{'('}{average}{'%)'}</Typography1>}
         {(average !== null) && (current !== null) && <Typography2>{translate(`Average per day`)}{' : '}<span style={{ fontWeight: 500 }}>{current}</span></Typography2>}
         <MuiTypography variant="body2" color="text.secondary">
@@ -166,7 +180,7 @@ export default function CardOverview({
             "plotBorderColor": '#fff',
             showLabels: '0',
             showValues: '0',
-            plotToolText: '$label, $dataValue <br> $percentValue of total'
+            plotToolText: specialDateMode ? '$label' : '$label, $dataValue <br> $percentValue of total'
           },
           data: data
         }}

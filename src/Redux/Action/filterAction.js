@@ -283,7 +283,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       ;
     if (containerTypeResponse?.data?.results) {
       containerTypeOptions = containerTypeResponse?.data?.results.map(elem => ({ name: elem?.name, value: elem?.name }))
-      // containerWeightOptions = containerTypeResponse?.data?.results.map(elem => ({ name: `${elem?.container_weight}`, value: `${elem?.container_weight}` }))
+      containerWeightOptions = containerTypeResponse?.data?.results.map(elem => ({ name: `${elem?.container_weight}`, value: `${elem?.container_weight}` }))
       containerTypeData = containerTypeResponse?.data
     }
 
@@ -326,7 +326,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         vss_plates: userFilterData?.data?.vss_plates,
         containers,
         containersData: userFilterData?.data?.containers,
-        // containerWeightOptions,
+        containerWeightOptions,
         containerTypeOptions,
         containerTypeData
 
@@ -645,6 +645,7 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
       return data?.sensor_id
     })
   }
+
   const finalContainer = !!selectedContainers.length
     ? getSensorId(selectedContainers).reduce((f, s) => `${f}','${s}`)
     : !!containers.length
@@ -692,7 +693,7 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
     // collect_not_collect: finalContainerType ? "'" + finalContainerType + "'" : undefined,
     container_type: finalContainerType ? "'" + finalContainerType + "'" : "'" + 'SAGAR_TYPE' + "'",
     status: finalStatus ? "'" + finalStatus + "'" : undefined,
-    group_by: group_by ? group_by?.value : undefined,
+    // group_by: group_by ? group_by?.value : undefined,
     finalPickup: finalPickup ? "'" + finalPickup + "'" : undefined,
     show_only_pickup_reason: finalShowPickup ? "'" + finalShowPickup + "'" : undefined,
     show_only_collected_not_collected: finalShowCollected ? "'" + finalShowCollected + "'" : undefined,
@@ -886,95 +887,118 @@ export const filterStart = () => async (dispatch, getState) => {
       );
     }
     else {
-      const containerQuery = containerFilterQueryParams(authState, filterState)
-      const [
-        totalResponse,
-        statusResponse,
-        capacityResponse,
-        collectedResponse,
-        pickupReason,
-        containerMapResponse
-      ] = await Promise.all([
-        axios.get(`api/container/total_containers_count`, {
-          params: {
-            ...containerQuery,
-            cid: authState?.AuthData?.user_id ?? undefined,
-            bin_type: undefined
+      console.log('filterState', filterState)
+      if (filterState?.selectedDate?.dateFrom === filterState?.selectedDate?.dateTo) {
 
-          }
-        }),
-        axios.get(`api/container/container_status`, {
-          params: {
-            ...containerQuery,
-            cid: authState?.AuthData?.user_id ?? undefined,
-            bin_type: undefined
+        const containerQuery = containerFilterQueryParams(authState, filterState)
+        const [
+          totalResponse,
+          statusResponse,
+          capacityResponse,
+          collectedResponse,
+          pickupReason,
+          containerMapResponse,
+          containerWeightResponse
+        ] = await Promise.all([
+          axios.get(`api/container/total_containers_count`, {
+            params: {
+              ...containerQuery,
+              cid: authState?.AuthData?.user_id ?? undefined,
+              bin_type: undefined
 
-          }
-        }),
-        axios.get(`api/container/container_capacity`, {
-          params: {
-            ...containerQuery,
+            }
+          }),
+          axios.get(`api/container/container_status`, {
+            params: {
+              ...containerQuery,
+              cid: authState?.AuthData?.user_id ?? undefined,
+              bin_type: undefined
 
-            cid: authState?.AuthData?.user_id ?? undefined,
-            bin_type: undefined
-          }
-        }),
-        axios.get(`/api/container/collected_not_collected`, {
-          params: {
-            ...containerQuery,
+            }
+          }),
+          axios.get(`api/container/container_capacity`, {
+            params: {
+              ...containerQuery,
 
-            cid: authState?.AuthData?.user_id ?? undefined,
-            bin_type: undefined
-          }
-        }),
-        axios.get(`/api/container/pickup_reason`, {
-          params: {
-            ...containerQuery,
+              cid: authState?.AuthData?.user_id ?? undefined,
+              bin_type: undefined
+            }
+          }),
+          axios.get(`/api/container/collected_not_collected`, {
+            params: {
+              ...containerQuery,
 
-            cid: authState?.AuthData?.user_id ?? undefined,
-            bin_type: undefined
-          }
-        }),
-        axios.get(`/api/container/container_lat_lng`, {
-          params: {
-            ...containerQuery,
+              cid: authState?.AuthData?.user_id ?? undefined,
+              bin_type: undefined
+            }
+          }),
+          axios.get(`/api/container/pickup_reason`, {
+            params: {
+              ...containerQuery,
 
-            cid: authState?.AuthData?.user_id ?? undefined,
-            bin_type: undefined
-          }
-        }),
+              cid: authState?.AuthData?.user_id ?? undefined,
+              bin_type: undefined
+            }
+          }),
+          axios.get(`/api/container/container_lat_lng`, {
+            params: {
+              ...containerQuery,
 
-      ]);
+              cid: authState?.AuthData?.user_id ?? undefined,
+              bin_type: undefined
+            }
+          }),
+          axios.get(`/api/container/container_weight`, {
+            params: {
+              ...containerQuery,
 
-      console.log('pickupReason', pickupReason)
-      // filterState?.destinations
-      const filteredCity =
-        !!filterState?.selectedCity.length && filterState?.cityData.length
-          ? _.filter(filterState?.cityData, (el) =>
-            filterState?.selectedCity.includes(el?.name)
-          )
+              cid: authState?.AuthData?.user_id ?? undefined,
+              bin_type: undefined
+            }
+          }),
+
+        ]);
+
+        console.log('pickupReason', pickupReason)
+        // filterState?.destinations
+        const filteredCity =
+          !!filterState?.selectedCity.length && filterState?.cityData.length
+            ? _.filter(filterState?.cityData, (el) =>
+              filterState?.selectedCity.includes(el?.name)
+            )
+            : [];
+        const cityPolygon = !!filteredCity.length
+          ? filteredCity.map((data) => data?.city_coordinates)
           : [];
-      const cityPolygon = !!filteredCity.length
-        ? filteredCity.map((data) => data?.city_coordinates)
-        : [];
 
-      dispatch(fetchCity(cityPolygon));
-      const finalData = santizeMapData(containerMapResponse?.data)
+        dispatch(fetchCity(cityPolygon));
+        const finalData = santizeMapData(containerMapResponse?.data)
 
 
-      dispatch(fetchMapCluster(finalData));
+        dispatch(fetchMapCluster(finalData));
 
-      dispatch(
-        fetchBinDataCountSuccess({
-          totalResponse: totalResponse?.data,
-          statusResponse: statusResponse?.data,
-          capacityResponse: capacityResponse?.data,
-          collectedResponse: collectedResponse?.data,
-          pickupReason: pickupReason?.data,
-          containerMapResponse: containerMapResponse?.data
+        dispatch(
+          fetchBinDataCountSuccess({
+            totalResponse: totalResponse?.data,
+            statusResponse: statusResponse?.data,
+            capacityResponse: capacityResponse?.data,
+            collectedResponse: collectedResponse?.data,
+            pickupReason: pickupReason?.data,
+            containerMapResponse: containerMapResponse?.data,
+            containerWeightResponse: containerWeightResponse?.data
 
-        })
-      );
+          })
+        );
+
+
+      } else {
+        dispatch(
+          fetchBinDataCountSuccess({
+            dateMode: true
+
+          })
+        );
+      }
     }
   } catch (error) {
     console.log('error', error);

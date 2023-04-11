@@ -173,7 +173,9 @@ function Dashboard() {
     containerCollectedOptions,
     containerStatusOptions,
     containerCapacityOptions,
-    pickupOptions
+    pickupOptions,
+    containerWeightResponse,
+    containerWeightOptions
 
   } = useSelector((state) => state.filterReducer);
   const colors = ['rgba(248, 189, 25, 0.6)', 'rgba(51, 204, 255, 0.6)', '#ffcccc', '#ccff66']
@@ -347,13 +349,25 @@ function Dashboard() {
       decimals: '1',
       theme: 'fusion'
     },
-    data: statusResponse && statusResponse.map(el => {
-      return { ...el, color: '#49ccff' }
-    }),
+    data: [{
+      label: 'Bin Capacity',
+      value:
+        14
+      ,
+      category: statusResponse && statusResponse.map((elem, index) => {
+        return {
+          ...elem
+          , LABEL: elem?.label, VALUE: elem?.category && elem?.category.filter(el => el?.VALUE !== 0).length,
+          showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.category?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } })
+        }
+      })
+    }],
+
     average: null,
     current: null
 
   };
+  console.log('testttt', statusResponse, statusResponse && statusResponse.map(el => console.log(el)))
   const collectedSource = {
     chart: {
       showLabels: '0',
@@ -399,6 +413,23 @@ function Dashboard() {
       theme: 'fusion'
     },
     data: pickupReason && pickupReason.map(el => {
+      return { ...el, color: '#49ccff' }
+    }),
+    average: null,
+    current: null
+
+  };
+  const containerWeightResponseSource = {
+    chart: {
+      showLabels: '0',
+      showLegend: '0',
+      showPercentValues: '1',
+      aligncaptionwithcanvas: '0',
+      captionpadding: '0',
+      decimals: '1',
+      theme: 'fusion'
+    },
+    data: containerWeightResponse && containerWeightResponse.map(el => {
       return { ...el, color: '#49ccff' }
     }),
     average: null,
@@ -617,13 +648,13 @@ function Dashboard() {
                         .sum()
                         .value() ?? 0
                     }
-                    filter={selectedFilterRange}
+                    filter={null}
                     chartConfig={totalSource.chart}
                     data={totalSource.data}
                     options={totalResponse?.map((el) => ({
                       name: el['LABEL']
                     }))}
-                    name={name}
+                    name={'selectedContainers'}
                     handleFilter={handleFilter}
                     filterTitle={translate('Select Vehicle')}
                     currentFilterStateData={selectedVechile}
@@ -634,12 +665,12 @@ function Dashboard() {
               <Grid item xs={6} md={2}>
                 <CardOverview
                   title={translate("Collected")}
-                  total={_.chain(collectedResponse)
-                    .filter((item) => !_.isNil(item['VALUE']))
+                  total={_.chain(totalResponse)
+                    .filter((item) => !_.isNil(item['VALUE'] && item['LABEL'] === 'COLLECTED'))
                     .map((item) => item['VALUE'])
                     .sum()
                     .value() ?? 0}
-                  filter={selectedFilterRange}
+                  filter={null}
                   chartConfig={collectedSource.chart}
                   data={collectedSource.data}
                   options={containerCollectedOptions?.map((el) => ({
@@ -657,7 +688,7 @@ function Dashboard() {
               {capacityResponse && <Grid item xs={6} md={2}>
                 <CardOverview
                   title={translate("Container Volume")}
-                  filter={selectedFilterRange}
+                  filter={null}
                   data={containerCapacitySource?.data}
                   chartConfig={containerCapacitySource.chart}
                   name={'show_only_capacity'}
@@ -665,11 +696,7 @@ function Dashboard() {
                     name: el['name'].toUpperCase()
                   }))}
                   total={
-                    _.chain(capacityResponse)
-                      .filter((item) => !_.isNil(item['VALUE']))
-                      .map((item) => item['VALUE'])
-                      .sum()
-                      .value() ?? 0
+                    null
                   }
                   handleFilter={handleFilter}
                   filterTitle={translate('Select Capacity')}
@@ -684,18 +711,21 @@ function Dashboard() {
               <Grid item xs={6} md={2}>
                 <CardOverview
                   title={translate("Container Weight")}
-                  total={0}
-                  filter={selectedFilterRange}
-                  chartConfig={statusSource.chart}
-
-                  data={[]}
-                  options={[]}
+                  total={
+                    null
+                  }
+                  filter={null}
+                  chartConfig={containerWeightResponseSource.chart}
+                  data={containerWeightResponseSource?.data}
+                  options={containerWeightOptions?.map((el) => ({
+                    name: el['name'].toUpperCase()
+                  }))}
                   name={name}
                   handleFilter={handleFilter}
                   filterTitle={translate('Select Size')}
                   currentFilterStateData={selectedVechile}
-                  average={null}
-                  current={null}
+                  average={containerWeightResponseSource?.average}
+                  current={containerWeightResponseSource?.current}
 
                 />
               </Grid>
@@ -704,14 +734,11 @@ function Dashboard() {
                 <CardOverview
                   title={translate("Container Status")}
                   total={
-                    _.chain(statusResponse)
-                      .filter((item) => !_.isNil(item['VALUE']))
-                      .map((item) => item['VALUE'])
-                      .sum()
-                      .value() ?? 0
+                    null
                   }
-                  filter={selectedFilterRange}
+                  filter={null}
                   name={'show_only_status'}
+                  type={"multilevel"}
                   chartConfig={statusSource.chart}
                   data={statusSource?.data}
                   options={containerStatusOptions?.map((el) => ({
@@ -731,13 +758,9 @@ function Dashboard() {
                 <CardOverview
                   title={translate("Pickup Reason")}
                   total={
-                    _.chain(pickupReason)
-                      .filter((item) => !_.isNil(item['VALUE']))
-                      .map((item) => item['VALUE'])
-                      .sum()
-                      .value() ?? 0
+                    null
                   }
-                  filter={selectedFilterRange}
+                  filter={null}
                   chartConfig={pickupReasonSource.chart}
                   data={pickupReasonSource?.data}
                   options={pickupOptions?.map((el) => ({
