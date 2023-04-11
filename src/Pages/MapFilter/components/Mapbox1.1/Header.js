@@ -274,7 +274,7 @@ export const MapFilter = ({
     setOpen(null)
   }
 
-  const [value, setValue] = useState(0)
+  const [value, setValue] = useState(1)
 
   const handleChangeTab = (event, newValue) => {
     setValue(newValue)
