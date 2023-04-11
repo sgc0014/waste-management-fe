@@ -172,7 +172,7 @@ export default function MultilevelPieChart({
     }
 
   };
-
+  console.log('data', data)
   const allCategory = data.map(el => el?.category)
   const allValue = data.map(el => el?.value)
   return (

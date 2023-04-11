@@ -693,7 +693,7 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
     // collect_not_collect: finalContainerType ? "'" + finalContainerType + "'" : undefined,
     container_type: finalContainerType ? "'" + finalContainerType + "'" : "'" + 'SAGAR_TYPE' + "'",
     status: finalStatus ? "'" + finalStatus + "'" : undefined,
-    group_by: group_by ? group_by?.value : undefined,
+    // group_by: group_by ? group_by?.value : undefined,
     finalPickup: finalPickup ? "'" + finalPickup + "'" : undefined,
     show_only_pickup_reason: finalShowPickup ? "'" + finalShowPickup + "'" : undefined,
     show_only_collected_not_collected: finalShowCollected ? "'" + finalShowCollected + "'" : undefined,

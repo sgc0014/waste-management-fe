@@ -349,13 +349,25 @@ function Dashboard() {
       decimals: '1',
       theme: 'fusion'
     },
-    data: statusResponse && statusResponse.map(el => {
-      return { ...el, color: '#49ccff' }
-    }),
+    data: [{
+      label: 'Bin Capacity',
+      value:
+        100
+      ,
+      category: statusResponse && statusResponse.map((elem, index) => {
+        return {
+          ...elem
+          , LABEL: elem?.label, VALUE: 1,
+          showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.category?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } })
+        }
+      })
+    }],
+
     average: null,
     current: null
 
   };
+  console.log('testttt', statusResponse, statusResponse && statusResponse.map(el => console.log(el)))
   const collectedSource = {
     chart: {
       showLabels: '0',
@@ -738,6 +750,7 @@ function Dashboard() {
                   }
                   filter={selectedFilterRange}
                   name={'show_only_status'}
+                  type={"multilevel"}
                   chartConfig={statusSource.chart}
                   data={statusSource?.data}
                   options={containerStatusOptions?.map((el) => ({
