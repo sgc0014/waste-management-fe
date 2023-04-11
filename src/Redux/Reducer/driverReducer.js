@@ -15,7 +15,8 @@ import {
   ADD_ALL_DRIVER,
   REMOVE_ALL_DRIVER,
   UPDATE_ALL_DRIVER,
-  RESET_CURRUNT_ACTION_DRIVER
+  RESET_CURRUNT_ACTION_DRIVER,
+  INVITE_DRIVER
 } from "../Action/types.js";
 
 const initialState = {
@@ -27,7 +28,8 @@ const initialState = {
   updatedDriver: {},
   SuccessDeleteDriver: {},
   getDriversListRequestFail: false,
-  currentAction : ''
+  currentAction: "",
+  InviteDriver: {},
 };
 
 const driverReducer = (state = initialState, action) => {
@@ -176,7 +178,15 @@ const driverReducer = (state = initialState, action) => {
       return {
         ...state,
         currentAction : ''
-      }  
+      } 
+      
+    case INVITE_DRIVER:
+      return {
+        ...state,
+        InviteDriver: action.payload,
+      };
+
+
 
     default:
       return state;
