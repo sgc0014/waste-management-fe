@@ -269,7 +269,7 @@ export const AddContainerTypeDialog = (props) => {
                   </div> */}
 
                   <div className="col-lg-6">
-                    <div className="my-3">
+                    <Col lg={12} className="my-3">
                       <label className="form-label">
                         Container Height(Meter)
                         <span className="require-star">*</span>{" "}
@@ -286,10 +286,10 @@ export const AddContainerTypeDialog = (props) => {
                           onHandleChange(e?.target?.name, e?.target?.value)
                         }
                       />
-                    </div>
+                    </Col>
                   </div>
                   <div className="col-lg-6">
-                    <div className="mb-3">
+                    <div className="my-3">
                       <label className="form-label">
                         {translate("Collection_Cost")}
                         <span className="require-star"></span>
