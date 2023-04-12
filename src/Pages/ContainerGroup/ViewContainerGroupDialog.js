@@ -13,7 +13,9 @@ export const ViewContainerGroupDialog = (props) => {
       <div className="modal-dialog">
         <div className="modal-content">
           <div className="modal-header">
-            <div className="modal-title h4">View Container Group</div>
+            <div className="modal-title h4">
+              {translate("View_Container_Group")}
+            </div>
             <button
               type="button"
               className="btn-close"
@@ -27,7 +29,7 @@ export const ViewContainerGroupDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">
-                      Container Group Name{" "}
+                      {translate("Container_Group_Name")}{" "}
                       <span className="require-star">*</span>{" "}
                     </label>
                     <input
@@ -68,7 +70,9 @@ export const ViewContainerGroupDialog = (props) => {
                   </div>
                 </div>
                 <div className="col-lg-12">
-                  <label className="form-label">Assign Container(s)</label>
+                  <label className="form-label">
+                    {translate("Assign_Container(s)")}
+                  </label>
                   <div className="model-customer-box">
                     <ul>
                       {props?.singleContainerGroup?.containers?.map(
@@ -85,10 +89,14 @@ export const ViewContainerGroupDialog = (props) => {
                 </div>
                 <div className="col-lg-12">
                   <div className="mb-3">
-                    <label className="form-label">Description </label>
+                    <label className="form-label">
+                      {translate("Description")}{" "}
+                    </label>
                     <div className="form-floating">
                       <textarea
-                        placeholder="Short Description Here (50 words)"
+                        placeholder={translate(
+                          "Short_Description_Here_(50_words)"
+                        )}
                         id="floatingTextarea2"
                         className="form-control"
                         value={props?.singleContainerGroup?.description}
@@ -103,7 +111,8 @@ export const ViewContainerGroupDialog = (props) => {
                 <div className="hide-option-preview col-lg-12">
                   <div className="mb-3 zone-type-created add-location-field">
                     <label className="form-label">
-                      Select Workplan<span className="require-star">*</span>{" "}
+                      {translate("Select_Workplan")}
+                      <span className="require-star">*</span>{" "}
                     </label>
                     <div className="CustomMultiSelect_custom_select_box__Dw+CY">
                       <input
@@ -119,7 +128,9 @@ export const ViewContainerGroupDialog = (props) => {
                 </div>
                 {CheckIsItAccessible("assignCustomer", "customer") && (
                   <div className="col-lg-12">
-                    <label className="form-label">Assign Customer(s)</label>
+                    <label className="form-label">
+                      {translate("Assign_Customer(s)")}
+                    </label>
                     <div className="model-customer-box">
                       <ul>
                         {props?.singleContainerGroup?.customer?.map(
@@ -145,7 +156,7 @@ export const ViewContainerGroupDialog = (props) => {
                 className="btn-null btn"
                 onClick={props?.onHide}
               >
-                Cancel
+                {translate("Cancel")}
               </button>
             </div>
             <div className="model-footer-right">
@@ -157,7 +168,7 @@ export const ViewContainerGroupDialog = (props) => {
                   props?.setEditContainerGroupDialogShow(true);
                 }}
               >
-                Edit
+                {translate("Edit")}
               </button>
             </div>
           </div>
