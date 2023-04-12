@@ -58,6 +58,7 @@ import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
 import { getAllZonesWithLimitedData } from "../../Redux/Action/zoneAction.js";
 import { getAllLocationWithLimitedData } from "../../Redux/Action/locationAction.js";
 import { getAllVehicleLimited, getAllVehicles } from "../../Redux/Action/fleetAction.js";
+import { translate } from "../../helpers/common.js";
 // import { getAllContainerGroup } from "../../API/Container/ContainerGroup.js";
 
 const Test = () => {
@@ -397,7 +398,7 @@ const Test = () => {
                         <path d="M10 18a7.952 7.952 0 0 0 4.897-1.688l4.396 4.396 1.414-1.414-4.396-4.396A7.952 7.952 0 0 0 18 10c0-4.411-3.589-8-8-8s-8 3.589-8 8 3.589 8 8 8zm0-14c3.309 0 6 2.691 6 6s-2.691 6-6 6-6-2.691-6-6 2.691-6 6-6z"></path>
                       </svg>
                       <input
-                        placeholder="Search"
+                        placeholder={translate("Search")}
                         type="search"
                         className="form-control"
                         value={searchString}
@@ -425,7 +426,7 @@ const Test = () => {
                             clipRule="evenodd"
                           ></path>
                         </svg>{" "}
-                        Filter
+                        {translate("Filter")}
                       </button>
                       {filterContainerGroupDialogShow && (
                         <FilterContainerGroupDialog
@@ -454,7 +455,7 @@ const Test = () => {
                           variant=""
                           onClick={() => setShowMultipleDeleteModal(true)}
                         >
-                          Delete Selected
+                          {translate("Delete_Selected")}
                         </Button>
                       )}
                     </div>
@@ -468,7 +469,7 @@ const Test = () => {
                             onHandleAddContainerModalShow();
                           }}
                           icon={addIconColor}
-                          name={"Add Container"}
+                          name={translate("Add_Container")}
                         />
                       )}
                       {CheckIsItAccessible("add", "containergroup") && (
@@ -479,7 +480,7 @@ const Test = () => {
                             setAddContainerGroupDialogShow(true);
                           }}
                           icon={addIconColor}
-                          name={"Add Container Group"}
+                          name={"Add_Container_Group"}
                         />
                       )}
                     </div>
@@ -500,13 +501,13 @@ const Test = () => {
                               />
                             </div>
                           </th>
-                          <th>Container GROUP NAME</th>
-                          <th>description</th>
-                          <th>grouped CONTAINERS</th>
-                          <th className="w-2">WORKPLAN</th>
-                          <th>Created by</th>
+                          <th>{translate("Container_Group_Name")}</th>
+                          <th>{translate("description")}</th>
+                          <th>{translate("grouped_Containers")}</th>
+                          <th className="w-2">{translate("Workplan")}</th>
+                          <th>{translate("Created_by")}</th>
 
-                          <th>Actions</th>
+                          <th>{translate("Actions")}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -564,7 +565,7 @@ const Test = () => {
                                     id="dropdown-basic"
                                   >
                                     {" "}
-                                    Action{" "}
+                                    {translate("Action")}{" "}
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
                                     {CheckIsItAccessible(
@@ -578,7 +579,7 @@ const Test = () => {
                                           setViewContainerGroupDialogShow(true);
                                         }}
                                       >
-                                        View
+                                        {translate("View")}
                                       </Dropdown.Item>
                                     ) : (
                                       ""
@@ -594,7 +595,7 @@ const Test = () => {
                                           setEditContainerGroupDialogShow(true);
                                         }}
                                       >
-                                        Edit{" "}
+                                        {translate("Edit")}{" "}
                                       </Dropdown.Item>
                                     ) : (
                                       ""
@@ -611,7 +612,7 @@ const Test = () => {
                                         }}
                                       >
                                         {" "}
-                                        Delete
+                                        {translate("Delete")}
                                       </Dropdown.Item>
                                     ) : (
                                       ""
@@ -687,7 +688,7 @@ const Test = () => {
               <div className="footer">
                 <div className="footer-left">
                   <p>
-                    Created by <button>Projaix</button>
+                    {translate("Created_by")} <button>{translate("Projaix")}</button>
                   </p>
                 </div>
                 {/* <div className="footer-right">
