@@ -4,6 +4,8 @@ import _ from 'lodash';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import CardOverview from '../../Components/ChartOverview';
+import ContainerChartOverview from '../../Components/ContainerChartOverview';
+
 import LayoutContainer from '../../Containers/DashboardLayout';
 import { translate } from '../../helpers/common';
 import { setFilter } from '../../Redux/Action/filterAction';
@@ -349,25 +351,20 @@ function Dashboard() {
       decimals: '1',
       theme: 'fusion'
     },
-    data: [{
-      label: 'Bin Capacity',
-      value:
-        14
-      ,
-      category: statusResponse && statusResponse.map((elem, index) => {
+    data: statusResponse ?
+      statusResponse.map((elem, index) => {
+        console.log('elem', elem)
         return {
-          ...elem
-          , LABEL: elem?.label, VALUE: elem?.category && elem?.category.filter(el => el?.VALUE !== 0).length,
-          showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.category?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } })
+          ...elem,
+          showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.CATEGORY?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } })
         }
       })
-    }],
+      : [],
 
     average: null,
     current: null
 
   };
-  console.log('testttt', statusResponse, statusResponse && statusResponse.map(el => console.log(el)))
   const collectedSource = {
     chart: {
       showLabels: '0',
@@ -378,9 +375,17 @@ function Dashboard() {
       decimals: '1',
       theme: 'fusion'
     },
-    data: collectedResponse && collectedResponse.map(el => {
-      return { ...el, color: '#49ccff' }
-    }),
+    data: collectedResponse ?
+      collectedResponse.map((elem, index) => {
+        console.log('elem', elem)
+        return {
+          ...elem,
+          showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.CATEGORY?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } })
+        }
+      })
+      : [],
+
+
     average: null,
     current: null
 
@@ -395,9 +400,16 @@ function Dashboard() {
       decimals: '1',
       theme: 'fusion'
     },
-    data: capacityResponse && capacityResponse.map(el => {
-      return { ...el, color: '#49ccff' }
-    }),
+
+    data: capacityResponse ?
+      capacityResponse.map((elem, index) => {
+        console.log('elem', elem)
+        return {
+          ...elem,
+          showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.CATEGORY?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } })
+        }
+      })
+      : [],
     average: null,
     current: null
 
@@ -412,9 +424,16 @@ function Dashboard() {
       decimals: '1',
       theme: 'fusion'
     },
-    data: pickupReason && pickupReason.map(el => {
-      return { ...el, color: '#49ccff' }
-    }),
+    data: pickupReason ?
+    pickupReason.map((elem, index) => {
+      console.log('elem', elem)
+      return {
+        ...elem,
+        showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.CATEGORY?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } })
+      }
+    })
+    : [],
+   
     average: null,
     current: null
 
@@ -663,7 +682,7 @@ function Dashboard() {
                   />
                 </Grid>}
               <Grid item xs={6} md={2}>
-                <CardOverview
+                <ContainerChartOverview
                   title={translate("Collected")}
                   total={_.chain(totalResponse)
                     .filter((item) => !_.isNil(item['VALUE'] && item['LABEL'] === 'COLLECTED'))
@@ -686,7 +705,7 @@ function Dashboard() {
                 />
               </Grid>
               {capacityResponse && <Grid item xs={6} md={2}>
-                <CardOverview
+                <ContainerChartOverview
                   title={translate("Container Volume")}
                   filter={null}
                   data={containerCapacitySource?.data}
@@ -731,7 +750,7 @@ function Dashboard() {
               </Grid>
               {/* Total Bins */}
               {statusResponse && <Grid item xs={6} md={2}>
-                <CardOverview
+                <ContainerChartOverview
                   title={translate("Container Status")}
                   total={
                     null
@@ -749,13 +768,15 @@ function Dashboard() {
                   currentFilterStateData={selectedVechile}
                   average={statusSource?.average}
                   current={statusSource?.current}
+                  category={''}
+
 
                 />
               </Grid>}
               {/* Bin Position */}
 
               {pickupReasonChart && pickupReason && <Grid item xs={6} md={2}>
-                <CardOverview
+                <ContainerChartOverview
                   title={translate("Pickup Reason")}
                   total={
                     null

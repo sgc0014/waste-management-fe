@@ -182,7 +182,8 @@ export default function MultilevelPieChart({
         <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
           {title}
         </MuiTypography>
-        <MuiTypography variant="h5">{total}</MuiTypography>
+        <MuiTypography sx={{ height: '33px' }} variant="h5">{total}</MuiTypography>
+
         {(average !== null) && <Typography1 average={average} variant="h5">{'('}{average}{'%)'}</Typography1>}
         {(average !== null) && (current !== null) && <Typography2>{translate(`Average per day`)}{' : '}<span style={{ fontWeight: 500 }}>{current}</span></Typography2>}
         <MuiTypography variant="body2" color="text.secondary">
