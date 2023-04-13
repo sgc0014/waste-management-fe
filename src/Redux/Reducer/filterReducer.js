@@ -408,8 +408,8 @@ const initialState = {
   statusResponse: [],
   capacityResponse: [],
   pickupReason: [],
-  containerMapResponse:[],
-  containerWeightResponse:[],
+  containerMapResponse: [],
+  containerWeightResponse: [],
   containerReport: {
     detailed: {
       count: 0,
@@ -422,7 +422,14 @@ const initialState = {
   show_only_collected_not_collected: [],
   show_only_capacity: [],
   show_only_status: [],
-  dateMode:false
+  dateMode: false,
+  containerGroupOptions: [],
+  vehicleGroupOptions: [],
+  vehiclegroupResponse: [],
+  containergroupResponse: [],
+  selectedContainerGroup: [],
+  selectedVehicleGroup: []
+
 };
 
 const filterReducer = (state = initialState, action) => {

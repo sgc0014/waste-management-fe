@@ -1,12 +1,13 @@
 
 
 
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import DoughnutChart from '../DoughnutChart';
 import MultilevelPieChart from '../MultilevelChart';
 import moment from 'moment';
 import { useEffect, useState } from 'react';
 import { isArray } from 'lodash';
+import { setAllFilter } from '../../Redux/Action/filterAction';
 
 // Resolves charts dependancy
 
@@ -14,19 +15,63 @@ import { isArray } from 'lodash';
 
 export default function ContainerChartOverview(props) {
   const { type = "doughnut", } = props
-  const { dashboardType, dateMode, selectedDate: { dateFrom, dateTo } } = useSelector(state => state.filterReducer)
+  const dispatch = useDispatch()
+  const { dashboardType, dateMode, selectedDate: { dateFrom, dateTo }, containerGroupOptions, selectedContainerGroup, loading } = useSelector(state => state.filterReducer)
 
   const [selectedCategory, setSelectedCategory] = useState(null)
+  const [selectedGroup, setSelectedGroup] = useState(null)
+
   const [categoryMode, setCategoryMode] = useState(false)
+  const [groupMode, setGroupMode] = useState(false)
+
 
   useEffect(() => {
     if (dateMode) {
+
+      setCategoryMode(false)
+      setGroupMode(false)
+
+    } else {
+      if (dashboardType === 'containerGroup') {
+
+        setGroupMode(true)
+
+      } else {
+
+        setCategoryMode(true)
+      }
+
+    }
+  }, [dateMode])
+
+  useEffect(() => {
+    if (groupMode) {
       setCategoryMode(false)
     } else {
       setCategoryMode(true)
 
     }
-  }, [dateMode])
+  }, [groupMode,])
+
+  useEffect(() => {
+    if (selectedGroup) {
+      setGroupMode(false)
+
+    } else {
+      setGroupMode(true)
+
+    }
+  }, [selectedGroup])
+
+
+  useEffect(() => {
+    console.log('selectedContainerGroup', selectedContainerGroup)
+    if (!!selectedContainerGroup.length && selectedContainerGroup.length === 1) {
+      setSelectedGroup(selectedContainerGroup[0])
+    } else {
+      setSelectedGroup(null)
+    }
+  }, [selectedContainerGroup, loading])
 
   useEffect(() => {
     if (selectedCategory) {
@@ -49,6 +94,17 @@ export default function ContainerChartOverview(props) {
     arr.push({ LABEL: moment(dateTo).format('YYYY-MM-DD'), VALUE: 1, color: '#49ccff' })
     return arr
   }
+
+  const getGroupRange = () => {
+    const group = !!selectedContainerGroup.length ? containerGroupOptions.filter(el => selectedContainerGroup.includes(el?.name)) : containerGroupOptions
+
+    return group.map(data => ({
+      LABEL: data?.name, VALUE: 1, color: '#49ccff'
+    }))
+
+  }
+
+
   const dateRange = dateMode && getDateRange()
 
   const getCategory = props.data && categoryMode && props.data.map(el => ({ LABEL: el?.LABEL, VALUE: el?.VALUE, color: '#49ccff' }))
@@ -57,22 +113,37 @@ export default function ContainerChartOverview(props) {
 
   const getValue = selectedCatgoryValue ? selectedCatgoryValue.category.map(el => ({ ...el, color: '#49ccff' })) : []
 
-  console.log('selectedCatgoryValue', selectedCatgoryValue, selectedCategory, (dateMode && dateFrom !== dateTo), categoryMode, dateMode)
+  console.log('categoryMode', categoryMode, 'selectedCategory', selectedCategory, 'groupMode', groupMode, 'selectedGroup', selectedGroup, 'dateMode', dateMode, (dateMode && dateFrom !== dateTo) ? dateRange : groupMode ? getGroupRange() : categoryMode ? getCategory : getValue)
   return (
     <DoughnutChart
       {...props}
-      data={(dateMode && dateFrom !== dateTo) ? dateRange : categoryMode ? getCategory : getValue}
+      data={(dateMode && dateFrom !== dateTo) ? dateRange : groupMode ? getGroupRange() : categoryMode ? getCategory : getValue}
+      containerGroupMode={groupMode}
       specialDateMode={(dateMode && dateFrom !== dateTo)}
       categoryMode={categoryMode}
       dataMode={!dateMode && !categoryMode && selectedCategory}
       name={'dateFrom'}
+      handleClickGroup={(label) => {
+        console.log('label2', label)
+        setSelectedGroup(label)
+
+
+      }}
+
       handleClickCategory={(label) => {
-        console.log('label', label)
+        console.log('label1', label)
+
         setSelectedCategory(label)
       }}
       handleDataModeClick={() => {
-        setCategoryMode(true)
+        setCategoryMode(false)
+        setGroupMode(true)
         setSelectedCategory(null)
+        setSelectedGroup(null)
+        dispatch(setAllFilter({
+          selectedContainerGroup: []
+        }))
+
       }}
     />
   );

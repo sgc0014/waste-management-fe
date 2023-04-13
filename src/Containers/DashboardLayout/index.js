@@ -115,6 +115,8 @@ const LayoutContainer = ({ children }) => {
   const [stateDashboardType, setStateDashboardType] = useState('truck')
   const [stateSelectedContainer, setSelectedContainer] = useState([])
   const [stateSelectedPickup, setSelectedPickup] = useState([])
+  const [stateContainerGroup, setStateContainerGroup] = useState([])
+  const [stateVehicleGroup, setStateVehicleGroup] = useState([])
 
 
 
@@ -177,7 +179,9 @@ const LayoutContainer = ({ children }) => {
         dashboardType: stateDashboardType,
         selectedContainer: stateSelectedContainer,
         selectedContainerMeasures: stateSelectedContainerMeasures,
-        selectPickup: stateSelectedPickup
+        selectPickup: stateSelectedPickup,
+        selectedContainerGroup:stateContainerGroup,
+        selectedVehicleGroup:stateVehicleGroup,
       })
     )
 
@@ -261,6 +265,9 @@ const LayoutContainer = ({ children }) => {
                   stateSelectedContainerMeasures={stateSelectedContainerMeasures}
                   setStateSelectedContainerMeasures={setStateSelectedContainerMeasures}
                   stateSelectedPickup={stateSelectedPickup} setSelectedPickup={setSelectedPickup}
+                  stateVehicleGroup={stateVehicleGroup} setStateVehicleGroup={setStateVehicleGroup}
+                  stateContainerGroup={stateContainerGroup} setStateContainerGroup={setStateContainerGroup}
+
                 />
               </Box>
             </Toolbar>

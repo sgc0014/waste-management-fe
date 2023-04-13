@@ -31,7 +31,8 @@ function Filter({ expand, toggleExpand,
   stateSelectedContainerMeasures,
   setStateSelectedContainerMeasures,
   stateSelectedPickup, setSelectedPickup,
-
+  stateVehicleGroup, setStateVehicleGroup,
+  stateContainerGroup, setStateContainerGroup,
 }) {
   const dispatch = useDispatch()
   const { selectedCity, selectedZone, selectedVechile, selectedRange, selectedDate, selectedMeasures,
@@ -85,10 +86,21 @@ function Filter({ expand, toggleExpand,
     setStateSelectedContainerMeasures(selectedContainerMeasures ?? [])
 
   }, [selectedContainerMeasures])
+
   useEffect(() => {
-   setSelectedPickup(selectPickup)
+    setSelectedPickup(selectPickup)
 
   }, [selectPickup])
+
+  useEffect(() => {
+    setSelectedPickup(selectPickup)
+
+  }, [selectPickup])
+
+  useEffect(() => {
+    setStateContainerGroup(stateContainerGroup)
+
+  }, [stateContainerGroup])
 
 
   console.log('stateDashboardType', stateDashboardType)
@@ -148,7 +160,9 @@ function Filter({ expand, toggleExpand,
         setSelectedContainer={setSelectedContainer}
         stateSelectedContainerMeasures={stateSelectedContainerMeasures}
         setStateSelectedContainerMeasures={setStateSelectedContainerMeasures}
-  stateSelectedPickup={stateSelectedPickup} setSelectedPickup={setSelectedPickup}
+        stateSelectedPickup={stateSelectedPickup} setSelectedPickup={setSelectedPickup}
+        stateVehicleGroup={stateVehicleGroup} setStateVehicleGroup={setStateVehicleGroup}
+        stateContainerGroup={stateContainerGroup} setStateContainerGroup={setStateContainerGroup}
 
       />
       <Divider className={styles.divider} />
