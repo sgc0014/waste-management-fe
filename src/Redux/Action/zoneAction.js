@@ -24,65 +24,69 @@ import {
   GET_ALL_CREATEDBY_OF_ZONE_START,
   GET_ALL_CREATEDBY_OF_ZONE_ERROR,
   GET_ALL_CREATEDBY_OF_ZONE_SUCCESS,
-
   GET_ALL_ZONE_TYPE_BY_CUSTOMER,
   ALL_ZONES,
+  ADD_ALL_ZONES,
+  REMOVE_ALL_ZONES,
+  UPDATE_ALL_ZONES,
 } from "./types.js";
 
 export const getZoneTypesListByCustomer = (customerIds = []) => {
   axios
     .get(`/zone/allZoneByCustomer/${customerIds.join(",")}`)
     .then((response) => {
-      return ({ type: GET_ALL_ZONE_TYPE_BY_CUSTOMER, payload: response.data })
+      return { type: GET_ALL_ZONE_TYPE_BY_CUSTOMER, payload: response.data };
     })
-    .catch((error) => ({ type: GET_ALL_ZONE_TYPE_BY_CUSTOMER, payload: error.response }));
-}
+    .catch((error) => ({
+      type: GET_ALL_ZONE_TYPE_BY_CUSTOMER,
+      payload: error.response,
+    }));
+};
 
 // Get zone types
-export const getZoneTypesList = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
-  const pageNo = (page - 1) * page_size;
-  axios
-    .get(
-      "/zone/allZoneTypes/?" +
-      queryString +
-      (searchString ? `&q=${searchString}` : ``) +
-      (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
-    )
-    .then((response) => dispatch(getAllZoneTypes(response.data)));
-}
+export const getZoneTypesList =
+  (page, page_size, queryString = "", searchString = "") =>
+  (dispatch) => {
+    const pageNo = (page - 1) * page_size;
+    axios
+      .get(
+        "/zone/allZoneTypes/?" +
+          queryString +
+          (searchString ? `&q=${searchString}` : ``) +
+          (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
+      )
+      .then((response) => dispatch(getAllZoneTypes(response.data)));
+  };
 
 export const getAllZoneTypes = (allZoneTypes) => {
   return { type: GET_ALL_ZONE_TYPE_DETAIL, payload: allZoneTypes };
 };
 
 // Get zones
-export const getZoneList = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
-  const pageNo = (page - 1) * page_size;
-  let baseurl =
-    `/zone/allZones/?` +
-    queryString +
-    (searchString ? `&q=${searchString}` : ``) +
-    (page || page_size
-      ? `&page=${pageNo}&page_size=${page_size}`
-      : ``);
-  axios
-    .get(baseurl)
-    .then((response) => dispatch(getAllZones(response.data)));
-}
+export const getZoneList =
+  (page, page_size, queryString = "", searchString = "") =>
+  (dispatch) => {
+    const pageNo = (page - 1) * page_size;
+    let baseurl =
+      `/zone/allZones/?` +
+      queryString +
+      (searchString ? `&q=${searchString}` : ``) +
+      (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
+    axios.get(baseurl).then((response) => dispatch(getAllZones(response.data)));
+  };
 
 export const getAllZonesWithLimitedData = () => (dispatch) => {
   axios.get(`zone/allZonesLimited/`).then((response) => {
-    return dispatch({ type: ALL_ZONES, payload: response.data });
+    return dispatch({ type: ALL_ZONES, payload: response?.data?.results });
   });
 };
 
-export const allZoneByCustomer = (customerIds = []) => (dispatch) => {
-  let baseurl =
-    `/zone/allZoneByCustomer/${customerIds.join(",")}`;
-  axios
-    .get(baseurl)
-    .then((response) => dispatch(getAllZones(response.data)));
-}
+export const allZoneByCustomer =
+  (customerIds = []) =>
+  (dispatch) => {
+    let baseurl = `/zone/allZoneByCustomer/${customerIds.join(",")}`;
+    axios.get(baseurl).then((response) => dispatch(getAllZones(response.data)));
+  };
 
 export const getAllZones = (allZones) => {
   return { type: GET_ALL_ZONE_DETAIL, payload: allZones };
@@ -92,8 +96,13 @@ export const getAllZones = (allZones) => {
 export const saveZone = (data) => (dispatch) =>
   axios
     .post("/zone/addZone/", data)
-    .then((response) => dispatch(getZoneCreatedSuccess(response)))
-    .catch((error) => dispatch(getZoneCreatedSuccess(error.response)))
+    .then((response) => {
+      if (response?.status === 201) {
+        dispatch({ type: ADD_ALL_ZONES, payload: response });
+      }
+      dispatch(getZoneCreatedSuccess(response));
+    })
+    .catch((error) => dispatch(getZoneCreatedSuccess(error.response)));
 
 export const getZoneCreatedSuccess = (AddedZone) => {
   return { type: SUCCESS_ADD_ZONE, payload: AddedZone };
@@ -101,9 +110,12 @@ export const getZoneCreatedSuccess = (AddedZone) => {
 
 // delete zone
 export const deleteZone = (id) => (dispatch) =>
-  axios
-    .delete("/zone/deleteSingleZone/" + id)
-    .then((response) => dispatch(getZonedeletedSuccess(response.status)));
+  axios.delete("/zone/deleteSingleZone/" + id).then((response) => {
+    if (response?.status === 204) {
+      dispatch({ type: REMOVE_ALL_ZONES, payload: id });
+    }
+    dispatch(getZonedeletedSuccess(response.status));
+  });
 
 export const getZonedeletedSuccess = (AddedZone) => {
   return { type: SUCCESS_DELETE_ZONE, payload: AddedZone };
@@ -121,28 +133,30 @@ export const getSingleZoneResponse = (singleZone) => {
 
 // update single zone details
 const updateSingleZoneRequest = () => ({
-  type: UPDATE_SINGLE_ZONE_DETAIL_REQUEST
-})
+  type: UPDATE_SINGLE_ZONE_DETAIL_REQUEST,
+});
 
 const updateSingleZoneError = (error) => ({
   type: UPDATE_SINGLE_ZONE_DETAIL_ERROR,
-  updateSingleZoneError: error
-})
+  updateSingleZoneError: error,
+});
 
 export const updateSingleZone = (id, data) => (dispatch) => {
-  dispatch(updateSingleZoneRequest())
+  dispatch(updateSingleZoneRequest());
   axios
     .put(`zone/updateSingleZone/${id}/`, data)
     .then((response) => {
       if (response.status === 200) {
-        dispatch(getUpdateSingleZoneResponse(response.status))
-      }
-      else {
-        dispatch(updateSingleZoneError(response))
+        let updatedData = data;
+        updatedData["id"] = id;
+        dispatch({ type: UPDATE_ALL_ZONES, payload: updatedData });
+        dispatch(getUpdateSingleZoneResponse(response.status));
+      } else {
+        dispatch(updateSingleZoneError(response));
       }
     })
-    .catch((error) => dispatch(updateSingleZoneError(error.response)))
-}
+    .catch((error) => dispatch(updateSingleZoneError(error.response)));
+};
 
 export const getUpdateSingleZoneResponse = (updateSingleZone) => {
   return { type: UPDATE_SINGLE_ZONE_DETAIL, payload: updateSingleZone };
@@ -172,17 +186,19 @@ export const getDeleteZoneGroupResponse = (updateSingleZone) => {
 };
 
 // get zone gorup list
-export const getZoneGroupList = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
-  const pageNo = (page - 1) * page_size;
-  axios
-    .get(
-      "/zone/allZoneGroups/?" +
-      queryString +
-      (searchString ? `&q=${searchString}` : ``) +
-      (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
-    )
-    .then((response) => dispatch(getAllZoneGroups(response.data)));
-}
+export const getZoneGroupList =
+  (page, page_size, queryString = "", searchString = "") =>
+  (dispatch) => {
+    const pageNo = (page - 1) * page_size;
+    axios
+      .get(
+        "/zone/allZoneGroups/?" +
+          queryString +
+          (searchString ? `&q=${searchString}` : ``) +
+          (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
+      )
+      .then((response) => dispatch(getAllZoneGroups(response.data)));
+  };
 
 export const getAllZoneGroups = (allZoneGroups) => {
   return { type: GET_ALL_ZONE_GROUP_DETAIL, payload: allZoneGroups };
@@ -193,7 +209,7 @@ export const saveZoneGroup = (data) => (dispatch) =>
   axios
     .post("/zone/addZoneGroup/", data)
     .then((response) => dispatch(getZoneGroupCreatedSuccess(response)))
-    .catch((error) => dispatch(getZoneGroupCreatedSuccess(error.response)))
+    .catch((error) => dispatch(getZoneGroupCreatedSuccess(error.response)));
 
 export const getZoneGroupCreatedSuccess = (AddedZoneGroup) => {
   return { type: SUCCESS_ADD_ZONE_GROUP, payload: AddedZoneGroup };
@@ -223,7 +239,9 @@ export const getSingleZoneGroupReponse = (SingleZoneGroups) => {
 export const deleteSingleZoneGroup = (id) => (dispatch) =>
   axios
     .delete(`zone/deleteSingleZoneGroup/${id}/`)
-    .then((response) => dispatch(getDeleteSingleZoneGroupResponse(response.status)));
+    .then((response) =>
+      dispatch(getDeleteSingleZoneGroupResponse(response.status))
+    );
 
 export const getDeleteSingleZoneGroupResponse = (updateSingleZone) => {
   return {
@@ -329,6 +347,6 @@ export const setInitialVal = () => (dispatch) => {
     dispatch({ type: GET_ALL_ZONE_GROUP_DETAIL, payload: {} }),
     dispatch({ type: SUCCESS_ADD_ZONE_GROUP, payload: {} }),
     dispatch({ type: SUCCESS_UPDATE_ZONE_GROUP, payload: {} }),
-    dispatch({ type: SUCCESS_DELETE_SINGLE_ZONE_GROUP, payload: {} })
+    dispatch({ type: SUCCESS_DELETE_SINGLE_ZONE_GROUP, payload: {} }),
   ]);
 };

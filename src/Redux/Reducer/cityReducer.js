@@ -31,6 +31,9 @@ import {
   PUT_UPDATE_CITY_CONTACT_REQUEST,
   GET_ALL_CITY_OPERATORS,
   ALL_CITIES,
+  ADD_ALL_CITIES,
+  REMOVE_ALL_CITIES,
+  UPDATE_ALL_CITIES,
 } from "../Action/types.js";
 
 const initialState = {
@@ -39,7 +42,7 @@ const initialState = {
   successDeletedCity: {},
   successUpdatedCity: {},
   allCityOperators: [],
-  Cities: {}
+  Cities: [],
 };
 
 const cityReducer = (state = initialState, action) => {
@@ -77,6 +80,24 @@ const cityReducer = (state = initialState, action) => {
         successDeletedCity: action.payload,
         currentAction: action.type,
       };
+    // let updatedCityData = [];
+    // if (action.payload.response.status === 204) {
+    //   updatedCityData = state.getAllContainerType?.filter((item) => {
+    //     return item?.id !== action?.payload?.data?.id;
+    //   });
+    // }
+    // return action.payload.response.status === 204
+    //   ? {
+    //       ...state,
+    //       successDeletedCity: action.payload,
+    //       currentAction: action.type,
+    //       Cities: updatedCityData,
+    //     }
+    //   : {
+    //       ...state,
+    //       successDeletedCity: action.payload,
+    //       currentAction: action.type,
+    //     };
 
     case GET_CITY_DETAILS_REQUEST:
       return {
@@ -271,7 +292,7 @@ const cityReducer = (state = initialState, action) => {
         ...state,
         createdByOfCityLoading: true,
         currentAction: action.type,
-      }
+      };
 
     case GET_ALL_CREATEDBY_OF_CITY_ERROR:
       return {
@@ -279,7 +300,7 @@ const cityReducer = (state = initialState, action) => {
         createdByOfCityLoading: false,
         allCreatedByOfCityError: action.allCreatedByOfCityError,
         currentAction: action.type,
-      }
+      };
 
     case GET_ALL_CREATEDBY_OF_CITY_SUCCESS:
       return {
@@ -287,13 +308,51 @@ const cityReducer = (state = initialState, action) => {
         createdByOfCityLoading: false,
         allCreatedByOfCityError: null,
         currentAction: action.type,
-        createdByOfCityList: action.createdByOfCityList
-      }
+        createdByOfCityList: action.createdByOfCityList,
+      };
 
     case ALL_CITIES:
       return {
         ...state,
-        Cities: action?.payload
+        Cities: action?.payload?.results,
+      };
+
+    case ADD_ALL_CITIES:
+      return {
+        ...state,
+        Cities: [
+          ...state.Cities,
+          ...[
+            {
+              id: action?.payload?.data?.id,
+              name: action?.payload?.data?.name,
+            },
+          ],
+        ],
+      };
+
+    case REMOVE_ALL_CITIES:
+      let updatedCityData = [];
+      updatedCityData = state.Cities?.filter((item) => {
+        return item?.id !== action?.payload;
+      });
+      return {
+        ...state,
+        Cities: updatedCityData,
+      };
+
+    case UPDATE_ALL_CITIES:
+      const newCityValue = action.payload;
+      const newData = state.Cities?.map((item) => {
+        if (item.id === newCityValue.id)
+          return { id: newCityValue?.id, name: newCityValue?.name };
+        else {
+          return item;
+        }
+      });
+      return {
+        ...state,
+        Cities: newData,
       };
 
     default:

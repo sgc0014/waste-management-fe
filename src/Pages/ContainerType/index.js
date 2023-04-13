@@ -33,6 +33,7 @@ import {
 } from "../../API/Container/ContainerType";
 import { FilterContainerTypeDialog } from "./FilterContainerTypeDialog.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
+import { translate } from "../../helpers/common.js";
 
 const Test = () => {
   const dispatch = useDispatch();
@@ -120,9 +121,8 @@ const Test = () => {
     const positionId = position.length > 0 ? position[0]?.id : "";
     const shapeId = shape.length > 0 ? shape[0]?.id : "";
     const manufactureId = manufacture.length > 0 ? manufacture[0]?.id : "";
-    getAllContainer(
+    getAllContainerTypeList(
       1,
-      10,
       customerIds.join(","),
       positionId,
       shapeId,
@@ -130,27 +130,17 @@ const Test = () => {
       createdBy,
       debouncedSearch
     )
-      .then((response) => {
-        dispatch({
-          type: GET_ALL_CONTAINER_TYPE_SUCCESS,
-          payload: response?.data?.results,
-        });
-        setTotalLengthContainer(response?.data?.total);
-      })
-      .catch((error) => {
-        toast.error("Something went wrong. Please try again!!");
-      });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch]);
 
   useEffect(() => {
-    getAllContainerTypeList();
-    dispatch(getAllCustomerNamesList());
+    // getAllContainerTypeList();
     !Object.keys(AllCustomer)?.includes("results") &&
       dispatch(allCustomersList());
   }, []);
-  const getAllContainerTypeList = (page) => {
-    getAllContainer(page ?? currentPage, 10)
+
+  const getAllContainerTypeList = (page, customerIds, positionId, shapeId, manufactureId, createdBy, debouncedSearch) => {
+    getAllContainer(page ?? currentPage, 10, customerIds, positionId, shapeId, manufactureId, createdBy, debouncedSearch)
       .then((response) => {
         dispatch({
           type: GET_ALL_CONTAINER_TYPE_SUCCESS,
@@ -296,7 +286,7 @@ const Test = () => {
                         <path d="M10 18a7.952 7.952 0 0 0 4.897-1.688l4.396 4.396 1.414-1.414-4.396-4.396A7.952 7.952 0 0 0 18 10c0-4.411-3.589-8-8-8s-8 3.589-8 8 3.589 8 8 8zm0-14c3.309 0 6 2.691 6 6s-2.691 6-6 6-6-2.691-6-6 2.691-6 6-6z"></path>
                       </svg>
                       <input
-                        placeholder="Search"
+                        placeholder={translate("Search")}
                         type="search"
                         className="form-control"
                         value={searchString}
@@ -327,7 +317,7 @@ const Test = () => {
                             clipRule="evenodd"
                           ></path>
                         </svg>{" "}
-                        Filter
+                        {translate("Filter")}
                       </button>
                       {filterContainerTypeDialogShow && (
                         <FilterContainerTypeDialog
@@ -358,7 +348,7 @@ const Test = () => {
                           variant=""
                           onClick={() => setShowMultipleDeleteModal(true)}
                         >
-                          Delete Selected
+                          {translate("Delete_Selected")}
                         </Button>
                       )}
                     </div>
@@ -369,7 +359,7 @@ const Test = () => {
                           variant=""
                           className="btn btn-opacity"
                           icon={addIconColor}
-                          name={"Add Container"}
+                          name={translate("Add_Container")}
                         />
                       )}{" "}
                       {CheckIsItAccessible("add", "containertype") && (
@@ -381,7 +371,7 @@ const Test = () => {
                             setALLContainerPosition();
                           }}
                           icon={addIconColor}
-                          name={"Add Container Type"}
+                          name={translate("Add_Container_Type")}
                         />
                       )}
                     </div>
@@ -402,12 +392,12 @@ const Test = () => {
                               />
                             </div>
                           </th>
-                          <th>Container TYPE NAME</th>
-                          <th>POSITION</th>
-                          <th>CAPACITY</th>
-                          <th>description</th>
-                          <th>Created by</th>
-                          <th>Actions</th>
+                          <th>{translate("Container_Type_Name")}</th>
+                          <th>{translate("POSITION")}</th>
+                          <th>{translate("VOLUME")}</th>
+                          <th>{translate("description")}</th>
+                          <th>{translate("Created_by")}</th>
+                          <th>{translate("Actions")}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -428,7 +418,7 @@ const Test = () => {
                             </td>
                             <td>{item?.name}</td>
                             <td>{item?.position?.title}</td>
-                            <td>{item?.capacity} L</td>
+                            <td>{item?.container_volume} L</td>
                             <td>
                               {item?.description ? item?.description : "-"}
                             </td>
@@ -438,7 +428,7 @@ const Test = () => {
                               <Dropdown className="action-dropdown">
                                 <Dropdown.Toggle variant="" id="dropdown-basic">
                                   {" "}
-                                  Action{" "}
+                                  {translate("Action")}{" "}
                                 </Dropdown.Toggle>
                                 <Dropdown.Menu>
                                   {CheckIsItAccessible(
@@ -452,7 +442,7 @@ const Test = () => {
                                         setSingleContainerType(item);
                                       }}
                                     >
-                                      View
+                                      {translate("View")}
                                     </Dropdown.Item>
                                   ) : (
                                     ""
@@ -467,7 +457,7 @@ const Test = () => {
                                         openEditContainerTypeModal(item)
                                       }
                                     >
-                                      Edit{" "}
+                                      {translate("Edit")}{" "}
                                     </Dropdown.Item>
                                   ) : (
                                     ""
@@ -484,7 +474,7 @@ const Test = () => {
                                       }}
                                     >
                                       {" "}
-                                      Delete
+                                      {translate("Delete")}
                                     </Dropdown.Item>
                                   ) : (
                                     ""
@@ -553,7 +543,7 @@ const Test = () => {
               <div className="footer">
                 <div className="footer-left">
                   <p>
-                    Created by <button>Projaix</button>
+                    {translate("Created_by")} <button>{translate("Projaix")}</button>
                   </p>
                 </div>
                 {/* <div className="footer-right">

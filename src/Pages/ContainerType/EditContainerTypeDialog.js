@@ -1,13 +1,22 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { getContainerManufacture, getContainerShape, updateSingleContainerType } from "../../API/Container/ContainerType";
+import {
+  getContainerManufacture,
+  getContainerShape,
+  updateSingleContainerType,
+} from "../../API/Container/ContainerType";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
-import { GET_CONTAINER_MANUFACTURE, GET_CONTAINER_SHAPE, UPDATE_CONATINER_TYPE } from "../../Redux/Action/types";
+import {
+  GET_CONTAINER_MANUFACTURE,
+  GET_CONTAINER_SHAPE,
+  UPDATE_CONATINER_TYPE,
+} from "../../Redux/Action/types";
 import { toast } from "react-toastify";
 import { validateContainerTypeDetails } from "../../helpers/Validation";
 import { CheckIsItAccessible } from "../../Helper";
 import { Col, Form } from "react-bootstrap";
 import { translate } from "../../helpers/common";
+import { CurrencyInput } from "../../Components/Currency";
 
 export const EditContainerTypeDialog = (props) => {
   const dispatch = useDispatch();
@@ -46,29 +55,31 @@ export const EditContainerTypeDialog = (props) => {
         customer: customer,
         container_shape: selectedContainerShape[0]?.id || "",
         container_manufacturer: selectedContainerManufacture[0]?.id || "",
+        currency: form?.currency,
+        collection_cost: form?.collection_cost,
       };
       dispatch({
         type: UPDATE_CONATINER_TYPE,
         payload: form,
       });
       updateSingleContainerType(form?.id, data)
-      .then(()=>{
-        toast.success("Container Type Updated Successfully!")
-      })
-      .catch((err) => {
-        toast.error(
-          (Object.keys(err?.response?.data)[0] === "detail"
-            ? err?.response?.data?.detail
-            : Object.keys(err?.response?.data)[0] +
-              ": " +
-              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
-            "Something went wrong. Please try again!!"
-        );
-        dispatch({
-          type: UPDATE_CONATINER_TYPE,
-          payload: props?.form,
+        .then(() => {
+          toast.success("Container Type Updated Successfully!");
+        })
+        .catch((err) => {
+          toast.error(
+            (Object.keys(err?.response?.data)[0] === "detail"
+              ? err?.response?.data?.detail
+              : Object.keys(err?.response?.data)[0] +
+                ": " +
+                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+              "Something went wrong. Please try again!!"
+          );
+          dispatch({
+            type: UPDATE_CONATINER_TYPE,
+            payload: props?.form,
+          });
         });
-      });
       props?.onHide();
     }
   };
@@ -81,7 +92,7 @@ export const EditContainerTypeDialog = (props) => {
   const handleAssignContainerShape = (selectedContainerShapeList = []) => {
     setSelectedContainerShape(selectedContainerShapeList);
     const ID = selectedContainerShapeList.map((item) => item.id);
-    setForm({ ...form, ["container_shape"]: (ID?.[0] || null) });
+    setForm({ ...form, ["container_shape"]: ID?.[0] || null });
   };
 
   const handleAssignContainerManufacture = (
@@ -91,36 +102,35 @@ export const EditContainerTypeDialog = (props) => {
     const ID = selectedContainerManufactureList.map((item) => item.id);
     setForm({ ...form, ["container_manufacturer"]: ID?.[0] || null });
   };
-    useEffect(() => {
-      setData();
-    }, []);
-    const setData = () => {
-      if (!containerShape?.length) {
-        getContainerShape()
-          .then((result) => {
-            dispatch({
-              type: GET_CONTAINER_SHAPE,
-              payload: result?.data?.results,
-            });
-          })
-          .catch((error) =>
-            toast.error("Something went wrong. Please try again!!")
-          );
-      }
-      if (!conatinerManufacture?.length) {
-        getContainerManufacture()
-          .then((result) => {
-            dispatch({
-              type: GET_CONTAINER_MANUFACTURE,
-              payload: result?.data?.results,
-            });
-          })
-          .catch((error) =>
-            toast.error("Something went wrong. Please try again!!")
-          );
-      }
-    };
-
+  useEffect(() => {
+    setData();
+  }, []);
+  const setData = () => {
+    if (!containerShape?.length) {
+      getContainerShape()
+        .then((result) => {
+          dispatch({
+            type: GET_CONTAINER_SHAPE,
+            payload: result?.data?.results,
+          });
+        })
+        .catch((error) =>
+          toast.error("Something went wrong. Please try again!!")
+        );
+    }
+    if (!conatinerManufacture?.length) {
+      getContainerManufacture()
+        .then((result) => {
+          dispatch({
+            type: GET_CONTAINER_MANUFACTURE,
+            payload: result?.data?.results,
+          });
+        })
+        .catch((error) =>
+          toast.error("Something went wrong. Please try again!!")
+        );
+    }
+  };
 
   return (
     <div
@@ -132,7 +142,9 @@ export const EditContainerTypeDialog = (props) => {
       <div className="modal-dialog">
         <div className="modal-content">
           <div className="modal-header">
-            <div className="modal-title h4">Edit Container Type </div>
+            <div className="modal-title h4">
+              {translate("Edit_Container_Type")}{" "}
+            </div>
             <button
               type="button"
               className="btn-close"
@@ -145,13 +157,13 @@ export const EditContainerTypeDialog = (props) => {
               <div className="row">
                 <div className="col-lg-6">
                   <div className="mb-3">
-                    <label className="form-label" for="">
-                      Container Type Name{" "}
+                    <label className="form-label">
+                      {translate("Container_Type_Name")}{" "}
                       <span className="require-star">*</span>{" "}
                     </label>
                     <input
                       name="name"
-                      placeholder="Name Here"
+                      placeholder={translate("Name_Here")}
                       type="text"
                       id=""
                       className="form-control"
@@ -165,8 +177,8 @@ export const EditContainerTypeDialog = (props) => {
                 <div className="row">
                   <div className="col-lg-6">
                     <div className="mb-3">
-                      <label className="form-label" for="">
-                        Container Position{" "}
+                      <label className="form-label">
+                        {translate("Container_Position")}{" "}
                         <span className="require-star">*</span>{" "}
                       </label>
                       <CustomMultiSelect
@@ -183,9 +195,7 @@ export const EditContainerTypeDialog = (props) => {
                 <div className="row">
                   <div className="col-lg-6">
                     <div className="my-3">
-                      <Form.Label>
-                        Container Shape
-                      </Form.Label>
+                      <Form.Label>{translate("Container_Shape")}</Form.Label>
                       <CustomMultiSelect
                         options={containerShape}
                         displayValue={"title"}
@@ -199,9 +209,7 @@ export const EditContainerTypeDialog = (props) => {
 
                   <div className="col-lg-6">
                     <Col lg={12} className="my-3">
-                      <Form.Label>
-                        Manufacture <span className="require-star">*</span>
-                      </Form.Label>
+                      <Form.Label>{translate("Manufacture")}</Form.Label>
                       <CustomMultiSelect
                         options={conatinerManufacture}
                         displayValue={"title"}
@@ -220,7 +228,7 @@ export const EditContainerTypeDialog = (props) => {
                 <div className="row">
                   {/* <div className="col-lg-6">
                     <div className="my-3">
-                      <label className="form-label" for="">
+                      <label className="form-label" >
                         Container Capacity
                         <span className="require-star">*</span>{" "}
                       </label>
@@ -240,13 +248,13 @@ export const EditContainerTypeDialog = (props) => {
 
                   <div className="col-lg-6">
                     <div className="my-3">
-                      <label className="form-label" for="">
-                        Container Height(Meter)
+                      <label className="form-label">
+                        {translate("Container_Height(Meter)")}
                         <span className="require-star">*</span>{" "}
                       </label>
                       <input
                         name="container_height"
-                        placeholder="Container Height Here"
+                        placeholder={translate("Container_Height_Here")}
                         type="number"
                         id=""
                         className="form-control"
@@ -257,17 +265,51 @@ export const EditContainerTypeDialog = (props) => {
                       />
                     </div>
                   </div>
+                  <div className="col-lg-6">
+                    <div className="my-3">
+                      <label className="form-label">
+                        {translate("Collection_Cost")}
+                        <span className="require-star"></span>
+                      </label>
+                      <div className="d-flex">
+                        <div className="col-lg-6">
+                          <input
+                            placeholder=""
+                            type="number"
+                            name="collection_cost"
+                            id=""
+                            className="form-control"
+                            value={form?.collection_cost}
+                            onChange={(e) =>
+                              onHandleChange(
+                                e.target.name,
+                                Number.parseFloat(e.target.value)
+                              )
+                            }
+                          />
+                        </div>
+                        <div className="col-lg-1"></div>
+                        <div className="col-lg-5">
+                          <CurrencyInput
+                            currency={form?.currency}
+                            setCurrency={(key, value) =>
+                              onHandleChange(key, value)
+                            }
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
                 <div className="row">
                   <div className="col-lg-6">
                     <div className="my-3">
-                      <label className="form-label" for="">
-                        Container Volume(Liter)
-                        <span className="require-star">*</span>{" "}
+                      <label className="form-label">
+                        {translate("Container_Volume(Liter)")}
                       </label>
                       <input
                         name="container_volume"
-                        placeholder="Container Volume Here"
+                        placeholder={translate("Container_Volume_Here")}
                         type="number"
                         id=""
                         className="form-control"
@@ -280,13 +322,12 @@ export const EditContainerTypeDialog = (props) => {
                   </div>
                   <div className="col-lg-6">
                     <div className="my-3">
-                      <label className="form-label" for="">
-                        Container Weight(Kilograms )
-                        <span className="require-star">*</span>{" "}
+                      <label className="form-label">
+                        {translate("Container_Weight(Kilograms)")}
                       </label>
                       <input
                         name="container_weight"
-                        placeholder="Container Weight Here"
+                        placeholder={translate("Container_Weight_Here")}
                         type="number"
                         id=""
                         className="form-control"
@@ -300,12 +341,14 @@ export const EditContainerTypeDialog = (props) => {
                 </div>
                 <div className="col-lg-12">
                   <div className="mb-3">
-                    <label className="form-label" for="">
-                      Description{" "}
+                    <label className="form-label">
+                      {translate("Description")}{" "}
                     </label>
                     <div className="form-floating">
                       <textarea
-                        placeholder="Short Description Here (50 words)"
+                        placeholder={translate(
+                          "Short_Description_Here_(50_words)"
+                        )}
                         id="floatingTextarea2"
                         className="form-control"
                         name="description"
@@ -314,7 +357,7 @@ export const EditContainerTypeDialog = (props) => {
                           onHandleChange(e?.target?.name, e?.target?.value)
                         }
                       ></textarea>
-                      <label for="floatingTextarea2"></label>
+                      <label htmlFor="floatingTextarea2"></label>
                     </div>
                   </div>
                 </div>
@@ -340,7 +383,7 @@ export const EditContainerTypeDialog = (props) => {
                 className="btn-null btn"
                 onClick={props?.onHide}
               >
-                Cancel
+                {translate("Cancel")}
               </button>
             </div>
             <div className="model-footer-right">
@@ -349,7 +392,7 @@ export const EditContainerTypeDialog = (props) => {
                 className="btn-fill btn"
                 onClick={onHandleSubmit}
               >
-                Save
+                {translate("Save")}
               </button>
             </div>
           </div>

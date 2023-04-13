@@ -23,58 +23,83 @@ import {
   GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_START,
   GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_ERROR,
   GET_ALL_CREATEDBY_OF_VEHICLE_GROUP_SUCCESS,
-
   GET_ALL_VEHICLE_GROUPS_REQUEST_FAIL,
   GET_ALL_VEHICLE_REQUEST_FAIL,
   GET_VEHICLE_SCHEDULE,
+  ALL_VEHICLE,
+  ADD_ALL_VEHICLE,
+  REMOVE_ALL_VEHICLE,
+  UPDATE_ALL_VEHICLE,
+  SET_DRIVER_PASSWORD,
 } from "./types.js";
 
 // Get all vehicles
-export const getAllVehicles = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
-  const pageNo = (page - 1) * page_size;
-  let baseurl =
-    `/fleet/allVehicles/?` +
-    queryString +
-    (searchString ? `&q=${searchString}` : ``) +
-    (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
-  axios
-    .get(baseurl)
-    .then((response) => dispatch(getAllVehiclesResponse(response.data)));
-}
+export const getAllVehicles =
+  (page, page_size, queryString = "", searchString = "") =>
+  (dispatch) => {
+    const pageNo = (page - 1) * page_size;
+    let baseurl =
+      `/fleet/allVehicles/?` +
+      queryString +
+      (searchString ? `&q=${searchString}` : ``) +
+      (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
+    axios
+      .get(baseurl)
+      .then((response) => dispatch(getAllVehiclesResponse(response.data)));
+  };
 
-export const getAllVehicleByCustomer = (customerIds = []) => (dispatch) => {
-  let baseurl = `/fleet/allVehicleByCustomer/${customerIds.join(",")}`;
-  axios
-    .get(baseurl)
-    .then((response) => dispatch(getAllVehiclesResponse(response.data)))
-    .catch((error) => ({ type: GET_ALL_VEHICLE_REQUEST_FAIL, payload: error.response }));
-}
+export const getAllVehicleLimited = () => (dispatch) => {
+  axios.get(`/fleet/allVehiclesLimited/`).then((response) => {
+    return dispatch({ type: ALL_VEHICLE, payload: response.data });
+  });
+};
+
+
+export const getAllVehicleByCustomer =
+  (customerIds = []) =>
+  (dispatch) => {
+    let baseurl = `/fleet/allVehicleByCustomer/${customerIds.join(",")}`;
+    axios
+      .get(baseurl)
+      .then((response) => dispatch(getAllVehiclesResponse(response.data)))
+      .catch((error) => ({
+        type: GET_ALL_VEHICLE_REQUEST_FAIL,
+        payload: error.response,
+      }));
+  };
 
 export const getAllVehiclesResponse = (allVehicles) => {
   return { type: GET_ALL_VEHICLES, payload: allVehicles };
 };
 
 // Get all vehicle groups by customer
-export const getAllVehicleGroupByCustomer = (customerIds = []) => (dispatch) =>
-  axios
-    .get(`/fleet/allVehicleGroupByCustomer/${customerIds.join(",")}`)
-    .then((response) => {
-      dispatch(getAllVehicleGroupsResponse(response.data))
-    })
-    .catch((error) => ({ type: GET_ALL_VEHICLE_GROUPS_REQUEST_FAIL, payload: error.response }));
+export const getAllVehicleGroupByCustomer =
+  (customerIds = []) =>
+  (dispatch) =>
+    axios
+      .get(`/fleet/allVehicleGroupByCustomer/${customerIds.join(",")}`)
+      .then((response) => {
+        dispatch(getAllVehicleGroupsResponse(response.data));
+      })
+      .catch((error) => ({
+        type: GET_ALL_VEHICLE_GROUPS_REQUEST_FAIL,
+        payload: error.response,
+      }));
 
 // Get all vehicle groups
-export const getAllVehicleGroups = (page, page_size, queryString = "", searchString = "") => (dispatch) => {
-  const pageNo = (page - 1) * page_size;
-  axios
-    .get(
-      `/fleet/allVehicleGroup/?` +
-      queryString +
-      (searchString ? `&q=${searchString}` : ``) +
-      (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
-    )
-    .then((response) => dispatch(getAllVehicleGroupsResponse(response.data)));
-}
+export const getAllVehicleGroups =
+  (page, page_size, queryString = "", searchString = "") =>
+  (dispatch) => {
+    const pageNo = (page - 1) * page_size;
+    axios
+      .get(
+        `/fleet/allVehicleGroup/?` +
+          queryString +
+          (searchString ? `&q=${searchString}` : ``) +
+          (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
+      )
+      .then((response) => dispatch(getAllVehicleGroupsResponse(response.data)));
+  };
 
 export const getAllVehicleGroupsResponse = (allVehicleGroups) => {
   return { type: GET_ALL_VEHICLE_GROUPS, payload: allVehicleGroups };
@@ -86,6 +111,14 @@ export const AddVehicleGroup = (data) => (dispatch) =>
     .post("/fleet/addVehicleGroup/", data)
     .then((response) => dispatch(getAddedVehicleGroupsResponse(response)))
     .catch((e) => dispatch(getAddVehicleGroupErrorResponse(e.response)));
+
+export const setDriverPassword = (data) => (dispatch) =>
+  axios
+    .post("/fleet/setDriverPassword/", data)
+    .then((response) => {return dispatch({type: SET_DRIVER_PASSWORD, payload: response.data})})
+    .catch((e) => {
+      return dispatch({ type: SET_DRIVER_PASSWORD, payload: e.response });
+    });
 
 export const getAddedVehicleGroupsResponse = (AddedVehicle) => {
   return {
@@ -165,25 +198,28 @@ export const getSingleVehicleResponse = (SingleVehicle) => {
 
 // Update single vehicle
 const updateVehicleRequest = () => ({
-  type: UPDATE_VEHICLE_REQUEST
-})
+  type: UPDATE_VEHICLE_REQUEST,
+});
 
 const updateVehicleError = (error) => ({
   type: UPDATE_VEHICLE_ERROR,
-  updateVehicleError: error
-})
+  updateVehicleError: error,
+});
 
 export const updateVehicle = (data, id) => (dispatch) => {
-  dispatch(updateVehicleRequest())
+  dispatch(updateVehicleRequest());
   axios
     .patch(`/fleet/updateSingleVehicle/${id}`, data)
     .then((response) => {
       if (response.status === 200) {
+        let updatedData = data;
+        updatedData["id"] = id;
+        dispatch({ type: UPDATE_ALL_VEHICLE, payload: updatedData });
         dispatch(getSingleVehicleUpdateResponse(response.status));
       } else dispatch(updateVehicleError(response));
     })
     .catch((error) => dispatch(updateVehicleError(error.response)));
-}
+};
 
 export const getSingleVehicleUpdateResponse = (SingleVehicle) => {
   return { type: GET_SUCCESS_SINGLE_VEHICLE_UPDATE, payload: SingleVehicle };
@@ -221,6 +257,7 @@ export const AddVehicle = (data) => (dispatch) => {
     .post("/fleet/addVehicle/", data)
     .then((response) => {
       if (response.status === 201 || response.status === 200) {
+        dispatch({ type: ADD_ALL_VEHICLE, payload: response });
         dispatch(addNewVehicleSucess(response));
       } else dispatch(addNewVehicleError(response));
     })
@@ -229,9 +266,12 @@ export const AddVehicle = (data) => (dispatch) => {
 
 //delete single vehicle
 export const deleteSingleVehicle = (id) => (dispatch) =>
-  axios
-    .delete(`/fleet/deleteSingleVehicle/${id}`)
-    .then((response) => dispatch(deletedSingleVehicle(response)));
+  axios.delete(`/fleet/deleteSingleVehicle/${id}`).then((response) => {
+    if (response?.status === 204) {
+      dispatch({ type: REMOVE_ALL_VEHICLE, payload: id });
+    }
+    dispatch(deletedSingleVehicle(response));
+  });
 
 export const deletedSingleVehicle = (deletedVehicle) => {
   return { type: DELETE_SINGLE_VEHICLES, payload: deletedVehicle };
@@ -318,10 +358,12 @@ export const setInitialVal = () => (dispatch) => {
 };
 
 export const getVehicalSchedules = () => (dispatch) =>
-axios
-  .get(`/fleet/getVehicleSchedules/`)
-  .then((response) => dispatch(getVehicalSchedulesResponse(response?.data?.results)));
+  axios
+    .get(`/fleet/getVehicleSchedules/`)
+    .then((response) =>
+      dispatch(getVehicalSchedulesResponse(response?.data?.results))
+    );
 
 export const getVehicalSchedulesResponse = (vehicleSchedule) => {
-return { type: GET_VEHICLE_SCHEDULE, payload: vehicleSchedule };
+  return { type: GET_VEHICLE_SCHEDULE, payload: vehicleSchedule };
 };

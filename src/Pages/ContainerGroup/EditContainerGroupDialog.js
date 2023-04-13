@@ -1,106 +1,279 @@
-export const EditContainerGroupDialog=(props)=>{
-    return (
-      <div
-        role="dialog"
-        aria-modal="true"
-        className="popblock fade new-wastemgmt-model modal show"
-        tabIndex="-1"
-      >
-        <div className="modal-dialog">
-          <div className="modal-content">
-            <div className="modal-header">
-              <div className="modal-title h4">Edit Container Group</div>
-              <button
-                type="button"
-                className="btn-close"
-                aria-label="Close"
-                onClick={props?.onHide}
-              ></button>
+import { useEffect, useState } from "react";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
+import { useDispatch, useSelector } from "react-redux";
+import { validateContainerGroupDetails } from "../../helpers/Validation";
+import { UPDATE_CONATINER_GROUP } from "../../Redux/Action/types";
+import { updateSingleContainerGroup } from "../../API/Container/ContainerGroup";
+import { toast } from "react-toastify";
+import { CheckIsItAccessible } from "../../Helper";
+import { translate } from "../../helpers/common";
+import { CurrencyInput } from "../../Components/Currency";
+
+export const EditContainerGroupDialog = (props) => {
+  const dispatch = useDispatch();
+  const [form, setForm] = useState(props?.singleContainerGroup);
+  const { allWorkPlan, allContainersLimited } = useSelector(
+    (state) => state.containerReducer
+  );
+  const [customerGroups, setCustomerGroups] = useState(
+    props?.singleContainerGroup?.customer
+  );
+  const { AllCustomer } = useSelector((state) => state.userReducer);
+  const [workPlan, setWorkPlan] = useState([
+    props?.singleContainerGroup?.work_plan,
+  ]);
+  const [containerGroups, setContainerGroups] = useState(
+    props?.singleContainerGroup?.containers
+  );
+  const onHandleChange = (name, value) => {
+    setForm({ ...form, [name]: value });
+  };
+  const handleAssignWorkPlan = (selectedWorkPlanList = []) => {
+    setWorkPlan(selectedWorkPlanList);
+
+    const WorkPlanIds = selectedWorkPlanList.map(
+      (selectedWorkPlanDetails) => selectedWorkPlanDetails.id
+    );
+    setForm({ ...form, ["work_plan"]: WorkPlanIds[0] });
+  };
+  const handleAssignContainer = (selectedContainerList = []) => {
+    setContainerGroups(selectedContainerList);
+
+    const containerIds = selectedContainerList?.map((item) => item.id);
+    setForm({ ...form, ["containers"]: containerIds });
+  };
+
+  const handleAssignCustomer = (selectedCustomerList = []) => {
+    setCustomerGroups(selectedCustomerList);
+
+    const customerIds = selectedCustomerList?.map((item) => item.id);
+    setForm({ ...form, ["customer"]: customerIds });
+  };
+
+  const onHandleSubmit = (e) => {
+    e.preventDefault();
+    const validationStatus = validateContainerGroupDetails(form);
+    if (validationStatus) {
+      let container = [];
+      if (form?.containers.length > 0) {
+        if (Object.keys(form?.containers[0])?.includes("id")) {
+          form?.containers?.map((item) => container.push(item.id));
+        } else {
+          container = form?.containers;
+        }
+      }
+      let customer = [];
+      if (form?.customer.length > 0) {
+        if (Object.keys(form?.customer[0])?.includes("id")) {
+          form?.customer?.map((item) => customer.push(item.id));
+        } else {
+          customer = form?.customer;
+        }
+      }
+
+      form.containers = containerGroups;
+      const data = {
+        name: form?.name,
+        description: form?.description,
+        work_plan: form?.work_plan?.id,
+        containers: container,
+        customer: customer,
+        collection_cost: form?.collection_cost,
+        currency: form?.currency
+      };
+      dispatch({
+        type: UPDATE_CONATINER_GROUP,
+        payload: form,
+      });
+      updateSingleContainerGroup(form?.id, data)
+        .then(() => {
+          props?.setSingleContainerGroup({});
+          toast.success("Container Type Updated Successfully!");
+        })
+        .catch((err) => {
+          toast.error(
+            (Object.keys(err?.response?.data)[0] === "detail"
+              ? err?.response?.data?.detail
+              : Object.keys(err?.response?.data)[0] +
+                ": " +
+                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+              "Something went wrong. Please try again!!"
+          );
+          dispatch({
+            type: UPDATE_CONATINER_GROUP,
+            payload: props?.form,
+          });
+        });
+      props?.onHide();
+    }
+  };
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      className="popblock fade new-wastemgmt-model modal show"
+      tabIndex="-1"
+    >
+      <div className="modal-dialog">
+        <div className="modal-content">
+          <div className="modal-header">
+            <div className="modal-title h4">
+              {translate("Edit_Container_Group")}
             </div>
-            <div className="modal-body">
-              <form className="">
-                <div className="row">
-                  <div className="col-lg-6">
-                    <div className="zone-type-name">
-                      <label className="form-label" for="">
-                        Container Group Name <span className="require-star">*</span>{" "}
-                      </label>
-                      <input
-                        placeholder="Name Here"
-                        type="name"
-                        id=""
-                        className="form-control"
-                        value="Name Here"
-                      />
-                    </div>
+            <button
+              type="button"
+              className="btn-close"
+              aria-label="Close"
+              onClick={props?.onHide}
+            ></button>
+          </div>
+          <div className="modal-body">
+            <form className="">
+              <div className="row">
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label">
+                      {translate("Container_Group_Name")}{" "}
+                      <span className="require-star">*</span>{" "}
+                    </label>
+                    <input
+                      placeholder="Name Here"
+                      type="text"
+                      name="name"
+                      id=""
+                      className="form-control"
+                      onChange={(e) =>
+                        onHandleChange(e.target.name, e.target.value)
+                      }
+                      value={form?.name}
+                    />
                   </div>
-                  <div className="col-lg-12">
-                    <label className="form-label">Assign Customer(s)</label>
-                    <div className="CustomMultiSelect_custom_select_box__Dw+CY">
-                      <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
-                      <input
-                        placeholder="Select"
-                        type="text"
-                        className="CustomMultiSelect_custom_select_input__N-hNZ form-control"
-                        value=""
-                      />
-                    </div>
-                  </div>
-                  <div className="col-lg-12">
-                    <div className="mb-3">
-                      <label className="form-label" for="">
-                        Description{" "}
-                      </label>
-                      <div className="form-floating">
-                        <textarea
-                          placeholder="Short Description Here (50 words)"
-                          id="floatingTextarea2"
+                </div>
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label">
+                      {translate("Collection_Cost")}
+                      <span className="require-star"></span>
+                    </label>
+                    <div className="d-flex">
+                      <div className="col-lg-6">
+                        <input
+                          placeholder=""
+                          type="number"
+                          name="collection_cost"
+                          id=""
                           className="form-control"
-                        >
-                          gnfgnf
-                        </textarea>
-                        <label for="floatingTextarea2"></label>
+                          value={form?.collection_cost}
+                          onChange={(e) =>
+                            onHandleChange(
+                              e.target.name,
+                              Number.parseFloat(e.target.value)
+                            )
+                          }
+                        />
+                      </div>
+                      <div className="col-lg-1"></div>
+                      <div className="col-lg-5">
+                        <CurrencyInput
+                          currency={form?.currency}
+                          setCurrency={(key, value) =>
+                            onHandleChange(key, value)
+                          }
+                        />
                       </div>
                     </div>
                   </div>
-
-                  <br />
-
-                  <div className="col-lg-12">
-                    <div className=" ">
-                      <label className="form-label">
-                        Select Workplan <span className="require-star">*</span>
-                      </label>
-                      <select
-                        aria-label="Default select example"
-                        className="form-select"
-                      >
-                        <option>Select Workplan</option>
-                        <option value="389"> 123 </option>
-                      </select>
+                </div>
+                <div className="col-lg-12">
+                  <label className="form-label">
+                    {translate("Assign_Container(s)")}
+                  </label>
+                  <CustomMultiSelect
+                    options={allContainersLimited?.results}
+                    displayValue={"container_id"}
+                    selectedValues={containerGroups}
+                    onSelect={(data) => handleAssignContainer(data)}
+                    onRemove={(data) => handleAssignContainer(data)}
+                  />
+                </div>
+                <div className="col-lg-12">
+                  <div className="mb-3">
+                    <label className="form-label">
+                      {translate("Description")}{" "}
+                    </label>
+                    <div className="form-floating">
+                      <textarea
+                        placeholder={translate(
+                          "Short_Description_Here_(50_words)"
+                        )}
+                        id="floatingTextarea2"
+                        className="form-control"
+                        name="description"
+                        onChange={(e) =>
+                          onHandleChange(e.target.name, e.target.value)
+                        }
+                        value={form?.description}
+                      ></textarea>
+                      <label htmlFor="floatingTextarea2"></label>
                     </div>
                   </div>
                 </div>
-              </form>
+
+                <div className="col-lg-12">
+                  <div className="mb-3 zone-type-created add-location-field">
+                    <label className="form-label">
+                      {translate("Select_Workplan")}
+                      <span className="require-star">*</span>{" "}
+                    </label>
+                    <CustomMultiSelect
+                      singleSelect
+                      options={allWorkPlan}
+                      displayValue={"title"}
+                      selectedValues={workPlan}
+                      onSelect={(data) => handleAssignWorkPlan(data)}
+                      onRemove={(data) => handleAssignWorkPlan(data)}
+                    />
+                  </div>
+                </div>
+                {CheckIsItAccessible("assignCustomer", "customer") && (
+                  <div className="col-lg-12">
+                    <label className="form-label">
+                      {translate("Assign_Customer(s)")}
+                    </label>
+                    <CustomMultiSelect
+                      options={AllCustomer?.results}
+                      displayValue={"customer_name"}
+                      selectedValues={customerGroups}
+                      onSelect={(data) => handleAssignCustomer(data)}
+                      onRemove={(data) => handleAssignCustomer(data)}
+                    />
+                  </div>
+                )}
+              </div>
+            </form>
+          </div>
+          <div className="modal-footer">
+            <div className="model-footer-left">
+              <button
+                type="button"
+                className="btn-null btn"
+                onClick={props?.onHide}
+              >
+                {translate("Cancel")}
+              </button>
             </div>
-            <div className="modal-footer">
-              <div className="model-footer-left">
-                <button
-                  type="button"
-                  className="btn-null btn"
-                  onClick={props?.onHide}
-                >
-                  Cancel
-                </button>
-              </div>
-              <div className="model-footer-right">
-                <button type="button" className="btn-fill btn">
-                  Save
-                </button>
-              </div>
+            <div className="model-footer-right">
+              <button
+                type="button"
+                className="btn-fill btn"
+                onClick={onHandleSubmit}
+              >
+                {translate("Save")}
+              </button>
             </div>
           </div>
         </div>
       </div>
-    );
-}
+    </div>
+  );
+};

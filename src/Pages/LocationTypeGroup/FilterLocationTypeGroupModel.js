@@ -1,4 +1,4 @@
-import { getAllCreatedByLocationGroup, getLocationDetail } from './../../Redux/Action/locationAction';
+import { getAllCreatedByLocationGroup, getAllLocationWithLimitedData } from './../../Redux/Action/locationAction';
 import { getAllCustomers } from './../../Redux/Action/userAction';
 import { useDispatch, useSelector } from 'react-redux';
 import { useState } from 'react';
@@ -12,19 +12,21 @@ function FilterLocationTypeGroupModel(props) {
     const dispatch = useDispatch();
 
     const [locationList, setLocationList] = useState([]);
-    const { allLocation, createdByLocationGroupList } = useSelector((state) => state.locationReducer);
+    const { Locations, createdByLocationGroupList } = useSelector(
+      (state) => state.locationReducer
+    );
     const [customerList, setCustomerList] = useState([]);
     const { allCustomer } = useSelector((state) => state.userReducer);
 
     useEffect(() => {
-        dispatch(getLocationDetail());
+        Locations.length === 0 && dispatch(getAllLocationWithLimitedData());
         CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
         dispatch(getAllCreatedByLocationGroup());
     }, []);
 
     useEffect(() => {
-        setLocationList(allLocation?.results?.map((data) => ({ id: data.id, name: data.name, address: data.address })));
-    }, [allLocation]);
+      Locations.length > 0 && setLocationList(Locations);
+    }, [Locations]);
 
     useEffect(() => {
         setCustomerList(allCustomer?.results?.map((data) => ({ id: data.id, name: data.customer_name })));

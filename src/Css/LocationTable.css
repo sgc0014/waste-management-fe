@@ -173,6 +173,7 @@ span.customer-list {
     font-size: 11px;
     line-height: 11px;
     width: fit-content;
+    cursor: pointer;
 }
 
 .page-item .page-link {

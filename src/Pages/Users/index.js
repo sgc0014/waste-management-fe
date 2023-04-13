@@ -53,6 +53,8 @@ import {
   GET_SUCCESS_ADD_CUSTOMER_USER,
   GET_SUCCESS_UPDATE_SINGLE_USER,
 } from "../../Redux/Action/types";
+import { Switch } from "@mui/material";
+import Drivers from "../Drivers";
 
 let PageSize = 10;
 
@@ -95,6 +97,8 @@ const Users = () => {
   const [initial, setInitial] = useState(true);
   const [CustomersFilter, setCustomersFilter] = useState([]);
 
+  const [getChangePage, setChangePage] = useState("users");
+  
   // const editUserHandleClose = () => editUserSetShow(false);
   // const editUserHandleShow = () => editUserSetShow(true);
   // const deleteModalhandleShow = () => deleteModaSetShow(true);
@@ -305,9 +309,14 @@ const Users = () => {
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successDeleteSelectedUser]);
 
+const setChange=()=>{
+  setChangePage(getChangePage!=="users"?"users":"drivers")
+}
   //END DELETE SELECTED  VEHICLE
-
+const label = { inputProps: { 'aria-label': 'Size switch demo', color:"#7239EA" } };
   return (
+    <>
+    {getChangePage==="users"?
     <LayoutContainer>
       <div className="dashboard-view">
         <Container fluid>
@@ -353,6 +362,7 @@ const Users = () => {
                         />
                       ) : null}
                     </div>
+                    Drivers <Switch {...label}  defaultChecked onChange={()=>setChange()}  /> Users List
                   </div>
                   <div className="table-top-right">
                     {buttonVisible ? (
@@ -538,6 +548,8 @@ const Users = () => {
         <ToastContainer />
       </div>
     </LayoutContainer>
+    :<Drivers isFromUser setChange={setChange}/>}
+    </>
   );
 };
 

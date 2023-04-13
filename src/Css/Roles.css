@@ -127,3 +127,51 @@
 .update-role {
     padding-left: 0 !important;
 }
+
+.table-box1{
+    background-color: #fff;
+  }
+  .table-box1 h6{
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 20px;
+    color: #7E8299;
+    justify-content: space-between;
+    display: flex;
+    padding: 0 20px;
+  }
+  .table-box1 {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+  }
+  .table-box1 p{
+    font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 20px;
+  color: #7E8299;
+  }
+  svg.bi.bi-check-lg {
+    color: #009EF7;
+  }
+  svg.bi.bi-dash {
+    color: #009EF7;
+  }
+  svg.bi.bi-x {
+    color: red;
+  }
+  span.span-text {
+    max-width: 32%;
+  }
+  h2.main{
+    font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 20px;
+  color: #3F4254;
+  }

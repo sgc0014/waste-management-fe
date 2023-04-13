@@ -10,10 +10,12 @@ import { translate } from "../../helpers/common";
 import { GET_ALL_CONTAINER_SUCCESS } from "../../Redux/Action/types";
 import { validateContainerDetails } from "../../helpers/Validation";
 import { CheckIsItAccessible } from "../../Helper";
+import { CurrencyInput } from "../../Components/Currency";
 
 export const AddContainerDialog = (props) => {
   const [coords, setCoords] = useState({});
   const [form, setForm] = useState({
+    container_name:"",
     container_id: "",
     sensor_id: "",
     container_type: null,
@@ -25,6 +27,7 @@ export const AddContainerDialog = (props) => {
     collection_day: [],
     latitude: "",
     longitude: "",
+    currency: ""
   });
   const [address, setAddress] = useState("");
   const [geofenceRadius, setGeofenceRadius] = useState(500);
@@ -40,18 +43,16 @@ export const AddContainerDialog = (props) => {
   const [vehicles, setVehicles] = useState([]);
   const [disableSave, setDisableSave] = useState(false);
   const [locationBy, setLocationBy] = useState("");
-  const { getAllContainerType } = useSelector(
-    (state) => state.containerReducer
-  );
-  const { allVehicle } = useSelector((state) => state.fleetReducer);
+  const { allContainerType } = useSelector((state) => state.containerReducer);
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
   const { Zones } = useSelector((state) => state.zoneReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
   const { Locations } = useSelector((state) => state.locationReducer);
-  const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { allWasteFractions, allOperationalStatus, allWorkPlan } = useSelector(
     (state) => state.containerReducer
   );
   const dispatch = useDispatch();
+  const { AllCustomer } = useSelector((state) => state.userReducer);
 
   const getAddressFromLatLng = (latitude, longitude) => {
     var geocoder = new window.google.maps.Geocoder();
@@ -254,13 +255,50 @@ export const AddContainerDialog = (props) => {
               <div className="row">
                 <div className="col-lg-6">
                   <div className="mb-3">
-                    <label className="form-label" for="">
+                    <label className="form-label">
+                      {translate("Container_Name")}
+                      <span className="require-star">*</span>
+                    </label>
+                    <input
+                      placeholder=""
+                      type="text"
+                      name="container_name"
+                      id=""
+                      className="form-control"
+                      value={form?.container_name}
+                      onChange={(e) =>
+                        onHandleChange(e.target.name, e.target.value)
+                      }
+                    />
+                  </div>
+                </div>
+
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <Form.Label>
+                      {translate("Type")}
+                      <span className="require-star">*</span>
+                    </Form.Label>
+                    <CustomMultiSelect
+                      singleSelect
+                      options={allContainerType?.results}
+                      displayValue={"name"}
+                      selectedValues={types}
+                      onSelect={(data) => handleAssignTypes(data)}
+                      onRemove={(data) => handleAssignTypes(data)}
+                    />
+                  </div>
+                </div>
+
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label">
                       {translate("Container_ID")}
                       <span className="require-star">*</span>
                     </label>
                     <input
                       placeholder=""
-                      type="name"
+                      type="text"
                       name="container_id"
                       id=""
                       className="form-control"
@@ -271,25 +309,10 @@ export const AddContainerDialog = (props) => {
                     />
                   </div>
                 </div>
+
                 <div className="col-lg-6">
                   <div className="mb-3">
-                    <Form.Label>
-                      {translate("Type")}
-                      <span className="require-star">*</span>
-                    </Form.Label>
-                    <CustomMultiSelect
-                      singleSelect
-                      options={getAllContainerType}
-                      displayValue={"name"}
-                      selectedValues={types}
-                      onSelect={(data) => handleAssignTypes(data)}
-                      onRemove={(data) => handleAssignTypes(data)}
-                    />
-                  </div>
-                </div>
-                <div className="col-lg-6">
-                  <div className="mb-3">
-                    <label className="form-label" for="">
+                    <label className="form-label">
                       {translate("Sensor_ID")}
                       <span className="require-star">*</span>
                     </label>
@@ -306,6 +329,43 @@ export const AddContainerDialog = (props) => {
                     />
                   </div>
                 </div>
+
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label">
+                      {translate("Collection_Cost")}
+                      <span className="require-star"></span>
+                    </label>
+                    <div className="d-flex">
+                      <div className="col-lg-6">
+                        <input
+                          placeholder=""
+                          type="number"
+                          name="collection_cost"
+                          id=""
+                          className="form-control"
+                          value={form?.collection_cost}
+                          onChange={(e) =>
+                            onHandleChange(
+                              e.target.name,
+                              Number.parseFloat(e.target.value)
+                            )
+                          }
+                        />
+                      </div>
+                      <div className="col-lg-1"></div>
+                      <div className="col-lg-5">
+                        <CurrencyInput
+                          currency={form?.currency}
+                          setCurrency={(key, value) =>
+                            onHandleChange(key, value)
+                          }
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <Form.Label>{translate("Waste_Fraction")}</Form.Label>
@@ -324,7 +384,7 @@ export const AddContainerDialog = (props) => {
                     <Form.Label>{translate("City")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={Cities?.results}
+                      options={Cities}
                       displayValue={"name"}
                       selectedValues={cities}
                       onSelect={(data) => handleAssignCities(data)}
@@ -337,7 +397,7 @@ export const AddContainerDialog = (props) => {
                     <Form.Label>{translate("Zone")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={Zones?.results}
+                      options={Zones}
                       displayValue={"name"}
                       selectedValues={zones}
                       onSelect={(data) => handleAssignZones(data)}
@@ -350,7 +410,7 @@ export const AddContainerDialog = (props) => {
                     <Form.Label>{translate("Location")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={Locations?.results}
+                      options={Locations}
                       displayValue={"name"}
                       selectedValues={locations}
                       onSelect={(data) => handleAssignLocations(data)}
@@ -360,7 +420,7 @@ export const AddContainerDialog = (props) => {
                 </div>
                 <div className="col-lg-12">
                   <div className="mb-3">
-                    <label className="form-label" for="">
+                    <label className="form-label">
                       {translate("Container_Geolocation")}
                     </label>
                     <div className="row">
@@ -413,7 +473,7 @@ export const AddContainerDialog = (props) => {
                 </div>
                 <div className="col-lg-12">
                   <div className="mb-3">
-                    <label className="form-label" for="">
+                    <label className="form-label">
                       {translate("Container_Map_Address")}
                     </label>
                     <div className="CustomMultiSelect_custom_select_box__Dw+CY">
@@ -471,17 +531,17 @@ export const AddContainerDialog = (props) => {
                     id="floatingTextarea2"
                     className="form-control"
                   ></textarea>
-                  <label for="floatingTextarea2"></label>
+                  <label htmlFor="floatingTextarea2"></label>
                 </div>
                 <div className="col-lg-12">
                   <div className="mb-3">
-                    <label className="form-label" for="">
+                    <label className="form-label">
                       {translate("Linked_Vehicle(S)")}
                     </label>
                     <div className="CustomMultiSelect_custom_select_box__Dw+CY">
                       <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
                       <CustomMultiSelect
-                        options={allVehicle?.results}
+                        options={Vehicles}
                         displayValue={"vehicle_name"}
                         selectedValues={vehicles}
                         onSelect={(data) => handleAssignVehicle(data)}
@@ -493,13 +553,13 @@ export const AddContainerDialog = (props) => {
                 {CheckIsItAccessible("assignCustomer", "customer") && (
                   <div className="col-lg-12">
                     <div className="mb-3">
-                      <label className="form-label" for="">
+                      <label className="form-label">
                         {translate("Linked_Customer(S)")}
                       </label>
                       <div className="CustomMultiSelect_custom_select_box__Dw+CY">
                         <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
                         <CustomMultiSelect
-                          options={allCustomerNamesList}
+                          options={AllCustomer?.results}
                           displayValue={"customer_name"}
                           selectedValues={customerGroups}
                           onSelect={(data) => handleAssignCustomer(data)}
@@ -550,7 +610,7 @@ export const AddContainerDialog = (props) => {
                 </div>
                 <div className="col-lg-6">
                   <div className="mb-3">
-                    <label className="form-label" for="">
+                    <label className="form-label">
                       {translate("Container_Collection_Days")}
                     </label>
                     <div className="col-lg-12">
@@ -643,9 +703,6 @@ export const AddContainerDialog = (props) => {
               </button>
             </div>
             <div className="model-footer-right">
-              <button type="button" className="btn-outline btn">
-                {translate("Delete")}
-              </button>
               <button
                 type="button"
                 onClick={onSubmit}
