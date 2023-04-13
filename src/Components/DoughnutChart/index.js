@@ -87,7 +87,7 @@ export default function CardOverview({
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
-  const { group_by } = useSelector((state) => state.filterReducer);
+  const { group_by, dashboardType } = useSelector((state) => state.filterReducer);
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [personName, setPersonName] = React.useState([]);
@@ -165,7 +165,7 @@ export default function CardOverview({
   };
   console.log('chartClickEvent', name, data)
   return (
-    <Card sx={{ maxWidth: 345, position: 'relative' }} key={`${total} ${group_by?.name} ${specialDateMode} ${categoryMode} ${dataMode} ${containerGroupMode}`}>
+    <Card sx={{ maxWidth: 345, position: 'relative' }} key={`${total} ${group_by?.name} ${specialDateMode} ${categoryMode} ${dataMode} ${containerGroupMode} ${dashboardType}`}>
       <CardContent>
         <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
           {title}

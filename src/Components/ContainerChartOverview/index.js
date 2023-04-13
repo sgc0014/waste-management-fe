@@ -58,7 +58,11 @@ export default function ContainerChartOverview(props) {
       setGroupMode(false)
 
     } else {
-      setGroupMode(true)
+      if (dashboardType === 'containerGroup') {
+
+        setGroupMode(true)
+
+      }
 
     }
   }, [selectedGroup])
@@ -81,6 +85,12 @@ export default function ContainerChartOverview(props) {
 
     }
   }, [selectedCategory])
+
+  useEffect(() => {
+    if (dashboardType !== 'containerGroup') {
+      setGroupMode(false)
+    }
+  }, [dashboardType])
 
 
 
@@ -136,8 +146,16 @@ export default function ContainerChartOverview(props) {
         setSelectedCategory(label)
       }}
       handleDataModeClick={() => {
-        setCategoryMode(false)
-        setGroupMode(true)
+        console.log('dashboardTypedashboardType', dashboardType)
+        if (dashboardType !== 'containerGroup') {
+          setCategoryMode(false)
+
+          setGroupMode(true)
+        } else {
+          setCategoryMode(true)
+          setGroupMode(false)
+
+        }
         setSelectedCategory(null)
         setSelectedGroup(null)
         dispatch(setAllFilter({
