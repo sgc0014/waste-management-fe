@@ -626,6 +626,17 @@
   "Security": "Security",
   "Change_Password": "Change Password",
   "Reset_Password": "Reset Password",
-  "Update": "Update"
-  
+  "Update": "Update",
+  "Add_Container_Group": "Add Container Group",
+  "grouped_Containers": "grouped Containers",
+  "Workplan": "Workplan",
+  "Assign_Container(s)": "Assign Container(s)",
+  "Select_Workplan": "Select Workplan",
+  "Delete_Container_Group": "Delete Container Group",
+  "Are_you_sure_you_want_to_delete_all_selected_Container_Groups?": "Are you sure you want to delete all selected Container Groups?",
+  "Edit_Container_Group": "Edit Container Group",
+  "View_Container_Group": "View Container Group",
+  "Full_Alarm": "Full Alarm",
+  "Add_New_Container_Group": "Add New Container Group",
+  "Container_Group_Name": "Container Group Name"
 }

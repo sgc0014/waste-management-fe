@@ -30,8 +30,7 @@ export const EditContainerTypeDialog = (props) => {
     useState([props?.form?.container_manufacturer]);
   const { getAllContainerPosition, conatinerManufacture, containerShape } =
     useSelector((state) => state.containerReducer);
-  const { allCustomerNamesList } = useSelector((state) => state.userReducer);
-
+  const { AllCustomer } = useSelector((state) => state.userReducer);
   const onHandleChange = (name, value) => {
     setForm({ ...form, [name]: value });
   };
@@ -57,6 +56,8 @@ export const EditContainerTypeDialog = (props) => {
         container_manufacturer: selectedContainerManufacture[0]?.id || "",
         currency: form?.currency,
         collection_cost: form?.collection_cost,
+        container_volume: form?.container_volume,
+        container_weight: form?.container_weight
       };
       dispatch({
         type: UPDATE_CONATINER_TYPE,
@@ -365,7 +366,7 @@ export const EditContainerTypeDialog = (props) => {
                   <Col lg={12} className="my-3">
                     <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
                     <CustomMultiSelect
-                      options={allCustomerNamesList}
+                      options={AllCustomer?.results}
                       displayValue={"customer_name"}
                       selectedValues={customerGroups}
                       onSelect={(data) => handleAssignCustomer(data)}
