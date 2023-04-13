@@ -170,6 +170,24 @@ export const ViewContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">
+                      {translate("Full_Alarm")}
+                      <span className="require-star">*</span>
+                    </label>
+                    <input
+                      placeholder=""
+                      name="full_alarm"
+                      type="number"
+                      min="1"
+                      max="100"
+                      className="form-control"
+                      value={data?.full_alarm}
+                      readonly=""
+                    />
+                  </div>
+                </div>
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label">
                       {translate("Waste_Fraction")}
                       <span className="require-star">*</span>{" "}
                     </label>
