@@ -51,8 +51,8 @@ export const EditContainerDialog = (props) => {
   const { Vehicles } = useSelector((state) => state.fleetReducer);
   const { Zones } = useSelector((state) => state.zoneReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
-  const { allLocation } = useSelector((state) => state.locationReducer);
-  const { allCustomerNamesList } = useSelector((state) => state.userReducer);
+  const { Locations } = useSelector((state) => state.locationReducer);
+  const { AllCustomer } = useSelector((state) => state.userReducer);
   const { allWasteFractions, allOperationalStatus, allWorkPlan } = useSelector(
     (state) => state.containerReducer
   );
@@ -458,7 +458,7 @@ export const EditContainerDialog = (props) => {
                       </Form.Label>
                       <CustomMultiSelect
                         singleSelect
-                        options={allLocation?.results}
+                        options={Locations}
                         displayValue={"name"}
                         selectedValues={locations}
                         onSelect={(data) => handleAssignLocations(data)}
@@ -600,7 +600,7 @@ export const EditContainerDialog = (props) => {
                         <div className="CustomMultiSelect_custom_select_box__Dw+CY">
                           <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
                           <CustomMultiSelect
-                            options={allCustomerNamesList}
+                            options={AllCustomer?.results}
                             displayValue={"customer_name"}
                             selectedValues={customerGroups}
                             onSelect={(data) => handleAssignCustomer(data)}
