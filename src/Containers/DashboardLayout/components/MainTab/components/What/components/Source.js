@@ -32,9 +32,11 @@ const SourceComponent = ({
   stateDashboardType,
   setStateDashboardType,
   setSelectedContainer,
-  stateSelectedContainer
+  stateSelectedContainer,
+  stateVehicleGroup, setStateVehicleGroup,
+  stateContainerGroup, setStateContainerGroup,
 }) => {
-  const { vechiles, containers } = useSelector(state => state.filterReducer)
+  const { vechiles, containers, containerGroupOptions } = useSelector(state => state.filterReducer)
 
   const [enableTab, setEnableTab] = useState(null)
 
@@ -42,17 +44,22 @@ const SourceComponent = ({
     if (type === 'vehicle') {
 
       setSelectedVechile([...selectedVechile, vechile])
-    } else {
+    } else if (type === 'container') {
       setSelectedContainer([...stateSelectedContainer, vechile])
-
+    }
+    else {
+      setStateContainerGroup([...stateContainerGroup, vechile])
     }
   }
   const handleRemoveVechile = (vechile, type = 'vehicle') => {
     if (type === 'vehicle') {
 
       setSelectedVechile(selectedVechile.filter(el => el !== vechile))
-    } else {
+    } else if (type === 'container') {
       setSelectedContainer(stateSelectedContainer.filter(el => el !== vechile))
+    } else {
+      setStateContainerGroup(stateContainerGroup.filter(el => el !== vechile))
+
     }
   }
   const handleSetTab = (value) => {
@@ -94,6 +101,21 @@ const SourceComponent = ({
         handleAddParentData={() => { handleAddParentData('container') }}
         parentSelected={stateDashboardType === 'container'}
         activeTab={'container'}
+
+
+      />
+      <CollapseList
+        selectedData={stateContainerGroup}
+        handleAddData={(data) => handleAddVechile(data, 'containerGroup')}
+        handleRemoveData={(data) => handleRemoveVechile(data, 'containerGroup')}
+        enableTab={enableTab}
+        handleReset={handleReset}
+        title={translate('Containers Group')}
+        handleSetTab={handleSetTab}
+        data={containerGroupOptions}
+        handleAddParentData={() => { handleAddParentData('containerGroup') }}
+        parentSelected={stateDashboardType === 'containerGroup'}
+        activeTab={'containerGroup'}
 
 
       />

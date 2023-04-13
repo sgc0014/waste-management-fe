@@ -263,15 +263,18 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     //   `user/user_live_data/`
     // );
     const endpoint = 'http://150.136.100.81:8000/api/';
-    const [userFilterData, containerTypeResponse] = await Promise.all([
+    const [userFilterData, containerTypeResponse, groupResponse] = await Promise.all([
       axios.get(
         endpoint + `user/user_live_data/`
       ),
       axios.get(
         endpoint + `container/allContainerTypeLimitedDashboard/`
       ),
+      axios.get(
+        endpoint + `user/getContainerAndVehicleGroups/`
+      ),
     ])
-    console.log('containerTypeResponse', containerTypeResponse)
+    console.log('groupResponse', groupResponse)
     let city_list = [],
       zone_list = [],
       vechiles = [],
@@ -279,12 +282,21 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       containers = [],
       containerWeightOptions = [],
       containerTypeOptions = [],
-      containerTypeData = []
+      containerTypeData = [],
+      containerGroupOptions = [],
+      vehicleGroupOptions = []
       ;
     if (containerTypeResponse?.data?.results) {
       containerTypeOptions = containerTypeResponse?.data?.results.map(elem => ({ name: elem?.name, value: elem?.name }))
       containerWeightOptions = containerTypeResponse?.data?.results.map(elem => ({ name: `${elem?.container_weight}`, value: `${elem?.container_weight}` }))
       containerTypeData = containerTypeResponse?.data
+    }
+    if (groupResponse?.data) {
+      containerGroupOptions = groupResponse?.data?.container_groups
+        .map(elem => ({ name: elem?.name, value: elem?.name }))
+      vehicleGroupOptions = groupResponse?.data?.vehicle_groups
+        .map(elem => ({ name: elem?.vehicle_group_name, value: elem?.vehicle_group_name }))
+
     }
 
     if (userFilterData?.data?.city_output) {
@@ -302,6 +314,11 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     if (userFilterData?.data?.location_output) {
 
       locations = userFilterData?.data?.location_output.map(elem => elem?.name);
+
+    }
+    if (userFilterData?.data?.containers) {
+
+      containers = userFilterData?.data?.containers.map(elem => elem?.container_id);
 
     }
     if (userFilterData?.data?.containers) {
@@ -328,8 +345,11 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         containersData: userFilterData?.data?.containers,
         containerWeightOptions,
         containerTypeOptions,
-        containerTypeData
-
+        containerTypeData,
+        containerGroupOptions,
+        vehicleGroupOptions,
+        containergroupResponse: groupResponse?.data?.container_groups,
+        vehiclegroupResponse: groupResponse?.data?.vehicle_groups,
       })
     );
   } catch (error) {
@@ -567,6 +587,8 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
     show_only_collected_not_collected,
     show_only_capacity,
     show_only_status,
+    selectedContainerGroup,
+    containergroupResponse
   } = filterState;
 
   let queryParams = ({
@@ -646,11 +668,29 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
     })
   }
 
-  const finalContainer = !!selectedContainers.length
-    ? getSensorId(selectedContainers).reduce((f, s) => `${f}','${s}`)
-    : !!containers.length
-      ? getSensorId(containers).reduce((f, s) => `${f}','${s}`)
-      : undefined;
+  let allContainerIdFromContainerGroup = []
+  if (!!selectedContainerGroup.length) {
+    const selectedGroup = containergroupResponse.filter(el => selectedContainerGroup.includes(el?.name))
+    selectedGroup.map(el => {
+      allContainerIdFromContainerGroup = [...allContainerIdFromContainerGroup, ...el?.containers.map(el => el?.sensor_id)]
+      return el
+    })
+  }
+
+  console.log('allContainerIdFromContainerGroup', allContainerIdFromContainerGroup)
+
+  const finalContainer =
+    dashboardType === 'containerGroup' &&
+      !!allContainerIdFromContainerGroup.length
+      ?
+      allContainerIdFromContainerGroup.reduce((f, s) => `${f}','${s}`)
+      :
+      !!selectedContainers.length
+        ? getSensorId(selectedContainers).reduce((f, s) => `${f}','${s}`)
+        : !!containers.length
+          ? getSensorId(containers).reduce((f, s) => `${f}','${s}`)
+          : undefined;
+ 
 
 
   const finalVolume = !!selectContainerWeightOptions.length

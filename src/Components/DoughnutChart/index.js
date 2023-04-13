@@ -77,7 +77,13 @@ export default function CardOverview({
   currentFilterStateData,
   average = null,
   current = null,
-  specialDateMode = false
+  specialDateMode = false,
+  categoryMode = false,
+  dataMode = false,
+  containerGroupMode = false,
+  handleClickCategory,
+  handleDataModeClick,
+  handleClickGroup,
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -125,25 +131,41 @@ export default function CardOverview({
   };
   const chartClickEvent = (eventObj, dataObj) => {
     let label = dataObj?.categoryLabel;
-    console.log('label', label)
+    console.log('label', label, categoryMode)
     if (specialDateMode) {
       dispatch(setAllFilter({
         selectedDate: {
           name: 'Exact Dates',
           dateFrom: label,
           dateTo: label
-        }
+        },
+        dateMode: false
+
       }))
       dispatch(filterStart())
-    } else {
+    } else if (containerGroupMode) {
+      handleClickGroup(label)
+      dispatch(setAllFilter({
+        selectedContainerGroup: [label]
+      }))
+      dispatch(filterStart())
+
+    } else if (categoryMode) {
+      handleClickCategory(label)
+
+    }
+    else if (dataMode) {
+      handleDataModeClick()
+    }
+    else {
 
       dispatch(onClickChart(label, name, false, true));
     }
 
   };
-  console.log('chartClickEvent', name)
+  console.log('chartClickEvent', name, data)
   return (
-    <Card sx={{ maxWidth: 345, position: 'relative' }} key={`${total} ${group_by?.name}`}>
+    <Card sx={{ maxWidth: 345, position: 'relative' }} key={`${total} ${group_by?.name} ${specialDateMode} ${categoryMode} ${dataMode} ${containerGroupMode}`}>
       <CardContent>
         <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
           {title}
