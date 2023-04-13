@@ -84,6 +84,8 @@ export default function CardOverview({
   handleClickCategory,
   handleDataModeClick,
   handleClickGroup,
+  selectedCategory,
+  selectedGroup,
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -152,7 +154,11 @@ export default function CardOverview({
 
     } else if (categoryMode) {
       handleClickCategory(label)
+      dispatch(setAllFilter({
 
+        dateMode: false
+
+      }))
     }
     else if (dataMode) {
       handleDataModeClick()
@@ -165,7 +171,7 @@ export default function CardOverview({
   };
   console.log('chartClickEvent', name, data)
   return (
-    <Card sx={{ maxWidth: 345, position: 'relative' }} key={`${total} ${group_by?.name} ${specialDateMode} ${categoryMode} ${dataMode} ${containerGroupMode} ${dashboardType}`}>
+    <Card sx={{ maxWidth: 345, position: 'relative' }} key={`${total} ${group_by?.name} ${specialDateMode} ${categoryMode} ${dataMode} ${containerGroupMode} ${selectedCategory} ${selectedGroup} ${dashboardType} ${!!data.length ? data[0]?.name : 'null'}`}>
       <CardContent>
         <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
           {title}

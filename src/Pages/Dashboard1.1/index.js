@@ -658,7 +658,7 @@ function Dashboard() {
               {totalResponse
                 &&
                 <Grid item xs={6} md={2}>
-                  <CardOverview
+                  <ContainerChartOverview
                     title={translate("Total Container")}
                     total={
                       _.chain(totalResponse)

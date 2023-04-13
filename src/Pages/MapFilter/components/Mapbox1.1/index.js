@@ -5,6 +5,8 @@ import Typography from '@mui/material/Typography';
 import * as React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import axios from '../../../../axiosConfig';
+import axiosConfig from 'axios';
+
 
 
 import {
@@ -320,6 +322,9 @@ export default function Index() {
 
   const [polygons, setPolygon] = React.useState([]);
 
+  const [token, setToken] = React.useState(null);
+
+
   const { containersData } = useSelector((state) => state.filterReducer);
 
 
@@ -385,11 +390,25 @@ export default function Index() {
       }
       interval = setInterval(async () => {
         let responses = []
+        let t = null
         try {
+          if (token === null) {
+            const { data: tokenData } = await axios.get(`/user/getVSSToken/`)
+            t = tokenData?.token
+            setToken(tokenData?.token)
+          }
 
           vss_plates.map((v) => {
-            const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
-            responses.push(response)
+            if (t) {
+              const { data } = axiosConfig.post('http://vss.projaix.com/vss/vehicle/getDeviceStatus.action', {
+                "token": t,
+                "deviceID": v
+              })
+              console.log('data==>', data)
+            }
+
+            // const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
+            // responses.push(response)
 
           })
 
