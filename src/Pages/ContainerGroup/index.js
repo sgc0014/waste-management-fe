@@ -480,7 +480,7 @@ const Test = () => {
                             setAddContainerGroupDialogShow(true);
                           }}
                           icon={addIconColor}
-                          name={"Add_Container_Group"}
+                          name={translate("Add_Container_Group")}
                         />
                       )}
                     </div>

@@ -27,7 +27,8 @@ export const AddContainerDialog = (props) => {
     collection_day: [],
     latitude: "",
     longitude: "",
-    currency: ""
+    currency: "",
+    full_alarm:""
   });
   const [address, setAddress] = useState("");
   const [geofenceRadius, setGeofenceRadius] = useState(500);
@@ -363,6 +364,27 @@ export const AddContainerDialog = (props) => {
                         />
                       </div>
                     </div>
+                  </div>
+                </div>
+
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label">
+                      {translate("Full_Alarm")}
+                      <span className="require-star">*</span>
+                    </label>
+                    <input
+                      placeholder=""
+                      name="full_alarm"
+                      type="number"
+                      min="1"
+                      max="100"
+                      className="form-control"
+                      value={form?.full_alarm}
+                      onChange={(e) =>
+                        onHandleChange(e.target.name, e.target.value)
+                      }
+                    />
                   </div>
                 </div>
 
