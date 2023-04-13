@@ -40,14 +40,15 @@ import {
 
 //=====================================> GET LOCATION DETAILS - FILTERS - SEARCH <=====================================
 export const getLocationDetail =
-  (page, page_size, queryString = "", searchString = "") =>
+  (page, page_size, queryString = "", searchString = "", orderBy = false) =>
   (dispatch) => {
     const pageNo = (page - 1) * page_size;
     var baseurl =
       `/location/allLocations/?` +
       queryString +
       (searchString ? `&q=${searchString}` : ``) +
-      (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
+      (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
+      + `&order_by=${orderBy ? 1 : -1}`;
     axios
       .get(baseurl)
       .then((response) => dispatch(getAllLocation(response.data)));

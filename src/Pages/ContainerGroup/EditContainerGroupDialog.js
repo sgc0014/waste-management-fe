@@ -117,7 +117,9 @@ export const EditContainerGroupDialog = (props) => {
       <div className="modal-dialog">
         <div className="modal-content">
           <div className="modal-header">
-            <div className="modal-title h4">Edit Container Group</div>
+            <div className="modal-title h4">
+              {translate("Edit_Container_Group")}
+            </div>
             <button
               type="button"
               className="btn-close"
@@ -131,7 +133,7 @@ export const EditContainerGroupDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">
-                      Container Group Name{" "}
+                      {translate("Container_Group_Name")}{" "}
                       <span className="require-star">*</span>{" "}
                     </label>
                     <input
@@ -183,7 +185,29 @@ export const EditContainerGroupDialog = (props) => {
                   </div>
                 </div>
                 <div className="col-lg-12">
-                  <label className="form-label">Assign Container(s)</label>
+                  <div className="mb-3">
+                    <label className="form-label">
+                      {translate("Full_Alarm")}
+                      <span className="require-star">*</span>
+                    </label>
+                    <input
+                      placeholder=""
+                      name="full_alarm"
+                      type="number"
+                      min="1"
+                      max="100"
+                      className="form-control"
+                      value={form?.full_alarm}
+                      onChange={(e) =>
+                        onHandleChange(e.target.name, e.target.value)
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="col-lg-12">
+                  <label className="form-label">
+                    {translate("Assign_Container(s)")}
+                  </label>
                   <CustomMultiSelect
                     options={allContainersLimited?.results}
                     displayValue={"container_id"}
@@ -194,10 +218,14 @@ export const EditContainerGroupDialog = (props) => {
                 </div>
                 <div className="col-lg-12">
                   <div className="mb-3">
-                    <label className="form-label">Description </label>
+                    <label className="form-label">
+                      {translate("Description")}{" "}
+                    </label>
                     <div className="form-floating">
                       <textarea
-                        placeholder="Short Description Here (50 words)"
+                        placeholder={translate(
+                          "Short_Description_Here_(50_words)"
+                        )}
                         id="floatingTextarea2"
                         className="form-control"
                         name="description"
@@ -214,7 +242,8 @@ export const EditContainerGroupDialog = (props) => {
                 <div className="col-lg-12">
                   <div className="mb-3 zone-type-created add-location-field">
                     <label className="form-label">
-                      Select Workplan<span className="require-star">*</span>{" "}
+                      {translate("Select_Workplan")}
+                      <span className="require-star">*</span>{" "}
                     </label>
                     <CustomMultiSelect
                       singleSelect
@@ -228,7 +257,9 @@ export const EditContainerGroupDialog = (props) => {
                 </div>
                 {CheckIsItAccessible("assignCustomer", "customer") && (
                   <div className="col-lg-12">
-                    <label className="form-label">Assign Customer(s)</label>
+                    <label className="form-label">
+                      {translate("Assign_Customer(s)")}
+                    </label>
                     <CustomMultiSelect
                       options={AllCustomer?.results}
                       displayValue={"customer_name"}
@@ -248,7 +279,7 @@ export const EditContainerGroupDialog = (props) => {
                 className="btn-null btn"
                 onClick={props?.onHide}
               >
-                Cancel
+                {translate("Cancel")}
               </button>
             </div>
             <div className="model-footer-right">
@@ -257,7 +288,7 @@ export const EditContainerGroupDialog = (props) => {
                 className="btn-fill btn"
                 onClick={onHandleSubmit}
               >
-                Save
+                {translate("Save")}
               </button>
             </div>
           </div>
