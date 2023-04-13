@@ -128,6 +128,8 @@ export default function ContainerChartOverview(props) {
     <DoughnutChart
       {...props}
       data={(dateMode && dateFrom !== dateTo) ? dateRange : groupMode ? getGroupRange() : categoryMode ? getCategory : getValue}
+      selectedCategory={selectedCategory}
+      selectedGroup={selectedGroup}
       containerGroupMode={groupMode}
       specialDateMode={(dateMode && dateFrom !== dateTo)}
       categoryMode={categoryMode}
@@ -144,6 +146,7 @@ export default function ContainerChartOverview(props) {
         console.log('label1', label)
 
         setSelectedCategory(label)
+        setCategoryMode(false)
       }}
       handleDataModeClick={() => {
         console.log('dashboardTypedashboardType', dashboardType)
