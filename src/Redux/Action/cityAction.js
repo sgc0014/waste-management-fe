@@ -34,6 +34,9 @@ import {
   ADD_OPERATOR_TO_CITY_SUCCESS,
   GET_VEHICLE_SCHEDULE,
   ALL_CITIES,
+  ADD_ALL_CITIES,
+  REMOVE_ALL_CITIES,
+  UPDATE_ALL_CITIES,
 } from "./types.js";
 
 export const getAllCityOperators = () => (dispatch) => {
@@ -95,6 +98,9 @@ export const updateCityDetails = (id, data) => (dispatch) => {
     .put(`city/updateSingleCity/${id}`, data)
     .then((response) => {
       if (response.status === 200) {
+        let updatedData = data;
+        updatedData["id"] = id;
+        dispatch({ type: UPDATE_ALL_CITIES, payload: updatedData });
         dispatch(getUpdatedCityDetailsResponse(response.status));
       } else dispatch(updateCityDetailsError(response));
     })
@@ -187,7 +193,12 @@ export const getAllCitiesResponse = (allCities) => {
 export const addCity = (data) => (dispatch) =>
   axios
     .post("/city/addCity/", data)
-    .then((response) => dispatch(getAddedCitiesResponse(response)))
+    .then((response) => {
+      if (response?.status === 201) {
+        dispatch({ type: ADD_ALL_CITIES, payload: response });
+      }
+      dispatch(getAddedCitiesResponse(response));
+    })
     .catch((error) => dispatch(getAddedCitiesResponse(error.response)));
 
 export const getAddedCitiesResponse = (addedCities) => {
@@ -196,9 +207,12 @@ export const getAddedCitiesResponse = (addedCities) => {
 
 // delete city
 export const deleteCity = (id) => (dispatch) =>
-  axios
-    .delete(`/city/deleteSingleCity/${id}`)
-    .then((response) => dispatch(getDeletedCityResponse(response.status)));
+  axios.delete(`/city/deleteSingleCity/${id}`).then((response) => {
+    if (response?.status === 204) {
+      dispatch({ type: REMOVE_ALL_CITIES, payload: id });
+    }
+    dispatch(getDeletedCityResponse(response.status));
+  });
 
 export const getDeletedCityResponse = (deletedCities) => {
   return { type: GET_DELETED_CITY_RESPONSE, payload: deletedCities };

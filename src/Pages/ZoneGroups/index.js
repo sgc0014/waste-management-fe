@@ -19,7 +19,6 @@ import "react-toastify/dist/ReactToastify.css";
 import { useDispatch, useSelector } from "react-redux";
 import {
   getZoneGroupList,
-  getZoneList,
   setInitialVal,
   deleteSelectedZoneGroup,
   saveZoneGroup,
@@ -27,6 +26,7 @@ import {
   getSingleZoneGroup,
   deleteSingleZoneGroup,
   getAllCreatedByZoneGroup,
+  getAllZonesWithLimitedData,
 } from "../../Redux/Action/zoneAction.js";
 import { getAllCustomers } from "../../Redux/Action/userAction.js";
 import { useLocation } from "react-router-dom";
@@ -48,13 +48,13 @@ function ZoneGroup() {
   const dispatch = useDispatch();
   const {
     allZoneGroups,
-    allZone,
+    Zones,
     SuccessDeleteSelectedZoneGroup,
     SuccessAddZoneGroup,
     SuccessUpdateZoneGroup,
     SingleZoneGroup,
     SuccessDeleteZoneGroup,
-    createdByOfZoneGroupList
+    createdByOfZoneGroupList,
   } = useSelector((state) => state.zoneReducer);
   const { total = 0, page = 1 } = allZoneGroups
   const { allCustomer } = useSelector((state) => state.userReducer);
@@ -96,7 +96,7 @@ function ZoneGroup() {
 
   const addZoneHandleClose = () => addZonesetShow(false);
   const addZoneHandleShow = () => {
-    dispatch(getZoneList());
+    Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
     addZonesetShow(true);
   };
 
@@ -107,13 +107,13 @@ function ZoneGroup() {
     setShowMultipleDeleteModal(false);
 
   useEffect(() => {
-    let temp = [];
-    allZone?.results?.forEach((data) => {
-      temp.push({ id: data.id, name: data.name });
-    });
-    setZoneGroups(temp);
+    // let temp = [];
+    // Zones?.forEach((data) => {
+    //   temp.push({ id: data.id, name: data.name });
+    // });
+    setZoneGroups(Zones);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [allZone]);
+  }, [Zones]);
 
   // useEffect(() => {
   //   CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
@@ -399,7 +399,7 @@ function ZoneGroup() {
     if (!FilterModal) {
       setFilterModal(true)
       CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers())
-      dispatch(getZoneList())
+      Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
       dispatch(getAllCreatedByZoneGroup())
     } else setFilterModal(false)
   }
@@ -509,7 +509,7 @@ function ZoneGroup() {
                           CustomersOptions={CustomersOptions}
                           CustomersFilter={CustomersFilter}
                           setCustomersFilter={setCustomersFilter}
-                          allZone={allZone}
+                          allZone={Zones}
                           ZonesFilter={ZonesFilter}
                           setZonesFilter={setZonesFilter}
                           CreatedByFilter={CreatedByFilter}
@@ -540,22 +540,21 @@ function ZoneGroup() {
                       </div>
                     ) : (
                       <>
-                        {
-                          !isExpired
-                          && CheckIsItAccessible("add", "zonegroup")
-                          && <Button
-                            variant=""
-                            className="btn btn-fill"
-                            onClick={() => {
-                              setFilterModal(false);
-                              addZoneHandleShow();
-                            }}
-                            name="Add_Zone Group "
-                          >
-                            <img src={addIconColor} alt="" />{" "}
-                            {translate("Add_Zone_Group")}
-                          </Button>
-                        }
+                        {!isExpired &&
+                          CheckIsItAccessible("add", "zonegroup") && (
+                            <Button
+                              variant=""
+                              className="btn btn-fill"
+                              onClick={() => {
+                                setFilterModal(false);
+                                addZoneHandleShow();
+                              }}
+                              name="Add_Zone Group "
+                            >
+                              <img src={addIconColor} alt="" />{" "}
+                              {translate("Add_Zone_Group")}
+                            </Button>
+                          )}
                       </>
                     )}
                   </div>
@@ -580,7 +579,8 @@ function ZoneGroup() {
               <div className="footer">
                 <div className="footer-left">
                   <p>
-                    {translate("Created_by")} <button>{translate("Projaix")}</button>{" "}
+                    {translate("Created_by")}{" "}
+                    <button>{translate("Projaix")}</button>{" "}
                   </p>
                 </div>
                 <div className="footer-right">

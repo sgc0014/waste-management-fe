@@ -198,7 +198,7 @@ export const EditZone = ({
             <Form.Label>{translate("Add_Vehicles_to_Zone")}</Form.Label>
             <CustomMultiSelect
               options={MultipleVehicle}
-              displayValue="name"
+              displayValue="vehicle_name"
               selectedValues={EditSelectedVehicle}
               onSelect={(data) => setEditSelectedVehicle(data)}
               onRemove={(data) => setEditSelectedVehicle(data)}

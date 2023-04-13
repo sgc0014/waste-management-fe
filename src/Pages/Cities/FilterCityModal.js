@@ -4,7 +4,6 @@ import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSel
 import { useState } from "react";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { getAllCities } from "../../Redux/Action/cityAction";
 import { translate } from "../../helpers/common";
 
 export const FilterCityModal = ({
@@ -46,7 +45,6 @@ export const FilterCityModal = ({
       queryString += "&customer=" + tempCustomers.join(",");
     }
     setQueryString(queryString);
-    dispatch(getAllCities(1, PageSize, queryString));
     onHide();
   };
   return (
