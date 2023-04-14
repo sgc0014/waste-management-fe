@@ -16,7 +16,7 @@ export default function FilterLocationModel(props) {
               <Form.Label>{translate("Customer(s)")}</Form.Label>
               <CustomMultiSelect
                 options={props?.allCustomerNamesList}
-                displayValue={translate("customer_name")}
+                displayValue={"customer_name"}
                 selectedValues={props?.CustomersFilter}
                 onSelect={(data) => props?.setCustomersFilter(data)}
                 onRemove={(data) => props?.setCustomersFilter(data)}

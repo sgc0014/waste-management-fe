@@ -1601,7 +1601,7 @@ function VehicleGroups() {
                                   {createdByOfVehiclesGroupsList?.map(
                                     (data) => (
                                       <option value={data?.id}>
-                                        {data?.username}
+                                        {data?.created_by}
                                       </option>
                                     )
                                   )}
