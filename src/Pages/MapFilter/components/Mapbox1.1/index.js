@@ -392,11 +392,11 @@ export default function Index() {
         let responses = []
         let t = null
         try {
-          if (token === null) {
-            const { data: tokenData } = await axios.get(`/user/getVSSToken/`)
-            t = tokenData?.token
-            setToken(tokenData?.token)
-          }
+          // if (token === null) {
+          //   const { data: tokenData } = await axios.get(`/user/getVSSToken/`)
+          //   t = tokenData?.token
+          //   setToken(tokenData?.token)
+          // }
 
           vss_plates.map((v) => {
             // if (t) {
