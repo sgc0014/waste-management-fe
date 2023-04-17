@@ -399,16 +399,16 @@ export default function Index() {
           }
 
           vss_plates.map((v) => {
-            if (t) {
-              const { data } = axiosConfig.post('http://vss.projaix.com/vss/vehicle/getDeviceStatus.action', {
-                "token": t,
-                "deviceID": v
-              })
-              console.log('data==>', data)
-            }
+            // if (t) {
+            //   const { data } = axiosConfig.post('http://vss.projaix.com/vss/vehicle/getDeviceStatus.action', {
+            //     "token": t,
+            //     "deviceID": v
+            //   })
+            //   console.log('data==>', data)
+            // }
 
-            // const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
-            // responses.push(response)
+            const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
+            responses.push(response)
 
           })
 
