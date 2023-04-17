@@ -392,23 +392,23 @@ export default function Index() {
         let responses = []
         let t = null
         try {
-          if (token === null) {
-            const { data: tokenData } = await axios.get(`/user/getVSSToken/`)
-            t = tokenData?.token
-            setToken(tokenData?.token)
-          }
+          // if (token === null) {
+          //   const { data: tokenData } = await axios.get(`/user/getVSSToken/`)
+          //   t = tokenData?.token
+          //   setToken(tokenData?.token)
+          // }
 
           vss_plates.map((v) => {
-            if (t) {
-              const { data } = axiosConfig.post('http://vss.projaix.com/vss/vehicle/getDeviceStatus.action', {
-                "token": t,
-                "deviceID": v
-              })
-              console.log('data==>', data)
-            }
+            // if (t) {
+            //   const { data } = axiosConfig.post('http://vss.projaix.com/vss/vehicle/getDeviceStatus.action', {
+            //     "token": t,
+            //     "deviceID": v
+            //   })
+            //   console.log('data==>', data)
+            // }
 
-            // const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
-            // responses.push(response)
+            const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
+            responses.push(response)
 
           })
 
