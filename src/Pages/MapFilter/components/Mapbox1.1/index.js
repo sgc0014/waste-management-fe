@@ -384,25 +384,35 @@ export default function Index() {
 
   React.useEffect(() => {
     let interval;
+    console.log('vss_plates', vss_plates)
     if (!!vss_plates.length) {
+      let t = localStorage.getItem('vssToken');
+
+      // const getToken = async () => {
+      //   const { data: tokenData } = await axios.get(`/user/getVSSToken/`)
+      //   t = tokenData?.token
+      //   setToken(tokenData?.token)
+      //   localStorage.setItem('vssToken', tokenData?.token);
+
+      // }
+      // if (!t) {
+      //   getToken()
+      // }
       if (newVechiles.length === 0) {
-        dispatch(fetchVssPlateDataStart())
+        // dispatch(fetchVssPlateDataStart())
       }
       interval = setInterval(async () => {
         let responses = []
-        let t = null
         try {
-          // if (token === null) {
-          //   const { data: tokenData } = await axios.get(`/user/getVSSToken/`)
-          //   t = tokenData?.token
-          //   setToken(tokenData?.token)
-          // }
+
 
           vss_plates.map((v) => {
             // if (t) {
-            //   const { data } = axiosConfig.post('http://vss.projaix.com/vss/vehicle/getDeviceStatus.action', {
+            //   const { data } = axiosConfig.post('https://vms.genio.co.il/vss/vehicle/getDeviceStatus.action', {
             //     "token": t,
             //     "deviceID": v
+            //   }, {
+            //     withCredentials: false
             //   })
             //   console.log('data==>', data)
             // }
