@@ -1,4 +1,4 @@
-import _, { add, isEmpty, uniqBy } from 'lodash';
+import _, { add, isEmpty, uniq, uniqBy } from 'lodash';
 
 import {
   FETCH_DEFAULT_DATA_START, FETCH_DRIVER_CONTAINER, FETCH_DRIVER_CONTAINER_FAIL, FETCH_DRIVER_CONTAINER_SUCCESS, FETCH_DRIVER_LIST_FAIL, FETCH_DRIVER_LIST_START, FETCH_DRIVER_LIST_SUCCESS, FETCH_MAP_CITY_POLYGON,
@@ -456,8 +456,17 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
     const workplanState = getState().workplanReducer;
     const authState = getState().authReducer;
 
+    const getSensorId = (array = []) => {
+      return uniq(workplanState?.containersData.filter(el => array.includes(el?.container_id)).map(data => {
+        return data?.sensor_id
+      }))
+    }
     const finalWorkplan = !!workplanState?.selectedContainers.length
       ? workplanState?.selectedContainers.reduce((f, s) => `${f},${s}`)
+      : undefined;
+
+    const finalSensorId = !!workplanState?.selectedContainers.length
+      ? getSensorId(workplanState?.selectedContainers).reduce((f, s) => `${f},${s}`)
       : undefined;
 
     const finalZone = !!workplanState?.selectedZone.length
@@ -473,10 +482,13 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       ? workplanState?.selectedVechile.reduce((f, s) => `${f},${s}`)
       : undefined;
     console.log("workplanState", workplanState?.selectedWorkplan)
+
+
     if (isEmpty(workplanState?.selectedWorkplan)) {
       const { data } = await axios.post(`/api/work_plan/create`, {
         user_id: authState?.AuthData?.user_id ?? undefined,
         "container_id": finalWorkplan ? finalWorkplan : undefined,
+        "sensor_id": finalSensorId ? finalSensorId : undefined,
         "zone_list": finalZone ? finalZone : undefined,
         "city_list": finalCity ? finalCity : undefined,
         "vehicle_list": finalVehicle ? finalVehicle : undefined,
@@ -491,7 +503,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         "name": workplanState?.name ?? 'Workplan ' + workplanState?.workplanList.length,
         "type": workplanState?.type ?? "truck",
         bestRoute: workplanState.bestRoute ?? false,
-        
+
 
       });
       dispatch(saveWorkplanSuccess(data))
@@ -509,6 +521,8 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       const { data } = await axios.put(`/api/work_plan/${workplanState?.selectedWorkplan?._id}`, {
         user_id: authState?.AuthData?.user_id ?? undefined,
         "container_id": finalWorkplan ? finalWorkplan : undefined,
+        "sensor_id": finalSensorId ? finalSensorId : undefined,
+
         "zone_list": finalZone ? finalZone : undefined,
         "city_list": finalCity ? finalCity : undefined,
         "location_list": finalLocation ? finalLocation : undefined,
