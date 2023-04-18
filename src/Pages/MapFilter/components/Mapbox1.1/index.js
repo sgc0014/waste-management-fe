@@ -388,18 +388,18 @@ export default function Index() {
     if (!!vss_plates.length) {
       let t = localStorage.getItem('vssToken');
 
-      // const getToken = async () => {
-      //   const { data: tokenData } = await axios.get(`/user/getVSSToken/`)
-      //   t = tokenData?.token
-      //   setToken(tokenData?.token)
-      //   localStorage.setItem('vssToken', tokenData?.token);
+      const getToken = async () => {
+        const { data: tokenData } = await axios.get(`/user/getVSSToken/`)
+        t = tokenData?.token
+        setToken(tokenData?.token)
+        localStorage.setItem('vssToken', tokenData?.token);
 
-      // }
-      // if (!t) {
-      //   getToken()
-      // }
+      }
+      if (!t) {
+        getToken()
+      }
       if (newVechiles.length === 0) {
-        // dispatch(fetchVssPlateDataStart())
+        dispatch(fetchVssPlateDataStart())
       }
       interval = setInterval(async () => {
         let responses = []
@@ -407,23 +407,28 @@ export default function Index() {
 
 
           vss_plates.map((v) => {
-            // if (t) {
-            //   const { data } = axiosConfig.post('https://vms.genio.co.il/vss/vehicle/getDeviceStatus.action', {
-            //     "token": t,
-            //     "deviceID": v
-            //   }, {
-            //     withCredentials: false
-            //   })
-            //   console.log('data==>', data)
-            // }
+            if (t) {
+              const response = axiosConfig.get('https://vms.genio.co.il:9967/vss/vehicle/getDeviceStatus.action', {
+                params: {
+                  "token": t,
+                  "deviceID": v
+                }
+              }, {
+                withCredentials: false
+              })
+              responses.push(response)
 
-            const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
-            responses.push(response)
+            }
+
+            // const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
 
           })
 
           let final = await Promise.all(responses);
+
           const finalVechile = final.map(el => el?.data)
+          console.log('data==>', finalVechile)
+
           if (newVechiles.length === 0) {
             dispatch(fetchVssPlateDataSuccess())
 

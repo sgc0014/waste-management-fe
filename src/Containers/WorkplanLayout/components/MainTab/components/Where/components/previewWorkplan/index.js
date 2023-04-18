@@ -6,7 +6,7 @@ import moment from 'moment'
 import { setWorkplanAllFilter } from '../../../../../../../../Redux/Action/workplanAction'
 import CustomAccordion from '../../../../../../../../Pages/Workplan/components/previewWorkplan/components/CustomAccordion'
 
-function Preview() {
+function Preview({ toggleExpand }) {
   const { selectedWorkplan } = useSelector(state => state.workplanReducer)
   const dispatch = useDispatch()
 
@@ -36,8 +36,10 @@ function Preview() {
 
 
           </Box>
-          <Box pt={'40px'} textAlign={'end'}>
-            <Button onClick={selectWorkplan} color={'primary'}>Edit</Button>
+          <Box pt={'90px'} textAlign={'end'}>
+            <Button onClick={selectWorkplan} >
+              <Typography fontSize={'small'} style={{ color: '#717171' }}>Edit</Typography>
+            </Button>
           </Box>
 
         </Box>
