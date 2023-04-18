@@ -369,7 +369,7 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
 
   }
 
-  const isOnline = (data) => (data?.device_gps_data && data?.device_gps_data[0]?.latitude) || (!!data?.latitude);
+  const isOnline = (data) => (data && data?.latitude) || (!!data?.latitude);
   const filteredData = data.filter(el => type === 'All' ? true :
     type === 'Online' ? isOnline(el) : !isOnline(el)).filter(el => !!search.length
       ? el?.deviceName?.toLowerCase()?.startsWith(search?.toLowerCase()) || el?.name?.toLowerCase()?.startsWith(search?.toLowerCase())
@@ -402,7 +402,7 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
           <TextField
             sx={{
               maxWidth: "160px", mr: '10px',
-            
+
             }}
             value={search}
             onChange={(e) => setSearch(e.target

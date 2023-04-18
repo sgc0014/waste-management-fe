@@ -1,6 +1,9 @@
 import _, { add, isEmpty, uniq, uniqBy } from 'lodash';
 
 import {
+  EXECUTE_WORKPLAN_FAIL,
+  EXECUTE_WORKPLAN_START,
+  EXECUTE_WORKPLAN_SUCCESS,
   FETCH_DEFAULT_DATA_START, FETCH_DRIVER_CONTAINER, FETCH_DRIVER_CONTAINER_FAIL, FETCH_DRIVER_CONTAINER_SUCCESS, FETCH_DRIVER_LIST_FAIL, FETCH_DRIVER_LIST_START, FETCH_DRIVER_LIST_SUCCESS, FETCH_MAP_CITY_POLYGON,
   FETCH_MAP_DEFAULT_DATA_FAIL,
   FETCH_MAP_DEFAULT_DATA_START,
@@ -575,6 +578,46 @@ export const saveWorkplanSuccess = (value) => {
 export const saveWorkplanFail = (value) => {
   return {
     type: SAVE_WORKPLAN_FAIL,
+  };
+};
+export const executeWorkplanSave = (id,cb) => async (dispatch, getState) => {
+  try {
+    dispatch(executeWorkplanStart())
+
+
+
+
+    const { data } = await axios.get(`/api/work_plan/execute_work_plan_now/${id}`);
+    dispatch(executeWorkplanSuccess(data))
+
+
+    if (cb) {
+      cb()
+    }
+
+  } catch (error) {
+    console.log(error)
+    dispatch(executeWorkplanFail(error))
+  }
+
+}
+
+export const executeWorkplanStart = (value) => {
+  return {
+    type: EXECUTE_WORKPLAN_START,
+  };
+};
+
+export const executeWorkplanSuccess = (value) => {
+  return {
+    type: EXECUTE_WORKPLAN_SUCCESS,
+    payload: value
+  };
+};
+
+export const executeWorkplanFail = (value) => {
+  return {
+    type: EXECUTE_WORKPLAN_FAIL,
   };
 };
 

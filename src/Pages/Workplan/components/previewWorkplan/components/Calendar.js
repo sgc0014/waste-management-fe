@@ -1,7 +1,7 @@
 import { Button, ClickAwayListener, Grow, Paper, Popper } from '@mui/material'
 import { Box } from '@mui/system'
 import React from 'react'
-import Calendar from '../../../../../Containers/WorkplanLayout/components/MainTab/components/Calendar'
+import Calendar from '../../../../../Containers/WorkplanLayout/components/MainTab/components/Calendar';
 
 function CalendarComponent({ }) {
 
