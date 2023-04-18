@@ -1,4 +1,4 @@
-import _, { add, isEmpty, uniqBy } from 'lodash';
+import _, { add, isEmpty, uniq, uniqBy } from 'lodash';
 
 import {
   FETCH_DEFAULT_DATA_START,
@@ -472,8 +472,17 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
     const workplanState = getState().workplanReducer;
     const authState = getState().authReducer;
 
+    const getUniqIdFromContainer = (array = []) => {
+      return (workplanState?.containersData.filter(el => array.includes(el?.container_id)).map(data => {
+        return data?.id
+      }))
+    }
     const finalWorkplan = !!workplanState?.selectedContainers.length
       ? workplanState?.selectedContainers.reduce((f, s) => `${f},${s}`)
+      : undefined;
+
+    const finalSensorId = !!workplanState?.selectedContainers.length
+      ? getUniqIdFromContainer(workplanState?.selectedContainers).reduce((f, s) => `${f},${s}`)
       : undefined;
 
     const finalZone = !!workplanState?.selectedZone.length
@@ -488,26 +497,30 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
     const finalVehicle = !!workplanState?.selectedVechile.length
       ? workplanState?.selectedVechile.reduce((f, s) => `${f},${s}`)
       : undefined;
-    console.log('workplanState', workplanState?.selectedWorkplan);
+    console.log("workplanState", workplanState?.selectedWorkplan)
+
+
     if (isEmpty(workplanState?.selectedWorkplan)) {
       const { data } = await axios.post(`/api/work_plan/create`, {
         user_id: authState?.AuthData?.user_id ?? undefined,
-        container_id: finalWorkplan ? finalWorkplan : undefined,
-        zone_list: finalZone ? finalZone : undefined,
-        city_list: finalCity ? finalCity : undefined,
-        vehicle_list: finalVehicle ? finalVehicle : undefined,
-        location_list: finalLocation ? finalLocation : undefined,
-        start_date: workplanState?.start_date,
-        start_time: `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
-        repeat: workplanState?.repeat,
-        period: workplanState?.period,
-        day_week_month: workplanState?.day_week_month,
-        containers_quote: workplanState?.containers_quote,
-        name:
-          workplanState?.name ??
-          'Workplan ' + workplanState?.workplanList.length,
-        type: workplanState?.type ?? 'truck',
-        bestRoute: workplanState.bestRoute ?? false
+        "container_id": finalWorkplan ? finalWorkplan : undefined,
+        "container_unique_id": finalSensorId ? finalSensorId : undefined,
+        "zone_list": finalZone ? finalZone : undefined,
+        "city_list": finalCity ? finalCity : undefined,
+        "vehicle_list": finalVehicle ? finalVehicle : undefined,
+        "location_list": finalLocation ? finalLocation : undefined,
+        "start_date": workplanState?.start_date,
+        "start_time": `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+        "start_time_type": `${workplanState?.start_time?.type}`,
+        "repeat": workplanState?.repeat,
+        "period": workplanState?.period,
+        "day_week_month": workplanState?.day_week_month,
+        "containers_quote": workplanState?.containers_quote,
+        "name": workplanState?.name ?? 'Workplan ' + workplanState?.workplanList.length,
+        "type": workplanState?.type ?? "truck",
+        bestRoute: workplanState.bestRoute ?? false,
+
+
       });
       dispatch(saveWorkplanSuccess(data));
     } else {
@@ -520,37 +533,34 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       const final_disposal_vehicle = !!workplanState?.disposal_vehicle.length
         ? workplanState?.disposal_vehicle.reduce((f, s) => `${f},${s}`)
         : undefined;
-      const { data } = await axios.put(
-        `/api/work_plan/${workplanState?.selectedWorkplan?._id}`,
-        {
-          user_id: authState?.AuthData?.user_id ?? undefined,
-          container_id: finalWorkplan ? finalWorkplan : undefined,
-          zone_list: finalZone ? finalZone : undefined,
-          city_list: finalCity ? finalCity : undefined,
-          location_list: finalLocation ? finalLocation : undefined,
-          start_date: workplanState?.start_date,
-          start_time: `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
-          repeat: workplanState?.repeat,
-          period: workplanState?.period,
-          day_week_month: workplanState?.day_week_month,
-          containers_quote: workplanState?.containers_quote,
-          name:
-            workplanState?.name ??
-            'Workplan ' + workplanState?.workplanList.length,
-          type: workplanState?.type ?? 'truck',
-          lifts_quote: workplanState?.lifts_quote ?? 20,
-          bins_quote: workplanState?.bins_quote ?? 25,
-          disposal_city: final_disposal_city ? final_disposal_city : undefined,
-          disposal_vehicle: final_disposal_vehicle
-            ? final_disposal_vehicle
-            : undefined,
-          disposal_zone: final_disposal_zone ? final_disposal_zone : undefined,
-          driver: Number(workplanState?.driver) ?? 'driver_001',
-          container_alarm: workplanState?.container_alarm.join('') ?? 'Offline',
-          bestRoute: workplanState.bestRoute ?? false
-        }
-      );
-      dispatch(saveWorkplanSuccess({ ...data, edit: true }));
+      const { data } = await axios.put(`/api/work_plan/${workplanState?.selectedWorkplan?._id}`, {
+        user_id: authState?.AuthData?.user_id ?? undefined,
+        "container_id": finalWorkplan ? finalWorkplan : undefined,
+        "sensor_id": finalSensorId ? finalSensorId : undefined,
+
+        "zone_list": finalZone ? finalZone : undefined,
+        "city_list": finalCity ? finalCity : undefined,
+        "location_list": finalLocation ? finalLocation : undefined,
+        "start_date": workplanState?.start_date,
+        "start_time": `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+        "start_time_type": `${workplanState?.start_time?.type}`,
+        "repeat": workplanState?.repeat,
+        "period": workplanState?.period,
+        "day_week_month": workplanState?.day_week_month,
+        "containers_quote": workplanState?.containers_quote,
+        "name": workplanState?.name ?? 'Workplan ' + workplanState?.workplanList.length,
+        "type": workplanState?.type ?? "truck",
+        "lifts_quote": workplanState?.lifts_quote ?? 20,
+        "bins_quote": workplanState?.bins_quote ?? 25,
+        "disposal_city": final_disposal_city ? final_disposal_city : undefined,
+        "disposal_vehicle": final_disposal_vehicle ? final_disposal_vehicle : undefined,
+        "disposal_zone": final_disposal_zone ? final_disposal_zone : undefined,
+        "driver": Number(workplanState?.driver) ?? "driver_001",
+        "container_alarm": workplanState?.container_alarm.join('') ?? "Offline",
+        bestRoute: workplanState.bestRoute ?? false
+
+      });
+      dispatch(saveWorkplanSuccess({ ...data, edit: true }))
     }
 
     if (cb) {

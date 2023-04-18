@@ -265,11 +265,15 @@ const FavoriteSection = () => {
       dispatch(onSelectWorkplan(null))
 
       dispatch(setWorkplanAllFilter({
-        showWorkplanRoute: false
+        showWorkplanRoute: false,
+        editWorkplan: null
+
       }))
     } else {
       dispatch(setWorkplanAllFilter({
-        showWorkplanRoute: true
+        showWorkplanRoute: true,
+        editWorkplan: null
+
       }))
       dispatch(onSelectWorkplan(favorite?._id, router))
 
@@ -292,7 +296,8 @@ const FavoriteSection = () => {
         "start_date": selectedWorkplan?.start_date ?? moment().format('YYYY-MM-DD'),
         "start_time": {
           hours: selectedWorkplan.start_time?.split(':')[0] ?? '12',
-          minutes: selectedWorkplan.start_time?.split(':')[1] ?? '00'
+          minutes: selectedWorkplan.start_time?.split(':')[1] ?? '00',
+          type: selectedWorkplan.start_time_type ?? 'am',
 
         },
         "repeat": selectedWorkplan?.repeat ?? 'daily',

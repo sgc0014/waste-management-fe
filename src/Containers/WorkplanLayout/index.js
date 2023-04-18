@@ -133,7 +133,7 @@ const LayoutContainer = ({ children }) => {
       setExpand(false);
     }, 200);
   };
-  const { loading: mapLoading, } = useSelector((state) => state.mapReducer);
+  const { loading: mapLoading, vssLoading } = useSelector((state) => state.mapReducer);
   const { loading } = useSelector((state) => state.workplanReducer);
 
 
@@ -167,7 +167,7 @@ const LayoutContainer = ({ children }) => {
 
   return (
     <Box>
-      {(loading || mapLoading) && <Loader />
+      {(loading || mapLoading || vssLoading) && <Loader />
       }
 
       <ToastContainer />

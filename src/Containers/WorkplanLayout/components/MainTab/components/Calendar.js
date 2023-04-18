@@ -218,6 +218,14 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
       }
     }))
   };
+  const handleChangeType = (event) => {
+    dispatch(setWorkplanAllFilter({
+      start_time: {
+        ...start_time,
+        type: event.target.value
+      }
+    }))
+  };
   const handleChangeDay = (event) => {
     dispatch(setWorkplanAllFilter({
       period: event.target.value
@@ -433,6 +441,18 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                     <MenuItem value={'40'}>40</MenuItem>
                     <MenuItem value={'50'}>50</MenuItem>
                     <MenuItem value={'60'}>60</MenuItem>
+                  </Select>
+                  <Select
+                    value={start_time?.type}
+
+                    onChange={handleChangeType}
+                    disablePortal
+                    IconComponent={KeyboardArrowDownIcon}
+                    style={{ height: '35px' }}
+                  >
+                    <MenuItem value={'am'}>AM</MenuItem>
+                    <MenuItem value={'pm'}>PM</MenuItem>
+
                   </Select>
                 </Box>
               </Box>

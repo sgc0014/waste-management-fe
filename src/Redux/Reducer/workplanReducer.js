@@ -47,6 +47,7 @@ const initialState = {
   selectedMapZone: [],
   selectedMapVechile: [],
   selectedMapLocation: [],
+  editWorkplan: null,
   selectedRange: {
     name: 'Last Year'
   },
@@ -72,7 +73,8 @@ const initialState = {
   start_date: moment().format('YYYY-MM-DD'),
   start_time: {
     hours: '12',
-    minutes: '00'
+    minutes: '00',
+    type: 'am'
   },
   repeat: "daily",
   period: 3,

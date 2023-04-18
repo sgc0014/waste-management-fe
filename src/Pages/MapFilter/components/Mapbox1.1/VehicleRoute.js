@@ -15,7 +15,9 @@ function VehicleRoute({ newVechiles, setPickDate,
   setVechilesList,
   vechilesList,
   singleVehicleMode,
-  handleVehicleClick
+  handleVehicleClick,
+  containersList,
+  setContainersList,
 }) {
   const dispatch = useDispatch()
   const [checked1, setchecked1] = useState(false)

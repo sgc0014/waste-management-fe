@@ -64,7 +64,8 @@ function What({
   stateSelectedContainerMeasures,
   setStateSelectedContainerMeasures,
   stateSelectedPickup, setSelectedPickup,
-
+  stateVehicleGroup, setStateVehicleGroup,
+  stateContainerGroup, setStateContainerGroup,
 }) {
 
   const anchorRef = React.useRef(null)
@@ -187,6 +188,8 @@ function What({
                 setStateDashboardType={setStateDashboardType}
                 stateSelectedContainer={stateSelectedContainer}
                 setSelectedContainer={setSelectedContainer}
+                stateVehicleGroup={stateVehicleGroup} setStateVehicleGroup={setStateVehicleGroup}
+                stateContainerGroup={stateContainerGroup} setStateContainerGroup={setStateContainerGroup}
               />
             ) : value === 1 ? (
               <ClassesComponent

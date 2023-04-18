@@ -10,10 +10,12 @@ import { translate } from "../../helpers/common";
 import { GET_ALL_CONTAINER_SUCCESS } from "../../Redux/Action/types";
 import { validateContainerDetails } from "../../helpers/Validation";
 import { CheckIsItAccessible } from "../../Helper";
+import { CurrencyInput } from "../../Components/Currency";
 
 export const AddContainerDialog = (props) => {
   const [coords, setCoords] = useState({});
   const [form, setForm] = useState({
+    container_name:"",
     container_id: "",
     sensor_id: "",
     container_type: null,
@@ -25,6 +27,8 @@ export const AddContainerDialog = (props) => {
     collection_day: [],
     latitude: "",
     longitude: "",
+    currency: "",
+    full_alarm:""
   });
   const [address, setAddress] = useState("");
   const [geofenceRadius, setGeofenceRadius] = useState(500);
@@ -252,28 +256,9 @@ export const AddContainerDialog = (props) => {
               <div className="row">
                 <div className="col-lg-6">
                   <div className="mb-3">
-                    <label className="form-label" for="">
-                      {translate("Container_ID")}
-                      <span className="require-star">*</span>
-                    </label>
-                    <input
-                      placeholder=""
-                      type="text"
-                      name="container_id"
-                      id=""
-                      className="form-control"
-                      value={form?.container_id}
-                      onChange={(e) =>
-                        onHandleChange(e.target.name, e.target.value)
-                      }
-                    />
-                  </div>
-                </div>
-                <div className="col-lg-6">
-                  <div className="mb-3">
-                    <label className="form-label" for="">
+                    <label className="form-label">
                       {translate("Container_Name")}
-                      <span className="require-star"></span>
+                      <span className="require-star">*</span>
                     </label>
                     <input
                       placeholder=""
@@ -288,25 +273,7 @@ export const AddContainerDialog = (props) => {
                     />
                   </div>
                 </div>
-                <div className="col-lg-6">
-                  <div className="mb-3">
-                    <label className="form-label" for="">
-                      {translate("Container_Cost")}
-                      <span className="require-star"></span>
-                    </label>
-                    <input
-                      placeholder=""
-                      type="number"
-                      name="collection_cost"
-                      id=""
-                      className="form-control"
-                      value={form?.collection_cost }
-                      onChange={(e) =>
-                        onHandleChange(e.target.name, Number.parseFloat(e.target.value))
-                      }
-                    />
-                  </div>
-                </div>
+
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <Form.Label>
@@ -323,9 +290,30 @@ export const AddContainerDialog = (props) => {
                     />
                   </div>
                 </div>
+
                 <div className="col-lg-6">
                   <div className="mb-3">
-                    <label className="form-label" for="">
+                    <label className="form-label">
+                      {translate("Container_ID")}
+                      <span className="require-star">*</span>
+                    </label>
+                    <input
+                      placeholder=""
+                      type="text"
+                      name="container_id"
+                      id=""
+                      className="form-control"
+                      value={form?.container_id}
+                      onChange={(e) =>
+                        onHandleChange(e.target.name, e.target.value)
+                      }
+                    />
+                  </div>
+                </div>
+
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label">
                       {translate("Sensor_ID")}
                       <span className="require-star">*</span>
                     </label>
@@ -342,6 +330,64 @@ export const AddContainerDialog = (props) => {
                     />
                   </div>
                 </div>
+
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label">
+                      {translate("Collection_Cost")}
+                      <span className="require-star"></span>
+                    </label>
+                    <div className="d-flex">
+                      <div className="col-lg-6">
+                        <input
+                          placeholder=""
+                          type="number"
+                          name="collection_cost"
+                          id=""
+                          className="form-control"
+                          value={form?.collection_cost}
+                          onChange={(e) =>
+                            onHandleChange(
+                              e.target.name,
+                              Number.parseFloat(e.target.value)
+                            )
+                          }
+                        />
+                      </div>
+                      <div className="col-lg-1"></div>
+                      <div className="col-lg-5">
+                        <CurrencyInput
+                          currency={form?.currency}
+                          setCurrency={(key, value) =>
+                            onHandleChange(key, value)
+                          }
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label">
+                      {translate("Full_Alarm")}
+                      <span className="require-star">*</span>
+                    </label>
+                    <input
+                      placeholder=""
+                      name="full_alarm"
+                      type="number"
+                      min="1"
+                      max="100"
+                      className="form-control"
+                      value={form?.full_alarm}
+                      onChange={(e) =>
+                        onHandleChange(e.target.name, e.target.value)
+                      }
+                    />
+                  </div>
+                </div>
+
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <Form.Label>{translate("Waste_Fraction")}</Form.Label>
@@ -396,7 +442,7 @@ export const AddContainerDialog = (props) => {
                 </div>
                 <div className="col-lg-12">
                   <div className="mb-3">
-                    <label className="form-label" for="">
+                    <label className="form-label">
                       {translate("Container_Geolocation")}
                     </label>
                     <div className="row">
@@ -449,7 +495,7 @@ export const AddContainerDialog = (props) => {
                 </div>
                 <div className="col-lg-12">
                   <div className="mb-3">
-                    <label className="form-label" for="">
+                    <label className="form-label">
                       {translate("Container_Map_Address")}
                     </label>
                     <div className="CustomMultiSelect_custom_select_box__Dw+CY">
@@ -507,11 +553,11 @@ export const AddContainerDialog = (props) => {
                     id="floatingTextarea2"
                     className="form-control"
                   ></textarea>
-                  <label for="floatingTextarea2"></label>
+                  <label htmlFor="floatingTextarea2"></label>
                 </div>
                 <div className="col-lg-12">
                   <div className="mb-3">
-                    <label className="form-label" for="">
+                    <label className="form-label">
                       {translate("Linked_Vehicle(S)")}
                     </label>
                     <div className="CustomMultiSelect_custom_select_box__Dw+CY">
@@ -529,7 +575,7 @@ export const AddContainerDialog = (props) => {
                 {CheckIsItAccessible("assignCustomer", "customer") && (
                   <div className="col-lg-12">
                     <div className="mb-3">
-                      <label className="form-label" for="">
+                      <label className="form-label">
                         {translate("Linked_Customer(S)")}
                       </label>
                       <div className="CustomMultiSelect_custom_select_box__Dw+CY">
@@ -586,7 +632,7 @@ export const AddContainerDialog = (props) => {
                 </div>
                 <div className="col-lg-6">
                   <div className="mb-3">
-                    <label className="form-label" for="">
+                    <label className="form-label">
                       {translate("Container_Collection_Days")}
                     </label>
                     <div className="col-lg-12">

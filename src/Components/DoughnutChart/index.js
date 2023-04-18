@@ -1,33 +1,33 @@
-import FilterAltIcon from '@mui/icons-material/FilterAlt';
+import * as React from 'react';
+import { styled } from '@mui/material/styles';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
+import IconButton from '@mui/material/IconButton';
+import { Typography as MuiTypography } from '@mui/material/';
+import { red } from '@mui/material/colors';
+import FilterAltIcon from '@mui/icons-material/FilterAlt';
+import Popover from '@mui/material/Popover';
+import Button from '@mui/material/Button';
 import CardContent from '@mui/material/CardContent';
 import FormLabel from '@mui/material/FormLabel';
-import IconButton from '@mui/material/IconButton';
-import Popover from '@mui/material/Popover';
-import { Typography as MuiTypography } from '@mui/material/';
 
-import * as React from 'react';
-
-import FormControl from '@mui/material/FormControl';
-import MenuItem from '@mui/material/MenuItem';
+import { useTheme } from '@mui/material/styles';
 import OutlinedInput from '@mui/material/OutlinedInput';
+import MenuItem from '@mui/material/MenuItem';
+import FormControl from '@mui/material/FormControl';
 import Select from '@mui/material/Select';
-import { styled, useTheme } from '@mui/material/styles';
 
 import FusionCharts from 'fusioncharts/core';
-import Multilevelpie from 'fusioncharts/viz/multilevelpie';
-
-import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
+import Doughnut2D from 'fusioncharts/viz/doughnut2d';
 import ReactFC from 'react-fusioncharts';
+import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
 import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, onClickChart, onClickChart1, setAllFilter, setFilter } from '../../Redux/Action/filterAction';
+import { filterStart, onClickChart, onClickChart1, setAllFilter } from '../../Redux/Action/filterAction';
 import { translate } from '../../helpers/common';
-
+import { HiTranslate } from 'react-icons/hi';
 
 // Resolves charts dependancy
-ReactFC.fcRoot(FusionCharts, Multilevelpie, FusionTheme);
+ReactFC.fcRoot(FusionCharts, Doughnut2D, FusionTheme);
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -39,7 +39,6 @@ const MenuProps = {
     }
   }
 };
-
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'average'
 })(({ theme, average }) => ({
@@ -48,7 +47,6 @@ const Typography1 = styled(MuiTypography, {
   color: average >= 0 ? theme.palette.success.main : theme.palette.error.main,
   margin: '10px'
 }));
-
 const Typography2 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'average'
 })(({ theme, average }) => ({
@@ -56,8 +54,6 @@ const Typography2 = styled(MuiTypography, {
   fontWeight: 500,
   margin: '10px'
 }));
-
-
 function getStyles(name, personName, theme) {
   return {
     fontWeight:
@@ -67,7 +63,7 @@ function getStyles(name, personName, theme) {
   };
 }
 
-export default function MultilevelPieChart({
+export default function CardOverview({
   title,
   total,
   filter,
@@ -80,30 +76,32 @@ export default function MultilevelPieChart({
   filterTitle,
   currentFilterStateData,
   average = null,
-  current = null
+  current = null,
+  specialDateMode = false,
+  categoryMode = false,
+  dataMode = false,
+  containerGroupMode = false,
+  handleClickCategory,
+  handleDataModeClick,
+  handleClickGroup,
+  selectedCategory,
+  selectedGroup,
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
-  const { group_by, selectedVechile } = useSelector((state) => state.filterReducer);
-  const filterState = useSelector((state) => state.filterReducer);
-
+  const { group_by, dashboardType } = useSelector((state) => state.filterReducer);
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [personName, setPersonName] = React.useState([]);
-
-  React.useEffect(() => {
-    setPersonName(
-      currentFilterStateData
-    )
-  }, [currentFilterStateData])
 
   const handleChange = (event) => {
     const {
       target: { value }
     } = event;
+    handleFilter(value, name);
     setPersonName(
       // On autofill we get a stringified value.
-      typeof value === 'string' ? value.split('|') : value
+      typeof value === 'string' ? value.split(',') : value
     );
   };
 
@@ -120,74 +118,69 @@ export default function MultilevelPieChart({
 
   const handleResetFilter = () => {
     setPersonName([]);
-    dispatch(setFilter({ name: name, value: [] }));
+    handleFilter([], name);
     dispatch(filterStart());
     handleClose();
+
+
+    if (handleReset) {
+      handleReset();
+    }
   };
   const handleSave = () => {
-
-    dispatch(setFilter({ name: name, value: personName }));
-
-    dispatch(filterStart());
     handleClose();
-
+    dispatch(filterStart());
   };
-  const chartClickEvent = (eventObj, dataObj, groupBy) => {
-    console.log('eventObj', eventObj, eventObj?.sender?.args?.dataSource, 'dataObj', dataObj)
+  const chartClickEvent = (eventObj, dataObj) => {
+    let label = dataObj?.categoryLabel;
+    console.log('label', label, categoryMode)
+    if (specialDateMode) {
+      dispatch(setAllFilter({
+        selectedDate: {
+          name: 'Exact Dates',
+          dateFrom: label,
+          dateTo: label
+        },
+        dateMode: false
 
-    const label = eventObj?.data?.toolText?.split(',')[0] ?? '';
+      }))
+      dispatch(filterStart())
+    } else if (containerGroupMode) {
+      handleClickGroup(label)
+      dispatch(setAllFilter({
+        selectedContainerGroup: [label]
+      }))
+      dispatch(filterStart())
 
-    //prevent click on chart center from activating action
-    if (
-      !eventObj?.data?.toolText.toLowerCase().includes('bin')
+    } else if (categoryMode) {
+      handleClickCategory(label)
+      dispatch(setAllFilter({
 
-    ) {
-      //check if category is clicked or outer layer is clicked(vechile,zone,city)
+        dateMode: false
 
-      if (label
-        && (label.toLowerCase().includes('capacity') || label.toLowerCase().includes('size') || label.toLowerCase().includes('position') || label.toLowerCase().includes('color') || label.toLowerCase().includes('capacity'))) {
+      }))
+    }
+    else if (dataMode) {
+      handleDataModeClick()
+    }
+    else {
 
-        dispatch(onClickChart(label, name));
-      } else {
-        const getCategoryName = eventObj?.sender?.args?.dataSource?.category[0]?.category[0]?.label
-
-
-        if (groupBy && (groupBy?.name.toLowerCase().includes('vehicle'))) {
-
-          dispatch(onClickChart(label, 'selectedVechile', true));
-        }
-        if (groupBy && (groupBy?.name.toLowerCase().includes('city'))) {
-
-          dispatch(onClickChart(label, 'selectedCity', true));
-        }
-
-        if (groupBy && (groupBy?.name.toLowerCase().includes('zone'))) {
-
-          dispatch(onClickChart(label, 'selectedZone', true));
-        }
-        //set category
-        dispatch(onClickChart(getCategoryName, name));
-
-      }
+      dispatch(onClickChart(label, name, false, true));
     }
 
   };
-
-  const allCategory = data.map(el => el?.category)
-  const allValue = data.map(el => el?.value)
+  console.log('chartClickEvent', name, data)
   return (
-    <Card sx={{ maxWidth: 345, position: 'relative' }
-    } key={data && data[0] && data[0]?.category && `${allCategory[0].length} ${allValue.length} ${data[0]?.category[0]?.value}${data[0]?.category[0]?.label} ${data.length} ${filterState[name]} ${group_by?.name}`}>
+    <Card sx={{ maxWidth: 345, position: 'relative' }} key={`${total} ${group_by?.name} ${specialDateMode} ${categoryMode} ${dataMode} ${containerGroupMode} ${selectedCategory} ${selectedGroup} ${dashboardType} ${!!data.length ? data[0]?.name : 'null'}`}>
       <CardContent>
         <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
           {title}
         </MuiTypography>
-        <MuiTypography variant="h5">{total}</MuiTypography>
+        <MuiTypography sx={{ height: '33px' }} variant="h5">{total}</MuiTypography>
         {(average !== null) && <Typography1 average={average} variant="h5">{'('}{average}{'%)'}</Typography1>}
         {(average !== null) && (current !== null) && <Typography2>{translate(`Average per day`)}{' : '}<span style={{ fontWeight: 500 }}>{current}</span></Typography2>}
         <MuiTypography variant="body2" color="text.secondary">
-          {filter && !!filter.length ? translate(`From ${filter}`) : ''}
-
+          {filter && !!filter.length ? `${translate(`From ${filter}`)}` : ''}
         </MuiTypography>
 
         <IconButton
@@ -202,32 +195,25 @@ export default function MultilevelPieChart({
         </IconButton>
       </CardContent>
 
-      {<ReactFC
-        type="multilevelpie"
+      <ReactFC
+        type="doughnut2d"
         width="100%"
         height="300"
         dataFormat="JSON"
         dataSource={{
           chart: {
             ...chartConfig,
-            showValues: '0',
-            plotToolText: '$label, $dataValue <br> $percentValue of total',
             "showPlotBorder": "1",
-            "piefillalpha": "60",
-            "pieborderthickness": "2",
-            "hoverfillcolor": "#CCCCCC",
-            "piebordercolor": "#FFFFFF",
-            "labelPosition": "inside",
-            "baseFontSize": "12",
-            "piefillalpha": "100",
-
+            "plotBorderThickness": '2',
+            "plotBorderColor": '#fff',
+            showLabels: '0',
+            showValues: '0',
+            plotToolText: specialDateMode ? '$label' : '$label, $dataValue <br> $percentValue of total'
           },
-
-          "category": data
+          data: data
         }}
-
-        fcEvent-dataplotClick={(el, d) => chartClickEvent(el, d, group_by)}
-      />}
+        fcEvent-dataplotClick={chartClickEvent}
+      />
 
       <Popover
         id={id}
@@ -261,7 +247,7 @@ export default function MultilevelPieChart({
                   return <em>Placeholder</em>;
                 }
 
-                return selected.join('| ');
+                return selected.join(', ');
               }}
               MenuProps={MenuProps}
               inputProps={{ 'aria-label': 'Without label' }}
@@ -301,13 +287,12 @@ export default function MultilevelPieChart({
               aria-label="Explore Bahamas Islands"
               sx={{ ml: 'auto', fontWeight: 600 }}
               onClick={handleSave}
-              disabled={!!personName.length ? false : true}
             >
               {translate("Apply")}
             </Button>
           </Box>
         </Box>
       </Popover>
-    </Card>
+    </Card >
   );
 }

@@ -60,6 +60,7 @@ import { setInitialVal } from "./../../Redux/Action/locationAction";
 import { translate } from "./../../helpers/common";
 import { CSVModule } from "../../Components/CSV/CSVModule";
 import { getLimitedDriver } from "../../Redux/Action/driverAction";
+import { CurrencyInput } from "../../Components/Currency";
 
 let PageSize = 10;
 
@@ -105,6 +106,7 @@ function Vehicles() {
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [VehicleName, setVehicleName] = useState("");
   const [hourlyCost, setHourlyCost] = useState("");
+  const [currency, setCurrency] = useState("");
   const [LicensePlate, setLicensePlate] = useState("");
   const [VehicleIdentiNumber, setVehicleIdentiNumber] = useState("");
   const [ScheduleDataId, setScheduleDataId] = useState("");
@@ -246,6 +248,8 @@ function Vehicles() {
       LicensePlate,
       VehicleIdentiNumber,
       VehicleCustomer,
+      hourlyCost,
+      currency,
     } = vehicleProps;
     if (VehicleName === "") {
       toast.error("Please enter vehicle name");
@@ -270,6 +274,10 @@ function Vehicles() {
       toast.error("Please select customer");
       return false;
     }
+    if (hourlyCost && !currency) {
+      toast.error("Please select currency");
+      return false;
+    }
     return true;
   };
 
@@ -281,6 +289,8 @@ function Vehicles() {
       LicensePlate,
       VehicleIdentiNumber,
       VehicleCustomer,
+      hourlyCost,
+      currency,
     });
     let tempCities = [],
       tempCustomers = [],
@@ -334,6 +344,7 @@ function Vehicles() {
       link_object: tempObject,
       link_driver: tempDriver,
       hourly_cost: hourlyCost,
+      currency: currency
     };
     if (validateStatus) {
       dispatch(AddVehicle(vehicleData));
@@ -532,6 +543,7 @@ function Vehicles() {
       setVehicleName(singleVehicle.vehicle_name);
       setScheduleName(singleVehicle.schedule_name);
       setHourlyCost(singleVehicle.hourly_cost);
+      setCurrency(singleVehicle?.currency);
       vehicleSchedule.forEach((item) => {
         if (item && item.id === singleVehicle?.schedule_id) {
           setSelectedSchedule(item?.id);
@@ -616,6 +628,8 @@ function Vehicles() {
       LicensePlate,
       VehicleIdentiNumber,
       VehicleCustomer,
+      hourlyCost,
+      currency
     });
     let tempCities = [];
     let tempCustomers = [];
@@ -665,6 +679,7 @@ function Vehicles() {
       link_location: tempLinkLocation,
       link_object: tempObject,
       hourly_cost: hourlyCost,
+      currency: currency
     };
     validateStatus && dispatch(updateVehicle(vehicleData, ActionId));
   };
@@ -1082,13 +1097,27 @@ function Vehicles() {
                               <Form.Label>
                                 {translate("Hourly_Cost")}
                               </Form.Label>
-                              <Form.Control
-                                type="text"
-                                value={hourlyCost}
-                                onChange={(e) => {
-                                  setHourlyCost(e.target.value);
-                                }}
-                              />
+                              <div className="d-flex">
+                                <Col lg={6}>
+                                  <Form.Control
+                                    type="number"
+                                    value={hourlyCost}
+                                    onChange={(e) => {
+                                      setHourlyCost(Number.parseFloat(e.target.value));
+                                    }}
+                                  />
+                                </Col>
+                                <Col lg={1} />
+                                <Col lg={5}>
+                                  <CurrencyInput
+                                    currency={currency}
+                                    setCurrency={(key, value) => {
+                                      setCurrency(value);
+                                    }}
+                                    disabled={ActionType === "view"}
+                                  />
+                                </Col>
+                              </div>
                             </Form.Group>
                           </Col>
                         </Row>

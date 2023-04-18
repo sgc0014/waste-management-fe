@@ -54,6 +54,7 @@ import { FilterContainerDialog } from "./FilterContainerDialog.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
 
 const ContainerList = () => {
+  const isExpired = !!(localStorage.getItem("is_expired") === "true");
   const dispatch = useDispatch();
   const [addContainerDialogShow, setAddContainerDialogShow] = useState(false);
   const [editContainerDialogShow, setEditContainerDialogShow] = useState(false);
@@ -260,7 +261,7 @@ const ContainerList = () => {
   const handleAllChange = (e) => {
     let newDatas = [];
     allContainers?.forEach((data) => {
-      if (data.disable_action === false) {
+      if (data?.disable_action === false) {
         if (CheckboxList.length > 0) {
           newDatas = CheckboxList?.forEach((Checkbox) => {
             return { ...Checkbox, [data.id]: e.target.checked };
@@ -446,6 +447,7 @@ const ContainerList = () => {
                       )}
                     </div>
                   ) : (
+                    !isExpired &&
                     CheckIsItAccessible("add", "container") && (
                       <div className="table-top-right">
                         <CustomizedButton
@@ -500,6 +502,7 @@ const ContainerList = () => {
                           <tr key={index}>
                             <td>
                               <div className="table-check-box">
+                                {item?.disable_action === false && (
                                 <input
                                   aria-label="option 1"
                                   type="checkbox"
@@ -508,7 +511,7 @@ const ContainerList = () => {
                                     handleSingleChecked(e, item.id)
                                   }
                                   checked={CheckboxList[item.id]}
-                                />
+                                />)}
                               </div>
                             </td>
                             <td>{item?.container_id}</td>
@@ -605,10 +608,8 @@ const ContainerList = () => {
                                   ) : (
                                     ""
                                   )}
-                                  {CheckIsItAccessible(
-                                    "change",
-                                    "container"
-                                  ) ? (
+                                  {item?.disable_action === false &&
+                                  CheckIsItAccessible("change", "container") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() =>
@@ -620,10 +621,8 @@ const ContainerList = () => {
                                   ) : (
                                     ""
                                   )}
-                                  {CheckIsItAccessible(
-                                    "delete",
-                                    "container"
-                                  ) ? (
+                                  {item?.disable_action === false &&
+                                  CheckIsItAccessible("delete", "container") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {

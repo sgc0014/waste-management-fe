@@ -58,7 +58,8 @@ function MainTab({ toggleExpand, expand,
   stateSelectedContainerMeasures,
   setStateSelectedContainerMeasures,
   stateSelectedPickup, setSelectedPickup,
-
+  stateVehicleGroup, setStateVehicleGroup,
+  stateContainerGroup, setStateContainerGroup,
 }) {
 
   const [openFavModal, setOpenFavModal] = React.useState(false);
@@ -152,7 +153,8 @@ function MainTab({ toggleExpand, expand,
             stateSelectedContainerMeasures={stateSelectedContainerMeasures}
             setStateSelectedContainerMeasures={setStateSelectedContainerMeasures}
             stateSelectedPickup={stateSelectedPickup} setSelectedPickup={setSelectedPickup}
-
+            stateVehicleGroup={stateVehicleGroup} setStateVehicleGroup={setStateVehicleGroup}
+            stateContainerGroup={stateContainerGroup} setStateContainerGroup={setStateContainerGroup}
           />
           <FavoriteButton
             sx={{}}

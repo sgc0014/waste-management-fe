@@ -68,7 +68,7 @@ const Content = styled((props) => {
 }));
 
 const CustomMarker = (props) => {
-  const { selectLiftStatusOptions } = useSelector(state => state?.filterReducer)
+  const { selectLiftStatusOptions, } = useSelector(state => state?.filterReducer)
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
   const [finalData, setFinalData] = React.useState(null);
 
@@ -93,39 +93,32 @@ const CustomMarker = (props) => {
   const formatPopupData = (data) => {
     if (data) {
       return {
-        lat: data?.lat,
-        lng: data?.lng,
-        plate_id: data?.PLATE_ID,
-        datetime: data?.EVENT_START,
-        position: data?.POSITION_OPEN
-          ? 'Open'
-          : data?.POSITION_CLOSE
-            ? 'Close'
-            : '',
-        size: data?.SIZE_240_360
-          ? '240/360'
-          : data?.SIZE_770_1100
-            ? '770/1100'
-            : '',
-        color: data?.COLOR_BLUE
-          ? 'BLUE'
-          : data?.COLOR_GREEN
-            ? 'GREEN'
-            : data?.COLOR_ORANGE
-              ? 'ORANGE'
-              : data?.COLOR_UNKNOWN
-                ? 'UNKNOWN'
-                : '',
-        capacity: data?.CAPACITY_0
-          ? '0%'
-          : data?.CAPACITY_50
-            ? '50%'
-            : data?.CAPACITY_100
-              ? '100%'
-              : '',
-        binCount: data?.BIN_UNIQUE,
+        lat: data?.CONTAINER_LAT,
+        lng: data?.CONTAINER_LNG,
+        type: data?.CONTAINER_TYPE,
+        angle: data?.ANGLE,
+        height: data?.HEIGHT,
+        alarm: data?.FULL_ALARM
+          ? 'Full'
+          : data?.FIRE_ALARM
+            ? 'Fire'
+            : 'Fall',
+        capacity: data?.CAPACITY_FULL
+          ? 'Full'
+          : data?.CAPACITY_80
+            ? '80%'
+            : data?.CAPACITY_50
+              ? '50%'
+              :
+              'Empty',
 
-        img_url: data?.PREVIEW_PIC_URL
+        collected: data?.COLLECTED
+          ? 'Collected'
+
+          : 'NOT_COLLECTED',
+        actualWeight: data?.ACTUAL_WEIGHT
+        ,
+        actualVolume: data?.ACTUAL_WEIGHT,
       };
     }
     return null;
@@ -136,7 +129,7 @@ const CustomMarker = (props) => {
       const liftStatus = !!selectLiftStatusOptions.length
         ? selectLiftStatusOptions.reduce((f, s) => `${f},${s}`)
         : 'BEGIN';
-      const { data } = await axios1.get(`/api/preview_bin/${id}`, {
+      const { data } = await axios1.get(`/api/container/container_over_partition/${id}`, {
         params: { preview_bin_lift_status: liftStatus }
       });
       setLoading(false);
@@ -179,7 +172,7 @@ const CustomMarker = (props) => {
             </Box>
           ) : (
             <Box>
-              <Avatar
+              {/* <Avatar
                 alt={finalData?.plate_id}
                 src={finalData?.img_url}
                 sx={{
@@ -191,50 +184,41 @@ const CustomMarker = (props) => {
                 variant="rounded"
               >
                 <ImageIcon />
-              </Avatar>
+              </Avatar> */}
               <table>
                 <tr>
                   <th>
-                    <StyledTypo>Truck No</StyledTypo>
+                    <StyledTypo>Type</StyledTypo>
                   </th>
                   <td>
-                    <Content>{finalData?.plate_id}</Content>
+                    <Content>{finalData?.type}</Content>
                   </td>
                 </tr>
                 <tr>
                   <th>
-                    <StyledTypo>Date</StyledTypo>
+                    <StyledTypo>Angle</StyledTypo>
                   </th>
                   <td>
                     <Content>
-                      {moment(finalData?.datetime).format('YYYY-MM-DD')}
+                      {finalData?.angle}
                     </Content>
                   </td>
                 </tr>
+
                 <tr>
                   <th>
-                    <StyledTypo>Time</StyledTypo>
+                    <StyledTypo>Height</StyledTypo>
                   </th>
                   <td>
-                    <Content>
-                      {moment(finalData?.datetime).format('hh:mm:ss')}
-                    </Content>
+                    <Content>{finalData?.height}</Content>
                   </td>
                 </tr>
                 <tr>
                   <th>
-                    <StyledTypo>Color</StyledTypo>
+                    <StyledTypo>Alarm</StyledTypo>
                   </th>
                   <td>
-                    <Content>{finalData?.color}</Content>
-                  </td>
-                </tr>
-                <tr>
-                  <th>
-                    <StyledTypo>Size</StyledTypo>
-                  </th>
-                  <td>
-                    <Content>{finalData?.size}</Content>
+                    <Content>{finalData?.alarm}</Content>
                   </td>
                 </tr>
                 <tr>
@@ -242,15 +226,31 @@ const CustomMarker = (props) => {
                     <StyledTypo>Capacity</StyledTypo>
                   </th>
                   <td>
-                    <Content>{finalData?.capcity ?? '-'}</Content>
+                    <Content>{finalData?.capacity ?? '-'}</Content>
                   </td>
                 </tr>
                 <tr>
                   <th>
-                    <StyledTypo>Bin Count</StyledTypo>
+                    <StyledTypo>Collected</StyledTypo>
                   </th>
                   <td>
-                    <Content>{finalData?.binCount}</Content>
+                    <Content>{finalData?.collected}</Content>
+                  </td>
+                </tr>
+                <tr>
+                  <th>
+                    <StyledTypo>Actual Weight</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>{finalData?.actualWeight}</Content>
+                  </td>
+                </tr>
+                <tr>
+                  <th>
+                    <StyledTypo>Actual Volume</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>{finalData?.actualVolume}</Content>
                   </td>
                 </tr>
               </table>
@@ -268,7 +268,7 @@ const CityMarker = (props) => {
   <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M25 1.19922C29.5301 1.19922 34.0601 3.25853 37.3547 6.5531C40.6492 10.2595 42.7083 14.3776 42.7083 19.3195C42.7083 24.2613 40.6492 29.6149 37.3547 32.9095L25 45.6761L12.6454 32.9095C9.3508 29.6149 7.29175 24.6731 7.29175 19.3195C7.29175 14.3776 8.93898 10.2595 12.6454 6.5531C15.9399 3.25853 20.47 1.19922 25 1.19922Z" fill="#EF5411"/>
   <path d="M25 36.4584C33.9169 36.4584 41.1457 29.2297 41.1457 20.3127C41.1457 11.3957 33.9169 4.16699 25 4.16699C16.083 4.16699 8.85425 11.3957 8.85425 20.3127C8.85425 29.2297 16.083 36.4584 25 36.4584Z" fill="white"/>
-  <text x="12" y="22" fill="red" font-size="12" alignment-baseline="middle">${data?.TOTAL_LIFTS}</text>
+  <text x="12" y="22" fill="red" font-size="12" alignment-baseline="middle">${data?.TOTAL_LIFTS ?? data?.TOTAL_CONTAINERS}</text>
   </svg>`
   return (
     <Marker
@@ -318,7 +318,8 @@ export default function MapBox() {
     stateCluster,
     mapLoading,
     dashboardType,
-    selectedContainerMeasures
+    selectedContainerMeasures,
+    containerMapResponse
   } = useSelector((state) => state.filterReducer);
 
   React.useEffect(() => {
@@ -438,6 +439,7 @@ export default function MapBox() {
 
     dispatch(
       fetchMarker(city, (data, city) => {
+        console.log('data', data)
         setAllMarkers(data);
         setCityMode(false);
         const bounds = new window.google.maps.LatLngBounds();
@@ -637,11 +639,11 @@ export default function MapBox() {
 
                         <CustomMarker
                           clusterer={clusterer}
-                          key={mark['EVENT_ID']}
+                          key={mark['EVENT_ID'] ?? mark['ID']}
                           lat={mark?.lat}
                           lng={mark?.lng}
                           onClick={onClickMarker}
-                          id={mark['EVENT_ID']}
+                          id={mark['EVENT_ID'] ?? mark['ID']}
                           // data={
                           //   formatPopupData(markerDetails.find(el => el['EVENT_ID'] === mark['EVENT_ID'])
                           //   )

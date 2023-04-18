@@ -18,6 +18,7 @@ import {
   getAllVehicleLimited,
   getAllVehicles,
 } from "../../Redux/Action/fleetAction";
+import { CurrencyInput } from "../../Components/Currency";
 
 export const AddDriver = ({ setShowPopup }) => {
   const dispatch = useDispatch();
@@ -40,6 +41,7 @@ export const AddDriver = ({ setShowPopup }) => {
     vehicle: [],
     customer: [],
     login_type: "",
+    currency: ""
   });
   useEffect(() => {
     VehicleData?.length === 0 && dispatch(getAllVehicleLimited());
@@ -107,6 +109,10 @@ export const AddDriver = ({ setShowPopup }) => {
       toast.error("Please Select Work Status!");
       return requiredCheck;
     }
+    if (DriverData.hourly_cost && !DriverData.currency) {
+      toast.error("Please select currency");
+      return requiredCheck;
+    }
     if (
       !Customers?.length &&
       CheckIsItAccessible("assignCustomer", "customer")
@@ -114,6 +120,7 @@ export const AddDriver = ({ setShowPopup }) => {
       toast.error("Please Select Customer");
       return requiredCheck;
     }
+    
     return false;
   };
 
@@ -141,6 +148,7 @@ export const AddDriver = ({ setShowPopup }) => {
       work_status: "Off Work",
       vehicle: [],
       customer: [],
+      currency: ""
     });
     setCustomers([]);
     setDriverVehicle([]);
@@ -242,7 +250,7 @@ export const AddDriver = ({ setShowPopup }) => {
                         ? "primary-checked-color"
                         : "primary-default-color"
                     }
-                    for="email_primary"
+                    htmlFor="email_primary"
                     onClick={() =>
                       setDriverData({
                         ...DriverData,
@@ -286,7 +294,7 @@ export const AddDriver = ({ setShowPopup }) => {
                         ? "primary-checked-color"
                         : "primary-default-color"
                     }
-                    for="phone_primary"
+                    htmlFor="phone_primary"
                     onClick={() =>
                       setDriverData({
                         ...DriverData,
@@ -342,17 +350,33 @@ export const AddDriver = ({ setShowPopup }) => {
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>{translate("Hourly_Cost")}</Form.Label>
-                <Form.Control
-                  type="text"
-                  placeholder={translate("Hourly_Cost_Here")}
-                  value={DriverData.hourly_cost}
-                  onChange={(e) => {
-                    setDriverData({
-                      ...DriverData,
-                      hourly_cost: e.target.value,
-                    });
-                  }}
-                />
+                <div className="d-flex">
+                  <Col lg={6}>
+                    <Form.Control
+                      type="number"
+                      placeholder={translate("Hourly_Cost_Here")}
+                      value={DriverData.hourly_cost}
+                      onChange={(e) => {
+                        setDriverData({
+                          ...DriverData,
+                          hourly_cost: Number.parseFloat(e.target.value),
+                        });
+                      }}
+                    />
+                  </Col>
+                  <Col lg={1} />
+                  <Col lg={5}>
+                    <CurrencyInput
+                      currency={DriverData?.currency}
+                      setCurrency={(key, value) =>
+                        setDriverData({
+                          ...DriverData,
+                          [key]: value,
+                        })
+                      }
+                    />
+                  </Col>
+                </div>
               </Form.Group>
             </Col>
             <Col lg={12}>
