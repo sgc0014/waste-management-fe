@@ -37,7 +37,7 @@ export const FilterZoneGroupModal = ({
             <Form.Group className=" " controlId="">
               <Form.Label>{translate("Zone(s)")}</Form.Label>
               <CustomMultiSelect
-                options={allZone?.results}
+                options={allZone}
                 displayValue="name"
                 selectedValues={ZonesFilter}
                 onSelect={(data) => setZonesFilter(data)}

@@ -35,25 +35,33 @@ import {
   getAllCreatedByOfDriver,
   getAllDriverByCustomer,
   setInitialVal,
+  getDeletedSingleDriver,
+  getDeletedSelectedDriver,
+  inviteDriver,
 } from "../../Redux/Action/driverAction";
 import {
   getAllVehicleByCustomer,
+  getAllVehicleLimited,
   getAllVehicles,
+  setDriverPassword,
 } from "../../Redux/Action/fleetAction.js";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import useDebounce from "../../Components/useDebounce/useDebounce";
-import { translate } from "../../helpers/common";
+import { dateConversion, translate } from "../../helpers/common";
 import { CSVModule } from "../../Components/CSV/CSVModule.js";
 import csvUpload from "../../assets/images/csv-upload.svg";
 import { CustomizedButton } from "../../Components";
 import validator from "validator";
-
+import { Switch } from "@mui/material";
+import { AddDriver } from "./AddDriver";
+import { CurrencyInput } from "../../Components/Currency";
+import { INVITE_DRIVER, SET_DRIVER_PASSWORD } from "../../Redux/Action/types";
 let PageSize = 10;
 
-function Drivers() {
-  const isExpired = !!(localStorage.getItem("is_expired") === "true") ;
+function Drivers(props) {
+  const isExpired = !!(localStorage.getItem("is_expired") === "true");
   const dispatch = useDispatch();
   const browserLocation = useLocation();
   const { allCustomer } = useSelector((state) => state.userReducer);
@@ -63,6 +71,7 @@ function Drivers() {
   const [showFilterModal, setshowFilterModal] = useState(false);
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [Customers, setCustomers] = useState([]);
+  const [primaryInvited, setPrimaryInvited] = useState("");
   // const [EditCustomers, setEditCustomers] = useState([]);
   const handleFilterModalClose = () => setshowFilterModal(false);
 
@@ -84,15 +93,18 @@ function Drivers() {
   const [EditDriverModalShow, setEditDriverModalShow] = useState(false);
   const [ViewDriverModalShow, setViewDriverModalShow] = useState(false);
   const [DeleteDriverModalShow, setDeleteDriverModalShow] = useState(false);
+  const [passwordChangeModalShow, setPasswordChangeModalShow] = useState(false);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [SelectedLocationGroup, setSelectedLocationGroup] = useState([]);
   const handleMultipleDeleteModalClose = () =>
     setShowMultipleDeleteModal(false);
   const [DriverID, setDriverID] = useState("");
+  const { InviteDriver } = useSelector((state) => state.driverReducer);
+  const { DriverPassword } = useSelector((state) => state.fleetReducer);
 
   const [buttonType, setbuttonType] = useState("");
   const [DriverVehicle, setDriverVehicle] = useState([]);
-  const [Vehicles, setVehicles] = useState([]);
+  const [VehicleData, setVehicleData] = useState([]);
   const [EditDriverCustomer, setEditDriverCustomer] = useState([]);
   // const [DriverCustomer, setDriverCustomer] = useState([]);
   const [CreatedByVal, setCreatedByVal] = useState("");
@@ -107,9 +119,12 @@ function Drivers() {
   const [queryString, setQueryString] = useState("");
   const [searchString, setSearchString] = useState("");
   const [paginationMode, setPaginationMode] = useState("");
+  const [password, setPassword] = useState("");
+  const [cnfpassword, setCnfPassword] = useState("");
+  const [error, setError] = useState("");
   const debouncedSearch = useDebounce(searchString, 600);
   const [uploadCsvVisible, setUploadCsvVisible] = useState(false);
-  const { allVehicle } = useSelector((state) => state.fleetReducer);
+  const { Vehicles } = useSelector((state) => state.fleetReducer);
   const {
     allDrivers,
     singleDriver,
@@ -123,14 +138,24 @@ function Drivers() {
   const { total = 0, page = 1 } = allDrivers;
 
   useEffect(() => {
-    dispatch(getAllVehicles());
-    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
-  }, [])
+    Vehicles?.length === 0 && dispatch(getAllVehicleLimited());
+    CheckIsItAccessible("assignCustomer", "customer") &&
+      dispatch(getAllCustomers());
+  }, []);
+
+  useEffect(() => {
+    if (InviteDriver?.status===200)
+    {
+      toast.success(InviteDriver?.data?.details);
+      dispatch({type: INVITE_DRIVER, payload: {}})
+      setPasswordChangeModalShow(false);
+    } 
+      
+  }, [InviteDriver]);
 
   useEffect(() => {
     dispatch(getDrivers(1, PageSize, "", debouncedSearch));
     setPaginationMode("search");
-    // dispatch(getAllVehicles());
     // dispatch(getAllCustomers());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, browserLocation]);
@@ -149,6 +174,50 @@ function Drivers() {
       dispatch(getDrivers(page, PageSize));
     }
   };
+
+  const handleUpdatePasswordSubmit = (e) => {
+    e.preventDefault();
+    if (password === "" || !password) {
+      toast.error("Please enter a password.");
+      return;
+    }
+    if (cnfpassword === "" || !cnfpassword) {
+      toast.error("Please enter a confirm password.");
+      return;
+    }
+    if (
+      !(
+        password.match(/([a-z].*[A-Z])|([A-Z].*[a-z])/) &&
+        password.match(/([0-9])/) &&
+        password.match(/([!,%,&,@,#,$,^,*,?,_,~])/)
+      )
+    ) {
+      setError(
+        "Use 8 or more characters with a mix of letters, numbers & symbols."
+      );
+      toast.error("Please enter a strong password.");
+      return;
+    }
+    if (password !== cnfpassword) {
+      setError("");
+      toast.error("The password and its confirm are not the same.");
+      return;
+    }
+    let setPasswordPayload = {
+      user_id: DriverID,
+      password: password,
+      confirm_password: cnfpassword,
+    };
+    dispatch(setDriverPassword(setPasswordPayload));
+  };
+
+    useEffect(() => {
+      if (Object.keys(DriverPassword).length > 0) {
+        toast.success("Password updated successfully!!");
+        setPasswordChangeModalShow(false);
+        dispatch({ type: SET_DRIVER_PASSWORD, payload: {} });
+      }
+    }, [DriverPassword]);
 
   // start update driver
   const editDriver = (id, DriverData) => {
@@ -178,6 +247,11 @@ function Drivers() {
       toast.error("Please Enter valid Phone!");
       return;
     }
+
+    if (DriverData.hourly_cost && !DriverData.currency) {
+      toast.error("Please select currency!");
+      return;
+    }
     let tempVehicle = [];
     DriverVehicle && DriverVehicle?.map((data) => tempVehicle.push(data.id));
     DriverData.vehicle = tempVehicle;
@@ -189,6 +263,7 @@ function Drivers() {
       EditDriverCustomer?.map((data) => tempCusomer.push(data.id));
     }
     DriverData["customer"] = tempCusomer;
+    DriverData["login_type"] = singleDriver?.login_type;
     // if (tempCusomer.length) {
     //   DriverData.customer = tempCusomer;
     // }
@@ -241,6 +316,7 @@ function Drivers() {
         work_status: "Off Work",
         vehicle: [],
       });
+      dispatch(getDeletedSingleDriver({}));
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deletedDriver]);
 
@@ -249,24 +325,20 @@ function Drivers() {
   const EditViewGroup = (type, driver_id) => {
     seteditAction(false);
     setviewAction(false);
+    setEditDriverModalShow(false);
+    setViewDriverModalShow(false);
+    setDeleteDriverModalShow(false);
+
     if (type === "edit") {
       setEditDriverModalShow(true);
-      setViewDriverModalShow(false);
-      setDeleteDriverModalShow(false);
       seteditAction(true);
-      setviewAction(false);
     }
     if (type === "view") {
-      setEditDriverModalShow(false);
       setViewDriverModalShow(true);
-      setDeleteDriverModalShow(false);
-      seteditAction(false);
       setviewAction(true);
     }
     if (type === "delete") {
       setDeleteDriverModalShow(true);
-      setEditDriverModalShow(false);
-      setViewDriverModalShow(false);
     }
 
     setDriverID(driver_id);
@@ -276,12 +348,8 @@ function Drivers() {
   };
 
   useEffect(() => {
-    let temp = [];
-    allVehicle?.results?.forEach((data) => {
-      temp.push({ id: data.id, name: data.vehicle_name });
-    });
-    setVehicles(temp);
-  }, [allVehicle]);
+    Vehicles.length > 0 && setVehicleData(Vehicles);
+  }, [Vehicles]);
 
   useEffect(() => {
     if (singleDriver) {
@@ -298,12 +366,9 @@ function Drivers() {
       let temp = [];
       singleDriver?.vehicle &&
         singleDriver?.vehicle.forEach((vehicledata) => {
-          allVehicle?.results?.forEach((data) => {
+          Vehicles?.forEach((data) => {
             if (data.id === vehicledata.id) {
-              temp.push({
-                id: data?.id,
-                name: data?.vehicle_name,
-              });
+              temp.push(data);
             }
           });
         });
@@ -322,6 +387,8 @@ function Drivers() {
           });
         });
       DriverData.customer = tempcustomers;
+      DriverData.currency = singleDriver?.currency;
+      DriverData.hourly_cost = singleDriver?.hourly_cost;
       setEditDriverCustomer(tempcustomers);
       setDriverData({ ...DriverData });
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -344,95 +411,97 @@ function Drivers() {
     work_status: "Off Work",
     vehicle: [],
     customer: [],
+    currency: "",
+    hourly_cost: "",
   });
 
-  const createDriver = (ButtonType) => {
-    let requiredCheck = false;
-    const phoneValidation = new RegExp(/^[0-9]{10}$/);
-    if (DriverData.first_name === "" || !DriverData.first_name) {
-      toast.error("Please Enter First Name!");
-      return;
-    }
-    if (DriverData.last_name === "" || !DriverData.last_name) {
-      toast.error("Please Enter Last Name!");
-      return;
-    }
-    if (DriverData.email === "" || !DriverData.email) {
-      toast.error("Please Enter Email!");
-      return;
-    }
-    if (DriverData.email && !validator.isEmail(DriverData.email)) {
-      toast.error("Please Enter Valid Email!");
-      return;
-    }
-    if (DriverData.phone === "" || !DriverData.phone) {
-      toast.error("Please Enter Phone!");
-      return;
-    }
-    if (DriverData.phone && !phoneValidation.test(DriverData.phone)) {
-      toast.error("Please Enter valid Phone!");
-      return;
-    }
-    if (DriverData.work_status === "" || !DriverData.work_status) {
-      toast.error("Please Select Work Status!");
-      requiredCheck = true;
-    }
-    if (requiredCheck) {
-      return false;
-    }
-    setbuttonType(ButtonType);
-    let tempVehicle = [];
-    DriverVehicle && DriverVehicle?.map((data) => tempVehicle.push(data.id));
+  // const createDriver = (ButtonType) => {
+  //   let requiredCheck = false;
+  //   const phoneValidation = new RegExp(/^[0-9]{10}$/);
+  //   if (DriverData.first_name === "" || !DriverData.first_name) {
+  //     toast.error("Please Enter First Name!");
+  //     return;
+  //   }
+  //   if (DriverData.last_name === "" || !DriverData.last_name) {
+  //     toast.error("Please Enter Last Name!");
+  //     return;
+  //   }
+  //   if (DriverData.email === "" || !DriverData.email) {
+  //     toast.error("Please Enter Email!");
+  //     return;
+  //   }
+  //   if (DriverData.email && !validator.isEmail(DriverData.email)) {
+  //     toast.error("Please Enter Valid Email!");
+  //     return;
+  //   }
+  //   if (DriverData.phone === "" || !DriverData.phone) {
+  //     toast.error("Please Enter Phone!");
+  //     return;
+  //   }
+  //   if (DriverData.phone && !phoneValidation.test(DriverData.phone)) {
+  //     toast.error("Please Enter valid Phone!");
+  //     return;
+  //   }
+  //   if (DriverData.work_status === "" || !DriverData.work_status) {
+  //     toast.error("Please Select Work Status!");
+  //     requiredCheck = true;
+  //   }
+  //   if (requiredCheck) {
+  //     return false;
+  //   }
+  //   setbuttonType(ButtonType);
+  //   let tempVehicle = [];
+  //   DriverVehicle && DriverVehicle?.map((data) => tempVehicle.push(data.id));
 
-    DriverData.vehicle = tempVehicle;
+  //   DriverData.vehicle = tempVehicle;
 
-    let tempCustomers = [];
-    Customers && Customers?.map((data) => tempCustomers.push(data.id));
-    DriverData.customer = tempCustomers;
-    // if (AssignVehicle === []) {
-    //   toast.error("Please Select Assign Vehicle!");
-    //   requiredCheck = true;
-    // }
-    // if (GroupVehicle === []) {work_status: "Off Work",
-    //   toast.error("Please Select Group Vehicle!");
-    //   requiredCheck = true;
-    // }
-    dispatch(saveDriver(DriverData));
-    setCurrentPage(1);
-    // addDriverHandleClose()
-  };
+  //   let tempCustomers = [];
+  //   Customers && Customers?.map((data) => tempCustomers.push(data.id));
+  //   DriverData.customer = tempCustomers;
+  //   // if (AssignVehicle === []) {
+  //   //   toast.error("Please Select Assign Vehicle!");
+  //   //   requiredCheck = true;
+  //   // }
+  //   // if (GroupVehicle === []) {work_status: "Off Work",
+  //   //   toast.error("Please Select Group Vehicle!");
+  //   //   requiredCheck = true;
+  //   // }
+  //   dispatch(saveDriver(DriverData));
+  //   setCurrentPage(1);
+  //   // addDriverHandleClose()
+  // };
 
-  useEffect(() => {
-    if (currentAction === "ADD_DRIVER_SUCCESS") {
-      toast.success("Driver Added Sucessfully.");
-      if (buttonType === "saveandadd") {
-        setDriverVehicle([]);
-        setDriverData({
-          email: "",
-          first_name: "",
-          last_name: "",
-          phone: "",
-          work_status: "Off Work",
-          vehicle: [],
-          customer: [],
-        });
-      } else {
-        addDriverHandleClose();
-      }
-      dispatch(getDrivers(page, PageSize, ""));
-      // dispatch(setInitialVal());
-    }
-    if (currentAction === "ADD_DRIVER_ERROR") {
-      if (addNewDriverError?.data?.hasOwnProperty("detail")) {
-        toast.error(addNewDriverError.data.detail);
-      } else if (Object.keys(addNewDriverError?.data).length > 0) {
-        Object.values(addNewDriverError?.data).forEach((item) => {
-          if (Array.isArray(item)) toast.error(item.at(0));
-        });
-      }
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentAction]);
+  // useEffect(() => {
+  //   if (currentAction === "ADD_DRIVER_SUCCESS") {
+  //     toast.success("Driver Added Sucessfully.");
+  //     if (buttonType === "saveandadd") {
+  //       setDriverVehicle([]);
+  //       setDriverData({
+  //         email: "",
+  //         first_name: "",
+  //         last_name: "",
+  //         phone: "",
+  //         work_status: "Off Work",
+  //         vehicle: [],
+  //         customer: [],
+  //       });
+  //     } else {
+  //       addDriverHandleClose();
+  //     }
+  //     dispatch(getDrivers(page, PageSize, ""));
+  //     // dispatch(setInitialVal());
+  //   }
+  //   if (currentAction === "ADD_DRIVER_ERROR") {
+  //     if (addNewDriverError?.data?.hasOwnProperty("detail")) {
+  //       toast.error(addNewDriverError.data.detail);
+  //     } else if (Object.keys(addNewDriverError?.data).length > 0) {
+  //       Object.values(addNewDriverError?.data).forEach((item) => {
+  //         if (Array.isArray(item)) toast.error(item.at(0));
+  //       });
+  //     }
+  //   }
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [currentAction]);
 
   useEffect(() => {
     if (CheckboxList) {
@@ -507,6 +576,7 @@ function Drivers() {
       // dispatch(setInitialVal());
       clearAllCheckbox();
       toast.success("Drivers Deleted Successfully");
+      dispatch(getDeletedSelectedDriver({}));
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SuccessDeleteDriver]);
 
@@ -551,7 +621,7 @@ function Drivers() {
       setShowFilterModal1(true);
       CheckIsItAccessible("assignCustomer", "customer") &&
         dispatch(getAllCustomers());
-      dispatch(getAllVehicles());
+      Vehicles?.length === 0 && dispatch(getAllVehicleLimited());
       dispatch(getAllCreatedByOfDriver());
     } else setShowFilterModal1(false);
   };
@@ -569,6 +639,14 @@ function Drivers() {
       dispatch(getAllVehicleByCustomer(customerIds));
     }
   }, [EditDriverCustomer]);
+  const label = {
+    inputProps: { "aria-label": "Size switch demo", color: "#7239EA" },
+  };
+
+  const handlePassowrdChange = (event) => {
+    let password = event.target.value;
+    setPassword(password);
+  };
 
   return (
     <LayoutContainer>
@@ -646,8 +724,8 @@ function Drivers() {
                               <Col lg={12}>
                                 <Form.Label>{translate("Vehicle")}</Form.Label>
                                 <CustomMultiSelect
-                                  options={Vehicles}
-                                  displayValue="name"
+                                  options={VehicleData}
+                                  displayValue="vehicle_name"
                                   selectedValues={FilterVehicles}
                                   onSelect={(data) => setFilterVehicles(data)}
                                   onRemove={(data) => setFilterVehicles(data)}
@@ -718,7 +796,13 @@ function Drivers() {
                         </div>
                       ) : null}
                     </div>
-
+                    {props?.isFromUser && (
+                      <>
+                        Drivers{" "}
+                        <Switch {...label} onChange={() => props.setChange()} />
+                        Users List
+                      </>
+                    )}
                     <Modal
                       show={showFilterModal}
                       className="new-wastemgmt-model filter"
@@ -825,8 +909,10 @@ function Drivers() {
                         )}
                       </>
                     )}
-
-                    <Modal
+                    {addDriverShow && (
+                      <AddDriver setShowPopup={addDriverSetShow} />
+                    )}
+                    {/* <Modal
                       className="new-wastemgmt-model"
                       show={addDriverShow}
                       onHide={addDriverHandleClose}
@@ -887,6 +973,34 @@ function Drivers() {
                                     })
                                   }
                                 />
+                                <div
+                                  className="d-flex"
+                                  style={{ alignItems: "center" }}
+                                >
+                                  <input
+                                    type="radio"
+                                    name="invite"
+                                    id="email_primary"
+                                  />
+                                  <Form.Label
+                                    style={{
+                                      marginLeft: "10px",
+                                      marginBottom: "0px",
+                                      fontSize: "12px",
+                                    }}
+                                    className={
+                                      primaryInvited === "email"
+                                        ? "primary-checked-color"
+                                        : "primary-default-color"
+                                    }
+                                    htmlFor="email_primary"
+                                    onClick={() => setPrimaryInvited("email")}
+                                    defaultChecked={primaryInvited === "email"}
+                                  >
+                                    {" "}
+                                    Primary Contact{" "}
+                                  </Form.Label>
+                                </div>
                               </Form.Group>
                             </Col>
                             <Col lg={6}>
@@ -903,6 +1017,38 @@ function Drivers() {
                                     })
                                   }
                                 />
+                                <div
+                                  className="d-flex"
+                                  style={{ alignItems: "center" }}
+                                >
+                                  <input
+                                    type="radio"
+                                    name="invite"
+                                    id="phone_primary"
+                                  />
+                                  <Form.Label
+                                    style={{
+                                      marginLeft: "10px",
+                                      marginBottom: "0px",
+                                      fontSize: "12px",
+                                    }}
+                                    className={
+                                      primaryInvited === "phone_no"
+                                        ? "primary-checked-color"
+                                        : "primary-default-color"
+                                    }
+                                    htmlFor="phone_primary"
+                                    onClick={() =>
+                                      setPrimaryInvited("phone_no")
+                                    }
+                                    defaultChecked={
+                                      primaryInvited === "phone_no"
+                                    }
+                                  >
+                                    {" "}
+                                    Make Primary Contact{" "}
+                                  </Form.Label>
+                                </div>
                               </Form.Group>
                             </Col>
                             <Col lg={6}>
@@ -959,7 +1105,7 @@ function Drivers() {
                                 </Form.Label>
                                 <div className="custom-search">
                                   <CustomMultiSelect
-                                    options={Vehicles}
+                                    options={VehicleData}
                                     displayValue="name"
                                     selectedValues={DriverVehicle}
                                     onSelect={(data) => setDriverVehicle(data)}
@@ -996,9 +1142,16 @@ function Drivers() {
                           >
                             {translate("Create")}
                           </Button>
+                          <Button
+                            className="btn-fill"
+                            variant=""
+                            // onClick={() => createDriver("save")}
+                          >
+                            Create & Invite
+                          </Button>
                         </div>
                       </Modal.Footer>
-                    </Modal>
+                    </Modal> */}
                   </div>
                 </div>
                 <div className="dashboard-table driver-list-table">
@@ -1012,13 +1165,26 @@ function Drivers() {
                             onChange={(e) => handleAllChange(e)}
                           />{" "}
                         </th>
-                        <th>{translate("Driver_Name")}</th>
-                        <th>{translate("Email")}</th>
-                        <th>{translate("Phone")}</th>
-                        <th>{translate("Work_Status")}</th>
-                        <th>{translate("CREATED_BY")}</th>
-                        <th>{translate("CREATED_AT")}</th>
-                        <th>{translate("Action")}</th>
+                        {props?.isFromUser ? (
+                          <>
+                            <th>{translate("Driver_Name")}</th>
+                            <th>{translate("Phone")}</th>
+                            <th>{translate("Status")}</th>
+                            <th>{translate("Last_Login")}</th>
+                            <th>{translate("Joined_Date")}</th>
+                            <th>{translate("Action")}</th>
+                          </>
+                        ) : (
+                          <>
+                            <th>{translate("Driver_Name")}</th>
+                            <th>{translate("Email")}</th>
+                            <th>{translate("Phone")}</th>
+                            <th>{translate("Work_Status")}</th>
+                            <th>{translate("CREATED_BY")}</th>
+                            <th>{translate("CREATED_AT")}</th>
+                            <th>{translate("Action")}</th>
+                          </>
+                        )}
                       </tr>
                     </thead>
                     <tbody>
@@ -1038,32 +1204,75 @@ function Drivers() {
                                   />
                                 )}
                               </td>
-                              <td>
-                                <p className="driver-name">
-                                  {data?.first_name}
-                                </p>
-                              </td>
-                              <td>{data?.email}</td>
-                              <td>{data?.phone}</td>
-                              <td>
-                                <span
-                                  className={
-                                    data?.work_status === "Off Work"
-                                      ? "work-status-badge work-off"
-                                      : "work-status-badge work-on"
-                                  }
-                                >
-                                  {data?.work_status}
-                                </span>
-                              </td>
-                              <td>{data?.created_by?.username}</td>
-                              <td>
-                                <p className="date-data">
-                                  {moment(data.updated_at).format(
-                                    "DD-MM-YYYY hh:mm:ss"
-                                  )}
-                                </p>
-                              </td>
+                              {props?.isFromUser ? (
+                                <>
+                                  <td>
+                                    <p>
+                                      {data?.first_name + " " + data?.last_name}
+                                    </p>
+                                    <p>{data?.email}</p>
+                                  </td>
+                                  <td>{data?.phone}</td>
+                                  <td>
+                                    <span
+                                      className={
+                                        data?.is_online
+                                          ? "status-active"
+                                          : "status-invited"
+                                      }
+                                    >
+                                      {data?.is_online ? "Active" : "Offline"}
+                                    </span>
+                                  </td>
+                                  <td>
+                                    <p className="date-data">
+                                      {data?.dates?.last_login}
+                                    </p>
+                                  </td>
+                                  <td>
+                                    <p className="date-data">
+                                      {dateConversion(
+                                        moment(data?.dates?.date_joined).format(
+                                          "DD-MM-YYYY"
+                                        )
+                                      ) +
+                                        ", " +
+                                        moment(data?.dates?.date_joined).format(
+                                          "hh:mm"
+                                        )}
+                                    </p>
+                                  </td>
+                                </>
+                              ) : (
+                                <>
+                                  <td>
+                                    <p className="driver-name">
+                                      {data?.first_name}
+                                    </p>
+                                  </td>
+                                  <td>{data?.email}</td>
+                                  <td>{data?.phone}</td>
+                                  <td>
+                                    <span
+                                      className={
+                                        data?.work_status === "Off Work"
+                                          ? "work-status-badge work-off"
+                                          : "work-status-badge work-on"
+                                      }
+                                    >
+                                      {data?.work_status}
+                                    </span>
+                                  </td>
+                                  <td>{data?.created_by?.username}</td>
+                                  <td>
+                                    <p className="date-data">
+                                      {moment(data.updated_at).format(
+                                        "DD-MM-YYYY hh:mm:ss"
+                                      )}
+                                    </p>
+                                  </td>
+                                </>
+                              )}
                               <td>
                                 <Dropdown className="action-dropdown">
                                   <Dropdown.Toggle
@@ -1233,6 +1442,38 @@ function Drivers() {
                     </Form.Select>
                   </Form.Group>
                 </Col>
+                <Col lg={6}>
+                  <Form.Group className="mb-3" controlId="">
+                    <Form.Label>{translate("Hourly_Cost")}</Form.Label>
+                    <div className="d-flex">
+                      <Col lg={6}>
+                        <Form.Control
+                          type="number"
+                          placeholder={translate("Hourly_Cost_Here")}
+                          value={DriverData.hourly_cost || ""}
+                          onChange={(e) => {
+                            DriverData.hourly_cost = Number.parseFloat(
+                              e.target.value
+                            );
+                            setDriverData({ ...DriverData });
+                          }}
+                          readOnly={viewAction}
+                        />
+                      </Col>
+                      <Col lg={1} />
+                      <Col lg={5}>
+                        <CurrencyInput
+                          currency={DriverData?.currency}
+                          setCurrency={(key, value) => {
+                            DriverData.currency = value;
+                            setDriverData({ ...DriverData });
+                          }}
+                          disabled={viewAction}
+                        />
+                      </Col>
+                    </div>
+                  </Form.Group>
+                </Col>
                 <Row>
                   {!viewAction && editAction ? (
                     <Col lg={12}>
@@ -1260,7 +1501,7 @@ function Drivers() {
                         </Form.Label>
                         <div className="custom-search">
                           <CustomMultiSelect
-                            options={Vehicles}
+                            options={VehicleData}
                             displayValue="name"
                             selectedValues={DriverVehicle}
                             onSelect={(data) => setDriverVehicle(data)}
@@ -1303,7 +1544,18 @@ function Drivers() {
                 {translate("Cancel")}{" "}
               </Button>
             </div>
+
             <div className="model-footer-right">
+              <Button
+                className="btn-outline"
+                variant=""
+                onClick={() => {
+                  setPasswordChangeModalShow(true);
+                  setEditDriverModalShow(false);
+                }}
+              >
+                {translate("Security")}
+              </Button>
               {CheckIsItAccessible("delete", "driver") && (
                 <Button
                   className="btn-outline"
@@ -1383,6 +1635,77 @@ function Drivers() {
             </Button>
           </Modal.Footer>
         </Modal>
+
+        {passwordChangeModalShow && (
+          <Modal
+            className="delete-location"
+            show={passwordChangeModalShow}
+            onHide={() => setPasswordChangeModalShow(false)}
+          >
+            <Modal.Header closeButton>
+              <Modal.Title>{translate("Change_Password")}</Modal.Title>
+            </Modal.Header>
+            <Modal.Body>
+              <Form.Group as={Col} className="mb-3">
+                <Form.Label>New Password</Form.Label>
+                <Form.Control
+                  type="password"
+                  id="exampleInputPassword1"
+                  placeholder="Password"
+                  onChange={(event) => handlePassowrdChange(event)}
+                />
+                {error && (
+                  <>
+                    <Form.Text className="password-instruction">
+                      {error}
+                    </Form.Text>
+                  </>
+                )}
+              </Form.Group>
+              <Form.Group as={Col} className="mb-3">
+                <Form.Label>Confirm New Password</Form.Label>
+                <Form.Control
+                  type="password"
+                  className="form-control"
+                  id="exampleInputPassword1"
+                  placeholder="Password"
+                  onChange={(event) => setCnfPassword(event.target.value)}
+                />
+              </Form.Group>
+            </Modal.Body>
+            <Modal.Footer>
+              <div className="model-footer-left">
+                <Button
+                  className="btn-fill"
+                  variant=""
+                  onClick={handleUpdatePasswordSubmit}
+                  style={{ marginRight: "10px" }}
+                >
+                  {translate("Update")}
+                </Button>
+                <Button
+                  className="btn-null"
+                  variant=""
+                  onClick={() => {
+                    setPasswordChangeModalShow(false);
+                  }}
+                >
+                  {translate("Cancel")}
+                </Button>
+              </div>
+              <div className="model-footer-right">
+                <Button
+                  variant=""
+                  className="btn-outline"
+                  onClick={() => dispatch(inviteDriver(DriverID))}
+                >
+                  {" "}
+                  {translate("Reset_Password")}
+                </Button>
+              </div>
+            </Modal.Footer>
+          </Modal>
+        )}
 
         <Modal
           className="delete-location"

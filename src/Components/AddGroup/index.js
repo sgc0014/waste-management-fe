@@ -9,6 +9,7 @@ import {
   saveLocationGroup,
   getLocationGroupsList,
   setInitialVal,
+  getAllLocationWithLimitedData,
 } from "../../Redux/Action/locationAction.js";
 
 import { CheckIsItAccessible } from "../../Helper.js";
@@ -18,7 +19,7 @@ import { translate } from "../../helpers/common";
 
 const AddGroup = (props) => {
   const { show, handleClose } = props;
-  const { allLocation, successAddLocationGroup } = useSelector(
+  const { Locations, successAddLocationGroup } = useSelector(
     (state) => state.locationReducer
   );
   const { allCustomer } = useSelector((state) => state.userReducer);
@@ -36,12 +37,8 @@ const AddGroup = (props) => {
   const [Customers, setCustomers] = useState([]);
 
   useEffect(() => {
-    let temp = [];
-    allLocation?.results?.forEach((data) => {
-      temp.push({ id: data.id, name: data.name, address: data.address });
-    });
-    setLocation(temp);
-  }, [allLocation]);
+    Locations.length>0 && setLocation(Locations);
+  }, [Locations]);
 
   useEffect(() => {
     let temp = [];
@@ -79,7 +76,7 @@ const AddGroup = (props) => {
   }, [successAddLocationGroup]);
 
   useEffect(() => {
-    dispatch(getLocationDetail());
+    Locations.length === 0 && dispatch(getAllLocationWithLimitedData());
     CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

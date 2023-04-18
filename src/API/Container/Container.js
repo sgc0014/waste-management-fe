@@ -63,3 +63,7 @@ export const getCustomer = async () => {
 export const getAllContainerUser = async () => {
   return await axios.get(`container/allUserOfContainer`);
 };
+
+export const getContainerLimited = async () => {
+  return await axios.get(`container/allContainersLimited/`);
+};

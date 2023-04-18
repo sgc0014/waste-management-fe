@@ -11,16 +11,25 @@ import {
   GET_ALL_CREATEDBY_OF_DRIVER_ERROR,
   GET_ALL_CREATEDBY_OF_DRIVER_SUCCESS,
   GET_ALL_DRIVER_REQUEST_FAIL,
+  ALL_DRIVER,
+  ADD_ALL_DRIVER,
+  REMOVE_ALL_DRIVER,
+  UPDATE_ALL_DRIVER,
+  RESET_CURRUNT_ACTION_DRIVER,
+  INVITE_DRIVER
 } from "../Action/types.js";
 
 const initialState = {
   AddedDriver: {},
   allDrivers: {},
+  Drivers: [],
   singleDriver: {},
   deletedDriver: {},
   updatedDriver: {},
   SuccessDeleteDriver: {},
-  getDriversListRequestFail: false
+  getDriversListRequestFail: false,
+  currentAction: "",
+  InviteDriver: {},
 };
 
 const driverReducer = (state = initialState, action) => {
@@ -97,23 +106,88 @@ const driverReducer = (state = initialState, action) => {
     case GET_ALL_CREATEDBY_OF_DRIVER_START:
       return {
         ...state,
-        createdByDriverLoading: true
-      }
+        createdByDriverLoading: true,
+      };
 
     case GET_ALL_CREATEDBY_OF_DRIVER_ERROR:
       return {
         ...state,
         createdByDriverLoading: false,
-        allCreatedByOfDriverError: action.allCreatedByOfDriverError
-      }
+        allCreatedByOfDriverError: action.allCreatedByOfDriverError,
+      };
 
     case GET_ALL_CREATEDBY_OF_DRIVER_SUCCESS:
       return {
         ...state,
         createdByDriverLoading: false,
         allCreatedByOfDriverError: null,
-        createdByOfDriverList: action.createdByOfDriverList
-      }
+        createdByOfDriverList: action.createdByOfDriverList,
+      };
+
+    case ALL_DRIVER: {
+      return {
+        ...state,
+        Drivers: action.payload?.results,
+      };
+    }
+
+    case ADD_ALL_DRIVER:
+      return {
+        ...state,
+        Drivers: [
+          ...state.Drivers,
+          ...[
+            {
+              id: action?.payload?.data?.id,
+              first_name: action?.payload?.data?.first_name,
+              last_name: action?.payload?.data?.last_name,
+            },
+          ],
+        ],
+      };
+
+    case REMOVE_ALL_DRIVER:
+      let updatedDriverData = [];
+      updatedDriverData = state.Drivers?.filter((item) => {
+        return item?.id !== action?.payload;
+      });
+      return {
+        ...state,
+        Drivers: updatedDriverData,
+      };
+
+    case UPDATE_ALL_DRIVER:
+      const newDriverValue = action.payload;
+      const newData = state.Drivers?.map((item) => {
+        if (item.id === newDriverValue.id)
+          return {
+            id: newDriverValue?.id,
+            first_name: newDriverValue?.first_name,
+            last_name: newDriverValue?.last_name,
+          };
+        else {
+          return item;
+        }
+      });
+      return {
+        ...state,
+        Drivers: newData,
+      };
+
+    case RESET_CURRUNT_ACTION_DRIVER : 
+      return {
+        ...state,
+        currentAction : ''
+      } 
+      
+    case INVITE_DRIVER:
+      return {
+        ...state,
+        InviteDriver: action.payload,
+      };
+
+
+
     default:
       return state;
   }

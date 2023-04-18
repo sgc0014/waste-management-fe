@@ -1350,3 +1350,17 @@ img.open-arrow {
   color: #7E8299;
   margin: 0;
 }
+
+.rotate-180 {
+  transform: rotate(180deg)
+}
+
+.arrow {
+  width: 17px;
+  display: block !important;
+  fill : #a1a5b7;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}

@@ -10,11 +10,13 @@ export default function DeleteAllContainerModal(props) {
     >
       <Modal.Header closeButton>
         {" "}
-        <Modal.Title>Delete Container</Modal.Title>
+        <Modal.Title>{translate("Delete_Container_Type")}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         {" "}
-        Are you sure you want to delete all selected Containers?{" "}
+        {translate(
+          "Are_you_sure_you_want_to_delete_all_selected_Containers_Type?"
+        )}{" "}
       </Modal.Body>
       <Modal.Footer>
         <Button

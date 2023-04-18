@@ -58,7 +58,7 @@ import { SuccessCSV } from "../../Components/CSV/SuccessCSV.js";
 import { ErrorCSV } from "../../Components/CSV/ErrorCSV.js";
 import { CSVModule } from "../../Components/CSV/CSVModule.js";
 import { translate } from "../../helpers/common.js";
-
+import { Arrow } from "../../Components/Arrow.js"
 let PageSize = 10;
 
 function Location() {
@@ -76,6 +76,7 @@ function Location() {
   } = useSelector((state) => state.locationReducer);
 
   const [typeModalStatus, setTypeModalStatus] = useState(false);
+  const [orderByAsc, setOrderByAsc] = useState(false);
   const [visibilityAddLocationModel, setVisibilityAddLocationModel] =
     useState(false);
 
@@ -469,7 +470,7 @@ function Location() {
   useEffect(() => {
     if (successSelectedDeleteLocation === 204) {
       toast.success(translate("Location_deleted_successfully"));
-      dispatch(getLocationDetail(1, PageSize, "", ""));
+      dispatch(getLocationDetail(1, PageSize, "", "",orderByAsc));
       handleMultipleDeleteModalClose();
       clearAllCheckbox();
       dispatch(setInitialVal());
@@ -479,7 +480,7 @@ function Location() {
   const handlePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page);
-      dispatch(getLocationDetail(page, PageSize, queryString, searchString));
+      dispatch(getLocationDetail(page, PageSize, queryString, searchString,orderByAsc));
     }
   };
 
@@ -490,6 +491,11 @@ function Location() {
       setFilterModal(false);
     }
   };
+
+  const onSortByClick = () => {
+    setOrderByAsc(!orderByAsc);
+    dispatch(getLocationDetail(1, PageSize, queryString, debouncedSearch,!orderByAsc));
+  }
 
   return (
     <LayoutContainer>
@@ -714,8 +720,7 @@ function Location() {
                         )}
                         <th>{translate("DESCRIPTION_(OPTIONAL)")}</th>
                         <th>{translate("CREATED_BY")}</th>
-                        <th>{translate("CREATED_AT")}</th>
-                        <th>{translate("Actions")}</th>
+                        <th><span style={{display:'flex'}} className="cursor-pointer" onClick={onSortByClick} >{translate("CREATED_AT")}<Arrow  rotate={orderByAsc} /></span></th>
                       </tr>
                     </thead>
                     <tbody>

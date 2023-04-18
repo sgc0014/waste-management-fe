@@ -136,25 +136,25 @@ export const validateLocationTypeDetails = (locationTypeDetailsProps = {}) => {
   return true;
 };
 
-export const  validateCityDetails = (cityProps) => {
-    const { CityName, PolygonCoordinates, tempCustomers } = cityProps;
-    if (CityName === "") {
-      toast.error("Please enter city name");
-      return false;
-    }
-    if (PolygonCoordinates.length === 0) {
-      toast.error("Please enter valid city name");
-      return false;
-    }
-    if (
-      CheckIsItAccessible("assignCustomer", "customer") &&
-      tempCustomers.length === 0
-    ) {
-      toast.error("Please select customer");
-      return false;
-    }
-    return true;
-  };
+export const validateCityDetails = (cityProps) => {
+  const { CityName, PolygonCoordinates, tempCustomers } = cityProps;
+  if (CityName === "") {
+    toast.error("Please enter city name");
+    return false;
+  }
+  if (PolygonCoordinates.length === 0) {
+    toast.error("Please enter valid city name");
+    return false;
+  }
+  if (
+    CheckIsItAccessible("assignCustomer", "customer") &&
+    tempCustomers.length === 0
+  ) {
+    toast.error("Please select customer");
+    return false;
+  }
+  return true;
+};
 
 export const validateContainerTypeDetails = (containerTypeProps) => {
   const {
@@ -163,11 +163,17 @@ export const validateContainerTypeDetails = (containerTypeProps) => {
     // capacity,
     // container_manufacturer,
     container_height,
+    collection_cost,
+    currency,
     // container_volume,
     // container_weight,
   } = containerTypeProps;
   if (name === "") {
     toast.error("Please enter container type name");
+    return false;
+  }
+  if (collection_cost && !currency) {
+    toast.error("Please select currency");
     return false;
   }
   // if (!position || position.length === 0) {
@@ -196,16 +202,19 @@ export const validateContainerTypeDetails = (containerTypeProps) => {
   //   toast.error("Please enter container weight");
   //   return false;
   // }
-  
+
   return true;
 };
 
-
 export const validateContainerDetails = (containerProps) => {
   const {
+    container_name,
     container_id,
     sensor_id,
     container_type,
+    collection_cost,
+    currency,
+    full_alarm,
     // city,
     // zone,
     // location,
@@ -213,7 +222,12 @@ export const validateContainerDetails = (containerProps) => {
     // address,
     // collection_day,
   } = containerProps;
-  if (container_id === "") {
+  
+  if (!container_name) {
+    toast.error("Please enter container name");
+    return false;
+  }
+  if (!container_id) {
     toast.error("Please enter container ID");
     return false;
   }
@@ -221,8 +235,21 @@ export const validateContainerDetails = (containerProps) => {
     toast.error("Please select container type");
     return false;
   }
-  if (sensor_id === "") {
+  if (!sensor_id) {
     toast.error("Please enter container sensor ID");
+    return false;
+  }
+  if (collection_cost && !currency) {
+    toast.error("Please select currency");
+    return false;
+  }
+  if (!full_alarm) {
+    toast.error("Please enter full alarm");
+    return false;
+  }
+
+  if (parseInt(full_alarm) < 0 || parseInt(full_alarm) > 100) {
+    toast.error("Please enter valid value from (0-100)");
     return false;
   }
   // if (!waste_fraction) {
@@ -233,7 +260,7 @@ export const validateContainerDetails = (containerProps) => {
   //   toast.error("Please select any one from city or zone");
   //   return false;
   // }
-  
+
   // if (address === "") {
   //   toast.error("Please enter container map");
   //   return false;
@@ -248,6 +275,40 @@ export const validateContainerDetails = (containerProps) => {
   //   toast.error("Please select container location");
   //   return false;
   // }
+
+  return true;
+};
+
+export const validateContainerGroupDetails = (containerGroupProps) => {
+  const { name, work_plan, collection_cost, currency, full_alarm } =
+    containerGroupProps;
+  
+  if (name === "") {
+    toast.error("Please enter container group name");
+    return false;
+  }
+
+  if (collection_cost && !currency) {
+    toast.error("Please select currency");
+    return false;
+  }
+
+  if (!full_alarm) {
+    toast.error("Please enter full alarm");
+    return false;
+  }
+
+  if (parseInt(full_alarm) < 0 || parseInt(full_alarm) > 100) {
+    toast.error("Please enter valid value from (0-100)");
+    return false;
+  }
+  
+  if (work_plan.length === 0) {
+    toast.error("Please select work plan");
+    return false;
+  }
+
+  
 
   return true;
 };
