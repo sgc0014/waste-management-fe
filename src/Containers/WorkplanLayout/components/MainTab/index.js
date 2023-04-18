@@ -84,8 +84,9 @@ function MainTab({ toggleExpand, expand,
     }))
   }
   const clickAwayHandler = (e) => {
-    console.log(e, e?.target?.parentElement.id)
-    if (e?.target?.parentElement.id === 'assign' || e.target.id === 'assign') {
+    if (e && (e?.target?.parentElement.id === 'assign' || e.target.id === 'assign')) {
+      console.log(e, e?.target?.parentElement.id)
+
       return
     }
     setOpen(false)

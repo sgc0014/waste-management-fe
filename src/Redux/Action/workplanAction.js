@@ -490,7 +490,8 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         "containers_quote": workplanState?.containers_quote,
         "name": workplanState?.name ?? 'Workplan ' + workplanState?.workplanList.length,
         "type": workplanState?.type ?? "truck",
-        bestRoute: workplanState.bestRoute ?? false
+        bestRoute: workplanState.bestRoute ?? false,
+        
 
       });
       dispatch(saveWorkplanSuccess(data))
