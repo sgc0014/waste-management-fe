@@ -456,9 +456,9 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
     const workplanState = getState().workplanReducer;
     const authState = getState().authReducer;
 
-    const getSensorId = (array = []) => {
-      return uniq(workplanState?.containersData.filter(el => array.includes(el?.container_id)).map(data => {
-        return data?.sensor_id
+    const getUniqIdFromContainer = (array = []) => {
+      return (workplanState?.containersData.filter(el => array.includes(el?.container_id)).map(data => {
+        return data?.id
       }))
     }
     const finalWorkplan = !!workplanState?.selectedContainers.length
@@ -466,7 +466,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       : undefined;
 
     const finalSensorId = !!workplanState?.selectedContainers.length
-      ? getSensorId(workplanState?.selectedContainers).reduce((f, s) => `${f},${s}`)
+      ? getUniqIdFromContainer(workplanState?.selectedContainers).reduce((f, s) => `${f},${s}`)
       : undefined;
 
     const finalZone = !!workplanState?.selectedZone.length
@@ -488,7 +488,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       const { data } = await axios.post(`/api/work_plan/create`, {
         user_id: authState?.AuthData?.user_id ?? undefined,
         "container_id": finalWorkplan ? finalWorkplan : undefined,
-        "sensor_id": finalSensorId ? finalSensorId : undefined,
+        "container_unique_id": finalSensorId ? finalSensorId : undefined,
         "zone_list": finalZone ? finalZone : undefined,
         "city_list": finalCity ? finalCity : undefined,
         "vehicle_list": finalVehicle ? finalVehicle : undefined,
