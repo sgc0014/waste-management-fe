@@ -426,7 +426,7 @@ export default function Index() {
 
           let final = await Promise.all(responses);
 
-          const finalVechile = final.map(el => el?.data)
+          const finalVechile = final.map(el => el?.data.data[0])
           console.log('data==>', finalVechile)
 
           if (newVechiles.length === 0) {
@@ -1016,14 +1016,13 @@ export default function Index() {
                   ))
 
                 }
-
                 {
                   newVechiles &&
-                  newVechiles?.filter(el => el?.device_gps_data && el?.show).map((mark) => {
+                  newVechiles?.filter(el => el?.latitude && el?.show).map((mark) => {
                     return (
                       <VechileMarker
-                        lat={mark?.device_gps_data[0].latitude}
-                        lng={mark?.device_gps_data[0].longitude}
+                        lat={mark?.latitude}
+                        lng={mark?.longitude}
                         data={mark}
                         handleClick={(name) => {
                           handleVehicleClick(name)
@@ -1084,11 +1083,12 @@ export default function Index() {
 
                   {
                     newVechiles &&
-                    newVechiles?.filter(el => el?.device_gps_data && el?.show).map((mark) => {
+                    newVechiles?.filter(el => el?.latitude && el?.show).map((mark) => {
+
                       return (
                         <VechileMarker
-                          lat={mark?.device_gps_data[0].latitude}
-                          lng={mark?.device_gps_data[0].longitude}
+                          lat={mark?.latitude}
+                          lng={mark?.longitude}
                           data={mark}
                           handleClick={(name) => {
                             handleVehicleClick(name)
