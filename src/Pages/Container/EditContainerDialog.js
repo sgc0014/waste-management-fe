@@ -396,7 +396,7 @@ export const EditContainerDialog = (props) => {
                         className="form-control"
                         value={form?.full_alarm}
                         onChange={(e) =>
-                          onHandleChange(e.target.name, e.target.value)
+                          onHandleChange(e.target.name, Number.parseFloat(e.target.value))
                         }
                       />
                     </div>
