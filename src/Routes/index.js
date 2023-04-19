@@ -8,7 +8,7 @@ import { fetchDefaultData as fetchMapDefaultData } from '../Redux/Action/mapActi
 import { fetchDefaultData as fetchWorkplanDefaultData } from '../Redux/Action/workplanAction';
 import { onFetchDriverContainer } from '../Redux/Action/workplanDriverAction';
 
-
+import Dashboard from "../Pages/Dashboard1.1"
 import useSetFilterFromQuery from '../hooks/useSetFilterFromQuery';
 import { PrivateRoute } from './PrivateRoutes';
 import { PublicRoute } from './PublicRoutes';
@@ -58,7 +58,6 @@ const Cities = loadable(() => import('../Pages/Cities'));
 const Contracts = loadable(() => import('../Pages/Contracts'));
 const Customers = loadable(() => import('../Pages/Customers'));
 const Customertypes = loadable(() => import('../Pages/Customertypes'));
-const Dashboard = loadable(() => import('../Pages/Dashboard1.1'));
 const MapDashboard = loadable(() => import('../Pages/MapFilter'));
 const Drivers = loadable(() => import('../Pages/Drivers'));
 const Location = loadable(() => import('../Pages/Location'));
