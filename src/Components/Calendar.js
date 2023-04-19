@@ -1,4 +1,4 @@
-import { Button, ClickAwayListener, Grow, Paper, Popper } from '@mui/material'
+import { Button, ClickAwayListener, Grow, Paper, Popover, Popper } from '@mui/material'
 import { Box } from '@mui/system'
 import React from 'react'
 import Calendar from '../Containers/WorkplanLayout/components/MainTab/components/Calendar';
@@ -30,45 +30,30 @@ function CalendarComponent({ }) {
 
       <ClickAwayListener onClickAway={handleClose}>
 
-        <Popper
-          placement="bottom-end"
-          onClose={handleClose}
+        <Popover
+
+          disableEnforceFocus
           open={open}
           anchorEl={anchorEl}
-          role={undefined}
-          transition
-          disablePortal={false}
-          style={{ zIndex: 1200, paddingTop: '17px' }}
-
-          modifiers={{
-            flip: {
-              enabled: true
-            },
-            preventOverflow: {
-              enabled: true,
-              boundariesElement: 'scrollParent'
-            }
+          onClose={handleClose}
+          anchorOrigin={{
+            vertical: 'bottom',
+            horizontal: 'left',
           }}
-          disableEnforceFocus
         >
-          {({ TransitionProps, placement }) => (
-            <Grow
-              {...TransitionProps}
 
-            >
-              <Box
-                component={Paper}
-                p={'20px'}
-                sx={{ borderRadius: '30px' }}
-                width={'860px'}
-                boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}
-              >
-                <Calendar />
+          <Box
+            component={Paper}
+            p={'20px'}
+            sx={{ borderRadius: '30px' }}
+            width={'860px'}
+            boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}
+          >
+            <Calendar />
 
-              </Box>
-            </Grow>
-          )}
-        </Popper>
+          </Box>
+
+        </Popover>
       </ClickAwayListener>
 
     </div>
