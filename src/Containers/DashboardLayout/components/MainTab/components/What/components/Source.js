@@ -4,11 +4,12 @@ import {
 } from '@mui/material'
 import { Box } from '@mui/system'
 import React, { useState } from 'react'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 
 import ResetButton from '../../ResetButton'
 import CollapseList from './CollapseList'
 import { translate } from '../../../../../../../helpers/common'
+import { setAllFilter } from '../../../../../../../Redux/Action/filterAction'
 
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: prop => prop !== 'active'
@@ -36,6 +37,7 @@ const SourceComponent = ({
   stateVehicleGroup, setStateVehicleGroup,
   stateContainerGroup, setStateContainerGroup,
 }) => {
+  const dispatch = useDispatch()
   const { vechiles, containers, containerGroupOptions } = useSelector(state => state.filterReducer)
 
   const [enableTab, setEnableTab] = useState(null)
@@ -73,6 +75,19 @@ const SourceComponent = ({
     setStateDashboardType(type)
   }
 
+  const handleSelectAll = (type) => {
+    if (type === 'container' && stateSelectedContainer.length !== containers.length) {
+      setSelectedContainer(containers.map(el => el?.name ?? el))
+
+      dispatch(setAllFilter({
+        selectedContainers: containers.map(el => el?.name ?? el),
+      }))
+    } else {
+      setSelectedContainer([])
+
+    }
+  }
+
   return (
     <Box>
       <CollapseList
@@ -88,6 +103,7 @@ const SourceComponent = ({
         parentSelected={stateDashboardType === 'truck'}
         activeTab={'vehicle'}
 
+
       />
       <CollapseList
         selectedData={stateSelectedContainer}
@@ -102,6 +118,7 @@ const SourceComponent = ({
         parentSelected={stateDashboardType === 'container'}
         activeTab={'container'}
 
+        handleSelectAll={() => handleSelectAll('container')}
 
       />
       <CollapseList
