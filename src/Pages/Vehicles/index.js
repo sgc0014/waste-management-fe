@@ -1048,7 +1048,7 @@ function Vehicles() {
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>{translate("Link_Location")} </Form.Label>
                           <CustomMultiSelect
-                            options={allLocationByCustomer}
+                            options={Locations}
                             displayValue="name"
                             selectedValues={VehicleLocation}
                             onSelect={(data) => setVehicleLocation(data)}
@@ -1103,7 +1103,9 @@ function Vehicles() {
                                     type="number"
                                     value={hourlyCost}
                                     onChange={(e) => {
-                                      setHourlyCost(Number.parseFloat(e.target.value));
+                                      setHourlyCost(
+                                        Number.parseFloat(e.target.value)
+                                      );
                                     }}
                                   />
                                 </Col>
