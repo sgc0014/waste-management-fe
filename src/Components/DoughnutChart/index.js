@@ -137,52 +137,49 @@ export default function CardOverview({
 
     if (dataObj && dataObj?.categoryLabel) {
       let label = dataObj?.categoryLabel;
-      dispatch(onClickChart(label, name, false, true));
+      if (specialDateMode) {
 
-      // if (specialDateMode) {
+        dispatch(setAllFilter({
+          selectedDate: {
+            name: 'Exact Dates',
+            dateFrom: label,
+            dateTo: label
+          },
+          dateMode: false
 
-      //   dispatch(setAllFilter({
-      //     selectedDate: {
-      //       name: 'Exact Dates',
-      //       dateFrom: label,
-      //       dateTo: label
-      //     },
-      //     dateMode: false
-
-      //   }))
-      //   dispatch(filterStart())
+        }))
+        dispatch(filterStart())
 
 
-      // } else if (containerGroupMode) {
-      //   handleClickGroup(label)
-      //   dispatch(setAllFilter({
-      //     selectedContainerGroup: [label]
-      //   }))
-      //   dispatch(filterStart())
+      } else if (containerGroupMode) {
+        handleClickGroup(label)
+        dispatch(setAllFilter({
+          selectedContainerGroup: [label]
+        }))
+        dispatch(filterStart())
 
-      // } else if (categoryMode) {
-      //   handleClickCategory(label)
-      //   dispatch(setAllFilter({
+      } else if (categoryMode) {
+        handleClickCategory(label)
+        dispatch(setAllFilter({
 
-      //     dateMode: false
+          dateMode: false
 
-      //   }))
-      // }
-      // else if (dataMode) {
-      //   handleDataModeClick()
-      // }
-      // else {
+        }))
+      }
+      else if (dataMode) {
+        handleDataModeClick()
+      }
+      else {
 
-      //   dispatch(onClickChart(label, name, false, true));
-      // }
+        dispatch(onClickChart(label, name, false, true));
+      }
     }
 
 
   };
   console.log('chartClickEvent', name, data)
   return (
-    <Card sx={{ maxWidth: 345, position: 'relative', minHeight: '413px' }} key={`${total} ${group_by?.name} 
-     ${dashboardType} ${!!data.length ? data[0]?.label : 'null'}`}>
+    <Card sx={{ maxWidth: 345, position: 'relative', minHeight: '413px' }} key={`${total} ${group_by?.name} ${specialDateMode} ${categoryMode} ${dataMode} ${containerGroupMode} ${selectedCategory} ${selectedGroup} ${dashboardType} ${!!data.length ? data[0]?.label : 'null'}`}>
       <CardContent>
         <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
           {title}
@@ -219,8 +216,7 @@ export default function CardOverview({
             "plotBorderColor": '#fff',
             showLabels: '0',
             showValues: '0',
-            // plotToolText: specialDateMode ? '$label' : '$label, $dataValue <br> $percentValue of total'
-            plotToolText: '$label, $dataValue <br> $percentValue of total'
+            plotToolText: specialDateMode ? '$label' : '$label, $dataValue <br> $percentValue of total'
           },
           data: data
         }}
