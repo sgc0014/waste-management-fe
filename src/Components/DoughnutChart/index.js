@@ -133,9 +133,9 @@ export default function CardOverview({
     dispatch(filterStart());
   };
   const chartClickEvent = (eventObj, dataObj) => {
-    console.log('dataObj', dataObj, 'eventObj', eventObj)
-    if (dataObj && dataObj?.categoryLabel) {
-      let label = dataObj?.categoryLabel;
+    console.log(eventObj)
+    if (eventObj && eventObj?.categoryLabel) {
+      let label = eventObj?.categoryLabel;
       if (specialDateMode) {
 
         dispatch(setAllFilter({
