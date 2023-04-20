@@ -132,41 +132,43 @@ export default function CardOverview({
     dispatch(filterStart());
   };
   const chartClickEvent = (eventObj, dataObj) => {
-    let label = dataObj?.categoryLabel;
-    console.log('label', label, categoryMode)
-    if (specialDateMode) {
-      dispatch(setAllFilter({
-        selectedDate: {
-          name: 'Exact Dates',
-          dateFrom: label,
-          dateTo: label
-        },
-        dateMode: false
+    console.log('click triggered')
 
-      }))
-      dispatch(filterStart())
-    } else if (containerGroupMode) {
-      handleClickGroup(label)
-      dispatch(setAllFilter({
-        selectedContainerGroup: [label]
-      }))
-      dispatch(filterStart())
+    // let label = dataObj?.categoryLabel;
+    // console.log('label', label, categoryMode)
+    // if (specialDateMode) {
+    //   dispatch(setAllFilter({
+    //     selectedDate: {
+    //       name: 'Exact Dates',
+    //       dateFrom: label,
+    //       dateTo: label
+    //     },
+    //     dateMode: false
 
-    } else if (categoryMode) {
-      handleClickCategory(label)
-      dispatch(setAllFilter({
+    //   }))
+    //   dispatch(filterStart())
+    // } else if (containerGroupMode) {
+    //   handleClickGroup(label)
+    //   dispatch(setAllFilter({
+    //     selectedContainerGroup: [label]
+    //   }))
+    //   dispatch(filterStart())
 
-        dateMode: false
+    // } else if (categoryMode) {
+    //   handleClickCategory(label)
+    //   dispatch(setAllFilter({
 
-      }))
-    }
-    else if (dataMode) {
-      handleDataModeClick()
-    }
-    else {
+    //     dateMode: false
 
-      dispatch(onClickChart(label, name, false, true));
-    }
+    //   }))
+    // }
+    // else if (dataMode) {
+    //   handleDataModeClick()
+    // }
+    // else {
+
+    //   dispatch(onClickChart(label, name, false, true));
+    // }
 
   };
   console.log('chartClickEvent', name, data)
