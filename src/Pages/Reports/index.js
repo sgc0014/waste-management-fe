@@ -1,6 +1,6 @@
 import React from 'react'
 import { useSelector } from 'react-redux'
-import ContainerReport from './components/containerReport'
+import ContainerReport from './components/Container/containerReport'
 import TruckReport from './components/truckReport'
 
 function Report() {

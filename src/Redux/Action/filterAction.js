@@ -25,6 +25,7 @@ import {
   FETCH_MARKER_START,
   FETCH_MORE_WASTE_BIN,
   FETCH_ZONE_POLYGON,
+  FILTER_CONTAINER_REPORT_SUCCESS,
   FILTER_FAIL,
   FILTER_REPORT_FAIL,
   FILTER_REPORT_START,
@@ -690,7 +691,7 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
         : !!containers.length
           ? getSensorId(containers).reduce((f, s) => `${f}','${s}`)
           : undefined;
- 
+
 
 
   const finalVolume = !!selectContainerWeightOptions.length
@@ -1158,7 +1159,7 @@ export const filterReport =
 
       dispatch(filterReportStart());
 
-      const { reportsData, dashboardType } = filterState;
+      const { reportsData, dashboardType, containerReport } = filterState;
 
       try {
         const queryParams = filterQueryParams(authState, filterState);
@@ -1299,41 +1300,144 @@ export const filterReport =
 
 
         } else {
-          let detailed = {
-            count: 0,
-            data: [],
-            page: 1,
-            limit: 10
-          }
-          let detailedResponse = {}
-          detailedResponse = await axios.post(`/api/container/main_report`, {
+          if (type === 'All' || type === "detailed") {
 
-            page: page ?? reportsData.page,
-            offset: offset ?? reportsData.limit,
-            order,
-            sort: 'HEIGHT',
+            let detailed = {
+              count: 0,
+              data: [],
+              page: 1,
+              limit: 10
+            }
+            let detailedResponse = {}
+            detailedResponse = await axios.post(`/api/container/details_report`, {
 
-          });
-          detailed = {
-            count: detailedResponse.data.count,
-            data: detailedResponse.data.data,
-            page: page ?? reportsData.page,
-            limit: offset ?? reportsData.limit,
-            order,
-            sort,
-            cid: authState?.AuthData?.user_id ?? undefined
+              page: page ?? reportsData.page,
+              offset: offset ?? reportsData.limit,
+              order,
+              sort: 'CREATED_AT',
 
-          }
-          dispatch(
-            setAllFilter({
-              containerReport: {
+            });
+            detailed = {
+              count: detailedResponse.data.total_count,
+              data: detailedResponse.data.data,
+              page: page ?? reportsData.page,
+              limit: offset ?? reportsData.limit,
+              order,
+              sort,
+              cid: authState?.AuthData?.user_id ?? undefined
+
+            }
+            dispatch(
+              filterContainerReportSuccess({
                 detailed
-              },
-              loading: false
-            })
-          );
-        }
+              }
+              )
+            );
+          }
+          if (type === 'All' || type === "main") {
 
+            let main = {
+              count: 0,
+              data: [],
+              page: 1,
+              limit: 10
+            }
+            let mainResponse = {}
+            mainResponse = await axios.post(`/api/container/main_report`, {
+
+              page: page ?? reportsData.page,
+              offset: offset ?? reportsData.limit,
+              order,
+              sort: 'CREATED_AT',
+
+            });
+            main = {
+              count: mainResponse.data.total_count,
+              data: mainResponse.data.data,
+              page: page ?? reportsData.page,
+              limit: offset ?? reportsData.limit,
+              order,
+              sort,
+              cid: authState?.AuthData?.user_id ?? undefined
+
+            }
+            dispatch(
+              filterContainerReportSuccess({
+                main
+              }
+              )
+            );
+          }
+          if (type === 'All' || type === "summaryCity") {
+
+            let summaryCity = {
+              count: 0,
+              data: [],
+              page: 1,
+              limit: 10
+            }
+            let summaryCityResponse = {}
+            summaryCityResponse = await axios.post(`/api/container/summary_city_vehicle_report`, {
+
+              page: page ?? reportsData.page,
+              offset: offset ?? reportsData.limit,
+              order,
+              sort: 'CREATED_AT',
+
+            });
+            summaryCity = {
+              count: summaryCityResponse.data.total_count,
+              data: summaryCityResponse.data.data,
+              page: page ?? reportsData.page,
+              limit: offset ?? reportsData.limit,
+              order,
+              sort,
+              cid: authState?.AuthData?.user_id ?? undefined
+
+            }
+            dispatch(
+              filterContainerReportSuccess({
+                summaryCity
+              }
+              )
+            );
+          }
+          if (type === 'All' || type === "summaryWorkplan") {
+
+            let summaryWorkplan = {
+              count: 0,
+              data: [],
+              page: 1,
+              limit: 10
+            }
+            let summaryWorkplanResponse = {}
+            summaryWorkplanResponse = await axios.post(`/api/container/summary_workplan_report`, {
+
+              page: page ?? reportsData.page,
+              offset: offset ?? reportsData.limit,
+              order,
+              sort: 'CREATED_AT',
+
+            });
+            summaryWorkplan = {
+              count: summaryWorkplanResponse.data.total_count,
+              data: summaryWorkplanResponse.data.data,
+              page: page ?? reportsData.page,
+              limit: offset ?? reportsData.limit,
+              order,
+              sort,
+              cid: authState?.AuthData?.user_id ?? undefined
+
+            }
+            dispatch(
+              filterContainerReportSuccess({
+                summaryWorkplan
+              }
+              )
+            );
+          }
+        }
+       
       } catch (error) {
         console.log('error', error);
         dispatch(filterReportFail());
@@ -1350,6 +1454,9 @@ export const filterReportStart = () => {
 
 export const filterReportSuccess = (updatedDriver) => {
   return { type: FILTER_REPORT_SUCCESS, payload: updatedDriver };
+};
+export const filterContainerReportSuccess = (updatedDriver) => {
+  return { type: FILTER_CONTAINER_REPORT_SUCCESS, payload: updatedDriver };
 };
 
 export const filterReportFail = (updatedDriver) => {

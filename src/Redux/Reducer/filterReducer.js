@@ -26,6 +26,7 @@ import {
   FETCH_VSS_DATA_START,
   FETCH_VSS_DATA_SUCCESS,
   FETCH_ZONE_POLYGON,
+  FILTER_CONTAINER_REPORT_SUCCESS,
   FILTER_FAIL,
   FILTER_REPORT_FAIL,
   FILTER_REPORT_START,
@@ -416,6 +417,24 @@ const initialState = {
       data: [],
       page: 1,
       limit: 10
+    },
+    main: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10
+    },
+    summaryCity: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10
+    },
+    summaryWorkplan: {
+      count: 0,
+      data: [],
+      page: 1,
+      limit: 10
     }
   },
   show_only_pickup_reason: [],
@@ -479,6 +498,15 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         reportsData: {
           ...state.reportsData,
+          ...action.payload
+        },
+        loading: false
+      };
+    case FILTER_CONTAINER_REPORT_SUCCESS:
+      return {
+        ...state,
+        containerReport: {
+          ...state.containerReport,
           ...action.payload
         },
         loading: false
