@@ -10,7 +10,7 @@ import axiosConfig from 'axios';
 
 
 import {
-  Circle, GoogleMap, InfoWindow, Marker, Polygon, Polyline, useJsApiLoader
+  Circle, GoogleMap, InfoWindow, InfoWindowF, Marker, Polygon, Polyline, useJsApiLoader
 } from '@react-google-maps/api';
 
 
@@ -19,7 +19,7 @@ import '../custom.css';
 
 
 // import Test from '../../../../assets/images/Marker.png';
-import { CircularProgress } from '@mui/material';
+import { Autocomplete, Button, CircularProgress, TextField } from '@mui/material';
 import { orderBy } from 'lodash';
 import moment from 'moment';
 import { fetchVssPlateDataFail, fetchVssPlateDataStart, fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
@@ -108,8 +108,9 @@ const CustomMarker = (props) => {
   );
 };
 const ContainerMarker = (props) => {
+  const { lat, lng, data, handleClickContainer, selectedContainer, workplanList } = props;
 
-  const { lat, lng, } = props;
+  const [selectedWorkplan, setSelectedWorkplan] = React.useState(null)
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
   const svg = `
   <svg width="30" height="40" viewBox="0 0 59 80" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -127,8 +128,12 @@ const ContainerMarker = (props) => {
   
 
   `
+  const handleClick = (e) => {
+    console.log(' click', e);
 
+    handleClickContainer(data?.container_id)
 
+  }
   return (
     <Marker
       position={{ lat, lng }}
@@ -138,7 +143,52 @@ const ContainerMarker = (props) => {
         fillColor: '#EB00FF',
       }
       }
+      onClick={handleClick}
     >
+      {selectedContainer === data?.container_id && <InfoWindowF
+        visible={selectedContainer === data?.container_id}
+        onCloseClick={() => {
+          handleClickContainer(null)
+        }}
+        position={{ lat, lng }}
+      >
+        <Box textAlign={'start'}>
+          <Typography sx={{ fontSize: '15px', fontWeight: 400 }} variant='h5'>Add <Typography component="span" color="purple"> {selectedContainer}</Typography> <br /> to workplan </Typography>
+          <Box textAlign="left" mt={'10px'}>
+            <Box pb={'5px'}>
+
+              <Typography fontSize='small'>Select Workplan</Typography>
+            </Box>
+            <Autocomplete
+              disablePortal
+              id="combo-box-demo"
+              options={workplanList}
+              selectedWorkplan={selectedWorkplan}
+              getOptionLabel={(option) => option.name}
+              sx={{ width: 200, borderRadius: '7px', }}
+              onChange={(e, value) => {
+                console.log('value', value)
+                setSelectedWorkplan(value)
+
+              }}
+              renderInput={(params) => <TextField {...params} placeholder="Search" size="small" />}
+            />
+            <Box mt={'10px'}>
+              <Button size='small' fullWidth variant="contained" color="info" >
+                Execute Now
+              </Button>
+            </Box>
+            <Box mt={'10px'}>
+
+              <Button size='small' fullWidth variant="contained" color="primary" >
+                Execute Next
+              </Button>
+            </Box>
+          </Box>
+        </Box>
+
+
+      </InfoWindowF>}
     </Marker>
   );
 };
@@ -323,6 +373,9 @@ export default function Index() {
   const [polygons, setPolygon] = React.useState([]);
 
   const [token, setToken] = React.useState(null);
+
+  const [selectedContainer, setSelectedContainer] = React.useState(null);
+
 
 
   const { containersData } = useSelector((state) => state.filterReducer);
@@ -904,7 +957,14 @@ export default function Index() {
 
 
   };
+
+  const handleClickContainer = (id) => {
+    setSelectedContainer(id)
+  }
   console.log('mapSelectedCity', mapSelectedCity)
+
+  const { workplanList } = useSelector((state) => state.workplanReducer)
+
   return (
     <Card >
       <Header
@@ -1107,6 +1167,9 @@ export default function Index() {
                           lat={mark?.latitude}
                           lng={mark?.longitude}
                           data={mark}
+                          handleClickContainer={handleClickContainer}
+                          selectedContainer={selectedContainer}
+                          workplanList={workplanList}
                         />
                       );
                     })
