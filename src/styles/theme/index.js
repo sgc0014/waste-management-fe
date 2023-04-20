@@ -65,7 +65,7 @@ export const appTheme = createTheme({
     MuiDivider: {
       styleOverrides: {
         root: ({ ownerState }) => ({
-          borderColor: '#EFF2F5',
+          borderColor: '#b2b3b5',
           borderRadius: '6.17px',
           borderwidth: '1px'
         })

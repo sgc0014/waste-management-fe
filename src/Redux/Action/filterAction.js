@@ -653,15 +653,11 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
 
   const finalCity = !!selectedCity.length
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
-    : !!destinations.length
-      ? destinations.reduce((f, s) => `${f}','${s}`)
-      : undefined;
+    : undefined
 
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
-    : !!vechiles.length
-      ? vechiles.reduce((f, s) => `${f}','${s}`)
-      : undefined;
+    : undefined
 
   const getSensorId = (array = []) => {
     return containersData.filter(el => array.includes(el?.container_id)).map(data => {
@@ -688,9 +684,7 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
       :
       !!selectedContainers.length
         ? getSensorId(selectedContainers).reduce((f, s) => `${f}','${s}`)
-        : !!containers.length
-          ? getSensorId(containers).reduce((f, s) => `${f}','${s}`)
-          : undefined;
+        : undefined
 
 
 
@@ -705,9 +699,7 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
     : undefined;
   const finalContainerType = !!selectContainerTypeOptions.length
     ? selectContainerTypeOptions.reduce((f, s) => `${f}','${s}`)
-    : !!containerTypeOptions.length
-      ? containerTypeOptions.map(el => el?.name).reduce((f, s) => `${f}','${s}`)
-      : undefined;
+    : undefined;
 
   const finalPickup = !!selectPickup.length
     ? selectPickup.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
@@ -732,7 +724,7 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
     total_volume: finalVolume ? "'" + finalVolume + "'" : undefined,
     capacity: finalCapacity ? "'" + finalCapacity + "'" : undefined,
     // collect_not_collect: finalContainerType ? "'" + finalContainerType + "'" : undefined,
-    container_type: finalContainerType ? "'" + finalContainerType + "'" : "'" + 'SAGAR_TYPE' + "'",
+    container_type: finalContainerType ? "'" + finalContainerType + "'" : undefined,
     status: finalStatus ? "'" + finalStatus + "'" : undefined,
     // group_by: group_by ? group_by?.value : undefined,
     finalPickup: finalPickup ? "'" + finalPickup + "'" : undefined,
@@ -1437,7 +1429,7 @@ export const filterReport =
             );
           }
         }
-       
+
       } catch (error) {
         console.log('error', error);
         dispatch(filterReportFail());
