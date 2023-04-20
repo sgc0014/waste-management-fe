@@ -3,11 +3,11 @@ import { Table, TableBody, TableContainer, TablePagination } from '@mui/material
 import { uniq } from 'lodash';
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux';
-import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from './truckReport';
-import { translate } from '../../../helpers/common';
-import { filterReport } from '../../../Redux/Action/filterAction';
+import { EnhancedTableHead, EnhancedTableToolbar, TreeTable } from './containerReport';
+import { translate } from '../../../../helpers/common';
+import { filterReport } from '../../../../Redux/Action/filterAction';
 
-function DetailedReport({
+function SummaryWorkplanReport({
   tabValue,
   setTabValue, }) {
   const [order, setOrder] = React.useState('desc');
@@ -33,7 +33,7 @@ function DetailedReport({
     selectBinSizeOptions,
     selectedCapacityOptions,
     containerReport: {
-      detailed: reportsData
+      summaryWorkplan: reportsData
     },
     selectedMeasures,
     selectBinPositionOptions,
@@ -41,132 +41,133 @@ function DetailedReport({
   } = useSelector((state) => state.filterReducer);
 
   const rows = reportsData?.data ?? [];
-  console.log('rows', rows)
+
   const [headCells, setHeadCells] = React.useState([
     {
-      id: 'ID',
+      id: 'LICENCE_PLATE',
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('ID'),
+      label: translate('LICENCE_PLATE'),
       visible: true,
-      sortKey: 'ID'
+      sortKey: 'LICENCE_PLATE'
     },
     {
-      id: 'IMEI',
+      id: 'DRIVER_NAME',
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('IMEI'),
+      label: translate('DRIVER_NAME'),
       visible: true,
-      sortKey: 'IMEI'
+      sortKey: 'DRIVER_NAME'
     },
     {
-      id: 'CREATED_AT',
+      id: 'DRIVER_ID',
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('Created At'),
+      label: translate('DRIVER_ID'),
       visible: true,
-      sortKey: 'CREATED_AT'
+      sortKey: 'DRIVER_ID'
+    },
+    {
+      id: 'CITY',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('CITY'),
+      visible: true,
+      sortKey: 'CITY'
 
     },
     {
-      id: 'UPDATED_AT',
+      id: 'ZONE',
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('Updated At'),
+      label: translate('ZONE'),
       visible: true,
-      sortKey: 'UPDATED_AT'
+      sortKey: 'ZONE'
     },
     {
-      id: 'LATITUDE',
+      id: 'CREATED_AT_DATE',
       numeric: false,
       disablePadding: true,
-      sortable: false,
-      label: translate('Lat'),
+      sortable: true,
+      label: translate('CREATED_AT_DATE'),
       visible: true,
-      sortKey: 'LATITUDE'
+      sortKey: 'CREATED_AT_DATE'
 
 
     },
     {
-      id: 'LONGITUDE',
+      id: 'DAY',
       numeric: false,
       disablePadding: true,
-      sortable: false,
-      label: translate('Lng'),
+      sortable: true,
+      label: translate('DAY'),
       visible: true,
-      sortKey: 'LONGITUDE'
+      sortKey: 'DAY'
 
 
     },
 
     {
-      id: 'FULL_ALARM',
+      id: 'TOTAL_CONTAINER_IN_A_ROUTE',
       numeric: true,
       disablePadding: false,
-      sortable: false,
-      label: translate('Full Alarm'),
+      sortable: true,
+      label: translate('TOTAL_CONTAINER_IN_A_ROUTE'),
       visible: true,
-      sortKey: 'FULL_ALARM'
+      sortKey: 'TOTAL_CONTAINER_IN_A_ROUTE'
 
 
     },
     {
-      id: 'FRAME_COUNTER',
+      id: 'TOTAL_NOT_COLLECTED',
       numeric: true,
       disablePadding: false,
-      sortable: false,
-      label: translate('Frame Counter'),
+      sortable: true,
+      label: translate('TOTAL_NOT_COLLECTED'),
       visible: true,
-      sortKey: 'FRAME_COUNTER'
+      sortKey: 'TOTAL_NOT_COLLECTED'
 
 
     },
     {
-      id: 'BATTERY_ALARM',
+      id: 'TOTAL_COLLECTED',
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('Battery Alarm'),
+      label: translate('TOTAL_COLLECTED'),
       visible: true,
-      sortKey: 'BATTERY_ALARM'
+      sortKey: 'TOTAL_COLLECTED'
 
 
     },
     {
-      id: 'RSRP',
+      id: 'TOTAL_UNPLANNED_COLLECTED',
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('RSRP'),
+      label: translate('TOTAL_UNPLANNED_COLLECTED'),
       visible: true,
-      sortKey: 'RSRP'
+      sortKey: 'TOTAL_UNPLANNED_COLLECTED'
 
 
     },
     {
-      id: 'VOLT',
+      id: 'TOTAL_OVERALL_COLLECTED',
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('VOLT'),
+      label: translate('TOTAL_OVERALL_COLLECTED'),
       visible: true,
-      sortKey: 'VOLT'
+      sortKey: 'TOTAL_OVERALL_COLLECTED'
 
 
     },
-    // {
-    //   id: 'actions',
-    //   numeric: true,
-    //   sortable: false,
-    //   disablePadding: false,
-    //   label: 'Actions',
-    //   visible: true
 
-    // }
   ]
   )
 
@@ -250,7 +251,7 @@ function DetailedReport({
       group_by: group_by ? group_by?.value : undefined
     };
 
-    return params;
+    return {};
 
   };
 
@@ -260,7 +261,7 @@ function DetailedReport({
     setOrderBy(property);
     setPage(1);
 
-    dispatch(filterReport(1, rowsPerPage, isAsc ? 'desc' : 'asc', property, 'detailed'));
+    dispatch(filterReport(1, rowsPerPage, isAsc ? 'desc' : 'asc', property, 'summaryWorkplan'));
   };
 
   const handleSelectAllClick = (event) => {
@@ -296,21 +297,21 @@ function DetailedReport({
   const handleChangePage = (event, newPage) => {
     newPage = newPage + 1;
     setPage(newPage);
-    dispatch(filterReport(newPage, rowsPerPage, order, orderBy, 'detailed'));
+    dispatch(filterReport(newPage, rowsPerPage, order, orderBy, 'summaryWorkplan'));
   };
 
   const handleChangeRowsPerPage = (event) => {
     const newRowsPerPage = parseInt(event.target.value, 10);
     setRowsPerPage(newRowsPerPage);
     setPage(1);
-    dispatch(filterReport(1, newRowsPerPage, order, orderBy, 'detailed'));
+    dispatch(filterReport(1, newRowsPerPage, order, orderBy, 'summaryWorkplan'));
   };
 
   const isSelected = (name) => selected.indexOf(name) !== -1;
 
   return (
     <div>
-      {/* <EnhancedTableToolbar
+      <EnhancedTableToolbar
         numSelected={selected.length}
         rows={rows}
         filterParamsData={filterParamsData}
@@ -325,7 +326,7 @@ function DetailedReport({
         setTabValue={setTabValue}
         altEvent={true}
         headers={headCells.filter(head => head?.visible).map(el => el?.id)}
-      /> */}
+      />
       <TableContainer>
         <Table
           sx={{ minWidth: 500 }}
@@ -346,12 +347,14 @@ function DetailedReport({
             headCells={headCells}
             setHeadCells={setHeadCells}
             page={page}
+            noCheckbox
           />
           <TableBody>
             {console.log("rows", rows)}
             {rows.map((row, index) => {
               return (
                 <TreeTable
+                  noCheckbox
                   key={row['LIFT_ID']}
                   row={row}
                   onClick={handleClick}
@@ -379,4 +382,4 @@ function DetailedReport({
   )
 }
 
-export default DetailedReport
+export default SummaryWorkplanReport

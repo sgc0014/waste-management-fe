@@ -133,9 +133,10 @@ export default function CardOverview({
     dispatch(filterStart());
   };
   const chartClickEvent = (eventObj, dataObj) => {
-    console.log(eventObj)
-    if (eventObj && eventObj?.categoryLabel) {
-      let label = eventObj?.categoryLabel;
+    console.log(eventObj, dataObj)
+
+    if (dataObj && dataObj?.categoryLabel) {
+      let label = dataObj?.categoryLabel;
       if (specialDateMode) {
 
         dispatch(setAllFilter({
@@ -148,6 +149,8 @@ export default function CardOverview({
 
         }))
         dispatch(filterStart())
+
+
       } else if (containerGroupMode) {
         handleClickGroup(label)
         dispatch(setAllFilter({
