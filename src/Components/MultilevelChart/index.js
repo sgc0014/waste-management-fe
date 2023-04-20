@@ -135,7 +135,7 @@ export default function MultilevelPieChart({
   };
   const chartClickEvent = (eventObj, dataObj, groupBy) => {
 
-    console.log('click triggered', 'eventObj', eventObj, 'dataObj', dataObj, 'groupBy')
+    console.log('click triggered', 'eventObj', eventObj, 'dataObj', dataObj, 'groupBy', 'eventObj?.sender', eventObj?.sender, eventObj?.sender?.args?.dataSource?.category[0]?.category[0]?.label)
 
     if (eventObj && eventObj?.data && eventObj?.data?.toolText && eventObj?.sender?.args?.dataSource?.category[0]?.category[0]?.label) {
 
