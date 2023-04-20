@@ -133,43 +133,45 @@ export default function MultilevelPieChart({
 
   };
   const chartClickEvent = (eventObj, dataObj, groupBy) => {
-    console.log('eventObj', eventObj, eventObj?.sender?.args?.dataSource, 'dataObj', dataObj)
 
-    const label = eventObj?.data?.toolText?.split(',')[0] ?? '';
+    console.log('click triggered')
+    // console.log('eventObj', eventObj, eventObj?.sender?.args?.dataSource, 'dataObj', dataObj)
 
-    //prevent click on chart center from activating action
-    if (
-      !eventObj?.data?.toolText.toLowerCase().includes('bin')
+    // const label = eventObj?.data?.toolText?.split(',')[0] ?? '';
 
-    ) {
-      //check if category is clicked or outer layer is clicked(vechile,zone,city)
+    // //prevent click on chart center from activating action
+    // if (
+    //   !eventObj?.data?.toolText.toLowerCase().includes('bin')
 
-      if (label
-        && (label.toLowerCase().includes('capacity') || label.toLowerCase().includes('size') || label.toLowerCase().includes('position') || label.toLowerCase().includes('color') || label.toLowerCase().includes('capacity'))) {
+    // ) {
+    //   //check if category is clicked or outer layer is clicked(vechile,zone,city)
 
-        dispatch(onClickChart(label, name));
-      } else {
-        const getCategoryName = eventObj?.sender?.args?.dataSource?.category[0]?.category[0]?.label
+    //   if (label
+    //     && (label.toLowerCase().includes('capacity') || label.toLowerCase().includes('size') || label.toLowerCase().includes('position') || label.toLowerCase().includes('color') || label.toLowerCase().includes('capacity'))) {
+
+    //     dispatch(onClickChart(label, name));
+    //   } else {
+    //     const getCategoryName = eventObj?.sender?.args?.dataSource?.category[0]?.category[0]?.label
 
 
-        if (groupBy && (groupBy?.name.toLowerCase().includes('vehicle'))) {
+    //     if (groupBy && (groupBy?.name.toLowerCase().includes('vehicle'))) {
 
-          dispatch(onClickChart(label, 'selectedVechile', true));
-        }
-        if (groupBy && (groupBy?.name.toLowerCase().includes('city'))) {
+    //       dispatch(onClickChart(label, 'selectedVechile', true));
+    //     }
+    //     if (groupBy && (groupBy?.name.toLowerCase().includes('city'))) {
 
-          dispatch(onClickChart(label, 'selectedCity', true));
-        }
+    //       dispatch(onClickChart(label, 'selectedCity', true));
+    //     }
 
-        if (groupBy && (groupBy?.name.toLowerCase().includes('zone'))) {
+    //     if (groupBy && (groupBy?.name.toLowerCase().includes('zone'))) {
 
-          dispatch(onClickChart(label, 'selectedZone', true));
-        }
-        //set category
-        dispatch(onClickChart(getCategoryName, name));
+    //       dispatch(onClickChart(label, 'selectedZone', true));
+    //     }
+    //     //set category
+    //     dispatch(onClickChart(getCategoryName, name));
 
-      }
-    }
+    //   }
+    // }
 
   };
   console.log('data', data)
