@@ -229,7 +229,7 @@ export default function MultilevelPieChart({
 
           },
 
-          "category": data
+          category: data
         }}
 
         fcEvent-dataplotClick={(el, d) => chartClickEvent(el, d, group_by)}
