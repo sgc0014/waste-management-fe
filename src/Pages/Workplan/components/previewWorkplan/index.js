@@ -5,7 +5,7 @@ import CustomAccordion from './components/CustomAccordion'
 import { useDispatch, useSelector } from 'react-redux'
 import { isEmpty } from 'lodash'
 import moment from 'moment'
-import CustomSelect from './components/CustomSelect'
+import CustomSelect from '../../../../Components/CustomSelect'
 import { setWorkplanAllFilter } from '../../../../Redux/Action/workplanAction'
 import CalendarComponent from './components/Calendar'
 import { Close, Remove } from '@mui/icons-material'
@@ -17,7 +17,7 @@ function Preview() {
   const { start_date } = useSelector(state => state.workplanReducer)
 
   return (
-    <Box maxWidth={'1140px'} margin={'0 auto'}>
+    <Box component={Card} maxWidth={'1140px'} margin={'0 auto'}>
       <Box textAlign={'left'} p={'10px'}>
         <Box>
           <Typography fontSize={'large'}>Preview Workplan</Typography>
@@ -25,15 +25,15 @@ function Preview() {
           <Typography><span><img src={calSvg} alt={'cal'} /></span>{moment(start_date).format('DD MMM, YYYY')}  </Typography>
           <Box pt={'20px'}>
 
-            <CustomAccordion title={'Where'} >
+            <CustomAccordion defaultValue={true} title={'Where'} >
               <Where />
             </CustomAccordion>
 
-            <CustomAccordion title={'When'} >
+            <CustomAccordion defaultValue={true} title={'When'} >
               <When />
             </CustomAccordion>
 
-            <CustomAccordion title={'What'} isLast={true} >
+            <CustomAccordion defaultValue={true} title={'What'} isLast={true} >
               <What />
             </CustomAccordion>
 
@@ -89,47 +89,28 @@ export const Where = () => {
       <Box mt={'10px'}>
         <Box display={'flex'} alignItems={'center'} gap={'14px'}>
 
-          <Typography variant='subtitle2'>Cities</Typography>
-          <CustomSelect selected={selectedCity} options={destinations} handleClickOption={(data) => handleClickCity(data, 'city')} />
+
+          <CustomSelect limit={8} title={'Cities'} selected={selectedCity} options={destinations} handleClickRemove={(head) => handleClickRemoveCity(head, 'city')} handleClickOption={(data) => handleClickCity(data, 'city')} />
+
         </Box>
-        {!isEmpty(selectedCity) && selectedCity.map(name => (
 
-          <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}`, width: '100%' }} p={1} mb={'10px'} borderRadius={'7px'} >
-            <Box>
-              {name}
-            </Box>
-            <Box>
-              <Button onClick={
-                () => handleClickRemoveCity(name, 'city')
-              } variant='contained' color="secondary">Remove</Button>
-            </Box>
-          </Box>
-
-
-        )
-
-        )}
       </Box>
       <Box mt={'10px'}>
 
         <Box display={'flex'} alignItems={'center'} gap={'14px'}>
+          <CustomSelect limit={8} title={'Zone'} selected={selectedZone} options={zones} handleClickRemove={(head) => handleClickRemoveCity(head, 'zone')} handleClickOption={(data) => handleClickCity(data, 'zone')} />
 
-          <Typography variant='subtitle2'>Zones</Typography>
-          <CustomSelect selected={selectedZone} options={zones} handleClickOption={(data) => handleClickCity(data, 'zone')} />
+
         </Box>
-        {!isEmpty(selectedZone) && selectedZone.split(',').map(name => (
-          <Box sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
-            {name}
-          </Box>
-        )
 
-        )}
       </Box>
       <Box mt={'10px'}>
         <Box display={'flex'} alignItems={'center'} gap={'14px'}>
 
-          <Typography variant='subtitle2'>Location</Typography>
-          <CustomSelect selected={selectedLocation} options={locations} handleClickOption={(data) => handleClickCity(data, 'location')} />
+          <CustomSelect limit={8} title={'Location'} selected={selectedLocation} options={locations} handleClickRemove={(head) => handleClickRemoveCity(head, 'location')} handleClickOption={(data) => handleClickCity(data, 'location')} />
+
+
+
         </Box>
         {!isEmpty(selectedLocation) && selectedLocation.split(',').map(name => (
           <Box sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
@@ -177,32 +158,33 @@ export const When = () => {
 
 export const What = () => {
   const dispatch = useDispatch()
-  const { selectedWorkplan, selectedVechile, selectedContainers, vechiles, containers, containers_quote, bins_quote, bestRoute, lifts_quote } = useSelector(state => state.workplanReducer)
+  const { selectedWorkplan, selectedVechile, selectedContainers, vechiles, containers, type, containers_quote, bins_quote, bestRoute, lifts_quote } = useSelector(state => state.workplanReducer)
 
-  const handleRemove = (data, type) => {
-    if (type === 'container') {
-
+  const handleClickCity = (selectedData, type = 'city') => {
+    if (type === 'selectedVechile') {
       dispatch(setWorkplanAllFilter({
-        selectedContainers: selectedContainers.filter(el => el !== data)
+        selectedVechile: selectedData
       }))
-    } else {
-      dispatch(setWorkplanAllFilter({
-        selectedVechile: selectedVechile.filter(el => el !== data)
-      }))
-    }
-  }
-
-  const handleClickCity = (selectedData, type) => {
-    if (type === 'container') {
+    } else if (type === 'selectedContainers') {
       dispatch(setWorkplanAllFilter({
         selectedContainers: selectedData
       }))
     }
-    else {
+
+
+  }
+  const handleClickRemoveCity = (selectedData, type = 'city') => {
+    if (type === 'selectedVechile') {
       dispatch(setWorkplanAllFilter({
-        selectedVechile: selectedData
+        selectedVechile: selectedVechile.filter(el => el !== selectedData)
+      }))
+    } else if (type === 'selectedContainers') {
+      dispatch(setWorkplanAllFilter({
+        selectedContainers: selectedContainers.filter(el => el !== selectedData)
       }))
     }
+
+
   }
 
 
@@ -211,44 +193,20 @@ export const What = () => {
     <Box p={'20px'}>
       <Box>
         <Typography variant='subtitle2'>Source</Typography>
-        {!isEmpty(selectedVechile) && <Box mt={'10px'}>
-          <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
-            <Typography>
-              <span>Trucks({selectedVechile.length}):</span>
-              <Box display={'flex'} alignItems={'center'} gap={'2px'} >
 
-                {selectedVechile.map(truck => (
-                  <Box>
+        {type !== 'container' ?
+          <Box mt={'10px'}>
 
-                    <Typography component={'span'} fontWeight={'300'} fontSize={'15px'}>{' '}{truck}</Typography>
-                    <IconButton onClick={() => handleRemove(truck, 'truck')}><Close fontSize='small' /></IconButton>
-                  </Box>
+            <CustomSelect title={'Trucks'} selected={selectedVechile} options={vechiles} handleClickRemove={(head) => handleClickRemoveCity(head, 'selectedVechile')} handleClickOption={(data) => handleClickCity(data, 'selectedVechile')} />
 
-                ))}
-              </Box>
-            </Typography>
-            <CustomSelect title={'Add'} selected={selectedVechile} options={vechiles} handleClickOption={(data) => handleClickCity(data, 'truck')} />
           </Box>
-        </Box>}
-        {!isEmpty(selectedContainers) && <Box mt={'10px'}>
-          <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
-            <Typography sx={{ display: 'flex', alignItems: 'center', gap: '2px' }}>
-              <span>Containers({selectedContainers.length}):</span>
-              <Box display={'flex'} alignItems={'center'} gap={'2px'} >
+          :
+          <Box mt={'10px'}>
 
-                {selectedContainers.map(container => (
-                  <Box>
+            <CustomSelect title={'Containers'} selected={selectedContainers} options={containers} handleClickRemove={(head) => handleClickRemoveCity(head, 'selectedContainers')} handleClickOption={(data) => handleClickCity(data, 'selectedContainers')} />
 
-                    <Typography component={'span'} fontWeight={'300'} fontSize={'15px'}>{' '}{container}</Typography>
-                    <IconButton onClick={() => handleRemove(container, 'container')}><Close fontSize='small' /></IconButton>
-                  </Box>
-
-                ))}
-              </Box>
-            </Typography>
-            <CustomSelect title={'Add'} selected={selectedContainers} options={containers} handleClickOption={(data) => handleClickCity(data, 'container')} />
           </Box>
-        </Box>}
+        }
       </Box>
       <Box>
         <Typography variant='subtitle2'>Quantity</Typography>

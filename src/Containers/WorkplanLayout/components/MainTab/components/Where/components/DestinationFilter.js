@@ -124,7 +124,7 @@ function DestinationFilter({
       {editWorkplan ?
         (
           <Fragment>
-           <EditWorkplan />
+            <EditWorkplan />
           </Fragment>
         )
 
@@ -163,7 +163,7 @@ function DestinationFilter({
                     setSelectedCity={setSelectedCity}
                     dispatch={dispatch}
                   />
-                  <Box pt={'26px'} textAlign={'end'}>
+                  <Box pt={'22px'} textAlign={'end'}>
                     <Button
                       onClick={() => {
                         setFavoriteMode(!favoriteMode);
@@ -313,10 +313,10 @@ const FavoriteSection = () => {
         },
         "repeat": selectedWorkplan?.repeat ?? 'daily',
         "period": selectedWorkplan?.period ?? 3,
-        "day_week_month": selectedWorkplan?.day_week_month ?? 'sunday',
+        "day_week_month": selectedWorkplan?.day_week_month ?? ['Sunday'],
         "containers_quote": (selectedWorkplan?.containers_quote ? Number(selectedWorkplan?.containers_quote) : 0) ?? 0,
         "name": selectedWorkplan?.name ?? 'Workplan ' + workplanList.length,
-        "type": selectedWorkplan?.type ?? "truck",
+        "type": selectedWorkplan?.type ?? "container",
         "lifts_quote": (selectedWorkplan?.lifts_quote ? Number(selectedWorkplan?.lifts_quote) : 0) ?? 0,
         "bins_quote": (selectedWorkplan?.bins_quote ? Number(selectedWorkplan?.bins_quote) : 0) ?? 0,
         "disposal_city": (selectedWorkplan?.disposal_city ? selectedWorkplan?.disposal_city.split(',') : []) ?? [],
@@ -465,7 +465,7 @@ const CitySection = ({
       <Grid
         sx={{
           paddingTop: '20px',
-          height: '348px',
+          height: '286px',
           overflow: 'auto'
         }}
         container
@@ -553,11 +553,7 @@ const CitySection = ({
             </Grid>
           ))}
       </Grid>
-      <Box pt={'26px'}>
-        <Typography5 sx={{ color: '#717171' }}>
-          {selectedCity.length} City selected : {selectedCity?.join(',')}
-        </Typography5>
-      </Box>
+
     </Fragment>
   );
 };

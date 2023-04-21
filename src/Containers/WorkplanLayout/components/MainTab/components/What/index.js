@@ -61,7 +61,7 @@ function What({
 }) {
   const dispatch = useDispatch()
 
-  const { type, showWorkplanRoute } = useSelector(state => state.workplanReducer)
+  const { type, showWorkplanRoute, selectedWorkplan } = useSelector(state => state.workplanReducer)
   const anchorRef = React.useRef(null)
 
   const [value, setValue] = useState(0)
@@ -71,11 +71,19 @@ function What({
   }
 
   const handleShow = () => {
-    dispatch(setWorkplanAllFilter({
-      showWorkplanRoute: true,
-      editWorkplan: null
-    }))
+    if (selectedWorkplan) {
+      dispatch(setWorkplanAllFilter({
+        showWorkplanRoute: true,
+        previewWorkplan: false
+      }))
+    } else {
+      dispatch(setWorkplanAllFilter({
+        showWorkplanRoute: false,
+        previewWorkplan: true
+      }))
+    }
     toggleExpand()
+
   }
   const handleHide = () => {
     dispatch(setWorkplanAllFilter({

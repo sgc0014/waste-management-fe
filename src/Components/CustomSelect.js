@@ -4,7 +4,7 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 
 
-import { FormControlLabel, IconButton, Popover, Typography, styled } from '@mui/material';
+import { FormControlLabel, IconButton, Popover, Tooltip, Typography, styled } from '@mui/material';
 import { StyledCheckbox } from './StyledCheckbox';
 import { Close } from '@mui/icons-material';
 import playList from '../assets/images/playlist.svg'
@@ -26,13 +26,14 @@ function CustomSelect({
   handleClickOption,
   selected,
   title,
-  handleClickRemove
+  handleClickRemove,
+  limit = 3
 }) {
 
 
 
   return (
-    <div>
+    <div style={{ width: '100%' }}>
       <Box>
         <Box display={'flex'} alignItems={'center'} >
           <Typography sx={{ color: theme => theme.palette.grey4.main }} fontSize={'medium'}>
@@ -44,12 +45,13 @@ function CustomSelect({
 
         <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}`, width: '100%' }} p={1} mb={'10px'} borderRadius={'7px'} >
           <Box display={'flex'} alignItems={'center'} gap={'7px'}>
-            {selected?.slice(0, 3).map(head => (
-              <Box display={'flex'} alignItems={'center'} gap={'20px'} sx={{ background: theme => theme.palette.grey10.main, padding: '3px 10px' }} >
-
-                <Box>
-                  <Typography fontSize={'small'} sx={{ color: theme => theme.palette.grey4.main }}>{head}</Typography>
-                </Box>
+            {selected?.slice(0, limit).map(head => (
+              <Box maxWidth={'94px'} overflow={'hidden'} textOverflow={'ellipsis'} display={'flex'} alignItems={'center'} gap={'20px'} sx={{ background: theme => theme.palette.grey10.main, padding: '3px 10px' }} >
+                <Tooltip title={head}>
+                  <Box>
+                    <Typography fontSize={'small'} sx={{ color: theme => theme.palette.grey4.main }}>{head?.slice(0, 4)}{head.length > 4 ? '...' : ''}</Typography>
+                  </Box>
+                </Tooltip>
                 <Box>
                   <IconButton onClick={
                     () => handleClickRemove(head)
@@ -58,14 +60,14 @@ function CustomSelect({
               </Box>
 
             ))}
-
-            {selected && selected.length > 3 &&
-              <Box >
-
-                <ShowMore selected={selected} handleClickRemove={handleClickRemove} />
-              </Box>}
-            <AddMore options={options} selected={selected} handleClickOption={handleClickOption} />
           </Box>
+
+          {selected && selected.length > 3 &&
+            <Box >
+
+              <ShowMore selected={selected} handleClickRemove={handleClickRemove} />
+            </Box>}
+          <AddMore options={options} selected={selected} handleClickOption={handleClickOption} />
 
         </Box>
       </Box>
@@ -108,7 +110,7 @@ const AddMore = ({ options, selected, handleClickOption, plain = false }) => {
 
   return (
     <>
-      <Box display={'flex'} alignItems={'center'} gap={'20px'} sx={{ padding: '3px 10px' }} >
+      <Box width={'100%'} justifyContent={'end'} flex={1} display={'flex'} alignItems={'center'} gap={'20px'} sx={{ padding: '3px 10px' }} >
         {plain ?
 
           <IconButton disableRipple onClick={handleClick}>

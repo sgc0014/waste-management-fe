@@ -10,7 +10,7 @@ import calSvg from '../../../../../../../../assets/images/cal.svg'
 import StarSvg from '../../../../../../../../assets/images/star.svg'
 
 import CustomSelect from '../../../../../../../../Components/CustomSelect'
-import { Add, Close, FavoriteBorder, FavoriteOutlined, Remove } from '@mui/icons-material'
+import { Add, Close, Edit, FavoriteBorder, FavoriteOutlined, Remove } from '@mui/icons-material'
 import CalendarComponent from '../../../../../../../../Components/Calendar'
 import Assign from '../../../../../../../../Components/Assign'
 import FavoriteButton from '../../../../../../../../Components/FavoriteButton'
@@ -108,6 +108,9 @@ function EditWorkplan({ toggleExpand }) {
 
     }))
   }
+
+  const [editName, setEditName] = useState(false)
+
   return (
     <>
       <Grid
@@ -120,11 +123,35 @@ function EditWorkplan({ toggleExpand }) {
       >
         <Box maxWidth={'1140px'} margin={'0 auto'}>
           <Box mt={'48px'} display={'flex'} alignItems={'center'} justifyContent={'space-between'} >
-            <Box cursor={'pointer'} onClick={quitEditMode} display={'flex'} alignItems={'center'} >
-              <ArrowBackIosNewIcon fontSize='small' />
-              <Typography>
-                {name ?? ''}
-              </Typography>
+            <Box cursor={'pointer'} display={'flex'} alignItems={'center'}  >
+              <IconButton disableRipple onClick={quitEditMode}>
+
+                <ArrowBackIosNewIcon sx={{ width: '16px' }} fontSize='small' />
+              </IconButton>
+              <>
+                {editName ?
+                  <TextField value={name} autoFocus onChange={(e) => {
+                    dispatch(setWorkplanAllFilter({
+                      name: e.target.value
+                    }))
+                  }}
+                    onBlur={() => {
+                      setEditName(false)
+                    }}
+                  />
+                  :
+                  <Typography >
+                    {name ?? 'Workplan'}
+                  </Typography>}
+
+                <IconButton disableRipple onClick={() => setEditName(prev => !prev)}>
+
+                  <Edit sx={{ width: '16px', fill: '#000', marginLeft: '5px' }} fontSize='small' />
+                </IconButton>
+
+              </>
+
+
               <Typography color="secondary">
                 Edit Mode
               </Typography>
@@ -249,6 +276,7 @@ export const Where = () => {
   }
   return (
     <Box p={'20px'}>
+      
       <Box mt={'10px'}>
 
         <CustomSelect title={'Cities'} selected={selectedCity} options={destinations} handleClickRemove={(head) => handleClickRemoveCity(head, 'city')} handleClickOption={(data) => handleClickCity(data, 'city')} />
@@ -342,11 +370,11 @@ export const What = () => {
 
       <Typography variant='subtitle2'>Source</Typography>
       {type !== 'container' ?
-       <Box mt={'10px'}>
+        <Box mt={'10px'}>
 
-        <CustomSelect title={'Trucks'} selected={selectedVechile} options={vechiles} handleClickRemove={(head) => handleClickRemoveCity(head, 'selectedVechile')} handleClickOption={(data) => handleClickCity(data, 'selectedVechile')} />
+          <CustomSelect title={'Trucks'} selected={selectedVechile} options={vechiles} handleClickRemove={(head) => handleClickRemoveCity(head, 'selectedVechile')} handleClickOption={(data) => handleClickCity(data, 'selectedVechile')} />
 
-      </Box>
+        </Box>
         :
         <Box mt={'10px'}>
 
@@ -362,6 +390,8 @@ export const What = () => {
           <Box display={"flex"} alignItems={'center'} gap={"8px"}>
             <Box display={"flex"} alignItems={'center'} gap={"4px"}>
               <IconButton
+                disabled={bins_quote === vechiles.length}
+
                 onClick={() => {
                   dispatch(setWorkplanAllFilter({
                     bins_quote: Number(bins_quote) + 1
@@ -395,6 +425,7 @@ export const What = () => {
               </IconButton>
             </Box>
             <Button variant='contained' color="secondary"
+
               onClick={() => {
                 dispatch(setWorkplanAllFilter({
                   bins_quote: selectedWorkplan?.bins_quote
@@ -417,9 +448,11 @@ export const What = () => {
             <Box display={"flex"} alignItems={'center'} gap={"8px"}>
               <Box display={"flex"} alignItems={'center'} gap={"4px"}>
                 <IconButton
+                  disabled={containers_quote === containers.length}
                   onClick={() => {
                     dispatch(setWorkplanAllFilter({
-                      containers_quote: Number(containers_quote) + 1
+                      containers_quote: Number(containers_quote) + 1,
+
                     }))
                   }}
                   sx={{

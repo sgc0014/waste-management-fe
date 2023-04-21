@@ -226,8 +226,9 @@ function Assign() {
                             onClose={(e, reason) => {
                             }}
                             onChange={(event, newValue) => {
+                              console.log('newValue', newValue)
                               dispatch(setWorkplanAllFilter({
-                                driver: newValue.id
+                                driver: newValue ? newValue.id : null
                               }))
 
 

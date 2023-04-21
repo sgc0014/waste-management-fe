@@ -319,7 +319,7 @@ function MainTab({ toggleExpand, expand,
                                 }}
                                 onChange={(event, newValue) => {
                                   dispatch(setWorkplanAllFilter({
-                                    driver: newValue.id
+                                    driver: newValue ? newValue.id : null
                                   }))
 
 
