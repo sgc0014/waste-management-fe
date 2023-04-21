@@ -193,10 +193,17 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
 
 
 
-  const handleSetSelectedDate = (data) => {
-    dispatch(setWorkplanAllFilter({
-      day_week_month: data?.name
-    }))
+  const handleSetSelectedDate = (name) => {
+    if (day_week_month.find(el => el === name)) {
+      dispatch(setWorkplanAllFilter({
+        day_week_month: day_week_month.filter(el => el !== name)
+      }))
+    } else {
+      dispatch(setWorkplanAllFilter({
+        day_week_month: [...day_week_month, name]
+      }))
+    }
+
 
   };
 
@@ -331,7 +338,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
       <StyledTabs value={value} onChange={handleChange}>
         <StyledTab whereSection={true} label="Set Workplan Period" />
         <StyledTab whereSection={true} label={`${repeat}: ${start_time?.hours}:${start_time?.minutes}`} />
-        <StyledTab whereSection={true} label={`Every ${period} Days`} />
+        <StyledTab whereSection={true} label={`Every ${period} ${repeat === 'daily' ? 'Day' : repeat === 'weekly' ? 'Week' : 'Month'}`} />
       </StyledTabs>
       {value === 0 ? (
         <Box
@@ -473,7 +480,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                   onClick={() => {
                     dispatch(setWorkplanAllFilter({
                       repeat: 'daily',
-                      day_week_month: null
+                      day_week_month: []
                     }))
                   }}
                   sx={{
@@ -541,7 +548,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                   {month().map((data) => (
                     <div>
                       <Box
-                        sx={{ cursor: 'pointer', opacity: checkIfFuture(data?.dateFrom) ? '1' : '0.4' }}
+                        sx={{ cursor: 'pointer', }}
                         height={'124px'}
                         borderRadius={'12px'}
                         border={'1px solid #EBEBEB'}
@@ -552,7 +559,8 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                         alignItems={'center'}
                         bgcolor={'transparent'}
                         onClick={() => {
-                          handleSetSelectedDate(data);
+
+                          handleSetSelectedDate(data?.name);
 
                         }}
                       >
@@ -566,7 +574,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                           height={'22px'}
                         >
 
-                          {day_week_month === data?.name &&
+                          {day_week_month.includes(data?.name) &&
                             (
                               <Fragment>
                                 <IconButton
@@ -624,7 +632,8 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                           bgcolor={'transparent'}
                           position={'relative'}
                           onClick={() => {
-                            handleSetSelectedDate(data);
+                            handleSetSelectedDate(data?.name);
+
 
                           }}
                         >
@@ -640,7 +649,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                             top={'0px'}
                           >
 
-                            {day_week_month === data?.name &&
+                            {day_week_month.includes(data?.name) &&
                               (
                                 <Fragment>
                                   <IconButton
@@ -692,7 +701,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                           bgcolor={'transparent'}
                           position={'relative'}
                           onClick={() => {
-                            handleSetSelectedDate(data);
+                            handleSetSelectedDate(data?.name);
 
                           }}
                         >
@@ -708,7 +717,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                             top={'0px'}
                           >
 
-                            {day_week_month === data?.name &&
+                            {day_week_month.includes(data?.name) &&
                               (
                                 <Fragment>
                                   <IconButton
@@ -782,261 +791,6 @@ const MonthTypo = styled(MuiTypography, {
   color: 'text.primary',
   paddingTop: '0'
 }));
-const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedRange, handleSetSelectedRange }) => {
-  const dates = [
-    {
-      name: 'Last Week',
-      dateFrom: moment().subtract(1, 'weeks').startOf('isoWeek').format('YYYY-MM-DD'),
-      dateTo: moment().subtract(1, 'weeks').endOf('isoWeek').format('YYYY-MM-DD'),
-    },
-    {
-      name: 'Last Month',
-      dateFrom: moment().subtract(1, 'month').startOf('month').format('YYYY-MM-DD'),
-      dateTo: moment().subtract(1, 'month').endOf('month').format('YYYY-MM-DD'),
-    },
-    {
-      name: 'Last Quarter',
-      dateFrom: moment().subtract(1, 'quarter').startOf('quarter').format('YYYY-MM-DD'),
-      dateTo: moment().subtract(1, 'quarter').endOf('quarter').format('YYYY-MM-DD'),
-    },
-    {
-      name: 'Last Year',
-      dateFrom: moment().startOf('year').format('YYYY-MM-DD'),
-      dateTo: moment().endOf('year').format('YYYY-MM-DD'),
-    }
-  ]
 
-  const checkIfFuture = (dateToCheck) => {
-    return moment().isAfter(moment(dateToCheck))
-  }
-
-  const newYear = [moment().year(), moment().subtract('1', 'year').year()]
-
-  const month = () => {
-
-    let allMonths = []
-    newYear.forEach(year => {
-      moment.months().forEach((newMonth, index) => {
-        const data = {
-          name: newMonth,
-          year: year,
-          dateFrom: moment(`${year}-${index + 1}-01`).startOf('month').format('YYYY-MM-DD'),
-          dateTo: moment(`${year}-${index + 1}-01`).endOf('month').format('YYYY-MM-DD')
-        }
-
-        allMonths.push(data)
-        return data
-      })
-      return year
-    })
-    return allMonths
-  }
-  const weeks = () => {
-
-
-    let allWeeks = []
-    newYear.forEach(year => {
-      Array.apply(null, Array(moment().isoWeeksInYear())).forEach((el, index) => {
-        const data = {
-          name: `Week ${index + 1}`,
-          year: year,
-          dateFrom: moment().year(year).week(index + 1).startOf('isoWeek').format('YYYY-MM-DD'),
-          dateTo: moment().year(year).week(index + 1).endOf('isoWeek').format('YYYY-MM-DD'),
-        }
-        allWeeks.push(data)
-
-        return data
-      })
-
-      return year
-    })
-    return allWeeks
-  }
-  const Quarters = () => {
-    const newYear = ['2023', '2022', '2021'];
-
-    let allQuarters = []
-    newYear.forEach(year => {
-      Array.apply(null, Array(4)).forEach((el, index) => {
-        const data = {
-          name: `Quarter ${index + 1}`,
-          year: year,
-          dateFrom: moment().year(year).quarters(index + 1).startOf('quarters').format('YYYY-MM-DD'),
-          dateTo: moment().year(year).quarters(index + 1).endOf('quarters').format('YYYY-MM-DD'),
-        }
-
-        allQuarters.push(data)
-        return data
-      })
-
-      return year
-    })
-    return allQuarters
-  }
-
-  const Years = () => {
-    const newYear = ['2017', '2018', '2019', '2020', '2021', '2022', '2023'];
-    let allYears = []
-    newYear.forEach(year => {
-      const data = {
-        name: year,
-        dateFrom: moment(`${year}-01-01`).startOf('year').format('YYYY-MM-DD'),
-        dateTo: moment(`${year}-01-01`).endOf('year').format('YYYY-MM-DD')
-      }
-      allYears.push(data)
-
-      return year
-    })
-    return allYears
-  }
-
-
-
-
-
-
-  function SampleNextArrow(props) {
-    const { className, style, onClick } = props;
-    return (
-      <ArrowForwardIcon
-        className={className}
-        style={{ ...style, display: 'block', fill: '#000' }}
-        onClick={onClick}
-      />
-    );
-  }
-
-  function SamplePrevArrow(props) {
-    const { className, style, onClick } = props;
-    return (
-      <ArrowBackIcon
-        className={className}
-        style={{ ...style, display: 'block', fill: '#000' }}
-        onClick={onClick}
-      />
-    );
-  }
-  const settings = {
-    dots: false,
-    infinite: true,
-    speed: 500,
-    slidesToShow: 5,
-    slidesToScroll: 1,
-    nextArrow: <SampleNextArrow />,
-    prevArrow: <SamplePrevArrow />
-  };
-
-  const selectedType = stateSelectedRange?.name?.includes('Week')
-    ? weeks()
-    : stateSelectedRange?.name?.includes('Month')
-      ? month()
-      : stateSelectedRange?.name?.includes('Quarter')
-        ? Quarters()
-        : Years();
-
-  const orderedType = selectedType && selectedType
-
-  return (
-    <Box
-      display={'flex'}
-      justifyContent={'center'}
-      flexDirection={'column'}
-      alignItems={'center'}
-    >
-      <Box p={'21px 0'}>
-        <Typography>Choose dates to compare with</Typography>
-      </Box>
-      <Box p={'10px 0'} display={'flex'} gap={'27px'}>
-        {dates.map((date) => (
-          <Chip
-            onClick={() => {
-
-              handleSetSelectedRange(date)
-              handleSetSelectedDate(date);
-
-
-            }}
-            sx={{
-              opacity: date?.name === stateSelectedRange?.name ? '1' : '0.2',
-              border: '1px solid #181C32'
-            }}
-            variant="outlined"
-            label={<Typography1>{date?.name}</Typography1>}
-          />
-        ))}
-      </Box>
-      <Box width={'100%'} p={'55px 42px 10px'} key={stateSelectedDate?.name}>
-        <Slider {...settings}>
-          {orderedType && orderedType.map((data) => (
-            <div>
-              <Box
-                sx={{ cursor: 'pointer', opacity: checkIfFuture(data?.dateFrom) ? '1' : '0.4' }}
-                height={'124px'}
-                borderRadius={'12px'}
-                border={'1px solid #EBEBEB'}
-                width={'124px'}
-                display={'flex'}
-                justifyContent={'center'}
-                flexDirection={'column'}
-                alignItems={'center'}
-                bgcolor={checkIfFuture(data?.dateFrom) ? 'transparent' : '#f3f3f3'}
-                onClick={() => {
-                  if (checkIfFuture(data?.dateFrom)) {
-                    handleSetSelectedDate(data);
-
-                  }
-                }}
-              >
-                <Box
-                  display={'flex'}
-                  justifyContent={'space-between'}
-                  alignItems={'center'}
-                  flexDirection={'row'}
-                  width={'100%'}
-                  padding={'1px 6px'}
-                  height={'22px'}
-                >
-
-                  {stateSelectedDate?.dateFrom === data?.dateFrom && stateSelectedDate?.dateTo === data?.dateTo &&
-                    (
-                      <Fragment>
-                        <IconButton
-                          sx={{
-                            width: '20px',
-                            height: '20px',
-                            background: '#E6E6E6'
-                          }}
-                        >
-                          <CloseIcon sx={{ width: '16px ', height: '16px' }} />
-                        </IconButton>
-                        <IconButton
-                          sx={{
-                            width: '20px',
-                            height: '20px',
-                            bgcolor: 'success.main'
-                          }}
-                        >
-                          <DoneIcon
-                            sx={{
-                              width: '16px ',
-                              height: '16px',
-                              color: '#fff'
-                            }}
-                          />
-                        </IconButton>
-                      </Fragment>
-                    )}
-                </Box>
-                <CalendarTodayIcon />
-                <MonthTypo>{data?.name}</MonthTypo>
-                <MonthTypo>{data?.year}</MonthTypo>
-              </Box>
-            </div>
-          ))}
-        </Slider>
-      </Box>
-    </Box>
-  );
-};
 
 export default Calendar;

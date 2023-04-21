@@ -10,7 +10,7 @@ import calSvg from '../../../../../../../../assets/images/cal.svg'
 import StarSvg from '../../../../../../../../assets/images/star.svg'
 
 import CustomSelect from '../../../../../../../../Components/CustomSelect'
-import { Add, Close, FavoriteBorder, FavoriteOutlined, Remove } from '@mui/icons-material'
+import { Add, Close, Edit, FavoriteBorder, FavoriteOutlined, Remove } from '@mui/icons-material'
 import CalendarComponent from '../../../../../../../../Components/Calendar'
 import Assign from '../../../../../../../../Components/Assign'
 import FavoriteButton from '../../../../../../../../Components/FavoriteButton'
@@ -108,6 +108,9 @@ function EditWorkplan({ toggleExpand }) {
 
     }))
   }
+
+  const [editName, setEditName] = useState(false)
+
   return (
     <>
       <Grid
@@ -120,17 +123,41 @@ function EditWorkplan({ toggleExpand }) {
       >
         <Box maxWidth={'1140px'} margin={'0 auto'}>
           <Box mt={'48px'} display={'flex'} alignItems={'center'} justifyContent={'space-between'} >
-            <Box cursor={'pointer'} onClick={quitEditMode} display={'flex'} alignItems={'center'} >
-              <ArrowBackIosNewIcon fontSize='small' />
-              <Typography>
-                {name ?? ''}
-              </Typography>
+            <Box cursor={'pointer'} display={'flex'} alignItems={'center'}  >
+              <IconButton disableRipple onClick={quitEditMode}>
+
+                <ArrowBackIosNewIcon sx={{ width: '16px' }} fontSize='small' />
+              </IconButton>
+              <>
+                {editName ?
+                  <TextField value={name} autoFocus onChange={(e) => {
+                    dispatch(setWorkplanAllFilter({
+                      name: e.target.value
+                    }))
+                  }}
+                    onBlur={() => {
+                      setEditName(false)
+                    }}
+                  />
+                  :
+                  <Typography >
+                    {name ?? 'Workplan'}
+                  </Typography>}
+
+                <IconButton disableRipple onClick={() => setEditName(prev => !prev)}>
+
+                  <Edit sx={{ width: '16px', fill: '#000', marginLeft: '5px' }} fontSize='small' />
+                </IconButton>
+
+              </>
+
+
               <Typography color="secondary">
                 Edit Mode
               </Typography>
 
             </Box>
-            <Assign />
+            <Assign customPopper={{ zIndex: 1300 }} />
           </Box>
 
 
@@ -211,7 +238,7 @@ function EditWorkplan({ toggleExpand }) {
 
 export const Where = () => {
   const dispatch = useDispatch()
-  const { selectedWorkplan, destinations, selectedCity, selectedZone, selectedLocation, zones, locations } = useSelector(state => state.workplanReducer)
+  const { selectedWorkplan, destinations, selectedCity, selectedZone, selectedLocation, zones, locations, containerAlarmsOptions, container_alarm } = useSelector(state => state.workplanReducer)
 
   const handleClickCity = (selectedData, type = 'city') => {
     if (type === 'city') {
@@ -240,7 +267,8 @@ export const Where = () => {
       dispatch(setWorkplanAllFilter({
         selectedZone: selectedZone.filter(el => el !== selectedData)
       }))
-    } else {
+    }
+    else {
       dispatch(setWorkplanAllFilter({
         selectedLocation: selectedZone.filter(el => el !== selectedLocation)
       }))
@@ -249,6 +277,7 @@ export const Where = () => {
   }
   return (
     <Box p={'20px'}>
+
       <Box mt={'10px'}>
 
         <CustomSelect title={'Cities'} selected={selectedCity} options={destinations} handleClickRemove={(head) => handleClickRemoveCity(head, 'city')} handleClickOption={(data) => handleClickCity(data, 'city')} />
@@ -309,7 +338,7 @@ export const When = () => {
 
 export const What = () => {
   const dispatch = useDispatch()
-  const { selectedWorkplan, vechiles, selectedVechile, selectedContainers, containers, bins_quote, bestRoute, containers_quote, type } = useSelector(state => state.workplanReducer)
+  const { selectedWorkplan, vechiles, selectedVechile, selectedContainers, containers, bins_quote, bestRoute, containers_quote, type, containerAlarmsOptions, container_alarm } = useSelector(state => state.workplanReducer)
 
   const handleClickCity = (selectedData, type = 'city') => {
     if (type === 'selectedVechile') {
@@ -319,6 +348,10 @@ export const What = () => {
     } else if (type === 'selectedContainers') {
       dispatch(setWorkplanAllFilter({
         selectedContainers: selectedData
+      }))
+    } else if (type === 'container_alarm') {
+      dispatch(setWorkplanAllFilter({
+        container_alarm: selectedData,
       }))
     }
 
@@ -333,6 +366,10 @@ export const What = () => {
       dispatch(setWorkplanAllFilter({
         selectedContainers: selectedContainers.filter(el => el !== selectedData)
       }))
+    } else if (type === 'container_alarm') {
+      dispatch(setWorkplanAllFilter({
+        container_alarm: [],
+      }))
     }
 
 
@@ -342,11 +379,11 @@ export const What = () => {
 
       <Typography variant='subtitle2'>Source</Typography>
       {type !== 'container' ?
-       <Box mt={'10px'}>
+        <Box mt={'10px'}>
 
-        <CustomSelect title={'Trucks'} selected={selectedVechile} options={vechiles} handleClickRemove={(head) => handleClickRemoveCity(head, 'selectedVechile')} handleClickOption={(data) => handleClickCity(data, 'selectedVechile')} />
+          <CustomSelect title={'Trucks'} selected={selectedVechile} options={vechiles} handleClickRemove={(head) => handleClickRemoveCity(head, 'selectedVechile')} handleClickOption={(data) => handleClickCity(data, 'selectedVechile')} />
 
-      </Box>
+        </Box>
         :
         <Box mt={'10px'}>
 
@@ -354,114 +391,128 @@ export const What = () => {
 
         </Box>
       }
-      {!isEmpty(selectedVechile) && <Box mt={'10px'}>
-        <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
-          <Typography>
-            <span>Bins:</span><Typography component={'span'} variant='subtitle2' fontWeight={'300'}>{' '}{bins_quote}</Typography>
-          </Typography>
-          <Box display={"flex"} alignItems={'center'} gap={"8px"}>
-            <Box display={"flex"} alignItems={'center'} gap={"4px"}>
-              <IconButton
-                onClick={() => {
-                  dispatch(setWorkplanAllFilter({
-                    bins_quote: Number(bins_quote) + 1
-                  }))
-                }}
-                sx={{
-                  border: "1px solid #5E5E5E",
-                  width: "32px",
-                  height: "32px",
-                }}
-              >
-                <Add />
-              </IconButton>
-              {bins_quote}
-              <IconButton
-                onClick={() => {
-                  if (bins_quote > 0) {
-                    dispatch(setWorkplanAllFilter({
-                      bins_quote: Number(bins_quote) - 1
-                    }))
-                  }
 
-                }}
-                sx={{
-                  border: "1px solid #5E5E5E",
-                  width: "32px",
-                  height: "32px",
-                }}
-              >
-                <Remove />
-              </IconButton>
-            </Box>
-            <Button variant='contained' color="secondary"
-              onClick={() => {
-                dispatch(setWorkplanAllFilter({
-                  bins_quote: selectedWorkplan?.bins_quote
-                }))
-
-              }}
-            >Reset</Button>
-
-          </Box>
-        </Box>
-      </Box>}
       <Box>
-        <Typography variant='subtitle2'>Quantity</Typography>
+        <Typography variant='subtitle2'>Target</Typography>
+        {type !== 'container' ?
+          <Box mt={'10px'}>
+            <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
+              <Typography>
+                <span>Bins:</span><Typography component={'span'} variant='subtitle2' fontWeight={'300'}>{' '}{bins_quote}</Typography>
+              </Typography>
+              <Box display={"flex"} alignItems={'center'} gap={"8px"}>
+                <Box display={"flex"} alignItems={'center'} gap={"4px"}>
+                  <IconButton
+                    disabled={bins_quote === vechiles.length}
 
-        {!isEmpty(selectedContainers) && <Box mt={'10px'}>
-          <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
-            <Typography>
-              <span>Container:</span><Typography component={'span'} variant='subtitle2' fontWeight={'300'}>{' '}{containers_quote}</Typography>
-            </Typography>
-            <Box display={"flex"} alignItems={'center'} gap={"8px"}>
-              <Box display={"flex"} alignItems={'center'} gap={"4px"}>
-                <IconButton
+                    onClick={() => {
+                      dispatch(setWorkplanAllFilter({
+                        bins_quote: Number(bins_quote) + 1
+                      }))
+                    }}
+                    sx={{
+                      border: "1px solid #5E5E5E",
+                      width: "32px",
+                      height: "32px",
+                    }}
+                  >
+                    <Add />
+                  </IconButton>
+                  {bins_quote}
+                  <IconButton
+                    onClick={() => {
+                      if (bins_quote > 0) {
+                        dispatch(setWorkplanAllFilter({
+                          bins_quote: Number(bins_quote) - 1
+                        }))
+                      }
+
+                    }}
+                    sx={{
+                      border: "1px solid #5E5E5E",
+                      width: "32px",
+                      height: "32px",
+                    }}
+                  >
+                    <Remove />
+                  </IconButton>
+                </Box>
+                <Button variant='contained' color="secondary"
+
                   onClick={() => {
                     dispatch(setWorkplanAllFilter({
-                      containers_quote: Number(containers_quote) + 1
+                      bins_quote: selectedWorkplan?.bins_quote
                     }))
-                  }}
-                  sx={{
-                    border: "1px solid #5E5E5E",
-                    width: "32px",
-                    height: "32px",
-                  }}
-                >
-                  <Add />
-                </IconButton>
-                {containers_quote}
-                <IconButton
-                  onClick={() => {
-                    if (containers_quote > 0) {
-                      dispatch(setWorkplanAllFilter({
-                        containers_quote: Number(containers_quote) - 1
-                      }))
-                    }
 
                   }}
-                  sx={{
-                    border: "1px solid #5E5E5E",
-                    width: "32px",
-                    height: "32px",
-                  }}
-                >
-                  <Remove />
-                </IconButton>
+                >Reset</Button>
+
               </Box>
-              <Button variant='contained' color="secondary"
-                onClick={() => {
-                  dispatch(setWorkplanAllFilter({
-                    containers_quote: selectedWorkplan?.containers_quote
-                  }))
-
-                }}
-              >Reset</Button>
-
             </Box>
           </Box>
-        </Box>}
+          :
+          <Box mt={'10px'}>
+            <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
+              <Typography>
+                <span>Container:</span><Typography component={'span'} variant='subtitle2' fontWeight={'300'}>{' '}{containers_quote}</Typography>
+              </Typography>
+              <Box display={"flex"} alignItems={'center'} gap={"8px"}>
+                <Box display={"flex"} alignItems={'center'} gap={"4px"}>
+                  <IconButton
+                    disabled={containers_quote === containers.length}
+                    onClick={() => {
+                      dispatch(setWorkplanAllFilter({
+                        containers_quote: Number(containers_quote) + 1,
 
+                      }))
+                    }}
+                    sx={{
+                      border: "1px solid #5E5E5E",
+                      width: "32px",
+                      height: "32px",
+                    }}
+                  >
+                    <Add />
+                  </IconButton>
+                  {containers_quote}
+                  <IconButton
+                    onClick={() => {
+                      if (containers_quote > 0) {
+                        dispatch(setWorkplanAllFilter({
+                          containers_quote: Number(containers_quote) - 1
+                        }))
+                      }
+
+                    }}
+                    sx={{
+                      border: "1px solid #5E5E5E",
+                      width: "32px",
+                      height: "32px",
+                    }}
+                  >
+                    <Remove />
+                  </IconButton>
+                </Box>
+                <Button variant='contained' color="secondary"
+                  onClick={() => {
+                    dispatch(setWorkplanAllFilter({
+                      containers_quote: selectedWorkplan?.containers_quote
+                    }))
+
+                  }}
+                >Reset</Button>
+
+              </Box>
+            </Box>
+          </Box>}
+
+      </Box>
+      <Box>
+        <Box>
+          <Typography variant='subtitle2'>Threshold</Typography>
+
+          <CustomSelect singleSelect nestedOptions title={'Container alarm'} selected={container_alarm} options={containerAlarmsOptions} handleClickRemove={(head) => handleClickRemoveCity(head, 'container_alarm')} handleClickOption={(data) => handleClickCity(data, 'container_alarm')} />
+        </Box>
       </Box>
       <Box>
         <Typography variant='subtitle2'>Logic</Typography>

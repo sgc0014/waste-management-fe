@@ -36,7 +36,8 @@ const ClassesComponent = ({
   setSelectedMeasure
 }) => {
   const filterState = useSelector(state => state.workplanReducer)
-  const { selectedContainers, containers_quote, lifts_quote, bins_quote, type } = filterState
+  const { selectedContainers, containers_quote, lifts_quote, bins_quote, type,
+    containers, vechiles } = filterState
   const dispatch = useDispatch()
 
 
@@ -71,7 +72,7 @@ const ClassesComponent = ({
                 <IconButton
                   onClick={() => {
                     dispatch(setWorkplanAllFilter({
-                      bins_quote: bins_quote + 1
+                      bins_quote: bins_quote === vechiles.length ? bins_quote : bins_quote + 1
                     }))
                   }
 
@@ -168,22 +169,50 @@ const ClassesComponent = ({
             p={'16px 0'}
             borderBottom={'1px solid #E2E2E2'}
           >
-            <Typography3>
-              Containers {`(${selectedContainers.length})`}
-              <Typography4 variant={'span'}>
-                {` <${containers_quote === 0 ? 'set' : containers_quote}>`}
-              </Typography4>
+            <Box display={'flex'} alignItems={'center'} gap={'5px'}>
 
-              <DoneIcon
-                fontSize='small'
-                style={{ color: '#41C76D', marginLeft: '9px' }}
-              />
-            </Typography3>
+              <Typography3>
+                Containers {`(${selectedContainers.length})`}
+
+                {/* <Typography4 variant={'span'}>
+                {` <${containers_quote === 0 ? 'set' : containers_quote}>`}
+              </Typography4> */}
+
+
+              </Typography3>
+              <Box component={'span'} display='flex' alignItems={'center'}>
+                {'<'}
+                <input type={'number'} style={{
+                  border: 'none',
+                  outline: 'none',
+                  fontSize: '13px',
+                  width: '30px',
+                }}
+                  id='setInput'
+                  value={containers_quote === 0 ? null : containers_quote}
+                  onChange={(e) => {
+                    if (e.target.value <= containers.length) {
+                      dispatch(setWorkplanAllFilter({
+                        containers_quote: e.target.value ? e.target.value : 0
+
+                      }))
+                    }
+
+                  }}
+                  placeholder='set'
+                />
+                {'>'}
+
+              </Box>
+            </Box>
+
             <Box display={'flex'} gap={'4px'} alignItems={'center'}>
               <IconButton
+                disabled={containers_quote === containers.length}
                 onClick={() => {
                   dispatch(setWorkplanAllFilter({
-                    containers_quote: containers_quote + 1
+                    containers_quote: containers_quote === containers.length ? containers_quote : containers_quote + 1
+
                   }))
                 }
 

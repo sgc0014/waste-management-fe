@@ -25,6 +25,8 @@ import moment from 'moment';
 import { fetchVssPlateDataFail, fetchVssPlateDataStart, fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
 import Header from './Header';
 import { filterStart } from '../../../../Redux/Action/mapAction';
+import { executeWorkplanSave } from '../../../../Redux/Action/workplanAction';
+import { toast } from 'react-toastify';
 
 
 const ITEM_HEIGHT = 48;
@@ -108,7 +110,7 @@ const CustomMarker = (props) => {
   );
 };
 const ContainerMarker = (props) => {
-  const { lat, lng, data, handleClickContainer, selectedContainer, workplanList } = props;
+  const { lat, lng, data, handleClickContainer, selectedContainer, workplanList, handleSaveExecuteNow, handleSaveExecuteNext } = props;
 
   const [selectedWorkplan, setSelectedWorkplan] = React.useState(null)
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
@@ -134,6 +136,7 @@ const ContainerMarker = (props) => {
     handleClickContainer(data?.container_id)
 
   }
+
   return (
     <Marker
       position={{ lat, lng }}
@@ -174,13 +177,13 @@ const ContainerMarker = (props) => {
               renderInput={(params) => <TextField {...params} placeholder="Search" size="small" />}
             />
             <Box mt={'10px'}>
-              <Button size='small' fullWidth variant="contained" color="info" >
+              <Button onClick={() => handleSaveExecuteNow(selectedContainer, selectedWorkplan)} size='small' fullWidth variant="contained" color="info" >
                 Execute Now
               </Button>
             </Box>
             <Box mt={'10px'}>
 
-              <Button size='small' fullWidth variant="contained" color="primary" >
+              <Button onClick={() => handleSaveExecuteNext(selectedContainer, selectedWorkplan)} size='small' fullWidth variant="contained" color="primary" >
                 Execute Next
               </Button>
             </Box>
@@ -965,6 +968,50 @@ export default function Index() {
 
   const { workplanList } = useSelector((state) => state.workplanReducer)
 
+
+  const handleSaveExecuteNow = async (container, workplan) => {
+    console.log('container', container)
+    console.log('workplan', workplan)
+    try {
+
+      const { data } = await axios1.put(`/api/work_plan/${workplan?._id}`, {
+        container_id: workplan?.container_id + `,${container}`,
+
+      })
+      dispatch(executeWorkplanSave(workplan?._id, () => {
+        toast.success(
+          'Workplan executed successfully'
+        )
+
+
+      }))
+    } catch (error) {
+      console.log('error', error)
+      toast.error(
+        'Something went wrong'
+      )
+    }
+
+  }
+  const handleSaveExecuteNext = async (container, workplan) => {
+    console.log('container', container)
+    console.log('workplan', workplan)
+    try {
+
+      const { data } = await axios1.put(`/api/work_plan/${workplan?._id}`, {
+        container_id: workplan?.container_id + `,${container}`
+      })
+      toast.success(
+        'Workplan updated successfully'
+      )
+    } catch (error) {
+      console.log('error', error)
+      toast.error(
+        'Something went wrong'
+      )
+    }
+
+  }
   return (
     <Card >
       <Header
@@ -1170,6 +1217,8 @@ export default function Index() {
                           handleClickContainer={handleClickContainer}
                           selectedContainer={selectedContainer}
                           workplanList={workplanList}
+                          handleSaveExecuteNow={handleSaveExecuteNow}
+                          handleSaveExecuteNext={handleSaveExecuteNext}
                         />
                       );
                     })

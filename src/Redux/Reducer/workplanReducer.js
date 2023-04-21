@@ -81,40 +81,41 @@ const initialState = {
   },
   repeat: "daily",
   period: 3,
-  day_week_month: "sunday",
+  day_week_month: ["Sunday"],
   containers_quote: 0,
   workplanList: [],
   selectedWorkplan: null,
   name: 'Workplan 0',
-  type: 'truck',
+  type: 'container',
   "lifts_quote": 0,
   "bins_quote": 0,
   "disposal_city": [],
   "disposal_zone": [],
   disposal_vehicle: [],
   "driver": null,
-  "container_alarm": ["Offline"],
+  "container_alarm": ["FULL_ALARM"],
 
   containerAlarmsOptions: [
     {
-      name: 'Full',
-      value: 'Full'
+      name: 'FULL_ALARM',
+      value: 'FULL_ALARM'
     },
     {
-      name: 'Fall',
-      value: 'Fall'
+      name: 'FALL_ALARM',
+      value: 'FALL_ALARM'
     },
     {
-      name: 'Offline',
-      value: 'Offline'
+      name: 'CONTAINER_OFFLINE',
+      value: 'CONTAINER_OFFLINE'
     },
     {
-      name: 'Fixed',
-      value: 'Fixed'
+      name: 'MUST_COLLECTED',
+      value: 'MUST_COLLECTED'
     }
   ],
   bestRoute: false,
   showWorkplanRoute: false,
+  previewWorkplan: false,
   containerList: []
 
 
