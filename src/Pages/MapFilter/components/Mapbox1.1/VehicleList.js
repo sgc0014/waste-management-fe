@@ -369,7 +369,8 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
 
   }
 
-  const isOnline = (data) => (data && data?.latitude) || (!!data?.latitude);
+  const isOnline = (data) => (data && data?.online);
+
   const filteredData = data.filter(el => type === 'All' ? true :
     type === 'Online' ? isOnline(el) : !isOnline(el)).filter(el => !!search.length
       ? el?.deviceName?.toLowerCase()?.startsWith(search?.toLowerCase()) || el?.name?.toLowerCase()?.startsWith(search?.toLowerCase())
@@ -380,7 +381,7 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
       <AccordionSummary aria-controls="panel1d-content" id="panel1d-header">
         <Box pl={'5px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}
         >
-          <Box  display={'flex'} gap={'10px'} alignItems={'center'} width={'146px'}>
+          <Box display={'flex'} gap={'10px'} alignItems={'center'} width={'146px'}>
 
             {Icon}
             <Typography fontSize={'small'} >{name ?? 'Vehicle'} {`(${data.length})`}</Typography>
@@ -475,8 +476,7 @@ export const VehicleShow = ({ dispatch, selectedVechile, data, status, handleSho
 
   }
 
-  const isOnline = (data?.device_gps_data && data?.device_gps_data[0]?.latitude) || (!!data?.latitude);
-
+  const isOnline = listType === 'vehicle' ? (data?.online) : (!!data?.latitude);
   const logo = listType === 'vehicle' ? (isOnline ? onlineVehicle : offlineVehicle) :
     listType === 'container' ? (isOnline ? onlineContainer : offlineContainer) :
       (isOnline ? onlineLift : offlineLift)

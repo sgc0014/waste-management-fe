@@ -459,6 +459,8 @@ export default function Index() {
       }
       interval = setInterval(async () => {
         let responses = []
+        let onlineResponses = []
+
         try {
 
 
@@ -472,7 +474,16 @@ export default function Index() {
               }, {
                 withCredentials: false
               })
+              const onlineResponse = axiosConfig.get('https://vms.genio.co.il:9967/vss/onoffline/queryDeviceStatus.action', {
+                params: {
+                  "token": t,
+                  "deviceID": v
+                }
+              }, {
+                withCredentials: false
+              })
               responses.push(response)
+              onlineResponses.push(onlineResponse)
 
             }
 
@@ -481,9 +492,11 @@ export default function Index() {
           })
 
           let final = await Promise.all(responses);
+          let final1 = await Promise.all(onlineResponses);
+
 
           const finalVechile = final.map(el => el?.data.data[0])
-          console.log('data==>', finalVechile)
+          console.log('final==>', final, 'final==>', final1)
 
           if (newVechiles.length === 0) {
             dispatch(fetchVssPlateDataSuccess())
@@ -492,12 +505,14 @@ export default function Index() {
           setNewVechiles(prev => {
             return vss_plates.map((el, i) => {
               const data = finalVechile[i];
+              console.log('testt', (final1[i].data?.data?.accessMode === -1 || final1[i].data?.data?.accessMode === 0) ? false : true, final1[i].data?.data?.accessMode, final1[i].data)
               return {
                 name: el,
                 ...data,
                 show:
                   !!prev.length ? prev?.find(d => d?.name === el)?.show :
                     true,
+                online: ((final1[i].data?.data?.accessMode === -1 || final1[i].data?.data?.accessMode === 0) ? false : true) ?? false
               }
             })
           }
@@ -524,6 +539,7 @@ export default function Index() {
 
     }
   }, [zoom]);
+  console.log('newVechiles', newVechiles)
 
   const [lineCoord, setLineCoord] = React.useState([]);
   const [mapLoading, setMapLoading] = React.useState(false);
