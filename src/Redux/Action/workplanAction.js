@@ -484,7 +484,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
     const finalVehicle = !!workplanState?.selectedVechile.length
       ? workplanState?.selectedVechile.reduce((f, s) => `${f},${s}`)
       : undefined;
-    console.log("workplanState", workplanState?.selectedWorkplan)
+    console.log("finalCity", finalCity)
 
 
     if (isEmpty(workplanState?.selectedWorkplan)) {
@@ -492,10 +492,10 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         user_id: authState?.AuthData?.user_id ?? undefined,
         "container_id": finalWorkplan ? finalWorkplan : undefined,
         "container_unique_id": finalSensorId ? finalSensorId : undefined,
-        "zone_list": finalZone ? finalZone : undefined,
-        "city_list": finalCity ? finalCity : undefined,
-        "vehicle_list": finalVehicle ? finalVehicle : undefined,
-        "location_list": finalLocation ? finalLocation : undefined,
+        "zone_list": finalZone ? finalZone : '',
+        "city_list": finalCity ? finalCity : '',
+        "vehicle_list": finalVehicle ? finalVehicle : '',
+        "location_list": finalLocation ? finalLocation : '',
         "start_date": workplanState?.start_date,
         "start_time": `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
         "start_time_type": `${workplanState?.start_time?.type}`,
@@ -526,10 +526,10 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         user_id: authState?.AuthData?.user_id ?? undefined,
         "container_id": finalWorkplan ? finalWorkplan : undefined,
         "sensor_id": finalSensorId ? finalSensorId : undefined,
-
-        "zone_list": finalZone ? finalZone : undefined,
-        "city_list": finalCity ? finalCity : undefined,
-        "location_list": finalLocation ? finalLocation : undefined,
+        "vehicle_list": finalVehicle ? finalVehicle : '',
+        "zone_list": finalZone ? finalZone : '',
+        "city_list": finalCity ? finalCity : '',
+        "location_list": finalLocation ? finalLocation : '',
         "start_date": workplanState?.start_date,
         "start_time": `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
         "start_time_type": `${workplanState?.start_time?.type}`,
