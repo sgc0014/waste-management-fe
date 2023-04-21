@@ -93,7 +93,7 @@ const initialState = {
   "disposal_zone": [],
   disposal_vehicle: [],
   "driver": null,
-  "container_alarm": ["Offline"],
+  "container_alarm": ["FULL_ALARM"],
 
   containerAlarmsOptions: [
     {
@@ -108,10 +108,10 @@ const initialState = {
       name: 'CONTAINER_OFFLINE',
       value: 'CONTAINER_OFFLINE'
     },
-    // {
-    //   name: 'Fixed',
-    //   value: 'Fixed'
-    // }
+    {
+      name: 'MUST_COLLECTED',
+      value: 'MUST_COLLECTED'
+    }
   ],
   bestRoute: false,
   showWorkplanRoute: false,

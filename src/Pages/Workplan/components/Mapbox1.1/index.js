@@ -226,7 +226,8 @@ export default function Index() {
     cityData,
     showWorkplanRoute,
     selectedContainers,
-    containersData
+    containersData,
+    selectedWorkplan
   } = useSelector((state) => state.workplanReducer);
 
 
@@ -279,7 +280,7 @@ export default function Index() {
 
 
   React.useEffect(() => {
-    if (showWorkplanRoute && selectedContainers) {
+    if (selectedWorkplan && selectedContainers) {
 
       let polygonsList = containersData.filter(el => selectedContainers.includes(el?.container_id))
       setRoutePolygon(polygonsList)
@@ -296,19 +297,19 @@ export default function Index() {
         })
       )
       console.log('lineCoord1==>', lineCoord1)
+
     } else {
       setRoute([])
       setRoutePolygon([])
 
 
     }
-  }, [showWorkplanRoute, selectedContainers])
+  }, [selectedWorkplan, selectedContainers])
 
   const getDirectionCoord = (formattedMapRoute) => {
     var routeCoord = []
-
     //lineCoordinates
-    for (var i = 0, parts = [], max = 20; i < formattedMapRoute.length; i = i + max)
+    for (var i = 0, parts = [], max = 15; i < formattedMapRoute.length; i = i + max)
       parts.push(formattedMapRoute.slice(i, i + max + 1));
 
     const directionsService = new window.google.maps.DirectionsService();
@@ -325,6 +326,7 @@ export default function Index() {
 
       waypoints.splice(0, 1);
       waypoints.splice(waypoints.length - 1, 1);
+
       // for (var j = 1; j < parts[i].length - 1; j++) {
       //   waypoints.push({ location: { lat: parts[i][j]?.lat, lng: parts[i][j]?.lng } });
       // }
@@ -413,6 +415,7 @@ export default function Index() {
                 }
                 num={i}
                 isLast={i + 1 === routePolygon.length}
+                data={marker}
 
               />
             ))

@@ -27,7 +27,9 @@ function CustomSelect({
   selected,
   title,
   handleClickRemove,
-  limit = 3
+  limit = 3,
+  singleSelect = false,
+  nestedOptions = false
 }) {
 
 
@@ -40,7 +42,7 @@ function CustomSelect({
 
             {title ?? 'City'} <span style={{ fontSize: '12px' }}>{`(${selected ? selected.length : '0'} Selected)`}</span>
           </Typography>
-          <AddMore options={options} selected={selected} handleClickOption={handleClickOption} plain={true} />
+          <AddMore nestedOptions={nestedOptions} singleSelect={singleSelect} options={options} selected={selected} handleClickOption={handleClickOption} plain={true} />
         </Box>
 
         <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}`, width: '100%' }} p={1} mb={'10px'} borderRadius={'7px'} >
@@ -67,7 +69,7 @@ function CustomSelect({
 
               <ShowMore selected={selected} handleClickRemove={handleClickRemove} />
             </Box>}
-          <AddMore options={options} selected={selected} handleClickOption={handleClickOption} />
+          <AddMore nestedOptions={nestedOptions} singleSelect={singleSelect} options={options} selected={selected} handleClickOption={handleClickOption} />
 
         </Box>
       </Box>
@@ -75,7 +77,7 @@ function CustomSelect({
   )
 }
 
-const AddMore = ({ options, selected, handleClickOption, plain = false }) => {
+const AddMore = ({ options, selected, handleClickOption, plain = false, nestedOptions = false, singleSelect = false }) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
 
   const open = Boolean(anchorEl);
@@ -99,12 +101,22 @@ const AddMore = ({ options, selected, handleClickOption, plain = false }) => {
 
 
   const handleSelect = (data) => {
-    if (selectedOptions.find(el => el === data)) {
-      setSelectedOptions(selectedOptions.filter(el => el !== data))
-    } else {
-      setSelectedOptions([...selectedOptions, data])
+    if (!singleSelect) {
+      if (selectedOptions.find(el => el === data)) {
+        setSelectedOptions(selectedOptions.filter(el => el !== data))
+      } else {
+        setSelectedOptions([...selectedOptions, data])
 
+      }
+    } else {
+      if (selectedOptions.find(el => el === data)) {
+        setSelectedOptions([])
+      } else {
+        setSelectedOptions([data])
+
+      }
     }
+
   }
 
 
@@ -149,12 +161,12 @@ const AddMore = ({ options, selected, handleClickOption, plain = false }) => {
 
           <Box overflow={'scroll'} maxHeight={'134px'} display={'flex'} flexDirection={'column'}>
 
-            {options?.map(head => (
+            {options && options?.map(head => (
               <FormControlLabel sx={{
 
-              }} control={<StyledCheckbox color="primary" isActive={selectedOptions.includes(head)} checked={selectedOptions.includes(head)} onClick={() => handleSelect(head)}
+              }} control={<StyledCheckbox color="primary" isActive={selectedOptions.includes(nestedOptions ? head?.value : head)} checked={selectedOptions.includes(nestedOptions ? head?.value : head)} onClick={() => handleSelect(nestedOptions ? head?.value : head)}
               />}
-                label={<CheckboxLabel>{head}
+                label={<CheckboxLabel>{nestedOptions ? head?.name : head}
                 </CheckboxLabel>
                 }
               />
@@ -223,7 +235,7 @@ const ShowMore = ({ selected, handleClickRemove }) => {
 
           <Box overflow={'scroll'} maxHeight={'134px'} display={'flex'} flexDirection={'column'}>
 
-            {selected?.slice(3).map(head => (
+            {selected && selected?.slice(3).map(head => (
               <Box display={'flex'} alignItems={'center'} gap={'10px'} >
                 <Typography fontSize={'small'}>{head}</Typography>
                 <IconButton disableRipple onClick={() => {

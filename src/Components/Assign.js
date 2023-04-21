@@ -23,7 +23,7 @@ const Typography1 = styled(Typography, {
 
   }
 }));
-function Assign() {
+function Assign({ customPopper }) {
 
   const dispatch = useDispatch()
   const { selectedWorkplan, destinations, driver, vechiles, disposal_city, type, driverList, disposal_vehicle } = useSelector(state => state.workplanReducer)
@@ -64,7 +64,6 @@ function Assign() {
   return (
     <div>
       <FavoriteButton
-        sx={{}}
         id={'assign'}
         onClick={handleClickAssign}
         variant={'outlined'} color={'inherit'} startIcon={<WorkplanBtn id="assign" fontSize="small" />
@@ -90,7 +89,8 @@ function Assign() {
               },
             },
           ]}
-          sx={{ zIndex: 1400 }}
+          sx={customPopper}
+
           id={id} open={open} anchorEl={anchorEl} transition>
           {({ TransitionProps }) => (
             <Fade {...TransitionProps} timeout={350}>
@@ -114,6 +114,7 @@ function Assign() {
 
                           <Autocomplete
                             id="google-map-demo"
+                            disablePortal
                             sx={{ width: 300 }}
                             getOptionLabel={(option) =>
                               typeof option === 'string' ? option : option.description
@@ -124,7 +125,6 @@ function Assign() {
                             filterSelectedOptions
                             value={disposal_city}
                             noOptionsText="No City"
-
                             onChange={(event, newValue) => {
                               console.log('newValue', newValue)
                               dispatch(setWorkplanAllFilter({

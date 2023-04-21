@@ -505,6 +505,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         "containers_quote": workplanState?.containers_quote,
         "name": workplanState?.name ?? 'Workplan ' + workplanState?.workplanList.length,
         "type": workplanState?.type ?? "truck",
+        "container_alarm": !!workplanState?.container_alarm.length ? workplanState?.container_alarm.join('') : null,
         bestRoute: workplanState.bestRoute ?? false,
 
 
@@ -544,7 +545,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         "disposal_vehicle": final_disposal_vehicle ? final_disposal_vehicle : undefined,
         "disposal_zone": final_disposal_zone ? final_disposal_zone : undefined,
         "driver": Number(workplanState?.driver) ?? "driver_001",
-        "container_alarm": workplanState?.container_alarm.join('') ?? "Offline",
+        "container_alarm": !!workplanState?.container_alarm.length ? workplanState?.container_alarm.join('') : null,
         bestRoute: workplanState.bestRoute ?? false
 
       });
@@ -580,7 +581,7 @@ export const saveWorkplanFail = (value) => {
     type: SAVE_WORKPLAN_FAIL,
   };
 };
-export const executeWorkplanSave = (id,cb) => async (dispatch, getState) => {
+export const executeWorkplanSave = (id, cb) => async (dispatch, getState) => {
   try {
     dispatch(executeWorkplanStart())
 

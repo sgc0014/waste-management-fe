@@ -361,7 +361,7 @@ function MainTab({ toggleExpand, expand,
               )}
             </Popper>
           </ClickAwayListener>
-          <FavoriteButton
+          {selectedWorkplan && <FavoriteButton
             sx={{}}
             favoriteSelected={selectedWorkplan}
             onClick={() => handleSaveWorkplan('workplan')}
@@ -376,7 +376,7 @@ function MainTab({ toggleExpand, expand,
             <Typography1 isFavorite={selectedWorkplan}>
               Save to My List
             </Typography1>
-          </FavoriteButton>
+          </FavoriteButton>}
 
         </Box>
       </div>
