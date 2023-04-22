@@ -1,14 +1,10 @@
 import _, { add, isEmpty, uniq, uniqBy } from 'lodash';
 
 import {
-  FETCH_DEFAULT_DATA_START,
-  FETCH_DRIVER_CONTAINER,
-  FETCH_DRIVER_CONTAINER_FAIL,
-  FETCH_DRIVER_CONTAINER_SUCCESS,
-  FETCH_DRIVER_LIST_FAIL,
-  FETCH_DRIVER_LIST_START,
-  FETCH_DRIVER_LIST_SUCCESS,
-  FETCH_MAP_CITY_POLYGON,
+  EXECUTE_WORKPLAN_FAIL,
+  EXECUTE_WORKPLAN_START,
+  EXECUTE_WORKPLAN_SUCCESS,
+  FETCH_DEFAULT_DATA_START, FETCH_DRIVER_CONTAINER, FETCH_DRIVER_CONTAINER_FAIL, FETCH_DRIVER_CONTAINER_SUCCESS, FETCH_DRIVER_LIST_FAIL, FETCH_DRIVER_LIST_START, FETCH_DRIVER_LIST_SUCCESS, FETCH_MAP_CITY_POLYGON,
   FETCH_MAP_DEFAULT_DATA_FAIL,
   FETCH_MAP_DEFAULT_DATA_START,
   FETCH_MAP_DEFAULT_DATA_SUCCESS,
@@ -497,7 +493,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
     const finalVehicle = !!workplanState?.selectedVechile.length
       ? workplanState?.selectedVechile.reduce((f, s) => `${f},${s}`)
       : undefined;
-    console.log("workplanState", workplanState?.selectedWorkplan)
+    console.log("finalCity", finalCity)
 
 
     if (isEmpty(workplanState?.selectedWorkplan)) {
@@ -505,10 +501,10 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         user_id: authState?.AuthData?.user_id ?? undefined,
         "container_id": finalWorkplan ? finalWorkplan : undefined,
         "container_unique_id": finalSensorId ? finalSensorId : undefined,
-        "zone_list": finalZone ? finalZone : undefined,
-        "city_list": finalCity ? finalCity : undefined,
-        "vehicle_list": finalVehicle ? finalVehicle : undefined,
-        "location_list": finalLocation ? finalLocation : undefined,
+        "zone_list": finalZone ? finalZone : '',
+        "city_list": finalCity ? finalCity : '',
+        "vehicle_list": finalVehicle ? finalVehicle : '',
+        "location_list": finalLocation ? finalLocation : '',
         "start_date": workplanState?.start_date,
         "start_time": `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
         "start_time_type": `${workplanState?.start_time?.type}`,
@@ -518,6 +514,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         "containers_quote": workplanState?.containers_quote,
         "name": workplanState?.name ?? 'Workplan ' + workplanState?.workplanList.length,
         "type": workplanState?.type ?? "truck",
+        "container_alarm": !!workplanState?.container_alarm.length ? workplanState?.container_alarm.join('') : null,
         bestRoute: workplanState.bestRoute ?? false,
 
 
@@ -537,10 +534,10 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         user_id: authState?.AuthData?.user_id ?? undefined,
         "container_id": finalWorkplan ? finalWorkplan : undefined,
         "sensor_id": finalSensorId ? finalSensorId : undefined,
-
-        "zone_list": finalZone ? finalZone : undefined,
-        "city_list": finalCity ? finalCity : undefined,
-        "location_list": finalLocation ? finalLocation : undefined,
+        "vehicle_list": finalVehicle ? finalVehicle : '',
+        "zone_list": finalZone ? finalZone : '',
+        "city_list": finalCity ? finalCity : '',
+        "location_list": finalLocation ? finalLocation : '',
         "start_date": workplanState?.start_date,
         "start_time": `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
         "start_time_type": `${workplanState?.start_time?.type}`,
@@ -556,7 +553,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         "disposal_vehicle": final_disposal_vehicle ? final_disposal_vehicle : undefined,
         "disposal_zone": final_disposal_zone ? final_disposal_zone : undefined,
         "driver": Number(workplanState?.driver) ?? "driver_001",
-        "container_alarm": workplanState?.container_alarm.join('') ?? "Offline",
+        "container_alarm": !!workplanState?.container_alarm.length ? workplanState?.container_alarm.join('') : null,
         bestRoute: workplanState.bestRoute ?? false
 
       });
@@ -588,6 +585,46 @@ export const saveWorkplanSuccess = (value) => {
 export const saveWorkplanFail = (value) => {
   return {
     type: SAVE_WORKPLAN_FAIL
+  };
+};
+export const executeWorkplanSave = (id, cb) => async (dispatch, getState) => {
+  try {
+    dispatch(executeWorkplanStart())
+
+
+
+
+    const { data } = await axios.get(`/api/work_plan/execute_work_plan_now/${id}`);
+    dispatch(executeWorkplanSuccess(data))
+
+
+    if (cb) {
+      cb()
+    }
+
+  } catch (error) {
+    console.log(error)
+    dispatch(executeWorkplanFail(error))
+  }
+
+}
+
+export const executeWorkplanStart = (value) => {
+  return {
+    type: EXECUTE_WORKPLAN_START,
+  };
+};
+
+export const executeWorkplanSuccess = (value) => {
+  return {
+    type: EXECUTE_WORKPLAN_SUCCESS,
+    payload: value
+  };
+};
+
+export const executeWorkplanFail = (value) => {
+  return {
+    type: EXECUTE_WORKPLAN_FAIL,
   };
 };
 

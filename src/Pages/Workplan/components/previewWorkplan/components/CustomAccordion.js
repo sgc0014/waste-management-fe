@@ -4,8 +4,8 @@ import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
 
 
-function CustomAccordion({ children, title, date, isLast }) {
-  const [checked, setChecked] = React.useState(false);
+function CustomAccordion({ defaultValue = false, children, title, date, isLast }) {
+  const [checked, setChecked] = React.useState(defaultValue);
 
   const handleChange = () => {
     setChecked((prev) => !prev);

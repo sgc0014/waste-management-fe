@@ -342,7 +342,7 @@ function Vehicles() {
       link_location_type: tempLinkLocationType,
       link_location: tempLinkLocation,
       link_object: tempObject,
-      link_driver: tempDriver,
+      drivers: tempDriver,
       hourly_cost: hourlyCost,
       currency: currency
     };
@@ -369,6 +369,7 @@ function Vehicles() {
     setScheduleName("");
     setAddVehicleWorkingHours(DefaultscheValue);
     setSelectedSchedule("");
+    setVehicleDriver([]);
   };
 
   useEffect(() => {
@@ -544,6 +545,13 @@ function Vehicles() {
       setScheduleName(singleVehicle.schedule_name);
       setHourlyCost(singleVehicle.hourly_cost);
       setCurrency(singleVehicle?.currency);
+      const selectedDriver = []
+      Drivers?.forEach(item => {
+        if(singleVehicle?.drivers?.includes(item?.id)){
+          selectedDriver.push(item)
+        }
+      })
+      setVehicleDriver(selectedDriver)
       vehicleSchedule.forEach((item) => {
         if (item && item.id === singleVehicle?.schedule_id) {
           setSelectedSchedule(item?.id);
@@ -651,6 +659,8 @@ function Vehicles() {
         tempLinkLocationType.push(data.id)
       );
     VehicleObject && VehicleObject?.forEach((data) => tempObject.push(data.id));
+    const selectedDriversId = []
+    VehicleDriver?.forEach((data) => selectedDriversId.push(data?.id));
 
     var scheduleData = {};
     Object.entries(AddVehicleWorkingHours).forEach(([key, val]) => {
@@ -679,6 +689,7 @@ function Vehicles() {
       link_location: tempLinkLocation,
       link_object: tempObject,
       hourly_cost: hourlyCost,
+      drivers: selectedDriversId,
       currency: currency
     };
     validateStatus && dispatch(updateVehicle(vehicleData, ActionId));
@@ -1048,7 +1059,7 @@ function Vehicles() {
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>{translate("Link_Location")} </Form.Label>
                           <CustomMultiSelect
-                            options={allLocationByCustomer}
+                            options={Locations}
                             displayValue="name"
                             selectedValues={VehicleLocation}
                             onSelect={(data) => setVehicleLocation(data)}
@@ -1103,7 +1114,9 @@ function Vehicles() {
                                     type="number"
                                     value={hourlyCost}
                                     onChange={(e) => {
-                                      setHourlyCost(Number.parseFloat(e.target.value));
+                                      setHourlyCost(
+                                        Number.parseFloat(e.target.value)
+                                      );
                                     }}
                                   />
                                 </Col>

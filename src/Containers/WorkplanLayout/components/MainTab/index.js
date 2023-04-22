@@ -319,7 +319,7 @@ function MainTab({ toggleExpand, expand,
                                 }}
                                 onChange={(event, newValue) => {
                                   dispatch(setWorkplanAllFilter({
-                                    driver: newValue.id
+                                    driver: newValue ? newValue.id : null
                                   }))
 
 
@@ -361,7 +361,7 @@ function MainTab({ toggleExpand, expand,
               )}
             </Popper>
           </ClickAwayListener>
-          <FavoriteButton
+          {selectedWorkplan && <FavoriteButton
             sx={{}}
             favoriteSelected={selectedWorkplan}
             onClick={() => handleSaveWorkplan('workplan')}
@@ -376,7 +376,7 @@ function MainTab({ toggleExpand, expand,
             <Typography1 isFavorite={selectedWorkplan}>
               Save to My List
             </Typography1>
-          </FavoriteButton>
+          </FavoriteButton>}
 
         </Box>
       </div>

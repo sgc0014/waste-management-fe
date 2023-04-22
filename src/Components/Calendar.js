@@ -1,0 +1,64 @@
+import { Button, ClickAwayListener, Grow, Paper, Popover, Popper } from '@mui/material'
+import { Box } from '@mui/system'
+import React from 'react'
+import Calendar from '../Containers/WorkplanLayout/components/MainTab/components/Calendar';
+
+function CalendarComponent({ }) {
+
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const [selectedOptions, setSelectedOptions] = React.useState([]);
+
+
+
+  const open = Boolean(anchorEl);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = (e) => {
+    console.log('sdsd', e)
+    if (e && ((e.target && e.target.id === 'calendar') || e.target.localName === 'body')) {
+      return
+    }
+    setAnchorEl(null);
+  };
+
+  return (
+    <div>
+      <Button id="calendar" onClick={handleClick} variant='contained' color={'secondary'} >Set again</Button>
+
+      <ClickAwayListener onClickAway={handleClose}>
+
+        <Popover
+
+          disableEnforceFocus
+          open={open}
+          anchorEl={anchorEl}
+          onClose={handleClose}
+          anchorOrigin={{
+            vertical: 'bottom',
+            horizontal: 'left',
+          }}
+        >
+
+          <Box
+            component={Paper}
+            p={'20px'}
+            sx={{ borderRadius: '30px' }}
+            width={'860px'}
+            boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}
+          >
+            <Calendar />
+
+          </Box>
+
+        </Popover>
+      </ClickAwayListener>
+
+    </div>
+
+  )
+}
+
+export default CalendarComponent

@@ -10,12 +10,13 @@ import Preview from './components/previewWorkplan';
 
 
 function Dashboard() {
-  const { showWorkplanRoute, editWorkplan } = useSelector(state => state.workplanReducer)
+  const { showWorkplanRoute, editWorkplan, previewWorkplan, selectedWorkplan } = useSelector(state => state.workplanReducer)
+  console.log('editWorkplan', editWorkplan)
   return (
     <div>
       <LayoutContainer>
         {
-          editWorkplan ?
+          (previewWorkplan && !selectedWorkplan) ?
             <Preview />
             :
             showWorkplanRoute

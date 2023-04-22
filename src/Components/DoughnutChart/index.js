@@ -25,6 +25,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { filterStart, onClickChart, onClickChart1, setAllFilter } from '../../Redux/Action/filterAction';
 import { translate } from '../../helpers/common';
 import { HiTranslate } from 'react-icons/hi';
+import { isEmpty } from 'lodash';
 
 // Resolves charts dependancy
 ReactFC.fcRoot(FusionCharts, Doughnut2D, FusionTheme);
@@ -132,46 +133,53 @@ export default function CardOverview({
     dispatch(filterStart());
   };
   const chartClickEvent = (eventObj, dataObj) => {
-    let label = dataObj?.categoryLabel;
-    console.log('label', label, categoryMode)
-    if (specialDateMode) {
-      dispatch(setAllFilter({
-        selectedDate: {
-          name: 'Exact Dates',
-          dateFrom: label,
-          dateTo: label
-        },
-        dateMode: false
+    console.log(eventObj, dataObj)
 
-      }))
-      dispatch(filterStart())
-    } else if (containerGroupMode) {
-      handleClickGroup(label)
-      dispatch(setAllFilter({
-        selectedContainerGroup: [label]
-      }))
-      dispatch(filterStart())
+    if (dataObj && dataObj?.categoryLabel) {
+      let label = dataObj?.categoryLabel;
+      if (specialDateMode) {
 
-    } else if (categoryMode) {
-      handleClickCategory(label)
-      dispatch(setAllFilter({
+        dispatch(setAllFilter({
+          selectedDate: {
+            name: 'Exact Dates',
+            dateFrom: label,
+            dateTo: label
+          },
+          dateMode: false
 
-        dateMode: false
+        }))
+        dispatch(filterStart())
 
-      }))
+
+      } else if (containerGroupMode) {
+        handleClickGroup(label)
+        dispatch(setAllFilter({
+          selectedContainerGroup: [label]
+        }))
+        dispatch(filterStart())
+
+      } else if (categoryMode) {
+        handleClickCategory(label)
+        dispatch(setAllFilter({
+
+          dateMode: false
+
+        }))
+      }
+      else if (dataMode) {
+        handleDataModeClick()
+      }
+      else {
+
+        dispatch(onClickChart(label, name, false, true));
+      }
     }
-    else if (dataMode) {
-      handleDataModeClick()
-    }
-    else {
 
-      dispatch(onClickChart(label, name, false, true));
-    }
 
   };
   console.log('chartClickEvent', name, data)
   return (
-    <Card sx={{ maxWidth: 345, position: 'relative' }} key={`${total} ${group_by?.name} ${specialDateMode} ${categoryMode} ${dataMode} ${containerGroupMode} ${selectedCategory} ${selectedGroup} ${dashboardType} ${!!data.length ? data[0]?.name : 'null'}`}>
+    <Card sx={{ maxWidth: 345, position: 'relative', minHeight: '413px' }} key={`${total} ${group_by?.name} ${specialDateMode} ${categoryMode} ${dataMode} ${containerGroupMode} ${selectedCategory} ${selectedGroup} ${dashboardType} ${!!data.length ? data[0]?.label : 'null'}`}>
       <CardContent>
         <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
           {title}
@@ -195,7 +203,7 @@ export default function CardOverview({
         </IconButton>
       </CardContent>
 
-      <ReactFC
+      {!isEmpty(data) && <ReactFC
         type="doughnut2d"
         width="100%"
         height="300"
@@ -214,7 +222,7 @@ export default function CardOverview({
         }}
         fcEvent-dataplotClick={chartClickEvent}
       />
-
+      }
       <Popover
         id={id}
         open={open}

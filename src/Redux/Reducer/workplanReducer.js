@@ -1,5 +1,8 @@
 import moment from 'moment';
 import {
+  EXECUTE_WORKPLAN_FAIL,
+  EXECUTE_WORKPLAN_START,
+  EXECUTE_WORKPLAN_SUCCESS,
   FAVORITE_DASHBOARD_DELETE_START, FAVORITE_DASHBOARD_START,
   FAVORITE_DASHBOARD_SUCCESS, FETCH_DEFAULT_DATA_FAIL, FETCH_DRIVER_CONTAINER, FETCH_DRIVER_CONTAINER_FAIL, FETCH_DRIVER_CONTAINER_SUCCESS, FETCH_DRIVER_LIST_FAIL, FETCH_DRIVER_LIST_START, FETCH_DRIVER_LIST_SUCCESS, FETCH_FAVORITE_DASHBOARD_START, FETCH_WORKPLAN_DEFAULT_DATA_START,
   FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS,
@@ -78,40 +81,41 @@ const initialState = {
   },
   repeat: "daily",
   period: 3,
-  day_week_month: "sunday",
+  day_week_month: ["Sunday"],
   containers_quote: 0,
   workplanList: [],
   selectedWorkplan: null,
   name: 'Workplan 0',
-  type: 'truck',
+  type: 'container',
   "lifts_quote": 0,
   "bins_quote": 0,
   "disposal_city": [],
   "disposal_zone": [],
   disposal_vehicle: [],
   "driver": null,
-  "container_alarm": ["Offline"],
+  "container_alarm": ["FULL_ALARM"],
 
   containerAlarmsOptions: [
     {
-      name: 'Full',
-      value: 'Full'
+      name: 'FULL_ALARM',
+      value: 'FULL_ALARM'
     },
     {
-      name: 'Fall',
-      value: 'Fall'
+      name: 'FALL_ALARM',
+      value: 'FALL_ALARM'
     },
     {
-      name: 'Offline',
-      value: 'Offline'
+      name: 'CONTAINER_OFFLINE',
+      value: 'CONTAINER_OFFLINE'
     },
     {
-      name: 'Fixed',
-      value: 'Fixed'
+      name: 'MUST_COLLECTED',
+      value: 'MUST_COLLECTED'
     }
   ],
   bestRoute: false,
   showWorkplanRoute: false,
+  previewWorkplan: false,
   containerList: []
 
 
@@ -181,11 +185,13 @@ const workplanReducer = (state = initialState, action) => {
     case FETCH_WORKPLAN_DEFAULT_DATA_START:
     case WORKPLAN_DASHBOARD_DELETE_START:
     case FETCH_DRIVER_LIST_START:
+    case EXECUTE_WORKPLAN_START:
+
       return {
         ...state,
         loading: true
       };
-
+    case EXECUTE_WORKPLAN_SUCCESS:
     case FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS:
       return {
         ...state,
@@ -238,7 +244,7 @@ const workplanReducer = (state = initialState, action) => {
     case FETCH_WORKPLAN_FAIL:
     case WORKPLAN_DASHBOARD_DELETE_FAIL:
     case FETCH_DRIVER_CONTAINER_FAIL:
-
+    case EXECUTE_WORKPLAN_FAIL:
       return {
         ...state,
         loading: false,

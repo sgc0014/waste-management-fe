@@ -10,7 +10,7 @@ import axiosConfig from 'axios';
 
 
 import {
-  Circle, GoogleMap, InfoWindow, Marker, Polygon, Polyline, useJsApiLoader
+  Circle, GoogleMap, InfoWindow, InfoWindowF, Marker, Polygon, Polyline, useJsApiLoader
 } from '@react-google-maps/api';
 
 
@@ -19,12 +19,14 @@ import '../custom.css';
 
 
 // import Test from '../../../../assets/images/Marker.png';
-import { CircularProgress } from '@mui/material';
+import { Autocomplete, Button, CircularProgress, TextField } from '@mui/material';
 import { orderBy } from 'lodash';
 import moment from 'moment';
 import { fetchVssPlateDataFail, fetchVssPlateDataStart, fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
 import Header from './Header';
 import { filterStart } from '../../../../Redux/Action/mapAction';
+import { executeWorkplanSave } from '../../../../Redux/Action/workplanAction';
+import { toast } from 'react-toastify';
 
 
 const ITEM_HEIGHT = 48;
@@ -108,8 +110,9 @@ const CustomMarker = (props) => {
   );
 };
 const ContainerMarker = (props) => {
+  const { lat, lng, data, handleClickContainer, selectedContainer, workplanList, handleSaveExecuteNow, handleSaveExecuteNext } = props;
 
-  const { lat, lng, } = props;
+  const [selectedWorkplan, setSelectedWorkplan] = React.useState(null)
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
   const svg = `
   <svg width="30" height="40" viewBox="0 0 59 80" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -127,7 +130,12 @@ const ContainerMarker = (props) => {
   
 
   `
+  const handleClick = (e) => {
+    console.log(' click', e);
 
+    handleClickContainer(data?.container_id)
+
+  }
 
   return (
     <Marker
@@ -138,7 +146,52 @@ const ContainerMarker = (props) => {
         fillColor: '#EB00FF',
       }
       }
+      onClick={handleClick}
     >
+      {selectedContainer === data?.container_id && <InfoWindowF
+        visible={selectedContainer === data?.container_id}
+        onCloseClick={() => {
+          handleClickContainer(null)
+        }}
+        position={{ lat, lng }}
+      >
+        <Box textAlign={'start'}>
+          <Typography sx={{ fontSize: '15px', fontWeight: 400 }} variant='h5'>Add <Typography component="span" color="purple"> {selectedContainer}</Typography> <br /> to workplan </Typography>
+          <Box textAlign="left" mt={'10px'}>
+            <Box pb={'5px'}>
+
+              <Typography fontSize='small'>Select Workplan</Typography>
+            </Box>
+            <Autocomplete
+              disablePortal
+              id="combo-box-demo"
+              options={workplanList}
+              selectedWorkplan={selectedWorkplan}
+              getOptionLabel={(option) => option.name}
+              sx={{ width: 200, borderRadius: '7px', }}
+              onChange={(e, value) => {
+                console.log('value', value)
+                setSelectedWorkplan(value)
+
+              }}
+              renderInput={(params) => <TextField {...params} placeholder="Search" size="small" />}
+            />
+            <Box mt={'10px'}>
+              <Button onClick={() => handleSaveExecuteNow(selectedContainer, selectedWorkplan)} size='small' fullWidth variant="contained" color="info" >
+                Execute Now
+              </Button>
+            </Box>
+            <Box mt={'10px'}>
+
+              <Button onClick={() => handleSaveExecuteNext(selectedContainer, selectedWorkplan)} size='small' fullWidth variant="contained" color="primary" >
+                Execute Next
+              </Button>
+            </Box>
+          </Box>
+        </Box>
+
+
+      </InfoWindowF>}
     </Marker>
   );
 };
@@ -324,6 +377,9 @@ export default function Index() {
 
   const [token, setToken] = React.useState(null);
 
+  const [selectedContainer, setSelectedContainer] = React.useState(null);
+
+
 
   const { containersData } = useSelector((state) => state.filterReducer);
 
@@ -388,42 +444,60 @@ export default function Index() {
     if (!!vss_plates.length) {
       let t = localStorage.getItem('vssToken');
 
-      // const getToken = async () => {
-      //   const { data: tokenData } = await axios.get(`/user/getVSSToken/`)
-      //   t = tokenData?.token
-      //   setToken(tokenData?.token)
-      //   localStorage.setItem('vssToken', tokenData?.token);
+      const getToken = async () => {
+        const { data: tokenData } = await axios.get(`/user/getVSSToken/`)
+        t = tokenData?.token
+        setToken(tokenData?.token)
+        localStorage.setItem('vssToken', tokenData?.token);
 
-      // }
-      // if (!t) {
-      //   getToken()
-      // }
+      }
+      if (!t) {
+        getToken()
+      }
       if (newVechiles.length === 0) {
-        // dispatch(fetchVssPlateDataStart())
+        dispatch(fetchVssPlateDataStart())
       }
       interval = setInterval(async () => {
         let responses = []
+        let onlineResponses = []
+
         try {
 
 
           vss_plates.map((v) => {
-            // if (t) {
-            //   const { data } = axiosConfig.post('https://vms.genio.co.il/vss/vehicle/getDeviceStatus.action', {
-            //     "token": t,
-            //     "deviceID": v
-            //   }, {
-            //     withCredentials: false
-            //   })
-            //   console.log('data==>', data)
-            // }
+            if (t) {
+              const response = axiosConfig.get('https://vms.genio.co.il:9967/vss/vehicle/getDeviceStatus.action', {
+                params: {
+                  "token": t,
+                  "deviceID": v
+                }
+              }, {
+                withCredentials: false
+              })
+              const onlineResponse = axiosConfig.get('https://vms.genio.co.il:9967/vss/onoffline/queryDeviceStatus.action', {
+                params: {
+                  "token": t,
+                  "deviceID": v
+                }
+              }, {
+                withCredentials: false
+              })
+              responses.push(response)
+              onlineResponses.push(onlineResponse)
 
-            const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
-            responses.push(response)
+            }
+
+            // const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
 
           })
 
           let final = await Promise.all(responses);
-          const finalVechile = final.map(el => el?.data)
+          let final1 = await Promise.all(onlineResponses);
+
+
+          const finalVechile = final.map(el => el?.data.data[0])
+          console.log('final==>', final, 'final==>', final1)
+
           if (newVechiles.length === 0) {
             dispatch(fetchVssPlateDataSuccess())
 
@@ -431,12 +505,14 @@ export default function Index() {
           setNewVechiles(prev => {
             return vss_plates.map((el, i) => {
               const data = finalVechile[i];
+              console.log('testt', (final1[i].data?.data?.accessMode === -1 || final1[i].data?.data?.accessMode === 0) ? false : true, final1[i].data?.data?.accessMode, final1[i].data)
               return {
                 name: el,
                 ...data,
                 show:
                   !!prev.length ? prev?.find(d => d?.name === el)?.show :
                     true,
+                online: ((final1[i].data?.data?.accessMode === -1 || final1[i].data?.data?.accessMode === 0) ? false : true) ?? false
               }
             })
           }
@@ -463,6 +539,7 @@ export default function Index() {
 
     }
   }, [zoom]);
+  console.log('newVechiles', newVechiles)
 
   const [lineCoord, setLineCoord] = React.useState([]);
   const [mapLoading, setMapLoading] = React.useState(false);
@@ -899,7 +976,58 @@ export default function Index() {
 
 
   };
+
+  const handleClickContainer = (id) => {
+    setSelectedContainer(id)
+  }
   console.log('mapSelectedCity', mapSelectedCity)
+
+  const { workplanList } = useSelector((state) => state.workplanReducer)
+
+
+  const handleSaveExecuteNow = async (container, workplan) => {
+    console.log('container', container)
+    console.log('workplan', workplan)
+    try {
+
+      const { data } = await axios1.put(`/api/work_plan/${workplan?._id}`, {
+        container_id: workplan?.container_id + `,${container}`,
+
+      })
+      dispatch(executeWorkplanSave(workplan?._id, () => {
+        toast.success(
+          'Workplan executed successfully'
+        )
+
+
+      }))
+    } catch (error) {
+      console.log('error', error)
+      toast.error(
+        'Something went wrong'
+      )
+    }
+
+  }
+  const handleSaveExecuteNext = async (container, workplan) => {
+    console.log('container', container)
+    console.log('workplan', workplan)
+    try {
+
+      const { data } = await axios1.put(`/api/work_plan/${workplan?._id}`, {
+        container_id: workplan?.container_id + `,${container}`
+      })
+      toast.success(
+        'Workplan updated successfully'
+      )
+    } catch (error) {
+      console.log('error', error)
+      toast.error(
+        'Something went wrong'
+      )
+    }
+
+  }
   return (
     <Card >
       <Header
@@ -1011,14 +1139,13 @@ export default function Index() {
                   ))
 
                 }
-
                 {
                   newVechiles &&
-                  newVechiles?.filter(el => el?.device_gps_data && el?.show).map((mark) => {
+                  newVechiles?.filter(el => el?.latitude && el?.show).map((mark) => {
                     return (
                       <VechileMarker
-                        lat={mark?.device_gps_data[0].latitude}
-                        lng={mark?.device_gps_data[0].longitude}
+                        lat={mark?.latitude}
+                        lng={mark?.longitude}
                         data={mark}
                         handleClick={(name) => {
                           handleVehicleClick(name)
@@ -1079,11 +1206,12 @@ export default function Index() {
 
                   {
                     newVechiles &&
-                    newVechiles?.filter(el => el?.device_gps_data && el?.show).map((mark) => {
+                    newVechiles?.filter(el => el?.latitude && el?.show).map((mark) => {
+
                       return (
                         <VechileMarker
-                          lat={mark?.device_gps_data[0].latitude}
-                          lng={mark?.device_gps_data[0].longitude}
+                          lat={mark?.latitude}
+                          lng={mark?.longitude}
                           data={mark}
                           handleClick={(name) => {
                             handleVehicleClick(name)
@@ -1102,6 +1230,11 @@ export default function Index() {
                           lat={mark?.latitude}
                           lng={mark?.longitude}
                           data={mark}
+                          handleClickContainer={handleClickContainer}
+                          selectedContainer={selectedContainer}
+                          workplanList={workplanList}
+                          handleSaveExecuteNow={handleSaveExecuteNow}
+                          handleSaveExecuteNext={handleSaveExecuteNext}
                         />
                       );
                     })

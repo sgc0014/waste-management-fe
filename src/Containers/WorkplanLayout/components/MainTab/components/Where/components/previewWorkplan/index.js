@@ -5,8 +5,9 @@ import { isEmpty } from 'lodash'
 import moment from 'moment'
 import { setWorkplanAllFilter } from '../../../../../../../../Redux/Action/workplanAction'
 import CustomAccordion from '../../../../../../../../Pages/Workplan/components/previewWorkplan/components/CustomAccordion'
+import CustomSelect from '../../../../../../../../Components/CustomSelect'
 
-function Preview() {
+function Preview({ toggleExpand }) {
   const { selectedWorkplan } = useSelector(state => state.workplanReducer)
   const dispatch = useDispatch()
 
@@ -36,8 +37,10 @@ function Preview() {
 
 
           </Box>
-          <Box pt={'40px'} textAlign={'end'}>
-            <Button onClick={selectWorkplan} color={'primary'}>Edit</Button>
+          <Box pt={'90px'} textAlign={'end'}>
+            <Button onClick={selectWorkplan} >
+              <Typography fontSize={'small'} style={{ color: '#717171' }}>Edit</Typography>
+            </Button>
           </Box>
 
         </Box>
@@ -110,7 +113,7 @@ export const When = () => {
 
 
 export const What = () => {
-  const { selectedWorkplan } = useSelector(state => state.workplanReducer)
+  const { selectedWorkplan,containerAlarmsOptions,container_alarm } = useSelector(state => state.workplanReducer)
   return (
     <Box p={'20px'}>
       <Box>
@@ -131,7 +134,7 @@ export const What = () => {
         </Box>}
       </Box>
       <Box>
-        <Typography variant='subtitle2'>Quantity</Typography>
+        <Typography variant='subtitle2'>Target</Typography>
         {!isEmpty(selectedWorkplan?.vehicle_list) && <Box mt={'10px'}>
           <Box sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
             <Typography>
@@ -155,6 +158,7 @@ export const What = () => {
         </Box>}
 
       </Box>
+     
       <Box>
         <Typography variant='subtitle2'>Logic</Typography>
         <Box mt={'10px'}>

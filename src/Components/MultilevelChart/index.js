@@ -24,6 +24,7 @@ import ReactFC from 'react-fusioncharts';
 import { useDispatch, useSelector } from 'react-redux';
 import { filterStart, onClickChart, onClickChart1, setAllFilter, setFilter } from '../../Redux/Action/filterAction';
 import { translate } from '../../helpers/common';
+import { isEmpty } from 'lodash';
 
 
 // Resolves charts dependancy
@@ -133,50 +134,55 @@ export default function MultilevelPieChart({
 
   };
   const chartClickEvent = (eventObj, dataObj, groupBy) => {
-    console.log('eventObj', eventObj, eventObj?.sender?.args?.dataSource, 'dataObj', dataObj)
 
-    const label = eventObj?.data?.toolText?.split(',')[0] ?? '';
+    console.log('click triggered', 'eventObj', eventObj, 'dataObj', dataObj, 'groupBy', 'eventObj?.sender', eventObj?.sender, eventObj?.sender?.args?.dataSource?.category[0]?.category[0]?.label)
 
-    //prevent click on chart center from activating action
-    if (
-      !eventObj?.data?.toolText.toLowerCase().includes('bin')
+    if (eventObj && eventObj?.data && eventObj?.data?.toolText && eventObj?.sender?.args?.dataSource?.category[0]?.category[0]?.label) {
 
-    ) {
-      //check if category is clicked or outer layer is clicked(vechile,zone,city)
+      const label = eventObj?.data?.toolText?.split(',')[0] ?? '';
 
-      if (label
-        && (label.toLowerCase().includes('capacity') || label.toLowerCase().includes('size') || label.toLowerCase().includes('position') || label.toLowerCase().includes('color') || label.toLowerCase().includes('capacity'))) {
+      //prevent click on chart center from activating action
+      if (
+        !eventObj?.data?.toolText.toLowerCase().includes('bin')
 
-        dispatch(onClickChart(label, name));
-      } else {
-        const getCategoryName = eventObj?.sender?.args?.dataSource?.category[0]?.category[0]?.label
+      ) {
+        //check if category is clicked or outer layer is clicked(vechile,zone,city)
+
+        if (label
+          && (label.toLowerCase().includes('capacity') || label.toLowerCase().includes('size') || label.toLowerCase().includes('position') || label.toLowerCase().includes('color') || label.toLowerCase().includes('capacity'))) {
+
+          dispatch(onClickChart(label, name));
+        } else {
+          const getCategoryName = eventObj?.sender?.args?.dataSource?.category[0]?.category[0]?.label
 
 
-        if (groupBy && (groupBy?.name.toLowerCase().includes('vehicle'))) {
+          if (groupBy && (groupBy?.name.toLowerCase().includes('vehicle'))) {
 
-          dispatch(onClickChart(label, 'selectedVechile', true));
+            dispatch(onClickChart(label, 'selectedVechile', true));
+          }
+          if (groupBy && (groupBy?.name.toLowerCase().includes('city'))) {
+
+            dispatch(onClickChart(label, 'selectedCity', true));
+          }
+
+          if (groupBy && (groupBy?.name.toLowerCase().includes('zone'))) {
+
+            dispatch(onClickChart(label, 'selectedZone', true));
+          }
+          //set category
+          dispatch(onClickChart(getCategoryName, name));
+
         }
-        if (groupBy && (groupBy?.name.toLowerCase().includes('city'))) {
-
-          dispatch(onClickChart(label, 'selectedCity', true));
-        }
-
-        if (groupBy && (groupBy?.name.toLowerCase().includes('zone'))) {
-
-          dispatch(onClickChart(label, 'selectedZone', true));
-        }
-        //set category
-        dispatch(onClickChart(getCategoryName, name));
-
       }
     }
+
 
   };
   console.log('data', data)
   const allCategory = data.map(el => el?.category)
   const allValue = data.map(el => el?.value)
   return (
-    <Card sx={{ maxWidth: 345, position: 'relative' }
+    <Card sx={{ maxWidth: 345, position: 'relative', minHeight: '413px' }
     } key={data && data[0] && data[0]?.category && `${allCategory[0].length} ${allValue.length} ${data[0]?.category[0]?.value}${data[0]?.category[0]?.label} ${data.length} ${filterState[name]} ${group_by?.name}`}>
       <CardContent>
         <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
@@ -203,7 +209,7 @@ export default function MultilevelPieChart({
         </IconButton>
       </CardContent>
 
-      {<ReactFC
+      {!isEmpty(data) && <ReactFC
         type="multilevelpie"
         width="100%"
         height="300"
@@ -214,7 +220,6 @@ export default function MultilevelPieChart({
             showValues: '0',
             plotToolText: '$label, $dataValue <br> $percentValue of total',
             "showPlotBorder": "1",
-            "piefillalpha": "60",
             "pieborderthickness": "2",
             "hoverfillcolor": "#CCCCCC",
             "piebordercolor": "#FFFFFF",

@@ -6,7 +6,7 @@ import MuiAccordionSummary from '@mui/material/AccordionSummary';
 import MuiAccordionDetails from '@mui/material/AccordionDetails';
 import Typography from '@mui/material/Typography';
 import { AccountCircle, Delete, DirectionsCar, Filter, FilterAlt, LocationOn, Search } from '@mui/icons-material';
-import { Box, Button, Checkbox, FormControlLabel, FormGroup, Input, InputAdornment, MenuItem, Select, TextField } from '@mui/material';
+import { Box, Button, Checkbox, Divider, FormControlLabel, FormGroup, Input, InputAdornment, MenuItem, Select, TextField } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
 import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction';
 import { StyledCheckbox } from '../../../../Components/StyledCheckbox';
@@ -190,7 +190,7 @@ export default function VehicleList({ newVechiles, setNewVechiles,
 
   return (
     <div>
-      <Box sx={{ border: theme => `1px solid ${theme.palette.grey.main}` }} padding={'5px'} borderRadius={'7px'} display={'flex'} alignItems={'center'}>
+      <Box sx={{ border: theme => `1px solid ${theme.palette.grey.main}` }} padding={'5px'} m={'13px 0'} maxHeight={'40px'} borderRadius={'7px'} display={'flex'} alignItems={'center'}>
         <FilterAlt fontSize='small' sx={{ opacity: '0.4' }} />
         <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Filter by</Typography>
         <Select
@@ -214,20 +214,20 @@ export default function VehicleList({ newVechiles, setNewVechiles,
         </Button>
 
       </Box>
-      <Box mt={'10px'} display={'flex'} alignItems={'center'} gap={'10px'} >
+      {/* <Box mt={'10px'} display={'flex'} alignItems={'center'} gap={'10px'} >
 
         <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Results:</Typography>
         <Typography fontSize={'small'}> 4 Vehicles | 4 Vehicle Lifts | 4</Typography>
 
 
-      </Box>
-      <Box mt={'10px'} display={'flex'} alignItems={'center'} gap={'10px'} >
+      </Box> */}
+      {/* <Box mt={'10px'} display={'flex'} alignItems={'center'} gap={'10px'} >
 
         <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Country:</Typography>
         <Typography fontSize={'small'}> Israel</Typography>
 
 
-      </Box>
+      </Box> */}
 
       <VehicleCollapse listType={'vehicle'} name={'Vehicle List'} data={newVechiles} onShowAll={handleShowAllList} onHideAll={handleHideAllList} expandedValue={'panel1'} expanded={expanded} handleChange={handleChange} handleShowHide={handleShowHideList} selectedVechile={selectedVechile} Icon={<DirectionsCar />} />
 
@@ -369,7 +369,8 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
 
   }
 
-  const isOnline = (data) => (data?.device_gps_data && data?.device_gps_data[0]?.latitude) || (!!data?.latitude);
+  const isOnline = (data) => (data && data?.online);
+
   const filteredData = data.filter(el => type === 'All' ? true :
     type === 'Online' ? isOnline(el) : !isOnline(el)).filter(el => !!search.length
       ? el?.deviceName?.toLowerCase()?.startsWith(search?.toLowerCase()) || el?.name?.toLowerCase()?.startsWith(search?.toLowerCase())
@@ -378,31 +379,37 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
   return (
     <Accordion expanded={expanded === expandedValue} onChange={handleChange(expandedValue)}>
       <AccordionSummary aria-controls="panel1d-content" id="panel1d-header">
-        <Box pl={'5px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
+        <Box pl={'5px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}
+        >
+          <Box display={'flex'} gap={'10px'} alignItems={'center'} width={'146px'}>
 
-          {Icon}
-          <Typography fontSize={'small'} >{name ?? 'Vehicle'} {`(${data.length})`}</Typography>
+            {Icon}
+            <Typography fontSize={'small'} >{name ?? 'Vehicle'} {`(${data.length})`}</Typography>
+          </Box>
+
           <FormGroup>
             <FormControlLabel sx={{ flexDirection: 'row-reverse', marginLeft: 'auto' }} control={<Checkbox color={'success'} checked={showAll} onChange={handleShowAll} />} label={
-              <Typography fontSize={'small'} >Show All</Typography>
+              <Typography fontWeight={400} variant="subtitle2" fontSize={'small'} >Show</Typography>
 
             } />
           </FormGroup>
           <FormGroup>
             <FormControlLabel sx={{ flexDirection: 'row-reverse', marginLeft: 'auto' }} control={<Checkbox color={'success'} checked={hideAll} onChange={handleHideAll} />} label={
-              <Typography fontSize={'small'} >Hide All</Typography>
+              <Typography fontWeight={400} variant="subtitle2" fontSize={'small'} >Hide</Typography>
 
             } />
           </FormGroup>
 
         </Box>
+
       </AccordionSummary>
+
       <AccordionDetails>
         <Box display={'flex'} alignItems={'center'} justifyContent={'space-around'} >
           <TextField
             sx={{
               maxWidth: "160px", mr: '10px',
-            
+
             }}
             value={search}
             onChange={(e) => setSearch(e.target
@@ -413,6 +420,8 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
               startAdornment: <InputAdornment position="start"><Search /></InputAdornment>,
               style: {
                 height: "35px",
+                borderRadius: '6px'
+
               },
             }}
 
@@ -467,8 +476,7 @@ export const VehicleShow = ({ dispatch, selectedVechile, data, status, handleSho
 
   }
 
-  const isOnline = (data?.device_gps_data && data?.device_gps_data[0]?.latitude) || (!!data?.latitude);
-
+  const isOnline = listType === 'vehicle' ? (data?.online) : (!!data?.latitude);
   const logo = listType === 'vehicle' ? (isOnline ? onlineVehicle : offlineVehicle) :
     listType === 'container' ? (isOnline ? onlineContainer : offlineContainer) :
       (isOnline ? onlineLift : offlineLift)

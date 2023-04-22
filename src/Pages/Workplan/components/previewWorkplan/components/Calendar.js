@@ -1,7 +1,7 @@
 import { Button, ClickAwayListener, Grow, Paper, Popper } from '@mui/material'
 import { Box } from '@mui/system'
 import React from 'react'
-import Calendar from '../../../../../Containers/WorkplanLayout/components/MainTab/components/Calendar'
+import Calendar from '../../../../../Containers/WorkplanLayout/components/MainTab/components/Calendar';
 
 function CalendarComponent({ }) {
 
@@ -16,9 +16,11 @@ function CalendarComponent({ }) {
     setAnchorEl(event.currentTarget);
   };
 
+  console.log('sdsd', open)
   const handleClose = (e) => {
-    console.log('sdsd', e)
-    if (e && e.target && e.target.id === 'calendar') {
+    console.log('sdsd', e.target.tagName)
+
+    if (e && e.target && (e.target.id === 'calendar' || e.target.tagName === 'BODY')) {
       return
     }
     setAnchorEl(null);

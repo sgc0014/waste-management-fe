@@ -40,13 +40,16 @@ const SourceComponent = ({
     if (type === 'container') {
       dispatch(setWorkplanAllFilter({
         selectedContainers: [...selectedContainers, vechile],
-        selectedVechile: []
+        selectedVechile: [],
+        containers_quote: [...selectedContainers, vechile].length
 
       }))
     } else {
       dispatch(setWorkplanAllFilter({
         selectedVechile: [...selectedVechile, vechile],
-        selectedContainers: []
+        selectedContainers: [],
+        bins_quote: selectedContainers.length
+
       }))
     }
 
@@ -54,11 +57,14 @@ const SourceComponent = ({
   const handleRemoveVechile = (vechile, type) => {
     if (type === 'container') {
       dispatch(setWorkplanAllFilter({
-        selectedContainers: selectedContainers.filter(el => el !== vechile)
+        selectedContainers: selectedContainers.filter(el => el !== vechile),
+        containers_quote: selectedContainers.filter(el => el !== vechile).length
+
       }))
     } else {
       dispatch(setWorkplanAllFilter({
-        selectedVechile: selectedVechile.filter(el => el !== vechile)
+        selectedVechile: selectedVechile.filter(el => el !== vechile),
+        bins_quote: selectedContainers.length
       }))
     }
   }
@@ -75,10 +81,13 @@ const SourceComponent = ({
     if (type === 'container' && selectedContainers.length !== containers.length) {
       dispatch(setWorkplanAllFilter({
         selectedContainers: containers.map(el => el?.name ?? el),
+        containers_quote: containers.length
       }))
     } else {
       dispatch(setWorkplanAllFilter({
-        selectedContainers: []
+        selectedContainers: [],
+        containers_quote: 0
+
       }))
     }
   }

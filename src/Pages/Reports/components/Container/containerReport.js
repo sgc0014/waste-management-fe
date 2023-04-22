@@ -8,11 +8,8 @@ import ArchiveIcon from '@mui/icons-material/Archive';
 import EditIcon from '@mui/icons-material/Edit';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import FileCopyIcon from '@mui/icons-material/FileCopy';
-import FilterListIcon from '@mui/icons-material/FilterList';
-import ImageIcon from '@mui/icons-material/Image';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import MoreHorizIcon from '@mui/icons-material/MoreHoriz';
-import Avatar from '@mui/material/Avatar';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Checkbox from '@mui/material/Checkbox';
@@ -23,9 +20,7 @@ import Paper from '@mui/material/Paper';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
 import TableCell from '@mui/material/TableCell';
-import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
-import TablePagination from '@mui/material/TablePagination';
 import TableRow from '@mui/material/TableRow';
 import TableSortLabel from '@mui/material/TableSortLabel';
 import Toolbar from '@mui/material/Toolbar';
@@ -34,21 +29,20 @@ import { LazyLoadImage } from 'react-lazy-load-image-component';
 
 import { FormControlLabel, FormGroup, IconButton, Popover, Tab, Tabs, Typography } from '@mui/material';
 import { Stack } from '@mui/system';
-import _, { orderBy, uniq } from 'lodash';
-import LayoutContainer from '../../../Containers/DashboardLayout';
+import _ from 'lodash';
+import LayoutContainer from '../../../../Containers/DashboardLayout';
 
-import axios1, { API } from '../../../axiosConfig1';
-import CustomSwitch from './CustomSwitch';
-import Share from './Share';
-import { CheckBox, ContentCopy, FilterAlt } from '@mui/icons-material';
+import { ContentCopy, FilterAlt } from '@mui/icons-material';
 import { ToastContainer, toast } from 'react-toastify';
+import axios1, { API } from '../../../../axiosConfig1';
+import CustomSwitch from '../CustomSwitch';
 
-import { CopyToClipboard } from 'react-copy-to-clipboard';
 import moment from 'moment';
-import { translate } from './../../../helpers/common';
+import { translate } from '../../../../helpers/common';
+import MainReport from './containerMainReport';
 import DetailedReport from './containerDetailed';
-import SummaryReport from './SummaryReport';
-import MainReport from './MainReport';
+import SummaryCityReport from './ContainerSummaryCityReport';
+import SummaryWorkplanReport from './ContainerSummaryWorkplanReport';
 
 
 
@@ -362,7 +356,29 @@ export default function ContainerReport() {
     <LayoutContainer>
       <Box sx={{ width: '100%' }}>
         <Paper sx={{ width: '100%', mb: 2 }}>
-          <DetailedReport />
+          <TabPanel value={tabValue} index={0}>
+            <SummaryCityReport
+              tabValue={tabValue}
+              setTabValue={setTabValue} filterParamsData={filterParamsData}
+            />
+
+          </TabPanel>
+          <TabPanel value={tabValue} index={1}>
+            <SummaryWorkplanReport
+              tabValue={tabValue}
+              setTabValue={setTabValue} filterParamsData={filterParamsData}
+            />
+
+          </TabPanel>
+          <TabPanel value={tabValue} index={2}>
+            <MainReport
+              tabValue={tabValue}
+              setTabValue={setTabValue} filterParamsData={filterParamsData} />
+          </TabPanel>
+          <TabPanel value={tabValue} index={3}>
+            <DetailedReport tabValue={tabValue}
+              setTabValue={setTabValue} filterParamsData={filterParamsData} />
+          </TabPanel>
         </Paper>
       </Box>
     </LayoutContainer >
@@ -474,131 +490,7 @@ export function EnhancedTableToolbar(props) {
     allEvents1 :
     tabValue === 1 ? allEvents2
       : allEvents3
-  const generateDoc = async (type) => {
-    setLoading(true)
-    const filterQueryParams = props.filterParamsData();
 
-    const link = document.createElement('a');
-    link.target = '_blank';
-    link.download = 'report_' + new Date().getTime();
-    const rowsId = !selected.length && !!rows.length && rows.map(el => altEvent ? el?.LIFT_ID : el?.EVENT_ID)
-    const finalEventId = !!selected.length
-      ? selected.reduce(
-        (f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`
-      )
-      : rowsId && !!rowsId.length ?
-        rowsId.reduce(
-          (f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`
-        )
-        :
-        undefined;
-    // const headers = headCells.map(el => {
-    //   if (el?.id.includes('EVENT_ID')) {
-    //     return {
-    //       ...el,
-    //       id: 'LIFT_ID'
-    //     }
-    //   }
-    //   if (el?.id.includes('PLATE_ID')) {
-    //     return {
-    //       ...el,
-    //       id: 'LICENSE_PLATE_ID'
-    //     }
-    //   }
-    //   if (el?.id.includes('START_TIME')) {
-    //     return {
-    //       ...el,
-    //       id: 'EVENT_START'
-    //     }
-    //   }
-    //   if (el?.id.includes('END_TIME')) {
-    //     return {
-    //       ...el,
-    //       id: 'EVENT_END'
-    //     }
-    //   }
-    //   return el
-    // })
-    //   .filter(el => el?.visible).map(elem => elem?.id)
-    // console.log('filterQueryParams', filterQueryParams)
-
-    let headers = []
-
-    if (detailedReports) {
-      headers = [
-        "LIFT_ID",
-        "CITY",
-        "ZONE",
-        "LICENSE_PLATE_ID",
-        "EVENT_START",
-        "EVENT_END",
-        "ADDRESS",
-        "GPS_LOCATION",
-        "TOTAL_BINS",
-        "BEGIN_URL",
-        "MIDDLE_URL",
-        "END_URL",
-      ]
-    } else {
-      headers = [
-        "EVENT_START",
-        "TOTAL_LIFTS",
-        "TOTAL_BINS",
-        "POSITION_OPEN",
-        "POSITION_CLOSE",
-        "SIZE_240_360",
-        "SIZE_770_1100",
-        "COLOR_GREEN",
-        "COLOR_BLUE",
-        "COLOR_ORANGE",
-        "COLOR_UNKNOWN",
-        "CAPACITY_0",
-        "CAPACITY_50",
-        "CAPACITY_100",
-      ]
-      if (group_by?.name?.toLowerCase()?.includes('vehicle')) {
-
-        headers = ["PLATE_ID", "CITY", ...headers]
-      } else {
-        headers = ["CITY", "PLATE_ID", ...headers]
-
-      }
-    }
-    axios1
-      .post(detailedReports ? '/api/details_report' : '/api/summary_report',
-        {
-          ...filterQueryParams,
-          event_ids: (finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
-          offset: allEvents ? 500 : rows.length >= 500 ? 500 : rows.length,
-          export: allEvents ? 'queue' : undefined,
-          file_format: type,
-          page: page,
-          order: order,
-          sort: orderBy,
-          columns_headers: headers
-
-        },
-        { responseType: allEvents ? 'json' : 'blob' }
-      )
-      .then((res) => {
-        if (allEvents) {
-          //remove / from api url and push to it
-          window.open(API.slice(0, -1) + res?.data, '_blank');
-        } else {
-          link.href = URL.createObjectURL(
-            new Blob([res.data], { type: type === 'pdf' ? 'application/pdf' : 'text/csv' })
-          );
-          link.click();
-        }
-        setLoading(false)
-
-      }).catch((err) => {
-        console.log(err)
-        setLoading(false)
-
-      })
-      ;
-  };
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [loading, setLoading] = React.useState(false);
 
@@ -717,20 +609,27 @@ export function EnhancedTableToolbar(props) {
           <Tab label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 0} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Summary Reports")}</Typography>
+              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Summary City")}</Typography>
             </Box>
 
           } />
           <Tab label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 1} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Main Reports")}</Typography>
+              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Summary Workplan")}</Typography>
             </Box>
 
           } />
           <Tab label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 2} />
+              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Main Reports")}</Typography>
+            </Box>
+
+          } />
+          <Tab label={
+            <Box display={'flex'} alignItems={'center'} >
+              <StyledCheckbox isActive={true} checked={tabValue === 3} />
               <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Detailed Reports")}</Typography>
             </Box>
           } />
@@ -777,37 +676,7 @@ export function EnhancedTableToolbar(props) {
         </Stack>
       </FormGroup>}
 
-      <Share allEvents={
-        tabValue === 0 ?
-          allEvents1 :
-          tabValue === 1 ? allEvents2
-            : allEvents3} filterParamsData={props.filterParamsData} selected={selected} headCells={headCells}
-        rows={rows}
-        page={page}
-        order={order}
-        sort={orderBy}
-        rowsPerPage={rowsPerPage}
-        detailedReports={detailedReports}
-        type={tabValue === 0 ? 'summary' : tabValue === 1 ? 'detailed' : 'main'}
-        altEvent={altEvent}
-        headers={headers}
-      />
 
-      {/* <Button variant="outlined" sx={{ ml: 2 }}
-        onClick={() => generateDoc('pdf')}
-        disabled={loading}
-      >
-        Save as PDF
-      </Button> */}
-
-      {/* <Button
-        variant="outlined"
-        sx={{ ml: 2, textDecoration: 'none' }}
-        onClick={() => generateDoc()}
-        disabled={loading}
-      >
-        Save as CSV
-      </Button> */}
     </Toolbar >
   );
 }
