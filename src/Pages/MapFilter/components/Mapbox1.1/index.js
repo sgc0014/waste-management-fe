@@ -25,7 +25,7 @@ import moment from 'moment';
 import { fetchVssPlateDataFail, fetchVssPlateDataStart, fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
 import Header from './Header';
 import { filterStart } from '../../../../Redux/Action/mapAction';
-import { executeWorkplanSave } from '../../../../Redux/Action/workplanAction';
+import { executeWorkplanSave, saveWorkplanSuccess } from '../../../../Redux/Action/workplanAction';
 import { toast } from 'react-toastify';
 
 
@@ -527,7 +527,7 @@ export default function Index() {
     return () => clearInterval(interval); // This represents the unmount function, in which you need to clear your interval to prevent memory leaks.
   }, [vss_plates, newVechiles])
 
-  
+
   React.useEffect(() => {
     if (zoom < 10) {
       setCityMode(true);
@@ -996,6 +996,8 @@ export default function Index() {
         container_id: workplan?.container_id + `,${container}`,
 
       })
+      dispatch(saveWorkplanSuccess({ ...data, edit: true }))
+
       dispatch(executeWorkplanSave(workplan?._id, () => {
         toast.success(
           'Workplan executed successfully'
