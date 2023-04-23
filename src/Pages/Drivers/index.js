@@ -144,13 +144,11 @@ function Drivers(props) {
   }, []);
 
   useEffect(() => {
-    if (InviteDriver?.status===200)
-    {
+    if (InviteDriver?.status === 200) {
       toast.success(InviteDriver?.data?.details);
-      dispatch({type: INVITE_DRIVER, payload: {}})
+      dispatch({ type: INVITE_DRIVER, payload: {} });
       setPasswordChangeModalShow(false);
-    } 
-      
+    }
   }, [InviteDriver]);
 
   useEffect(() => {
@@ -211,13 +209,13 @@ function Drivers(props) {
     dispatch(setDriverPassword(setPasswordPayload));
   };
 
-    useEffect(() => {
-      if (Object.keys(DriverPassword).length > 0) {
-        toast.success("Password updated successfully!!");
-        setPasswordChangeModalShow(false);
-        dispatch({ type: SET_DRIVER_PASSWORD, payload: {} });
-      }
-    }, [DriverPassword]);
+  useEffect(() => {
+    if (Object.keys(DriverPassword).length > 0) {
+      toast.success("Password updated successfully!!");
+      setPasswordChangeModalShow(false);
+      dispatch({ type: SET_DRIVER_PASSWORD, payload: {} });
+    }
+  }, [DriverPassword]);
 
   // start update driver
   const editDriver = (id, DriverData) => {
@@ -1502,7 +1500,7 @@ function Drivers(props) {
                         <div className="custom-search">
                           <CustomMultiSelect
                             options={VehicleData}
-                            displayValue="name"
+                            displayValue="vehicle_name"
                             selectedValues={DriverVehicle}
                             onSelect={(data) => setDriverVehicle(data)}
                             onRemove={(data) => setDriverVehicle(data)}
