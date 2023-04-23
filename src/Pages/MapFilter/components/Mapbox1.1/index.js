@@ -449,7 +449,7 @@ export default function Index() {
         t = tokenData?.token
         setToken(tokenData?.token)
         localStorage.setItem('vssToken', tokenData?.token);
-
+        return t
       }
       if (!t) {
         getToken()
@@ -526,6 +526,8 @@ export default function Index() {
 
     return () => clearInterval(interval); // This represents the unmount function, in which you need to clear your interval to prevent memory leaks.
   }, [vss_plates, newVechiles])
+
+  
   React.useEffect(() => {
     if (zoom < 10) {
       setCityMode(true);
