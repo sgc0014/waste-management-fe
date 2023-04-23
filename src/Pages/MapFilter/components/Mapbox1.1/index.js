@@ -1021,6 +1021,8 @@ export default function Index() {
       const { data } = await axios1.put(`/api/work_plan/${workplan?._id}`, {
         container_id: workplan?.container_id + `,${container}`
       })
+      dispatch(saveWorkplanSuccess({ ...data, edit: true }))
+
       toast.success(
         'Workplan updated successfully'
       )
