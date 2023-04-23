@@ -88,8 +88,11 @@ function What({
   const handleHide = () => {
     dispatch(setWorkplanAllFilter({
       showWorkplanRoute: false,
-      selectedWorkplan: null
+      selectedWorkplan: null,
+      previewWorkplan: false
     }))
+    handleReset()
+
   }
   return (
     <div ref={anchorRef}>

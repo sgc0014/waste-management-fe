@@ -25,7 +25,7 @@ import moment from 'moment';
 import { fetchVssPlateDataFail, fetchVssPlateDataStart, fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
 import Header from './Header';
 import { filterStart } from '../../../../Redux/Action/mapAction';
-import { executeWorkplanSave } from '../../../../Redux/Action/workplanAction';
+import { executeWorkplanSave, saveWorkplanSuccess } from '../../../../Redux/Action/workplanAction';
 import { toast } from 'react-toastify';
 
 
@@ -449,7 +449,7 @@ export default function Index() {
         t = tokenData?.token
         setToken(tokenData?.token)
         localStorage.setItem('vssToken', tokenData?.token);
-
+        return t
       }
       if (!t) {
         getToken()
@@ -526,6 +526,8 @@ export default function Index() {
 
     return () => clearInterval(interval); // This represents the unmount function, in which you need to clear your interval to prevent memory leaks.
   }, [vss_plates, newVechiles])
+
+
   React.useEffect(() => {
     if (zoom < 10) {
       setCityMode(true);
@@ -994,6 +996,8 @@ export default function Index() {
         container_id: workplan?.container_id + `,${container}`,
 
       })
+      dispatch(saveWorkplanSuccess({ ...data, edit: true }))
+
       dispatch(executeWorkplanSave(workplan?._id, () => {
         toast.success(
           'Workplan executed successfully'
@@ -1017,6 +1021,8 @@ export default function Index() {
       const { data } = await axios1.put(`/api/work_plan/${workplan?._id}`, {
         container_id: workplan?.container_id + `,${container}`
       })
+      dispatch(saveWorkplanSuccess({ ...data, edit: true }))
+
       toast.success(
         'Workplan updated successfully'
       )
