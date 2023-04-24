@@ -38,7 +38,7 @@ export const AddDriver = ({ setShowPopup }) => {
     last_name: "",
     phone: "",
     work_status: "Off Work",
-    vehicle: [],
+    vehicles: [],
     customer: [],
     login_type: "",
     currency: ""
@@ -131,7 +131,7 @@ export const AddDriver = ({ setShowPopup }) => {
     }
     const vehicalId = [];
     DriverVehicle && DriverVehicle?.map((data) => vehicalId.push(data.id));
-    DriverData.vehicle = vehicalId;
+    DriverData.vehicles = vehicalId;
     const customerId = [];
     Customers && Customers?.map((data) => customerId.push(data.id));
     DriverData.customer = customerId;
@@ -146,7 +146,7 @@ export const AddDriver = ({ setShowPopup }) => {
       last_name: "",
       phone: "",
       work_status: "Off Work",
-      vehicle: [],
+      vehicles: [],
       customer: [],
       currency: ""
     });
