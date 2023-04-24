@@ -440,6 +440,7 @@ export default function Index() {
 
   React.useEffect(() => {
     let interval;
+    console.log('vss_plates', vss_plates)
     if (!!vss_plates.length) {
       let t = localStorage.getItem('vssToken');
 
@@ -460,7 +461,7 @@ export default function Index() {
       const fetchFirstPlateId = async () => {
         const plateResponse = await axiosConfig.get('https://vms.genio.co.il:9967/vss/vehicle/getDeviceStatus.action', {
           params: {
-            "token": t,
+            "token": '',
             "deviceID": vss_plates[0]
           }
         }, {
@@ -483,7 +484,7 @@ export default function Index() {
       }
       fetchFirstPlateId()
     }
-
+    console.log('interval', interval)
     return () => clearInterval(interval); // This represents the unmount function, in which you need to clear your interval to prevent memory leaks.
   }, [vss_plates, newVechiles])
 

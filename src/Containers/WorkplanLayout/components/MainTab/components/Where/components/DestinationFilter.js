@@ -325,7 +325,9 @@ const FavoriteSection = () => {
           ? selectedWorkplan?.disposal_zone
             .split(',') : []) ?? [],
         "driver": selectedWorkplan?.driver ?? null,
-        "container_alarm": (selectedWorkplan?.container_alarm ? [selectedWorkplan?.container_alarm] : ['Offline']) ?? "Offline"
+        "container_alarm": (selectedWorkplan?.container_alarm ? selectedWorkplan?.container_alarm.split(',').map(el => {
+          return el.replace(/^'|'$/g, "");
+        }) : ['FULL_ALARM']) ?? "Offline"
 
       }))
     }

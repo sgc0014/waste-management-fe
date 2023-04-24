@@ -94,7 +94,7 @@ const MeasuresComponent = ({
         [option?.filterName]: false
       })
     );
-   
+
   };
 
 
@@ -114,10 +114,10 @@ const MeasuresComponent = ({
           }
           enableTab={enableTab}
           handleReset={handleReset}
-          title={'Container Alarm'}
+          title={'Collection Cause'}
           handleSetTab={handleSetTab}
           data={containerAlarmsOptions}
-          activeTab={'Container Alarm'}
+          activeTab={'Collection Cause'}
           handleAddParentData={() => { }}
           handleRemoveParentData={() => { }}
           parentSelected={true}

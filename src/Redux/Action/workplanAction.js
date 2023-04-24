@@ -484,6 +484,9 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
     const finalVehicle = !!workplanState?.selectedVechile.length
       ? workplanState?.selectedVechile.reduce((f, s) => `${f},${s}`)
       : undefined;
+    const finalAlarm = !!workplanState?.container_alarm.length
+      ? workplanState?.container_alarm.reduce((f, s) => `'${f}','${s}'`)
+      : undefined;
     console.log("finalCity", finalCity)
 
 
@@ -505,7 +508,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         "containers_quote": workplanState?.containers_quote,
         "name": workplanState?.name ?? 'Workplan ' + workplanState?.workplanList.length,
         "type": workplanState?.type ?? "truck",
-        "container_alarm": !!workplanState?.container_alarm.length ? workplanState?.container_alarm.join('') : null,
+        "container_alarm": finalAlarm ? "'" + finalAlarm + "'" : "'FULL_ALARM",
         bestRoute: workplanState.bestRoute ?? false,
 
 
