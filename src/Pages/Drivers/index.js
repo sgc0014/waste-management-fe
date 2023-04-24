@@ -252,7 +252,7 @@ function Drivers(props) {
     }
     let tempVehicle = [];
     DriverVehicle && DriverVehicle?.map((data) => tempVehicle.push(data.id));
-    DriverData.vehicle = tempVehicle;
+    DriverData.vehicles = tempVehicle;
 
     let tempCusomer = [];
     if (!CheckIsItAccessible("assignCustomer", "customer")) {
@@ -362,15 +362,15 @@ function Drivers(props) {
         moment(singleDriver?.createdAt).format("DD-MM-YYYY");
       setCreatedByVal(createdByVal);
       let temp = [];
-      singleDriver?.vehicle &&
-        singleDriver?.vehicle.forEach((vehicledata) => {
+      singleDriver?.vehicles &&
+        singleDriver?.vehicles.forEach((vehicledata) => {
           Vehicles?.forEach((data) => {
             if (data.id === vehicledata.id) {
               temp.push(data);
             }
           });
         });
-      DriverData.vehicle = temp;
+      DriverData.vehicles = temp;
       setDriverVehicle(temp);
       let tempcustomers = [];
       singleDriver?.customer &&
