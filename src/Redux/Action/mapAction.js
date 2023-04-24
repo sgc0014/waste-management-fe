@@ -156,7 +156,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   dispatch(fetchDefaultStart());
   try {
 
-    const endpoint = 'https://ai-api.projaix.com/api/';
+    const endpoint = 'http://150.136.100.81:8000/api/';
+
 
     const queryParams = filterQueryParams(authState, filterState, false, getState);
 
