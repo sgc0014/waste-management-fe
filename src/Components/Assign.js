@@ -55,7 +55,7 @@ function Assign({ customPopper }) {
     }))
   }
   const clickAwayHandler = (e) => {
-    if (e && ((e?.target?.parentElement && e?.target?.parentElement.id && e?.target?.parentElement.id === 'assign') || e?.target?.id === 'assign')) {
+    if (e && ((e?.target && e?.target?.parentElement && e?.target?.parentElement?.id && e?.target?.parentElement?.id === 'assign') || (e && e?.target && e?.target?.id && e.target.id === 'assign'))) {
       return
     }
     setOpen(false)
