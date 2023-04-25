@@ -1408,6 +1408,33 @@ function Drivers(props) {
                         setDriverData({ ...DriverData });
                       }}
                     />
+                    <div className="d-flex" style={{ alignItems: 'center' }}>
+                      <input type="radio" name="invite" id="email_primary" />
+                      <Form.Label
+                        style={{
+                          marginLeft: '10px',
+                          marginBottom: '0px',
+                          fontSize: '12px'
+                        }}
+                        className={
+                          DriverData?.login_type === 0
+                            ? 'primary-checked-color'
+                            : 'primary-default-color'
+                        }
+                        htmlFor="email_primary"
+                        onClick={() =>
+                          setDriverData({
+                            ...DriverData,
+                            login_type: 0
+                          })
+                        }
+                        defaultChecked={DriverData?.login_type === 0}
+                      >
+                        {DriverData?.login_type === 1
+                          ? 'Make Primary Contact'
+                          : 'Primary Contact'}
+                      </Form.Label>
+                    </div>
                   </Form.Group>
                 </Col>
                 <Col lg={6}>
@@ -1424,6 +1451,33 @@ function Drivers(props) {
                         setDriverData({ ...DriverData });
                       }}
                     />
+                    <div className="d-flex" style={{ alignItems: 'center' }}>
+                      <input type="radio" name="invite" id="phone_primary" />
+                      <Form.Label
+                        style={{
+                          marginLeft: '10px',
+                          marginBottom: '0px',
+                          fontSize: '12px'
+                        }}
+                        className={
+                          DriverData?.login_type === 1
+                            ? 'primary-checked-color'
+                            : 'primary-default-color'
+                        }
+                        htmlFor="phone_primary"
+                        onClick={() =>
+                          setDriverData({
+                            ...DriverData,
+                            login_type: 1
+                          })
+                        }
+                        defaultChecked={DriverData?.login_type === 1}
+                      >
+                        {DriverData?.login_type === 0
+                          ? 'Make Primary Contact'
+                          : 'Primary Contact'}
+                      </Form.Label>
+                    </div>
                   </Form.Group>
                 </Col>
                 <Col lg={6}>
