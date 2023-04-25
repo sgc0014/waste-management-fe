@@ -6,9 +6,13 @@ import * as React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import axios from '../../../../axiosConfig';
 
+import deleteDriver from '../../../../assets/images/deleteDriver.svg'
+import alarmSvg from '../../../../assets/images/alarm.svg'
+import thermostat from '../../../../assets/images/thermostat.svg'
+
 
 import {
-  Circle, GoogleMap, InfoWindow, Marker, Polygon, Polyline, useJsApiLoader
+  Circle, GoogleMap, InfoWindow, InfoWindowF, Marker, Polygon, Polyline, useJsApiLoader
 } from '@react-google-maps/api';
 
 
@@ -23,6 +27,22 @@ import { fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
 import Header from './Header';
 import { filterStart } from '../../../../Redux/Action/mapAction';
 
+const StyledTypo1 = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  color: '#3F4254',
+  fontSize: '13px',
+  lineHeight: '20.96px'
+}));
+const StyledTypo2 = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  color: '#3F4254',
+  fontSize: '12px',
+  lineHeight: '20.96px'
+}));
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -61,13 +81,15 @@ const Content = styled((props) => {
 
 const CustomMarker = (props) => {
 
-  const { lat, lng, num, isLast } = props;
+  const { lat, lng, num, isLast, data, selectedPoint, setSelectedPoint } = props;
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
+  const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.ACTUAL_VOLUME <= 10 ? "#41C76D" : "#FFC530"
+
   const svg = `
   <svg width="50" height="50" viewBox="0 0 60 81" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M30.0336 80.2488C29.0354 80.2488 28.124 79.8148 27.473 79.0336C21.0496 71.0043 0 43.7918 0 29.9902C0 13.4544 13.4544 0 29.9902 0C46.5261 0 59.9804 13.4544 59.9804 29.9902C59.9804 43.8352 38.9743 71.0477 32.5075 79.0336C31.9433 79.8148 31.0318 80.2488 30.0336 80.2488ZM30.0336 6.72718C17.2303 6.72718 6.81398 17.1435 6.81398 29.9468C6.81398 42.7502 17.2303 53.1664 30.0336 53.1664C42.837 53.1664 53.2533 42.7502 53.2533 29.9468C53.2533 17.1435 42.837 6.72718 30.0336 6.72718Z" fill="url(#paint0_linear_1097_10904)"/>
 <path d="M30.0331 49.7811C19.096 49.7811 10.2422 40.8839 10.2422 29.9902C10.2422 19.0965 19.1394 10.1992 30.0331 10.1992C40.9702 10.1992 49.8241 19.0965 49.8241 29.9902C49.8241 40.8839 40.9268 49.7811 30.0331 49.7811Z" fill="url(#paint1_linear_1097_10904)"/>
-<path d="M30.0319 0.477051C13.7565 0.477051 0.5625 13.671 0.5625 29.9465C0.5625 43.531 21.1347 70.2662 27.9052 78.686C28.9903 80.0314 31.0735 80.0314 32.1586 78.686C38.9291 70.2662 59.5013 43.5744 59.5013 29.9465C59.5013 13.671 46.3073 0.477051 30.0319 0.477051ZM30.0319 53.7303C16.9247 53.7303 6.29146 43.097 6.29146 29.9899C6.29146 16.8827 16.9247 6.24941 30.0319 6.24941C43.1391 6.24941 53.7724 16.8827 53.7724 29.9899C53.7724 43.097 43.1391 53.7303 30.0319 53.7303Z" fill="#41C76D"/>
+<path d="M30.0319 0.477051C13.7565 0.477051 0.5625 13.671 0.5625 29.9465C0.5625 43.531 21.1347 70.2662 27.9052 78.686C28.9903 80.0314 31.0735 80.0314 32.1586 78.686C38.9291 70.2662 59.5013 43.5744 59.5013 29.9465C59.5013 13.671 46.3073 0.477051 30.0319 0.477051ZM30.0319 53.7303C16.9247 53.7303 6.29146 43.097 6.29146 29.9899C6.29146 16.8827 16.9247 6.24941 30.0319 6.24941C43.1391 6.24941 53.7724 16.8827 53.7724 29.9899C53.7724 43.097 43.1391 53.7303 30.0319 53.7303Z" fill="${color}"/>
 <path d="M30.0318 49.2165C40.6744 49.2165 49.302 40.589 49.302 29.9464C49.302 19.3038 40.6744 10.6763 30.0318 10.6763C19.3892 10.6763 10.7617 19.3038 10.7617 29.9464C10.7617 40.589 19.3892 49.2165 30.0318 49.2165Z" fill="white"/>
 
 <text x="17" y="32" fill="#181C32" font-size="19" font-weight="600" alignment-baseline="middle">${num}</text>
@@ -100,7 +122,159 @@ const CustomMarker = (props) => {
         fillColor: '#EB00FF',
       }
       }
+      onClick={() => {
+        if (!selectedPoint || selectedPoint?.id !== data?.id) {
+          setSelectedPoint(data);
+        } else {
+          setSelectedPoint(null);
+        }
+      }}
     >
+      {selectedPoint && selectedPoint.id === data.id && (
+        <InfoWindowF
+          visible={selectedPoint}
+          onCloseClick={() => {
+            setSelectedPoint(null);
+          }}
+          options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
+          position={{ lat, lng }}
+        >
+          <Box>
+            <Box sx={{ borderBottom: (theme) => theme.palette.grey.main }}>
+              <Typography fontSize={'medium'} fontWeight={'300'}>
+                Container:{' '}
+                <Typography
+                  component={'span'}
+                  fontSize={'medium'}
+                  fontWeight={'400'}
+                >
+                  {data?.sensor_id}
+                </Typography>
+              </Typography>
+            </Box>
+            <Box>
+              <StyledTypo2 fontSize={'small'} fontWeight={'400'}>
+                {data?.address}
+              </StyledTypo2>
+              <Box textAlign={'left'}>
+                <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                  Type:{' '}
+                  <StyledTypo2
+                    component={'span'}
+                    fontSize={'medium'}
+                    fontWeight={'400'}
+                  >
+                    Surface 660L
+                  </StyledTypo2>
+                </StyledTypo2>
+                <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                  Sensor ID:{' '}
+                  <StyledTypo2
+                    component={'span'}
+                    fontSize={'medium'}
+                    fontWeight={'400'}
+                  >
+                    {data?.sensor_id ?? '-'}
+                    { }
+                  </StyledTypo2>
+                </StyledTypo2>
+                <Box pt={'10px'} pb={'10px'}>
+                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                    Last Pickup::{' '}
+                    <StyledTypo2
+                      component={'span'}
+                      fontSize={'medium'}
+                      fontWeight={'400'}
+                    >
+                      23/01/2023, 08:45am
+                    </StyledTypo2>
+                  </StyledTypo2>
+                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                    Next Pickup::{' '}
+                    <StyledTypo2
+                      component={'span'}
+                      fontSize={'medium'}
+                      fontWeight={'400'}
+                    >
+                      23/01/2023, 08:45am
+                    </StyledTypo2>
+                  </StyledTypo2>
+                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                    Volume::{' '}
+                    <StyledTypo2
+                      component={'span'}
+                      fontSize={'medium'}
+                      fontWeight={'400'}
+                    >
+                      {data?.ACTUAL_VOLUME}
+                    </StyledTypo2>
+                  </StyledTypo2>
+                </Box>
+
+                <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                  Visit Frequency:{' '}
+                  <StyledTypo2
+                    component={'span'}
+                    fontSize={'medium'}
+                    fontWeight={'400'}
+                  >
+                    Once a week
+                  </StyledTypo2>
+                </StyledTypo2>
+              </Box>
+              <Box
+                pt={'15px'}
+                display={'flex'}
+                alignItems={'center'}
+                gap={'14px'}
+              >
+                <Box
+                  display={'flex'}
+                  alignItems={'center'}
+                  sx={{
+                    width: '33%',
+                    height: '58px',
+                    borderRadius: '6.18px',
+                    background: '#41C76D'
+                  }}
+                  justifyContent={'center'}
+                >
+                  <img src={deleteDriver} alt={'del'} />
+                </Box>
+                <Box
+                  display={'flex'}
+                  alignItems={'center'}
+                  flexDirection={'column'}
+                  pt={'14px'}
+                  sx={{
+                    width: '33%',
+                    height: '58px',
+                    borderRadius: '6.18px',
+                    background: '#E2963D'
+                  }}
+                  justifyContent={'center'}
+                >
+                  <img src={thermostat} alt={'dthermostatel'} />
+                  <p style={{ color: '#fff' }}>{data?.TEMPERATURE}C</p>
+                </Box>
+                <Box
+                  display={'flex'}
+                  alignItems={'center'}
+                  sx={{
+                    width: '33%',
+                    height: '58px',
+                    borderRadius: '6.18px',
+                    background: '#FFB9BD'
+                  }}
+                  justifyContent={'center'}
+                >
+                  <img src={alarmSvg} alt={'alarmSvg'} />
+                </Box>
+              </Box>
+            </Box>
+          </Box>
+        </InfoWindowF>
+      )}
     </Marker>
   );
 };
@@ -236,6 +410,7 @@ export default function Index() {
   const [route, setRoute] = React.useState([]);
   const [routePolygon, setRoutePolygon] = React.useState([]);
 
+  const [selectedPoint, setSelectedPoint] = React.useState([]);
 
 
 
@@ -420,6 +595,7 @@ export default function Index() {
                 num={i}
                 isLast={i + 1 === routePolygon.length}
                 data={marker}
+                selectedPoint={selectedPoint} setSelectedPoint={setSelectedPoint}
 
               />
             ))
