@@ -113,10 +113,13 @@ const initialState = {
       value: 'MUST_COLLECTED'
     }
   ],
-  bestRoute: false,
+  bestRoute: true,
   showWorkplanRoute: false,
   previewWorkplan: false,
-  containerList: []
+  containerList: [],
+  containerSensorData:[]
+  
+  
 
 
 };

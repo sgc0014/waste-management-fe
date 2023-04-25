@@ -170,12 +170,35 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
 
     const queryParams = filterQueryParams(authState, filterState, false, getState);
 
+
+
     const [userFilterData,] = await Promise.all([
       axios.get(
         endpoint + `user/user_live_data/`
       ),
 
     ])
+
+
+    let containerSensorData = []
+    if (userFilterData?.data?.containers) {
+
+      const finalContainer =
+        userFilterData?.data?.containers.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`)
+
+      const [containerSensorResponse,] = await Promise.all([
+        axios.get(`/api/container/latest_container_details`, {
+          params: {
+            imei: finalContainer ? "'" + finalContainer + "'" : undefined
+          }
+        })
+
+      ])
+      containerSensorData = containerSensorResponse.data
+
+
+    }
+
 
     let city_list = [],
       zone_list = [],
@@ -233,7 +256,12 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         vss_plates: userFilterData?.data?.vss_plates,
         plate_event,
         containers,
-        containersData: userFilterData?.data?.containers,
+        containerSensorData,
+        containersData: userFilterData?.data?.containers.map(elem => {
+          const selected = containerSensorData.find(el => el?.IMEI === elem?.container_id)
+          return { ...elem, ...selected }
+
+        })
 
       })
     );
@@ -484,6 +512,9 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
     const finalVehicle = !!workplanState?.selectedVechile.length
       ? workplanState?.selectedVechile.reduce((f, s) => `${f},${s}`)
       : undefined;
+    const finalAlarm = !!workplanState?.container_alarm.length
+      ? workplanState?.container_alarm.reduce((f, s) => `'${f}','${s}'`)
+      : undefined;
     console.log("finalCity", finalCity)
 
 
@@ -505,12 +536,20 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         "containers_quote": workplanState?.containers_quote,
         "name": workplanState?.name ?? 'Workplan ' + workplanState?.workplanList.length,
         "type": workplanState?.type ?? "truck",
-        "container_alarm": !!workplanState?.container_alarm.length ? workplanState?.container_alarm.join('') : null,
+        "container_alarm": finalAlarm ? "'" + finalAlarm + "'" : "'FULL_ALARM",
         bestRoute: workplanState.bestRoute ?? false,
 
 
       });
       dispatch(saveWorkplanSuccess(data))
+      dispatch(onSelectWorkplan(data?._id))
+
+      dispatch(setWorkplanAllFilter({
+        showWorkplanRoute: true,
+        editWorkplan: null
+
+      }))
+
     } else {
 
       const final_disposal_city = !!workplanState?.disposal_city.length
@@ -698,7 +737,7 @@ export const workplanDashboardDeleteFail = () => {
   };
 };
 
-export const onSelectWorkplan = (id, router) => async (dispatch, getState) => {
+export const onSelectWorkplan = (id) => async (dispatch, getState) => {
   const { workplanList } = getState().workplanReducer;
   if (id) {
     const favorite = workplanList.find(el => el?._id === id)

@@ -100,13 +100,18 @@ function EditWorkplan({ toggleExpand }) {
     }))
   }
   const handleClickExecute = () => {
-    dispatch(executeWorkplanSave(selectedWorkplan?._id, () => {
-      toast.success(
-        'Workplan executed successfully'
-      )
+    dispatch(saveWorkplanSave(() => {
 
+      dispatch(executeWorkplanSave(selectedWorkplan?._id, () => {
+        toast.success(
+          'Workplan executed successfully'
+        )
+
+
+      }))
 
     }))
+
   }
 
   const [editName, setEditName] = useState(false)
@@ -196,7 +201,7 @@ function EditWorkplan({ toggleExpand }) {
                   </Typography1>
                 </FavoriteButton>
 
-                <Button sx={{ borderRadius: '20px' }} startIcon={<img src={StarSvg} />} color='primary' variant='contained' onClick={handleClickExecute} >Execute Now</Button>
+                <Button sx={{ borderRadius: '20px' }} startIcon={<img src={StarSvg} />} color='primary' variant='contained' onClick={handleClickExecute} >Save and Execute Now</Button>
 
 
               </Box>
@@ -343,11 +348,15 @@ export const What = () => {
   const handleClickCity = (selectedData, type = 'city') => {
     if (type === 'selectedVechile') {
       dispatch(setWorkplanAllFilter({
-        selectedVechile: selectedData
+        selectedVechile: selectedData,
+        bins_quote: selectedData.length
+
       }))
     } else if (type === 'selectedContainers') {
       dispatch(setWorkplanAllFilter({
-        selectedContainers: selectedData
+        selectedContainers: selectedData,
+        containers_quote: selectedData.length
+
       }))
     } else if (type === 'container_alarm') {
       dispatch(setWorkplanAllFilter({
@@ -360,12 +369,16 @@ export const What = () => {
   const handleClickRemoveCity = (selectedData, type = 'city') => {
     if (type === 'selectedVechile') {
       dispatch(setWorkplanAllFilter({
-        selectedVechile: selectedVechile.filter(el => el !== selectedData)
+        selectedVechile: selectedVechile.filter(el => el !== selectedData),
+        bins_quote: selectedVechile.filter(el => el !== selectedData).length
       }))
     } else if (type === 'selectedContainers') {
       dispatch(setWorkplanAllFilter({
-        selectedContainers: selectedContainers.filter(el => el !== selectedData)
+        selectedContainers: selectedContainers.filter(el => el !== selectedData),
+        containers_quote: selectedContainers.filter(el => el !== selectedData).length
+
       }))
+
     } else if (type === 'container_alarm') {
       dispatch(setWorkplanAllFilter({
         container_alarm: [],
@@ -459,7 +472,7 @@ export const What = () => {
               <Box display={"flex"} alignItems={'center'} gap={"8px"}>
                 <Box display={"flex"} alignItems={'center'} gap={"4px"}>
                   <IconButton
-                    disabled={containers_quote === containers.length}
+                    disabled={containers_quote === containers.length || selectedContainers.length === containers_quote}
                     onClick={() => {
                       dispatch(setWorkplanAllFilter({
                         containers_quote: Number(containers_quote) + 1,

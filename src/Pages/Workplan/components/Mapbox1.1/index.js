@@ -227,7 +227,8 @@ export default function Index() {
     showWorkplanRoute,
     selectedContainers,
     containersData,
-    selectedWorkplan
+    selectedWorkplan,
+    containerSensorData
   } = useSelector((state) => state.workplanReducer);
 
 
@@ -283,6 +284,7 @@ export default function Index() {
     if (selectedWorkplan && selectedContainers) {
 
       let polygonsList = containersData.filter(el => selectedContainers.includes(el?.container_id))
+      console.log('polygonsList', polygonsList)
       setRoutePolygon(polygonsList)
       const lineCoord1 = getDirectionCoord(
 
@@ -305,6 +307,8 @@ export default function Index() {
 
     }
   }, [selectedWorkplan, selectedContainers])
+  console.log('routePolygon', routePolygon)
+
 
   const getDirectionCoord = (formattedMapRoute) => {
     var routeCoord = []
