@@ -117,9 +117,9 @@ const initialState = {
   showWorkplanRoute: false,
   previewWorkplan: false,
   containerList: [],
-  containerSensorData:[]
-  
-  
+  containerSensorData: [],
+  custom_full_alarm: 0,
+
 
 
 };
@@ -269,11 +269,11 @@ const workplanReducer = (state = initialState, action) => {
 
       };
     case SELECT_WORKPLAN:
-      const selected = state.workplanList.find(el => el?._id === action.payload)
+      const selected = state.workplanList.find(el => el?._id === action.payload.id)
       return {
         ...state,
         selectedWorkplan:
-          selected,
+          { ...selected, filteredContainerList: action.payload.data ?? [] },
 
       }
     case FETCH_DRIVER_LIST_SUCCESS:

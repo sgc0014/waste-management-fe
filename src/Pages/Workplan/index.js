@@ -6,6 +6,7 @@ import WorkplanMapbox from './components/Mapbox1.1'
 import Report from './components/Reports';
 import { useSelector } from 'react-redux';
 import Preview from './components/previewWorkplan';
+import ContainerList from './components/ContainerList';
 
 
 function Dashboard() {
@@ -23,7 +24,7 @@ function Dashboard() {
             showWorkplanRoute
               ? (<>
                 <WorkplanMapbox />
-                <Report />
+                {/* <ContainerList /> */}
               </>)
               : (
                 <Mapbox />
