@@ -648,6 +648,11 @@ function Drivers(props) {
     setPassword(password);
   };
 
+  const primaryChoice = {
+    0: "Email",
+    1: "Phone",
+  }
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -1417,7 +1422,7 @@ function Drivers(props) {
                           fontSize: '12px'
                         }}
                         className={
-                          DriverData?.login_type === 0
+                          primaryChoice[DriverData?.login_type] === "Email"
                             ? 'primary-checked-color'
                             : 'primary-default-color'
                         }
@@ -1428,11 +1433,11 @@ function Drivers(props) {
                             login_type: 0
                           })
                         }
-                        defaultChecked={DriverData?.login_type === 0}
+                        defaultChecked={primaryChoice[DriverData?.login_type] === "Email"}
                       >
-                        {DriverData?.login_type === 1
-                          ? 'Make Primary Contact'
-                          : 'Primary Contact'}
+                        {primaryChoice[DriverData?.login_type] === "Email"
+                          ? 'Primary Contact'
+                          : 'Make Primary Contact'}
                       </Form.Label>
                     </div>
                   </Form.Group>
@@ -1460,7 +1465,7 @@ function Drivers(props) {
                           fontSize: '12px'
                         }}
                         className={
-                          DriverData?.login_type === 1
+                          primaryChoice[DriverData?.login_type] === "Phone"
                             ? 'primary-checked-color'
                             : 'primary-default-color'
                         }
@@ -1471,11 +1476,11 @@ function Drivers(props) {
                             login_type: 1
                           })
                         }
-                        defaultChecked={DriverData?.login_type === 1}
+                        defaultChecked={primaryChoice[DriverData?.login_type] === "Phone"}
                       >
-                        {DriverData?.login_type === 0
-                          ? 'Make Primary Contact'
-                          : 'Primary Contact'}
+                        {primaryChoice[DriverData?.login_type] === "Phone"
+                          ? 'Primary Contact'
+                          : 'Make Primary Contact'}
                       </Form.Label>
                     </div>
                   </Form.Group>
