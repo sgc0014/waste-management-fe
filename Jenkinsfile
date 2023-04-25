@@ -46,7 +46,7 @@ pipeline {
                 echo "container is not working"
             }
                     sh "ssh -o StrictHostKeyChecking=no ubuntu@193.122.156.165 sudo docker pull ${registry}:wmf-FE-${BUILD_NUMBER}"
-                    sh "ssh -o StrictHostKeyChecking=no ubuntu@193.122.156.165 sudo docker run --name waste_mgmt_fe_container -p 3000:3000 -d ${registry}:wmf-DE-${BUILD_NUMBER}"
+                    sh "ssh -o StrictHostKeyChecking=no ubuntu@193.122.156.165 sudo docker run --name waste_mgmt_fe_container -p 3000:3000 -d ${registry}:wmf-FE-${BUILD_NUMBER}"
                     sh "echo D-$BUILD_NUMBER > build.txt"
                     
         }
