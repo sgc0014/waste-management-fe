@@ -66,6 +66,7 @@ const MeasuresComponent = ({
 
   };
   const handleRemoveVechile = (option, showOnlyName) => {
+    
     if (filterState[showOnlyName].length !== 1) {
       dispatch(
         setWorkplanFilter({

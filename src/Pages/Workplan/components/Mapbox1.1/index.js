@@ -21,7 +21,7 @@ import axios1 from '../../../../axiosConfig1';
 
 // import Test from '../../../../assets/images/Marker.png';
 import { CircularProgress } from '@mui/material';
-import { orderBy } from 'lodash';
+import { isArray, orderBy } from 'lodash';
 import moment from 'moment';
 import { fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
 import Header from './Header';
@@ -123,14 +123,14 @@ const CustomMarker = (props) => {
       }
       }
       onClick={() => {
-        if (!selectedPoint || selectedPoint?.id !== data?.id) {
+        if (!selectedPoint || selectedPoint?.IMEI !== data?.IMEI) {
           setSelectedPoint(data);
         } else {
           setSelectedPoint(null);
         }
       }}
     >
-      {selectedPoint && selectedPoint.id === data.id && (
+      {selectedPoint && selectedPoint.IMEI === data.IMEI && (
         <InfoWindowF
           visible={selectedPoint}
           onCloseClick={() => {
@@ -148,7 +148,7 @@ const CustomMarker = (props) => {
                   fontSize={'medium'}
                   fontWeight={'400'}
                 >
-                  {data?.sensor_id}
+                  {data?.IMEI}
                 </Typography>
               </Typography>
             </Box>
@@ -466,10 +466,16 @@ export default function Index() {
 
 
   React.useEffect(() => {
-    if (selectedWorkplan && selectedContainers) {
-      // let polygonsList = containersData.filter(el => isArray(selectedWorkplan?.filteredContainerList) && !selectedWorkplan?.filteredContainerList.length ? selectedWorkplan?.filteredContainerList.includes(el?.container_id) : false)
+    if (selectedWorkplan) {
+      let polygonsList = isArray(selectedWorkplan?.filteredContainerList) ? selectedWorkplan?.filteredContainerList.map(el => {
+        return {
+          ...el,
+          longitude: el?.LONGITUDE,
+          latitude: el?.LATITUDE
+        }
+      }) : []
 
-      let polygonsList = containersData.filter(el => selectedContainers.includes(el?.container_id))
+      // let polygonsList = containersData.filter(el => selectedContainers.includes(el?.container_id))
       console.log('polygonsList', polygonsList)
       setRoutePolygon(polygonsList)
       const lineCoord1 = getDirectionCoord(

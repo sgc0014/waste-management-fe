@@ -326,6 +326,7 @@ const FavoriteSection = () => {
           ? selectedWorkplan?.disposal_zone
             .split(',') : []) ?? [],
         "driver": selectedWorkplan?.driver ?? null,
+        custom_full_alarm: (selectedWorkplan?.custom_full_alarm && selectedWorkplan?.custom_full_alarm) ? Number(selectedWorkplan?.custom_full_alarm) : null,
         "container_alarm": (selectedWorkplan?.container_alarm ? selectedWorkplan?.container_alarm.split(',').map(el => {
           //" 'test' " ==> 'test'
           return el.replace(/^'|'$/g, "");

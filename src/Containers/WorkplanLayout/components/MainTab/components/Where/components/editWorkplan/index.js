@@ -385,9 +385,15 @@ export const What = () => {
       }))
 
     } else if (type === 'container_alarm') {
-      dispatch(setWorkplanAllFilter({
-        container_alarm: [],
-      }))
+
+      if (container_alarm.length !== 1) {
+        console.log('selectedData', selectedData)
+        dispatch(
+          setWorkplanAllFilter({
+            container_alarm: container_alarm.filter((el) => el !== selectedData)
+          })
+        );
+      }
     }
 
 
@@ -529,7 +535,7 @@ export const What = () => {
         <Box>
           <Typography variant='subtitle2'>Threshold</Typography>
 
-          <CustomSelect singleSelect nestedOptions title={'Container alarm'} selected={container_alarm} options={containerAlarmsOptions} handleClickRemove={(head) => handleClickRemoveCity(head, 'container_alarm')} handleClickOption={(data) => handleClickCity(data, 'container_alarm')} />
+          <CustomSelect nestedOptions title={'Container alarm'} selected={container_alarm} options={containerAlarmsOptions} handleClickRemove={(head) => handleClickRemoveCity(head, 'container_alarm')} handleClickOption={(data) => handleClickCity(data, 'container_alarm')} />
         </Box>
       </Box>
       <Box>
