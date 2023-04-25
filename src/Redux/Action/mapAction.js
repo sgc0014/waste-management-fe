@@ -156,7 +156,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   dispatch(fetchDefaultStart());
   try {
 
-    const endpoint = 'https://ai-api.projaix.com/api/';
+    const endpoint = 'http://150.136.100.81:8000/api/';
+
 
     const queryParams = filterQueryParams(authState, filterState, false, getState);
 
@@ -166,12 +167,31 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       ),
 
     ])
+    let containerSensorData = []
+    if (userFilterData?.data?.containers) {
 
+      const finalContainer =
+        userFilterData?.data?.containers.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`)
+
+      const [containerSensorResponse,] = await Promise.all([
+        axios.get(`/api/container/latest_container_details`, {
+          params: {
+            imei: finalContainer ? "'" + finalContainer + "'" : undefined
+          }
+        })
+
+      ])
+      containerSensorData = containerSensorResponse.data
+
+
+    }
     let city_list = [],
       zone_list = [],
       vechiles = [],
       locations = [],
-      plate_event = [];
+      plate_event = [],
+      containers = []
+      ;
     // if (vechileList?.data) {
     //   const formattedValue = vechileList?.data.map(el => ({
     //     ...el,
@@ -199,6 +219,11 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       locations = userFilterData?.data?.location_output.map(elem => elem?.name);
 
     }
+    if (userFilterData?.data?.containers) {
+
+      containers = userFilterData?.data?.containers.map(elem => elem?.container_id);
+
+    }
 
     const cityPolygon = !!city_list.length
       ? city_list.map((data) => data?.city_coordinates)
@@ -214,7 +239,13 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         locationsData: userFilterData?.data?.location_output,
         zonesData: userFilterData?.data?.zone_output,
         vss_plates: userFilterData?.data?.vss_plates,
-        plate_event
+        plate_event,
+        containers,
+        containerSensorData,
+        containersData: userFilterData?.data?.containers.map(elem => {
+          const selected = containerSensorData.find(el => el?.IMEI === elem?.container_id)
+          return { ...elem, ...selected }
+        })
       })
     );
   } catch (error) {

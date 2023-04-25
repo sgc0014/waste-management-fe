@@ -29,10 +29,11 @@ function CustomSelect({
   handleClickRemove,
   limit = 3,
   singleSelect = false,
-  nestedOptions = false
+  nestedOptions = false,
+  previewMode = false
 }) {
 
-
+  console.log('previewMode', previewMode)
 
   return (
     <div style={{ width: '100%' }}>
@@ -54,22 +55,23 @@ function CustomSelect({
                     <Typography fontSize={'small'} sx={{ color: theme => theme.palette.grey4.main }}>{head?.slice(0, 4)}{head.length > 4 ? '...' : ''}</Typography>
                   </Box>
                 </Tooltip>
-                <Box>
+                {!previewMode && <Box>
                   <IconButton onClick={
                     () => handleClickRemove(head)
                   }  ><Close sx={{ width: '14px', height: '14px', fill: theme => theme.palette.grey5.main }} /></IconButton>
-                </Box>
+                </Box>}
               </Box>
 
             ))}
           </Box>
 
+
           {selected && selected.length > 3 &&
             <Box >
 
-              <ShowMore selected={selected} handleClickRemove={handleClickRemove} />
+              <ShowMore previewMode={previewMode} selected={selected} handleClickRemove={handleClickRemove} />
             </Box>}
-          <AddMore nestedOptions={nestedOptions} singleSelect={singleSelect} options={options} selected={selected} handleClickOption={handleClickOption} />
+          {<AddMore nestedOptions={nestedOptions} singleSelect={singleSelect} options={options} selected={selected} handleClickOption={handleClickOption} previewMode={previewMode} />}
 
         </Box>
       </Box>
@@ -77,7 +79,7 @@ function CustomSelect({
   )
 }
 
-const AddMore = ({ options, selected, handleClickOption, plain = false, nestedOptions = false, singleSelect = false }) => {
+const AddMore = ({ options, selected, handleClickOption, plain = false, nestedOptions = false, singleSelect = false, previewMode = false }) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
 
   const open = Boolean(anchorEl);
@@ -123,19 +125,22 @@ const AddMore = ({ options, selected, handleClickOption, plain = false, nestedOp
   return (
     <>
       <Box width={'100%'} justifyContent={'end'} flex={1} display={'flex'} alignItems={'center'} gap={'20px'} sx={{ padding: '3px 10px' }} >
-        {plain ?
-
-          <IconButton disableRipple onClick={handleClick}>
-            <Typography color="black" fontSize={'small'}>
-
-              New {'>'}
-            </Typography>
-          </IconButton>
+        {previewMode ?
+          <></>
           :
-          <IconButton onClick={handleClick}>
+          (plain ?
 
-            <img src={playList} alt={'playlist'} />
-          </IconButton>}
+            <IconButton disableRipple onClick={handleClick}>
+              <Typography color="black" fontSize={'small'}>
+
+                New {'>'}
+              </Typography>
+            </IconButton>
+            :
+            <IconButton onClick={handleClick}>
+
+              <img src={playList} alt={'playlist'} />
+            </IconButton>)}
       </Box>
       <Popover
         open={open}
@@ -179,7 +184,7 @@ const AddMore = ({ options, selected, handleClickOption, plain = false, nestedOp
             <Button fullWidth variant={'contained'} color="info" onClick={() => {
               handleClose()
               handleClickOption(selectedOptions)
-            }} >Add</Button>
+            }} >Apply</Button>
           </Box>
 
         </Box>

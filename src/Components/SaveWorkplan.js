@@ -1,11 +1,8 @@
 import Close from '@mui/icons-material/Close';
-import ShareIcon from '@mui/icons-material/Share';
 import {
   Box,
   Divider,
   IconButton,
-  MenuItem,
-  Select,
   TextField,
   styled
 } from '@mui/material';
@@ -14,12 +11,11 @@ import Dialog from '@mui/material/Dialog';
 import Typography from '@mui/material/Typography';
 import PropTypes from 'prop-types';
 import * as React from 'react';
-import axios1 from '../../../axiosConfig1';
-import { ToastContainer, toast } from 'react-toastify';
+import { toast } from 'react-toastify';
 import "react-toastify/dist/ReactToastify.css";
 
 import { useDispatch, useSelector } from 'react-redux';
-import { favoriteDashboard, filterStart } from '../../../Redux/Action/filterAction';
+import { setWorkplanAllFilter } from '../Redux/Action/workplanAction';
 
 
 
@@ -32,23 +28,20 @@ const StyledTextField = styled((props) => {
 }));
 
 function SimpleDialog(props) {
-  const { onClose, favoriteName, open, setFavoriteName, sendData, type, loading } = props;
+  const { onClose, selectedValue, open, setSelectedValue, sendData, type, loading, selectedWorkplan, dispatch } = props;
   const handleClose = () => {
     onClose();
   };
 
-  const handleListItemClick = (value) => {
-    onClose(value);
-  };
 
-
+  console.log('selectedWorkplan', selectedWorkplan)
 
 
   return (
     <Dialog disableScrollLock={true} onClose={handleClose} open={open}>
       <Box sx={{ minWidth: '600px' }}>
         <Box p={'31px 29px 19px 29px'} display={'flex'} justifyContent={'space-between'}>
-          <Typography>{type === 'filter' ? 'Save to favorite Power Filter' : 'Save to Favorite Dashboard'}</Typography>
+          <Typography>{!selectedWorkplan ? 'Add Workplan to List' : 'Edit Workplan '} </Typography>
           <IconButton onClick={handleClose}>
             <Close />
           </IconButton>
@@ -60,13 +53,16 @@ function SimpleDialog(props) {
           flexDirection={'column'}
           gap={'10px'}
         >
-          <Typography>{type === 'filter' ? 'Filter' : 'Dashboard'} Name</Typography>
+          <Typography>Workplan Name</Typography>
           <Box display={'flex'} gap={'10px'}>
             <StyledTextField
-              placeholder="Favorite"
-              value={favoriteName}
+              placeholder="Workplan"
+              value={selectedValue}
               onChange={(e) => {
-                setFavoriteName(e.target.value)
+                dispatch(setWorkplanAllFilter({
+                  name: e.target.value
+                }))
+                setSelectedValue(e.target.value)
               }}
               sx={{ flex: '1' }}
             ></StyledTextField>
@@ -83,7 +79,7 @@ function SimpleDialog(props) {
               }}
               disabled={loading}
             >
-              Save
+              {!selectedWorkplan ? 'Add' : 'Edit'}
             </Button>
           </Box>
 
@@ -99,33 +95,29 @@ SimpleDialog.propTypes = {
   selectedValue: PropTypes.string.isRequired
 };
 
-export default function FavoriteModal({ type = "filter", open, setOpen, handleFilter }) {
+export default function SaveWorkplan({ type = "workplan", open, setOpen, handleSaveWorkplan }) {
   const dispatch = useDispatch()
   const [favoriteName, setFavoriteName] = React.useState('');
-  const { favorite, loading } = useSelector(state => state.filterReducer)
+  const { selectedWorkplan, loading } = useSelector(state => state.workplanReducer)
 
   React.useEffect(() => {
-    if (favorite && favorite?.type === type) {
-      setFavoriteName(favorite?.name)
+    if (selectedWorkplan) {
+      setFavoriteName(selectedWorkplan?.name)
     } else {
       setFavoriteName('')
     }
-  }, [favorite])
+  }, [selectedWorkplan])
+
+
 
 
 
 
   const handleClose = () => {
-    setFavoriteName('')
     setOpen(false);
   };
   const handleFavorite = () => {
-    handleFilter()
-
-    dispatch(favoriteDashboard({
-      name: favoriteName,
-      type: type
-    }, successMessage))
+    handleSaveWorkplan('workplan')
   }
   const successMessage = () => {
     toast.success('Filter added to favorite list.');
@@ -137,7 +129,6 @@ export default function FavoriteModal({ type = "filter", open, setOpen, handleFi
   return (
     <div>
 
-      <ToastContainer />
       <SimpleDialog
         selectedValue={favoriteName}
         setSelectedValue={setFavoriteName}
@@ -148,6 +139,8 @@ export default function FavoriteModal({ type = "filter", open, setOpen, handleFi
         setFavoriteName={setFavoriteName}
         type={type}
         loading={loading}
+        selectedWorkplan={selectedWorkplan}
+        dispatch={dispatch}
       />
     </div>
   );

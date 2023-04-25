@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import axios from '../../../../axiosConfig';
 import axiosConfig from 'axios';
 
+import _ from 'lodash'
 
 
 import {
@@ -64,6 +65,9 @@ const Content = styled((props) => {
 
 }));
 
+const controller = new AbortController();
+
+
 const CustomMarker = (props) => {
 
   const { lat, lng, num, isLast } = props;
@@ -114,10 +118,12 @@ const ContainerMarker = (props) => {
 
   const [selectedWorkplan, setSelectedWorkplan] = React.useState(null)
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
+  const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.ACTUAL_VOLUME <= 10 ? "#41C76D" : "#FFC530"
+  console.log('color', color)
   const svg = `
   <svg width="30" height="40" viewBox="0 0 59 80" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M29.4693 48.7395C40.1119 48.7395 48.7395 40.1119 48.7395 29.4693C48.7395 18.8267 40.1119 10.1992 29.4693 10.1992C18.8267 10.1992 10.1992 18.8267 10.1992 29.4693C10.1992 40.1119 18.8267 48.7395 29.4693 48.7395Z" fill="white"/>
-  <path d="M29.4694 0C13.194 0 0 13.194 0 29.4694C0 43.054 20.5722 69.7891 27.3427 78.2089C28.4278 79.5544 30.511 79.5544 31.5961 78.2089C38.3666 69.7891 58.9388 43.0974 58.9388 29.4694C58.9388 13.194 45.7448 0 29.4694 0ZM29.4694 53.2533C16.3622 53.2533 5.72896 42.62 5.72896 29.5128C5.72896 16.4056 16.3622 5.77236 29.4694 5.77236C42.5766 5.77236 53.2099 16.4056 53.2099 29.5128C53.2099 42.62 42.5766 53.2533 29.4694 53.2533Z" fill="#41C76D"/>
+  <path d="M29.4694 0C13.194 0 0 13.194 0 29.4694C0 43.054 20.5722 69.7891 27.3427 78.2089C28.4278 79.5544 30.511 79.5544 31.5961 78.2089C38.3666 69.7891 58.9388 43.0974 58.9388 29.4694C58.9388 13.194 45.7448 0 29.4694 0ZM29.4694 53.2533C16.3622 53.2533 5.72896 42.62 5.72896 29.5128C5.72896 16.4056 16.3622 5.77236 29.4694 5.77236C42.5766 5.77236 53.2099 16.4056 53.2099 29.5128C53.2099 42.62 42.5766 53.2533 29.4694 53.2533Z" fill="${color}"/>
   <mask id="mask0_1416_7681" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="20" y="20" width="19" height="19">
   <rect x="20.4355" y="20.5234" width="18" height="18.0806" fill="#181C32"/>
   <rect x="20.4355" y="20.5234" width="18" height="18.0806" fill="black" fill-opacity="0.2"/>
@@ -377,11 +383,12 @@ export default function Index() {
 
   const [token, setToken] = React.useState(null);
 
+  const intervalRef = React.useRef(null);
+
   const [selectedContainer, setSelectedContainer] = React.useState(null);
 
 
 
-  const { containersData } = useSelector((state) => state.filterReducer);
 
 
   const { isLoaded } = useJsApiLoader({
@@ -404,7 +411,9 @@ export default function Index() {
     selectedDate: {
       dateFrom
     },
-    cityData
+    cityData,
+    containersData,
+    containerSensorData
   } = useSelector((state) => state.mapReducer);
 
 
@@ -438,94 +447,136 @@ export default function Index() {
 
 
 
+
+
   React.useEffect(() => {
-    let interval;
-    console.log('vss_plates', vss_plates)
-    if (!!vss_plates.length) {
-      let t = localStorage.getItem('vssToken');
 
-      const getToken = async () => {
-        const { data: tokenData } = await axios.get(`/user/getVSSToken/`)
-        t = tokenData?.token
-        setToken(tokenData?.token)
-        localStorage.setItem('vssToken', tokenData?.token);
-        return t
-      }
-      if (!t) {
-        getToken()
-      }
-      if (newVechiles.length === 0) {
-        dispatch(fetchVssPlateDataStart())
-      }
-      interval = setInterval(async () => {
-        let responses = []
-        let onlineResponses = []
-
-        try {
-
-
-          vss_plates.map((v) => {
-            if (t) {
-              const response = axiosConfig.get('https://vms.genio.co.il:9967/vss/vehicle/getDeviceStatus.action', {
-                params: {
-                  "token": t,
-                  "deviceID": v
-                }
-              }, {
-                withCredentials: false
-              })
-              const onlineResponse = axiosConfig.get('https://vms.genio.co.il:9967/vss/onoffline/queryDeviceStatus.action', {
-                params: {
-                  "token": t,
-                  "deviceID": v
-                }
-              }, {
-                withCredentials: false
-              })
-              responses.push(response)
-              onlineResponses.push(onlineResponse)
-
-            }
-
-            // const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
-
-          })
-
-          let final = await Promise.all(responses);
-          let final1 = await Promise.all(onlineResponses);
-
-
-          const finalVechile = final.map(el => el?.data.data[0])
-          console.log('final==>', final, 'final==>', final1)
-
-          if (newVechiles.length === 0) {
-            dispatch(fetchVssPlateDataSuccess())
-
-          }
-          setNewVechiles(prev => {
-            return vss_plates.map((el, i) => {
-              const data = finalVechile[i];
-              console.log('testt', (final1[i].data?.data?.accessMode === -1 || final1[i].data?.data?.accessMode === 0) ? false : true, final1[i].data?.data?.accessMode, final1[i].data)
-              return {
-                name: el,
-                ...data,
-                show:
-                  !!prev.length ? prev?.find(d => d?.name === el)?.show :
-                    true,
-                online: ((final1[i].data?.data?.accessMode === -1 || final1[i].data?.data?.accessMode === 0) ? false : true) ?? false
-              }
-            })
-          }
-          )
-        } catch (error) {
-          dispatch(fetchVssPlateDataFail())
-
-        }
-      }, 3000);
+    if (!vss_plates.length) {
+      return;
     }
 
-    return () => clearInterval(interval); // This represents the unmount function, in which you need to clear your interval to prevent memory leaks.
-  }, [vss_plates, newVechiles])
+    let interval;
+    console.log('vss_plates>>>', vss_plates)
+
+    let t = localStorage.getItem('vssToken');
+
+    const getToken = async () => {
+      const { data: tokenData } = await axios.get(`/user/getVSSToken/`)
+      t = tokenData?.token
+      setToken(tokenData?.token)
+      localStorage.setItem('vssToken', tokenData?.token);
+      return t
+    }
+    if (!t) {
+      getToken()
+    }
+
+    if (newVechiles.length === 0) {
+      // dispatch(fetchVssPlateDataStart())
+    }
+    const fetchFirstPlateId = async () => {
+      const plateResponse = await axiosConfig.get('https://vms.genio.co.il:9967/vss/vehicle/getDeviceStatus.action', {
+        params: {
+          "token": '',
+          "deviceID": vss_plates[0]
+        }
+      }, {
+        withCredentials: false
+      })
+
+
+      if (plateResponse?.data?.msg && plateResponse?.data?.msg.includes('expired')) {
+        getToken()
+        interval = setInterval(() => {
+          fetchVssData(t)
+        }
+          , 3000);
+      } else {
+        interval = setInterval(() => {
+          fetchVssData(t)
+        }
+          , 3000);
+      }
+      intervalRef.current = interval;
+    }
+    fetchFirstPlateId()
+
+    console.log('interval', interval, intervalRef)
+    return () => {
+      console.log("Unmount!!!")
+      clearInterval(intervalRef.current)
+      controller.abort()
+    };
+  }, [vss_plates])
+
+  const fetchVssData = async (t) => {
+    let responses = []
+    let onlineResponses = []
+
+    try {
+
+
+      vss_plates.map((v) => {
+        if (t) {
+          const response = axiosConfig.get('https://vms.genio.co.il:9967/vss/vehicle/getDeviceStatus.action', {
+            signal: controller.signal,
+            params: {
+              "token": t,
+              "deviceID": v
+            }
+          }, {
+            withCredentials: false
+          })
+          const onlineResponse = axiosConfig.get('https://vms.genio.co.il:9967/vss/onoffline/queryDeviceStatus.action', {
+            signal: controller.signal,
+            params: {
+              "token": t,
+              "deviceID": v
+            }
+          }, {
+            withCredentials: false
+          })
+          responses.push(response)
+          onlineResponses.push(onlineResponse)
+
+        }
+
+        // const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
+
+      })
+
+      let final = await Promise.all(responses);
+      let final1 = await Promise.all(onlineResponses);
+
+
+      const finalVechile = final.map(el => el?.data.data[0])
+      console.log('final==>', final, 'final==>', final1)
+
+      if (newVechiles.length === 0) {
+        dispatch(fetchVssPlateDataSuccess())
+
+      }
+      setNewVechiles(prev => {
+        return vss_plates.map((el, i) => {
+          const data = finalVechile[i];
+          console.log('testt', (final1[i].data?.data?.accessMode === -1 || final1[i].data?.data?.accessMode === 0) ? false : true, final1[i].data?.data?.accessMode, final1[i].data)
+          return {
+            name: el,
+            ...data,
+            show:
+              !!prev.length ? prev?.find(d => d?.name === el)?.show :
+                true,
+            online: ((final1[i].data?.data?.accessMode === -1 || final1[i].data?.data?.accessMode === 0) ? false : true) ?? false
+          }
+        })
+      }
+      )
+    } catch (error) {
+      dispatch(fetchVssPlateDataFail(error))
+
+    }
+  }
+
 
 
   React.useEffect(() => {
