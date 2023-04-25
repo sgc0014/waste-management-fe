@@ -15,6 +15,7 @@ import CalendarComponent from '../../../../../../../../Components/Calendar'
 import Assign from '../../../../../../../../Components/Assign'
 import FavoriteButton from '../../../../../../../../Components/FavoriteButton'
 import { toast } from 'react-toastify'
+import SaveWorkplanModal from '../../../../../../../../Components/SaveWorkplan';
 
 
 const Typography1 = styled(Typography, {
@@ -94,9 +95,8 @@ function EditWorkplan({ toggleExpand }) {
     dispatch(saveWorkplanSave(() => {
       toast.success(
         selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
-      )
-
-
+      );
+      setOpenFavModal(false)
     }))
   }
   const handleClickExecute = () => {
@@ -115,6 +115,8 @@ function EditWorkplan({ toggleExpand }) {
   }
 
   const [editName, setEditName] = useState(false)
+  const [openFavModal, setOpenFavModal] = React.useState(false);
+
 
   return (
     <>
@@ -126,6 +128,8 @@ function EditWorkplan({ toggleExpand }) {
           paddingRight: '15px'
         }}
       >
+        <SaveWorkplanModal handleSaveWorkplan={handleSaveWorkplan} open={openFavModal} setOpen={setOpenFavModal} />
+
         <Box maxWidth={'1140px'} margin={'0 auto'}>
           <Box mt={'48px'} display={'flex'} alignItems={'center'} justifyContent={'space-between'} >
             <Box cursor={'pointer'} display={'flex'} alignItems={'center'}  >
@@ -187,7 +191,8 @@ function EditWorkplan({ toggleExpand }) {
                 <FavoriteButton
                   sx={{}}
                   favoriteSelected={selectedWorkplan}
-                  onClick={() => handleSaveWorkplan('workplan')}
+                  onClick={() => setOpenFavModal(true)
+                  }
                   variant={'outlined'} color={'inherit'} startIcon={
                     selectedWorkplan ? (
                       <FavoriteOutlined fontSize="small" sx={{ fill: "#fff" }} />
@@ -380,9 +385,15 @@ export const What = () => {
       }))
 
     } else if (type === 'container_alarm') {
-      dispatch(setWorkplanAllFilter({
-        container_alarm: [],
-      }))
+
+      if (container_alarm.length !== 1) {
+        console.log('selectedData', selectedData)
+        dispatch(
+          setWorkplanAllFilter({
+            container_alarm: container_alarm.filter((el) => el !== selectedData)
+          })
+        );
+      }
     }
 
 
@@ -524,7 +535,7 @@ export const What = () => {
         <Box>
           <Typography variant='subtitle2'>Threshold</Typography>
 
-          <CustomSelect singleSelect nestedOptions title={'Container alarm'} selected={container_alarm} options={containerAlarmsOptions} handleClickRemove={(head) => handleClickRemoveCity(head, 'container_alarm')} handleClickOption={(data) => handleClickCity(data, 'container_alarm')} />
+          <CustomSelect nestedOptions title={'Container alarm'} selected={container_alarm} options={containerAlarmsOptions} handleClickRemove={(head) => handleClickRemoveCity(head, 'container_alarm')} handleClickOption={(data) => handleClickCity(data, 'container_alarm')} />
         </Box>
       </Box>
       <Box>

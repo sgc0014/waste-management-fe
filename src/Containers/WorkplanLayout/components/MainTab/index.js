@@ -77,6 +77,8 @@ function MainTab({ toggleExpand, expand,
         :
         'Workplan assigned successfully.'
       )
+      setOpenFavModal(false)
+
       if (type === 'assign') {
         setOpen(false)
       }
@@ -156,7 +158,7 @@ function MainTab({ toggleExpand, expand,
             />
 
           }
-          {selectedWorkplan && <FavoriteButton
+          {/* {selectedWorkplan && <FavoriteButton
             sx={{}}
             id={'assign'}
             onClick={handleClickAssign}
@@ -360,8 +362,8 @@ function MainTab({ toggleExpand, expand,
                 </Fade>
               )}
             </Popper>
-          </ClickAwayListener>
-          {selectedWorkplan && <FavoriteButton
+          </ClickAwayListener> */}
+          {/* {selectedWorkplan && <FavoriteButton
             sx={{}}
             favoriteSelected={selectedWorkplan}
             onClick={() => setOpenFavModal(true)}
@@ -376,7 +378,7 @@ function MainTab({ toggleExpand, expand,
             <Typography1 isFavorite={selectedWorkplan}>
               Save to My List
             </Typography1>
-          </FavoriteButton>}
+          </FavoriteButton>} */}
 
         </Box>
       </div>

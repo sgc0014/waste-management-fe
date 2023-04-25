@@ -202,7 +202,7 @@ const ClassesComponent = ({ stateSelectedMeasure, setSelectedMeasure, stateDashb
     }
     return el;
   });
-  
+
   const handleReset = () => {
     let finalFilterControl = {};
     let filterFinalControl = {};
@@ -260,6 +260,7 @@ const ClassesComponent = ({ stateSelectedMeasure, setSelectedMeasure, stateDashb
               handleRemoveParentData={() => handleRemoveParentData(option)}
               parentSelected={checkifAlreadyExists(option?.value)}
               showSelected={true}
+              customValue={true}
             />
           ))}
           <CollapseList

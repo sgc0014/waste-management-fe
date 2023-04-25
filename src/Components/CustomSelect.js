@@ -232,7 +232,7 @@ const ShowMore = ({ selected, handleClickRemove }) => {
             borderRadius: '6px',
             marginTop: '6px',
             padding: '14px 19px',
-            width: '140px',
+            width: '186px',
           }
         }}
       >
@@ -241,7 +241,7 @@ const ShowMore = ({ selected, handleClickRemove }) => {
           <Box overflow={'scroll'} maxHeight={'134px'} display={'flex'} flexDirection={'column'}>
 
             {selected && selected?.slice(3).map(head => (
-              <Box display={'flex'} alignItems={'center'} gap={'10px'} >
+              <Box display={'flex'} justifyContent={'space-between'} width={'100%'} alignItems={'center'} gap={'2px'} >
                 <Typography fontSize={'small'}>{head}</Typography>
                 <IconButton disableRipple onClick={() => {
                   handleClose();

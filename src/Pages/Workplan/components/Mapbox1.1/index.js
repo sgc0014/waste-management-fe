@@ -21,7 +21,7 @@ import axios1 from '../../../../axiosConfig1';
 
 // import Test from '../../../../assets/images/Marker.png';
 import { CircularProgress } from '@mui/material';
-import { orderBy } from 'lodash';
+import { isArray, orderBy } from 'lodash';
 import moment from 'moment';
 import { fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
 import Header from './Header';
@@ -83,7 +83,7 @@ const CustomMarker = (props) => {
 
   const { lat, lng, num, isLast, data, selectedPoint, setSelectedPoint } = props;
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
-  const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.ACTUAL_VOLUME <= 10 ? "#41C76D" : "#FFC530"
+  const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.VOLUME_EMPTY === 1 ? "#41C76D" : "#FFC530"
 
   const svg = `
   <svg width="50" height="50" viewBox="0 0 60 81" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -123,14 +123,14 @@ const CustomMarker = (props) => {
       }
       }
       onClick={() => {
-        if (!selectedPoint || selectedPoint?.id !== data?.id) {
+        if (!selectedPoint || selectedPoint?.IMEI !== data?.IMEI) {
           setSelectedPoint(data);
         } else {
           setSelectedPoint(null);
         }
       }}
     >
-      {selectedPoint && selectedPoint.id === data.id && (
+      {selectedPoint && selectedPoint.IMEI === data.IMEI && (
         <InfoWindowF
           visible={selectedPoint}
           onCloseClick={() => {
@@ -148,7 +148,7 @@ const CustomMarker = (props) => {
                   fontSize={'medium'}
                   fontWeight={'400'}
                 >
-                  {data?.sensor_id}
+                  {data?.IMEI}
                 </Typography>
               </Typography>
             </Box>
@@ -180,7 +180,7 @@ const CustomMarker = (props) => {
                 </StyledTypo2>
                 <Box pt={'10px'} pb={'10px'}>
                   <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    Last Pickup::{' '}
+                    Last Collected:{' '}
                     <StyledTypo2
                       component={'span'}
                       fontSize={'medium'}
@@ -190,7 +190,7 @@ const CustomMarker = (props) => {
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    Next Pickup::{' '}
+                    Next Collection:{' '}
                     <StyledTypo2
                       component={'span'}
                       fontSize={'medium'}
@@ -200,13 +200,23 @@ const CustomMarker = (props) => {
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    Volume::{' '}
+                    Volume:{' '}
                     <StyledTypo2
                       component={'span'}
                       fontSize={'medium'}
                       fontWeight={'400'}
                     >
-                      {data?.ACTUAL_VOLUME}
+                      {Math.floor(data?.ACTUAL_VOLUME)}%
+                    </StyledTypo2>
+                  </StyledTypo2>
+                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                    Weight:{' '}
+                    <StyledTypo2
+                      component={'span'}
+                      fontSize={'medium'}
+                      fontWeight={'400'}
+                    >
+                      {data?.ACTUAL_WEIGHT}
                     </StyledTypo2>
                   </StyledTypo2>
                 </Box>
@@ -456,9 +466,16 @@ export default function Index() {
 
 
   React.useEffect(() => {
-    if (selectedWorkplan && selectedContainers) {
+    if (selectedWorkplan) {
+      let polygonsList = isArray(selectedWorkplan?.filteredContainerList) ? selectedWorkplan?.filteredContainerList.map(el => {
+        return {
+          ...el,
+          longitude: el?.LONGITUDE,
+          latitude: el?.LATITUDE
+        }
+      }) : []
 
-      let polygonsList = containersData.filter(el => selectedContainers.includes(el?.container_id))
+      // let polygonsList = containersData.filter(el => selectedContainers.includes(el?.container_id))
       console.log('polygonsList', polygonsList)
       setRoutePolygon(polygonsList)
       const lineCoord1 = getDirectionCoord(
@@ -517,7 +534,8 @@ export default function Index() {
         destination: end,
         waypoints: waypoints,
         travelMode: window.google.maps.TravelMode.DRIVING,
-        optimizeWaypoints: true
+        optimizeWaypoints: true,
+
       },
 
         (result, status) => {
