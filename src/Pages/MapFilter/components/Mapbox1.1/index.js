@@ -7,6 +7,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import axios from '../../../../axiosConfig';
 import axiosConfig from 'axios';
 
+import _ from 'lodash'
 
 
 import {
@@ -63,6 +64,9 @@ const Content = styled((props) => {
   fontWeight: 300,
 
 }));
+
+const controller = new AbortController();
+
 
 const CustomMarker = (props) => {
 
@@ -128,8 +132,8 @@ const ContainerMarker = (props) => {
   <path d="M25.6855 36.3436C25.273 36.3436 24.92 36.1962 24.6265 35.9014C24.3325 35.6061 24.1855 35.2513 24.1855 34.8369V25.0433H23.4355V23.5366H27.1855V22.7832H31.6855V23.5366H35.4355V25.0433H34.6855V34.8369C34.6855 35.2513 34.5388 35.6061 34.2453 35.9014C33.9513 36.1962 33.598 36.3436 33.1855 36.3436H25.6855ZM33.1855 25.0433H25.6855V34.8369H33.1855V25.0433ZM27.1855 33.3302H28.6855V26.55H27.1855V33.3302ZM30.1855 33.3302H31.6855V26.55H30.1855V33.3302Z" fill="#181C32"/>
   <path d="M25.6855 36.3436C25.273 36.3436 24.92 36.1962 24.6265 35.9014C24.3325 35.6061 24.1855 35.2513 24.1855 34.8369V25.0433H23.4355V23.5366H27.1855V22.7832H31.6855V23.5366H35.4355V25.0433H34.6855V34.8369C34.6855 35.2513 34.5388 35.6061 34.2453 35.9014C33.9513 36.1962 33.598 36.3436 33.1855 36.3436H25.6855ZM33.1855 25.0433H25.6855V34.8369H33.1855V25.0433ZM27.1855 33.3302H28.6855V26.55H27.1855V33.3302ZM30.1855 33.3302H31.6855V26.55H30.1855V33.3302Z" fill="black" fill-opacity="0.2"/>
   </g>
-  </svg >
-
+  </svg>
+  
 
   `
   const handleClick = (e) => {
@@ -230,11 +234,11 @@ const CityMarker = (props) => {
 
 
   const svg = `
-  < svg width = "50" height = "50" viewBox = "0 0 50 50" fill = "none" xmlns = "http://www.w3.org/2000/svg" >
+  <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M25 1.19922C29.5301 1.19922 34.0601 3.25853 37.3547 6.5531C40.6492 10.2595 42.7083 14.3776 42.7083 19.3195C42.7083 24.2613 40.6492 29.6149 37.3547 32.9095L25 45.6761L12.6454 32.9095C9.3508 29.6149 7.29175 24.6731 7.29175 19.3195C7.29175 14.3776 8.93898 10.2595 12.6454 6.5531C15.9399 3.25853 20.47 1.19922 25 1.19922Z" fill="#EF5411"/>
   <path d="M25 36.4584C33.9169 36.4584 41.1457 29.2297 41.1457 20.3127C41.1457 11.3957 33.9169 4.16699 25 4.16699C16.083 4.16699 8.85425 11.3957 8.85425 20.3127C8.85425 29.2297 16.083 36.4584 25 36.4584Z" fill="white"/>
   <text x="12" y="22" fill="red" font-size="12" alignment-baseline="middle">${data?.LIFT_COUNT}</text>
-  </ > `
+  </svg>`
 
 
   return (
@@ -299,7 +303,7 @@ const VechileMarker = (props) => {
 
 
   const svg = `
-  < svg width = "24" height = "24" viewBox = "0 0 640 512" xmlns = "http://www.w3.org/2000/svg" > <path d="M416 32C451.3 32 480 60.65 480 96V144H528.8C545.6 144 561.5 151.5 572.2 164.5L630.1 236.4C636.8 243.5 640 252.5 640 261.7V352C640 369.7 625.7 384 608 384H606.4C607.4 389.2 608 394.5 608 400C608 444.2 572.2 480 528 480C483.8 480 448 444.2 448 400C448 394.5 448.6 389.2 449.6 384H286.4C287.4 389.2 288 394.5 288 400C288 444.2 252.2 480 208 480C181.8 480 158.6 467.4 144 448C129.4 467.4 106.2 480 80 480C35.82 480 0 444.2 0 400V96C0 60.65 28.65 32 64 32H416zM535 194.9C533.5 193.1 531.2 192 528.8 192H480V256H584.1L535 194.9zM528 432C545.7 432 560 417.7 560 400C560 382.3 545.7 368 528 368C510.3 368 496 382.3 496 400C496 417.7 510.3 432 528 432zM208 368C190.3 368 176 382.3 176 400C176 417.7 190.3 432 208 432C225.7 432 240 417.7 240 400C240 382.3 225.7 368 208 368zM80 432C97.67 432 112 417.7 112 400C112 382.3 97.67 368 80 368C62.33 368 48 382.3 48 400C48 417.7 62.33 432 80 432z" fill="#1F9978" /></ > `
+  <svg width="24" height="24" viewBox="0 0 640 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 32C451.3 32 480 60.65 480 96V144H528.8C545.6 144 561.5 151.5 572.2 164.5L630.1 236.4C636.8 243.5 640 252.5 640 261.7V352C640 369.7 625.7 384 608 384H606.4C607.4 389.2 608 394.5 608 400C608 444.2 572.2 480 528 480C483.8 480 448 444.2 448 400C448 394.5 448.6 389.2 449.6 384H286.4C287.4 389.2 288 394.5 288 400C288 444.2 252.2 480 208 480C181.8 480 158.6 467.4 144 448C129.4 467.4 106.2 480 80 480C35.82 480 0 444.2 0 400V96C0 60.65 28.65 32 64 32H416zM535 194.9C533.5 193.1 531.2 192 528.8 192H480V256H584.1L535 194.9zM528 432C545.7 432 560 417.7 560 400C560 382.3 545.7 368 528 368C510.3 368 496 382.3 496 400C496 417.7 510.3 432 528 432zM208 368C190.3 368 176 382.3 176 400C176 417.7 190.3 432 208 432C225.7 432 240 417.7 240 400C240 382.3 225.7 368 208 368zM80 432C97.67 432 112 417.7 112 400C112 382.3 97.67 368 80 368C62.33 368 48 382.3 48 400C48 417.7 62.33 432 80 432z" fill="#1F9978"/></svg>`
 
 
   return (
@@ -413,7 +417,6 @@ export default function Index() {
   } = useSelector((state) => state.mapReducer);
 
 
-
   const [newVechiles, setNewVechiles] = React.useState([])
 
   React.useEffect(() => {
@@ -444,56 +447,67 @@ export default function Index() {
 
 
 
+
+
   React.useEffect(() => {
-    let interval;
-    console.log('vss_plates', vss_plates)
-    if (!!vss_plates.length) {
-      let t = localStorage.getItem('vssToken');
 
-      const getToken = async () => {
-        const { data: tokenData } = await axios.get(`/user/getVSSToken/`)
-        t = tokenData?.token
-        setToken(tokenData?.token)
-        localStorage.setItem('vssToken', tokenData?.token);
-        return t
-      }
-      if (!t) {
-        getToken()
-      }
-
-      if (newVechiles.length === 0) {
-        dispatch(fetchVssPlateDataStart())
-      }
-      const fetchFirstPlateId = async () => {
-        const plateResponse = await axiosConfig.get('https://vms.genio.co.il:9967/vss/vehicle/getDeviceStatus.action', {
-          params: {
-            "token": '',
-            "deviceID": vss_plates[0]
-          }
-        }, {
-          withCredentials: false
-        })
-
-
-        if (plateResponse?.data?.msg && plateResponse?.data?.msg.includes('expired')) {
-          getToken()
-          interval = setInterval(() => {
-            fetchVssData(t)
-          }
-            , 3000);
-        } else {
-          interval = setInterval(() => {
-            fetchVssData(t)
-          }
-            , 3000);
-        }
-        intervalRef.current = interval;
-      }
-      fetchFirstPlateId()
+    if (!vss_plates.length) {
+      return;
     }
+
+    let interval;
+    console.log('vss_plates>>>', vss_plates)
+
+    let t = localStorage.getItem('vssToken');
+
+    const getToken = async () => {
+      const { data: tokenData } = await axios.get(`/user/getVSSToken/`)
+      t = tokenData?.token
+      setToken(tokenData?.token)
+      localStorage.setItem('vssToken', tokenData?.token);
+      return t
+    }
+    if (!t) {
+      getToken()
+    }
+
+    if (newVechiles.length === 0) {
+      // dispatch(fetchVssPlateDataStart())
+    }
+    const fetchFirstPlateId = async () => {
+      const plateResponse = await axiosConfig.get('https://vms.genio.co.il:9967/vss/vehicle/getDeviceStatus.action', {
+        params: {
+          "token": '',
+          "deviceID": vss_plates[0]
+        }
+      }, {
+        withCredentials: false
+      })
+
+
+      if (plateResponse?.data?.msg && plateResponse?.data?.msg.includes('expired')) {
+        getToken()
+        interval = setInterval(() => {
+          fetchVssData(t)
+        }
+          , 3000);
+      } else {
+        interval = setInterval(() => {
+          fetchVssData(t)
+        }
+          , 3000);
+      }
+      intervalRef.current = interval;
+    }
+    fetchFirstPlateId()
+
     console.log('interval', interval, intervalRef)
-    return () => clearInterval(intervalRef.current);
-  }, [vss_plates, newVechiles])
+    return () => {
+      console.log("Unmount!!!")
+      clearInterval(intervalRef.current)
+      controller.abort()
+    };
+  }, [vss_plates])
 
   const fetchVssData = async (t) => {
     let responses = []
@@ -505,6 +519,7 @@ export default function Index() {
       vss_plates.map((v) => {
         if (t) {
           const response = axiosConfig.get('https://vms.genio.co.il:9967/vss/vehicle/getDeviceStatus.action', {
+            signal: controller.signal,
             params: {
               "token": t,
               "deviceID": v
@@ -513,6 +528,7 @@ export default function Index() {
             withCredentials: false
           })
           const onlineResponse = axiosConfig.get('https://vms.genio.co.il:9967/vss/onoffline/queryDeviceStatus.action', {
+            signal: controller.signal,
             params: {
               "token": t,
               "deviceID": v
@@ -525,7 +541,7 @@ export default function Index() {
 
         }
 
-        // const response = axios.get(`/ fleet / getLiveDeviceData / ${ v } /`)
+        // const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
 
       })
 

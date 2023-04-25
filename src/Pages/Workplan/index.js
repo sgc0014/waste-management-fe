@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import LayoutContainer from '../../Containers/WorkplanLayout';
 import Mapbox from '../../Pages/MapFilter/components/Mapbox1.1';
 import WorkplanMapbox from './components/Mapbox1.1'
@@ -8,10 +8,11 @@ import { useSelector } from 'react-redux';
 import Preview from './components/previewWorkplan';
 
 
-
 function Dashboard() {
   const { showWorkplanRoute, editWorkplan, previewWorkplan, selectedWorkplan } = useSelector(state => state.workplanReducer)
   console.log('editWorkplan', editWorkplan)
+
+
   return (
     <div>
       <LayoutContainer>
@@ -20,13 +21,13 @@ function Dashboard() {
             <Preview />
             :
             showWorkplanRoute
-              ?
-              <>
+              ? (<>
                 <WorkplanMapbox />
                 <Report />
-              </>
-              :
-              <Mapbox />}
+              </>)
+              : (
+                <Mapbox />
+              )}
 
       </LayoutContainer>
     </div >
