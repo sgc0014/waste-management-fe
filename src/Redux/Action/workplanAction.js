@@ -512,10 +512,11 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
     const finalVehicle = !!workplanState?.selectedVechile.length
       ? workplanState?.selectedVechile.reduce((f, s) => `${f},${s}`)
       : undefined;
+
     const finalAlarm = !!workplanState?.container_alarm.length
-      ? workplanState?.container_alarm.reduce((f, s) => `'${f}','${s}'`)
-      : undefined;
-    console.log("finalCity", finalCity)
+      ? workplanState?.container_alarm.reduce((f, s) => `${f}','${s}`)
+      : undefined
+    console.log("finalAlarm", "'" + finalAlarm + "'", workplanState.container_alarm.includes('FULL_ALARM'), finalAlarm)
 
 
     if (isEmpty(workplanState?.selectedWorkplan)) {
@@ -536,8 +537,9 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         "containers_quote": workplanState?.containers_quote,
         "name": workplanState?.name ?? 'Workplan ' + workplanState?.workplanList.length,
         "type": workplanState?.type ?? "truck",
-        "container_alarm": finalAlarm ? "'" + finalAlarm + "'" : "'FULL_ALARM",
+        "container_alarm": finalAlarm.length ? "'" + finalAlarm + "'" : "'FULL_ALARM",
         bestRoute: workplanState.bestRoute ?? false,
+        custom_full_alarm: (workplanState.container_alarm.includes('FULL_ALARM') && workplanState?.custom_full_alarm) > 0 ? String(workplanState?.custom_full_alarm) : ''
 
 
       });
@@ -584,11 +586,15 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         "disposal_vehicle": final_disposal_vehicle ? final_disposal_vehicle : undefined,
         "disposal_zone": final_disposal_zone ? final_disposal_zone : undefined,
         "driver": Number(workplanState?.driver) ?? "driver_001",
-        "container_alarm": !!workplanState?.container_alarm.length ? workplanState?.container_alarm.join('') : null,
-        bestRoute: workplanState.bestRoute ?? false
+        "container_alarm": finalAlarm.length ? "'" + finalAlarm + "'" : "'FULL_ALARM",
+        bestRoute: workplanState.bestRoute ?? false,
+        custom_full_alarm: (workplanState.container_alarm.includes('FULL_ALARM') && workplanState?.custom_full_alarm) > 0 ? String(workplanState?.custom_full_alarm) : ''
+
 
       });
       dispatch(saveWorkplanSuccess({ ...data, edit: true }))
+      dispatch(onSelectWorkplan(data?._id))
+
     }
 
     if (cb) {
@@ -739,28 +745,48 @@ export const workplanDashboardDeleteFail = () => {
 
 export const onSelectWorkplan = (id) => async (dispatch, getState) => {
   const { workplanList } = getState().workplanReducer;
-  if (id) {
-    const favorite = workplanList.find(el => el?._id === id)
-    if (favorite) {
-      dispatch(selectWorkplan(id))
+  try {
+    if (id) {
+      const favorite = workplanList.find(el => el?._id === id)
+      if (favorite) {
+        const { data } = await axios.get(`/api/container/get_filtered_containers/${id}`)
+        
+        dispatch(selectWorkplan(id, data ?? []))
+
+      }
+    } else {
+      dispatch(setWorkplanAllFilter({
+        selectedWorkplan: null
+      }))
 
     }
-  } else {
-    dispatch(setWorkplanAllFilter({
-      selectedWorkplan: null
-    }))
+  } catch (error) {
+    console.log('error', error)
+    if (id) {
+      const favorite = workplanList.find(el => el?._id === id)
+      if (favorite) {
+        dispatch(selectWorkplan(id, []))
+
+      }
+    } else {
+      dispatch(setWorkplanAllFilter({
+        selectedWorkplan: null
+      }, []))
+
+    }
 
   }
 
 
 
 
+
 };
 
-export const selectWorkplan = (id) => {
+export const selectWorkplan = (id, data) => {
   return {
     type: SELECT_WORKPLAN,
-    payload: id
+    payload: { id, data }
   };
 };
 
