@@ -114,7 +114,6 @@ export default function SaveWorkplan({ type = "workplan", open, setOpen, handleS
 
 
   const handleClose = () => {
-    setFavoriteName('')
     setOpen(false);
   };
   const handleFavorite = () => {
