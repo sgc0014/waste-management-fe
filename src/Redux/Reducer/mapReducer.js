@@ -65,7 +65,9 @@ const initialState = {
     dateFrom: moment().subtract(1,'days').format('YYYY-MM-DD'),
     dateTo: moment().subtract(1,'days').format('YYYY-MM-DD')
   },
-
+  containers:[],
+  containerSensorData:[],
+  containersData:[]
 };
 
 const mapReducer = (state = initialState, action) => {

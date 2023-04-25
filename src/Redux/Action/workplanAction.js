@@ -170,12 +170,35 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
 
     const queryParams = filterQueryParams(authState, filterState, false, getState);
 
+
+
     const [userFilterData,] = await Promise.all([
       axios.get(
         endpoint + `user/user_live_data/`
       ),
 
     ])
+
+
+    let containerSensorData = []
+    if (userFilterData?.data?.containers) {
+
+      const finalContainer =
+        userFilterData?.data?.containers.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`)
+
+      const [containerSensorResponse,] = await Promise.all([
+        axios.get(`/api/container/latest_container_details`, {
+          params: {
+            imei: finalContainer ? "'" + finalContainer + "'" : undefined
+          }
+        })
+
+      ])
+      containerSensorData = containerSensorResponse.data
+
+
+    }
+
 
     let city_list = [],
       zone_list = [],
@@ -233,7 +256,12 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         vss_plates: userFilterData?.data?.vss_plates,
         plate_event,
         containers,
-        containersData: userFilterData?.data?.containers,
+        containerSensorData,
+        containersData: userFilterData?.data?.containers.map(elem => {
+          const selected = containerSensorData.find(el => el?.IMEI === elem?.container_id)
+          return { ...elem, ...selected }
+
+        })
 
       })
     );

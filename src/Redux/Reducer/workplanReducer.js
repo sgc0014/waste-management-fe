@@ -116,7 +116,10 @@ const initialState = {
   bestRoute: true,
   showWorkplanRoute: false,
   previewWorkplan: false,
-  containerList: []
+  containerList: [],
+  containerSensorData:[]
+  
+  
 
 
 };

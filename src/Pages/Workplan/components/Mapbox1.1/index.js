@@ -227,7 +227,8 @@ export default function Index() {
     showWorkplanRoute,
     selectedContainers,
     containersData,
-    selectedWorkplan
+    selectedWorkplan,
+    containerSensorData
   } = useSelector((state) => state.workplanReducer);
 
 

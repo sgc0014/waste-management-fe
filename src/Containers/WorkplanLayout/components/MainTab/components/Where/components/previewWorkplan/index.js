@@ -126,7 +126,7 @@ export const What = () => {
           </Box>
         </Box>}
         {!isEmpty(selectedWorkplan?.container_id) && <Box mt={'10px'}>
-          <CustomSelect title={'Containers'} selected={selectedWorkplan?.container_id.split(',')} options={containers} handleClickRemove={(head) => { }} handleClickOption={(data) => { }} />
+          <CustomSelect previewMode title={'Containers'} selected={selectedWorkplan?.container_id.split(',')} options={containers} handleClickRemove={(head) => { }} handleClickOption={(data) => { }} />
         </Box>}
       </Box>
       <Box>
