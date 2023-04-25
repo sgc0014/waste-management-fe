@@ -191,9 +191,15 @@ const ClassesComponent = ({
                   id='setInput'
                   value={containers_quote === 0 ? null : containers_quote}
                   onChange={(e) => {
-                    if (e.target.value <= containers.length) {
+                    console.log('check', e.target.value, Number(e.target.value) <= containers.length && Number(e.target.value) <= selectedContainers.length)
+                    if (Number(e.target.value) <= containers.length && Number(e.target.value) <= selectedContainers.length) {
                       dispatch(setWorkplanAllFilter({
-                        containers_quote: e.target.value ? e.target.value : 0
+                        containers_quote: Number(e.target.value) ? Number(e.target.value) : 0
+
+                      }))
+                    } else {
+                      dispatch(setWorkplanAllFilter({
+                        containers_quote: selectedContainers.length
 
                       }))
                     }
@@ -211,7 +217,7 @@ const ClassesComponent = ({
                 disabled={containers_quote === containers.length}
                 onClick={() => {
                   dispatch(setWorkplanAllFilter({
-                    containers_quote: containers_quote === containers.length ? containers_quote : containers_quote + 1
+                    containers_quote: (containers_quote === containers.length || selectedContainers.length === containers_quote) ? containers_quote : containers_quote + 1
 
                   }))
                 }

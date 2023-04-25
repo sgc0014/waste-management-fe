@@ -113,7 +113,7 @@ export const When = () => {
 
 
 export const What = () => {
-  const { selectedWorkplan,containerAlarmsOptions,container_alarm } = useSelector(state => state.workplanReducer)
+  const { selectedWorkplan, containerAlarmsOptions, container_alarm, containers } = useSelector(state => state.workplanReducer)
   return (
     <Box p={'20px'}>
       <Box>
@@ -126,11 +126,7 @@ export const What = () => {
           </Box>
         </Box>}
         {!isEmpty(selectedWorkplan?.container_id) && <Box mt={'10px'}>
-          <Box sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
-            <Typography>
-              <span>Containers({selectedWorkplan?.container_id.split(',').length}):</span><Typography component={'span'} fontWeight={'300'}>{' '}{selectedWorkplan?.container_id}</Typography>
-            </Typography>
-          </Box>
+          <CustomSelect title={'Containers'} selected={selectedWorkplan?.container_id.split(',')} options={containers} handleClickRemove={(head) => { }} handleClickOption={(data) => { }} />
         </Box>}
       </Box>
       <Box>
@@ -158,7 +154,19 @@ export const What = () => {
         </Box>}
 
       </Box>
-     
+      <Box>
+        <Typography variant='subtitle2'>Threshold</Typography>
+        <Box mt={'10px'}>
+          <Box sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
+            <Typography>
+              <span>Collection Cause:</span><Typography component={'span'} variant='subtitle2' fontWeight={'300'}>{' '}{selectedWorkplan?.container_alarm ? selectedWorkplan?.container_alarm : 'Disable'}</Typography>
+            </Typography>
+          </Box>
+
+        </Box>
+
+      </Box>
+
       <Box>
         <Typography variant='subtitle2'>Logic</Typography>
         <Box mt={'10px'}>

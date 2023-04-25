@@ -514,6 +514,14 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
 
       });
       dispatch(saveWorkplanSuccess(data))
+      dispatch(onSelectWorkplan(data?._id))
+
+      dispatch(setWorkplanAllFilter({
+        showWorkplanRoute: true,
+        editWorkplan: null
+
+      }))
+
     } else {
 
       const final_disposal_city = !!workplanState?.disposal_city.length
@@ -701,7 +709,7 @@ export const workplanDashboardDeleteFail = () => {
   };
 };
 
-export const onSelectWorkplan = (id, router) => async (dispatch, getState) => {
+export const onSelectWorkplan = (id) => async (dispatch, getState) => {
   const { workplanList } = getState().workplanReducer;
   if (id) {
     const favorite = workplanList.find(el => el?._id === id)

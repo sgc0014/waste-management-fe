@@ -8,7 +8,7 @@ import { useLocation } from 'react-router-dom';
 import { toast, ToastContainer } from 'react-toastify';
 import { ReactComponent as WorkplanBtn } from '../../../../assets/images/workplanBtn.svg';
 import { saveWorkplanSave, setWorkplanAllFilter } from '../../../../Redux/Action/workplanAction';
-import FavoriteModal from '../FavoriteModal';
+import SaveWorkplanModal from '../../../../Components/SaveWorkplan';
 import FavoriteButton from './components/FavoriteButton';
 import Filter from './components/Filter';
 
@@ -113,7 +113,7 @@ function MainTab({ toggleExpand, expand,
         </Tabs>
       </Box>
       <ToastContainer />
-      <FavoriteModal handleFilter={handleFilter} open={openFavModal} setOpen={setOpenFavModal} />
+      <SaveWorkplanModal handleSaveWorkplan={handleSaveWorkplan} open={openFavModal} setOpen={setOpenFavModal} />
 
       <div role="tabpanel" >
         <Box display={'flex'} justifyContent={'center'} alignItems={'center'} mt={'33px'} gap={'25px'}>
@@ -364,7 +364,7 @@ function MainTab({ toggleExpand, expand,
           {selectedWorkplan && <FavoriteButton
             sx={{}}
             favoriteSelected={selectedWorkplan}
-            onClick={() => handleSaveWorkplan('workplan')}
+            onClick={() => setOpenFavModal(true)}
             variant={'outlined'} color={'inherit'} startIcon={
               selectedWorkplan ? (
                 <FavoriteOutlined fontSize="small" />

@@ -377,6 +377,8 @@ export default function Index() {
 
   const [token, setToken] = React.useState(null);
 
+  const intervalRef = React.useRef(null);
+
   const [selectedContainer, setSelectedContainer] = React.useState(null);
 
 
@@ -481,11 +483,12 @@ export default function Index() {
           }
             , 3000);
         }
+        intervalRef.current = interval;
       }
       fetchFirstPlateId()
     }
-    console.log('interval', interval)
-    return () => clearInterval(interval); // This represents the unmount function, in which you need to clear your interval to prevent memory leaks.
+    console.log('interval', interval,intervalRef)
+    return () => clearInterval(intervalRef.current);
   }, [vss_plates, newVechiles])
 
   const fetchVssData = async (t) => {

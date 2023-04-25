@@ -6,9 +6,10 @@ import { useDispatch, useSelector } from 'react-redux'
 import { isEmpty } from 'lodash'
 import moment from 'moment'
 import CustomSelect from '../../../../Components/CustomSelect'
-import { saveWorkplanSave, setWorkplanAllFilter } from '../../../../Redux/Action/workplanAction'
+import SaveWorkplanModal from '../../../../Components/SaveWorkplan'
+import { onSelectWorkplan, saveWorkplanSave, setWorkplanAllFilter } from '../../../../Redux/Action/workplanAction'
 import CalendarComponent from './components/Calendar'
-import { Close, FavoriteBorder, FavoriteOutlined, Remove } from '@mui/icons-material'
+import { Check, Close, FavoriteBorder, FavoriteOutlined, Remove } from '@mui/icons-material'
 import AddIcon from '@mui/icons-material/Add';
 import FavoriteButton from './components/FavoriteButton'
 import Assign from '../../../../Components/Assign'
@@ -175,6 +176,9 @@ export const What = () => {
   const dispatch = useDispatch()
   const { selectedWorkplan, selectedVechile, selectedContainers, vechiles, containers, type, containers_quote, bins_quote, bestRoute, lifts_quote, container_alarm, containerAlarmsOptions } = useSelector(state => state.workplanReducer)
 
+  const [openFavModal, setOpenFavModal] = React.useState(false);
+
+
   const handleClickCity = (selectedData, type = 'city') => {
     if (type === 'selectedVechile') {
       dispatch(setWorkplanAllFilter({
@@ -217,18 +221,20 @@ export const What = () => {
 
   }
 
+
   const handleSaveWorkplan = (type = 'workplan') => {
+
     dispatch(saveWorkplanSave(() => {
       toast.success(
         selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
       )
-
-
     }))
   }
 
   return (
     <Box p={'20px'}>
+      <SaveWorkplanModal handleSaveWorkplan={handleSaveWorkplan} open={openFavModal} setOpen={setOpenFavModal} />
+
       <Box>
         <Typography variant='subtitle2'>Source</Typography>
 
@@ -258,7 +264,7 @@ export const What = () => {
               <Box display={"flex"} alignItems={'center'} gap={"8px"}>
                 <Box display={"flex"} alignItems={'center'} gap={"4px"}>
                   <IconButton
-                    disabled={containers_quote === containers.length}
+                    disabled={containers_quote === containers.length || selectedContainers.length === containers_quote}
                     onClick={() => {
                       dispatch(setWorkplanAllFilter({
                         containers_quote: Number(containers_quote) + 1
@@ -425,7 +431,9 @@ export const What = () => {
         <Box mt={'10px'}>
           <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
             <Typography>
-              <span>Best Route:</span><Typography component={'span'} variant='subtitle2' fontWeight={'300'}>{' '}</Typography>
+              <span>Best Route:</span><Typography component={'span'} variant='subtitle2' fontWeight={'300'}>{' '}{<Check color="success" sx={{ opacity: bestRoute ? 1 : 0 }} />}
+
+              </Typography>
             </Typography>
             <Box display={"flex"} alignItems={'center'} gap={"8px"}>
               <Box display={"flex"} alignItems={'center'} gap={"4px"}>
@@ -477,13 +485,13 @@ export const What = () => {
       </Box>
       <Box display={'flex'} alignItems={'center'} justifyContent={'end'} >
         {/* <Assign /> */}
-        <FavoriteButton
+        {<FavoriteButton
           sx={{}}
           favoriteSelected={selectedWorkplan}
-          onClick={() => handleSaveWorkplan('workplan')}
+          onClick={() => setOpenFavModal(true)}
           variant={'outlined'} color={'inherit'} startIcon={
             selectedWorkplan ? (
-              <FavoriteOutlined fontSize="small" sx={{ fill: "#000" }} />
+              <FavoriteOutlined fontSize="small" />
             ) : (
               <FavoriteBorder fontSize="small" sx={{ fill: "#000" }} />
             )
@@ -492,7 +500,8 @@ export const What = () => {
           <Typography1 isFavorite={selectedWorkplan}>
             Save to My List
           </Typography1>
-        </FavoriteButton>
+        </FavoriteButton>}
+
       </Box>
     </Box>
   )

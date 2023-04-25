@@ -25,7 +25,7 @@ import { favoriteDashboardDelete, onSelectFavorite, resetFilterAndFilter, setAll
 import darkWork from '../../../../../../../assets/images/work.svg';
 import successWork from '../../../../../../../assets/images/activeWork.svg';
 import sucessBar from '../../../../../../../assets/images/sucessBar.svg';
-import { onSelectWorkplan, setWorkplanAllFilter, workplanDashboardDelete } from '../../../../../../../Redux/Action/workplanAction';
+import { onSelectWorkplan, resetWorkplanFilter, setWorkplanAllFilter, workplanDashboardDelete } from '../../../../../../../Redux/Action/workplanAction';
 import Preview from './previewWorkplan';
 import EditWorkplan from './editWorkplan';
 
@@ -280,6 +280,7 @@ const FavoriteSection = () => {
         editWorkplan: null
 
       }))
+      dispatch(resetWorkplanFilter())
     } else {
       dispatch(setWorkplanAllFilter({
         showWorkplanRoute: true,
@@ -326,6 +327,7 @@ const FavoriteSection = () => {
             .split(',') : []) ?? [],
         "driver": selectedWorkplan?.driver ?? null,
         "container_alarm": (selectedWorkplan?.container_alarm ? selectedWorkplan?.container_alarm.split(',').map(el => {
+          //" 'test' " ==> 'test'
           return el.replace(/^'|'$/g, "");
         }) : ['FULL_ALARM']) ?? "Offline"
 

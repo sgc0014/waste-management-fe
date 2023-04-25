@@ -342,14 +342,14 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
       </StyledTabs>
       {value === 0 ? (
         <Box
-          p={'30px'}
+          p={'18px'}
         >
           <Box
             display={'flex'}
             justifyContent={'center'}
             flexDirection={'column'}
             alignItems={'center'}
-            gap={'30px'}
+            gap={'10px'}
           >
 
             <Typography>What is the Start Day of the Workplan?</Typography>
@@ -402,6 +402,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                         }}
 
                         {...params}
+                        size="small"
 
                       />}
 
@@ -469,7 +470,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
               display={'flex'}
               flexDirection={'column'}
               alignItems={'center'}
-              gap={'20px'}
+              gap={'15px'}
             >
               <Box
                 display={'flex'}
@@ -616,7 +617,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
               repeat === 'weekly' ?
                 <Box>
 
-                  <Box display={'flex'} justifyContent={'center'} gap={'8px'} position={'relative'} width={'100%'} p={'10px 42px 10px'}>
+                  <Box display={'flex'} justifyContent={'center'} gap={'8px'} position={'relative'} width={'100%'} p={'1px 47px 9px'}>
                     {weekName().slice(0, 4).map((data) => (
                       <div>
                         <Box

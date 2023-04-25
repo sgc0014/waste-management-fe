@@ -63,6 +63,7 @@ function CustomSelect({
 
             ))}
           </Box>
+          
 
           {selected && selected.length > 3 &&
             <Box >
@@ -179,7 +180,7 @@ const AddMore = ({ options, selected, handleClickOption, plain = false, nestedOp
             <Button fullWidth variant={'contained'} color="info" onClick={() => {
               handleClose()
               handleClickOption(selectedOptions)
-            }} >Add</Button>
+            }} >Apply</Button>
           </Box>
 
         </Box>
