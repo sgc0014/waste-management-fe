@@ -42,7 +42,7 @@ const MenuProps = {
 };
 const containerStyle = {
   width: '100%',
-  height: '400px'
+  height: '80vh'
 };
 
 const StyledTypo = styled((props) => {
@@ -119,8 +119,8 @@ const ContainerMarker = (props) => {
   const [selectedWorkplan, setSelectedWorkplan] = React.useState(null)
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
   const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.VOLUME_EMPTY === 1 ? "#41C76D" : "#FFC530"
-  
-  
+
+
   console.log('color', color)
   const svg = `
   <svg width="30" height="40" viewBox="0 0 59 80" fill="none" xmlns="http://www.w3.org/2000/svg">

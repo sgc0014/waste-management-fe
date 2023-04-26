@@ -56,7 +56,7 @@ const MenuProps = {
 };
 const containerStyle = {
   width: '100%',
-  height: '400px'
+  height: '75vh'
 };
 
 const StyledTypo = styled((props) => {
@@ -570,7 +570,7 @@ export default function Index() {
         selectedMeasures={selectedMeasures}
         selectedVechile={selectedVechile}
         selectedZone={selectedZone}
-
+        selectedWorkplan={selectedWorkplan}
         isLoaded={isLoaded}
       />
 
