@@ -156,4 +156,4 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
 }
 
 
-export default Where;
+export default React.memo(Where);

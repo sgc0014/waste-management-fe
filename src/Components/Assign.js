@@ -30,7 +30,7 @@ import FavoriteButton from './FavoriteButton';
 const Typography1 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== 'isFavorite'
 })(({ theme, isFavorite }) => ({
-  fontSize: '16px',
+  fontSize: '14px',
   fontWeight: 400,
   lineHeight: '24px',
   textTransform: 'capitalize',
@@ -46,14 +46,14 @@ const Typo5 = styled(Typography, {
   fontWeight: 400,
   lineHeight: '18.75px'
 }));
-function Assign({ customPopper }) {
+function Assign({ customPopper, saveWorkplan = false }) {
   const dispatch = useDispatch();
   const {
     is_active,
     selectedWorkplan,
     destinations,
     assignedVechile,
-    driver,
+    drivers,
     vechiles,
     disposal_city,
     type,
@@ -74,20 +74,29 @@ function Assign({ customPopper }) {
   const id = canBeOpen ? 'transition-popper' : undefined;
 
   const handleSaveWorkplan = () => {
-    dispatch(
-      assignWorkplanSave(
-        {
-          driver,
-          assignedVechile,
-          _id: selectedWorkplan?._id
-        },
-        is_active,
-        () => {
-          toast.success('Workplan assigned successfully.');
-          setOpen(false);
-        }
-      )
-    );
+    if (saveWorkplan) {
+
+      dispatch(saveWorkplanSave((data) => {
+        console.log('testt==>', data)
+        dispatch(
+          assignWorkplanSave(
+            {
+              drivers,
+              assignedVechile,
+              _id: data?._id
+            },
+            is_active,
+            () => {
+              toast.success('Workplan assigned successfully.');
+              setOpen(false);
+            }
+          )
+        );
+
+      }))
+      return
+    }
+
   };
   const clickAwayHandler = (e) => {
     if (
@@ -102,7 +111,13 @@ function Assign({ customPopper }) {
     }
     setOpen(false);
   };
-
+  {
+    console.log('drivers', drivers, (drivers
+      ? driverList.filter((el) =>
+        drivers?.includes(String(el?.id))
+      )
+      : []) ?? [])
+  }
   return (
     <div>
       <FavoriteButton
@@ -118,10 +133,10 @@ function Assign({ customPopper }) {
               ? 'Assigned to Vehicle / City'
               : 'Assign to Vehicle / City'
             : type === 'container'
-            ? driver
-              ? 'Assigned to Driver'
-              : 'Assign to Driver'
-            : 'Assign to Driver'}
+              ? drivers && !!drivers.length
+                ? 'Assigned to Driver/Vehicle'
+                : 'Assign to Driver/Vehicle'
+              : 'Assign to Driver/Vehicle'}
         </Typography1>
       </FavoriteButton>
       <ClickAwayListener onClickAway={clickAwayHandler}>
@@ -340,19 +355,20 @@ function Assign({ customPopper }) {
                               autoComplete
                               includeInputInList
                               value={
-                                (driver
+                                (drivers
                                   ? driverList.filter((el) =>
-                                      driver?.includes(el?.id)
-                                    )
+                                    drivers?.includes(String(el?.id))
+                                  )
                                   : []) ?? []
                               }
                               noOptionsText="No driver"
                               multiple
                               onChange={(event, newValue) => {
+                                console.log('newValue', newValue)
                                 dispatch(
                                   setWorkplanAllFilter({
-                                    driver: newValue
-                                      ? newValue.map((el) => el?.id)
+                                    drivers: newValue
+                                      ? newValue.map((el) => String(el?.id))
                                       : []
                                   })
                                 );
@@ -404,7 +420,7 @@ function Assign({ customPopper }) {
                               filterSelectedOptions
                               value={assignedVechile}
                               noOptionsText="No vehicle"
-                              onClose={(e, reason) => {}}
+                              onClose={(e, reason) => { }}
                               onChange={(event, newValue) => {
                                 dispatch(
                                   setWorkplanAllFilter({
@@ -427,7 +443,7 @@ function Assign({ customPopper }) {
                                       borderBottom: 'none'
                                     }}
                                     variant={'standard'}
-                                    placeholder={'Driver'}
+                                    placeholder={'Vechile'}
                                     sx={{
                                       background: (theme) =>
                                         theme.palette.grey2.main

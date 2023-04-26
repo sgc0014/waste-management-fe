@@ -37,7 +37,7 @@ function Preview({ toggleExpand }) {
 
 
           </Box>
-          <Box pt={'90px'} textAlign={'end'}>
+          <Box pt={'60px'} textAlign={'end'}>
             <Button onClick={selectWorkplan} >
               <Typography fontSize={'small'} style={{ color: '#717171' }}>Edit</Typography>
             </Button>
