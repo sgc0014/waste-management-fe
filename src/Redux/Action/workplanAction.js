@@ -621,7 +621,9 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         editWorkplan: null
 
       }))
-
+      if (cb) {
+        cb()
+      }
     } else {
       const final_disposal_city = !!workplanState?.disposal_city.length
         ? workplanState?.disposal_city.reduce((f, s) => `${f},${s}`)
@@ -663,12 +665,14 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       });
       dispatch(saveWorkplanSuccess({ ...data, edit: true }))
       dispatch(onSelectWorkplan(data?._id))
+      if (cb) {
+        cb(data)
+      }
 
     }
 
-    if (cb) {
-      cb();
-    }
+
+
   } catch (error) {
     console.log(error);
     dispatch(saveWorkplanFail(error));

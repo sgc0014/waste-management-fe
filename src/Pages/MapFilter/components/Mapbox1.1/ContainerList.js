@@ -15,6 +15,7 @@ import onlineVehicle from '../../../../assets/images/onlineVehicle.svg';
 import Pagination from '@mui/material/Pagination';
 import Stack from '@mui/material/Stack';
 import Detail from '../../../../Components/ContainerDetail';
+import moment from 'moment';
 
 
 export default function VehicleList({ newVechiles, setNewVechiles,
@@ -251,8 +252,8 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
       ? el?.deviceName?.toLowerCase()?.startsWith(search?.toLowerCase()) || el?.name?.toLowerCase()?.startsWith(search?.toLowerCase())
       : true
     )
-  const handleClickContainer = () => {
-    setOpenDialog(true)
+  const handleClickContainer = (data) => {
+    setOpenDialog(data)
   }
   console.log('openDialog', openDialog)
   return (
@@ -318,7 +319,8 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
           </TableHead>
           <TableBody>
             {filteredData && filteredData?.map(data => (
-              <TableRow hover onClick={() => handleClickContainer()}>
+              <TableRow hover onClick={() => handleClickContainer(data)}>
+                {console.log('filteredData', filteredData)}
                 <TableCell key={data?.sensor_id}>
                   <Box display={'flex'} alignItems={'center'} gap={'10px'}>
                     <img src={isOnline(data) ? onlineContainer : offlineContainer} alt="logo-img" />
@@ -326,13 +328,15 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
                   </Box>
                 </TableCell>
                 <TableCell>
-                  Broadway str 3
+                  {data?.CONTAINER_ADDRESS ?? '-'}
                 </TableCell>
                 <TableCell>
-                  80%
+                  {data?.ACTUAL_VOLUME ?? '-'}%
                 </TableCell>
                 <TableCell>
-                  Fri, 23 Mar 2023 16:20
+                  {moment(data?.CREATED_AT_DATE).format('LT ddd, MMM DD') ?? '-'}
+
+
                 </TableCell>
               </TableRow>
             ))}

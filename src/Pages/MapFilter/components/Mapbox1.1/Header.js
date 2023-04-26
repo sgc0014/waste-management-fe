@@ -49,8 +49,9 @@ import VehicleList from './VehicleList'
 import VehicleRoute from './VehicleRoute'
 import ContainerRoute from './ContainerRoute'
 import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction'
+import WorkplanList from './WorkplanList'
 
-function Header ({
+function Header({
   selectedCity,
   selectedZone,
   selectedVechile,
@@ -79,7 +80,7 @@ function Header ({
         padding: '1rem 0'
       }}
     >
-      <Grid item xs={3}>
+      <Grid item xs={4}>
         <Box
           display={'flex'}
           ml={'30px'}
@@ -90,7 +91,7 @@ function Header ({
           <Typography level='h2' fontSize='lg' sx={{ mb: 0.5 }}>
             Map
           </Typography>
-          <Box display={'flex'} gap={'90px'}>
+          <Box display={'flex'} gap={'85px'}>
             <MapFilter
               setPickDate={setPickDate}
               pickDate={pickDate}
@@ -123,12 +124,28 @@ function Header ({
               containersList={containersList}
               setContainersList={setContainersList}
             />
+            <WorkplanFilter
+              setPickDate={setPickDate}
+              pickDate={pickDate}
+              handleGetCity={handleGetCity}
+              newVechiles={newVechiles}
+              setNewVechiles={setNewVechiles}
+              setVechilesList={setVechilesList}
+              vechilesList={vechilesList}
+              handleSelectCity={handleSelectCity}
+              singleVehicleMode={singleVehicleMode}
+              handleVehicleClick={handleVehicleClick}
+              isLoaded={isLoaded}
+              handleCitySearchClick={handleCitySearchClick}
+              containersList={containersList}
+              setContainersList={setContainersList}
+            />
           </Box>
         </Box>
       </Grid>
-      <Grid container spacing={3} item xs={9}>
+      <Grid container spacing={3} item xs={8}>
         {/* Average */}
-        <Grid container spacing={2} item xs={4}>
+        <Grid container spacing={2} item xs={6}>
           <Grid item xs={3}>
             <Typography level='h2' fontSize='md' sx={{ mb: 0.5 }}>
               Showing:
@@ -175,23 +192,7 @@ function Header ({
             </Typography>
           )}
         </Grid>
-        <Grid item xs={4}>
-          <Typography variant='body2' color='text.secondary'>
-            Measure:{' '}
-            {selectedMeasures &&
-              selectedMeasures
-                .map(el =>
-                  el.includes('Position')
-                    ? 'Position'
-                    : el.includes('Capacity')
-                    ? 'Capacity'
-                    : el.includes('Color')
-                    ? 'Color'
-                    : 'Size'
-                )
-                .join(', ')}
-          </Typography>
-        </Grid>
+
       </Grid>
     </Grid>
   )
@@ -256,7 +257,7 @@ export const MapFilter = ({
   }, [selectedCity])
 
   const handleClick = event => {
-    setOpen(true)
+    setOpen(prev => !prev)
   }
 
   const handleChange = (value, city = false) => {
@@ -344,7 +345,7 @@ export const MapFilter = ({
         mapSearchType === 'All'
           ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
           : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
-            el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+          el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
       )
 
       var debounce_fun = _.debounce(function () {
@@ -604,7 +605,7 @@ export const MapFilter = ({
                                     <Typography
                                       color={
                                         mapSearchType?.toLowerCase() ===
-                                        option?.name?.toLowerCase()
+                                          option?.name?.toLowerCase()
                                           ? 'success.main'
                                           : 'grey4.main'
                                       }
@@ -613,8 +614,8 @@ export const MapFilter = ({
                                     </Typography>
                                     {mapSearchType?.toLowerCase() ===
                                       option?.name?.toLowerCase() && (
-                                      <Check color={'success'} />
-                                    )}
+                                        <Check color={'success'} />
+                                      )}
                                   </Box>
                                 ))}
                               </Box>
@@ -783,7 +784,7 @@ export const ContainerFilter = ({
   }, [selectedCity])
 
   const handleClick = event => {
-    setOpen(true)
+    setOpen(prev => !prev)
   }
 
   const handleChange = (value, city = false) => {
@@ -871,7 +872,7 @@ export const ContainerFilter = ({
         mapSearchType === 'All'
           ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
           : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
-            el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+          el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
       )
 
       var debounce_fun = _.debounce(function () {
@@ -992,6 +993,7 @@ export const ContainerFilter = ({
             Containers
           </Typography>
         </Box>
+
         <Drawer
           anchor={'right'}
           open={open}
@@ -1041,8 +1043,286 @@ export const ContainerFilter = ({
     </ClickAwayListener>
   )
 }
+export const WorkplanFilter = ({
+  newVechiles,
+  setNewVechiles,
+  setVechilesList,
+  vechilesList,
 
-function TabPanel (props) {
+  isLoaded,
+  containersList,
+  setContainersList
+}) => {
+  const dispatch = useDispatch()
+  const {
+    cityData,
+    selectedCity,
+    zones,
+    locations,
+    locationsData,
+    zonesData,
+    vechiles
+  } = useSelector(state => state.mapReducer)
+
+  const [open, setOpen] = useState(null)
+  const [selectedStateCity, setStateSelectedCity] = useState([])
+  const [selectedStateVechile, setSelectedStateVechile] = useState([])
+  const [personName, setPersonName] = useState([])
+  const [mapSearch, setMapSearch] = useState('')
+
+  useEffect(() => {
+    if (selectedCity) {
+      setStateSelectedCity(selectedCity)
+    } else {
+      setStateSelectedCity(selectedStateCity)
+    }
+  }, [selectedCity])
+
+  const handleClick = event => {
+    setOpen(prev => !prev)
+  }
+
+
+  const handleCloseFilter = event => {
+    if (event && event?.target?.localName === 'body') {
+      return
+    }
+    setOpen(null)
+  }
+
+  const [value, setValue] = useState(0)
+
+  const handleChangeTab = (event, newValue) => {
+    setValue(newValue)
+  }
+
+  const [anchorEl, setAnchorEl] = useState(null)
+  const [mapSearchType, setMapSearchType] = useState('All')
+
+  const handleClickSetting = event => {
+    setAnchorEl(anchorEl ? null : event.currentTarget)
+  }
+
+  const openSetting = Boolean(anchorEl)
+  const id = openSetting ? 'simple-popper' : undefined
+
+  const searchSetting = [
+    { name: 'All', selected: true },
+    { name: 'City', selected: false },
+    { name: 'Address', selected: false },
+    { name: 'Zone', selected: false },
+    { name: 'Location', selected: false },
+    { name: 'Vehicle', selected: false },
+    { name: 'Container', selected: false }
+  ]
+
+  const [checked, setChecked] = useState(false)
+
+  const handleChangeCollapse = () => {
+    setChecked(prev => !prev)
+  }
+
+  const [allList, setAllList] = useState([])
+
+  // useEffect(() => {
+  //   setAllList([
+  //     ...cityData?.map(el => {
+  //       return {
+  //         name: el?.name, type: 'city',
+  //         lat: el?.city_coordinates?.lat,
+  //         lng: el?.city_coordinates?.lon
+  //       }
+  //     }),
+  //     ...vechiles?.map(el => { return { ...el, type: 'vehicle' } })
+  //     ,
+  //     ...zonesData?.map(el => {
+  //       return {
+  //         name: el?.name, type: 'zones',
+  //         lat: el?.city_coordinates?.lat,
+  //         lng: el?.city_coordinates?.lon
+  //       }
+  //     }), ...locationsData?.map(el => {
+  //       return {
+  //         ...el,
+  //         name: el?.address, type: 'location',
+  //         lat: el?.latitude,
+  //         lng: el?.longitude
+  //       }
+  //     })])
+  // }, [cityData, vechiles, zonesData, locationsData])
+
+  const [filteredList, setFilteredList] = useState([])
+  const [groubByData, setGroubByData] = useState([])
+
+  useEffect(() => {
+    if (mapSearch && allList) {
+      const data = allList?.filter(el =>
+        mapSearchType === 'All'
+          ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+          : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
+          el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+      )
+
+      var debounce_fun = _.debounce(function () {
+        setFilteredList(data)
+        setGroubByData(groupBy(filteredList, 'type'))
+      }, 2000)
+
+      debounce_fun()
+    }
+  }, [mapSearch, allList])
+
+  // useEffect(() => {
+  //   if (!!filteredList.length) {
+  //     const latLngValue = filteredList.filter(el => el?.lat && el?.lng) ?? []
+
+  //     handleGetCity(latLngValue)
+  //   } else {
+  //     handleGetCity()
+  //   }
+  // }, [filteredList])
+
+  const [placeValue, setPlaceValue] = useState(null)
+  const [inputValue, setInputValue] = useState('')
+  const [options, setOptions] = useState([])
+  const loaded = useRef(false)
+
+  loaded.current = isLoaded
+
+  const { loading } = useSelector(state => state.mapReducer)
+
+  useEffect(() => {
+    //reset input value after filter
+    if (!loading) {
+      setPlaceValue(null)
+    }
+  }, [loading])
+
+  const fetch = useMemo(
+    () =>
+      debounce((request, callback) => {
+        autocompleteService.current.getPlacePredictions(request, callback)
+      }, 400),
+    []
+  )
+
+  useEffect(() => {
+    let active = true
+    if (!autocompleteService.current && window.google) {
+      autocompleteService.current =
+        new window.google.maps.places.AutocompleteService()
+    }
+    if (!autocompleteService.current) {
+      return undefined
+    }
+
+    if (mapSearch === '') {
+      setOptions(value ? [value] : [])
+      return undefined
+    }
+
+    fetch(
+      { input: mapSearch, componentRestrictions: { country: 'IL' } },
+      results => {
+        if (active) {
+          let newOptions = []
+
+          if (value) {
+            newOptions = [value]
+          }
+
+          if (results) {
+            newOptions = [...newOptions, ...results]
+          }
+
+          setOptions(newOptions)
+        }
+      }
+    )
+
+    return () => {
+      active = false
+    }
+  }, [value, mapSearch, fetch])
+
+
+  return (
+    <ClickAwayListener onClickAway={handleCloseFilter}>
+      <Box
+        width={'34px'}
+        height={'34px'}
+        borderRadius={'6.14px'}
+        sx={{
+          border: theme =>
+            open ? `1px solid ${theme.palette.success.main}` : 'none'
+        }}
+        bgcolor={'grey2.main'}
+      >
+        <Box display={'flex'} gap={'5px'} alignItems={'center'}>
+          <IconButton disableRipple onClick={handleClick}>
+            <img src={mapFilterSvg} alt={'map'} />
+          </IconButton>
+          <Typography
+            onClick={handleClick}
+            whiteSpace={'pre'}
+            variant='body2'
+            color='grey.main'
+          >
+            Workplan
+          </Typography>
+        </Box>
+
+        <Drawer
+          anchor={'right'}
+          open={open}
+          onClose={() => handleCloseFilter()}
+          onOpen={() => handleClick()}
+          ModalProps={{
+            slots: { backdrop: 'div' },
+            slotProps: {
+              root: {
+                //override the fixed position + the size of backdrop
+                style: {
+                  position: 'absolute',
+                  top: 'unset',
+                  bottom: 'unset',
+                  left: 'unset',
+                  right: 'unset'
+                }
+              }
+            }
+          }}
+        >
+          <Box width={'464px'} p={2}>
+            <Box
+              display={'flex'}
+              alignItems={'center'}
+              justifyContent={'space-between'}
+            >
+              <Typography>Workplan List</Typography>
+              <IconButton onClick={handleCloseFilter}>
+                <Close fontSize='small' sx={{ fill: '#000' }} />
+              </IconButton>
+            </Box>
+            <Divider />
+            <Box>
+              <WorkplanList
+                newVechiles={newVechiles}
+                setNewVechiles={setNewVechiles}
+                setVechilesList={setVechilesList}
+                vechilesList={vechilesList}
+                containersList={containersList}
+                setContainersList={setContainersList}
+              />
+            </Box>
+          </Box>
+        </Drawer>
+      </Box>
+    </ClickAwayListener>
+  )
+}
+
+function TabPanel(props) {
   const { children, value, index, ...other } = props
 
   return (

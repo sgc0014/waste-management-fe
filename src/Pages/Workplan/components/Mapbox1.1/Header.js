@@ -12,6 +12,7 @@ import moment from 'moment';
 // import Test from '../../../../assets/images/Marker.png';
 import { styled } from '@mui/system';
 import { useState } from 'react';
+import { useSelector } from 'react-redux';
 
 function Header({
   selectedCity,
@@ -21,60 +22,66 @@ function Header({
   selectedMeasures,
   selectedWorkplan
 }) {
+  const { driverList } = useSelector(state => state.workplanReducer)
   const [selectedValue, setSelectedValue] = useState('Planned');
 
   const handleChange = (event) => {
     setSelectedValue(event.target.value);
   };
-
+  const selectedDrivers = 'test'
   return (
     <Grid
       container
       spacing={2}
       sx={{
-        padding: '1rem 0'
+        padding: '0.5rem 0'
       }}
     >
       <Grid container item xs={1} sx={{ mt: '10px' }}>
-        <Typography level="h2" fontSize="md" sx={{ mb: '0', pl: '10px' }}>
+        <Typography level="h2" fontSize="md" sx={{ mb: '0', pl: '8px' }}>
           Showing:
         </Typography>
       </Grid>
-      <Grid container item xs={6} sx={{ mt: '10px' }}>
-        <Grid item xs={4} alignItems={'center'}>
+      <Grid container item xs={8} sx={{ mt: '14px' }}>
+        <Grid item xs={3} alignItems={'center'}>
           <Typography variant="body2" color="grey.main">
             Workplan:
-            <Typography color={'grey3.main'} component={'span'}>
+            <Typography variant="body2" color={'grey3.main'} component={'span'}>
               {' '}
               {selectedWorkplan?.name ?? ''} {'|'}
             </Typography>
           </Typography>
         </Grid>
-        <Grid item xs={4} alignItems={'center'}>
+        <Grid item xs={3} alignItems={'center'}>
           <Typography variant="body2" color="grey.main">
-            City:
-            <Typography color={'grey3.main'} component={'span'}>
+            Assigned to:
+            <Typography variant="body2" color={'grey3.main'} component={'span'}>
               {' '}
+
               {selectedCity?.join(',')} {'|'}
             </Typography>
           </Typography>
         </Grid>
-        <Grid item xs={4}>
+        <Grid item xs={3}>
           <Typography variant="body2" color="grey.main">
-            Zones:
-            <Typography color={'grey3.main'} component={'span'}>
+            Last Execution:
+            <Typography variant="body2" color={'grey3.main'} component={'span'}>
               {' '}
-              {selectedZone?.join(',')} {'|'}
+              {moment().format('D MMM YYYY')} {'|'}
             </Typography>
           </Typography>
         </Grid>
-        {/* <Grid item xs={3}>
-          <Typography variant="body2" color="text.secondary">
-            When: {moment().format('D MMM YYYY')}
+        <Grid item xs={3}>
+          <Typography variant="body2" color="grey.main">
+            Next Execution:
+            <Typography variant="body2" color={'grey3.main'} component={'span'}>
+              {' '}
+              {moment().format('D MMM YYYY')}
+            </Typography>
           </Typography>
-        </Grid> */}
+        </Grid>
       </Grid>
-      <Grid container item xs={5}
+      <Grid container item xs={3}
       >
         <Grid item xs={4}>
           <FormControlLabel
@@ -82,7 +89,7 @@ function Header({
             checked={selectedValue === 'Planned'}
             onChange={handleChange}
             control={<Radio />}
-            label={<Typography fontSize={'small'}>Planned Route</Typography>}
+            label={<Typography whiteSpace={'nowrap'} fontSize={'small'}>Planned Route</Typography>}
           />
         </Grid>
         {/* <Grid item xs={4}>
@@ -105,7 +112,6 @@ function Header({
           />
         </Grid> */}
       </Grid>
-      <Grid container item xs={1}></Grid>
     </Grid>
   );
 }
