@@ -420,6 +420,7 @@ export default function Index() {
 
 
   const [newVechiles, setNewVechiles] = React.useState([])
+  
 
   React.useEffect(() => {
     if (plate_event) {

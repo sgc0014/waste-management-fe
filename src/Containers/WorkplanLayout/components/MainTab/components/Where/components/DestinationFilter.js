@@ -342,6 +342,7 @@ const FavoriteSection = () => {
           ? selectedWorkplan?.disposal_zone
             .split(',') : []) ?? [],
         "driver": selectedWorkplan?.driver ?? null,
+        "drivers": selectedWorkplan?.drivers_ids ?? null,
         custom_full_alarm: (selectedWorkplan?.custom_full_alarm && selectedWorkplan?.custom_full_alarm) ? Number(selectedWorkplan?.custom_full_alarm) : null,
         "container_alarm": (selectedWorkplan?.container_alarm ? selectedWorkplan?.container_alarm.split(',').map(el => {
           //" 'test' " ==> 'test'
@@ -389,7 +390,7 @@ const WorkplanSection = ({ workplan,
 
   useEffect(() => {
     if (workplan) {
-      setDriver(workplan?.driver_ids)
+      setDriver(workplan?.drivers_ids)
       setAssignedVechile(workplan?.vehicles_ids)
 
     }
@@ -405,7 +406,9 @@ const WorkplanSection = ({ workplan,
   const handleSubmit = () => {
     dispatch(assignWorkplanSave({
       driver, assignedVechile, _id: workplan?._id
-    }, assigntype))
+    }, assigntype, () => {
+      setAnchorEl(null)
+    }))
   }
 
   const clickAwayHandler = (e) => {
@@ -476,7 +479,7 @@ const WorkplanSection = ({ workplan,
       </Button>
       <ClickAwayListener onClickAway={clickAwayHandler}>
 
-        <Popper sx={{ zIndex: 1300, boxShadow: 'none' }} id={id} open={open} anchorEl={anchorEl}>
+        <Popper sx={{ zIndex: 1300, boxShadow: 'none' }} id={id} open={open} placement="bottom-start" anchorEl={anchorEl}>
           <Card sx={{ boxShadow: '0px 0px 6px rgba(82, 63, 105, 0.15)' }}>
             <Box p={'10px'} borderRadius={'6px'} display={'flex'} flexDirection={'column'} justifyItems={'center'} alignItems={'center'} justifyContent={'space-between'}>
               <FormControlLabel checked={assigntype === 'vehicle'} onChange={(e, checked) => {
@@ -499,9 +502,9 @@ const WorkplanSection = ({ workplan,
                   }
                 }}
                 checked={assigntype === 'driver'} style={{ width: '100%', justifyContent: 'space-between', flexDirection: 'row-reverse', margin: 0 }} required control={<Checkbox size='small' color={'success'} />} label={<Typo5 fontSize={'small'}>Driver</Typo5>} />
+
               {assigntype === 'driver' ?
                 <FormControl sx={{ m: 1, background: 'none' }}>
-                  {console.log('driver', driver ? driverList.find(el => driver?.includes(el?.id)) : [])}
                   <Autocomplete
                     id="google-map-demo"
                     sx={{ width: 200 }}
@@ -511,12 +514,12 @@ const WorkplanSection = ({ workplan,
                     options={driverList}
                     autoComplete
                     includeInputInList
-                    value={(driver ? driverList.filter(el => driver?.includes(el?.id)) : []) ?? []}
+                    value={(driver ? driverList.filter(el => driver?.includes(String(el?.id))) : []) ?? []}
                     noOptionsText="No driver"
                     multiple
                     onChange={(event, newValue) => {
 
-                      setDriver(newValue ? newValue.map(el => el?.id) : [])
+                      setDriver(newValue ? newValue.map(el => String(el?.id)) : [])
 
                     }}
 
@@ -545,7 +548,6 @@ const WorkplanSection = ({ workplan,
                 </FormControl>
                 :
                 <FormControl sx={{ m: 1, background: 'none' }}>
-                  {console.log('driver', driver ? driverList.find(el => driver?.includes(el?.id)) : [])}
                   <Autocomplete
                     id="google-map-demo"
                     sx={{ width: 200 }}
