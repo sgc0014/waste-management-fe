@@ -18,7 +18,8 @@ function Header({
   selectedZone,
   selectedDate,
   selectedVechile,
-  selectedMeasures
+  selectedMeasures,
+  selectedWorkplan
 }) {
   const [selectedValue, setSelectedValue] = useState('Planned');
 
@@ -34,40 +35,44 @@ function Header({
         padding: '1rem 0'
       }}
     >
-      <Grid container item xs={1}>
-        <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
+      <Grid container item xs={1} sx={{ mt: '10px' }}>
+        <Typography level="h2" fontSize="md" sx={{ mb: '0', pl: '10px' }}>
           Showing:
         </Typography>
       </Grid>
-      <Grid container item xs={5}>
-
-        <Grid item xs={3}>
-          <Tooltip title={selectedCity.join(',')}>
-            <Typography variant="body2" color="grey.main">
-              City:
-              <Typography color={'grey3.main'} component={'span'}>
-                {' '}
-                {selectedCity?.length} {'|'}
-              </Typography>
+      <Grid container item xs={6} sx={{ mt: '10px' }}>
+        <Grid item xs={4} alignItems={'center'}>
+          <Typography variant="body2" color="grey.main">
+            Workplan:
+            <Typography color={'grey3.main'} component={'span'}>
+              {' '}
+              {selectedWorkplan?.name ?? ''} {'|'}
             </Typography>
-          </Tooltip>
+          </Typography>
         </Grid>
-        <Grid item xs={3}>
-          <Tooltip title={selectedZone.join(',')}>
-            <Typography variant="body2" color="grey.main">
-              Zones:
-              <Typography color={'grey3.main'} component={'span'}>
-                {' '}
-                {selectedZone?.length} {'|'}
-              </Typography>
+        <Grid item xs={4} alignItems={'center'}>
+          <Typography variant="body2" color="grey.main">
+            City:
+            <Typography color={'grey3.main'} component={'span'}>
+              {' '}
+              {selectedCity?.join(',')} {'|'}
             </Typography>
-          </Tooltip>
+          </Typography>
         </Grid>
-        <Grid item xs={3}>
+        <Grid item xs={4}>
+          <Typography variant="body2" color="grey.main">
+            Zones:
+            <Typography color={'grey3.main'} component={'span'}>
+              {' '}
+              {selectedZone?.join(',')} {'|'}
+            </Typography>
+          </Typography>
+        </Grid>
+        {/* <Grid item xs={3}>
           <Typography variant="body2" color="text.secondary">
             When: {moment().format('D MMM YYYY')}
           </Typography>
-        </Grid>
+        </Grid> */}
       </Grid>
       <Grid container item xs={5}
       >
@@ -80,7 +85,7 @@ function Header({
             label={<Typography fontSize={'small'}>Planned Route</Typography>}
           />
         </Grid>
-        <Grid item xs={4}>
+        {/* <Grid item xs={4}>
           <FormControlLabel
             value="Actual"
             checked={selectedValue === 'Actual'}
@@ -98,7 +103,7 @@ function Header({
             control={<Radio />}
             label={<Typography fontSize={'small'}>Both</Typography>}
           />
-        </Grid>
+        </Grid> */}
       </Grid>
       <Grid container item xs={1}></Grid>
     </Grid>

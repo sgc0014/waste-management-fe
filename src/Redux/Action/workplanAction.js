@@ -1,6 +1,8 @@
 import _, { add, isEmpty, uniq, uniqBy } from 'lodash';
 
 import {
+  ASSIGN_WORKPLAN_START,
+  ASSIGN_WORKPLAN_SUCCESS,
   EXECUTE_WORKPLAN_FAIL,
   EXECUTE_WORKPLAN_START,
   EXECUTE_WORKPLAN_SUCCESS,
@@ -39,6 +41,7 @@ import {
 } from './types';
 
 import axios from '../../axiosConfig1';
+import { toast } from 'react-toastify';
 
 const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
   const getValueFromQueryString = (value) => {
@@ -488,6 +491,60 @@ export const fetchVssPlateDataSuccess = (value) => {
   };
 };
 
+export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (dispatch, getState) => {
+  try {
+    dispatch(assignWorkplanStart(workplanData))
+
+    if (type === 'driver') {
+      const { data } = await axios.post(`api/work_plan/assign_drivers_to_work_plan/${workplanData?._id}`, {
+        "drivers_ids": !!workplanData?.driver.length ? workplanData?.driver.map(el => String(el)) : [],
+        is_active: type,
+      })
+      console.log('driverData', data)
+      dispatch(assignWorkplanSuccess(data))
+
+    } else {
+      const { data } = await axios.post(`api/work_plan/assign_vehicles_to_work_plan/${workplanData?._id}`, {
+        "vehicles_ids": !!workplanData?.assignedVechile.length ? workplanData?.assignedVechile.map(el => String(el)) : [],
+        is_active: type,
+      })
+      console.log('driverData', data)
+
+
+      dispatch(assignWorkplanSuccess(data))
+    }
+
+
+
+    if (cb) {
+      cb()
+    }
+
+  } catch (error) {
+    console.log(error)
+    dispatch(saveWorkplanFail(error))
+  }
+
+}
+
+export const assignWorkplanStart = (value) => {
+  return {
+    type: ASSIGN_WORKPLAN_START,
+  };
+};
+
+export const assignWorkplanSuccess = (value) => {
+  return {
+    type: ASSIGN_WORKPLAN_SUCCESS,
+    payload: value
+  };
+};
+
+export const assignWorkplanFail = (value) => {
+  return {
+    type: ASSIGN_WORKPLAN_START,
+  };
+};
 export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
   try {
     dispatch(saveWorkplanStart());
@@ -526,7 +583,12 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       : undefined
     console.log("finalAlarm", "'" + finalAlarm + "'", workplanState.container_alarm.includes('FULL_ALARM'), finalAlarm)
 
+    if (workplanState?.container_alarm.length === 0) {
+      toast.error('Atleast one collection cause must be selected.')
+      dispatch(saveWorkplanFail('Atleast one collection cause must be selected.'))
 
+      return
+    }
     if (isEmpty(workplanState?.selectedWorkplan)) {
       const { data } = await axios.post(`/api/work_plan/create`, {
         user_id: authState?.AuthData?.user_id ?? undefined,
@@ -745,7 +807,7 @@ export const onSelectWorkplan = (id) => async (dispatch, getState) => {
       const favorite = workplanList.find(el => el?._id === id)
       if (favorite) {
         const { data } = await axios.get(`/api/container/get_filtered_containers/${id}`)
-        
+
         dispatch(selectWorkplan(id, data ?? []))
 
       }

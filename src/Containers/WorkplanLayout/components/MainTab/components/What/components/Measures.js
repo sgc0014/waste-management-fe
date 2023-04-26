@@ -67,14 +67,12 @@ const MeasuresComponent = ({
   };
   const handleRemoveVechile = (option, showOnlyName) => {
     
-    if (filterState[showOnlyName].length !== 1) {
       dispatch(
         setWorkplanFilter({
           name: showOnlyName,
           value: filterState[showOnlyName].filter((el) => el !== option)
         })
       );
-    }
 
   };
 
