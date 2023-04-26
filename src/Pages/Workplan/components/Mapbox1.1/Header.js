@@ -20,15 +20,17 @@ function Header({
   selectedDate,
   selectedVechile,
   selectedMeasures,
-  selectedWorkplan
+  selectedWorkplan,
+  
 }) {
-  const { driverList } = useSelector(state => state.workplanReducer)
+  const { driverList,vechileList } = useSelector(state => state.workplanReducer)
   const [selectedValue, setSelectedValue] = useState('Planned');
 
   const handleChange = (event) => {
     setSelectedValue(event.target.value);
   };
-  const selectedDrivers = 'test'
+  const selectedDrivers = driverList?.find(el => String(el?.id) === selectedWorkplan?.driver)
+
   return (
     <Grid
       container
@@ -58,7 +60,7 @@ function Header({
             <Typography variant="body2" color={'grey3.main'} component={'span'}>
               {' '}
 
-              {selectedCity?.join(',')} {'|'}
+              {selectedDrivers ? selectedDrivers?.first_name : '-'} {'|'}
             </Typography>
           </Typography>
         </Grid>
