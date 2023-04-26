@@ -10,7 +10,7 @@ import {
 } from '@mui/material'
 import { Box } from '@mui/system'
 import React, { useEffect, useState } from 'react'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew'
 import ArrowForwardIos from '@mui/icons-material/ArrowForwardIos'
@@ -18,6 +18,7 @@ import DoneIcon from '@mui/icons-material/Done'
 import SearchIcon from '@mui/icons-material/Search'
 import ResetButton from '../../../ResetButton'
 import { translate } from '../../../../../../../../helpers/common'
+import { setWorkplanAllFilter } from '../../../../../../../../Redux/Action/workplanAction'
 
 
 const Typography1 = styled(MuiTypography, {
@@ -52,10 +53,16 @@ const CollapseList = ({
   showSelected = false,
   disableMainTab,
   singleSelect = false,
-  handleSelectAll = null
+  handleSelectAll = null,
+  customValue = false
 }) => {
+  const dispatch = useDispatch()
+  const { custom_full_alarm } = useSelector(state => state.workplanReducer)
+
   const [search, setSearch] = useState('')
   const [filtered, setfiltered] = useState([])
+
+
   const findSelectedName = (selected) => {
     return selected.map(el => data.find(value => value?.name === el)?.value?.toLowerCase()).join(', ')
   }
@@ -132,13 +139,14 @@ const CollapseList = ({
           <Box
             display={"flex"}
             flexDirection={"column"}
-            maxHeight={"250px"}
             overflow={"auto"}
             key={filtered.length}
+            maxHeight={'250px'}
           >
             {console.log(filtered)}
             {filtered
               .map((vechile) => {
+                console.log('vechile', vechile)
                 const selected = selectedData.includes(
                   vechile?.name ?? vechile
                 );
@@ -161,6 +169,27 @@ const CollapseList = ({
                           style={{ color: "#41C76D", marginLeft: "9px" }}
                         />
                       )}
+                      {vechile?.value === 'FULL_ALARM' && customValue &&
+                        <Box component={'span'} display={'inline-flex'} alignItems={'center'} pl={'5px'}>
+                          <span style={{ color: '#000' }}>  {'<'}</span>
+
+                          <input type={'number'} style={{
+                            border: 'none',
+                            outline: 'none',
+                            fontSize: '13px',
+                            width: '30px',
+                          }}
+                            id='setInput'
+                            value={custom_full_alarm === 0 ? null : custom_full_alarm}
+                            onChange={(e) => {
+                              dispatch(setWorkplanAllFilter({
+                                custom_full_alarm: Number(e.target.value)
+
+                              }))
+                            }}
+                            placeholder='set'
+                          />
+                        </Box>}
                     </Typography3>
                     <Box display={"flex"} gap={"4px"}>
                       <IconButton

@@ -4,6 +4,7 @@ import { Box, Divider, styled } from '@mui/material';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
 import Typography from '@mui/material/Typography';
+import moment from 'moment';
 import PropTypes from 'prop-types';
 import * as React from 'react';
 import { Card } from 'react-bootstrap';
@@ -46,7 +47,7 @@ const StyledTypo2 = styled((props) => {
 
 }));
 function SimpleDialog(props) {
-  const { onClose, open } = props;
+  const { onClose, open, openDialog: containerData } = props;
 
   const handleClose = () => {
     onClose();
@@ -85,10 +86,16 @@ function SimpleDialog(props) {
             </Box>
             <Box>
               <Box display={'flex'} mb={'10px'} alignItems={'center'}>
-                <DeleteOutline /> <StyledTypo>234545345</StyledTypo>
+                <DeleteOutline /> <StyledTypo>
+                  {containerData?.container_id ?? '-'}
+
+                </StyledTypo>
               </Box>
               <Box display={'flex'} alignItems={'center'} >
-                <LocationOnIcon /> <StyledTypo>Manhatton, Broadway str 3</StyledTypo>
+                <LocationOnIcon /> <StyledTypo>
+                  {containerData?.CONTAINER_ADDRESS ?? '-'}
+
+                </StyledTypo>
               </Box>
             </Box>
 
@@ -97,8 +104,9 @@ function SimpleDialog(props) {
                 <StyledTypo1>
                   Fullness
                 </StyledTypo1>
-                <StyledTypo2 sx={{ color: theme => theme.palette.error.main }}>
-                  100%
+                <StyledTypo2 sx={{ color: theme => containerData?.ACTUAL_VOLUME >= 90 ? theme.palette.error.main : containerData?.ACTUAL_VOLUME === 0 ? '#1CB000' : '#FFBC51' }}>
+                  {containerData?.ACTUAL_VOLUME ?? '-'}&
+
                 </StyledTypo2>
               </Box>
               <Box mt={'15px'} display={'flex'} flexDirection={'column'}>
@@ -106,7 +114,7 @@ function SimpleDialog(props) {
                   Last serviced time
                 </StyledTypo1>
                 <StyledTypo2 >
-                  16:20 Fri, Jan 28
+                  {moment(containerData?.CREATED_AT_DATE).format('LT ddd, MMM DD') ?? '-'}
                 </StyledTypo2>
               </Box>
               <Box mt={'15px'} display={'flex'} flexDirection={'column'}>
@@ -114,7 +122,8 @@ function SimpleDialog(props) {
                   Last updated
                 </StyledTypo1>
                 <StyledTypo2 >
-                  16:20 Fri, Jan 28
+                  {moment(containerData?.LAG_CREATED_AT).format('LT ddd, MMM DD') ?? '-'}
+
                 </StyledTypo2>
               </Box>
               <Box mt={'15px'} display={'flex'} flexDirection={'column'}>
@@ -122,7 +131,8 @@ function SimpleDialog(props) {
                   Container type
                 </StyledTypo1>
                 <StyledTypo2 >
-                  Kebenhanver
+                  {containerData?.CONTAINER_TYPE ?? '-'}
+
                 </StyledTypo2>
               </Box>
               <Box mt={'15px'} display={'flex'} flexDirection={'column'}>
@@ -130,7 +140,8 @@ function SimpleDialog(props) {
                   Low threshold
                 </StyledTypo1>
                 <StyledTypo2 >
-                  20%
+                  {containerData?.FULL_ALARM_THRESHOLD ?? '-'}%
+
                 </StyledTypo2>
               </Box>
               <Box mt={'15px'} display={'flex'} flexDirection={'column'}>
@@ -138,7 +149,8 @@ function SimpleDialog(props) {
                   High threshold
                 </StyledTypo1>
                 <StyledTypo2 >
-                  90%
+                  {containerData?.FULL_ALARM_THRESHOLD ?? '-'}
+
                 </StyledTypo2>
               </Box>
               <Box mt={'15px'} display={'flex'} flexDirection={'column'}>
@@ -250,6 +262,7 @@ export default function Detail({ openDialog, setOpenDialog, noBtn = false }) {
     <div>
       {!noBtn && <Button onClick={handleClickOpen} color="secondary" variant='contained'>See more</Button>}
       <SimpleDialog
+        openDialog={openDialog}
         open={open}
         onClose={handleClose}
       />

@@ -1,37 +1,69 @@
-import { Autocomplete, Button, Card, CardContent, ClickAwayListener, Fade, FormControl, InputLabel, Popper, TextField, Typography, styled } from '@mui/material';
+import {
+  Autocomplete,
+  Button,
+  Card,
+  CardContent,
+  Checkbox,
+  ClickAwayListener,
+  Fade,
+  FormControl,
+  FormControlLabel,
+  InputLabel,
+  Popper,
+  TextField,
+  Typography,
+  styled
+} from '@mui/material';
 import { Box } from '@mui/system';
 import { isEmpty } from 'lodash';
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
-import { saveWorkplanSave, setWorkplanAllFilter } from '../Redux/Action/workplanAction';
+import {
+  assignWorkplanSave,
+  saveWorkplanSave,
+  setWorkplanAllFilter
+} from '../Redux/Action/workplanAction';
 import { ReactComponent as WorkplanBtn } from '../assets/images/workplanBtn.svg';
 import FavoriteButton from './FavoriteButton';
-
-
 
 const Typography1 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== 'isFavorite'
 })(({ theme, isFavorite }) => ({
-  fontSize: '16px',
+  fontSize: '14px',
   fontWeight: 400,
   lineHeight: '24px',
   textTransform: 'capitalize',
   color: isFavorite ? 'white' : 'black',
   '&:hover': {
-    color: isFavorite ? 'white' : 'black',
-
+    color: isFavorite ? 'white' : 'black'
   }
 }));
-function Assign({ customPopper }) {
-
-  const dispatch = useDispatch()
-  const { selectedWorkplan, destinations, driver, vechiles, disposal_city, type, driverList, disposal_vehicle } = useSelector(state => state.workplanReducer)
+const Typo5 = styled(Typography, {
+  shouldForwardProp: (prop) => prop !== 'active'
+})(({ theme, active }) => ({
+  fontSize: '12px',
+  fontWeight: 400,
+  lineHeight: '18.75px'
+}));
+function Assign({ customPopper, saveWorkplan = false }) {
+  const dispatch = useDispatch();
+  const {
+    is_active,
+    selectedWorkplan,
+    destinations,
+    assignedVechile,
+    drivers,
+    vechiles,
+    disposal_city,
+    type,
+    driverList,
+    disposal_vehicle
+  } = useSelector((state) => state.workplanReducer);
 
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [tabValue, setTabValue] = React.useState(0);
-
 
   const handleClickAssign = (event) => {
     setAnchorEl(event.currentTarget);
@@ -41,83 +73,121 @@ function Assign({ customPopper }) {
   const canBeOpen = open && Boolean(anchorEl);
   const id = canBeOpen ? 'transition-popper' : undefined;
 
-  const handleSaveWorkplan = (type = 'workplan') => {
-    dispatch(saveWorkplanSave(() => {
-      toast.success(type === 'workplan' ?
-        selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
-        :
-        'Workplan assigned successfully.'
-      )
-      if (type === 'assign') {
-        setOpen(false)
-      }
+  const handleSaveWorkplan = () => {
+    if (saveWorkplan) {
 
-    }))
-  }
-  const clickAwayHandler = (e) => {
-    if (e && ((e?.target && e?.target?.parentElement && e?.target?.parentElement?.id && e?.target?.parentElement?.id === 'assign') || (e && e?.target && e?.target?.id && e.target.id === 'assign'))) {
+      dispatch(saveWorkplanSave((data) => {
+        console.log('testt==>', data)
+        dispatch(
+          assignWorkplanSave(
+            {
+              drivers,
+              assignedVechile,
+              _id: data?._id
+            },
+            is_active,
+            () => {
+              toast.success('Workplan assigned successfully.');
+              setOpen(false);
+            }
+          )
+        );
+
+      }))
       return
     }
-    setOpen(false)
-  };
 
+  };
+  const clickAwayHandler = (e) => {
+    if (
+      e &&
+      ((e?.target &&
+        e?.target?.parentElement &&
+        e?.target?.parentElement?.id &&
+        e?.target?.parentElement?.id === 'assign') ||
+        (e && e?.target && e?.target?.id && e.target.id === 'assign'))
+    ) {
+      return;
+    }
+    setOpen(false);
+  };
+  {
+    console.log('drivers', drivers, (drivers
+      ? driverList.filter((el) =>
+        drivers?.includes(String(el?.id))
+      )
+      : []) ?? [])
+  }
   return (
     <div>
       <FavoriteButton
         id={'assign'}
         onClick={handleClickAssign}
-        variant={'outlined'} color={'inherit'} startIcon={<WorkplanBtn id="assign" fontSize="small" />
-        }>
+        variant={'outlined'}
+        color={'inherit'}
+        startIcon={<WorkplanBtn id="assign" fontSize="small" />}
+      >
         <Typography1>
-          {type === 'truck' ?
-            (!isEmpty(disposal_city) || !isEmpty(disposal_vehicle)) ? 'Assigned to Vehicle / City' : 'Assign to Vehicle / City'
-            :
-            type === 'container' ?
-              driver ? 'Assigned to Driver' : 'Assign to Driver'
-              :
-              'Assign to Driver'}
+          {type === 'truck'
+            ? !isEmpty(disposal_city) || !isEmpty(disposal_vehicle)
+              ? 'Assigned to Vehicle / City'
+              : 'Assign to Vehicle / City'
+            : type === 'container'
+              ? drivers && !!drivers.length
+                ? 'Assigned to Driver/Vehicle'
+                : 'Assign to Driver/Vehicle'
+              : 'Assign to Driver/Vehicle'}
         </Typography1>
       </FavoriteButton>
       <ClickAwayListener onClickAway={clickAwayHandler}>
         <Popper
-
           modifiers={[
             {
-              name: "offset",
+              name: 'offset',
               options: {
-                offset: [0, 27],
-              },
-            },
+                offset: [0, 27]
+              }
+            }
           ]}
           sx={customPopper}
-
-          id={id} open={open} anchorEl={anchorEl} transition>
+          id={id}
+          open={open}
+          anchorEl={anchorEl}
+          transition
+        >
           {({ TransitionProps }) => (
             <Fade {...TransitionProps} timeout={350}>
               <Card>
-
                 <CardContent>
-                  <Box sx={{ borderBottom: (theme) => `1px solid ${theme.palette.grey6.main}` }}>
+                  <Box
+                    sx={{
+                      borderBottom: (theme) =>
+                        `1px solid ${theme.palette.grey6.main}`
+                    }}
+                  >
                     <Typography fontWeight={500}>
                       Assign to Vehicle/Drivers
                     </Typography>
                   </Box>
-                  {console.log("type", type)}
-                  {type === 'truck' ?
+                  {console.log('type', type)}
+                  {type === 'truck' ? (
                     <Box pt={'20px'}>
                       <Box>
-
                         <InputLabel sx={{ paddingBottom: '10px' }}>
-                          <Typography fontSize={'14px'} color={'black'} > Assign Cities</Typography>
+                          <Typography fontSize={'14px'} color={'black'}>
+                            {' '}
+                            Assign Cities
+                          </Typography>
                         </InputLabel>
-                        <FormControl >
-
+                        <FormControl>
                           <Autocomplete
                             id="google-map-demo"
                             disablePortal
                             sx={{ width: 300 }}
                             getOptionLabel={(option) =>
-                              typeof option === 'string' ? option : option.description
+                              typeof option === 'string'
+                                ? option
+                                : option.description
                             }
                             options={destinations}
                             autoComplete
@@ -126,44 +196,54 @@ function Assign({ customPopper }) {
                             value={disposal_city}
                             noOptionsText="No City"
                             onChange={(event, newValue) => {
-                              console.log('newValue', newValue)
-                              dispatch(setWorkplanAllFilter({
-                                disposal_city: newValue
-                              }))
-
-
+                              console.log('newValue', newValue);
+                              dispatch(
+                                setWorkplanAllFilter({
+                                  disposal_city: newValue
+                                })
+                              );
                             }}
                             multiple
                             renderInput={(params) => {
-                              params.InputLabelProps['disableUnderline'] = true
-                              params.InputLabelProps['padding'] = '13px 4px 4px 4px'
+                              params.InputLabelProps['disableUnderline'] = true;
+                              params.InputLabelProps['padding'] =
+                                '13px 4px 4px 4px';
 
                               return (
-                                <TextField {...params}
-                                  style={{ padding: '7px 9px', borderBottom: 'none' }}
+                                <TextField
+                                  {...params}
+                                  style={{
+                                    padding: '7px 9px',
+                                    borderBottom: 'none'
+                                  }}
                                   variant={'standard'}
                                   placeholder={'City'}
-
-
-                                  sx={{ background: (theme) => theme.palette.grey2.main }} fullWidth />
-
-                              )
+                                  sx={{
+                                    background: (theme) =>
+                                      theme.palette.grey2.main
+                                  }}
+                                  fullWidth
+                                />
+                              );
                             }}
-
                           />
                         </FormControl>
                       </Box>
                       <Box pt={'15px'}>
-
-                        <InputLabel sx={{ paddingBottom: '10px' }} >
-                          <Typography fontSize={'14px'} color={'black'} > Assign Vehicle (S)</Typography>
+                        <InputLabel sx={{ paddingBottom: '10px' }}>
+                          <Typography fontSize={'14px'} color={'black'}>
+                            {' '}
+                            Assign Vehicle (S)
+                          </Typography>
                         </InputLabel>
-                        <FormControl >
+                        <FormControl>
                           <Autocomplete
                             id="google-map-demo"
                             sx={{ width: 300 }}
                             getOptionLabel={(option) =>
-                              typeof option === 'string' ? option : option.description
+                              typeof option === 'string'
+                                ? option
+                                : option.description
                             }
                             options={vechiles}
                             autoComplete
@@ -171,106 +251,235 @@ function Assign({ customPopper }) {
                             filterSelectedOptions
                             value={disposal_vehicle}
                             noOptionsText="No Vehicle"
-
                             multiple
                             onChange={(event, newValue) => {
-                              dispatch(setWorkplanAllFilter({
-                                disposal_vehicle: newValue
-                              }))
-
-
+                              dispatch(
+                                setWorkplanAllFilter({
+                                  disposal_vehicle: newValue
+                                })
+                              );
                             }}
-
                             renderInput={(params) => {
-                              params.InputLabelProps['disableUnderline'] = true
-                              params.InputLabelProps['padding'] = '13px 4px 4px 4px'
+                              params.InputLabelProps['disableUnderline'] = true;
+                              params.InputLabelProps['padding'] =
+                                '13px 4px 4px 4px';
 
                               return (
-                                <TextField {...params}
-                                  style={{ padding: '7px 9px', borderBottom: 'none' }}
+                                <TextField
+                                  {...params}
+                                  style={{
+                                    padding: '7px 9px',
+                                    borderBottom: 'none'
+                                  }}
                                   variant={'standard'}
                                   placeholder={'Vehicle'}
-
-
-                                  sx={{ background: (theme) => theme.palette.grey2.main }} fullWidth />
-
-                              )
+                                  sx={{
+                                    background: (theme) =>
+                                      theme.palette.grey2.main
+                                  }}
+                                  fullWidth
+                                />
+                              );
                             }}
-
                           />
                         </FormControl>
                       </Box>
-
                     </Box>
-                    :
+                  ) : (
                     <Box pt={'20px'}>
                       <Box>
-
-                        <InputLabel sx={{ paddingBottom: '10px' }}>
-                          <Typography fontSize={'14px'} color={'black'} >Assign Driver</Typography>
-                        </InputLabel>
-                        <FormControl >
-
-                          <Autocomplete
-                            id="google-map-demo"
-                            sx={{ width: 300 }}
-                            getOptionLabel={(option) =>
-                              typeof option === 'string' ? option : option.first_name + " " + option.last_name
+                        <FormControlLabel
+                          checked={is_active === 'vehicle'}
+                          onChange={(e, checked) => {
+                            if (checked) {
+                              dispatch(
+                                setWorkplanAllFilter({ is_active: 'vehicle' })
+                              );
+                            } else {
+                              dispatch(
+                                setWorkplanAllFilter({ is_active: 'driver' })
+                              );
                             }
-                            options={driverList}
-                            autoComplete
-                            includeInputInList
-                            filterSelectedOptions
-                            value={(driver ? driverList.find(el => el?.id === Number(driver)) : null) ?? null}
-                            noOptionsText="No driver"
-                            onClose={(e, reason) => {
-                            }}
-                            onChange={(event, newValue) => {
-                              console.log('newValue', newValue)
-                              dispatch(setWorkplanAllFilter({
-                                driver: newValue ? newValue.id : null
-                              }))
-
-
-                            }}
-
-                            renderInput={(params) => {
-                              params.InputLabelProps['disableUnderline'] = true
-                              params.InputLabelProps['padding'] = '13px 4px 4px 4px'
-
-                              return (
-                                <TextField {...params}
-                                  style={{ padding: '7px 9px', borderBottom: 'none' }}
-                                  variant={'standard'}
-                                  placeholder={'Driver'}
-
-
-                                  sx={{ background: (theme) => theme.palette.grey2.main }} fullWidth />
-
-                              )
-                            }}
-
-                          />
-                        </FormControl>
+                          }}
+                          style={{
+                            width: '100%',
+                            justifyContent: 'space-between',
+                            flexDirection: 'row-reverse',
+                            margin: 0
+                          }}
+                          required
+                          control={<Checkbox size="small" color={'success'} />}
+                          label={<Typo5 fontSize={'small'}>Vehicle</Typo5>}
+                        />
+                        <FormControlLabel
+                          onChange={(e, checked) => {
+                            if (checked) {
+                              dispatch(
+                                setWorkplanAllFilter({ is_active: 'driver' })
+                              );
+                            } else {
+                              dispatch(
+                                setWorkplanAllFilter({ is_active: 'vehicle' })
+                              );
+                            }
+                          }}
+                          checked={is_active === 'driver'}
+                          style={{
+                            width: '100%',
+                            justifyContent: 'space-between',
+                            flexDirection: 'row-reverse',
+                            margin: 0
+                          }}
+                          required
+                          control={<Checkbox size="small" color={'success'} />}
+                          label={<Typo5 fontSize={'small'}>Driver</Typo5>}
+                        />
                       </Box>
+                      {is_active === 'driver' ? (
+                        <Box>
+                          <InputLabel sx={{ paddingBottom: '10px' }}>
+                            <Typography fontSize={'14px'} color={'black'}>
+                              Assign Driver
+                            </Typography>
+                          </InputLabel>
+                          <FormControl>
+                            <Autocomplete
+                              id="google-map-demo"
+                              sx={{ width: 300 }}
+                              getOptionLabel={(option) =>
+                                typeof option === 'string'
+                                  ? option
+                                  : option?.first_name + ' ' + option?.last_name
+                              }
+                              options={driverList}
+                              autoComplete
+                              includeInputInList
+                              value={
+                                (drivers
+                                  ? driverList.filter((el) =>
+                                    drivers?.includes(String(el?.id))
+                                  )
+                                  : []) ?? []
+                              }
+                              noOptionsText="No driver"
+                              multiple
+                              onChange={(event, newValue) => {
+                                console.log('newValue', newValue)
+                                dispatch(
+                                  setWorkplanAllFilter({
+                                    drivers: newValue
+                                      ? newValue.map((el) => String(el?.id))
+                                      : []
+                                  })
+                                );
+                              }}
+                              renderInput={(params) => {
+                                params.InputLabelProps[
+                                  'disableUnderline'
+                                ] = true;
+                                params.InputLabelProps['padding'] =
+                                  '2px 4px 4px 4px';
 
+                                return (
+                                  <TextField
+                                    {...params}
+                                    style={{
+                                      borderBottom: 'none',
+                                      background: 'none',
+                                      fontSize: '12px'
+                                    }}
+                                    variant={'outlined'}
+                                    color={'info'}
+                                    placeholder={'Driver'}
+                                    size="small"
+                                    sx={{
+                                      background: 'none',
+                                      fontSize: '12px'
+                                    }}
+                                    fullWidth
+                                  />
+                                );
+                              }}
+                            />
+                          </FormControl>
+                        </Box>
+                      ) : (
+                        <Box>
+                          <InputLabel sx={{ paddingBottom: '10px' }}>
+                            <Typography fontSize={'14px'} color={'black'}>
+                              Assign Vehicle
+                            </Typography>
+                          </InputLabel>
+                          <FormControl>
+                            <Autocomplete
+                              id="google-map-demo"
+                              sx={{ width: 300 }}
+                              options={vechiles}
+                              autoComplete
+                              includeInputInList
+                              filterSelectedOptions
+                              value={assignedVechile}
+                              noOptionsText="No vehicle"
+                              onClose={(e, reason) => { }}
+                              onChange={(event, newValue) => {
+                                dispatch(
+                                  setWorkplanAllFilter({
+                                    assignedVechile: newValue
+                                  })
+                                );
+                              }}
+                              renderInput={(params) => {
+                                params.InputLabelProps[
+                                  'disableUnderline'
+                                ] = true;
+                                params.InputLabelProps['padding'] =
+                                  '13px 4px 4px 4px';
 
+                                return (
+                                  <TextField
+                                    {...params}
+                                    style={{
+                                      padding: '7px 9px',
+                                      borderBottom: 'none'
+                                    }}
+                                    variant={'standard'}
+                                    placeholder={'Vechile'}
+                                    sx={{
+                                      background: (theme) =>
+                                        theme.palette.grey2.main
+                                    }}
+                                    fullWidth
+                                  />
+                                );
+                              }}
+                            />
+                          </FormControl>
+                        </Box>
+                      )}
                     </Box>
-                  }
+                  )}
                   <Box pt={'10px'}>
-
                     <Button
                       onClick={() => handleSaveWorkplan('assign')}
-                      color={'info'} variant={'contained'} ><Typography fontSize={'small'} textTransform={'capitalize'}>Assign</Typography> </Button>
+                      color={'info'}
+                      variant={'contained'}
+                    >
+                      <Typography
+                        fontSize={'small'}
+                        textTransform={'capitalize'}
+                      >
+                        Assign
+                      </Typography>{' '}
+                    </Button>
                   </Box>
                 </CardContent>
-
               </Card>
             </Fade>
           )}
         </Popper>
-      </ClickAwayListener></div>
-  )
+      </ClickAwayListener>
+    </div>
+  );
 }
 
-export default Assign
+export default Assign;

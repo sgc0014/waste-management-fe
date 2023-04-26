@@ -21,7 +21,7 @@ import axios1 from '../../../../axiosConfig1';
 
 // import Test from '../../../../assets/images/Marker.png';
 import { CircularProgress } from '@mui/material';
-import { orderBy } from 'lodash';
+import { isArray, orderBy } from 'lodash';
 import moment from 'moment';
 import { fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
 import Header from './Header';
@@ -56,7 +56,7 @@ const MenuProps = {
 };
 const containerStyle = {
   width: '100%',
-  height: '400px'
+  height: '75vh'
 };
 
 const StyledTypo = styled((props) => {
@@ -83,7 +83,7 @@ const CustomMarker = (props) => {
 
   const { lat, lng, num, isLast, data, selectedPoint, setSelectedPoint } = props;
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
-  const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.ACTUAL_VOLUME <= 10 ? "#41C76D" : "#FFC530"
+  const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.VOLUME_EMPTY === 1 ? "#41C76D" : "#FFC530"
 
   const svg = `
   <svg width="50" height="50" viewBox="0 0 60 81" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -114,168 +114,199 @@ const CustomMarker = (props) => {
   `
 
   return (
-    <Marker
-      position={{ lat, lng }}
-      icon={{
-        // path: google.maps.SymbolPath.CIRCLE,
-        url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(isLast ? flagSVG : svg),
-        fillColor: '#EB00FF',
-      }
-      }
-      onClick={() => {
-        if (!selectedPoint || selectedPoint?.id !== data?.id) {
-          setSelectedPoint(data);
-        } else {
-          setSelectedPoint(null);
+    <>
+      <Marker
+        position={{ lat, lng }}
+        icon={{
+          // path: google.maps.SymbolPath.CIRCLE,
+          url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
+          fillColor: '#EB00FF',
         }
-      }}
-    >
-      {selectedPoint && selectedPoint.id === data.id && (
-        <InfoWindowF
-          visible={selectedPoint}
-          onCloseClick={() => {
+        }
+        onClick={() => {
+          if (!selectedPoint || selectedPoint?.IMEI !== data?.IMEI) {
+            setSelectedPoint(data);
+          } else {
             setSelectedPoint(null);
-          }}
-          options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
-          position={{ lat, lng }}
-        >
-          <Box>
-            <Box sx={{ borderBottom: (theme) => theme.palette.grey.main }}>
-              <Typography fontSize={'medium'} fontWeight={'300'}>
-                Container:{' '}
-                <Typography
-                  component={'span'}
-                  fontSize={'medium'}
-                  fontWeight={'400'}
-                >
-                  {data?.sensor_id}
-                </Typography>
-              </Typography>
-            </Box>
+          }
+        }}
+      >
+        {selectedPoint && selectedPoint.IMEI === data.IMEI && (
+          <InfoWindowF
+            visible={selectedPoint}
+            onCloseClick={() => {
+              setSelectedPoint(null);
+            }}
+            options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
+            position={{ lat, lng }}
+          >
             <Box>
-              <StyledTypo2 fontSize={'small'} fontWeight={'400'}>
-                {data?.address}
-              </StyledTypo2>
-              <Box textAlign={'left'}>
-                <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                  Type:{' '}
-                  <StyledTypo2
+              <Box sx={{ borderBottom: (theme) => theme.palette.grey.main }}>
+                <Typography fontSize={'medium'} fontWeight={'300'}>
+                  Container:{' '}
+                  <Typography
                     component={'span'}
                     fontSize={'medium'}
                     fontWeight={'400'}
                   >
-                    Surface 660L
-                  </StyledTypo2>
-                </StyledTypo2>
-                <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                  Sensor ID:{' '}
-                  <StyledTypo2
-                    component={'span'}
-                    fontSize={'medium'}
-                    fontWeight={'400'}
-                  >
-                    {data?.sensor_id ?? '-'}
-                    { }
-                  </StyledTypo2>
-                </StyledTypo2>
-                <Box pt={'10px'} pb={'10px'}>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    Last Pickup::{' '}
-                    <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
-                    >
-                      23/01/2023, 08:45am
-                    </StyledTypo2>
-                  </StyledTypo2>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    Next Pickup::{' '}
-                    <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
-                    >
-                      23/01/2023, 08:45am
-                    </StyledTypo2>
-                  </StyledTypo2>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    Volume::{' '}
-                    <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
-                    >
-                      {data?.ACTUAL_VOLUME}
-                    </StyledTypo2>
-                  </StyledTypo2>
-                </Box>
-
-                <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                  Visit Frequency:{' '}
-                  <StyledTypo2
-                    component={'span'}
-                    fontSize={'medium'}
-                    fontWeight={'400'}
-                  >
-                    Once a week
-                  </StyledTypo2>
-                </StyledTypo2>
+                    {data?.IMEI}
+                  </Typography>
+                </Typography>
               </Box>
-              <Box
-                pt={'15px'}
-                display={'flex'}
-                alignItems={'center'}
-                gap={'14px'}
-              >
-                <Box
-                  display={'flex'}
-                  alignItems={'center'}
-                  sx={{
-                    width: '33%',
-                    height: '58px',
-                    borderRadius: '6.18px',
-                    background: '#41C76D'
-                  }}
-                  justifyContent={'center'}
-                >
-                  <img src={deleteDriver} alt={'del'} />
+              <Box>
+                <StyledTypo2 fontSize={'small'} fontWeight={'400'}>
+                  {data?.address}
+                </StyledTypo2>
+                <Box textAlign={'left'}>
+                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                    Type:{' '}
+                    <StyledTypo2
+                      component={'span'}
+                      fontSize={'medium'}
+                      fontWeight={'400'}
+                    >
+                      Surface 660L
+                    </StyledTypo2>
+                  </StyledTypo2>
+                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                    Sensor ID:{' '}
+                    <StyledTypo2
+                      component={'span'}
+                      fontSize={'medium'}
+                      fontWeight={'400'}
+                    >
+                      {data?.sensor_id ?? '-'}
+                      { }
+                    </StyledTypo2>
+                  </StyledTypo2>
+                  <Box pt={'10px'} pb={'10px'}>
+                    <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                      Last Collected:{' '}
+                      <StyledTypo2
+                        component={'span'}
+                        fontSize={'medium'}
+                        fontWeight={'400'}
+                      >
+                        23/01/2023, 08:45am
+                      </StyledTypo2>
+                    </StyledTypo2>
+                    <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                      Next Collection:{' '}
+                      <StyledTypo2
+                        component={'span'}
+                        fontSize={'medium'}
+                        fontWeight={'400'}
+                      >
+                        23/01/2023, 08:45am
+                      </StyledTypo2>
+                    </StyledTypo2>
+                    <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                      Volume:{' '}
+                      <StyledTypo2
+                        component={'span'}
+                        fontSize={'medium'}
+                        fontWeight={'400'}
+                      >
+                        {Math.round(data?.ACTUAL_VOLUME)}%
+                      </StyledTypo2>
+                    </StyledTypo2>
+                    <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                      Weight:{' '}
+                      <StyledTypo2
+                        component={'span'}
+                        fontSize={'medium'}
+                        fontWeight={'400'}
+                      >
+                        {Math.round(data?.ACTUAL_WEIGHT)}KG
+
+                      </StyledTypo2>
+                    </StyledTypo2>
+                  </Box>
+
+                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                    Visit Frequency:{' '}
+                    <StyledTypo2
+                      component={'span'}
+                      fontSize={'medium'}
+                      fontWeight={'400'}
+                    >
+                      Once a week
+                    </StyledTypo2>
+                  </StyledTypo2>
                 </Box>
                 <Box
+                  pt={'15px'}
                   display={'flex'}
                   alignItems={'center'}
-                  flexDirection={'column'}
-                  pt={'14px'}
-                  sx={{
-                    width: '33%',
-                    height: '58px',
-                    borderRadius: '6.18px',
-                    background: '#E2963D'
-                  }}
-                  justifyContent={'center'}
+                  gap={'14px'}
                 >
-                  <img src={thermostat} alt={'dthermostatel'} />
-                  <p style={{ color: '#fff' }}>{data?.TEMPERATURE}C</p>
-                </Box>
-                <Box
-                  display={'flex'}
-                  alignItems={'center'}
-                  sx={{
-                    width: '33%',
-                    height: '58px',
-                    borderRadius: '6.18px',
-                    background: '#FFB9BD'
-                  }}
-                  justifyContent={'center'}
-                >
-                  <img src={alarmSvg} alt={'alarmSvg'} />
+                  <Box
+                    display={'flex'}
+                    alignItems={'center'}
+                    sx={{
+                      width: '33%',
+                      height: '58px',
+                      borderRadius: '6.18px',
+                      background: '#41C76D'
+                    }}
+                    justifyContent={'center'}
+                  >
+                    <img src={deleteDriver} alt={'del'} />
+                  </Box>
+                  <Box
+                    display={'flex'}
+                    alignItems={'center'}
+                    flexDirection={'column'}
+                    pt={'14px'}
+                    sx={{
+                      width: '33%',
+                      height: '58px',
+                      borderRadius: '6.18px',
+                      background: '#E2963D'
+                    }}
+                    justifyContent={'center'}
+                  >
+                    <img src={thermostat} alt={'dthermostatel'} />
+                    <p style={{ color: '#fff' }}>{data?.TEMPERATURE}C</p>
+                  </Box>
+                  <Box
+                    display={'flex'}
+                    alignItems={'center'}
+                    sx={{
+                      width: '33%',
+                      height: '58px',
+                      borderRadius: '6.18px',
+                      background: '#FFB9BD'
+                    }}
+                    justifyContent={'center'}
+                  >
+                    <img src={alarmSvg} alt={'alarmSvg'} />
+                  </Box>
                 </Box>
               </Box>
             </Box>
-          </Box>
-        </InfoWindowF>
-      )}
-    </Marker>
+          </InfoWindowF>
+        )}
+      </Marker>
+      {isLast && <Marker
+        position={{ lat, lng }}
+        icon={{
+          // path: google.maps.SymbolPath.CIRCLE,
+          url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(flagSVG),
+          fillColor: '#EB00FF',
+        }
+        }
+        onClick={() => {
+          if (!selectedPoint || selectedPoint?.IMEI !== data?.IMEI) {
+            setSelectedPoint(data);
+          } else {
+            setSelectedPoint(null);
+          }
+        }}
+      >
+
+      </Marker>}
+    </>
   );
 };
 
@@ -456,9 +487,16 @@ export default function Index() {
 
 
   React.useEffect(() => {
-    if (selectedWorkplan && selectedContainers) {
+    if (selectedWorkplan) {
+      let polygonsList = isArray(selectedWorkplan?.filteredContainerList) ? selectedWorkplan?.filteredContainerList.map(el => {
+        return {
+          ...el,
+          longitude: el?.LONGITUDE,
+          latitude: el?.LATITUDE
+        }
+      }) : []
 
-      let polygonsList = containersData.filter(el => selectedContainers.includes(el?.container_id))
+      // let polygonsList = containersData.filter(el => selectedContainers.includes(el?.container_id))
       console.log('polygonsList', polygonsList)
       setRoutePolygon(polygonsList)
       const lineCoord1 = getDirectionCoord(
@@ -517,7 +555,8 @@ export default function Index() {
         destination: end,
         waypoints: waypoints,
         travelMode: window.google.maps.TravelMode.DRIVING,
-        optimizeWaypoints: true
+        optimizeWaypoints: true,
+
       },
 
         (result, status) => {
@@ -552,7 +591,7 @@ export default function Index() {
         selectedMeasures={selectedMeasures}
         selectedVechile={selectedVechile}
         selectedZone={selectedZone}
-
+        selectedWorkplan={selectedWorkplan}
         isLoaded={isLoaded}
       />
 

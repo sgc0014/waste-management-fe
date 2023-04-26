@@ -1,5 +1,8 @@
 import moment from 'moment';
 import {
+  ASSIGN_WORKPLAN_FAIL,
+  ASSIGN_WORKPLAN_START,
+  ASSIGN_WORKPLAN_SUCCESS,
   EXECUTE_WORKPLAN_FAIL,
   EXECUTE_WORKPLAN_START,
   EXECUTE_WORKPLAN_SUCCESS,
@@ -117,10 +120,10 @@ const initialState = {
   showWorkplanRoute: false,
   previewWorkplan: false,
   containerList: [],
-  containerSensorData:[]
-  
-  
-
+  containerSensorData: [],
+  custom_full_alarm: 0,
+  assignedVechile: [],
+  is_active:'driver',
 
 };
 
@@ -189,11 +192,27 @@ const workplanReducer = (state = initialState, action) => {
     case WORKPLAN_DASHBOARD_DELETE_START:
     case FETCH_DRIVER_LIST_START:
     case EXECUTE_WORKPLAN_START:
-
+    case ASSIGN_WORKPLAN_START:
       return {
         ...state,
         loading: true
       };
+
+    case ASSIGN_WORKPLAN_SUCCESS:
+      let updatedWorkplan = state.workplanList
+      updatedWorkplan = updatedWorkplan.map(elem => {
+        if (elem?._id === action?.payload?._id) {
+          return action?.payload
+        }
+        return elem
+      })
+
+      return {
+        ...state,
+        loading: false,
+        workplanList: updatedWorkplan,
+      };
+
     case EXECUTE_WORKPLAN_SUCCESS:
     case FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS:
       return {
@@ -248,6 +267,7 @@ const workplanReducer = (state = initialState, action) => {
     case WORKPLAN_DASHBOARD_DELETE_FAIL:
     case FETCH_DRIVER_CONTAINER_FAIL:
     case EXECUTE_WORKPLAN_FAIL:
+    case ASSIGN_WORKPLAN_FAIL:
       return {
         ...state,
         loading: false,
@@ -269,11 +289,11 @@ const workplanReducer = (state = initialState, action) => {
 
       };
     case SELECT_WORKPLAN:
-      const selected = state.workplanList.find(el => el?._id === action.payload)
+      const selected = state.workplanList.find(el => el?._id === action.payload.id)
       return {
         ...state,
         selectedWorkplan:
-          selected,
+          { ...selected, filteredContainerList: action.payload.data ?? [] },
 
       }
     case FETCH_DRIVER_LIST_SUCCESS:

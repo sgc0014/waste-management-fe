@@ -41,7 +41,7 @@ function SimpleDialog(props) {
     <Dialog disableScrollLock={true} onClose={handleClose} open={open}>
       <Box sx={{ minWidth: '600px' }}>
         <Box p={'31px 29px 19px 29px'} display={'flex'} justifyContent={'space-between'}>
-          <Typography>{!selectedWorkplan ? 'Add Workplan to List' : 'Edit Workplan '} </Typography>
+          <Typography>{!selectedWorkplan ? 'Add Workplan to List' : 'Edit' + selectedWorkplan?.name} </Typography>
           <IconButton onClick={handleClose}>
             <Close />
           </IconButton>
@@ -98,11 +98,11 @@ SimpleDialog.propTypes = {
 export default function SaveWorkplan({ type = "workplan", open, setOpen, handleSaveWorkplan }) {
   const dispatch = useDispatch()
   const [favoriteName, setFavoriteName] = React.useState('');
-  const { selectedWorkplan, loading } = useSelector(state => state.workplanReducer)
-
+  const { selectedWorkplan, loading, name } = useSelector(state => state.workplanReducer)
+  console.log('name===>', name)
   React.useEffect(() => {
     if (selectedWorkplan) {
-      setFavoriteName(selectedWorkplan?.name)
+      setFavoriteName(name)
     } else {
       setFavoriteName('')
     }

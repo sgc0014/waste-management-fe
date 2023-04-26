@@ -12,64 +12,78 @@ import moment from 'moment';
 // import Test from '../../../../assets/images/Marker.png';
 import { styled } from '@mui/system';
 import { useState } from 'react';
+import { useSelector } from 'react-redux';
 
 function Header({
   selectedCity,
   selectedZone,
   selectedDate,
   selectedVechile,
-  selectedMeasures
+  selectedMeasures,
+  selectedWorkplan,
+  
 }) {
+  const { driverList,vechileList } = useSelector(state => state.workplanReducer)
   const [selectedValue, setSelectedValue] = useState('Planned');
 
   const handleChange = (event) => {
     setSelectedValue(event.target.value);
   };
+  const selectedDrivers = driverList?.find(el => String(el?.id) === selectedWorkplan?.driver)
 
   return (
     <Grid
       container
       spacing={2}
       sx={{
-        padding: '1rem 0'
+        padding: '0.5rem 0'
       }}
     >
-      <Grid container item xs={1}>
-        <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
+      <Grid container item xs={1} sx={{ mt: '10px' }}>
+        <Typography level="h2" fontSize="md" sx={{ mb: '0', pl: '8px' }}>
           Showing:
         </Typography>
       </Grid>
-      <Grid container item xs={5}>
+      <Grid container item xs={8} sx={{ mt: '14px' }}>
+        <Grid item xs={3} alignItems={'center'}>
+          <Typography variant="body2" color="grey.main">
+            Workplan:
+            <Typography variant="body2" color={'grey3.main'} component={'span'}>
+              {' '}
+              {selectedWorkplan?.name ?? ''} {'|'}
+            </Typography>
+          </Typography>
+        </Grid>
+        <Grid item xs={3} alignItems={'center'}>
+          <Typography variant="body2" color="grey.main">
+            Assigned to:
+            <Typography variant="body2" color={'grey3.main'} component={'span'}>
+              {' '}
 
-        <Grid item xs={3}>
-          <Tooltip title={selectedCity.join(',')}>
-            <Typography variant="body2" color="grey.main">
-              City:
-              <Typography color={'grey3.main'} component={'span'}>
-                {' '}
-                {selectedCity?.length} {'|'}
-              </Typography>
+              {selectedDrivers ? selectedDrivers?.first_name : '-'} {'|'}
             </Typography>
-          </Tooltip>
+          </Typography>
         </Grid>
         <Grid item xs={3}>
-          <Tooltip title={selectedZone.join(',')}>
-            <Typography variant="body2" color="grey.main">
-              Zones:
-              <Typography color={'grey3.main'} component={'span'}>
-                {' '}
-                {selectedZone?.length} {'|'}
-              </Typography>
+          <Typography variant="body2" color="grey.main">
+            Last Execution:
+            <Typography variant="body2" color={'grey3.main'} component={'span'}>
+              {' '}
+              {moment().format('D MMM YYYY')} {'|'}
             </Typography>
-          </Tooltip>
+          </Typography>
         </Grid>
         <Grid item xs={3}>
-          <Typography variant="body2" color="text.secondary">
-            When: {moment().format('D MMM YYYY')}
+          <Typography variant="body2" color="grey.main">
+            Next Execution:
+            <Typography variant="body2" color={'grey3.main'} component={'span'}>
+              {' '}
+              {moment().format('D MMM YYYY')}
+            </Typography>
           </Typography>
         </Grid>
       </Grid>
-      <Grid container item xs={5}
+      <Grid container item xs={3}
       >
         <Grid item xs={4}>
           <FormControlLabel
@@ -77,10 +91,10 @@ function Header({
             checked={selectedValue === 'Planned'}
             onChange={handleChange}
             control={<Radio />}
-            label={<Typography fontSize={'small'}>Planned Route</Typography>}
+            label={<Typography whiteSpace={'nowrap'} fontSize={'small'}>Planned Route</Typography>}
           />
         </Grid>
-        <Grid item xs={4}>
+        {/* <Grid item xs={4}>
           <FormControlLabel
             value="Actual"
             checked={selectedValue === 'Actual'}
@@ -98,9 +112,8 @@ function Header({
             control={<Radio />}
             label={<Typography fontSize={'small'}>Both</Typography>}
           />
-        </Grid>
+        </Grid> */}
       </Grid>
-      <Grid container item xs={1}></Grid>
     </Grid>
   );
 }

@@ -7,7 +7,9 @@ import { isEmpty } from 'lodash'
 import moment from 'moment'
 import CustomSelect from '../../../../Components/CustomSelect'
 import SaveWorkplanModal from '../../../../Components/SaveWorkplan'
-import { onSelectWorkplan, saveWorkplanSave, setWorkplanAllFilter } from '../../../../Redux/Action/workplanAction'
+import StarSvg from '../../../../assets/images/star.svg'
+
+import { executeWorkplanSave, onSelectWorkplan, resetWorkplanFilter, saveWorkplanSave, setWorkplanAllFilter } from '../../../../Redux/Action/workplanAction'
 import CalendarComponent from './components/Calendar'
 import { Check, Close, FavoriteBorder, FavoriteOutlined, Remove } from '@mui/icons-material'
 import AddIcon from '@mui/icons-material/Add';
@@ -231,6 +233,29 @@ export const What = () => {
     }))
   }
 
+  const handleClickExecute = () => {
+    dispatch(saveWorkplanSave(() => {
+
+      dispatch(executeWorkplanSave(selectedWorkplan?._id, () => {
+        toast.success(
+          'Workplan executed successfully'
+        )
+
+
+      }))
+
+    }))
+
+  }
+
+  const handleReset = () => {
+    dispatch(resetWorkplanFilter())
+    dispatch(setWorkplanAllFilter({
+      previewWorkplan: false
+    }))
+
+  }
+
   return (
     <Box p={'20px'}>
       <SaveWorkplanModal handleSaveWorkplan={handleSaveWorkplan} open={openFavModal} setOpen={setOpenFavModal} />
@@ -423,7 +448,7 @@ export const What = () => {
       <Box>
         <Typography variant='subtitle2'>Threshold</Typography>
 
-        <CustomSelect  singleSelect nestedOptions title={'Container alarm'} selected={container_alarm} options={containerAlarmsOptions} handleClickRemove={(head) => handleClickRemoveCity(head, 'container_alarm')} handleClickOption={(data) => handleClickCity(data, 'container_alarm')} />
+        <CustomSelect singleSelect nestedOptions title={'Collection Cause'} selected={container_alarm} options={containerAlarmsOptions} handleClickRemove={(head) => handleClickRemoveCity(head, 'container_alarm')} handleClickOption={(data) => handleClickCity(data, 'container_alarm')} />
       </Box>
 
       <Box>
@@ -483,27 +508,35 @@ export const What = () => {
         </Box>
 
       </Box>
-      <Box display={'flex'} alignItems={'center'} justifyContent={'end'} >
-        {/* <Assign /> */}
-        {<FavoriteButton
-          sx={{}}
-          favoriteSelected={selectedWorkplan}
-          onClick={() => setOpenFavModal(true)}
-          variant={'outlined'} color={'inherit'} startIcon={
-            selectedWorkplan ? (
-              <FavoriteOutlined fontSize="small" />
-            ) : (
-              <FavoriteBorder fontSize="small" sx={{ fill: "#000" }} />
-            )
+      <Box display={'flex'} justifyContent={'space-between'} width={'100%'}>
+        <Button onClick={handleReset} variant={'info'}>
+          Cancel
+        </Button>
+        <Box display={'flex'} alignItems={'center'} justifyContent={'space-around'} gap={'10px'} >
+          <Assign saveWorkplan />
+          {<FavoriteButton
+            sx={{}}
+            favoriteSelected={selectedWorkplan}
+            onClick={() => setOpenFavModal(true)}
+            variant={'outlined'} color={'inherit'} startIcon={
+              selectedWorkplan ? (
+                <FavoriteOutlined fontSize="small" />
+              ) : (
+                <FavoriteBorder fontSize="small" sx={{ fill: "#000" }} />
+              )
 
-          }>
-          <Typography1 isFavorite={selectedWorkplan}>
-            Save to My List
-          </Typography1>
-        </FavoriteButton>}
+            }>
+            <Typography1 isFavorite={selectedWorkplan}>
+              Save to My List
+            </Typography1>
+          </FavoriteButton>}
 
+          <Button sx={{ borderRadius: '20px' }} startIcon={<img src={StarSvg} />} color='primary' variant='contained' onClick={handleClickExecute} >Save and Execute Now</Button>
+
+        </Box>
       </Box>
-    </Box>
+
+    </Box >
   )
 }
 

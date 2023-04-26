@@ -92,7 +92,7 @@ const SourceComponent = ({
     }
   }
   return (
-    <Box>
+    <Box className={'test'}>
       <CollapseList
         selectedData={selectedContainers}
         handleAddData={(el) => handleAddVechile(el, 'container')}

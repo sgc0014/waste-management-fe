@@ -66,13 +66,67 @@ const MeasuresComponent = ({
 
   };
   const handleRemoveVechile = (option, showOnlyName) => {
-    dispatch(
-      setWorkplanFilter({
-        name: showOnlyName,
-        value: filterState[showOnlyName].filter((el) => el !== option)
-      })
-    );
+    
+      dispatch(
+        setWorkplanFilter({
+          name: showOnlyName,
+          value: filterState[showOnlyName].filter((el) => el !== option)
+        })
+      );
+
   };
+
+  // const handleAddContainerAlarm = (option, showOnlyName, single = false) => {
+  //   if (!single) {
+  //     if (filterState[showOnlyName].includes('MUST_COLLECTED')) {
+  //       if (option.includes('CONTAINER_OFFLINE') || option.includes('FALL_ALARM')) {
+  //         dispatch(
+  //           setWorkplanFilter({
+  //             name: showOnlyName,
+  //             value: [...filterState[showOnlyName], option]
+  //           })
+  //         );
+  //       }
+  //     } else if (filterState[showOnlyName].includes('FULL_ALARM')) {
+  //       if (option.includes('CONTAINER_OFFLINE') || option.includes('FALL_ALARM')) {
+  //         dispatch(
+  //           setWorkplanFilter({
+  //             name: showOnlyName,
+  //             value: [...filterState[showOnlyName], option]
+  //           })
+  //         );
+  //       }
+  //     } else {
+  //       dispatch(
+  //         setWorkplanFilter({
+  //           name: showOnlyName,
+  //           value: [...filterState[showOnlyName], option]
+  //         })
+  //       );
+  //     }
+
+  //   }
+  //   else {
+  //     dispatch(
+  //       setWorkplanFilter({
+  //         name: showOnlyName,
+  //         value: [option]
+  //       })
+  //     );
+  //   }
+
+  // };
+  // const handleRemoveContainerAlarm = (option, showOnlyName) => {
+  //   if (filterState[showOnlyName].length !== 1) {
+  //     dispatch(
+  //       setWorkplanFilter({
+  //         name: showOnlyName,
+  //         value: filterState[showOnlyName].filter((el) => el !== option)
+  //       })
+  //     );
+  //   }
+
+  // };
   const handleSetTab = (value) => {
     console.log('enableTab', value);
 
@@ -107,7 +161,7 @@ const MeasuresComponent = ({
           displaySelectedValue
           selectedData={filterState['container_alarm']}
           handleAddData={(data) =>
-            handleAddVechile(data, 'container_alarm', true)
+            handleAddVechile(data, 'container_alarm')
           }
           handleRemoveData={(data) =>
             handleRemoveVechile(data, 'container_alarm')
@@ -123,7 +177,7 @@ const MeasuresComponent = ({
           parentSelected={true}
           showSelected={true}
           disableMainTab={true}
-          singleSelect={true}
+          customValue={true}
         />
         {/* <Box
           width={'100%'}

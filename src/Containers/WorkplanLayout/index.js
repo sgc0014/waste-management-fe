@@ -299,7 +299,7 @@ const LayoutContainer = ({ children }) => {
           </AppBar>
         </ClickAwayListener>
         <SideBar />
-        <Box component="main" sx={{ flexGrow: 1, p: 3 }}>
+        <Box component="main" sx={{ flexGrow: 1, p: '24px 0 24px 0' }}>
           <Toolbar />
           {children}
         </Box>
