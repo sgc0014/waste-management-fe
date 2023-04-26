@@ -386,14 +386,12 @@ export const What = () => {
 
     } else if (type === 'container_alarm') {
 
-      if (container_alarm.length !== 1) {
-        console.log('selectedData', selectedData)
-        dispatch(
-          setWorkplanAllFilter({
-            container_alarm: container_alarm.filter((el) => el !== selectedData)
-          })
-        );
-      }
+      console.log('selectedData', selectedData)
+      dispatch(
+        setWorkplanAllFilter({
+          container_alarm: container_alarm.filter((el) => el !== selectedData)
+        })
+      );
     }
 
 

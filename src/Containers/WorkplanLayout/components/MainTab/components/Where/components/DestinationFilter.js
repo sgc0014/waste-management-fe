@@ -7,27 +7,36 @@ import DoneIcon from '@mui/icons-material/Done';
 import FmdGoodIcon from '@mui/icons-material/FmdGood';
 import SearchIcon from '@mui/icons-material/Search';
 import {
+  Autocomplete,
   Button,
+  Card,
+  Checkbox,
+  ClickAwayListener,
+  FormControl,
+  FormControlLabel,
   Grid,
   IconButton,
   InputAdornment,
   Typography as MuiTypography,
+  Popper,
   TextField,
   styled
 } from '@mui/material';
 import { Box } from '@mui/system';
 import { isEmpty } from 'lodash';
 import moment from 'moment';
-import React, { Fragment, useEffect, useState } from 'react';
+import React, { Fragment, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 import { favoriteDashboardDelete, onSelectFavorite, resetFilterAndFilter, setAllFilter, setFilterTabValue } from '../../../../../../../Redux/Action/filterAction';
 import darkWork from '../../../../../../../assets/images/work.svg';
 import successWork from '../../../../../../../assets/images/activeWork.svg';
+import clockSvg from '../../../../../../../assets/images/clock.svg';
 import sucessBar from '../../../../../../../assets/images/sucessBar.svg';
-import { onSelectWorkplan, resetWorkplanFilter, setWorkplanAllFilter, workplanDashboardDelete } from '../../../../../../../Redux/Action/workplanAction';
+import { assignWorkplanSave, onSelectWorkplan, resetWorkplanFilter, setWorkplanAllFilter, workplanDashboardDelete } from '../../../../../../../Redux/Action/workplanAction';
 import Preview from './previewWorkplan';
 import EditWorkplan from './editWorkplan';
+import { KeyboardArrowDown } from '@mui/icons-material';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -71,6 +80,13 @@ const Typography4 = styled(MuiTypography, {
   fontWeight: 400,
   lineHeight: '18.75px'
 }));
+const Typo5 = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== 'active'
+})(({ theme, active }) => ({
+  fontSize: '12px',
+  fontWeight: 400,
+  lineHeight: '18.75px'
+}));
 function DestinationFilter({
   setSelectedCity,
   setSelectedZone,
@@ -84,7 +100,7 @@ function DestinationFilter({
   const [searchZone, setSearchZone] = useState('');
   const [searchVechile, setSearchVechile] = useState('');
 
-  const { destinations, zones, locations, workplanList, selectedCity, selectedZone, selectedLocation, selectedWorkplan, editWorkplan } = useSelector(
+  const { destinations, zones, assignedVechile, locations, workplanList, selectedCity, selectedZone, selectedLocation, selectedWorkplan, editWorkplan } = useSelector(
     (state) => state.workplanReducer
   );
 
@@ -251,7 +267,7 @@ const FavoriteSection = () => {
   const dispatch = useDispatch()
   const router = useLocation()
   const [personName, setPersonName] = React.useState([]);
-  const { workplanList, selectedWorkplan } = useSelector((state) => state.workplanReducer)
+  const { workplanList, selectedWorkplan, driverList, driver, vechiles, assignedVechile } = useSelector((state) => state.workplanReducer)
 
   const handleChange = (event) => {
     const {
@@ -336,6 +352,9 @@ const FavoriteSection = () => {
     }
   }, [selectedWorkplan])
 
+
+
+
   return (
     <Fragment>
       <FavoriteHeader workplanList={filteredFavoriteList} />
@@ -350,86 +369,242 @@ const FavoriteSection = () => {
       >
         {console.log('filteredFavoriteList', filteredFavoriteList)}
         {filteredFavoriteList && filteredFavoriteList.map(favorite => (
-          <Box
-            display="flex"
-            alignItems={'center'}
-            justifyContent={'space-between'}
-            key={favorite?.id}
-          >
-            <Box display="flex" alignItems={'center'} gap={'12px'}>
-              <Box
-                display="flex"
-                justifyContent={'center'}
-                alignItems="center"
-                width="48px"
-                borderRadius={'12px'}
-                height="48px"
-                bgcolor="#F8F8F8"
-                sx={{
-                  border: '1px solid',
-                  borderColor: checkIfSelected(favorite) ? 'success.main' : 'grey.main',
-                  cursor: 'pointer'
-                }}
-                onClick={() => selectFavorite(favorite)}
-              >
-
-                <img
-                  src={checkIfSelected(favorite) ? successWork : darkWork}
-                  sx={{
-                    color: checkIfSelected(favorite) ? 'success.main' : 'black',
-                    width: '90px',
-                    height: '40px'
-                  }}
-                  alt="favImg"
-                />
-              </Box>
-              <Box display={'flex'} flexDirection={'column'}>
-                <Box display={'flex'} alignItems={'center'} gap='4px'>
-                  <Box
-                    onClick={() => selectFavorite(favorite)}
-                    sx={{ cursor: 'pointer' }}
-                  >
-
-                    <Typography4 color={checkIfSelected(favorite) ? 'success.main' : 'black'}>{favorite?.name ?? 'Workplan'} </Typography4>
-                  </Box>
-                  <IconButton disableRipple sx={{ padding: 0 }} onClick={() => handleDelete(favorite)}>
-                    <Close fontSize='small' sx={{ fill: 'black', width: '14px', height: '14px', position: 'relative', bottom: '4px' }} />
-                  </IconButton>
-                </Box>
-                <Typography4
-                  sx={{ fontSize: '12px', fontWeight: '500' }}
-                  color={'grey1.main'}
-                >
-                  Vehicle 134 . Last Update 45mins
-                </Typography4>
-              </Box>
-            </Box>
-            {/* <FormControl sx={{ m: 1, width: 300 }}>
-                  <Select
-                    labelId="demo-multiple-checkbox-label"
-                    id="demo-multiple-checkbox"
-                    multiple
-                    value={personName}
-                    onChange={handleChange}
-                    input={<OutlinedInput label="Tag" />}
-                    renderValue={(selected) => selected.join(', ')}
-                    MenuProps={MenuProps}
-                  >
-                    {names.map((name) => (
-                      <MenuItem key={name} value={name}>
-                        <Checkbox checked={personName.indexOf(name) > -1} />
-                        <ListItemText primary={name} />
-                      </MenuItem>
-                    ))}
-                  </Select>
-                </FormControl> */}
-          </Box>
+          <WorkplanSection workplan={favorite} dispatch={dispatch} checkIfSelected={checkIfSelected} selectFavorite={selectFavorite} handleDelete={handleDelete} driverList={driverList} vechiles={vechiles} />
         ))}
 
       </Box>
     </Fragment >
   );
 };
+const WorkplanSection = ({ workplan,
+  dispatch, checkIfSelected, selectFavorite, handleDelete,
+  driverList,
+  vechiles
+}) => {
+
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const [assigntype, setAssignType] = React.useState('driver');
+  const [driver, setDriver] = React.useState([]);
+  const [assignedVechile, setAssignedVechile] = React.useState([]);
+
+  useEffect(() => {
+    if (workplan) {
+      setDriver(workplan?.driver_ids)
+      setAssignedVechile(workplan?.vehicles_ids)
+
+    }
+  }, [workplan])
+
+  const handleClickAssign = (event) => {
+    setAnchorEl(anchorEl ? null : event.currentTarget);
+  };
+
+  const open = Boolean(anchorEl);
+  const id = open ? 'simple-popper' : undefined;
+
+  const handleSubmit = () => {
+    dispatch(assignWorkplanSave({
+      driver, assignedVechile, _id: workplan?._id
+    }, assigntype))
+  }
+
+  const clickAwayHandler = (e) => {
+    if (e && ((e?.target && e?.target?.parentElement && e?.target?.parentElement?.id && e?.target?.parentElement?.id === 'assign') || (e && e?.target && e?.target?.id && e.target.id === 'assign'))) {
+      return
+    }
+    setAnchorEl(null)
+  };
+  return (
+    <Box
+      display="flex"
+      alignItems={'center'}
+      justifyContent={'space-between'}
+      key={workplan?.id}
+    >
+      <Box display="flex" alignItems={'center'} gap={'12px'}>
+        <Box
+          display="flex"
+          justifyContent={'center'}
+          alignItems="center"
+          width="48px"
+          borderRadius={'12px'}
+          height="48px"
+          bgcolor="#F8F8F8"
+          sx={{
+            border: '1px solid',
+            borderColor: checkIfSelected(workplan) ? 'success.main' : 'grey.main',
+            cursor: 'pointer'
+          }}
+          onClick={() => selectFavorite(workplan)}
+        >
+
+          <img
+            src={checkIfSelected(workplan) ? successWork : darkWork}
+            sx={{
+              color: checkIfSelected(workplan) ? 'success.main' : 'black',
+              width: '90px',
+              height: '40px'
+            }}
+            alt="favImg"
+          />
+        </Box>
+        <Box display={'flex'} flexDirection={'column'}>
+          <Box display={'flex'} alignItems={'center'} gap='4px'>
+            <Box
+              onClick={() => selectFavorite(workplan)}
+              sx={{ cursor: 'pointer' }}
+            >
+
+              <Typography4 color={checkIfSelected(workplan) ? 'success.main' : 'black'}>{workplan?.name ?? 'Workplan'} </Typography4>
+            </Box>
+            <IconButton disableRipple sx={{ padding: 0 }} onClick={() => handleDelete(workplan)}>
+              <Close fontSize='small' sx={{ fill: 'black', width: '14px', height: '14px', position: 'relative', bottom: '4px' }} />
+            </IconButton>
+          </Box>
+          <Typography4
+            sx={{ fontSize: '12px', fontWeight: '500' }}
+            color={'grey1.main'}
+          >
+            Vehicle 134 . Last Update 45mins
+          </Typography4>
+        </Box>
+      </Box>
+      <Button
+        id={'assign'}
+        onClick={handleClickAssign} variant="outlined" color='info' sx={{ borderRadius: '6px', minWidth: '150px', justifyContent: 'space-between' }} endIcon={<KeyboardArrowDown />} startIcon={<img src={clockSvg} alt={'clock'} />}>
+        Vehicle
+      </Button>
+      <ClickAwayListener onClickAway={clickAwayHandler}>
+
+        <Popper sx={{ zIndex: 1300, boxShadow: 'none' }} id={id} open={open} anchorEl={anchorEl}>
+          <Card sx={{ boxShadow: '0px 0px 6px rgba(82, 63, 105, 0.15)' }}>
+            <Box p={'10px'} borderRadius={'6px'} display={'flex'} flexDirection={'column'} justifyItems={'center'} alignItems={'center'} justifyContent={'space-between'}>
+              <FormControlLabel checked={assigntype === 'vehicle'} onChange={(e, checked) => {
+                if (checked) {
+
+                  setAssignType('vehicle')
+                } else {
+                  setAssignType('driver')
+
+                }
+              }} style={{ width: '100%', justifyContent: 'space-between', flexDirection: 'row-reverse', margin: 0 }} required control={<Checkbox size='small' color={'success'} />} label={<Typo5 fontSize={'small'}>Vehicle</Typo5>} />
+              <FormControlLabel
+                onChange={(e, checked) => {
+                  if (checked) {
+
+                    setAssignType('driver')
+                  } else {
+                    setAssignType('vehicle')
+
+                  }
+                }}
+                checked={assigntype === 'driver'} style={{ width: '100%', justifyContent: 'space-between', flexDirection: 'row-reverse', margin: 0 }} required control={<Checkbox size='small' color={'success'} />} label={<Typo5 fontSize={'small'}>Driver</Typo5>} />
+              {assigntype === 'driver' ?
+                <FormControl sx={{ m: 1, background: 'none' }}>
+                  {console.log('driver', driver ? driverList.find(el => driver?.includes(el?.id)) : [])}
+                  <Autocomplete
+                    id="google-map-demo"
+                    sx={{ width: 200 }}
+                    getOptionLabel={(option) =>
+                      typeof option === 'string' ? option : option?.first_name + " " + option?.last_name
+                    }
+                    options={driverList}
+                    autoComplete
+                    includeInputInList
+                    value={(driver ? driverList.filter(el => driver?.includes(el?.id)) : []) ?? []}
+                    noOptionsText="No driver"
+                    multiple
+                    onChange={(event, newValue) => {
+
+                      setDriver(newValue ? newValue.map(el => el?.id) : [])
+
+                    }}
+
+                    renderInput={(params) => {
+                      params.InputLabelProps['disableUnderline'] = true
+                      params.InputLabelProps['padding'] = '2px 4px 4px 4px'
+
+                      return (
+                        <TextField {...params}
+                          style={{ borderBottom: 'none', background: 'none', fontSize: '12px' }}
+                          variant={'outlined'}
+                          color={'info'}
+                          placeholder={'Driver'}
+                          size='small'
+
+
+
+
+                          sx={{ background: 'none', fontSize: '12px' }} fullWidth />
+
+                      )
+                    }}
+
+                  />
+
+                </FormControl>
+                :
+                <FormControl sx={{ m: 1, background: 'none' }}>
+                  {console.log('driver', driver ? driverList.find(el => driver?.includes(el?.id)) : [])}
+                  <Autocomplete
+                    id="google-map-demo"
+                    sx={{ width: 200 }}
+
+                    options={vechiles}
+                    autoComplete
+                    includeInputInList
+                    value={assignedVechile ?? []}
+                    noOptionsText="No Vechile"
+                    multiple
+                    onChange={(event, newValue) => {
+
+                      setAssignedVechile(newValue)
+
+
+
+                    }}
+
+                    renderInput={(params) => {
+                      params.InputLabelProps['disableUnderline'] = true
+                      params.InputLabelProps['padding'] = '2px 4px 4px 4px'
+
+                      return (
+                        <TextField {...params}
+                          style={{ borderBottom: 'none', background: 'none', fontSize: '12px' }}
+                          variant={'outlined'}
+                          color={'info'}
+                          placeholder={'Vehicle'}
+                          size='small'
+
+
+
+
+                          sx={{ background: 'none', fontSize: '12px' }} fullWidth />
+
+                      )
+                    }}
+
+                  />
+
+                </FormControl>}
+              <Box textAlign={'start'} pt={'10px'}>
+                <Button
+                  onClick={handleSubmit}
+                  color={'info'} variant={'contained'} ><Typography fontSize={'small'} textTransform={'capitalize'}>Assign</Typography> </Button>
+              </Box>
+
+            </Box>
+
+
+          </Card>
+
+        </Popper>
+      </ClickAwayListener>
+
+
+    </Box>
+  )
+}
 
 const FavoriteHeader = ({ workplanList }) => {
 
