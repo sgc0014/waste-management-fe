@@ -165,7 +165,7 @@ const CustomMarker = (props) => {
                       fontSize={'medium'}
                       fontWeight={'400'}
                     >
-                      Surface 660L
+                      {data?.CONTAINER_TYPE}
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>

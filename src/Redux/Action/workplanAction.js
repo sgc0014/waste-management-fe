@@ -357,7 +357,7 @@ export const filterStart = (address) => async (dispatch, getState) => {
 
   const authState = getState().authReducer;
 
-  dispatch(filterBegin());
+  // dispatch(filterBegin());
 
   try {
     const queryParams = filterQueryParams(authState, filterState, false, getState);

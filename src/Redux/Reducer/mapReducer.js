@@ -55,19 +55,19 @@ const initialState = {
   zonePolygon: null,
   cityData: [],
   mapLoading: false,
-  vssLoading: true,
+  vssLoading: false,
   group_by: { name: 'Vehicle', value: 'plate' },
   selectedRange: {
     name: 'Last Year'
   },
   selectedDate: {
     name: '2023',
-    dateFrom: moment().subtract(1,'days').format('YYYY-MM-DD'),
-    dateTo: moment().subtract(1,'days').format('YYYY-MM-DD')
+    dateFrom: moment().subtract(1, 'days').format('YYYY-MM-DD'),
+    dateTo: moment().subtract(1, 'days').format('YYYY-MM-DD')
   },
-  containers:[],
-  containerSensorData:[],
-  containersData:[]
+  containers: [],
+  containerSensorData: [],
+  containersData: []
 };
 
 const mapReducer = (state = initialState, action) => {
