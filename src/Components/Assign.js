@@ -76,13 +76,14 @@ function Assign({ customPopper, saveWorkplan = false }) {
   const handleSaveWorkplan = () => {
     if (saveWorkplan) {
 
+
       dispatch(saveWorkplanSave((data) => {
         console.log('testt==>', data)
         dispatch(
           assignWorkplanSave(
             {
-              drivers,
-              assignedVechile,
+              drivers: data?.finalDrivers,
+              assignedVechile: data?.finalVehicle,
               _id: data?._id
             },
             is_active,

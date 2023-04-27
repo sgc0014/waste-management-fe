@@ -171,7 +171,6 @@ const ContainerMarker = (props) => {
               <Typography fontSize='small'>Select Workplan</Typography>
             </Box>
             <Autocomplete
-              disablePortal
               id="combo-box-demo"
               options={workplanList}
               selectedWorkplan={selectedWorkplan}
