@@ -207,7 +207,7 @@ const CustomMarker = (props) => {
                         fontSize={'medium'}
                         fontWeight={'400'}
                       >
-                        {Math.round(data?.ACTUAL_VOLUME)}%
+                        {(data?.ACTUAL_VOLUME)}
                       </StyledTypo2>
                     </StyledTypo2>
                     <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>

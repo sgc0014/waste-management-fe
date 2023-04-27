@@ -331,7 +331,8 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
                   {data?.CONTAINER_ADDRESS ?? '-'}
                 </TableCell>
                 <TableCell>
-                  {data?.ACTUAL_VOLUME ?? '-'}%
+                  {Math.round(data?.ACTUAL_VOLUME) ?? '-'}%
+
                 </TableCell>
                 <TableCell>
                   {moment(data?.CREATED_AT_DATE).format('LT ddd, MMM DD') ?? '-'}
