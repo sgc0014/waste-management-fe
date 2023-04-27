@@ -197,7 +197,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         })
 
       ])
-      containerSensorData = containerSensorResponse.data
+      containerSensorData = containerSensorResponse?.data ?? []
 
 
     }
