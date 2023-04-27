@@ -405,7 +405,7 @@ const WorkplanSection = ({ workplan,
 
   const handleSubmit = () => {
     dispatch(assignWorkplanSave({
-      driver, assignedVechile, _id: workplan?._id
+      drivers: driver, assignedVechile, _id: workplan?._id
     }, assigntype, () => {
       setAnchorEl(null)
     }))
