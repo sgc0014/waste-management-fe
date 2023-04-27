@@ -105,7 +105,7 @@ function SimpleDialog(props) {
                   Fullness
                 </StyledTypo1>
                 <StyledTypo2 sx={{ color: theme => containerData?.ACTUAL_VOLUME >= 90 ? theme.palette.error.main : containerData?.ACTUAL_VOLUME === 0 ? '#1CB000' : '#FFBC51' }}>
-                  {containerData?.ACTUAL_VOLUME ?? '-'}&
+                  {containerData?.ACTUAL_VOLUME ?? '-'}
 
                 </StyledTypo2>
               </Box>
