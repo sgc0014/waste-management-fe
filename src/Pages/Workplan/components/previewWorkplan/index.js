@@ -448,7 +448,7 @@ export const What = () => {
       <Box>
         <Typography variant='subtitle2'>Threshold</Typography>
 
-        <CustomSelect  nestedOptions title={'Collection Cause'} selected={container_alarm} options={containerAlarmsOptions} handleClickRemove={(head) => handleClickRemoveCity(head, 'container_alarm')} handleClickOption={(data) => handleClickCity(data, 'container_alarm')} />
+        <CustomSelect nestedOptions title={'Collection Cause'} selected={container_alarm} options={containerAlarmsOptions} handleClickRemove={(head) => handleClickRemoveCity(head, 'container_alarm')} handleClickOption={(data) => handleClickCity(data, 'container_alarm')} />
       </Box>
 
       <Box>
@@ -508,12 +508,12 @@ export const What = () => {
         </Box>
 
       </Box>
-      <Box display={'flex'} justifyContent={'space-between'} width={'100%'}>
+      <Box mt={'40px'} display={'flex'} justifyContent={'space-between'} width={'100%'}>
         <Button onClick={handleReset} variant={'info'}>
           Cancel
         </Button>
         <Box display={'flex'} alignItems={'center'} justifyContent={'space-around'} gap={'10px'} >
-          <Assign saveWorkplan />
+          <Assign saveWorkplan previewScreen />
           {<FavoriteButton
             sx={{}}
             favoriteSelected={selectedWorkplan}
