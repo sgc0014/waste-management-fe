@@ -10,6 +10,7 @@ import { translate } from '../../../../../../../helpers/common';
 import styles from '../../../../../layout.module.css';
 import Calendar from './Calendar';
 import Wrapper from '../Wrapper';
+import { useSelector } from 'react-redux';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -46,6 +47,8 @@ function When({
   stateIsDynamicDate, setStateIsDynamicDate,
 
 }) {
+  const { selectedWorkplan } = useSelector(state => state.workplanReducer)
+
   const anchorRef = React.useRef(null);
 
   return (
@@ -69,7 +72,10 @@ function When({
         ) : (
           <Box
             onClick={() => {
-              setActiveTab('when');
+              if (selectedWorkplan) {
+
+                setActiveTab('when');
+              }
             }}
             position={'relative'}
             className={clsx(styles.normalBox1, {
@@ -79,9 +85,10 @@ function When({
             <Typography1 color="black">{translate("Compare")}</Typography1>
 
             {activeTab === 'when' ? (
-              <Typography1 color="black">{translate("Week, Month")}</Typography1>
+              <Typography2 color="black">{'Date, Period'}</Typography2>
             ) : (
-              <Typography2 color="black">{translate("Week, Month")}</Typography2>
+              <Typography2 color="black">{'Date'}</Typography2>
+
             )}
           </Box>
         )}

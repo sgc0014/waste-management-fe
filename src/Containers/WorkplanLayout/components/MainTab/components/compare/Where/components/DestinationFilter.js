@@ -32,7 +32,6 @@ import { assignWorkplanSave, onSelectWorkplan, resetWorkplanFilter, setWorkplanA
 import successWork from '../../../../../../../../assets/images/activeWork.svg';
 import clockSvg from '../../../../../../../../assets/images/clock.svg';
 import darkWork from '../../../../../../../../assets/images/work.svg';
-import EditWorkplan from './editWorkplan';
 import Preview from './previewWorkplan';
 
 const ITEM_HEIGHT = 48;
@@ -134,129 +133,31 @@ function DestinationFilter({
 
   return (
     <Grid container spacing={1}>
-      {editWorkplan ?
-        (
-          <Fragment>
-            <EditWorkplan />
-          </Fragment>
-        )
+      <Fragment>
+        <Grid
+          item
+          xs={6}
+          sx={{
+            borderRight: '1px solid #EBEBEB',
+            paddingRight: '15px'
+          }}
+        >
+          <FavoriteSection />
+        </Grid>
+        {selectedWorkplan && <Grid
+          item
+          xs={6}
+          sx={{
+            borderRight: '1px solid #EBEBEB',
+            paddingRight: '15px',
+            maxHeight: '400px',
+            overflow: 'auto'
+          }}
+        >
+          <Preview toggleExpand={toggleExpand} />
 
-        : favoriteMode ? (
-          <Fragment>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                borderRight: '1px solid #EBEBEB',
-                paddingRight: '15px'
-              }}
-            >
-              <FavoriteSection />
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                borderRight: '1px solid #EBEBEB',
-                paddingRight: '15px',
-                maxHeight: '400px',
-                overflow: 'auto'
-              }}
-            >
-              {selectedWorkplan ?
-                <Preview toggleExpand={toggleExpand} />
-                :
-                <>
-                  <CitySection
-                    selectedCity={selectedCity}
-                    destinations={destinations}
-                    searchCity={searchCity}
-                    setSearchCity={setSearchCity}
-                    handleSelectAll={handleSelectAll}
-                    setSelectedCity={setSelectedCity}
-                    dispatch={dispatch}
-                  />
-                  <Box pt={'22px'} textAlign={'end'}>
-                    <Button
-                      onClick={() => {
-                        setFavoriteMode(!favoriteMode);
-                      }}
-                      endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}
-                    >
-                      <Typography5 sx={{ color: '#717171' }}>
-                        Select City, Zone, Location
-                      </Typography5>
-                    </Button>
-                  </Box>
-                </>
-              }
-            </Grid>
-          </Fragment>
-        ) :
-
-          (
-            <Fragment>
-              <Grid
-                item
-                xs={4}
-                sx={{
-                  borderRight: '1px solid #EBEBEB',
-                  paddingRight: '15px'
-                }}
-              >
-                <CitySection
-                  selectedCity={selectedCity}
-                  destinations={destinations}
-                  searchCity={searchCity}
-                  setSearchCity={setSearchCity}
-                  handleSelectAll={handleSelectAll}
-                  setSelectedCity={setSelectedCity}
-                  dispatch={dispatch}
-                />
-              </Grid>
-              <Grid
-                item
-                xs={4}
-                sx={{
-                  borderRight: '1px solid #EBEBEB',
-                  paddingRight: '15px'
-                }}
-              >
-                <ZoneSection
-                  selectedZone={selectedZone}
-                  zones={zones}
-                  searchZone={searchZone}
-                  setSelectedZone={setSelectedZone}
-                  handleSelectAll={handleSelectAll}
-                  setSearchZone={setSearchZone}
-                  dispatch={dispatch}
-                />
-              </Grid>
-              <Grid item xs={4} sx={{ paddingRight: '15px' }}>
-                <VehicleSection
-                  selectedLocation={selectedLocation}
-                  locations={locations}
-                  searchVechile={searchVechile}
-                  setSelectedVechile={setSelectedLocation}
-                  handleSelectAll={handleSelectAll}
-                  setSearchVechile={setSearchVechile}
-                  dispatch={dispatch}
-                />
-                <Box pt={'26px'} textAlign={'end'}>
-                  <Button
-                    onClick={() => {
-                      setFavoriteMode(!favoriteMode);
-                    }}
-                    endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}
-                  >
-                    <Typography5 sx={{ color: '#717171' }}>
-                      Favorite list
-                    </Typography5>
-                  </Button>
-                </Box>
-              </Grid>
-            </Fragment>
-          )}
+        </Grid>}
+      </Fragment>
     </Grid>
   );
 }

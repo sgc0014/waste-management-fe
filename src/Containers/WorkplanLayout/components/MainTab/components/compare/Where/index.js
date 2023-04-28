@@ -86,7 +86,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
             onClick={() => {
               toggleExpand();
               setTimeout(() => {
-                setActiveTab('where');
+                setActiveTab('where1');
               }, 200);
             }}
             position={'relative'}
@@ -94,21 +94,20 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
             className={styles.box}
           >
             <Typography color="black">Select</Typography>
-            <Typography2 color="black">
-              {selectedWorkplan?.name ?? '-'}
-            </Typography2>
+
           </Box>
         ) : (
           <Box
             onClick={() => {
-              setActiveTab('where');
+              setActiveTab('where1');
             }}
             position={'relative'}
             className={clsx(styles.normalBox, {
-              [styles.active]: activeTab === 'where'
+              [styles.active]: activeTab === 'where1'
             })}
           >
             <Typography1 color="black">Select</Typography1>
+
             <Typography2 color="black">
               {selectedWorkplan?.name ?? '-'}
             </Typography2>
@@ -118,7 +117,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
         <Wrapper
           placement="bottom-start"
           transformOrigin='left bottom'
-          expand={expand} activeTab={activeTab} anchorRef={anchorRef} activeValue={'where'}
+          expand={expand} activeTab={activeTab} anchorRef={anchorRef} activeValue={'where1'}
         >
           <Box
             component={Paper}
@@ -155,4 +154,4 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
 }
 
 
-export default React.memo(Where);
+export default (Where);

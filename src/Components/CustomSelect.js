@@ -81,6 +81,7 @@ function CustomSelect({
 
 const AddMore = ({ options, selected, handleClickOption, plain = false, nestedOptions = false, singleSelect = false, previewMode = false }) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
+  console.log("previewMode", previewMode)
 
   const open = Boolean(anchorEl);
 
@@ -128,12 +129,12 @@ const AddMore = ({ options, selected, handleClickOption, plain = false, nestedOp
         {previewMode ?
           <></>
           :
-          (plain ?
+          (!previewMode && plain ?
 
             <IconButton disableRipple onClick={handleClick}>
               <Typography color="black" fontSize={'small'}>
 
-                New {'>'}
+                New1 {'>'}
               </Typography>
             </IconButton>
             :
@@ -192,7 +193,7 @@ const AddMore = ({ options, selected, handleClickOption, plain = false, nestedOp
     </>
   )
 }
-const ShowMore = ({ selected, handleClickRemove }) => {
+const ShowMore = ({ selected, handleClickRemove, previewMode }) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
 
   const open = Boolean(anchorEl);
@@ -243,12 +244,12 @@ const ShowMore = ({ selected, handleClickRemove }) => {
             {selected && selected?.slice(3).map(head => (
               <Box display={'flex'} justifyContent={'space-between'} width={'100%'} alignItems={'center'} gap={'2px'} >
                 <Typography fontSize={'small'}>{head}</Typography>
-                <IconButton disableRipple onClick={() => {
+                {!previewMode && <IconButton disableRipple onClick={() => {
                   handleClose();
                   handleClickRemove(head)
                 }}>
                   <Close fontSize='small' />
-                </IconButton>
+                </IconButton>}
               </Box>
 
 

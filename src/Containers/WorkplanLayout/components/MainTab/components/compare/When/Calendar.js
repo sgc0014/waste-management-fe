@@ -25,7 +25,7 @@ import { AdapterMoment } from '../../../../../../../Components/DatePickers/Adapt
 import CloseIcon from '@mui/icons-material/Close';
 import DoneIcon from '@mui/icons-material/Done';
 import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, setAllFilter, setFilter } from '../../../../../../../Redux/Action/filterAction';
+import { setWorkplanAllFilter as setAllFilter } from '../../../../../../../Redux/Action/workplanAction';
 import moment from 'moment';
 import { StyledTab, StyledTabs } from '../../../../../../../Components/CustomTabs';
 import { translate } from '../../../../../../../helpers/common';
@@ -123,7 +123,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
 
 }) {
   const dispatch = useDispatch();
-  const { selectedDate: { dateFrom, dateTo, name }, isFlexible, defaultDateFrom, defaultDateTo } = useSelector(state => state.filterReducer)
+  const { selectedDate: { dateFrom, dateTo, name }, isFlexible, defaultDateFrom, defaultDateTo } = useSelector(state => state.workplanReducer)
 
   const [value, setValue] = useState(0);
   const [date, setDate] = useState([null, null]);
@@ -164,22 +164,25 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
     }
   }, [dateFrom, isFlexible]);
 
-  useEffect(() => {
-    if (stateIsFlexible) {
-      setValue(1)
-      setStateIsDynamicDate(false) //on flexible remove flexible condition
-    } else {
-      setValue(0)
-    }
-  }, [stateIsFlexible])
+  // useEffect(() => {
+  //   if (stateIsFlexible) {
+  //     setValue(0)
+  //     setStateIsDynamicDate(false) //on flexible remove flexible condition
+  //   } else {
+  //     setValue(1)
+  //   }
+  // }, [stateIsFlexible])
 
   console.log('stateIsFlexible', stateIsFlexible)
   const handleChange = (event, newValue) => {
     if (newValue !== 0) {
       setStateIsFlexible(true)
+      setValue(1)
 
     } else {
       setStateIsFlexible(false)
+      setValue(0)
+
 
     }
   };
@@ -251,11 +254,11 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
   return (
     <Box>
       <StyledTabs value={value} onChange={handleChange}>
-        <StyledTab label={translate("Choose Start End Date")} />
         <StyledTab label={translate("Compare")} />
+        <StyledTab label={translate("Choose Start End Date")} />
       </StyledTabs>
       {
-        value === 0 ? (
+        value === 1 ? (
           <Box>
             <LocalizationProvider dateAdapter={AdapterMoment}>
               <Box display={'flex'} justifyContent={'center'} pt={'22px'}>
@@ -637,7 +640,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
                   height={'22px'}
                 >
 
-                  {stateIsFlexible && defaultDateFrom === data?.defaultDateFrom && defaultDateTo === data?.defaultDateTo &&
+                  {defaultDateFrom === data?.defaultDateFrom && defaultDateTo === data?.defaultDateTo &&
                     (
                       <Fragment>
                         <IconButton

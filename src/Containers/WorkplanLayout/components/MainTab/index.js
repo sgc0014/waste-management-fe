@@ -36,7 +36,8 @@ function MainTab({ toggleExpand, expand,
   stateIsDynamicDate, setStateIsDynamicDate,
   stateGroupBy, setStateGroupBy,
   stateSelectedLocation, setSelectedLocation,
-  handleFilter
+  handleFilter,
+  setExpand
 }) {
 
   const [openFavModal, setOpenFavModal] = React.useState(false);
@@ -83,14 +84,7 @@ function MainTab({ toggleExpand, expand,
 
     }))
   }
-  const clickAwayHandler = (e) => {
-    if (e && ((e?.target && e?.target?.parentElement && e?.target?.parentElement?.id && e?.target?.parentElement?.id === 'assign') || (e && e?.target && e?.target?.id && e.target.id === 'assign'))) {
-      console.log(e, e?.target?.parentElement.id)
 
-      return
-    }
-    setOpen(false)
-  };
 
   let isCompareMode = tabValue === 1
   return (
@@ -105,6 +99,11 @@ function MainTab({ toggleExpand, expand,
         display={'flex'} justifyContent={'center'} gridGap={'32px'}>
         <Tabs value={tabValue} onChange={(e, value) => {
           setTabValue(value)
+          setExpand(true)
+          setTimeout(() => {
+            setActiveTab(value === 0 ? 'where' : 'where1');
+          }, 200);
+
         }} >
           <Tab label={'Workplan'} color='black' />
           <Tab label={'Compare'} color='black' />

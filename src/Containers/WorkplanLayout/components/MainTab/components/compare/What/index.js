@@ -71,27 +71,16 @@ function What({
   }
 
   const handleShow = () => {
-    if (selectedWorkplan) {
-      dispatch(setWorkplanAllFilter({
-        showWorkplanRoute: true,
-        previewWorkplan: false
-      }))
-    } else {
-      dispatch(setWorkplanAllFilter({
-        showWorkplanRoute: false,
-        previewWorkplan: true
-      }))
-    }
-    toggleExpand()
-
+    dispatch(setWorkplanAllFilter({
+      isCompareMode: true
+    }))
+    setActiveTab(null)
   }
   const handleHide = () => {
     dispatch(setWorkplanAllFilter({
-      showWorkplanRoute: false,
-      selectedWorkplan: null,
-      previewWorkplan: false
+      isCompareMode: true
     }))
-    handleReset()
+    setActiveTab(null)
 
   }
   return (
@@ -131,40 +120,41 @@ function What({
         ) : (
           <Box
             onClick={() => {
-              setActiveTab('what')
+              if (selectedWorkplan) {
+
+                setActiveTab('what')
+              }
             }}
             position={'relative'}
+            width={'228px'}
             className={clsx(styles.normalBox2, {
               [styles.active]: activeTab === 'what'
             })}
           >
             <Box
               display={'flex'}
-              gap={'32px'}
+              gap={'15px'}
               justifyContent='space-between'
               alignItems={'center'}
             >
               <Box>
                 <Typography1 color='black'>Select</Typography1>
-                {activeTab !== 'what' ? (
-                  <Typography1 color='black'>Measure</Typography1>
-                ) : (
-                  <Typography2 color='black'>Bins</Typography2>
-                )}
+                <Typography2 color='black'>Route,Target</Typography2>
+
               </Box>
               <Box>
                 <Button
                   sx={{
                     borderRadius: '40px',
                     background:
-                      'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA'
+                      '#3292EB'
                   }}
                   variant='contained'
                   onClick={handleShow}
+                  disabled={!selectedWorkplan}
                 >
-                  <img src={charger} alt='charger' />
-                  <Typography variant={'subtitle1'} sx={{ marginLeft: '6px' }}>
-                    Show
+                  <Typography fontSize={'small'} textTransform={'capitalize'} variant={'subtitle1'} sx={{ marginLeft: '3px' }}>
+                    Compare
                   </Typography>
                 </Button>
               </Box>
@@ -189,27 +179,18 @@ function What({
             onChange={handleChange}
             whatSection={true}
           >
-            <StyledTab whatSection={true} label='Source' />
-            <StyledTab whatSection={true} label='Target' />
-            {type === 'container' &&
+            <StyledTab whatSection={true} label='Route Plan' />
+            <StyledTab whatSection={true} label='Performance' />
 
-              <StyledTab whatSection={true} label='Threshold' />
+            <StyledTab whatSection={true} label='Target2' />
 
-            }
-            {type === 'container' &&
 
-              <StyledTab whatSection={true} label='Logic' />
-            }
+            <StyledTab whatSection={true} label='Target3' />
           </StyledTabs>
           <Box pt={'30px'}>
             {value === 0 ? (
-              <SourceComponent
-                handleReset={handleReset}
-                stateSelectedMeasure={stateSelectedMeasure}
-                setSelectedMeasure={setSelectedMeasure}
-                selectedVechile={selectedVechile}
-                setSelectedVechile={setSelectedVechile}
-              />
+              <PowerComponent handleReset={handleReset} />
+
             ) : value === 1 ? (
               <ClassesComponent
                 handleReset={handleReset}
