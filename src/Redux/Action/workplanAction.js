@@ -491,7 +491,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
       const { data } = await axios.post(`api/work_plan/assign_drivers_to_work_plan/${workplanData?._id}`, {
         "drivers_ids": workplanData?.drivers && !!workplanData?.drivers.length ? workplanData?.drivers.map(el => String(el)) : [],
         is_active: type,
-        driver: workplanData?.driver ? workplanData?.driver : undefined
+        driver: workplanData?.driver ? Number(workplanData?.driver) : undefined
       })
       console.log('driverData', data)
       dispatch(assignWorkplanSuccess(data))
@@ -500,7 +500,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
       const { data } = await axios.post(`api/work_plan/assign_vehicles_to_work_plan/${workplanData?._id}`, {
         "vehicles_ids": workplanData?.assignedVechile && !!workplanData?.assignedVechile.length ? workplanData?.assignedVechile.map(el => String(el)) : [],
         is_active: type,
-        vechile: workplanData?.vechile ? workplanData?.vechile : undefined
+        vechile: workplanData?.vechile ? Number(workplanData?.vechile) : undefined
 
       })
       console.log('driverData', data)
