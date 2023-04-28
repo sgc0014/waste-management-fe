@@ -335,7 +335,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false, getSt
     : !!vechiles.length
       ? vechiles.reduce((f, s) => `${f}','${s}`)
       : undefined;
-  console.log('finalVechile', finalVechile, vechiles, selectedVechile)
+  console.log('finalVechile', finalVechile, vechiles, selectedVechile);
 
   const params = {
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
@@ -491,6 +491,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
       const { data } = await axios.post(`api/work_plan/assign_drivers_to_work_plan/${workplanData?._id}`, {
         "drivers_ids": workplanData?.drivers && !!workplanData?.drivers.length ? workplanData?.drivers.map(el => String(el)) : [],
         is_active: type,
+        driver: workplanData?.driver ? workplanData?.driver : undefined
       })
       console.log('driverData', data)
       dispatch(assignWorkplanSuccess(data))
@@ -499,6 +500,8 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
       const { data } = await axios.post(`api/work_plan/assign_vehicles_to_work_plan/${workplanData?._id}`, {
         "vehicles_ids": workplanData?.assignedVechile && !!workplanData?.assignedVechile.length ? workplanData?.assignedVechile.map(el => String(el)) : [],
         is_active: type,
+        vechile: workplanData?.vechile ? workplanData?.vechile : undefined
+
       })
       console.log('driverData', data)
 

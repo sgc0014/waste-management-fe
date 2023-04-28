@@ -84,7 +84,9 @@ function Assign({ customPopper, saveWorkplan = false }) {
             {
               drivers: data?.finalDrivers,
               assignedVechile: data?.finalVehicle,
-              _id: data?._id
+              _id: data?._id,
+              driver: data?.finalDrivers && !!data?.finalDrivers.length ? data?.finalDrivers[0] : undefined,
+              vechile: data?.finalVehicle && !!data?.finalVehicle.length ? data?.finalVehicle[0] : undefined,
             },
             is_active,
             () => {
