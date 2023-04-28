@@ -1,16 +1,14 @@
-import { FavoriteBorder, FavoriteOutlined } from '@mui/icons-material';
-import { Autocomplete, Button, Card, CardContent, ClickAwayListener, Fade, FormControl, InputLabel, Popper, styled, Tab, Tabs, TextField, Typography } from '@mui/material';
+import { Tab, Tabs, Typography, styled } from '@mui/material';
 import { Box } from '@mui/system';
-import { isEmpty } from 'lodash';
-import React, { useState } from 'react';
+import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
-import { toast, ToastContainer } from 'react-toastify';
-import { ReactComponent as WorkplanBtn } from '../../../../assets/images/workplanBtn.svg';
-import { saveWorkplanSave, setWorkplanAllFilter } from '../../../../Redux/Action/workplanAction';
+import { ToastContainer, toast } from 'react-toastify';
 import SaveWorkplanModal from '../../../../Components/SaveWorkplan';
-import FavoriteButton from './components/FavoriteButton';
+import { saveWorkplanSave } from '../../../../Redux/Action/workplanAction';
 import Filter from './components/workplan';
+import Compare from './components/compare';
+
 
 const Typography1 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== 'isFavorite'
@@ -121,7 +119,7 @@ function MainTab({ toggleExpand, expand,
         <Box display={'flex'} justifyContent={'center'} alignItems={'center'} mt={'33px'} gap={'25px'}>
           {isCompareMode ?
 
-            <Filter
+            <Compare
               activeTab={activeTab} setActiveTab={setActiveTab}
               handleFilter={handleFilter}
               expand={expand} toggleExpand={toggleExpand}
