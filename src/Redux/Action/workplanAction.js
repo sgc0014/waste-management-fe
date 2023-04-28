@@ -197,7 +197,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         })
 
       ])
-      containerSensorData = containerSensorResponse.data
+      containerSensorData = containerSensorResponse?.data ?? []
 
 
     }
@@ -357,7 +357,7 @@ export const filterStart = (address) => async (dispatch, getState) => {
 
   const authState = getState().authReducer;
 
-  dispatch(filterBegin());
+  // dispatch(filterBegin());
 
   try {
     const queryParams = filterQueryParams(authState, filterState, false, getState);
@@ -489,7 +489,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
 
     if (type === 'driver') {
       const { data } = await axios.post(`api/work_plan/assign_drivers_to_work_plan/${workplanData?._id}`, {
-        "drivers_ids": !!workplanData?.driver.length ? workplanData?.driver.map(el => String(el)) : [],
+        "drivers_ids": workplanData?.drivers && !!workplanData?.drivers.length ? workplanData?.drivers.map(el => String(el)) : [],
         is_active: type,
       })
       console.log('driverData', data)
@@ -497,7 +497,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
 
     } else {
       const { data } = await axios.post(`api/work_plan/assign_vehicles_to_work_plan/${workplanData?._id}`, {
-        "vehicles_ids": !!workplanData?.assignedVechile.length ? workplanData?.assignedVechile.map(el => String(el)) : [],
+        "vehicles_ids": workplanData?.assignedVechile && !!workplanData?.assignedVechile.length ? workplanData?.assignedVechile.map(el => String(el)) : [],
         is_active: type,
       })
       console.log('driverData', data)
@@ -522,6 +522,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
 export const assignWorkplanStart = (value) => {
   return {
     type: ASSIGN_WORKPLAN_START,
+    payload: value
   };
 };
 
@@ -575,6 +576,12 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       : undefined
     console.log("finalAlarm", "'" + finalAlarm + "'", workplanState.container_alarm.includes('FULL_ALARM'), finalAlarm)
 
+    if (workplanState?.selectedContainers.length === 0) {
+      toast.error('Atleast one container must be selected.')
+      dispatch(saveWorkplanFail('Atleast one container must be selected.'))
+
+      return
+    }
     if (workplanState?.container_alarm.length === 0) {
       toast.error('Atleast one collection cause must be selected.')
       dispatch(saveWorkplanFail('Atleast one collection cause must be selected.'))
@@ -614,7 +621,11 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
 
       }))
       if (cb) {
-        cb()
+        cb({
+          ...data,
+          finalDrivers: workplanState?.drivers,
+          finalVehicle: workplanState?.assignedVechile,
+        })
       }
     } else {
 

@@ -28,6 +28,10 @@ import Header from './Header';
 import { filterStart } from '../../../../Redux/Action/mapAction';
 import { executeWorkplanSave, saveWorkplanSuccess } from '../../../../Redux/Action/workplanAction';
 import { toast } from 'react-toastify';
+import deleteDriver from '../../../../assets/images/deleteDriver.svg'
+import alarmSvg from '../../../../assets/images/alarm.svg'
+import thermostat from '../../../../assets/images/thermostat.svg'
+
 
 
 const ITEM_HEIGHT = 48;
@@ -53,6 +57,31 @@ const StyledTypo = styled((props) => {
   fontSize: '12px',
   lineHeight: '20px',
   color: '#7E8299'
+}));
+const StyledTypo1 = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  color: '#CECCDB',
+  fontSize: '14px',
+
+}));
+const StyledTypo3 = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  color: '#707070',
+  fontSize: '11px',
+
+}));
+const StyledTypo2 = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  color: '#363636',
+  fontSize: '12px',
+  fontWeight: 500
+
 }));
 const Content = styled((props) => {
   const { ...other } = props;
@@ -117,6 +146,7 @@ const ContainerMarker = (props) => {
   const { lat, lng, data, handleClickContainer, selectedContainer, workplanList, handleSaveExecuteNow, handleSaveExecuteNext } = props;
 
   const [selectedWorkplan, setSelectedWorkplan] = React.useState(null)
+  const [showDetail, setShowDetail] = React.useState(null)
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
   const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.VOLUME_EMPTY === 1 ? "#41C76D" : "#FFC530"
 
@@ -156,50 +186,209 @@ const ContainerMarker = (props) => {
       }
       onClick={handleClick}
     >
-      {selectedContainer === data?.container_id && <InfoWindowF
-        visible={selectedContainer === data?.container_id}
-        onCloseClick={() => {
-          handleClickContainer(null)
-        }}
-        position={{ lat, lng }}
-      >
-        <Box textAlign={'start'}>
-          <Typography sx={{ fontSize: '15px', fontWeight: 400 }} variant='h5'>Add <Typography component="span" color="purple"> {selectedContainer}</Typography> <br /> to workplan </Typography>
-          <Box textAlign="left" mt={'10px'}>
-            <Box pb={'5px'}>
+      {selectedContainer === data?.container_id &&
+        <InfoWindowF
+          visible={selectedContainer === data?.container_id}
+          onCloseClick={() => {
+            handleClickContainer(null)
+          }}
+          position={{ lat, lng }}
+        >
+          {!showDetail ?
+            <Box textAlign={'start'}>
+              <Typography sx={{ fontSize: '15px', fontWeight: 400 }} variant='h5'>Add <Typography style={{ cursor: 'pointer' }} onClick={() => {
+                setShowDetail(selectedContainer)
+              }} component="span" color="purple"> {selectedContainer}</Typography> <br /> to workplan </Typography>
+              <Box textAlign="left" mt={'10px'}>
+                <Box pb={'5px'}>
 
-              <Typography fontSize='small'>Select Workplan</Typography>
+                  <Typography fontSize='small'>Select Workplan</Typography>
+                </Box>
+                <Autocomplete
+                  disablePortal
+                  id="combo-box-demo"
+                  options={workplanList}
+                  selectedWorkplan={selectedWorkplan}
+                  getOptionLabel={(option) => option.name}
+                  sx={{ width: 200, borderRadius: '7px', }}
+                  onChange={(e, value) => {
+                    console.log('value', value)
+                    setSelectedWorkplan(value)
+
+                  }}
+                  renderInput={(params) => <TextField {...params} placeholder="Search" size="small" />}
+                />
+                <Box mt={'10px'}>
+                  <Button onClick={() => handleSaveExecuteNow(selectedContainer, selectedWorkplan)} size='small' fullWidth variant="contained" color="info" >
+                    Execute Now
+                  </Button>
+                </Box>
+                <Box mt={'10px'}>
+
+                  <Button onClick={() => handleSaveExecuteNext(selectedContainer, selectedWorkplan)} size='small' fullWidth variant="contained" color="primary" >
+                    Execute Next
+                  </Button>
+                </Box>
+              </Box>
             </Box>
-            <Autocomplete
-              disablePortal
-              id="combo-box-demo"
-              options={workplanList}
-              selectedWorkplan={selectedWorkplan}
-              getOptionLabel={(option) => option.name}
-              sx={{ width: 200, borderRadius: '7px', }}
-              onChange={(e, value) => {
-                console.log('value', value)
-                setSelectedWorkplan(value)
+            :
+            <Box>
+              <Box sx={{ borderBottom: (theme) => theme.palette.grey.main }}>
+                <Typography fontSize={'medium'} fontWeight={'300'}>
+                  Container:{' '}
+                  <Typography
+                    component={'span'}
+                    fontSize={'medium'}
+                    fontWeight={'400'}
+                    style={{ cursor: 'pointer' }}
+                    color={'purple'}
+                    onClick={() => {
+                      setShowDetail(null)
+                    }}
+                  >
+                    {data?.IMEI}
+                  </Typography>
+                </Typography>
+              </Box>
+              <Box>
+                <StyledTypo2 fontSize={'small'} fontWeight={'400'}>
+                  {data?.address}
+                </StyledTypo2>
+                <Box textAlign={'left'}>
+                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                    Type:{' '}
+                    <StyledTypo2
+                      component={'span'}
+                      fontSize={'medium'}
+                      fontWeight={'400'}
+                    >
+                      Surface 660L
+                    </StyledTypo2>
+                  </StyledTypo2>
+                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                    Sensor ID:{' '}
+                    <StyledTypo2
+                      component={'span'}
+                      fontSize={'medium'}
+                      fontWeight={'400'}
+                    >
+                      {data?.sensor_id ?? '-'}
+                      { }
+                    </StyledTypo2>
+                  </StyledTypo2>
+                  <Box pt={'10px'} pb={'10px'}>
+                    <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                      Last Collected:{' '}
+                      <StyledTypo2
+                        component={'span'}
+                        fontSize={'medium'}
+                        fontWeight={'400'}
+                      >
+                        23/01/2023, 08:45am
+                      </StyledTypo2>
+                    </StyledTypo2>
+                    <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                      Next Collection:{' '}
+                      <StyledTypo2
+                        component={'span'}
+                        fontSize={'medium'}
+                        fontWeight={'400'}
+                      >
+                        23/01/2023, 08:45am
+                      </StyledTypo2>
+                    </StyledTypo2>
+                    <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                      Volume:{' '}
+                      <StyledTypo2
+                        component={'span'}
+                        fontSize={'medium'}
+                        fontWeight={'400'}
+                      >
+                        {Math.round(data?.ACTUAL_VOLUME)}%
+                      </StyledTypo2>
+                    </StyledTypo2>
+                    <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                      Weight:{' '}
+                      <StyledTypo2
+                        component={'span'}
+                        fontSize={'medium'}
+                        fontWeight={'400'}
+                      >
+                        {Math.round(data?.ACTUAL_WEIGHT)}KG
 
-              }}
-              renderInput={(params) => <TextField {...params} placeholder="Search" size="small" />}
-            />
-            <Box mt={'10px'}>
-              <Button onClick={() => handleSaveExecuteNow(selectedContainer, selectedWorkplan)} size='small' fullWidth variant="contained" color="info" >
-                Execute Now
-              </Button>
+                      </StyledTypo2>
+                    </StyledTypo2>
+                  </Box>
+
+                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                    Visit Frequency:{' '}
+                    <StyledTypo2
+                      component={'span'}
+                      fontSize={'medium'}
+                      fontWeight={'400'}
+                    >
+                      Once a week
+                    </StyledTypo2>
+                  </StyledTypo2>
+                </Box>
+                <Box
+                  pt={'15px'}
+                  display={'flex'}
+                  alignItems={'center'}
+                  gap={'14px'}
+                >
+                  <Box
+                    display={'flex'}
+                    alignItems={'center'}
+                    sx={{
+                      width: '33%',
+                      height: '58px',
+                      borderRadius: '6.18px',
+                      background: '#41C76D'
+                    }}
+                    justifyContent={'center'}
+                  >
+                    <img src={deleteDriver} alt={'del'} />
+                  </Box>
+                  <Box
+                    display={'flex'}
+                    alignItems={'center'}
+                    flexDirection={'column'}
+                    pt={'14px'}
+                    sx={{
+                      width: '33%',
+                      height: '58px',
+                      borderRadius: '6.18px',
+                      background: '#E2963D'
+                    }}
+                    justifyContent={'center'}
+                  >
+                    <img src={thermostat} alt={'dthermostatel'} />
+                    <p style={{ color: '#fff' }}>{data?.TEMPERATURE}C</p>
+                  </Box>
+                  <Box
+                    display={'flex'}
+                    alignItems={'center'}
+                    sx={{
+                      width: '33%',
+                      height: '58px',
+                      borderRadius: '6.18px',
+                      background: '#FFB9BD'
+                    }}
+                    justifyContent={'center'}
+                  >
+                    <img src={alarmSvg} alt={'alarmSvg'} />
+                  </Box>
+                </Box>
+              </Box>
             </Box>
-            <Box mt={'10px'}>
-
-              <Button onClick={() => handleSaveExecuteNext(selectedContainer, selectedWorkplan)} size='small' fullWidth variant="contained" color="primary" >
-                Execute Next
-              </Button>
-            </Box>
-          </Box>
-        </Box>
+          }
 
 
-      </InfoWindowF>}
+
+        </InfoWindowF>
+
+      }
     </Marker>
   );
 };
@@ -420,7 +609,7 @@ export default function Index() {
 
 
   const [newVechiles, setNewVechiles] = React.useState([])
-  
+
 
   React.useEffect(() => {
     if (plate_event) {
