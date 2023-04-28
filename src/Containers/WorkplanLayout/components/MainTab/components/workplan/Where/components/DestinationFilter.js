@@ -1,9 +1,9 @@
+import { KeyboardArrowDown } from '@mui/icons-material';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { default as Close, default as CloseIcon } from '@mui/icons-material/Close';
-import DirectionsCarFilledIcon from '@mui/icons-material/DirectionsCarFilled';
-import FlagOutlinedIcon from '@mui/icons-material/FlagOutlined';
 import DoneIcon from '@mui/icons-material/Done';
+import FlagOutlinedIcon from '@mui/icons-material/FlagOutlined';
 import FmdGoodIcon from '@mui/icons-material/FmdGood';
 import SearchIcon from '@mui/icons-material/Search';
 import {
@@ -25,18 +25,15 @@ import {
 import { Box } from '@mui/system';
 import { isEmpty } from 'lodash';
 import moment from 'moment';
-import React, { Fragment, useEffect, useRef, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
-import { favoriteDashboardDelete, onSelectFavorite, resetFilterAndFilter, setAllFilter, setFilterTabValue } from '../../../../../../../Redux/Action/filterAction';
-import darkWork from '../../../../../../../assets/images/work.svg';
-import successWork from '../../../../../../../assets/images/activeWork.svg';
-import clockSvg from '../../../../../../../assets/images/clock.svg';
-import sucessBar from '../../../../../../../assets/images/sucessBar.svg';
-import { assignWorkplanSave, onSelectWorkplan, resetWorkplanFilter, setWorkplanAllFilter, workplanDashboardDelete } from '../../../../../../../Redux/Action/workplanAction';
-import Preview from './previewWorkplan';
+import { assignWorkplanSave, onSelectWorkplan, resetWorkplanFilter, setWorkplanAllFilter, workplanDashboardDelete } from '../../../../../../../../Redux/Action/workplanAction';
+import successWork from '../../../../../../../../assets/images/activeWork.svg';
+import clockSvg from '../../../../../../../../assets/images/clock.svg';
+import darkWork from '../../../../../../../../assets/images/work.svg';
 import EditWorkplan from './editWorkplan';
-import { KeyboardArrowDown } from '@mui/icons-material';
+import Preview from './previewWorkplan';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;

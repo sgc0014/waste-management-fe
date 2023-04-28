@@ -3,9 +3,9 @@ import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { isEmpty } from 'lodash'
 import moment from 'moment'
-import { setWorkplanAllFilter } from '../../../../../../../../Redux/Action/workplanAction'
-import CustomAccordion from '../../../../../../../../Pages/Workplan/components/previewWorkplan/components/CustomAccordion'
-import CustomSelect from '../../../../../../../../Components/CustomSelect'
+import { setWorkplanAllFilter } from '../../../../../../../../../Redux/Action/workplanAction'
+import CustomAccordion from '../../../../../../../../../Pages/Workplan/components/previewWorkplan/components/CustomAccordion'
+import CustomSelect from '../../../../../../../../../Components/CustomSelect'
 
 function Preview({ toggleExpand }) {
   const { selectedWorkplan } = useSelector(state => state.workplanReducer)

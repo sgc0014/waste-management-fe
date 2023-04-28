@@ -6,8 +6,8 @@ import {
 import { Box } from '@mui/system';
 import clsx from 'clsx';
 import React from 'react';
-import { inWords } from '../../../../../../Helper';
-import styles from '../../../../layout.module.css';
+import { inWords } from '../../../../../../../Helper';
+import styles from '../../../../../layout.module.css';
 import Wrapper from '../Wrapper';
 import DestinationFilter from './components/DestinationFilter';
 
@@ -127,7 +127,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
             sx={{ borderRadius: '30px' }}
             boxShadow={'0px 4px 6px rgba(0, 0, 0, 0.08)'}
             width={'1107px'}
-            
+
 
           >
             <DestinationFilter

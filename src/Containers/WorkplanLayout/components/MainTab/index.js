@@ -10,7 +10,7 @@ import { ReactComponent as WorkplanBtn } from '../../../../assets/images/workpla
 import { saveWorkplanSave, setWorkplanAllFilter } from '../../../../Redux/Action/workplanAction';
 import SaveWorkplanModal from '../../../../Components/SaveWorkplan';
 import FavoriteButton from './components/FavoriteButton';
-import Filter from './components/Filter';
+import Filter from './components/workplan';
 
 const Typography1 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== 'isFavorite'

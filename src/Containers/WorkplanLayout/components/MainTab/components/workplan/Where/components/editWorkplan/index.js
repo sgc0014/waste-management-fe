@@ -3,19 +3,19 @@ import React, { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { isEmpty } from 'lodash'
 import moment from 'moment'
-import { executeWorkplanSave, saveWorkplanSave, setWorkplanAllFilter } from '../../../../../../../../Redux/Action/workplanAction'
+import { executeWorkplanSave, saveWorkplanSave, setWorkplanAllFilter } from '../../../../../../../../../Redux/Action/workplanAction'
 import CustomAccordion from './components/CustomAccordion'
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
-import calSvg from '../../../../../../../../assets/images/cal.svg'
-import StarSvg from '../../../../../../../../assets/images/star.svg'
+import calSvg from '../../../../../../../../../assets/images/cal.svg'
+import StarSvg from '../../../../../../../../../assets/images/star.svg'
 
-import CustomSelect from '../../../../../../../../Components/CustomSelect'
+import CustomSelect from '../../../../../../../../../Components/CustomSelect'
 import { Add, Close, Edit, FavoriteBorder, FavoriteOutlined, Remove } from '@mui/icons-material'
-import CalendarComponent from '../../../../../../../../Components/Calendar'
-import Assign from '../../../../../../../../Components/Assign'
-import FavoriteButton from '../../../../../../../../Components/FavoriteButton'
+import CalendarComponent from '../../../../../../../../../Components/Calendar'
+import Assign from '../../../../../../../../../Components/Assign'
+import FavoriteButton from '../../../../../../../../../Components/FavoriteButton'
 import { toast } from 'react-toastify'
-import SaveWorkplanModal from '../../../../../../../../Components/SaveWorkplan';
+import SaveWorkplanModal from '../../../../../../../../../Components/SaveWorkplan';
 
 
 const Typography1 = styled(Typography, {

@@ -2,7 +2,7 @@ import { Divider } from '@mui/material'
 import { Box } from '@mui/system'
 import React, { useEffect, useState } from 'react'
 import What from './What'
-import When from './When'
+import When from './workplan/When'
 import Where from './Where'
 import styles from '../../../layout.module.css';
 import { useDispatch, useSelector } from 'react-redux'
