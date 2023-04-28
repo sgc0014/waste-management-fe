@@ -123,7 +123,8 @@ const initialState = {
   containerSensorData: [],
   custom_full_alarm: 0,
   assignedVechile: [],
-  is_active:'driver',
+  is_active: 'driver',
+  isCompareMode: false
 
 };
 

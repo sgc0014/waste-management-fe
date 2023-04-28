@@ -11,7 +11,7 @@ import _ from 'lodash'
 
 
 import {
-  Circle, GoogleMap, InfoWindow, InfoWindowF, Marker, Polygon, Polyline, useJsApiLoader
+  Circle, GoogleMap, InfoWindow, InfoWindowF, Marker, MarkerClusterer, Polygon, Polyline, useJsApiLoader
 } from '@react-google-maps/api';
 
 
@@ -143,7 +143,7 @@ const CustomMarker = (props) => {
   );
 };
 const ContainerMarker = (props) => {
-  const { lat, lng, data, handleClickContainer, selectedContainer, workplanList, handleSaveExecuteNow, handleSaveExecuteNext } = props;
+  const { lat, lng, data, handleClickContainer, selectedContainer, workplanList, handleSaveExecuteNow, handleSaveExecuteNext, clusterer } = props;
 
   const [selectedWorkplan, setSelectedWorkplan] = React.useState(null)
   const [showDetail, setShowDetail] = React.useState(null)
@@ -185,6 +185,7 @@ const ContainerMarker = (props) => {
       }
       }
       onClick={handleClick}
+      clusterer={clusterer}
     >
       {selectedContainer === data?.container_id &&
         <InfoWindowF
@@ -194,7 +195,7 @@ const ContainerMarker = (props) => {
           }}
           position={{ lat, lng }}
         >
-          {!showDetail ?
+          {showDetail ?
             <Box textAlign={'start'}>
               <Typography sx={{ fontSize: '15px', fontWeight: 400 }} variant='h5'>Add <Typography style={{ cursor: 'pointer' }} onClick={() => {
                 setShowDetail(selectedContainer)
@@ -1471,23 +1472,36 @@ export default function Index() {
                       );
                     })
                   }
-                  {
-                    containersList &&
-                    containersList?.filter(el => el?.show).map((mark) => {
-                      return (
-                        <ContainerMarker
-                          lat={mark?.latitude}
-                          lng={mark?.longitude}
-                          data={mark}
-                          handleClickContainer={handleClickContainer}
-                          selectedContainer={selectedContainer}
-                          workplanList={workplanList}
-                          handleSaveExecuteNow={handleSaveExecuteNow}
-                          handleSaveExecuteNext={handleSaveExecuteNext}
-                        />
-                      );
-                    })
-                  }
+                  <MarkerClusterer
+                    minimumClusterSize={5}
+                    gridSize={80}
+                    maxZoom={30}
+                    zoomOnClick={true}
+
+                  >
+
+                    {/* Child components, such as markers, info windows, etc. */}
+                    {
+                      (clusterer) => {
+                        containersList &&
+                          containersList?.filter(el => el?.show).map((mark) => {
+                            return (
+                              <ContainerMarker
+                                lat={mark?.latitude}
+                                lng={mark?.longitude}
+                                data={mark}
+                                handleClickContainer={handleClickContainer}
+                                selectedContainer={selectedContainer}
+                                workplanList={workplanList}
+                                handleSaveExecuteNow={handleSaveExecuteNow}
+                                handleSaveExecuteNext={handleSaveExecuteNext}
+                                clusterer={clusterer}
+                              />
+                            );
+                          })
+                      }
+                    }
+                  </MarkerClusterer>
                 </>
 
           }

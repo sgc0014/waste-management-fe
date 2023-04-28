@@ -28,7 +28,7 @@ const StyledTextField = styled((props) => {
 }));
 
 function SimpleDialog(props) {
-  const { onClose, selectedValue, open, setSelectedValue, sendData, type, loading, selectedWorkplan, dispatch } = props;
+  const { onClose, selectedValue, open, setSelectedValue, sendData, loading, selectedWorkplan, dispatch } = props;
   const handleClose = () => {
     onClose();
   };
@@ -41,7 +41,7 @@ function SimpleDialog(props) {
     <Dialog disableScrollLock={true} onClose={handleClose} open={open}>
       <Box sx={{ minWidth: '600px' }}>
         <Box p={'31px 29px 19px 29px'} display={'flex'} justifyContent={'space-between'}>
-          <Typography>{!selectedWorkplan ? 'Add Workplan to List' : 'Edit' + selectedWorkplan?.name} </Typography>
+          <Typography>{!selectedWorkplan ? 'Add Workplan to List' : 'Edit ' + selectedWorkplan?.name} </Typography>
           <IconButton onClick={handleClose}>
             <Close />
           </IconButton>

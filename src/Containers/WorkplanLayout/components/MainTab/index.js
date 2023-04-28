@@ -1,16 +1,14 @@
-import { FavoriteBorder, FavoriteOutlined } from '@mui/icons-material';
-import { Autocomplete, Button, Card, CardContent, ClickAwayListener, Fade, FormControl, InputLabel, Popper, styled, Tab, Tabs, TextField, Typography } from '@mui/material';
+import { Tab, Tabs, Typography, styled } from '@mui/material';
 import { Box } from '@mui/system';
-import { isEmpty } from 'lodash';
-import React, { useState } from 'react';
+import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
-import { toast, ToastContainer } from 'react-toastify';
-import { ReactComponent as WorkplanBtn } from '../../../../assets/images/workplanBtn.svg';
-import { saveWorkplanSave, setWorkplanAllFilter } from '../../../../Redux/Action/workplanAction';
+import { ToastContainer, toast } from 'react-toastify';
 import SaveWorkplanModal from '../../../../Components/SaveWorkplan';
-import FavoriteButton from './components/FavoriteButton';
-import Filter from './components/Filter';
+import { saveWorkplanSave, setWorkplanAllFilter } from '../../../../Redux/Action/workplanAction';
+import Filter from './components/workplan';
+import Compare from './components/compare';
+
 
 const Typography1 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== 'isFavorite'
@@ -38,7 +36,8 @@ function MainTab({ toggleExpand, expand,
   stateIsDynamicDate, setStateIsDynamicDate,
   stateGroupBy, setStateGroupBy,
   stateSelectedLocation, setSelectedLocation,
-  handleFilter
+  handleFilter,
+  setExpand
 }) {
 
   const [openFavModal, setOpenFavModal] = React.useState(false);
@@ -85,14 +84,7 @@ function MainTab({ toggleExpand, expand,
 
     }))
   }
-  const clickAwayHandler = (e) => {
-    if (e && ((e?.target && e?.target?.parentElement && e?.target?.parentElement?.id && e?.target?.parentElement?.id === 'assign') || (e && e?.target && e?.target?.id && e.target.id === 'assign'))) {
-      console.log(e, e?.target?.parentElement.id)
 
-      return
-    }
-    setOpen(false)
-  };
 
   let isCompareMode = tabValue === 1
   return (
@@ -106,7 +98,22 @@ function MainTab({ toggleExpand, expand,
 
         display={'flex'} justifyContent={'center'} gridGap={'32px'}>
         <Tabs value={tabValue} onChange={(e, value) => {
+
+          if (tabValue === 1) {
+            dispatch(setWorkplanAllFilter({
+              isCompareMode: false
+            }
+            ))
+          }
           setTabValue(value)
+
+          setExpand(true)
+
+          setTimeout(() => {
+            setActiveTab(value === 0 ? 'where' : 'where1');
+          }, 200);
+
+
         }} >
           <Tab label={'Workplan'} color='black' />
           <Tab label={'Compare'} color='black' />
@@ -121,7 +128,7 @@ function MainTab({ toggleExpand, expand,
         <Box display={'flex'} justifyContent={'center'} alignItems={'center'} mt={'33px'} gap={'25px'}>
           {isCompareMode ?
 
-            <Filter
+            <Compare
               activeTab={activeTab} setActiveTab={setActiveTab}
               handleFilter={handleFilter}
               expand={expand} toggleExpand={toggleExpand}

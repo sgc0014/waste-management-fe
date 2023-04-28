@@ -26,6 +26,7 @@ import {
 } from '../Redux/Action/workplanAction';
 import { ReactComponent as WorkplanBtn } from '../assets/images/workplanBtn.svg';
 import FavoriteButton from './FavoriteButton';
+import SaveWorkplan from './SaveWorkplan';
 
 const Typography1 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== 'isFavorite'
@@ -46,7 +47,7 @@ const Typo5 = styled(Typography, {
   fontWeight: 400,
   lineHeight: '18.75px'
 }));
-function Assign({ customPopper, saveWorkplan = false }) {
+function Assign({ customPopper, saveWorkplan = false, previewScreen = false }) {
   const dispatch = useDispatch();
   const {
     is_active,
@@ -64,6 +65,8 @@ function Assign({ customPopper, saveWorkplan = false }) {
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [tabValue, setTabValue] = React.useState(0);
+  const [openNameModal, setOpenNameModal] = React.useState(false);
+
 
   const handleClickAssign = (event) => {
     setAnchorEl(event.currentTarget);
@@ -114,15 +117,10 @@ function Assign({ customPopper, saveWorkplan = false }) {
     }
     setOpen(false);
   };
-  {
-    console.log('drivers', drivers, (drivers
-      ? driverList.filter((el) =>
-        drivers?.includes(String(el?.id))
-      )
-      : []) ?? [])
-  }
+
   return (
     <div>
+      <SaveWorkplan handleSaveWorkplan={handleSaveWorkplan} setOpen={setOpenNameModal} open={openNameModal} />
       <FavoriteButton
         id={'assign'}
         onClick={handleClickAssign}
@@ -463,7 +461,7 @@ function Assign({ customPopper, saveWorkplan = false }) {
                   )}
                   <Box pt={'10px'}>
                     <Button
-                      onClick={() => handleSaveWorkplan('assign')}
+                      onClick={() => previewScreen ? setOpenNameModal(true) : handleSaveWorkplan('assign')}
                       color={'info'}
                       variant={'contained'}
                     >
