@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 import { ToastContainer, toast } from 'react-toastify';
 import SaveWorkplanModal from '../../../../Components/SaveWorkplan';
-import { saveWorkplanSave } from '../../../../Redux/Action/workplanAction';
+import { saveWorkplanSave, setWorkplanAllFilter } from '../../../../Redux/Action/workplanAction';
 import Filter from './components/workplan';
 import Compare from './components/compare';
 
@@ -98,11 +98,21 @@ function MainTab({ toggleExpand, expand,
 
         display={'flex'} justifyContent={'center'} gridGap={'32px'}>
         <Tabs value={tabValue} onChange={(e, value) => {
+
+          if (tabValue === 1) {
+            dispatch(setWorkplanAllFilter({
+              isCompareMode: false
+            }
+            ))
+          }
           setTabValue(value)
+
           setExpand(true)
+
           setTimeout(() => {
             setActiveTab(value === 0 ? 'where' : 'where1');
           }, 200);
+
 
         }} >
           <Tab label={'Workplan'} color='black' />
