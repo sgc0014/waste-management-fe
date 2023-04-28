@@ -322,10 +322,10 @@ export const filterQueryParams = (
   let currentURL =
     window &&
     window.location.protocol +
-      '//' +
-      window.location.host +
-      window.location.pathname +
-      `?${queryString}`;
+    '//' +
+    window.location.host +
+    window.location.pathname +
+    `?${queryString}`;
   if (!noQuery) {
     //update query
     window.history.pushState({ path: currentURL }, '', currentURL);
@@ -341,8 +341,8 @@ export const filterQueryParams = (
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
     : !!vechiles.length
-    ? vechiles.reduce((f, s) => `${f}','${s}`)
-    : undefined;
+      ? vechiles.reduce((f, s) => `${f}','${s}`)
+      : undefined;
   console.log('finalVechile', finalVechile, vechiles, selectedVechile);
 
   const params = {
@@ -432,8 +432,8 @@ export const filterStart = (address) => async (dispatch, getState) => {
     const filteredCity =
       !!filterState?.selectedCity.length && filterState?.cityData.length
         ? _.filter(filterState?.cityData, (el) =>
-            filterState?.selectedCity.includes(el?.name)
-          )
+          filterState?.selectedCity.includes(el?.name)
+        )
         : [];
     const cityPolygon = !!filteredCity.length
       ? filteredCity.map((data) => data?.city_coordinates)
@@ -499,6 +499,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
       const { data } = await axios.post(`api/work_plan/assign_drivers_to_work_plan/${workplanData?._id}`, {
         "drivers_ids": workplanData?.drivers && !!workplanData?.drivers.length ? workplanData?.drivers.map(el => String(el)) : [],
         is_active: type,
+        driver: workplanData?.driver ? Number(workplanData?.driver) : undefined
       })
       console.log('driverData', data)
       dispatch(assignWorkplanSuccess(data))
@@ -507,6 +508,8 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
       const { data } = await axios.post(`api/work_plan/assign_vehicles_to_work_plan/${workplanData?._id}`, {
         "vehicles_ids": workplanData?.assignedVechile && !!workplanData?.assignedVechile.length ? workplanData?.assignedVechile.map(el => String(el)) : [],
         is_active: type,
+        vechile: workplanData?.vechile ? Number(workplanData?.vechile) : undefined
+
       })
       console.log('driverData', data)
 

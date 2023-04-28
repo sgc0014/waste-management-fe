@@ -66,13 +66,13 @@ const MeasuresComponent = ({
 
   };
   const handleRemoveVechile = (option, showOnlyName) => {
-    
-      dispatch(
-        setWorkplanFilter({
-          name: showOnlyName,
-          value: filterState[showOnlyName].filter((el) => el !== option)
-        })
-      );
+
+    dispatch(
+      setWorkplanFilter({
+        name: showOnlyName,
+        value: filterState[showOnlyName].filter((el) => el !== option)
+      })
+    );
 
   };
 
@@ -154,7 +154,7 @@ const MeasuresComponent = ({
 
 
   return (
-    <Box maxHeight={'320px'} overflow={'auto'} pr={'12px'}>
+    <Box pr={'12px'}>
       <ResetButton handleReset={handleReset} />
       <Box display={'flex'} flexDirection={'column'}>
         <CollapseList
