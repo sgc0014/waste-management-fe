@@ -141,7 +141,7 @@ const CollapseList = ({
             flexDirection={"column"}
             overflow={"auto"}
             key={filtered.length}
-            maxHeight={'250px'}
+            maxHeight={'270px'}
           >
             {console.log(filtered)}
             {filtered
