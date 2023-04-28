@@ -401,6 +401,8 @@ const WorkplanSection = ({ workplan,
   const id = open ? 'simple-popper' : undefined;
 
   const handleSubmit = () => {
+    setAnchorEl(null)
+
     dispatch(assignWorkplanSave({
       drivers: driver, assignedVechile, _id: workplan?._id,
       driver: driver && !!driver.length ? driver[0] : undefined,
