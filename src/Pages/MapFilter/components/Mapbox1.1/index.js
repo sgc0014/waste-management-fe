@@ -1458,7 +1458,7 @@ export default function Index() {
 
                   {
                     newVechiles &&
-                    newVechiles?.filter(el => el?.latitude && el?.show).map((mark) => {
+                    newVechiles?.filter(el => el?.latitude && el?.show && el?.online).map((mark) => {
 
                       return (
                         <VechileMarker
@@ -1475,7 +1475,7 @@ export default function Index() {
                     })
                   }
                   {containersList &&
-                    containersList?.filter(el => (el?.show && el?.online)).map((mark) => {
+                    containersList?.filter(el => (el?.show)).map((mark) => {
                       return (
                         <ContainerMarker
                           lat={mark?.latitude}

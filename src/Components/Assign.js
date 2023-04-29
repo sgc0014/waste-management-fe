@@ -87,10 +87,8 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false }) {
         dispatch(
           assignWorkplanSave(
             {
-              drivers: data?.finalDrivers,
-              assignedVechile: data?.finalVehicle,
-              id: data?.id,
-              driver: data?.finalDrivers && !!data?.finalDrivers.length ? data?.finalDrivers[0] : undefined,
+              drivers: data?.finalDrivers.map(el => el?.id), assignedVechile: assignedVechile, id: data?.id,
+              driver: data?.finalDrivers && !!data?.finalDrivers.length ? data?.finalDrivers[0]?.id : undefined,
               vechile: data?.finalVehicle && !!data?.finalVehicle.length ? data?.finalVehicle[0] : undefined,
             },
             is_active,
@@ -107,9 +105,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false }) {
       dispatch(
         assignWorkplanSave(
           {
-            drivers: drivers.map(el => el?.id),
-            assignedVechile: assignedVechile,
-            id: selectedWorkplan?.id,
+            drivers: drivers.map(el => el?.id), assignedVechile: assignedVechile, id: selectedWorkplan?.id,
             driver: drivers && !!drivers.length ? drivers[0]?.id : undefined,
             vechile: assignedVechile && !!assignedVechile.length ? assignedVechile[0] : undefined,
           },
