@@ -733,7 +733,7 @@ export const executeWorkplanSave = (id, cb) => async (dispatch, getState) => {
         cb()
       }
     } else {
-      toast.error("Diver not assigned.")
+      toast.error("Workplan saved but not executed as Diver not assigned.")
       dispatch(executeWorkplanFail("Diver not assigned."))
 
     }
