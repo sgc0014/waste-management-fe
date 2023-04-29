@@ -212,6 +212,7 @@ const workplanReducer = (state = initialState, action) => {
         ...state,
         loading: false,
         workplanList: updatedWorkplan,
+        selectedWorkplan: action?.payload
       };
 
     case EXECUTE_WORKPLAN_SUCCESS:
