@@ -21,15 +21,15 @@ function Header({
   selectedVechile,
   selectedMeasures,
   selectedWorkplan,
-  
+
 }) {
-  const { driverList,vechileList } = useSelector(state => state.workplanReducer)
+  const { driverList, vechileList, driversData } = useSelector(state => state.workplanReducer)
   const [selectedValue, setSelectedValue] = useState('Planned');
 
   const handleChange = (event) => {
     setSelectedValue(event.target.value);
   };
-  const selectedDrivers = driverList?.find(el => String(el?.id) === selectedWorkplan?.driver)
+  const selectedDrivers = driversData && !!driversData.length ? driversData?.find(el => (el?.id) === selectedWorkplan?.driver) : driverList?.find(el => (el?.id) === selectedWorkplan?.driver)
 
   return (
     <Grid

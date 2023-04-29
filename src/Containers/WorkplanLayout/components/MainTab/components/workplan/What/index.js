@@ -92,6 +92,8 @@ function What({
       previewWorkplan: false
     }))
     handleReset()
+    toggleExpand()
+
 
   }
   return (

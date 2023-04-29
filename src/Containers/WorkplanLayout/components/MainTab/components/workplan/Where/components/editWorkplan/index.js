@@ -102,7 +102,7 @@ function EditWorkplan({ toggleExpand }) {
   const handleClickExecute = () => {
     dispatch(saveWorkplanSave(() => {
 
-      dispatch(executeWorkplanSave(selectedWorkplan?._id, () => {
+      dispatch(executeWorkplanSave(selectedWorkplan?.id, () => {
         toast.success(
           'Workplan executed successfully'
         )

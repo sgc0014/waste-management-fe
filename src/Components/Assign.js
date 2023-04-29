@@ -77,6 +77,8 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false }) {
   const id = canBeOpen ? 'transition-popper' : undefined;
 
   const handleSaveWorkplan = () => {
+    console.log('testt==>', saveWorkplan)
+
     if (saveWorkplan) {
 
 
@@ -87,7 +89,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false }) {
             {
               drivers: data?.finalDrivers,
               assignedVechile: data?.finalVehicle,
-              _id: data?._id,
+              id: data?.id,
               driver: data?.finalDrivers && !!data?.finalDrivers.length ? data?.finalDrivers[0] : undefined,
               vechile: data?.finalVehicle && !!data?.finalVehicle.length ? data?.finalVehicle[0] : undefined,
             },
@@ -101,6 +103,23 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false }) {
 
       }))
       return
+    } else {
+      dispatch(
+        assignWorkplanSave(
+          {
+            drivers: drivers.map(el => el?.id),
+            assignedVechile: assignedVechile,
+            id: selectedWorkplan?.id,
+            driver: drivers && !!drivers.length ? drivers[0]?.id : undefined,
+            vechile: assignedVechile && !!assignedVechile.length ? assignedVechile[0] : undefined,
+          },
+          is_active,
+          () => {
+            toast.success('Workplan assigned successfully.');
+            setOpen(false);
+          }
+        )
+      );
     }
 
   };
@@ -356,11 +375,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false }) {
                               autoComplete
                               includeInputInList
                               value={
-                                (drivers
-                                  ? driverList.filter((el) =>
-                                    drivers?.includes(String(el?.id))
-                                  )
-                                  : []) ?? []
+                                drivers ?? []
                               }
                               noOptionsText="No driver"
                               multiple
@@ -369,7 +384,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false }) {
                                 dispatch(
                                   setWorkplanAllFilter({
                                     drivers: newValue
-                                      ? newValue.map((el) => String(el?.id))
+                                      ? newValue
                                       : []
                                   })
                                 );

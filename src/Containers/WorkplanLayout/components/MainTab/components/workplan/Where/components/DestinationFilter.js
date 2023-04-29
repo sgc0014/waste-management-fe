@@ -281,10 +281,11 @@ const FavoriteSection = () => {
 
 
   const handleDelete = (favorite) => {
-    dispatch(workplanDashboardDelete(favorite?._id))
+    dispatch(workplanDashboardDelete(favorite?.id))
   }
   const selectFavorite = (favorite) => {
-    if (selectedWorkplan && selectedWorkplan?._id === favorite?._id) {
+    console.log('favorite', favorite, selectedWorkplan)
+    if (selectedWorkplan && selectedWorkplan?.id === favorite?.id) {
 
       dispatch(onSelectWorkplan(null))
 
@@ -300,16 +301,23 @@ const FavoriteSection = () => {
         editWorkplan: null
 
       }))
-      dispatch(onSelectWorkplan(favorite?._id, router))
+      dispatch(onSelectWorkplan(favorite?.id, router))
 
     }
   }
   const checkIfSelected = (favorite) => {
-    return favorite?._id === selectedWorkplan?._id
+    return favorite?.id === selectedWorkplan?.id
   }
 
   useEffect(() => {
     if (selectedWorkplan) {
+
+      const finalDayWeekMonth = selectedWorkplan?.day_week_month && !!selectedWorkplan?.day_week_month.length ?
+        JSON.parse(selectedWorkplan?.day_week_month).map(el => {
+          // "'Sunday'" => 'Sunday'
+          return el.replace(/^'|'$/g, "");
+
+        }) : ['Sunday']
       dispatch(setWorkplanAllFilter({
         selectedCity: (selectedWorkplan?.city_list ? selectedWorkplan?.city_list.split(',') : []) ?? [],
         selectedZone: (selectedWorkplan?.zone_list
@@ -318,16 +326,16 @@ const FavoriteSection = () => {
         selectedLocation: (selectedWorkplan?.location_list ? selectedWorkplan?.location_list.split(',') : []) ?? [],
         selectedContainers: (selectedWorkplan?.container_id ? selectedWorkplan?.container_id.split(',') : []) ?? [],
         selectedVehicle: (selectedWorkplan?.selectedVehicle ? selectedWorkplan?.selectedVehicle.split(',') : []) ?? [],
-        "start_date": selectedWorkplan?.start_date ?? moment().format('YYYY-MM-DD'),
+        "start_date": selectedWorkplan?.start_date.split('T')[0] ?? moment().format('YYYY-MM-DD'),
         "start_time": {
-          hours: selectedWorkplan.start_time?.split(':')[0] ?? '12',
-          minutes: selectedWorkplan.start_time?.split(':')[1] ?? '00',
+          hours: selectedWorkplan.start_time?.split('T')[1]?.split(':')[0] ?? '12',
+          minutes: selectedWorkplan.start_time?.split('T')[1]?.split(':')[1] ?? '00',
           type: selectedWorkplan.start_time_type ?? 'am',
 
         },
         "repeat": selectedWorkplan?.repeat ?? 'daily',
         "period": selectedWorkplan?.period ?? 3,
-        "day_week_month": selectedWorkplan?.day_week_month ?? ['Sunday'],
+        "day_week_month": finalDayWeekMonth ?? ['Sunday'],
         "containers_quote": (selectedWorkplan?.containers_quote ? Number(selectedWorkplan?.containers_quote) : 0) ?? 0,
         "name": selectedWorkplan?.name ?? 'Workplan ' + workplanList.length,
         "type": selectedWorkplan?.type ?? "container",
@@ -338,8 +346,10 @@ const FavoriteSection = () => {
         "disposal_zone": (selectedWorkplan?.disposal_zone
           ? selectedWorkplan?.disposal_zone
             .split(',') : []) ?? [],
-        "driver": selectedWorkplan?.driver ?? null,
-        "drivers": selectedWorkplan?.drivers_ids ?? null,
+        "driver": selectedWorkplan?.driver_id ?? null,
+        "drivers": selectedWorkplan?.drivers ?? null,
+        "vehicles": selectedWorkplan?.vehicles ?? null,
+        driversData: selectedWorkplan?.drivers,
         custom_full_alarm: (selectedWorkplan?.custom_full_alarm && selectedWorkplan?.custom_full_alarm) ? Number(selectedWorkplan?.custom_full_alarm) : null,
         "container_alarm": (selectedWorkplan?.container_alarm ? selectedWorkplan?.container_alarm.split(',').map(el => {
           //" 'test' " ==> 'test'
@@ -365,7 +375,6 @@ const FavoriteSection = () => {
           overflow: 'auto'
         }}
       >
-        {console.log('filteredFavoriteList', filteredFavoriteList)}
         {filteredFavoriteList && filteredFavoriteList.map(favorite => (
           <WorkplanSection workplan={favorite} dispatch={dispatch} checkIfSelected={checkIfSelected} selectFavorite={selectFavorite} handleDelete={handleDelete} driverList={driverList} vechiles={vechiles} />
         ))}
@@ -387,11 +396,12 @@ const WorkplanSection = ({ workplan,
 
   useEffect(() => {
     if (workplan) {
-      setDriver(workplan?.drivers_ids)
-      setAssignedVechile(workplan?.vehicles_ids)
+      setDriver(workplan?.drivers)
+      setAssignedVechile(workplan?.vehicles.map(el => el?.licence_plate))
 
     }
   }, [workplan])
+  console.log('driver', driver, workplan?.name)
 
   const handleClickAssign = (event) => {
     setAnchorEl(anchorEl ? null : event.currentTarget);
@@ -404,8 +414,8 @@ const WorkplanSection = ({ workplan,
     setAnchorEl(null)
 
     dispatch(assignWorkplanSave({
-      drivers: driver, assignedVechile, _id: workplan?._id,
-      driver: driver && !!driver.length ? driver[0] : undefined,
+      drivers: driver.map(el => el?.id), assignedVechile: assignedVechile, id: workplan?.id,
+      driver: driver && !!driver.length ? driver[0]?.id : undefined,
       vechile: assignedVechile && !!assignedVechile.length ? assignedVechile[0] : undefined,
     }, assigntype, () => {
       setAnchorEl(null)
@@ -515,12 +525,12 @@ const WorkplanSection = ({ workplan,
                     options={driverList}
                     autoComplete
                     includeInputInList
-                    value={(driver ? driverList.filter(el => driver?.includes(String(el?.id))) : []) ?? []}
+                    value={driver ?? []}
                     noOptionsText="No driver"
                     multiple
                     onChange={(event, newValue) => {
-
-                      setDriver(newValue ? newValue.map(el => String(el?.id)) : [])
+                      console.log(newValue)
+                      setDriver(newValue ? newValue : [])
 
                     }}
 
