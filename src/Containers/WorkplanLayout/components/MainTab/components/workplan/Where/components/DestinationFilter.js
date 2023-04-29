@@ -291,14 +291,18 @@ const FavoriteSection = () => {
 
       dispatch(setWorkplanAllFilter({
         showWorkplanRoute: false,
-        editWorkplan: null
+        editWorkplan: null,
+        previewWorkplan: false
+
 
       }))
       dispatch(resetWorkplanFilter())
     } else {
       dispatch(setWorkplanAllFilter({
         showWorkplanRoute: true,
-        editWorkplan: null
+        editWorkplan: null,
+        previewWorkplan: false
+
 
       }))
       dispatch(onSelectWorkplan(favorite?.id, router))
