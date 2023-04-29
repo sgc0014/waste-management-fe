@@ -103,6 +103,23 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false }) {
 
       }))
       return
+    } else {
+      dispatch(
+        assignWorkplanSave(
+          {
+            drivers: drivers.map(el => el?.id),
+            assignedVechile: assignedVechile,
+            id: selectedWorkplan?.id,
+            driver: drivers && !!drivers.length ? drivers[0]?.id : undefined,
+            vechile: assignedVechile && !!assignedVechile.length ? assignedVechile[0] : undefined,
+          },
+          is_active,
+          () => {
+            toast.success('Workplan assigned successfully.');
+            setOpen(false);
+          }
+        )
+      );
     }
 
   };
@@ -358,11 +375,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false }) {
                               autoComplete
                               includeInputInList
                               value={
-                                (drivers
-                                  ? driverList.filter((el) =>
-                                    drivers?.includes((el?.id))
-                                  )
-                                  : []) ?? []
+                                drivers ?? []
                               }
                               noOptionsText="No driver"
                               multiple
@@ -371,7 +384,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false }) {
                                 dispatch(
                                   setWorkplanAllFilter({
                                     drivers: newValue
-                                      ? newValue.map((el) => (el?.id))
+                                      ? newValue
                                       : []
                                   })
                                 );

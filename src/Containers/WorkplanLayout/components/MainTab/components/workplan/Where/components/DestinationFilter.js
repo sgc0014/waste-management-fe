@@ -347,7 +347,9 @@ const FavoriteSection = () => {
           ? selectedWorkplan?.disposal_zone
             .split(',') : []) ?? [],
         "driver": selectedWorkplan?.driver_id ?? null,
-        "drivers": selectedWorkplan?.drivers_ids ?? null,
+        "drivers": selectedWorkplan?.drivers ?? null,
+        "vehicles": selectedWorkplan?.vehicles ?? null,
+        driversData: selectedWorkplan?.drivers,
         custom_full_alarm: (selectedWorkplan?.custom_full_alarm && selectedWorkplan?.custom_full_alarm) ? Number(selectedWorkplan?.custom_full_alarm) : null,
         "container_alarm": (selectedWorkplan?.container_alarm ? selectedWorkplan?.container_alarm.split(',').map(el => {
           //" 'test' " ==> 'test'
@@ -373,7 +375,6 @@ const FavoriteSection = () => {
           overflow: 'auto'
         }}
       >
-        {console.log('filteredFavoriteList', filteredFavoriteList)}
         {filteredFavoriteList && filteredFavoriteList.map(favorite => (
           <WorkplanSection workplan={favorite} dispatch={dispatch} checkIfSelected={checkIfSelected} selectFavorite={selectFavorite} handleDelete={handleDelete} driverList={driverList} vechiles={vechiles} />
         ))}
@@ -395,11 +396,12 @@ const WorkplanSection = ({ workplan,
 
   useEffect(() => {
     if (workplan) {
-      setDriver(workplan?.drivers_ids)
-      setAssignedVechile(workplan?.vehicles_ids)
+      setDriver(workplan?.drivers)
+      setAssignedVechile(workplan?.vehicles.map(el => el?.licence_plate))
 
     }
   }, [workplan])
+  console.log('driver', driver, workplan?.name)
 
   const handleClickAssign = (event) => {
     setAnchorEl(anchorEl ? null : event.currentTarget);
@@ -412,8 +414,8 @@ const WorkplanSection = ({ workplan,
     setAnchorEl(null)
 
     dispatch(assignWorkplanSave({
-      drivers: driver, assignedVechile, id: workplan?.id,
-      driver: driver && !!driver.length ? driver[0] : undefined,
+      drivers: driver.map(el => el?.id), assignedVechile: assignedVechile, id: workplan?.id,
+      driver: driver && !!driver.length ? driver[0]?.id : undefined,
       vechile: assignedVechile && !!assignedVechile.length ? assignedVechile[0] : undefined,
     }, assigntype, () => {
       setAnchorEl(null)
@@ -523,12 +525,12 @@ const WorkplanSection = ({ workplan,
                     options={driverList}
                     autoComplete
                     includeInputInList
-                    value={(driver ? driverList.filter(el => driver?.includes(String(el?.id))) : []) ?? []}
+                    value={driver ?? []}
                     noOptionsText="No driver"
                     multiple
                     onChange={(event, newValue) => {
-
-                      setDriver(newValue ? newValue.map(el => String(el?.id)) : [])
+                      console.log(newValue)
+                      setDriver(newValue ? newValue : [])
 
                     }}
 

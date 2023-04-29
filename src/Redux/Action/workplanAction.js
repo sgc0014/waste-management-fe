@@ -504,15 +504,14 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
         driver_id: workplanData?.driver ? Number(workplanData?.driver) : undefined,
         drivers_ids_remove: []
       })
-      console.log('driverData', data)
-      dispatch(assignWorkplanSuccess(data))
+      dispatch(assignWorkplanSuccess({ ...data, drivers: data.drivers, driversData: data.drivers }))
 
     } else {
       const { data } = await axios.post(`api/work_plan/assign_vehicles_to_work_plan/${workplanData?.id}`, {
-        "vehicles_ids": workplanData?.assignedVechile && !!workplanData?.assignedVechile.length ? workplanData?.assignedVechile.map(el => Number(el)) : [],
+        "vehicles_ids": workplanData?.assignedVechile && !!workplanData?.assignedVechile.length ? workplanData?.assignedVechile.map(el => (el)) : [],
         is_active: type,
-        vehicle_id: workplanData?.vechile ? Number(workplanData?.vechile) : undefined,
-        drivers_ids_remove: []
+        plate_id: workplanData?.vechile ? (workplanData?.vechile) : undefined,
+        vehicles_ids_remove: []
 
 
       })

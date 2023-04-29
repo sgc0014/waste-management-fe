@@ -1524,7 +1524,7 @@ export const favoriteDashboard =
 
         let body = {};
         let edit = false;
-        body['user_id'] = `${authState?.AuthData?.user_id}` ?? undefined;
+        body['user_id'] = authState?.AuthData?.user_id ?? undefined;
         body['email'] = authState?.AuthData?.email
         if (filterState?.selectedDate
         ) {
