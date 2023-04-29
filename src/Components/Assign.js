@@ -77,6 +77,8 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false }) {
   const id = canBeOpen ? 'transition-popper' : undefined;
 
   const handleSaveWorkplan = () => {
+    console.log('testt==>', saveWorkplan)
+
     if (saveWorkplan) {
 
 
@@ -87,7 +89,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false }) {
             {
               drivers: data?.finalDrivers,
               assignedVechile: data?.finalVehicle,
-              _id: data?._id,
+              id: data?.id,
               driver: data?.finalDrivers && !!data?.finalDrivers.length ? data?.finalDrivers[0] : undefined,
               vechile: data?.finalVehicle && !!data?.finalVehicle.length ? data?.finalVehicle[0] : undefined,
             },
@@ -358,7 +360,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false }) {
                               value={
                                 (drivers
                                   ? driverList.filter((el) =>
-                                    drivers?.includes(String(el?.id))
+                                    drivers?.includes((el?.id))
                                   )
                                   : []) ?? []
                               }
@@ -369,7 +371,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false }) {
                                 dispatch(
                                   setWorkplanAllFilter({
                                     drivers: newValue
-                                      ? newValue.map((el) => String(el?.id))
+                                      ? newValue.map((el) => (el?.id))
                                       : []
                                   })
                                 );

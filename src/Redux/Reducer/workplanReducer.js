@@ -202,7 +202,7 @@ const workplanReducer = (state = initialState, action) => {
     case ASSIGN_WORKPLAN_SUCCESS:
       let updatedWorkplan = state.workplanList
       updatedWorkplan = updatedWorkplan.map(elem => {
-        if (elem?._id === action?.payload?._id) {
+        if (elem?.id === action?.payload?.id) {
           return action?.payload
         }
         return elem
@@ -248,7 +248,7 @@ const workplanReducer = (state = initialState, action) => {
       let finalWorkplan = state.workplanList
       if (action.payload?.edit) {
         finalWorkplan = finalWorkplan.map(elem => {
-          if (elem?._id === action?.payload?._id) {
+          if (elem?.id === action?.payload?.id) {
             return action?.payload
           }
           return elem
@@ -285,12 +285,12 @@ const workplanReducer = (state = initialState, action) => {
       return {
         ...state,
         loading: false,
-        workplanList: state.workplanList.filter((elem) => elem?._id !== action.payload),
-        selectedWorkplan: action.payload === state.favorite?._id ? null : state?.favorite,
+        workplanList: state.workplanList.filter((elem) => elem?.id !== action.payload),
+        selectedWorkplan: action.payload === state.favorite?.id ? null : state?.favorite,
 
       };
     case SELECT_WORKPLAN:
-      const selected = state.workplanList.find(el => el?._id === action.payload.id)
+      const selected = state.workplanList.find(el => el?.id === action.payload.id)
       return {
         ...state,
         selectedWorkplan:

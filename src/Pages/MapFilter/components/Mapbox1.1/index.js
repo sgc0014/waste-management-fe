@@ -143,7 +143,7 @@ const CustomMarker = (props) => {
   );
 };
 const ContainerMarker = (props) => {
-  const { lat, lng, data, handleClickContainer, selectedContainer, workplanList, handleSaveExecuteNow, handleSaveExecuteNext, clusterer } = props;
+  const { lat, lng, data, handleClickContainer, selectedContainer, workplanList, handleSaveExecuteNow, handleSaveExecuteNext, } = props;
 
   const [selectedWorkplan, setSelectedWorkplan] = React.useState(null)
   const [showDetail, setShowDetail] = React.useState(null)
@@ -168,6 +168,8 @@ const ContainerMarker = (props) => {
   
 
   `
+  console.log(' showDetail', showDetail);
+
   const handleClick = (e) => {
     console.log(' click', e);
 
@@ -185,7 +187,6 @@ const ContainerMarker = (props) => {
       }
       }
       onClick={handleClick}
-      clusterer={clusterer}
     >
       {selectedContainer === data?.container_id &&
         <InfoWindowF
@@ -198,7 +199,7 @@ const ContainerMarker = (props) => {
           {showDetail ?
             <Box textAlign={'start'}>
               <Typography sx={{ fontSize: '15px', fontWeight: 400 }} variant='h5'>Add <Typography style={{ cursor: 'pointer' }} onClick={() => {
-                setShowDetail(selectedContainer)
+                setShowDetail(null)
               }} component="span" color="purple"> {selectedContainer}</Typography> <br /> to workplan </Typography>
               <Box textAlign="left" mt={'10px'}>
                 <Box pb={'5px'}>
@@ -244,7 +245,7 @@ const ContainerMarker = (props) => {
                     style={{ cursor: 'pointer' }}
                     color={'purple'}
                     onClick={() => {
-                      setShowDetail(null)
+                      setShowDetail(selectedContainer)
                     }}
                   >
                     {data?.IMEI}
@@ -263,7 +264,8 @@ const ContainerMarker = (props) => {
                       fontSize={'medium'}
                       fontWeight={'400'}
                     >
-                      Surface 660L
+                      {data?.CONTAINER_TYPE ?? '-'}
+
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
@@ -1472,36 +1474,21 @@ export default function Index() {
                       );
                     })
                   }
-                  <MarkerClusterer
-                    minimumClusterSize={5}
-                    gridSize={80}
-                    maxZoom={30}
-                    zoomOnClick={true}
-
-                  >
-
-                    {/* Child components, such as markers, info windows, etc. */}
-                    {
-                      (clusterer) => {
-                        containersList &&
-                          containersList?.filter(el => el?.show).map((mark) => {
-                            return (
-                              <ContainerMarker
-                                lat={mark?.latitude}
-                                lng={mark?.longitude}
-                                data={mark}
-                                handleClickContainer={handleClickContainer}
-                                selectedContainer={selectedContainer}
-                                workplanList={workplanList}
-                                handleSaveExecuteNow={handleSaveExecuteNow}
-                                handleSaveExecuteNext={handleSaveExecuteNext}
-                                clusterer={clusterer}
-                              />
-                            );
-                          })
-                      }
-                    }
-                  </MarkerClusterer>
+                  {containersList &&
+                    containersList?.filter(el => el?.show).map((mark) => {
+                      return (
+                        <ContainerMarker
+                          lat={mark?.latitude}
+                          lng={mark?.longitude}
+                          data={mark}
+                          handleClickContainer={handleClickContainer}
+                          selectedContainer={selectedContainer}
+                          workplanList={workplanList}
+                          handleSaveExecuteNow={handleSaveExecuteNow}
+                          handleSaveExecuteNext={handleSaveExecuteNext}
+                        />
+                      );
+                    })}
                 </>
 
           }

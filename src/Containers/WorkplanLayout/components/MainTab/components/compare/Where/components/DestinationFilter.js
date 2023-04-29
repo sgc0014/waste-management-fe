@@ -182,10 +182,11 @@ const FavoriteSection = () => {
 
 
   const handleDelete = (favorite) => {
-    dispatch(workplanDashboardDelete(favorite?._id))
+    dispatch(workplanDashboardDelete(favorite?.id))
   }
   const selectFavorite = (favorite) => {
-    if (selectedWorkplan && selectedWorkplan?._id === favorite?._id) {
+    console.log('favorite', favorite)
+    if (selectedWorkplan && selectedWorkplan?.id === favorite?.id) {
 
       dispatch(onSelectWorkplan(null))
 
@@ -201,12 +202,12 @@ const FavoriteSection = () => {
         editWorkplan: null
 
       }))
-      dispatch(onSelectWorkplan(favorite?._id, router))
+      dispatch(onSelectWorkplan(favorite?.id, router))
 
     }
   }
   const checkIfSelected = (favorite) => {
-    return favorite?._id === selectedWorkplan?._id
+    return favorite?.id === selectedWorkplan?.id
   }
 
   useEffect(() => {
@@ -303,7 +304,7 @@ const WorkplanSection = ({ workplan,
 
   const handleSubmit = () => {
     dispatch(assignWorkplanSave({
-      drivers: driver, assignedVechile, _id: workplan?._id,
+      drivers: driver, assignedVechile, id: workplan?.id,
       driver: driver && !!driver.length ? driver[0] : undefined,
       vechile: assignedVechile && !!assignedVechile.length ? assignedVechile[0] : undefined,
     }, assigntype, () => {
