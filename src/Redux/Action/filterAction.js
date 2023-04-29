@@ -398,7 +398,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
   } = filterState;
 
   let queryParams = ({
-    id: favorite ? favorite?._id : undefined,
+    id: favorite ? favorite?.id : undefined,
     selectedZone: !!selectedZone.length ? selectedZone.join(':') : undefined,
     selectedCity: !!selectedCity.length ? selectedCity.join(':') : undefined,
     selectedVechile: !!selectedVechile.length ? selectedVechile.join(':') : undefined,
@@ -593,7 +593,7 @@ export const containerFilterQueryParams = (authState, filterState, noQuery = fal
   } = filterState;
 
   let queryParams = ({
-    id: favorite ? favorite?._id : undefined,
+    id: favorite ? favorite?.id : undefined,
     selectedZone: !!selectedZone.length ? selectedZone.join(':') : undefined,
     selectedCity: !!selectedCity.length ? selectedCity.join(':') : undefined,
     selectedVechile: !!selectedVechile.length ? selectedVechile.join(':') : undefined,
@@ -1576,7 +1576,7 @@ export const favoriteDashboard =
           }
         } else {
           edit = true
-          const { data } = await axios.put(`api/favourite_dashboard_filter/${favData.update ? favData?._id : favorite?._id}`,
+          const { data } = await axios.put(`api/favourite_dashboard_filter/${favData.update ? favData?.id : favorite?.id}`,
             {
               name: body?.dashboard_name ?? body?.power_filter_name,
               value: body?.dashboard_value ?? body?.power_filter_value,
@@ -1707,8 +1707,8 @@ export const selectFavoriteStart = () => {
 export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
   const { favoriteList } = getState().filterReducer;
   dispatch(selectFavoriteStart())
-  const favorite = favoriteList.find(el => el?._id === id)
-  const favoriteIndexToSetOnDahboardTab = favoriteList.findIndex(elem => elem?._id === favorite?._id)
+  const favorite = favoriteList.find(el => el?.id === id)
+  const favoriteIndexToSetOnDahboardTab = favoriteList.findIndex(elem => elem?.id === favorite?.id)
   if (favoriteIndexToSetOnDahboardTab !== -1) {
     dispatch(setFilterTabValue(favoriteIndexToSetOnDahboardTab + 1))
 
@@ -1736,7 +1736,7 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
   const queryParams = ({
     isDynamicDate: getDataFromQuery('isDynamicDate', false, true),
     isFlexible: getDataFromQuery('isFlexible') === 'true' ? true : false,
-    id: favorite?._id,
+    id: favorite?.id,
     selectedZone: getDataFromQuery('selectedZone') ? getDataFromQuery('selectedZone') : [],
     selectedCity: getDataFromQuery('selectedCity') ? getDataFromQuery('selectedCity') : [],
     selectedVechile: getDataFromQuery('selectedVechile') ? getDataFromQuery('selectedVechile') : [],
@@ -1799,7 +1799,7 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
   );
   dispatch(setAllFilter(filteredNullValues))
 
-  dispatch(setFavorite(favorite?._id));
+  dispatch(setFavorite(favorite?.id));
   if (router) {
     if (router.pathname.includes('dashboard')) {
       dispatch(filterStart());
