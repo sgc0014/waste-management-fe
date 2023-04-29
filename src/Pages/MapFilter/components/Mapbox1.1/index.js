@@ -1475,7 +1475,7 @@ export default function Index() {
                     })
                   }
                   {containersList &&
-                    containersList?.filter(el => el?.show).map((mark) => {
+                    containersList?.filter(el => (el?.show && el?.online)).map((mark) => {
                       return (
                         <ContainerMarker
                           lat={mark?.latitude}
