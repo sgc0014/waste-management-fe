@@ -529,7 +529,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
 
   } catch (error) {
     console.log(error)
-    dispatch(saveWorkplanFail(error))
+    dispatch(assignWorkplanFail(error))
   }
 
 }

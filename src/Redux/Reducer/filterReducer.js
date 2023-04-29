@@ -639,7 +639,7 @@ const filterReducer = (state = initialState, action) => {
           return elem
         })
       } else {
-        finalFavoriteList = [...state.favoriteList, ...action.payload];
+        finalFavoriteList = [...state.favoriteList, action.payload];
       }
       return {
         ...state,
