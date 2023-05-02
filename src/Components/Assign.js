@@ -52,6 +52,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false }) {
   const {
     is_active,
     selectedWorkplan,
+    editWorkplan,
     destinations,
     assignedVechile,
     drivers,
@@ -105,7 +106,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false }) {
       dispatch(
         assignWorkplanSave(
           {
-            drivers: drivers.map(el => el?.id), assignedVechile: assignedVechile, id: selectedWorkplan?.id,
+            drivers: drivers.map(el => el?.id), assignedVechile: assignedVechile, id: selectedWorkplan?.id ?? editWorkplan?.id,
             driver: drivers && !!drivers.length ? drivers[0]?.id : undefined,
             vechile: assignedVechile && !!assignedVechile.length ? assignedVechile[0] : undefined,
           },

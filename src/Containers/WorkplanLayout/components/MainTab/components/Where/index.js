@@ -142,6 +142,8 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
               selectedLocation={selectedLocation}
               setSelectedLocation={setSelectedLocation}
               toggleExpand={toggleExpand}
+              setActiveTab={setActiveTab}
+
             />
             {/* <Box textAlign={'end'}>
                   <Button endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}>

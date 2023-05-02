@@ -89,7 +89,8 @@ function DestinationFilter({
   setSelectedZone,
   setSelectedVechile,
   setSelectedLocation,
-  toggleExpand
+  toggleExpand,
+  setActiveTab
 }) {
   const dispatch = useDispatch()
 
@@ -205,7 +206,7 @@ function DestinationFilter({
                 paddingRight: '15px'
               }}
             >
-              <FavoriteSection />
+              <FavoriteSection setActiveTab={setActiveTab} />
             </Grid>
             <Grid
               item
@@ -314,7 +315,7 @@ function DestinationFilter({
     </Grid>
   );
 }
-const FavoriteSection = () => {
+const FavoriteSection = ({ setActiveTab }) => {
   const dispatch = useDispatch()
   const router = useLocation()
   const [personName, setPersonName] = React.useState([]);
@@ -366,6 +367,7 @@ const FavoriteSection = () => {
       }))
 
     }
+    setActiveTab(null)
   }
   const editFavorite = (favorite,) => {
     dispatch(setWorkplanAllFilter({

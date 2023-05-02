@@ -45,7 +45,7 @@ function EditWorkplan({ toggleExpand }) {
 
 
   useEffect(() => {
-    if (editWorkplan) {
+    if (editWorkplan && name !== editWorkplan?.name) {
 
       const finalDayWeekMonth = editWorkplan?.day_week_month && !!editWorkplan?.day_week_month.length ?
         JSON.parse(editWorkplan?.day_week_month).map(el => {
@@ -183,7 +183,7 @@ function EditWorkplan({ toggleExpand }) {
           paddingRight: '15px'
         }}
       >
-        <SaveWorkplanModal handleSaveWorkplan={handleSaveWorkplan} open={openFavModal} setOpen={setOpenFavModal} />
+        <SaveWorkplanModal selectedWorkplan={editWorkplan} handleSaveWorkplan={handleSaveWorkplan} open={openFavModal} setOpen={setOpenFavModal} />
 
         <Box maxWidth={'1140px'} margin={'0 auto'}>
           <Box mt={'48px'} display={'flex'} alignItems={'center'} justifyContent={'space-between'} >

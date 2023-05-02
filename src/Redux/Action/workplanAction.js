@@ -606,7 +606,8 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
 
       return
     }
-    if (isEmpty(workplanState?.selectedWorkplan)) {
+    const selected = !isEmpty(workplanState?.selectedWorkplan) ? workplanState?.selectedWorkplan : !isEmpty(workplanState?.editWorkplan) ? workplanState?.editWorkplan : null
+    if (isEmpty(selected)) {
       const { data } = await axios.post(`/api/work_plan/create`, {
         user_id: authState?.AuthData?.user_id ?? undefined,
         "container_id": finalWorkplan ? finalWorkplan : undefined,
@@ -655,7 +656,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       const final_disposal_vehicle = !!workplanState?.disposal_vehicle.length
         ? workplanState?.disposal_vehicle.reduce((f, s) => `${f},${s}`)
         : undefined;
-      const { data } = await axios.put(`/api/work_plan/${workplanState?.selectedWorkplan?.id}`, {
+      const { data } = await axios.put(`/api/work_plan/${selected?.id}`, {
         user_id: authState?.AuthData?.user_id ?? undefined,
         "container_id": finalWorkplan ? finalWorkplan : undefined,
         "sensor_id": finalSensorId ? finalSensorId : undefined,
