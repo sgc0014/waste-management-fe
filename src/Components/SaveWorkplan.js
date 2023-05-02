@@ -95,7 +95,7 @@ SimpleDialog.propTypes = {
   selectedValue: PropTypes.string.isRequired
 };
 
-export default function SaveWorkplan({ type = "workplan", open, setOpen, handleSaveWorkplan }) {
+export default function SaveWorkplan({ type = "workplan", open, setOpen, handleSaveWorkplan, }) {
   const dispatch = useDispatch()
   const [favoriteName, setFavoriteName] = React.useState('');
   const { selectedWorkplan, loading, name } = useSelector(state => state.workplanReducer)

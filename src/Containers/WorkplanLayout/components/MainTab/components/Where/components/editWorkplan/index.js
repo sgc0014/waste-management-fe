@@ -1,21 +1,21 @@
 import { Box, Button, Card, Grid, IconButton, TextField, Typography, styled } from '@mui/material'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { isEmpty } from 'lodash'
 import moment from 'moment'
-import { executeWorkplanSave, saveWorkplanSave, setWorkplanAllFilter } from '../../../../../../../../../Redux/Action/workplanAction'
+import { executeWorkplanSave, resetWorkplanFilter, saveWorkplanSave, setWorkplanAllFilter } from '../../../../../../../../Redux/Action/workplanAction'
 import CustomAccordion from './components/CustomAccordion'
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
-import calSvg from '../../../../../../../../../assets/images/cal.svg'
-import StarSvg from '../../../../../../../../../assets/images/star.svg'
+import calSvg from '../../../../../../../../assets/images/cal.svg'
+import StarSvg from '../../../../../../../../assets/images/star.svg'
 
-import CustomSelect from '../../../../../../../../../Components/CustomSelect'
+import CustomSelect from '../../../../../../../../Components/CustomSelect'
 import { Add, Close, Edit, FavoriteBorder, FavoriteOutlined, Remove } from '@mui/icons-material'
-import CalendarComponent from '../../../../../../../../../Components/Calendar'
-import Assign from '../../../../../../../../../Components/Assign'
-import FavoriteButton from '../../../../../../../../../Components/FavoriteButton'
+import CalendarComponent from '../../../../../../../../Components/Calendar'
+import Assign from '../../../../../../../../Components/Assign'
+import FavoriteButton from '../../../../../../../../Components/FavoriteButton'
 import { toast } from 'react-toastify'
-import SaveWorkplanModal from '../../../../../../../../../Components/SaveWorkplan';
+import SaveWorkplanModal from '../../../../../../../../Components/SaveWorkplan';
 
 
 const Typography1 = styled(Typography, {
@@ -33,7 +33,8 @@ const Typography1 = styled(Typography, {
 }));
 
 function EditWorkplan({ toggleExpand }) {
-  const { selectedWorkplan, start_date, name } = useSelector(state => state.workplanReducer)
+  const { editWorkplan, start_date, name, workplanList } = useSelector(state => state.workplanReducer)
+
 
 
   const [checked, setChecked] = useState('where')
@@ -42,7 +43,61 @@ function EditWorkplan({ toggleExpand }) {
 
   const [active, setActive] = useState()
 
+
+  useEffect(() => {
+    if (editWorkplan) {
+
+      const finalDayWeekMonth = editWorkplan?.day_week_month && !!editWorkplan?.day_week_month.length ?
+        JSON.parse(editWorkplan?.day_week_month).map(el => {
+          // "'Sunday'" => 'Sunday'
+          return el.replace(/^'|'$/g, "");
+
+        }) : ['Sunday']
+      dispatch(setWorkplanAllFilter({
+        selectedCity: (editWorkplan?.city_list ? editWorkplan?.city_list.split(',') : []) ?? [],
+        selectedZone: (editWorkplan?.zone_list
+          ? editWorkplan?.zone_list
+            .split(',') : []) ?? [],
+        selectedLocation: (editWorkplan?.location_list ? editWorkplan?.location_list.split(',') : []) ?? [],
+        selectedContainers: (editWorkplan?.container_id ? editWorkplan?.container_id.split(',') : []) ?? [],
+        selectedVehicle: (editWorkplan?.selectedVehicle ? editWorkplan?.selectedVehicle.split(',') : []) ?? [],
+        "start_date": editWorkplan?.start_date.split('T')[0] ?? moment().format('YYYY-MM-DD'),
+        "start_time": {
+          hours: editWorkplan.start_time?.split('T')[1]?.split(':')[0] ?? '12',
+          minutes: editWorkplan.start_time?.split('T')[1]?.split(':')[1] ?? '00',
+          type: editWorkplan.start_time_type ?? 'am',
+
+        },
+        "repeat": editWorkplan?.repeat ?? 'daily',
+        "period": editWorkplan?.period ?? 3,
+        "day_week_month": finalDayWeekMonth ?? ['Sunday'],
+        "containers_quote": (editWorkplan?.containers_quote ? Number(editWorkplan?.containers_quote) : 0) ?? 0,
+        "name": editWorkplan?.name ?? 'Workplan ' + workplanList.length,
+        "type": editWorkplan?.type ?? "container",
+        "lifts_quote": (editWorkplan?.lifts_quote ? Number(editWorkplan?.lifts_quote) : 0) ?? 0,
+        "bins_quote": (editWorkplan?.bins_quote ? Number(editWorkplan?.bins_quote) : 0) ?? 0,
+        "disposal_city": (editWorkplan?.disposal_city ? editWorkplan?.disposal_city.split(',') : []) ?? [],
+        "disposal_vehicle": (editWorkplan?.disposal_vehicle ? editWorkplan?.disposal_vehicle.split(',') : []) ?? [],
+        "disposal_zone": (editWorkplan?.disposal_zone
+          ? editWorkplan?.disposal_zone
+            .split(',') : []) ?? [],
+        "driver": editWorkplan?.driver_id ?? null,
+        "activeDriver": editWorkplan?.driver ?? null,
+        "drivers": editWorkplan?.drivers ?? null,
+        "vehicles": editWorkplan?.vehicles ?? null,
+        driversData: editWorkplan?.drivers,
+        custom_full_alarm: (editWorkplan?.custom_full_alarm && editWorkplan?.custom_full_alarm) ? Number(editWorkplan?.custom_full_alarm) : null,
+        "container_alarm": (editWorkplan?.container_alarm ? editWorkplan?.container_alarm.split(',').map(el => {
+          //" 'test' " ==> 'test'
+          return el.replace(/^'|'$/g, "");
+        }) : ['FULL_ALARM']) ?? "Offline"
+
+      }))
+    }
+  }, [editWorkplan])
+
   const quitEditMode = () => {
+    dispatch(resetWorkplanFilter())
     dispatch(setWorkplanAllFilter({
       editWorkplan: null
     }))
@@ -52,41 +107,41 @@ function EditWorkplan({ toggleExpand }) {
     if (checked === 'where') {
 
       dispatch(setWorkplanAllFilter({
-        selectedCity: (selectedWorkplan?.city_list ? selectedWorkplan?.city_list.split(',') : []) ?? [],
-        selectedZone: (selectedWorkplan?.zone_list
-          ? selectedWorkplan?.zone_list
+        selectedCity: (editWorkplan?.city_list ? editWorkplan?.city_list.split(',') : []) ?? [],
+        selectedZone: (editWorkplan?.zone_list
+          ? editWorkplan?.zone_list
             .split(',') : []) ?? [],
-        selectedLocation: (selectedWorkplan?.location_list ? selectedWorkplan?.location_list.split(',') : []) ?? [],
+        selectedLocation: (editWorkplan?.location_list ? editWorkplan?.location_list.split(',') : []) ?? [],
 
 
       }))
     } else if (checked === 'when') {
       dispatch(setWorkplanAllFilter({
-        containers_quote: selectedWorkplan?.containers_quote
+        containers_quote: editWorkplan?.containers_quote
       }))
       dispatch(setWorkplanAllFilter({
-        "start_date": selectedWorkplan?.start_date ?? moment().format('YYYY-MM-DD'),
+        "start_date": editWorkplan?.start_date ?? moment().format('YYYY-MM-DD'),
         "start_time": {
-          hours: selectedWorkplan.start_time?.split(':')[0] ?? '12',
-          minutes: selectedWorkplan.start_time?.split(':')[1] ?? '00',
-          type: selectedWorkplan.start_time_type ?? 'am',
+          hours: editWorkplan.start_time?.split(':')[0] ?? '12',
+          minutes: editWorkplan.start_time?.split(':')[1] ?? '00',
+          type: editWorkplan.start_time_type ?? 'am',
 
         },
-        "repeat": selectedWorkplan?.repeat ?? 'daily',
-        "period": selectedWorkplan?.period ?? 3,
-        "day_week_month": selectedWorkplan?.day_week_month ?? 'sunday',
+        "repeat": editWorkplan?.repeat ?? 'daily',
+        "period": editWorkplan?.period ?? 3,
+        "day_week_month": editWorkplan?.day_week_month ?? 'sunday',
 
       }))
     }
     else {
 
       dispatch(setWorkplanAllFilter({
-        selectedContainers: (selectedWorkplan?.container_id ? selectedWorkplan?.container_id.split(',') : []) ?? [],
-        selectedVehicle: (selectedWorkplan?.selectedVehicle ? selectedWorkplan?.selectedVehicle.split(',') : []) ?? [],
-        "containers_quote": (selectedWorkplan?.containers_quote ? Number(selectedWorkplan?.containers_quote) : 0) ?? 0,
-        "type": selectedWorkplan?.type ?? "truck",
-        "lifts_quote": (selectedWorkplan?.lifts_quote ? Number(selectedWorkplan?.lifts_quote) : 0) ?? 0,
-        "bins_quote": (selectedWorkplan?.bins_quote ? Number(selectedWorkplan?.bins_quote) : 0) ?? 0,
+        selectedContainers: (editWorkplan?.container_id ? editWorkplan?.container_id.split(',') : []) ?? [],
+        selectedVehicle: (editWorkplan?.selectedVehicle ? editWorkplan?.selectedVehicle.split(',') : []) ?? [],
+        "containers_quote": (editWorkplan?.containers_quote ? Number(editWorkplan?.containers_quote) : 0) ?? 0,
+        "type": editWorkplan?.type ?? "truck",
+        "lifts_quote": (editWorkplan?.lifts_quote ? Number(editWorkplan?.lifts_quote) : 0) ?? 0,
+        "bins_quote": (editWorkplan?.bins_quote ? Number(editWorkplan?.bins_quote) : 0) ?? 0,
       }))
     }
   }
@@ -94,7 +149,7 @@ function EditWorkplan({ toggleExpand }) {
   const handleSaveWorkplan = (type = 'workplan') => {
     dispatch(saveWorkplanSave(() => {
       toast.success(
-        selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
+        editWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
       );
       setOpenFavModal(false)
     }))
@@ -102,7 +157,7 @@ function EditWorkplan({ toggleExpand }) {
   const handleClickExecute = () => {
     dispatch(saveWorkplanSave(() => {
 
-      dispatch(executeWorkplanSave(selectedWorkplan?.id, () => {
+      dispatch(executeWorkplanSave(editWorkplan?.id, () => {
         toast.success(
           'Workplan executed successfully'
         )
@@ -190,18 +245,18 @@ function EditWorkplan({ toggleExpand }) {
               <Box mt={'48px'} display={'flex'} gap={'11px'} alignItems={'center'}>
                 <FavoriteButton
                   sx={{}}
-                  favoriteSelected={selectedWorkplan}
+                  favoriteSelected={editWorkplan}
                   onClick={() => setOpenFavModal(true)
                   }
                   variant={'outlined'} color={'inherit'} startIcon={
-                    selectedWorkplan ? (
+                    editWorkplan ? (
                       <FavoriteOutlined fontSize="small" sx={{ fill: "#fff" }} />
                     ) : (
                       <FavoriteBorder fontSize="small" sx={{ fill: "#fff" }} />
                     )
 
                   }>
-                  <Typography1 isFavorite={selectedWorkplan}>
+                  <Typography1 isFavorite={editWorkplan}>
                     Save to My List
                   </Typography1>
                 </FavoriteButton>
@@ -349,7 +404,7 @@ export const When = () => {
 
 export const What = () => {
   const dispatch = useDispatch()
-  const { selectedWorkplan, vechiles, selectedVechile, selectedContainers, containers, bins_quote, bestRoute, containers_quote, type, containerAlarmsOptions, container_alarm } = useSelector(state => state.workplanReducer)
+  const { editWorkplan, vechiles, selectedVechile, selectedContainers, containers, bins_quote, bestRoute, containers_quote, type, containerAlarmsOptions, container_alarm } = useSelector(state => state.workplanReducer)
 
   const handleClickCity = (selectedData, type = 'city') => {
     if (type === 'selectedVechile') {
@@ -464,7 +519,7 @@ export const What = () => {
 
                   onClick={() => {
                     dispatch(setWorkplanAllFilter({
-                      bins_quote: selectedWorkplan?.bins_quote
+                      bins_quote: editWorkplan?.bins_quote
                     }))
 
                   }}
@@ -519,7 +574,7 @@ export const What = () => {
                 <Button variant='contained' color="secondary"
                   onClick={() => {
                     dispatch(setWorkplanAllFilter({
-                      containers_quote: selectedWorkplan?.containers_quote
+                      containers_quote: editWorkplan?.containers_quote
                     }))
 
                   }}
@@ -581,7 +636,7 @@ export const What = () => {
               <Button variant='contained' color="secondary"
                 onClick={() => {
                   dispatch(setWorkplanAllFilter({
-                    bestRoute: selectedWorkplan?.best_route
+                    bestRoute: editWorkplan?.best_route
                   }))
 
                 }}

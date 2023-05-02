@@ -1,4 +1,5 @@
 import {
+  Button,
   Typography as MuiTypography,
   Paper,
   styled
@@ -10,7 +11,10 @@ import { translate } from '../../../../../../../helpers/common';
 import styles from '../../../../../layout.module.css';
 import Calendar from './Calendar';
 import Wrapper from '../Wrapper';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import charger from '../../../../../../../assets/images/charger.svg'
+import { setWorkplanAllFilter } from '../../../../../../../Redux/Action/workplanAction';
+
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -48,6 +52,7 @@ function When({
 
 }) {
   const { selectedWorkplan } = useSelector(state => state.workplanReducer)
+  const dispatch = useDispatch()
 
   const anchorRef = React.useRef(null);
 
@@ -78,19 +83,51 @@ function When({
               }
             }}
             position={'relative'}
-            className={clsx(styles.normalBox1, {
+            width={'228px'}
+            className={clsx(styles.normalBox2, {
               [styles.active]: activeTab === 'when'
             })}
           >
-            <Typography1 color="black">{translate("Compare")}</Typography1>
+            <Box
+              display={'flex'}
+              gap={'15px'}
+              justifyContent='space-between'
+              alignItems={'center'}
+            >
+              <Box>
+                <Typography1 color="black">{translate("Compare")}</Typography1>
 
-            {activeTab === 'when' ? (
-              <Typography2 color="black">{'Date, Period'}</Typography2>
-            ) : (
-              <Typography2 color="black">{'Date'}</Typography2>
+                {activeTab === 'when' ? (
+                  <Typography2 color="black">{'Date, Period'}</Typography2>
+                ) : (
+                  <Typography2 color="black">{'Date'}</Typography2>
 
-            )}
+                )}
+              </Box>
+              <Box>
+                <Button
+                  sx={{
+                    borderRadius: '40px',
+                    background:
+                      'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA'
+                  }}
+                  variant='contained'
+                  onClick={() => {
+                    dispatch(setWorkplanAllFilter({
+                      isCompareMode: true
+                    }))
+                  }}
+                >
+                  <img src={charger} alt='charger' />
+                  <Typography variant={'subtitle1'} sx={{ marginLeft: '6px' }}>
+                    Show
+                  </Typography>
+                </Button>
+
+              </Box>
+            </Box>
           </Box>
+
         )}
       </Box>
       <Wrapper

@@ -85,8 +85,7 @@ function MainTab({ toggleExpand, expand,
     }))
   }
 
-
-  let isCompareMode = tabValue === 1
+  console.log('activeTab', activeTab, 'expand', expand)
   return (
     <Box
       display={'flex'}
@@ -99,24 +98,16 @@ function MainTab({ toggleExpand, expand,
         display={'flex'} justifyContent={'center'} gridGap={'32px'}>
         <Tabs value={tabValue} onChange={(e, value) => {
 
-          if (tabValue === 1) {
-            dispatch(setWorkplanAllFilter({
-              isCompareMode: false
-            }
-            ))
-          }
           setTabValue(value)
 
           setExpand(true)
+          setActiveTab('where');
 
-          setTimeout(() => {
-            setActiveTab(value === 0 ? 'where' : 'where1');
-          }, 200);
+
 
 
         }} >
-          <Tab label={'Workplan'} color='black' />
-          <Tab label={'Compare'} color='black' />
+          <Tab label={selectedWorkplan ? selectedWorkplan?.name : 'Workplan'} color='black' />
 
 
         </Tabs>
@@ -126,7 +117,7 @@ function MainTab({ toggleExpand, expand,
 
       <div role="tabpanel" >
         <Box display={'flex'} justifyContent={'center'} alignItems={'center'} mt={'33px'} gap={'25px'}>
-          {isCompareMode ?
+          {selectedWorkplan ?
 
             <Compare
               activeTab={activeTab} setActiveTab={setActiveTab}

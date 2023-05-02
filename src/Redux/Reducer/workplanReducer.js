@@ -124,7 +124,8 @@ const initialState = {
   custom_full_alarm: 0,
   assignedVechile: [],
   is_active: 'driver',
-  isCompareMode: false
+  isCompareMode: false,
+  activeDriver:null
 
 };
 
