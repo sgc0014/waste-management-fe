@@ -809,6 +809,7 @@ export const workplanDashboardDelete = (id) => async (dispatch, getState) => {
     const { data } = await axios.delete(`api/work_plan/${id}`);
 
     dispatch(workplanDashboardDeleteSuccess(id));
+    dispatch(resetWorkplanFilter(id));
   } catch (error) {
     console.log('error', error);
     dispatch(workplanDashboardDeleteFail(error));

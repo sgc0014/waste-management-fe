@@ -51,7 +51,7 @@ function When({
   stateIsDynamicDate, setStateIsDynamicDate,
 
 }) {
-  const { selectedWorkplan } = useSelector(state => state.workplanReducer)
+  const { selectedWorkplan, isCompareMode } = useSelector(state => state.workplanReducer)
   const dispatch = useDispatch()
 
   const anchorRef = React.useRef(null);
@@ -113,9 +113,17 @@ function When({
                   }}
                   variant='contained'
                   onClick={() => {
-                    dispatch(setWorkplanAllFilter({
-                      isCompareMode: true
-                    }))
+                    if (isCompareMode) {
+                      dispatch(setWorkplanAllFilter({
+                        isCompareMode: false
+                      }))
+                    } else {
+                      dispatch(setWorkplanAllFilter({
+                        isCompareMode: true
+                      }))
+                    }
+                    setActiveTab(null)
+
                   }}
                 >
                   <img src={charger} alt='charger' />
