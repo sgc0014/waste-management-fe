@@ -124,7 +124,8 @@ const initialState = {
   custom_full_alarm: 0,
   assignedVechile: [],
   is_active: 'driver',
-  isCompareMode: false
+  isCompareMode: false,
+  activeDriver: null
 
 };
 
@@ -178,7 +179,13 @@ const workplanReducer = (state = initialState, action) => {
         disposal_city: initialState.disposal_city,
         disposal_vehicle: initialState.disposal_vehicle,
         disposal_zone: initialState.disposal_zone,
-        driver: null
+        driver: null,
+        name: initialState.name,
+        container_alarm: initialState.container_alarm,
+        "activeDriver": null,
+        "drivers": null,
+        "vehicles": null,
+        driversData: [],
 
       }
     case REMOVE_WORKPLAN_FILTER_DATA:

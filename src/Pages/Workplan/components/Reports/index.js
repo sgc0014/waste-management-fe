@@ -2,6 +2,7 @@ import { Box, Button, Card, CardContent, FormControl, FormControlLabel, Radio, R
 import React from 'react'
 import SummaryWorkpanReport from './SummaryWorkplan';
 import DetailedWorkplan from './DetailedWorkplan';
+import WorkpanReportList from './workplanList';
 
 
 const StyledTypo = styled((props) => {
@@ -31,7 +32,9 @@ const StyledFormControlLabel = styled((props) => {
 
 function WorkpanReport() {
   const [value, setValue] = React.useState('summary');
+  const [workplanMode, setWorkplanMode] = React.useState(true);
 
+  console.log('workplanMode', workplanMode)
   const handleRadioChange = (event) => {
     setValue((event.target).value);
 
@@ -40,7 +43,21 @@ function WorkpanReport() {
   return (
     <Box mt={'15px'}>
       <Box display={'flex'} alignItems={'center'} gap={'10px'} >
-        <Typography fontWeight={600}>Compare &gt;</Typography>
+        {workplanMode
+
+          ?
+          <Typography fontWeight={600}>Compare &gt;</Typography>
+
+          :
+          <Button onClick={() => {
+            setWorkplanMode(true);
+          }}>
+            <Typography color={'black'} textTransform={'capitalize'} sx={{ cursor: 'pointer', }} fontWeight={600}>{'<'} Workplan 1 </Typography>
+          </Button>
+
+
+
+        }
         <FormControl>
           <RadioGroup
             row
@@ -57,13 +74,16 @@ function WorkpanReport() {
         </FormControl>
       </Box>
       <Card>
-
-        {value === 'summary' ?
-          <SummaryWorkpanReport />
-          :
-          <DetailedWorkplan />
-
+        {
+          workplanMode ?
+            <WorkpanReportList setWorkplanMode={setWorkplanMode} />
+            :
+            value === 'summary' ?
+              <SummaryWorkpanReport />
+              :
+              <DetailedWorkplan />
         }
+
 
 
       </Card >

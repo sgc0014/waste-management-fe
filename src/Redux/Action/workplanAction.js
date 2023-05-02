@@ -502,7 +502,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
         "drivers_ids": workplanData?.drivers && !!workplanData?.drivers.length ? workplanData?.drivers.map(el => Number(el)) : [],
         is_active: type,
         driver_id: workplanData?.driver ? Number(workplanData?.driver) : undefined,
-        drivers_ids_remove: []
+        drivers_ids_remove: workplanData?.removeDriverIds ?? []
       })
       dispatch(assignWorkplanSuccess({ ...data, drivers: data.drivers, driversData: data.drivers }))
 
@@ -511,7 +511,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
         "vehicles_ids": workplanData?.assignedVechile && !!workplanData?.assignedVechile.length ? workplanData?.assignedVechile.map(el => (el)) : [],
         is_active: type,
         plate_id: workplanData?.vechile ? (workplanData?.vechile) : undefined,
-        vehicles_ids_remove: []
+        vehicles_ids_remove: workplanData?.removeVechileIds ?? []
 
 
       })
@@ -606,7 +606,8 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
 
       return
     }
-    if (isEmpty(workplanState?.selectedWorkplan)) {
+    const selected = !isEmpty(workplanState?.selectedWorkplan) ? workplanState?.selectedWorkplan : !isEmpty(workplanState?.editWorkplan) ? workplanState?.editWorkplan : null
+    if (isEmpty(selected)) {
       const { data } = await axios.post(`/api/work_plan/create`, {
         user_id: authState?.AuthData?.user_id ?? undefined,
         "container_id": finalWorkplan ? finalWorkplan : undefined,
@@ -635,7 +636,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
 
       dispatch(setWorkplanAllFilter({
         showWorkplanRoute: true,
-        editWorkplan: null
+        editWorkplan: data
 
       }))
       if (cb) {
@@ -655,7 +656,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       const final_disposal_vehicle = !!workplanState?.disposal_vehicle.length
         ? workplanState?.disposal_vehicle.reduce((f, s) => `${f},${s}`)
         : undefined;
-      const { data } = await axios.put(`/api/work_plan/${workplanState?.selectedWorkplan?.id}`, {
+      const { data } = await axios.put(`/api/work_plan/${selected?.id}`, {
         user_id: authState?.AuthData?.user_id ?? undefined,
         "container_id": finalWorkplan ? finalWorkplan : undefined,
         "sensor_id": finalSensorId ? finalSensorId : undefined,
@@ -808,6 +809,7 @@ export const workplanDashboardDelete = (id) => async (dispatch, getState) => {
     const { data } = await axios.delete(`api/work_plan/${id}`);
 
     dispatch(workplanDashboardDeleteSuccess(id));
+    dispatch(resetWorkplanFilter(id));
   } catch (error) {
     console.log('error', error);
     dispatch(workplanDashboardDeleteFail(error));
@@ -832,7 +834,7 @@ export const workplanDashboardDeleteFail = () => {
   };
 };
 
-export const onSelectWorkplan = (id) => async (dispatch, getState) => {
+export const onSelectWorkplan = (id, type) => async (dispatch, getState) => {
   const { workplanList } = getState().workplanReducer;
   try {
     if (id) {
@@ -842,11 +844,19 @@ export const onSelectWorkplan = (id) => async (dispatch, getState) => {
 
         dispatch(selectWorkplan(id, data ?? []))
 
+        dispatch(setWorkplanAllFilter({
+          showWorkplanRoute: true,
+          editWorkplan: null,
+          previewWorkplan: false
+
+        }))
       }
     } else {
       dispatch(setWorkplanAllFilter({
-        selectedWorkplan: null
+        selectedWorkplan: null,
+        editWorkplan: null
       }))
+
 
     }
   } catch (error) {
@@ -855,11 +865,18 @@ export const onSelectWorkplan = (id) => async (dispatch, getState) => {
       const favorite = workplanList.find(el => el?.id === id)
       if (favorite) {
         dispatch(selectWorkplan(id, []))
+        dispatch(setWorkplanAllFilter({
+          showWorkplanRoute: true,
+          editWorkplan: null,
+          previewWorkplan: false
+
+        }))
 
       }
     } else {
       dispatch(setWorkplanAllFilter({
-        selectedWorkplan: null
+        selectedWorkplan: null,
+        editWorkplan: null
       }, []))
 
     }

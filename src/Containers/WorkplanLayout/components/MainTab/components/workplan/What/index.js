@@ -82,7 +82,8 @@ function What({
         previewWorkplan: true
       }))
     }
-    toggleExpand()
+    setActiveTab(null)
+    // toggleExpand()
 
   }
   const handleHide = () => {
@@ -92,7 +93,9 @@ function What({
       previewWorkplan: false
     }))
     handleReset()
-    toggleExpand()
+    // toggleExpand()
+    setActiveTab(null)
+
 
 
   }

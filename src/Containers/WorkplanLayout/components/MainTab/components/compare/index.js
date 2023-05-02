@@ -5,9 +5,8 @@ import { useDispatch, useSelector } from 'react-redux'
 import { useLocation } from 'react-router-dom'
 import { resetWorkplanFilter } from '../../../../../../Redux/Action/workplanAction'
 import styles from '../../../../layout.module.css'
-import What from './What'
 import When from './When'
-import Where from './Where'
+import Where from '../Where'
 
 
 function Filter({ expand, toggleExpand,
@@ -105,22 +104,6 @@ function Filter({ expand, toggleExpand,
       />
       <Divider className={styles.divider} />
 
-      <What expand={expand} toggleExpand={toggleExpand}
-        activeTab={activeTab} setActiveTab={setActiveTab}
-        handleReset={handleReset}
-        stateSelectedDate={stateSelectedDate} setStateSelectedDate={setStateSelectedDate}
-        stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
-        selectedCity={stateSelectedCity}
-        selectedZone={stateSelectedZone}
-        selectedVechile={stateSelectedVechile} setSelectedVechile={setSelectedVechile}
-
-        stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
-        stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
-
-        handleFilter={handleFilter}
-
-      />
-      <Divider className={styles.divider} />
 
 
     </Box>
