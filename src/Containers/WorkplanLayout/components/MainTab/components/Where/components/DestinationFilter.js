@@ -23,7 +23,7 @@ import {
   styled
 } from '@mui/material';
 import { Box } from '@mui/system';
-import { isEmpty } from 'lodash';
+import { difference, isEmpty } from 'lodash';
 import moment from 'moment';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -438,11 +438,17 @@ const WorkplanSection = ({ workplan,
 
   const handleSubmit = () => {
     setAnchorEl(null)
+    const driverIds = driver.map(el => el?.id)
+    const oldDriverIds = workplan?.drivers.map(el => el?.id)
+    const newDriverIds = difference(oldDriverIds, driverIds)
 
+    const newVechileIds = difference(workplan?.vehicles.map(el => el?.licence_plate), assignedVechile)
     dispatch(assignWorkplanSave({
       drivers: driver.map(el => el?.id), assignedVechile: assignedVechile, id: workplan?.id,
       driver: driver && !!driver.length ? driver[0]?.id : undefined,
       vechile: assignedVechile && !!assignedVechile.length ? assignedVechile[0] : undefined,
+      removeDriverIds: newDriverIds,
+      removeVechileIds: newVechileIds
     }, assigntype, () => {
       setAnchorEl(null)
     }))

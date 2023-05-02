@@ -502,7 +502,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
         "drivers_ids": workplanData?.drivers && !!workplanData?.drivers.length ? workplanData?.drivers.map(el => Number(el)) : [],
         is_active: type,
         driver_id: workplanData?.driver ? Number(workplanData?.driver) : undefined,
-        drivers_ids_remove: []
+        drivers_ids_remove: workplanData?.removeDriverIds ?? []
       })
       dispatch(assignWorkplanSuccess({ ...data, drivers: data.drivers, driversData: data.drivers }))
 
@@ -511,7 +511,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
         "vehicles_ids": workplanData?.assignedVechile && !!workplanData?.assignedVechile.length ? workplanData?.assignedVechile.map(el => (el)) : [],
         is_active: type,
         plate_id: workplanData?.vechile ? (workplanData?.vechile) : undefined,
-        vehicles_ids_remove: []
+        vehicles_ids_remove: workplanData?.removeVechileIds ?? []
 
 
       })

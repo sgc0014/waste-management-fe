@@ -23,7 +23,7 @@ import {
   styled
 } from '@mui/material';
 import { Box } from '@mui/system';
-import { isEmpty } from 'lodash';
+import { difference, isEmpty } from 'lodash';
 import moment from 'moment';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -416,7 +416,7 @@ const WorkplanSection = ({ workplan,
 
   const handleSubmit = () => {
     setAnchorEl(null)
-
+  
     dispatch(assignWorkplanSave({
       drivers: driver.map(el => el?.id), assignedVechile: assignedVechile, id: workplan?.id,
       driver: driver && !!driver.length ? driver[0]?.id : undefined,
@@ -483,7 +483,7 @@ const WorkplanSection = ({ workplan,
             sx={{ fontSize: '12px', fontWeight: '500' }}
             color={'grey1.main'}
           >
-            Vehicle 134 . Last Update 45mins
+            Vehicle 134 . Last Update 45mins 
           </Typography4>
         </Box>
       </Box>
@@ -574,11 +574,7 @@ const WorkplanSection = ({ workplan,
                     noOptionsText="No Vechile"
                     multiple
                     onChange={(event, newValue) => {
-
                       setAssignedVechile(newValue)
-
-
-
                     }}
 
                     renderInput={(params) => {
