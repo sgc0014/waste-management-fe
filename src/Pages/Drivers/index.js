@@ -388,6 +388,7 @@ function Drivers(props) {
       DriverData.customer = tempcustomers;
       DriverData.currency = singleDriver?.currency;
       DriverData.hourly_cost = singleDriver?.hourly_cost;
+      DriverData.created_by = singleDriver?.created_by;
       setEditDriverCustomer(tempcustomers);
       setDriverData({ ...DriverData });
     } // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1673,7 +1674,6 @@ function Drivers(props) {
             <Modal.Title>{translate("Delete_Driver_Details")}</Modal.Title>
           </Modal.Header>
           <Modal.Body>
-            {" "}
             {translate("Are_you_sure_you_want_to_delete_this_Driver?")}{" "}
           </Modal.Body>
           <Modal.Footer>
@@ -1682,7 +1682,6 @@ function Drivers(props) {
               className="btn-null"
               onClick={() => setDeleteDriverModalShow(false)}
             >
-              {" "}
               {translate("Cancel")}
             </Button>
             <Button
@@ -1758,7 +1757,6 @@ function Drivers(props) {
                   className="btn-outline"
                   onClick={() => dispatch(inviteDriver(DriverID))}
                 >
-                  {" "}
                   {translate("Reset_Password")}
                 </Button>
               </div>
