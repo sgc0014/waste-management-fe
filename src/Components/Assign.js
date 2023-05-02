@@ -15,7 +15,7 @@ import {
   styled
 } from '@mui/material';
 import { Box } from '@mui/system';
-import { isEmpty } from 'lodash';
+import { difference, isEmpty } from 'lodash';
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
@@ -103,12 +103,20 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false }) {
       }))
       return
     } else {
+      const selected = selectedWorkplan ?? editWorkplan
+      const driverIds = drivers.map(el => el?.id)
+      const oldDriverIds = selected?.drivers.map(el => el?.id)
+      const newDriverIds = difference(oldDriverIds, driverIds)
+
+      const newVechileIds = difference(selected?.vehicles.map(el => el?.licence_plate), assignedVechile)
       dispatch(
         assignWorkplanSave(
           {
             drivers: drivers.map(el => el?.id), assignedVechile: assignedVechile, id: selectedWorkplan?.id ?? editWorkplan?.id,
             driver: drivers && !!drivers.length ? drivers[0]?.id : undefined,
             vechile: assignedVechile && !!assignedVechile.length ? assignedVechile[0] : undefined,
+            removeDriverIds: newDriverIds,
+            removeVechileIds: newVechileIds
           },
           is_active,
           () => {

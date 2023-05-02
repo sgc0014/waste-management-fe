@@ -269,6 +269,17 @@ const ContainerMarker = (props) => {
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                    Last Updated at:{' '}
+                    <StyledTypo2
+                      component={'span'}
+                      fontSize={'medium'}
+                      fontWeight={'400'}
+                    >
+                      {data?.UPDATED_AT ?? '-'}
+                      { }
+                    </StyledTypo2>
+                  </StyledTypo2>
+                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
                     Sensor ID:{' '}
                     <StyledTypo2
                       component={'span'}
