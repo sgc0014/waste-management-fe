@@ -65,6 +65,7 @@ function Drivers(props) {
   const dispatch = useDispatch();
   const browserLocation = useLocation();
   const { allCustomer } = useSelector((state) => state.userReducer);
+  const { AuthData, userProfile } = useSelector((state) => state.authReducer);
 
   const [viewAction, setviewAction] = useState(false);
   const [editAction, seteditAction] = useState(false);
@@ -1601,63 +1602,64 @@ function Drivers(props) {
                 {translate("Cancel")}{" "}
               </Button>
             </div>
-
-            <div className="model-footer-right">
-              <Button
-                className="btn-outline"
-                variant=""
-                onClick={() => {
-                  setPasswordChangeModalShow(true);
-                  setEditDriverModalShow(false);
-                }}
-              >
-                {translate("Security")}
-              </Button>
-              {CheckIsItAccessible("delete", "driver") && (
+            {editAction && AuthData?.user_id === DriverData?.created_by?.id && (
+              <div className="model-footer-right">
                 <Button
                   className="btn-outline"
                   variant=""
                   onClick={() => {
-                    setDeleteDriverModalShow(true);
+                      setPasswordChangeModalShow(true)
+                      setEditDriverModalShow(false)
                   }}
                 >
-                  {translate("Delete")}
+                  {translate("Security")}
                 </Button>
-              )}
-              {viewAction &&
-              !editAction &&
-              CheckIsItAccessible("edit", "driver") ? (
-                <Button
-                  className="btn-fill"
-                  variant=""
-                  onClick={() => {
-                    setviewAction(false);
-                    EditViewGroup("edit", DriverID);
-                    setEditDriverCustomer([]);
-                    setCustomersOptions([]);
-                  }}
-                >
-                  {" "}
-                  {translate("Edit")}
-                </Button>
-              ) : (
-                ""
-              )}
-              {!viewAction && editAction ? (
-                <Button
-                  className="btn-fill"
-                  variant=""
-                  onClick={() => {
-                    editDriver(DriverID, DriverData);
-                  }}
-                >
-                  {" "}
-                  {translate("Save")}
-                </Button>
-              ) : (
-                ""
-              )}
-            </div>
+                {CheckIsItAccessible("delete", "driver") && (
+                  <Button
+                    className="btn-outline"
+                    variant=""
+                    onClick={() => {
+                      setDeleteDriverModalShow(true);
+                    }}
+                  >
+                    {translate("Delete")}
+                  </Button>
+                )}
+                {viewAction &&
+                !editAction &&
+                CheckIsItAccessible("edit", "driver") ? (
+                  <Button
+                    className="btn-fill"
+                    variant=""
+                    onClick={() => {
+                      setviewAction(false);
+                      EditViewGroup("edit", DriverID);
+                      setEditDriverCustomer([]);
+                      setCustomersOptions([]);
+                    }}
+                  >
+                    {" "}
+                    {translate("Edit")}
+                  </Button>
+                ) : (
+                  ""
+                )}
+                {!viewAction && editAction ? (
+                  <Button
+                    className="btn-fill"
+                    variant=""
+                    onClick={() => {
+                      editDriver(DriverID, DriverData);
+                    }}
+                  >
+                    {" "}
+                    {translate("Save")}
+                  </Button>
+                ) : (
+                  ""
+                )}
+              </div>)
+            }
           </Modal.Footer>
         </Modal>
 
