@@ -644,133 +644,133 @@ export default function Index() {
 
 
 
-  React.useEffect(() => {
+  // React.useEffect(() => {
 
-    if (!vss_plates.length) {
-      return;
-    }
+  //   if (!vss_plates.length) {
+  //     return;
+  //   }
 
-    let interval;
-    console.log('vss_plates>>>', vss_plates)
+  //   let interval;
+  //   console.log('vss_plates>>>', vss_plates)
 
-    let t = localStorage.getItem('vssToken');
+  //   let t = localStorage.getItem('vssToken');
 
-    const getToken = async () => {
-      const { data: tokenData } = await axios.get(`/user/getVSSToken/`)
-      t = tokenData?.token
-      setToken(tokenData?.token)
-      localStorage.setItem('vssToken', tokenData?.token);
-      return t
-    }
-    if (!t) {
-      getToken()
-    }
+  //   const getToken = async () => {
+  //     const { data: tokenData } = await axios.get(`/user/getVSSToken/`)
+  //     t = tokenData?.token
+  //     setToken(tokenData?.token)
+  //     localStorage.setItem('vssToken', tokenData?.token);
+  //     return t
+  //   }
+  //   if (!t) {
+  //     getToken()
+  //   }
 
-    if (newVechiles.length === 0) {
-      // dispatch(fetchVssPlateDataStart())
-    }
-    const fetchFirstPlateId = async () => {
-      const plateResponse = await axiosConfig.get('https://vms.genio.co.il:9967/vss/vehicle/getDeviceStatus.action', {
-        params: {
-          "token": '',
-          "deviceID": vss_plates[0]
-        }
-      }, {
-        withCredentials: false
-      })
-
-
-      if (plateResponse?.data?.msg && plateResponse?.data?.msg.includes('expired')) {
-        getToken()
-        interval = setInterval(() => {
-          fetchVssData(t)
-        }
-          , 3000);
-      } else {
-        interval = setInterval(() => {
-          fetchVssData(t)
-        }
-          , 3000);
-      }
-      intervalRef.current = interval;
-    }
-    fetchFirstPlateId()
-
-    console.log('interval', interval, intervalRef)
-    return () => {
-      console.log("Unmount!!!")
-      clearInterval(intervalRef.current)
-      controller.abort()
-    };
-  }, [vss_plates])
-
-  const fetchVssData = async (t) => {
-    let responses = []
-    let onlineResponses = []
-
-    try {
+  //   if (newVechiles.length === 0) {
+  //     // dispatch(fetchVssPlateDataStart())
+  //   }
+  //   const fetchFirstPlateId = async () => {
+  //     const plateResponse = await axiosConfig.get('https://vms.genio.co.il:9967/vss/vehicle/getDeviceStatus.action', {
+  //       params: {
+  //         "token": '',
+  //         "deviceID": vss_plates[0]
+  //       }
+  //     }, {
+  //       withCredentials: false
+  //     })
 
 
-      vss_plates.map((v) => {
-        if (t) {
-          const response = axiosConfig.get('https://vms.genio.co.il:9967/vss/vehicle/getDeviceStatus.action', {
-            signal: controller.signal,
-            params: {
-              "token": t,
-              "deviceID": v
-            }
-          }, {
-            withCredentials: false
-          })
-          const onlineResponse = axiosConfig.get('https://vms.genio.co.il:9967/vss/onoffline/queryDeviceStatus.action', {
-            signal: controller.signal,
-            params: {
-              "token": t,
-              "deviceID": v
-            }
-          }, {
-            withCredentials: false
-          })
-          responses.push(response)
-          onlineResponses.push(onlineResponse)
+  //     if (plateResponse?.data?.msg && plateResponse?.data?.msg.includes('expired')) {
+  //       getToken()
+  //       interval = setInterval(() => {
+  //         fetchVssData(t)
+  //       }
+  //         , 3000);
+  //     } else {
+  //       interval = setInterval(() => {
+  //         fetchVssData(t)
+  //       }
+  //         , 3000);
+  //     }
+  //     intervalRef.current = interval;
+  //   }
+  //   fetchFirstPlateId()
 
-        }
+  //   console.log('interval', interval, intervalRef)
+  //   return () => {
+  //     console.log("Unmount!!!")
+  //     clearInterval(intervalRef.current)
+  //     controller.abort()
+  //   };
+  // }, [vss_plates])
 
-        // const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
+  // const fetchVssData = async (t) => {
+  //   let responses = []
+  //   let onlineResponses = []
 
-      })
-
-      let final = await Promise.all(responses);
-      let final1 = await Promise.all(onlineResponses);
+  //   try {
 
 
-      const finalVechile = final.map(el => el?.data.data[0])
-      console.log('final==>', final, 'final==>', final1)
+  //     vss_plates.map((v) => {
+  //       if (t) {
+  //         const response = axiosConfig.get('https://vms.genio.co.il:9967/vss/vehicle/getDeviceStatus.action', {
+  //           signal: controller.signal,
+  //           params: {
+  //             "token": t,
+  //             "deviceID": v
+  //           }
+  //         }, {
+  //           withCredentials: false
+  //         })
+  //         const onlineResponse = axiosConfig.get('https://vms.genio.co.il:9967/vss/onoffline/queryDeviceStatus.action', {
+  //           signal: controller.signal,
+  //           params: {
+  //             "token": t,
+  //             "deviceID": v
+  //           }
+  //         }, {
+  //           withCredentials: false
+  //         })
+  //         responses.push(response)
+  //         onlineResponses.push(onlineResponse)
 
-      if (newVechiles.length === 0) {
-        dispatch(fetchVssPlateDataSuccess())
+  //       }
 
-      }
-      setNewVechiles(prev => {
-        return vss_plates.map((el, i) => {
-          const data = finalVechile[i];
-          console.log('testt', (final1[i].data?.data?.accessMode === -1 || final1[i].data?.data?.accessMode === 0) ? false : true, final1[i].data?.data?.accessMode, final1[i].data)
-          return {
-            name: el,
-            ...data,
-            show:
-              !!prev.length ? prev?.find(d => d?.name === el)?.show :
-                true,
-            online: ((final1[i].data?.data?.accessMode === -1 || final1[i].data?.data?.accessMode === 0) ? false : true) ?? false
-          }
-        })
-      }
-      )
-    } catch (error) {
-      dispatch(fetchVssPlateDataFail(error))
+  //       // const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
 
-    }
-  }
+  //     })
+
+  //     let final = await Promise.all(responses);
+  //     let final1 = await Promise.all(onlineResponses);
+
+
+  //     const finalVechile = final.map(el => el?.data.data[0])
+  //     console.log('final==>', final, 'final==>', final1)
+
+  //     if (newVechiles.length === 0) {
+  //       dispatch(fetchVssPlateDataSuccess())
+
+  //     }
+  //     setNewVechiles(prev => {
+  //       return vss_plates.map((el, i) => {
+  //         const data = finalVechile[i];
+  //         console.log('testt', (final1[i].data?.data?.accessMode === -1 || final1[i].data?.data?.accessMode === 0) ? false : true, final1[i].data?.data?.accessMode, final1[i].data)
+  //         return {
+  //           name: el,
+  //           ...data,
+  //           show:
+  //             !!prev.length ? prev?.find(d => d?.name === el)?.show :
+  //               true,
+  //           online: ((final1[i].data?.data?.accessMode === -1 || final1[i].data?.data?.accessMode === 0) ? false : true) ?? false
+  //         }
+  //       })
+  //     }
+  //     )
+  //   } catch (error) {
+  //     dispatch(fetchVssPlateDataFail(error))
+
+  //   }
+  // }
 
 
 
