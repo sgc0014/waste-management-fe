@@ -1,5 +1,6 @@
 import {
   Button,
+  IconButton,
   Typography as MuiTypography,
   Paper,
   styled
@@ -13,7 +14,7 @@ import Calendar from './Calendar';
 import Wrapper from '../Wrapper';
 import { useDispatch, useSelector } from 'react-redux';
 import charger from '../../../../../../../assets/images/charger.svg'
-import { setWorkplanAllFilter } from '../../../../../../../Redux/Action/workplanAction';
+import { onSelectWorkplan, resetWorkplanFilter, setWorkplanAllFilter } from '../../../../../../../Redux/Action/workplanAction';
 
 
 const Typography = styled(MuiTypography, {
@@ -69,10 +70,49 @@ function When({
               }, 200);
             }}
             position={'relative'}
-            sx={{}}
+            sx={{ width: '127px' }}
             className={styles.box}
           >
-            <Typography color="black">{translate("When")}</Typography>
+            <Box
+              display={'flex'}
+              alignItems={'center'}
+              justifyContent={'space-between'}
+              flexDirection={'row'}
+              gap={'5px'}
+            >
+              <Typography color="black">{translate("When")}</Typography>
+
+              <IconButton
+                onClick={() => {
+                  if (isCompareMode) {
+                    dispatch(setWorkplanAllFilter({
+                      isCompareMode: false
+                    }))
+
+                  } else {
+                    dispatch(onSelectWorkplan(null))
+
+                    dispatch(setWorkplanAllFilter({
+                      showWorkplanRoute: false,
+                      editWorkplan: null,
+                      previewWorkplan: false,
+                      isCompareMode: false
+
+
+                    }))
+                    dispatch(resetWorkplanFilter())
+                  }
+                  setActiveTab(null)
+                  toggleExpand()
+                }}
+                sx={{
+                  background:
+                    'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA'
+                }}
+              >
+                <img src={charger} alt={'charger'} />
+              </IconButton>
+            </Box>
           </Box>
         ) : (
           <Box
@@ -123,6 +163,7 @@ function When({
                       }))
                     }
                     setActiveTab(null)
+                    toggleExpand()
 
                   }}
                 >

@@ -54,6 +54,7 @@ import { translate } from "../../helpers/common.js";
 import { FilterContainerDialog } from "./FilterContainerDialog.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
 import { isArray } from "lodash";
+import Detail from "../../Components/ContainerDetail/index.js";
 
 const ContainerList = () => {
   const isExpired = !!(localStorage.getItem("is_expired") === "true");
@@ -388,6 +389,9 @@ const ContainerList = () => {
           />
           <Row>
             <Col lg={12}>
+              <Detail openDialog={ScheduleDataId} setOpenDialog={setScheduleDataId} noBtn={true} />
+
+
               <div className="dashboard-table-box">
                 <div className="table-top">
                   <div className="table-top-left">
@@ -545,14 +549,14 @@ const ContainerList = () => {
                               <div className="tableBadge">
                                 <span
                                   onClick={() => {
-                                    setScheduleData(item?.id);
+                                    setScheduleData(item);
                                   }}
                                   className="tableBadge-schedule badge"
                                 >
                                   {translate("See_update")}
                                 </span>
                               </div>
-                              {ScheduleDataId === item?.id &&
+                              {/* {ScheduleDataId === item?.id &&
                                 item?.last_collections?.[0] ? (
                                 <div className="schedule-box">
                                   <ul>
@@ -581,19 +585,19 @@ const ContainerList = () => {
                                     </li>
                                   </ul>
                                 </div>
-                              ) : null}
+                              ) : null} */}
                             </td>
                             <td>
                               <div className="progress">
                                 <div
                                   className={
                                     item?.ACTUAL_VOLUME >= 0 && item?.ACTUAL_VOLUME < 25
-                                      ? "progress-bar-danger bg-danger"
+                                      ? "progress-bar-danger bg-success"
                                       : item?.ACTUAL_VOLUME >= 25 && item?.ACTUAL_VOLUME < 50
                                         ? "progress-bar-warning bg-warning"
                                         : item?.ACTUAL_VOLUME >= 50 && item?.ACTUAL_VOLUME < 75
-                                          ? "progress-bar-primary bg-primary"
-                                          : "progress-bar-success bg-success"
+                                          ? "progress-bar-primary bg-warning"
+                                          : "progress-bar-success bg-danger"
                                   }
                                   role="progressbar"
                                   aria-valuenow="100"
