@@ -98,6 +98,7 @@ const Users = () => {
   const [CustomersFilter, setCustomersFilter] = useState([]);
 
   const [getChangePage, setChangePage] = useState("users");
+
   
   // const editUserHandleClose = () => editUserSetShow(false);
   // const editUserHandleShow = () => editUserSetShow(true);
@@ -146,7 +147,7 @@ const Users = () => {
     dispatch(handleShowLoader(true));
     if (page !== currentPage) {
       setcurrentPage(page);
-      dispatch(getAllCustomerUsers(page, PageSize));
+      dispatch(getAllCustomerUsers(page, PageSize, queryString));
     }
   };
 
@@ -359,6 +360,8 @@ const label = { inputProps: { 'aria-label': 'Size switch demo', color:"#7239EA" 
                           setRoleByFilter={setRoleByFilter}
                           CustomersFilter={CustomersFilter}
                           setCustomersFilter={setCustomersFilter}
+                          queryString={queryString} 
+                          setQueryString={setQueryString}
                         />
                       ) : null}
                     </div>
