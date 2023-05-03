@@ -74,7 +74,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
   selectedLocation, setSelectedLocation,
 
 }) {
-
+  const { editWorkplan } = useSelector((state) => state.workplanReducer);
   const anchorRef = React.useRef(null);
 
   return (
@@ -85,7 +85,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
             onClick={() => {
               toggleExpand();
               setTimeout(() => {
-                setActiveTab('where');
+                setActiveTab(editWorkplan ? 'where1' : 'where');
               }, 200);
             }}
             position={'relative'}
@@ -97,11 +97,11 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
         ) : (
           <Box
             onClick={() => {
-              setActiveTab('where');
+              setActiveTab(editWorkplan ? 'where1' : 'where');
             }}
             position={'relative'}
             className={clsx(styles.normalBox, {
-              [styles.active]: activeTab === 'where'
+              [styles.active]: activeTab === (editWorkplan ? 'where1' : 'where')
             })}
           >
             <Typography1 color="black">Destination</Typography1>
@@ -121,7 +121,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
         <Wrapper
           placement="bottom-start"
           transformOrigin='left bottom'
-          expand={expand} activeTab={activeTab} anchorRef={anchorRef} activeValue={'where'}
+          expand={expand} activeTab={activeTab} anchorRef={anchorRef} activeValue={(editWorkplan ? 'where1' : 'where')}
         >
           <Box
             component={Paper}

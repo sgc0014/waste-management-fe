@@ -7,12 +7,13 @@ import { setWorkplanAllFilter } from '../../../../../../../../Redux/Action/workp
 import CustomAccordion from '../../../../../../../../Pages/Workplan/components/previewWorkplan/components/CustomAccordion'
 import CustomSelect from '../../../../../../../../Components/CustomSelect'
 
-function Preview({ toggleExpand }) {
+function Preview({ toggleExpand, setActiveTab }) {
   const { selectedWorkplan, name, selectedCity, start_date, activeDriver
   } = useSelector(state => state.workplanReducer)
   const dispatch = useDispatch()
 
   const selectWorkplan = () => {
+
     dispatch(setWorkplanAllFilter({
       editWorkplan: selectedWorkplan,
       selectedWorkplan: null,
@@ -20,6 +21,9 @@ function Preview({ toggleExpand }) {
       isCompareMode: false
 
     }))
+    setTimeout(() => {
+      setActiveTab('where1');
+    }, 200);
   }
   return (
     <Box maxWidth={'1140px'} margin={'0 auto'}>
