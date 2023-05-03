@@ -194,7 +194,7 @@ const LayoutContainer = ({ children }) => {
                 justifyContent={'center'}
                 alignItems={'center'}
               >
-              
+
                 <MainTab
                   expand={expand}
                   activeTab={activeTab}
@@ -220,7 +220,7 @@ const LayoutContainer = ({ children }) => {
           </AppBar>
         </ClickAwayListener>
         <SideBar />
-        <Box component="main" sx={{ flexGrow: 1, p: '134px 0 24px 0' }}>
+        <Box component="main" sx={{ flexGrow: 1, p: '134px 0 0 0' }}>
           <Toolbar />
           {children}
         </Box>
