@@ -280,8 +280,14 @@ export const validateContainerDetails = (containerProps) => {
 };
 
 export const validateContainerGroupDetails = (containerGroupProps) => {
-  const { name, work_plan, collection_cost, currency, full_alarm } =
-    containerGroupProps;
+  const { 
+    name, 
+    work_plan, 
+    collection_cost, 
+    currency, 
+    full_alarm, 
+    empty_alarm 
+  } = containerGroupProps;
   
   if (name === "") {
     toast.error("Please enter container group name");
@@ -298,7 +304,17 @@ export const validateContainerGroupDetails = (containerGroupProps) => {
     return false;
   }
 
+  if (!empty_alarm) {
+    toast.error("Please enter empty alarm");
+    return false;
+  }
+
   if (parseInt(full_alarm) < 0 || parseInt(full_alarm) > 100) {
+    toast.error("Please enter valid value from (0-100)");
+    return false;
+  }
+
+  if (parseInt(empty_alarm) < 0 || parseInt(empty_alarm) > 100) {
     toast.error("Please enter valid value from (0-100)");
     return false;
   }
@@ -307,8 +323,6 @@ export const validateContainerGroupDetails = (containerGroupProps) => {
     toast.error("Please select work plan");
     return false;
   }
-
-  
 
   return true;
 };
