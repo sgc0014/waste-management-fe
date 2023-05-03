@@ -14,7 +14,7 @@ import Calendar from './Calendar';
 import Wrapper from '../Wrapper';
 import { useDispatch, useSelector } from 'react-redux';
 import charger from '../../../../../../../assets/images/charger.svg'
-import { setWorkplanAllFilter } from '../../../../../../../Redux/Action/workplanAction';
+import { onSelectWorkplan, resetWorkplanFilter, setWorkplanAllFilter } from '../../../../../../../Redux/Action/workplanAction';
 
 
 const Typography = styled(MuiTypography, {
@@ -88,9 +88,22 @@ function When({
                     dispatch(setWorkplanAllFilter({
                       isCompareMode: false
                     }))
-                    setActiveTab(null)
-                    toggleExpand()
+
+                  } else {
+                    dispatch(onSelectWorkplan(null))
+
+                    dispatch(setWorkplanAllFilter({
+                      showWorkplanRoute: false,
+                      editWorkplan: null,
+                      previewWorkplan: false,
+                      isCompareMode: false
+
+
+                    }))
+                    dispatch(resetWorkplanFilter())
                   }
+                  setActiveTab(null)
+                  toggleExpand()
                 }}
                 sx={{
                   background:

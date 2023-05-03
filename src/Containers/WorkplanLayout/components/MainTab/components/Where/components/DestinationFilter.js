@@ -497,7 +497,7 @@ const WorkplanSection = ({ workplan,
           />
         </Box>
         <Box display={'flex'} flexDirection={'column'}>
-          <Box display={'flex'} alignItems={'center'} gap='10px'>
+          <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'}>
             <Box
               onClick={() => selectFavorite(workplan)}
               sx={{ cursor: 'pointer' }}
