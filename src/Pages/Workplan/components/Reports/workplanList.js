@@ -49,7 +49,6 @@ function WorkpanReportList({ setWorkplanMode }) {
         >
           <TableHead>
             <TableRow>
-              <TableCell></TableCell>
               <TableCell><StyledTypo> Workplan Name</StyledTypo></TableCell>
               <TableCell><StyledTypo> Execution date</StyledTypo></TableCell>
               <TableCell><StyledTypo> ASSIGNED TO</StyledTypo></TableCell>

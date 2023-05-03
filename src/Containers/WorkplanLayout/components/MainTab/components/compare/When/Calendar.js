@@ -254,11 +254,11 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
   return (
     <Box>
       <StyledTabs value={value} onChange={handleChange}>
-        <StyledTab label={translate("Compare")} />
         <StyledTab label={translate("Choose Start End Date")} />
+        <StyledTab label={translate("Compare")} />
       </StyledTabs>
       {
-        value === 1 ? (
+        value === 0 ? (
           <Box>
             <LocalizationProvider dateAdapter={AdapterMoment}>
               <Box display={'flex'} justifyContent={'center'} pt={'22px'}>

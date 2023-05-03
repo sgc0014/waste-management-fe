@@ -26,7 +26,7 @@ import moment from 'moment';
 import { fetchVssPlateDataFail, fetchVssPlateDataStart, fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
 import Header from './Header';
 import { filterStart } from '../../../../Redux/Action/mapAction';
-import { executeWorkplanSave, saveWorkplanSuccess } from '../../../../Redux/Action/workplanAction';
+import { executeWorkplanSave, executeWorkplanSuccess, saveWorkplanSuccess } from '../../../../Redux/Action/workplanAction';
 import { toast } from 'react-toastify';
 import deleteDriver from '../../../../assets/images/deleteDriver.svg'
 import alarmSvg from '../../../../assets/images/alarm.svg'
@@ -46,7 +46,7 @@ const MenuProps = {
 };
 const containerStyle = {
   width: '100%',
-  height: '80vh'
+  height: '64vh'
 };
 
 const StyledTypo = styled((props) => {
@@ -1249,19 +1249,17 @@ export default function Index() {
     console.log('workplan', workplan)
     try {
 
-      const { data } = await axios1.put(`/api/work_plan/${workplan?._id}`, {
+      const { data } = await axios1.put(`/api/work_plan/${workplan?.id}`, {
         container_id: workplan?.container_id + `,${container}`,
 
       })
       dispatch(saveWorkplanSuccess({ ...data, edit: true }))
+      const { data: exeucteData } = await axios1.get(`/api/work_plan/execute_work_plan_now/${workplan?.id}`);
+      dispatch(executeWorkplanSuccess(data))
+      toast.success(
+        'Workplan executed successfully'
+      )
 
-      dispatch(executeWorkplanSave(workplan?._id, () => {
-        toast.success(
-          'Workplan executed successfully'
-        )
-
-
-      }))
     } catch (error) {
       console.log('error', error)
       toast.error(
@@ -1275,7 +1273,7 @@ export default function Index() {
     console.log('workplan', workplan)
     try {
 
-      const { data } = await axios1.put(`/api/work_plan/${workplan?._id}`, {
+      const { data } = await axios1.put(`/api/work_plan/${workplan?.id}`, {
         container_id: workplan?.container_id + `,${container}`
       })
       dispatch(saveWorkplanSuccess({ ...data, edit: true }))
