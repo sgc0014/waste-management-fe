@@ -185,7 +185,7 @@ const CustomMarker = (props) => {
                       fontSize={'medium'}
                       fontWeight={'400'}
                     >
-                      {data?.sensor_id ?? '-'}
+                      {data?.SENSOR_ID ?? '-'}
                       { }
                     </StyledTypo2>
                   </StyledTypo2>

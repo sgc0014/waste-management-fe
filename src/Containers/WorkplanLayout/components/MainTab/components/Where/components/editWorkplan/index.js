@@ -32,7 +32,7 @@ const Typography1 = styled(Typography, {
   }
 }));
 
-function EditWorkplan({ toggleExpand }) {
+function EditWorkplan({ toggleExpand,setActiveTab }) {
   const { editWorkplan, start_date, name, workplanList } = useSelector(state => state.workplanReducer)
 
 
@@ -101,6 +101,10 @@ function EditWorkplan({ toggleExpand }) {
     dispatch(setWorkplanAllFilter({
       editWorkplan: null
     }))
+    setTimeout(() => {
+      setActiveTab('where');
+    }, 200);
+
   }
 
   const deselectWorkplan = () => {

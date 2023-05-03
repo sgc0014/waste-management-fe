@@ -192,7 +192,7 @@ function DestinationFilter({
       {editWorkplan ?
         (
           <Fragment>
-            <EditWorkplan />
+            <EditWorkplan setActiveTab={setActiveTab} />
           </Fragment>
         )
 
@@ -219,7 +219,7 @@ function DestinationFilter({
               }}
             >
               {selectedWorkplan ?
-                <Preview toggleExpand={toggleExpand} />
+                <Preview toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
                 :
                 <>
                   <CitySection
@@ -495,7 +495,7 @@ const WorkplanSection = ({ workplan,
           />
         </Box>
         <Box display={'flex'} flexDirection={'column'}>
-          <Box display={'flex'} alignItems={'center'} gap='4px'>
+          <Box display={'flex'} alignItems={'center'} gap='10px'>
             <Box
               onClick={() => selectFavorite(workplan)}
               sx={{ cursor: 'pointer' }}

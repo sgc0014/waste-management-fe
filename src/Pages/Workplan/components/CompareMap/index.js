@@ -175,13 +175,23 @@ const CustomMarker = (props) => {
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                    Last Updated at:{' '}
+                    <StyledTypo2
+                      component={'span'}
+                      fontSize={'medium'}
+                      fontWeight={'400'}
+                    >
+                      {data?.UPDATED_AT ?? '-'}
+                    </StyledTypo2>
+                  </StyledTypo2>
+                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
                     Sensor ID:{' '}
                     <StyledTypo2
                       component={'span'}
                       fontSize={'medium'}
                       fontWeight={'400'}
                     >
-                      {data?.sensor_id ?? '-'}
+                      {data?.SENSOR_ID ?? '-'}
                       { }
                     </StyledTypo2>
                   </StyledTypo2>
@@ -316,89 +326,7 @@ const CustomMarker = (props) => {
   );
 };
 
-const CustomMarker1 = (props) => {
 
-  const { lat, lng, } = props;
-
-
-
-  return (
-    <Marker
-      position={{ lat, lng }}
-    >
-
-    </Marker>
-  );
-};
-
-const CityMarker = (props) => {
-  const { lat, lng, data, handleClick } = props;
-  const [showInfoWindow, setShowInfoWindow] = React.useState(false);
-
-
-
-  const handleMouseOver = (e) => {
-    setShowInfoWindow(data?.PLATE_ID);
-  };
-  const handleMouseExit = (e) => {
-    setShowInfoWindow(null);
-  };
-
-
-  const svg = `
-  <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M25 1.19922C29.5301 1.19922 34.0601 3.25853 37.3547 6.5531C40.6492 10.2595 42.7083 14.3776 42.7083 19.3195C42.7083 24.2613 40.6492 29.6149 37.3547 32.9095L25 45.6761L12.6454 32.9095C9.3508 29.6149 7.29175 24.6731 7.29175 19.3195C7.29175 14.3776 8.93898 10.2595 12.6454 6.5531C15.9399 3.25853 20.47 1.19922 25 1.19922Z" fill="#EF5411"/>
-  <path d="M25 36.4584C33.9169 36.4584 41.1457 29.2297 41.1457 20.3127C41.1457 11.3957 33.9169 4.16699 25 4.16699C16.083 4.16699 8.85425 11.3957 8.85425 20.3127C8.85425 29.2297 16.083 36.4584 25 36.4584Z" fill="white"/>
-  <text x="12" y="22" fill="red" font-size="12" alignment-baseline="middle">${data?.LIFT_COUNT}</text>
-  </svg>`
-
-
-  return (
-    <Marker
-      position={{ lat, lng }}
-      onMouseOver={handleMouseOver}
-      onMouseOut={handleMouseExit}
-      onClick={() => {
-        handleClick(data)
-      }}
-      icon={{
-        // path: google.maps.SymbolPath.CIRCLE,
-        url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
-        fillColor: '#EB00FF',
-      }
-      }
-    >
-      {(showInfoWindow === data?.PLATE_ID) && (
-        <InfoWindow
-          visible={(showInfoWindow === data?.PLATE_ID)}
-
-          options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
-
-        >
-          <table>
-            <tr>
-              <th>
-                <StyledTypo>Truck No</StyledTypo>
-              </th>
-              <td>
-                <Content>{data?.PLATE_ID}</Content>
-              </td>
-            </tr>
-            <tr>
-              <th>
-                <StyledTypo>Lift Count</StyledTypo>
-              </th>
-              <td>
-                <Content>{data?.LIFT_COUNT}</Content>
-              </td>
-            </tr>
-          </table>
-        </InfoWindow>
-      )}
-
-    </Marker>
-  );
-};
 
 
 export default function Index() {
@@ -654,7 +582,7 @@ export default function Index() {
                   </Box>
                   <Box display={'flex'} width={'100%'} justifyContent={'space-between'} alignItems={'center'}>
                     <Typography textAlign={'start'}>
-                      Remaining
+                      Missed
                     </Typography>
                     <Box display={'flex'} gap={'10px'} alignItems={'center'}>
                       <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -666,7 +594,7 @@ export default function Index() {
                   </Box>
                   <Box display={'flex'} width={'100%'} justifyContent={'space-between'} alignItems={'center'}>
                     <Typography textAlign={'start'}>
-                      Unidentified
+                      Skipped
                     </Typography>
                     <Box display={'flex'} gap={'10px'} alignItems={'center'}>
                       <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
