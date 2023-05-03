@@ -588,12 +588,12 @@ const ContainerList = () => {
                                 <div
                                   className={
                                     item?.ACTUAL_VOLUME >= 0 && item?.ACTUAL_VOLUME < 25
-                                      ? "progress-bar-danger bg-danger"
+                                      ? "progress-bar-danger bg-success"
                                       : item?.ACTUAL_VOLUME >= 25 && item?.ACTUAL_VOLUME < 50
                                         ? "progress-bar-warning bg-warning"
                                         : item?.ACTUAL_VOLUME >= 50 && item?.ACTUAL_VOLUME < 75
-                                          ? "progress-bar-primary bg-primary"
-                                          : "progress-bar-success bg-success"
+                                          ? "progress-bar-primary bg-warning"
+                                          : "progress-bar-success bg-danger"
                                   }
                                   role="progressbar"
                                   aria-valuenow="100"
