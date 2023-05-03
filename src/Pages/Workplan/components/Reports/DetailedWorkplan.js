@@ -1,6 +1,7 @@
 import { Box, Button, Card, CardContent, FormControl, FormControlLabel, LinearProgress, Pagination, PaginationItem, Radio, RadioGroup, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow, Typography, styled } from '@mui/material';
 import React from 'react'
 import Detail from './Details';
+import containerImg from '../../../../assets/images/containerbox.svg'
 
 
 const StyledTypo = styled((props) => {
@@ -68,7 +69,13 @@ function DetailedWorkplan() {
             >
               <TableCell><StyledTypo1> 1</StyledTypo1></TableCell>
 
-              <TableCell><StyledTypo1> 45465</StyledTypo1></TableCell>
+              <TableCell>
+                <Box display={'flex'} alignItems={'center'} gap={'4px'}>
+                  <img src={containerImg} alt="container" />
+                  <StyledTypo1> 45465</StyledTypo1>
+                </Box>
+
+              </TableCell>
               <TableCell><StyledTypo1> Broadway 34 str.</StyledTypo1></TableCell>
               <TableCell><StyledTypo1>
                 <Box>
