@@ -192,7 +192,7 @@ function DestinationFilter({
       {editWorkplan ?
         (
           <Fragment>
-            <EditWorkplan />
+            <EditWorkplan setActiveTab={setActiveTab} />
           </Fragment>
         )
 
@@ -219,7 +219,7 @@ function DestinationFilter({
               }}
             >
               {selectedWorkplan ?
-                <Preview toggleExpand={toggleExpand} />
+                <Preview toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
                 :
                 <>
                   <CitySection
