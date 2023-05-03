@@ -151,7 +151,7 @@ function DestinationFilter({
                 paddingRight: '15px'
               }}
             >
-              <FavoriteSection />
+              <FavoriteSection toggleExpand={toggleExpand} />
             </Grid>
             <Grid
               item
@@ -260,7 +260,7 @@ function DestinationFilter({
     </Grid>
   );
 }
-const FavoriteSection = () => {
+const FavoriteSection = ({ toggleExpand }) => {
   const dispatch = useDispatch()
   const router = useLocation()
   const [personName, setPersonName] = React.useState([]);
@@ -285,6 +285,7 @@ const FavoriteSection = () => {
   }
   const selectFavorite = (favorite) => {
     console.log('favorite', favorite, selectedWorkplan)
+    toggleExpand()
     if (selectedWorkplan && selectedWorkplan?.id === favorite?.id) {
 
       dispatch(onSelectWorkplan(null))
@@ -416,7 +417,7 @@ const WorkplanSection = ({ workplan,
 
   const handleSubmit = () => {
     setAnchorEl(null)
-  
+
     dispatch(assignWorkplanSave({
       drivers: driver.map(el => el?.id), assignedVechile: assignedVechile, id: workplan?.id,
       driver: driver && !!driver.length ? driver[0]?.id : undefined,
@@ -483,7 +484,7 @@ const WorkplanSection = ({ workplan,
             sx={{ fontSize: '12px', fontWeight: '500' }}
             color={'grey1.main'}
           >
-            Vehicle 134 . Last Update 45mins 
+            Vehicle 134 . Last Update 45mins
           </Typography4>
         </Box>
       </Box>
