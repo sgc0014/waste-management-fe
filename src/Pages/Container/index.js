@@ -17,6 +17,7 @@ import {
   getAllOerationalStatus,
   getAllWasteFractions,
   getAllWorkPlan,
+  getContainerDetails,
 } from "../../API/Container/Container.js";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -52,6 +53,7 @@ import { CSVModule } from "../../Components/CSV/CSVModule.js";
 import { translate } from "../../helpers/common.js";
 import { FilterContainerDialog } from "./FilterContainerDialog.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
+import { isArray } from "lodash";
 
 const ContainerList = () => {
   const isExpired = !!(localStorage.getItem("is_expired") === "true");
@@ -110,12 +112,27 @@ const ContainerList = () => {
       debouncedSearch
     )
       .then((response) => {
-        setInitial(true);
-        dispatch({
-          type: GET_ALL_CONTAINER_SUCCESS,
-          payload: response?.data?.results,
-        });
-        setTotalLengthContainer(response?.data?.total);
+        getContainerDetails(response?.data?.results).then((containerDetails) => {
+          const newContainerData = response?.data?.results.map(el => {
+            const detailedContainerInfo = containerDetails?.data?.find(data => data?.IMEI === el?.container_id)
+            if (detailedContainerInfo) {
+              return {
+                ...el,
+                ...detailedContainerInfo
+              }
+            }
+            return el
+          })
+
+          setInitial(true);
+
+          dispatch({
+            type: GET_ALL_CONTAINER_SUCCESS,
+            payload: isArray(newContainerData) ? newContainerData : response?.data?.results,
+          });
+          setTotalLengthContainer(response?.data?.total);
+        })
+
       })
       .catch((error) => {
         toast.error("Something went wrong. Please try again!!");
@@ -498,20 +515,21 @@ const ContainerList = () => {
                         </tr>
                       </thead>
                       <tbody>
+                        {console.log('allContainers', allContainers)}
                         {allContainers?.map((item, index) => (
                           <tr key={index}>
                             <td>
                               <div className="table-check-box">
                                 {item?.disable_action === false && (
-                                <input
-                                  aria-label="option 1"
-                                  type="checkbox"
-                                  className="form-check-input"
-                                  onChange={(e) =>
-                                    handleSingleChecked(e, item.id)
-                                  }
-                                  checked={CheckboxList[item.id]}
-                                />)}
+                                  <input
+                                    aria-label="option 1"
+                                    type="checkbox"
+                                    className="form-check-input"
+                                    onChange={(e) =>
+                                      handleSingleChecked(e, item.id)
+                                    }
+                                    checked={CheckboxList[item.id]}
+                                  />)}
                               </div>
                             </td>
                             <td>{item?.container_id}</td>
@@ -535,7 +553,7 @@ const ContainerList = () => {
                                 </span>
                               </div>
                               {ScheduleDataId === item?.id &&
-                              item?.last_collections?.[0] ? (
+                                item?.last_collections?.[0] ? (
                                 <div className="schedule-box">
                                   <ul>
                                     <li>
@@ -569,13 +587,13 @@ const ContainerList = () => {
                               <div className="progress">
                                 <div
                                   className={
-                                    item?.status >= 0 && item?.status < 25
+                                    item?.ACTUAL_VOLUME >= 0 && item?.ACTUAL_VOLUME < 25
                                       ? "progress-bar-danger bg-danger"
-                                      : item?.status >= 25 && item?.status < 50
-                                      ? "progress-bar-warning bg-warning"
-                                      : item?.status >= 50 && item?.status < 75
-                                      ? "progress-bar-primary bg-primary"
-                                      : "progress-bar-success bg-success"
+                                      : item?.ACTUAL_VOLUME >= 25 && item?.ACTUAL_VOLUME < 50
+                                        ? "progress-bar-warning bg-warning"
+                                        : item?.ACTUAL_VOLUME >= 50 && item?.ACTUAL_VOLUME < 75
+                                          ? "progress-bar-primary bg-primary"
+                                          : "progress-bar-success bg-success"
                                   }
                                   role="progressbar"
                                   aria-valuenow="100"
@@ -584,10 +602,10 @@ const ContainerList = () => {
                                 ></div>
                               </div>
                               <span className="tabel-zone">
-                                {item?.status ? item?.status + "%" : "0%"}
+                                {item?.ACTUAL_VOLUME ? item?.ACTUAL_VOLUME + "%" : "0%"}
                               </span>
                             </td>
-                            <td>{item?.updated_at}</td>
+                            <td>{item?.UPDATED_AT}</td>
                             <td>
                               <Dropdown className="action-dropdown">
                                 <Dropdown.Toggle variant="" id="dropdown-basic">
@@ -609,7 +627,7 @@ const ContainerList = () => {
                                     ""
                                   )}
                                   {item?.disable_action === false &&
-                                  CheckIsItAccessible("change", "container") ? (
+                                    CheckIsItAccessible("change", "container") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() =>
@@ -622,7 +640,7 @@ const ContainerList = () => {
                                     ""
                                   )}
                                   {item?.disable_action === false &&
-                                  CheckIsItAccessible("delete", "container") ? (
+                                    CheckIsItAccessible("delete", "container") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
