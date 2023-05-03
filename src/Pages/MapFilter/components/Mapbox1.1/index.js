@@ -969,7 +969,6 @@ export default function Index() {
           var waypoints = [];
           waypoints = parts[i]
           waypoints = orderBy(parts[i], 'EVENT_START')
-          console.log('waypoints', waypoints)
 
           waypoints.splice(0, 1);
           waypoints.splice(waypoints.length - 1, 1);
@@ -986,6 +985,7 @@ export default function Index() {
             travelMode: window.google.maps.TravelMode.DRIVING,
           },
             (result, status) => {
+              console.log("result", result, status)
               setZoom(15);
               setCenter({
                 lat: formattedMapRoute[0]?.location?.lat,
@@ -1022,10 +1022,12 @@ export default function Index() {
 
         allLineCords.push(obj)
       })
+      console.log('allLineCords', allLineCords)
       setLineCoord(allLineCords)
       setMapLoading(false)
 
-    } catch {
+    } catch (err) {
+      console.log('err==>', err)
       setMapLoading(false)
 
     }
@@ -1359,15 +1361,17 @@ export default function Index() {
                   lineCoord.length &&
                   lineCoord?.map(lineCord => (
                     <>
-                      <Polyline
-                        path={lineCord?.lineCoord}
-                        geodesic={false}
-                        options={{
-                          strokeColor: '#7854C2',
-                          strokeOpacity: 1,
-                          strokeWeight: 7,
-                        }}
-                      />
+                      {lineCord?.lineCoord.map(data => (
+                        <Polyline
+                          path={data}
+                          geodesic={false}
+                          options={{
+                            strokeColor: '#7854C2',
+                            strokeOpacity: 1,
+                            strokeWeight: 7,
+                          }}
+                        />
+                      ))}
                       {lineCord?.markers.map((mark, i) => (
                         <CustomMarker
                           key={mark['EVENT_ID']}
