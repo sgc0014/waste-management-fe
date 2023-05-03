@@ -29,7 +29,7 @@ function Header({
   const handleChange = (event) => {
     setSelectedValue(event.target.value);
   };
-  const selectedDrivers = driversData && !!driversData.length ? driversData?.find(el => (el?.id) === selectedWorkplan?.driver) : driverList?.find(el => (el?.id) === selectedWorkplan?.driver)
+
 
   return (
     <Grid
@@ -60,7 +60,7 @@ function Header({
             <Typography variant="body2" color={'grey3.main'} component={'span'}>
               {' '}
 
-              {selectedDrivers ? selectedDrivers?.first_name : '-'} {'|'}
+              {selectedWorkplan?.driver?.first_name ?? '-'} {'|'}
             </Typography>
           </Typography>
         </Grid>

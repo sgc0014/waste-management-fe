@@ -175,6 +175,16 @@ const CustomMarker = (props) => {
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                    Last Updated at:{' '}
+                    <StyledTypo2
+                      component={'span'}
+                      fontSize={'medium'}
+                      fontWeight={'400'}
+                    >
+                      {data?.UPDATED_AT ?? '-'}
+                    </StyledTypo2>
+                  </StyledTypo2>
+                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
                     Sensor ID:{' '}
                     <StyledTypo2
                       component={'span'}
@@ -572,7 +582,7 @@ export default function Index() {
                   </Box>
                   <Box display={'flex'} width={'100%'} justifyContent={'space-between'} alignItems={'center'}>
                     <Typography textAlign={'start'}>
-                      Remaining
+                      Missed
                     </Typography>
                     <Box display={'flex'} gap={'10px'} alignItems={'center'}>
                       <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -584,7 +594,7 @@ export default function Index() {
                   </Box>
                   <Box display={'flex'} width={'100%'} justifyContent={'space-between'} alignItems={'center'}>
                     <Typography textAlign={'start'}>
-                      Unidentified
+                      Skipped
                     </Typography>
                     <Box display={'flex'} gap={'10px'} alignItems={'center'}>
                       <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
