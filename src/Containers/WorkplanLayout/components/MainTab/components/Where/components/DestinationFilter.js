@@ -206,7 +206,7 @@ function DestinationFilter({
                 paddingRight: '15px'
               }}
             >
-              <FavoriteSection setActiveTab={setActiveTab} />
+              <FavoriteSection toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
             </Grid>
             <Grid
               item
@@ -315,7 +315,7 @@ function DestinationFilter({
     </Grid>
   );
 }
-const FavoriteSection = ({ setActiveTab }) => {
+const FavoriteSection = ({ setActiveTab, toggleExpand }) => {
   const dispatch = useDispatch()
   const router = useLocation()
   const [personName, setPersonName] = React.useState([]);
@@ -340,6 +340,7 @@ const FavoriteSection = ({ setActiveTab }) => {
   }
   const selectFavorite = (favorite, type = 'workplan') => {
     console.log('favorite', favorite, selectedWorkplan, type)
+
     if (selectedWorkplan && selectedWorkplan?.id === favorite?.id) {
 
       dispatch(onSelectWorkplan(null))
@@ -368,6 +369,7 @@ const FavoriteSection = ({ setActiveTab }) => {
 
     }
     setActiveTab(null)
+    toggleExpand()
   }
   const editFavorite = (favorite,) => {
     dispatch(setWorkplanAllFilter({
@@ -495,7 +497,7 @@ const WorkplanSection = ({ workplan,
           />
         </Box>
         <Box display={'flex'} flexDirection={'column'}>
-          <Box display={'flex'} alignItems={'center'} gap='10px'>
+          <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'}>
             <Box
               onClick={() => selectFavorite(workplan)}
               sx={{ cursor: 'pointer' }}

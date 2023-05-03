@@ -82,7 +82,7 @@ const LayoutContainer = ({ children }) => {
   const [open, setOpen] = React.useState(false);
   const [openFavModal, setOpenFavModal] = React.useState(false);
 
-  const [expand, setExpand] = React.useState(true);
+  const [expand, setExpand] = React.useState(false);
   const [activeTab, setActiveTab] = React.useState(null);
 
 
@@ -117,7 +117,7 @@ const LayoutContainer = ({ children }) => {
     setOpen(true);
   };
   const toggleExpand = () => {
-    // setExpand((prev) => !prev);
+    setExpand((prev) => !prev);
     setActiveTab(null);
 
 
@@ -130,9 +130,9 @@ const LayoutContainer = ({ children }) => {
 
 
     setActiveTab(null);
-    // setTimeout(() => {
-    //   setExpand(false);
-    // }, 200);
+    setTimeout(() => {
+      setExpand(false);
+    }, 200);
   };
   const { loading: mapLoading, vssLoading } = useSelector((state) => state.mapReducer);
   const { loading } = useSelector((state) => state.workplanReducer);
@@ -220,7 +220,7 @@ const LayoutContainer = ({ children }) => {
           </AppBar>
         </ClickAwayListener>
         <SideBar />
-        <Box component="main" sx={{ flexGrow: 1, p: '134px 0 0 0' }}>
+        <Box component="main" sx={{ flexGrow: 1, p: '40px 0 0 0' }}>
           <Toolbar />
           {children}
         </Box>
