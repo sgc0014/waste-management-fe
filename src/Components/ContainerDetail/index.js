@@ -137,16 +137,7 @@ function SimpleDialog(props) {
               </Box>
               <Box mt={'15px'} display={'flex'} flexDirection={'column'}>
                 <StyledTypo1>
-                  Low threshold
-                </StyledTypo1>
-                <StyledTypo2 >
-                  {containerData?.FULL_ALARM_THRESHOLD ?? '-'}%
-
-                </StyledTypo2>
-              </Box>
-              <Box mt={'15px'} display={'flex'} flexDirection={'column'}>
-                <StyledTypo1>
-                  High threshold
+                  Full Alarm
                 </StyledTypo1>
                 <StyledTypo2 >
                   {containerData?.FULL_ALARM_THRESHOLD ?? '-'}
@@ -154,6 +145,16 @@ function SimpleDialog(props) {
                 </StyledTypo2>
               </Box>
               <Box mt={'15px'} display={'flex'} flexDirection={'column'}>
+                <StyledTypo1>
+                  Empty Alarm
+                </StyledTypo1>
+                <StyledTypo2 >
+                  {containerData?.EMPTY_ALARM_THRESHOLD ?? '-'}%
+
+                </StyledTypo2>
+              </Box>
+
+              {/* <Box mt={'15px'} display={'flex'} flexDirection={'column'}>
                 <StyledTypo1>
                   Sampling interval
                 </StyledTypo1>
@@ -184,7 +185,7 @@ function SimpleDialog(props) {
                 <StyledTypo2 >
                   N/A
                 </StyledTypo2>
-              </Box>
+              </Box> */}
             </Box>
           </Box>
           <Box width={'350px'} >
