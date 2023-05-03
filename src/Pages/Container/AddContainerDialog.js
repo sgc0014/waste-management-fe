@@ -466,6 +466,7 @@ export const AddContainerDialog = (props) => {
                   <div className="mb-3">
                     <label className="form-label">
                       {translate("Container_Geolocation")}
+                      <span className="require-star">*</span>
                     </label>
                     <div className="row">
                       <div className="col-lg-6">
@@ -519,6 +520,7 @@ export const AddContainerDialog = (props) => {
                   <div className="mb-3">
                     <label className="form-label">
                       {translate("Container_Map_Address")}
+                      <span className="require-star">*</span>
                     </label>
                     <div className="CustomMultiSelect_custom_select_box__Dw+CY">
                       <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
