@@ -204,10 +204,9 @@ const ContainerMarker = (props) => {
               <Box textAlign="left" mt={'10px'}>
                 <Box pb={'5px'}>
 
-                  <Typography fontSize='small'>Select Workplan</Typography>
+                  <Typography fontSize='small'>Add to Workplan</Typography>
                 </Box>
                 <Autocomplete
-                  disablePortal
                   id="combo-box-demo"
                   options={workplanList}
                   selectedWorkplan={selectedWorkplan}
