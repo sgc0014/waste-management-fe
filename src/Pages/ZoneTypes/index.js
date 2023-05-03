@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import axios from "axios";
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
 import {
   Col,
   Row,
@@ -9,46 +9,46 @@ import {
   Table,
   Nav,
   Dropdown,
-  Modal,
-} from "react-bootstrap";
-import FloatingLabel from "react-bootstrap/FloatingLabel";
-import { BiSearch } from "react-icons/bi";
-import { HiFilter } from "react-icons/hi";
-import moment from "moment";
-import addIconColor from "../../assets/images/add-iconColor.svg";
-import Header from "../../Components/Header";
-import "../../Css/ZoneTypes.css";
-import "react-toastify/dist/ReactToastify.css";
-import { CheckIsItAccessible } from "../../Helper.js";
-import { ToastContainer, toast } from "react-toastify";
-import { useDispatch, useSelector } from "react-redux";
+  Modal
+} from 'react-bootstrap';
+import FloatingLabel from 'react-bootstrap/FloatingLabel';
+import { BiSearch } from 'react-icons/bi';
+import { HiFilter } from 'react-icons/hi';
+import moment from 'moment';
+import addIconColor from '../../assets/images/add-iconColor.svg';
+import Header from '../../Components/Header';
+import '../../Css/ZoneTypes.css';
+import 'react-toastify/dist/ReactToastify.css';
+import { CheckIsItAccessible } from '../../Helper.js';
+import { ToastContainer, toast } from 'react-toastify';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   getZoneTypesList,
   setInitialVal,
   deleteSelectedZoneType,
-  getAllCreatedByZoneType,
-} from "../../Redux/Action/zoneAction.js";
-import CustomPagination from "../../CustomPagination";
+  getAllCreatedByZoneType
+} from '../../Redux/Action/zoneAction.js';
+import CustomPagination from '../../CustomPagination';
 import {
   getAllCustomerNamesList,
-  getAllCustomers,
+  getAllCustomers
   // getAllCustomerTypes,
-} from "../../Redux/Action/userAction";
-import { useLocation } from "react-router-dom";
-import LayoutContainer from "../../Containers/LayoutContainer";
-import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
-import useDebounce from "../../Components/useDebounce/useDebounce";
-import AddZoneTypeModel from "./AddZoneTypeModal";
-import DeleteZoneTypeModal from "./DeleteZoneTypeModal";
-import ViewZoneTypeModal from "./ViewZoneType";
-import DeleteAllZoneTypeModal from "./DeleteAllZoneTypeModal";
+} from '../../Redux/Action/userAction';
+import { useLocation } from 'react-router-dom';
+import LayoutContainer from '../../Containers/LayoutContainer';
+import CustomMultiSelect from '../../Components/CustomMultiSelect/CustomMultiSelect';
+import useDebounce from '../../Components/useDebounce/useDebounce';
+import AddZoneTypeModel from './AddZoneTypeModal';
+import DeleteZoneTypeModal from './DeleteZoneTypeModal';
+import ViewZoneTypeModal from './ViewZoneType';
+import DeleteAllZoneTypeModal from './DeleteAllZoneTypeModal';
 import FilterZoneTypeModal from './FilterZoneTypeModal';
 import { translate } from './../../helpers/common';
 
 let PageSize = 10;
 
 function Zones() {
-  const isExpired = !!(localStorage.getItem("is_expired") === 'true');
+  const isExpired = !!(localStorage.getItem('is_expired') === 'true');
   const browserLocation = useLocation();
   const baseZoneTypesurl =
     process.env.REACT_APP_BASE_API_URL + `zone/addZoneType/`;
@@ -56,26 +56,27 @@ function Zones() {
   const {
     allZoneType,
     SuccessDeleteSelectedZoneType,
-    createdByOfZoneTypeList,
+    createdByOfZoneTypeList
   } = useSelector((state) => state.zoneReducer);
   const { total = 0, page = 1 } = allZoneType;
   const { allCustomer, allCustomerNamesList } = useSelector(
     (state) => state.userReducer
   );
-  const [getAccessTokenZoneTypes, setAccessTokenZoneTypes] = React.useState("");
+  const { AuthData, userProfile } = useSelector((state) => state.authReducer);
+  const [getAccessTokenZoneTypes, setAccessTokenZoneTypes] = React.useState('');
   const [show, setShow] = useState(false);
 
   const handleClose = () => setShow(false);
   const handleShow = () => setShow(true);
   const [zoneTypes, setZoneTypes] = React.useState(null);
-  const [zoneTypesName, setZoneTypesName] = React.useState("");
-  const [zoneTypesDescription, setZoneTypesDescription] = useState("");
-  const [locationTypedeleteId, setLocationTypeDeleteId] = useState("");
+  const [zoneTypesName, setZoneTypesName] = React.useState('');
+  const [zoneTypesDescription, setZoneTypesDescription] = useState('');
+  const [locationTypedeleteId, setLocationTypeDeleteId] = useState('');
   const [viewAction, setviewAction] = useState(false);
   const [editAction, seteditAction] = useState(false);
-  const [nameEdit, setNameEdit] = useState("");
-  const [nameDescriptionEdit, setDescriptionEdit] = useState("");
-  const [editId, setEditId] = useState("");
+  const [nameEdit, setNameEdit] = useState('');
+  const [nameDescriptionEdit, setDescriptionEdit] = useState('');
+  const [editId, setEditId] = useState('');
   // const [createdBy, setCreatedBy] = useState("");
   const [showEdit, setshowEdit] = useState(false);
   const [buttonVisible, setbuttonVisible] = useState(false);
@@ -91,26 +92,26 @@ function Zones() {
   // const [LocationTypeFilter, setLocationTypeFilter] = useState("");
   // const [LocationTypeAndCreatedByFilter, setLocationTypeAndCreatedByFilter] =
   //   useState([]);
-  const [CreatedByFilter, setCreatedByFilter] = useState("");
+  const [CreatedByFilter, setCreatedByFilter] = useState('');
   const [FilterModal, setFilterModal] = useState(false);
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [Customers, setCustomers] = useState([]);
-  const [ZoneTypeCreatedByFilter, setZoneTypeCreatedByFilter] = useState("");
+  const [ZoneTypeCreatedByFilter, setZoneTypeCreatedByFilter] = useState('');
   const [CustomersFilter, setCustomersFilter] = useState([]);
 
   const [currentPage, setCurrentPage] = useState(1);
-  const [queryString, setQueryString] = useState("");
-  const [searchString, setSearchString] = useState("");
-  const [paginationMode, setPaginationMode] = useState("");
+  const [queryString, setQueryString] = useState('');
+  const [searchString, setSearchString] = useState('');
+  const [paginationMode, setPaginationMode] = useState('');
   const debouncedSearch = useDebounce(searchString, 600);
 
   //Start  Display Data
   useEffect(() => {
-    setAccessTokenZoneTypes(localStorage.getItem("token"));
+    setAccessTokenZoneTypes(localStorage.getItem('token'));
   }, [zoneTypes]);
 
   useEffect(() => {
-    CheckIsItAccessible("assignCustomer", "customer") &&
+    CheckIsItAccessible('assignCustomer', 'customer') &&
       dispatch(getAllCustomerNamesList());
     dispatch(getAllCreatedByZoneType());
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -125,9 +126,9 @@ function Zones() {
 
   let config = {
     headers: {
-      Accept: "application/json",
-      Authorization: `Bearer ${getAccessTokenZoneTypes}`,
-    },
+      Accept: 'application/json',
+      Authorization: `Bearer ${getAccessTokenZoneTypes}`
+    }
   };
 
   useEffect(() => {
@@ -140,8 +141,8 @@ function Zones() {
 
   function createZoneTypes(type) {
     let requiredCheck = false;
-    if (zoneTypesName === "") {
-      toast.error("Please enter zone type name.");
+    if (zoneTypesName === '') {
+      toast.error('Please enter zone type name.');
       requiredCheck = true;
     }
     if (requiredCheck) {
@@ -153,18 +154,18 @@ function Zones() {
     const usersData = {
       name: zoneTypesName,
       description: zoneTypesDescription,
-      customer: tempCustomers,
+      customer: tempCustomers
     };
     axios
       .post(baseZoneTypesurl, usersData, config)
       .then((response) => {
         // notifySuccess();
-        toast.success("Zone Type Successfully Added.");
+        toast.success('Zone Type Successfully Added.');
         setCurrentPage(1);
-        if (type === "save") {
+        if (type === 'save') {
           handleClose();
-          setZoneTypesName("");
-          setZoneTypesDescription("");
+          setZoneTypesName('');
+          setZoneTypesDescription('');
         }
         setZoneTypes([response.data]);
         // setallZoneTypes(response);
@@ -193,7 +194,7 @@ function Zones() {
     axios
       .delete(
         process.env.REACT_APP_BASE_API_URL +
-        `zone/deleteSingleZoneType/${locationTypedeleteId}`,
+          `zone/deleteSingleZoneType/${locationTypedeleteId}`,
         config
         // {
         //   headers: {
@@ -205,7 +206,7 @@ function Zones() {
       .then((response) => {
         // setLocationType(response.data);
         setZoneTypes(response.data);
-        toast.success("Zone Type Deleted Successfully.");
+        toast.success('Zone Type Deleted Successfully.');
         handleDeleteModalClose();
         handleEditClose();
         dispatch(getZoneTypesList(1, PageSize));
@@ -217,14 +218,14 @@ function Zones() {
   // ==============================Start Action Zone Type================================
 
   function handleLocationEdit(id, name) {
-    setNameEdit("");
-    setDescriptionEdit("");
+    setNameEdit('');
+    setDescriptionEdit('');
     setCustomers([]);
     seteditAction(false);
     setviewAction(false);
     // setshowEditModal(true);
 
-    if (name === "Edit") {
+    if (name === 'Edit') {
       seteditAction(true);
     } else {
       setviewAction(true);
@@ -247,8 +248,8 @@ function Zones() {
 
   const editZoneType = () => {
     let requiredCheck = false;
-    if (nameEdit === "") {
-      toast.error("Please enter zone type name.");
+    if (nameEdit === '') {
+      toast.error('Please enter zone type name.');
       requiredCheck = true;
     }
     if (requiredCheck) {
@@ -259,18 +260,18 @@ function Zones() {
     axios
       .put(
         process.env.REACT_APP_BASE_API_URL +
-        `zone/updateSingleZoneType/${editId}/`,
+          `zone/updateSingleZoneType/${editId}/`,
         {
           name: nameEdit,
           description: nameDescriptionEdit,
-          customer: tempCustomers,
+          customer: tempCustomers
         },
         config
       )
       .then((response) => {
         setZoneTypes([response.data]);
         dispatch(getZoneTypesList(1, PageSize));
-        toast.success("Zone Type Updated Successfully.");
+        toast.success('Zone Type Updated Successfully.');
         handleEditClose();
       });
   };
@@ -331,7 +332,7 @@ function Zones() {
 
   useEffect(() => {
     dispatch(getZoneTypesList(1, PageSize, queryString, debouncedSearch));
-    setPaginationMode("search");
+    setPaginationMode('search');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, browserLocation]);
 
@@ -343,21 +344,21 @@ function Zones() {
   };
 
   const handleMultipleZoneTypeDelete = () => {
-    const Ids = SelectedZoneType.join(",");
+    const Ids = SelectedZoneType.join(',');
     dispatch(deleteSelectedZoneType(Ids));
   };
 
   const applyFilter = () => {
-    setPaginationMode("filter");
+    setPaginationMode('filter');
     let tempCustomers = [];
     CustomersFilter &&
       CustomersFilter?.map((data) => tempCustomers.push(data.id));
-    let queryString = "";
-    if (CreatedByFilter !== "") {
-      queryString += "&created_by=" + CreatedByFilter;
+    let queryString = '';
+    if (CreatedByFilter !== '') {
+      queryString += '&created_by=' + CreatedByFilter;
     }
     if (tempCustomers.length > 0) {
-      queryString += "&customer=" + tempCustomers.join(",");
+      queryString += '&customer=' + tempCustomers.join(',');
     }
     setQueryString(queryString);
     dispatch(getZoneTypesList(1, PageSize, queryString, searchString));
@@ -370,7 +371,7 @@ function Zones() {
       handleMultipleDeleteModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
-      toast.success("Zone Types Deleted Successfully");
+      toast.success('Zone Types Deleted Successfully');
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SuccessDeleteSelectedZoneType]);
 
@@ -382,7 +383,7 @@ function Zones() {
         repeatedTempCreatedBy.push(data?.created_by?.username);
         tempCreatedBy.push({
           id: data?.created_by?.id,
-          name: data?.created_by?.username,
+          name: data?.created_by?.username
         });
       }
     });
@@ -414,7 +415,7 @@ function Zones() {
                       <BiSearch />
                       <Form.Control
                         type="search"
-                        placeholder={translate("Search")}
+                        placeholder={translate('Search')}
                         onChange={(e) => handleSearch(e.target.value)}
                       />
                     </Form.Group>
@@ -435,37 +436,38 @@ function Zones() {
                     {buttonVisible ? (
                       <div className="delete-items">
                         <div>
-                          <span>{CheckboxListCount}</span> {translate("Selected")}
+                          <span>{CheckboxListCount}</span>
+                          {translate('Selected')}
                         </div>
-                        {CheckIsItAccessible("delete", "zonetype") && (
+                        {CheckIsItAccessible('delete', 'zonetype') && (
                           <Button
                             className="btn-delete"
                             variant=""
                             onClick={() => setShowMultipleDeleteModal(true)}
                           >
-                            {translate("Delete_Selected")}
+                            {translate('Delete_Selected')}
                           </Button>
                         )}
                       </div>
                     ) : (
                       <>
-                        {
-                          !isExpired
-                          && CheckIsItAccessible("add", "zonetype")
-                          && <Nav.Link>
-                            <Button
-                              variant=""
-                              className="btn btn-fill"
-                              onClick={() => {
-                                setFilterModal(false);
-                                handleShow();
-                                setCustomers([]);
-                              }}
-                            >
-                              <img src={addIconColor} alt="" /> {translate("Add_Zone_Type")}
-                            </Button>
-                          </Nav.Link>
-                        }
+                        {!isExpired &&
+                          CheckIsItAccessible('add', 'zonetype') && (
+                            <Nav.Link>
+                              <Button
+                                variant=""
+                                className="btn btn-fill"
+                                onClick={() => {
+                                  setFilterModal(false);
+                                  handleShow();
+                                  setCustomers([]);
+                                }}
+                              >
+                                <img src={addIconColor} alt="" />
+                                {translate('Add_Zone_Type')}
+                              </Button>
+                            </Nav.Link>
+                          )}
                       </>
                     )}
                     <AddZoneTypeModel
@@ -488,18 +490,17 @@ function Zones() {
                     <thead>
                       <tr>
                         <th>
-                          {" "}
                           <Form.Check
                             className="table-check-box"
                             aria-label="option 1"
                             onChange={(e) => handleAllChange(e)}
                           />
                         </th>
-                        <th>{translate("Zone_Type_Name")}</th>
-                        <th>{translate("DESCRIPTION")}</th>
-                        <th>{translate("CREATED_BY")}</th>
-                        <th>{translate("CREATED_AT")}</th>
-                        <th>{translate("Action")}</th>
+                        <th>{translate('Zone_Type_Name')}</th>
+                        <th>{translate('DESCRIPTION')}</th>
+                        <th>{translate('CREATED_BY')}</th>
+                        <th>{translate('CREATED_AT')}</th>
+                        <th>{translate('Action')}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -530,7 +531,7 @@ function Zones() {
                                 <td>
                                   <p className="date-data">
                                     {moment(data.updated_at).format(
-                                      "DD-MM-YYYY hh:mm:ss"
+                                      'DD-MM-YYYY hh:mm:ss'
                                     )}
                                   </p>
                                 </td>
@@ -540,52 +541,56 @@ function Zones() {
                                       variant=""
                                       id="dropdown-basic"
                                     >
-                                      {translate("Action")}
+                                      {translate('Action')}
                                     </Dropdown.Toggle>
                                     <Dropdown.Menu>
                                       {CheckIsItAccessible(
-                                        "view",
-                                        "zonetype"
+                                        'view',
+                                        'zonetype'
                                       ) && (
-                                          <Dropdown.Item
-                                            href="#"
-                                            onClick={() => {
-                                              handleLocationEdit(data.id, "View");
-                                            }}
-                                          >
-                                            {translate("View")}
-                                          </Dropdown.Item>
-                                        )}
-                                      {data.disable_action === false &&
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            handleLocationEdit(data.id, 'View');
+                                          }}
+                                        >
+                                          {translate('View')}
+                                        </Dropdown.Item>
+                                      )}
+                                      {(AuthData?.user_id ===
+                                        data.created_by.id ||
+                                        data.disable_action === false) &&
                                         CheckIsItAccessible(
-                                          "change",
-                                          "zonetype"
+                                          'change',
+                                          'zonetype'
                                         ) && (
                                           <Dropdown.Item
                                             href="#"
                                             onClick={() => {
                                               handleLocationEdit(
                                                 data.id,
-                                                "Edit"
+                                                'Edit'
                                               );
                                             }}
                                           >
-                                            {translate("Edit")}
+                                            {translate('Edit')}
                                           </Dropdown.Item>
                                         )}
-                                      {data.disable_action === false &&
+                                      {(AuthData?.user_id ===
+                                        data.created_by.id ||
+                                        data.disable_action === false) &&
                                         CheckIsItAccessible(
-                                          "delete",
-                                          "zonetype"
+                                          'delete',
+                                          'zonetype'
                                         ) && (
                                           <Dropdown.Item
                                             href="#"
                                             onClick={() => {
                                               handleLocationTypeDelete(data.id);
                                             }}
-                                          // onClick={setshowDeleteModal}
+                                            // onClick={setshowDeleteModal}
                                           >
-                                            {translate("Delete")}
+                                            {translate('Delete')}
                                           </Dropdown.Item>
                                         )}
                                     </Dropdown.Menu>
@@ -599,7 +604,7 @@ function Zones() {
                         <tr>
                           <td colSpan="6">
                             <div className="no-record-found">
-                              <p>{translate("no_record_found")}</p>
+                              <p>{translate('no_record_found')}</p>
                             </div>
                           </td>
                         </tr>
