@@ -113,26 +113,32 @@ const ContainerList = () => {
       debouncedSearch
     )
       .then((response) => {
-        getContainerDetails(response?.data?.results).then((containerDetails) => {
-          const newContainerData = response?.data?.results.map(el => {
-            const detailedContainerInfo = containerDetails?.data?.find(data => data?.IMEI === el?.container_id)
-            if (detailedContainerInfo) {
-              return {
-                ...el,
-                ...detailedContainerInfo
+        getContainerDetails(response?.data?.results)
+          .then((containerDetails) => {
+            const newContainerData = response?.data?.results.map(el => {
+              const detailedContainerInfo = containerDetails?.data?.find(data => data?.IMEI === el?.container_id)
+              if (detailedContainerInfo) {
+                return {
+                  ...el,
+                  ...detailedContainerInfo
+                }
               }
-            }
-            return el
-          })
+              return el
+            })
 
-          setInitial(true);
+            setInitial(true);
 
-          dispatch({
-            type: GET_ALL_CONTAINER_SUCCESS,
-            payload: isArray(newContainerData) ? newContainerData : response?.data?.results,
+            dispatch({
+              type: GET_ALL_CONTAINER_SUCCESS,
+              payload: isArray(newContainerData) ? newContainerData : response?.data?.results,
+            });
+            setTotalLengthContainer(response?.data?.total);
+          }).catch((error) => {
+            dispatch({
+              type: GET_ALL_CONTAINER_SUCCESS,
+              payload: response?.data?.results,
+            });
           });
-          setTotalLengthContainer(response?.data?.total);
-        })
 
       })
       .catch((error) => {
@@ -253,10 +259,12 @@ const ContainerList = () => {
     dispatch({ type: REMOVE_CONTAINER, payload: id });
     DeleteSingleContainer(id)
       .then((response) => {
+        getAllContainerList();
         dispatch({
           type: DELETE_SINGLE_CONTAINER_SUCCESS,
           payload: response?.data?.results,
         });
+
         toast.success("Container delete successfully!!");
       })
       .catch((error) => {
@@ -309,6 +317,7 @@ const ContainerList = () => {
     setCheckboxList([]);
     DeleteSelectedContainer(Ids)
       .then((response) => {
+        getAllContainerList()
         dispatch({
           type: DELETE_SINGLE_CONTAINER_SUCCESS,
           payload: response?.data?.results,
@@ -600,7 +609,7 @@ const ContainerList = () => {
                                           : "progress-bar-success bg-danger"
                                   }
                                   role="progressbar"
-                                  aria-valuenow="100"
+                                  aria-valuenow={item?.ACTUAL_VOLUME ?? '100'}
                                   aria-valuemin="0"
                                   aria-valuemax="100"
                                 ></div>
