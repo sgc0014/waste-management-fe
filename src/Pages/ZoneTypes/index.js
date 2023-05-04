@@ -557,9 +557,8 @@ function Zones() {
                                           {translate('View')}
                                         </Dropdown.Item>
                                       )}
-                                      {(AuthData?.user_id ===
-                                        data.created_by.id ||
-                                        data.disable_action === false) &&
+                                      {AuthData?.user_id ===
+                                        data.created_by.id &&
                                         CheckIsItAccessible(
                                           'change',
                                           'zonetype'
@@ -576,9 +575,8 @@ function Zones() {
                                             {translate('Edit')}
                                           </Dropdown.Item>
                                         )}
-                                      {(AuthData?.user_id ===
-                                        data.created_by.id ||
-                                        data.disable_action === false) &&
+                                      {AuthData?.user_id ===
+                                        data.created_by.id &&
                                         CheckIsItAccessible(
                                           'delete',
                                           'zonetype'
