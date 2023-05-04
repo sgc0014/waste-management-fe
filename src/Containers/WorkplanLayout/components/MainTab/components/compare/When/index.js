@@ -14,7 +14,7 @@ import Calendar from './Calendar';
 import Wrapper from '../Wrapper';
 import { useDispatch, useSelector } from 'react-redux';
 import charger from '../../../../../../../assets/images/charger.svg'
-import { onSelectWorkplan, resetWorkplanFilter, setWorkplanAllFilter } from '../../../../../../../Redux/Action/workplanAction';
+import { compareWorkplan, onSelectWorkplan, resetWorkplanFilter, setWorkplanAllFilter } from '../../../../../../../Redux/Action/workplanAction';
 
 
 const Typography = styled(MuiTypography, {
@@ -153,6 +153,7 @@ function When({
                   }}
                   variant='contained'
                   onClick={() => {
+                    
                     if (isCompareMode) {
                       dispatch(setWorkplanAllFilter({
                         isCompareMode: false
@@ -161,6 +162,7 @@ function When({
                       dispatch(setWorkplanAllFilter({
                         isCompareMode: true
                       }))
+                      // dispatch(compareWorkplan())
                     }
                     setActiveTab(null)
                     toggleExpand()

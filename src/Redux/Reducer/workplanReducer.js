@@ -3,6 +3,9 @@ import {
   ASSIGN_WORKPLAN_FAIL,
   ASSIGN_WORKPLAN_START,
   ASSIGN_WORKPLAN_SUCCESS,
+  COMPARE_WORKPLAN_FAIL,
+  COMPARE_WORKPLAN_START,
+  COMPARE_WORKPLAN_SUCCESS,
   EXECUTE_WORKPLAN_FAIL,
   EXECUTE_WORKPLAN_START,
   EXECUTE_WORKPLAN_SUCCESS,
@@ -125,7 +128,8 @@ const initialState = {
   assignedVechile: [],
   is_active: 'driver',
   isCompareMode: false,
-  activeDriver: null
+  activeDriver: null,
+  compareWorkplanList: []
 
 };
 
@@ -201,6 +205,7 @@ const workplanReducer = (state = initialState, action) => {
     case FETCH_DRIVER_LIST_START:
     case EXECUTE_WORKPLAN_START:
     case ASSIGN_WORKPLAN_START:
+    case COMPARE_WORKPLAN_START:
       return {
         ...state,
         loading: true
@@ -270,6 +275,14 @@ const workplanReducer = (state = initialState, action) => {
         workplanList: finalWorkplan,
         selectedWorkplan: action.payload,
       };
+
+    case COMPARE_WORKPLAN_SUCCESS:
+      return {
+        ...state,
+        compareWorkplanList: action.payload,
+        loading: false,
+
+      }
     case FETCH_DRIVER_LIST_FAIL:
     case SAVE_WORKPLAN_FAIL:
     case FETCH_WORKPLAN_FAIL:
@@ -277,6 +290,8 @@ const workplanReducer = (state = initialState, action) => {
     case FETCH_DRIVER_CONTAINER_FAIL:
     case EXECUTE_WORKPLAN_FAIL:
     case ASSIGN_WORKPLAN_FAIL:
+    case COMPARE_WORKPLAN_FAIL:
+
       return {
         ...state,
         loading: false,

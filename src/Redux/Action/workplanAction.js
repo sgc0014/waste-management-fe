@@ -1,8 +1,12 @@
 import _, { add, isEmpty, uniq, uniqBy } from 'lodash';
 
 import {
+  ASSIGN_WORKPLAN_FAIL,
   ASSIGN_WORKPLAN_START,
   ASSIGN_WORKPLAN_SUCCESS,
+  COMPARE_WORKPLAN_FAIL,
+  COMPARE_WORKPLAN_START,
+  COMPARE_WORKPLAN_SUCCESS,
   EXECUTE_WORKPLAN_FAIL,
   EXECUTE_WORKPLAN_START,
   EXECUTE_WORKPLAN_SUCCESS,
@@ -505,6 +509,9 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
         drivers_ids_remove: workplanData?.removeDriverIds ?? []
       })
       dispatch(assignWorkplanSuccess({ ...data, drivers: data.drivers, driversData: data.drivers }))
+      const { data: containerData } = await axios.get(`/api/container/get_filtered_containers/${workplanData?.id}`)
+
+      dispatch(selectWorkplan(workplanData?.id, containerData ?? []))
 
     } else {
       const { data } = await axios.post(`api/work_plan/assign_vehicles_to_work_plan/${workplanData?.id}`, {
@@ -519,6 +526,9 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
 
 
       dispatch(assignWorkplanSuccess(data))
+      const { data: containerData } = await axios.get(`/api/container/get_filtered_containers/${workplanData?.id}`)
+
+      dispatch(selectWorkplan(workplanData?.id, containerData ?? []))
     }
 
 
@@ -529,6 +539,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
 
   } catch (error) {
     console.log(error)
+    toast.error(error?.response?.data?.detail ?? "Something went wrong while assigning driver.")
     dispatch(assignWorkplanFail(error))
   }
 
@@ -550,7 +561,7 @@ export const assignWorkplanSuccess = (value) => {
 
 export const assignWorkplanFail = (value) => {
   return {
-    type: ASSIGN_WORKPLAN_START,
+    type: ASSIGN_WORKPLAN_FAIL,
   };
 };
 export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
@@ -919,5 +930,34 @@ export const fetchDriverListFail = (data) => ({
 });
 export const fetchDriverListSuccess = (data) => ({
   type: FETCH_DRIVER_LIST_SUCCESS,
+  payload: data
+});
+
+export const compareWorkplan = () => async (dispatch, getState) => {
+  try {
+    const workplanState = getState().workplanReducer;
+
+    dispatch(compareWorkplanStart());
+
+    const { data } = await axios.get(`/api/work_plan/executed_data/${workplanState?.selectedWorkplan?.id}`);
+    dispatch(compareWorkplanSuccess(data?.results));
+    dispatch(setWorkplanAllFilter({
+      isCompareMode: true
+    }))
+  } catch (error) {
+    console.log('error', error);
+    compareWorkplanFail(error);
+  }
+};
+
+export const compareWorkplanStart = (data) => ({
+  type: COMPARE_WORKPLAN_START
+});
+export const compareWorkplanFail = (data) => ({
+  type: COMPARE_WORKPLAN_FAIL,
+  payload: data
+});
+export const compareWorkplanSuccess = (data) => ({
+  type: COMPARE_WORKPLAN_SUCCESS,
   payload: data
 });
