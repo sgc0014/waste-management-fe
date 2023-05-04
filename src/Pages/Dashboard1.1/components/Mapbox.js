@@ -416,21 +416,36 @@ export default function MapBox() {
   const polygons =
     !loading && (!!selectedCity.length || showPolygon)
       ? cityPolygon?.map((el) => {
-        let coordinates = el?.geojson?.type === "MultiPolygon" ? el?.geojson?.coordinates[0][0] : el?.geojson?.coordinates[0] ?? [];
-        let coordArr = [];
-        if (el?.geojson) {
-          if (!!coordinates.length) {
-            coordinates.map((coordinate) =>
-              coordArr.push({ lat: coordinate[1], lng: coordinate[0] })
-            );
-          }
+        if (el?.geojson?.type === "MultiPolygon") {
+          let coordinates = el?.geojson?.coordinates.flat().flat()
+
+          let coordArr = [];
+
+          coordinates.map((ring) => coordArr.push({
+            lat: ring[1],
+            lng: ring[0],
+          }))
+          return coordArr
+
         } else {
-          coordArr = el?.CITY_POLYGON;
+          let coordinates = el?.geojson?.coordinates[0] ?? [];
+          let coordArr = [];
+          if (el?.geojson) {
+            if (!!coordinates.length) {
+              coordinates.map((coordinate) =>
+                coordArr.push({ lat: coordinate[1], lng: coordinate[0] })
+              );
+            }
+          } else {
+            coordArr = el?.CITY_POLYGON;
+          }
+          return coordArr;
         }
-        return coordArr;
+
+
       })
       : [];
-
+  console.log('polygons', polygons)
   const handleCityClick = (city) => {
     // setCenter({
     //   lat: Number(city?.lat),

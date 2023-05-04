@@ -810,6 +810,8 @@ export const workplanDashboardDelete = (id) => async (dispatch, getState) => {
 
     dispatch(workplanDashboardDeleteSuccess(id));
     dispatch(resetWorkplanFilter(id));
+    toast.success('Workplan successfully deleted')
+
   } catch (error) {
     console.log('error', error);
     dispatch(workplanDashboardDeleteFail(error));

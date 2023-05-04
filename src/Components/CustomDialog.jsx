@@ -1,0 +1,54 @@
+import { Box, Typography } from '@mui/material';
+import Button from '@mui/material/Button';
+import Dialog from '@mui/material/Dialog';
+import DialogTitle from '@mui/material/DialogTitle';
+import * as React from 'react';
+
+function SimpleDialog(props) {
+  const { onClose, open, title, onConfirm } = props;
+
+  const handleClose = () => {
+    onClose();
+  };
+
+  return (
+    <Dialog onClose={handleClose} open={open}>
+      <DialogTitle>
+        {title ?? 'Are you sure you want to end the workplan ? '}
+      </DialogTitle>
+      <Box
+        minWidth={'300px'}
+        display={'flex'}
+        alignItems={'center'}
+        justifyContent={'space-between'}
+        p={'30px 30px'}
+      >
+        <Button variant="contained" onClick={onConfirm}>
+          <Typography fontSize={'14px'} textTransform={'capitalize'}>
+            {' '}
+            Confirm
+          </Typography>
+        </Button>
+        <Button variant="outlined" onClick={handleClose} color="error">
+          <Typography fontSize={'14px'} textTransform={'capitalize'}>
+            {' '}
+            Decline
+          </Typography>
+        </Button>
+      </Box>
+    </Dialog>
+  );
+}
+
+export default function CustomDialog({ open, onClose, onConfirm, title }) {
+  return (
+    <div>
+      <SimpleDialog
+        open={open}
+        onClose={onClose}
+        onConfirm={onConfirm}
+        title={title}
+      />
+    </div>
+  );
+}
