@@ -34,6 +34,7 @@ import clockSvg from '../../../../../../../assets/images/clock.svg';
 import darkWork from '../../../../../../../assets/images/work.svg';
 import EditWorkplan from './editWorkplan';
 import Preview from './previewWorkplan';
+import CustomDialog from '../../../../../../../Components/CustomDialog';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -336,7 +337,7 @@ const FavoriteSection = ({ setActiveTab, toggleExpand }) => {
 
 
   const handleDelete = (favorite) => {
-    dispatch(workplanDashboardDelete(favorite?.id))
+    handleClickOpen(favorite?.id)
   }
   const selectFavorite = (favorite, type = 'workplan') => {
     console.log('favorite', favorite, selectedWorkplan, type)
@@ -378,17 +379,41 @@ const FavoriteSection = ({ setActiveTab, toggleExpand }) => {
       previewWorkplan: false,
       isCompareMode: false
     }))
+    setTimeout(() => {
+      setActiveTab('where1');
+    }, 200);
   }
   const checkIfSelected = (favorite) => {
     return favorite?.id === selectedWorkplan?.id
   }
 
 
+  const [openDelete, setOpenDelete] = React.useState(false);
 
+  const handleClickOpen = (id) => {
+    setOpenDelete(id);
+  };
+
+  const handleClose = (value) => {
+    setOpenDelete(false);
+  };
+
+  const handleConfirm = () => {
+    dispatch(workplanDashboardDelete(openDelete))
+
+    handleClose()
+  }
 
   return (
     <Fragment>
       <FavoriteHeader workplanList={filteredFavoriteList} />
+      <CustomDialog
+        onClose={handleClose}
+        open={openDelete}
+        onConfirm={handleConfirm}
+        title={'Are you sure you want to delete workplan?'}
+
+      />
       <Box
         display="flex"
         flexDirection={'column'}
@@ -399,7 +424,7 @@ const FavoriteSection = ({ setActiveTab, toggleExpand }) => {
         }}
       >
         {filteredFavoriteList && filteredFavoriteList.map(favorite => (
-          <WorkplanSection workplan={favorite} dispatch={dispatch} checkIfSelected={checkIfSelected} selectFavorite={selectFavorite} editFavorite={editFavorite} handleDelete={handleDelete} driverList={driverList} vechiles={vechiles} />
+          <WorkplanSection handleClickOpen={handleClickOpen} workplan={favorite} dispatch={dispatch} checkIfSelected={checkIfSelected} selectFavorite={selectFavorite} editFavorite={editFavorite} handleDelete={handleDelete} driverList={driverList} vechiles={vechiles} />
         ))}
 
       </Box>
@@ -410,7 +435,8 @@ const WorkplanSection = ({ workplan,
   dispatch, checkIfSelected, selectFavorite, handleDelete,
   driverList,
   vechiles,
-  editFavorite
+  editFavorite,
+  handleClickOpen
 }) => {
 
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -496,36 +522,51 @@ const WorkplanSection = ({ workplan,
             alt="favImg"
           />
         </Box>
-        <Box display={'flex'} flexDirection={'column'}>
-          <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'}>
-            <Box
-              onClick={() => selectFavorite(workplan)}
-              sx={{ cursor: 'pointer' }}
-            >
+        <Box display={'flex'} alignItems={'start'} gap={'16px'}  >
 
-              <Typography4 color={checkIfSelected(workplan) ? 'success.main' : 'black'}>{workplan?.name ?? 'Workplan'} </Typography4>
+          <Box display={'flex'} flexDirection={'column'}>
+            <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'}>
+              <Box
+                onClick={() => selectFavorite(workplan)}
+                sx={{ cursor: 'pointer' }}
+              >
+
+                <Typography4 color={checkIfSelected(workplan) ? 'success.main' : 'black'}>{workplan?.name ?? 'Workplan'} </Typography4>
+              </Box>
+              <Box display={'flex'} alignItems={'center'} gap={'15px'}>
+
+                <IconButton disableRipple sx={{ padding: 0 }}
+                  onClick={() => editFavorite(workplan, 'edit')}
+
+
+                >
+
+                  <Edit fontSize="small" sx={{ fill: 'black', width: '14px', height: '14px', position: 'relative', }} />
+
+                </IconButton>
+
+
+              </Box>
+
             </Box>
-            <IconButton disableRipple sx={{ padding: 0 }}
-              onClick={() => checkIfSelected(workplan) ? handleDelete(workplan) : editFavorite(workplan, 'edit')}
-
-
+            <Typography4
+              sx={{ fontSize: '12px', fontWeight: '500' }}
+              color={'grey1.main'}
             >
-              {checkIfSelected(workplan) ?
+              Vehicle 134 . Last Update 45mins
+            </Typography4>
 
-                <Close fontSize='small' sx={{ fill: 'black', width: '14px', height: '14px', position: 'relative', }} />
-                :
-                <Edit fontSize="small" sx={{ fill: 'black', width: '14px', height: '14px', position: 'relative', }} />
-              }
-
-            </IconButton>
           </Box>
-          <Typography4
-            sx={{ fontSize: '12px', fontWeight: '500' }}
-            color={'grey1.main'}
+          <IconButton sx={{ padding: 0 }}
+            onClick={() => handleDelete(workplan)}
+
           >
-            Vehicle 134 . Last Update 45mins
-          </Typography4>
+            <Close fontSize='small' sx={{ fill: 'black', width: '14px', height: '14px', position: 'relative', }} />
+
+
+          </IconButton>
         </Box>
+
       </Box>
       {checkIfSelected(workplan) && <Button
         id={'assign'}
