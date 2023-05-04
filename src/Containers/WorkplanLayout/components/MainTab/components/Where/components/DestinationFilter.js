@@ -35,6 +35,7 @@ import darkWork from '../../../../../../../assets/images/work.svg';
 import EditWorkplan from './editWorkplan';
 import Preview from './previewWorkplan';
 import CustomDialog from '../../../../../../../Components/CustomDialog';
+import { toast } from 'react-toastify';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -452,6 +453,8 @@ const WorkplanSection = ({ workplan,
     if (workplan) {
       setDriver(workplan?.drivers)
       setAssignedVechile(workplan?.vehicles.map(el => el?.licence_plate))
+      setAssignType(workplan?.is_active ?? 'driver')
+
 
     }
   }, [workplan])
@@ -479,6 +482,7 @@ const WorkplanSection = ({ workplan,
       removeVechileIds: newVechileIds
     }, assigntype, () => {
       setAnchorEl(null)
+      toast.success('Workplan assigned successfully.');
     }))
   }
 

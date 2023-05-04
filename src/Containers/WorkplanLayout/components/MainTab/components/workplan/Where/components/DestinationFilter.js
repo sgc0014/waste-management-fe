@@ -403,10 +403,11 @@ const WorkplanSection = ({ workplan,
     if (workplan) {
       setDriver(workplan?.drivers)
       setAssignedVechile(workplan?.vehicles.map(el => el?.licence_plate))
+      setAssignType(workplan?.is_active)
 
     }
   }, [workplan])
-  console.log('driver', driver, workplan?.name)
+  console.log('driver===>', driver, workplan)
 
   const handleClickAssign = (event) => {
     setAnchorEl(anchorEl ? null : event.currentTarget);
