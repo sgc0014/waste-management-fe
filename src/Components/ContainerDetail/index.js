@@ -122,7 +122,7 @@ function SimpleDialog(props) {
                   Last updated
                 </StyledTypo1>
                 <StyledTypo2 >
-                  {moment(containerData?.LAG_CREATED_AT).format('LT ddd, MMM DD') ?? '-'}
+                  {moment(containerData?.UPDATED_AT).format('LT ddd, MMM DD') ?? '-'}
 
                 </StyledTypo2>
               </Box>
