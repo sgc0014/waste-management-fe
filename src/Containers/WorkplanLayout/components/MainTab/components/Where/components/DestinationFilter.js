@@ -370,8 +370,8 @@ const FavoriteSection = ({ setActiveTab, toggleExpand }) => {
       }))
 
     }
-    setActiveTab(null)
-    toggleExpand()
+    // setActiveTab(null)
+    // toggleExpand()
   }
   const editFavorite = (favorite,) => {
     dispatch(setWorkplanAllFilter({
@@ -381,7 +381,7 @@ const FavoriteSection = ({ setActiveTab, toggleExpand }) => {
       isCompareMode: false
     }))
     setTimeout(() => {
-      setActiveTab('where1');
+      setActiveTab('where');
     }, 200);
   }
   const checkIfSelected = (favorite) => {

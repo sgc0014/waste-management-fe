@@ -5,7 +5,7 @@ import React from 'react'
 function Wrapper({ expand, activeTab, anchorRef, activeValue, children, placement, transformOrigin }) {
   return (
     <Popper
-      open={expand && activeTab === activeValue && anchorRef.current}
+      open={expand && activeTab === activeValue}
       anchorEl={anchorRef.current}
       role={undefined}
       transition
