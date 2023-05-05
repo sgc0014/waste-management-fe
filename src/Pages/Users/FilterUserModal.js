@@ -5,13 +5,13 @@ import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSel
 import { CheckIsItAccessible } from "../../Helper";
 import { getAllCustomerNamesList, getAllCustomerUsers } from "../../Redux/Action/userAction";
 
-export const FilterUserModal = ({ onHide, PageSize, CreatedByFilter, RoleByFilter, setCreatedByFilter, setRoleByFilter, CustomersFilter ,setCustomersFilter }) => {
+export const FilterUserModal = ({ onHide, PageSize, CreatedByFilter, RoleByFilter, setCreatedByFilter, setRoleByFilter, CustomersFilter ,setCustomersFilter, queryString, setQueryString }) => {
 
   const { getAllCreatedByUser, allRoles,allCustomerNamesList } = useSelector(
     (state) => state.userReducer
   );
   const dispatch = useDispatch();
-  const [queryString, setQueryString] = useState("");
+ 
   useEffect(()=> {
     CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
   },[])

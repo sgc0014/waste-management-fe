@@ -7,14 +7,23 @@ import { setWorkplanAllFilter } from '../../../../../../../../Redux/Action/workp
 import CustomAccordion from '../../../../../../../../Pages/Workplan/components/previewWorkplan/components/CustomAccordion'
 import CustomSelect from '../../../../../../../../Components/CustomSelect'
 
-function Preview({ toggleExpand }) {
-  const { selectedWorkplan } = useSelector(state => state.workplanReducer)
+function Preview({ toggleExpand, setActiveTab }) {
+  const { selectedWorkplan, name, selectedCity, start_date, activeDriver
+  } = useSelector(state => state.workplanReducer)
   const dispatch = useDispatch()
 
   const selectWorkplan = () => {
+
     dispatch(setWorkplanAllFilter({
-      editWorkplan: selectedWorkplan
+      editWorkplan: selectedWorkplan,
+      selectedWorkplan: null,
+      showWorkplanRoute: false,
+      isCompareMode: false
+
     }))
+    setTimeout(() => {
+      setActiveTab('where');
+    }, 200);
   }
   return (
     <Box maxWidth={'1140px'} margin={'0 auto'}>
@@ -22,7 +31,18 @@ function Preview({ toggleExpand }) {
         <Box>
 
           <Box maxHeight={'300px'} overflow={'auto'} pt={'20px'}>
+            <Box pb={'30px'}>
+              <Typography>{name}</Typography>
+              <Typography variant='subtitle2' >Preview</Typography>
+              <Box display={'flex'} gap={'8px'} flexDirection={'column'}>
+                <Typography variant='subtitle2' >City:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}>{selectedCity && selectedCity?.join(',')}</Typography></Typography>
+                <Typography variant='subtitle2' >Start Date:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}>{start_date && moment(start_date).format('dddd DD MMMM YYYY ')}</Typography></Typography>
+                <Typography variant='subtitle2' >Assigned to:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}>{activeDriver && ` ${activeDriver?.first_name} ${activeDriver?.last_name}`}</Typography></Typography>
+                <Typography variant='subtitle2' >Last Execution:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}> Monday 24 April 2023, 5:57 PM</Typography></Typography>
+                <Typography variant='subtitle2' >Next Execution:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'} >Monday 24 April 2023, 5:57 PM</Typography></Typography>
 
+              </Box>
+            </Box>
             <CustomAccordion title={'Where'} >
               <Where />
             </CustomAccordion>

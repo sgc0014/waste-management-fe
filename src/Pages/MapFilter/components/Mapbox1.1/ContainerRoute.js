@@ -157,7 +157,9 @@ function VehicleRoute({ newVechiles, setPickDate,
                     <Box display={'flex'} flexDirection={'column'}>
                       <Box display={'flex'} alignItems={'center'} gap={'10px'}>
                         <FormGroup>
-                          <FormControlLabel control={<Checkbox color="success" checked={data?.name} onChange={() => handleVehicleClick(data?.name ? null : data?.name)} />} />
+                          <FormControlLabel control={<Checkbox color="success" checked={data?.name} onChange={() => {
+                            // handleVehicleClick(data?.name ? null : data?.name)
+                          }} />} />
                         </FormGroup>
                         <Typography fontSize={'small'} >{data?.name}</Typography>
                         <Typography color={'grey.main'} fontSize={'small'} >{((data?.latitude) ? 'ONLINE' : 'OFFLINE') ?? 'OFFLINE'}</Typography>

@@ -28,7 +28,7 @@ const StyledTextField = styled((props) => {
 }));
 
 function SimpleDialog(props) {
-  const { onClose, selectedValue, open, setSelectedValue, sendData, type, loading, selectedWorkplan, dispatch } = props;
+  const { onClose, selectedValue, open, setSelectedValue, sendData, loading, selectedWorkplan, dispatch } = props;
   const handleClose = () => {
     onClose();
   };
@@ -41,7 +41,7 @@ function SimpleDialog(props) {
     <Dialog disableScrollLock={true} onClose={handleClose} open={open}>
       <Box sx={{ minWidth: '600px' }}>
         <Box p={'31px 29px 19px 29px'} display={'flex'} justifyContent={'space-between'}>
-          <Typography>{!selectedWorkplan ? 'Add Workplan to List' : 'Edit' + selectedWorkplan?.name} </Typography>
+          <Typography>{!selectedWorkplan ? 'Add Workplan to List' : 'Edit ' + selectedWorkplan?.name} </Typography>
           <IconButton onClick={handleClose}>
             <Close />
           </IconButton>
@@ -98,15 +98,20 @@ SimpleDialog.propTypes = {
 export default function SaveWorkplan({ type = "workplan", open, setOpen, handleSaveWorkplan }) {
   const dispatch = useDispatch()
   const [favoriteName, setFavoriteName] = React.useState('');
-  const { selectedWorkplan, loading, name } = useSelector(state => state.workplanReducer)
-  console.log('name===>', name)
+  const { selectedWorkplan, editWorkplan, loading, name } = useSelector(state => state.workplanReducer)
+  console.log('name===>', name, favoriteName, selectedWorkplan || editWorkplan)
   React.useEffect(() => {
     if (selectedWorkplan) {
-      setFavoriteName(name)
+      setFavoriteName(selectedWorkplan?.name)
+    } else if (editWorkplan) {
+      setFavoriteName(editWorkplan?.name)
+
     } else {
-      setFavoriteName('')
+
+      setFavoriteName(name ?? '')
     }
-  }, [selectedWorkplan])
+
+  }, [selectedWorkplan, editWorkplan])
 
 
 
@@ -139,7 +144,7 @@ export default function SaveWorkplan({ type = "workplan", open, setOpen, handleS
         setFavoriteName={setFavoriteName}
         type={type}
         loading={loading}
-        selectedWorkplan={selectedWorkplan}
+        selectedWorkplan={selectedWorkplan || editWorkplan}
         dispatch={dispatch}
       />
     </div>

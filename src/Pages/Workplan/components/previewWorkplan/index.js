@@ -9,7 +9,7 @@ import CustomSelect from '../../../../Components/CustomSelect'
 import SaveWorkplanModal from '../../../../Components/SaveWorkplan'
 import StarSvg from '../../../../assets/images/star.svg'
 
-import { executeWorkplanSave, onSelectWorkplan, resetWorkplanFilter, saveWorkplanSave, setWorkplanAllFilter } from '../../../../Redux/Action/workplanAction'
+import { assignWorkplanSave, executeWorkplanSave, onSelectWorkplan, resetWorkplanFilter, saveWorkplanSave, setWorkplanAllFilter } from '../../../../Redux/Action/workplanAction'
 import CalendarComponent from './components/Calendar'
 import { Check, Close, FavoriteBorder, FavoriteOutlined, Remove } from '@mui/icons-material'
 import AddIcon from '@mui/icons-material/Add';
@@ -176,7 +176,11 @@ const Typography1 = styled(Typography, {
 
 export const What = () => {
   const dispatch = useDispatch()
-  const { selectedWorkplan, selectedVechile, selectedContainers, vechiles, containers, type, containers_quote, bins_quote, bestRoute, lifts_quote, container_alarm, containerAlarmsOptions } = useSelector(state => state.workplanReducer)
+  const { selectedWorkplan, selectedVechile, selectedContainers, vechiles, containers, type, containers_quote, bins_quote, bestRoute, lifts_quote, container_alarm, containerAlarmsOptions,
+    is_active,
+    assignedVechile,
+    drivers
+  } = useSelector(state => state.workplanReducer)
 
   const [openFavModal, setOpenFavModal] = React.useState(false);
 
@@ -226,7 +230,25 @@ export const What = () => {
 
   const handleSaveWorkplan = (type = 'workplan') => {
 
-    dispatch(saveWorkplanSave(() => {
+    dispatch(saveWorkplanSave((data) => {
+      if (is_active && ((drivers && drivers.length) || (assignedVechile && assignedVechile.length))) {
+        dispatch(
+          assignWorkplanSave(
+            {
+              drivers: data?.finalDrivers.map(el => el?.id), assignedVechile: assignedVechile, id: data?.id,
+              driver: data?.finalDrivers && !!data?.finalDrivers.length ? data?.finalDrivers[0]?.id : undefined,
+              vechile: data?.finalVehicle && !!data?.finalVehicle.length ? data?.finalVehicle[0] : undefined,
+            },
+            is_active,
+            () => {
+              toast.success(
+                selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
+              )
+            }
+          )
+        );
+      }
+
       toast.success(
         selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
       )
@@ -448,7 +470,7 @@ export const What = () => {
       <Box>
         <Typography variant='subtitle2'>Threshold</Typography>
 
-        <CustomSelect  nestedOptions title={'Collection Cause'} selected={container_alarm} options={containerAlarmsOptions} handleClickRemove={(head) => handleClickRemoveCity(head, 'container_alarm')} handleClickOption={(data) => handleClickCity(data, 'container_alarm')} />
+        <CustomSelect nestedOptions title={'Collection Cause'} selected={container_alarm} options={containerAlarmsOptions} handleClickRemove={(head) => handleClickRemoveCity(head, 'container_alarm')} handleClickOption={(data) => handleClickCity(data, 'container_alarm')} />
       </Box>
 
       <Box>
@@ -508,12 +530,12 @@ export const What = () => {
         </Box>
 
       </Box>
-      <Box display={'flex'} justifyContent={'space-between'} width={'100%'}>
+      <Box mt={'40px'} display={'flex'} justifyContent={'space-between'} width={'100%'}>
         <Button onClick={handleReset} variant={'info'}>
           Cancel
         </Button>
         <Box display={'flex'} alignItems={'center'} justifyContent={'space-around'} gap={'10px'} >
-          <Assign saveWorkplan />
+          <Assign saveWorkplan previewScreen hideBtn />
           {<FavoriteButton
             sx={{}}
             favoriteSelected={selectedWorkplan}

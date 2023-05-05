@@ -3,6 +3,9 @@ import {
   ASSIGN_WORKPLAN_FAIL,
   ASSIGN_WORKPLAN_START,
   ASSIGN_WORKPLAN_SUCCESS,
+  COMPARE_WORKPLAN_FAIL,
+  COMPARE_WORKPLAN_START,
+  COMPARE_WORKPLAN_SUCCESS,
   EXECUTE_WORKPLAN_FAIL,
   EXECUTE_WORKPLAN_START,
   EXECUTE_WORKPLAN_SUCCESS,
@@ -123,7 +126,11 @@ const initialState = {
   containerSensorData: [],
   custom_full_alarm: 0,
   assignedVechile: [],
-  is_active:'driver',
+  is_active: 'driver',
+  isCompareMode: false,
+  activeDriver: null,
+  compareWorkplanList: [],
+  drivers: null,
 
 };
 
@@ -177,7 +184,13 @@ const workplanReducer = (state = initialState, action) => {
         disposal_city: initialState.disposal_city,
         disposal_vehicle: initialState.disposal_vehicle,
         disposal_zone: initialState.disposal_zone,
-        driver: null
+        driver: null,
+        name: initialState.name,
+        container_alarm: initialState.container_alarm,
+        "activeDriver": null,
+        "drivers": null,
+        "vehicles": null,
+        driversData: [],
 
       }
     case REMOVE_WORKPLAN_FILTER_DATA:
@@ -193,6 +206,7 @@ const workplanReducer = (state = initialState, action) => {
     case FETCH_DRIVER_LIST_START:
     case EXECUTE_WORKPLAN_START:
     case ASSIGN_WORKPLAN_START:
+    case COMPARE_WORKPLAN_START:
       return {
         ...state,
         loading: true
@@ -201,7 +215,7 @@ const workplanReducer = (state = initialState, action) => {
     case ASSIGN_WORKPLAN_SUCCESS:
       let updatedWorkplan = state.workplanList
       updatedWorkplan = updatedWorkplan.map(elem => {
-        if (elem?._id === action?.payload?._id) {
+        if (elem?.id === action?.payload?.id) {
           return action?.payload
         }
         return elem
@@ -211,6 +225,7 @@ const workplanReducer = (state = initialState, action) => {
         ...state,
         loading: false,
         workplanList: updatedWorkplan,
+        selectedWorkplan: action?.payload
       };
 
     case EXECUTE_WORKPLAN_SUCCESS:
@@ -247,7 +262,7 @@ const workplanReducer = (state = initialState, action) => {
       let finalWorkplan = state.workplanList
       if (action.payload?.edit) {
         finalWorkplan = finalWorkplan.map(elem => {
-          if (elem?._id === action?.payload?._id) {
+          if (elem?.id === action?.payload?.id) {
             return action?.payload
           }
           return elem
@@ -261,6 +276,14 @@ const workplanReducer = (state = initialState, action) => {
         workplanList: finalWorkplan,
         selectedWorkplan: action.payload,
       };
+
+    case COMPARE_WORKPLAN_SUCCESS:
+      return {
+        ...state,
+        compareWorkplanList: action.payload,
+        loading: false,
+
+      }
     case FETCH_DRIVER_LIST_FAIL:
     case SAVE_WORKPLAN_FAIL:
     case FETCH_WORKPLAN_FAIL:
@@ -268,6 +291,8 @@ const workplanReducer = (state = initialState, action) => {
     case FETCH_DRIVER_CONTAINER_FAIL:
     case EXECUTE_WORKPLAN_FAIL:
     case ASSIGN_WORKPLAN_FAIL:
+    case COMPARE_WORKPLAN_FAIL:
+
       return {
         ...state,
         loading: false,
@@ -284,12 +309,12 @@ const workplanReducer = (state = initialState, action) => {
       return {
         ...state,
         loading: false,
-        workplanList: state.workplanList.filter((elem) => elem?._id !== action.payload),
-        selectedWorkplan: action.payload === state.favorite?._id ? null : state?.favorite,
+        workplanList: state.workplanList.filter((elem) => elem?.id !== action.payload),
+        selectedWorkplan: action.payload === state.favorite?.id ? null : state?.favorite,
 
       };
     case SELECT_WORKPLAN:
-      const selected = state.workplanList.find(el => el?._id === action.payload.id)
+      const selected = state.workplanList.find(el => el?.id === action.payload.id)
       return {
         ...state,
         selectedWorkplan:

@@ -11,7 +11,7 @@ import _ from 'lodash'
 
 
 import {
-  Circle, GoogleMap, InfoWindow, InfoWindowF, Marker, Polygon, Polyline, useJsApiLoader
+  Circle, GoogleMap, InfoWindow, InfoWindowF, Marker, MarkerClusterer, Polygon, Polyline, useJsApiLoader
 } from '@react-google-maps/api';
 
 
@@ -26,7 +26,7 @@ import moment from 'moment';
 import { fetchVssPlateDataFail, fetchVssPlateDataStart, fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
 import Header from './Header';
 import { filterStart } from '../../../../Redux/Action/mapAction';
-import { executeWorkplanSave, saveWorkplanSuccess } from '../../../../Redux/Action/workplanAction';
+import { executeWorkplanSave, executeWorkplanSuccess, saveWorkplanSuccess } from '../../../../Redux/Action/workplanAction';
 import { toast } from 'react-toastify';
 import deleteDriver from '../../../../assets/images/deleteDriver.svg'
 import alarmSvg from '../../../../assets/images/alarm.svg'
@@ -143,7 +143,7 @@ const CustomMarker = (props) => {
   );
 };
 const ContainerMarker = (props) => {
-  const { lat, lng, data, handleClickContainer, selectedContainer, workplanList, handleSaveExecuteNow, handleSaveExecuteNext } = props;
+  const { lat, lng, data, handleClickContainer, selectedContainer, workplanList, handleSaveExecuteNow, handleSaveExecuteNext, } = props;
 
   const [selectedWorkplan, setSelectedWorkplan] = React.useState(null)
   const [showDetail, setShowDetail] = React.useState(null)
@@ -151,7 +151,6 @@ const ContainerMarker = (props) => {
   const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.VOLUME_EMPTY === 1 ? "#41C76D" : "#FFC530"
 
 
-  console.log('color', color)
   const svg = `
   <svg width="30" height="40" viewBox="0 0 59 80" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M29.4693 48.7395C40.1119 48.7395 48.7395 40.1119 48.7395 29.4693C48.7395 18.8267 40.1119 10.1992 29.4693 10.1992C18.8267 10.1992 10.1992 18.8267 10.1992 29.4693C10.1992 40.1119 18.8267 48.7395 29.4693 48.7395Z" fill="white"/>
@@ -168,6 +167,8 @@ const ContainerMarker = (props) => {
   
 
   `
+  console.log(' showDetail', showDetail);
+
   const handleClick = (e) => {
     console.log(' click', e);
 
@@ -194,18 +195,17 @@ const ContainerMarker = (props) => {
           }}
           position={{ lat, lng }}
         >
-          {!showDetail ?
+          {showDetail ?
             <Box textAlign={'start'}>
               <Typography sx={{ fontSize: '15px', fontWeight: 400 }} variant='h5'>Add <Typography style={{ cursor: 'pointer' }} onClick={() => {
-                setShowDetail(selectedContainer)
+                setShowDetail(null)
               }} component="span" color="purple"> {selectedContainer}</Typography> <br /> to workplan </Typography>
               <Box textAlign="left" mt={'10px'}>
                 <Box pb={'5px'}>
 
-                  <Typography fontSize='small'>Select Workplan</Typography>
+                  <Typography fontSize='small'>Add to Workplan</Typography>
                 </Box>
                 <Autocomplete
-                  disablePortal
                   id="combo-box-demo"
                   options={workplanList}
                   selectedWorkplan={selectedWorkplan}
@@ -243,7 +243,7 @@ const ContainerMarker = (props) => {
                     style={{ cursor: 'pointer' }}
                     color={'purple'}
                     onClick={() => {
-                      setShowDetail(null)
+                      setShowDetail(selectedContainer)
                     }}
                   >
                     {data?.IMEI}
@@ -262,7 +262,19 @@ const ContainerMarker = (props) => {
                       fontSize={'medium'}
                       fontWeight={'400'}
                     >
-                      Surface 660L
+                      {data?.CONTAINER_TYPE ?? '-'}
+
+                    </StyledTypo2>
+                  </StyledTypo2>
+                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                    Last Updated at:{' '}
+                    <StyledTypo2
+                      component={'span'}
+                      fontSize={'medium'}
+                      fontWeight={'400'}
+                    >
+                      {data?.UPDATED_AT ?? '-'}
+                      { }
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
@@ -641,133 +653,133 @@ export default function Index() {
 
 
 
-  React.useEffect(() => {
+  // React.useEffect(() => {
 
-    if (!vss_plates.length) {
-      return;
-    }
+  //   if (!vss_plates.length) {
+  //     return;
+  //   }
 
-    let interval;
-    console.log('vss_plates>>>', vss_plates)
+  //   let interval;
+  //   console.log('vss_plates>>>', vss_plates)
 
-    let t = localStorage.getItem('vssToken');
+  //   let t = localStorage.getItem('vssToken');
 
-    const getToken = async () => {
-      const { data: tokenData } = await axios.get(`/user/getVSSToken/`)
-      t = tokenData?.token
-      setToken(tokenData?.token)
-      localStorage.setItem('vssToken', tokenData?.token);
-      return t
-    }
-    if (!t) {
-      getToken()
-    }
+  //   const getToken = async () => {
+  //     const { data: tokenData } = await axios.get(`/user/getVSSToken/`)
+  //     t = tokenData?.token
+  //     setToken(tokenData?.token)
+  //     localStorage.setItem('vssToken', tokenData?.token);
+  //     return t
+  //   }
+  //   if (!t) {
+  //     getToken()
+  //   }
 
-    if (newVechiles.length === 0) {
-      // dispatch(fetchVssPlateDataStart())
-    }
-    const fetchFirstPlateId = async () => {
-      const plateResponse = await axiosConfig.get('https://vms.genio.co.il:9967/vss/vehicle/getDeviceStatus.action', {
-        params: {
-          "token": '',
-          "deviceID": vss_plates[0]
-        }
-      }, {
-        withCredentials: false
-      })
-
-
-      if (plateResponse?.data?.msg && plateResponse?.data?.msg.includes('expired')) {
-        getToken()
-        interval = setInterval(() => {
-          fetchVssData(t)
-        }
-          , 3000);
-      } else {
-        interval = setInterval(() => {
-          fetchVssData(t)
-        }
-          , 3000);
-      }
-      intervalRef.current = interval;
-    }
-    fetchFirstPlateId()
-
-    console.log('interval', interval, intervalRef)
-    return () => {
-      console.log("Unmount!!!")
-      clearInterval(intervalRef.current)
-      controller.abort()
-    };
-  }, [vss_plates])
-
-  const fetchVssData = async (t) => {
-    let responses = []
-    let onlineResponses = []
-
-    try {
+  //   if (newVechiles.length === 0) {
+  //     // dispatch(fetchVssPlateDataStart())
+  //   }
+  //   const fetchFirstPlateId = async () => {
+  //     const plateResponse = await axiosConfig.get('https://vms.genio.co.il:9967/vss/vehicle/getDeviceStatus.action', {
+  //       params: {
+  //         "token": '',
+  //         "deviceID": vss_plates[0]
+  //       }
+  //     }, {
+  //       withCredentials: false
+  //     })
 
 
-      vss_plates.map((v) => {
-        if (t) {
-          const response = axiosConfig.get('https://vms.genio.co.il:9967/vss/vehicle/getDeviceStatus.action', {
-            signal: controller.signal,
-            params: {
-              "token": t,
-              "deviceID": v
-            }
-          }, {
-            withCredentials: false
-          })
-          const onlineResponse = axiosConfig.get('https://vms.genio.co.il:9967/vss/onoffline/queryDeviceStatus.action', {
-            signal: controller.signal,
-            params: {
-              "token": t,
-              "deviceID": v
-            }
-          }, {
-            withCredentials: false
-          })
-          responses.push(response)
-          onlineResponses.push(onlineResponse)
+  //     if (plateResponse?.data?.msg && plateResponse?.data?.msg.includes('expired')) {
+  //       getToken()
+  //       interval = setInterval(() => {
+  //         fetchVssData(t)
+  //       }
+  //         , 3000);
+  //     } else {
+  //       interval = setInterval(() => {
+  //         fetchVssData(t)
+  //       }
+  //         , 3000);
+  //     }
+  //     intervalRef.current = interval;
+  //   }
+  //   fetchFirstPlateId()
 
-        }
+  //   console.log('interval', interval, intervalRef)
+  //   return () => {
+  //     console.log("Unmount!!!")
+  //     clearInterval(intervalRef.current)
+  //     controller.abort()
+  //   };
+  // }, [vss_plates])
 
-        // const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
+  // const fetchVssData = async (t) => {
+  //   let responses = []
+  //   let onlineResponses = []
 
-      })
-
-      let final = await Promise.all(responses);
-      let final1 = await Promise.all(onlineResponses);
+  //   try {
 
 
-      const finalVechile = final.map(el => el?.data.data[0])
-      console.log('final==>', final, 'final==>', final1)
+  //     vss_plates.map((v) => {
+  //       if (t) {
+  //         const response = axiosConfig.get('https://vms.genio.co.il:9967/vss/vehicle/getDeviceStatus.action', {
+  //           signal: controller.signal,
+  //           params: {
+  //             "token": t,
+  //             "deviceID": v
+  //           }
+  //         }, {
+  //           withCredentials: false
+  //         })
+  //         const onlineResponse = axiosConfig.get('https://vms.genio.co.il:9967/vss/onoffline/queryDeviceStatus.action', {
+  //           signal: controller.signal,
+  //           params: {
+  //             "token": t,
+  //             "deviceID": v
+  //           }
+  //         }, {
+  //           withCredentials: false
+  //         })
+  //         responses.push(response)
+  //         onlineResponses.push(onlineResponse)
 
-      if (newVechiles.length === 0) {
-        dispatch(fetchVssPlateDataSuccess())
+  //       }
 
-      }
-      setNewVechiles(prev => {
-        return vss_plates.map((el, i) => {
-          const data = finalVechile[i];
-          console.log('testt', (final1[i].data?.data?.accessMode === -1 || final1[i].data?.data?.accessMode === 0) ? false : true, final1[i].data?.data?.accessMode, final1[i].data)
-          return {
-            name: el,
-            ...data,
-            show:
-              !!prev.length ? prev?.find(d => d?.name === el)?.show :
-                true,
-            online: ((final1[i].data?.data?.accessMode === -1 || final1[i].data?.data?.accessMode === 0) ? false : true) ?? false
-          }
-        })
-      }
-      )
-    } catch (error) {
-      dispatch(fetchVssPlateDataFail(error))
+  //       // const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
 
-    }
-  }
+  //     })
+
+  //     let final = await Promise.all(responses);
+  //     let final1 = await Promise.all(onlineResponses);
+
+
+  //     const finalVechile = final.map(el => el?.data.data[0])
+  //     console.log('final==>', final, 'final==>', final1)
+
+  //     if (newVechiles.length === 0) {
+  //       dispatch(fetchVssPlateDataSuccess())
+
+  //     }
+  //     setNewVechiles(prev => {
+  //       return vss_plates.map((el, i) => {
+  //         const data = finalVechile[i];
+  //         console.log('testt', (final1[i].data?.data?.accessMode === -1 || final1[i].data?.data?.accessMode === 0) ? false : true, final1[i].data?.data?.accessMode, final1[i].data)
+  //         return {
+  //           name: el,
+  //           ...data,
+  //           show:
+  //             !!prev.length ? prev?.find(d => d?.name === el)?.show :
+  //               true,
+  //           online: ((final1[i].data?.data?.accessMode === -1 || final1[i].data?.data?.accessMode === 0) ? false : true) ?? false
+  //         }
+  //       })
+  //     }
+  //     )
+  //   } catch (error) {
+  //     dispatch(fetchVssPlateDataFail(error))
+
+  //   }
+  // }
 
 
 
@@ -956,7 +968,6 @@ export default function Index() {
           var waypoints = [];
           waypoints = parts[i]
           waypoints = orderBy(parts[i], 'EVENT_START')
-          console.log('waypoints', waypoints)
 
           waypoints.splice(0, 1);
           waypoints.splice(waypoints.length - 1, 1);
@@ -973,6 +984,7 @@ export default function Index() {
             travelMode: window.google.maps.TravelMode.DRIVING,
           },
             (result, status) => {
+              console.log("result", result, status)
               setZoom(15);
               setCenter({
                 lat: formattedMapRoute[0]?.location?.lat,
@@ -1009,10 +1021,12 @@ export default function Index() {
 
         allLineCords.push(obj)
       })
+      console.log('allLineCords', allLineCords)
       setLineCoord(allLineCords)
       setMapLoading(false)
 
-    } catch {
+    } catch (err) {
+      console.log('err==>', err)
       setMapLoading(false)
 
     }
@@ -1225,29 +1239,25 @@ export default function Index() {
   const handleClickContainer = (id) => {
     setSelectedContainer(id)
   }
-  console.log('mapSelectedCity', mapSelectedCity)
 
   const { workplanList } = useSelector((state) => state.workplanReducer)
 
 
   const handleSaveExecuteNow = async (container, workplan) => {
-    console.log('container', container)
-    console.log('workplan', workplan)
+
     try {
 
-      const { data } = await axios1.put(`/api/work_plan/${workplan?._id}`, {
+      const { data } = await axios1.put(`/api/work_plan/${workplan?.id}`, {
         container_id: workplan?.container_id + `,${container}`,
 
       })
       dispatch(saveWorkplanSuccess({ ...data, edit: true }))
+      const { data: exeucteData } = await axios1.get(`/api/work_plan/execute_work_plan_now/${workplan?.id}`);
+      dispatch(executeWorkplanSuccess(data))
+      toast.success(
+        'Workplan executed successfully'
+      )
 
-      dispatch(executeWorkplanSave(workplan?._id, () => {
-        toast.success(
-          'Workplan executed successfully'
-        )
-
-
-      }))
     } catch (error) {
       console.log('error', error)
       toast.error(
@@ -1257,11 +1267,10 @@ export default function Index() {
 
   }
   const handleSaveExecuteNext = async (container, workplan) => {
-    console.log('container', container)
-    console.log('workplan', workplan)
+
     try {
 
-      const { data } = await axios1.put(`/api/work_plan/${workplan?._id}`, {
+      const { data } = await axios1.put(`/api/work_plan/${workplan?.id}`, {
         container_id: workplan?.container_id + `,${container}`
       })
       dispatch(saveWorkplanSuccess({ ...data, edit: true }))
@@ -1276,6 +1285,18 @@ export default function Index() {
       )
     }
 
+  }
+  console.log('searchMode', searchMode)
+
+  const handleResetSearchMode = () => {
+    setCityMode(true);
+    setSelectedMarker(null);
+    setSingleVehicleMode(null);
+    setSearchMode(null);
+    setMapSelectedCity(null)
+    setMapSelectedCity(null)
+
+    setLineCoord([]);
   }
   return (
     <Card >
@@ -1310,6 +1331,7 @@ export default function Index() {
         }}
         isLoaded={isLoaded}
         handleCitySearchClick={handleCitySearchClick}
+        handleResetSearchMode={handleResetSearchMode}
         containersList={containersList}
         setContainersList={setContainersList}
       />
@@ -1348,15 +1370,17 @@ export default function Index() {
                   lineCoord.length &&
                   lineCoord?.map(lineCord => (
                     <>
-                      <Polyline
-                        path={lineCord?.lineCoord}
-                        geodesic={false}
-                        options={{
-                          strokeColor: '#7854C2',
-                          strokeOpacity: 1,
-                          strokeWeight: 7,
-                        }}
-                      />
+                      {lineCord?.lineCoord.map(data => (
+                        <Polyline
+                          path={data}
+                          geodesic={false}
+                          options={{
+                            strokeColor: '#7854C2',
+                            strokeOpacity: 1,
+                            strokeWeight: 7,
+                          }}
+                        />
+                      ))}
                       {lineCord?.markers.map((mark, i) => (
                         <CustomMarker
                           key={mark['EVENT_ID']}
@@ -1455,7 +1479,7 @@ export default function Index() {
 
                   {
                     newVechiles &&
-                    newVechiles?.filter(el => el?.latitude && el?.show).map((mark) => {
+                    newVechiles?.filter(el => el?.latitude && el?.show && el?.online).map((mark) => {
 
                       return (
                         <VechileMarker
@@ -1471,9 +1495,8 @@ export default function Index() {
                       );
                     })
                   }
-                  {
-                    containersList &&
-                    containersList?.filter(el => el?.show).map((mark) => {
+                  {containersList &&
+                    containersList?.filter(el => (el?.show)).map((mark) => {
                       return (
                         <ContainerMarker
                           lat={mark?.latitude}
@@ -1486,8 +1509,7 @@ export default function Index() {
                           handleSaveExecuteNext={handleSaveExecuteNext}
                         />
                       );
-                    })
-                  }
+                    })}
                 </>
 
           }

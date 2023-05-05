@@ -1,14 +1,12 @@
 import { Divider } from '@mui/material'
 import { Box } from '@mui/system'
-import React, { useEffect, useState } from 'react'
-import What from './What'
-import When from './When'
-import Where from './Where'
-import styles from '../../../layout.module.css';
+import React, { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { resetWorkplanFilter } from '../../../../../Redux/Action/workplanAction'
 import { useLocation } from 'react-router-dom'
-import moment from 'moment'
+import { resetWorkplanFilter } from '../../../../../../Redux/Action/workplanAction'
+import styles from '../../../../layout.module.css'
+import When from './When'
+import Where from '../Where'
 
 
 function Filter({ expand, toggleExpand,
@@ -106,22 +104,6 @@ function Filter({ expand, toggleExpand,
       />
       <Divider className={styles.divider} />
 
-      <What expand={expand} toggleExpand={toggleExpand}
-        activeTab={activeTab} setActiveTab={setActiveTab}
-        handleReset={handleReset}
-        stateSelectedDate={stateSelectedDate} setStateSelectedDate={setStateSelectedDate}
-        stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
-        selectedCity={stateSelectedCity}
-        selectedZone={stateSelectedZone}
-        selectedVechile={stateSelectedVechile} setSelectedVechile={setSelectedVechile}
-
-        stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
-        stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
-
-        handleFilter={handleFilter}
-
-      />
-      <Divider className={styles.divider} />
 
 
     </Box>

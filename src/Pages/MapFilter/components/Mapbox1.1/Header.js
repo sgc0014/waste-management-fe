@@ -70,7 +70,8 @@ function Header({
   isLoaded,
   handleCitySearchClick,
   containersList,
-  setContainersList
+  setContainersList,
+  handleResetSearchMode
 }) {
   return (
     <Grid
@@ -107,6 +108,7 @@ function Header({
               handleCitySearchClick={handleCitySearchClick}
               containersList={containersList}
               setContainersList={setContainersList}
+              handleResetSearchMode={handleResetSearchMode}
             />
             <ContainerFilter
               setPickDate={setPickDate}
@@ -229,7 +231,8 @@ export const MapFilter = ({
   isLoaded,
   handleCitySearchClick,
   containersList,
-  setContainersList
+  setContainersList,
+  handleResetSearchMode
 }) => {
   const dispatch = useDispatch()
   const {
@@ -630,16 +633,26 @@ export const MapFilter = ({
                     </IconButton>
                   </Box>
                   <Divider />
-                  <Box display={'flex'} gap={'5px'} alignItems={'center'}>
-                    <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>
-                      {filteredList?.length} Results
-                    </Typography>
-                    <Box
-                      width={'4px'}
-                      borderRadius={'50%'}
-                      height={'4px'}
-                      bgcolor={'grey5.main'}
-                    ></Box>
+                  <Box display={'flex'} gap={'5px'} justifyContent={'space-between'} alignItems={'center'}>
+                    <Box>
+                      <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>
+                        {filteredList?.length} Results
+                      </Typography>
+                      <Box
+                        width={'4px'}
+                        borderRadius={'50%'}
+                        height={'4px'}
+                        bgcolor={'grey5.main'}
+                      ></Box>
+                    </Box>
+
+
+                    <Button onClick={() => handleResetSearchMode()}>
+                      <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>
+                        Reset
+                      </Typography>
+                    </Button>
+
 
                     {groubByData &&
                       Object.keys(groubByData)
