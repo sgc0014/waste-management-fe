@@ -427,12 +427,7 @@ export default function MapBox() {
               lng: ring[0],
             }))
           ))
-          console.log('coordinates', coordinates, 'collection', collection)
-
-          coordinates.map((ring) => coordArr.push({
-            lat: ring[1],
-            lng: ring[0],
-          }))
+          
           return {
             type: 'multi',
             data: collection
