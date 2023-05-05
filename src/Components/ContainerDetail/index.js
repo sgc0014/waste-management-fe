@@ -57,24 +57,7 @@ function SimpleDialog(props) {
     onClose(value);
   };
 
-  const rows = [
-    { id: 1, lastName: 'Snow', firstName: 'Jon', age: 35 },
-    { id: 2, lastName: 'Lannister', firstName: 'Cersei', age: 42 },
-    { id: 3, lastName: 'Lannister', firstName: 'Jaime', age: 45 },
-    { id: 4, lastName: 'Stark', firstName: 'Arya', age: 16 },
-    { id: 5, lastName: 'Targaryen', firstName: 'Daenerys', age: null },
-    { id: 6, lastName: 'Melisandre', firstName: null, age: 150 },
-    { id: 7, lastName: 'Clifford', firstName: 'Ferrara', age: 44 },
-    { id: 8, lastName: 'Frances', firstName: 'Rossini', age: 36 },
-    { id: 9, lastName: 'Roxie', firstName: 'Harvey', age: 65 },
-  ];
-
-  const columns = [
-    { field: 'Time of reading', headerName: 'Time of reading', width: 90 },
-    { field: 'Fill level', headerName: 'Fill level', width: 90 },
-
-
-  ];
+ 
   return (
     <Dialog components={'card'} onClose={handleClose} open={open}>
       <Card>
@@ -122,7 +105,7 @@ function SimpleDialog(props) {
                   Last updated
                 </StyledTypo1>
                 <StyledTypo2 >
-                  {moment(containerData?.LAG_CREATED_AT).format('LT ddd, MMM DD') ?? '-'}
+                  {moment(containerData?.UPDATED_AT).format('LT ddd, MMM DD') ?? '-'}
 
                 </StyledTypo2>
               </Box>
@@ -150,6 +133,33 @@ function SimpleDialog(props) {
                 </StyledTypo1>
                 <StyledTypo2 >
                   {containerData?.EMPTY_ALARM_THRESHOLD ?? '-'}%
+
+                </StyledTypo2>
+              </Box>
+              <Box mt={'15px'} display={'flex'} flexDirection={'column'}>
+                <StyledTypo1>
+                  Last Pickup
+                </StyledTypo1>
+                <StyledTypo2 >
+                  {containerData?.LAST_PICKUP_DATE ?? '-'}%
+
+                </StyledTypo2>
+              </Box>
+              <Box mt={'15px'} display={'flex'} flexDirection={'column'}>
+                <StyledTypo1>
+                  Driver Name
+                </StyledTypo1>
+                <StyledTypo2 >
+                  {containerData?.DRIVER_NAME ?? '-'}%
+
+                </StyledTypo2>
+              </Box>
+              <Box mt={'15px'} display={'flex'} flexDirection={'column'}>
+                <StyledTypo1>
+                Collection Cause
+                </StyledTypo1>
+                <StyledTypo2 >
+                  {containerData?.PICKUP_REASON ?? '-'}%
 
                 </StyledTypo2>
               </Box>

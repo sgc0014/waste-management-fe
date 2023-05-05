@@ -152,7 +152,6 @@ const ContainerMarker = (props) => {
   const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.VOLUME_EMPTY === 1 ? "#41C76D" : "#FFC530"
 
 
-  console.log('color', color)
   const svg = `
   <svg width="30" height="40" viewBox="0 0 59 80" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M29.4693 48.7395C40.1119 48.7395 48.7395 40.1119 48.7395 29.4693C48.7395 18.8267 40.1119 10.1992 29.4693 10.1992C18.8267 10.1992 10.1992 18.8267 10.1992 29.4693C10.1992 40.1119 18.8267 48.7395 29.4693 48.7395Z" fill="white"/>
@@ -1241,14 +1240,12 @@ export default function Index() {
   const handleClickContainer = (id) => {
     setSelectedContainer(id)
   }
-  console.log('mapSelectedCity', mapSelectedCity)
 
   const { workplanList } = useSelector((state) => state.workplanReducer)
 
 
   const handleSaveExecuteNow = async (container, workplan) => {
-    console.log('container', container)
-    console.log('workplan', workplan)
+
     try {
 
       const { data } = await axios1.put(`/api/work_plan/${workplan?.id}`, {
@@ -1271,8 +1268,7 @@ export default function Index() {
 
   }
   const handleSaveExecuteNext = async (container, workplan) => {
-    console.log('container', container)
-    console.log('workplan', workplan)
+
     try {
 
       const { data } = await axios1.put(`/api/work_plan/${workplan?.id}`, {
@@ -1290,6 +1286,18 @@ export default function Index() {
       )
     }
 
+  }
+  console.log('searchMode', searchMode)
+
+  const handleResetSearchMode = () => {
+    setCityMode(true);
+    setSelectedMarker(null);
+    setSingleVehicleMode(null);
+    setSearchMode(null);
+    setMapSelectedCity(null)
+    setMapSelectedCity(null)
+
+    setLineCoord([]);
   }
   return (
     <Card >
@@ -1324,6 +1332,7 @@ export default function Index() {
         }}
         isLoaded={isLoaded}
         handleCitySearchClick={handleCitySearchClick}
+        handleResetSearchMode={handleResetSearchMode}
         containersList={containersList}
         setContainersList={setContainersList}
       />

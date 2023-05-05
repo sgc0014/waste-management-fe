@@ -85,7 +85,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
             onClick={() => {
               toggleExpand();
               setTimeout(() => {
-                setActiveTab(editWorkplan ? 'where1' : 'where');
+                setActiveTab('where');
               }, 200);
             }}
             position={'relative'}
@@ -97,11 +97,11 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
         ) : (
           <Box
             onClick={() => {
-              setActiveTab(editWorkplan ? 'where1' : 'where');
+              setActiveTab('where');
             }}
             position={'relative'}
             className={clsx(styles.normalBox, {
-              [styles.active]: activeTab === (editWorkplan ? 'where1' : 'where')
+              [styles.active]: activeTab === ('where')
             })}
           >
             <Typography1 color="black">Destination</Typography1>
@@ -121,7 +121,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
         <Wrapper
           placement="bottom-start"
           transformOrigin='left bottom'
-          expand={expand} activeTab={activeTab} anchorRef={anchorRef} activeValue={(editWorkplan ? 'where1' : 'where')}
+          expand={expand} activeTab={activeTab} anchorRef={anchorRef} activeValue={('where')}
         >
           <Box
             component={Paper}

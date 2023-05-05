@@ -504,7 +504,7 @@ export default function Index() {
           longitude: el?.LONGITUDE,
           latitude: el?.LATITUDE
         }
-      }) : []
+      }) : containersData.filter(el => selectedContainers.includes(el?.container_id))
 
       // let polygonsList = containersData.filter(el => selectedContainers.includes(el?.container_id))
       console.log('polygonsList', polygonsList)

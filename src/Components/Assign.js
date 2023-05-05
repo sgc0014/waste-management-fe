@@ -47,7 +47,7 @@ const Typo5 = styled(Typography, {
   fontWeight: 400,
   lineHeight: '18.75px'
 }));
-function Assign({ customPopper, saveWorkplan = false, previewScreen = false }) {
+function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hideBtn = false }) {
   const dispatch = useDispatch();
   const {
     is_active,
@@ -421,6 +421,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false }) {
                                   />
                                 );
                               }}
+                              
                             />
                           </FormControl>
                         </Box>
@@ -479,7 +480,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false }) {
                       )}
                     </Box>
                   )}
-                  <Box pt={'10px'}>
+                  {!hideBtn && <Box pt={'10px'}>
                     <Button
                       onClick={() => previewScreen ? setOpenNameModal(true) : handleSaveWorkplan('assign')}
                       color={'info'}
@@ -492,7 +493,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false }) {
                         Assign
                       </Typography>{' '}
                     </Button>
-                  </Box>
+                  </Box>}
                 </CardContent>
               </Card>
             </Fade>

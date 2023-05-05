@@ -35,6 +35,7 @@ import darkWork from '../../../../../../../assets/images/work.svg';
 import EditWorkplan from './editWorkplan';
 import Preview from './previewWorkplan';
 import CustomDialog from '../../../../../../../Components/CustomDialog';
+import { toast } from 'react-toastify';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -369,8 +370,8 @@ const FavoriteSection = ({ setActiveTab, toggleExpand }) => {
       }))
 
     }
-    setActiveTab(null)
-    toggleExpand()
+    // setActiveTab(null)
+    // toggleExpand()
   }
   const editFavorite = (favorite,) => {
     dispatch(setWorkplanAllFilter({
@@ -380,7 +381,7 @@ const FavoriteSection = ({ setActiveTab, toggleExpand }) => {
       isCompareMode: false
     }))
     setTimeout(() => {
-      setActiveTab('where1');
+      setActiveTab('where');
     }, 200);
   }
   const checkIfSelected = (favorite) => {
@@ -452,6 +453,8 @@ const WorkplanSection = ({ workplan,
     if (workplan) {
       setDriver(workplan?.drivers)
       setAssignedVechile(workplan?.vehicles.map(el => el?.licence_plate))
+      setAssignType(workplan?.is_active ?? 'driver')
+
 
     }
   }, [workplan])
@@ -479,6 +482,7 @@ const WorkplanSection = ({ workplan,
       removeVechileIds: newVechileIds
     }, assigntype, () => {
       setAnchorEl(null)
+      toast.success('Workplan assigned successfully.');
     }))
   }
 

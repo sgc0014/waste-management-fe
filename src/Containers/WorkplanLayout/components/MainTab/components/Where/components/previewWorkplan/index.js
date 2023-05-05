@@ -22,7 +22,7 @@ function Preview({ toggleExpand, setActiveTab }) {
 
     }))
     setTimeout(() => {
-      setActiveTab('where1');
+      setActiveTab('where');
     }, 200);
   }
   return (

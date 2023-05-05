@@ -25,7 +25,7 @@ import { AdapterMoment } from '../../../../../../../Components/DatePickers/Adapt
 import CloseIcon from '@mui/icons-material/Close';
 import DoneIcon from '@mui/icons-material/Done';
 import { useDispatch, useSelector } from 'react-redux';
-import { setWorkplanAllFilter as setAllFilter } from '../../../../../../../Redux/Action/workplanAction';
+import { setWorkplanAllFilter as setAllFilter, setWorkplanAllFilter } from '../../../../../../../Redux/Action/workplanAction';
 import moment from 'moment';
 import { StyledTab, StyledTabs } from '../../../../../../../Components/CustomTabs';
 import { translate } from '../../../../../../../helpers/common';
@@ -227,13 +227,19 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
   };
 
   const handleSetSelectedDate = (data, flexible) => {
-    setStateSelectedDate(data);
-    console.log('flexible', flexible)
+    console.log('flexible', flexible, data)
+
+
     if (flexible && data?.defaultDateFrom) {
       console.log('data?.defaultDateFrom', data?.defaultDateFrom)
       dispatch(setAllFilter({
         defaultDateFrom: data?.defaultDateFrom,
         defaultDateTo: data?.defaultDateTo
+      }))
+    } else {
+      dispatch(setWorkplanAllFilter({
+        dateFrom: data?.dateFrom,
+        dateTo: data?.dateTo,
       }))
     }
     // setStateSelectedRange(data);
