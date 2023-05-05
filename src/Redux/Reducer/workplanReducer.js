@@ -129,7 +129,8 @@ const initialState = {
   is_active: 'driver',
   isCompareMode: false,
   activeDriver: null,
-  compareWorkplanList: []
+  compareWorkplanList: [],
+  drivers: null,
 
 };
 
