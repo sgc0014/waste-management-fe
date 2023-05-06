@@ -20,15 +20,15 @@ import {
   LocalizationProvider,
   StaticDateRangePicker,
   DateRangePickerDay as PickersDay
-} from '../../../../../Components/DatePickers';
-import { AdapterMoment } from '../../../../../Components/DatePickers/AdapterMoment';
+} from '@/Components/DatePickers';
+import { AdapterMoment } from '@/Components/DatePickers/AdapterMoment';
 import CloseIcon from '@mui/icons-material/Close';
 import DoneIcon from '@mui/icons-material/Done';
 import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, setAllFilter, setFilter } from '../../../../../Redux/Action/filterAction';
+import { filterStart, setAllFilter, setFilter } from '@/Redux/Action/filterAction';
 import moment from 'moment';
-import { StyledTab, StyledTabs } from '../../../../../Components/CustomTabs';
-import { translate } from '../../../../../helpers/common';
+import { StyledTab, StyledTabs } from '@/Components/CustomTabs';
+import { translate } from '@/helpers/common';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'

@@ -23,8 +23,8 @@ import {
   assignWorkplanSave,
   saveWorkplanSave,
   setWorkplanAllFilter
-} from '../Redux/Action/workplanAction';
-import { ReactComponent as WorkplanBtn } from '../assets/images/workplanBtn.svg';
+} from '@/Redux/Action/workplanAction';
+import WorkplanBtn from '@/assets/images/workplanBtn.svg';
 import FavoriteButton from './FavoriteButton';
 import SaveWorkplan from './SaveWorkplan';
 
@@ -421,7 +421,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
                                   />
                                 );
                               }}
-                              
+
                             />
                           </FormControl>
                         </Box>
