@@ -641,7 +641,7 @@ export default function Index() {
                 lng={
                   Number(marker.longitude)
                 }
-                num={i}
+                num={i + 1}
                 isLast={i + 1 === routePolygon.length}
                 data={marker}
                 selectedPoint={selectedPoint} setSelectedPoint={setSelectedPoint}
