@@ -1,16 +1,17 @@
 import AddIcon from '@mui/icons-material/Add'
 import RemoveIcon from '@mui/icons-material/Remove'
 import {
-  IconButton, styled, Typography as MuiTypography
+  IconButton,
+  Typography as MuiTypography,
+  styled
 } from '@mui/material'
 import { Box } from '@mui/system'
-import React, { useState } from 'react'
+import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 
 import DoneIcon from '@mui/icons-material/Done'
-import { setWorkplanAllFilter, setWorkplanFilter } from '../../../../../../../Redux/Action/workplanAction'
-import ResetButton from '../../ResetButton'
-import CollapseList from '../../../../../../DashboardLayout/components/MainTab/components/What/components/CollapseList'
+import { setWorkplanAllFilter } from '../../../../../../../../Redux/Action/workplanAction'
+import ResetButton from '../../../ResetButton'
 
 
 const Typography3 = styled(MuiTypography, {

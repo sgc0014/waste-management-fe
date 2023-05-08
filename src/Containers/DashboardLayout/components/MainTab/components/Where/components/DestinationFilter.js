@@ -269,19 +269,19 @@ const FavoriteSection = () => {
     return date ? moment(date).format(format ?? 'YYYY MM DD') : ''
   }
   const handleDelete = (favorite) => {
-    dispatch(favoriteDashboardDelete(favorite?._id))
+    dispatch(favoriteDashboardDelete(favorite?.id))
   }
   const selectFavorite = (favorite) => {
-    if (selectedFavorite && selectedFavorite?._id === favorite?._id) {
+    if (selectedFavorite && selectedFavorite?.id === favorite?.id) {
       dispatch(resetFilterAndFilter())
       dispatch(setFilterTabValue(0))
 
     } else {
-      dispatch(onSelectFavorite(favorite?._id, router))
+      dispatch(onSelectFavorite(favorite?.id, router))
     }
   }
   const checkIfSelected = (favorite) => {
-    return favorite?._id === selectedFavorite?._id
+    return favorite?.id === selectedFavorite?.id
   }
   const returnLength = (favorite, fieldName, name) => {
     return favorite?.type === "filter" && getValueFromQueryString(favorite.value, name) && (`(${getValueFromQueryString(favorite.value, name).split(':').length}) ${name}`)
@@ -338,7 +338,7 @@ const FavoriteList = ({ dispatch, favorite, checkIfSelected, selectFavorite, han
         type: 'filter',
         schedule_time: 'none',
         update: true,
-        _id: favorite?._id,
+        id: favorite?.id,
         is_enable: false
 
       }, successMessage))
@@ -349,7 +349,7 @@ const FavoriteList = ({ dispatch, favorite, checkIfSelected, selectFavorite, han
         type: 'filter',
         schedule_time: value,
         update: true,
-        _id: favorite?._id
+        id: favorite?.id
 
       })
       const selected = names.find(el => el?.name === value)
@@ -359,7 +359,7 @@ const FavoriteList = ({ dispatch, favorite, checkIfSelected, selectFavorite, han
         type: 'filter',
         schedule_time: selected?.value,
         update: true,
-        _id: favorite?._id,
+        id: favorite?.id,
         is_enable: true
 
 
@@ -461,7 +461,7 @@ const FavoriteList = ({ dispatch, favorite, checkIfSelected, selectFavorite, han
                   type: 'filter',
                   schedule_time: 'none',
                   update: true,
-                  _id: favorite?._id,
+                  id: favorite?.id,
                   is_enable: false
 
                 }, successMessage))

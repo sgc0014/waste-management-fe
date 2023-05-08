@@ -56,7 +56,7 @@ const MenuProps = {
 };
 const containerStyle = {
   width: '100%',
-  height: '75vh'
+  height: '80vh'
 };
 
 const StyledTypo = styled((props) => {
@@ -165,7 +165,17 @@ const CustomMarker = (props) => {
                       fontSize={'medium'}
                       fontWeight={'400'}
                     >
-                      Surface 660L
+                      {data?.CONTAINER_TYPE}
+                    </StyledTypo2>
+                  </StyledTypo2>
+                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
+                    Last Updated at:{' '}
+                    <StyledTypo2
+                      component={'span'}
+                      fontSize={'medium'}
+                      fontWeight={'400'}
+                    >
+                      {data?.UPDATED_AT ?? '-'}
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
@@ -175,7 +185,7 @@ const CustomMarker = (props) => {
                       fontSize={'medium'}
                       fontWeight={'400'}
                     >
-                      {data?.sensor_id ?? '-'}
+                      {data?.SENSOR_ID ?? '-'}
                       { }
                     </StyledTypo2>
                   </StyledTypo2>
@@ -207,7 +217,7 @@ const CustomMarker = (props) => {
                         fontSize={'medium'}
                         fontWeight={'400'}
                       >
-                        {Math.round(data?.ACTUAL_VOLUME)}%
+                        {(data?.ACTUAL_VOLUME)}
                       </StyledTypo2>
                     </StyledTypo2>
                     <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
@@ -494,7 +504,7 @@ export default function Index() {
           longitude: el?.LONGITUDE,
           latitude: el?.LATITUDE
         }
-      }) : []
+      }) : containersData.filter(el => selectedContainers.includes(el?.container_id))
 
       // let polygonsList = containersData.filter(el => selectedContainers.includes(el?.container_id))
       console.log('polygonsList', polygonsList)

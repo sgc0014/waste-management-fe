@@ -633,13 +633,13 @@ const filterReducer = (state = initialState, action) => {
       let finalFavoriteList = state.favoriteList
       if (action.payload?.edit) {
         finalFavoriteList = finalFavoriteList.map(elem => {
-          if (elem?._id === action?.payload?.data?._id) {
+          if (elem?.id === action?.payload?.data?.id) {
             return action?.payload?.data
           }
           return elem
         })
       } else {
-        finalFavoriteList = [...state.favoriteList, ...action.payload];
+        finalFavoriteList = [...state.favoriteList, action.payload];
       }
       return {
         ...state,
@@ -672,8 +672,8 @@ const filterReducer = (state = initialState, action) => {
       return {
         ...state,
         favoriteLoading: false,
-        favoriteList: state.favoriteList.filter((elem) => elem?._id !== action.payload),
-        favorite: action.payload === state.favorite?._id ? null : state?.favorite,
+        favoriteList: state.favoriteList.filter((elem) => elem?.id !== action.payload),
+        favorite: action.payload === state.favorite?.id ? null : state?.favorite,
         filterTabValue: 0
 
       };
@@ -685,7 +685,7 @@ const filterReducer = (state = initialState, action) => {
     case SELECT_FAVORITE:
       return {
         ...state,
-        favorite: state.favoriteList.find((elem) => elem?._id === action.payload),
+        favorite: state.favoriteList.find((elem) => elem?.id === action.payload),
         favoriteLoading: false,
 
       }

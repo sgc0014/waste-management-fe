@@ -182,7 +182,7 @@ export default function VehicleList({ newVechiles, setNewVechiles,
 
 
       </Box>
-
+      {console.log("containersList", containersList)}
 
       <VehicleCollapse listType={'container'} name={'Containers Lift'} data={containersList} onShowAll={handleShowAllContainer} onHideAll={handleHideAllContainer} expandedValue={'panel3'} expanded={expanded} handleChange={handleChange} handleShowHide={
         (show, name) => handleShowHide(show, name, 'container')} selectedVechile={selectedVechile} Icon={
@@ -249,7 +249,7 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
   const isOnline = (data) => (!!data?.latitude);
   const filteredData = data.filter(el => type === 'All' ? true :
     type === 'Online' ? isOnline(el) : !isOnline(el)).filter(el => !!search.length
-      ? el?.deviceName?.toLowerCase()?.startsWith(search?.toLowerCase()) || el?.name?.toLowerCase()?.startsWith(search?.toLowerCase())
+      ? el?.deviceName?.toLowerCase()?.includes(search?.toLowerCase()) || el?.name?.toLowerCase()?.includes(search?.toLowerCase()) || el?.container_id?.toLowerCase()?.includes(search?.toLowerCase()) || el?.sensor_id?.toLowerCase()?.includes(search?.toLowerCase())
       : true
     )
   const handleClickContainer = (data) => {
@@ -311,7 +311,8 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
         <Table>
           <TableHead>
             <TableRow>
-              <TableCell sortDirection={'asc'}>Name</TableCell>
+              <TableCell sortDirection={'asc'}>Container Id</TableCell>
+              <TableCell sortDirection={'asc'}>Sensor Id</TableCell>
               <TableCell align="left">Location</TableCell>
               <TableCell align="left">Fulless</TableCell>
               <TableCell align="left">Last serviced time</TableCell>
@@ -321,6 +322,12 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
             {filteredData && filteredData?.map(data => (
               <TableRow hover onClick={() => handleClickContainer(data)}>
                 {console.log('filteredData', filteredData)}
+                <TableCell key={data?.container_id}>
+                  <Box display={'flex'} alignItems={'center'} gap={'10px'}>
+                    <img src={isOnline(data) ? onlineContainer : offlineContainer} alt="logo-img" />
+                    <Typography fontSize={'small'} >{data?.container_id ?? ''}</Typography>
+                  </Box>
+                </TableCell>
                 <TableCell key={data?.sensor_id}>
                   <Box display={'flex'} alignItems={'center'} gap={'10px'}>
                     <img src={isOnline(data) ? onlineContainer : offlineContainer} alt="logo-img" />
@@ -331,7 +338,8 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
                   {data?.CONTAINER_ADDRESS ?? '-'}
                 </TableCell>
                 <TableCell>
-                  {data?.ACTUAL_VOLUME ?? '-'}%
+                  {Math.round(data?.ACTUAL_VOLUME) ?? '-'}%
+
                 </TableCell>
                 <TableCell>
                   {moment(data?.CREATED_AT_DATE).format('LT ddd, MMM DD') ?? '-'}

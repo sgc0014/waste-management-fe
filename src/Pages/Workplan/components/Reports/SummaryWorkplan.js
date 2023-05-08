@@ -78,6 +78,142 @@ function SummaryWorkpanReport() {
               <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.success.main }}> Note 1</StyledTypo1></TableCell>
               <TableCell> <Button endIcon={<ShareIcon />} color="success" variant='contained'>Share</Button></TableCell>
             </TableRow>
+            <TableRow
+              hover
+              role="checkbox"
+              tabIndex={-1}
+            >
+              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.primary.main }}> Total Bins</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1>
+                <Box>
+                  <LinearProgress color="success" sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={100} />
+                </Box>
+                100%</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> Missed 2 times</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.success.main }}> Position Open</StyledTypo1></TableCell>
+              <TableCell> <Button endIcon={<ShareIcon />} color="success" variant='contained'>Share</Button></TableCell>
+            </TableRow>
+            <TableRow
+              hover
+              role="checkbox"
+              tabIndex={-1}
+            >
+              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.primary.main }}> Position Close</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1>
+                <Box>
+                  <LinearProgress color="success" sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={100} />
+                </Box>
+                100%</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> Missed 2 times</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.success.main }}> Note 1</StyledTypo1></TableCell>
+              <TableCell> <Button endIcon={<ShareIcon />} color="success" variant='contained'>Share</Button></TableCell>
+            </TableRow>
+            <TableRow
+              hover
+              role="checkbox"
+              tabIndex={-1}
+            >
+              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.primary.main }}> 240/360</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1>
+                <Box>
+                  <LinearProgress color="success" sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={100} />
+                </Box>
+                100%</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> Missed 2 times</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.success.main }}> Note 1</StyledTypo1></TableCell>
+              <TableCell> <Button endIcon={<ShareIcon />} color="success" variant='contained'>Share</Button></TableCell>
+            </TableRow>
+            <TableRow
+              hover
+              role="checkbox"
+              tabIndex={-1}
+            >
+              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.primary.main }}> Total Lifts</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1>
+                <Box>
+                  <LinearProgress color="success" sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={100} />
+                </Box>
+                100%</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> Missed 2 times</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.success.main }}> Note 1</StyledTypo1></TableCell>
+              <TableCell> <Button endIcon={<ShareIcon />} color="success" variant='contained'>Share</Button></TableCell>
+            </TableRow>
+            <TableRow
+              hover
+              role="checkbox"
+              tabIndex={-1}
+            >
+              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.primary.main }}> Total Lifts</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1>
+                <Box>
+                  <LinearProgress color="success" sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={100} />
+                </Box>
+                100%</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> Missed 2 times</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.success.main }}> Note 1</StyledTypo1></TableCell>
+              <TableCell> <Button endIcon={<ShareIcon />} color="success" variant='contained'>Share</Button></TableCell>
+            </TableRow>
+            <TableRow
+              hover
+              role="checkbox"
+              tabIndex={-1}
+            >
+              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.primary.main }}> Total Lifts</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1>
+                <Box>
+                  <LinearProgress color="success" sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={100} />
+                </Box>
+                100%</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> Missed 2 times</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.success.main }}> Note 1</StyledTypo1></TableCell>
+              <TableCell> <Button endIcon={<ShareIcon />} color="success" variant='contained'>Share</Button></TableCell>
+            </TableRow>
+            <TableRow
+              hover
+              role="checkbox"
+              tabIndex={-1}
+            >
+              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.primary.main }}> Total Lifts</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1>
+                <Box>
+                  <LinearProgress color="success" sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={100} />
+                </Box>
+                100%</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> Missed 2 times</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.success.main }}> Note 1</StyledTypo1></TableCell>
+              <TableCell> <Button endIcon={<ShareIcon />} color="success" variant='contained'>Share</Button></TableCell>
+            </TableRow>
+            <TableRow
+              hover
+              role="checkbox"
+              tabIndex={-1}
+            >
+              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.primary.main }}> Total Lifts</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1>
+                <Box>
+                  <LinearProgress color="success" sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={100} />
+                </Box>
+                100%</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1> Missed 2 times</StyledTypo1></TableCell>
+              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.success.main }}> Note 1</StyledTypo1></TableCell>
+              <TableCell> <Button endIcon={<ShareIcon />} color="success" variant='contained'>Share</Button></TableCell>
+            </TableRow>
           </TableBody>
         </Table>
       </TableContainer>

@@ -11,16 +11,16 @@ import { Box } from '@mui/system'
 import clsx from 'clsx'
 import React, { useState } from 'react'
 
-import { StyledTab, StyledTabs } from '../../../../../../Components/CustomTabs'
-import charger from '../../../../../../assets/images/charger.svg'
-import styles from '../../../../layout.module.css'
+import { StyledTab, StyledTabs } from '../../../../../../../Components/CustomTabs'
+import charger from '../../../../../../../assets/images/charger.svg'
+import styles from '../../../../../layout.module.css'
 import ClassesComponent from './components/Classes'
 import MeasuresComponent from './components/Measures'
 import PowerComponent from './components/Power'
 import SourceComponent from './components/Source'
 import Wrapper from '../Wrapper'
 import { useDispatch, useSelector } from 'react-redux'
-import { setWorkplanAllFilter } from '../../../../../../Redux/Action/workplanAction'
+import { setWorkplanAllFilter } from '../../../../../../../Redux/Action/workplanAction'
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: prop => prop !== 'open'
@@ -82,6 +82,7 @@ function What({
         previewWorkplan: true
       }))
     }
+    setActiveTab(null)
     toggleExpand()
 
   }
@@ -92,6 +93,10 @@ function What({
       previewWorkplan: false
     }))
     handleReset()
+    toggleExpand()
+    setActiveTab(null)
+
+
 
   }
   return (

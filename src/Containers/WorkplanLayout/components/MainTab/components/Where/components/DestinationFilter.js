@@ -1,9 +1,9 @@
+import { Edit, EditRoad, KeyboardArrowDown } from '@mui/icons-material';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { default as Close, default as CloseIcon } from '@mui/icons-material/Close';
-import DirectionsCarFilledIcon from '@mui/icons-material/DirectionsCarFilled';
-import FlagOutlinedIcon from '@mui/icons-material/FlagOutlined';
 import DoneIcon from '@mui/icons-material/Done';
+import FlagOutlinedIcon from '@mui/icons-material/FlagOutlined';
 import FmdGoodIcon from '@mui/icons-material/FmdGood';
 import SearchIcon from '@mui/icons-material/Search';
 import {
@@ -23,20 +23,19 @@ import {
   styled
 } from '@mui/material';
 import { Box } from '@mui/system';
-import { isEmpty } from 'lodash';
+import { difference, isEmpty } from 'lodash';
 import moment from 'moment';
-import React, { Fragment, useEffect, useRef, useState } from 'react';
+import React, { Fragment, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
-import { favoriteDashboardDelete, onSelectFavorite, resetFilterAndFilter, setAllFilter, setFilterTabValue } from '../../../../../../../Redux/Action/filterAction';
-import darkWork from '../../../../../../../assets/images/work.svg';
+import { assignWorkplanSave, onSelectWorkplan, resetWorkplanFilter, setWorkplanAllFilter, workplanDashboardDelete } from '../../../../../../../Redux/Action/workplanAction';
 import successWork from '../../../../../../../assets/images/activeWork.svg';
 import clockSvg from '../../../../../../../assets/images/clock.svg';
-import sucessBar from '../../../../../../../assets/images/sucessBar.svg';
-import { assignWorkplanSave, onSelectWorkplan, resetWorkplanFilter, setWorkplanAllFilter, workplanDashboardDelete } from '../../../../../../../Redux/Action/workplanAction';
-import Preview from './previewWorkplan';
+import darkWork from '../../../../../../../assets/images/work.svg';
 import EditWorkplan from './editWorkplan';
-import { KeyboardArrowDown } from '@mui/icons-material';
+import Preview from './previewWorkplan';
+import CustomDialog from '../../../../../../../Components/CustomDialog';
+import { toast } from 'react-toastify';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -92,7 +91,8 @@ function DestinationFilter({
   setSelectedZone,
   setSelectedVechile,
   setSelectedLocation,
-  toggleExpand
+  toggleExpand,
+  setActiveTab
 }) {
   const dispatch = useDispatch()
 
@@ -135,12 +135,66 @@ function DestinationFilter({
     }
   }, [workplanList])
 
+
+  useEffect(() => {
+    if (selectedWorkplan) {
+
+      const finalDayWeekMonth = selectedWorkplan?.day_week_month && !!selectedWorkplan?.day_week_month.length ?
+        JSON.parse(selectedWorkplan?.day_week_month).map(el => {
+          // "'Sunday'" => 'Sunday'
+          return el.replace(/^'|'$/g, "");
+
+        }) : ['Sunday']
+      dispatch(setWorkplanAllFilter({
+        selectedCity: (selectedWorkplan?.city_list ? selectedWorkplan?.city_list.split(',') : []) ?? [],
+        selectedZone: (selectedWorkplan?.zone_list
+          ? selectedWorkplan?.zone_list
+            .split(',') : []) ?? [],
+        selectedLocation: (selectedWorkplan?.location_list ? selectedWorkplan?.location_list.split(',') : []) ?? [],
+        selectedContainers: (selectedWorkplan?.container_id ? selectedWorkplan?.container_id.split(',') : []) ?? [],
+        selectedVehicle: (selectedWorkplan?.selectedVehicle ? selectedWorkplan?.selectedVehicle.split(',') : []) ?? [],
+        "start_date": selectedWorkplan?.start_date.split('T')[0] ?? moment().format('YYYY-MM-DD'),
+        "start_time": {
+          hours: selectedWorkplan.start_time?.split('T')[1]?.split(':')[0] ?? '12',
+          minutes: selectedWorkplan.start_time?.split('T')[1]?.split(':')[1] ?? '00',
+          type: selectedWorkplan.start_time_type ?? 'am',
+
+        },
+        "repeat": selectedWorkplan?.repeat ?? 'daily',
+        "period": selectedWorkplan?.period ?? 3,
+        "day_week_month": finalDayWeekMonth ?? ['Sunday'],
+        "containers_quote": (selectedWorkplan?.containers_quote ? Number(selectedWorkplan?.containers_quote) : 0) ?? 0,
+        "name": selectedWorkplan?.name ?? 'Workplan ' + workplanList.length,
+        "type": selectedWorkplan?.type ?? "container",
+        "lifts_quote": (selectedWorkplan?.lifts_quote ? Number(selectedWorkplan?.lifts_quote) : 0) ?? 0,
+        "bins_quote": (selectedWorkplan?.bins_quote ? Number(selectedWorkplan?.bins_quote) : 0) ?? 0,
+        "disposal_city": (selectedWorkplan?.disposal_city ? selectedWorkplan?.disposal_city.split(',') : []) ?? [],
+        "disposal_vehicle": (selectedWorkplan?.disposal_vehicle ? selectedWorkplan?.disposal_vehicle.split(',') : []) ?? [],
+        "disposal_zone": (selectedWorkplan?.disposal_zone
+          ? selectedWorkplan?.disposal_zone
+            .split(',') : []) ?? [],
+        "driver": selectedWorkplan?.driver_id ?? null,
+        "activeDriver": selectedWorkplan?.driver ?? null,
+        "drivers": selectedWorkplan?.drivers ?? null,
+        "vehicles": selectedWorkplan?.vehicles ?? null,
+        driversData: selectedWorkplan?.drivers,
+        custom_full_alarm: (selectedWorkplan?.custom_full_alarm && selectedWorkplan?.custom_full_alarm) ? Number(selectedWorkplan?.custom_full_alarm) : null,
+        "container_alarm": (selectedWorkplan?.container_alarm ? selectedWorkplan?.container_alarm.split(',').map(el => {
+          //" 'test' " ==> 'test'
+          return el.replace(/^'|'$/g, "");
+        }) : ['FULL_ALARM']) ?? "Offline"
+
+      }))
+    }
+  }, [selectedWorkplan])
+
+
   return (
     <Grid container spacing={1}>
       {editWorkplan ?
         (
           <Fragment>
-            <EditWorkplan />
+            <EditWorkplan setActiveTab={setActiveTab} />
           </Fragment>
         )
 
@@ -154,7 +208,7 @@ function DestinationFilter({
                 paddingRight: '15px'
               }}
             >
-              <FavoriteSection />
+              <FavoriteSection toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
             </Grid>
             <Grid
               item
@@ -167,7 +221,7 @@ function DestinationFilter({
               }}
             >
               {selectedWorkplan ?
-                <Preview toggleExpand={toggleExpand} />
+                <Preview toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
                 :
                 <>
                   <CitySection
@@ -263,11 +317,11 @@ function DestinationFilter({
     </Grid>
   );
 }
-const FavoriteSection = () => {
+const FavoriteSection = ({ setActiveTab, toggleExpand }) => {
   const dispatch = useDispatch()
   const router = useLocation()
   const [personName, setPersonName] = React.useState([]);
-  const { workplanList, selectedWorkplan, driverList, driver, vechiles, assignedVechile } = useSelector((state) => state.workplanReducer)
+  const { workplanList, selectedWorkplan, driverList, driver, vechiles, assignedVechile, editWorkplan } = useSelector((state) => state.workplanReducer)
 
   const handleChange = (event) => {
     const {
@@ -284,81 +338,83 @@ const FavoriteSection = () => {
 
 
   const handleDelete = (favorite) => {
-    dispatch(workplanDashboardDelete(favorite?._id))
+    handleClickOpen(favorite?.id)
   }
-  const selectFavorite = (favorite) => {
-    if (selectedWorkplan && selectedWorkplan?._id === favorite?._id) {
+  const selectFavorite = (favorite, type = 'workplan') => {
+    console.log('favorite', favorite, selectedWorkplan, type)
+
+    if (selectedWorkplan && selectedWorkplan?.id === favorite?.id) {
 
       dispatch(onSelectWorkplan(null))
 
       dispatch(setWorkplanAllFilter({
         showWorkplanRoute: false,
-        editWorkplan: null
+        editWorkplan: null,
+        previewWorkplan: false,
+        isCompareMode: false
+
 
       }))
       dispatch(resetWorkplanFilter())
     } else {
+      dispatch(onSelectWorkplan(favorite?.id, type))
+
       dispatch(setWorkplanAllFilter({
         showWorkplanRoute: true,
-        editWorkplan: null
+        editWorkplan: null,
+        previewWorkplan: false,
+        isCompareMode: false
+
+
 
       }))
-      dispatch(onSelectWorkplan(favorite?._id, router))
 
     }
+    // setActiveTab(null)
+    // toggleExpand()
+  }
+  const editFavorite = (favorite,) => {
+    dispatch(setWorkplanAllFilter({
+      showWorkplanRoute: false,
+      editWorkplan: favorite,
+      previewWorkplan: false,
+      isCompareMode: false
+    }))
+    setTimeout(() => {
+      setActiveTab('where');
+    }, 200);
   }
   const checkIfSelected = (favorite) => {
-    return favorite?._id === selectedWorkplan?._id
+    return favorite?.id === selectedWorkplan?.id
   }
 
-  useEffect(() => {
-    if (selectedWorkplan) {
-      dispatch(setWorkplanAllFilter({
-        selectedCity: (selectedWorkplan?.city_list ? selectedWorkplan?.city_list.split(',') : []) ?? [],
-        selectedZone: (selectedWorkplan?.zone_list
-          ? selectedWorkplan?.zone_list
-            .split(',') : []) ?? [],
-        selectedLocation: (selectedWorkplan?.location_list ? selectedWorkplan?.location_list.split(',') : []) ?? [],
-        selectedContainers: (selectedWorkplan?.container_id ? selectedWorkplan?.container_id.split(',') : []) ?? [],
-        selectedVehicle: (selectedWorkplan?.selectedVehicle ? selectedWorkplan?.selectedVehicle.split(',') : []) ?? [],
-        "start_date": selectedWorkplan?.start_date ?? moment().format('YYYY-MM-DD'),
-        "start_time": {
-          hours: selectedWorkplan.start_time?.split(':')[0] ?? '12',
-          minutes: selectedWorkplan.start_time?.split(':')[1] ?? '00',
-          type: selectedWorkplan.start_time_type ?? 'am',
 
-        },
-        "repeat": selectedWorkplan?.repeat ?? 'daily',
-        "period": selectedWorkplan?.period ?? 3,
-        "day_week_month": selectedWorkplan?.day_week_month ?? ['Sunday'],
-        "containers_quote": (selectedWorkplan?.containers_quote ? Number(selectedWorkplan?.containers_quote) : 0) ?? 0,
-        "name": selectedWorkplan?.name ?? 'Workplan ' + workplanList.length,
-        "type": selectedWorkplan?.type ?? "container",
-        "lifts_quote": (selectedWorkplan?.lifts_quote ? Number(selectedWorkplan?.lifts_quote) : 0) ?? 0,
-        "bins_quote": (selectedWorkplan?.bins_quote ? Number(selectedWorkplan?.bins_quote) : 0) ?? 0,
-        "disposal_city": (selectedWorkplan?.disposal_city ? selectedWorkplan?.disposal_city.split(',') : []) ?? [],
-        "disposal_vehicle": (selectedWorkplan?.disposal_vehicle ? selectedWorkplan?.disposal_vehicle.split(',') : []) ?? [],
-        "disposal_zone": (selectedWorkplan?.disposal_zone
-          ? selectedWorkplan?.disposal_zone
-            .split(',') : []) ?? [],
-        "driver": selectedWorkplan?.driver ?? null,
-        "drivers": selectedWorkplan?.drivers_ids ?? null,
-        custom_full_alarm: (selectedWorkplan?.custom_full_alarm && selectedWorkplan?.custom_full_alarm) ? Number(selectedWorkplan?.custom_full_alarm) : null,
-        "container_alarm": (selectedWorkplan?.container_alarm ? selectedWorkplan?.container_alarm.split(',').map(el => {
-          //" 'test' " ==> 'test'
-          return el.replace(/^'|'$/g, "");
-        }) : ['FULL_ALARM']) ?? "Offline"
+  const [openDelete, setOpenDelete] = React.useState(false);
 
-      }))
-    }
-  }, [selectedWorkplan])
+  const handleClickOpen = (id) => {
+    setOpenDelete(id);
+  };
 
+  const handleClose = (value) => {
+    setOpenDelete(false);
+  };
 
+  const handleConfirm = () => {
+    dispatch(workplanDashboardDelete(openDelete))
 
+    handleClose()
+  }
 
   return (
     <Fragment>
       <FavoriteHeader workplanList={filteredFavoriteList} />
+      <CustomDialog
+        onClose={handleClose}
+        open={openDelete}
+        onConfirm={handleConfirm}
+        title={'Are you sure you want to delete workplan?'}
+
+      />
       <Box
         display="flex"
         flexDirection={'column'}
@@ -368,9 +424,8 @@ const FavoriteSection = () => {
           overflow: 'auto'
         }}
       >
-        {console.log('filteredFavoriteList', filteredFavoriteList)}
         {filteredFavoriteList && filteredFavoriteList.map(favorite => (
-          <WorkplanSection workplan={favorite} dispatch={dispatch} checkIfSelected={checkIfSelected} selectFavorite={selectFavorite} handleDelete={handleDelete} driverList={driverList} vechiles={vechiles} />
+          <WorkplanSection handleClickOpen={handleClickOpen} workplan={favorite} dispatch={dispatch} checkIfSelected={checkIfSelected} selectFavorite={selectFavorite} editFavorite={editFavorite} handleDelete={handleDelete} driverList={driverList} vechiles={vechiles} />
         ))}
 
       </Box>
@@ -380,21 +435,30 @@ const FavoriteSection = () => {
 const WorkplanSection = ({ workplan,
   dispatch, checkIfSelected, selectFavorite, handleDelete,
   driverList,
-  vechiles
+  vechiles,
+  editFavorite,
+  handleClickOpen
 }) => {
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [assigntype, setAssignType] = React.useState('driver');
   const [driver, setDriver] = React.useState([]);
   const [assignedVechile, setAssignedVechile] = React.useState([]);
-
+  // const selectWorkplan = () => {
+  //   dispatch(setWorkplanAllFilter({
+  //     editWorkplan: selectedWorkplan
+  //   }))
+  // }
   useEffect(() => {
     if (workplan) {
-      setDriver(workplan?.drivers_ids)
-      setAssignedVechile(workplan?.vehicles_ids)
+      setDriver(workplan?.drivers)
+      setAssignedVechile(workplan?.vehicles.map(el => el?.licence_plate))
+      setAssignType(workplan?.is_active ?? 'driver')
+
 
     }
   }, [workplan])
+  console.log('driver', driver, workplan?.name)
 
   const handleClickAssign = (event) => {
     setAnchorEl(anchorEl ? null : event.currentTarget);
@@ -404,10 +468,21 @@ const WorkplanSection = ({ workplan,
   const id = open ? 'simple-popper' : undefined;
 
   const handleSubmit = () => {
+    setAnchorEl(null)
+    const driverIds = driver.map(el => el?.id)
+    const oldDriverIds = workplan?.drivers.map(el => el?.id)
+    const newDriverIds = difference(oldDriverIds, driverIds)
+
+    const newVechileIds = difference(workplan?.vehicles.map(el => el?.licence_plate), assignedVechile)
     dispatch(assignWorkplanSave({
-      driver, assignedVechile, _id: workplan?._id
+      drivers: driver.map(el => el?.id), assignedVechile: assignedVechile, id: workplan?.id,
+      driver: driver && !!driver.length ? driver[0]?.id : undefined,
+      vechile: assignedVechile && !!assignedVechile.length ? assignedVechile[0] : undefined,
+      removeDriverIds: newDriverIds,
+      removeVechileIds: newVechileIds
     }, assigntype, () => {
       setAnchorEl(null)
+      toast.success('Workplan assigned successfully.');
     }))
   }
 
@@ -451,32 +526,57 @@ const WorkplanSection = ({ workplan,
             alt="favImg"
           />
         </Box>
-        <Box display={'flex'} flexDirection={'column'}>
-          <Box display={'flex'} alignItems={'center'} gap='4px'>
-            <Box
-              onClick={() => selectFavorite(workplan)}
-              sx={{ cursor: 'pointer' }}
-            >
+        <Box display={'flex'} alignItems={'start'} gap={'16px'}  >
 
-              <Typography4 color={checkIfSelected(workplan) ? 'success.main' : 'black'}>{workplan?.name ?? 'Workplan'} </Typography4>
+          <Box display={'flex'} flexDirection={'column'}>
+            <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'}>
+              <Box
+                onClick={() => selectFavorite(workplan)}
+                sx={{ cursor: 'pointer' }}
+              >
+
+                <Typography4 color={checkIfSelected(workplan) ? 'success.main' : 'black'}>{workplan?.name ?? 'Workplan'} </Typography4>
+              </Box>
+              <Box display={'flex'} alignItems={'center'} gap={'15px'}>
+
+                <IconButton disableRipple sx={{ padding: 0 }}
+                  onClick={() => editFavorite(workplan, 'edit')}
+
+
+                >
+
+                  <Edit fontSize="small" sx={{ fill: 'black', width: '14px', height: '14px', position: 'relative', }} />
+
+                </IconButton>
+
+
+              </Box>
+
             </Box>
-            <IconButton disableRipple sx={{ padding: 0 }} onClick={() => handleDelete(workplan)}>
-              <Close fontSize='small' sx={{ fill: 'black', width: '14px', height: '14px', position: 'relative', bottom: '4px' }} />
-            </IconButton>
+            <Typography4
+              sx={{ fontSize: '12px', fontWeight: '500' }}
+              color={'grey1.main'}
+            >
+              Vehicle 134 . Last Update 45mins
+            </Typography4>
+
           </Box>
-          <Typography4
-            sx={{ fontSize: '12px', fontWeight: '500' }}
-            color={'grey1.main'}
+          <IconButton sx={{ padding: 0 }}
+            onClick={() => handleDelete(workplan)}
+
           >
-            Vehicle 134 . Last Update 45mins
-          </Typography4>
+            <Close fontSize='small' sx={{ fill: 'black', width: '14px', height: '14px', position: 'relative', }} />
+
+
+          </IconButton>
         </Box>
+
       </Box>
-      <Button
+      {checkIfSelected(workplan) && <Button
         id={'assign'}
         onClick={handleClickAssign} variant="outlined" color='info' sx={{ borderRadius: '6px', minWidth: '150px', justifyContent: 'space-between' }} endIcon={<KeyboardArrowDown />} startIcon={<img src={clockSvg} alt={'clock'} />}>
         Vehicle
-      </Button>
+      </Button>}
       <ClickAwayListener onClickAway={clickAwayHandler}>
 
         <Popper sx={{ zIndex: 1300, boxShadow: 'none' }} id={id} open={open} placement="bottom-start" anchorEl={anchorEl}>
@@ -514,12 +614,12 @@ const WorkplanSection = ({ workplan,
                     options={driverList}
                     autoComplete
                     includeInputInList
-                    value={(driver ? driverList.filter(el => driver?.includes(String(el?.id))) : []) ?? []}
+                    value={driver ?? []}
                     noOptionsText="No driver"
                     multiple
                     onChange={(event, newValue) => {
-
-                      setDriver(newValue ? newValue.map(el => String(el?.id)) : [])
+                      console.log(newValue)
+                      setDriver(newValue ? newValue : [])
 
                     }}
 

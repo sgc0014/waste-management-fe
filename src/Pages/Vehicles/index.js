@@ -332,7 +332,7 @@ function Vehicles() {
       vehicle_identification_number: VehicleIdentiNumber,
       status: VehicleStatus,
       schedule_name: ScheduleName,
-      selected_schedule: SelectedSchedule,
+      selected_schedule: SelectedSchedule.length ? SelectedSchedule : null,
       schedule: scheduleData,
       vehicle_type: VehicleType,
       link_city: tempCities,

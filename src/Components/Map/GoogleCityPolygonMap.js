@@ -77,7 +77,7 @@ const GoogleCityPolygonMap = (props) => {
     }
   };
 
-  const renderCoordinate = (paths) => {
+  const renderCoordinate = (paths, type = 'single') => {
     coordinates = [];
     let position = 0;
     paths?.map((location) => {
@@ -95,27 +95,36 @@ const GoogleCityPolygonMap = (props) => {
   const renderToMaps = (option) => {
     // selectedOptions.forEach((option) => {
     if (option?.geojson) {
+
       if (option.geojson.type === "MultiPolygon") {
-        renderCoordinate(option.geojson.coordinates[0][0]);
-      } else if (option.geojson.type === "Polygon") {
-        renderCoordinate(option.geojson.coordinates[0]);
-      } else {
-        alert("option.geojson.type: MultiPolygon & Polygon");
-      }
+        console.log()
+        renderCoordinate(option.geojson.coordinates.flat().flat());
+        let allCoordinates = option?.geojson?.coordinates.flat()
+        let collection = []
+        let multiCoord = []
+        collection = allCoordinates.map(polygon => (
+          polygon.map(ring => ({
+            lat: ring[1],
+            lng: ring[0],
+          }))
+        ))
+        collection.map(polygon => multiCoord.push(polygon))
+        handleCordinateVal(collection.flat());
+        collection.map(polygon => {
+          sub_area = new window.google.maps.Polygon({
+            paths: polygon,
+            strokeColor: color[1],
+            strokeOpacity: 0.8,
+            strokeWeight: 2,
+            fillColor: color[1],
+            fillOpacity: 0.35,
+            editable: false,
+          })
+          sub_area.setMap(map)
+          return
 
-      if (coordinates.length > 1) {
-        handleCordinateVal(coordinates);
-        sub_area = new window.google.maps.Polygon({
-          paths: coordinates,
-          strokeColor: color[1],
-          strokeOpacity: 0.8,
-          strokeWeight: 2,
-          fillColor: color[1],
-          fillOpacity: 0.35,
-          editable: false,
-        });
+        })
 
-        sub_area.setMap(map);
         map.setOptions({
           // maxZoom: 10,
           // zoomControlOptions: {
@@ -130,7 +139,42 @@ const GoogleCityPolygonMap = (props) => {
         // map.setCenter(center);
 
         coordinates = [];
+
+      } else if (option.geojson.type === "Polygon") {
+        renderCoordinate(option.geojson.coordinates[0]);
+        if (coordinates.length > 1) {
+          handleCordinateVal(coordinates);
+          sub_area = new window.google.maps.Polygon({
+            paths: coordinates,
+            strokeColor: color[1],
+            strokeOpacity: 0.8,
+            strokeWeight: 2,
+            fillColor: color[1],
+            fillOpacity: 0.35,
+            editable: false,
+          });
+
+          sub_area.setMap(map);
+          map.setOptions({
+            // maxZoom: 10,
+            // zoomControlOptions: {
+            //   position: window.google.maps.ControlPosition.RIGHT_CENTER,
+            // },
+          });
+          // const latitude = coords?.lat ? coords?.lat : -6.226996;
+          // const longitude = coords?.lng ? coords?.lng : 106.819894;
+          // var center = new window.google.maps.LatLng(latitude, longitude);
+          // bounds.extend(center);
+          map.fitBounds(bounds);
+          // map.setCenter(center);
+
+          coordinates = [];
+        }
+      } else {
+        alert("option.geojson.type: MultiPolygon & Polygon");
       }
+
+
     }
     // });
   };

@@ -1,39 +1,34 @@
-import {
-  Chip,
-  IconButton,
-  styled,
-  Tab,
-  Tabs,
-  TextField,
-  Typography as MuiTypography,
-  FormLabel,
-  Select,
-  MenuItem,
-  ClickAwayListener
-} from '@mui/material';
-import { Box } from '@mui/system';
-import React, { Fragment, useEffect, useState } from 'react';
-import 'slick-carousel/slick/slick.css';
-import 'slick-carousel/slick/slick-theme.css';
-import { ReactComponent as CalendarTodayIcon } from '../../../../../assets/images/calendar.svg';
-import Slider from 'react-slick';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import {
-  CalendarPicker,
-  LocalizationProvider,
-  DateRangePickerDay as PickersDay,
-  DatePicker
-} from '../../../../../Components/DatePickers';
-import { AdapterMoment } from '../../../../../Components/DatePickers/AdapterMoment';
 import CloseIcon from '@mui/icons-material/Close';
 import DoneIcon from '@mui/icons-material/Done';
-import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, setFilter } from '../../../../../Redux/Action/filterAction';
-import moment from 'moment';
-import { StyledTab, StyledTabs } from '../../../../../Components/CustomTabs';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
-import { setWorkplanAllFilter, setWorkplanFilter } from '../../../../../Redux/Action/workplanAction';
+import {
+  Chip,
+  ClickAwayListener,
+  IconButton,
+  MenuItem,
+  Typography as MuiTypography,
+  Select,
+  TextField,
+  styled
+} from '@mui/material';
+import { Box } from '@mui/system';
+import moment from 'moment';
+import React, { Fragment, useEffect, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import Slider from 'react-slick';
+import 'slick-carousel/slick/slick-theme.css';
+import 'slick-carousel/slick/slick.css';
+import { StyledTab, StyledTabs } from '../../../../../../../Components/CustomTabs';
+import {
+  DatePicker,
+  LocalizationProvider,
+  DateRangePickerDay as PickersDay
+} from '../../../../../../../Components/DatePickers';
+import { AdapterMoment } from '../../../../../../../Components/DatePickers/AdapterMoment';
+import { setWorkplanAllFilter } from '../../../../../../../Redux/Action/workplanAction';
+import { ReactComponent as CalendarTodayIcon } from '../../../../../../../assets/images/calendar.svg';
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
 })(({ theme, open, expand }) => ({

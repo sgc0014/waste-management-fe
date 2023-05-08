@@ -15,7 +15,7 @@ import {
   styled
 } from '@mui/material';
 import { Box } from '@mui/system';
-import { isEmpty } from 'lodash';
+import { difference, isEmpty } from 'lodash';
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
@@ -26,6 +26,7 @@ import {
 } from '../Redux/Action/workplanAction';
 import { ReactComponent as WorkplanBtn } from '../assets/images/workplanBtn.svg';
 import FavoriteButton from './FavoriteButton';
+import SaveWorkplan from './SaveWorkplan';
 
 const Typography1 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== 'isFavorite'
@@ -46,11 +47,12 @@ const Typo5 = styled(Typography, {
   fontWeight: 400,
   lineHeight: '18.75px'
 }));
-function Assign({ customPopper, saveWorkplan = false }) {
+function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hideBtn = false }) {
   const dispatch = useDispatch();
   const {
     is_active,
     selectedWorkplan,
+    editWorkplan,
     destinations,
     assignedVechile,
     drivers,
@@ -64,6 +66,8 @@ function Assign({ customPopper, saveWorkplan = false }) {
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [tabValue, setTabValue] = React.useState(0);
+  const [openNameModal, setOpenNameModal] = React.useState(false);
+
 
   const handleClickAssign = (event) => {
     setAnchorEl(event.currentTarget);
@@ -81,9 +85,9 @@ function Assign({ customPopper, saveWorkplan = false }) {
         dispatch(
           assignWorkplanSave(
             {
-              drivers,
-              assignedVechile,
-              _id: data?._id
+              drivers: data?.finalDrivers.map(el => el?.id), assignedVechile: assignedVechile, id: data?.id,
+              driver: data?.finalDrivers && !!data?.finalDrivers.length ? data?.finalDrivers[0]?.id : undefined,
+              vechile: data?.finalVehicle && !!data?.finalVehicle.length ? data?.finalVehicle[0] : undefined,
             },
             is_active,
             () => {
@@ -95,6 +99,29 @@ function Assign({ customPopper, saveWorkplan = false }) {
 
       }))
       return
+    } else {
+      const selected = selectedWorkplan ?? editWorkplan
+      const driverIds = drivers.map(el => el?.id)
+      const oldDriverIds = selected?.drivers.map(el => el?.id)
+      const newDriverIds = difference(oldDriverIds, driverIds)
+
+      const newVechileIds = difference(selected?.vehicles.map(el => el?.licence_plate), assignedVechile)
+      dispatch(
+        assignWorkplanSave(
+          {
+            drivers: drivers.map(el => el?.id), assignedVechile: assignedVechile, id: selectedWorkplan?.id ?? editWorkplan?.id,
+            driver: drivers && !!drivers.length ? drivers[0]?.id : undefined,
+            vechile: assignedVechile && !!assignedVechile.length ? assignedVechile[0] : undefined,
+            removeDriverIds: newDriverIds,
+            removeVechileIds: newVechileIds
+          },
+          is_active,
+          () => {
+            toast.success('Workplan assigned successfully.');
+            setOpen(false);
+          }
+        )
+      );
     }
 
   };
@@ -111,15 +138,10 @@ function Assign({ customPopper, saveWorkplan = false }) {
     }
     setOpen(false);
   };
-  {
-    console.log('drivers', drivers, (drivers
-      ? driverList.filter((el) =>
-        drivers?.includes(String(el?.id))
-      )
-      : []) ?? [])
-  }
+
   return (
     <div>
+      <SaveWorkplan handleSaveWorkplan={handleSaveWorkplan} setOpen={setOpenNameModal} open={openNameModal} />
       <FavoriteButton
         id={'assign'}
         onClick={handleClickAssign}
@@ -355,11 +377,7 @@ function Assign({ customPopper, saveWorkplan = false }) {
                               autoComplete
                               includeInputInList
                               value={
-                                (drivers
-                                  ? driverList.filter((el) =>
-                                    drivers?.includes(String(el?.id))
-                                  )
-                                  : []) ?? []
+                                drivers ?? []
                               }
                               noOptionsText="No driver"
                               multiple
@@ -368,7 +386,7 @@ function Assign({ customPopper, saveWorkplan = false }) {
                                 dispatch(
                                   setWorkplanAllFilter({
                                     drivers: newValue
-                                      ? newValue.map((el) => String(el?.id))
+                                      ? newValue
                                       : []
                                   })
                                 );
@@ -458,9 +476,9 @@ function Assign({ customPopper, saveWorkplan = false }) {
                       )}
                     </Box>
                   )}
-                  <Box pt={'10px'}>
+                  {!hideBtn && <Box pt={'10px'}>
                     <Button
-                      onClick={() => handleSaveWorkplan('assign')}
+                      onClick={() => previewScreen ? setOpenNameModal(true) : handleSaveWorkplan('assign')}
                       color={'info'}
                       variant={'contained'}
                     >
@@ -471,7 +489,7 @@ function Assign({ customPopper, saveWorkplan = false }) {
                         Assign
                       </Typography>{' '}
                     </Button>
-                  </Box>
+                  </Box>}
                 </CardContent>
               </Card>
             </Fade>

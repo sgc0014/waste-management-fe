@@ -8,8 +8,9 @@ import clsx from 'clsx';
 import React from 'react';
 import { inWords } from '../../../../../../Helper';
 import styles from '../../../../layout.module.css';
-import Wrapper from '../Wrapper';
+import Wrapper from '../workplan/Wrapper';
 import DestinationFilter from './components/DestinationFilter';
+import { useSelector } from 'react-redux';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -73,6 +74,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
   selectedLocation, setSelectedLocation,
 
 }) {
+  const { editWorkplan } = useSelector((state) => state.workplanReducer);
   const anchorRef = React.useRef(null);
 
   return (
@@ -99,7 +101,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
             }}
             position={'relative'}
             className={clsx(styles.normalBox, {
-              [styles.active]: activeTab === 'where'
+              [styles.active]: activeTab === ('where')
             })}
           >
             <Typography1 color="black">Destination</Typography1>
@@ -119,7 +121,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
         <Wrapper
           placement="bottom-start"
           transformOrigin='left bottom'
-          expand={expand} activeTab={activeTab} anchorRef={anchorRef} activeValue={'where'}
+          expand={expand} activeTab={activeTab} anchorRef={anchorRef} activeValue={('where')}
         >
           <Box
             component={Paper}
@@ -127,7 +129,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
             sx={{ borderRadius: '30px' }}
             boxShadow={'0px 4px 6px rgba(0, 0, 0, 0.08)'}
             width={'1107px'}
-            
+
 
           >
             <DestinationFilter
@@ -140,6 +142,8 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
               selectedLocation={selectedLocation}
               setSelectedLocation={setSelectedLocation}
               toggleExpand={toggleExpand}
+              setActiveTab={setActiveTab}
+
             />
             {/* <Box textAlign={'end'}>
                   <Button endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}>

@@ -71,8 +71,8 @@ const CollapseList = ({
       setfiltered(data
         .filter((el) =>
           el?.name
-            ? el?.name.toLowerCase().startsWith(search.toLowerCase())
-            : el.toLowerCase().startsWith(search.toLowerCase())
+            ? el?.name.toLowerCase().includes(search.toLowerCase())
+            : el.toLowerCase().includes(search.toLowerCase())
         ))
     } else {
       setfiltered([])
@@ -141,7 +141,7 @@ const CollapseList = ({
             flexDirection={"column"}
             overflow={"auto"}
             key={filtered.length}
-            maxHeight={'250px'}
+            maxHeight={'270px'}
           >
             {console.log(filtered)}
             {filtered

@@ -413,10 +413,28 @@ export default function MapBox() {
   //   geodesic: false,
   //   zIndex: 1
   // }
+
   const polygons =
     !loading && (!!selectedCity.length || showPolygon)
       ? cityPolygon?.map((el) => {
-        let coordinates = el?.geojson?.type === "MultiPolygon" ? el?.geojson?.coordinates[0][0] : el?.geojson?.coordinates[0] ?? [];
+        if (el?.geojson?.type === "MultiPolygon") {
+          let coordinates = el?.geojson?.coordinates.flat()
+          let coordArr = [];
+          let collection = []
+          collection = coordinates.map(polygon => (
+            polygon.map(ring => ({
+              lat: ring[1],
+              lng: ring[0],
+            }))
+          ))
+          
+          return {
+            type: 'multi',
+            data: collection
+          }
+
+        }
+        let coordinates = el?.geojson?.coordinates[0] ?? []
         let coordArr = [];
         if (el?.geojson) {
           if (!!coordinates.length) {
@@ -425,12 +443,26 @@ export default function MapBox() {
             );
           }
         } else {
-          coordArr = el?.CITY_POLYGON;
+          let coordinates = el?.geojson?.coordinates[0] ?? [];
+          let coordArr = [];
+          if (el?.geojson) {
+            if (!!coordinates.length) {
+              coordinates.map((coordinate) =>
+                coordArr.push({ lat: coordinate[1], lng: coordinate[0] })
+              );
+            }
+          } else {
+            coordArr = el?.CITY_POLYGON;
+          }
+          return coordArr;
         }
-        return coordArr;
+        return {
+          type: 'single',
+          data: coordArr
+        };
       })
       : [];
-
+  console.log('polygons', polygons)
   const handleCityClick = (city) => {
     // setCenter({
     //   lat: Number(city?.lat),
@@ -659,19 +691,34 @@ export default function MapBox() {
               </MarkerClusterer>
 
           }
+        {/* polygons is the collecteion of city polygons. city may have multipolygon which is nested multiple polygons */}
+          {polygons && !!polygons.length && (
+            polygons.map(polygon => (
+              polygon?.type === 'multi'
+                ? polygon?.data?.map(poly => (
+                  <Polygon
+                    paths={poly}
+                    options={{
+                      fillColor: '#E4E3E1',
+                      strokeColor: '#228B22',
+                      strokeWeight: 1
+                    }}
+                  />
+                ))
+                :
+                <Polygon
+                  paths={polygon?.data}
+                  options={{
+                    fillColor: '#E4E3E1',
+                    strokeColor: '#228B22',
+                    strokeWeight: 1
+                  }}
+                />
 
+            ))
+          )
+          }
 
-
-          {polygons && polygons?.map((path) => (
-            <Polygon
-              paths={path}
-              options={{
-                fillColor: '#E4E3E1',
-                strokeColor: '#228B22',
-                strokeWeight: 1
-              }}
-            />
-          ))}
         </GoogleMap>
       ) : (
         <Box sx={{ height: 400 }}></Box>

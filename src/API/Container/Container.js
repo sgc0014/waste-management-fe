@@ -1,4 +1,5 @@
 import axios from "../../axiosConfig";
+import dashboardAxios from "../../axiosConfig1";
 
 export const getAllContainers = async (
   page,
@@ -19,6 +20,17 @@ export const getAllContainers = async (
   );
   return response;
 };
+export const getContainerDetails = async (containerList) => {
+  const finalContainer =
+    containerList.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`)
+  return dashboardAxios.get(`/api/container/latest_container_details`, {
+    params: {
+      imei: finalContainer ? "'" + finalContainer + "'" : undefined
+    }
+  })
+
+}
+
 
 export const getAllWasteFractions = async () => {
   const response = await axios.get(`container/getWasteFractions/`);
