@@ -52,7 +52,7 @@ function Preview() {
 
 export const Where = () => {
   const dispatch = useDispatch()
-  const { selectedWorkplan, destinations, selectedCity, selectedZone, selectedLocation, zones, locations } = useSelector(state => state.workplanReducer)
+  const { selectedWorkplan, destinations, selectedCity, selectedZone, selectedLocation, zones, locations, selectedDumpingStation, dumpingStations } = useSelector(state => state.workplanReducer)
 
   const handleClickCity = (selectedData, type = 'city') => {
     if (type === 'city') {
@@ -64,10 +64,16 @@ export const Where = () => {
       dispatch(setWorkplanAllFilter({
         selectedZone: selectedData
       }))
-    } else {
+    } else if (type === 'dumping_station') {
       dispatch(setWorkplanAllFilter({
-        selectedLocation: selectedData
+        selectedDumpingStation: selectedData
       }))
+    } else {
+      {
+        dispatch(setWorkplanAllFilter({
+          selectedLocation: selectedData
+        }))
+      }
     }
 
   }
@@ -81,7 +87,13 @@ export const Where = () => {
       dispatch(setWorkplanAllFilter({
         selectedZone: selectedZone.filter(el => el !== selectedData)
       }))
-    } else {
+    } else if (type === 'dumping_station') {
+      dispatch(setWorkplanAllFilter({
+        selectedDumpingStation: selectedDumpingStation.filter(el => el !== selectedData)
+
+      }))
+    }
+    else {
       dispatch(setWorkplanAllFilter({
         selectedLocation: selectedZone.filter(el => el !== selectedLocation)
       }))
@@ -108,6 +120,7 @@ export const Where = () => {
         </Box>
 
       </Box>
+
       <Box mt={'10px'}>
         <Box display={'flex'} alignItems={'center'} gap={'14px'}>
 
@@ -116,13 +129,16 @@ export const Where = () => {
 
 
         </Box>
-        {!isEmpty(selectedLocation) && selectedLocation.split(',').map(name => (
-          <Box sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
-            {name}
-          </Box>
-        )
+        
+      </Box>
+      <Box mt={'10px'}>
 
-        )}
+        <Box display={'flex'} alignItems={'center'} gap={'14px'}>
+          <CustomSelect limit={8} title={'Dumping Station'} selected={selectedDumpingStation} options={dumpingStations} handleClickRemove={(head) => handleClickRemoveCity(head, 'dumping_station')} handleClickOption={(data) => handleClickCity(data, 'dumping_station')} />
+
+
+        </Box>
+
       </Box>
 
     </Box>

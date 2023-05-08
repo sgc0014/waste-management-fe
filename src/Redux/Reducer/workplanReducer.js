@@ -29,6 +29,7 @@ const initialState = {
   zones: [],
   containers: [],
   vechiles: [],
+  dumpingStations: [],
   cityPolygon: null,
   zonePolygon: null,
   userFilterData: null,
@@ -47,6 +48,7 @@ const initialState = {
   binData: [
 
   ],
+  dumpingStationsData: [],
   selectedContainers: [],
   selectedCity: [],
   selectedZone: [],
@@ -56,6 +58,7 @@ const initialState = {
   selectedMapZone: [],
   selectedMapVechile: [],
   selectedMapLocation: [],
+  selectedDumpingStation: [],
   editWorkplan: null,
   selectedRange: {
     name: 'Last Year'
@@ -132,6 +135,7 @@ const initialState = {
   compareWorkplanList: [],
   drivers: null,
 
+
 };
 
 const workplanReducer = (state = initialState, action) => {
@@ -161,6 +165,7 @@ const workplanReducer = (state = initialState, action) => {
         selectedVechile: initialState.selectedVechile,
         selectedContainers: initialState.selectedContainers,
         selectedLocation: initialState.selectedLocation,
+        selectedDumpingStation: initialState.selectedDumpingStation,
         selectedRange: {
           name: 'Last Year'
         },
