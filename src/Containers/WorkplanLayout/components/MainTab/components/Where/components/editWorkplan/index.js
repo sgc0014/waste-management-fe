@@ -32,7 +32,7 @@ const Typography1 = styled(Typography, {
   }
 }));
 
-function EditWorkplan({ toggleExpand,setActiveTab }) {
+function EditWorkplan({ toggleExpand, setActiveTab }) {
   const { editWorkplan, start_date, name, workplanList } = useSelector(state => state.workplanReducer)
 
 
@@ -308,7 +308,7 @@ function EditWorkplan({ toggleExpand,setActiveTab }) {
 
 export const Where = () => {
   const dispatch = useDispatch()
-  const { selectedWorkplan, destinations, selectedCity, selectedZone, selectedLocation, zones, locations, containerAlarmsOptions, container_alarm } = useSelector(state => state.workplanReducer)
+  const { selectedWorkplan, destinations, selectedCity, selectedZone, selectedLocation, zones, locations, containerAlarmsOptions, container_alarm, selectedDumpingStation, dumpingStations } = useSelector(state => state.workplanReducer)
 
   const handleClickCity = (selectedData, type = 'city') => {
     if (type === 'city') {
@@ -320,10 +320,16 @@ export const Where = () => {
       dispatch(setWorkplanAllFilter({
         selectedZone: selectedData
       }))
-    } else {
+    } else if (type === 'dumping_station') {
       dispatch(setWorkplanAllFilter({
-        selectedLocation: selectedData
+        selectedDumpingStation: selectedData
       }))
+    } else {
+      {
+        dispatch(setWorkplanAllFilter({
+          selectedLocation: selectedData
+        }))
+      }
     }
 
   }
@@ -337,7 +343,13 @@ export const Where = () => {
       dispatch(setWorkplanAllFilter({
         selectedZone: selectedZone.filter(el => el !== selectedData)
       }))
+    } else if (type === 'dumping_station') {
+      dispatch(setWorkplanAllFilter({
+        selectedDumpingStation: selectedDumpingStation.filter(el => el !== selectedData)
+
+      }))
     }
+
     else {
       dispatch(setWorkplanAllFilter({
         selectedLocation: selectedZone.filter(el => el !== selectedLocation)
@@ -364,6 +376,16 @@ export const Where = () => {
 
 
       </Box>
+      <Box mt={'10px'}>
+
+        <Box display={'flex'} alignItems={'center'} gap={'14px'}>
+          <CustomSelect limit={8} title={'Dumping Station'} selected={selectedDumpingStation} options={dumpingStations} handleClickRemove={(head) => handleClickRemoveCity(head, 'dumping_station')} handleClickOption={(data) => handleClickCity(data, 'dumping_station')} />
+
+
+        </Box>
+
+      </Box>
+
 
     </Box>
   )

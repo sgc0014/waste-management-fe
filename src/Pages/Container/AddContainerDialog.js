@@ -18,6 +18,8 @@ export const AddContainerDialog = (props) => {
     container_name: "",
     container_id: "",
     sensor_id: "",
+    sim_id: "",
+    site_id: "",
     container_type: null,
     city: null,
     zone: null,
@@ -215,12 +217,12 @@ export const AddContainerDialog = (props) => {
             payload: newContainerData ?? response?.data?.results,
           });
         })
-        .catch((error) => {
-          dispatch({
-            type: GET_ALL_CONTAINER_SUCCESS,
-            payload:  response?.data?.results,
+          .catch((error) => {
+            dispatch({
+              type: GET_ALL_CONTAINER_SUCCESS,
+              payload: response?.data?.results,
+            });
           });
-        });
       })
       .catch((error) => {
         toast.error("Something went wrong. Please try again!!");
@@ -335,7 +337,6 @@ export const AddContainerDialog = (props) => {
                   <div className="mb-3">
                     <label className="form-label">
                       {translate("Sensor_ID")}
-                      <span className="require-star">*</span>
                     </label>
                     <input
                       placeholder=""
@@ -344,6 +345,43 @@ export const AddContainerDialog = (props) => {
                       id=""
                       className="form-control"
                       value={form?.sensor_id}
+                      onChange={(e) =>
+                        onHandleChange(e.target.name, e.target.value)
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label">
+                      {translate("Site_ID")}
+                    </label>
+                    <input
+                      placeholder=""
+                      type="text"
+                      name="site_id"
+                      id=""
+                      className="form-control"
+                      value={form?.site_id}
+                      onChange={(e) =>
+                        onHandleChange(e.target.name, e.target.value)
+                      }
+                    />
+                  </div>
+                </div>
+
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label">
+                      {translate("Sim_ID")}
+                    </label>
+                    <input
+                      placeholder=""
+                      name="sim_id"
+                      type="name"
+                      id=""
+                      className="form-control"
+                      value={form?.sim_id}
                       onChange={(e) =>
                         onHandleChange(e.target.name, e.target.value)
                       }

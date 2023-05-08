@@ -204,9 +204,9 @@ export const EditContainerDialog = (props) => {
             (Object.keys(err?.response?.data)[0] === "detail"
               ? err?.response?.data?.detail
               : Object.keys(err?.response?.data)[0] +
-                ": " +
-                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
-              "Something went wrong. Please try again!!"
+              ": " +
+              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+            "Something went wrong. Please try again!!"
           );
           dispatch({
             type: UPDATE_CONATINER,
@@ -338,6 +338,43 @@ export const EditContainerDialog = (props) => {
                         id=""
                         className="form-control"
                         value={form?.sensor_id}
+                        onChange={(e) =>
+                          onHandleChange(e.target.name, e.target.value)
+                        }
+                      />
+                    </div>
+                  </div>
+                  <div className="col-lg-6">
+                    <div className="mb-3">
+                      <label className="form-label">
+                        {translate("Site_ID")}
+                      </label>
+                      <input
+                        placeholder=""
+                        type="text"
+                        name="site_id"
+                        id=""
+                        className="form-control"
+                        value={form?.site_id}
+                        onChange={(e) =>
+                          onHandleChange(e.target.name, e.target.value)
+                        }
+                      />
+                    </div>
+                  </div>
+
+                  <div className="col-lg-6">
+                    <div className="mb-3">
+                      <label className="form-label">
+                        {translate("Sim_ID")}
+                      </label>
+                      <input
+                        placeholder=""
+                        name="sim_id"
+                        type="name"
+                        id=""
+                        className="form-control"
+                        value={form?.sim_id}
                         onChange={(e) =>
                           onHandleChange(e.target.name, e.target.value)
                         }
