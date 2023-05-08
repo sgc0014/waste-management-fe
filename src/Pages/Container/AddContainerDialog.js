@@ -374,7 +374,6 @@ export const AddContainerDialog = (props) => {
                   <div className="mb-3">
                     <label className="form-label">
                       {translate("Sim_ID")}
-                      <span className="require-star">*</span>
                     </label>
                     <input
                       placeholder=""
