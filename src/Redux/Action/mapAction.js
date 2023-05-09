@@ -243,7 +243,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         containers,
         containerSensorData,
         containersData: userFilterData?.data?.containers.map(elem => {
-          const selected = containerSensorData.find(el => el?.CONTAINER_NAME === elem?.container_id)
+          const selected = containerSensorData.find(el => el?.ID === elem?.container_id)
           return { ...elem, ...selected }
         })
       })
