@@ -218,7 +218,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       locations = [],
       plate_event = [],
       containers = [],
-      dumpingStations=[]
+      dumpingStations = []
       ;
 
     // if (vechileList?.data) {
@@ -751,18 +751,12 @@ export const executeWorkplanSave = (id, cb) => async (dispatch, getState) => {
 
 
     const workplanState = getState().workplanReducer;
-    if (workplanState.driver) {
-      const { data } = await axios.get(`/api/work_plan/execute_work_plan_now/${id}`);
-      dispatch(executeWorkplanSuccess(data))
+    const { data } = await axios.get(`/api/work_plan/execute_work_plan_now/${id}`);
+    dispatch(executeWorkplanSuccess(data))
 
 
-      if (cb) {
-        cb()
-      }
-    } else {
-      toast.error("Workplan saved but not executed as Diver not assigned.")
-      dispatch(executeWorkplanFail("Diver not assigned."))
-
+    if (cb) {
+      cb()
     }
 
 
