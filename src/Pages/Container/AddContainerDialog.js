@@ -202,7 +202,7 @@ export const AddContainerDialog = (props) => {
       .then((response) => {
         getContainerDetails(response?.data?.results).then((containerDetails) => {
           const newContainerData = response?.data?.results.map(el => {
-            const detailedContainerInfo = containerDetails?.data?.find(data => data?.ID === el?.container_id)
+            const detailedContainerInfo = containerDetails?.data?.find(data => data?.CONTAINER_ID === el?.container_id)
             if (detailedContainerInfo) {
               return {
                 ...el,
