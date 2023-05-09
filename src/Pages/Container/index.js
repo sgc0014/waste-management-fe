@@ -116,7 +116,7 @@ const ContainerList = () => {
         getContainerDetails(response?.data?.results)
           .then((containerDetails) => {
             const newContainerData = response?.data?.results.map(el => {
-              const detailedContainerInfo = containerDetails?.data?.find(data => data?.IMEI === el?.container_id)
+              const detailedContainerInfo = containerDetails?.data?.find(data => data?.CONTAINER_ID === el?.container_id)
               if (detailedContainerInfo) {
                 return {
                   ...el,
@@ -600,14 +600,13 @@ const ContainerList = () => {
                               <div className="progress">
                                 <div
                                   className={
-                                    item?.ACTUAL_VOLUME >= 0 && item?.ACTUAL_VOLUME < 25
-                                      ? "progress-bar-danger bg-success"
-                                      : item?.ACTUAL_VOLUME >= 25 && item?.ACTUAL_VOLUME < 50
-                                        ? "progress-bar-warning bg-warning"
-                                        : item?.ACTUAL_VOLUME >= 50 && item?.ACTUAL_VOLUME < 75
-                                          ? "progress-bar-primary bg-warning"
-                                          : "progress-bar-success bg-danger"
+                                    item?.FULL_ALARM === 1
+                                      ? "bg-danger"
+                                      : item?.ACTUAL_VOLUME <= item?.EMPTY_ALARM_THRESHOLD
+                                        ? "bg-success"
+                                        : "bg-warning"
                                   }
+                                  style={{ width: `${item?.ACTUAL_VOLUME ?? 0}%` }}
                                   role="progressbar"
                                   aria-valuenow={item?.ACTUAL_VOLUME ?? '100'}
                                   aria-valuemin="0"
