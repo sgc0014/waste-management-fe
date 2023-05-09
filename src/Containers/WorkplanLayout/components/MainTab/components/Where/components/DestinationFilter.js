@@ -36,6 +36,7 @@ import EditWorkplan from './editWorkplan';
 import Preview from './previewWorkplan';
 import CustomDialog from '../../../../../../../Components/CustomDialog';
 import { toast } from 'react-toastify';
+import CustomSelect from '../../../../../../../Components/CustomSelect';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -224,27 +225,7 @@ function DestinationFilter({
                 <Preview toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
                 :
                 <>
-                  <CitySection
-                    selectedCity={selectedCity}
-                    destinations={destinations}
-                    searchCity={searchCity}
-                    setSearchCity={setSearchCity}
-                    handleSelectAll={handleSelectAll}
-                    setSelectedCity={setSelectedCity}
-                    dispatch={dispatch}
-                  />
-                  <Box pt={'22px'} textAlign={'end'}>
-                    <Button
-                      onClick={() => {
-                        setFavoriteMode(!favoriteMode);
-                      }}
-                      endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}
-                    >
-                      <Typography5 sx={{ color: '#717171' }}>
-                        Select City, Zone, Location
-                      </Typography5>
-                    </Button>
-                  </Box>
+                  <WhereSection />
                 </>
               }
             </Grid>
@@ -1130,5 +1111,107 @@ const DestinationHeader = ({
     </Box>
   );
 };
+
+export const WhereSection = () => {
+  const dispatch = useDispatch()
+  const { selectedWorkplan, destinations, selectedCity, selectedZone, selectedLocation, zones, locations, selectedDumpingStation, dumpingStations } = useSelector(state => state.workplanReducer)
+
+  const handleClickCity = (selectedData, type = 'city') => {
+    if (type === 'city') {
+      dispatch(setWorkplanAllFilter({
+        selectedCity: selectedData
+      }))
+    }
+    else if (type === 'zone') {
+      dispatch(setWorkplanAllFilter({
+        selectedZone: selectedData
+      }))
+    } else if (type === 'dumping_station') {
+      dispatch(setWorkplanAllFilter({
+        selectedDumpingStation: selectedData
+      }))
+    } else {
+      {
+        dispatch(setWorkplanAllFilter({
+          selectedLocation: selectedData
+        }))
+      }
+    }
+
+  }
+  const handleClickRemoveCity = (selectedData, type = 'city') => {
+    if (type === 'city') {
+      dispatch(setWorkplanAllFilter({
+        selectedCity: selectedCity.filter(el => el !== selectedData)
+      }))
+    }
+    else if (type === 'zone') {
+      dispatch(setWorkplanAllFilter({
+        selectedZone: selectedZone.filter(el => el !== selectedData)
+      }))
+    } else if (type === 'dumping_station') {
+      dispatch(setWorkplanAllFilter({
+        selectedDumpingStation: selectedDumpingStation.filter(el => el !== selectedData)
+
+      }))
+    }
+    else {
+      dispatch(setWorkplanAllFilter({
+        selectedLocation: selectedZone.filter(el => el !== selectedLocation)
+      }))
+    }
+
+  }
+  return (
+    <Box p={'20px'}>
+      <Box mt={'10px'}>
+        <Box display={'flex'} alignItems={'center'} gap={'14px'}>
+
+
+          <CustomSelect limit={8} title={'Cities'} selected={selectedCity} options={destinations} handleClickRemove={(head) => handleClickRemoveCity(head, 'city')} handleClickOption={(data) => handleClickCity(data, 'city')} />
+
+        </Box>
+
+      </Box>
+      <Box mt={'10px'}>
+
+        <Box display={'flex'} alignItems={'center'} gap={'14px'}>
+          <CustomSelect limit={8} title={'Zone'} selected={selectedZone} options={zones} handleClickRemove={(head) => handleClickRemoveCity(head, 'zone')} handleClickOption={(data) => handleClickCity(data, 'zone')} />
+
+
+        </Box>
+
+      </Box>
+
+      <Box mt={'10px'}>
+        <Box display={'flex'} alignItems={'center'} gap={'14px'}>
+
+          <CustomSelect limit={8} title={'Location'} selected={selectedLocation} options={locations} handleClickRemove={(head) => handleClickRemoveCity(head, 'location')} handleClickOption={(data) => handleClickCity(data, 'location')} />
+
+
+
+        </Box>
+        {/* {!isEmpty(selectedLocation) && selectedLocation.split(',').map(name => (
+          <Box sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
+            {name}
+          </Box>
+        )
+
+        )} */}
+      </Box>
+      <Box mt={'10px'}>
+
+        <Box display={'flex'} alignItems={'center'} gap={'14px'}>
+          <CustomSelect limit={8} title={'Dumping Station'} selected={selectedDumpingStation} options={dumpingStations} handleClickRemove={(head) => handleClickRemoveCity(head, 'dumping_station')} handleClickOption={(data) => handleClickCity(data, 'dumping_station')} />
+
+
+        </Box>
+
+      </Box>
+
+    </Box>
+  )
+}
+
 
 export default DestinationFilter;

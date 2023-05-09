@@ -148,8 +148,10 @@ const ContainerMarker = (props) => {
   const [selectedWorkplan, setSelectedWorkplan] = React.useState(null)
   const [showDetail, setShowDetail] = React.useState(null)
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
-  const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.VOLUME_EMPTY === 1 ? "#41C76D" : "#FFC530"
+  // const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.VOLUME_EMPTY === 1 ? "#41C76D" : "#FFC530"
+  const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.ACTUAL_VOLUME <= data?.EMPTY_ALARM_THRESHOLD ? "#41C76D" : "#FFC530"
 
+  console.log("data", data)
 
   const svg = `
   <svg width="30" height="40" viewBox="0 0 59 80" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -167,7 +169,7 @@ const ContainerMarker = (props) => {
   
 
   `
-  console.log(' showDetail', showDetail);
+  console.log(' showDetail', selectedContainer);
 
   const handleClick = (e) => {
     console.log(' click', e);
@@ -639,6 +641,7 @@ export default function Index() {
   React.useEffect(() => {
     if (containersData) {
       setContainersList(containersData?.map(el => {
+
         return {
           ...el,
           name: el?.sensor_id,
@@ -1495,6 +1498,7 @@ export default function Index() {
                       );
                     })
                   }
+                  {console.log("containersList", containersList)}
                   {containersList &&
                     containersList?.filter(el => (el?.show)).map((mark) => {
                       return (
