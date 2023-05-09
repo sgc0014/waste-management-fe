@@ -543,7 +543,7 @@
   "Customer_Types": "Customer Types",
   "cities": "cities",
   "Vehicle_Groups": "Vehicle Groups",
-  "EVENT_ID":"EVENT_ID",
+  "EVENT_ID": "EVENT_ID",
   "Delete_Drivers": "Delete Drivers",
   "VIN": "VIN",
   "Add_New_City_Contact": "Add New City Contact",
@@ -638,5 +638,7 @@
   "View_Container_Group": "View Container Group",
   "Full_Alarm": "Full Alarm",
   "Add_New_Container_Group": "Add New Container Group",
-  "Container_Group_Name": "Container Group Name"
+  "Container_Group_Name": "Container Group Name",
+  "Sim_ID": "Sim ID",
+  "Site_ID": "Site ID"
 }

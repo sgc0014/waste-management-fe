@@ -217,7 +217,9 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       vechiles = [],
       locations = [],
       plate_event = [],
-      containers = [];
+      containers = [],
+      dumpingStations = []
+      ;
 
     // if (vechileList?.data) {
     //   const formattedValue = vechileList?.data.map(el => ({
@@ -240,6 +242,11 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     }
     if (userFilterData?.data?.location_output) {
       locations = userFilterData?.data?.location_output.map(
+        (elem) => elem?.name
+      );
+    }
+    if (userFilterData?.data?.location_output) {
+      dumpingStations = userFilterData?.data?.location_output.map(
         (elem) => elem?.name
       );
     }
@@ -270,7 +277,10 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
           const selected = containerSensorData.find(el => el?.IMEI === elem?.container_id)
           return { ...elem, ...selected }
 
-        })
+        }),
+        dumpingStations,
+        dumpingStationsData: userFilterData?.data?.location_output,
+
 
       })
     );
@@ -590,6 +600,9 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
     const finalCity = !!workplanState?.selectedCity.length
       ? workplanState?.selectedCity.reduce((f, s) => `${f},${s}`)
       : undefined;
+    const finalDumping = !!workplanState?.selectedDumpingStation.length
+      ? workplanState?.selectedDumpingStation.reduce((f, s) => `${f},${s}`)
+      : undefined;
     const finalLocation = !!workplanState?.selectedLocation.length
       ? workplanState?.selectedLocation.reduce((f, s) => `${f},${s}`)
       : undefined;
@@ -625,6 +638,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         "container_unique_id": finalSensorId ? finalSensorId : undefined,
         "zone_list": finalZone ? finalZone : '',
         "city_list": finalCity ? finalCity : '',
+        "dumping_list": finalDumping ? finalDumping : '',
         "vehicle_list": finalVehicle ? finalVehicle : '',
         "location_list": finalLocation ? finalLocation : '',
         "start_date": workplanState?.start_date + " " + `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
@@ -674,6 +688,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         "vehicle_list": finalVehicle ? finalVehicle : '',
         "zone_list": finalZone ? finalZone : '',
         "city_list": finalCity ? finalCity : '',
+        "dumping_list": finalDumping ? finalDumping : '',
         "location_list": finalLocation ? finalLocation : '',
         "start_date": workplanState?.start_date + " " + `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
         "start_time": workplanState?.start_date + " " + `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
@@ -736,18 +751,12 @@ export const executeWorkplanSave = (id, cb) => async (dispatch, getState) => {
 
 
     const workplanState = getState().workplanReducer;
-    if (workplanState.driver) {
-      const { data } = await axios.get(`/api/work_plan/execute_work_plan_now/${id}`);
-      dispatch(executeWorkplanSuccess(data))
+    const { data } = await axios.get(`/api/work_plan/execute_work_plan_now/${id}`);
+    dispatch(executeWorkplanSuccess(data))
 
 
-      if (cb) {
-        cb()
-      }
-    } else {
-      toast.error("Workplan saved but not executed as Diver not assigned.")
-      dispatch(executeWorkplanFail("Diver not assigned."))
-
+    if (cb) {
+      cb()
     }
 
 
