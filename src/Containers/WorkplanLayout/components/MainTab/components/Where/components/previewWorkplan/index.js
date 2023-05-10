@@ -26,10 +26,24 @@ function Preview({ toggleExpand, setActiveTab }) {
   }
 
   const getAssignedTo = () => {
-    return (selectedWorkplan && selectedWorkplan.drivers) ? selectedWorkplan.drivers.map(el => {
-      return `${el?.first_name} ${el?.last_name}`
+    if (selectedWorkplan?.is_active === 'driver') {
+      return (selectedWorkplan && selectedWorkplan.drivers) ? selectedWorkplan.drivers.map(el => {
+        return `${el?.first_name} ${el?.last_name}`
+      }).join(', ')
+        : 'Not Assigned currently.'
+    }
+    return (selectedWorkplan && selectedWorkplan.vehicles) ? selectedWorkplan.vehicles.map(el => {
+      return `${el?.licence_plate}`
     }).join(', ')
-      : ''
+      : 'Not Assigned currently.'
+  }
+  const getActive = () => {
+    if (selectedWorkplan?.is_active === 'driver') {
+      return (selectedWorkplan && selectedWorkplan.driver) ? `${selectedWorkplan.driver?.first_name} ${selectedWorkplan.driver?.last_name}`
+        : 'No active driver/vehicle'
+    }
+    return (selectedWorkplan && selectedWorkplan.vehicle) ? `${selectedWorkplan.vehicle?.licence_plate}`
+      : 'No active driver/vehicle'
   }
   return (
     <Box maxWidth={'1140px'} margin={'0 auto'}>
@@ -43,7 +57,9 @@ function Preview({ toggleExpand, setActiveTab }) {
               <Box display={'flex'} gap={'8px'} flexDirection={'column'}>
                 <Typography variant='subtitle2' >City:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}>{selectedCity && selectedCity?.join(',')}</Typography></Typography>
                 <Typography variant='subtitle2' >Start Date:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}>{start_date && moment(start_date).format('dddd DD MMMM YYYY ')}</Typography></Typography>
-                <Typography variant='subtitle2' >Assigned to:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}>{getAssignedTo()}</Typography></Typography>
+                <Typography variant='subtitle2' >Assigned to:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}> {getAssignedTo()}</Typography></Typography>
+                <Typography variant='subtitle2' >Active:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}> {getActive()}</Typography></Typography>
+                <Typography variant='subtitle2' >Created By:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}> {selectedWorkplan?.created_by ? `${selectedWorkplan?.created_by?.first_name} ${selectedWorkplan?.created_by?.last_name}` : '-'}</Typography></Typography>
                 <Typography variant='subtitle2' >Last Execution:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}> Monday 24 April 2023, 5:57 PM</Typography></Typography>
                 <Typography variant='subtitle2' >Next Execution:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'} >Monday 24 April 2023, 5:57 PM</Typography></Typography>
 
