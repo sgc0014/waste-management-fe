@@ -195,7 +195,6 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
                       Assign to Vehicle/Drivers
                     </Typography>
                   </Box>
-                  {console.log('type', type)}
                   {type === 'truck' ? (
                     <Box pt={'20px'}>
                       <Box>
@@ -222,7 +221,6 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
                             value={disposal_city}
                             noOptionsText="No City"
                             onChange={(event, newValue) => {
-                              console.log('newValue', newValue);
                               dispatch(
                                 setWorkplanAllFilter({
                                   disposal_city: newValue
@@ -386,7 +384,6 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
                               noOptionsText="No driver"
                               multiple
                               onChange={(event, newValue) => {
-                                console.log('newValue', newValue)
                                 dispatch(
                                   setWorkplanAllFilter({
                                     drivers: newValue
