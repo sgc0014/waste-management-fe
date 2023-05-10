@@ -129,7 +129,7 @@ export const Where = () => {
 
 
         </Box>
-        
+
       </Box>
       <Box mt={'10px'}>
 
@@ -195,7 +195,8 @@ export const What = () => {
   const { selectedWorkplan, selectedVechile, selectedContainers, vechiles, containers, type, containers_quote, bins_quote, bestRoute, lifts_quote, container_alarm, containerAlarmsOptions,
     is_active,
     assignedVechile,
-    drivers
+    drivers,
+    vehicles
   } = useSelector(state => state.workplanReducer)
 
   const [openFavModal, setOpenFavModal] = React.useState(false);
@@ -251,16 +252,12 @@ export const What = () => {
         dispatch(
           assignWorkplanSave(
             {
-              drivers: data?.finalDrivers.map(el => el?.id), assignedVechile: assignedVechile, id: data?.id,
-              driver: data?.finalDrivers && !!data?.finalDrivers.length ? data?.finalDrivers[0]?.id : undefined,
-              vechile: data?.finalVehicle && !!data?.finalVehicle.length ? data?.finalVehicle[0] : undefined,
+              drivers: drivers.map(el => el?.id), assignedVechile: vehicles, id: data?.id,
+              driver: drivers && !!drivers.length ? drivers[0]?.id : undefined,
+              vechile: vehicles && !!vehicles.length ? vehicles[0] : undefined,
             },
             is_active,
-            () => {
-              toast.success(
-                selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
-              )
-            }
+
           )
         );
       }
