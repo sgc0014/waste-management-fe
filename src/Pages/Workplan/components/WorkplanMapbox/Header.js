@@ -30,7 +30,12 @@ function Header({
     setSelectedValue(event.target.value);
   };
 
-
+  const getAssignedTo = () => {
+    return (selectedWorkplan && selectedWorkplan.drivers) ? selectedWorkplan.drivers.map(el => {
+      return `${el?.first_name} ${el?.last_name}`
+    }).join(', ')
+      : '-'
+  }
   return (
     <Grid
       container
@@ -59,8 +64,7 @@ function Header({
             Assigned to:
             <Typography variant="body2" color={'grey3.main'} component={'span'}>
               {' '}
-
-              {selectedWorkplan?.driver?.first_name ?? '-'} {'|'}
+              {getAssignedTo() ?? '-'} {'|'}
             </Typography>
           </Typography>
         </Grid>
