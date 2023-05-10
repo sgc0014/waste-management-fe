@@ -16,7 +16,6 @@ function Preview({ toggleExpand, setActiveTab }) {
 
     dispatch(setWorkplanAllFilter({
       editWorkplan: selectedWorkplan,
-      selectedWorkplan: null,
       showWorkplanRoute: false,
       isCompareMode: false
 
@@ -24,6 +23,13 @@ function Preview({ toggleExpand, setActiveTab }) {
     setTimeout(() => {
       setActiveTab('where');
     }, 200);
+  }
+
+  const getAssignedTo = () => {
+    return (selectedWorkplan && selectedWorkplan.drivers) ? selectedWorkplan.drivers.map(el => {
+      return `${el?.first_name} ${el?.last_name}`
+    }).join(', ')
+      : ''
   }
   return (
     <Box maxWidth={'1140px'} margin={'0 auto'}>
@@ -37,7 +43,7 @@ function Preview({ toggleExpand, setActiveTab }) {
               <Box display={'flex'} gap={'8px'} flexDirection={'column'}>
                 <Typography variant='subtitle2' >City:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}>{selectedCity && selectedCity?.join(',')}</Typography></Typography>
                 <Typography variant='subtitle2' >Start Date:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}>{start_date && moment(start_date).format('dddd DD MMMM YYYY ')}</Typography></Typography>
-                <Typography variant='subtitle2' >Assigned to:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}>{activeDriver && ` ${activeDriver?.first_name} ${activeDriver?.last_name}`}</Typography></Typography>
+                <Typography variant='subtitle2' >Assigned to:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}>{getAssignedTo()}</Typography></Typography>
                 <Typography variant='subtitle2' >Last Execution:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}> Monday 24 April 2023, 5:57 PM</Typography></Typography>
                 <Typography variant='subtitle2' >Next Execution:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'} >Monday 24 April 2023, 5:57 PM</Typography></Typography>
 
