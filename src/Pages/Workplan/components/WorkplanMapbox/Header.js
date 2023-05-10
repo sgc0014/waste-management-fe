@@ -29,12 +29,17 @@ function Header({
   const handleChange = (event) => {
     setSelectedValue(event.target.value);
   };
-
   const getAssignedTo = () => {
-    return (selectedWorkplan && selectedWorkplan.drivers) ? selectedWorkplan.drivers.map(el => {
-      return `${el?.first_name} ${el?.last_name}`
+    if (selectedWorkplan?.is_active === 'driver') {
+      return (selectedWorkplan && selectedWorkplan.drivers) ? selectedWorkplan.drivers.map(el => {
+        return `${el?.first_name} ${el?.last_name}`
+      }).join(', ')
+        : ''
+    }
+    return (selectedWorkplan && selectedWorkplan.vehicles) ? selectedWorkplan.vehicles.map(el => {
+      return `${el?.licence_plate}`
     }).join(', ')
-      : '-'
+      : ''
   }
   return (
     <Grid
