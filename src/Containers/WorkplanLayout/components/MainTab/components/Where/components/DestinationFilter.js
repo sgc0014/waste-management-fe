@@ -177,7 +177,9 @@ function DestinationFilter({
         "driver": selectedWorkplan?.driver_id ?? null,
         "activeDriver": selectedWorkplan?.driver ?? null,
         "drivers": selectedWorkplan?.drivers ?? null,
-        "vehicles": selectedWorkplan?.vehicles ?? null,
+        "vehicles": (selectedWorkplan?.vehicles && selectedWorkplan?.vehicles.map(el => el?.licence_plate)) ?? null,
+        "assignedVechile": selectedWorkplan?.assignedVechile ?? null,
+        is_active: selectedWorkplan?.is_active ?? 'driver',
         driversData: selectedWorkplan?.drivers,
         custom_full_alarm: (selectedWorkplan?.custom_full_alarm && selectedWorkplan?.custom_full_alarm) ? Number(selectedWorkplan?.custom_full_alarm) : null,
         "container_alarm": (selectedWorkplan?.container_alarm ? selectedWorkplan?.container_alarm.split(',').map(el => {
