@@ -16,6 +16,7 @@ import AddIcon from '@mui/icons-material/Add';
 import FavoriteButton from './components/FavoriteButton'
 import Assign from '../../../../Components/Assign'
 import { toast } from 'react-toastify'
+import Execute from '../../../../Components/Execute'
 
 function Preview() {
   const { start_date } = useSelector(state => state.workplanReducer)
@@ -268,20 +269,6 @@ export const What = () => {
     }))
   }
 
-  const handleClickExecute = () => {
-    dispatch(saveWorkplanSave(() => {
-
-      dispatch(executeWorkplanSave(selectedWorkplan?._id, () => {
-        toast.success(
-          'Workplan executed successfully'
-        )
-
-
-      }))
-
-    }))
-
-  }
 
   const handleReset = () => {
     dispatch(resetWorkplanFilter())
@@ -552,7 +539,7 @@ export const What = () => {
           {<FavoriteButton
             sx={{}}
             favoriteSelected={selectedWorkplan}
-            onClick={() => setOpenFavModal(true)}
+            onClick={() => setOpenFavModal('save')}
             variant={'outlined'} color={'inherit'} startIcon={
               selectedWorkplan ? (
                 <FavoriteOutlined fontSize="small" />
@@ -566,7 +553,7 @@ export const What = () => {
             </Typography1>
           </FavoriteButton>}
 
-          <Button sx={{ borderRadius: '20px' }} startIcon={<img src={StarSvg} />} color='primary' variant='contained' onClick={handleClickExecute} >Save and Execute Now</Button>
+          <Execute />
 
         </Box>
       </Box>

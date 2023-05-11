@@ -23,6 +23,7 @@ import '../custom.css';
 import { Autocomplete, Button, CircularProgress, TextField } from '@mui/material';
 import { orderBy } from 'lodash';
 import moment from 'moment';
+import momentTz from 'moment-timezone';
 import { fetchVssPlateDataFail, fetchVssPlateDataStart, fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
 import Header from './Header';
 import { filterStart } from '../../../../Redux/Action/mapAction';
@@ -144,7 +145,7 @@ const CustomMarker = (props) => {
   );
 };
 const ContainerMarker = (props) => {
-  const { lat, lng, data, handleClickContainer, selectedContainer, workplanList, handleSaveExecuteNow, handleSaveExecuteNext, } = props;
+  const { clusterer, lat, lng, data, handleClickContainer, selectedContainer, workplanList, handleSaveExecuteNow, handleSaveExecuteNext, } = props;
 
   const [selectedWorkplan, setSelectedWorkplan] = React.useState(null)
   const [showDetail, setShowDetail] = React.useState(null)
@@ -181,6 +182,7 @@ const ContainerMarker = (props) => {
 
   return (
     <Marker
+      clusterer={clusterer}
       position={{ lat, lng }}
       icon={{
         // path: google.maps.SymbolPath.CIRCLE,
@@ -249,7 +251,7 @@ const ContainerMarker = (props) => {
                       setShowDetail(selectedContainer)
                     }}
                   >
-                    {data?.IMEI}
+                    {Number(data?.CONTAINER_ID)}
                   </Typography>
                 </Typography>
               </Box>
@@ -276,8 +278,9 @@ const ContainerMarker = (props) => {
                       fontSize={'medium'}
                       fontWeight={'400'}
                     >
-                      {data?.UPDATED_AT ?? '-'}
-                      { }
+                      {momentTz(data?.UPDATED_AT).tz('Israel').format('LT ddd, MMM DD') ?? '-'}
+
+
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
@@ -1499,22 +1502,37 @@ export default function Index() {
                       );
                     })
                   }
-                  {console.log("containersList", containersList)}
-                  {containersList &&
-                    containersList?.filter(el => (el?.show)).map((mark) => {
-                      return (
-                        <ContainerMarker
-                          lat={mark?.latitude}
-                          lng={mark?.longitude}
-                          data={mark}
-                          handleClickContainer={handleClickContainer}
-                          selectedContainer={selectedContainer}
-                          workplanList={workplanList}
-                          handleSaveExecuteNow={handleSaveExecuteNow}
-                          handleSaveExecuteNext={handleSaveExecuteNext}
-                        />
-                      );
-                    })}
+                  <MarkerClusterer
+                    minimumClusterSize={5}
+                    gridSize={80}
+                    maxZoom={30}
+                    zoomOnClick={true}
+
+                  >
+
+                    {/* Child components, such as markers, info windows, etc. */}
+                    {
+                      (clusterer) =>
+
+                        containersList &&
+                        containersList?.filter(el => (el?.show)).map((mark) => {
+                          return (
+                            <ContainerMarker
+                              clusterer={clusterer}
+
+                              lat={mark?.latitude}
+                              lng={mark?.longitude}
+                              data={mark}
+                              handleClickContainer={handleClickContainer}
+                              selectedContainer={selectedContainer}
+                              workplanList={workplanList}
+                              handleSaveExecuteNow={handleSaveExecuteNow}
+                              handleSaveExecuteNext={handleSaveExecuteNext}
+                            />
+                          );
+                        })
+                    }
+                  </MarkerClusterer>
                 </>
 
           }

@@ -16,6 +16,7 @@ import Assign from '../../../../../../../../Components/Assign'
 import FavoriteButton from '../../../../../../../../Components/FavoriteButton'
 import { toast } from 'react-toastify'
 import SaveWorkplanModal from '../../../../../../../../Components/SaveWorkplan';
+import Execute from '../../../../../../../../Components/Execute'
 
 
 const Typography1 = styled(Typography, {
@@ -266,9 +267,7 @@ function EditWorkplan({ toggleExpand, setActiveTab }) {
                 </FavoriteButton>
 
 
-                <Button sx={{ borderRadius: '20px' }} startIcon={<img src={StarSvg} />} color='primary' variant='contained' onClick={handleClickExecute} >Save and Execute Now</Button>
-
-
+                <Execute />
               </Box>
 
             </Box>
