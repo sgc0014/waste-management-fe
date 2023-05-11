@@ -3,6 +3,7 @@ import React from 'react'
 import SummaryWorkpanReport from './SummaryWorkplan';
 import DetailedWorkplan from './DetailedWorkplan';
 import WorkpanReportList from './workplanList';
+import { useSelector } from 'react-redux';
 
 
 const StyledTypo = styled((props) => {
@@ -33,6 +34,7 @@ const StyledFormControlLabel = styled((props) => {
 function WorkpanReport() {
   const [value, setValue] = React.useState('summary');
   const [workplanMode, setWorkplanMode] = React.useState(true);
+
 
   console.log('workplanMode', workplanMode)
   const handleRadioChange = (event) => {
@@ -73,7 +75,7 @@ function WorkpanReport() {
           </RadioGroup>
         </FormControl>
       </Box>
-      <Card>
+      <Card sx={{ maxWidth: '93vw', overflow: 'scroll' }}>
         {
           workplanMode ?
             <WorkpanReportList setWorkplanMode={setWorkplanMode} />

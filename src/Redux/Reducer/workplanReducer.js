@@ -13,7 +13,7 @@ import {
   FAVORITE_DASHBOARD_SUCCESS, FETCH_DEFAULT_DATA_FAIL, FETCH_DRIVER_CONTAINER, FETCH_DRIVER_CONTAINER_FAIL, FETCH_DRIVER_CONTAINER_SUCCESS, FETCH_DRIVER_LIST_FAIL, FETCH_DRIVER_LIST_START, FETCH_DRIVER_LIST_SUCCESS, FETCH_FAVORITE_DASHBOARD_START, FETCH_WORKPLAN_DEFAULT_DATA_START,
   FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS,
   FETCH_WORKPLAN_FAIL,
-  FETCH_WORKPLAN_START, FETCH_WORKPLAN_SUCCESS, REMOVE_WORKPLAN_FILTER_DATA, RESET_WORKPLAN_FILTER,
+  FETCH_WORKPLAN_START, FETCH_WORKPLAN_SUCCESS, GET_DETAILED_WORKPLAN_FAIL, GET_DETAILED_WORKPLAN_START, GET_DETAILED_WORKPLAN_SUCCESS, GET_SUMMARY_WORKPLAN_FAIL, GET_SUMMARY_WORKPLAN_START, GET_SUMMARY_WORKPLAN_SUCCESS, REMOVE_WORKPLAN_FILTER_DATA, RESET_WORKPLAN_FILTER,
   SAVE_WORKPLAN_FAIL,
   SAVE_WORKPLAN_START, SAVE_WORKPLAN_SUCCESS, SELECT_WORKPLAN, SET_FILTER_TAB_VALUE,
   SET_WORKPLAN_ALL_FILTER,
@@ -134,7 +134,16 @@ const initialState = {
   activeDriver: null,
   compareWorkplanList: [],
   drivers: null,
+  summary: {
+    summaryWorkplanReport: [],
+    totalCount: 0
+  },
+  detailed: {
 
+    detailedWorkplanReport: [],
+    totalCount: 0
+
+  }
 
 };
 
@@ -212,10 +221,34 @@ const workplanReducer = (state = initialState, action) => {
     case EXECUTE_WORKPLAN_START:
     case ASSIGN_WORKPLAN_START:
     case COMPARE_WORKPLAN_START:
+    case GET_SUMMARY_WORKPLAN_START:
+    case GET_DETAILED_WORKPLAN_START:
       return {
         ...state,
         loading: true
       };
+
+    case GET_SUMMARY_WORKPLAN_SUCCESS:
+      return {
+        ...state,
+        loading: false,
+        summary: {
+          summaryWorkplanReport: [...state.summary.summaryWorkplanReport, ...action.payload.data],
+          totalCount: action.payload.count
+        },
+      };
+
+    case GET_DETAILED_WORKPLAN_SUCCESS:
+      return {
+        ...state,
+        loading: false,
+        detailed: {
+          detailedWorkplanReport: [...state.detailed.detailedWorkplanReport, ...action.payload.data],
+          totalCount: action.payload.count
+        },
+
+      };
+
 
     case ASSIGN_WORKPLAN_SUCCESS:
       let updatedWorkplan = state.workplanList
@@ -297,12 +330,19 @@ const workplanReducer = (state = initialState, action) => {
     case FETCH_DRIVER_CONTAINER_FAIL:
     case EXECUTE_WORKPLAN_FAIL:
     case ASSIGN_WORKPLAN_FAIL:
-    case COMPARE_WORKPLAN_FAIL:
-
+    case GET_SUMMARY_WORKPLAN_FAIL:
+    case GET_DETAILED_WORKPLAN_FAIL:
       return {
         ...state,
         loading: false,
         error: action.payload
+      };
+    case COMPARE_WORKPLAN_FAIL:
+      return {
+        ...state,
+        loading: false,
+        error: action.payload,
+        compareWorkplanList:[]
       };
 
 

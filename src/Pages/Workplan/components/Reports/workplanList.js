@@ -1,6 +1,10 @@
 import { Box, Button, Card, CardContent, FormControl, FormControlLabel, LinearProgress, Pagination, PaginationItem, Radio, RadioGroup, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow, Typography, styled } from '@mui/material';
 import React from 'react'
 import ShareIcon from '@mui/icons-material/Share';
+import { useDispatch, useSelector } from 'react-redux';
+import moment from 'moment';
+import { onGetDetailedWorkplan, onGetSummaryWorkplan } from '../../../../Redux/Action/workplanAction';
+import { isNumber } from 'lodash';
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -28,10 +32,30 @@ const StyledFormControlLabel = styled((props) => {
 
 
 function WorkpanReportList({ setWorkplanMode }) {
+  const dispatch = useDispatch()
+  const { compareWorkplanList } = useSelector(state => state.workplanReducer)
 
 
-  const handleClickWorkplan = () => {
-    setWorkplanMode(false)
+  const handleClickWorkplan = (data) => {
+    dispatch(onGetSummaryWorkplan(data, () => {
+
+    }))
+    dispatch(onGetDetailedWorkplan(data, () => {
+      setWorkplanMode(false)
+
+    }))
+
+  }
+
+  const getPercentage = (data) => {
+    if (data?.TOTAL_CONTAINER_COUNT && data?.COLLECTED_COUNT) {
+      if (data?.COLLECTED_COUNT > 0) {
+        return Math.ceil((data?.COLLECTED_COUNT / data?.TOTAL_CONTAINER_COUNT) * 100)
+      }
+      return 0
+    }
+    return 0
+
   }
 
   return (
@@ -60,34 +84,44 @@ function WorkpanReportList({ setWorkplanMode }) {
             </TableRow>
           </TableHead>
           <TableBody>
-            <TableRow
-              hover
-              role="checkbox"
-              tabIndex={-1}
-            >
-              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.primary.main }}> Workplan 1</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> June 21 2023, 5:45PM</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> DRIVER NAME OR VEHICLE </StyledTypo1></TableCell>
-              <TableCell><StyledTypo1>
-                <Box>
-                  <LinearProgress color="success" sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={100} />
-                </Box>
-                100%</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> Missed 2 times</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.success.main }}> Note 1</StyledTypo1></TableCell>
-              <TableCell> <Button onClick={handleClickWorkplan} color="info" variant='contained'>
-                <Typography textTransform={'capitalize'}>Show</Typography>
-              </Button></TableCell>
-            </TableRow>
+            {compareWorkplanList ?
+              compareWorkplanList.map(data => (
+                <TableRow
+                  hover
+                  role="checkbox"
+                  tabIndex={-1}
+                >
+                  <TableCell><StyledTypo1 > {data?.WORK_PLAN_NAME ?? 'Workplan 1'}</StyledTypo1></TableCell>
+                  <TableCell><StyledTypo1> {moment(data?.EXECUTION_DATE).format('MMM DD YYYY, LT') ?? 'June 21 2023, 5:45PM'}</StyledTypo1></TableCell>
+                  <TableCell><StyledTypo1> {(data?.DRIVER?.first_name ? `${data?.DRIVER?.first_name ?? data?.DRIVER?.last_name}` : '-') ?? 'DRIVER NAME OR VEHICLE'}  </StyledTypo1></TableCell>
+                  <TableCell><StyledTypo1>
+                    <Box>
+                      <LinearProgress color="success" sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={getPercentage(data)} />
+                    </Box>
+                    {getPercentage(data)}%</StyledTypo1></TableCell>
+                  <TableCell><StyledTypo1> Missed {data?.TOTAL_CONTAINER_COUNT - data?.COLLECTED_COUNT} times</StyledTypo1></TableCell>
+                  <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.success.main }}> Note 1</StyledTypo1></TableCell>
+                  <TableCell> <Button onClick={() => handleClickWorkplan(data)} color="info" variant='contained'>
+                    <Typography textTransform={'capitalize'}>Show</Typography>
+                  </Button></TableCell>
+                </TableRow>
+              ))
+              :
+              <TableRow>
+                <TableCell colSpan={7}> No workplan report found.</TableCell>
+              </TableRow>
+            }
+
+
 
           </TableBody>
         </Table>
       </TableContainer>
       <Box pt={'50px'} pb={'10px'}>
 
-        <Pagination renderItem={(params) => (
+        {/* <Pagination renderItem={(params) => (
           <PaginationItem {...params} size='small' />
-        )} color="primary" count={10} />
+        )} color="primary" count={10} /> */}
       </Box>
 
 
