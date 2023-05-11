@@ -280,6 +280,7 @@ const workplanReducer = (state = initialState, action) => {
         loading: false,
         workplanList: finalWorkplan,
         selectedWorkplan: action.payload,
+
       };
 
     case COMPARE_WORKPLAN_SUCCESS:

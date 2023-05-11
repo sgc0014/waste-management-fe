@@ -657,7 +657,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
 
       });
       dispatch(saveWorkplanSuccess(data))
-      dispatch(onSelectWorkplan(data?.id))
+      dispatch(onSelectWorkplan(data?.id, 'save'))
 
       dispatch(setWorkplanAllFilter({
         showWorkplanRoute: true,
@@ -712,7 +712,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
 
       });
       dispatch(saveWorkplanSuccess({ ...data, edit: true }))
-      dispatch(onSelectWorkplan(data?.id))
+      dispatch(onSelectWorkplan(data?.id, 'edit', data))
       if (cb) {
         cb(data)
       }
@@ -856,7 +856,7 @@ export const workplanDashboardDeleteFail = () => {
   };
 };
 
-export const onSelectWorkplan = (id, type) => async (dispatch, getState) => {
+export const onSelectWorkplan = (id, type, workplan) => async (dispatch, getState) => {
   const { workplanList } = getState().workplanReducer;
   try {
     if (id) {
@@ -868,7 +868,7 @@ export const onSelectWorkplan = (id, type) => async (dispatch, getState) => {
 
         dispatch(setWorkplanAllFilter({
           showWorkplanRoute: true,
-          editWorkplan: null,
+          editWorkplan: type === 'edit' ? workplan : null,
           previewWorkplan: false
 
         }))
@@ -889,7 +889,8 @@ export const onSelectWorkplan = (id, type) => async (dispatch, getState) => {
         dispatch(selectWorkplan(id, []))
         dispatch(setWorkplanAllFilter({
           showWorkplanRoute: true,
-          editWorkplan: null,
+          editWorkplan: type === 'edit' ? workplan : null,
+
           previewWorkplan: false
 
         }))
