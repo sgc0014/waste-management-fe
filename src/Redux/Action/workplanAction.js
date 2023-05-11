@@ -29,6 +29,12 @@ import {
   FETCH_WORKPLAN_SUCCESS,
   FILTER_MAP_FAIL,
   FILTER_MAP_START,
+  GET_DETAILED_WORKPLAN_FAIL,
+  GET_DETAILED_WORKPLAN_START,
+  GET_DETAILED_WORKPLAN_SUCCESS,
+  GET_SUMMARY_WORKPLAN_FAIL,
+  GET_SUMMARY_WORKPLAN_START,
+  GET_SUMMARY_WORKPLAN_SUCCESS,
   RESET_MAP_FILTER,
   RESET_WORKPLAN_FILTER,
   SAVE_WORKPLAN_FAIL,
@@ -46,6 +52,7 @@ import {
 
 import axios from '../../axiosConfig1';
 import { toast } from 'react-toastify';
+import moment from 'moment';
 
 const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
   const getValueFromQueryString = (value) => {
@@ -950,13 +957,14 @@ export const compareWorkplan = () => async (dispatch, getState) => {
     dispatch(compareWorkplanStart());
 
     const { data } = await axios.get(`/api/work_plan/executed_data/${workplanState?.selectedWorkplan?.id}`);
-    dispatch(compareWorkplanSuccess(data?.results));
+    dispatch(compareWorkplanSuccess(data?.data));
     dispatch(setWorkplanAllFilter({
       isCompareMode: true
     }))
   } catch (error) {
     console.log('error', error);
-    compareWorkplanFail(error);
+    dispatch(compareWorkplanFail(error))
+
   }
 };
 
@@ -969,5 +977,82 @@ export const compareWorkplanFail = (data) => ({
 });
 export const compareWorkplanSuccess = (data) => ({
   type: COMPARE_WORKPLAN_SUCCESS,
+  payload: data
+});
+
+export const onGetSummaryWorkplan = (executedData, cb) => async (dispatch, getState) => {
+  try {
+    const workplanState = getState().workplanReducer;
+
+    dispatch(getSummaryWorkplanStart(executedData));
+    const { data } = await axios.get(`/api/work_plan/report/summery/${workplanState?.selectedWorkplan?.id}`, {
+      params: {
+        page: 1,
+        offset: 10,
+        occurence_from: executedData?.EXECUTION_DATE ?? moment().format('YYYY-MM-DD'),
+        occurence_to: executedData?.EXECUTION_DATE ?? moment().format('YYYY-MM-DD')
+      }
+    });
+    dispatch(getSummaryWorkplanSuccess(data));
+    if (cb) {
+      cb()
+    }
+
+  } catch (error) {
+    console.log('error', error);
+    getSummaryWorkplanFail(error);
+  }
+};
+
+
+export const getSummaryWorkplanStart = (data) => ({
+  type: GET_SUMMARY_WORKPLAN_START
+});
+export const getSummaryWorkplanFail = (data) => ({
+  type: GET_SUMMARY_WORKPLAN_FAIL,
+  payload: data
+});
+export const getSummaryWorkplanSuccess = (data) => ({
+  type: GET_SUMMARY_WORKPLAN_SUCCESS,
+  payload: data
+});
+
+
+export const onGetDetailedWorkplan = (executedData, cb) => async (dispatch, getState) => {
+  try {
+    const workplanState = getState().workplanReducer;
+
+    dispatch(getDetailedWorkplanStart(executedData));
+
+    const { data } = await axios.get(`/api/work_plan/report/details/${workplanState?.selectedWorkplan?.id}`, {
+      params: {
+        page: 1,
+        offset: 10,
+        occurence_from: executedData?.EXECUTION_DATE ?? moment().format('YYYY-MM-DD'),
+        occurence_to: executedData?.EXECUTION_DATE ?? moment().format('YYYY-MM-DD')
+      }
+    });
+    dispatch(getDetailedWorkplanSuccess(data));
+    if (cb) {
+      cb()
+    }
+
+
+  } catch (error) {
+    console.log('error', error);
+    getDetailedWorkplanFail(error);
+  }
+};
+
+
+export const getDetailedWorkplanStart = (data) => ({
+  type: GET_DETAILED_WORKPLAN_START
+});
+export const getDetailedWorkplanFail = (data) => ({
+  type: GET_DETAILED_WORKPLAN_FAIL,
+  payload: data
+});
+export const getDetailedWorkplanSuccess = (data) => ({
+  type: GET_DETAILED_WORKPLAN_SUCCESS,
   payload: data
 });

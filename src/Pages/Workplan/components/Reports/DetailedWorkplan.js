@@ -1,8 +1,7 @@
 import { Box, Button, Card, CardContent, FormControl, FormControlLabel, LinearProgress, Pagination, PaginationItem, Radio, RadioGroup, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow, Typography, styled } from '@mui/material';
 import React from 'react'
-import Detail from './Details';
-import containerImg from '../../../../assets/images/containerbox.svg'
-
+import ShareIcon from '@mui/icons-material/Share';
+import { useSelector } from 'react-redux';
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -29,8 +28,206 @@ const StyledFormControlLabel = styled((props) => {
 }));
 
 
-function DetailedWorkplan() {
+function DetailedWorkpanReport() {
+  const { detailed: { detailedWorkplanReport, totalCount } } = useSelector(state => state.workplanReducer)
+
   const [value, setValue] = React.useState('summary');
+  const [headCells, setHeadCells] = React.useState([
+    {
+      id: 'AVERAGE_FILLING_RATE',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: ('AVERAGE_FILLING_RATE'),
+      visible: true,
+      sortKey: 'AVERAGE_FILLING_RATE'
+    },
+    {
+      id: 'CITY',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: ('CITY'),
+      visible: true,
+      sortKey: 'CITY'
+    },
+    {
+      id: 'COLLECTED',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: ('COLLECTED'),
+      visible: true,
+      sortKey: 'COLLECTED'
+
+    },
+
+    {
+      id: 'CONTAINER_ADDRESS',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: ('CONTAINER_ADDRESS'),
+      visible: true,
+      sortKey: 'CONTAINER_ADDRESS'
+
+
+    },
+    {
+      id: 'CONTAINER_ID',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: ('CONTAINER_ID'),
+      visible: true,
+      sortKey: 'CONTAINER_ID'
+
+
+    },
+
+    {
+      id: 'CONTAINER_TYPE',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('CONTAINER_TYPE'),
+      visible: true,
+      sortKey: 'CONTAINER_TYPE'
+
+
+    },
+    {
+      id: 'DRIVER_REPORT',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('DRIVER_REPORT'),
+      visible: true,
+      sortKey: 'DRIVER_REPORT'
+
+
+    },
+    {
+      id: 'LAST_PICKUP',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('LAST_PICKUP'),
+      visible: true,
+      sortKey: 'LAST_PICKUP'
+
+
+    },
+    {
+      id: 'LAST_UPDATED_AT',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('LAST_UPDATED_AT'),
+      visible: true,
+      sortKey: 'LAST_UPDATED_AT'
+
+
+    },
+    {
+      id: 'LICENCE_PLATE_ID',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('LICENCE_PLATE_ID'),
+      visible: true,
+      sortKey: 'LICENCE_PLATE_ID'
+
+
+    },
+    {
+      id: 'PICKUP_REASON',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('PICKUP_REASON'),
+      visible: true,
+      sortKey: 'PICKUP_REASON'
+
+
+    },
+    {
+      id: 'SENSOR_ID',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('SENSOR_ID'),
+      visible: true,
+      sortKey: 'SENSOR_ID'
+
+
+    },
+    {
+      id: 'VOLUME_AFTER_PICKUP',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('VOLUME_AFTER_PICKUP'),
+      visible: true,
+      sortKey: 'VOLUME_AFTER_PICKUP'
+
+
+    },
+    {
+      id: 'VOLUME_DURING_COLLECTION',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('VOLUME_DURING_COLLECTION'),
+      visible: true,
+      sortKey: 'VOLUME_DURING_COLLECTION'
+
+
+    },
+    {
+      id: 'WEIGHT_DURING_COLLECTION',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('WEIGHT_DURING_COLLECTION'),
+      visible: true,
+      sortKey: 'WEIGHT_DURING_COLLECTION'
+
+
+    },
+    {
+      id: 'WORK_PLAN',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('WORK_PLAN'),
+      visible: true,
+      sortKey: 'WORK_PLAN'
+
+
+    },
+    {
+      id: 'ZONE',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('ZONE'),
+      visible: true,
+      sortKey: 'ZONE'
+
+
+    },
+    // {
+    //   id: 'actions',
+    //   numeric: true,
+    //   sortable: false,
+    //   disablePadding: false,
+    //   label: 'Actions',
+    //   visible: true
+
+    // }
+  ]
+  )
 
   const handleRadioChange = (event) => {
     setValue((event.target).value);
@@ -52,48 +249,38 @@ function DetailedWorkplan() {
         >
           <TableHead>
             <TableRow>
-              <TableCell><StyledTypo> ID</StyledTypo></TableCell>
-              <TableCell><StyledTypo> Name</StyledTypo></TableCell>
-              <TableCell><StyledTypo> Address</StyledTypo></TableCell>
-              <TableCell><StyledTypo> Fullness</StyledTypo></TableCell>
-              <TableCell><StyledTypo> Last collected</StyledTypo></TableCell>
-              <TableCell><StyledTypo> </StyledTypo></TableCell>
+              {headCells.map(head => (
+                <TableCell key={head?.id}><StyledTypo> {head?.label}</StyledTypo></TableCell>
+
+              ))}
+
 
             </TableRow>
           </TableHead>
           <TableBody>
-            <TableRow
-              hover
-              role="checkbox"
-              tabIndex={-1}
-            >
-              <TableCell><StyledTypo1> 1</StyledTypo1></TableCell>
+            {detailedWorkplanReport && detailedWorkplanReport.map((row, index) => {
+              return (
+                <TableRow
+                  hover
+                >
+                  {headCells.map(head => (
+                    <TableCell>
+                      <StyledTypo1 >{row[head?.id] ?? '-'}</StyledTypo1></TableCell>
 
-              <TableCell>
-                <Box display={'flex'} alignItems={'center'} gap={'4px'}>
-                  <img src={containerImg} alt="container" />
-                  <StyledTypo1> 45465</StyledTypo1>
-                </Box>
+                  ))}
+                </TableRow>
+              );
+            })}
 
-              </TableCell>
-              <TableCell><StyledTypo1> Broadway 34 str.</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1>
-                <Box>
-                  <LinearProgress color="success" sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={100} />
-                </Box>
-                100%</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1 > Fri, 23 Mar 2023 16:20</StyledTypo1></TableCell>
 
-              <TableCell> <Detail /></TableCell>
-            </TableRow>
           </TableBody>
         </Table>
       </TableContainer>
       <Box pt={'50px'} pb={'10px'}>
 
-        <Pagination renderItem={(params) => (
+        {/* <Pagination  renderItem={(params) => (
           <PaginationItem {...params} size='small' />
-        )} color="primary" count={10} />
+        )} color="primary" count={Math.ceil(totalCount / 10)} /> */}
       </Box>
 
 
@@ -101,4 +288,4 @@ function DetailedWorkplan() {
   )
 }
 
-export default DetailedWorkplan
+export default DetailedWorkpanReport

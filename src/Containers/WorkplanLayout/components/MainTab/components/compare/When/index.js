@@ -153,17 +153,11 @@ function When({
                   }}
                   variant='contained'
                   onClick={() => {
-                    
-                    if (isCompareMode) {
-                      dispatch(setWorkplanAllFilter({
-                        isCompareMode: false
-                      }))
-                    } else {
-                      dispatch(setWorkplanAllFilter({
-                        isCompareMode: true
-                      }))
-                      // dispatch(compareWorkplan())
-                    }
+
+                    dispatch(setWorkplanAllFilter({
+                      isCompareMode: true
+                    }))
+                    dispatch(compareWorkplan())
                     setActiveTab(null)
                     toggleExpand()
 
