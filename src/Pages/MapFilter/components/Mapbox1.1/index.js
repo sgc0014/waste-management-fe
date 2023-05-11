@@ -23,6 +23,7 @@ import '../custom.css';
 import { Autocomplete, Button, CircularProgress, TextField } from '@mui/material';
 import { orderBy } from 'lodash';
 import moment from 'moment';
+import momentTz from 'moment-timezone';
 import { fetchVssPlateDataFail, fetchVssPlateDataStart, fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
 import Header from './Header';
 import { filterStart } from '../../../../Redux/Action/mapAction';
@@ -249,7 +250,7 @@ const ContainerMarker = (props) => {
                       setShowDetail(selectedContainer)
                     }}
                   >
-                    {data?.IMEI}
+                    {Number(data?.CONTAINER_ID)}
                   </Typography>
                 </Typography>
               </Box>
@@ -276,8 +277,9 @@ const ContainerMarker = (props) => {
                       fontSize={'medium'}
                       fontWeight={'400'}
                     >
-                      {data?.UPDATED_AT ?? '-'}
-                      { }
+                      {momentTz(data?.UPDATED_AT).tz('Israel').format('LT ddd, MMM DD') ?? '-'}
+
+
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
