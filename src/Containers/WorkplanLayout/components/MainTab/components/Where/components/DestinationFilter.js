@@ -218,7 +218,17 @@ function DestinationFilter({
               <FavoriteSection toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
             </Grid>
             {selectedWorkplan ?
-              <Preview toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
+              <Grid
+                item
+                xs={6}
+                sx={{
+                  borderRight: '1px solid #EBEBEB',
+                  paddingRight: '15px',
+                  overflow: 'auto'
+                }}
+              >
+                <Preview toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
+              </Grid>
               :
               <>
                 <Fade direction='right' in={newWorkplanMode}>

@@ -80,7 +80,8 @@ const initialState = {
   container: {
     containerlist: [],
     total: 0
-  }
+  },
+  resetMap: false
 };
 
 const mapReducer = (state = initialState, action) => {
@@ -213,7 +214,7 @@ const mapReducer = (state = initialState, action) => {
           total: action.payload.count
         }
       }
-      case FETCH_WORKPLAN_LIST_FAIL:
+    case FETCH_WORKPLAN_LIST_FAIL:
       return {
         ...state,
         workplanLoading: true
@@ -226,16 +227,16 @@ const mapReducer = (state = initialState, action) => {
     case FETCH_CONTAINER_LIST_SUCCESS:
       return {
         ...state,
-       containerLoading: false,
-       container: {
-         containerlist: action.payload.data,
+        containerLoading: false,
+        container: {
+          containerlist: action.payload.data,
           total: action.payload.count
         }
       }
-      case FETCH_CONTAINER_LIST_FAIL:
+    case FETCH_CONTAINER_LIST_FAIL:
       return {
         ...state,
-       containerLoading: true
+        containerLoading: true
       }
 
     default:
