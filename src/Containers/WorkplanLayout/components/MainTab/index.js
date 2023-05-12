@@ -44,7 +44,7 @@ function MainTab({ toggleExpand, expand,
 
   const dispatch = useDispatch()
   const router = useLocation()
-  const { selectedWorkplan, destinations, driver, vechiles, disposal_city, type, driverList, disposal_vehicle } = useSelector(state => state.workplanReducer)
+  const { selectedWorkplan, editWorkplan } = useSelector(state => state.workplanReducer)
 
 
   const handleFavorite = () => {
@@ -161,7 +161,7 @@ function MainTab({ toggleExpand, expand,
 
           }
           <Box>
-            {expand && <Button onClick={() => {
+            {expand && !selectedWorkplan && !editWorkplan && <Button onClick={() => {
               setNewWorkplanMode(prev => !prev)
             }} variant={'contained'} color={'success'}>New workplan</Button>}
           </Box>

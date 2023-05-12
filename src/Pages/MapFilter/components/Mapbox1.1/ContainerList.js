@@ -4,7 +4,7 @@ import Typography from '@mui/material/Typography';
 import * as React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { StyledCheckbox } from '../../../../Components/StyledCheckbox';
-import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction';
+import { filterStart, onFetchContainerStart, setAllFilter } from '../../../../Redux/Action/mapAction';
 import containerSvg from '../../../../assets/images/container.svg';
 import offlineContainer from '../../../../assets/images/offlineContainer.svg';
 import offlineLift from '../../../../assets/images/offlineLift.svg';
@@ -25,11 +25,14 @@ export default function VehicleList({ newVechiles, setNewVechiles,
   containersList,
   setContainersList
 }) {
-  const { selectedVechile, vechiles, container: { containerlist } } = useSelector((state) => state.mapReducer);
+  const { selectedVechile, vechiles, container: { containerlist, total } } = useSelector((state) => state.mapReducer);
 
   const dispatch = useDispatch()
 
   const [expanded, setExpanded] = React.useState(null);
+  const [city, setCity] = React.useState(null);
+  const [page, setPage] = React.useState(1)
+
 
 
 
@@ -57,100 +60,17 @@ export default function VehicleList({ newVechiles, setNewVechiles,
 
   }
 
-  const handleHideAll = (e) => {
-    const updatedList = vechilesList.map(vechile => {
-      return { ...vechile, show: false }
-    })
-    setVechilesList(updatedList)
-  }
-  const handleShowAllContainer = (showAll) => {
-    const updatedList = containersList.map(vechile => {
-      return { ...vechile, show: true }
-    })
-    setContainersList(updatedList)
 
-
-  }
-
-  const handleHideAllContainer = (e) => {
-    const updatedList = containersList.map(vechile => {
-      return { ...vechile, show: false }
-    })
-    setContainersList(updatedList)
-
-
-  }
-
-  const handleShowHide = (show, name, type = 'vehicle') => {
-    if (type === 'vehicle') {
-      const updatedList = vechilesList.map(vechile => {
-        if (vechile?.name === name) {
-          return { ...vechile, show: !vechile?.show }
-        }
-        return vechile
-      })
-      setVechilesList(updatedList)
-    } else {
-      const updatedList = containersList.map(vechile => {
-        if (vechile?.name === name) {
-
-          return { ...vechile, show: !vechile.show }
-        }
-        return vechile
-
-      })
-      setContainersList(updatedList)
-    }
-  }
-
-
-  const handleShowHideList = (show, name) => {
-
-    const updatedList = newVechiles.map(vechile => {
-      if (vechile?.name === name) {
-        return { ...vechile, show: !vechile?.show }
-      }
-      return vechile
-    })
-    if (show) {
-
-      setNewVechiles(updatedList)
-
-    } else {
-      setNewVechiles(updatedList)
-
-
-    }
-    // dispatch(filterStart())
-  }
-
-  const handleShowAllList = (showAllList) => {
-    const updatedList = newVechiles.map(vechile => {
-      return { ...vechile, show: true }
-
-    })
-    setNewVechiles(updatedList)
-
-
-
-  }
-
-  const handleHideAllList = (hideAllList) => {
-    const updatedList = newVechiles.map(vechile => {
-      return { ...vechile, show: false }
-
-    })
-    setNewVechiles(updatedList)
-  }
-
-  const handleFilter = () => {
+  const handleFilter = (searchValue) => {
+    setCity(searchValue)
+    dispatch(onFetchContainerStart(searchValue, page, (page - 1) * 10))
 
   }
 
   return (
     <div>
       <FilterHeader handleFilter={handleFilter} />
-      <Box mt={'10px'} display={'flex'} alignItems={'center'} gap={'10px'} >
+      {/* <Box mt={'10px'} display={'flex'} alignItems={'center'} gap={'10px'} >
 
         <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Results:</Typography>
         <Typography fontSize={'small'}> 4 Vehicles | 4 Vehicle Lifts | 4</Typography>
@@ -163,12 +83,10 @@ export default function VehicleList({ newVechiles, setNewVechiles,
         <Typography fontSize={'small'}> Israel</Typography>
 
 
-      </Box>
+      </Box> */}
       {console.log("containersList", containersList)}
 
-      <VehicleCollapse listType={'container'} name={'Containers Lift'} data={containersList} onShowAll={handleShowAllContainer} onHideAll={handleHideAllContainer} expandedValue={'panel3'} expanded={expanded} handleChange={handleChange} handleShowHide={
-        (show, name) => handleShowHide(show, name, 'container')} selectedVechile={selectedVechile} Icon={
-          <img src={containerSvg} alt={'img'} />} />
+      <VehicleCollapse page={page} setPage={setPage} city={city} data={containersList} total={total} />
 
 
 
@@ -176,57 +94,20 @@ export default function VehicleList({ newVechiles, setNewVechiles,
   );
 }
 
-export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expandedValue, handleChange, data, onShowAll, onHideAll, selectedVechile, handleShowHide, Icon }) => {
+export const VehicleCollapse = ({ data, city, page, total }) => {
   const dispatch = useDispatch()
-  const [showAll, setShowAll] = React.useState(true);
-  const [hideAll, setHideAll] = React.useState(false);
 
   const [openDialog, setOpenDialog] = React.useState(false);
 
   const [type, setType] = React.useState('All');
   const [search, setSearch] = React.useState('')
 
-
-  React.useEffect(() => {
-    const isAllShow = data.find(el => !el.show) ? false : true
-    const isAllHide = data.find(el => el.show) ? false : true
-
-    if (!isAllShow && showAll) {
-      setShowAll(false)
-    }
-
-    if (!isAllHide && hideAll) {
-      setHideAll(false)
-    }
-    if (isAllHide && !hideAll && !isAllShow) {
-      setHideAll(true)
-    }
-  }, [data])
-
-
-
-
-  const handleShowAll = (e) => {
-    if (!showAll) {
-      setShowAll(true)
-      setHideAll(false)
-      onShowAll && onShowAll(!showAll)
-    } else {
-      handleHideAll()
-    }
-
-
+  const handlePagination = (e, value) => {
+    dispatch(onFetchContainerStart(city, page, (value - 1) * 10))
   }
-  const handleHideAll = (e) => {
-    if (!hideAll) {
-      setHideAll(true)
-      setShowAll(false)
-      onHideAll && onHideAll(!hideAll)
-    } else {
-      handleShowAll()
-    }
 
-  }
+
+
 
   const isOnline = (data) => (!!data?.latitude);
   const filteredData = data.filter(el => type === 'All' ? true :
@@ -334,7 +215,7 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
       </Box>
       <Box display={'flex'} justifyContent={'center'} p={'20px 0'} margin={'0 auto'}>
 
-        <Pagination size={'small'} count={9} variant="outlined" color="primary" />
+        <Pagination onChange={handlePagination} size={'small'} count={Math.ceil(total / 10)} variant="outlined" color="primary" />
 
       </Box>
     </Box>)

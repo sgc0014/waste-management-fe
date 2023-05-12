@@ -77,7 +77,7 @@ function FilterHeader({handleFilter}) {
         }}
       />
       <Button 
-      onClick={handleFilter}
+      onClick={()=> handleFilter(searchValue)}
       >
         <Typography textTransform={'capitalize'} fontSize={'small'} sx={{ color: (theme) => theme.palette.grey.main }}>Show</Typography>
 

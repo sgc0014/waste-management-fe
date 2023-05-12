@@ -4,7 +4,7 @@ import Typography from '@mui/material/Typography';
 import * as React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { StyledCheckbox } from '../../../../Components/StyledCheckbox';
-import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction';
+import { filterStart, onFetchContainerStart, onFetchWorkplanStart, setAllFilter } from '../../../../Redux/Action/mapAction';
 import containerSvg from '../../../../assets/images/container.svg';
 import offlineContainer from '../../../../assets/images/offlineContainer.svg';
 import offlineLift from '../../../../assets/images/offlineLift.svg';
@@ -16,6 +16,7 @@ import Pagination from '@mui/material/Pagination';
 import Stack from '@mui/material/Stack';
 import Detail from '../../../../Components/WorkplanDetail';
 import moment from 'moment';
+import FilterHeader from './FilterHeader';
 
 
 export default function WorkplanList({ newVechiles, setNewVechiles,
@@ -24,12 +25,15 @@ export default function WorkplanList({ newVechiles, setNewVechiles,
   containersList,
   setContainersList
 }) {
-  const { selectedVechile, vechiles, workplan: { workplanlist } } = useSelector((state) => state.mapReducer);
+  const { selectedVechile, vechiles, workplan: { workplanlist, total } } = useSelector((state) => state.mapReducer);
   // const { workplanList } = useSelector((state) => state.workplanReducer);
   const { workplanList } = useSelector((state) => state.workplanReducer);
   const dispatch = useDispatch()
 
   const [expanded, setExpanded] = React.useState(null);
+  const [city, setCity] = React.useState(null);
+  const [page, setPage] = React.useState(1)
+
 
 
 
@@ -41,134 +45,17 @@ export default function WorkplanList({ newVechiles, setNewVechiles,
       setExpanded(newExpanded ? panel : false);
     }
   };
-  const handleShowAll = (showAll) => {
 
-    if (showAll) {
-      dispatch(setAllFilter({
-        selectedVechile: []
-      }))
-      dispatch(filterStart())
-    } else {
-      dispatch(setAllFilter({
-        selectedVechile: vechiles
-      }))
-      dispatch(filterStart())
-    }
+  const handleFilter = (searchValue) => {
+    setCity(searchValue)
+    dispatch(onFetchWorkplanStart(searchValue, page, (page - 1) * 10))
 
-  }
-
-  const handleHideAll = (e) => {
-    const updatedList = vechilesList.map(vechile => {
-      return { ...vechile, show: false }
-    })
-    setVechilesList(updatedList)
-  }
-  const handleShowAllContainer = (showAll) => {
-    const updatedList = containersList.map(vechile => {
-      return { ...vechile, show: true }
-    })
-    setContainersList(updatedList)
-
-
-  }
-
-  const handleHideAllContainer = (e) => {
-    const updatedList = containersList.map(vechile => {
-      return { ...vechile, show: false }
-    })
-    setContainersList(updatedList)
-
-
-  }
-
-  const handleShowHide = (show, name, type = 'vehicle') => {
-    if (type === 'vehicle') {
-      const updatedList = vechilesList.map(vechile => {
-        if (vechile?.name === name) {
-          return { ...vechile, show: !vechile?.show }
-        }
-        return vechile
-      })
-      setVechilesList(updatedList)
-    } else {
-      const updatedList = containersList.map(vechile => {
-        if (vechile?.name === name) {
-
-          return { ...vechile, show: !vechile.show }
-        }
-        return vechile
-
-      })
-      setContainersList(updatedList)
-    }
-  }
-
-
-  const handleShowHideList = (show, name) => {
-
-    const updatedList = newVechiles.map(vechile => {
-      if (vechile?.name === name) {
-        return { ...vechile, show: !vechile?.show }
-      }
-      return vechile
-    })
-    if (show) {
-
-      setNewVechiles(updatedList)
-
-    } else {
-      setNewVechiles(updatedList)
-
-
-    }
-    // dispatch(filterStart())
-  }
-
-  const handleShowAllList = (showAllList) => {
-    const updatedList = newVechiles.map(vechile => {
-      return { ...vechile, show: true }
-
-    })
-    setNewVechiles(updatedList)
-
-
-
-  }
-
-  const handleHideAllList = (hideAllList) => {
-    const updatedList = newVechiles.map(vechile => {
-      return { ...vechile, show: false }
-
-    })
-    setNewVechiles(updatedList)
   }
 
   return (
     <div>
-      <Box sx={{ border: theme => `1px solid ${theme.palette.grey.main}` }} padding={'5px'} borderRadius={'7px'} display={'flex'} alignItems={'center'}>
-        <FilterAlt fontSize='small' sx={{ opacity: '0.4' }} />
-        <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Filter by</Typography>
-        <Select
-          value={10}
-          onChange={() => {
+      <FilterHeader handleFilter={handleFilter} />
 
-          }}
-          disableUnderline
-          variant='standard'
-          sx={{ border: 'none', boxShadow: 'none', '.MuiOutlinedInput-notchedOutline': { border: 0 }, paddingLeft: '10px', paddingTop: '4px' }}
-        >
-          <MenuItem value={10}> <Typography fontSize={'small'}>Country</Typography></MenuItem>
-          <MenuItem value={20}> <Typography fontSize={'small'}>Zone</Typography></MenuItem>
-          <MenuItem value={30}> <Typography fontSize={'small'}>Neighbourhood</Typography></MenuItem>
-        </Select>
-        <Typography fontSize={'small'}>: Israel</Typography>
-        <div style={{ flexGrow: 1 }} />
-        <Button >
-          <Typography textTransform={'capitalize'} fontSize={'small'} sx={{ color: (theme) => theme.palette.grey.main }}>Show</Typography>
-
-        </Button>
-
-      </Box>
       <Box mt={'10px'} display={'flex'} alignItems={'center'} gap={'10px'} >
 
         <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Results:</Typography>
@@ -185,9 +72,7 @@ export default function WorkplanList({ newVechiles, setNewVechiles,
       </Box>
 
 
-      <WorkplanListTable listType={'container'} name={'Containers Lift'} data={workplanList ? workplanList : []} onShowAll={handleShowAllContainer} onHideAll={handleHideAllContainer} expandedValue={'panel3'} expanded={expanded} handleChange={handleChange} handleShowHide={
-        (show, name) => handleShowHide(show, name, 'container')} selectedVechile={selectedVechile} Icon={
-          <img src={containerSvg} alt={'img'} />} />
+      <WorkplanListTable page={page} setPage={setPage} total={total} city={city} data={workplanList ? workplanList : []} />
 
 
 
@@ -195,10 +80,8 @@ export default function WorkplanList({ newVechiles, setNewVechiles,
   );
 }
 
-const WorkplanListTable = ({ data, onShowAll, onHideAll, }) => {
+const WorkplanListTable = ({ data, city, page, total }) => {
   const dispatch = useDispatch()
-  const [showAll, setShowAll] = React.useState(true);
-  const [hideAll, setHideAll] = React.useState(false);
 
   const [openDialog, setOpenDialog] = React.useState(false);
 
@@ -210,28 +93,6 @@ const WorkplanListTable = ({ data, onShowAll, onHideAll, }) => {
 
 
 
-  const handleShowAll = (e) => {
-    if (!showAll) {
-      setShowAll(true)
-      setHideAll(false)
-      onShowAll && onShowAll(!showAll)
-    } else {
-      handleHideAll()
-    }
-
-
-  }
-  const handleHideAll = (e) => {
-    if (!hideAll) {
-      setHideAll(true)
-      setShowAll(false)
-      onHideAll && onHideAll(!hideAll)
-    } else {
-      handleShowAll()
-    }
-
-  }
-
   const isOnline = (data) => (!!data?.latitude);
 
   const filteredData = data && data.filter(el => type === 'All' ? true :
@@ -242,17 +103,19 @@ const WorkplanListTable = ({ data, onShowAll, onHideAll, }) => {
   const handleClickWorkplan = (data) => {
     setOpenDialog(data)
   }
-  console.log('openDialog', openDialog)
+
+  const handlePagination = (e, value) => {
+    dispatch(onFetchContainerStart(city, page, (value - 1) * 10))
+  }
   return (
     <Box>
       <Detail openDialog={openDialog} setOpenDialog={setOpenDialog} noBtn={true} />
       <Box display={'flex'} alignItems={'center'} justifyContent={'space-around'} pt={'30px'} >
         <TextField
           sx={{
-            maxWidth: "70px", mr: '10px',
+            maxWidth: "160px", mr: '10px',
 
           }}
-          size={'small'}
           value={search}
           onChange={(e) => setSearch(e.target
             .value)}
@@ -343,7 +206,8 @@ const WorkplanListTable = ({ data, onShowAll, onHideAll, }) => {
       </Box>
       <Box display={'flex'} justifyContent={'center'} p={'20px 0'} margin={'0 auto'}>
 
-        <Pagination size={'small'} count={9} variant="outlined" color="primary" />
+        <Pagination onChange={handlePagination} size={'small'} count={Math.ceil(total / 10)} variant="outlined" color="primary" />
+
 
       </Box>
     </Box>)
