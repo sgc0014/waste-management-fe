@@ -1,7 +1,8 @@
 import { Box, Button, Card, CardContent, FormControl, FormControlLabel, LinearProgress, Pagination, PaginationItem, Radio, RadioGroup, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow, Typography, styled } from '@mui/material';
 import React from 'react'
 import ShareIcon from '@mui/icons-material/Share';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { onGetDetailedWorkplan, onGetSummaryWorkplan } from '../../../../Redux/Action/workplanAction';
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -29,9 +30,18 @@ const StyledFormControlLabel = styled((props) => {
 
 
 function DetailedWorkpanReport() {
+  const dispatch = useDispatch()
   const { detailed: { detailedWorkplanReport, totalCount } } = useSelector(state => state.workplanReducer)
 
-  const [value, setValue] = React.useState('summary');
+
+  const [page, setPage] = React.useState(1);
+  const handleChange = (event, value) => {
+    setPage(value);
+    dispatch(onGetDetailedWorkplan(value, (value - 1) * 10, () => {
+
+    }))
+
+  };
   const [headCells, setHeadCells] = React.useState([
     {
       id: 'AVERAGE_FILLING_RATE',
@@ -229,10 +239,7 @@ function DetailedWorkpanReport() {
   ]
   )
 
-  const handleRadioChange = (event) => {
-    setValue((event.target).value);
 
-  };
 
   return (
     <Box >
@@ -278,9 +285,9 @@ function DetailedWorkpanReport() {
       </TableContainer>
       <Box pt={'50px'} pb={'10px'}>
 
-        {/* <Pagination  renderItem={(params) => (
+        <Pagination onChange={handleChange} renderItem={(params) => (
           <PaginationItem {...params} size='small' />
-        )} color="primary" count={Math.ceil(totalCount / 10)} /> */}
+        )} color="primary" count={Math.ceil(totalCount / 10)} />
       </Box>
 
 

@@ -14,7 +14,7 @@ import onlineLift from '../../../../assets/images/onlineLift.svg';
 import onlineVehicle from '../../../../assets/images/onlineVehicle.svg';
 import Pagination from '@mui/material/Pagination';
 import Stack from '@mui/material/Stack';
-import Detail from '../../../../Components/ContainerDetail';
+import Detail from '../../../../Components/WorkplanDetail';
 import moment from 'moment';
 
 
@@ -254,7 +254,7 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
       ? el?.deviceName?.toLowerCase()?.includes(search?.toLowerCase()) || el?.name?.toLowerCase()?.includes(search?.toLowerCase())
       : true
     )
-  const handleClickContainer = (data) => {
+  const handleClickWorkplan = (data) => {
     setOpenDialog(data)
   }
   console.log('openDialog', openDialog)
@@ -333,7 +333,7 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
           </TableHead>
           <TableBody>
             {filteredData && filteredData?.map(data => (
-              <TableRow >
+              <TableRow hover onClick={() => handleClickWorkplan(data)} >
                 {console.log('filteredData', filteredData)}
                 <TableCell key={data?.sensor_id}>
                   <Box display={'flex'} alignItems={'center'} gap={'10px'}>

@@ -91,7 +91,7 @@ function Header({
             checked={selectedValue === 'Planned'}
             onChange={handleChange}
             control={<Radio />}
-            label={<Typography whiteSpace={'nowrap'} fontSize={'small'}>Planned Route</Typography>}
+            label={<Typography fontSize={'small'}>Planned Route</Typography>}
           />
         </Grid>
         <Grid item xs={4}>

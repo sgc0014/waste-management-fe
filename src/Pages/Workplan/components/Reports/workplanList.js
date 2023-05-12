@@ -3,7 +3,7 @@ import React from 'react'
 import ShareIcon from '@mui/icons-material/Share';
 import { useDispatch, useSelector } from 'react-redux';
 import moment from 'moment';
-import { onGetDetailedWorkplan, onGetSummaryWorkplan } from '../../../../Redux/Action/workplanAction';
+import { compareWorkplan, onGetDetailedWorkplan, onGetSummaryWorkplan, setWorkplanAllFilter } from '../../../../Redux/Action/workplanAction';
 import { isNumber } from 'lodash';
 
 const StyledTypo = styled((props) => {
@@ -33,14 +33,27 @@ const StyledFormControlLabel = styled((props) => {
 
 function WorkpanReportList({ setWorkplanMode }) {
   const dispatch = useDispatch()
-  const { compareWorkplanList } = useSelector(state => state.workplanReducer)
+  const { compareWorkplan: { compareWorkplanList, totalCount } } = useSelector(state => state.workplanReducer)
+
+  const [page, setPage] = React.useState(1);
+  const handleChange = (event, value) => {
+    setPage(value);
+
+    dispatch(compareWorkplan(value, (value - 1) * 10))
+
+
+  };
+
 
 
   const handleClickWorkplan = (data) => {
-    dispatch(onGetSummaryWorkplan(data, () => {
+    dispatch(setWorkplanAllFilter({
+      executedData: data
+    }))
+    dispatch(onGetSummaryWorkplan(1, 10, () => {
 
     }))
-    dispatch(onGetDetailedWorkplan(data, () => {
+    dispatch(onGetDetailedWorkplan(1, 10, () => {
       setWorkplanMode(false)
 
     }))
@@ -96,7 +109,7 @@ function WorkpanReportList({ setWorkplanMode }) {
                   <TableCell><StyledTypo1> {(data?.DRIVER?.first_name ? `${data?.DRIVER?.first_name ?? data?.DRIVER?.last_name}` : '-') ?? 'DRIVER NAME OR VEHICLE'}  </StyledTypo1></TableCell>
                   <TableCell><StyledTypo1>
                     <Box>
-                      <LinearProgress color="success" sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={getPercentage(data)} />
+                      <LinearProgress color={getPercentage(data) < 15 ? "error" : "success"} sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={getPercentage(data)} />
                     </Box>
                     {getPercentage(data)}%</StyledTypo1></TableCell>
                   <TableCell><StyledTypo1> Missed {data?.TOTAL_CONTAINER_COUNT - data?.COLLECTED_COUNT} times</StyledTypo1></TableCell>
@@ -119,9 +132,9 @@ function WorkpanReportList({ setWorkplanMode }) {
       </TableContainer>
       <Box pt={'50px'} pb={'10px'}>
 
-        {/* <Pagination renderItem={(params) => (
+        <Pagination onChange={handleChange} renderItem={(params) => (
           <PaginationItem {...params} size='small' />
-        )} color="primary" count={10} /> */}
+        )} color="primary" count={Math.ceil(totalCount / 10)} />
       </Box>
 
 

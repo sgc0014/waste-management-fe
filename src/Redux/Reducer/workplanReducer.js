@@ -132,7 +132,12 @@ const initialState = {
   is_active: 'driver',
   isCompareMode: false,
   activeDriver: null,
-  compareWorkplanList: [],
+  compareWorkplan: {
+
+    compareWorkplanList: [],
+    totalCount: 0
+
+  },
   drivers: null,
   summary: {
     summaryWorkplanReport: [],
@@ -143,7 +148,8 @@ const initialState = {
     detailedWorkplanReport: [],
     totalCount: 0
 
-  }
+  },
+  executedData: null
 
 };
 
@@ -233,7 +239,7 @@ const workplanReducer = (state = initialState, action) => {
         ...state,
         loading: false,
         summary: {
-          summaryWorkplanReport: [...state.summary.summaryWorkplanReport, ...action.payload.data],
+          summaryWorkplanReport: [...action.payload.data],
           totalCount: action.payload.count
         },
       };
@@ -243,7 +249,7 @@ const workplanReducer = (state = initialState, action) => {
         ...state,
         loading: false,
         detailed: {
-          detailedWorkplanReport: [...state.detailed.detailedWorkplanReport, ...action.payload.data],
+          detailedWorkplanReport: [...action.payload.data],
           totalCount: action.payload.count
         },
 
@@ -319,7 +325,7 @@ const workplanReducer = (state = initialState, action) => {
     case COMPARE_WORKPLAN_SUCCESS:
       return {
         ...state,
-        compareWorkplanList: action.payload,
+        compareWorkplan: { compareWorkplanList: action.payload.data, totalCount: action.payload.count },
         loading: false,
 
       }
@@ -342,7 +348,7 @@ const workplanReducer = (state = initialState, action) => {
         ...state,
         loading: false,
         error: action.payload,
-        compareWorkplanList:[]
+        compareWorkplanList: []
       };
 
 
