@@ -16,6 +16,7 @@ import Pagination from '@mui/material/Pagination';
 import Stack from '@mui/material/Stack';
 import Detail from '../../../../Components/ContainerDetail';
 import moment from 'moment';
+import FilterHeader from './FilterHeader';
 
 
 export default function VehicleList({ newVechiles, setNewVechiles,
@@ -142,32 +143,13 @@ export default function VehicleList({ newVechiles, setNewVechiles,
     setNewVechiles(updatedList)
   }
 
+  const handleFilter = () => {
+
+  }
+
   return (
     <div>
-      <Box sx={{ border: theme => `1px solid ${theme.palette.grey.main}` }} padding={'5px'} borderRadius={'7px'} display={'flex'} alignItems={'center'}>
-        <FilterAlt fontSize='small' sx={{ opacity: '0.4' }} />
-        <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Filter by</Typography>
-        <Select
-          value={10}
-          onChange={() => {
-
-          }}
-          disableUnderline
-          variant='standard'
-          sx={{ border: 'none', boxShadow: 'none', '.MuiOutlinedInput-notchedOutline': { border: 0 }, paddingLeft: '10px', paddingTop: '4px' }}
-        >
-          <MenuItem value={10}> <Typography fontSize={'small'}>Country</Typography></MenuItem>
-          <MenuItem value={20}> <Typography fontSize={'small'}>Zone</Typography></MenuItem>
-          <MenuItem value={30}> <Typography fontSize={'small'}>Neighbourhood</Typography></MenuItem>
-        </Select>
-        <Typography fontSize={'small'}>: Israel</Typography>
-        <div style={{ flexGrow: 1 }} />
-        <Button >
-          <Typography textTransform={'capitalize'} fontSize={'small'} sx={{ color: (theme) => theme.palette.grey.main }}>Show</Typography>
-
-        </Button>
-
-      </Box>
+      <FilterHeader handleFilter={handleFilter} />
       <Box mt={'10px'} display={'flex'} alignItems={'center'} gap={'10px'} >
 
         <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Results:</Typography>
@@ -255,7 +237,6 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
   const handleClickContainer = (data) => {
     setOpenDialog(data)
   }
-  console.log('openDialog', openDialog)
   return (
     <Box>
       <Detail openDialog={openDialog} setOpenDialog={setOpenDialog} noBtn={true} />
