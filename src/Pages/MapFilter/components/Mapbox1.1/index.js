@@ -302,7 +302,7 @@ const ContainerMarker = (props) => {
                         fontSize={'medium'}
                         fontWeight={'400'}
                       >
-                        23/01/2023, 08:45am
+                        {data?.LAST_PICKUP_DATE ?? '-'}
                       </StyledTypo2>
                     </StyledTypo2>
                     <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
