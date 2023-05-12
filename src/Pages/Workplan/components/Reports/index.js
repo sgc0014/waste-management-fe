@@ -32,6 +32,8 @@ const StyledFormControlLabel = styled((props) => {
 
 
 function WorkpanReport() {
+  const { executedData } = useSelector(state => state.workplanReducer)
+
   const [value, setValue] = React.useState('summary');
   const [workplanMode, setWorkplanMode] = React.useState(true);
 
@@ -54,26 +56,27 @@ function WorkpanReport() {
           <Button onClick={() => {
             setWorkplanMode(true);
           }}>
-            <Typography color={'black'} textTransform={'capitalize'} sx={{ cursor: 'pointer', }} fontWeight={600}>{'<'} Workplan 1 </Typography>
+            <Typography color={'black'} textTransform={'capitalize'} sx={{ cursor: 'pointer', }} fontWeight={600}>{'<'} {executedData?.WORK_PLAN_NAME ?? 'Workplan'} </Typography>
           </Button>
 
 
 
         }
-        <FormControl>
-          <RadioGroup
-            row
-            aria-labelledby="demo-row-radio-buttons-group-label"
-            name="row-radio-buttons-group"
-            onChange={handleRadioChange}
-            value={value}
-          >
-            <StyledFormControlLabel value="summary" control={<Radio />} sx={{ color: value === 'summary' ? 'black' : 'grey' }} label="Summary Report" />
-            <StyledFormControlLabel value="detailed" control={<Radio />} sx={{ color: value === 'detailed' ? 'black' : 'grey' }} label="Detailed Report" />
+        {executedData &&
+          (<FormControl>
+            <RadioGroup
+              row
+              aria-labelledby="demo-row-radio-buttons-group-label"
+              name="row-radio-buttons-group"
+              onChange={handleRadioChange}
+              value={value}
+            >
+              <StyledFormControlLabel value="summary" control={<Radio />} sx={{ color: value === 'summary' ? 'black' : 'grey' }} label="Summary Report" />
+              <StyledFormControlLabel value="detailed" control={<Radio />} sx={{ color: value === 'detailed' ? 'black' : 'grey' }} label="Detailed Report" />
 
 
-          </RadioGroup>
-        </FormControl>
+            </RadioGroup>
+          </FormControl>)}
       </Box>
       <Card sx={{ maxWidth: '93vw', overflow: 'scroll' }}>
         {

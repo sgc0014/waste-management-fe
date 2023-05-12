@@ -950,14 +950,21 @@ export const fetchDriverListSuccess = (data) => ({
   payload: data
 });
 
-export const compareWorkplan = () => async (dispatch, getState) => {
+export const compareWorkplan = (page = 1, offset = 10) => async (dispatch, getState) => {
   try {
     const workplanState = getState().workplanReducer;
 
     dispatch(compareWorkplanStart());
 
-    const { data } = await axios.get(`/api/work_plan/executed_data/${workplanState?.selectedWorkplan?.id}`);
-    dispatch(compareWorkplanSuccess(data?.data));
+    const { data } = await axios.get(`/api/work_plan/executed_data/${workplanState?.selectedWorkplan?.id}`, {
+      params: {
+        page: page ?? 1,
+        offset: offset ?? 0,
+        occurence_from: workplanState?.selectedDate.dateFrom,
+        occurence_to: workplanState?.selectedDate.dateTo
+      }
+    });
+    dispatch(compareWorkplanSuccess(data));
     dispatch(setWorkplanAllFilter({
       isCompareMode: true
     }))
@@ -980,17 +987,17 @@ export const compareWorkplanSuccess = (data) => ({
   payload: data
 });
 
-export const onGetSummaryWorkplan = (executedData, cb) => async (dispatch, getState) => {
+export const onGetSummaryWorkplan = (page = 1, offset = 0, cb) => async (dispatch, getState) => {
   try {
     const workplanState = getState().workplanReducer;
 
-    dispatch(getSummaryWorkplanStart(executedData));
+    dispatch(getSummaryWorkplanStart(workplanState?.executedData));
     const { data } = await axios.get(`/api/work_plan/report/summery/${workplanState?.selectedWorkplan?.id}`, {
       params: {
-        page: 1,
-        offset: 10,
-        occurence_from: executedData?.EXECUTION_DATE ?? moment().format('YYYY-MM-DD'),
-        occurence_to: executedData?.EXECUTION_DATE ?? moment().format('YYYY-MM-DD')
+        page: page ?? 1,
+        offset: offset ?? 0,
+        occurence_from: workplanState?.executedData?.EXECUTION_DATE ?? moment().format('YYYY-MM-DD'),
+        occurence_to: workplanState?.executedData?.EXECUTION_DATE ?? moment().format('YYYY-MM-DD')
       }
     });
     dispatch(getSummaryWorkplanSuccess(data));
@@ -1018,18 +1025,18 @@ export const getSummaryWorkplanSuccess = (data) => ({
 });
 
 
-export const onGetDetailedWorkplan = (executedData, cb) => async (dispatch, getState) => {
+export const onGetDetailedWorkplan = (page = 1, offset = 0, cb) => async (dispatch, getState) => {
   try {
     const workplanState = getState().workplanReducer;
 
-    dispatch(getDetailedWorkplanStart(executedData));
+    dispatch(getDetailedWorkplanStart(workplanState?.executedData));
 
     const { data } = await axios.get(`/api/work_plan/report/details/${workplanState?.selectedWorkplan?.id}`, {
       params: {
-        page: 1,
-        offset: 10,
-        occurence_from: executedData?.EXECUTION_DATE ?? moment().format('YYYY-MM-DD'),
-        occurence_to: executedData?.EXECUTION_DATE ?? moment().format('YYYY-MM-DD')
+        page: page ?? 1,
+        offset: offset ?? 0,
+        occurence_from: workplanState?.executedData?.EXECUTION_DATE ?? moment().format('YYYY-MM-DD'),
+        occurence_to: workplanState?.executedData?.EXECUTION_DATE ?? moment().format('YYYY-MM-DD')
       }
     });
     dispatch(getDetailedWorkplanSuccess(data));

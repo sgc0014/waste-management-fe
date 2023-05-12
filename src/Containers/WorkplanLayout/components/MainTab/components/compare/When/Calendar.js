@@ -238,8 +238,10 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
       }))
     } else {
       dispatch(setWorkplanAllFilter({
-        dateFrom: data?.dateFrom,
-        dateTo: data?.dateTo,
+        selectedDate: {
+          dateFrom: data?.dateFrom,
+          dateTo: data?.dateTo,
+        }
       }))
     }
     // setStateSelectedRange(data);
