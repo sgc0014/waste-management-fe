@@ -24,9 +24,9 @@ export default function WorkplanList({ newVechiles, setNewVechiles,
   containersList,
   setContainersList
 }) {
-  const { selectedVechile, vechiles, plate_event } = useSelector((state) => state.mapReducer);
+  const { selectedVechile, vechiles, workplan: { workplanlist } } = useSelector((state) => state.mapReducer);
+  // const { workplanList } = useSelector((state) => state.workplanReducer);
   const { workplanList } = useSelector((state) => state.workplanReducer);
-
   const dispatch = useDispatch()
 
   const [expanded, setExpanded] = React.useState(null);
@@ -185,7 +185,7 @@ export default function WorkplanList({ newVechiles, setNewVechiles,
       </Box>
 
 
-      <VehicleCollapse listType={'container'} name={'Containers Lift'} data={workplanList} onShowAll={handleShowAllContainer} onHideAll={handleHideAllContainer} expandedValue={'panel3'} expanded={expanded} handleChange={handleChange} handleShowHide={
+      <WorkplanListTable listType={'container'} name={'Containers Lift'} data={workplanList ? workplanList : []} onShowAll={handleShowAllContainer} onHideAll={handleHideAllContainer} expandedValue={'panel3'} expanded={expanded} handleChange={handleChange} handleShowHide={
         (show, name) => handleShowHide(show, name, 'container')} selectedVechile={selectedVechile} Icon={
           <img src={containerSvg} alt={'img'} />} />
 
@@ -195,7 +195,7 @@ export default function WorkplanList({ newVechiles, setNewVechiles,
   );
 }
 
-export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expandedValue, handleChange, data, onShowAll, onHideAll, selectedVechile, handleShowHide, Icon }) => {
+const WorkplanListTable = ({ data, onShowAll, onHideAll, }) => {
   const dispatch = useDispatch()
   const [showAll, setShowAll] = React.useState(true);
   const [hideAll, setHideAll] = React.useState(false);
@@ -206,21 +206,6 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
   const [search, setSearch] = React.useState('')
 
 
-  React.useEffect(() => {
-    const isAllShow = data.find(el => !el.show) ? false : true
-    const isAllHide = data.find(el => el.show) ? false : true
-
-    if (!isAllShow && showAll) {
-      setShowAll(false)
-    }
-
-    if (!isAllHide && hideAll) {
-      setHideAll(false)
-    }
-    if (isAllHide && !hideAll && !isAllShow) {
-      setHideAll(true)
-    }
-  }, [data])
 
 
 
@@ -249,7 +234,7 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
 
   const isOnline = (data) => (!!data?.latitude);
 
-  const filteredData = data.filter(el => type === 'All' ? true :
+  const filteredData = data && data.filter(el => type === 'All' ? true :
     type === 'Online' ? isOnline(el) : !isOnline(el)).filter(el => !!search.length
       ? el?.deviceName?.toLowerCase()?.includes(search?.toLowerCase()) || el?.name?.toLowerCase()?.includes(search?.toLowerCase())
       : true

@@ -10,7 +10,7 @@ import {
   FETCH_MAP_MARKER_FAIL,
   FETCH_MAP_MARKER_START,
   FETCH_MAP_ZONE_POLYGON, FETCH_VSS_DATA_FAIL, FETCH_VSS_DATA_START,
-  FETCH_VSS_DATA_SUCCESS, FILTER_MAP_FAIL,
+  FETCH_VSS_DATA_SUCCESS, FETCH_WORKPLAN_LIST_FAIL, FETCH_WORKPLAN_LIST_START, FETCH_WORKPLAN_LIST_SUCCESS, FILTER_MAP_FAIL,
   FILTER_MAP_START, RESET_MAP_FILTER, SET_MAP_ALL_FILTER,
   SET_MAP_FILTER
 } from './types';
@@ -468,6 +468,53 @@ export const fetchVssPlateDataSuccess = (value) => {
 export const fetchVssPlateDataFail = (value) => {
   return {
     type: FETCH_VSS_DATA_FAIL,
+
+  }
+}
+
+export const onFetchWorkplanStart = (city = undefined, page = 1, offset = 0) => async (dispatch, getState) => {
+  try {
+    const filterState = getState().mapReducer;
+
+    const authState = getState().authReducer;
+    dispatch(fetchWorkplanListStart())
+
+    const { data } = await axios.get(`api/work_plan/work_plan_with_filter`, {
+      params: {
+        city_list: city,
+        page: page ?? 1,
+        offset: offset ?? 0,
+        cid: authState?.AuthData?.user_id
+      }
+    })
+
+    dispatch(fetchWorkplanListSuccess(data))
+
+  } catch (error) {
+    console.log('error', error)
+    dispatch(fetchWorkplanListFail(error))
+
+  }
+}
+
+export const fetchWorkplanListStart = (value) => {
+  return {
+    type: FETCH_WORKPLAN_LIST_START,
+  };
+};
+
+
+export const fetchWorkplanListSuccess = (value) => {
+  return {
+    type: FETCH_WORKPLAN_LIST_SUCCESS,
+    payload: value
+
+  }
+}
+
+export const fetchWorkplanListFail = (value) => {
+  return {
+    type: FETCH_WORKPLAN_LIST_FAIL,
 
   }
 }

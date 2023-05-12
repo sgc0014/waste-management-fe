@@ -10,7 +10,7 @@ import {
   FETCH_MAP_MARKER_FAIL,
   FETCH_MAP_MARKER_START,
   FETCH_MAP_ZONE_POLYGON, FETCH_VSS_DATA_FAIL, FETCH_VSS_DATA_START,
-  FETCH_VSS_DATA_SUCCESS, FILTER_MAP_FAIL,
+  FETCH_VSS_DATA_SUCCESS, FETCH_WORKPLAN_LIST_FAIL, FETCH_WORKPLAN_LIST_START, FETCH_WORKPLAN_LIST_SUCCESS, FILTER_MAP_FAIL,
   FILTER_MAP_START, RESET_MAP_FILTER, SET_MAP_ALL_FILTER,
   SET_MAP_FILTER
 } from '../Action/types.js';
@@ -67,7 +67,12 @@ const initialState = {
   },
   containers: [],
   containerSensorData: [],
-  containersData: []
+  containersData: [],
+  workplanLoading: false,
+  workplan: {
+    workplanlist: [],
+    total: 0
+  }
 };
 
 const mapReducer = (state = initialState, action) => {
@@ -185,6 +190,26 @@ const mapReducer = (state = initialState, action) => {
         loading: false,
         cityPolygon: action.payload
       };
+
+    case FETCH_WORKPLAN_LIST_START:
+      return {
+        ...state,
+        workplanLoading: true
+      }
+    case FETCH_WORKPLAN_LIST_SUCCESS:
+      return {
+        ...state,
+        workplanLoading: false,
+        workplan: {
+          workplanlist: action.payload.data,
+          total: action.payload.count
+        }
+      }
+      case FETCH_WORKPLAN_LIST_FAIL:
+      return {
+        ...state,
+        workplanLoading: true
+      }
 
     default:
       return state;
