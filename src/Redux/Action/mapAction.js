@@ -475,7 +475,7 @@ export const fetchVssPlateDataFail = (value) => {
   }
 }
 
-export const onFetchWorkplanStart = (city = undefined, page = 1, offset = 0) => async (dispatch, getState) => {
+export const onFetchWorkplanStart = (city = undefined, page = 1, offset = 0, type = 'All', search = '') => async (dispatch, getState) => {
   try {
     const filterState = getState().mapReducer;
 
@@ -487,7 +487,9 @@ export const onFetchWorkplanStart = (city = undefined, page = 1, offset = 0) => 
         city_list: city,
         page: page ?? 1,
         offset: offset ?? 0,
-        cid: authState?.AuthData?.user_id
+        cid: authState?.AuthData?.user_id,
+        search: !!search.length ? search : undefined,
+        type: !!type.length ? type : undefined
       }
     })
 
@@ -521,7 +523,7 @@ export const fetchWorkplanListFail = (value) => {
 
   }
 }
-export const onFetchContainerStart = (city = undefined, page = 1, offset = 0, type = 'All', search) => async (dispatch, getState) => {
+export const onFetchContainerStart = (city = undefined, page = 1, offset = 0, type = 'All', search = '') => async (dispatch, getState) => {
   try {
     const filterState = getState().mapReducer;
 
