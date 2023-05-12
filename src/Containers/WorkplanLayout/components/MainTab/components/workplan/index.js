@@ -24,7 +24,8 @@ function Filter({ expand, toggleExpand,
   stateGroupBy, setStateGroupBy,
   stateSelectedLocation, setSelectedLocation,
 
-  handleFilter
+  handleFilter,
+  newWorkplanMode, setNewWorkplanMode
 }) {
 
   const dispatch = useDispatch()
@@ -90,6 +91,9 @@ function Filter({ expand, toggleExpand,
         selectedZone={stateSelectedZone} setSelectedZone={setSelectedZone}
         selectedVechile={stateSelectedVechile} setSelectedVechile={setSelectedVechile}
         selectedLocation={stateSelectedLocation} setSelectedLocation={setSelectedLocation}
+       
+        newWorkplanMode={newWorkplanMode} setNewWorkplanMode={setNewWorkplanMode}
+
 
       />
       <Divider className={styles.divider} />

@@ -5,7 +5,7 @@ import {
 } from '@mui/material';
 import { Box } from '@mui/system';
 import clsx from 'clsx';
-import React from 'react';
+import React, { useState } from 'react';
 import { inWords } from '../../../../../../Helper';
 import styles from '../../../../layout.module.css';
 import Wrapper from '../workplan/Wrapper';
@@ -72,10 +72,14 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
   setSelectedZone,
   setSelectedVechile,
   selectedLocation, setSelectedLocation,
+  newWorkplanMode, setNewWorkplanMode
 
 }) {
-  const { editWorkplan } = useSelector((state) => state.workplanReducer);
+  const { editWorkplan, selectedWorkplan } = useSelector((state) => state.workplanReducer);
   const anchorRef = React.useRef(null);
+
+  const [favoriteMode, setFavoriteMode] = useState(false);
+
 
   return (
     <div ref={anchorRef}>
@@ -128,7 +132,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
             p={'22px 24px'}
             sx={{ borderRadius: '30px' }}
             boxShadow={'0px 4px 6px rgba(0, 0, 0, 0.08)'}
-            width={'1107px'}
+            width={((editWorkplan || selectedWorkplan) || (favoriteMode && newWorkplanMode)) ? '1107px' : '577px'}
 
 
           >
@@ -143,6 +147,8 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
               setSelectedLocation={setSelectedLocation}
               toggleExpand={toggleExpand}
               setActiveTab={setActiveTab}
+              favoriteMode={favoriteMode} setFavoriteMode={setFavoriteMode}
+              newWorkplanMode={newWorkplanMode} setNewWorkplanMode={setNewWorkplanMode}
 
             />
             {/* <Box textAlign={'end'}>

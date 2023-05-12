@@ -21,6 +21,7 @@ import SourceComponent from './components/Source'
 import Wrapper from '../Wrapper'
 import { useDispatch, useSelector } from 'react-redux'
 import { setWorkplanAllFilter } from '../../../../../../../Redux/Action/workplanAction'
+import { setAllFilter } from '../../../../../../../Redux/Action/mapAction'
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: prop => prop !== 'open'
@@ -92,8 +93,12 @@ function What({
       selectedWorkplan: null,
       previewWorkplan: false
     }))
+    dispatch(setAllFilter({
+      resetMap: true,
+  
+    }))
     handleReset()
-    toggleExpand()
+    // toggleExpand()
     setActiveTab(null)
 
 

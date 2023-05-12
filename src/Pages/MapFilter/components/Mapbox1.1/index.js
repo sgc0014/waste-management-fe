@@ -24,7 +24,7 @@ import { Autocomplete, Button, CircularProgress, TextField } from '@mui/material
 import { orderBy } from 'lodash';
 import moment from 'moment';
 import momentTz from 'moment-timezone';
-import { fetchVssPlateDataFail, fetchVssPlateDataStart, fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
+import { fetchVssPlateDataFail, fetchVssPlateDataStart, fetchVssPlateDataSuccess, onFetchWorkplanStart, setAllFilter } from '../../../../Redux/Action/mapAction';
 import Header from './Header';
 import { filterStart } from '../../../../Redux/Action/mapAction';
 import { executeWorkplanSave, executeWorkplanSuccess, saveWorkplanSuccess } from '../../../../Redux/Action/workplanAction';
@@ -803,7 +803,6 @@ export default function Index() {
 
     }
   }, [zoom]);
-  console.log('newVechiles', newVechiles)
 
   const [lineCoord, setLineCoord] = React.useState([]);
   const [mapLoading, setMapLoading] = React.useState(false);
@@ -1295,6 +1294,20 @@ export default function Index() {
   }
   console.log('searchMode', searchMode)
 
+
+  React.useEffect(() => {
+    if (filterState?.resetMap) {
+      dispatch(setAllFilter({
+        resetMap: false,
+
+      }))
+    }
+    else {
+      handleResetSearchMode()
+    }
+  }, [filterState?.resetMap])
+
+
   const handleResetSearchMode = () => {
     setCityMode(true);
     setSelectedMarker(null);
@@ -1302,8 +1315,9 @@ export default function Index() {
     setSearchMode(null);
     setMapSelectedCity(null)
     setMapSelectedCity(null)
-
+    setZoom(6)
     setLineCoord([]);
+    dispatch(filterStart())
   }
   return (
     <Card >

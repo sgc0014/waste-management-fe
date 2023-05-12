@@ -48,7 +48,7 @@ import VehicleList from './VehicleList'
 
 import VehicleRoute from './VehicleRoute'
 import ContainerRoute from './ContainerRoute'
-import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction'
+import { filterStart, onFetchWorkplanStart, setAllFilter } from '../../../../Redux/Action/mapAction'
 import WorkplanList from './WorkplanList'
 
 function Header({
@@ -1076,6 +1076,10 @@ export const WorkplanFilter = ({
     zonesData,
     vechiles
   } = useSelector(state => state.mapReducer)
+
+  useEffect(() => {
+    dispatch(onFetchWorkplanStart())
+  }, [])
 
   const [open, setOpen] = useState(null)
   const [selectedStateCity, setStateSelectedCity] = useState([])
