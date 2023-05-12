@@ -173,7 +173,7 @@ const LayoutContainer = ({ children }) => {
 
       <ToastContainer />
       {/* <FavoriteModal  open={openFavModal} setOpen={setOpenFavModal} handleFilter={handleFilter} /> */}
-
+    
       <Box className={styles.root} sx={{ display: 'flex', flexDirection: 'row' }}>
         <ClickAwayListener onClickAway={handleClickAway}>
           <AppBar

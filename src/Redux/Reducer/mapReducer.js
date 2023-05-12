@@ -1,6 +1,9 @@
 import { uniq } from 'lodash';
 import moment from 'moment';
 import {
+  FETCH_CONTAINER_LIST_FAIL,
+  FETCH_CONTAINER_LIST_START,
+  FETCH_CONTAINER_LIST_SUCCESS,
   FETCH_MAP_CITY_POLYGON,
   FETCH_MAP_DEFAULT_DATA_FAIL,
   FETCH_MAP_DEFAULT_DATA_START,
@@ -71,6 +74,11 @@ const initialState = {
   workplanLoading: false,
   workplan: {
     workplanlist: [],
+    total: 0
+  },
+  containerLoading: false,
+  container: {
+    containerlist: [],
     total: 0
   }
 };
@@ -209,6 +217,25 @@ const mapReducer = (state = initialState, action) => {
       return {
         ...state,
         workplanLoading: true
+      }
+    case FETCH_CONTAINER_LIST_START:
+      return {
+        ...state,
+        containerLoading: true
+      }
+    case FETCH_CONTAINER_LIST_SUCCESS:
+      return {
+        ...state,
+       containerLoading: false,
+       container: {
+         containerlist: action.payload.data,
+          total: action.payload.count
+        }
+      }
+      case FETCH_CONTAINER_LIST_FAIL:
+      return {
+        ...state,
+       containerLoading: true
       }
 
     default:

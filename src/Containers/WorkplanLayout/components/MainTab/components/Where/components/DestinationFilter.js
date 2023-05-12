@@ -12,6 +12,7 @@ import {
   Card,
   Checkbox,
   ClickAwayListener,
+  Fade,
   FormControl,
   FormControlLabel,
   Grid,
@@ -19,6 +20,7 @@ import {
   InputAdornment,
   Typography as MuiTypography,
   Popper,
+  Slide,
   TextField,
   styled
 } from '@mui/material';
@@ -95,7 +97,8 @@ function DestinationFilter({
   toggleExpand,
   setActiveTab,
   setFavoriteMode,
-  favoriteMode
+  favoriteMode,
+  newWorkplanMode, setNewWorkplanMode
 }) {
   const dispatch = useDispatch()
 
@@ -206,7 +209,7 @@ function DestinationFilter({
           <Fragment>
             <Grid
               item
-              xs={6}
+              xs={(newWorkplanMode || selectedWorkplan) ? 6 : 12}
               sx={{
                 borderRight: '1px solid #EBEBEB',
                 paddingRight: '15px'
@@ -214,24 +217,35 @@ function DestinationFilter({
             >
               <FavoriteSection toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
             </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                borderRight: '1px solid #EBEBEB',
-                paddingRight: '15px',
-                maxHeight: '400px',
-                overflow: 'auto'
-              }}
-            >
-              {selectedWorkplan ?
-                <Preview toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
-                :
-                <>
-                  <WhereSection />
-                </>
-              }
-            </Grid>
+            {selectedWorkplan ?
+              <Preview toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
+              :
+              <>
+                <Fade direction='right' in={newWorkplanMode}>
+
+                  <Grid
+                    item
+                    xs={6}
+                    sx={{
+                      borderRight: '1px solid #EBEBEB',
+                      paddingRight: '15px',
+                      maxHeight: newWorkplanMode ? '400px' : 0,
+                      overflow: 'auto'
+                    }}
+                  >
+                    {selectedWorkplan ?
+                      <Preview toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
+                      :
+                      <>
+                        <WhereSection />
+                      </>
+                    }
+                  </Grid>
+                </Fade>
+              </>
+            }
+
+
           </Fragment>
         ) :
 

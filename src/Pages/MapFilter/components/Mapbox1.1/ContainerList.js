@@ -25,7 +25,7 @@ export default function VehicleList({ newVechiles, setNewVechiles,
   containersList,
   setContainersList
 }) {
-  const { selectedVechile, vechiles, plate_event } = useSelector((state) => state.mapReducer);
+  const { selectedVechile, vechiles, container: { containerlist } } = useSelector((state) => state.mapReducer);
 
   const dispatch = useDispatch()
 

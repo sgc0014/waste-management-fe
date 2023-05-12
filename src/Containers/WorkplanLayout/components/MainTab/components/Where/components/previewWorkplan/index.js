@@ -46,7 +46,7 @@ function Preview({ toggleExpand, setActiveTab }) {
       : 'No active driver/vehicle'
   }
   return (
-    <Box maxWidth={'1140px'} margin={'0 auto'}>
+    <Box maxWidth={'1140px'} >
       <Box textAlign={'left'} p={'10px'}>
         <Box>
 

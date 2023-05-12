@@ -1,6 +1,9 @@
 import _, { add, uniqBy } from 'lodash';
 
 import {
+  FETCH_CONTAINER_LIST_FAIL,
+  FETCH_CONTAINER_LIST_START,
+  FETCH_CONTAINER_LIST_SUCCESS,
   FETCH_DEFAULT_DATA_START, FETCH_MAP_CITY_POLYGON,
   FETCH_MAP_DEFAULT_DATA_FAIL,
   FETCH_MAP_DEFAULT_DATA_START,
@@ -515,6 +518,52 @@ export const fetchWorkplanListSuccess = (value) => {
 export const fetchWorkplanListFail = (value) => {
   return {
     type: FETCH_WORKPLAN_LIST_FAIL,
+
+  }
+}
+export const onFetchContainerStart = (city = undefined, page = 1, offset = 0) => async (dispatch, getState) => {
+  try {
+    const filterState = getState().mapReducer;
+
+    const authState = getState().authReducer;
+    dispatch(fetchContainerStart())
+
+    const { data } = await axios.get(`api/work_plan/work_plan_with_filter`, {
+      params: {
+        city_list: city,
+        page: page ?? 1,
+        offset: offset ?? 0,
+        cid: authState?.AuthData?.user_id
+      }
+    })
+
+    dispatch(fetchContainerSuccess(data))
+
+  } catch (error) {
+    console.log('error', error)
+    dispatch(fetchContainerFail(error))
+
+  }
+}
+
+export const fetchContainerStart = (value) => {
+  return {
+    type: FETCH_CONTAINER_LIST_START,
+  };
+};
+
+
+export const fetchContainerSuccess = (value) => {
+  return {
+    type: FETCH_CONTAINER_LIST_SUCCESS,
+    payload: value
+
+  }
+}
+
+export const fetchContainerFail = (value) => {
+  return {
+    type: FETCH_CONTAINER_LIST_FAIL,
 
   }
 }

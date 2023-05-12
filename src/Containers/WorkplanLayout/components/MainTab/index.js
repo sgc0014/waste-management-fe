@@ -1,6 +1,6 @@
-import { Tab, Tabs, Typography, styled } from '@mui/material';
+import { Button, Tab, Tabs, Typography, styled } from '@mui/material';
 import { Box } from '@mui/system';
-import React from 'react';
+import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 import { ToastContainer, toast } from 'react-toastify';
@@ -85,6 +85,8 @@ function MainTab({ toggleExpand, expand,
     }))
   }
 
+  const [newWorkplanMode, setNewWorkplanMode] = useState(false)
+
   console.log('activeTab', activeTab, 'expand', expand)
   return (
     <Box
@@ -151,11 +153,18 @@ function MainTab({ toggleExpand, expand,
               setStateIsDynamicDate={setStateIsDynamicDate} stateIsDynamicDate={stateIsDynamicDate}
               stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
               stateSelectedLocation={stateSelectedLocation} setSelectedLocation={setSelectedLocation}
+              newWorkplanMode={newWorkplanMode} setNewWorkplanMode={setNewWorkplanMode}
+
 
 
             />
 
           }
+          <Box>
+            {expand && <Button onClick={() => {
+              setNewWorkplanMode(prev => !prev)
+            }} variant={'contained'} color={'success'}>New workplan</Button>}
+          </Box>
           {/* {selectedWorkplan && <FavoriteButton
             sx={{}}
             id={'assign'}
