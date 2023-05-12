@@ -57,6 +57,7 @@ export const EditContainerTypeDialog = (props) => {
         currency: form?.currency,
         collection_cost: form?.collection_cost,
         container_volume: form?.container_volume,
+        container_height: form?.container_height,
         container_weight: form?.container_weight
       };
       dispatch({
@@ -156,32 +157,31 @@ export const EditContainerTypeDialog = (props) => {
           <div className="modal-body">
             <form className="">
               <div className="row">
-                <div className="col-lg-6">
-                  <div className="mb-3">
-                    <label className="form-label">
-                      {translate("Container_Type_Name")}{" "}
-                      <span className="require-star">*</span>{" "}
-                    </label>
-                    <input
-                      name="name"
-                      placeholder={translate("Name_Here")}
-                      type="text"
-                      id=""
-                      className="form-control"
-                      value={form?.name}
-                      onChange={(e) =>
-                        onHandleChange(e?.target?.name, e?.target?.value)
-                      }
-                    />
-                  </div>
-                </div>
                 <div className="row">
                   <div className="col-lg-6">
                     <div className="mb-3">
                       <label className="form-label">
-                        {translate("Container_Position")}{" "}
+                        {translate("Container_Type_Name")}{" "}
                         <span className="require-star">*</span>{" "}
                       </label>
+                      <input
+                        name="name"
+                        placeholder={translate("Name_Here")}
+                        type="text"
+                        id=""
+                        className="form-control"
+                        value={form?.name}
+                        onChange={(e) =>
+                          onHandleChange(e?.target?.name, e?.target?.value)
+                        }
+                      />
+                    </div>
+                  </div>
+                  <div className="col-lg-6">
+                    <Col lg={12} className="mb-3">
+                      <Form.Label>
+                        {translate("Container_Position")}{" "}
+                      </Form.Label>
                       <CustomMultiSelect
                         options={getAllContainerPosition}
                         displayValue={"title"}
@@ -190,9 +190,10 @@ export const EditContainerTypeDialog = (props) => {
                         onRemove={(data) => handleAssignPosition(data)}
                         singleSelect
                       />
-                    </div>
+                    </Col>
                   </div>
                 </div>
+
                 <div className="row">
                   <div className="col-lg-6">
                     <div className="my-3">
@@ -231,7 +232,6 @@ export const EditContainerTypeDialog = (props) => {
                     <div className="my-3">
                       <label className="form-label" >
                         Container Capacity
-                        <span className="require-star">*</span>{" "}
                       </label>
                       <input
                         name="capacity"
@@ -248,7 +248,7 @@ export const EditContainerTypeDialog = (props) => {
                   </div> */}
 
                   <div className="col-lg-6">
-                    <div className="my-3">
+                    <Col lg={12} className="my-3">
                       <label className="form-label">
                         {translate("Container_Height(Meter)")}
                         <span className="require-star">*</span>{" "}
@@ -260,11 +260,12 @@ export const EditContainerTypeDialog = (props) => {
                         id=""
                         className="form-control"
                         value={form?.container_height}
+                        step=".10"
                         onChange={(e) =>
                           onHandleChange(e?.target?.name, e?.target?.value)
                         }
                       />
-                    </div>
+                    </Col>
                   </div>
                   <div className="col-lg-6">
                     <div className="my-3">
@@ -302,6 +303,7 @@ export const EditContainerTypeDialog = (props) => {
                     </div>
                   </div>
                 </div>
+
                 <div className="row">
                   <div className="col-lg-6">
                     <div className="my-3">

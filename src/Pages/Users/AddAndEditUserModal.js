@@ -11,6 +11,7 @@ import {
 } from "../../Redux/Action/userAction";
 import { toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
+import validator from "validator";
 import {
   getAllCitiesWithLimitedData,
 } from "../../Redux/Action/cityAction";
@@ -98,6 +99,10 @@ export const AddAndEditUserModal = ({
       toast.error("Please Enter Email");
       requiredCheck = true;
     }
+    if (Email && !validator.isEmail(Email)) {
+      toast.error("Please Enter Valid Email!");
+      return requiredCheck;
+    }
     if (ActionType === "add" && !Password) {
       toast.error("Please Enter Password");
       requiredCheck = true;
@@ -153,6 +158,11 @@ export const AddAndEditUserModal = ({
       toast.error("Please Enter Email");
       requiredCheck = true;
     }
+    if (Email && !validator.isEmail(Email)) {
+      toast.error("Please Enter Valid Email!");
+      return requiredCheck;
+    }
+   
     if (!Role) {
       toast.error("Please select role");
       requiredCheck = true;
