@@ -25,9 +25,9 @@ export default function WorkplanList({ newVechiles, setNewVechiles,
   containersList,
   setContainersList
 }) {
-  const { selectedVechile, vechiles, workplan: { workplanlist, total } } = useSelector((state) => state.mapReducer);
+  const { selectedVechile, vechiles, workplan: { workplanlist:workplanList, total } } = useSelector((state) => state.mapReducer);
   // const { workplanList } = useSelector((state) => state.workplanReducer);
-  const { workplanList } = useSelector((state) => state.workplanReducer);
+  // const { workplanList } = useSelector((state) => state.workplanReducer);
   const dispatch = useDispatch()
 
   const [expanded, setExpanded] = React.useState(null);
