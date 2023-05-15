@@ -119,11 +119,18 @@ function MainTab({ toggleExpand, expand,
       <div role="tabpanel" >
         <Box display={'flex'} justifyContent={'center'} alignItems={'center'} mt={'33px'} gap={'25px'}>
           <Box>
-            {expand && !selectedWorkplan && !newWorkplanMode && !editWorkplan && <Button onClick={() => {
-              setNewWorkplanMode(prev => !prev)
-            }} variant={'contained'} sx={{ borderRadius: '100px' }} color={'info'}>
-              <span style={{ paddingRight: '5px' }}>+</span>
-              New workplan</Button>}
+
+            {expand &&
+              <Button
+                onClick={() => {
+                  setNewWorkplanMode(prev => !prev)
+                }} variant={'contained'}
+                disabled={!selectedWorkplan && !newWorkplanMode && !editWorkplan ? false : true}
+                sx={{ borderRadius: '100px', opacity: !selectedWorkplan && !newWorkplanMode && !editWorkplan ? 1 : 0 }}
+                color={'info'}>
+                <span style={{ paddingRight: '5px' }}>+</span>
+                New workplan
+              </Button>}
           </Box>
           {selectedWorkplan ?
 
