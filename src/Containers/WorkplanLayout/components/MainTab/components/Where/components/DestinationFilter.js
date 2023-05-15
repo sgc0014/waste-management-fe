@@ -464,7 +464,7 @@ const WorkplanSection = ({ workplan,
         toast.success('Workplan assigned successfully.');
       }))
     } else {
-      toast.error(assigntype === 'driver' ? 'Please choose atleast one driver' : 'Please choose atleast one vehicle')
+      toast.error(assigntype === 'driver' ? 'Please choose atleast one driver/vehicle' : 'Please choose atleast one vehicle/driver')
     }
   }
 

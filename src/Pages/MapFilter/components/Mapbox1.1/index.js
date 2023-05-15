@@ -618,8 +618,12 @@ export default function Index() {
       dateFrom
     },
     cityData,
-    container: {
-      containerlist },
+    // containers: containerlist,
+
+    containersData,
+    containerSensorData
+    // container: {
+    //   containerlist },
   } = useSelector((state) => state.mapReducer);
 
 
@@ -639,9 +643,10 @@ export default function Index() {
     }
   }, [plate_event])
 
+  
   React.useEffect(() => {
-    if (containerlist) {
-      setContainersList(containerlist?.map(el => {
+    if (containersData) {
+      setContainersList(containersData?.map(el => {
 
         return {
           ...el,
@@ -651,7 +656,7 @@ export default function Index() {
         }
       }))
     }
-  }, [containerlist])
+  }, [containersData])
 
 
 

@@ -72,17 +72,20 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
 
   }
 
+  const isOnline = (data) => (!!data?.latitude);
+  const filteredData = data.filter(el => type === 'All' ? true :
+    type === 'Online' ? isOnline(el) : !isOnline(el)).filter(el => !!search.length
+      ? el?.deviceName?.toLowerCase()?.includes(search?.toLowerCase()) || el?.name?.toLowerCase()?.includes(search?.toLowerCase()) || el?.container_id?.toLowerCase()?.includes(search?.toLowerCase()) || el?.sensor_id?.toLowerCase()?.includes(search?.toLowerCase())
+      : true
+    )
 
-  const filteredData = data.filter(el => !!search.length
-    ? el?.deviceName?.toLowerCase()?.includes(search?.toLowerCase()) || el?.name?.toLowerCase()?.includes(search?.toLowerCase()) || el?.container_id?.toLowerCase()?.includes(search?.toLowerCase()) || el?.sensor_id?.toLowerCase()?.includes(search?.toLowerCase())
-    : true
-  )
+
   const handleClickContainer = (data) => {
     setOpenDialog(data)
   }
 
   const handleChangeType = (newType) => {
-    dispatch(onFetchContainerStart(city, page, (page - 1) * 10, newType))
+    // dispatch(onFetchContainerStart(city, page, (page - 1) * 10, newType))
     setType(newType)
 
   }
@@ -153,13 +156,13 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
               <TableRow hover onClick={() => handleClickContainer(data)}>
                 <TableCell key={data?.container_id}>
                   <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-                    <img src={data?.online === 'true' ? onlineContainer : offlineContainer} alt="logo-img" />
+                    <img src={isOnline(data) ? onlineContainer : offlineContainer} alt="logo-img" />
                     <Typography fontSize={'small'} >{data?.container_id ?? ''}</Typography>
                   </Box>
                 </TableCell>
                 <TableCell key={data?.sensor_id}>
                   <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-                    <img src={data?.online === 'true' ? onlineContainer : offlineContainer} alt="logo-img" />
+                    <img src={isOnline(data) ? onlineContainer : offlineContainer} alt="logo-img" />
                     <Typography fontSize={'small'} >{data?.sensor_id ?? ''}</Typography>
                   </Box>
                 </TableCell>
