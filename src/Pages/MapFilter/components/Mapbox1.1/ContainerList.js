@@ -22,7 +22,7 @@ import FilterHeader from './FilterHeader';
 export default function VehicleList({
   containersList,
 }) {
-  const { container: { total } } = useSelector((state) => state.mapReducer);
+  const { container: { total }, } = useSelector((state) => state.mapReducer);
 
   const dispatch = useDispatch()
 
@@ -41,7 +41,6 @@ export default function VehicleList({
 
 
   const handleFilter = (searchValue) => {
-    setCity(searchValue)
     dispatch(onFetchContainerStart(searchValue, page, (page - 1) * 10, type))
 
   }
@@ -49,8 +48,6 @@ export default function VehicleList({
   return (
     <div>
       <FilterHeader handleFilter={handleFilter} />
-
-      {console.log("containersList", containersList)}
 
       <VehicleCollapse page={page} setPage={setPage} city={city} data={containersList} total={total} type={type} setType={setType}
         search={search} setSearch={setSearch}
@@ -68,7 +65,8 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
 
 
   const handlePagination = (e, value) => {
-    dispatch(onFetchContainerStart(city, page, (value - 1) * 10, type))
+    console.log("value", value)
+    dispatch(onFetchContainerStart(city, value - 1, 10, type))
 
   }
 

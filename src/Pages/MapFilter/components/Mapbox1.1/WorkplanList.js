@@ -25,39 +25,11 @@ export default function WorkplanList() {
   const [search, setSearch] = React.useState('')
 
 
-
-
-  const handleChange = (panel) => (event, newExpanded) => {
-    //block checkbox from triggering expand value
-    if (event?.target?.checked === undefined) {
-      setExpanded(newExpanded ? panel : false);
-    }
-  };
-
-  const handleFilter = (searchValue) => {
-    setCity(searchValue)
-    dispatch(onFetchWorkplanStart(searchValue, page, (page - 1) * 10))
-
-  }
+  
 
   return (
     <div>
-      <FilterHeader handleFilter={handleFilter} />
-
-      <Box mt={'10px'} display={'flex'} alignItems={'center'} gap={'10px'} >
-
-        <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Results:</Typography>
-        <Typography fontSize={'small'}> 4 Vehicles | 4 Vehicle Lifts | 4</Typography>
-
-
-      </Box>
-      <Box mt={'10px'} display={'flex'} alignItems={'center'} gap={'10px'} >
-
-        <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Country:</Typography>
-        <Typography fontSize={'small'}> Israel</Typography>
-
-
-      </Box>
+      <FilterHeader  />
 
 
       <WorkplanListTable page={page} setPage={setPage} total={total} city={city} data={workplanList ? workplanList : []}

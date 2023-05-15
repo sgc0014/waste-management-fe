@@ -13,7 +13,7 @@ import {
   FETCH_MAP_MARKER_FAIL,
   FETCH_MAP_MARKER_START,
   FETCH_MAP_ZONE_POLYGON, FETCH_VSS_DATA_FAIL, FETCH_VSS_DATA_START,
-  FETCH_VSS_DATA_SUCCESS, FETCH_WORKPLAN_LIST_FAIL, FETCH_WORKPLAN_LIST_START, FETCH_WORKPLAN_LIST_SUCCESS, FILTER_MAP_FAIL,
+  FETCH_VSS_DATA_SUCCESS, FETCH_WORKPLAN_LIST_FAIL, FETCH_WORKPLAN_LIST_START, FETCH_WORKPLAN_LIST_SUCCESS, FILTER_DESTINATION_FAIL, FILTER_DESTINATION_START, FILTER_DESTINATION_SUCCESS, FILTER_MAP_FAIL,
   FILTER_MAP_START, RESET_MAP_FILTER, SET_MAP_ALL_FILTER,
   SET_MAP_FILTER
 } from './types';
@@ -431,6 +431,47 @@ export const filterFail = (updatedDriver) => {
     payload: {}
   };
 };
+export const filterDestinationStart = (address) => async (dispatch, getState) => {
+  const filterState = getState().mapReducer;
+
+  const authState = getState().authReducer;
+
+  // dispatch(filterBegin());
+
+  try {
+
+    dispatch(onFetchContainerStart(filterState.searchMode === 'country' ? undefined : filterState.searchValue, 0, 10, filterState.searchMode, ''))
+    dispatch(onFetchWorkplanStart(filterState.searchMode === 'country' ? undefined : filterState.searchValue, 1, 10, filterState.searchMode, ''))
+
+  } catch (error) {
+    console.log('error', error);
+    dispatch(filterFail());
+  }
+};
+
+
+
+
+
+export const filterDestinationBegin = (updatedDriver) => {
+  return {
+    type: FILTER_DESTINATION_START,
+    payload: {}
+  };
+};
+export const filterDestinationSuccess = (updatedDriver) => {
+  return {
+    type: FILTER_DESTINATION_SUCCESS,
+    payload: {}
+  };
+};
+
+export const filterDestinationFail = (updatedDriver) => {
+  return {
+    type: FILTER_DESTINATION_FAIL,
+    payload: {}
+  };
+};
 
 
 
@@ -523,25 +564,41 @@ export const fetchWorkplanListFail = (value) => {
 
   }
 }
-export const onFetchContainerStart = (city = undefined, page = 1, offset = 0, type, search = '') => async (dispatch, getState) => {
+export const onFetchContainerStart = (city = undefined, page = 0, page_size = 10, type, search = '') => async (dispatch, getState) => {
   try {
     const filterState = getState().mapReducer;
 
     const authState = getState().authReducer;
-    dispatch(fetchContainerStart(city = undefined, page = 1, offset = 0, type, search = ''))
+    dispatch(fetchContainerStart(city = undefined, page, page_size, type, search = ''))
 
-    const { data } = await axios.get(`api/container/list_all_containers`, {
+    const endpoint = 'http://132.145.186.226:8000/api/';
+
+    const { data } = await axios.get(endpoint + `container/allContainers/`, {
       params: {
         city_list: city,
-        limit: 10,
-        offset: offset ?? 0,
-        user_id: authState?.AuthData?.user_id,
+        page: page,
+        page_size: 10 ?? 0,
         search: !!search.length ? search : undefined,
-        filter_type: type && !!type.length && type !== 'All' ? type : undefined
       }
     })
 
-    dispatch(fetchContainerSuccess(data))
+    const finalContainer =
+      data?.results?.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`)
+
+
+    const [containerSensorResponse,] = await Promise.all([
+      axios.get(`/api/container/latest_container_details`, {
+        params: {
+          imei: finalContainer ? "'" + finalContainer + "'" : undefined
+        }
+      })
+
+    ])
+    let containerSensorData = containerSensorResponse?.data ?? []
+
+
+
+    dispatch(fetchContainerSuccess(data, containerSensorData))
 
   } catch (error) {
     console.log('error', error)
@@ -558,10 +615,10 @@ export const fetchContainerStart = (value) => {
 };
 
 
-export const fetchContainerSuccess = (value) => {
+export const fetchContainerSuccess = (value, containerSensorData) => {
   return {
     type: FETCH_CONTAINER_LIST_SUCCESS,
-    payload: value
+    payload: { ...value, containerSensorData }
 
   }
 }
