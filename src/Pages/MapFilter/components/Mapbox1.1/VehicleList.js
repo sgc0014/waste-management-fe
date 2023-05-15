@@ -17,6 +17,7 @@ import onlineVehicle from '../../../../assets/images/onlineVehicle.svg';
 import offlineVehicle from '../../../../assets/images/offlineVehicle.svg';
 import offlineLift from '../../../../assets/images/offlineLift.svg';
 import onlineLift from '../../../../assets/images/onlineLift.svg';
+import FilterHeader from './FilterHeader';
 
 
 
@@ -190,30 +191,7 @@ export default function VehicleList({ newVechiles, setNewVechiles,
 
   return (
     <div>
-      <Box sx={{ border: theme => `1px solid ${theme.palette.grey.main}` }} padding={'5px'} m={'13px 0'} maxHeight={'40px'} borderRadius={'7px'} display={'flex'} alignItems={'center'}>
-        <FilterAlt fontSize='small' sx={{ opacity: '0.4' }} />
-        <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Filter by</Typography>
-        <Select
-          value={10}
-          onChange={() => {
-
-          }}
-          disableUnderline
-          variant='standard'
-          sx={{ border: 'none', boxShadow: 'none', '.MuiOutlinedInput-notchedOutline': { border: 0 }, paddingLeft: '10px', paddingTop: '4px' }}
-        >
-          <MenuItem value={10}> <Typography fontSize={'small'}>Country</Typography></MenuItem>
-          <MenuItem value={20}> <Typography fontSize={'small'}>Zone</Typography></MenuItem>
-          <MenuItem value={30}> <Typography fontSize={'small'}>Neighbourhood</Typography></MenuItem>
-        </Select>
-        <Typography fontSize={'small'}>: Israel</Typography>
-        <div style={{ flexGrow: 1 }} />
-        <Button >
-          <Typography textTransform={'capitalize'} fontSize={'small'} sx={{ color: (theme) => theme.palette.grey.main }}>Show</Typography>
-
-        </Button>
-
-      </Box>
+      <FilterHeader />
       {/* <Box mt={'10px'} display={'flex'} alignItems={'center'} gap={'10px'} >
 
         <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Results:</Typography>
