@@ -205,33 +205,58 @@ function DestinationFilter({
           </Fragment>
         )
 
-        : favoriteMode ? (
-          <Fragment>
+        :
+        newWorkplanMode ?
+          <Fade direction='right' in={newWorkplanMode}>
+
             <Grid
               item
-              xs={(newWorkplanMode || selectedWorkplan) ? 6 : 12}
+              xs={12}
               sx={{
                 borderRight: '1px solid #EBEBEB',
-                paddingRight: '15px'
+                paddingRight: '15px',
+                maxHeight: newWorkplanMode ? '400px' : 0,
+                overflow: 'auto'
               }}
             >
-              <FavoriteSection toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
+              {
+                <>
+                  <Box mb={'-25px'}>
+                    <Button onClick={() => setNewWorkplanMode(false)}>Back</Button>
+                  </Box>
+                  <WhereSection />
+                </>
+              }
             </Grid>
-            {selectedWorkplan ?
+          </Fade>
+          :
+
+          favoriteMode ? (
+            <Fragment>
               <Grid
                 item
-                xs={6}
+                xs={(newWorkplanMode || selectedWorkplan) ? 6 : 12}
                 sx={{
                   borderRight: '1px solid #EBEBEB',
-                  paddingRight: '15px',
-                  overflow: 'auto'
+                  paddingRight: '15px'
                 }}
               >
-                <Preview toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
+                <FavoriteSection toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
               </Grid>
-              :
-              <>
-                <Fade direction='right' in={newWorkplanMode}>
+              {selectedWorkplan ?
+                <Grid
+                  item
+                  xs={6}
+                  sx={{
+                    borderRight: '1px solid #EBEBEB',
+                    paddingRight: '15px',
+                    overflow: 'auto'
+                  }}
+                >
+                  <Preview toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
+                </Grid>
+                :
+                <>
 
                   <Grid
                     item
@@ -243,34 +268,28 @@ function DestinationFilter({
                       overflow: 'auto'
                     }}
                   >
-                    {selectedWorkplan ?
-                      <Preview toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
-                      :
-                      <>
-                        <WhereSection />
-                      </>
-                    }
+                    <Preview toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
+
                   </Grid>
-                </Fade>
-              </>
-            }
+                </>
+              }
 
-
-          </Fragment>
-        ) :
-
-          (
-            <Fragment>
-              <Grid
-                item
-                xs={12}
-
-              >
-                <WhereSection />
-              </Grid>
 
             </Fragment>
-          )}
+          ) :
+
+            (
+              <Fragment>
+                <Grid
+                  item
+                  xs={12}
+
+                >
+                  <WhereSection />
+                </Grid>
+
+              </Fragment>
+            )}
     </Grid>
   );
 }

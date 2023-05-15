@@ -119,6 +119,13 @@ function MainTab({ toggleExpand, expand,
 
       <div role="tabpanel" >
         <Box display={'flex'} justifyContent={'center'} alignItems={'center'} mt={'33px'} gap={'25px'}>
+          <Box>
+            {expand && !selectedWorkplan && !newWorkplanMode && !editWorkplan && <Button onClick={() => {
+              setNewWorkplanMode(prev => !prev)
+            }} variant={'contained'} sx={{ borderRadius: '100px' }} color={'info'}>
+              <span style={{ paddingRight: '5px' }}>+</span>
+              New workplan</Button>}
+          </Box>
           {selectedWorkplan ?
 
             <Compare
@@ -160,11 +167,7 @@ function MainTab({ toggleExpand, expand,
             />
 
           }
-          <Box>
-            {expand && !selectedWorkplan && !editWorkplan && <Button onClick={() => {
-              setNewWorkplanMode(prev => !prev)
-            }} variant={'contained'} color={'success'}>New workplan</Button>}
-          </Box>
+
           {/* {selectedWorkplan && <FavoriteButton
             sx={{}}
             id={'assign'}
