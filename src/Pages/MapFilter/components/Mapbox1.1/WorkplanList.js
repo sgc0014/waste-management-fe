@@ -19,13 +19,8 @@ import moment from 'moment';
 import FilterHeader from './FilterHeader';
 
 
-export default function WorkplanList({ newVechiles, setNewVechiles,
-  setVechilesList,
-  vechilesList,
-  containersList,
-  setContainersList
-}) {
-  const { selectedVechile, vechiles, workplan: { workplanlist:workplanList, total } } = useSelector((state) => state.mapReducer);
+export default function WorkplanList() {
+  const { workplan: { workplanlist: workplanList, total } } = useSelector((state) => state.mapReducer);
   // const { workplanList } = useSelector((state) => state.workplanReducer);
   // const { workplanList } = useSelector((state) => state.workplanReducer);
   const dispatch = useDispatch()
@@ -33,8 +28,8 @@ export default function WorkplanList({ newVechiles, setNewVechiles,
   const [expanded, setExpanded] = React.useState(null);
   const [city, setCity] = React.useState(null);
   const [page, setPage] = React.useState(1)
-
-
+  const [type, setType] = React.useState('All');
+  const [search, setSearch] = React.useState('')
 
 
 
@@ -72,7 +67,10 @@ export default function WorkplanList({ newVechiles, setNewVechiles,
       </Box>
 
 
-      <WorkplanListTable page={page} setPage={setPage} total={total} city={city} data={workplanList ? workplanList : []} />
+      <WorkplanListTable page={page} setPage={setPage} total={total} city={city} data={workplanList ? workplanList : []}
+        type={type} setType={setType}
+        search={search} setSearch={setSearch}
+      />
 
 
 
@@ -80,32 +78,30 @@ export default function WorkplanList({ newVechiles, setNewVechiles,
   );
 }
 
-const WorkplanListTable = ({ data, city, page, total }) => {
+const WorkplanListTable = ({ data, city, page, total, type, setType, search, setSearch }) => {
   const dispatch = useDispatch()
 
   const [openDialog, setOpenDialog] = React.useState(false);
 
-  const [type, setType] = React.useState('All');
-  const [search, setSearch] = React.useState('')
-
-
-
-
-
 
   const isOnline = (data) => (!!data?.latitude);
 
-  const filteredData = data && data.filter(el => type === 'All' ? true :
-    type === 'Online' ? isOnline(el) : !isOnline(el)).filter(el => !!search.length
-      ? el?.deviceName?.toLowerCase()?.includes(search?.toLowerCase()) || el?.name?.toLowerCase()?.includes(search?.toLowerCase())
-      : true
-    )
+  const filteredData = data && data.filter(el => !!search.length
+    ? el?.deviceName?.toLowerCase()?.includes(search?.toLowerCase()) || el?.name?.toLowerCase()?.includes(search?.toLowerCase())
+    : true
+  )
   const handleClickWorkplan = (data) => {
     setOpenDialog(data)
   }
 
   const handlePagination = (e, value) => {
-    dispatch(onFetchContainerStart(city, page, (value - 1) * 10))
+    dispatch(onFetchWorkplanStart(city, page, (value - 1) * 10))
+  }
+
+  const handleChangeType = (newType) => {
+    dispatch(onFetchWorkplanStart(city, page, (page - 1) * 10, newType))
+    setType(newType)
+
   }
   return (
     <Box>
@@ -130,13 +126,13 @@ const WorkplanListTable = ({ data, city, page, total }) => {
 
         />
         <FormGroup>
-          <FormControlLabel control={<StyledCheckbox checked={type === 'All'} onChange={() => { setType('All') }} />} label={
+          <FormControlLabel control={<StyledCheckbox checked={type === 'All'} onChange={() => { handleChangeType('All') }} />} label={
             <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }} >Active</Typography>
 
           } />
         </FormGroup>
         <FormGroup>
-          <FormControlLabel control={<StyledCheckbox checked={type === 'Online'} onChange={() => { setType('Online') }} />} label={
+          <FormControlLabel control={<StyledCheckbox checked={type === 'online'} onChange={() => { handleChangeType('online') }} />} label={
             <Box display={'flex'} gap={'2px'} alignItems={'center'}>
               <img src={onlineContainer} alt="logo-img" />
               <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
@@ -147,8 +143,8 @@ const WorkplanListTable = ({ data, city, page, total }) => {
           } />
         </FormGroup>
         <FormGroup>
-          <FormControlLabel control={<StyledCheckbox color={'success'} checked={type === 'Offline'} onChange={() => {
-            setType('Offline')
+          <FormControlLabel control={<StyledCheckbox color={'success'} checked={type === 'offline'} onChange={() => {
+            handleChangeType('offline')
           }} />} label={
             <Box display={'flex'} gap={'2px'} alignItems={'center'}>
               <img src={offlineContainer} alt="logo-img" />
@@ -158,8 +154,8 @@ const WorkplanListTable = ({ data, city, page, total }) => {
           } />
         </FormGroup>
         <FormGroup>
-          <FormControlLabel control={<StyledCheckbox color={'success'} checked={type === 'Offline'} onChange={() => {
-            setType('Offline')
+          <FormControlLabel control={<StyledCheckbox color={'success'} checked={type === 'offline'} onChange={() => {
+            setType('offline')
           }} />} label={
             <Box display={'flex'} gap={'2px'} alignItems={'center'}>
               <img src={offlineContainer} alt="logo-img" />
