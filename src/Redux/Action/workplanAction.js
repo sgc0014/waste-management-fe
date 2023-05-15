@@ -517,6 +517,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
     const workplanState = getState().workplanReducer;
 
     dispatch(assignWorkplanStart(workplanData))
+    let containerData = []
 
     if (type === 'driver') {
       const { data } = await axios.post(`api/work_plan/assign_drivers_to_work_plan/${workplanData?.id}`, {
@@ -543,15 +544,15 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
 
 
       dispatch(assignWorkplanSuccess(data))
-      const { data: containerData } = await axios.get(`/api/container/get_filtered_containers/${workplanData?.id}`)
-
+      const { data: containerresData } = await axios.get(`/api/container/get_filtered_containers/${workplanData?.id}`)
+      containerData = containerresData
       // dispatch(selectWorkplan(workplanData?.id, containerData ?? []))
     }
 
 
 
     if (cb) {
-      cb()
+      cb(workplanData, containerData ?? [])
     }
 
   } catch (error) {
@@ -664,7 +665,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
 
       });
       dispatch(saveWorkplanSuccess(data))
-      // dispatch(onSelectWorkplan(data?.id, 'save'))
+      dispatch(onSelectWorkplan(data?.id, 'save'))
 
       dispatch(setWorkplanAllFilter({
         showWorkplanRoute: true,
