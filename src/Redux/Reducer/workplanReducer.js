@@ -269,7 +269,8 @@ const workplanReducer = (state = initialState, action) => {
         ...state,
         loading: false,
         workplanList: updatedWorkplan,
-        selectedWorkplan: action?.payload
+        selectedWorkplan: (state.selectedWorkplan && state.selectedWorkplan.id === action?.payload.id) ? action?.payload : null,
+        editWorkplan: (state.editWorkplan && state.editWorkplan.id === action?.payload.id) ? action?.payload : null,
       };
 
     case EXECUTE_WORKPLAN_SUCCESS:

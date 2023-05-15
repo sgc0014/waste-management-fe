@@ -110,22 +110,27 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
       const newDriverIds = difference(oldDriverIds, driverIds)
 
       const newVechileIds = difference(selected?.vehicles.map(el => el?.licence_plate), vehicles)
-      dispatch(
-        assignWorkplanSave(
-          {
-            drivers: drivers.map(el => el?.id), assignedVechile: vehicles, id: selectedWorkplan?.id ?? editWorkplan?.id,
-            driver: drivers && !!drivers.length ? drivers[0]?.id : undefined,
-            vechile: vehicles && !!vehicles.length ? vehicles[0] : undefined,
-            removeDriverIds: newDriverIds,
-            removeVechileIds: newVechileIds
-          },
-          is_active,
-          () => {
-            toast.success('Workplan assigned successfully.');
-            setOpen(false);
-          }
-        )
-      );
+      if ((is_active === 'driver' && !!drivers.length) || (is_active === 'vehicle' && !!vehicles.length)) {
+        dispatch(
+          assignWorkplanSave(
+            {
+              drivers: drivers.map(el => el?.id), assignedVechile: vehicles, id: editWorkplan?.id ?? selectedWorkplan?.id,
+              driver: drivers && !!drivers.length ? drivers[0]?.id : undefined,
+              vechile: vehicles && !!vehicles.length ? vehicles[0] : undefined,
+              removeDriverIds: newDriverIds,
+              removeVechileIds: newVechileIds
+            },
+            is_active,
+            () => {
+              toast.success('Workplan assigned successfully.');
+              setOpen(false);
+            }
+          )
+        );
+      } else {
+        toast.error(is_active === 'driver' ? 'Please choose atleast one driver' : 'Please choose atleast one vehicle')
+      }
+
     }
 
   };
@@ -431,7 +436,6 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
                             </Typography>
                           </InputLabel>
                           <FormControl>
-                            {console.log("vehicles", vehicles, vechiles, assignedVechile)}
                             <Autocomplete
                               id="google-map-demo"
                               sx={{ width: 200 }}

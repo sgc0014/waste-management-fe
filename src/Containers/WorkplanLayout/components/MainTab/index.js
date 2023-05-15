@@ -87,7 +87,6 @@ function MainTab({ toggleExpand, expand,
 
   const [newWorkplanMode, setNewWorkplanMode] = useState(false)
 
-  console.log('activeTab', activeTab, 'expand', expand)
   return (
     <Box
       display={'flex'}

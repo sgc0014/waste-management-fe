@@ -450,16 +450,22 @@ const WorkplanSection = ({ workplan,
     const newDriverIds = difference(oldDriverIds, driverIds)
 
     const newVechileIds = difference(workplan?.vehicles.map(el => el?.licence_plate), assignedVechile)
-    dispatch(assignWorkplanSave({
-      drivers: driver.map(el => el?.id), assignedVechile: assignedVechile, id: workplan?.id,
-      driver: driver && !!driver.length ? driver[0]?.id : undefined,
-      vechile: assignedVechile && !!assignedVechile.length ? assignedVechile[0] : undefined,
-      removeDriverIds: newDriverIds,
-      removeVechileIds: newVechileIds
-    }, assigntype, () => {
-      setAnchorEl(null)
-      toast.success('Workplan assigned successfully.');
-    }))
+
+    if ((assigntype === 'driver' && !!driver.length) || (assigntype === 'vehicle' && !!assignedVechile.length)) {
+
+      dispatch(assignWorkplanSave({
+        drivers: driver.map(el => el?.id), assignedVechile: assignedVechile, id: workplan?.id,
+        driver: driver && !!driver.length ? driver[0]?.id : undefined,
+        vechile: assignedVechile && !!assignedVechile.length ? assignedVechile[0] : undefined,
+        removeDriverIds: newDriverIds,
+        removeVechileIds: newVechileIds
+      }, assigntype, () => {
+        setAnchorEl(null)
+        toast.success('Workplan assigned successfully.');
+      }))
+    } else {
+      toast.error(assigntype === 'driver' ? 'Please choose atleast one driver' : 'Please choose atleast one vehicle')
+    }
   }
 
   const clickAwayHandler = (e) => {

@@ -528,7 +528,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
       dispatch(assignWorkplanSuccess({ ...data, drivers: data.drivers, driversData: data.drivers }))
       const { data: containerData } = await axios.get(`/api/container/get_filtered_containers/${workplanData?.id}`)
 
-      dispatch(selectWorkplan(workplanData?.id, containerData ?? []))
+      // dispatch(selectWorkplan(workplanData?.id, containerData ?? []))
 
     } else {
       const { data } = await axios.post(`api/work_plan/assign_vehicles_to_work_plan/${workplanData?.id}`, {
@@ -545,7 +545,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
       dispatch(assignWorkplanSuccess(data))
       const { data: containerData } = await axios.get(`/api/container/get_filtered_containers/${workplanData?.id}`)
 
-      dispatch(selectWorkplan(workplanData?.id, containerData ?? []))
+      // dispatch(selectWorkplan(workplanData?.id, containerData ?? []))
     }
 
 
