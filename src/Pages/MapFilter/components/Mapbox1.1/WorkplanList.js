@@ -1,21 +1,14 @@
-import { FilterAlt, Search } from '@mui/icons-material';
-import { Box, Button, FormControlLabel, FormGroup, InputAdornment, MenuItem, Select, Table, TableBody, TableCell, TableHead, TableRow, TextField } from '@mui/material';
+import { Search } from '@mui/icons-material';
+import { Box, FormControlLabel, FormGroup, InputAdornment, Table, TableBody, TableCell, TableHead, TableRow, TextField } from '@mui/material';
+import Pagination from '@mui/material/Pagination';
 import Typography from '@mui/material/Typography';
 import * as React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { StyledCheckbox } from '../../../../Components/StyledCheckbox';
-import { filterStart, onFetchContainerStart, onFetchWorkplanStart, setAllFilter } from '../../../../Redux/Action/mapAction';
-import containerSvg from '../../../../assets/images/container.svg';
-import offlineContainer from '../../../../assets/images/offlineContainer.svg';
-import offlineLift from '../../../../assets/images/offlineLift.svg';
-import offlineVehicle from '../../../../assets/images/offlineVehicle.svg';
-import onlineContainer from '../../../../assets/images/onlineContainer.svg';
-import onlineLift from '../../../../assets/images/onlineLift.svg';
-import onlineVehicle from '../../../../assets/images/onlineVehicle.svg';
-import Pagination from '@mui/material/Pagination';
-import Stack from '@mui/material/Stack';
 import Detail from '../../../../Components/WorkplanDetail';
-import moment from 'moment';
+import { onFetchWorkplanStart } from '../../../../Redux/Action/mapAction';
+import offlineContainer from '../../../../assets/images/offlineContainer.svg';
+import onlineContainer from '../../../../assets/images/onlineContainer.svg';
 import FilterHeader from './FilterHeader';
 
 
