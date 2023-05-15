@@ -128,7 +128,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
           )
         );
       } else {
-        toast.error(is_active === 'driver' ? 'Please choose atleast one driver' : 'Please choose atleast one vehicle')
+        toast.error(is_active === 'driver' ? 'Please choose atleast one driver/vehicle' : 'Please choose atleast one vehicle/driver')
       }
 
     }
