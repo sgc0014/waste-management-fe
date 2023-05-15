@@ -606,23 +606,20 @@ export default function Index() {
   });
 
   const {
-    stateMarkers,
     loading,
-    cityPolygon,
     selectedCity,
     selectedZone,
     selectedVechile,
     selectedDate,
     selectedMeasures,
     stateCluster,
-    vss_plates,
     plate_event,
     selectedDate: {
       dateFrom
     },
     cityData,
-    containersData,
-    containerSensorData
+    container: {
+      containerlist },
   } = useSelector((state) => state.mapReducer);
 
 
@@ -643,8 +640,8 @@ export default function Index() {
   }, [plate_event])
 
   React.useEffect(() => {
-    if (containersData) {
-      setContainersList(containersData?.map(el => {
+    if (containerlist) {
+      setContainersList(containerlist?.map(el => {
 
         return {
           ...el,
@@ -654,7 +651,7 @@ export default function Index() {
         }
       }))
     }
-  }, [containersData])
+  }, [containerlist])
 
 
 

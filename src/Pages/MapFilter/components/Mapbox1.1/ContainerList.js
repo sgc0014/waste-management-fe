@@ -19,10 +19,10 @@ import moment from 'moment';
 import FilterHeader from './FilterHeader';
 
 
-export default function VehicleList({ newVechiles, setNewVechiles,
+export default function VehicleList({
   containersList,
 }) {
-  const { vechiles, container: { containerlist, total } } = useSelector((state) => state.mapReducer);
+  const { container: { total } } = useSelector((state) => state.mapReducer);
 
   const dispatch = useDispatch()
 
@@ -153,13 +153,13 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
               <TableRow hover onClick={() => handleClickContainer(data)}>
                 <TableCell key={data?.container_id}>
                   <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-                    <img src={data?.online === true ? onlineContainer : offlineContainer} alt="logo-img" />
+                    <img src={data?.online === 'true' ? onlineContainer : offlineContainer} alt="logo-img" />
                     <Typography fontSize={'small'} >{data?.container_id ?? ''}</Typography>
                   </Box>
                 </TableCell>
                 <TableCell key={data?.sensor_id}>
                   <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-                    <img src={data?.online === true ? onlineContainer : offlineContainer} alt="logo-img" />
+                    <img src={data?.online === 'true' ? onlineContainer : offlineContainer} alt="logo-img" />
                     <Typography fontSize={'small'} >{data?.sensor_id ?? ''}</Typography>
                   </Box>
                 </TableCell>
