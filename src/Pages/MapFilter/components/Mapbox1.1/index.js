@@ -312,7 +312,7 @@ const ContainerMarker = (props) => {
                         fontSize={'medium'}
                         fontWeight={'400'}
                       >
-                        23/01/2023, 08:45am
+                        {moment(data?.next_schedule_date).format('YYYY-MM-DD LT')}
                       </StyledTypo2>
                     </StyledTypo2>
                     <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
@@ -606,23 +606,20 @@ export default function Index() {
   });
 
   const {
-    stateMarkers,
     loading,
-    cityPolygon,
     selectedCity,
     selectedZone,
     selectedVechile,
     selectedDate,
     selectedMeasures,
     stateCluster,
-    vss_plates,
     plate_event,
     selectedDate: {
       dateFrom
     },
     cityData,
-    containersData,
-    containerSensorData
+    container: {
+      containerlist },
   } = useSelector((state) => state.mapReducer);
 
 
@@ -643,8 +640,8 @@ export default function Index() {
   }, [plate_event])
 
   React.useEffect(() => {
-    if (containersData) {
-      setContainersList(containersData?.map(el => {
+    if (containerlist) {
+      setContainersList(containerlist?.map(el => {
 
         return {
           ...el,
@@ -654,7 +651,7 @@ export default function Index() {
         }
       }))
     }
-  }, [containersData])
+  }, [containerlist])
 
 
 

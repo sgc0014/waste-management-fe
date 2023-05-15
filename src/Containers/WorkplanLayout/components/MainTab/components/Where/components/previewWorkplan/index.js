@@ -60,8 +60,14 @@ function Preview({ toggleExpand, setActiveTab }) {
                 <Typography variant='subtitle2' >Assigned to:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}> {getAssignedTo()}</Typography></Typography>
                 <Typography variant='subtitle2' >Active:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}> {getActive()}</Typography></Typography>
                 <Typography variant='subtitle2' >Created By:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}> {selectedWorkplan?.created_by ? `${selectedWorkplan?.created_by?.first_name} ${selectedWorkplan?.created_by?.last_name}` : '-'}</Typography></Typography>
-                <Typography variant='subtitle2' >Last Execution:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}> Monday 24 April 2023, 5:57 PM</Typography></Typography>
-                <Typography variant='subtitle2' >Next Execution:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'} >Monday 24 April 2023, 5:57 PM</Typography></Typography>
+                <Typography variant='subtitle2' >Last Execution:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}>{' '}
+                  {moment(selectedWorkplan?.last_schedule_date).format('D MMM YYYY ')}
+
+                </Typography></Typography>
+                <Typography variant='subtitle2' >Next Execution:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'} >
+                  {' '}  {moment(selectedWorkplan?.next_schedule_date).format('D MMM YYYY ')}
+
+                </Typography></Typography>
 
               </Box>
             </Box>

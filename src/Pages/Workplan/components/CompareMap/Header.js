@@ -69,7 +69,7 @@ function Header({
             Last Execution:
             <Typography variant="body2" color={'grey3.main'} component={'span'}>
               {' '}
-              {moment().format('D MMM YYYY')} {'|'}
+              {moment(selectedWorkplan?.last_schedule_date).format('D MMM YYYY')} {'|'}
             </Typography>
           </Typography>
         </Grid>
@@ -78,7 +78,7 @@ function Header({
             Next Execution:
             <Typography variant="body2" color={'grey3.main'} component={'span'}>
               {' '}
-              {moment().format('D MMM YYYY')}
+              {moment(selectedWorkplan?.next_schedule_date).format('D MMM YYYY')}
             </Typography>
           </Typography>
         </Grid>

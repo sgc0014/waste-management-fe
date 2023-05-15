@@ -528,7 +528,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
       dispatch(assignWorkplanSuccess({ ...data, drivers: data.drivers, driversData: data.drivers }))
       const { data: containerData } = await axios.get(`/api/container/get_filtered_containers/${workplanData?.id}`)
 
-      dispatch(selectWorkplan(workplanData?.id, containerData ?? []))
+      // dispatch(selectWorkplan(workplanData?.id, containerData ?? []))
 
     } else {
       const { data } = await axios.post(`api/work_plan/assign_vehicles_to_work_plan/${workplanData?.id}`, {
@@ -545,7 +545,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
       dispatch(assignWorkplanSuccess(data))
       const { data: containerData } = await axios.get(`/api/container/get_filtered_containers/${workplanData?.id}`)
 
-      dispatch(selectWorkplan(workplanData?.id, containerData ?? []))
+      // dispatch(selectWorkplan(workplanData?.id, containerData ?? []))
     }
 
 
@@ -637,7 +637,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
 
       return
     }
-    const selected = !isEmpty(workplanState?.selectedWorkplan) ? workplanState?.selectedWorkplan : !isEmpty(workplanState?.editWorkplan) ? workplanState?.editWorkplan : null
+    const selected = !isEmpty(workplanState?.editWorkplan) ? workplanState?.editWorkplan : !isEmpty(workplanState?.selectedWorkplan) ? workplanState?.selectedWorkplan : null
     if (isEmpty(selected)) {
       const { data } = await axios.post(`/api/work_plan/create`, {
         user_id: authState?.AuthData?.user_id ?? undefined,
@@ -664,7 +664,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
 
       });
       dispatch(saveWorkplanSuccess(data))
-      dispatch(onSelectWorkplan(data?.id, 'save'))
+      // dispatch(onSelectWorkplan(data?.id, 'save'))
 
       dispatch(setWorkplanAllFilter({
         showWorkplanRoute: true,
@@ -697,8 +697,8 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         "city_list": finalCity ? finalCity : '',
         "dumping_list": finalDumping ? finalDumping : '',
         "location_list": finalLocation ? finalLocation : '',
-        "start_date": workplanState?.start_date + " " + `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
-        "start_time": workplanState?.start_date + " " + `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+        "start_date": workplanState?.start_date && workplanState?.start_date.split(" ").length === 2 ? workplanState?.start_date : workplanState?.start_date + " " + `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+        "start_time": workplanState?.start_date && workplanState?.start_date.split(" ").length === 2 ? workplanState?.start_date : workplanState?.start_date + " " + `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
         "start_time_type": `${workplanState?.start_time?.type}`,
         "repeat": workplanState?.repeat,
         "period": workplanState?.period,
@@ -719,7 +719,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
 
       });
       dispatch(saveWorkplanSuccess({ ...data, edit: true }))
-      dispatch(onSelectWorkplan(data?.id, 'edit', data))
+      // dispatch(onSelectWorkplan(data?.id, 'edit', data))
       if (cb) {
         cb(data)
       }

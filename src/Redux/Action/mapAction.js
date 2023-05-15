@@ -475,7 +475,7 @@ export const fetchVssPlateDataFail = (value) => {
   }
 }
 
-export const onFetchWorkplanStart = (city = undefined, page = 1, offset = 0, type = 'All', search = '') => async (dispatch, getState) => {
+export const onFetchWorkplanStart = (city = undefined, page = 1, offset = 0, type, search = '') => async (dispatch, getState) => {
   try {
     const filterState = getState().mapReducer;
 
@@ -489,7 +489,7 @@ export const onFetchWorkplanStart = (city = undefined, page = 1, offset = 0, typ
         offset: offset ?? 0,
         cid: authState?.AuthData?.user_id,
         search: !!search.length ? search : undefined,
-        type: !!type.length ? type : undefined
+        filter_type: type && !!type.length && type !== 'All' ? type : undefined
       }
     })
 
@@ -523,21 +523,21 @@ export const fetchWorkplanListFail = (value) => {
 
   }
 }
-export const onFetchContainerStart = (city = undefined, page = 1, offset = 0, type = 'All', search = '') => async (dispatch, getState) => {
+export const onFetchContainerStart = (city = undefined, page = 1, offset = 0, type, search = '') => async (dispatch, getState) => {
   try {
     const filterState = getState().mapReducer;
 
     const authState = getState().authReducer;
-    dispatch(fetchContainerStart())
+    dispatch(fetchContainerStart(city = undefined, page = 1, offset = 0, type, search = ''))
 
-    const { data } = await axios.get(`api/work_plan/work_plan_with_filter`, {
+    const { data } = await axios.get(`api/container/list_all_containers`, {
       params: {
         city_list: city,
-        page: page ?? 1,
+        limit: 10,
         offset: offset ?? 0,
-        cid: authState?.AuthData?.user_id,
+        user_id: authState?.AuthData?.user_id,
         search: !!search.length ? search : undefined,
-        type: !!type.length ? type : undefined
+        filter_type: type && !!type.length && type !== 'All' ? type : undefined
       }
     })
 
@@ -553,6 +553,7 @@ export const onFetchContainerStart = (city = undefined, page = 1, offset = 0, ty
 export const fetchContainerStart = (value) => {
   return {
     type: FETCH_CONTAINER_LIST_START,
+    payload: value
   };
 };
 
