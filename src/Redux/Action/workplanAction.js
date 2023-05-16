@@ -996,7 +996,7 @@ export const onGetSummaryWorkplan = (page = 1, offset = 0, cb) => async (dispatc
     const { data } = await axios.get(`/api/work_plan/report/summery/${workplanState?.selectedWorkplan?.id}`, {
       params: {
         page: page ?? 1,
-        offset: offset ?? 0,
+        offset: 10 ?? 0,
         occurence_from: workplanState?.executedData?.EXECUTION_DATE ?? moment().format('YYYY-MM-DD'),
         occurence_to: workplanState?.executedData?.EXECUTION_DATE ?? moment().format('YYYY-MM-DD')
       }
@@ -1035,7 +1035,7 @@ export const onGetDetailedWorkplan = (page = 1, offset = 0, cb) => async (dispat
     const { data } = await axios.get(`/api/work_plan/report/details/${workplanState?.selectedWorkplan?.id}`, {
       params: {
         page: page ?? 1,
-        offset: offset ?? 0,
+        offset: 10 ?? 0,
         occurence_from: workplanState?.executedData?.EXECUTION_DATE ?? moment().format('YYYY-MM-DD'),
         occurence_to: workplanState?.executedData?.EXECUTION_DATE ?? moment().format('YYYY-MM-DD')
       }
