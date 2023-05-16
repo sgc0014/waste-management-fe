@@ -114,7 +114,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
         dispatch(
           assignWorkplanSave(
             {
-              drivers: drivers.map(el => el?.id), assignedVechile: vehicles, id: editWorkplan?.id ?? selectedWorkplan?.id,
+              drivers: drivers && drivers.map(el => el?.id), assignedVechile: vehicles, id: editWorkplan?.id ?? selectedWorkplan?.id,
               driver: drivers && !!drivers.length ? drivers[0]?.id : undefined,
               vechile: vehicles && !!vehicles.length ? vehicles[0] : undefined,
               removeDriverIds: newDriverIds,
