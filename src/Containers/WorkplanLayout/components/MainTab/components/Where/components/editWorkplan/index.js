@@ -85,7 +85,8 @@ function EditWorkplan({ toggleExpand, setActiveTab }) {
         "driver": editWorkplan?.driver_id ?? null,
         "activeDriver": editWorkplan?.driver ?? null,
         "drivers": editWorkplan?.drivers ?? null,
-        "vehicles": editWorkplan?.vehicles ?? null,
+        "vehicles": (editWorkplan?.vehicles && editWorkplan?.vehicles.map(el => el?.licence_plate)) ?? null,
+        "assignedVechile": editWorkplan?.vehicles ?? null,
         driversData: editWorkplan?.drivers,
         custom_full_alarm: (editWorkplan?.custom_full_alarm && editWorkplan?.custom_full_alarm) ? Number(editWorkplan?.custom_full_alarm) : null,
         "container_alarm": (editWorkplan?.container_alarm ? editWorkplan?.container_alarm.split(',').map(el => {

@@ -1,30 +1,29 @@
 import { FilterAlt } from '@mui/icons-material'
 import { Autocomplete, Box, Button, MenuItem, Select, TextField, Typography } from '@mui/material'
 import React, { useEffect, useState } from 'react'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
+import { filterDestinationStart, setAllFilter } from '../../../../Redux/Action/mapAction'
 
-function FilterHeader({handleFilter}) {
-  const { destinations, zones, locations } = useSelector(state => state.mapReducer)
-  const [searchMode, setSearchMode] = useState('country')
-  const [searchValue, setSearchValue] = useState('')
+function FilterHeader({ handleFilter }) {
+  const dispatch = useDispatch()
+  const { destinations, zones, locations, searchMode, searchValue } = useSelector(state => state.mapReducer)
 
 
 
   useEffect(() => {
     if (searchMode === 'country') {
-      setSearchValue('Israel')
+      dispatch(setAllFilter({ searchValue: 'Israel' }))
 
     }
-    else {
-      setSearchValue('')
-    }
+
   }, [searchMode])
 
 
   const handleSearchInput = (e, value) => {
     if (searchMode !== 'country') {
 
-      setSearchValue(value)
+      dispatch(setAllFilter({ searchValue: value }))
+
     }
   }
 
@@ -37,8 +36,8 @@ function FilterHeader({handleFilter}) {
       <Select
         value={searchMode}
         onChange={(e,) => {
-          console.log(e.target.value)
-          setSearchMode(e.target.value)
+          dispatch(setAllFilter({ searchMode: e.target.value }))
+
         }}
         disableUnderline
         variant='standard'
@@ -76,8 +75,12 @@ function FilterHeader({handleFilter}) {
           />)
         }}
       />
-      <Button 
-      onClick={()=> handleFilter(searchValue)}
+      <Button
+        onClick={() => {
+          dispatch(
+            filterDestinationStart()
+          )
+        }}
       >
         <Typography textTransform={'capitalize'} fontSize={'small'} sx={{ color: (theme) => theme.palette.grey.main }}>Show</Typography>
 

@@ -81,7 +81,9 @@ const initialState = {
     containerlist: [],
     total: 0
   },
-  resetMap: false
+  resetMap: false,
+  searchMode: 'country',
+  searchValue: 'Isreal'
 };
 
 const mapReducer = (state = initialState, action) => {
@@ -229,8 +231,11 @@ const mapReducer = (state = initialState, action) => {
         ...state,
         containerLoading: false,
         container: {
-          containerlist: action.payload.data,
-          total: action.payload.count
+          containerlist: action.payload.results?.map(elem => {
+            const selected = action.payload?.containerSensorData.find(el => el?.CONTAINER_ID === elem?.container_id)
+            return { ...elem, ...selected }
+          }),
+          total: action.payload.total
         }
       }
     case FETCH_CONTAINER_LIST_FAIL:
