@@ -753,7 +753,7 @@ export const saveWorkplanFail = (value) => {
     type: SAVE_WORKPLAN_FAIL
   };
 };
-export const executeWorkplanSave = (id, cb) => async (dispatch, getState) => {
+export const executeWorkplanSave = (id, autoSelect, cb) => async (dispatch, getState) => {
   try {
     dispatch(executeWorkplanStart())
 
@@ -761,8 +761,12 @@ export const executeWorkplanSave = (id, cb) => async (dispatch, getState) => {
     const workplanState = getState().workplanReducer;
     const { data } = await axios.get(`/api/work_plan/execute_work_plan_now/${id}`);
     dispatch(executeWorkplanSuccess(data))
+    if (autoSelect) {
+      const { data: containerData } = await axios.get(`/api/container/get_filtered_containers/${id}`)
 
+      dispatch(selectWorkplan(id, containerData ?? []))
 
+    }
     if (cb) {
       cb()
     }

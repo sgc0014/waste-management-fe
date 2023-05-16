@@ -553,7 +553,7 @@ export const What = () => {
             </Typography1>
           </FavoriteButton>}
 
-          <Execute />
+          <Execute autoSelect={true} />
 
         </Box>
       </Box>
