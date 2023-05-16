@@ -8,7 +8,7 @@ import StarSvg from '../assets/images/star.svg'
 
 
 
-function Execute() {
+function Execute({autoSelect}) {
   const dispatch = useDispatch()
   const { selectedWorkplan, selectedVechile, selectedContainers, vechiles, containers, type, containers_quote, bins_quote, bestRoute, lifts_quote, container_alarm, containerAlarmsOptions,
     is_active,
@@ -33,7 +33,7 @@ function Execute() {
             },
             is_active,
             () => {
-              dispatch(executeWorkplanSave(selectedWorkplan?.id ?? data?.id, () => {
+              dispatch(executeWorkplanSave(selectedWorkplan?.id ?? data?.id,autoSelect, () => {
                 toast.success(
                   'Workplan executed successfully'
                 )
