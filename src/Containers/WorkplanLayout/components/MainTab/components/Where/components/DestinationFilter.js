@@ -182,7 +182,7 @@ function DestinationFilter({
         "activeDriver": selectedWorkplan?.driver ?? null,
         "drivers": selectedWorkplan?.drivers ?? null,
         "vehicles": (selectedWorkplan?.vehicles && selectedWorkplan?.vehicles.map(el => el?.licence_plate)) ?? null,
-        "assignedVechile": selectedWorkplan?.assignedVechile ?? null,
+        "assignedVechile": selectedWorkplan?.vehicles ?? null,
         is_active: selectedWorkplan?.is_active ?? 'driver',
         driversData: selectedWorkplan?.drivers,
         custom_full_alarm: (selectedWorkplan?.custom_full_alarm && selectedWorkplan?.custom_full_alarm) ? Number(selectedWorkplan?.custom_full_alarm) : null,
@@ -454,7 +454,7 @@ const WorkplanSection = ({ workplan,
     if ((assigntype === 'driver' && !!driver.length) || (assigntype === 'vehicle' && !!assignedVechile.length)) {
 
       dispatch(assignWorkplanSave({
-        drivers: driver.map(el => el?.id), assignedVechile: assignedVechile, id: workplan?.id,
+        drivers: driver && driver.map(el => el?.id), assignedVechile: assignedVechile, id: workplan?.id,
         driver: driver && !!driver.length ? driver[0]?.id : undefined,
         vechile: assignedVechile && !!assignedVechile.length ? assignedVechile[0] : undefined,
         removeDriverIds: newDriverIds,
