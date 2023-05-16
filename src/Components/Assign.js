@@ -188,7 +188,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
         >
           {({ TransitionProps }) => (
             <Fade {...TransitionProps} timeout={350}>
-              <Card>
+              <Card >
                 <CardContent>
                   <Box
                     sx={{
@@ -336,7 +336,6 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
                             flexDirection: 'row-reverse',
                             margin: 0
                           }}
-                          required
                           control={<Checkbox size="small" color={'success'} />}
                           label={<Typo5 fontSize={'small'}>Vehicle</Typo5>}
                         />
@@ -359,7 +358,6 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
                             flexDirection: 'row-reverse',
                             margin: 0
                           }}
-                          required
                           control={<Checkbox size="small" color={'success'} />}
                           label={<Typo5 fontSize={'small'}>Driver</Typo5>}
                         />
