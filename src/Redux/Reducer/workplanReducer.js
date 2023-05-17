@@ -9,13 +9,35 @@ import {
   EXECUTE_WORKPLAN_FAIL,
   EXECUTE_WORKPLAN_START,
   EXECUTE_WORKPLAN_SUCCESS,
-  FAVORITE_DASHBOARD_DELETE_START, FAVORITE_DASHBOARD_START,
-  FAVORITE_DASHBOARD_SUCCESS, FETCH_DEFAULT_DATA_FAIL, FETCH_DRIVER_CONTAINER, FETCH_DRIVER_CONTAINER_FAIL, FETCH_DRIVER_CONTAINER_SUCCESS, FETCH_DRIVER_LIST_FAIL, FETCH_DRIVER_LIST_START, FETCH_DRIVER_LIST_SUCCESS, FETCH_FAVORITE_DASHBOARD_START, FETCH_WORKPLAN_DEFAULT_DATA_START,
+  FAVORITE_DASHBOARD_DELETE_START,
+  FAVORITE_DASHBOARD_START,
+  FAVORITE_DASHBOARD_SUCCESS,
+  FETCH_DEFAULT_DATA_FAIL,
+  FETCH_DRIVER_CONTAINER,
+  FETCH_DRIVER_CONTAINER_FAIL,
+  FETCH_DRIVER_CONTAINER_SUCCESS,
+  FETCH_DRIVER_LIST_FAIL,
+  FETCH_DRIVER_LIST_START,
+  FETCH_DRIVER_LIST_SUCCESS,
+  FETCH_FAVORITE_DASHBOARD_START,
+  FETCH_WORKPLAN_DEFAULT_DATA_START,
   FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS,
   FETCH_WORKPLAN_FAIL,
-  FETCH_WORKPLAN_START, FETCH_WORKPLAN_SUCCESS, GET_DETAILED_WORKPLAN_FAIL, GET_DETAILED_WORKPLAN_START, GET_DETAILED_WORKPLAN_SUCCESS, GET_SUMMARY_WORKPLAN_FAIL, GET_SUMMARY_WORKPLAN_START, GET_SUMMARY_WORKPLAN_SUCCESS, REMOVE_WORKPLAN_FILTER_DATA, RESET_WORKPLAN_FILTER,
+  FETCH_WORKPLAN_START,
+  FETCH_WORKPLAN_SUCCESS,
+  GET_DETAILED_WORKPLAN_FAIL,
+  GET_DETAILED_WORKPLAN_START,
+  GET_DETAILED_WORKPLAN_SUCCESS,
+  GET_SUMMARY_WORKPLAN_FAIL,
+  GET_SUMMARY_WORKPLAN_START,
+  GET_SUMMARY_WORKPLAN_SUCCESS,
+  REMOVE_WORKPLAN_FILTER_DATA,
+  RESET_WORKPLAN_FILTER,
   SAVE_WORKPLAN_FAIL,
-  SAVE_WORKPLAN_START, SAVE_WORKPLAN_SUCCESS, SELECT_WORKPLAN, SET_FILTER_TAB_VALUE,
+  SAVE_WORKPLAN_START,
+  SAVE_WORKPLAN_SUCCESS,
+  SELECT_WORKPLAN,
+  SET_FILTER_TAB_VALUE,
   SET_WORKPLAN_ALL_FILTER,
   SET_WORKPLAN_FILTER,
   WORKPLAN_DASHBOARD_DELETE_FAIL,
@@ -34,20 +56,14 @@ const initialState = {
   zonePolygon: null,
   userFilterData: null,
   containersData: null,
-  locationsData: []
-  ,
+  locationsData: [],
   locations: [],
   cityData: [],
   zonesData: [],
   vss_plates: [],
 
-
-  liftData: [
-
-  ],
-  binData: [
-
-  ],
+  liftData: [],
+  binData: [],
   dumpingStationsData: [],
   selectedContainers: [],
   selectedCity: [],
@@ -68,8 +84,14 @@ const initialState = {
     dateFrom: moment('2023-01-01').startOf('year').format('YYYY-MM-DD'),
     dateTo: moment('2023-01-01').endOf('year').format('YYYY-MM-DD')
   },
-  defaultDateFrom: moment().subtract(1, 'year').startOf('year').format('YYYY-MM-DD'),
-  defaultDateTo: moment().subtract(1, 'year').endOf('year').format('YYYY-MM-DD'),
+  defaultDateFrom: moment()
+    .subtract(1, 'year')
+    .startOf('year')
+    .format('YYYY-MM-DD'),
+  defaultDateTo: moment()
+    .subtract(1, 'year')
+    .endOf('year')
+    .format('YYYY-MM-DD'),
   isFlexible: false,
   isDynamicDate: true,
   selectedCapacityOptions: [],
@@ -88,21 +110,21 @@ const initialState = {
     minutes: '00',
     type: 'am'
   },
-  repeat: "daily",
+  repeat: 'daily',
   period: 3,
-  day_week_month: ["Sunday"],
+  day_week_month: ['Sunday'],
   containers_quote: 0,
   workplanList: [],
   selectedWorkplan: null,
   name: 'Workplan 0',
   type: 'container',
-  "lifts_quote": 0,
-  "bins_quote": 0,
-  "disposal_city": [],
-  "disposal_zone": [],
+  lifts_quote: 0,
+  bins_quote: 0,
+  disposal_city: [],
+  disposal_zone: [],
   disposal_vehicle: [],
-  "driver": null,
-  "container_alarm": ["FULL_ALARM"],
+  driver: null,
+  container_alarm: ['FULL_ALARM'],
 
   containerAlarmsOptions: [
     {
@@ -133,10 +155,8 @@ const initialState = {
   isCompareMode: false,
   activeDriver: null,
   compareWorkplan: {
-
     compareWorkplanList: [],
     totalCount: 0
-
   },
   drivers: null,
   summary: {
@@ -144,13 +164,10 @@ const initialState = {
     totalCount: 0
   },
   detailed: {
-
     detailedWorkplanReport: [],
     totalCount: 0
-
   },
   executedData: null
-
 };
 
 const workplanReducer = (state = initialState, action) => {
@@ -159,19 +176,15 @@ const workplanReducer = (state = initialState, action) => {
       return {
         ...state,
         [action?.payload?.name]: action?.payload?.value,
-        loading: false,
-
+        loading: false
       };
     case SET_WORKPLAN_ALL_FILTER:
       return {
         ...state,
-        ...action.payload,
-      }
-
-
+        ...action.payload
+      };
 
     case RESET_WORKPLAN_FILTER:
-
       return {
         ...state,
         selectedMeasures: initialState.selectedMeasures,
@@ -207,17 +220,16 @@ const workplanReducer = (state = initialState, action) => {
         driver: null,
         name: initialState.name,
         container_alarm: initialState.container_alarm,
-        "activeDriver": null,
-        "drivers": null,
-        "vehicles": null,
-        driversData: [],
+        activeDriver: null,
+        drivers: null,
+        vehicles: null,
+        editWorkplan: null
 
-      }
+      };
     case REMOVE_WORKPLAN_FILTER_DATA:
       return {
         ...initialState
-
-      }
+      };
     case FETCH_DRIVER_CONTAINER:
     case SAVE_WORKPLAN_START:
     case FETCH_WORKPLAN_START:
@@ -241,7 +253,7 @@ const workplanReducer = (state = initialState, action) => {
         summary: {
           summaryWorkplanReport: [...action.payload.data],
           totalCount: action.payload.count
-        },
+        }
       };
 
     case GET_DETAILED_WORKPLAN_SUCCESS:
@@ -251,35 +263,63 @@ const workplanReducer = (state = initialState, action) => {
         detailed: {
           detailedWorkplanReport: [...action.payload.data],
           totalCount: action.payload.count
-        },
-
+        }
       };
 
-
     case ASSIGN_WORKPLAN_SUCCESS:
-      let updatedWorkplan = state.workplanList
-      updatedWorkplan = updatedWorkplan.map(elem => {
+      let updatedWorkplan = state.workplanList;
+      updatedWorkplan = updatedWorkplan.map((elem) => {
         if (elem?.id === action?.payload?.id) {
-          return action?.payload
+          return action?.payload;
         }
-        return elem
-      })
+        return elem;
+      });
 
       return {
         ...state,
         loading: false,
         workplanList: updatedWorkplan,
-        selectedWorkplan: (state.selectedWorkplan && state.selectedWorkplan.id === action?.payload.id) ? action?.payload : null,
-        editWorkplan: (state.editWorkplan && state.editWorkplan.id === action?.payload.id) ? action?.payload : null,
+        selectedWorkplan:
+          state.selectedWorkplan &&
+            state.selectedWorkplan.id === action?.payload.id
+            ? {
+              ...state.selectedWorkplan,
+              drivers: action?.payload.drivers ?? [],
+              driver: action?.payload.driver ?? null,
+              driver_id: action?.payload.driver_id ?? null,
+              vehicle: action?.payload?.vehicle ?? null,
+              vehicle_id: action?.payload?.vehicle_id ?? null,
+              vehicles: action?.payload?.vehicles ?? []
+            }
+            : null,
+        editWorkplan:
+          state.editWorkplan && state.editWorkplan.id === action?.payload.id
+            ? {
+              ...state.selectedWorkplan,
+              drivers: action?.payload.drivers ?? [],
+              driver: action?.payload.driver ?? null,
+              driver_id: action?.payload.driver_id ?? null,
+              vehicle: action?.payload?.vehicle ?? null,
+              vehicle_id: action?.payload?.vehicle_id ?? null,
+              vehicles: action?.payload?.vehicles ?? []
+            }
+            : null
       };
 
     case EXECUTE_WORKPLAN_SUCCESS:
       return {
         ...state,
         loading: false,
-        selectedWorkplan: (state.selectedWorkplan && state.selectedWorkplan.id === action?.payload.id) ? action?.payload : null,
-        editWorkplan: (state.editWorkplan && state.editWorkplan.id === action?.payload.id) ? action?.payload : null,
-      }
+        selectedWorkplan:
+          state.selectedWorkplan &&
+            state.selectedWorkplan.id === action?.payload.id
+            ? action?.payload
+            : null,
+        editWorkplan:
+          state.editWorkplan && state.editWorkplan.id === action?.payload.id
+            ? action?.payload
+            : null
+      };
     case FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS:
       return {
         ...state,
@@ -293,15 +333,13 @@ const workplanReducer = (state = initialState, action) => {
         reportsData: initialState.reportsData
       };
 
-
     case FAVORITE_DASHBOARD_DELETE_START:
     case FETCH_FAVORITE_DASHBOARD_START:
     case FAVORITE_DASHBOARD_START:
-
       return {
         ...state,
         favoriteLoading: true
-      }
+      };
     case FETCH_WORKPLAN_SUCCESS:
       return {
         ...state,
@@ -310,14 +348,14 @@ const workplanReducer = (state = initialState, action) => {
       };
 
     case SAVE_WORKPLAN_SUCCESS:
-      let finalWorkplan = state.workplanList
+      let finalWorkplan = state.workplanList;
       if (action.payload?.edit) {
-        finalWorkplan = finalWorkplan.map(elem => {
+        finalWorkplan = finalWorkplan.map((elem) => {
           if (elem?.id === action?.payload?.id) {
-            return action?.payload
+            return action?.payload;
           }
-          return elem
-        })
+          return elem;
+        });
       } else {
         finalWorkplan = [...state.workplanList, action.payload];
       }
@@ -325,19 +363,26 @@ const workplanReducer = (state = initialState, action) => {
         ...state,
         loading: false,
         workplanList: finalWorkplan,
-        selectedWorkplan: (state.selectedWorkplan && state.selectedWorkplan.id === action?.payload.id) ? action?.payload : null,
-        editWorkplan: (state.editWorkplan && state.editWorkplan.id === action?.payload.id) ? action?.payload : null,
-
-
+        selectedWorkplan:
+          state.selectedWorkplan &&
+            state.selectedWorkplan.id === action?.payload.id
+            ? action?.payload
+            : null,
+        editWorkplan:
+          state.editWorkplan && state.editWorkplan.id === action?.payload.id
+            ? action?.payload
+            : null
       };
 
     case COMPARE_WORKPLAN_SUCCESS:
       return {
         ...state,
-        compareWorkplan: { compareWorkplanList: action.payload.data, totalCount: action.payload.count },
-        loading: false,
-
-      }
+        compareWorkplan: {
+          compareWorkplanList: action.payload.data,
+          totalCount: action.payload.count
+        },
+        loading: false
+      };
     case FETCH_DRIVER_LIST_FAIL:
     case SAVE_WORKPLAN_FAIL:
     case FETCH_WORKPLAN_FAIL:
@@ -360,42 +405,42 @@ const workplanReducer = (state = initialState, action) => {
         compareWorkplanList: []
       };
 
-
     case SET_FILTER_TAB_VALUE:
       return {
         ...state,
         filterTabValue: action.payload
-      }
+      };
     case WORKPLAN_DASHBOARD_DELETE_SUCCESS:
       return {
         ...state,
         loading: false,
-        workplanList: state.workplanList.filter((elem) => elem?.id !== action.payload),
-        selectedWorkplan: action.payload === state.favorite?.id ? null : state?.favorite,
-
+        workplanList: state.workplanList.filter(
+          (elem) => elem?.id !== action.payload
+        ),
+        selectedWorkplan:
+          action.payload === state.favorite?.id ? null : state?.favorite
       };
     case SELECT_WORKPLAN:
-      const selected = state.workplanList.find(el => el?.id === action.payload.id)
+      const selected = state.workplanList.find(
+        (el) => el?.id === action.payload.id
+      );
       return {
         ...state,
-        selectedWorkplan:
-          { ...selected, filteredContainerList: action.payload.data ?? [] },
-
-      }
+        selectedWorkplan: {
+          ...selected,
+          filteredContainerList: action.payload.data ?? []
+        }
+      };
     case FETCH_DRIVER_LIST_SUCCESS:
       return {
         ...state,
-        driverList:
-          action.payload,
-
-      }
+        driverList: action.payload
+      };
     case FETCH_DRIVER_CONTAINER_SUCCESS:
       return {
         ...state,
-        containerList:
-          action.payload,
-
-      }
+        containerList: action.payload
+      };
     default:
       return state;
   }

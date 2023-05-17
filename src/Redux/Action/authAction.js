@@ -3,6 +3,7 @@ import { Buffer } from "buffer";
 import axios from "../../axiosConfig.js";
 import { GET_PROFILE_DETAILS, LOGIN, LOGIN_FAIL, LOGOUT, POST_UPDATE_PROFILE_DETAILS, UPDATE_PROFILE_PICTURE } from "./types";
 import { removeFilterData, reset } from "./filterAction.js";
+import { resetWorkplanFilter } from "./workplanAction.js";
 
 
 // login action
@@ -74,7 +75,9 @@ const getLoginErrorResponse = (res) => {
 export const logout = () => (dispatch) => {
   localStorage.clear();
   dispatch(removeFilterData())
+  dispatch(resetWorkplanFilter());
   dispatch(logoutAction())
+
 };
 export const logoutAction = () => {
   return { type: LOGOUT, payload: 200 };
