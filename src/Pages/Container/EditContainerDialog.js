@@ -628,6 +628,7 @@ export const EditContainerDialog = (props) => {
                         coords={coords}
                         address={address}
                         geofenceRadius={geofenceRadius}
+                        containerMarker={true}
                       />
                     </div>
                   </div>

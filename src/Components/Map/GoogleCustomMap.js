@@ -3,7 +3,7 @@ import Map from "./Map";
 // import "./style.css";
 
 const GoogleCustomMap = (props) => {
-  const { address, coords, geofenceRadius } = props;
+  const { address, coords, geofenceRadius, containerMarker = false } = props;
   const [data, setData] = useState({
     id: 1,
     name: "",
@@ -43,6 +43,7 @@ const GoogleCustomMap = (props) => {
       containerElement={<div style={{ height: `300px` }} />}
       mapElement={<div style={{ height: `100%` }} />}
       polygonCoordinates={props?.polygonCoordinates}
+      containerMarker={containerMarker}
     />
   );
 };

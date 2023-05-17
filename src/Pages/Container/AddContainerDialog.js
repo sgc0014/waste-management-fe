@@ -12,6 +12,8 @@ import { validateContainerDetails } from "../../helpers/Validation";
 import { CheckIsItAccessible } from "../../Helper";
 import { CurrencyInput } from "../../Components/Currency";
 
+
+
 export const AddContainerDialog = (props) => {
   const [coords, setCoords] = useState({});
   const [form, setForm] = useState({
@@ -633,6 +635,7 @@ export const AddContainerDialog = (props) => {
                       coords={coords}
                       address={address}
                       geofenceRadius={geofenceRadius}
+                      containerMarker
                     />
                   </div>
                 </div>
