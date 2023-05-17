@@ -49,8 +49,17 @@ function Execute({ autoSelect }) {
         );
 
         setOpenFavModal(false)
+      } else {
+        dispatch(executeWorkplanSave(selectedWorkplan?.id ?? data?.id, autoSelect, () => {
+          toast.success(
+            'Workplan executed successfully'
+          )
+          setOpenFavModal(false)
+
+
+        }))
+
       }
-      setOpenFavModal(false)
 
     }))
 

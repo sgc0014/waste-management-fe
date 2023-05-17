@@ -218,6 +218,11 @@ const SideBar = () => {
       User & Roles
     </Tooltip>
   );
+  const WorkplanTooltip = (props) => (
+    <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
+      Workplan
+    </Tooltip>
+  );
 
   const BrandTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
@@ -414,7 +419,7 @@ const SideBar = () => {
                           <OverlayTrigger
                             placement="right"
                             delay={{ show: 250, hide: 400 }}
-                            overlay={UserTooltip}
+                            overlay={WorkplanTooltip}
                           >
                             <Nav.Link
                               onClick={() => navigate("/workplan")}
@@ -1088,72 +1093,72 @@ const SideBar = () => {
                                       "view",
                                       "containertype"
                                     )) && (
-                                    <Accordion.Item eventKey="3">
-                                      <Accordion.Header>
-                                        <img
-                                          src={listicon15}
-                                          style={{ height: "14px" }}
-                                          alt=""
-                                        />
-                                        Containers
-                                      </Accordion.Header>
-                                      <Accordion.Body>
-                                        <Nav className="">
-                                          {CheckIsItAccessible(
-                                            "view",
-                                            "container"
-                                          ) && (
-                                            <Nav.Link
-                                              onClick={() =>
-                                                navigate("/container")
-                                              }
-                                              className={
-                                                path === "/container"
-                                                  ? "active"
-                                                  : ""
-                                              }
-                                            >
-                                              Containers
-                                            </Nav.Link>
-                                          )}
-                                          {CheckIsItAccessible(
-                                            "view",
-                                            "containertype"
-                                          ) && (
-                                            <Nav.Link
-                                              onClick={() =>
-                                                navigate("/containerType")
-                                              }
-                                              className={
-                                                path === "/containerType"
-                                                  ? "active"
-                                                  : ""
-                                              }
-                                            >
-                                              Container Types
-                                            </Nav.Link>
-                                          )}
-                                          {CheckIsItAccessible(
-                                            "view",
-                                            "containergroup"
-                                          ) && (
-                                            <Nav.Link
-                                              onClick={() =>
-                                                navigate("/containerGroup")
-                                              }
-                                              className={
-                                                path === "/containerGroup"
-                                                  ? "active"
-                                                  : ""
-                                              }
-                                            >
-                                              Contrainer Groups
-                                            </Nav.Link>
-                                          )}
-                                        </Nav>
-                                      </Accordion.Body>
-                                    </Accordion.Item>
-                                  )}
+                                      <Accordion.Item eventKey="3">
+                                        <Accordion.Header>
+                                          <img
+                                            src={listicon15}
+                                            style={{ height: "14px" }}
+                                            alt=""
+                                          />
+                                          Containers
+                                        </Accordion.Header>
+                                        <Accordion.Body>
+                                          <Nav className="">
+                                            {CheckIsItAccessible(
+                                              "view",
+                                              "container"
+                                            ) && (
+                                                <Nav.Link
+                                                  onClick={() =>
+                                                    navigate("/container")
+                                                  }
+                                                  className={
+                                                    path === "/container"
+                                                      ? "active"
+                                                      : ""
+                                                  }
+                                                >
+                                                  Containers
+                                                </Nav.Link>
+                                              )}
+                                            {CheckIsItAccessible(
+                                              "view",
+                                              "containertype"
+                                            ) && (
+                                                <Nav.Link
+                                                  onClick={() =>
+                                                    navigate("/containerType")
+                                                  }
+                                                  className={
+                                                    path === "/containerType"
+                                                      ? "active"
+                                                      : ""
+                                                  }
+                                                >
+                                                  Container Types
+                                                </Nav.Link>
+                                              )}
+                                            {CheckIsItAccessible(
+                                              "view",
+                                              "containergroup"
+                                            ) && (
+                                                <Nav.Link
+                                                  onClick={() =>
+                                                    navigate("/containerGroup")
+                                                  }
+                                                  className={
+                                                    path === "/containerGroup"
+                                                      ? "active"
+                                                      : ""
+                                                  }
+                                                >
+                                                  Contrainer Groups
+                                                </Nav.Link>
+                                              )}
+                                          </Nav>
+                                        </Accordion.Body>
+                                      </Accordion.Item>
+                                    )}
                                 </Accordion>
                               </div>
                               {(CheckIsItAccessible("view", "object") ||

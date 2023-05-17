@@ -238,7 +238,8 @@ export const What = () => {
       }))
     } else if (type === 'container_alarm') {
       dispatch(setWorkplanAllFilter({
-        container_alarm: [],
+        container_alarm: container_alarm.filter(el => el !== selectedData),
+
       }))
     }
 
