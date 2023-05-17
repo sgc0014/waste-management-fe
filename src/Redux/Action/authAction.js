@@ -75,8 +75,8 @@ const getLoginErrorResponse = (res) => {
 export const logout = () => (dispatch) => {
   localStorage.clear();
   dispatch(removeFilterData())
-  dispatch(logoutAction())
   dispatch(resetWorkplanFilter());
+  dispatch(logoutAction())
 
 };
 export const logoutAction = () => {

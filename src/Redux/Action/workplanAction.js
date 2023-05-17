@@ -182,7 +182,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   const filterState = getState().mapReducer;
 
   dispatch(fetchDefaultStart());
-  dispatch(fetchDriverList());
 
   try {
     const endpoint = 'http://132.145.186.226:8000/api/';
@@ -804,6 +803,7 @@ export const fetchWorkplan = () => async (dispatch, getState) => {
     const authState = getState().authReducer;
 
     dispatch(fetchWorkplanStart());
+
 
     const { data } = await axios.get(
       `/api/work_plan/list/${authState?.AuthData?.user_id}`
