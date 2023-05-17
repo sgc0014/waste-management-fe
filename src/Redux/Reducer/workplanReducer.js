@@ -295,7 +295,7 @@ const workplanReducer = (state = initialState, action) => {
         editWorkplan:
           state.editWorkplan && state.editWorkplan.id === action?.payload.id
             ? {
-              ...state.selectedWorkplan,
+              ...state.editWorkplan,
               drivers: action?.payload.drivers ?? [],
               driver: action?.payload.driver ?? null,
               driver_id: action?.payload.driver_id ?? null,
