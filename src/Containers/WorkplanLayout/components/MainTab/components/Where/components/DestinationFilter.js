@@ -445,11 +445,11 @@ const WorkplanSection = ({ workplan,
 
   const handleSubmit = () => {
     setAnchorEl(null)
-    const driverIds = driver.map(el => el?.id)
-    const oldDriverIds = workplan?.drivers.map(el => el?.id)
+    const driverIds = driver && driver.map(el => el?.id)
+    const oldDriverIds = workplan?.drivers && workplan?.drivers.map(el => el?.id)
     const newDriverIds = difference(oldDriverIds, driverIds)
 
-    const newVechileIds = difference(workplan?.vehicles.map(el => el?.licence_plate), assignedVechile)
+    const newVechileIds = workplan?.vehicles ? difference(workplan?.vehicles.map(el => el?.licence_plate), assignedVechile) : []
 
     if ((assigntype === 'driver' && !!driver.length) || (assigntype === 'vehicle' && !!assignedVechile.length)) {
 
