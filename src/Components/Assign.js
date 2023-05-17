@@ -110,7 +110,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
       const newDriverIds = difference(oldDriverIds, driverIds)
 
       const newVechileIds = difference(selected?.vehicles.map(el => el?.licence_plate), vehicles)
-      if ((is_active === 'driver' && !!drivers.length) || (is_active === 'vehicle' && !!vehicles.length)) {
+      if ((is_active === 'driver' && drivers && !!drivers.length) || (is_active === 'vehicle' && vehicles && !!vehicles.length)) {
         dispatch(
           assignWorkplanSave(
             {

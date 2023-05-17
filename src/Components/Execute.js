@@ -8,7 +8,7 @@ import StarSvg from '../assets/images/star.svg'
 
 
 
-function Execute({autoSelect}) {
+function Execute({ autoSelect }) {
   const dispatch = useDispatch()
   const { selectedWorkplan, selectedVechile, selectedContainers, vechiles, containers, type, containers_quote, bins_quote, bestRoute, lifts_quote, container_alarm, containerAlarmsOptions,
     is_active,
@@ -23,17 +23,19 @@ function Execute({autoSelect}) {
 
   const handleClickExecute = () => {
     dispatch(saveWorkplanSave((data) => {
-      if (is_active && ((drivers && drivers.length) || (assignedVechile && assignedVechile.length))) {
+      if (is_active && ((is_active === 'driver' && drivers && !!drivers.length) || (is_active === 'vehicle' && vehicles && !!vehicles.length))) {
+
         dispatch(
           assignWorkplanSave(
             {
-              drivers: drivers.map(el => el?.id), assignedVechile: vehicles, id: data?.id,
+              drivers: drivers && drivers.map(el => el?.id), assignedVechile: vehicles, id: data?.id,
               driver: drivers && !!drivers.length ? drivers[0]?.id : undefined,
               vechile: vehicles && !!vehicles.length ? vehicles[0] : undefined,
+
             },
             is_active,
             () => {
-              dispatch(executeWorkplanSave(selectedWorkplan?.id ?? data?.id,autoSelect, () => {
+              dispatch(executeWorkplanSave(selectedWorkplan?.id ?? data?.id, autoSelect, () => {
                 toast.success(
                   'Workplan executed successfully'
                 )
@@ -45,7 +47,7 @@ function Execute({autoSelect}) {
             }
           )
         );
-        
+
         setOpenFavModal(false)
       }
       setOpenFavModal(false)
