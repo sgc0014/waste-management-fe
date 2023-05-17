@@ -310,15 +310,7 @@ const workplanReducer = (state = initialState, action) => {
       return {
         ...state,
         loading: false,
-        selectedWorkplan:
-          state.selectedWorkplan &&
-            state.selectedWorkplan.id === action?.payload.id
-            ? action?.payload
-            : null,
-        editWorkplan:
-          state.editWorkplan && state.editWorkplan.id === action?.payload.id
-            ? action?.payload
-            : null
+        
       };
     case FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS:
       return {
