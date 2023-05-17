@@ -183,7 +183,6 @@ function SummaryWorkpanReport() {
                 >
                   {headCells.map(head => (
                     <TableCell>
-                      {console.log('row', head, row)}
                       <StyledTypo1 >{row[head?.id] ?? '-'}</StyledTypo1></TableCell>
 
                   ))}

@@ -60,11 +60,11 @@ const WorkplanListTable = ({ data, city, page, total, type, setType, search, set
   }
 
   const handlePagination = (e, value) => {
-    dispatch(onFetchWorkplanStart(city, page, (value - 1) * 10))
+    dispatch(onFetchWorkplanStart(city, page, ))
   }
 
   const handleChangeType = (newType) => {
-    dispatch(onFetchWorkplanStart(city, page, (page - 1) * 10, newType))
+    dispatch(onFetchWorkplanStart(city, page, newType))
     setType(newType)
 
   }
