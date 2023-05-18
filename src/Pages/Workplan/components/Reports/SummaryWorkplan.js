@@ -61,6 +61,16 @@ function SummaryWorkpanReport() {
       visible: true,
       sortKey: 'DATES'
     },
+
+    {
+      id: 'DRIVER',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: ('DRIVER'),
+      visible: true,
+      sortKey: 'DRIVER'
+    },
     {
       id: 'LICENCE_PLATE',
       numeric: true,
