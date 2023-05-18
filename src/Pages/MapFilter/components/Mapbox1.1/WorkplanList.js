@@ -10,10 +10,11 @@ import { onFetchWorkplanStart, setAllFilter } from '../../../../Redux/Action/map
 import offlineContainer from '../../../../assets/images/offlineContainer.svg';
 import onlineContainer from '../../../../assets/images/onlineContainer.svg';
 import FilterHeader from './FilterHeader';
+import { debounce } from 'lodash';
 
 
 export default function WorkplanList() {
-  const { workplan: { workplanlist: workplanList, total, }, workplanSearchType } = useSelector((state) => state.mapReducer);
+  const { workplan: { workplanlist: workplanList, total, }, workplanSearchType, workplanSearchValue } = useSelector((state) => state.mapReducer);
   // const { workplanList } = useSelector((state) => state.workplanReducer);
   // const { workplanList } = useSelector((state) => state.workplanReducer);
   const dispatch = useDispatch()
@@ -39,7 +40,7 @@ export default function WorkplanList() {
 
       <WorkplanListTable workplanType={workplanType} page={page} setPage={setPage} total={total} city={city} data={workplanList ? workplanList : []}
         type={workplanSearchType}
-        search={search} setSearch={setSearch}
+        search={workplanSearchValue} setSearch={setSearch}
       />
 
 
@@ -73,6 +74,16 @@ const WorkplanListTable = ({ data, city, page, total, type, search, setSearch, w
     dispatch(setAllFilter({ workplanSearchType: newType }))
 
   }
+
+  const handleSearch = (value) => {
+    dispatch(setAllFilter({ workplanSearchValue: value }))
+
+    dispatch(onFetchWorkplanStart(city, page, 10, type, value))
+
+
+  }
+
+
   return (
     <Box>
       <Detail openDialog={openDialog} setOpenDialog={setOpenDialog} noBtn={true} />
@@ -83,7 +94,7 @@ const WorkplanListTable = ({ data, city, page, total, type, search, setSearch, w
 
           }}
           value={search}
-          onChange={(e) => setSearch(e.target
+          onChange={(e) => handleSearch(e.target
             .value)}
           variant="outlined"
           placeholder="Search"
