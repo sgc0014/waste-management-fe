@@ -6,34 +6,39 @@ import * as React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { StyledCheckbox } from '../../../../Components/StyledCheckbox';
 import Detail from '../../../../Components/WorkplanDetail';
-import { onFetchWorkplanStart } from '../../../../Redux/Action/mapAction';
+import { onFetchWorkplanStart, setAllFilter } from '../../../../Redux/Action/mapAction';
 import offlineContainer from '../../../../assets/images/offlineContainer.svg';
 import onlineContainer from '../../../../assets/images/onlineContainer.svg';
 import FilterHeader from './FilterHeader';
 
 
 export default function WorkplanList() {
-  const { workplan: { workplanlist: workplanList, total } } = useSelector((state) => state.mapReducer);
+  const { workplan: { workplanlist: workplanList, total, }, workplanSearchType } = useSelector((state) => state.mapReducer);
   // const { workplanList } = useSelector((state) => state.workplanReducer);
   // const { workplanList } = useSelector((state) => state.workplanReducer);
   const dispatch = useDispatch()
 
+  const workplanType = [
+    { value: 'open', label: 'Active' },//workplan executed
+    { value: 'active', label: 'In progress' },//workplan currently in_progress
+    { value: 'completed', label: 'End' },//workplan ended
+    { value: 'in_active', label: 'Inactive' },//workplan not scheduled for today or not executed
+  ]
   const [expanded, setExpanded] = React.useState(null);
   const [city, setCity] = React.useState(null);
   const [page, setPage] = React.useState(1)
-  const [type, setType] = React.useState('All');
   const [search, setSearch] = React.useState('')
 
 
-  
+
 
   return (
     <div>
-      <FilterHeader  />
+      <FilterHeader />
 
 
-      <WorkplanListTable page={page} setPage={setPage} total={total} city={city} data={workplanList ? workplanList : []}
-        type={type} setType={setType}
+      <WorkplanListTable workplanType={workplanType} page={page} setPage={setPage} total={total} city={city} data={workplanList ? workplanList : []}
+        type={workplanSearchType}
         search={search} setSearch={setSearch}
       />
 
@@ -43,7 +48,7 @@ export default function WorkplanList() {
   );
 }
 
-const WorkplanListTable = ({ data, city, page, total, type, setType, search, setSearch }) => {
+const WorkplanListTable = ({ data, city, page, total, type, search, setSearch, workplanType }) => {
   const dispatch = useDispatch()
 
   const [openDialog, setOpenDialog] = React.useState(false);
@@ -60,12 +65,12 @@ const WorkplanListTable = ({ data, city, page, total, type, setType, search, set
   }
 
   const handlePagination = (e, value) => {
-    dispatch(onFetchWorkplanStart(city, page, ))
+    dispatch(onFetchWorkplanStart(city, page, 10, type))
   }
 
   const handleChangeType = (newType) => {
-    dispatch(onFetchWorkplanStart(city, page, newType))
-    setType(newType)
+    dispatch(onFetchWorkplanStart(city, page, 10, newType))
+    dispatch(setAllFilter({ workplanSearchType: newType }))
 
   }
   return (
@@ -90,35 +95,23 @@ const WorkplanListTable = ({ data, city, page, total, type, setType, search, set
           }}
 
         />
-        <FormGroup>
-          <FormControlLabel control={<StyledCheckbox checked={type === 'All'} onChange={() => { handleChangeType('All') }} />} label={
-            <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }} >Active</Typography>
+        {workplanType.map(data => (
+          <FormGroup>
+            <FormControlLabel control={<StyledCheckbox checked={type === data?.value} onChange={() => {
+              if (type === data?.value) {
+                handleChangeType('All')
+                return
+              }
+              handleChangeType(data?.value)
+            }} />} label={
+              <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }} >{data?.label}</Typography>
 
-          } />
-        </FormGroup>
-        <FormGroup>
-          <FormControlLabel control={<StyledCheckbox checked={type === 'online'} onChange={() => { handleChangeType('online') }} />} label={
-            <Box display={'flex'} gap={'2px'} alignItems={'center'}>
-              <img src={onlineContainer} alt="logo-img" />
-              <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
-                Done</Typography>
-            </Box>
+            } />
+          </FormGroup>
 
+        ))}
 
-          } />
-        </FormGroup>
-        <FormGroup>
-          <FormControlLabel control={<StyledCheckbox color={'success'} checked={type === 'offline'} onChange={() => {
-            handleChangeType('offline')
-          }} />} label={
-            <Box display={'flex'} gap={'2px'} alignItems={'center'}>
-              <img src={offlineContainer} alt="logo-img" />
-              <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
-                In Progress</Typography>
-            </Box>
-          } />
-        </FormGroup>
-        <FormGroup>
+        {/* <FormGroup>
           <FormControlLabel control={<StyledCheckbox color={'success'} checked={type === 'offline'} onChange={() => {
             setType('offline')
           }} />} label={
@@ -128,7 +121,7 @@ const WorkplanListTable = ({ data, city, page, total, type, setType, search, set
                 End</Typography>
             </Box>
           } />
-        </FormGroup>
+        </FormGroup> */}
       </Box>
       <Box maxHeight={'400px'} sx={{ overflowX: 'auto' }}>
         <Table>
