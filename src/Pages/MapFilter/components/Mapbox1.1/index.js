@@ -24,7 +24,7 @@ import { Autocomplete, Button, CircularProgress, TextField } from '@mui/material
 import { orderBy } from 'lodash';
 import moment from 'moment';
 import momentTz from 'moment-timezone';
-import { fetchVssPlateDataFail, fetchVssPlateDataStart, fetchVssPlateDataSuccess, onFetchWorkplanStart, setAllFilter } from '../../../../Redux/Action/mapAction';
+import { fetchContainerSuccess, fetchVssPlateDataFail, fetchVssPlateDataStart, fetchVssPlateDataSuccess, onFetchWorkplanStart, setAllFilter } from '../../../../Redux/Action/mapAction';
 import Header from './Header';
 import { filterStart } from '../../../../Redux/Action/mapAction';
 import { executeWorkplanSave, executeWorkplanSuccess, saveWorkplanSuccess } from '../../../../Redux/Action/workplanAction';
@@ -575,7 +575,7 @@ export default function Index() {
 
 
 
-
+  const radiusCircle = 1000
   const [zoom, setZoom] = React.useState(6);
   const [center, setCenter] = React.useState({
     lat: 32.0879994,
@@ -912,7 +912,7 @@ export default function Index() {
           city: cityQuery,
           lat: !cityQuery ? mapSelectedCity?.lat : undefined,
           lng: !cityQuery ? mapSelectedCity?.lng : undefined,
-          distance: !cityQuery ? 1000 : undefined,
+          distance: !cityQuery ? radiusCircle : undefined,
         }
       })
       const cityList = Object.keys(mapRoute)
@@ -1062,7 +1062,7 @@ export default function Index() {
             occurence_to: dateFrom,
             lat: city?.lat ?? '',
             lng: city?.lng ?? '',
-            distance: 1000,
+            distance: radiusCircle,
             plate_id_list: `'${finalVechile}'` ?? ''
           }
         })
@@ -1102,23 +1102,88 @@ export default function Index() {
       let data;
       if (formattedCity?.types.includes("locality")) {
 
-        const { data: res } = await axios1.get(`/api/map_list_by_lat_lng`, {
+        const { data: res } = await axios1.get(`/api/work_plan/get_city_near_polygon`, {
           params: {
-            cid: authState?.AuthData?.user_id ?? undefined,
-            occurence_from: dateFrom,
-            occurence_to: dateFrom,
-            lat: formattedCity?.geometry?.location?.lat() ?? '',
-            lng: formattedCity?.geometry?.location?.lng() ?? '',
+            latitude: formattedCity?.geometry?.location?.lat() ?? '',
+            longitude: formattedCity?.geometry?.location?.lng() ?? '',
           }
         })
-        data = res
-        if (data?.CITY) {
-          const formattedLatLng = data.EVENTS.map(el => ({ lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) }))
+        console.log('res', res)
+        let eventResponse = []
+        if (res) {
+          const { data: eventRes } = await axios1.get(`/api/map_list`, {
+            params: {
+              page: 1,
+              offset: 9999999,
+              cid: authState?.AuthData?.user_id ?? undefined,
+              city_list: res[0]?.city_name,
+              occurence_from: moment().startOf('months').format('YYYY-MM-DD'),
+              occurence_to: moment().endOf('months').format('YYYY-MM-DD'),
 
-          const selectedCityPolygon = cityData?.find(el => el.name === data?.CITY)?.city_coordinates
+
+            }
+          })
+          eventResponse = eventRes
+
+          try {
+            const { data } = await axios.get('http://132.145.186.226:8000/api/' + `container/allContainers/`, {
+              params: {
+                city_list: res[0]?.city_name,
+                page: 1,
+                page_size: 9999999 ?? 0,
+              }
+            })
+            const finalContainer =
+              data?.results?.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`)
+
+
+            const [containerSensorResponse,] = await Promise.all([
+              axios1.get(`/api/container/latest_container_details`, {
+                params: {
+                  imei: finalContainer ? "'" + finalContainer + "'" : undefined
+                }
+              })
+
+            ])
+            let containerSensorData = containerSensorResponse?.data ?? []
+            setContainersList(data.results?.map(elem => {
+              const selected = containerSensorData.find(el => el?.CONTAINER_ID === elem?.container_id)
+              return {
+                ...elem, ...selected,
+                name: elem?.sensor_id,
+                show: true
+
+              }
+            }))
+
+          } catch (error) {
+            setContainersList(containerlist?.map(el => {
+
+              return {
+                ...el,
+                name: el?.sensor_id,
+                show: true
+
+              }
+            }))
+
+
+          }
+
+
+
+
+
+        }
+
+        if (res[0]?.city_name) {
+          const formattedLatLng = eventResponse && eventResponse.map(el => ({ lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) }))
+
+          const selectedCityPolygon = res[0].polygons
           let coordArr = [];
           if (selectedCityPolygon) {
             let coordinates = selectedCityPolygon.geojson?.type === "MultiPolygon" ? selectedCityPolygon.geojson?.coordinates[0][0] : selectedCityPolygon.geojson?.coordinates[0] ?? [];
+            console.log('selectedCityPolygon', selectedCityPolygon, coordinates)
             if (selectedCityPolygon.geojson) {
               if (!!coordinates.length) {
                 coordinates.map((coordinate) =>
@@ -1132,8 +1197,7 @@ export default function Index() {
           }
           setPolygon(coordArr)
 
-
-          if (data.EVENTS && formattedLatLng) {
+          if (eventResponse.length && formattedLatLng) {
             setAllMarkers(formattedLatLng)
 
           } else {
@@ -1171,14 +1235,59 @@ export default function Index() {
         const { data: res } = await axios1.get(`/api/radius_event_data_by_lat_lng`, {
           params: {
             cid: authState?.AuthData?.user_id ?? undefined,
-            occurence_from: dateFrom,
-            occurence_to: dateFrom,
+            occurence_from: moment().startOf('months').format('YYYY-MM-DD'),
+            occurence_to: moment().endOf('months').format('YYYY-MM-DD'),
             lat: formattedCity?.geometry?.location?.lat() ?? '',
             lng: formattedCity?.geometry?.location?.lng() ?? '',
-            distance: 1000,
+            distance: radiusCircle,
           }
         })
         data = res
+        try {
+          const { data } = await axios.get('http://132.145.186.226:8000/api/' + `container/allContainers/`, {
+            params: {
+              city_list: res[0]?.city_name,
+              page: 1,
+              page_size: 9999999 ?? 0,
+            }
+          })
+          const finalContainer =
+            data?.results?.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`)
+
+
+          const [containerSensorResponse,] = await Promise.all([
+            axios1.get(`/api/container/latest_container_details`, {
+              params: {
+                imei: finalContainer ? "'" + finalContainer + "'" : undefined
+              }
+            })
+
+          ])
+          let containerSensorData = containerSensorResponse?.data ?? []
+          setContainersList(data.results?.map(elem => {
+            const selected = containerSensorData.find(el => el?.CONTAINER_ID === elem?.container_id)
+            return {
+              ...elem, ...selected,
+              name: elem?.sensor_id,
+              show: true
+
+            }
+          }))
+
+        } catch (error) {
+          setContainersList(containerlist?.map(el => {
+
+            return {
+              ...el,
+              name: el?.sensor_id,
+              show: true
+
+            }
+          }))
+
+
+        }
+
 
         setMapLoading(false)
         setSearchMode({
@@ -1198,6 +1307,8 @@ export default function Index() {
         }))
         const formattedLatLng = data.map(el => ({ lat: Number(el?.LAT), lng: Number(el?.LNG) }))
         setAllMarkers(formattedLatLng)
+        setPolygon([])
+
         const bounds = new window.google.maps.LatLngBounds();
 
         if (formattedLatLng.length) {
@@ -1225,7 +1336,6 @@ export default function Index() {
     catch {
       setMapLoading(false)
       setZoom(12);
-
       setCenter({
         lat: formattedCity?.geometry?.location?.lat() ?? '',
         lng: formattedCity?.geometry?.location?.lng() ?? '',
@@ -1314,6 +1424,16 @@ export default function Index() {
     setMapSelectedCity(null)
     setZoom(6)
     setLineCoord([]);
+    setContainersList(containerlist?.map(el => {
+
+      return {
+        ...el,
+        name: el?.sensor_id,
+        show: true
+
+      }
+    }))
+
     dispatch(filterStart())
   }
   return (
@@ -1464,7 +1584,7 @@ export default function Index() {
                   )
 
                   }
-                  {searchMode?.lat && <Circle center={searchMode} radius={10000} />}
+                  {searchMode?.lat && <Circle center={searchMode} radius={radiusCircle} />}
 
                   {polygons &&
                     (
@@ -1479,6 +1599,38 @@ export default function Index() {
                     )
 
                   }
+                  <MarkerClusterer
+                    minimumClusterSize={5}
+                    gridSize={80}
+                    maxZoom={30}
+                    zoomOnClick={true}
+
+                  >
+
+                    {/* Child components, such as markers, info windows, etc. */}
+                    {
+                      (clusterer) =>
+
+                        containersList &&
+                        containersList?.filter(el => (el?.show)).map((mark) => {
+                          return (
+                            <ContainerMarker
+                              clusterer={clusterer}
+
+                              lat={mark?.latitude}
+                              lng={mark?.longitude}
+                              data={mark}
+                              handleClickContainer={handleClickContainer}
+                              selectedContainer={selectedContainer}
+                              workplanList={workplanList}
+                              handleSaveExecuteNow={handleSaveExecuteNow}
+                              handleSaveExecuteNext={handleSaveExecuteNext}
+                            />
+                          );
+                        })
+                    }
+                  </MarkerClusterer>
+
 
 
                 </>
