@@ -439,10 +439,9 @@ export const filterDestinationStart = (address) => async (dispatch, getState) =>
   // dispatch(filterBegin());
 
   try {
-    dispatch(setAllFilter({ workplanSearchType: 'All' }))
 
     dispatch(onFetchContainerStart(filterState.searchMode === 'country' ? undefined : filterState.searchValue, 0, 10, filterState.searchMode, ''))
-    dispatch(onFetchWorkplanStart(filterState.searchMode === 'country' ? undefined : filterState.searchValue, 1, 10, filterState?.workplanSearchType, ''))
+    dispatch(onFetchWorkplanStart(filterState.searchMode === 'country' ? undefined : filterState.searchValue, 1, 10, filterState?.workplanSearchType, filterState?.workplanSearchValue))
 
   } catch (error) {
     console.log('error', error);
@@ -517,20 +516,20 @@ export const fetchVssPlateDataFail = (value) => {
   }
 }
 
-export const onFetchWorkplanStart = (city = undefined, page = 1, offset = 10, type = 'All', search = '') => async (dispatch, getState) => {
+export const onFetchWorkplanStart = (city = undefined, page = 1, limit = 10, type = 'All', search = '') => async (dispatch, getState) => {
   try {
     const filterState = getState().mapReducer;
 
     const authState = getState().authReducer;
     dispatch(fetchWorkplanListStart())
 
-    const { data } = await axios.get(`api/work_plan/work_plan_with_filter`, {
+    const { data } = await axios.get(`api/work_plan/work_plan_with_filter_v2`, {
       params: {
         city_list: city,
         page: page ?? 1,
         max: 10 ?? 0,
         cid: authState?.AuthData?.user_id,
-        search: !!search.length ? search : undefined,
+        name: !!search.length ? search : undefined,
         status: type && !!type.length && type !== 'All' ? type : undefined
       }
     })
