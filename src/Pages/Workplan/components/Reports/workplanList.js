@@ -108,8 +108,8 @@ function WorkpanReportList({ setWorkplanMode }) {
                   <TableCell><StyledTypo1> {moment(data?.EXECUTION_DATE).format('MMM DD YYYY, LT') ?? 'June 21 2023, 5:45PM'}</StyledTypo1></TableCell>
                   <TableCell><StyledTypo1> {(data?.DRIVER?.first_name ? `${data?.DRIVER?.first_name ?? data?.DRIVER?.last_name}` : '-') ?? 'DRIVER NAME OR VEHICLE'}  </StyledTypo1></TableCell>
                   <TableCell><StyledTypo1>
-                    <Box>
-                      <LinearProgress color={getPercentage(data) < 15 ? "error" : "success"} sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={getPercentage(data)} />
+                    <Box sx={{ color: '#FFC530' }}>
+                      <LinearProgress color={getPercentage(data) < 15 ? "error" : getPercentage(data) < 90 ? 'inherit' : "success"} sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={getPercentage(data)} />
                     </Box>
                     {getPercentage(data)}%</StyledTypo1></TableCell>
                   <TableCell><StyledTypo1> Missed {data?.TOTAL_CONTAINER_COUNT - data?.COLLECTED_COUNT} times</StyledTypo1></TableCell>

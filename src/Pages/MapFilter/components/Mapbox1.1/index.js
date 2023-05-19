@@ -24,7 +24,7 @@ import { Autocomplete, Button, CircularProgress, TextField } from '@mui/material
 import { orderBy } from 'lodash';
 import moment from 'moment';
 import momentTz from 'moment-timezone';
-import { fetchContainerSuccess, fetchVssPlateDataFail, fetchVssPlateDataStart, fetchVssPlateDataSuccess, onFetchWorkplanStart, setAllFilter } from '../../../../Redux/Action/mapAction';
+import { fetchContainerSuccess, fetchVssPlateDataFail, fetchVssPlateDataStart, fetchVssPlateDataSuccess, filterDestinationStart, onFetchWorkplanStart, setAllFilter } from '../../../../Redux/Action/mapAction';
 import Header from './Header';
 import { filterStart } from '../../../../Redux/Action/mapAction';
 import { executeWorkplanSave, executeWorkplanSuccess, saveWorkplanSuccess } from '../../../../Redux/Action/workplanAction';
@@ -620,7 +620,9 @@ export default function Index() {
     cityData,
     container: {
       containerlist },
+    searchMode: dataSearchMode, searchValue
   } = useSelector((state) => state.mapReducer);
+
 
 
   const [newVechiles, setNewVechiles] = React.useState([])
@@ -1091,7 +1093,7 @@ export default function Index() {
     }
   }
 
-  const handleCitySearchClick = async (city) => {
+  const handleCitySearchClick = async (city, directCityName = false) => {
     // setCenter({
     //   lat: Number(city?.lat),
     //   lng: Number(city?.lng)
@@ -1421,7 +1423,6 @@ export default function Index() {
     setSingleVehicleMode(null);
     setSearchMode(null);
     setMapSelectedCity(null)
-    setMapSelectedCity(null)
     setZoom(6)
     setLineCoord([]);
     setContainersList(containerlist?.map(el => {
@@ -1433,7 +1434,10 @@ export default function Index() {
 
       }
     }))
-
+    dispatch(setAllFilter({ searchValue: 'Israel', searchMode: 'country' }))
+    dispatch(
+      filterDestinationStart()
+    )
     dispatch(filterStart())
   }
   return (
