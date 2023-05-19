@@ -186,7 +186,7 @@ function SummaryWorkpanReport() {
             </TableRow>
           </TableHead>
           <TableBody>
-            {summaryWorkplanReport && summaryWorkplanReport.slice(0, 1).map((row, index) => {
+            {summaryWorkplanReport && summaryWorkplanReport.map((row, index) => {
               return (
                 <TableRow
                   hover
