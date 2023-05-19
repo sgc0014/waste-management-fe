@@ -31,7 +31,7 @@ const StyledFormControlLabel = styled((props) => {
 
 function DetailedWorkpanReport() {
   const dispatch = useDispatch()
-  const { detailed: { detailedWorkplanReport, totalCount } } = useSelector(state => state.workplanReducer)
+  const { detailed: { detailedWorkplanReport, totalCount }, executedData } = useSelector(state => state.workplanReducer)
 
 
   const [page, setPage] = React.useState(1);
@@ -83,6 +83,30 @@ function DetailedWorkpanReport() {
 
 
     },
+
+    {
+      id: 'CONTAINER_NAME',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: ('CONTAINER_NAME'),
+      visible: true,
+      sortKey: 'CONTAINER_NAME'
+
+
+    },
+
+    {
+      id: 'CONTAINER_ORDER_ID',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: ('CONTAINER ORDER PICKUP'),
+      visible: true,
+      sortKey: 'CONTAINER_ORDER_ID'
+
+
+    },
     {
       id: 'CONTAINER_ID',
       numeric: false,
@@ -114,6 +138,17 @@ function DetailedWorkpanReport() {
       label: ('DRIVER_REPORT'),
       visible: true,
       sortKey: 'DRIVER_REPORT'
+
+
+    },
+    {
+      id: 'WORKPLAN_EXECUTED_DATE',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('WORKPLAN_EXECUTED_DATE'),
+      visible: true,
+      sortKey: 'WORKPLAN_EXECUTED_DATE'
 
 
     },
@@ -271,8 +306,13 @@ function DetailedWorkpanReport() {
                   hover
                 >
                   {headCells.map(head => (
-                    <TableCell>
-                      <StyledTypo1 >{row[head?.id] ?? '-'}</StyledTypo1></TableCell>
+                    head?.id === 'WORKPLAN_EXECUTED_DATE' ?
+
+                      <TableCell>
+                        <StyledTypo1 >{executedData?.EXECUTION_DATE ?? '-'}</StyledTypo1></TableCell>
+                      :
+                      <TableCell>
+                        <StyledTypo1 >{row[head?.id] ?? '-'}</StyledTypo1></TableCell>
 
                   ))}
                 </TableRow>
