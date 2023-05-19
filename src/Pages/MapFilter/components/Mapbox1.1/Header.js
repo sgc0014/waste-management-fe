@@ -268,6 +268,7 @@ export const MapFilter = ({
       return
     }
     setOpen(null)
+    setValue(1)
   }
 
   const [value, setValue] = useState(1)
@@ -804,6 +805,7 @@ export const ContainerFilter = ({
     if (event && event?.target?.localName === 'body') {
       return
     }
+
     setOpen(null)
   }
 
@@ -841,7 +843,7 @@ export const ContainerFilter = ({
 
   const [allList, setAllList] = useState([])
 
-  // useEffect(() => {
+ // useEffect(() => {
   //   setAllList([
   //     ...cityData?.map(el => {
   //       return {
