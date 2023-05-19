@@ -134,7 +134,7 @@ const WorkplanListTable = ({ data, city, page, total, type, search, setSearch, w
           } />
         </FormGroup> */}
       </Box>
-      <Box maxHeight={'400px'} sx={{ overflowX: 'auto' }}>
+      <Box maxHeight={'700px'} sx={{ overflowX: 'auto' }}>
         <Table>
           <TableHead>
             <TableRow>
