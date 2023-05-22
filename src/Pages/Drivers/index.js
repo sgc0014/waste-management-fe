@@ -203,7 +203,7 @@ function Drivers(props) {
       return;
     }
     let setPasswordPayload = {
-      user_id: DriverID,
+      user_email: singleDriver?.email,
       password: password,
       confirm_password: cnfpassword
     };
@@ -1753,7 +1753,7 @@ function Drivers(props) {
                   {translate('Cancel')}
                 </Button>
               </div>
-              <div className="model-footer-right">
+              {/* <div className="model-footer-right">
                 <Button
                   variant=""
                   className="btn-outline"
@@ -1761,7 +1761,7 @@ function Drivers(props) {
                 >
                   {translate('Reset_Password')}
                 </Button>
-              </div>
+              </div> */}
             </Modal.Footer>
           </Modal>
         )}
