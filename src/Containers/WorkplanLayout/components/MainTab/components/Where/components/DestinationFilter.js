@@ -183,13 +183,13 @@ function DestinationFilter({
     }
   }, [selectedWorkplan])
 
-  console.log("editWorkplan===>", selectedWorkplan, newWorkplanMode)
+  console.log("favoriteMode===>", favoriteMode, selectedWorkplan,)
   return (
     <Grid container spacing={1}>
       {selectedWorkplan ?
         (
           <Fragment>
-            <EditWorkplan setFavoriteMode={setFavoriteMode} setActiveTab={setActiveTab} />
+            <EditWorkplan setFavoriteMode={setFavoriteMode} setActiveTab={setActiveTab} setNewWorkplanMode={setNewWorkplanMode} />
           </Fragment>
         )
 

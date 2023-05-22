@@ -77,11 +77,12 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
 
   const handleSaveWorkplan = (type = 'workplan') => {
     dispatch(saveWorkplanSave(null, (data) => {
-      if (!selectedWorkplan&&( is_active && ((drivers && drivers.length) || (assignedVechile && assignedVechile.length)))) {
+      console.log('selectedWorkplan', selectedWorkplan, drivers, vehicles)
+      if (!selectedWorkplan && (is_active && ((drivers && drivers.length) || (vehicles && vehicles.length)))) {
         dispatch(
           assignWorkplanSave(
             {
-              drivers: drivers.map(el => el?.id), assignedVechile: vehicles, id: data?.id,
+              drivers: drivers && drivers.map(el => el?.id), assignedVechile: vehicles, id: data?.id,
               driver: drivers && !!drivers.length ? drivers[0]?.id : undefined,
               vechile: vehicles && !!vehicles.length ? vehicles[0] : undefined,
             },
@@ -233,7 +234,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
                   Cancel
                 </Typography1>
               </FavoriteButton>
-              <Assign saveWorkplan previewScreen hideBtn customPopper={{ zIndex: 1300 }} />
+              <Assign saveWorkplan={newWorkplanMode} previewScreen={newWorkplanMode} hideBtn={newWorkplanMode} customPopper={{ zIndex: 1300 }} />
               <SaveWorkplanModal selectedWorkplan={selectedWorkplan} handleSaveWorkplan={handleSaveWorkplan} open={openFavModal} setOpen={setOpenFavModal} />
 
               <FavoriteButton
