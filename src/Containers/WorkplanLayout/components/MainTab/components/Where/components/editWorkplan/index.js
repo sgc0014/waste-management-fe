@@ -3,7 +3,7 @@ import { Box, Button, Grid, IconButton, Typography, styled } from '@mui/material
 import moment from 'moment'
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { executeWorkplanSave, resetWorkplanFilter, saveWorkplanSave, setWorkplanAllFilter } from '../../../../../../../../Redux/Action/workplanAction'
+import { assignWorkplanSave, executeWorkplanSave, resetWorkplanFilter, saveWorkplanSave, setWorkplanAllFilter } from '../../../../../../../../Redux/Action/workplanAction'
 import StarSvg from '../../../../../../../../assets/images/editWorkplan/user.svg'
 import marker from '../../../../../../../../assets/images/editWorkplan/marker.svg'
 import start from '../../../../../../../../assets/images/editWorkplan/start.svg'
@@ -45,7 +45,7 @@ const Typography2 = styled(Typography, {
 }));
 
 function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavoriteMode }) {
-  const { selectedWorkplan, start_date, name, workplanList, selectedCity, selectedZone, selectedLocation, is_active, drivers, driver, vehicles, vehicle } = useSelector(state => state.workplanReducer)
+  const { selectedWorkplan, start_date, name, workplanList, selectedCity, selectedZone, selectedLocation, is_active, drivers, driver, vehicles, vehicle, assignedVechile } = useSelector(state => state.workplanReducer)
 
 
 
@@ -115,23 +115,16 @@ function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavor
       dispatch(setWorkplanAllFilter({
         selectedWorkplan: null
       }))
-      if (!isEmpty(workplanList)) {
-        setFavoriteMode(true)
-        setNewWorkplanMode(false)
-      } else {
-        setNewWorkplanMode(true)
+      setFavoriteMode(true)
+      setNewWorkplanMode(false)
 
-      }
 
     } else {
-      if (!isEmpty(workplanList)) {
-        setFavoriteMode(true)
-        setNewWorkplanMode(false)
-      } else {
-        setNewWorkplanMode(false)
-        
+      setFavoriteMode(true)
+      setNewWorkplanMode(false)
 
-      }
+
+
     }
 
     setTimeout(() => {
@@ -168,8 +161,23 @@ function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavor
     }))
   }
 
+
   const handleSaveWorkplan = (type = 'workplan') => {
-    dispatch(saveWorkplanSave(null, () => {
+    dispatch(saveWorkplanSave(null, (data) => {
+      if (!selectedWorkplan && (is_active && ((drivers && drivers.length) || (assignedVechile && assignedVechile.length)))) {
+        dispatch(
+          assignWorkplanSave(
+            {
+              drivers: drivers.map(el => el?.id), assignedVechile: vehicles, id: data?.id,
+              driver: drivers && !!drivers.length ? drivers[0]?.id : undefined,
+              vechile: vehicles && !!vehicles.length ? vehicles[0] : undefined,
+            },
+            is_active,
+
+          )
+        );
+      }
+
       toast.success(
         selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
       );
@@ -211,7 +219,7 @@ function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavor
       </Box>
     )
   }
-
+  console.log('vehicles', vehicles)
   const getAssignedTo = () => {
     if (is_active === 'driver') {
       return drivers
@@ -222,10 +230,10 @@ function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavor
           .join(', ')
         : 'Not Assigned currently.';
     }
-    return vehicles
+    return vehicles && vehicles.length
       ? vehicles
         .map((el) => {
-          return `${el?.licence_plate}`;
+          return `${el?.licence_plate ?? el}`;
         })
         .join(', ')
       : 'Not Assigned currently.';
