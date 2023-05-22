@@ -77,7 +77,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
 
   const handleSaveWorkplan = (type = 'workplan') => {
     dispatch(saveWorkplanSave(null, (data) => {
-      if (is_active && ((drivers && drivers.length) || (assignedVechile && assignedVechile.length))) {
+      if (!selectedWorkplan&&( is_active && ((drivers && drivers.length) || (assignedVechile && assignedVechile.length)))) {
         dispatch(
           assignWorkplanSave(
             {

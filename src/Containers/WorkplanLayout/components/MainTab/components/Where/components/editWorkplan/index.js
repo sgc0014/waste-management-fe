@@ -115,7 +115,13 @@ function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavor
       dispatch(setWorkplanAllFilter({
         selectedWorkplan: null
       }))
-      setNewWorkplanMode(false)
+      if (!isEmpty(workplanList)) {
+        setFavoriteMode(true)
+        setNewWorkplanMode(false)
+      } else {
+        setNewWorkplanMode(true)
+
+      }
 
     } else {
       if (!isEmpty(workplanList)) {
@@ -123,6 +129,7 @@ function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavor
         setNewWorkplanMode(false)
       } else {
         setNewWorkplanMode(false)
+        
 
       }
     }
