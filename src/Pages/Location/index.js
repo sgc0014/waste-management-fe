@@ -833,8 +833,7 @@ function Location() {
                                     ) : (
                                       ''
                                     )}
-                                    {AuthData?.user_id === data.created_by.id &&
-                                    CheckIsItAccessible(
+                                    {CheckIsItAccessible(
                                       'change',
                                       'location'
                                     ) ? (
@@ -851,25 +850,31 @@ function Location() {
                                     ) : (
                                       ''
                                     )}
-                                    {AuthData?.user_id === data.created_by.id &&
-                                    CheckIsItAccessible(
-                                      'delete',
-                                      'location'
-                                    ) ? (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() => {
-                                          setLocationDetailsForDelete(data);
-                                          setVisibilityDeleteLocationModel(
-                                            true
-                                          );
-                                        }}
-                                      >
-                                        {translate('Delete')}
-                                      </Dropdown.Item>
-                                    ) : (
-                                      ''
-                                    )}
+                                    {(AuthData?.role === 'admin' &&
+                                      CheckIsItAccessible(
+                                        'delete',
+                                        'location'
+                                      )) ||
+                                      ((AuthData?.role === 'customer' ||
+                                        AuthData?.role ===
+                                          'service_provider') &&
+                                        AuthData?.user_id ===
+                                          data?.created_by?.id &&
+                                        CheckIsItAccessible(
+                                          'delete',
+                                          'location'
+                                        ) && (
+                                          <Dropdown.Item
+                                            onClick={() => {
+                                              setLocationDetailsForDelete(data);
+                                              setVisibilityDeleteLocationModel(
+                                                true
+                                              );
+                                            }}
+                                          >
+                                            {translate('Delete')}
+                                          </Dropdown.Item>
+                                        ))}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>

@@ -1296,28 +1296,37 @@ function Drivers(props) {
                                         {translate('View')}
                                       </Dropdown.Item>
                                     )}
-                                    {CheckIsItAccessible('edit', 'driver') &&
-                                      AuthData?.user_id ===
-                                        data?.created_by?.id && (
-                                        <Dropdown.Item
-                                          onClick={() => {
-                                            EditViewGroup('edit', data.id);
-                                          }}
-                                        >
-                                          {translate('Edit')}
-                                        </Dropdown.Item>
-                                      )}
-                                    {CheckIsItAccessible('delete', 'driver') &&
-                                      AuthData?.user_id ===
-                                        data?.created_by?.id && (
-                                        <Dropdown.Item
-                                          onClick={() => {
-                                            EditViewGroup('delete', data.id);
-                                          }}
-                                        >
-                                          {translate('Delete')}
-                                        </Dropdown.Item>
-                                      )}
+                                    {CheckIsItAccessible('edit', 'driver') && (
+                                      <Dropdown.Item
+                                        onClick={() => {
+                                          EditViewGroup('edit', data.id);
+                                        }}
+                                      >
+                                        {translate('Edit')}
+                                      </Dropdown.Item>
+                                    )}
+                                    {(AuthData?.role === 'admin' &&
+                                      CheckIsItAccessible(
+                                        'delete',
+                                        'driver'
+                                      )) ||
+                                      ((AuthData?.role === 'customer' ||
+                                        AuthData?.role ===
+                                          'service_provider') &&
+                                        AuthData?.user_id ===
+                                          data?.created_by?.id &&
+                                        CheckIsItAccessible(
+                                          'delete',
+                                          'driver'
+                                        ) && (
+                                          <Dropdown.Item
+                                            onClick={() => {
+                                              EditViewGroup('delete', data.id);
+                                            }}
+                                          >
+                                            {translate('Delete')}
+                                          </Dropdown.Item>
+                                        ))}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
