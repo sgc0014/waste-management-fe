@@ -301,6 +301,16 @@ const workplanReducer = (state = initialState, action) => {
       return {
         ...state,
         loading: false,
+        selectedWorkplan:
+          state.selectedWorkplan &&
+            state.selectedWorkplan.id === action?.payload.id
+            ? {
+              ...state.selectedWorkplan,
+              last_schedule_date: action?.payload.last_schedule_date,
+              next_schedule_date: action?.payload.next_schedule_date,
+
+            }
+            : null,
 
       };
     case FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS:
