@@ -48,7 +48,7 @@ function SummaryWorkpanReport() {
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: ('CITY'),
+      label: ('WORKPLAN_POLYGON'),
       visible: true,
       sortKey: 'CITY'
     },
