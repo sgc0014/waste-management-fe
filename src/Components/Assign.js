@@ -47,7 +47,7 @@ const Typo5 = styled(Typography, {
   fontWeight: 400,
   lineHeight: '18.75px'
 }));
-function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hideBtn = false }) {
+function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hideBtn = false, preSelectedWorkplan }) {
   const dispatch = useDispatch();
   const {
     is_active,
@@ -103,7 +103,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
       }))
       return
     } else {
-      const selected = selectedWorkplan
+      const selected = preSelectedWorkplan ?? selectedWorkplan
       const driverIds = drivers && drivers.map(el => el?.id)
       const oldDriverIds = selected?.drivers && selected?.drivers.map(el => el?.id)
       const newDriverIds = difference(oldDriverIds, driverIds)
@@ -113,7 +113,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
         dispatch(
           assignWorkplanSave(
             {
-              drivers: drivers && drivers.map(el => el?.id), assignedVechile: vehicles, id: selectedWorkplan?.id,
+              drivers: drivers && drivers.map(el => el?.id), assignedVechile: vehicles, id: preSelectedWorkplan?.id ?? selectedWorkplan?.id,
               driver: drivers && !!drivers.length ? drivers[0]?.id : undefined,
               vechile: vehicles && !!vehicles.length ? vehicles[0] : undefined,
               removeDriverIds: newDriverIds,

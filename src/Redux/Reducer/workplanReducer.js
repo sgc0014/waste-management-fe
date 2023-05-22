@@ -298,6 +298,18 @@ const workplanReducer = (state = initialState, action) => {
       };
 
     case EXECUTE_WORKPLAN_SUCCESS:
+      updatedWorkplan = state.workplanList;
+      updatedWorkplan = updatedWorkplan.map((elem) => {
+        if (elem?.id === action?.payload?.id) {
+          return {
+            ...elem,
+            last_schedule_date: action?.payload.last_schedule_date,
+            next_schedule_date: action?.payload.next_schedule_date,
+
+          };
+        }
+        return elem;
+      });
       return {
         ...state,
         loading: false,

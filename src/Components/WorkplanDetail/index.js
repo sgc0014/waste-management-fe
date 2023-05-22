@@ -65,6 +65,7 @@ function SimpleDialog(props) {
 
           <Preview onClose={onClose} selectedWorkplan={open} />
         </Grid>
+
       </Card>
     </Dialog>
   );
