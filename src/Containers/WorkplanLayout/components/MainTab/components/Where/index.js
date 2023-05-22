@@ -76,7 +76,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
   const [favoriteMode, setFavoriteMode] = useState(false);
 
   const handleSaveWorkplan = (type = 'workplan') => {
-    dispatch(saveWorkplanSave(() => {
+    dispatch(saveWorkplanSave(null,() => {
       toast.success(
         selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
       );
@@ -189,7 +189,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
             p={'22px 24px'}
             sx={{ borderRadius: '30px' }}
             boxShadow={'0px 4px 6px rgba(0, 0, 0, 0.08)'}
-            width={((selectedWorkplan)) ? '1400px' : '577px'}
+            width={((selectedWorkplan) || newWorkplanMode) ? '1400px' : '577px'}
 
 
           >
@@ -208,7 +208,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
               newWorkplanMode={newWorkplanMode} setNewWorkplanMode={setNewWorkplanMode}
 
             />
-            {selectedWorkplan && <Box display={'flex'} gap={'10px'} alignItems={'center'} p={'10px 0'} justifyContent={'flex-end'}>
+            {(selectedWorkplan || newWorkplanMode) && <Box display={'flex'} gap={'10px'} alignItems={'center'} p={'10px 0'} justifyContent={'flex-end'}>
               <FavoriteButton
                 id={'cancel'}
                 onClick={deselectWorkplan}
@@ -219,7 +219,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
                   Cancel
                 </Typography1>
               </FavoriteButton>
-              <Assign customPopper={{ zIndex: 1300 }} />
+              <Assign saveWorkplan previewScreen hideBtn customPopper={{ zIndex: 1300 }} />
               <SaveWorkplanModal selectedWorkplan={selectedWorkplan} handleSaveWorkplan={handleSaveWorkplan} open={openFavModal} setOpen={setOpenFavModal} />
 
               <FavoriteButton
@@ -241,7 +241,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
               </FavoriteButton>
 
 
-              <Execute />
+              {selectedWorkplan && <Execute />}
 
             </Box>}
 

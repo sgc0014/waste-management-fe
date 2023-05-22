@@ -83,7 +83,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
     if (saveWorkplan) {
 
 
-      dispatch(saveWorkplanSave((data) => {
+      dispatch(saveWorkplanSave(null,(data) => {
         console.log('testt==>', data)
         dispatch(
           assignWorkplanSave(

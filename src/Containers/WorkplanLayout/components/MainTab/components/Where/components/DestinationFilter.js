@@ -195,40 +195,26 @@ function DestinationFilter({
     }
   }, [selectedWorkplan])
 
-  console.log("editWorkplan===>", editWorkplan)
+  console.log("editWorkplan===>", selectedWorkplan, newWorkplanMode)
   return (
     <Grid container spacing={1}>
       {selectedWorkplan ?
         (
           <Fragment>
-            <EditWorkplan setActiveTab={setActiveTab} />
+            <EditWorkplan setFavoriteMode={setFavoriteMode} setActiveTab={setActiveTab} />
           </Fragment>
         )
 
         :
         newWorkplanMode ?
-          <Fade direction='right' in={newWorkplanMode}>
+          <>
 
-            <Grid
-              item
-              xs={12}
-              sx={{
-                borderRight: '1px solid #EBEBEB',
-                paddingRight: '15px',
-                maxHeight: newWorkplanMode ? '400px' : 0,
-                overflow: 'auto'
-              }}
-            >
-              {
-                <>
-                  <Box mb={'-25px'}>
-                    <Button onClick={() => setNewWorkplanMode(false)}>Back</Button>
-                  </Box>
-                  <WhereSection />
-                </>
-              }
-            </Grid>
-          </Fade>
+
+
+            <EditWorkplan setFavoriteMode={setFavoriteMode} setActiveTab={setActiveTab} setNewWorkplanMode={setNewWorkplanMode} />
+
+
+          </>
           :
 
           favoriteMode ? (
@@ -255,7 +241,8 @@ function DestinationFilter({
                   xs={12}
 
                 >
-                  <WhereSection />
+                  <EditWorkplan setFavoriteMode={setFavoriteMode} setActiveTab={setActiveTab} setNewWorkplanMode={setNewWorkplanMode} />
+
                 </Grid>
 
               </Fragment>
