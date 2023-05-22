@@ -1305,29 +1305,19 @@ function Drivers(props) {
                                         {translate('Edit')}
                                       </Dropdown.Item>
                                     )}
-                                    {((AuthData?.role === 'admin' ||
-                                      AuthData?.role === 'serviceProvider' ||
-                                      AuthData?.role ===
-                                        'serviceProviderAdmin') &&
-                                      CheckIsItAccessible(
-                                        'delete',
-                                        'driver'
-                                      )) ||
-                                      (AuthData?.role === 'customer' &&
-                                        AuthData?.user_id ===
-                                          data?.created_by?.id &&
-                                        CheckIsItAccessible(
-                                          'delete',
-                                          'driver'
-                                        ) && (
-                                          <Dropdown.Item
-                                            onClick={() => {
-                                              EditViewGroup('delete', data.id);
-                                            }}
-                                          >
-                                            {translate('Delete')}
-                                          </Dropdown.Item>
-                                        ))}
+                                    {AuthData?.user_id ===
+                                      data?.created_by?.id &&
+                                    CheckIsItAccessible('delete', 'driver') ? (
+                                      <Dropdown.Item
+                                        onClick={() => {
+                                          EditViewGroup('delete', data.id);
+                                        }}
+                                      >
+                                        {translate('Delete')}
+                                      </Dropdown.Item>
+                                    ) : (
+                                      ''
+                                    )}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
