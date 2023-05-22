@@ -11,6 +11,7 @@ import offlineContainer from '../../../../assets/images/offlineContainer.svg';
 import onlineContainer from '../../../../assets/images/onlineContainer.svg';
 import FilterHeader from './FilterHeader';
 import { debounce } from 'lodash';
+import moment from 'moment';
 
 
 export default function WorkplanList() {
@@ -62,6 +63,62 @@ const WorkplanListTable = ({ data, city, page, total, type, search, setSearch, w
     : true
   )
   const handleClickWorkplan = (data) => {
+    dispatch(setAllFilter({
+      selectedWorkplan: data,
+      resetWorkplan: data
+    }))
+    const finalDayWeekMonth = data?.day_week_month && !!data?.day_week_month.length ?
+      JSON.parse(data?.day_week_month).map(el => {
+        // "'Sunday'" => 'Sunday'
+        return el.replace(/^'|'$/g, "");
+
+      }) : ['Sunday']
+    dispatch(setAllFilter({
+
+      selectedWorkplan: {
+        ...data,
+        selectedCity: (data?.city_list ? data?.city_list.split(',') : []) ?? [],
+        selectedZone: (data?.zone_list
+          ? data?.zone_list
+            .split(',') : []) ?? [],
+        selectedLocation: (data?.location_list ? data?.location_list.split(',') : []) ?? [],
+        selectedContainers: (data?.container_id ? data?.container_id.split(',') : []) ?? [],
+        selectedVehicle: (data?.selectedVehicle ? data?.selectedVehicle.split(',') : []) ?? [],
+        "start_date": data?.start_date.split('T')[0] ?? moment().format('YYYY-MM-DD'),
+        "start_time": {
+          hours: data.start_time?.split('T')[1]?.split(':')[0] ?? '12',
+          minutes: data.start_time?.split('T')[1]?.split(':')[1] ?? '00',
+          type: data.start_time_type ?? 'am',
+
+        },
+        "repeat": data?.repeat ?? 'daily',
+        "period": data?.period ?? 3,
+        "day_week_month": finalDayWeekMonth ?? ['Sunday'],
+        "containers_quote": (data?.containers_quote ? Number(data?.containers_quote) : 0) ?? 0,
+        "name": data?.name ?? 'Workplan ',
+        "type": data?.type ?? "container",
+        "lifts_quote": (data?.lifts_quote ? Number(data?.lifts_quote) : 0) ?? 0,
+        "bins_quote": (data?.bins_quote ? Number(data?.bins_quote) : 0) ?? 0,
+        "disposal_city": (data?.disposal_city ? data?.disposal_city.split(',') : []) ?? [],
+        "disposal_vehicle": (data?.disposal_vehicle ? data?.disposal_vehicle.split(',') : []) ?? [],
+        "disposal_zone": (data?.disposal_zone
+          ? data?.disposal_zone
+            .split(',') : []) ?? [],
+        "driver": data?.driver_id ?? null,
+        "activeDriver": data?.driver ?? null,
+        "drivers": data?.drivers ?? null,
+        "vehicles": (data?.vehicles && data?.vehicles.map(el => el?.licence_plate)) ?? null,
+        "assignedVechile": data?.vehicles ?? null,
+        driversData: data?.drivers,
+        custom_full_alarm: (data?.custom_full_alarm && data?.custom_full_alarm) ? Number(data?.custom_full_alarm) : null,
+        "container_alarm": (data?.container_alarm ? data?.container_alarm.split(',').map(el => {
+          //" 'test' " ==> 'test'
+          return el.replace(/^'|'$/g, "");
+        }) : ['FULL_ALARM']) ?? "Offline"
+
+
+      }
+    }))
     setOpenDialog(data)
   }
 

@@ -86,6 +86,7 @@ const initialState = {
   searchValue: 'Isreal',
   workplanSearchType:'All',
   workplanSearchValue:'',
+  selectedWorkplan:null
   
 };
 
