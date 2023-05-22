@@ -1,6 +1,6 @@
 import { DeleteOutline } from '@mui/icons-material';
 import LocationOnIcon from '@mui/icons-material/LocationOn';
-import { Box, Divider, styled } from '@mui/material';
+import { Box, Divider, Grid, styled } from '@mui/material';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
 import Typography from '@mui/material/Typography';
@@ -8,7 +8,9 @@ import moment from 'moment-timezone';
 import PropTypes from 'prop-types';
 import * as React from 'react';
 import { Card } from 'react-bootstrap';
-import Preview from './previewWorkplan';
+import Preview from './editWorkplan';
+import { useDispatch } from 'react-redux';
+import { setAllFilter } from '../../Redux/Action/mapAction';
 
 
 
@@ -54,9 +56,15 @@ function SimpleDialog(props) {
 
 
   return (
-    <Dialog components={'card'} onClose={onClose} open={open}>
-      <Card>
-        <Preview selectedWorkplan={open}  />
+    <Dialog components={'card'} PaperProps={{
+      style: { maxWidth: '1300px' }
+    }} onClose={onClose} open={open}>
+      <Card style={{ maxWidth: '1300px' }}>
+        <Grid container spacing={1}>
+
+
+          <Preview onClose={onClose} selectedWorkplan={open} />
+        </Grid>
       </Card>
     </Dialog>
   );
@@ -70,6 +78,7 @@ SimpleDialog.propTypes = {
 
 export default function Detail({ openDialog, setOpenDialog, noBtn = false }) {
   const [open, setOpen] = React.useState(false);
+  const dispatch = useDispatch()
 
   React.useEffect(() => {
     if (setOpenDialog) {
@@ -83,9 +92,11 @@ export default function Detail({ openDialog, setOpenDialog, noBtn = false }) {
   };
 
   const handleClose = (value) => {
-    setOpen(false);
+    setOpen(null);
     setOpenDialog && setOpenDialog(false)
+
   };
+  console.log(open)
 
   return (
     <div>

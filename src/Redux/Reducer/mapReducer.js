@@ -85,7 +85,9 @@ const initialState = {
   searchMode: 'country',
   searchValue: 'Isreal',
   workplanSearchType:'All',
-  workplanSearchValue:''
+  workplanSearchValue:'',
+  selectedWorkplan:null
+  
 };
 
 const mapReducer = (state = initialState, action) => {

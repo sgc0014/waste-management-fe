@@ -198,7 +198,7 @@ function DestinationFilter({
   console.log("editWorkplan===>", editWorkplan)
   return (
     <Grid container spacing={1}>
-      {editWorkplan ?
+      {selectedWorkplan ?
         (
           <Fragment>
             <EditWorkplan setActiveTab={setActiveTab} />
@@ -243,36 +243,6 @@ function DestinationFilter({
               >
                 <FavoriteSection toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
               </Grid>
-              {selectedWorkplan ?
-                <Grid
-                  item
-                  xs={6}
-                  sx={{
-                    borderRight: '1px solid #EBEBEB',
-                    paddingRight: '15px',
-                    overflow: 'auto'
-                  }}
-                >
-                  <Preview toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
-                </Grid>
-                :
-                <>
-
-                  <Grid
-                    item
-                    xs={6}
-                    sx={{
-                      borderRight: '1px solid #EBEBEB',
-                      paddingRight: '15px',
-                      maxHeight: newWorkplanMode ? '400px' : 0,
-                      overflow: 'auto'
-                    }}
-                  >
-                    <Preview toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
-
-                  </Grid>
-                </>
-              }
 
 
             </Fragment>
@@ -325,7 +295,6 @@ const FavoriteSection = ({ setActiveTab, toggleExpand }) => {
 
       dispatch(setWorkplanAllFilter({
         showWorkplanRoute: false,
-        editWorkplan: null,
         previewWorkplan: false,
         isCompareMode: false
 
@@ -337,7 +306,6 @@ const FavoriteSection = ({ setActiveTab, toggleExpand }) => {
 
       dispatch(setWorkplanAllFilter({
         showWorkplanRoute: true,
-        editWorkplan: null,
         previewWorkplan: false,
         isCompareMode: false
 
@@ -519,20 +487,7 @@ const WorkplanSection = ({ workplan,
 
                 <Typography4 color={checkIfSelected(workplan) ? 'success.main' : 'black'}>{workplan?.name ?? 'Workplan'} </Typography4>
               </Box>
-              <Box display={'flex'} alignItems={'center'} gap={'15px'}>
 
-                <IconButton disableRipple sx={{ padding: 0 }}
-                  onClick={() => editFavorite(workplan, 'edit')}
-
-
-                >
-
-                  <Edit fontSize="small" sx={{ fill: 'black', width: '14px', height: '14px', position: 'relative', }} />
-
-                </IconButton>
-
-
-              </Box>
 
             </Box>
             <Typography4
@@ -554,11 +509,11 @@ const WorkplanSection = ({ workplan,
         </Box>
 
       </Box>
-      {checkIfSelected(workplan) && <Button
+      {/* {checkIfSelected(workplan) && <Button
         id={'assign'}
         onClick={handleClickAssign} variant="outlined" color='info' sx={{ borderRadius: '6px', minWidth: '150px', justifyContent: 'space-between' }} endIcon={<KeyboardArrowDown />} startIcon={<img src={clockSvg} alt={'clock'} />}>
         Vehicle
-      </Button>}
+      </Button>} */}
       <ClickAwayListener onClickAway={clickAwayHandler}>
 
         <Popper sx={{ zIndex: 1300, boxShadow: 'none' }} id={id} open={open} placement="bottom-start" anchorEl={anchorEl}>

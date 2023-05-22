@@ -29,7 +29,7 @@ function CustomSelect({
   selected,
   title,
   handleClickRemove,
-  limit = 3,
+  limit = 2,
   singleSelect = false,
   nestedOptions = false,
   previewMode = false
@@ -41,7 +41,7 @@ function CustomSelect({
     <div style={{ width: '100%' }}>
       <Box>
         <Box display={'flex'} alignItems={'center'} >
-          <Typography sx={{ color: theme => theme.palette.grey4.main }} fontSize={'medium'}>
+          <Typography sx={{ color: 'black' }} fontSize={'medium'}>
 
             {title ?? 'City'} <span style={{ fontSize: '12px' }}>{`(${selected ? selected.length : '0'} Selected)`}</span>
           </Typography>
@@ -51,7 +51,7 @@ function CustomSelect({
         <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}`, width: '100%' }} p={1} mb={'10px'} borderRadius={'7px'} >
           <Box display={'flex'} alignItems={'center'} gap={'7px'}>
             {selected?.slice(0, limit).map(head => (
-              <Box maxWidth={'94px'} overflow={'hidden'} textOverflow={'ellipsis'} display={'flex'} alignItems={'center'} gap={'20px'} sx={{ background: theme => theme.palette.grey10.main, padding: '3px 10px' }} >
+              <Box maxWidth={'78px'} overflow={'hidden'} textOverflow={'ellipsis'} display={'flex'} alignItems={'center'} gap={'20px'} sx={{ background: theme => theme.palette.grey10.main, padding: '3px 10px' }} >
                 <Tooltip title={head}>
                   <Box>
                     <Typography fontSize={'small'} sx={{ color: theme => theme.palette.grey4.main }}>{head?.slice(0, 4)}{head.length > 4 ? '...' : ''}</Typography>
