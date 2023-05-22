@@ -70,7 +70,7 @@ function MainTab({ toggleExpand, expand,
   const id = canBeOpen ? 'transition-popper' : undefined;
 
   const handleSaveWorkplan = (type = 'workplan') => {
-    dispatch(saveWorkplanSave(null,() => {
+    dispatch(saveWorkplanSave(null, () => {
       toast.success(type === 'workplan' ?
         selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
         :
@@ -126,7 +126,7 @@ function MainTab({ toggleExpand, expand,
                   setNewWorkplanMode(prev => !prev)
                 }} variant={'contained'}
                 disabled={!selectedWorkplan && !newWorkplanMode ? false : true}
-                sx={{ borderRadius: '100px', opacity: !selectedWorkplan && !newWorkplanMode  ? 1 : 0 }}
+                sx={{ borderRadius: '100px', opacity: !selectedWorkplan && !newWorkplanMode ? 1 : 0 }}
                 color={'info'}>
                 <span style={{ paddingRight: '5px' }}>+</span>
                 New workplan
@@ -148,6 +148,7 @@ function MainTab({ toggleExpand, expand,
               setStateIsDynamicDate={setStateIsDynamicDate} stateIsDynamicDate={stateIsDynamicDate}
               stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
               stateSelectedLocation={stateSelectedLocation} setSelectedLocation={setSelectedLocation}
+              setNewWorkplanMode={setNewWorkplanMode}
 
 
             />
