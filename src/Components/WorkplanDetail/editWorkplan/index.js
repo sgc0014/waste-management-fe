@@ -530,7 +530,7 @@ export const What = () => {
                 </Typography>
                 <Box display={"flex"} alignItems={'center'} gap={"8px"}>
                   <Box display={"flex"} alignItems={'center'} gap={"4px"}>
-                    <IconButton
+                    {/* <IconButton
                       disabled={bins_quote === vechiles.length}
 
                       onClick={() => {
@@ -545,9 +545,9 @@ export const What = () => {
                       }}
                     >
                       <Add />
-                    </IconButton>
+                    </IconButton> */}
                     {bins_quote}
-                    <IconButton
+                    {/* <IconButton
                       onClick={() => {
                         if (bins_quote > 0) {
                           dispatch(setWorkplanAllFilter({
@@ -563,9 +563,9 @@ export const What = () => {
                       }}
                     >
                       <Remove />
-                    </IconButton>
+                    </IconButton> */}
                   </Box>
-                  <img src={reset} alt='img'
+                  {/* <img src={reset} alt='img'
                     style={{ cursor: 'pointer' }}
 
                     onClick={() => {
@@ -573,7 +573,7 @@ export const What = () => {
                         bins_quote: Number(resetWorkplan?.bins_quote)
                       }))
 
-                    }} />
+                    }} /> */}
 
                 </Box>
               </Box>
@@ -587,7 +587,7 @@ export const What = () => {
                 </Typography>
                 <Box display={"flex"} alignItems={'center'} gap={"8px"}>
                   <Box display={"flex"} alignItems={'center'} gap={"4px"}>
-                    <IconButton
+                    {/* <IconButton
                       disabled={containers_quote === containers.length || selectedContainers.length === containers_quote}
                       onClick={() => {
                         dispatch(setWorkplanAllFilter({
@@ -602,9 +602,9 @@ export const What = () => {
                       }}
                     >
                       <Add />
-                    </IconButton>
+                    </IconButton> */}
                     {containers_quote}
-                    <IconButton
+                    {/* <IconButton
                       onClick={() => {
                         if (containers_quote > 0) {
                           dispatch(setWorkplanAllFilter({
@@ -620,12 +620,12 @@ export const What = () => {
                       }}
                     >
                       <Remove />
-                    </IconButton>
+                    </IconButton> */}
                   </Box>
 
 
                 </Box>
-                <img src={reset} alt='img'
+                {/* <img src={reset} alt='img'
                   style={{ cursor: 'pointer' }}
 
                   onClick={() => {
@@ -633,7 +633,7 @@ export const What = () => {
                       containers_quote: Number(resetWorkplan?.containers_quote)
                     }))
 
-                  }} />
+                  }} /> */}
               </Box>
             </Box>}
 
@@ -654,7 +654,7 @@ export const What = () => {
               </Typography>
               <Box display={"flex"} alignItems={'center'} gap={"8px"}>
                 <Box display={"flex"} alignItems={'center'} gap={"4px"}>
-                  <IconButton
+                  {/* <IconButton
                     onClick={() => {
                       dispatch(setWorkplanAllFilter({
                         bestRoute: true
@@ -684,9 +684,9 @@ export const What = () => {
                     }}
                   >
                     <Remove />
-                  </IconButton>
+                  </IconButton> */}
                 </Box>
-                <img src={reset} alt='img'
+                {/* <img src={reset} alt='img'
                   style={{ cursor: 'pointer' }}
                   onClick={() => {
                     dispatch(setWorkplanAllFilter({
@@ -694,7 +694,7 @@ export const What = () => {
                     }))
 
                   }}
-                />
+                /> */}
 
               </Box>
             </Box>
