@@ -15,14 +15,30 @@ import nextExec from '../../../assets/images/editWorkplan/nextExec.svg'
 import reset from '../../../assets/images/editWorkplan/reset.svg'
 import CustomAccordion from './components/CustomAccordion'
 
-import { Add, Remove } from '@mui/icons-material'
+import { Add, FavoriteBorder, FavoriteOutlined, Remove } from '@mui/icons-material'
 import { toast } from 'react-toastify'
 import CalendarComponent from '../../Calendar'
 import CustomSelect from '../../CustomSelect'
 import SaveWorkplanModal from '../../SaveWorkplan'
 import { setAllFilter } from '../../../Redux/Action/mapAction'
+import FavoriteButton from '../../FavoriteButton'
+import Assign from '../../Assign'
+import Execute from '../../Execute'
 
 
+const ActiveTypo = styled(Typography, {
+  shouldForwardProp: (prop) => prop !== 'isFavorite'
+})(({ theme, isFavorite }) => ({
+  fontSize: '16px',
+  fontWeight: 400,
+  lineHeight: '24px',
+  textTransform: 'capitalize',
+  color: isFavorite ? 'white' : 'black',
+  '&:hover': {
+    color: isFavorite ? 'white' : 'black',
+
+  }
+}));
 const Typography1 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== 'isFavorite'
 })(({ theme, isFavorite }) => ({
@@ -44,10 +60,10 @@ const Typography2 = styled(Typography, {
 
 }));
 
-function EditWorkplan({ onClose }) {
-  const { selectedWorkplan, resetWorkplan } = useSelector(state => state.mapReducer)
+function EditWorkplan() {
+  const { start_date, name, workplanList, selectedCity, selectedZone, selectedLocation } = useSelector(state => state.workplanReducer)
+  const { selectedWorkplan, } = useSelector(state => state.mapReducer)
 
-  const { selectedCity, selectedZone, selectedLocation, name } = selectedWorkplan
 
 
   const [checked, setChecked] = useState('where')
@@ -57,43 +73,126 @@ function EditWorkplan({ onClose }) {
   const [active, setActive] = useState()
 
 
+  useEffect(() => {
+    if (selectedWorkplan && name !== selectedWorkplan?.name) {
+      console.log('selectedWorkplan', selectedWorkplan)
+      const finalDayWeekMonth = (selectedWorkplan?.day_week_month) && !!selectedWorkplan?.day_week_month.length ?
+        JSON.parse(selectedWorkplan?.day_week_month).map(el => {
+          // "'Sunday'" => 'Sunday'
+          return el.replace(/^'|'$/g, "");
 
+        }) : ['Sunday']
+      dispatch(setWorkplanAllFilter({
+        selectedCity: (selectedWorkplan?.city_list ? selectedWorkplan?.city_list.split(',') : []) ?? [],
+        selectedZone: (selectedWorkplan?.zone_list
+          ? selectedWorkplan?.zone_list
+            .split(',') : []) ?? [],
+        selectedLocation: (selectedWorkplan?.location_list ? selectedWorkplan?.location_list.split(',') : []) ?? [],
+        selectedContainers: (selectedWorkplan?.container_id ? selectedWorkplan?.container_id.split(',') : []) ?? [],
+        selectedVehicle: (selectedWorkplan?.selectedVehicle ? selectedWorkplan?.selectedVehicle.split(',') : []) ?? [],
+        "start_date": selectedWorkplan?.start_date.split('T')[0] ?? moment().format('YYYY-MM-DD'),
+        "start_time": {
+          hours: selectedWorkplan.start_time?.split('T')[1]?.split(':')[0] ?? '12',
+          minutes: selectedWorkplan.start_time?.split('T')[1]?.split(':')[1] ?? '00',
+          type: selectedWorkplan.start_time_type ?? 'am',
+
+        },
+        "repeat": selectedWorkplan?.repeat ?? 'daily',
+        "period": selectedWorkplan?.period ?? 3,
+        "day_week_month": finalDayWeekMonth ?? ['Sunday'],
+        "containers_quote": (selectedWorkplan?.containers_quote ? Number(selectedWorkplan?.containers_quote) : 0) ?? 0,
+        "name": selectedWorkplan?.name ?? 'Workplan ' + workplanList.length,
+        "type": selectedWorkplan?.type ?? "container",
+        "lifts_quote": (selectedWorkplan?.lifts_quote ? Number(selectedWorkplan?.lifts_quote) : 0) ?? 0,
+        "bins_quote": (selectedWorkplan?.bins_quote ? Number(selectedWorkplan?.bins_quote) : 0) ?? 0,
+        "disposal_city": (selectedWorkplan?.disposal_city ? selectedWorkplan?.disposal_city.split(',') : []) ?? [],
+        "disposal_vehicle": (selectedWorkplan?.disposal_vehicle ? selectedWorkplan?.disposal_vehicle.split(',') : []) ?? [],
+        "disposal_zone": (selectedWorkplan?.disposal_zone
+          ? selectedWorkplan?.disposal_zone
+            .split(',') : []) ?? [],
+        "driver": selectedWorkplan?.driver_id ?? null,
+        "activeDriver": selectedWorkplan?.driver ?? null,
+        "drivers": selectedWorkplan?.drivers ?? null,
+        "vehicles": (selectedWorkplan?.vehicles && selectedWorkplan?.vehicles.map(el => el?.licence_plate)) ?? null,
+        "assignedVechile": selectedWorkplan?.vehicles ?? null,
+        driversData: selectedWorkplan?.drivers,
+        custom_full_alarm: (selectedWorkplan?.custom_full_alarm && selectedWorkplan?.custom_full_alarm) ? Number(selectedWorkplan?.custom_full_alarm) : null,
+        "container_alarm": (selectedWorkplan?.container_alarm ? selectedWorkplan?.container_alarm.split(',').map(el => {
+          //" 'test' " ==> 'test'
+          return el.replace(/^'|'$/g, "");
+        }) : ['FULL_ALARM']) ?? "Offline"
+
+      }))
+    }
+  }, [selectedWorkplan])
 
   const quitEditMode = () => {
-    // dispatch(setAllFilter({
-    //   selectedWorkplan: null
-    // }))
+    dispatch(resetWorkplanFilter())
+    dispatch(setWorkplanAllFilter({
+      selectedWorkplan: null
+    }))
 
-    onClose()
+
   }
 
   const deselectWorkplan = () => {
-    dispatch(setAllFilter({
-      selectedWorkplan: resetWorkplan
+    console.log('selectedWorkplan', selectedWorkplan)
+    const finalDayWeekMonth = (selectedWorkplan?.day_week_month) && !!selectedWorkplan?.day_week_month.length ?
+      JSON.parse(selectedWorkplan?.day_week_month).map(el => {
+        // "'Sunday'" => 'Sunday'
+        return el.replace(/^'|'$/g, "");
+
+      }) : ['Sunday']
+    dispatch(setWorkplanAllFilter({
+      selectedCity: (selectedWorkplan?.city_list ? selectedWorkplan?.city_list.split(',') : []) ?? [],
+      selectedZone: (selectedWorkplan?.zone_list
+        ? selectedWorkplan?.zone_list
+          .split(',') : []) ?? [],
+      selectedLocation: (selectedWorkplan?.location_list ? selectedWorkplan?.location_list.split(',') : []) ?? [],
+      selectedContainers: (selectedWorkplan?.container_id ? selectedWorkplan?.container_id.split(',') : []) ?? [],
+      selectedVehicle: (selectedWorkplan?.selectedVehicle ? selectedWorkplan?.selectedVehicle.split(',') : []) ?? [],
+      "start_date": selectedWorkplan?.start_date.split('T')[0] ?? moment().format('YYYY-MM-DD'),
+      "start_time": {
+        hours: selectedWorkplan.start_time?.split('T')[1]?.split(':')[0] ?? '12',
+        minutes: selectedWorkplan.start_time?.split('T')[1]?.split(':')[1] ?? '00',
+        type: selectedWorkplan.start_time_type ?? 'am',
+
+      },
+      "repeat": selectedWorkplan?.repeat ?? 'daily',
+      "period": selectedWorkplan?.period ?? 3,
+      "day_week_month": finalDayWeekMonth ?? ['Sunday'],
+      "containers_quote": (selectedWorkplan?.containers_quote ? Number(selectedWorkplan?.containers_quote) : 0) ?? 0,
+      "name": selectedWorkplan?.name ?? 'Workplan ' + workplanList.length,
+      "type": selectedWorkplan?.type ?? "container",
+      "lifts_quote": (selectedWorkplan?.lifts_quote ? Number(selectedWorkplan?.lifts_quote) : 0) ?? 0,
+      "bins_quote": (selectedWorkplan?.bins_quote ? Number(selectedWorkplan?.bins_quote) : 0) ?? 0,
+      "disposal_city": (selectedWorkplan?.disposal_city ? selectedWorkplan?.disposal_city.split(',') : []) ?? [],
+      "disposal_vehicle": (selectedWorkplan?.disposal_vehicle ? selectedWorkplan?.disposal_vehicle.split(',') : []) ?? [],
+      "disposal_zone": (selectedWorkplan?.disposal_zone
+        ? selectedWorkplan?.disposal_zone
+          .split(',') : []) ?? [],
+      "driver": selectedWorkplan?.driver_id ?? null,
+      "activeDriver": selectedWorkplan?.driver ?? null,
+      "drivers": selectedWorkplan?.drivers ?? null,
+      "vehicles": (selectedWorkplan?.vehicles && selectedWorkplan?.vehicles.map(el => el?.licence_plate)) ?? null,
+      "assignedVechile": selectedWorkplan?.vehicles ?? null,
+      driversData: selectedWorkplan?.drivers,
+      custom_full_alarm: (selectedWorkplan?.custom_full_alarm && selectedWorkplan?.custom_full_alarm) ? Number(selectedWorkplan?.custom_full_alarm) : null,
+      "container_alarm": (selectedWorkplan?.container_alarm ? selectedWorkplan?.container_alarm.split(',').map(el => {
+        //" 'test' " ==> 'test'
+        return el.replace(/^'|'$/g, "");
+      }) : ['FULL_ALARM']) ?? "Offline"
+
     }))
   }
 
   const handleSaveWorkplan = (type = 'workplan') => {
-    dispatch(saveWorkplanSave(() => {
+    dispatch(saveWorkplanSave(selectedWorkplan, () => {
       toast.success(
         selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
       );
       setOpenFavModal(false)
     }))
-  }
-  const handleClickExecute = () => {
-    dispatch(saveWorkplanSave(() => {
-
-      dispatch(executeWorkplanSave(selectedWorkplan?.id, () => {
-        toast.success(
-          'Workplan executed successfully'
-        )
-
-
-      }))
-
-    }))
-
   }
 
   const [editName, setEditName] = useState(false)
@@ -184,13 +283,13 @@ function EditWorkplan({ onClose }) {
 
           <Box textAlign={'left'} p={'10px'}>
             <Box>
-              {selectedCity && !!selectedCity.length &&
+              {!!selectedCity.length &&
                 <RowData title={'City'} value={selectedCity.join(',')} img={marker} />
               }
-              {selectedZone && !!selectedZone.length &&
+              {!!selectedZone.length &&
                 <RowData title={'Zone'} value={selectedZone.join(',')} img={marker} />
               }
-              {selectedLocation && !!selectedLocation.length &&
+              {!!selectedLocation.length &&
                 <RowData title={'Location'} value={selectedLocation.join(',')} img={marker} />
               }
 
@@ -291,6 +390,47 @@ function EditWorkplan({ onClose }) {
 
         </Box>
       </Grid>
+      <Grid
+        item
+        xs={12}
+      >
+        {selectedWorkplan && <Box display={'flex'} gap={'10px'} alignItems={'center'} p={'10px 5px'} justifyContent={'flex-end'}>
+          <FavoriteButton
+            id={'cancel'}
+            onClick={deselectWorkplan}
+            variant={'outlined'}
+            color={'inherit'}
+          >
+            <Typography1>
+              Cancel
+            </Typography1>
+          </FavoriteButton>
+          <Assign preSelectedWorkplan={selectedWorkplan} customPopper={{ zIndex: 1300 }} />
+          <SaveWorkplanModal preSelectedWorkplan={selectedWorkplan} handleSaveWorkplan={handleSaveWorkplan} open={openFavModal} setOpen={setOpenFavModal} />
+
+          <FavoriteButton
+            sx={{}}
+            favoriteSelected={selectedWorkplan}
+            onClick={() => setOpenFavModal(true)
+            }
+            variant={'outlined'} color={'inherit'} startIcon={
+              selectedWorkplan ? (
+                <FavoriteOutlined fontSize="small" sx={{ fill: "#fff" }} />
+              ) : (
+                <FavoriteBorder fontSize="small" sx={{ fill: "#fff" }} />
+              )
+
+            }>
+            <ActiveTypo isFavorite={selectedWorkplan}>
+              Save to My List
+            </ActiveTypo>
+          </FavoriteButton>
+
+
+          <Execute preSelectedWorkplan={selectedWorkplan} />
+
+        </Box>}
+      </Grid>
 
     </>
 
@@ -299,12 +439,9 @@ function EditWorkplan({ onClose }) {
 
 export const Where = () => {
   const dispatch = useDispatch()
-  const { destinations, zones, locations, dumpingStations } = useSelector(state => state.workplanReducer)
+  const { destinations, selectedCity, selectedZone, selectedLocation, zones, locations, containerAlarmsOptions, container_alarm, selectedDumpingStation, dumpingStations } = useSelector(state => state.workplanReducer)
 
-  const { selectedWorkplan: {
-    selectedCity, selectedZone, selectedLocation,
-    selectedDumpingStation
-  } } = useSelector(state => state.mapReducer)
+  const { selectedWorkplan, } = useSelector(state => state.mapReducer)
 
 
   const handleClickCity = (selectedData, type = 'city') => {
@@ -363,16 +500,16 @@ export const Where = () => {
 
       <Box mt={'10px'}>
 
-        <CustomSelect previewMode title={'Cities'} selected={selectedCity ?? []} options={destinations} handleClickRemove={(head) => handleClickRemoveCity(head, 'city')} handleClickOption={(data) => handleClickCity(data, 'city')} />
+        <CustomSelect title={'Cities'} selected={selectedCity} options={destinations} handleClickRemove={(head) => handleClickRemoveCity(head, 'city')} handleClickOption={(data) => handleClickCity(data, 'city')} />
 
       </Box>
       <Box mt={'10px'}>
-        <CustomSelect previewMode title={'Zones'} selected={selectedZone ?? []} options={zones} handleClickRemove={(head) => handleClickRemoveCity(head, 'zone')} handleClickOption={(data) => handleClickCity(data, 'zone')} />
+        <CustomSelect title={'Zones'} selected={selectedZone} options={zones} handleClickRemove={(head) => handleClickRemoveCity(head, 'zone')} handleClickOption={(data) => handleClickCity(data, 'zone')} />
 
 
       </Box>
       <Box mt={'10px'}>
-        <CustomSelect previewMode title={'Location'} selected={selectedLocation ?? []} options={locations} handleClickRemove={(head) => handleClickRemoveCity(head, 'location')} handleClickOption={(data) => handleClickCity(data, 'location')} />
+        <CustomSelect title={'Location'} selected={selectedLocation} options={locations} handleClickRemove={(head) => handleClickRemoveCity(head, 'location')} handleClickOption={(data) => handleClickCity(data, 'location')} />
 
 
 
@@ -380,7 +517,7 @@ export const Where = () => {
       <Box mt={'10px'}>
 
         <Box display={'flex'} alignItems={'center'} gap={'14px'}>
-          <CustomSelect previewMode limit={8} title={'Dumping Station'} selected={selectedDumpingStation} options={dumpingStations} handleClickRemove={(head) => handleClickRemoveCity(head, 'dumping_station')} handleClickOption={(data) => handleClickCity(data, 'dumping_station')} />
+          <CustomSelect limit={8} title={'Dumping Station'} selected={selectedDumpingStation} options={dumpingStations} handleClickRemove={(head) => handleClickRemoveCity(head, 'dumping_station')} handleClickOption={(data) => handleClickCity(data, 'dumping_station')} />
 
 
         </Box>
@@ -393,21 +530,14 @@ export const Where = () => {
 }
 
 export const When = () => {
-  const { selectedWorkplan,
-
-  } = useSelector(state => state.workplanReducer)
-
-
-  const { selectedWorkplan: {
+  const { selectedDate: { dateFrom, dateTo, name },
     isFlexible,
     start_date,
     start_time,
     repeat,
     period,
     day_week_month
-  } } = useSelector(state => state.mapReducer)
-
-
+  } = useSelector(state => state.workplanReducer)
   return (
     <Box p={'20px'}>
       <Box>
@@ -430,9 +560,9 @@ export const When = () => {
             {start_time?.type}
 
           </Box>
-          {/* <Box mt={'5px'} flexGrow={1}>
+          <Box mt={'5px'} flexGrow={1}>
             <CalendarComponent />
-          </Box> */}
+          </Box>
 
         </Box>
       </Box>
@@ -443,11 +573,10 @@ export const When = () => {
 
 export const What = () => {
   const dispatch = useDispatch()
-  const { vechiles, containers, containerAlarmsOptions } = useSelector(state => state.workplanReducer)
+  const { vechiles, selectedVechile, selectedContainers, containers, bins_quote, bestRoute, containers_quote, type, containerAlarmsOptions, container_alarm } = useSelector(state => state.workplanReducer)
 
-  const { selectedWorkplan: {
-    selectedVechile, selectedContainers, bins_quote, bestRoute, containers_quote, type, container_alarm
-  }, resetWorkplan } = useSelector(state => state.mapReducer)
+  const { selectedWorkplan, } = useSelector(state => state.mapReducer)
+
 
   const handleClickCity = (selectedData, type = 'city') => {
     if (type === 'selectedVechile') {
@@ -509,13 +638,13 @@ export const What = () => {
         {type !== 'container' ?
           <Box >
 
-            <CustomSelect previewMode title={'Trucks'} selected={selectedVechile} options={vechiles} handleClickRemove={(head) => handleClickRemoveCity(head, 'selectedVechile')} handleClickOption={(data) => handleClickCity(data, 'selectedVechile')} />
+            <CustomSelect title={'Trucks'} selected={selectedVechile} options={vechiles} handleClickRemove={(head) => handleClickRemoveCity(head, 'selectedVechile')} handleClickOption={(data) => handleClickCity(data, 'selectedVechile')} />
 
           </Box>
           :
           <Box >
 
-            <CustomSelect previewMode title={'Containers'} selected={selectedContainers} options={containers} handleClickRemove={(head) => handleClickRemoveCity(head, 'selectedContainers')} handleClickOption={(data) => handleClickCity(data, 'selectedContainers')} />
+            <CustomSelect title={'Containers'} selected={selectedContainers} options={containers} handleClickRemove={(head) => handleClickRemoveCity(head, 'selectedContainers')} handleClickOption={(data) => handleClickCity(data, 'selectedContainers')} />
 
           </Box>
         }
@@ -530,7 +659,7 @@ export const What = () => {
                 </Typography>
                 <Box display={"flex"} alignItems={'center'} gap={"8px"}>
                   <Box display={"flex"} alignItems={'center'} gap={"4px"}>
-                    {/* <IconButton
+                    <IconButton
                       disabled={bins_quote === vechiles.length}
 
                       onClick={() => {
@@ -545,9 +674,9 @@ export const What = () => {
                       }}
                     >
                       <Add />
-                    </IconButton> */}
+                    </IconButton>
                     {bins_quote}
-                    {/* <IconButton
+                    <IconButton
                       onClick={() => {
                         if (bins_quote > 0) {
                           dispatch(setWorkplanAllFilter({
@@ -563,17 +692,17 @@ export const What = () => {
                       }}
                     >
                       <Remove />
-                    </IconButton> */}
+                    </IconButton>
                   </Box>
-                  {/* <img src={reset} alt='img'
+                  <img src={reset} alt='img'
                     style={{ cursor: 'pointer' }}
 
                     onClick={() => {
                       dispatch(setWorkplanAllFilter({
-                        bins_quote: Number(resetWorkplan?.bins_quote)
+                        bins_quote: Number(selectedWorkplan?.bins_quote)
                       }))
 
-                    }} /> */}
+                    }} />
 
                 </Box>
               </Box>
@@ -587,7 +716,7 @@ export const What = () => {
                 </Typography>
                 <Box display={"flex"} alignItems={'center'} gap={"8px"}>
                   <Box display={"flex"} alignItems={'center'} gap={"4px"}>
-                    {/* <IconButton
+                    <IconButton
                       disabled={containers_quote === containers.length || selectedContainers.length === containers_quote}
                       onClick={() => {
                         dispatch(setWorkplanAllFilter({
@@ -602,9 +731,9 @@ export const What = () => {
                       }}
                     >
                       <Add />
-                    </IconButton> */}
+                    </IconButton>
                     {containers_quote}
-                    {/* <IconButton
+                    <IconButton
                       onClick={() => {
                         if (containers_quote > 0) {
                           dispatch(setWorkplanAllFilter({
@@ -620,20 +749,20 @@ export const What = () => {
                       }}
                     >
                       <Remove />
-                    </IconButton> */}
+                    </IconButton>
                   </Box>
 
 
                 </Box>
-                {/* <img src={reset} alt='img'
+                <img src={reset} alt='img'
                   style={{ cursor: 'pointer' }}
 
                   onClick={() => {
                     dispatch(setWorkplanAllFilter({
-                      containers_quote: Number(resetWorkplan?.containers_quote)
+                      containers_quote: Number(selectedWorkplan?.containers_quote)
                     }))
 
-                  }} /> */}
+                  }} />
               </Box>
             </Box>}
 
@@ -642,7 +771,7 @@ export const What = () => {
           <Box>
             <Typography variant='subtitle2'>Threshold</Typography>
 
-            <CustomSelect previewMode nestedOptions title={'Collection Cause'} selected={container_alarm} options={containerAlarmsOptions} handleClickRemove={(head) => handleClickRemoveCity(head, 'container_alarm')} handleClickOption={(data) => handleClickCity(data, 'container_alarm')} />
+            <CustomSelect nestedOptions title={'Collection Cause'} selected={container_alarm} options={containerAlarmsOptions} handleClickRemove={(head) => handleClickRemoveCity(head, 'container_alarm')} handleClickOption={(data) => handleClickCity(data, 'container_alarm')} />
           </Box>
         </Box>
         <Box>
@@ -654,7 +783,7 @@ export const What = () => {
               </Typography>
               <Box display={"flex"} alignItems={'center'} gap={"8px"}>
                 <Box display={"flex"} alignItems={'center'} gap={"4px"}>
-                  {/* <IconButton
+                  <IconButton
                     onClick={() => {
                       dispatch(setWorkplanAllFilter({
                         bestRoute: true
@@ -684,17 +813,17 @@ export const What = () => {
                     }}
                   >
                     <Remove />
-                  </IconButton> */}
+                  </IconButton>
                 </Box>
-                {/* <img src={reset} alt='img'
+                <img src={reset} alt='img'
                   style={{ cursor: 'pointer' }}
                   onClick={() => {
                     dispatch(setWorkplanAllFilter({
-                      bestRoute: resetWorkplan?.best_route
+                      bestRoute: selectedWorkplan?.best_route
                     }))
 
                   }}
-                /> */}
+                />
 
               </Box>
             </Box>

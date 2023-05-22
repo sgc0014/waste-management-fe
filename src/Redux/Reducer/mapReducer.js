@@ -15,7 +15,8 @@ import {
   FETCH_MAP_ZONE_POLYGON, FETCH_VSS_DATA_FAIL, FETCH_VSS_DATA_START,
   FETCH_VSS_DATA_SUCCESS, FETCH_WORKPLAN_LIST_FAIL, FETCH_WORKPLAN_LIST_START, FETCH_WORKPLAN_LIST_SUCCESS, FILTER_MAP_FAIL,
   FILTER_MAP_START, RESET_MAP_FILTER, SET_MAP_ALL_FILTER,
-  SET_MAP_FILTER
+  SET_MAP_FILTER,
+  UPDATE_WORKPLAN_LIST_SUCCESS
 } from '../Action/types.js';
 
 const initialState = {
@@ -84,10 +85,10 @@ const initialState = {
   resetMap: false,
   searchMode: 'country',
   searchValue: 'Isreal',
-  workplanSearchType:'All',
-  workplanSearchValue:'',
-  selectedWorkplan:null
-  
+  workplanSearchType: 'All',
+  workplanSearchValue: '',
+  selectedWorkplan: null
+
 };
 
 const mapReducer = (state = initialState, action) => {
@@ -219,6 +220,28 @@ const mapReducer = (state = initialState, action) => {
           workplanlist: action.payload.data,
           total: action.payload.count
         }
+      }
+    case UPDATE_WORKPLAN_LIST_SUCCESS:
+      let updatedWorkplan = state.workplan.workplanlist;
+      updatedWorkplan = updatedWorkplan && updatedWorkplan.map((elem) => {
+        if (elem?.id === action?.payload?.id) {
+          return {
+            ...elem,
+            last_schedule_date: action?.payload.last_schedule_date,
+            next_schedule_date: action?.payload.next_schedule_date,
+
+          };
+        }
+        return elem;
+      });
+      return {
+        ...state,
+        workplanLoading: false,
+        workplan: {
+          workplanlist: updatedWorkplan,
+          total: action.payload.count
+        },
+        selectedWorkplan: state.selectedWorkplan?.id === action?.payload?.id ? action?.payload : state.selectedWorkplan
       }
     case FETCH_WORKPLAN_LIST_FAIL:
       return {

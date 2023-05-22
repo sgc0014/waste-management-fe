@@ -39,7 +39,7 @@ function WorkpanReportList({ setWorkplanMode }) {
   const handleChange = (event, value) => {
     setPage(value);
 
-    dispatch(compareWorkplan(value, (value - 1) * 10))
+    dispatch(compareWorkplan(value, 10))
 
 
   };

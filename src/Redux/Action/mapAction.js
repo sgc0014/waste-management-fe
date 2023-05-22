@@ -15,7 +15,8 @@ import {
   FETCH_MAP_ZONE_POLYGON, FETCH_VSS_DATA_FAIL, FETCH_VSS_DATA_START,
   FETCH_VSS_DATA_SUCCESS, FETCH_WORKPLAN_LIST_FAIL, FETCH_WORKPLAN_LIST_START, FETCH_WORKPLAN_LIST_SUCCESS, FILTER_DESTINATION_FAIL, FILTER_DESTINATION_START, FILTER_DESTINATION_SUCCESS, FILTER_MAP_FAIL,
   FILTER_MAP_START, RESET_MAP_FILTER, SET_MAP_ALL_FILTER,
-  SET_MAP_FILTER
+  SET_MAP_FILTER,
+  UPDATE_WORKPLAN_LIST_SUCCESS
 } from './types';
 
 import axios from '../../axiosConfig1';
@@ -546,6 +547,12 @@ export const onFetchWorkplanStart = (city = undefined, page = 1, limit = 10, typ
 export const fetchWorkplanListStart = (value) => {
   return {
     type: FETCH_WORKPLAN_LIST_START,
+  };
+};
+export const updateWorkplanListStart = (value) => {
+  return {
+    type: UPDATE_WORKPLAN_LIST_SUCCESS,
+    payload: value
   };
 };
 

@@ -53,6 +53,7 @@ import {
 import axios from '../../axiosConfig1';
 import { toast } from 'react-toastify';
 import moment from 'moment';
+import { updateWorkplanListStart } from './mapAction';
 
 const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
   const getValueFromQueryString = (value) => {
@@ -529,6 +530,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
       const { data: containerData } = await axios.get(`/api/container/get_filtered_containers/${workplanData?.id}`)
 
       // dispatch(selectWorkplan(workplanData?.id, containerData ?? []))
+      dispatch(updateWorkplanListStart({ ...data, }))
 
     } else {
       const { data } = await axios.post(`api/work_plan/assign_vehicles_to_work_plan/${workplanData?.id}`, {
@@ -541,6 +543,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
       })
       console.log('driverData', data)
 
+      dispatch(updateWorkplanListStart({ ...data, }))
 
       dispatch(assignWorkplanSuccess(data))
       const { data: containerresData } = await axios.get(`/api/container/get_filtered_containers/${workplanData?.id}`)
@@ -581,7 +584,7 @@ export const assignWorkplanFail = (value) => {
     type: ASSIGN_WORKPLAN_FAIL,
   };
 };
-export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
+export const saveWorkplanSave = (preSelectedWorkplan, cb) => async (dispatch, getState) => {
   try {
     dispatch(saveWorkplanStart());
 
@@ -637,7 +640,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
 
       return
     }
-    const selected = !isEmpty(workplanState?.editWorkplan) ? workplanState?.editWorkplan : !isEmpty(workplanState?.selectedWorkplan) ? workplanState?.selectedWorkplan : null
+    const selected = !isEmpty(preSelectedWorkplan) ? preSelectedWorkplan : !isEmpty(workplanState?.selectedWorkplan) ? workplanState?.selectedWorkplan : null
     if (isEmpty(selected)) {
       const { data } = await axios.post(`/api/work_plan/create`, {
         user_id: authState?.AuthData?.user_id ?? undefined,
@@ -719,6 +722,11 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
 
       });
       dispatch(saveWorkplanSuccess({ ...data, edit: true }))
+      //update workplan list in mapreducer
+      if (preSelectedWorkplan) {
+        dispatch(updateWorkplanListStart({ ...data, edit: true }))
+
+      }
       // dispatch(onSelectWorkplan(data?.id, 'edit', data))
       if (cb) {
         cb(data)
@@ -752,7 +760,7 @@ export const saveWorkplanFail = (value) => {
     type: SAVE_WORKPLAN_FAIL
   };
 };
-export const executeWorkplanSave = (id, autoSelect, cb) => async (dispatch, getState) => {
+export const executeWorkplanSave = (id, autoSelect, preSelectedWorkplan = false, cb) => async (dispatch, getState) => {
   try {
     dispatch(executeWorkplanStart())
 
@@ -764,6 +772,14 @@ export const executeWorkplanSave = (id, autoSelect, cb) => async (dispatch, getS
       const { data: containerData } = await axios.get(`/api/container/get_filtered_containers/${id}`)
 
       dispatch(selectWorkplan(id, containerData ?? []))
+
+    }
+    if (preSelectedWorkplan) {
+      dispatch(updateWorkplanListStart({
+        ...preSelectedWorkplan,
+        last_schedule_date: data.last_schedule_date,
+        next_schedule_date: data.next_schedule_date,
+      }))
 
     }
     if (cb) {
