@@ -621,14 +621,15 @@ function LocationTypeGroup() {
                                         {translate('Edit')}
                                       </Dropdown.Item>
                                     )}
-                                    {(AuthData?.role === 'admin' &&
+                                    {((AuthData?.role === 'admin' ||
+                                      AuthData?.role === 'serviceProvider' ||
+                                      AuthData?.role ===
+                                        'serviceProviderAdmin') &&
                                       CheckIsItAccessible(
                                         'delete',
-                                        'locationgroup'
+                                        'driver'
                                       )) ||
-                                      ((AuthData?.role === 'customer' ||
-                                        AuthData?.role ===
-                                          'service_provider') &&
+                                      (AuthData?.role === 'customer' &&
                                         AuthData?.user_id ===
                                           data?.created_by?.id &&
                                         CheckIsItAccessible(
