@@ -115,9 +115,12 @@ function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavor
       dispatch(setWorkplanAllFilter({
         selectedWorkplan: null
       }))
+      setNewWorkplanMode(false)
+
     } else {
       if (!isEmpty(workplanList)) {
         setFavoriteMode(true)
+        setNewWorkplanMode(false)
       } else {
         setNewWorkplanMode(false)
 
@@ -222,11 +225,11 @@ function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavor
   };
   const getActive = () => {
     if (is_active === 'driver') {
-      return driver
+      return driver && !!driver.length
         ? `${driver?.first_name} ${driver?.last_name}`
         : 'No active driver/vehicle';
     }
-    return vehicle
+    return vehicle && !!vehicle.length
       ? `${vehicle?.licence_plate}`
       : 'No active driver/vehicle';
   };

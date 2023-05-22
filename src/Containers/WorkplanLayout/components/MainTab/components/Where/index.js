@@ -12,7 +12,7 @@ import styles from '../../../../layout.module.css';
 import Wrapper from '../workplan/Wrapper';
 import DestinationFilter from './components/DestinationFilter';
 import { useDispatch, useSelector } from 'react-redux';
-import { executeWorkplanSave, resetWorkplanFilter, saveWorkplanSave, setWorkplanAllFilter } from '../../../../../../Redux/Action/workplanAction'
+import { assignWorkplanSave, executeWorkplanSave, resetWorkplanFilter, saveWorkplanSave, setWorkplanAllFilter } from '../../../../../../Redux/Action/workplanAction'
 import SaveWorkplanModal from '../../../../../../Components/SaveWorkplan'
 import FavoriteButton from '../../../../../../Components/FavoriteButton'
 import Assign from '../../../../../../Components/Assign'
@@ -70,13 +70,27 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
 
 }) {
   const dispatch = useDispatch()
-  const { selectedWorkplan } = useSelector((state) => state.workplanReducer);
+  const { selectedWorkplan, is_active, drivers, assignedVechile, vehicles } = useSelector((state) => state.workplanReducer);
   const anchorRef = React.useRef(null);
 
   const [favoriteMode, setFavoriteMode] = useState(false);
 
   const handleSaveWorkplan = (type = 'workplan') => {
-    dispatch(saveWorkplanSave(null,() => {
+    dispatch(saveWorkplanSave(null, (data) => {
+      if (is_active && ((drivers && drivers.length) || (assignedVechile && assignedVechile.length))) {
+        dispatch(
+          assignWorkplanSave(
+            {
+              drivers: drivers.map(el => el?.id), assignedVechile: vehicles, id: data?.id,
+              driver: drivers && !!drivers.length ? drivers[0]?.id : undefined,
+              vechile: vehicles && !!vehicles.length ? vehicles[0] : undefined,
+            },
+            is_active,
+
+          )
+        );
+      }
+
       toast.success(
         selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
       );
