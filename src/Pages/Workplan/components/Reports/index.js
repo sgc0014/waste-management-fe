@@ -62,7 +62,7 @@ function WorkpanReport() {
 
 
         }
-        {executedData &&
+        {executedData && !workplanMode &&
           (<FormControl>
             <RadioGroup
               row
