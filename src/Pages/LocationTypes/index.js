@@ -194,6 +194,8 @@ function LocationTypes() {
     }
   };
 
+  const roles = ['admin', 'serviceProvider', 'serviceProviderAdmin'];
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -513,35 +515,34 @@ function LocationTypes() {
                                           {translate('Edit')}
                                         </Dropdown.Item>
                                       )}
-                                      {((AuthData?.role === 'admin' ||
-                                        AuthData?.role === 'serviceProvider' ||
-                                        AuthData?.role ===
-                                          'serviceProviderAdmin') &&
+                                      {(roles.indexOf(AuthData?.role) !== -1 &&
                                         CheckIsItAccessible(
                                           'delete',
-                                          'driver'
+                                          'location'
                                         )) ||
-                                        (AuthData?.role === 'customer' &&
-                                          AuthData?.user_id ===
-                                            data?.created_by?.id &&
-                                          CheckIsItAccessible(
-                                            'delete',
-                                            'locationtype'
-                                          ) && (
-                                            <Dropdown.Item
-                                              href="#"
-                                              onClick={() => {
-                                                setVisibilityDeleteLocationTypeModal(
-                                                  true
-                                                );
-                                                setLocationTypeDetailsForDelete(
-                                                  data
-                                                );
-                                              }}
-                                            >
-                                              {translate('Delete')}
-                                            </Dropdown.Item>
-                                          ))}
+                                      (AuthData?.role === 'customer' &&
+                                        AuthData?.user_id ===
+                                          data?.created_by?.id &&
+                                        CheckIsItAccessible(
+                                          'delete',
+                                          'location'
+                                        )) ? (
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            setVisibilityDeleteLocationTypeModal(
+                                              true
+                                            );
+                                            setLocationTypeDetailsForDelete(
+                                              data
+                                            );
+                                          }}
+                                        >
+                                          {translate('Delete')}
+                                        </Dropdown.Item>
+                                      ) : (
+                                        ''
+                                      )}
                                     </Dropdown.Menu>
                                   </Dropdown>
                                 </td>

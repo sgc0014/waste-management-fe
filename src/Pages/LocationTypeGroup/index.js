@@ -307,6 +307,8 @@ function LocationTypeGroup() {
     setVisibilityAddLocationTypeModel(true);
   }
 
+  const roles = ['admin', 'serviceProvider', 'serviceProviderAdmin'];
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -621,32 +623,29 @@ function LocationTypeGroup() {
                                         {translate('Edit')}
                                       </Dropdown.Item>
                                     )}
-                                    {((AuthData?.role === 'admin' ||
-                                      AuthData?.role === 'serviceProvider' ||
-                                      AuthData?.role ===
-                                        'serviceProviderAdmin') &&
+                                    {(roles.indexOf(AuthData?.role) !== -1 &&
                                       CheckIsItAccessible(
                                         'delete',
-                                        'driver'
+                                        'location'
                                       )) ||
-                                      (AuthData?.role === 'customer' &&
-                                        AuthData?.user_id ===
-                                          data?.created_by?.id &&
-                                        CheckIsItAccessible(
-                                          'delete',
-                                          'locationgroup'
-                                        ) && (
-                                          <Dropdown.Item
-                                            href="#"
-                                            onClick={() =>
-                                              showDeleteLocationTypeGroupModel(
-                                                data
-                                              )
-                                            }
-                                          >
-                                            {translate('Delete')}
-                                          </Dropdown.Item>
-                                        ))}
+                                    (AuthData?.role === 'customer' &&
+                                      AuthData?.user_id ===
+                                        data?.created_by?.id &&
+                                      CheckIsItAccessible(
+                                        'delete',
+                                        'location'
+                                      )) ? (
+                                      <Dropdown.Item
+                                        href="#"
+                                        onClick={() =>
+                                          showDeleteLocationTypeGroupModel(data)
+                                        }
+                                      >
+                                        {translate('Delete')}
+                                      </Dropdown.Item>
+                                    ) : (
+                                      ''
+                                    )}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
