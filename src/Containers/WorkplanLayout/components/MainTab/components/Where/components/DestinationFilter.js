@@ -1,26 +1,16 @@
-import { Edit, EditRoad, KeyboardArrowDown } from '@mui/icons-material';
-import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import { default as Close, default as CloseIcon } from '@mui/icons-material/Close';
-import DoneIcon from '@mui/icons-material/Done';
-import FlagOutlinedIcon from '@mui/icons-material/FlagOutlined';
-import FmdGoodIcon from '@mui/icons-material/FmdGood';
-import SearchIcon from '@mui/icons-material/Search';
+import { default as Close } from '@mui/icons-material/Close';
 import {
   Autocomplete,
   Button,
   Card,
   Checkbox,
   ClickAwayListener,
-  Fade,
   FormControl,
   FormControlLabel,
   Grid,
   IconButton,
-  InputAdornment,
   Typography as MuiTypography,
   Popper,
-  Slide,
   TextField,
   styled
 } from '@mui/material';
@@ -30,15 +20,13 @@ import moment from 'moment';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
+import { toast } from 'react-toastify';
+import CustomDialog from '../../../../../../../Components/CustomDialog';
+import CustomSelect from '../../../../../../../Components/CustomSelect';
 import { assignWorkplanSave, onSelectWorkplan, resetWorkplanFilter, setWorkplanAllFilter, workplanDashboardDelete } from '../../../../../../../Redux/Action/workplanAction';
 import successWork from '../../../../../../../assets/images/activeWork.svg';
-import clockSvg from '../../../../../../../assets/images/clock.svg';
 import darkWork from '../../../../../../../assets/images/work.svg';
 import EditWorkplan from './editWorkplan';
-import Preview from './previewWorkplan';
-import CustomDialog from '../../../../../../../Components/CustomDialog';
-import { toast } from 'react-toastify';
-import CustomSelect from '../../../../../../../Components/CustomSelect';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;

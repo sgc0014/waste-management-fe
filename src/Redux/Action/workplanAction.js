@@ -529,7 +529,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
       dispatch(assignWorkplanSuccess({ ...data, drivers: data.drivers, driversData: data.drivers }))
       const { data: containerData } = await axios.get(`/api/container/get_filtered_containers/${workplanData?.id}`)
 
-      // dispatch(selectWorkplan(workplanData?.id, containerData ?? []))
+      dispatch(selectWorkplan(workplanData?.id, containerData ?? []))
       dispatch(updateWorkplanListStart({ ...data, }))
 
     } else {
@@ -548,7 +548,8 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
       dispatch(assignWorkplanSuccess(data))
       const { data: containerresData } = await axios.get(`/api/container/get_filtered_containers/${workplanData?.id}`)
       containerData = containerresData
-      // dispatch(selectWorkplan(workplanData?.id, containerData ?? []))
+      
+      dispatch(selectWorkplan(workplanData?.id, containerData ?? []))
     }
 
 
@@ -671,7 +672,6 @@ export const saveWorkplanSave = (preSelectedWorkplan, cb) => async (dispatch, ge
 
       dispatch(setWorkplanAllFilter({
         showWorkplanRoute: true,
-        editWorkplan: data
 
       }))
       if (cb) {
@@ -727,7 +727,10 @@ export const saveWorkplanSave = (preSelectedWorkplan, cb) => async (dispatch, ge
         dispatch(updateWorkplanListStart({ ...data, edit: true }))
 
       }
-      // dispatch(onSelectWorkplan(data?.id, 'edit', data))
+      if (!preSelectedWorkplan) {
+        dispatch(onSelectWorkplan(data?.id, 'edit', data))
+
+      }
       if (cb) {
         cb(data)
       }
@@ -896,7 +899,6 @@ export const onSelectWorkplan = (id, type, workplan) => async (dispatch, getStat
 
         dispatch(setWorkplanAllFilter({
           showWorkplanRoute: true,
-          editWorkplan: type === 'edit' ? workplan : null,
           previewWorkplan: false
 
         }))
@@ -904,7 +906,6 @@ export const onSelectWorkplan = (id, type, workplan) => async (dispatch, getStat
     } else {
       dispatch(setWorkplanAllFilter({
         selectedWorkplan: null,
-        editWorkplan: null
       }))
 
 
@@ -917,7 +918,6 @@ export const onSelectWorkplan = (id, type, workplan) => async (dispatch, getStat
         dispatch(selectWorkplan(id, []))
         dispatch(setWorkplanAllFilter({
           showWorkplanRoute: true,
-          editWorkplan: type === 'edit' ? workplan : null,
 
           previewWorkplan: false
 
@@ -927,7 +927,6 @@ export const onSelectWorkplan = (id, type, workplan) => async (dispatch, getStat
     } else {
       dispatch(setWorkplanAllFilter({
         selectedWorkplan: null,
-        editWorkplan: null
       }, []))
 
     }

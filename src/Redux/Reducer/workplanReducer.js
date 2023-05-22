@@ -373,10 +373,7 @@ const workplanReducer = (state = initialState, action) => {
             state.selectedWorkplan.id === action?.payload.id
             ? action?.payload
             : null,
-        editWorkplan:
-          state.editWorkplan && state.editWorkplan.id === action?.payload.id
-            ? action?.payload
-            : null
+       
       };
 
     case COMPARE_WORKPLAN_SUCCESS:
