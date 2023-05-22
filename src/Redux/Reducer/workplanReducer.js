@@ -289,28 +289,19 @@ const workplanReducer = (state = initialState, action) => {
               driver_id: action?.payload.driver_id ?? null,
               vehicle: action?.payload?.vehicle ?? null,
               vehicle_id: action?.payload?.vehicle_id ?? null,
-              vehicles: action?.payload?.vehicles ?? []
+              vehicles: action?.payload?.vehicles ?? [],
+              is_active: action?.payload?.is_active
+
             }
             : null,
-        editWorkplan:
-          state.editWorkplan && state.editWorkplan.id === action?.payload.id
-            ? {
-              ...state.editWorkplan,
-              drivers: action?.payload.drivers ?? [],
-              driver: action?.payload.driver ?? null,
-              driver_id: action?.payload.driver_id ?? null,
-              vehicle: action?.payload?.vehicle ?? null,
-              vehicle_id: action?.payload?.vehicle_id ?? null,
-              vehicles: action?.payload?.vehicles ?? []
-            }
-            : null
+
       };
 
     case EXECUTE_WORKPLAN_SUCCESS:
       return {
         ...state,
         loading: false,
-        
+
       };
     case FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS:
       return {

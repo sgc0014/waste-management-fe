@@ -56,7 +56,7 @@ function SimpleDialog(props) {
   return (
     <Dialog components={'card'} onClose={onClose} open={open}>
       <Card>
-        <Preview selectedWorkplan={open}  />
+        <Preview selectedWorkplan={open} />
       </Card>
     </Dialog>
   );

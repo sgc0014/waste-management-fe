@@ -44,7 +44,7 @@ function MainTab({ toggleExpand, expand,
 
   const dispatch = useDispatch()
   const router = useLocation()
-  const { selectedWorkplan, editWorkplan } = useSelector(state => state.workplanReducer)
+  const { selectedWorkplan } = useSelector(state => state.workplanReducer)
 
 
   const handleFavorite = () => {
@@ -125,8 +125,8 @@ function MainTab({ toggleExpand, expand,
                 onClick={() => {
                   setNewWorkplanMode(prev => !prev)
                 }} variant={'contained'}
-                disabled={!selectedWorkplan && !newWorkplanMode && !editWorkplan ? false : true}
-                sx={{ borderRadius: '100px', opacity: !selectedWorkplan && !newWorkplanMode && !editWorkplan ? 1 : 0 }}
+                disabled={!selectedWorkplan && !newWorkplanMode ? false : true}
+                sx={{ borderRadius: '100px', opacity: !selectedWorkplan && !newWorkplanMode  ? 1 : 0 }}
                 color={'info'}>
                 <span style={{ paddingRight: '5px' }}>+</span>
                 New workplan

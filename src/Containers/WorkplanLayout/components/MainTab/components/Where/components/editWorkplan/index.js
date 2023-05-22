@@ -1,22 +1,25 @@
-import { Box, Button, Card, Grid, IconButton, TextField, Typography, styled } from '@mui/material'
+import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew'
+import { Box, Button, Grid, IconButton, Typography, styled } from '@mui/material'
+import moment from 'moment'
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { isEmpty } from 'lodash'
-import moment from 'moment'
 import { executeWorkplanSave, resetWorkplanFilter, saveWorkplanSave, setWorkplanAllFilter } from '../../../../../../../../Redux/Action/workplanAction'
+import StarSvg from '../../../../../../../../assets/images/editWorkplan/user.svg'
+import marker from '../../../../../../../../assets/images/editWorkplan/marker.svg'
+import start from '../../../../../../../../assets/images/editWorkplan/start.svg'
+import assign from '../../../../../../../../assets/images/editWorkplan/assign.svg'
+import activeImg from '../../../../../../../../assets/images/editWorkplan/active.svg'
+import user from '../../../../../../../../assets/images/editWorkplan/user.svg'
+import lastExec from '../../../../../../../../assets/images/editWorkplan/lastExec.svg'
+import nextExec from '../../../../../../../../assets/images/editWorkplan/nextExec.svg'
+import reset from '../../../../../../../../assets/images/editWorkplan/reset.svg'
 import CustomAccordion from './components/CustomAccordion'
-import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
-import calSvg from '../../../../../../../../assets/images/cal.svg'
-import StarSvg from '../../../../../../../../assets/images/star.svg'
 
-import CustomSelect from '../../../../../../../../Components/CustomSelect'
-import { Add, Close, Edit, FavoriteBorder, FavoriteOutlined, Remove } from '@mui/icons-material'
-import CalendarComponent from '../../../../../../../../Components/Calendar'
-import Assign from '../../../../../../../../Components/Assign'
-import FavoriteButton from '../../../../../../../../Components/FavoriteButton'
+import { Add, Remove } from '@mui/icons-material'
 import { toast } from 'react-toastify'
-import SaveWorkplanModal from '../../../../../../../../Components/SaveWorkplan';
-import Execute from '../../../../../../../../Components/Execute'
+import CalendarComponent from '../../../../../../../../Components/Calendar'
+import CustomSelect from '../../../../../../../../Components/CustomSelect'
+import SaveWorkplanModal from '../../../../../../../../Components/SaveWorkplan'
 
 
 const Typography1 = styled(Typography, {
@@ -32,9 +35,16 @@ const Typography1 = styled(Typography, {
 
   }
 }));
+const Typography2 = styled(Typography, {
+  shouldForwardProp: (prop) => prop !== 'isFavorite'
+})(({ theme, isFavorite }) => ({
+  fontSize: '12px',
+  fontWeight: 400,
+
+}));
 
 function EditWorkplan({ toggleExpand, setActiveTab }) {
-  const { editWorkplan, start_date, name, workplanList } = useSelector(state => state.workplanReducer)
+  const { selectedWorkplan, start_date, name, workplanList, selectedCity, selectedZone, selectedLocation } = useSelector(state => state.workplanReducer)
 
 
 
@@ -46,62 +56,62 @@ function EditWorkplan({ toggleExpand, setActiveTab }) {
 
 
   useEffect(() => {
-    if (editWorkplan && name !== editWorkplan?.name) {
+    if (selectedWorkplan && name !== selectedWorkplan?.name) {
 
-      const finalDayWeekMonth = editWorkplan?.day_week_month && !!editWorkplan?.day_week_month.length ?
-        JSON.parse(editWorkplan?.day_week_month).map(el => {
+      const finalDayWeekMonth = selectedWorkplan?.day_week_month && !!selectedWorkplan?.day_week_month.length ?
+        JSON.parse(selectedWorkplan?.day_week_month).map(el => {
           // "'Sunday'" => 'Sunday'
           return el.replace(/^'|'$/g, "");
 
         }) : ['Sunday']
       dispatch(setWorkplanAllFilter({
-        selectedCity: (editWorkplan?.city_list ? editWorkplan?.city_list.split(',') : []) ?? [],
-        selectedZone: (editWorkplan?.zone_list
-          ? editWorkplan?.zone_list
+        selectedCity: (selectedWorkplan?.city_list ? selectedWorkplan?.city_list.split(',') : []) ?? [],
+        selectedZone: (selectedWorkplan?.zone_list
+          ? selectedWorkplan?.zone_list
             .split(',') : []) ?? [],
-        selectedLocation: (editWorkplan?.location_list ? editWorkplan?.location_list.split(',') : []) ?? [],
-        selectedContainers: (editWorkplan?.container_id ? editWorkplan?.container_id.split(',') : []) ?? [],
-        selectedVehicle: (editWorkplan?.selectedVehicle ? editWorkplan?.selectedVehicle.split(',') : []) ?? [],
-        "start_date": editWorkplan?.start_date.split('T')[0] ?? moment().format('YYYY-MM-DD'),
+        selectedLocation: (selectedWorkplan?.location_list ? selectedWorkplan?.location_list.split(',') : []) ?? [],
+        selectedContainers: (selectedWorkplan?.container_id ? selectedWorkplan?.container_id.split(',') : []) ?? [],
+        selectedVehicle: (selectedWorkplan?.selectedVehicle ? selectedWorkplan?.selectedVehicle.split(',') : []) ?? [],
+        "start_date": selectedWorkplan?.start_date.split('T')[0] ?? moment().format('YYYY-MM-DD'),
         "start_time": {
-          hours: editWorkplan.start_time?.split('T')[1]?.split(':')[0] ?? '12',
-          minutes: editWorkplan.start_time?.split('T')[1]?.split(':')[1] ?? '00',
-          type: editWorkplan.start_time_type ?? 'am',
+          hours: selectedWorkplan.start_time?.split('T')[1]?.split(':')[0] ?? '12',
+          minutes: selectedWorkplan.start_time?.split('T')[1]?.split(':')[1] ?? '00',
+          type: selectedWorkplan.start_time_type ?? 'am',
 
         },
-        "repeat": editWorkplan?.repeat ?? 'daily',
-        "period": editWorkplan?.period ?? 3,
+        "repeat": selectedWorkplan?.repeat ?? 'daily',
+        "period": selectedWorkplan?.period ?? 3,
         "day_week_month": finalDayWeekMonth ?? ['Sunday'],
-        "containers_quote": (editWorkplan?.containers_quote ? Number(editWorkplan?.containers_quote) : 0) ?? 0,
-        "name": editWorkplan?.name ?? 'Workplan ' + workplanList.length,
-        "type": editWorkplan?.type ?? "container",
-        "lifts_quote": (editWorkplan?.lifts_quote ? Number(editWorkplan?.lifts_quote) : 0) ?? 0,
-        "bins_quote": (editWorkplan?.bins_quote ? Number(editWorkplan?.bins_quote) : 0) ?? 0,
-        "disposal_city": (editWorkplan?.disposal_city ? editWorkplan?.disposal_city.split(',') : []) ?? [],
-        "disposal_vehicle": (editWorkplan?.disposal_vehicle ? editWorkplan?.disposal_vehicle.split(',') : []) ?? [],
-        "disposal_zone": (editWorkplan?.disposal_zone
-          ? editWorkplan?.disposal_zone
+        "containers_quote": (selectedWorkplan?.containers_quote ? Number(selectedWorkplan?.containers_quote) : 0) ?? 0,
+        "name": selectedWorkplan?.name ?? 'Workplan ' + workplanList.length,
+        "type": selectedWorkplan?.type ?? "container",
+        "lifts_quote": (selectedWorkplan?.lifts_quote ? Number(selectedWorkplan?.lifts_quote) : 0) ?? 0,
+        "bins_quote": (selectedWorkplan?.bins_quote ? Number(selectedWorkplan?.bins_quote) : 0) ?? 0,
+        "disposal_city": (selectedWorkplan?.disposal_city ? selectedWorkplan?.disposal_city.split(',') : []) ?? [],
+        "disposal_vehicle": (selectedWorkplan?.disposal_vehicle ? selectedWorkplan?.disposal_vehicle.split(',') : []) ?? [],
+        "disposal_zone": (selectedWorkplan?.disposal_zone
+          ? selectedWorkplan?.disposal_zone
             .split(',') : []) ?? [],
-        "driver": editWorkplan?.driver_id ?? null,
-        "activeDriver": editWorkplan?.driver ?? null,
-        "drivers": editWorkplan?.drivers ?? null,
-        "vehicles": (editWorkplan?.vehicles && editWorkplan?.vehicles.map(el => el?.licence_plate)) ?? null,
-        "assignedVechile": editWorkplan?.vehicles ?? null,
-        driversData: editWorkplan?.drivers,
-        custom_full_alarm: (editWorkplan?.custom_full_alarm && editWorkplan?.custom_full_alarm) ? Number(editWorkplan?.custom_full_alarm) : null,
-        "container_alarm": (editWorkplan?.container_alarm ? editWorkplan?.container_alarm.split(',').map(el => {
+        "driver": selectedWorkplan?.driver_id ?? null,
+        "activeDriver": selectedWorkplan?.driver ?? null,
+        "drivers": selectedWorkplan?.drivers ?? null,
+        "vehicles": (selectedWorkplan?.vehicles && selectedWorkplan?.vehicles.map(el => el?.licence_plate)) ?? null,
+        "assignedVechile": selectedWorkplan?.vehicles ?? null,
+        driversData: selectedWorkplan?.drivers,
+        custom_full_alarm: (selectedWorkplan?.custom_full_alarm && selectedWorkplan?.custom_full_alarm) ? Number(selectedWorkplan?.custom_full_alarm) : null,
+        "container_alarm": (selectedWorkplan?.container_alarm ? selectedWorkplan?.container_alarm.split(',').map(el => {
           //" 'test' " ==> 'test'
           return el.replace(/^'|'$/g, "");
         }) : ['FULL_ALARM']) ?? "Offline"
 
       }))
     }
-  }, [editWorkplan])
+  }, [selectedWorkplan])
 
   const quitEditMode = () => {
     dispatch(resetWorkplanFilter())
     dispatch(setWorkplanAllFilter({
-      editWorkplan: null
+      selectedWorkplan: null
     }))
     setTimeout(() => {
       setActiveTab('where');
@@ -110,52 +120,37 @@ function EditWorkplan({ toggleExpand, setActiveTab }) {
   }
 
   const deselectWorkplan = () => {
-    if (checked === 'where') {
+    dispatch(setWorkplanAllFilter({
+      selectedCity: (selectedWorkplan?.city_list ? selectedWorkplan?.city_list.split(',') : []) ?? [],
+      selectedZone: (selectedWorkplan?.zone_list
+        ? selectedWorkplan?.zone_list
+          .split(',') : []) ?? [],
+      selectedLocation: (selectedWorkplan?.location_list ? selectedWorkplan?.location_list.split(',') : []) ?? [],
+      "start_date": selectedWorkplan?.start_date ?? moment().format('YYYY-MM-DD'),
+      "start_time": {
+        hours: selectedWorkplan.start_time?.split(':')[0] ?? '12',
+        minutes: selectedWorkplan.start_time?.split(':')[1] ?? '00',
+        type: selectedWorkplan.start_time_type ?? 'am',
 
-      dispatch(setWorkplanAllFilter({
-        selectedCity: (editWorkplan?.city_list ? editWorkplan?.city_list.split(',') : []) ?? [],
-        selectedZone: (editWorkplan?.zone_list
-          ? editWorkplan?.zone_list
-            .split(',') : []) ?? [],
-        selectedLocation: (editWorkplan?.location_list ? editWorkplan?.location_list.split(',') : []) ?? [],
+      },
+      "repeat": selectedWorkplan?.repeat ?? 'daily',
+      "period": selectedWorkplan?.period ?? 3,
+      "day_week_month": selectedWorkplan?.day_week_month,
+      selectedContainers: (selectedWorkplan?.container_id ? selectedWorkplan?.container_id.split(',') : []) ?? [],
+      selectedVehicle: (selectedWorkplan?.selectedVehicle ? selectedWorkplan?.selectedVehicle.split(',') : []) ?? [],
+      "containers_quote": (selectedWorkplan?.containers_quote ? Number(selectedWorkplan?.containers_quote) : 0) ?? 0,
+      "type": selectedWorkplan?.type ?? "truck",
+      "lifts_quote": (selectedWorkplan?.lifts_quote ? Number(selectedWorkplan?.lifts_quote) : 0) ?? 0,
+      "bins_quote": (selectedWorkplan?.bins_quote ? Number(selectedWorkplan?.bins_quote) : 0) ?? 0,
 
 
-      }))
-    } else if (checked === 'when') {
-      dispatch(setWorkplanAllFilter({
-        containers_quote: editWorkplan?.containers_quote
-      }))
-      dispatch(setWorkplanAllFilter({
-        "start_date": editWorkplan?.start_date ?? moment().format('YYYY-MM-DD'),
-        "start_time": {
-          hours: editWorkplan.start_time?.split(':')[0] ?? '12',
-          minutes: editWorkplan.start_time?.split(':')[1] ?? '00',
-          type: editWorkplan.start_time_type ?? 'am',
-
-        },
-        "repeat": editWorkplan?.repeat ?? 'daily',
-        "period": editWorkplan?.period ?? 3,
-        "day_week_month": editWorkplan?.day_week_month ?? 'sunday',
-
-      }))
-    }
-    else {
-
-      dispatch(setWorkplanAllFilter({
-        selectedContainers: (editWorkplan?.container_id ? editWorkplan?.container_id.split(',') : []) ?? [],
-        selectedVehicle: (editWorkplan?.selectedVehicle ? editWorkplan?.selectedVehicle.split(',') : []) ?? [],
-        "containers_quote": (editWorkplan?.containers_quote ? Number(editWorkplan?.containers_quote) : 0) ?? 0,
-        "type": editWorkplan?.type ?? "truck",
-        "lifts_quote": (editWorkplan?.lifts_quote ? Number(editWorkplan?.lifts_quote) : 0) ?? 0,
-        "bins_quote": (editWorkplan?.bins_quote ? Number(editWorkplan?.bins_quote) : 0) ?? 0,
-      }))
-    }
+    }))
   }
 
   const handleSaveWorkplan = (type = 'workplan') => {
     dispatch(saveWorkplanSave(() => {
       toast.success(
-        editWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
+        selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
       );
       setOpenFavModal(false)
     }))
@@ -163,7 +158,7 @@ function EditWorkplan({ toggleExpand, setActiveTab }) {
   const handleClickExecute = () => {
     dispatch(saveWorkplanSave(() => {
 
-      dispatch(executeWorkplanSave(editWorkplan?.id, () => {
+      dispatch(executeWorkplanSave(selectedWorkplan?.id, () => {
         toast.success(
           'Workplan executed successfully'
         )
@@ -179,128 +174,198 @@ function EditWorkplan({ toggleExpand, setActiveTab }) {
   const [openFavModal, setOpenFavModal] = React.useState(false);
 
 
+
+  const RowData = ({ title, value, img }) => {
+    return (
+      <Box mb={'10px'} display={'flex'} alignItems="center" gap={'12px'}>
+        <img src={img ?? StarSvg} alt={'logo'} />
+
+        <Box display={'flex'} flexWrap={'wrap'} alignItems="center" gap={'2px'}>
+
+          <Typography2 fontSize={'12px'}>{title}
+          </Typography2>
+          <Typography2 sx={{ fontWeight: 500 }}>{value ?? '-'}</Typography2>
+        </Box>
+
+      </Box>
+    )
+  }
+
+  const getAssignedTo = () => {
+    if (selectedWorkplan?.is_active === 'driver') {
+      return selectedWorkplan && selectedWorkplan.drivers
+        ? selectedWorkplan.drivers
+          .map((el) => {
+            return `${el?.first_name} ${el?.last_name}`;
+          })
+          .join(', ')
+        : 'Not Assigned currently.';
+    }
+    return selectedWorkplan && selectedWorkplan.vehicles
+      ? selectedWorkplan.vehicles
+        .map((el) => {
+          return `${el?.licence_plate}`;
+        })
+        .join(', ')
+      : 'Not Assigned currently.';
+  };
+  const getActive = () => {
+    if (selectedWorkplan?.is_active === 'driver') {
+      return selectedWorkplan && selectedWorkplan.driver
+        ? `${selectedWorkplan.driver?.first_name} ${selectedWorkplan.driver?.last_name}`
+        : 'No active driver/vehicle';
+    }
+    return selectedWorkplan && selectedWorkplan.vehicle
+      ? `${selectedWorkplan.vehicle?.licence_plate}`
+      : 'No active driver/vehicle';
+  };
   return (
     <>
       <Grid
         item
-        xs={6}
+        xs={3}
         sx={{
           borderRight: '1px solid #EBEBEB',
           paddingRight: '15px'
         }}
       >
-        <SaveWorkplanModal selectedWorkplan={editWorkplan} handleSaveWorkplan={handleSaveWorkplan} open={openFavModal} setOpen={setOpenFavModal} />
+        <SaveWorkplanModal selectedWorkplan={selectedWorkplan} handleSaveWorkplan={handleSaveWorkplan} open={openFavModal} setOpen={setOpenFavModal} />
 
         <Box maxWidth={'1140px'} margin={'0 auto'}>
-          <Box mt={'48px'} display={'flex'} alignItems={'center'} justifyContent={'space-between'} >
-            <Box cursor={'pointer'} display={'flex'} alignItems={'center'}  >
-              <IconButton disableRipple onClick={quitEditMode}>
+          <Box mt={'48px'} cursor={'pointer'} display={'flex'} alignItems={'flex-start'}  >
+            <IconButton disableRipple onClick={quitEditMode}>
 
-                <ArrowBackIosNewIcon sx={{ width: '16px' }} fontSize='small' />
-              </IconButton>
-              <>
-                {editName ?
-                  <TextField value={name} autoFocus onChange={(e) => {
-                    dispatch(setWorkplanAllFilter({
-                      name: e.target.value
-                    }))
-                  }}
-                    onBlur={() => {
-                      setEditName(false)
-                    }}
-                  />
-                  :
-                  <Typography >
-                    {name ?? 'Workplan'}
-                  </Typography>}
-
-                <IconButton disableRipple onClick={() => setEditName(prev => !prev)}>
-
-                  <Edit sx={{ width: '16px', fill: '#000', marginLeft: '5px' }} fontSize='small' />
-                </IconButton>
-
-              </>
-
-
-              <Typography color="secondary">
-                Edit Mode
+              <ArrowBackIosNewIcon sx={{ width: '16px' }} fontSize='small' />
+            </IconButton>
+            <>
+              <Typography  >
+                Preview Workplan
+                <Typography color="primary" >
+                  {name ?? 'Workplan'}
+                </Typography>
               </Typography>
 
-            </Box>
-            <Assign customPopper={{ zIndex: 1300 }} />
+
+
+
+            </>
+
+
+
           </Box>
+          {/* <Assign customPopper={{ zIndex: 1300 }} /> */}
 
-
-          <Typography fontSize={'small'}>Last Execute: <span><img src={calSvg} alt={'cal'} /></span>{moment(start_date).format('DD MMM, YYYY')}  </Typography>
 
           <Box textAlign={'left'} p={'10px'}>
             <Box>
+              {!!selectedCity.length &&
+                <RowData title={'City'} value={selectedCity.join(',')} img={marker} />
+              }
+              {!!selectedZone.length &&
+                <RowData title={'Zone'} value={selectedZone.join(',')} img={marker} />
+              }
+              {!!selectedLocation.length &&
+                <RowData title={'Location'} value={selectedLocation.join(',')} img={marker} />
+              }
 
-              <Box maxHeight={'300px'} overflow={'auto'} pt={'20px'}>
+              <RowData title={'Start Date'} img={start} value={selectedWorkplan?.start_date
+                ? moment(selectedWorkplan?.start_date).format(
+                  'D MMM YYYY '
+                )
+                : '-'} />
+              <RowData title={'Assigned to'} value={getAssignedTo()} img={assign} />
+              <RowData title={'Active'} value={getActive()} img={activeImg} />
+              <RowData title={'Created By'} img={user} value={selectedWorkplan?.created_by
+                ? `${selectedWorkplan?.created_by?.first_name} ${selectedWorkplan?.created_by?.last_name}`
+                : '-'} />
+              <RowData title={'Last Execution:'} img={lastExec} value={selectedWorkplan?.last_schedule_date
+                ? moment(selectedWorkplan?.last_schedule_date).format(
+                  'D MMM YYYY '
+                )
+                : '-'} />
+              <RowData title={'Next Execution:'} img={nextExec} value={selectedWorkplan?.next_schedule_date
+                ? moment(selectedWorkplan?.next_schedule_date).format(
+                  'D MMM YYYY '
+                )
+                : '-'} />
 
-                <CustomAccordion value={'where'} checked={checked} setChecked={setChecked} title={'Where'} >
-                </CustomAccordion>
 
-                <CustomAccordion value={'when'} checked={checked} setChecked={setChecked} title={'When'} >
-                </CustomAccordion>
+            </Box>
 
-                <CustomAccordion value={'what'} checked={checked} setChecked={setChecked} title={'What'} isLast={true} >
-                </CustomAccordion>
 
-              </Box>
-              <Box mt={'48px'} display={'flex'} gap={'11px'} alignItems={'center'}>
-                <FavoriteButton
+            {/* <FavoriteButton
                   sx={{}}
-                  favoriteSelected={editWorkplan}
+                  favoriteSelected={selectedWorkplan}
                   onClick={() => setOpenFavModal(true)
                   }
                   variant={'outlined'} color={'inherit'} startIcon={
-                    editWorkplan ? (
+                    selectedWorkplan ? (
                       <FavoriteOutlined fontSize="small" sx={{ fill: "#fff" }} />
                     ) : (
                       <FavoriteBorder fontSize="small" sx={{ fill: "#fff" }} />
                     )
 
                   }>
-                  <Typography1 isFavorite={editWorkplan}>
+                  <Typography1 isFavorite={selectedWorkplan}>
                     Save to My List
                   </Typography1>
                 </FavoriteButton>
 
 
-                <Execute />
-              </Box>
+                <Execute /> */}
 
-            </Box>
           </Box>
         </Box>
       </Grid>
       <Grid
         item
-        xs={6}
+        xs={3}
         sx={{
           borderRight: '1px solid #EBEBEB',
           paddingRight: '15px',
-          maxHeight: '400px',
+          maxHeight: '500px',
           overflow: 'auto'
         }}
       >
-        <Box textAlign={'right'}>
-          <Button onClick={deselectWorkplan}  >
-            <Typography fontSize={'small'} sx={{ color: theme => theme.palette.grey1.main }}>Cancel</Typography>
-          </Button>
-        </Box>
+
         <Box>
-          {checked === 'where' ?
-            <Where />
-            :
-            checked === 'when' ?
-              <When />
-              :
-              <What />
-          }
+          <Where />
+
         </Box>
       </Grid>
+      <Grid
+        item
+        xs={3}
+        sx={{
+          borderRight: '1px solid #EBEBEB',
+          paddingRight: '15px',
+          maxHeight: '500px',
+          overflow: 'auto'
+        }}
+      >
+
+        <Box>
+          <When />
+
+        </Box>
+      </Grid>
+      <Grid
+        item
+        xs={3}
+        sx={{
+          borderRight: '1px solid #EBEBEB',
+          paddingRight: '15px',
+          maxHeight: '500px',
+          overflow: 'auto'
+        }}
+      >
+
+        <Box>
+          <What />
+
+        </Box>
+      </Grid>
+
     </>
 
   )
@@ -359,6 +424,10 @@ export const Where = () => {
   }
   return (
     <Box p={'20px'}>
+      <Box>
+        <CustomAccordion value={'where'} title={'Where'} />
+
+      </Box>
 
       <Box mt={'10px'}>
 
@@ -402,9 +471,14 @@ export const When = () => {
   } = useSelector(state => state.workplanReducer)
   return (
     <Box p={'20px'}>
+      <Box>
+        <CustomAccordion value={'when'} title={'When'} />
+
+      </Box>
+
       <Box mt={'10px'}>
         <Typography variant='subtitle2'>Working Period</Typography>
-        <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
+        <Box display={'flex'} alignItems={'center'} flexWrap={'wrap'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
           <Box>
             Every {period} {repeat === 'daily' ? 'Days' :
               repeat === 'weekly' ?
@@ -417,7 +491,7 @@ export const When = () => {
             {start_time?.type}
 
           </Box>
-          <Box>
+          <Box mt={'5px'} flexGrow={1}>
             <CalendarComponent />
           </Box>
 
@@ -430,7 +504,7 @@ export const When = () => {
 
 export const What = () => {
   const dispatch = useDispatch()
-  const { editWorkplan, vechiles, selectedVechile, selectedContainers, containers, bins_quote, bestRoute, containers_quote, type, containerAlarmsOptions, container_alarm } = useSelector(state => state.workplanReducer)
+  const { selectedWorkplan, vechiles, selectedVechile, selectedContainers, containers, bins_quote, bestRoute, containers_quote, type, containerAlarmsOptions, container_alarm } = useSelector(state => state.workplanReducer)
 
   const handleClickCity = (selectedData, type = 'city') => {
     if (type === 'selectedVechile') {
@@ -480,96 +554,170 @@ export const What = () => {
   }
   return (
     <Box p={'20px'}>
-
-      <Typography variant='subtitle2'>Source</Typography>
-      {type !== 'container' ?
-        <Box mt={'10px'}>
-
-          <CustomSelect title={'Trucks'} selected={selectedVechile} options={vechiles} handleClickRemove={(head) => handleClickRemoveCity(head, 'selectedVechile')} handleClickOption={(data) => handleClickCity(data, 'selectedVechile')} />
-
-        </Box>
-        :
-        <Box mt={'10px'}>
-
-          <CustomSelect title={'Containers'} selected={selectedContainers} options={containers} handleClickRemove={(head) => handleClickRemoveCity(head, 'selectedContainers')} handleClickOption={(data) => handleClickCity(data, 'selectedContainers')} />
-
-        </Box>
-      }
-
       <Box>
-        <Typography variant='subtitle2'>Target</Typography>
+        <CustomAccordion value={'what'} title={'What'} />
+
+      </Box>
+
+
+      <Box mt={'10px'}>
+
+        <Typography variant='subtitle2'>SOURCE</Typography>
         {type !== 'container' ?
-          <Box mt={'10px'}>
-            <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
-              <Typography>
-                <span>Bins:</span><Typography component={'span'} variant='subtitle2' fontWeight={'300'}>{' '}{bins_quote}</Typography>
-              </Typography>
-              <Box display={"flex"} alignItems={'center'} gap={"8px"}>
-                <Box display={"flex"} alignItems={'center'} gap={"4px"}>
-                  <IconButton
-                    disabled={bins_quote === vechiles.length}
+          <Box >
 
-                    onClick={() => {
-                      dispatch(setWorkplanAllFilter({
-                        bins_quote: Number(bins_quote) + 1
-                      }))
-                    }}
-                    sx={{
-                      border: "1px solid #5E5E5E",
-                      width: "32px",
-                      height: "32px",
-                    }}
-                  >
-                    <Add />
-                  </IconButton>
-                  {bins_quote}
-                  <IconButton
-                    onClick={() => {
-                      if (bins_quote > 0) {
-                        dispatch(setWorkplanAllFilter({
-                          bins_quote: Number(bins_quote) - 1
-                        }))
-                      }
+            <CustomSelect title={'Trucks'} selected={selectedVechile} options={vechiles} handleClickRemove={(head) => handleClickRemoveCity(head, 'selectedVechile')} handleClickOption={(data) => handleClickCity(data, 'selectedVechile')} />
 
-                    }}
-                    sx={{
-                      border: "1px solid #5E5E5E",
-                      width: "32px",
-                      height: "32px",
-                    }}
-                  >
-                    <Remove />
-                  </IconButton>
-                </Box>
-                <Button variant='contained' color="secondary"
-
-                  onClick={() => {
-                    dispatch(setWorkplanAllFilter({
-                      bins_quote: editWorkplan?.bins_quote
-                    }))
-
-                  }}
-                >Reset</Button>
-
-              </Box>
-            </Box>
           </Box>
           :
+          <Box >
+
+            <CustomSelect title={'Containers'} selected={selectedContainers} options={containers} handleClickRemove={(head) => handleClickRemoveCity(head, 'selectedContainers')} handleClickOption={(data) => handleClickCity(data, 'selectedContainers')} />
+
+          </Box>
+        }
+
+        <Box>
+          <Typography variant='subtitle2'>QUANTITY</Typography>
+          {type !== 'container' ?
+            <Box mt={'10px'}>
+              <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
+                <Typography>
+                  <span>Bins:</span><Typography component={'span'} variant='subtitle2' fontWeight={'300'}>{' '}{bins_quote}</Typography>
+                </Typography>
+                <Box display={"flex"} alignItems={'center'} gap={"8px"}>
+                  <Box display={"flex"} alignItems={'center'} gap={"4px"}>
+                    <IconButton
+                      disabled={bins_quote === vechiles.length}
+
+                      onClick={() => {
+                        dispatch(setWorkplanAllFilter({
+                          bins_quote: Number(bins_quote) + 1
+                        }))
+                      }}
+                      sx={{
+                        border: "1px solid #5E5E5E",
+                        width: "32px",
+                        height: "32px",
+                      }}
+                    >
+                      <Add />
+                    </IconButton>
+                    {bins_quote}
+                    <IconButton
+                      onClick={() => {
+                        if (bins_quote > 0) {
+                          dispatch(setWorkplanAllFilter({
+                            bins_quote: Number(bins_quote) - 1
+                          }))
+                        }
+
+                      }}
+                      sx={{
+                        border: "1px solid #5E5E5E",
+                        width: "32px",
+                        height: "32px",
+                      }}
+                    >
+                      <Remove />
+                    </IconButton>
+                  </Box>
+                  <img src={reset} alt='img'
+                    style={{ cursor: 'pointer' }}
+
+                    onClick={() => {
+                      dispatch(setWorkplanAllFilter({
+                        bins_quote: Number(selectedWorkplan?.bins_quote)
+                      }))
+
+                    }} />
+
+                </Box>
+              </Box>
+            </Box>
+            :
+            <Box mt={'10px'}>
+              {console.log('containers_quote', containers_quote, containers.length)}
+              <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
+                <Typography>
+                  <span>Container:</span><Typography component={'span'} variant='subtitle2' fontWeight={'300'}>{' '}{containers_quote}</Typography>
+                </Typography>
+                <Box display={"flex"} alignItems={'center'} gap={"8px"}>
+                  <Box display={"flex"} alignItems={'center'} gap={"4px"}>
+                    <IconButton
+                      disabled={containers_quote === containers.length || selectedContainers.length === containers_quote}
+                      onClick={() => {
+                        dispatch(setWorkplanAllFilter({
+                          containers_quote: Number(containers_quote) + 1,
+
+                        }))
+                      }}
+                      sx={{
+                        border: "1px solid #5E5E5E",
+                        width: "32px",
+                        height: "32px",
+                      }}
+                    >
+                      <Add />
+                    </IconButton>
+                    {containers_quote}
+                    <IconButton
+                      onClick={() => {
+                        if (containers_quote > 0) {
+                          dispatch(setWorkplanAllFilter({
+                            containers_quote: Number(containers_quote) - 1
+                          }))
+                        }
+
+                      }}
+                      sx={{
+                        border: "1px solid #5E5E5E",
+                        width: "32px",
+                        height: "32px",
+                      }}
+                    >
+                      <Remove />
+                    </IconButton>
+                  </Box>
+
+
+                </Box>
+                <img src={reset} alt='img'
+                  style={{ cursor: 'pointer' }}
+
+                  onClick={() => {
+                    dispatch(setWorkplanAllFilter({
+                      containers_quote: Number(selectedWorkplan?.containers_quote)
+                    }))
+
+                  }} />
+              </Box>
+            </Box>}
+
+        </Box>
+        <Box>
+          <Box>
+            <Typography variant='subtitle2'>Threshold</Typography>
+
+            <CustomSelect nestedOptions title={'Collection Cause'} selected={container_alarm} options={containerAlarmsOptions} handleClickRemove={(head) => handleClickRemoveCity(head, 'container_alarm')} handleClickOption={(data) => handleClickCity(data, 'container_alarm')} />
+          </Box>
+        </Box>
+        <Box>
+          <Typography variant='subtitle2'>Logic</Typography>
           <Box mt={'10px'}>
             <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
               <Typography>
-                <span>Container:</span><Typography component={'span'} variant='subtitle2' fontWeight={'300'}>{' '}{containers_quote}</Typography>
+                <span>Best Route:</span><Typography component={'span'} variant='subtitle2' fontWeight={'300'}>{' '}</Typography>
               </Typography>
               <Box display={"flex"} alignItems={'center'} gap={"8px"}>
                 <Box display={"flex"} alignItems={'center'} gap={"4px"}>
                   <IconButton
-                    disabled={containers_quote === containers.length || selectedContainers.length === containers_quote}
                     onClick={() => {
                       dispatch(setWorkplanAllFilter({
-                        containers_quote: Number(containers_quote) + 1,
-
+                        bestRoute: true
                       }))
                     }}
+                    disabled={bestRoute}
                     sx={{
                       border: "1px solid #5E5E5E",
                       width: "32px",
@@ -578,16 +726,14 @@ export const What = () => {
                   >
                     <Add />
                   </IconButton>
-                  {containers_quote}
                   <IconButton
                     onClick={() => {
-                      if (containers_quote > 0) {
-                        dispatch(setWorkplanAllFilter({
-                          containers_quote: Number(containers_quote) - 1
-                        }))
-                      }
-
+                      dispatch(setWorkplanAllFilter({
+                        bestRoute: false
+                      }))
                     }}
+                    disabled={!bestRoute}
+
                     sx={{
                       border: "1px solid #5E5E5E",
                       width: "32px",
@@ -597,84 +743,24 @@ export const What = () => {
                     <Remove />
                   </IconButton>
                 </Box>
-                <Button variant='contained' color="secondary"
+                <img src={reset} alt='img'
+                  style={{ cursor: 'pointer' }}
                   onClick={() => {
                     dispatch(setWorkplanAllFilter({
-                      containers_quote: editWorkplan?.containers_quote
+                      bestRoute: selectedWorkplan?.best_route
                     }))
 
                   }}
-                >Reset</Button>
+                />
 
               </Box>
-            </Box>
-          </Box>}
-
-      </Box>
-      <Box>
-        <Box>
-          <Typography variant='subtitle2'>Threshold</Typography>
-
-          <CustomSelect nestedOptions title={'Collection Cause'} selected={container_alarm} options={containerAlarmsOptions} handleClickRemove={(head) => handleClickRemoveCity(head, 'container_alarm')} handleClickOption={(data) => handleClickCity(data, 'container_alarm')} />
-        </Box>
-      </Box>
-      <Box>
-        <Typography variant='subtitle2'>Logic</Typography>
-        <Box mt={'10px'}>
-          <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
-            <Typography>
-              <span>Best Route:</span><Typography component={'span'} variant='subtitle2' fontWeight={'300'}>{' '}</Typography>
-            </Typography>
-            <Box display={"flex"} alignItems={'center'} gap={"8px"}>
-              <Box display={"flex"} alignItems={'center'} gap={"4px"}>
-                <IconButton
-                  onClick={() => {
-                    dispatch(setWorkplanAllFilter({
-                      bestRoute: true
-                    }))
-                  }}
-                  disabled={bestRoute}
-                  sx={{
-                    border: "1px solid #5E5E5E",
-                    width: "32px",
-                    height: "32px",
-                  }}
-                >
-                  <Add />
-                </IconButton>
-                <IconButton
-                  onClick={() => {
-                    dispatch(setWorkplanAllFilter({
-                      bestRoute: false
-                    }))
-                  }}
-                  disabled={!bestRoute}
-
-                  sx={{
-                    border: "1px solid #5E5E5E",
-                    width: "32px",
-                    height: "32px",
-                  }}
-                >
-                  <Remove />
-                </IconButton>
-              </Box>
-              <Button variant='contained' color="secondary"
-                onClick={() => {
-                  dispatch(setWorkplanAllFilter({
-                    bestRoute: editWorkplan?.best_route
-                  }))
-
-                }}
-              >Reset</Button>
-
             </Box>
           </Box>
+
         </Box>
-
-
       </Box>
     </Box>
+
   )
 }
 
