@@ -20,6 +20,7 @@ import { toast } from 'react-toastify'
 import CalendarComponent from '../../../../../../../../Components/Calendar'
 import CustomSelect from '../../../../../../../../Components/CustomSelect'
 import SaveWorkplanModal from '../../../../../../../../Components/SaveWorkplan'
+import { isEmpty } from 'lodash'
 
 
 const Typography1 = styled(Typography, {
@@ -43,8 +44,8 @@ const Typography2 = styled(Typography, {
 
 }));
 
-function EditWorkplan({ toggleExpand, setActiveTab }) {
-  const { selectedWorkplan, start_date, name, workplanList, selectedCity, selectedZone, selectedLocation } = useSelector(state => state.workplanReducer)
+function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavoriteMode }) {
+  const { selectedWorkplan, start_date, name, workplanList, selectedCity, selectedZone, selectedLocation, is_active, drivers, driver, vehicles, vehicle } = useSelector(state => state.workplanReducer)
 
 
 
@@ -109,10 +110,20 @@ function EditWorkplan({ toggleExpand, setActiveTab }) {
   }, [selectedWorkplan])
 
   const quitEditMode = () => {
-    dispatch(resetWorkplanFilter())
-    dispatch(setWorkplanAllFilter({
-      selectedWorkplan: null
-    }))
+    if (selectedWorkplan) {
+      dispatch(resetWorkplanFilter())
+      dispatch(setWorkplanAllFilter({
+        selectedWorkplan: null
+      }))
+    } else {
+      if (!isEmpty(workplanList)) {
+        setFavoriteMode(true)
+      } else {
+        setNewWorkplanMode(false)
+
+      }
+    }
+
     setTimeout(() => {
       setActiveTab('where');
     }, 200);
@@ -148,7 +159,7 @@ function EditWorkplan({ toggleExpand, setActiveTab }) {
   }
 
   const handleSaveWorkplan = (type = 'workplan') => {
-    dispatch(saveWorkplanSave(() => {
+    dispatch(saveWorkplanSave(null, () => {
       toast.success(
         selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
       );
@@ -156,7 +167,7 @@ function EditWorkplan({ toggleExpand, setActiveTab }) {
     }))
   }
   const handleClickExecute = () => {
-    dispatch(saveWorkplanSave(() => {
+    dispatch(saveWorkplanSave(null, () => {
 
       dispatch(executeWorkplanSave(selectedWorkplan?.id, () => {
         toast.success(
@@ -192,17 +203,17 @@ function EditWorkplan({ toggleExpand, setActiveTab }) {
   }
 
   const getAssignedTo = () => {
-    if (selectedWorkplan?.is_active === 'driver') {
-      return selectedWorkplan && selectedWorkplan.drivers
-        ? selectedWorkplan.drivers
+    if (is_active === 'driver') {
+      return drivers
+        ? drivers
           .map((el) => {
             return `${el?.first_name} ${el?.last_name}`;
           })
           .join(', ')
         : 'Not Assigned currently.';
     }
-    return selectedWorkplan && selectedWorkplan.vehicles
-      ? selectedWorkplan.vehicles
+    return vehicles
+      ? vehicles
         .map((el) => {
           return `${el?.licence_plate}`;
         })
@@ -210,13 +221,13 @@ function EditWorkplan({ toggleExpand, setActiveTab }) {
       : 'Not Assigned currently.';
   };
   const getActive = () => {
-    if (selectedWorkplan?.is_active === 'driver') {
-      return selectedWorkplan && selectedWorkplan.driver
-        ? `${selectedWorkplan.driver?.first_name} ${selectedWorkplan.driver?.last_name}`
+    if (is_active === 'driver') {
+      return driver
+        ? `${driver?.first_name} ${driver?.last_name}`
         : 'No active driver/vehicle';
     }
-    return selectedWorkplan && selectedWorkplan.vehicle
-      ? `${selectedWorkplan.vehicle?.licence_plate}`
+    return vehicle
+      ? `${vehicle?.licence_plate}`
       : 'No active driver/vehicle';
   };
   return (
@@ -268,7 +279,7 @@ function EditWorkplan({ toggleExpand, setActiveTab }) {
                 <RowData title={'Location'} value={selectedLocation.join(',')} img={marker} />
               }
 
-              <RowData title={'Start Date'} img={start} value={selectedWorkplan?.start_date
+              <RowData title={'Start Date'} img={start} value={selectedWorkplan?.start_date ?? start_date
                 ? moment(selectedWorkplan?.start_date).format(
                   'D MMM YYYY '
                 )

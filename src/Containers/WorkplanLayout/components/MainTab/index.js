@@ -70,7 +70,7 @@ function MainTab({ toggleExpand, expand,
   const id = canBeOpen ? 'transition-popper' : undefined;
 
   const handleSaveWorkplan = (type = 'workplan') => {
-    dispatch(saveWorkplanSave(() => {
+    dispatch(saveWorkplanSave(null,() => {
       toast.success(type === 'workplan' ?
         selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
         :

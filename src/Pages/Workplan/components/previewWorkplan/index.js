@@ -249,7 +249,7 @@ export const What = () => {
 
   const handleSaveWorkplan = (type = 'workplan') => {
 
-    dispatch(saveWorkplanSave((data) => {
+    dispatch(saveWorkplanSave(null, (data) => {
       if (is_active && ((drivers && drivers.length) || (assignedVechile && assignedVechile.length))) {
         dispatch(
           assignWorkplanSave(
