@@ -82,7 +82,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
         dispatch(
           assignWorkplanSave(
             {
-              drivers: drivers.map(el => el?.id), assignedVechile: vehicles, id: data?.id,
+              drivers: drivers && drivers.map(el => el?.id), assignedVechile: vehicles, id: data?.id,
               driver: drivers && !!drivers.length ? drivers[0]?.id : undefined,
               vechile: vehicles && !!vehicles.length ? vehicles[0] : undefined,
             },
