@@ -20,6 +20,9 @@ import {
   Typography,
   styled,
   TextField,
+  Fade,
+  IconButton,
+  ClickAwayListener,
 } from "@mui/material";
 import React from "react";
 import ShareIcon from "@mui/icons-material/Share";
@@ -53,6 +56,19 @@ const StyledTypo = styled((props) => {
   textTransform: "uppercase",
   fontSize: "12px",
   fontWeight: 600,
+}));
+const StyledBox = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  borderRadius: "50%",
+  width: "40px",
+  height: "40px",
+  border: "1px solid #BFC0CC",
+  cursor: 'pointer',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
 }));
 const StyledTypo1 = styled((props) => {
   const { ...other } = props;
@@ -97,7 +113,7 @@ function WorkpanReportList({ setWorkplanMode }) {
         executedData: data,
       })
     );
-    dispatch(onGetSummaryWorkplan(1, 10, () => {}));
+    dispatch(onGetSummaryWorkplan(1, 10, () => { }));
     dispatch(
       onGetDetailedWorkplan(1, 10, () => {
         setWorkplanMode(false);
@@ -172,9 +188,8 @@ function WorkpanReportList({ setWorkplanMode }) {
                     <StyledTypo1>
                       {" "}
                       {(data?.DRIVER?.first_name
-                        ? `${
-                            data?.DRIVER?.first_name ?? data?.DRIVER?.last_name
-                          }`
+                        ? `${data?.DRIVER?.first_name ?? data?.DRIVER?.last_name
+                        }`
                         : "-") ?? "DRIVER NAME OR VEHICLE"}{" "}
                     </StyledTypo1>
                   </TableCell>
@@ -186,8 +201,8 @@ function WorkpanReportList({ setWorkplanMode }) {
                             getPercentage(data) < 15
                               ? "error"
                               : getPercentage(data) < 90
-                              ? "inherit"
-                              : "success"
+                                ? "inherit"
+                                : "success"
                           }
                           sx={{ height: "12px", borderRadius: "12px" }}
                           variant="determinate"
@@ -206,73 +221,7 @@ function WorkpanReportList({ setWorkplanMode }) {
                     </StyledTypo1>
                   </TableCell>
                   <TableCell>
-                    <StyledTypo1
-                      sx={{ color: (theme) => theme.palette.success.main }}
-                    >
-                      <button
-                        aria-describedby={id}
-                        type="button"
-                        onClick={handleClick}
-                        style={{
-                          padding: ".7rem 1rem",
-                          outline: "none",
-                          border: "none",
-                          backgroundColor: "#BFC0CC",
-                          color: "#fff",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent:'space-between',
-                          gap: "1rem",
-                          borderRadius: "10px",
-                        }}
-                      >
-                        <>
-                        <span>Add Note</span>{" "}
-                        <EditIcon sx={{ fontSize: "18px" }} />
-                        </>
-
-                        {/* MAKE IT FUNCTIONAL WHEN BE READ */}
-                        {/* <>
-                        <span>See Note</span>{" "}
-                        <NoteAddIcon sx={{ fontSize: "18px" }} />
-                        </> */}
-
-
-                      </button>
-                      <Popper id={id} open={open} anchorEl={anchorEl}>
-                        <Box
-                          sx={{
-                            outline: "none",
-                            border: "none",
-                            backgroundColor: "#fff",
-                            padding: "12px",
-                            fontSize: "14px",
-                            borderRadius: "10px",
-                          }}
-                        >
-                          <TextField
-                            id="standard-multiline-flexible"
-                            multiline
-                            maxRows={10}
-                          />
-
-                          <Box
-                            sx={{
-                              textAlign: "end",
-                              margin: "5px",
-                            }}
-                          >
-                            <SaveIcon
-                              sx={{ marginRight: "5px", cursor: "pointer" }}
-                            />
-                            <CloseIcon
-                              sx={{ cursor: "pointer" }}
-                              onClick={() => setAnchorEl(false)}
-                            />
-                          </Box>
-                        </Box>
-                      </Popper>
-                    </StyledTypo1>
+                    <AddNote setAnchorEl={setAnchorEl} id={id} handleClick={handleClick} open={open} anchorEl={anchorEl} />
                   </TableCell>
                   <TableCell>
                     {" "}
@@ -283,57 +232,26 @@ function WorkpanReportList({ setWorkplanMode }) {
                     >
                       <Typography textTransform={"capitalize"}>Show</Typography>
                     </Button> */}
-                    <Box sx={{display:'flex', alignItems:"center", gap:'10px' }}>
-                      <Box
-                        sx={{
-                          borderRadius: "50%",
-                          width: "40px",
-                          height: "40px",
-                          border: "1px solid #BFC0CC",
-                          cursor:'pointer',
-                          display:'flex',
-                          alignItems:'center',
-                          justifyContent:'center',
-                        }}
+                    <Box sx={{ display: 'flex', alignItems: "center", gap: '10px' }}>
+                      <StyledBox
+                        onClick={() => handleClickWorkplan(data)}
                       >
                         <VisibilityIcon
                           sx={{ color: "#BFC0CC", fontSize: "2rem" }}
                         />
-                      </Box>
-                      <Box
-                        sx={{
-                          borderRadius: "50%",
-                            width: "40px",
-                            height: "40px",
-                            border: "1px solid #BFC0CC",
-                            cursor:'pointer',
-                            display:'flex',
-                            alignItems:'center',
-                            justifyContent:'center',
-                  
-                        }}
+                      </StyledBox>
+                      <StyledBox
                       >
                         <ShareIcon
                           sx={{ color: "#BFC0CC", fontSize: "2rem" }}
                         />
-                      </Box>
-                      <Box
-                        sx={{
-                          borderRadius: "50%",
-                   
-                          width: "40px",
-                          height: "40px",
-                          border: "1px solid #BFC0CC",
-                          cursor:'pointer',
-                          display:'flex',
-                          alignItems:'center',
-                          justifyContent:'center',
-                        }}
+                      </StyledBox>
+                      <StyledBox
                       >
                         <DownloadIcon
                           sx={{ color: "#BFC0CC", fontSize: "2rem" }}
                         />
-                      </Box>
+                      </StyledBox>
                     </Box>
                   </TableCell>
                 </TableRow>
@@ -346,16 +264,120 @@ function WorkpanReportList({ setWorkplanMode }) {
           </TableBody>
         </Table>
       </TableContainer>
-      <Box pt={"50px"} pb={"10px"}>
-        <Pagination
-          onChange={handleChange}
-          renderItem={(params) => <PaginationItem {...params} size="small" />}
-          color="primary"
-          count={Math.ceil(totalCount / 10)}
-        />
+      <Box pt={"50px"} pb={"10px"} pr={'10px'} display={'flex'} justifyContent={'space-between'}>
+        <Box>
+
+          <Pagination
+            onChange={handleChange}
+            renderItem={(params) => <PaginationItem {...params} size="small" />}
+            color="primary"
+            count={Math.ceil(totalCount / 10)}
+          />
+        </Box>
+        <Box display={'flex'} alignItems={'center'} gap={'10px'}>
+          <Button variant={'contained'} color="inherit" endIcon={<DownloadIcon />} >Download</Button>
+          <Button variant={'contained'} color="success" endIcon={<ShareIcon />} >Share</Button>
+        </Box>
+
       </Box>
     </Box>
   );
+}
+
+const AddNote = ({ setAnchorEl, id, handleClick, open, anchorEl }) => {
+  const handleAway = (e) => {
+    if (e && ((e.target && e.target.id === 'report') || e.target.localName === 'body')) {
+
+      return
+    }
+    setAnchorEl(null)
+  }
+  return (
+    <StyledTypo1
+      sx={{ color: (theme) => theme.palette.success.main }}
+    >
+      <button
+        aria-describedby={id}
+        type="button"
+        onClick={handleClick}
+        style={{
+          padding: ".7rem 1rem",
+          outline: "none",
+          border: "none",
+          backgroundColor: "#BFC0CC",
+          color: "#fff",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: 'space-between',
+          gap: "1rem",
+          borderRadius: "10px",
+        }}
+      >
+        <>
+          <span>Add Note</span>{" "}
+          <EditIcon sx={{ fontSize: "18px" }} />
+        </>
+
+        {/* MAKE IT FUNCTIONAL WHEN BE READ */}
+        {/* <>
+      <span>See Note</span>{" "}
+      <NoteAddIcon sx={{ fontSize: "18px" }} />
+      </> */}
+
+
+      </button>
+      <Popper id={id} open={open} anchorEl={anchorEl} transition>
+        {({ TransitionProps }) => (
+
+          <Fade {...TransitionProps} timeout={350}>
+            <Box>
+
+              <Card
+                style={{ boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)' }}
+              >
+                <Box p={'10px 15px'}>
+
+                  <TextField
+                    autoFocus
+                    multiline
+                    placeholder={'Write your note here and then press save.'}
+                    sx={{ border: 'none', "& fieldset": { border: 'none' }, fontSize: '12px' }}
+                    minRows={5}
+                    InputProps={{
+                      disableUnderline: true, // <== added this
+                    }}
+                  />
+
+                  <Box
+                    sx={{
+                      textAlign: "end",
+                      margin: "5px",
+                    }}
+                  >
+                    <IconButton>
+
+                      <SaveIcon
+
+                        sx={{ marginRight: "5px", cursor: "pointer" }}
+                      />
+                    </IconButton>
+                    <IconButton>
+                      <CloseIcon
+                        onClick={() => setAnchorEl(false)}
+                      />
+                    </IconButton>
+                  </Box>
+                </Box>
+              </Card>
+
+            </Box>
+
+          </Fade>
+
+        )}
+      </Popper>
+    </StyledTypo1>
+  )
 }
 
 export default WorkpanReportList;

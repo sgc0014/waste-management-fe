@@ -1,4 +1,4 @@
-import { Box, Button, FormControlLabel, IconButton, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography, styled } from '@mui/material';
+import { Box, Button, Collapse, FormControlLabel, IconButton, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography, styled } from '@mui/material';
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import DetailedWorkplan from './DetailedWorkplan'
@@ -30,11 +30,10 @@ const StyledFormControlLabel = styled((props) => {
 }));
 
 
-function SummaryWorkpanReport() {
+function SummaryWorkpanReport({ detailed, setDetailed }) {
   const dispatch = useDispatch()
   const { summary: { summaryWorkplanReport } } = useSelector(state => state.workplanReducer)
 
-  const [detailed, setDetailed] = useState(false)
 
   const [headCells, setHeadCells] = React.useState([
     {
@@ -211,7 +210,12 @@ function SummaryWorkpanReport() {
         </Table>
       </TableContainer>
 
-      {detailed && <DetailedWorkplan setDetailed={setDetailed} />
+      {
+
+        <Collapse in={detailed}>
+
+          <DetailedWorkplan setDetailed={setDetailed} />
+        </Collapse>
       }
 
     </Box>
