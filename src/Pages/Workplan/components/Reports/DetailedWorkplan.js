@@ -1,8 +1,9 @@
-import { Box, Button, Card, CardContent, FormControl, FormControlLabel, LinearProgress, Pagination, PaginationItem, Radio, RadioGroup, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow, Typography, styled } from '@mui/material';
+import { Box, Button, Card, CardContent, FormControl, FormControlLabel, IconButton, LinearProgress, Pagination, PaginationItem, Radio, RadioGroup, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow, Typography, styled } from '@mui/material';
 import React from 'react'
 import ShareIcon from '@mui/icons-material/Share';
 import { useDispatch, useSelector } from 'react-redux';
 import { onGetDetailedWorkplan, onGetSummaryWorkplan } from '../../../../Redux/Action/workplanAction';
+import { Close } from '@mui/icons-material';
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -18,7 +19,9 @@ const StyledTypo1 = styled((props) => {
   return <Typography {...other} />;
 })(({ theme }) => ({
   color: theme.palette.grey4.main,
-  fontSize: '14px'
+  fontSize: '14px',
+  textTransform: 'uppercase'
+
 }));
 const StyledFormControlLabel = styled((props) => {
   const { ...other } = props;
@@ -29,7 +32,7 @@ const StyledFormControlLabel = styled((props) => {
 }));
 
 
-function DetailedWorkpanReport() {
+function DetailedWorkpanReport({ setDetailed }) {
   const dispatch = useDispatch()
   const { detailed: { detailedWorkplanReport, totalCount }, executedData } = useSelector(state => state.workplanReducer)
 
@@ -299,13 +302,21 @@ function DetailedWorkpanReport() {
   ]
   )
 
-
+  const handleClose = () => {
+    setDetailed(false)
+  }
 
   return (
-    <Box >
+    <Box position={'relative'} borderTop={'1px solid #9BCAFA'}>
 
 
       <TableContainer>
+        <Box position="absolute" right={0} top={0}>
+          <IconButton onClick={handleClose}>
+            <Close style={{ fill: '#000' }} fontSize={'small'} />
+          </IconButton>
+        </Box>
+
 
         <Table
           sx={{ minWidth: 500 }}

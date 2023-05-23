@@ -557,8 +557,8 @@ export default function Index() {
           )}
           <Box
             position={'absolute'}
-            right={6}
-            bottom={8}
+            right={34}
+            bottom={3}
             p={'20px'}
           >
             <Card>
