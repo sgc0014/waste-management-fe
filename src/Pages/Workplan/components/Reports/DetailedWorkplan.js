@@ -196,6 +196,19 @@ function DetailedWorkpanReport() {
     },
 
 
+
+
+    {
+      id: 'Container_Update_After_Collected',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('Container Update After Collected'),
+      visible: true,
+      sortKey: 'Container Update After Collected'
+
+
+    },
     {
       id: 'VOLUME_AFTER_PICKUP',
       numeric: true,
