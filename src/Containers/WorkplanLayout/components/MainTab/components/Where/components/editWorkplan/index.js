@@ -305,7 +305,7 @@ function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavor
               <RowData title={'Assigned to'} value={getAssignedTo()} img={assign} />
               <RowData title={'Active'} value={getActive()} img={activeImg} />
               <RowData title={'Created By'} img={user} value={selectedWorkplan?.created_by
-                ? `${selectedWorkplan?.created_by?.first_name} ${selectedWorkplan?.created_by?.last_name}`
+                ? `${selectedWorkplan?.created_by?.email ?? '-'}`
                 : '-'} />
               <RowData title={'Last Execution:'} img={lastExec} value={selectedWorkplan?.last_schedule_date
                 ? moment(selectedWorkplan?.last_schedule_date).format(
