@@ -78,10 +78,10 @@ function What({
         previewWorkplan: false
       }))
     } else {
-      dispatch(setWorkplanAllFilter({
-        showWorkplanRoute: false,
-        previewWorkplan: true
-      }))
+      // dispatch(setWorkplanAllFilter({
+      //   showWorkplanRoute: false,
+      //   previewWorkplan: true
+      // }))
     }
     setActiveTab(null)
     toggleExpand()
@@ -95,7 +95,7 @@ function What({
     }))
     dispatch(setAllFilter({
       resetMap: true,
-  
+
     }))
     handleReset()
     // toggleExpand()
