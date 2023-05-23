@@ -70,6 +70,24 @@ export const ViewContainerGroupDialog = (props) => {
                   </div>
                 </div>
                 <div className="col-lg-12">
+                  <div className="mb-3">
+                    <label className="form-label">
+                      {translate("Full_Alarm")}
+                      <span className="require-star">*</span>
+                    </label>
+                    <input
+                      placeholder=""
+                      name="full_alarm"
+                      type="number"
+                      min="1"
+                      max="100"
+                      className="form-control"
+                      value={props?.singleContainerGroup?.full_alarm}
+                      readOnly={true}
+                    />
+                  </div>
+                </div>
+                <div className="col-lg-12">
                   <label className="form-label">
                     {translate("Assign_Container(s)")}
                   </label>

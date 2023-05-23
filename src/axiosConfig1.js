@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-export const API = "https://bi.projaix.com/";
+export const API = "http://132.145.201.64:8080/";
 
 const axios1 = axios.create({
   baseURL: API

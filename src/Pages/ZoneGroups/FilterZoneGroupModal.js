@@ -27,7 +27,7 @@ export const FilterZoneGroupModal = ({
             <Form.Label>{translate("Customer(s)")}</Form.Label>
             <CustomMultiSelect
               options={CustomersOptions}
-              displayValue="name"
+              displayValue="customer_name"
               selectedValues={CustomersFilter}
               onSelect={(data) => setCustomersFilter(data)}
               onRemove={(data) => setCustomersFilter(data)}

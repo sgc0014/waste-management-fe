@@ -132,22 +132,22 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
   });
   const calendarChip = [
     {
-      name: 'Exact_Dates'
+      name: 'Exact Dates'
     },
     {
-      name: 'Last_Day',
+      name: 'Last Day',
       value: [moment().subtract(1, 'days'), moment()]
     },
     {
-      name: 'Last_7_Days',
+      name: 'Last 7 Days',
       value: [moment().subtract(7, 'days'), moment()]
     },
     {
-      name: 'Last_14_Days',
+      name: 'Last 14 Days',
       value: [moment().subtract(14, 'days'), moment()]
     },
     {
-      name: 'Last_30_Days',
+      name: 'Last 30 Days',
       value: [moment().subtract(30, 'days'), moment()]
     },
     {
@@ -251,86 +251,84 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
   return (
     <Box>
       <StyledTabs value={value} onChange={handleChange}>
-        <StyledTab label={
-          translate("Choose_Start_End_Date")} />
+        <StyledTab label={translate("Choose Start End Date")} />
         <StyledTab label={translate("Compare")} />
       </StyledTabs>
-      {value === 0 ? (
-        <Box>
-          <LocalizationProvider dateAdapter={AdapterMoment}>
-            <Box display={'flex'} justifyContent={'center'} pt={'22px'}>
-              <StaticDateRangePicker
-                disableFuture
-                displayStaticWrapperAs="desktop"
-                value={date}
-                renderDay={renderWeekPickerDay}
-                onChange={(newValue) => {
-                  if (newValue[0] && !newValue[1]) {
-                    setDate([newValue[0], newValue[0]]);
-                    setSelectedCalendarChip({ name: 'Exact Dates' })
+      {
+        value === 0 ? (
+          <Box>
+            <LocalizationProvider dateAdapter={AdapterMoment}>
+              <Box display={'flex'} justifyContent={'center'} pt={'22px'}>
+                <StaticDateRangePicker
+                  disableFuture
+                  displayStaticWrapperAs="desktop"
+                  value={date}
+                  renderDay={renderWeekPickerDay}
+                  onChange={(newValue) => {
+                    if (newValue[0] && !newValue[1]) {
+                      setDate([newValue[0], newValue[0]]);
+                      setSelectedCalendarChip({ name: 'Exact Dates' })
 
-                    handleSetSelectedDate({
-                      name: 'Exact Dates',
-                      dateFrom: newValue[0].format('YYYY-MM-DD'),
-                      dateTo: newValue[0].format('YYYY-MM-DD')
-                    });
-                  } else {
-                    setDate(newValue);
-                    setSelectedCalendarChip({ name: 'Exact Dates' })
-                    handleSetSelectedDate({
-                      name: 'Exact Dates',
-                      dateFrom: newValue[0].format('YYYY-MM-DD'),
-                      dateTo: newValue[1].format('YYYY-MM-DD')
-                    });
-                  }
-                }}
-                renderInput={(startProps, endProps) => (
-                  <React.Fragment>
-                    <TextField {...startProps} />
-                    <Box sx={{ mx: 2 }}> to </Box>
-                    <TextField {...endProps} />
-                  </React.Fragment>
-                )}
-              />
+                      handleSetSelectedDate({
+                        name: 'Exact Dates',
+                        dateFrom: newValue[0].format('YYYY-MM-DD'),
+                        dateTo: newValue[0].format('YYYY-MM-DD')
+                      });
+                    } else {
+                      setDate(newValue);
+                      setSelectedCalendarChip({ name: 'Exact Dates' })
+                      handleSetSelectedDate({
+                        name: 'Exact Dates',
+                        dateFrom: newValue[0].format('YYYY-MM-DD'),
+                        dateTo: newValue[1].format('YYYY-MM-DD')
+                      });
+                    }
+                  }}
+                  renderInput={(startProps, endProps) => (
+                    <React.Fragment>
+                      <TextField {...startProps} />
+                      <Box sx={{ mx: 2 }}> to </Box>
+                      <TextField {...endProps} />
+                    </React.Fragment>
+                  )}
+                />
+              </Box>
+            </LocalizationProvider>
+            <Box
+              p={'16px 0'}
+              display={'flex'}
+              gap={'27px'}
+              justifyContent={'center'}
+              margin={'0 auto'}
+            >
+              {calendarChip.map((calendarData) => (
+                <Chip
+                  onClick={() => handleCalendarChipClick(calendarData)}
+                  sx={{
+                    opacity:
+                      calendarData?.name === selectedCalendarChip?.name
+                        ? '1'
+                        : '0.2',
+                    border: '1px solid #181C32'
+                  }}
+                  variant="outlined"
+                  label={<Typography1>{translate(calendarData?.name)}</Typography1>}
+                />
+              ))}
             </Box>
-          </LocalizationProvider>
-          <Box
-            p={'16px 0'}
-            display={'flex'}
-            gap={'27px'}
-            justifyContent={'center'}
-            margin={'0 auto'}
-          >
-            {calendarChip.map((calendarData) => (
-              <Chip
-                onClick={() => handleCalendarChipClick(calendarData)}
-                sx={{
-                  opacity:
-                    calendarData?.name === selectedCalendarChip?.name
-                      ? '1'
-                      : '0.2',
-                  border: '1px solid #181C32'
-                }}
-                variant="outlined"
-                label={<Typography1>{translate(calendarData?.name)}</Typography1>}
-              />
-            ))}
           </Box>
-        </Box>
-      ) : (
-        <Box>
-          <FlexibleDate
-            selected={date}
-            handleSetSelectedDate={handleSetSelectedDate}
-            stateSelectedDate={stateSelectedDate}
-            stateSelectedRange={stateSelectedRange} handleSetSelectedRange={handleSetSelectedRange}
-            defaultDateFrom={defaultDateFrom}
-            defaultDateTo={defaultDateTo}
-            stateIsFlexible={stateIsFlexible}
-
-          />
-        </Box>
-      )}
+        ) :
+          <Box>
+            <FlexibleDate
+              selected={date}
+              handleSetSelectedDate={handleSetSelectedDate}
+              stateSelectedDate={stateSelectedDate}
+              stateSelectedRange={stateSelectedRange} handleSetSelectedRange={handleSetSelectedRange}
+              defaultDateFrom={defaultDateFrom} defaultDateTo={defaultDateTo}
+              stateIsFlexible={stateIsFlexible}
+            />
+          </Box>
+      }
     </Box>
   );
 }
@@ -363,7 +361,7 @@ const Week2Typo = styled(MuiTypography, {
 const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedRange, handleSetSelectedRange, defaultDateFrom, defaultDateTo, stateIsFlexible }) => {
   const dates = [
     {
-      name: 'Last_Week',
+      name: 'Last Week',
       defaultDateFrom: moment().subtract(1, 'weeks').startOf('week').format('YYYY-MM-DD'),
       defaultDateTo: moment().subtract(1, 'weeks').endOf('week').format('YYYY-MM-DD'),
       dateFrom: moment().startOf('weeks').format('YYYY-MM-DD'),
@@ -371,7 +369,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
 
     },
     {
-      name: 'Last_Month',
+      name: 'Last Month',
       defaultDateFrom: moment().subtract(1, 'month').startOf('month').format('YYYY-MM-DD'),
       defaultDateTo: moment().subtract(1, 'month').endOf('month').format('YYYY-MM-DD'),
       dateFrom: moment().startOf('month').format('YYYY-MM-DD'),
@@ -388,7 +386,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
 
     },
     {
-      name: 'Last_Year',
+      name: 'Last Year',
       defaultDateFrom: moment().subtract(1, 'year').startOf('year').format('YYYY-MM-DD'),
       defaultDateTo: moment().subtract(1, 'year').endOf('year').format('YYYY-MM-DD'),
       dateFrom: moment().startOf('year').format('YYYY-MM-DD'),
@@ -400,7 +398,12 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
   const checkIfFuture = (dateToCheck) => {
     return !moment().isSame(moment(dateToCheck), orderedType[0]?.type.toLowerCase() ?? 'year') && moment().isAfter(moment(dateToCheck))
   }
-  console.log('stateSelectedRange?.name.toLowerCase()', stateSelectedRange?.name.toLowerCase())
+
+
+
+
+
+
   const newYear = [moment().year(), moment().subtract('1', 'year').year()]
 
   const month = () => {
@@ -416,9 +419,6 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
           type: 'Month',
           dateFrom: moment().startOf('month').format('YYYY-MM-DD'),
           dateTo: moment().endOf('month').format('YYYY-MM-DD'),
-
-
-
         }
 
         allMonths.push(data)
@@ -567,7 +567,6 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
 
   }, [stateSelectedRange, sliderRef])
 
-  console.log('month()', orderedType, defaultDateFrom, defaultDateTo)
   return (
     <Box
       display={'flex'}
@@ -578,7 +577,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
       {
       }
       <Box p={'21px 0'}>
-        <Typography>{translate("Choose_dates_to_compare_with")}</Typography>
+        <Typography>{translate("Choose dates to compare with")}</Typography>
       </Box>
       <Box p={'10px 0'} display={'flex'} gap={'27px'}>
         {dates.map((date) => (
@@ -604,8 +603,7 @@ const FlexibleDate = ({ handleSetSelectedDate, stateSelectedDate, stateSelectedR
 
           {orderedType && orderedType.map((data) => (
             <div>
-              {console.log('dasdasdas',
-                moment().isSame(moment(data?.defaultDateFrom), 'month'), data?.defaultDateFrom)}
+
               <Box
                 sx={{
                   cursor: 'pointer', opacity:

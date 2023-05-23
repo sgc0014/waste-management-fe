@@ -68,7 +68,7 @@ const GeneralSettings = () => {
   const [countryOptions, setCountryOptions] = useState([]);
   const [CompanyTimezone, setCompanyTimezone] = useState("");
   const [timezoneOptions, setTimezoneOptions] = useState([]);
-  const [companyData, setCompanyData]= useState({});
+  const [companyData, setCompanyData] = useState({});
   const [stateOptions, setStateOptions] = useState([]);
   const [cityOptions, setCityOptions] = useState([]);
   const [intial, setInitial] = useState(true);

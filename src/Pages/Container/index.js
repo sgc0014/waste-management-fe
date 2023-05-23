@@ -17,6 +17,7 @@ import {
   getAllOerationalStatus,
   getAllWasteFractions,
   getAllWorkPlan,
+  getContainerDetails,
 } from "../../API/Container/Container.js";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -52,8 +53,11 @@ import { CSVModule } from "../../Components/CSV/CSVModule.js";
 import { translate } from "../../helpers/common.js";
 import { FilterContainerDialog } from "./FilterContainerDialog.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
+import { isArray } from "lodash";
+import Detail from "../../Components/ContainerDetail/index.js";
 
 const ContainerList = () => {
+  const isExpired = !!(localStorage.getItem("is_expired") === "true");
   const dispatch = useDispatch();
   const [addContainerDialogShow, setAddContainerDialogShow] = useState(false);
   const [editContainerDialogShow, setEditContainerDialogShow] = useState(false);
@@ -109,12 +113,33 @@ const ContainerList = () => {
       debouncedSearch
     )
       .then((response) => {
-        setInitial(true);
-        dispatch({
-          type: GET_ALL_CONTAINER_SUCCESS,
-          payload: response?.data?.results,
-        });
-        setTotalLengthContainer(response?.data?.total);
+        getContainerDetails(response?.data?.results)
+          .then((containerDetails) => {
+            const newContainerData = response?.data?.results.map(el => {
+              const detailedContainerInfo = containerDetails?.data?.find(data => data?.CONTAINER_ID === el?.container_id)
+              if (detailedContainerInfo) {
+                return {
+                  ...el,
+                  ...detailedContainerInfo
+                }
+              }
+              return el
+            })
+
+            setInitial(true);
+
+            dispatch({
+              type: GET_ALL_CONTAINER_SUCCESS,
+              payload: isArray(newContainerData) ? newContainerData : response?.data?.results,
+            });
+            setTotalLengthContainer(response?.data?.total);
+          }).catch((error) => {
+            dispatch({
+              type: GET_ALL_CONTAINER_SUCCESS,
+              payload: response?.data?.results,
+            });
+          });
+
       })
       .catch((error) => {
         toast.error("Something went wrong. Please try again!!");
@@ -234,10 +259,12 @@ const ContainerList = () => {
     dispatch({ type: REMOVE_CONTAINER, payload: id });
     DeleteSingleContainer(id)
       .then((response) => {
+        getAllContainerList();
         dispatch({
           type: DELETE_SINGLE_CONTAINER_SUCCESS,
           payload: response?.data?.results,
         });
+
         toast.success("Container delete successfully!!");
       })
       .catch((error) => {
@@ -260,7 +287,7 @@ const ContainerList = () => {
   const handleAllChange = (e) => {
     let newDatas = [];
     allContainers?.forEach((data) => {
-      if (data.disable_action === false) {
+      if (data?.disable_action === false) {
         if (CheckboxList.length > 0) {
           newDatas = CheckboxList?.forEach((Checkbox) => {
             return { ...Checkbox, [data.id]: e.target.checked };
@@ -290,6 +317,7 @@ const ContainerList = () => {
     setCheckboxList([]);
     DeleteSelectedContainer(Ids)
       .then((response) => {
+        getAllContainerList()
         dispatch({
           type: DELETE_SINGLE_CONTAINER_SUCCESS,
           payload: response?.data?.results,
@@ -370,6 +398,9 @@ const ContainerList = () => {
           />
           <Row>
             <Col lg={12}>
+              <Detail openDialog={ScheduleDataId} setOpenDialog={setScheduleDataId} noBtn={true} />
+
+
               <div className="dashboard-table-box">
                 <div className="table-top">
                   <div className="table-top-left">
@@ -446,6 +477,7 @@ const ContainerList = () => {
                       )}
                     </div>
                   ) : (
+                    !isExpired &&
                     CheckIsItAccessible("add", "container") && (
                       <div className="table-top-right">
                         <CustomizedButton
@@ -496,19 +528,21 @@ const ContainerList = () => {
                         </tr>
                       </thead>
                       <tbody>
+                        {console.log('allContainers', allContainers)}
                         {allContainers?.map((item, index) => (
                           <tr key={index}>
                             <td>
                               <div className="table-check-box">
-                                <input
-                                  aria-label="option 1"
-                                  type="checkbox"
-                                  className="form-check-input"
-                                  onChange={(e) =>
-                                    handleSingleChecked(e, item.id)
-                                  }
-                                  checked={CheckboxList[item.id]}
-                                />
+                                {item?.disable_action === false && (
+                                  <input
+                                    aria-label="option 1"
+                                    type="checkbox"
+                                    className="form-check-input"
+                                    onChange={(e) =>
+                                      handleSingleChecked(e, item.id)
+                                    }
+                                    checked={CheckboxList[item.id]}
+                                  />)}
                               </div>
                             </td>
                             <td>{item?.container_id}</td>
@@ -524,15 +558,15 @@ const ContainerList = () => {
                               <div className="tableBadge">
                                 <span
                                   onClick={() => {
-                                    setScheduleData(item?.id);
+                                    setScheduleData(item);
                                   }}
                                   className="tableBadge-schedule badge"
                                 >
                                   {translate("See_update")}
                                 </span>
                               </div>
-                              {ScheduleDataId === item?.id &&
-                              item?.last_collections?.[0] ? (
+                              {/* {ScheduleDataId === item?.id &&
+                                item?.last_collections?.[0] ? (
                                 <div className="schedule-box">
                                   <ul>
                                     <li>
@@ -560,31 +594,30 @@ const ContainerList = () => {
                                     </li>
                                   </ul>
                                 </div>
-                              ) : null}
+                              ) : null} */}
                             </td>
                             <td>
                               <div className="progress">
                                 <div
                                   className={
-                                    item?.status >= 0 && item?.status < 25
-                                      ? "progress-bar-danger bg-danger"
-                                      : item?.status >= 25 && item?.status < 50
-                                      ? "progress-bar-warning bg-warning"
-                                      : item?.status >= 50 && item?.status < 75
-                                      ? "progress-bar-primary bg-primary"
-                                      : "progress-bar-success bg-success"
+                                    item?.FULL_ALARM === 1
+                                      ? "bg-danger"
+                                      : item?.ACTUAL_VOLUME <= item?.EMPTY_ALARM_THRESHOLD
+                                        ? "bg-success"
+                                        : "bg-warning"
                                   }
+                                  style={{ width: `${item?.ACTUAL_VOLUME ?? 0}%` }}
                                   role="progressbar"
-                                  aria-valuenow="100"
+                                  aria-valuenow={item?.ACTUAL_VOLUME ?? '100'}
                                   aria-valuemin="0"
                                   aria-valuemax="100"
                                 ></div>
                               </div>
                               <span className="tabel-zone">
-                                {item?.status ? item?.status + "%" : "0%"}
+                                {item?.ACTUAL_VOLUME ? item?.ACTUAL_VOLUME + "%" : "0%"}
                               </span>
                             </td>
-                            <td>{item?.updated_at}</td>
+                            <td>{item?.UPDATED_AT}</td>
                             <td>
                               <Dropdown className="action-dropdown">
                                 <Dropdown.Toggle variant="" id="dropdown-basic">
@@ -605,10 +638,8 @@ const ContainerList = () => {
                                   ) : (
                                     ""
                                   )}
-                                  {CheckIsItAccessible(
-                                    "change",
-                                    "container"
-                                  ) ? (
+                                  {item?.disable_action === false &&
+                                    CheckIsItAccessible("change", "container") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() =>
@@ -620,10 +651,8 @@ const ContainerList = () => {
                                   ) : (
                                     ""
                                   )}
-                                  {CheckIsItAccessible(
-                                    "delete",
-                                    "container"
-                                  ) ? (
+                                  {item?.disable_action === false &&
+                                    CheckIsItAccessible("delete", "container") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {

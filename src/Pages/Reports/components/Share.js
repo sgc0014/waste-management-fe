@@ -69,7 +69,7 @@ function SimpleDialog(props) {
           flexDirection={'column'}
           gap={'10px'}
         >
-          <Typography>{translate("Share_via_email")}</Typography>
+          <Typography>{translate("Share via email")}</Typography>
           <Box display={'flex'} gap={'10px'}>
             <StyledTextField
               placeholder="Email"
@@ -86,9 +86,9 @@ function SimpleDialog(props) {
               label="Age"
               onChange={handleChange}
             >
-              <MenuItem value={'xls'}>{translate("Share_as_.XLS")}</MenuItem>
-              <MenuItem value={'csv'}>{translate("Share_as_.CSV")}</MenuItem>
-              <MenuItem value={'pdf'}>{translate("Share_as_.Pdf")}</MenuItem>
+              <MenuItem value={'xls'}>{translate("Share as .XLS")}</MenuItem>
+              <MenuItem value={'csv'}>{translate("Share as .CSV")}</MenuItem>
+              <MenuItem value={'pdf'}>{translate("Share as .Pdf")}</MenuItem>
             </Select>
             <Button
               sx={{
@@ -103,7 +103,7 @@ function SimpleDialog(props) {
             </Button>
           </Box>
           <Typography fontSize={'small'} color="black">
-            {translate("Add_the_email_you_want_to_share_with")} <br /> {translate("comma_between_each_mail")}
+            {translate("Add the email you want to share with")} <br /> {translate("comma between each mail")}
           </Typography>
         </Box>
       </Box>
@@ -244,12 +244,6 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         ,
         {
           ...finalQuery,
-          occurence_from
-            :
-            allowAll && allEvents && type === 'csv' ? moment().subtract(1, 'days').format('YYYY-MM-DD') : finalQuery?.occurence_from,
-          occurence_to
-            :
-            allowAll && allEvents && type === 'csv' ? moment().format('YYYY-MM-DD') : finalQuery?.occurence_to,
         }
       )
       .then((res) => {
@@ -268,7 +262,6 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
       >
         {translate("Share")}
       </Button>
-      <ToastContainer />
       <SimpleDialog
         selectedValue={email}
         setSelectedValue={setEmail}

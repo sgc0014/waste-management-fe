@@ -51,7 +51,15 @@ function MainTab({ toggleExpand, expand,
   stateIsDynamicDate, setStateIsDynamicDate,
   stateGroupBy, setStateGroupBy,
   stateSelectedLocation, setSelectedLocation,
-  handleFilter
+  handleFilter,
+  stateDashboardType, setStateDashboardType,
+  stateSelectedContainer,
+  setSelectedContainer,
+  stateSelectedContainerMeasures,
+  setStateSelectedContainerMeasures,
+  stateSelectedPickup, setSelectedPickup,
+  stateVehicleGroup, setStateVehicleGroup,
+  stateContainerGroup, setStateContainerGroup,
 }) {
 
   const [openFavModal, setOpenFavModal] = React.useState(false);
@@ -138,6 +146,15 @@ function MainTab({ toggleExpand, expand,
             setStateGroupBy={setStateGroupBy}
             stateSelectedLocation={stateSelectedLocation}
             setSelectedLocation={setSelectedLocation}
+            stateDashboardType={stateDashboardType}
+            setStateDashboardType={setStateDashboardType}
+            stateSelectedContainer={stateSelectedContainer}
+            setSelectedContainer={setSelectedContainer}
+            stateSelectedContainerMeasures={stateSelectedContainerMeasures}
+            setStateSelectedContainerMeasures={setStateSelectedContainerMeasures}
+            stateSelectedPickup={stateSelectedPickup} setSelectedPickup={setSelectedPickup}
+            stateVehicleGroup={stateVehicleGroup} setStateVehicleGroup={setStateVehicleGroup}
+            stateContainerGroup={stateContainerGroup} setStateContainerGroup={setStateContainerGroup}
           />
           <FavoriteButton
             sx={{}}
@@ -155,8 +172,8 @@ function MainTab({ toggleExpand, expand,
           >
             <Typography1 isFavorite={favoriteSelected}>
               {favoriteSelected
-                ? translate("Edit_Favorite")
-                : translate("Add_to_Favorites")}
+                ? translate("Edit Favorite")
+                : translate("Add to Favorites")}
             </Typography1>
           </FavoriteButton>
           {/* <Form.Select

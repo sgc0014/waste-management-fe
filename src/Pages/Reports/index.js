@@ -1,5 +1,6 @@
 import React from 'react'
 import { useSelector } from 'react-redux'
+import ContainerReport from './components/Container/containerReport'
 import TruckReport from './components/truckReport'
 
 function Report() {
@@ -7,8 +8,13 @@ function Report() {
   console.log('dashboardType', dashboardType)
   return (
     <div>
-      <TruckReport />
+      {
+        dashboardType === 'truck' ?
+          <TruckReport />
+          :
+          <ContainerReport />
 
+      }
     </div>
   )
 }

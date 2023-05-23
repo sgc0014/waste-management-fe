@@ -98,6 +98,7 @@ const Users = () => {
   const [CustomersFilter, setCustomersFilter] = useState([]);
 
   const [getChangePage, setChangePage] = useState("users");
+
   
   // const editUserHandleClose = () => editUserSetShow(false);
   // const editUserHandleShow = () => editUserSetShow(true);
@@ -146,7 +147,7 @@ const Users = () => {
     dispatch(handleShowLoader(true));
     if (page !== currentPage) {
       setcurrentPage(page);
-      dispatch(getAllCustomerUsers(page, PageSize));
+      dispatch(getAllCustomerUsers(page, PageSize, queryString));
     }
   };
 
@@ -213,7 +214,7 @@ const Users = () => {
       addUserHandleClose();
       // dispatch(setInitialVal());
       toast.success("User Created Successfully.");
-      dispatch({type: GET_SUCCESS_ADD_CUSTOMER_USER, payload: {}})
+      dispatch({ type: GET_SUCCESS_ADD_CUSTOMER_USER, payload: {} });
     } else {
       if (successAddCustomerUser?.data?.detail) {
         toast.error(successAddCustomerUser?.data?.detail);
@@ -359,6 +360,8 @@ const label = { inputProps: { 'aria-label': 'Size switch demo', color:"#7239EA" 
                           setRoleByFilter={setRoleByFilter}
                           CustomersFilter={CustomersFilter}
                           setCustomersFilter={setCustomersFilter}
+                          queryString={queryString} 
+                          setQueryString={setQueryString}
                         />
                       ) : null}
                     </div>
@@ -391,7 +394,7 @@ const label = { inputProps: { 'aria-label': 'Size switch demo', color:"#7239EA" 
                     )}
 
                     {!buttonVisible &&
-                    CheckIsItAccessible("add", "user_data") ? (
+                      CheckIsItAccessible("add", "user_data") ? (
                       <Button
                         variant=""
                         className="btn btn-fill"
@@ -471,7 +474,7 @@ const label = { inputProps: { 'aria-label': 'Size switch demo', color:"#7239EA" 
                                 {CheckIsItAccessible("view", "user_data") && (
                                   <Dropdown.Item
                                     href={"/userdetails/" + data.id}
-                                    // onClick={userViewHandleShow}
+                                  // onClick={userViewHandleShow}
                                   >
                                     View
                                   </Dropdown.Item>

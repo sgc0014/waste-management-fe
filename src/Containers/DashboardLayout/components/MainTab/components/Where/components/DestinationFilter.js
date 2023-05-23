@@ -17,8 +17,9 @@ import {
   FormControl,
   Select,
   OutlinedInput,
-  MenuItem,
-  ListItemText
+  Checkbox,
+  ListItemText,
+  MenuItem
 } from '@mui/material';
 import { Box } from '@mui/system';
 import { isEmpty } from 'lodash';
@@ -32,9 +33,8 @@ import darkCharger from '../../../../../../../assets/images/darkCharger.svg';
 import successCharger from '../../../../../../../assets/images/successCharger.svg';
 import sucessBar from '../../../../../../../assets/images/sucessBar.svg';
 import { translate } from '../../../../../../../helpers/common';
-import { toast } from 'react-toastify';
 import { AccessTime } from '@mui/icons-material';
-import { StyledCheckbox } from '../../../../../../../Components/StyledCheckbox'
+import { toast } from 'react-toastify';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -46,6 +46,16 @@ const MenuProps = {
     }
   }
 };
+
+const StyledCheckbox = styled((props) => {
+  const { isActive, ...other } = props;
+  return <Checkbox {...other} />;
+})(({ theme, isActive }) => ({
+  borderRadius: '4px',
+  '&>svg': {
+    color: isActive ? theme.palette.success.main : theme.palette.grey.main,
+  }
+}));
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -168,7 +178,7 @@ function DestinationFilter({
                 endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}
               >
                 <Typography5 sx={{ color: '#717171' }}>
-                  {translate('Select_City,_Zone,_Location')}
+                  {translate('Select City, Zone, Location')}
                 </Typography5>
               </Button>
             </Box>
@@ -240,18 +250,8 @@ function DestinationFilter({
 const FavoriteSection = () => {
   const dispatch = useDispatch()
   const router = useLocation()
-  const [personName, setPersonName] = React.useState([]);
   const { favoriteList, favorite: selectedFavorite } = useSelector((state) => state.filterReducer)
 
-  const handleChange = (event) => {
-    const {
-      target: { value }
-    } = event;
-    setPersonName(
-      // On autofill we get a stringified value.
-      typeof value === 'string' ? value.split(',') : value
-    );
-  };
 
 
   const filteredFavoriteList = favoriteList
@@ -269,19 +269,19 @@ const FavoriteSection = () => {
     return date ? moment(date).format(format ?? 'YYYY MM DD') : ''
   }
   const handleDelete = (favorite) => {
-    dispatch(favoriteDashboardDelete(favorite?._id))
+    dispatch(favoriteDashboardDelete(favorite?.id))
   }
   const selectFavorite = (favorite) => {
-    if (selectedFavorite && selectedFavorite?._id === favorite?._id) {
+    if (selectedFavorite && selectedFavorite?.id === favorite?.id) {
       dispatch(resetFilterAndFilter())
       dispatch(setFilterTabValue(0))
 
     } else {
-      dispatch(onSelectFavorite(favorite?._id, router))
+      dispatch(onSelectFavorite(favorite?.id, router))
     }
   }
   const checkIfSelected = (favorite) => {
-    return favorite?._id === selectedFavorite?._id
+    return favorite?.id === selectedFavorite?.id
   }
   const returnLength = (favorite, fieldName, name) => {
     return favorite?.type === "filter" && getValueFromQueryString(favorite.value, name) && (`(${getValueFromQueryString(favorite.value, name).split(':').length}) ${name}`)
@@ -293,7 +293,6 @@ const FavoriteSection = () => {
     { value: 'weekly', name: 'Emaily every week' },
     { value: 'monthly', name: 'Emaily every month' },
   ]
-
   return (
     <Fragment>
       <FavoriteHeader favoriteList={filteredFavoriteList} />
@@ -307,7 +306,6 @@ const FavoriteSection = () => {
         }}
       >
         {filteredFavoriteList && filteredFavoriteList.map(favorite => (
-
           <FavoriteList
             dispatch={dispatch} favorite={favorite} checkIfSelected={checkIfSelected} selectFavorite={selectFavorite} handleDelete={handleDelete} getValueFromQueryString={getValueFromQueryString} formatMomentDate={formatMomentDate} returnLength={returnLength} names={names}
           />
@@ -340,7 +338,7 @@ const FavoriteList = ({ dispatch, favorite, checkIfSelected, selectFavorite, han
         type: 'filter',
         schedule_time: 'none',
         update: true,
-        _id: favorite?._id,
+        id: favorite?.id,
         is_enable: false
 
       }, successMessage))
@@ -351,7 +349,7 @@ const FavoriteList = ({ dispatch, favorite, checkIfSelected, selectFavorite, han
         type: 'filter',
         schedule_time: value,
         update: true,
-        _id: favorite?._id
+        id: favorite?.id
 
       })
       const selected = names.find(el => el?.name === value)
@@ -361,7 +359,7 @@ const FavoriteList = ({ dispatch, favorite, checkIfSelected, selectFavorite, han
         type: 'filter',
         schedule_time: selected?.value,
         update: true,
-        _id: favorite?._id,
+        id: favorite?.id,
         is_enable: true
 
 
@@ -463,7 +461,7 @@ const FavoriteList = ({ dispatch, favorite, checkIfSelected, selectFavorite, han
                   type: 'filter',
                   schedule_time: 'none',
                   update: true,
-                  _id: favorite?._id,
+                  id: favorite?.id,
                   is_enable: false
 
                 }, successMessage))
@@ -490,7 +488,7 @@ const FavoriteHeader = ({ favoriteList }) => {
       pb={'20px'}
       gap={'21px'}
     >
-      <Typography3>{translate("Your_Favorites")} {favoriteList && !!favoriteList.length ? `(${favoriteList.length})` : ''}</Typography3>
+      <Typography3>{translate("Your Favorites")} {favoriteList && !!favoriteList.length ? `(${favoriteList.length})` : ''}</Typography3>
 
     </Box>
   );
@@ -510,7 +508,7 @@ const CitySection = ({
         options={destinations}
         value={searchCity}
         setValue={setSearchCity}
-        header={'Select_city'}
+        header={'Select city'}
         buttonText={translate('Select_All')}
         handleSelectAll={handleSelectAll}
       />
@@ -600,7 +598,7 @@ const CitySection = ({
       </Grid>
       <Box pt={'26px'}>
         <Typography5 sx={{ color: '#717171' }}>
-          {selectedCity.length} {translate("City_selected")} : {selectedCity?.join(',')}
+          {selectedCity.length} {translate("City selected")} : {selectedCity?.join(',')}
         </Typography5>
       </Box>
     </Fragment>
@@ -620,7 +618,7 @@ const ZoneSection = ({
         value={searchZone}
         setValue={setSearchZone}
         flexDirection={'column'}
-        header={'Select_Zone'}
+        header={'Select Zone'}
         buttonText={'Select_All'}
         handleSelectAll={handleSelectAll}
         selected={selectedZone}
@@ -700,7 +698,7 @@ const ZoneSection = ({
       </Box>
       <Box pt={'26px'}>
         <Typography5 sx={{ color: '#717171' }}>
-          {selectedZone.length} {translate("Zone_selected")} : {selectedZone?.join(',')}
+          {selectedZone.length} {translate("Zone selected")} : {selectedZone?.join(',')}
         </Typography5>
       </Box>
     </Fragment>
@@ -721,7 +719,7 @@ const VehicleSection = ({
         value={searchVechile}
         setValue={setSearchVechile}
         flexDirection={'column'}
-        header={'Select_Location'}
+        header={'Select Location'}
         buttonText={'Select All'}
         handleSelectAll={handleSelectAll}
         selected={selectedVechile}
@@ -808,7 +806,7 @@ const VehicleSection = ({
       </Box>
       <Box pt={'26px'}>
         <Typography5 sx={{ color: '#717171' }}>
-          {selectedVechile.length} {translate("Location_selected")} :{' '}
+          {selectedVechile.length} {translate("Location selected")} :{' '}
           {selectedVechile?.join(',')}
         </Typography5>
       </Box>

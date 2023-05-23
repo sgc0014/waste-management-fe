@@ -68,6 +68,202 @@ const Content = styled((props) => {
 }));
 
 const CustomMarker = (props) => {
+  const { selectLiftStatusOptions, } = useSelector(state => state?.filterReducer)
+  const [showInfoWindow, setShowInfoWindow] = React.useState(false);
+  const [finalData, setFinalData] = React.useState(null);
+
+  const { lat, lng, id, selectedMarker, setSelectedMarker, clusterer, mark } = props;
+
+  const [loading, setLoading] = React.useState(false);
+
+  const handleMouseOver = (e) => {
+    setShowInfoWindow(id);
+  };
+  const handleMouseExit = (e) => {
+    setShowInfoWindow(null);
+  };
+
+  React.useEffect(() => {
+    if (!finalData && (showInfoWindow || selectedMarker === id)) {
+      setLoading(true);
+      fetchMarkerData(id);
+    }
+  }, [showInfoWindow, selectedMarker]);
+
+  const formatPopupData = (data) => {
+    if (data) {
+      return {
+        lat: data?.CONTAINER_LAT,
+        lng: data?.CONTAINER_LNG,
+        type: data?.CONTAINER_TYPE,
+        angle: data?.ANGLE,
+        height: data?.HEIGHT,
+        alarm: data?.FULL_ALARM
+          ? 'Full'
+          : data?.FIRE_ALARM
+            ? 'Fire'
+            : 'Fall',
+        capacity: data?.CAPACITY_FULL
+          ? 'Full'
+          : data?.CAPACITY_80
+            ? '80%'
+            : data?.CAPACITY_50
+              ? '50%'
+              :
+              'Empty',
+
+        collected: data?.COLLECTED
+          ? 'Collected'
+
+          : 'NOT_COLLECTED',
+        actualWeight: data?.ACTUAL_WEIGHT
+        ,
+        actualVolume: data?.ACTUAL_WEIGHT,
+      };
+    }
+    return null;
+  };
+
+  const fetchMarkerData = async (id, hover) => {
+    try {
+      const liftStatus = !!selectLiftStatusOptions.length
+        ? selectLiftStatusOptions.reduce((f, s) => `${f},${s}`)
+        : 'BEGIN';
+      const { data } = await axios1.get(`/api/container/container_over_partition/${id}`, {
+        params: { preview_bin_lift_status: liftStatus }
+      });
+      setLoading(false);
+      if (!isEmpty(data)) {
+        setFinalData(formatPopupData(data[0]));
+      }
+    } catch (error) {
+      setLoading(false);
+
+      console.log(error);
+    }
+  };
+
+  return (
+    <Marker
+      position={{ lat, lng }}
+      onMouseOver={handleMouseOver}
+      onMouseOut={handleMouseExit}
+      onClick={() => {
+        setShowInfoWindow(null);
+        setSelectedMarker(id);
+      }}
+      clusterer={clusterer}
+    >
+      {(showInfoWindow === id || selectedMarker === id) && (
+        <InfoWindow
+          visible={mark && (showInfoWindow === id || selectedMarker === id)}
+          onCloseClick={() => {
+            handleMouseExit();
+            setShowInfoWindow(null);
+            setSelectedMarker(null);
+          }}
+          options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
+          position={mark ? { lat, lng } : undefined}
+
+        >
+          {!finalData ? (
+            <Box>
+              <StyledTypo>Loading</StyledTypo>
+            </Box>
+          ) : (
+            <Box>
+              {/* <Avatar
+                alt={finalData?.plate_id}
+                src={finalData?.img_url}
+                sx={{
+                  width: '100%',
+                  height: 90,
+                  marginTop: '10px',
+                  marginBottom: '10px'
+                }}
+                variant="rounded"
+              >
+                <ImageIcon />
+              </Avatar> */}
+              <table>
+                <tr>
+                  <th>
+                    <StyledTypo>Type</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>{finalData?.type}</Content>
+                  </td>
+                </tr>
+                <tr>
+                  <th>
+                    <StyledTypo>Angle</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>
+                      {finalData?.angle}
+                    </Content>
+                  </td>
+                </tr>
+
+                <tr>
+                  <th>
+                    <StyledTypo>Height</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>{finalData?.height}</Content>
+                  </td>
+                </tr>
+                <tr>
+                  <th>
+                    <StyledTypo>Alarm</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>{finalData?.alarm}</Content>
+                  </td>
+                </tr>
+                <tr>
+                  <th>
+                    <StyledTypo>Capacity</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>{finalData?.capacity ?? '-'}</Content>
+                  </td>
+                </tr>
+                <tr>
+                  <th>
+                    <StyledTypo>Collected</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>{finalData?.collected}</Content>
+                  </td>
+                </tr>
+                <tr>
+                  <th>
+                    <StyledTypo>Actual Weight</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>{finalData?.actualWeight}</Content>
+                  </td>
+                </tr>
+                <tr>
+                  <th>
+                    <StyledTypo>Actual Volume</StyledTypo>
+                  </th>
+                  <td>
+                    <Content>{finalData?.actualVolume}</Content>
+                  </td>
+                </tr>
+              </table>
+            </Box>
+          )}
+        </InfoWindow>
+      )}
+    </Marker>
+  );
+};
+
+
+const PlateMarker = (props) => {
   const { selectLiftStatusOptions } = useSelector(state => state?.filterReducer)
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
   const [finalData, setFinalData] = React.useState(null);
@@ -262,13 +458,14 @@ const CustomMarker = (props) => {
   );
 };
 
+
 const CityMarker = (props) => {
   const { lat, lng, data, handleClick } = props;
   const svg = `
   <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M25 1.19922C29.5301 1.19922 34.0601 3.25853 37.3547 6.5531C40.6492 10.2595 42.7083 14.3776 42.7083 19.3195C42.7083 24.2613 40.6492 29.6149 37.3547 32.9095L25 45.6761L12.6454 32.9095C9.3508 29.6149 7.29175 24.6731 7.29175 19.3195C7.29175 14.3776 8.93898 10.2595 12.6454 6.5531C15.9399 3.25853 20.47 1.19922 25 1.19922Z" fill="#EF5411"/>
   <path d="M25 36.4584C33.9169 36.4584 41.1457 29.2297 41.1457 20.3127C41.1457 11.3957 33.9169 4.16699 25 4.16699C16.083 4.16699 8.85425 11.3957 8.85425 20.3127C8.85425 29.2297 16.083 36.4584 25 36.4584Z" fill="white"/>
-  <text x="12" y="22" fill="red" font-size="12" alignment-baseline="middle">${data?.TOTAL_LIFTS}</text>
+  <text x="12" y="22" fill="red" font-size="12" alignment-baseline="middle">${data?.TOTAL_LIFTS ?? data?.TOTAL_CONTAINERS}</text>
   </svg>`
   return (
     <Marker
@@ -316,7 +513,10 @@ export default function MapBox() {
     selectedDate,
     selectedMeasures,
     stateCluster,
-    mapLoading
+    mapLoading,
+    dashboardType,
+    selectedContainerMeasures,
+    containerMapResponse
   } = useSelector((state) => state.filterReducer);
 
   React.useEffect(() => {
@@ -424,7 +624,6 @@ export default function MapBox() {
               lng: ring[0],
             }))
           ))
-          
           return {
             type: 'multi',
             data: collection
@@ -459,7 +658,7 @@ export default function MapBox() {
         };
       })
       : [];
-
+  console.log('polygons', polygons)
   const handleCityClick = (city) => {
     // setCenter({
     //   lat: Number(city?.lat),
@@ -468,6 +667,7 @@ export default function MapBox() {
 
     dispatch(
       fetchMarker(city, (data, city) => {
+        console.log('data', data)
         setAllMarkers(data);
         setCityMode(false);
         const bounds = new window.google.maps.LatLngBounds();
@@ -569,7 +769,9 @@ export default function MapBox() {
         <Grid item xs={6} md={1}>
           <Typography variant="body2" color="text.secondary">
             {translate("Measure")}:
-            {selectedMeasures &&
+            {dashboardType === 'truck' ?
+
+              selectedMeasures &&
               selectedMeasures
                 .map((el) =>
                   el.includes('Position')
@@ -579,6 +781,19 @@ export default function MapBox() {
                       : el.includes('Color')
                         ? 'Color'
                         : 'Size'
+                )
+                .join(', ')
+              :
+              selectedContainerMeasures &&
+              selectedContainerMeasures
+                .map((el) =>
+                  el.includes('Weight')
+                    ? 'Weight'
+                    : el.includes('Capacity')
+                      ? 'Capacity'
+                      : el.includes('Type')
+                        ? 'Type'
+                        : 'Status'
                 )
                 .join(', ')}
           </Typography>
@@ -634,45 +849,87 @@ export default function MapBox() {
               })
 
               :
-              <MarkerClusterer
-                minimumClusterSize={50}
-                gridSize={80}
-                maxZoom={30}
-                zoomOnClick={true}
 
-              >
+              dashboardType === 'truck'
+                ?
+                <MarkerClusterer
+                  minimumClusterSize={50}
+                  gridSize={80}
+                  maxZoom={30}
+                  zoomOnClick={true}
 
-                {/* Child components, such as markers, info windows, etc. */}
-                {
-                  (clusterer) =>
+                >
 
-                    allMarkers &&
-                    allMarkers?.map((mark) => {
-                      return (
+                  {/* Child components, such as markers, info windows, etc. */}
+                  {
+                    (clusterer) =>
 
-                        <CustomMarker
-                          clusterer={clusterer}
-                          key={mark['EVENT_ID']}
-                          lat={mark?.lat}
-                          lng={mark?.lng}
-                          onClick={onClickMarker}
-                          id={mark['EVENT_ID']}
-                          // data={
-                          //   formatPopupData(markerDetails.find(el => el['EVENT_ID'] === mark['EVENT_ID'])
-                          //   )
+                      allMarkers &&
+                      allMarkers?.map((mark) => {
+                        return (
 
-                          // }
-                          selectedMarker={selectedMarker}
-                          setSelectedMarker={setSelectedMarker}
-                          mark={mark}
-                        />
-                      );
-                    })
-                }
-              </MarkerClusterer>
+                          <PlateMarker
+                            clusterer={clusterer}
+                            key={mark['EVENT_ID']}
+                            lat={mark?.lat}
+                            lng={mark?.lng}
+                            onClick={onClickMarker}
+                            id={mark['EVENT_ID']}
+                            // data={
+                            //   formatPopupData(markerDetails.find(el => el['EVENT_ID'] === mark['EVENT_ID'])
+                            //   )
+
+                            // }
+                            selectedMarker={selectedMarker}
+                            setSelectedMarker={setSelectedMarker}
+                            mark={mark}
+                          />
+                        );
+                      })
+                  }
+                </MarkerClusterer>
+                :
+                <MarkerClusterer
+                  minimumClusterSize={50}
+                  gridSize={80}
+                  maxZoom={30}
+                  zoomOnClick={true}
+
+                >
+
+                  {/* Child components, such as markers, info windows, etc. */}
+                  {
+                    (clusterer) =>
+
+                      allMarkers &&
+                      allMarkers?.map((mark) => {
+                        return (
+
+                          <CustomMarker
+                            clusterer={clusterer}
+                            key={mark['EVENT_ID'] ?? mark['ID']}
+                            lat={mark?.lat}
+                            lng={mark?.lng}
+                            onClick={onClickMarker}
+                            id={mark['EVENT_ID'] ?? mark['ID']}
+                            // data={
+                            //   formatPopupData(markerDetails.find(el => el['EVENT_ID'] === mark['EVENT_ID'])
+                            //   )
+
+                            // }
+                            selectedMarker={selectedMarker}
+                            setSelectedMarker={setSelectedMarker}
+                            mark={mark}
+                          />
+                        );
+                      })
+                  }
+                </MarkerClusterer>
+
+
 
           }
-        {/* polygons is the collecteion of city polygons. city may have multipolygon which is nested multiple polygons */}
+          {/* polygons is the collecteion of city polygons. city may have multipolygon which is nested multiple polygons */}
           {polygons && !!polygons.length && (
             polygons.map(polygon => (
               polygon?.type === 'multi'

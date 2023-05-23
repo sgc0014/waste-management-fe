@@ -143,6 +143,38 @@ export const ViewContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">
+                      {translate("Site_ID")}
+                    </label>
+                    <input
+                      placeholder=""
+                      type="text"
+                      name="site_id"
+                      id=""
+                      className="form-control"
+                      value={data?.site_id}
+                    />
+                  </div>
+                </div>
+
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label">
+                      {translate("Sim_ID")}
+                    </label>
+                    <input
+                      placeholder=""
+                      name="sim_id"
+                      type="name"
+                      id=""
+                      className="form-control"
+                      value={data?.sim_id}
+                    />
+                  </div>
+                </div>
+
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label">
                       {translate("Collection_Cost")}
                       <span className="require-star"></span>
                     </label>
@@ -165,6 +197,24 @@ export const ViewContainerDialog = (props) => {
                         />
                       </div>
                     </div>
+                  </div>
+                </div>
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label">
+                      {translate("Full_Alarm")}
+                      <span className="require-star">*</span>
+                    </label>
+                    <input
+                      placeholder=""
+                      name="full_alarm"
+                      type="number"
+                      min="1"
+                      max="100"
+                      className="form-control"
+                      value={data?.full_alarm}
+                      readonly=""
+                    />
                   </div>
                 </div>
                 <div className="col-lg-6">
@@ -453,55 +503,48 @@ export const ViewContainerDialog = (props) => {
                     <div className="col-lg-12">
                       <ul className="weekblock">
                         <li
-                          className={`week-item ${
-                            data?.collection_day?.includes("sunday") && "active"
-                          }`}
+                          className={`week-item ${data?.collection_day?.includes("sunday") && "active"
+                            }`}
                         >
                           <span className="week-link">{translate("S")}</span>
                         </li>
                         <li
-                          className={`week-item ${
-                            data?.collection_day?.includes("monday") && "active"
-                          }`}
+                          className={`week-item ${data?.collection_day?.includes("monday") && "active"
+                            }`}
                         >
                           <span className="week-link">{translate("M")}</span>
                         </li>
                         <li
-                          className={`week-item ${
-                            data?.collection_day?.includes("tuesday") &&
+                          className={`week-item ${data?.collection_day?.includes("tuesday") &&
                             "active"
-                          }`}
+                            }`}
                         >
                           <span className="week-link">{translate("T")}</span>
                         </li>
                         <li
-                          className={`week-item ${
-                            data?.collection_day?.includes("thursday") &&
+                          className={`week-item ${data?.collection_day?.includes("thursday") &&
                             "active"
-                          }`}
+                            }`}
                         >
                           <span className="week-link">{translate("W")}</span>
                         </li>
                         <li
-                          className={`week-item ${
-                            data?.collection_day?.includes("thursday") &&
+                          className={`week-item ${data?.collection_day?.includes("thursday") &&
                             "active"
-                          }`}
+                            }`}
                         >
                           <span className="week-link">{translate("T")}</span>
                         </li>
                         <li
-                          className={`week-item ${
-                            data?.collection_day?.includes("friday") && "active"
-                          }`}
+                          className={`week-item ${data?.collection_day?.includes("friday") && "active"
+                            }`}
                         >
                           <span className="week-link">{translate("F")}</span>
                         </li>
                         <li
-                          className={`week-item ${
-                            data?.collection_day?.includes("saturday") &&
+                          className={`week-item ${data?.collection_day?.includes("saturday") &&
                             "active"
-                          }`}
+                            }`}
                         >
                           <span className="week-link">{translate("S")}</span>
                         </li>

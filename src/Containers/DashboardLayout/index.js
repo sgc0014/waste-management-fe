@@ -108,9 +108,19 @@ const LayoutContainer = ({ children }) => {
   const [stateSelectedVechile, setSelectedVechile] = useState([])
   const [stateSelectedLocation, setSelectedLocation] = useState([])
   const [stateSelectedMeasure, setSelectedMeasure] = useState([])
+  const [stateSelectedContainerMeasures, setStateSelectedContainerMeasures] = useState([])
   const [stateIsFlexible, setStateIsFlexible] = useState(false)
   const [stateIsDynamicDate, setStateIsDynamicDate] = useState(true)
   const [stateGroupBy, setStateGroupBy] = useState({ name: 'Vehicle', value: 'plate' })
+  const [stateDashboardType, setStateDashboardType] = useState('truck')
+  const [stateSelectedContainer, setSelectedContainer] = useState([])
+  const [stateSelectedPickup, setSelectedPickup] = useState([])
+  const [stateContainerGroup, setStateContainerGroup] = useState([])
+  const [stateVehicleGroup, setStateVehicleGroup] = useState([])
+
+
+
+  console.log('stateSelectedContainerMeasures', stateSelectedContainerMeasures)
 
 
 
@@ -149,6 +159,8 @@ const LayoutContainer = ({ children }) => {
     }, 200);
   };
   const { loading, favoriteLoading } = useSelector((state) => state.filterReducer);
+  const { loading: mapLoading, vssLoading } = useSelector((state) => state.mapReducer);
+
 
 
   const handleFilter = () => {
@@ -158,13 +170,18 @@ const LayoutContainer = ({ children }) => {
         selectedRange: stateSelectedRange,
         selectedCity: stateSelectedCity,
         selectedZone: stateSelectedZone
-        ,selectedVechile: stateSelectedVechile,
-        selectedLocation:stateSelectedLocation,
+        , selectedVechile: stateSelectedVechile,
+        selectedLocation: stateSelectedLocation,
         selectedMeasures: stateSelectedMeasure,
         isFlexible: stateIsFlexible,
         isDynamicDate: stateIsDynamicDate,
         group_by: stateGroupBy,
-        selectedLocation:stateSelectedLocation
+        dashboardType: stateDashboardType,
+        selectedContainer: stateSelectedContainer,
+        selectedContainerMeasures: stateSelectedContainerMeasures,
+        selectPickup: stateSelectedPickup,
+        selectedContainerGroup:stateContainerGroup,
+        selectedVehicleGroup:stateVehicleGroup,
       })
     )
 
@@ -184,7 +201,7 @@ const LayoutContainer = ({ children }) => {
 
   return (
     <Box>
-      {(loading || favoriteLoading) && <Loader />
+      {(mapLoading || loading || favoriteLoading) && <Loader />
       }
 
       <ToastContainer />
@@ -220,7 +237,7 @@ const LayoutContainer = ({ children }) => {
                     alignItems={expand ? 'initial' : 'center'}
                   >
                     <Typography color={'text.primary'}>
-                    {favorite?.name ?? translate("Dashboard")}                    
+                      {favorite?.name ?? translate("Dashboard")}
                     </Typography>
 
                   </Box>
@@ -241,8 +258,16 @@ const LayoutContainer = ({ children }) => {
                   stateSelectedLocation={stateSelectedLocation} setSelectedLocation={setSelectedLocation}
                   stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
                   handleFilter={handleFilter}
-
+                  stateDashboardType={stateDashboardType} setStateDashboardType={setStateDashboardType}
                   handleClickAway={handleClickAway}
+                  stateSelectedContainer={stateSelectedContainer}
+                  setSelectedContainer={setSelectedContainer}
+                  stateSelectedContainerMeasures={stateSelectedContainerMeasures}
+                  setStateSelectedContainerMeasures={setStateSelectedContainerMeasures}
+                  stateSelectedPickup={stateSelectedPickup} setSelectedPickup={setSelectedPickup}
+                  stateVehicleGroup={stateVehicleGroup} setStateVehicleGroup={setStateVehicleGroup}
+                  stateContainerGroup={stateContainerGroup} setStateContainerGroup={setStateContainerGroup}
+
                 />
               </Box>
             </Toolbar>

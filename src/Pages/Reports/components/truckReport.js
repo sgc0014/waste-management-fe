@@ -320,7 +320,6 @@ export default function TruckReport() {
         <Paper sx={{ width: '100%', mb: 2 }}>
 
           <TabPanel value={tabValue} index={0}>
-           
             <SummaryReport tabValue={tabValue}
               setTabValue={setTabValue} filterParamsData={filterParamsData} />
           </TabPanel>
@@ -566,7 +565,6 @@ export function EnhancedTableToolbar(props) {
   const handleChange = (event, newValue) => {
     setTabValue(newValue);
   };
-
   return (
     <Toolbar
       sx={{
@@ -646,21 +644,21 @@ export function EnhancedTableToolbar(props) {
           <Tab label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 0} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Summary Reports")}</Typography>
+              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Summary_Reports")}</Typography>
             </Box>
 
           } />
           <Tab label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 1} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Main Reports")}</Typography>
+              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Main_Reports")}</Typography>
             </Box>
 
           } />
           <Tab label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 2} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Detailed Reports")}</Typography>
+              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Detailed_Reports")}</Typography>
             </Box>
           } />
         </Tabs>
@@ -683,7 +681,7 @@ export function EnhancedTableToolbar(props) {
       </Box>
       {<FormGroup>
         <Stack direction="row" spacing={1} alignItems="center">
-          <Typography fontSize={'small'}> {translate("Page events")}</Typography>
+          <Typography fontSize={'small'}> {translate("Page_events")}</Typography>
 
           <CustomSwitch checked={
             tabValue === 0 ?
@@ -700,7 +698,7 @@ export function EnhancedTableToolbar(props) {
                 setAllEvents3(!allEvents3)
 
           }} inputProps={{ 'aria-label': 'ant design' }} />
-          <Typography fontSize={'small'}> {translate("All events")}</Typography>
+          <Typography fontSize={'small'}> {translate("All_events")}</Typography>
 
 
         </Stack>
@@ -736,7 +734,7 @@ export function EnhancedTableToolbar(props) {
         onClick={() => generateDoc()}
         disabled={loading || pendingTask}
       >
-        {pendingTask ? 'Generating' : 'Save as CSV'}
+        {pendingTask ? 'Generating' : translate('Save_as_CSV')}
       </Button>}
     </Toolbar >
   );

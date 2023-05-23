@@ -26,8 +26,8 @@ export const StyledTabs = styled((props) => (
   }));
 
 export const StyledTab = styled((props) => <Tab disableRipple {...props} />)(
-  ({ theme, whatSection }) => ({
-    textTransform: 'none',
+  ({ theme, whatSection, whereSection }) => ({
+    textTransform: whereSection ? 'capitalize' :'none',
     fontWeight: theme.typography.fontWeightRegular,
     fontSize: theme.typography.pxToRem(15),
     marginRight: theme.spacing(1),
@@ -35,7 +35,7 @@ export const StyledTab = styled((props) => <Tab disableRipple {...props} />)(
     paddingTop: '17px',
     paddingBottom: '17px',
     borderRadius: '29px',
-    width: whatSection ? '25%' : '50%',
+    width: whatSection ? '25%' : whereSection ? '33%' : '50%',
     '&.Mui-selected': {
       color: theme.palette.text.primary,
       background: '#fff'

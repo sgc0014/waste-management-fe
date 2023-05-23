@@ -59,6 +59,7 @@ import { GET_SUCCESS_SINGLE_VEHICLE_GROUP } from "../../Redux/Action/types";
 import { translate } from "./../../helpers/common";
 import { getLimitedDriver } from "../../Redux/Action/driverAction";
 import { AddDriver } from "../Drivers/AddDriver";
+import { CurrencyInput } from "../../Components/Currency";
 
 let PageSize = 10;
 
@@ -129,6 +130,8 @@ function VehicleGroups() {
   const [searchString, setSearchString] = useState("");
   const [paginationMode, setPaginationMode] = useState("");
   const [initial, setInitial] = useState(true);
+  const [hourlyCost, setHourlyCost] = useState("");
+  const [currency, setCurrency] = useState("");
   const [addDriverShow, setAddDriverShow] = useState(false);
 
   const debouncedSearch = useDebounce(searchString, 600);
@@ -288,8 +291,13 @@ function VehicleGroups() {
   };
 
   const validateVehicleGroupDetails = (vehicleGroupProps) => {
-    const { VehicleGroupName, SelectedVehicle, VehicleCustomer } =
-      vehicleGroupProps;
+    const {
+      VehicleGroupName,
+      SelectedVehicle,
+      VehicleCustomer,
+      hourlyCost,
+      currency,
+    } = vehicleGroupProps;
     if (VehicleGroupName === "") {
       toast.error("Please enter vehicle group name");
       return false;
@@ -302,6 +310,10 @@ function VehicleGroups() {
       toast.error("Please select customer");
       return false;
     }
+    if (hourlyCost && !currency) {
+      toast.error("Please select currency");
+      return false;
+    }
     return true;
   };
   const handleSaveVehicleGroup = (buttonType) => {
@@ -310,6 +322,8 @@ function VehicleGroups() {
       VehicleGroupName,
       SelectedVehicle,
       VehicleCustomer,
+      currency,
+      hourlyCost,
     });
     // let tempCities = [];
     let tempCustomers = [];
@@ -357,6 +371,8 @@ function VehicleGroups() {
       link_location: tempLocation,
       link_object: tempObject,
       driver: driver,
+      hourly_cost: hourlyCost,
+      currency: currency,
     };
     validateStatus && dispatch(AddVehicleGroup(vehicleData));
   };
@@ -445,6 +461,8 @@ function VehicleGroups() {
       link_location: tempLocation,
       link_object: tempObject,
       driver: driver,
+      hourly_cost: hourlyCost,
+      currency: currency,
     };
     validateStatus && dispatch(updateSingleVehicleGroup(vehicleData, ActionId));
   };
@@ -608,6 +626,8 @@ function VehicleGroups() {
       setVehicleStatus(singleVehicleGroup.status);
       setVehicleCustomer([...tempcustomer]);
       setScheduleName(singleVehicleGroup.schedule_name);
+      setCurrency(singleVehicleGroup?.currency);
+      setHourlyCost(singleVehicleGroup?.hourly_cost);
       vehicleSchedule.forEach((item) => {
         if (item && item.id === singleVehicleGroup?.schedule_id) {
           setSelectedSchedule(item?.id);
@@ -989,6 +1009,35 @@ function VehicleGroups() {
                             onSelect={(data) => setVehicleLocation(data)}
                             onRemove={(data) => setVehicleLocation(data)}
                           />
+                        </Form.Group>
+                      </Col>
+                      <Col lg={6}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>{translate("Hourly_Cost")}</Form.Label>
+                          <div className="d-flex">
+                            <Col lg={6}>
+                              <Form.Control
+                                type="number"
+                                value={hourlyCost}
+                                onChange={(e) => {
+                                  setHourlyCost(
+                                    Number.parseFloat(e.target.value)
+                                  );
+                                }}
+                                readOnly={ActionType === "view"}
+                              />
+                            </Col>
+                            <Col lg={1} />
+                            <Col lg={5}>
+                              <CurrencyInput
+                                currency={currency}
+                                setCurrency={(key, value) => {
+                                  setCurrency(value);
+                                }}
+                                disabled={ActionType === "view"}
+                              />
+                            </Col>
+                          </div>
                         </Form.Group>
                       </Col>
                       <Row className="mb-3">
@@ -1552,7 +1601,7 @@ function VehicleGroups() {
                                   {createdByOfVehiclesGroupsList?.map(
                                     (data) => (
                                       <option value={data?.id}>
-                                        {data?.username}
+                                        {data?.created_by}
                                       </option>
                                     )
                                   )}

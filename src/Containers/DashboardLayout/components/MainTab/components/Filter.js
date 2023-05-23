@@ -23,13 +23,23 @@ function Filter({ expand, toggleExpand,
   stateIsDynamicDate, setStateIsDynamicDate,
   stateGroupBy, setStateGroupBy,
   stateSelectedLocation, setSelectedLocation,
-
-  handleFilter
+  stateDashboardType,
+  setStateDashboardType,
+  handleFilter,
+  stateSelectedContainer,
+  setSelectedContainer,
+  stateSelectedContainerMeasures,
+  setStateSelectedContainerMeasures,
+  stateSelectedPickup, setSelectedPickup,
+  stateVehicleGroup, setStateVehicleGroup,
+  stateContainerGroup, setStateContainerGroup,
 }) {
-
   const dispatch = useDispatch()
   const { selectedCity, selectedZone, selectedVechile, selectedRange, selectedDate, selectedMeasures,
     isFlexible, isDynamicDate,
+    dashboardType,
+    selectedContainerMeasures,
+    selectPickup
   } = useSelector((state) => state.filterReducer);
 
   const router = useLocation()
@@ -68,7 +78,32 @@ function Filter({ expand, toggleExpand,
     setStateIsDynamicDate(isDynamicDate)
   }, [isDynamicDate])
 
+  useEffect(() => {
+    setStateDashboardType(dashboardType)
+  }, [dashboardType])
 
+  useEffect(() => {
+    setStateSelectedContainerMeasures(selectedContainerMeasures ?? [])
+
+  }, [selectedContainerMeasures])
+
+  useEffect(() => {
+    setSelectedPickup(selectPickup)
+
+  }, [selectPickup])
+
+  useEffect(() => {
+    setSelectedPickup(selectPickup)
+
+  }, [selectPickup])
+
+  useEffect(() => {
+    setStateContainerGroup(stateContainerGroup)
+
+  }, [stateContainerGroup])
+
+
+  console.log('stateDashboardType', stateDashboardType)
 
   const handleReset = () => {
     setSelectedCity([])
@@ -118,8 +153,16 @@ function Filter({ expand, toggleExpand,
         selectedVechile={stateSelectedVechile} setSelectedVechile={setSelectedVechile}
         stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
         stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
-
+        stateDashboardType={stateDashboardType}
+        setStateDashboardType={setStateDashboardType}
         handleFilter={handleFilter}
+        stateSelectedContainer={stateSelectedContainer}
+        setSelectedContainer={setSelectedContainer}
+        stateSelectedContainerMeasures={stateSelectedContainerMeasures}
+        setStateSelectedContainerMeasures={setStateSelectedContainerMeasures}
+        stateSelectedPickup={stateSelectedPickup} setSelectedPickup={setSelectedPickup}
+        stateVehicleGroup={stateVehicleGroup} setStateVehicleGroup={setStateVehicleGroup}
+        stateContainerGroup={stateContainerGroup} setStateContainerGroup={setStateContainerGroup}
 
       />
       <Divider className={styles.divider} />

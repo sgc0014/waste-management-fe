@@ -23,32 +23,37 @@ const Typography3 = styled(MuiTypography, {
   color: active ? theme.palette.success.main : 'black'
 }));
 
-const ClassesComponent = ({ stateSelectedMeasure, setSelectedMeasure }) => {
+const ClassesComponent = ({ stateSelectedMeasure, setSelectedMeasure, stateDashboardType,
+  stateSelectedContainerMeasures, setStateSelectedContainerMeasures
+}) => {
   const filterState = useSelector((state) => state.filterReducer);
   const {
     filterControl: {
-      totalLifts,
-      totalBins,
       binPosition,
       binSize,
       binColor,
       binCapacity,
-      selectedCapacityOptions,
-      selectBinPositionOptions,
-      selectBinColorOptions,
-      selectBinSizeOptions,
-      selectedMeasures
     },
     measureOptions,
+    containerMeasureOptions,
     capacityOptions,
     binColorOptions,
     binSizeOptions,
     binPositionOptions,
     liftStatusOptions,
-    liftTypeOptions
+    liftTypeOptions,
+    containerWeightOptions,
+    containerCapacityOptions,
+    containerTypeOptions,
+    containerStatusOptions,
+    containerCapacity,
+    containerWeight,
+    containerType,
+    containerStatus,
   } = filterState;
+
   const dispatch = useDispatch();
-  const checkifAlreadyExists = (value) => stateSelectedMeasure.includes(value);
+  const checkifAlreadyExists = (value) => stateDashboardType === 'truck' ? stateSelectedMeasure.includes(value) : stateSelectedContainerMeasures.includes(value);
 
   const [enableTab, setEnableTab] = useState(null);
   console.log('enableTab', enableTab);
@@ -93,7 +98,9 @@ const ClassesComponent = ({ stateSelectedMeasure, setSelectedMeasure }) => {
         [option?.filterName]: true
       })
     );
-    setSelectedMeasure([...stateSelectedMeasure, option?.value]);
+    stateDashboardType === 'truck' ?
+      setSelectedMeasure([...stateSelectedMeasure, option?.value]) :
+      setStateSelectedContainerMeasures([...stateSelectedContainerMeasures, option?.value]);
   };
 
   const handleRemoveParentData = (option) => {
@@ -102,9 +109,16 @@ const ClassesComponent = ({ stateSelectedMeasure, setSelectedMeasure }) => {
         [option?.filterName]: false
       })
     );
-    setSelectedMeasure(
-      stateSelectedMeasure?.filter((value) => value !== option?.value)
-    );
+    stateDashboardType === 'truck' ?
+      setSelectedMeasure(
+        stateSelectedMeasure?.filter((value) => value !== option?.value)
+      )
+      :
+      setStateSelectedContainerMeasures(
+        stateSelectedContainerMeasures?.filter((value) => value !== option?.value)
+
+      );
+
   };
 
   const newOptions = measureOptions?.map((el) => {
@@ -146,6 +160,49 @@ const ClassesComponent = ({ stateSelectedMeasure, setSelectedMeasure }) => {
     }
     return el;
   });
+
+  const newOptions1 = containerMeasureOptions?.map((el) => {
+    if (el?.name?.toLowerCase().includes('capacity')) {
+      return {
+        ...el,
+        options: containerCapacityOptions,
+        filterName: 'containerCapacity',
+        filterValue: containerCapacity,
+        showOnlyName: 'selectedContainerCapacityOptions'
+      };
+    }
+    if (el?.name?.toLowerCase().includes('weight')) {
+      return {
+        ...el,
+        options: containerWeightOptions,
+        filterName: 'containerWeight',
+        filterValue: containerWeight,
+        showOnlyName: 'selectContainerWeightOptions'
+      };
+    }
+    if (el?.name?.toLowerCase().includes('type')) {
+      return {
+        ...el,
+        options: containerTypeOptions,
+        filterName: 'containerType',
+        filterValue: containerType,
+        showOnlyName: 'selectContainerTypeOptions'
+      };
+    }
+    if (el?.name?.toLowerCase().includes('status')) {
+      return {
+        ...el,
+        options: containerStatusOptions,
+        filterName: 'containerStatus',
+        filterValue: containerStatus,
+        showOnlyName: 'selectContainerStatusOptions',
+        singleSelect: true
+
+      };
+    }
+    return el;
+  });
+
   const handleReset = () => {
     let finalFilterControl = {};
     let filterFinalControl = {};
@@ -177,77 +234,106 @@ const ClassesComponent = ({ stateSelectedMeasure, setSelectedMeasure }) => {
       })
     );
   };
-  console.log('checkifAlreadyExists', checkifAlreadyExists);
+  console.log('stateDashboardType==>', stateDashboardType)
   return (
     <Box>
-      <Box display={'flex'} flexDirection={'column'}>
-        {newOptions.map((option, index) => (
+      {stateDashboardType === 'truck' ?
+        <Box display={'flex'} flexDirection={'column'}>
+          {newOptions.map((option, index) => (
+            <CollapseList
+              key={index}
+              displaySelectedValue
+              selectedData={filterState[option?.showOnlyName]}
+              handleAddData={(data) =>
+                handleAddVechile(data, option?.showOnlyName)
+              }
+              handleRemoveData={(data) =>
+                handleRemoveVechile(data, option?.showOnlyName)
+              }
+              enableTab={enableTab}
+              handleReset={handleReset}
+              title={option?.name}
+              handleSetTab={handleSetTab}
+              data={option?.options}
+              activeTab={option?.name}
+              handleAddParentData={() => handleAddParentData(option)}
+              handleRemoveParentData={() => handleRemoveParentData(option)}
+              parentSelected={checkifAlreadyExists(option?.value)}
+              showSelected={true}
+              customValue={true}
+            />
+          ))}
           <CollapseList
-            key={index}
             displaySelectedValue
-            selectedData={filterState[option?.showOnlyName]}
+            selectedData={filterState['selectLiftStatusOptions']}
             handleAddData={(data) =>
-              handleAddVechile(data, option?.showOnlyName)
+              handleAddVechile(data, 'selectLiftStatusOptions')
             }
             handleRemoveData={(data) =>
-              handleRemoveVechile(data, option?.showOnlyName)
+              handleRemoveVechile(data, 'selectLiftStatusOptions')
             }
             enableTab={enableTab}
             handleReset={handleReset}
-            title={option?.name}
+            title={'Lift Status'}
             handleSetTab={handleSetTab}
-            data={option?.options}
-            activeTab={option?.name}
-            handleAddParentData={() => handleAddParentData(option)}
-            handleRemoveParentData={() => handleRemoveParentData(option)}
-            parentSelected={checkifAlreadyExists(option?.value)}
+            data={liftStatusOptions}
+            activeTab={'Lift Status'}
+            handleAddParentData={() => { }}
+            handleRemoveParentData={() => { }}
+            parentSelected={true}
             showSelected={true}
+            disableMainTab={true}
           />
-        ))}
-        <CollapseList
-          displaySelectedValue
-          selectedData={filterState['selectLiftStatusOptions']}
-          handleAddData={(data) =>
-            handleAddVechile(data, 'selectLiftStatusOptions')
-          }
-          handleRemoveData={(data) =>
-            handleRemoveVechile(data, 'selectLiftStatusOptions')
-          }
-          enableTab={enableTab}
-          handleReset={handleReset}
-          title={'Lift Status'}
-          handleSetTab={handleSetTab}
-          data={liftStatusOptions}
-          activeTab={'Lift Status'}
-          handleAddParentData={() => { }}
-          handleRemoveParentData={() => { }}
-          parentSelected={true}
-          showSelected={true}
-          disableMainTab={true}
-        />
-        <CollapseList
-          displaySelectedValue
-          selectedData={filterState['selectLiftTypeOptions']}
-          handleAddData={(data) =>
-            handleAddVechile(data, 'selectLiftTypeOptions',true)
-          }
-          handleRemoveData={(data) =>
-            handleRemoveVechile(data, 'selectLiftTypeOptions')
-          }
-          enableTab={enableTab}
-          handleReset={handleReset}
-          title={'Lift Type'}
-          handleSetTab={handleSetTab}
-          data={liftTypeOptions}
-          activeTab={'Lift Type'}
-          handleAddParentData={() => { }}
-          handleRemoveParentData={() => { }}
-          parentSelected={true}
-          showSelected={true}
-          disableMainTab={true}
-          singleSelect={true}
-        />
-      </Box>
+          <CollapseList
+            displaySelectedValue
+            selectedData={filterState['selectLiftTypeOptions']}
+            handleAddData={(data) =>
+              handleAddVechile(data, 'selectLiftTypeOptions', true)
+            }
+            handleRemoveData={(data) =>
+              handleRemoveVechile(data, 'selectLiftTypeOptions')
+            }
+            enableTab={enableTab}
+            handleReset={handleReset}
+            title={'Lift Type'}
+            handleSetTab={handleSetTab}
+            data={liftTypeOptions}
+            activeTab={'Lift Type'}
+            handleAddParentData={() => { }}
+            handleRemoveParentData={() => { }}
+            parentSelected={true}
+            showSelected={true}
+            disableMainTab={true}
+            singleSelect={true}
+          />
+        </Box> :
+        <Box display={'flex'} flexDirection={'column'}>
+          {newOptions1.map((option, index) => (
+            <CollapseList
+              key={index}
+              displaySelectedValue
+              selectedData={filterState[option?.showOnlyName]}
+              handleAddData={(data) =>
+                handleAddVechile(data, option?.showOnlyName, option?.singleSelect ?? false)
+              }
+              handleRemoveData={(data) =>
+                handleRemoveVechile(data, option?.showOnlyName)
+              }
+              enableTab={enableTab}
+              handleReset={handleReset}
+              title={option?.name}
+              handleSetTab={handleSetTab}
+              data={option?.options}
+              activeTab={option?.name}
+              handleAddParentData={() => handleAddParentData(option)}
+              handleRemoveParentData={() => handleRemoveParentData(option)}
+              parentSelected={checkifAlreadyExists(option?.value)}
+              showSelected={true}
+            />
+          ))}
+
+        </Box>
+      }
       <ResetButton handleReset={handleReset} />
     </Box>
   );

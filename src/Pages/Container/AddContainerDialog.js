@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Col, Form } from "react-bootstrap";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
-import { addContainer, getAllContainers } from "../../API/Container/Container";
+import { addContainer, getAllContainers, getContainerDetails } from "../../API/Container/Container";
 import { toast } from "react-toastify";
 import { translate } from "../../helpers/common";
 import { GET_ALL_CONTAINER_SUCCESS } from "../../Redux/Action/types";
@@ -12,12 +12,16 @@ import { validateContainerDetails } from "../../helpers/Validation";
 import { CheckIsItAccessible } from "../../Helper";
 import { CurrencyInput } from "../../Components/Currency";
 
+
+
 export const AddContainerDialog = (props) => {
   const [coords, setCoords] = useState({});
   const [form, setForm] = useState({
-    container_name:"",
+    container_name: "",
     container_id: "",
     sensor_id: "",
+    sim_id: "",
+    site_id: "",
     container_type: null,
     city: null,
     zone: null,
@@ -27,7 +31,9 @@ export const AddContainerDialog = (props) => {
     collection_day: [],
     latitude: "",
     longitude: "",
-    currency: ""
+    currency: "",
+    full_alarm: "",
+    empty_alarm: "",
   });
   const [address, setAddress] = useState("");
   const [geofenceRadius, setGeofenceRadius] = useState(500);
@@ -196,10 +202,29 @@ export const AddContainerDialog = (props) => {
   const setAllConatinersData = () => {
     getAllContainers(1, 10)
       .then((response) => {
-        dispatch({
-          type: GET_ALL_CONTAINER_SUCCESS,
-          payload: response?.data?.results,
-        });
+        getContainerDetails(response?.data?.results).then((containerDetails) => {
+          const newContainerData = response?.data?.results.map(el => {
+            const detailedContainerInfo = containerDetails?.data?.find(data => data?.CONTAINER_ID === el?.container_id)
+            if (detailedContainerInfo) {
+              return {
+                ...el,
+                ...detailedContainerInfo
+              }
+            }
+            return el
+          })
+
+          dispatch({
+            type: GET_ALL_CONTAINER_SUCCESS,
+            payload: newContainerData ?? response?.data?.results,
+          });
+        })
+          .catch((error) => {
+            dispatch({
+              type: GET_ALL_CONTAINER_SUCCESS,
+              payload: response?.data?.results,
+            });
+          });
       })
       .catch((error) => {
         toast.error("Something went wrong. Please try again!!");
@@ -223,9 +248,9 @@ export const AddContainerDialog = (props) => {
             (Object.keys(err?.response?.data)[0] === "detail"
               ? err?.response?.data?.detail
               : Object.keys(err?.response?.data)[0] +
-                ": " +
-                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
-              "Something went wrong. Please try again!!"
+              ": " +
+              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+            "Something went wrong. Please try again!!"
           );
         });
     }
@@ -314,7 +339,6 @@ export const AddContainerDialog = (props) => {
                   <div className="mb-3">
                     <label className="form-label">
                       {translate("Sensor_ID")}
-                      <span className="require-star">*</span>
                     </label>
                     <input
                       placeholder=""
@@ -323,6 +347,43 @@ export const AddContainerDialog = (props) => {
                       id=""
                       className="form-control"
                       value={form?.sensor_id}
+                      onChange={(e) =>
+                        onHandleChange(e.target.name, e.target.value)
+                      }
+                    />
+                  </div>
+                </div>
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label">
+                      {translate("Site_ID")}
+                    </label>
+                    <input
+                      placeholder=""
+                      type="text"
+                      name="site_id"
+                      id=""
+                      className="form-control"
+                      value={form?.site_id}
+                      onChange={(e) =>
+                        onHandleChange(e.target.name, e.target.value)
+                      }
+                    />
+                  </div>
+                </div>
+
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label">
+                      {translate("Sim_ID")}
+                    </label>
+                    <input
+                      placeholder=""
+                      name="sim_id"
+                      type="name"
+                      id=""
+                      className="form-control"
+                      value={form?.sim_id}
                       onChange={(e) =>
                         onHandleChange(e.target.name, e.target.value)
                       }
@@ -363,6 +424,57 @@ export const AddContainerDialog = (props) => {
                         />
                       </div>
                     </div>
+                  </div>
+                </div>
+
+                <div className="col-lg-3">
+                  <div className="mb-3">
+                    <label className="form-label">
+                      {translate("Full_Alarm")}
+                      <span className="require-star">*</span>
+                    </label>
+                    <div className="input-container">
+
+                      <input
+                        placeholder=""
+                        name="full_alarm"
+                        type="number"
+                        min="1"
+                        max="100"
+                        className="form-control"
+                        value={form?.full_alarm}
+                        onChange={(e) =>
+                          onHandleChange(e.target.name, Number.parseFloat(e.target.value))
+                        }
+                      />
+                      <span className="">%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="col-lg-3">
+                  <div className="mb-3">
+                    <label className="form-label">
+                      Empty Alarm
+                      <span className="require-star">*</span>
+                    </label>
+                    <div className="input-container">
+                      <input
+                        placeholder=""
+                        name="empty_alarm"
+                        type="number"
+                        min="1"
+                        max="100"
+                        className="form-control"
+                        value={form?.empty_alarm}
+                        onChange={(e) =>
+                          onHandleChange(e.target.name, Number.parseFloat(e.target.value))
+                        }
+                      />
+                      <span className="">%</span>
+                    </div>
+
+
                   </div>
                 </div>
 
@@ -422,6 +534,7 @@ export const AddContainerDialog = (props) => {
                   <div className="mb-3">
                     <label className="form-label">
                       {translate("Container_Geolocation")}
+                      <span className="require-star">*</span>
                     </label>
                     <div className="row">
                       <div className="col-lg-6">
@@ -475,6 +588,7 @@ export const AddContainerDialog = (props) => {
                   <div className="mb-3">
                     <label className="form-label">
                       {translate("Container_Map_Address")}
+                      <span className="require-star">*</span>
                     </label>
                     <div className="CustomMultiSelect_custom_select_box__Dw+CY">
                       <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
@@ -521,6 +635,7 @@ export const AddContainerDialog = (props) => {
                       coords={coords}
                       address={address}
                       geofenceRadius={geofenceRadius}
+                      containerMarker
                     />
                   </div>
                 </div>
