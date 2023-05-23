@@ -165,13 +165,13 @@ function DetailedWorkpanReport({ setDetailed }) {
 
     },
     {
-      id: 'PICKUP_REASON',
+      id: 'PICKUP_REASON_WORK_PLAN',
       numeric: true,
       disablePadding: false,
       sortable: false,
       label: ('Collect Reason'),
       visible: true,
-      sortKey: 'PICKUP_REASON'
+      sortKey: 'PICKUP_REASON_WORK_PLAN'
 
 
     },
@@ -223,17 +223,17 @@ function DetailedWorkpanReport({ setDetailed }) {
 
 
     },
-    {
-      id: 'WEIGHT_DURING_COLLECTION',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: ('WEIGHT_DURING_COLLECTION'),
-      visible: true,
-      sortKey: 'WEIGHT_DURING_COLLECTION'
+    // {
+    //   id: 'WEIGHT_DURING_COLLECTION',
+    //   numeric: true,
+    //   disablePadding: false,
+    //   sortable: false,
+    //   label: ('WEIGHT_DURING_COLLECTION'),
+    //   visible: true,
+    //   sortKey: 'WEIGHT_DURING_COLLECTION'
 
 
-    },
+    // },
 
     {
       id: 'CITY',

@@ -812,19 +812,6 @@ export default function Index() {
   const [map, setMap] = React.useState(null);
 
   const onLoad = (map) => {
-    // This is just an example of getting and using the map instance!!! don't just blindly copy!
-    // const bounds = new window.google.maps.LatLngBounds();
-
-    // markers.forEach((pos) => {
-    //   bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng))
-    // })
-
-    // map.fitBounds(bounds);
-    // setMap(map);
-
-    // const bounds = new window.google.maps.LatLngBounds(center);
-    // map.fitBounds(bounds);
-
     setMap(map);
   };
 
@@ -862,29 +849,7 @@ export default function Index() {
   }
 
 
-
-  const handleGetCity = (cityList) => {
-    if (cityList) {
-      const bounds = new window.google.maps.LatLngBounds();
-      cityList.map(city => (
-        bounds.extend(new window.google.maps.LatLng(Number(city.lat), Number(city.lng)))
-      ))
-
-      map.fitBounds(bounds);
-
-      setCityMarkers(cityList)
-      setZoom(10);
-
-    } else {
-      setZoom(6);
-      setCenter({
-        lat: 32.0879994,
-        lng: 34.7622266
-      })
-      setCityMarkers([])
-
-    }
-  }
+  
 
   const onClickMarker = (e) => {
 
@@ -894,6 +859,7 @@ export default function Index() {
 
 
   console.log("mapSelectedCity", mapSelectedCity, polygons)
+
   const handleVehicleClick = async (vehicle) => {
     setMapLoading(true)
     try {
@@ -1049,55 +1015,10 @@ export default function Index() {
   // }, [searchMode, singleVehicleMode])
 
 
-  const handleSelectCity = async (city) => {
-    setMapLoading(true)
-    try {
-
-      const finalVechile = !!vechilesList.length
-        ? vechilesList.map(el => el?.name).reduce((f, s) => `${f}','${s}`)
-        : undefined;
-      if (city?.geofence_radius) {
-        const { data: mapEvents } = await axios1.get(`/radius_event_data_by_lat_lng`, {
-          params: {
-            cid: authState?.AuthData?.user_id ?? undefined,
-            occurence_from: dateFrom,
-            occurence_to: dateFrom,
-            lat: city?.lat ?? '',
-            lng: city?.lng ?? '',
-            distance: radiusCircle,
-            plate_id_list: `'${finalVechile}'` ?? ''
-          }
-        })
-      } else {
-        const { data } = await axios1.get(`/map_list`, {
-          params: {
-            cid: authState?.AuthData?.user_id ?? undefined,
-            city_list: city?.name,
-            occurence_from: dateFrom,
-            occurence_to: dateFrom,
-            plate_id_list: finalVechile ?? ''
-
-          }
-        })
-
-      }
 
 
-      setMapLoading(false)
-      setSearchMode(true)
-
-    } catch {
-      setMapLoading(false)
-
-
-    }
-  }
-
-  const handleCitySearchClick = async (city, directCityName = false) => {
-    // setCenter({
-    //   lat: Number(city?.lat),
-    //   lng: Number(city?.lng)
-    // });
+  const handleCitySearchClick = async (city) => {
+   
     const formattedCity = city[0]
     setMapLoading(true)
     try {
@@ -1113,6 +1034,7 @@ export default function Index() {
         console.log('res', res)
         let eventResponse = []
         if (res) {
+          //get bin lift data
           const { data: eventRes } = await axios1.get(`/api/map_list`, {
             params: {
               page: 1,
@@ -1128,6 +1050,7 @@ export default function Index() {
           eventResponse = eventRes
 
           try {
+            //get container data
             const { data } = await axios.get('http://132.145.186.226:8000/api/' + `container/allContainers/`, {
               params: {
                 city_list: res[0]?.city_name,
@@ -1448,14 +1371,12 @@ export default function Index() {
         selectedMeasures={selectedMeasures}
         selectedVechile={selectedVechile}
         selectedZone={selectedZone}
-        handleGetCity={handleGetCity}
         newVechiles={newVechiles}
         setNewVechiles={setNewVechiles}
         setPickDate={setPickDate}
         pickDate={pickDate}
         setVechilesList={setVechilesList}
         vechilesList={vechilesList}
-        handleSelectCity={handleSelectCity}
         singleVehicleMode={singleVehicleMode}
         handleVehicleClick={(data) => {
           if (data) {
