@@ -1,8 +1,8 @@
-import { Box, Button, Card, CardContent, FormControl, FormControlLabel, LinearProgress, Pagination, PaginationItem, Radio, RadioGroup, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow, Typography, styled } from '@mui/material';
-import React from 'react'
-import ShareIcon from '@mui/icons-material/Share';
+import { Box, Button, Collapse, FormControlLabel, IconButton, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography, styled } from '@mui/material';
+import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { onGetSummaryWorkplan } from '../../../../Redux/Action/workplanAction';
+import DetailedWorkplan from './DetailedWorkplan'
+import { Search } from '@mui/icons-material';
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -18,7 +18,8 @@ const StyledTypo1 = styled((props) => {
   return <Typography {...other} />;
 })(({ theme }) => ({
   color: theme.palette.grey4.main,
-  fontSize: '14px'
+  fontSize: '14px',
+  textTransform: 'uppercase'
 }));
 const StyledFormControlLabel = styled((props) => {
   const { ...other } = props;
@@ -29,18 +30,10 @@ const StyledFormControlLabel = styled((props) => {
 }));
 
 
-function SummaryWorkpanReport() {
+function SummaryWorkpanReport({ detailed, setDetailed }) {
   const dispatch = useDispatch()
-  const { summary: { summaryWorkplanReport, totalCount } } = useSelector(state => state.workplanReducer)
+  const { summary: { summaryWorkplanReport } } = useSelector(state => state.workplanReducer)
 
-  const [page, setPage] = React.useState(1);
-  const handleChange = (event, value) => {
-    setPage(value);
-    dispatch(onGetSummaryWorkplan(value, (value - 1) * 10, () => {
-
-    }))
-
-  };
 
   const [headCells, setHeadCells] = React.useState([
     {
@@ -54,7 +47,7 @@ function SummaryWorkpanReport() {
 
 
     },
-   
+
     {
       id: 'DATES',
       numeric: true,
@@ -149,21 +142,23 @@ function SummaryWorkpanReport() {
 
 
     },
-   
-   
 
-    // {
-    //   id: 'actions',
-    //   numeric: true,
-    //   sortable: false,
-    //   disablePadding: false,
-    //   label: 'Actions',
-    //   visible: true
 
-    // }
+
+    {
+      id: 'actions',
+      numeric: true,
+      sortable: false,
+      disablePadding: false,
+      label: 'Detailed Report',
+      visible: true
+
+    }
   ]
   )
-
+  const handleOpen = () => {
+    setDetailed(prev => !prev)
+  }
 
   return (
     <Box >
@@ -190,13 +185,20 @@ function SummaryWorkpanReport() {
           </TableHead>
           <TableBody>
             {summaryWorkplanReport && summaryWorkplanReport.map((row, index) => {
+
               return (
                 <TableRow
                   hover
                 >
                   {headCells.map(head => (
-                    <TableCell>
-                      <StyledTypo1 >{row[head?.id] ?? '-'}</StyledTypo1></TableCell>
+                    head?.id === 'actions' ?
+                      <TableCell>
+
+                        <Button onClick={handleOpen} color="primary" variant="contained" ><Search /></Button>
+                      </TableCell>
+                      :
+                      <TableCell>
+                        <StyledTypo1 >{row[head?.id] ?? '-'}</StyledTypo1></TableCell>
 
                   ))}
                 </TableRow>
@@ -207,13 +209,14 @@ function SummaryWorkpanReport() {
           </TableBody>
         </Table>
       </TableContainer>
-      <Box pt={'50px'} pb={'10px'}>
 
-        <Pagination onChange={handleChange} renderItem={(params) => (
-          <PaginationItem {...params} size='small' />
-        )} color="primary" count={Math.ceil(totalCount / 10)} />
-      </Box>
+      {
 
+        <Collapse in={detailed}>
+
+          <DetailedWorkplan setDetailed={setDetailed} />
+        </Collapse>
+      }
 
     </Box>
   )
