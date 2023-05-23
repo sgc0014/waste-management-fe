@@ -44,22 +44,34 @@ function SummaryWorkpanReport() {
 
   const [headCells, setHeadCells] = React.useState([
     {
-      id: 'CITY',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: ('WORKPLAN_POLYGON'),
+      id: 'WORK_PLAN_NAME',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('Work Plan Name'),
       visible: true,
-      sortKey: 'CITY'
+      sortKey: 'WORK_PLAN_NAME'
+
+
     },
+   
     {
       id: 'DATES',
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: ('DATES'),
+      label: ('Execution Date'),
       visible: true,
       sortKey: 'DATES'
+    },
+    {
+      id: 'CITY',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: ('Work Plan Area'),
+      visible: true,
+      sortKey: 'CITY'
     },
 
     {
@@ -76,9 +88,20 @@ function SummaryWorkpanReport() {
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: ('LICENCE_PLATE'),
+      label: ('Vehicle'),
       visible: true,
       sortKey: 'LICENCE_PLATE'
+
+    },
+    {
+      id: 'TOTAL_WORKPLAN_CONTAINERS',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('Total Plan Containers'),
+      visible: true,
+      sortKey: 'TOTAL_WORKPLAN_CONTAINERS'
+
 
     },
 
@@ -87,7 +110,7 @@ function SummaryWorkpanReport() {
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: ('TOTAL_COLLECTED'),
+      label: ('Total Planned Collected'),
       visible: true,
       sortKey: 'TOTAL_COLLECTED'
 
@@ -98,21 +121,9 @@ function SummaryWorkpanReport() {
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: ('TOTAL_NOT_COLLECTED'),
+      label: ('Total Planned Not Collected'),
       visible: true,
       sortKey: 'TOTAL_NOT_COLLECTED'
-
-
-    },
-
-    {
-      id: 'TOTAL_OVERALL_COLLECTED',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: ('TOTAL_OVERALL_COLLECTED'),
-      visible: true,
-      sortKey: 'TOTAL_OVERALL_COLLECTED'
 
 
     },
@@ -121,34 +132,26 @@ function SummaryWorkpanReport() {
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: ('TOTAL_UNPLANNED_COLLECTED'),
+      label: ('Total Unplanned Collected'),
       visible: true,
       sortKey: 'TOTAL_UNPLANNED_COLLECTED'
 
 
     },
     {
-      id: 'TOTAL_WORKPLAN_CONTAINERS',
+      id: 'TOTAL_OVERALL_COLLECTED',
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: ('TOTAL_WORKPLAN_CONTAINERS'),
+      label: ('Total Planned & Unplanned Collected'),
       visible: true,
-      sortKey: 'TOTAL_WORKPLAN_CONTAINERS'
+      sortKey: 'TOTAL_OVERALL_COLLECTED'
 
 
     },
-    {
-      id: 'WORK_PLAN_NAME',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: ('WORK_PLAN_NAME'),
-      visible: true,
-      sortKey: 'WORK_PLAN_NAME'
+   
+   
 
-
-    },
     // {
     //   id: 'actions',
     //   numeric: true,
