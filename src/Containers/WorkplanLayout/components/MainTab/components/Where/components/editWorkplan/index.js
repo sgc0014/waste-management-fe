@@ -646,12 +646,14 @@ export const What = () => {
                     >
                       <Add />
                     </IconButton>
-                    <input type={'number'} style={{
-                      border: 'none',
-                      outline: 'none',
-                      fontSize: '13px',
-                      width: '30px',
-                    }}
+                    <input
+                      className={'custom-quote'}
+                      type={'number'} style={{
+                        border: 'none',
+                        outline: 'none',
+                        fontSize: '13px',
+                        width: '30px',
+                      }}
                       id='setInput'
                       value={bins_quote === 0 ? null : bins_quote}
                       onChange={(e) => {
@@ -727,12 +729,15 @@ export const What = () => {
                     >
                       <Add />
                     </IconButton>
-                    <input type={'number'} style={{
-                      border: 'none',
-                      outline: 'none',
-                      fontSize: '13px',
-                      width: '30px',
-                    }}
+                    <input
+                      className={'custom-quote'}
+
+                      type={'number'} style={{
+                        border: 'none',
+                        outline: 'none',
+                        fontSize: '13px',
+                        width: '30px',
+                      }}
                       id='setInput'
                       value={containers_quote === 0 ? null : containers_quote}
                       onChange={(e) => {
