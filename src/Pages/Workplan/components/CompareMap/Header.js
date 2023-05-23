@@ -69,7 +69,7 @@ function Header({
             Last Execution:
             <Typography variant="body2" color={'grey3.main'} component={'span'}>
               {' '}
-              {moment().format('D MMM YYYY')} {'|'}
+              {moment(selectedWorkplan?.last_schedule_date).format('D MMM YYYY')} {'|'}
             </Typography>
           </Typography>
         </Grid>
@@ -78,7 +78,7 @@ function Header({
             Next Execution:
             <Typography variant="body2" color={'grey3.main'} component={'span'}>
               {' '}
-              {moment().format('D MMM YYYY')}
+              {moment(selectedWorkplan?.next_schedule_date).format('D MMM YYYY')}
             </Typography>
           </Typography>
         </Grid>
@@ -91,7 +91,7 @@ function Header({
             checked={selectedValue === 'Planned'}
             onChange={handleChange}
             control={<Radio />}
-            label={<Typography whiteSpace={'nowrap'} fontSize={'small'}>Planned Route</Typography>}
+            label={<Typography fontSize={'small'}>Planned Route</Typography>}
           />
         </Grid>
         <Grid item xs={4}>

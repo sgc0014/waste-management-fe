@@ -13,7 +13,7 @@ import moment from 'moment';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 import { ToastContainer } from 'react-toastify';
-import { fetchWorkplan, setWorkplanAllFilter } from '../../Redux/Action/workplanAction';
+import { fetchDriverList, fetchWorkplan, setWorkplanAllFilter } from '../../Redux/Action/workplanAction';
 import { filterReport, filterStart } from '../../Redux/Action/filterAction';
 
 import Loader from '../LayoutContainer/loader';
@@ -162,6 +162,8 @@ const LayoutContainer = ({ children }) => {
 
   useEffect(() => {
     dispatch(fetchWorkplan())
+    dispatch(fetchDriverList());
+
   }, [])
 
   const [editName, setEditName] = useState(false);
@@ -173,7 +175,7 @@ const LayoutContainer = ({ children }) => {
 
       <ToastContainer />
       {/* <FavoriteModal  open={openFavModal} setOpen={setOpenFavModal} handleFilter={handleFilter} /> */}
-
+    
       <Box className={styles.root} sx={{ display: 'flex', flexDirection: 'row' }}>
         <ClickAwayListener onClickAway={handleClickAway}>
           <AppBar

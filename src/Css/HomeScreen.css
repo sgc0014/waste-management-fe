@@ -1,118 +1,135 @@
 .btn:focus {
-    box-shadow: none !important;
+  box-shadow: none !important;
 }
 
 /* model-css */
 
 .new-wastemgmt-model .modal-dialog {
-    max-width: 675px;
+  max-width: 675px;
 }
 
 .new-wastemgmt-model .modal-title {
-    font-weight: 400;
-    font-size: 22px;
-    line-height: 27px;
-    text-align: center;
-    color: #181C32;
+  font-weight: 400;
+  font-size: 22px;
+  line-height: 27px;
+  text-align: center;
+  color: #181c32;
 }
 
 .new-wastemgmt-model .btn-close {
-    font-size: 14px;
+  font-size: 14px;
 }
 
 .new-wastemgmt-model .modal-header {
-    border-bottom: 1px solid #EFF2F5;
+  border-bottom: 1px solid #eff2f5;
 }
 
 .new-wastemgmt-model .modal-body input {
-    background-color: #F5F8FA;
-    border: none;
-    padding: 11px;
-    font-size: 14px;
+  background-color: #f5f8fa;
+  border: none;
+  padding: 11px;
+  font-size: 14px;
+}
+.new-wastemgmt-model .modal-body .input-container {
+  background-color: #f5f8fa;
+  border: none;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+}
+.new-wastemgmt-model .modal-body .input-container span {
+  padding-right: 5px;
+}
+
+.new-wastemgmt-model .modal-body .input-container input {
+  background-color: #f5f8fa;
+  border: none;
+  padding: 11px;
+  font-size: 14px;
 }
 
 .new-wastemgmt-model label.form-label {
-    font-style: normal;
-    font-weight: 500;
-    font-size: 16px;
-    line-height: 21px;
-    color: #181C32;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 21px;
+  color: #181c32;
 }
 
-
 .new-wastemgmt-model label.form-label span {
-    color: #f11432;
+  color: #f11432;
 }
 
 .new-wastemgmt-model textarea {
-    resize: none;
-    background-color: #F5F8FA;
-    border: none;
-    padding: 11px;
-    font-size: 14px;
+  resize: none;
+  background-color: #f5f8fa;
+  border: none;
+  padding: 11px;
+  font-size: 14px;
 }
 
 .new-wastemgmt-model select {
-    background-color: #F5F8FA;
-    border: none;
-    padding: 11px;
-    font-size: 14px;
+  background-color: #f5f8fa;
+  border: none;
+  padding: 11px;
+  font-size: 14px;
 }
 
 .new-wastemgmt-model textarea:focus,
 .new-wastemgmt-model select:focus,
 .new-wastemgmt-model .modal-body input:focus {
-    box-shadow: none;
-    background-color: #f1f8fb;
+  box-shadow: none;
+  background-color: #f1f8fb;
 }
 
 .model-text-details {
-    font-style: normal;
-    font-weight: 400;
-    font-size: 10px;
-    line-height: 21px;
-    color: #A1A5B7;
-    display: flex;
-    align-items: center;
-    margin-top: 27px;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 10px;
+  line-height: 21px;
+  color: #a1a5b7;
+  display: flex;
+  align-items: center;
+  margin-top: 27px;
 }
 
 .model-footer-right {
-    display: flex !important;
-    align-items: center !important;
-    gap: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
 }
 
 .btn.btn-null {
-    border: none;
-    background-color: #F5F8FA;
-    padding: 11px 17px;
-    font-weight: 400;
-    line-height: 21px;
-    text-align: center;
-    color: #7E8299;
+  border: none;
+  background-color: #f5f8fa;
+  padding: 11px 17px;
+  font-weight: 400;
+  line-height: 21px;
+  text-align: center;
+  color: #7e8299;
 }
 
-.btn.btn-null:hover, .btn.btn-null:focus {
-    background-color: #F5F8FA;
+.btn.btn-null:hover,
+.btn.btn-null:focus {
+  background-color: #f5f8fa;
 }
 .modal-footer {
-    justify-content: space-between;
+  justify-content: space-between;
 }
 
 .btn.btn-outline {
-    border: 1px solid #713ce6 !important;
-    padding: 8px 20px;
-    height: 44px;
-    color: #713ce6 !important;
+  border: 1px solid #713ce6 !important;
+  padding: 8px 20px;
+  height: 44px;
+  color: #713ce6 !important;
 }
-.btn.btn-outline:focus{
-    border: 1px solid #713ce6;
-    color: #713ce6;
+.btn.btn-outline:focus {
+  border: 1px solid #713ce6;
+  color: #713ce6;
 }
 .btn.btn-outline:hover {
-    background-color: #713ce6 !important;
-    border: 1px solid #713ce6 !important;
-     
-    color: #fff !important;
+  background-color: #713ce6 !important;
+  border: 1px solid #713ce6 !important;
+
+  color: #fff !important;
 }

@@ -85,6 +85,11 @@ export const AddAndEditUserModal = ({
   }, [singleUserForEdit]);
 
   const dispatch = useDispatch();
+
+  function isValidInput(inputValue) {
+    const regex = /^[a-zA-Z0-9_.-@]+$/;
+    return regex.test(inputValue);
+  }
   const handleCreateUser = () => {
     let requiredCheck = false;
     if (!FirstName) {
@@ -101,6 +106,11 @@ export const AddAndEditUserModal = ({
     }
     if (Email && !validator.isEmail(Email)) {
       toast.error("Please Enter Valid Email!");
+      return requiredCheck;
+    }
+    console.log(isValidInput(Email))
+    if (Email && !isValidInput(Email)) {
+      toast.error("Invalid special character.");
       return requiredCheck;
     }
     if (ActionType === "add" && !Password) {
@@ -162,7 +172,7 @@ export const AddAndEditUserModal = ({
       toast.error("Please Enter Valid Email!");
       return requiredCheck;
     }
-   
+
     if (!Role) {
       toast.error("Please select role");
       requiredCheck = true;
@@ -223,8 +233,8 @@ export const AddAndEditUserModal = ({
           {ActionType === "invite"
             ? "Invite New User"
             : ActionType === "edit"
-            ? "Edit User"
-            : "Add New User"}
+              ? "Edit User"
+              : "Add New User"}
         </Modal.Title>
       </Modal.Header>
       <Modal.Body>
@@ -450,8 +460,8 @@ export const AddAndEditUserModal = ({
             {ActionType === "invite"
               ? "Invite"
               : ActionType === "edit"
-              ? "Update"
-              : "Create"}
+                ? "Update"
+                : "Create"}
           </button>
         </div>
       </Modal.Footer>

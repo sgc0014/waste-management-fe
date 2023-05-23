@@ -4,10 +4,12 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 
 
-import { FormControlLabel, IconButton, Popover, Tooltip, Typography, styled } from '@mui/material';
+import { FormControlLabel, IconButton, InputAdornment, Popover, TextField, Tooltip, Typography, styled } from '@mui/material';
 import { StyledCheckbox } from './StyledCheckbox';
-import { Close } from '@mui/icons-material';
+import { Close, Search } from '@mui/icons-material';
 import playList from '../assets/images/playlist.svg'
+import { translate } from '../helpers/common';
+import { isArray } from 'lodash';
 
 
 const CheckboxLabel = styled((props) => {
@@ -27,7 +29,7 @@ function CustomSelect({
   selected,
   title,
   handleClickRemove,
-  limit = 3,
+  limit = 2,
   singleSelect = false,
   nestedOptions = false,
   previewMode = false
@@ -39,7 +41,7 @@ function CustomSelect({
     <div style={{ width: '100%' }}>
       <Box>
         <Box display={'flex'} alignItems={'center'} >
-          <Typography sx={{ color: theme => theme.palette.grey4.main }} fontSize={'medium'}>
+          <Typography sx={{ color: 'black' }} fontSize={'medium'}>
 
             {title ?? 'City'} <span style={{ fontSize: '12px' }}>{`(${selected ? selected.length : '0'} Selected)`}</span>
           </Typography>
@@ -49,7 +51,7 @@ function CustomSelect({
         <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}`, width: '100%' }} p={1} mb={'10px'} borderRadius={'7px'} >
           <Box display={'flex'} alignItems={'center'} gap={'7px'}>
             {selected?.slice(0, limit).map(head => (
-              <Box maxWidth={'94px'} overflow={'hidden'} textOverflow={'ellipsis'} display={'flex'} alignItems={'center'} gap={'20px'} sx={{ background: theme => theme.palette.grey10.main, padding: '3px 10px' }} >
+              <Box maxWidth={'78px'} overflow={'hidden'} textOverflow={'ellipsis'} display={'flex'} alignItems={'center'} gap={'20px'} sx={{ background: theme => theme.palette.grey10.main, padding: '3px 10px' }} >
                 <Tooltip title={head}>
                   <Box>
                     <Typography fontSize={'small'} sx={{ color: theme => theme.palette.grey4.main }}>{head?.slice(0, 4)}{head.length > 4 ? '...' : ''}</Typography>
@@ -122,6 +124,19 @@ const AddMore = ({ options, selected, handleClickOption, plain = false, nestedOp
 
   }
 
+  const handleSelectDeselect = () => {
+    if (selectedOptions.length === options.length) {
+      setSelectedOptions([])
+
+    } else {
+      setSelectedOptions(options && options.map(el => {
+        return nestedOptions ? el?.value : el
+      }))
+
+    }
+  }
+
+  const [search, setSearch] = React.useState('')
 
   return (
     <>
@@ -158,26 +173,54 @@ const AddMore = ({ options, selected, handleClickOption, plain = false, nestedOp
             boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)',
             borderRadius: '6px',
             marginTop: '6px',
-            padding: '24px 2px 2px 19px',
-            width: '209px',
+            padding: '24px 19px 2px 19px',
+            width: '259px',
           }
         }}
       >
         <Box>
 
-          <Box overflow={'scroll'} maxHeight={'134px'} display={'flex'} flexDirection={'column'}>
+          <Box overflow={'scroll'} maxHeight={'157px'} display={'flex'} flexDirection={'column'}>
+            <Box padding={'5px 0 10px 0'} >
+              <Button onClick={handleSelectDeselect}>{selectedOptions.length === options.length ? 'Deselect all' : 'Select all'}</Button>
+            </Box>
 
-            {options && options?.map(head => (
-              <FormControlLabel sx={{
-
-              }} control={<StyledCheckbox color="primary" isActive={selectedOptions.includes(nestedOptions ? head?.value : head)} checked={selectedOptions.includes(nestedOptions ? head?.value : head)} onClick={() => handleSelect(nestedOptions ? head?.value : head)}
-              />}
-                label={<CheckboxLabel>{nestedOptions ? head?.name : head}
-                </CheckboxLabel>
-                }
+            <Box padding={'5px 0 10px 0'} >
+              <TextField
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <Search />
+                    </InputAdornment>
+                  ),
+                  style: {
+                    borderRadius: "40px",
+                  },
+                }}
+                size='small'
+                placeholder={translate("Search")}
               />
+            </Box>
 
-            ))}
+            {options && isArray(options) &&
+              options
+                .filter((el) =>
+                  nestedOptions
+                    ? el?.value.toLowerCase().includes(search.toLowerCase())
+                    : el.toLowerCase().includes(search.toLowerCase()))
+                .map(head => (
+                  <FormControlLabel sx={{
+
+                  }} control={<StyledCheckbox color="primary" isActive={selectedOptions.includes(nestedOptions ? head?.value : head)} checked={selectedOptions.includes(nestedOptions ? head?.value : head)} onClick={() => handleSelect(nestedOptions ? head?.value : head)}
+                  />}
+                    label={<CheckboxLabel>{nestedOptions ? head?.name : head}
+                    </CheckboxLabel>
+                    }
+                  />
+
+                ))}
           </Box>
 
           <Box display={'flex'} gap={'10px'} alignItems={'center'} p={'5px 19px 10px 0'}>

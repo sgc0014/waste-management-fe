@@ -1,0 +1,93 @@
+import { FilterAlt } from '@mui/icons-material'
+import { Autocomplete, Box, Button, MenuItem, Select, TextField, Typography } from '@mui/material'
+import React, { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { filterDestinationStart, setAllFilter } from '../../../../Redux/Action/mapAction'
+
+function FilterHeader({ handleFilter }) {
+  const dispatch = useDispatch()
+  const { destinations, zones, locations, searchMode, searchValue } = useSelector(state => state.mapReducer)
+
+
+
+  useEffect(() => {
+    if (searchMode === 'country') {
+      dispatch(setAllFilter({ searchValue: 'Israel' }))
+
+    }
+
+  }, [searchMode])
+
+
+  const handleSearchInput = (e, value) => {
+    if (searchMode !== 'country') {
+
+      dispatch(setAllFilter({ searchValue: value }))
+
+    }
+  }
+
+  const options = searchMode === 'country' ? ['Isreal'] : searchMode === 'city' ? destinations : searchMode === 'zone' ? zones : locations
+
+  return (
+    <div>  <Box sx={{ border: theme => `1px solid ${theme.palette.grey.main}` }} padding={'5px'} borderRadius={'7px'} display={'flex'} alignItems={'center'}>
+      <FilterAlt fontSize='small' sx={{ opacity: '0.4' }} />
+      <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Filter by</Typography>
+      <Select
+        value={searchMode}
+        onChange={(e,) => {
+          dispatch(setAllFilter({ searchMode: e.target.value }))
+
+        }}
+        disableUnderline
+        variant='standard'
+        sx={{ border: 'none', boxShadow: 'none', '.MuiOutlinedInput-notchedOutline': { border: 0 }, paddingLeft: '10px', paddingTop: '4px' }}
+      >
+        <MenuItem value={'country'}> <Typography fontSize={'small'}>Country</Typography></MenuItem>
+        <MenuItem value={'city'}> <Typography fontSize={'small'}>City</Typography></MenuItem>
+        <MenuItem value={'zone'}> <Typography fontSize={'small'}>Zone</Typography></MenuItem>
+        <MenuItem value={'location'}> <Typography fontSize={'small'}>Location</Typography></MenuItem>
+      </Select>
+
+      <Autocomplete
+        disablePortal
+        id="combo-box-demo"
+        options={options}
+        value={searchValue}
+        onChange={handleSearchInput}
+        sx={{ background: 'transparent', mt: '8px', flexGrow: 1 }}
+        renderInput={(params) => {
+
+          return (<TextField {...params}
+            fullWidth
+            size='small'
+            variant='standard'
+            InputProps={{
+              ...params.InputProps,
+              disableUnderline: true
+            }}
+            inputProps={{
+              ...params.inputProps,
+
+              style: { ...params.inputProps.style, height: '10px', fontSize: '12px' }
+            }}
+
+          />)
+        }}
+      />
+      <Button
+        onClick={() => {
+          dispatch(
+            filterDestinationStart()
+          )
+        }}
+      >
+        <Typography textTransform={'capitalize'} fontSize={'small'} sx={{ color: (theme) => theme.palette.grey.main }}>Show</Typography>
+
+      </Button>
+
+    </Box></div>
+  )
+}
+
+export default FilterHeader
