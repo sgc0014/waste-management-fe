@@ -632,7 +632,31 @@ export const What = () => {
                     >
                       <Add />
                     </IconButton>
-                    {bins_quote}
+                    <input type={'number'} style={{
+                      border: 'none',
+                      outline: 'none',
+                      fontSize: '13px',
+                      width: '30px',
+                    }}
+                      id='setInput'
+                      value={bins_quote === 0 ? null : bins_quote}
+                      onChange={(e) => {
+                        console.log('check', e.target.value, Number(e.target.value) <= vechiles.length && Number(e.target.value) <= selectedVechile.length)
+                        if (Number(e.target.value) <= vechiles.length && Number(e.target.value) <= selectedVechile.length) {
+                          dispatch(setWorkplanAllFilter({
+                            bins_quote: Number(e.target.value) ? Number(e.target.value) : 0
+
+                          }))
+                        } else {
+                          dispatch(setWorkplanAllFilter({
+                            bins_quote: selectedVechile.length
+
+                          }))
+                        }
+
+                      }}
+                      placeholder='set'
+                    />
                     <IconButton
                       onClick={() => {
                         if (bins_quote > 0) {
@@ -689,7 +713,31 @@ export const What = () => {
                     >
                       <Add />
                     </IconButton>
-                    {containers_quote}
+                    <input type={'number'} style={{
+                      border: 'none',
+                      outline: 'none',
+                      fontSize: '13px',
+                      width: '30px',
+                    }}
+                      id='setInput'
+                      value={containers_quote === 0 ? null : containers_quote}
+                      onChange={(e) => {
+                        console.log('check', e.target.value, Number(e.target.value) <= containers.length && Number(e.target.value) <= selectedContainers.length)
+                        if (Number(e.target.value) <= containers.length && Number(e.target.value) <= selectedContainers.length) {
+                          dispatch(setWorkplanAllFilter({
+                            containers_quote: Number(e.target.value) ? Number(e.target.value) : 0
+
+                          }))
+                        } else {
+                          dispatch(setWorkplanAllFilter({
+                            containers_quote: selectedContainers.length
+
+                          }))
+                        }
+
+                      }}
+                      placeholder='set'
+                    />
                     <IconButton
                       onClick={() => {
                         if (containers_quote > 0) {

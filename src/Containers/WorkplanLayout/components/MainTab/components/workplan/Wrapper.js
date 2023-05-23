@@ -9,7 +9,7 @@ function Wrapper({ expand, activeTab, anchorRef, activeValue, children, placemen
       anchorEl={anchorRef.current}
       role={undefined}
       transition
-      placement={placement ?? "bottom-start"}
+      placement={placement ?? "bottom"}
       disablePortal={false}
       style={{ zIndex: 1200, paddingTop: '17px' }}
 

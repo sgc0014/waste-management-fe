@@ -195,7 +195,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
         )}
 
         <Wrapper
-          placement="bottom-start"
+          placement="bottom"
           transformOrigin='center center'
           expand={expand} activeTab={activeTab} anchorRef={anchorRef} activeValue={('where')}
         >

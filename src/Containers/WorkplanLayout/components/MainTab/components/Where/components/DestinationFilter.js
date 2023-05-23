@@ -125,6 +125,10 @@ function DestinationFilter({
   useEffect(() => {
     if (!isEmpty(workplanList)) {
       setFavoriteMode(true)
+    } else {
+      setFavoriteMode(false)
+      setNewWorkplanMode(true)
+
     }
   }, [workplanList])
 

@@ -44,42 +44,13 @@ function DetailedWorkpanReport() {
   };
   const [headCells, setHeadCells] = React.useState([
     {
-      id: 'AVERAGE_FILLING_RATE',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: ('AVERAGE_FILLING_RATE'),
-      visible: true,
-      sortKey: 'AVERAGE_FILLING_RATE'
-    },
-    {
-      id: 'CITY',
+      id: 'WORK_PLAN',
       numeric: true,
       disablePadding: false,
-      sortable: true,
-      label: ('CITY'),
+      sortable: false,
+      label: ('Work Plan Name'),
       visible: true,
-      sortKey: 'CITY'
-    },
-    {
-      id: 'COLLECTED',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: ('COLLECTED'),
-      visible: true,
-      sortKey: 'COLLECTED'
-
-    },
-
-    {
-      id: 'CONTAINER_ADDRESS',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: ('CONTAINER_ADDRESS'),
-      visible: true,
-      sortKey: 'CONTAINER_ADDRESS'
+      sortKey: 'WORK_PLAN'
 
 
     },
@@ -89,12 +60,95 @@ function DetailedWorkpanReport() {
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: ('CONTAINER_NAME'),
+      label: ('Container Name'),
       visible: true,
       sortKey: 'CONTAINER_NAME'
 
 
     },
+    {
+      id: 'CONTAINER_ID',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: ('Container ID'),
+      visible: true,
+      sortKey: 'CONTAINER_ID'
+
+
+    },
+
+    {
+      id: 'ZONE',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('Container Zone'),
+      visible: true,
+      sortKey: 'ZONE'
+
+
+    },
+    {
+      id: 'CONTAINER_ADDRESS',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: ('Container Address'),
+      visible: true,
+      sortKey: 'CONTAINER_ADDRESS'
+
+
+    },
+
+    {
+      id: 'CONTAINER_TYPE',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('Container Type'),
+      visible: true,
+      sortKey: 'CONTAINER_TYPE'
+
+
+    },
+    {
+      id: 'COLLECTED',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: ('Collected Yes/No'),
+      visible: true,
+      sortKey: 'COLLECTED'
+
+    },
+    {
+      id: 'LAST_UPDATED_AT',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('Date Added To Workplan'),
+      visible: true,
+      sortKey: 'LAST_UPDATED_AT'
+
+
+    },
+
+
+
+    {
+      id: 'WORKPLAN_EXECUTED_DATE',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('Collected Date & Time'),
+      visible: true,
+      sortKey: 'WORKPLAN_EXECUTED_DATE'
+
+
+    },
+
+
 
     {
       id: 'CONTAINER_ORDER_ID',
@@ -108,25 +162,13 @@ function DetailedWorkpanReport() {
 
     },
     {
-      id: 'CONTAINER_ID',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: ('CONTAINER_ID'),
-      visible: true,
-      sortKey: 'CONTAINER_ID'
-
-
-    },
-
-    {
-      id: 'CONTAINER_TYPE',
+      id: 'PICKUP_REASON',
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: ('CONTAINER_TYPE'),
+      label: ('Collect Reason'),
       visible: true,
-      sortKey: 'CONTAINER_TYPE'
+      sortKey: 'PICKUP_REASON'
 
 
     },
@@ -135,86 +177,9 @@ function DetailedWorkpanReport() {
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: ('DRIVER_REPORT'),
+      label: ('Driver Report'),
       visible: true,
       sortKey: 'DRIVER_REPORT'
-
-
-    },
-    {
-      id: 'WORKPLAN_EXECUTED_DATE',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: ('WORKPLAN_EXECUTED_DATE'),
-      visible: true,
-      sortKey: 'WORKPLAN_EXECUTED_DATE'
-
-
-    },
-    {
-      id: 'LAST_PICKUP',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: ('LAST_PICKUP'),
-      visible: true,
-      sortKey: 'LAST_PICKUP'
-
-
-    },
-    {
-      id: 'LAST_UPDATED_AT',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: ('LAST_UPDATED_AT'),
-      visible: true,
-      sortKey: 'LAST_UPDATED_AT'
-
-
-    },
-    {
-      id: 'LICENCE_PLATE_ID',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: ('LICENCE_PLATE_ID'),
-      visible: true,
-      sortKey: 'LICENCE_PLATE_ID'
-
-
-    },
-    {
-      id: 'PICKUP_REASON',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: ('PICKUP_REASON'),
-      visible: true,
-      sortKey: 'PICKUP_REASON'
-
-
-    },
-    {
-      id: 'SENSOR_ID',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: ('SENSOR_ID'),
-      visible: true,
-      sortKey: 'SENSOR_ID'
-
-
-    },
-    {
-      id: 'VOLUME_AFTER_PICKUP',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: ('VOLUME_AFTER_PICKUP'),
-      visible: true,
-      sortKey: 'VOLUME_AFTER_PICKUP'
 
 
     },
@@ -223,9 +188,35 @@ function DetailedWorkpanReport() {
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: ('VOLUME_DURING_COLLECTION'),
+      label: ('Volume During Collection'),
       visible: true,
       sortKey: 'VOLUME_DURING_COLLECTION'
+
+
+    },
+
+
+
+
+    {
+      id: 'Container_Update_After_Collected',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('Container Update After Collected'),
+      visible: true,
+      sortKey: 'Container Update After Collected'
+
+
+    },
+    {
+      id: 'VOLUME_AFTER_PICKUP',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('Container Volume After Collected'),
+      visible: true,
+      sortKey: 'VOLUME_AFTER_PICKUP'
 
 
     },
@@ -240,28 +231,62 @@ function DetailedWorkpanReport() {
 
 
     },
+
     {
-      id: 'WORK_PLAN',
+      id: 'CITY',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: ('CITY'),
+      visible: true,
+      sortKey: 'CITY'
+    },
+    {
+      id: 'LAST_PICKUP',
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: ('WORK_PLAN'),
+      label: ('Last Collected'),
       visible: true,
-      sortKey: 'WORK_PLAN'
+      sortKey: 'LAST_PICKUP'
 
 
     },
     {
-      id: 'ZONE',
+      id: 'AVERAGE_FILLING_RATE',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: ('AVG Fillup Rate'),
+      visible: true,
+      sortKey: 'AVERAGE_FILLING_RATE'
+    },
+
+    {
+      id: 'LICENCE_PLATE_ID',
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: ('ZONE'),
+      label: ('Vehicle'),
       visible: true,
-      sortKey: 'ZONE'
+      sortKey: 'LICENCE_PLATE_ID'
 
 
     },
+
+    {
+      id: 'SENSOR_ID',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('SENSOR_ID'),
+      visible: true,
+      sortKey: 'SENSOR_ID'
+
+
+    },
+
+
     // {
     //   id: 'actions',
     //   numeric: true,

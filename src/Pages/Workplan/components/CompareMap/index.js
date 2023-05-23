@@ -583,7 +583,7 @@ export default function Index() {
                   </Box>
                   <Box display={'flex'} width={'100%'} justifyContent={'space-between'} alignItems={'center'}>
                     <Typography textAlign={'start'}>
-                      Missed
+                      Not Collected
                     </Typography>
                     <Box display={'flex'} gap={'10px'} alignItems={'center'}>
                       <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
