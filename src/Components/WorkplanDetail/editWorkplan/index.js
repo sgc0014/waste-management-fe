@@ -573,7 +573,7 @@ export const When = () => {
 
 export const What = () => {
   const dispatch = useDispatch()
-  const { vechiles, selectedVechile, selectedContainers, containers, bins_quote, bestRoute, containers_quote, type, containerAlarmsOptions, container_alarm } = useSelector(state => state.workplanReducer)
+  const { vechiles, selectedVechile, selectedContainers, containers, bins_quote, bestRoute, containers_quote, type, containerAlarmsOptions, container_alarm, typeOptions } = useSelector(state => state.workplanReducer)
 
   const { selectedWorkplan, } = useSelector(state => state.mapReducer)
 
@@ -624,6 +624,15 @@ export const What = () => {
 
 
   }
+
+
+  const handleClickAddOption = (value) => {
+    dispatch(
+      setWorkplanAllFilter({
+        type: (value && !!value.length) ? value[0] : 'container'
+      })
+    );
+  }
   return (
     <Box p={'20px'}>
       <Box>
@@ -638,13 +647,18 @@ export const What = () => {
         {type !== 'container' ?
           <Box >
 
-            <CustomSelect title={'Trucks'} selected={selectedVechile} options={vechiles} handleClickRemove={(head) => handleClickRemoveCity(head, 'selectedVechile')} handleClickOption={(data) => handleClickCity(data, 'selectedVechile')} />
+            <CustomSelect singleSelectType title={'Trucks'} typeSelected={[type]} typeOptions={typeOptions}
+              handleClickAddOption={(data) => handleClickAddOption(data)}
+              selected={selectedVechile} options={vechiles} handleClickRemove={(head) => handleClickRemoveCity(head, 'selectedVechile')} handleClickOption={(data) => handleClickCity(data, 'selectedVechile')} />
 
           </Box>
           :
           <Box >
 
-            <CustomSelect title={'Containers'} selected={selectedContainers} options={containers} handleClickRemove={(head) => handleClickRemoveCity(head, 'selectedContainers')} handleClickOption={(data) => handleClickCity(data, 'selectedContainers')} />
+            <CustomSelect singleSelectType title={'Containers'}
+              typeSelected={[type]} typeOptions={typeOptions}
+              handleClickAddOption={(data) => handleClickAddOption(data)}
+              selected={selectedContainers} options={containers} handleClickRemove={(head) => handleClickRemoveCity(head, 'selectedContainers')} handleClickOption={(data) => handleClickCity(data, 'selectedContainers')} />
 
           </Box>
         }
