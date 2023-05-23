@@ -89,7 +89,7 @@ const CustomMarker = (props) => {
 
   const { lat, lng, num, isLast, data, selectedPoint, setSelectedPoint } = props;
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
-  const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.VOLUME_EMPTY === 1 ? "#41C76D" : "#FFC530"
+  const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.ACTUAL_VOLUME <= data?.EMPTY_ALARM_THRESHOLD ? "#41C76D" : "#FFC530"
 
   const svg = `
   <svg width="50" height="50" viewBox="0 0 60 81" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -203,7 +203,7 @@ const CustomMarker = (props) => {
                         fontSize={'medium'}
                         fontWeight={'400'}
                       >
-                        23/01/2023, 08:45am
+                        {data?.LAST_PICKUP_DATE ?? ''}
                       </StyledTypo2>
                     </StyledTypo2>
                     <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
@@ -213,7 +213,8 @@ const CustomMarker = (props) => {
                         fontSize={'medium'}
                         fontWeight={'400'}
                       >
-                        23/01/2023, 08:45am
+                        {moment(data?.next_schedule_date).format('YYYY-MM-DD LT')}
+
                       </StyledTypo2>
                     </StyledTypo2>
                     <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
@@ -582,7 +583,7 @@ export default function Index() {
                   </Box>
                   <Box display={'flex'} width={'100%'} justifyContent={'space-between'} alignItems={'center'}>
                     <Typography textAlign={'start'}>
-                      Missed
+                      Not Collected
                     </Typography>
                     <Box display={'flex'} gap={'10px'} alignItems={'center'}>
                       <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">

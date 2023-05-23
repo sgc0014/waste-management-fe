@@ -34,7 +34,6 @@ function SimpleDialog(props) {
   };
 
 
-  console.log('selectedWorkplan', selectedWorkplan)
 
 
   return (
@@ -95,23 +94,19 @@ SimpleDialog.propTypes = {
   selectedValue: PropTypes.string.isRequired
 };
 
-export default function SaveWorkplan({ type = "workplan", open, setOpen, handleSaveWorkplan }) {
+export default function SaveWorkplan({ type = "workplan", open, setOpen, handleSaveWorkplan, preSelectedWorkplan }) {
   const dispatch = useDispatch()
   const [favoriteName, setFavoriteName] = React.useState('');
-  const { selectedWorkplan, editWorkplan, loading, name } = useSelector(state => state.workplanReducer)
-  console.log('name===>', name, favoriteName, selectedWorkplan || editWorkplan)
+  const { selectedWorkplan, loading, name } = useSelector(state => state.workplanReducer)
   React.useEffect(() => {
-    if (selectedWorkplan) {
-      setFavoriteName(selectedWorkplan?.name)
-    } else if (editWorkplan) {
-      setFavoriteName(editWorkplan?.name)
-
+    if (selectedWorkplan || preSelectedWorkplan) {
+      setFavoriteName(preSelectedWorkplan?.name ?? selectedWorkplan?.name)
     } else {
 
       setFavoriteName(name ?? '')
     }
 
-  }, [selectedWorkplan, editWorkplan])
+  }, [selectedWorkplan, preSelectedWorkplan])
 
 
 
@@ -144,7 +139,7 @@ export default function SaveWorkplan({ type = "workplan", open, setOpen, handleS
         setFavoriteName={setFavoriteName}
         type={type}
         loading={loading}
-        selectedWorkplan={selectedWorkplan || editWorkplan}
+        selectedWorkplan={preSelectedWorkplan ?? selectedWorkplan}
         dispatch={dispatch}
       />
     </div>

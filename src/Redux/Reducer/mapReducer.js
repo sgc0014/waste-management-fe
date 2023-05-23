@@ -1,6 +1,9 @@
 import { uniq } from 'lodash';
 import moment from 'moment';
 import {
+  FETCH_CONTAINER_LIST_FAIL,
+  FETCH_CONTAINER_LIST_START,
+  FETCH_CONTAINER_LIST_SUCCESS,
   FETCH_MAP_CITY_POLYGON,
   FETCH_MAP_DEFAULT_DATA_FAIL,
   FETCH_MAP_DEFAULT_DATA_START,
@@ -10,9 +13,10 @@ import {
   FETCH_MAP_MARKER_FAIL,
   FETCH_MAP_MARKER_START,
   FETCH_MAP_ZONE_POLYGON, FETCH_VSS_DATA_FAIL, FETCH_VSS_DATA_START,
-  FETCH_VSS_DATA_SUCCESS, FILTER_MAP_FAIL,
+  FETCH_VSS_DATA_SUCCESS, FETCH_WORKPLAN_LIST_FAIL, FETCH_WORKPLAN_LIST_START, FETCH_WORKPLAN_LIST_SUCCESS, FILTER_MAP_FAIL,
   FILTER_MAP_START, RESET_MAP_FILTER, SET_MAP_ALL_FILTER,
-  SET_MAP_FILTER
+  SET_MAP_FILTER,
+  UPDATE_WORKPLAN_LIST_SUCCESS
 } from '../Action/types.js';
 
 const initialState = {
@@ -67,7 +71,24 @@ const initialState = {
   },
   containers: [],
   containerSensorData: [],
-  containersData: []
+  containersData: [],
+  workplanLoading: false,
+  workplan: {
+    workplanlist: [],
+    total: 0
+  },
+  containerLoading: false,
+  container: {
+    containerlist: [],
+    total: 0
+  },
+  resetMap: false,
+  searchMode: 'country',
+  searchValue: 'Isreal',
+  workplanSearchType: 'All',
+  workplanSearchValue: '',
+  selectedWorkplan: null
+
 };
 
 const mapReducer = (state = initialState, action) => {
@@ -185,6 +206,70 @@ const mapReducer = (state = initialState, action) => {
         loading: false,
         cityPolygon: action.payload
       };
+
+    case FETCH_WORKPLAN_LIST_START:
+      return {
+        ...state,
+        workplanLoading: true
+      }
+    case FETCH_WORKPLAN_LIST_SUCCESS:
+      return {
+        ...state,
+        workplanLoading: false,
+        workplan: {
+          workplanlist: action.payload.data,
+          total: action.payload.count
+        }
+      }
+    case UPDATE_WORKPLAN_LIST_SUCCESS:
+      let updatedWorkplan = state.workplan.workplanlist;
+      updatedWorkplan = updatedWorkplan && updatedWorkplan.map((elem) => {
+        if (elem?.id === action?.payload?.id) {
+          return {
+            ...elem,
+            last_schedule_date: action?.payload.last_schedule_date,
+            next_schedule_date: action?.payload.next_schedule_date,
+
+          };
+        }
+        return elem;
+      });
+      return {
+        ...state,
+        workplanLoading: false,
+        workplan: {
+          workplanlist: updatedWorkplan,
+          total: action.payload.count
+        },
+        selectedWorkplan: state.selectedWorkplan?.id === action?.payload?.id ? action?.payload : state.selectedWorkplan
+      }
+    case FETCH_WORKPLAN_LIST_FAIL:
+      return {
+        ...state,
+        workplanLoading: true
+      }
+    case FETCH_CONTAINER_LIST_START:
+      return {
+        ...state,
+        containerLoading: true
+      }
+    case FETCH_CONTAINER_LIST_SUCCESS:
+      return {
+        ...state,
+        containerLoading: false,
+        container: {
+          containerlist: action.payload.results?.map(elem => {
+            const selected = action.payload?.containerSensorData.find(el => el?.CONTAINER_ID === elem?.container_id)
+            return { ...elem, ...selected }
+          }),
+          total: action.payload.total
+        }
+      }
+    case FETCH_CONTAINER_LIST_FAIL:
+      return {
+        ...state,
+        containerLoading: true
+      }
 
     default:
       return state;

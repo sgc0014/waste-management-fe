@@ -1,11 +1,4 @@
-import { Edit, EditRoad, KeyboardArrowDown } from '@mui/icons-material';
-import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import { default as Close, default as CloseIcon } from '@mui/icons-material/Close';
-import DoneIcon from '@mui/icons-material/Done';
-import FlagOutlinedIcon from '@mui/icons-material/FlagOutlined';
-import FmdGoodIcon from '@mui/icons-material/FmdGood';
-import SearchIcon from '@mui/icons-material/Search';
+import { default as Close } from '@mui/icons-material/Close';
 import {
   Autocomplete,
   Button,
@@ -16,7 +9,6 @@ import {
   FormControlLabel,
   Grid,
   IconButton,
-  InputAdornment,
   Typography as MuiTypography,
   Popper,
   TextField,
@@ -28,15 +20,13 @@ import moment from 'moment';
 import React, { Fragment, useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
+import { toast } from 'react-toastify';
+import CustomDialog from '../../../../../../../Components/CustomDialog';
+import CustomSelect from '../../../../../../../Components/CustomSelect';
 import { assignWorkplanSave, onSelectWorkplan, resetWorkplanFilter, setWorkplanAllFilter, workplanDashboardDelete } from '../../../../../../../Redux/Action/workplanAction';
 import successWork from '../../../../../../../assets/images/activeWork.svg';
-import clockSvg from '../../../../../../../assets/images/clock.svg';
 import darkWork from '../../../../../../../assets/images/work.svg';
 import EditWorkplan from './editWorkplan';
-import Preview from './previewWorkplan';
-import CustomDialog from '../../../../../../../Components/CustomDialog';
-import { toast } from 'react-toastify';
-import CustomSelect from '../../../../../../../Components/CustomSelect';
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -93,7 +83,10 @@ function DestinationFilter({
   setSelectedVechile,
   setSelectedLocation,
   toggleExpand,
-  setActiveTab
+  setActiveTab,
+  setFavoriteMode,
+  favoriteMode,
+  newWorkplanMode, setNewWorkplanMode
 }) {
   const dispatch = useDispatch()
 
@@ -128,11 +121,14 @@ function DestinationFilter({
     }
   };
 
-  const [favoriteMode, setFavoriteMode] = useState(false);
 
   useEffect(() => {
     if (!isEmpty(workplanList)) {
       setFavoriteMode(true)
+    } else {
+      setFavoriteMode(false)
+      setNewWorkplanMode(true)
+
     }
   }, [workplanList])
 
@@ -177,7 +173,9 @@ function DestinationFilter({
         "driver": selectedWorkplan?.driver_id ?? null,
         "activeDriver": selectedWorkplan?.driver ?? null,
         "drivers": selectedWorkplan?.drivers ?? null,
-        "vehicles": selectedWorkplan?.vehicles ?? null,
+        "vehicles": (selectedWorkplan?.vehicles && selectedWorkplan?.vehicles.map(el => el?.licence_plate)) ?? null,
+        "assignedVechile": selectedWorkplan?.vehicles ?? null,
+        is_active: selectedWorkplan?.is_active ?? 'driver',
         driversData: selectedWorkplan?.drivers,
         custom_full_alarm: (selectedWorkplan?.custom_full_alarm && selectedWorkplan?.custom_full_alarm) ? Number(selectedWorkplan?.custom_full_alarm) : null,
         "container_alarm": (selectedWorkplan?.container_alarm ? selectedWorkplan?.container_alarm.split(',').map(el => {
@@ -189,112 +187,58 @@ function DestinationFilter({
     }
   }, [selectedWorkplan])
 
-
+  console.log("favoriteMode===>", favoriteMode, selectedWorkplan,)
   return (
     <Grid container spacing={1}>
-      {editWorkplan ?
+      {selectedWorkplan ?
         (
           <Fragment>
-            <EditWorkplan setActiveTab={setActiveTab} />
+            <EditWorkplan setFavoriteMode={setFavoriteMode} setActiveTab={setActiveTab} setNewWorkplanMode={setNewWorkplanMode} />
           </Fragment>
         )
 
-        : favoriteMode ? (
-          <Fragment>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                borderRight: '1px solid #EBEBEB',
-                paddingRight: '15px'
-              }}
-            >
-              <FavoriteSection toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
-            </Grid>
-            <Grid
-              item
-              xs={6}
-              sx={{
-                borderRight: '1px solid #EBEBEB',
-                paddingRight: '15px',
-                maxHeight: '400px',
-                overflow: 'auto'
-              }}
-            >
-              {selectedWorkplan ?
-                <Preview toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
-                :
-                <>
-                  <WhereSection />
-                </>
-              }
-            </Grid>
-          </Fragment>
-        ) :
+        :
+        newWorkplanMode ?
+          <>
 
-          (
+
+
+            <EditWorkplan setFavoriteMode={setFavoriteMode} setActiveTab={setActiveTab} setNewWorkplanMode={setNewWorkplanMode} />
+
+
+          </>
+          :
+
+          favoriteMode ? (
             <Fragment>
               <Grid
                 item
-                xs={4}
+                xs={(newWorkplanMode || selectedWorkplan) ? 6 : 12}
                 sx={{
                   borderRight: '1px solid #EBEBEB',
                   paddingRight: '15px'
                 }}
               >
-                <CitySection
-                  selectedCity={selectedCity}
-                  destinations={destinations}
-                  searchCity={searchCity}
-                  setSearchCity={setSearchCity}
-                  handleSelectAll={handleSelectAll}
-                  setSelectedCity={setSelectedCity}
-                  dispatch={dispatch}
-                />
+                <FavoriteSection toggleExpand={toggleExpand} setActiveTab={setActiveTab} />
               </Grid>
-              <Grid
-                item
-                xs={4}
-                sx={{
-                  borderRight: '1px solid #EBEBEB',
-                  paddingRight: '15px'
-                }}
-              >
-                <ZoneSection
-                  selectedZone={selectedZone}
-                  zones={zones}
-                  searchZone={searchZone}
-                  setSelectedZone={setSelectedZone}
-                  handleSelectAll={handleSelectAll}
-                  setSearchZone={setSearchZone}
-                  dispatch={dispatch}
-                />
-              </Grid>
-              <Grid item xs={4} sx={{ paddingRight: '15px' }}>
-                <VehicleSection
-                  selectedLocation={selectedLocation}
-                  locations={locations}
-                  searchVechile={searchVechile}
-                  setSelectedVechile={setSelectedLocation}
-                  handleSelectAll={handleSelectAll}
-                  setSearchVechile={setSearchVechile}
-                  dispatch={dispatch}
-                />
-                <Box pt={'26px'} textAlign={'end'}>
-                  <Button
-                    onClick={() => {
-                      setFavoriteMode(!favoriteMode);
-                    }}
-                    endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}
-                  >
-                    <Typography5 sx={{ color: '#717171' }}>
-                      Favorite list
-                    </Typography5>
-                  </Button>
-                </Box>
-              </Grid>
+
+
             </Fragment>
-          )}
+          ) :
+
+            (
+              <Fragment>
+                <Grid
+                  item
+                  xs={12}
+
+                >
+                  <EditWorkplan setFavoriteMode={setFavoriteMode} setActiveTab={setActiveTab} setNewWorkplanMode={setNewWorkplanMode} />
+
+                </Grid>
+
+              </Fragment>
+            )}
     </Grid>
   );
 }
@@ -330,7 +274,6 @@ const FavoriteSection = ({ setActiveTab, toggleExpand }) => {
 
       dispatch(setWorkplanAllFilter({
         showWorkplanRoute: false,
-        editWorkplan: null,
         previewWorkplan: false,
         isCompareMode: false
 
@@ -342,7 +285,6 @@ const FavoriteSection = ({ setActiveTab, toggleExpand }) => {
 
       dispatch(setWorkplanAllFilter({
         showWorkplanRoute: true,
-        editWorkplan: null,
         previewWorkplan: false,
         isCompareMode: false
 
@@ -450,21 +392,27 @@ const WorkplanSection = ({ workplan,
 
   const handleSubmit = () => {
     setAnchorEl(null)
-    const driverIds = driver.map(el => el?.id)
-    const oldDriverIds = workplan?.drivers.map(el => el?.id)
+    const driverIds = driver && driver.map(el => el?.id)
+    const oldDriverIds = workplan?.drivers && workplan?.drivers.map(el => el?.id)
     const newDriverIds = difference(oldDriverIds, driverIds)
 
-    const newVechileIds = difference(workplan?.vehicles.map(el => el?.licence_plate), assignedVechile)
-    dispatch(assignWorkplanSave({
-      drivers: driver.map(el => el?.id), assignedVechile: assignedVechile, id: workplan?.id,
-      driver: driver && !!driver.length ? driver[0]?.id : undefined,
-      vechile: assignedVechile && !!assignedVechile.length ? assignedVechile[0] : undefined,
-      removeDriverIds: newDriverIds,
-      removeVechileIds: newVechileIds
-    }, assigntype, () => {
-      setAnchorEl(null)
-      toast.success('Workplan assigned successfully.');
-    }))
+    const newVechileIds = workplan?.vehicles ? difference(workplan?.vehicles.map(el => el?.licence_plate), assignedVechile) : []
+
+    if ((assigntype === 'driver' && !!driver.length) || (assigntype === 'vehicle' && !!assignedVechile.length)) {
+
+      dispatch(assignWorkplanSave({
+        drivers: driver && driver.map(el => el?.id), assignedVechile: assignedVechile, id: workplan?.id,
+        driver: driver && !!driver.length ? driver[0]?.id : undefined,
+        vechile: assignedVechile && !!assignedVechile.length ? assignedVechile[0] : undefined,
+        removeDriverIds: newDriverIds,
+        removeVechileIds: newVechileIds
+      }, assigntype, () => {
+        setAnchorEl(null)
+        toast.success('Workplan assigned successfully.');
+      }))
+    } else {
+      toast.error(assigntype === 'driver' ? 'Please choose atleast one driver/vehicle' : 'Please choose atleast one vehicle/driver')
+    }
   }
 
   const clickAwayHandler = (e) => {
@@ -518,20 +466,7 @@ const WorkplanSection = ({ workplan,
 
                 <Typography4 color={checkIfSelected(workplan) ? 'success.main' : 'black'}>{workplan?.name ?? 'Workplan'} </Typography4>
               </Box>
-              <Box display={'flex'} alignItems={'center'} gap={'15px'}>
 
-                <IconButton disableRipple sx={{ padding: 0 }}
-                  onClick={() => editFavorite(workplan, 'edit')}
-
-
-                >
-
-                  <Edit fontSize="small" sx={{ fill: 'black', width: '14px', height: '14px', position: 'relative', }} />
-
-                </IconButton>
-
-
-              </Box>
 
             </Box>
             <Typography4
@@ -553,11 +488,11 @@ const WorkplanSection = ({ workplan,
         </Box>
 
       </Box>
-      {checkIfSelected(workplan) && <Button
+      {/* {checkIfSelected(workplan) && <Button
         id={'assign'}
         onClick={handleClickAssign} variant="outlined" color='info' sx={{ borderRadius: '6px', minWidth: '150px', justifyContent: 'space-between' }} endIcon={<KeyboardArrowDown />} startIcon={<img src={clockSvg} alt={'clock'} />}>
         Vehicle
-      </Button>}
+      </Button>} */}
       <ClickAwayListener onClickAway={clickAwayHandler}>
 
         <Popper sx={{ zIndex: 1300, boxShadow: 'none' }} id={id} open={open} placement="bottom-start" anchorEl={anchorEl}>
@@ -705,412 +640,7 @@ const FavoriteHeader = ({ workplanList }) => {
     </Box>
   );
 };
-const CitySection = ({
-  selectedCity,
-  destinations,
-  searchCity,
-  setSearchCity,
-  handleSelectAll,
-  setSelectedCity,
-  dispatch
-}) => {
-  return (
-    <Fragment>
-      <DestinationHeader
-        selected={selectedCity}
-        options={destinations}
-        value={searchCity}
-        setValue={setSearchCity}
-        header={'Select city'}
-        buttonText={'Select All'}
-        handleSelectAll={handleSelectAll}
-      />
-      <Grid
-        sx={{
-          paddingTop: '20px',
-          height: '286px',
-          overflow: 'auto'
-        }}
-        container
-        spacing={1}
-      >
-        {destinations
-          ?.filter((el) => el?.toLowerCase().includes(searchCity.toLowerCase()))
-          .map((item) => (
-            <Grid key={item} item xs={4} sx={{ cursor: 'pointer' }}>
-              <Box
-                display="flex"
-                justifyContent={'center'}
-                alignItems="center"
-                width="104px"
-                borderRadius={'12px'}
-                height="104px"
-                bgcolor="#F8F8F8"
-                position="relative"
-                margin={'0 auto'}
-                sx={{
-                  border: selectedCity.includes(item) ? '1px solid ' : 'none',
-                  borderColor: selectedCity.includes(item)
-                    ? 'success.main'
-                    : 'none'
-                }}
-                onClick={() => {
-                  console.log('selectedCity', selectedCity, selectedCity.includes(item))
-                  if (selectedCity.includes(item)) {
-                    dispatch(setWorkplanAllFilter({
-                      selectedCity: selectedCity.filter((name) => name !== item)
 
-                    }))
-
-                  } else {
-                    dispatch(setWorkplanAllFilter({
-                      selectedCity: [...selectedCity, item]
-
-                    }))
-
-                  }
-                }}
-              >
-                <Typography3
-                  color={
-                    selectedCity?.includes(item) ? 'success.main' : 'black'
-                  }
-                  variant="body1"
-                >
-                  {item.slice(0, 2).toUpperCase()}
-                </Typography3>
-                {selectedCity?.includes(item) && (
-                  <CheckCircleIcon
-                    sx={{
-                      color: 'success.main',
-                      position: 'absolute',
-                      bottom: '6px',
-                      right: '4px'
-                    }}
-                  />
-                )}
-                {selectedCity?.includes(item) && (
-                  <IconButton
-                    sx={{
-                      position: 'absolute',
-                      top: '2px',
-                      right: '2px',
-                      bgcolor: '#E6E6E6'
-                    }}
-                  >
-                    <CloseIcon
-                      sx={{
-                        color: 'text.primary',
-                        fontSize: '12px'
-                      }}
-                    />
-                  </IconButton>
-                )}
-              </Box>
-              <Typography
-                color={selectedCity?.includes(item) ? 'success.main' : 'black'}
-                sx={{ fontSize: '12px', maxWidth: '97px', margin: '0 auto' }}
-              >
-                {item}
-              </Typography>
-            </Grid>
-          ))}
-      </Grid>
-
-    </Fragment>
-  );
-};
-const ZoneSection = ({
-  selectedZone,
-  zones,
-  searchZone,
-  setSelectedZone,
-  handleSelectAll,
-  setSearchZone,
-  dispatch
-}) => {
-  return (
-    <Fragment>
-      <DestinationHeader
-        value={searchZone}
-        setValue={setSearchZone}
-        flexDirection={'column'}
-        header={'Select Zone'}
-        buttonText={'Select All'}
-        handleSelectAll={handleSelectAll}
-        selected={selectedZone}
-        options={zones}
-      />
-      <Box
-        sx={{
-          paddingTop: '12px',
-          height: '348px',
-          overflow: 'auto'
-        }}
-        display={'flex'}
-        flexDirection={'column'}
-        gap={'16px'}
-      >
-        {zones
-          ?.filter((el) => el?.toLowerCase().includes(searchZone.toLowerCase()))
-          .map((item) => (
-            <Box
-              sx={{ cursor: 'pointer' }}
-              onClick={() => {
-
-                if (selectedZone.includes(item)) {
-                  dispatch(setWorkplanAllFilter({
-                    selectedZone: selectedZone.filter((name) => name !== item)
-
-                  }))
-
-                } else {
-                  dispatch(setWorkplanAllFilter({
-                    selectedZone: [...selectedZone, item]
-
-                  }))
-
-                }
-              }}
-
-            >
-              <Box display="flex" alignItems={'center'} gap={'12px'}>
-                <Box
-                  display="flex"
-                  justifyContent={'center'}
-                  alignItems="center"
-                  width="48px"
-                  borderRadius={'12px'}
-                  height="48px"
-                  bgcolor="#F8F8F8"
-                  sx={{
-                    border: selectedZone?.includes(item) ? '1px solid' : 'none',
-                    borderColor: selectedZone?.includes(item)
-                      ? 'success.main'
-                      : 'none'
-                  }}
-                >
-                  <FmdGoodIcon
-                    sx={{
-                      color: selectedZone?.includes(item)
-                        ? 'success.main'
-                        : 'black',
-                      width: '12px',
-                      height: '15px'
-                    }}
-                  />
-                </Box>
-                <Typography4
-                  color={
-                    selectedZone?.includes(item)
-                      ? 'success.main'
-                      : 'text.primary.main'
-                  }
-                >
-                  {item}
-                </Typography4>
-                {selectedZone?.includes(item) && (
-                  <IconButton>
-                    <DoneIcon sx={{ color: 'success.main' }} />
-                  </IconButton>
-                )}
-                {selectedZone?.includes(item) && (
-                  <IconButton sx={{ margin: '0 auto' }}>
-                    <CloseIcon sx={{ width: '12px', height: '12px' }} />
-                  </IconButton>
-                )}
-              </Box>
-            </Box>
-          ))}
-      </Box>
-      <Box pt={'26px'}>
-        <Typography5 sx={{ color: '#717171' }}>
-          {selectedZone.length} Zone selected : {selectedZone?.join(',')}
-        </Typography5>
-      </Box>
-    </Fragment>
-  );
-};
-
-const VehicleSection = ({
-  selectedLocation,
-  locations,
-  searchVechile,
-  setSelectedVechile,
-  handleSelectAll,
-  setSearchVechile,
-  dispatch
-}) => {
-  return (
-    <Fragment>
-      <DestinationHeader
-        value={searchVechile}
-        setValue={setSearchVechile}
-        flexDirection={'column'}
-        header={'Select Location'}
-        buttonText={'Select All'}
-        handleSelectAll={handleSelectAll}
-        selected={selectedLocation}
-        options={locations}
-      />
-
-      <Box
-        sx={{
-          paddingTop: '12px',
-          height: '348px',
-          overflow: 'auto'
-        }}
-        display={'flex'}
-        flexDirection={'column'}
-        gap={'16px'}
-      >
-        {locations
-          ?.filter((el) =>
-            el?.toLowerCase().includes(searchVechile.toLowerCase())
-          )
-          .map((item) => (
-            <Box
-              sx={{ cursor: 'pointer' }}
-              onClick={() => {
-
-                if (selectedLocation.includes(item)) {
-                  dispatch(setWorkplanAllFilter({
-                    selectedLocation: selectedLocation.filter((name) => name !== item)
-
-                  }))
-
-                } else {
-                  dispatch(setWorkplanAllFilter({
-                    selectedLocation: [...selectedLocation, item]
-
-                  }))
-
-                }
-              }}
-            >
-              <Box display="flex" alignItems={'center'} gap={'12px'}>
-                <Box
-                  display="flex"
-                  justifyContent={'center'}
-                  alignItems="center"
-                  width="48px"
-                  borderRadius={'12px'}
-                  height="48px"
-                  bgcolor="#F8F8F8"
-                  sx={{
-                    border: selectedLocation.includes(item)
-                      ? '1px solid'
-                      : 'none',
-                    borderColor: selectedLocation.includes(item)
-                      ? 'success.main'
-                      : 'none'
-                  }}
-                >
-                  <FlagOutlinedIcon
-                    sx={{
-                      color: selectedLocation.includes(item)
-                        ? 'success.main'
-                        : 'black',
-                      width: '12px',
-                      height: '15px'
-                    }}
-                  />
-                </Box>
-                <Typography4
-                  color={
-                    selectedLocation.includes(item)
-                      ? 'success.main'
-                      : 'text.primary.main'
-                  }
-                >
-                  {item}
-                </Typography4>
-                {selectedLocation.includes(item) && (
-                  <IconButton>
-                    <DoneIcon sx={{ color: 'success.main' }} />
-                  </IconButton>
-                )}
-                {selectedLocation.includes(item) && (
-                  <IconButton sx={{ margin: '0 auto' }}>
-                    <CloseIcon sx={{ width: '12px', height: '12px' }} />
-                  </IconButton>
-                )}
-              </Box>
-            </Box>
-          ))}
-      </Box>
-      <Box pt={'26px'}>
-        <Typography5 sx={{ color: '#717171' }}>
-          {selectedLocation.length} Location selected :{' '}
-          {selectedLocation?.join(',')}
-        </Typography5>
-      </Box>
-    </Fragment>
-  );
-};
-const DestinationHeader = ({
-  buttonText,
-  header,
-  flexDirection,
-  value,
-  setValue,
-  handleSelectAll,
-  selected,
-  options
-}) => {
-  return (
-    <Box
-      display={'flex'}
-      alignItems="center"
-      width={'100%'}
-      justifyContent={'space-between'}
-      pb={'20px'}
-    >
-      <Box
-        display={'flex'}
-        alignItems={'center'}
-        flexWrap={'wrap'}
-        flexDirection={flexDirection ?? 'row'}
-        gap={'2px'}
-      >
-        <Typography3>{header}</Typography3>
-        <Button
-          sx={{ padding: 0, marginTop: flexDirection ? '-10px' : '0' }}
-          variant="text"
-          onClick={() =>
-            handleSelectAll(
-              header,
-              selected.length === options.length ? [] : options
-            )
-          }
-        >
-          <Typography5 sx={{ padding: 0 }}>
-            {selected.length === options.length ? 'Deselect All' : 'Select All'}
-          </Typography5>
-        </Button>
-      </Box>
-
-      <TextField
-        sx={{ maxWidth: '160px' }}
-        value={value}
-        onChange={(e) => {
-          setValue(e.target.value);
-        }}
-        InputProps={{
-          startAdornment: (
-            <InputAdornment position="start">
-              <SearchIcon />
-            </InputAdornment>
-          ),
-          style: {
-            height: '33px'
-          }
-        }}
-        placeholder={header ?? 'Search'}
-      />
-    </Box>
-  );
-};
 
 export const WhereSection = () => {
   const dispatch = useDispatch()

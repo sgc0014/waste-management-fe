@@ -12,6 +12,8 @@ import { validateContainerDetails } from "../../helpers/Validation";
 import { CheckIsItAccessible } from "../../Helper";
 import { CurrencyInput } from "../../Components/Currency";
 
+
+
 export const AddContainerDialog = (props) => {
   const [coords, setCoords] = useState({});
   const [form, setForm] = useState({
@@ -431,18 +433,22 @@ export const AddContainerDialog = (props) => {
                       {translate("Full_Alarm")}
                       <span className="require-star">*</span>
                     </label>
-                    <input
-                      placeholder=""
-                      name="full_alarm"
-                      type="number"
-                      min="1"
-                      max="100"
-                      className="form-control"
-                      value={form?.full_alarm}
-                      onChange={(e) =>
-                        onHandleChange(e.target.name, Number.parseFloat(e.target.value))
-                      }
-                    />
+                    <div className="input-container">
+
+                      <input
+                        placeholder=""
+                        name="full_alarm"
+                        type="number"
+                        min="1"
+                        max="100"
+                        className="form-control"
+                        value={form?.full_alarm}
+                        onChange={(e) =>
+                          onHandleChange(e.target.name, Number.parseFloat(e.target.value))
+                        }
+                      />
+                      <span className="">%</span>
+                    </div>
                   </div>
                 </div>
 
@@ -452,18 +458,23 @@ export const AddContainerDialog = (props) => {
                       Empty Alarm
                       <span className="require-star">*</span>
                     </label>
-                    <input
-                      placeholder=""
-                      name="empty_alarm"
-                      type="number"
-                      min="1"
-                      max="100"
-                      className="form-control"
-                      value={form?.empty_alarm}
-                      onChange={(e) =>
-                        onHandleChange(e.target.name, Number.parseFloat(e.target.value))
-                      }
-                    />
+                    <div className="input-container">
+                      <input
+                        placeholder=""
+                        name="empty_alarm"
+                        type="number"
+                        min="1"
+                        max="100"
+                        className="form-control"
+                        value={form?.empty_alarm}
+                        onChange={(e) =>
+                          onHandleChange(e.target.name, Number.parseFloat(e.target.value))
+                        }
+                      />
+                      <span className="">%</span>
+                    </div>
+
+
                   </div>
                 </div>
 
@@ -624,6 +635,7 @@ export const AddContainerDialog = (props) => {
                       coords={coords}
                       address={address}
                       geofenceRadius={geofenceRadius}
+                      containerMarker
                     />
                   </div>
                 </div>

@@ -4,7 +4,7 @@ import { Box, Divider, styled } from '@mui/material';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
 import Typography from '@mui/material/Typography';
-import moment from 'moment';
+import moment from 'moment-timezone';
 import PropTypes from 'prop-types';
 import * as React from 'react';
 import { Card } from 'react-bootstrap';
@@ -57,7 +57,7 @@ function SimpleDialog(props) {
     onClose(value);
   };
 
- 
+
   return (
     <Dialog components={'card'} onClose={handleClose} open={open}>
       <Card>
@@ -97,7 +97,7 @@ function SimpleDialog(props) {
                   Last serviced time
                 </StyledTypo1>
                 <StyledTypo2 >
-                  {moment(containerData?.CREATED_AT_DATE).format('LT ddd, MMM DD') ?? '-'}
+                  {moment(containerData?.CREATED_AT_DATE).tz('Israel').format('LT ddd, MMM DD') ?? '-'}
                 </StyledTypo2>
               </Box>
               <Box mt={'15px'} display={'flex'} flexDirection={'column'}>
@@ -105,7 +105,8 @@ function SimpleDialog(props) {
                   Last updated
                 </StyledTypo1>
                 <StyledTypo2 >
-                  {moment(containerData?.UPDATED_AT).format('LT ddd, MMM DD') ?? '-'}
+
+                  {moment(containerData?.UPDATED_AT).tz('Israel').format('LT ddd, MMM DD') ?? '-'}
 
                 </StyledTypo2>
               </Box>
@@ -141,7 +142,7 @@ function SimpleDialog(props) {
                   Last Pickup
                 </StyledTypo1>
                 <StyledTypo2 >
-                  {containerData?.LAST_PICKUP_DATE ?? '-'}%
+                  {containerData?.LAST_PICKUP_DATE ?? '-'}
 
                 </StyledTypo2>
               </Box>
@@ -150,16 +151,43 @@ function SimpleDialog(props) {
                   Driver Name
                 </StyledTypo1>
                 <StyledTypo2 >
-                  {containerData?.DRIVER_NAME ?? '-'}%
+                  {containerData?.DRIVER_NAME ?? '-'}
 
                 </StyledTypo2>
               </Box>
               <Box mt={'15px'} display={'flex'} flexDirection={'column'}>
                 <StyledTypo1>
-                Collection Cause
+                  Collection Cause
                 </StyledTypo1>
                 <StyledTypo2 >
-                  {containerData?.PICKUP_REASON ?? '-'}%
+                  {containerData?.PICKUP_REASON ?? '-'}
+
+                </StyledTypo2>
+              </Box>
+              <Box mt={'15px'} display={'flex'} flexDirection={'column'}>
+                <StyledTypo1>
+                  Actual Weight
+                </StyledTypo1>
+                <StyledTypo2 >
+                  {containerData?.ACTUAL_WEIGHT ?? '-'}kg
+
+                </StyledTypo2>
+              </Box>
+              <Box mt={'15px'} display={'flex'} flexDirection={'column'}>
+                <StyledTypo1>
+                  Max Height
+                </StyledTypo1>
+                <StyledTypo2 >
+                  {containerData?.TOTAL_HEIGHT ?? '-'}m
+
+                </StyledTypo2>
+              </Box>
+              <Box mt={'15px'} display={'flex'} flexDirection={'column'}>
+                <StyledTypo1>
+                  Max Weight
+                </StyledTypo1>
+                <StyledTypo2 >
+                  {containerData?.TOTAL_WEIGHT ?? '-'}kg
 
                 </StyledTypo2>
               </Box>

@@ -244,12 +244,6 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         ,
         {
           ...finalQuery,
-          occurence_from
-            :
-            allowAll && allEvents && type === 'csv' ? moment().subtract(1, 'days').format('YYYY-MM-DD') : finalQuery?.occurence_from,
-          occurence_to
-            :
-            allowAll && allEvents && type === 'csv' ? moment().format('YYYY-MM-DD') : finalQuery?.occurence_to,
         }
       )
       .then((res) => {

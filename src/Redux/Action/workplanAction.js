@@ -29,6 +29,12 @@ import {
   FETCH_WORKPLAN_SUCCESS,
   FILTER_MAP_FAIL,
   FILTER_MAP_START,
+  GET_DETAILED_WORKPLAN_FAIL,
+  GET_DETAILED_WORKPLAN_START,
+  GET_DETAILED_WORKPLAN_SUCCESS,
+  GET_SUMMARY_WORKPLAN_FAIL,
+  GET_SUMMARY_WORKPLAN_START,
+  GET_SUMMARY_WORKPLAN_SUCCESS,
   RESET_MAP_FILTER,
   RESET_WORKPLAN_FILTER,
   SAVE_WORKPLAN_FAIL,
@@ -46,6 +52,8 @@ import {
 
 import axios from '../../axiosConfig1';
 import { toast } from 'react-toastify';
+import moment from 'moment';
+import { updateWorkplanListStart } from './mapAction';
 
 const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
   const getValueFromQueryString = (value) => {
@@ -175,7 +183,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   const filterState = getState().mapReducer;
 
   dispatch(fetchDefaultStart());
-  dispatch(fetchDriverList());
 
   try {
     const endpoint = 'http://132.145.186.226:8000/api/';
@@ -218,7 +225,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       locations = [],
       plate_event = [],
       containers = [],
-      dumpingStations=[]
+      dumpingStations = []
       ;
 
     // if (vechileList?.data) {
@@ -510,6 +517,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
     const workplanState = getState().workplanReducer;
 
     dispatch(assignWorkplanStart(workplanData))
+    let containerData = []
 
     if (type === 'driver') {
       const { data } = await axios.post(`api/work_plan/assign_drivers_to_work_plan/${workplanData?.id}`, {
@@ -522,6 +530,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
       const { data: containerData } = await axios.get(`/api/container/get_filtered_containers/${workplanData?.id}`)
 
       dispatch(selectWorkplan(workplanData?.id, containerData ?? []))
+      dispatch(updateWorkplanListStart({ ...data, }))
 
     } else {
       const { data } = await axios.post(`api/work_plan/assign_vehicles_to_work_plan/${workplanData?.id}`, {
@@ -534,17 +543,19 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
       })
       console.log('driverData', data)
 
+      dispatch(updateWorkplanListStart({ ...data, }))
 
       dispatch(assignWorkplanSuccess(data))
-      const { data: containerData } = await axios.get(`/api/container/get_filtered_containers/${workplanData?.id}`)
-
+      const { data: containerresData } = await axios.get(`/api/container/get_filtered_containers/${workplanData?.id}`)
+      containerData = containerresData
+      
       dispatch(selectWorkplan(workplanData?.id, containerData ?? []))
     }
 
 
 
     if (cb) {
-      cb()
+      cb(workplanData, containerData ?? [])
     }
 
   } catch (error) {
@@ -574,7 +585,7 @@ export const assignWorkplanFail = (value) => {
     type: ASSIGN_WORKPLAN_FAIL,
   };
 };
-export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
+export const saveWorkplanSave = (preSelectedWorkplan, cb) => async (dispatch, getState) => {
   try {
     dispatch(saveWorkplanStart());
 
@@ -630,7 +641,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
 
       return
     }
-    const selected = !isEmpty(workplanState?.selectedWorkplan) ? workplanState?.selectedWorkplan : !isEmpty(workplanState?.editWorkplan) ? workplanState?.editWorkplan : null
+    const selected = !isEmpty(preSelectedWorkplan) ? preSelectedWorkplan : !isEmpty(workplanState?.selectedWorkplan) ? workplanState?.selectedWorkplan : null
     if (isEmpty(selected)) {
       const { data } = await axios.post(`/api/work_plan/create`, {
         user_id: authState?.AuthData?.user_id ?? undefined,
@@ -657,11 +668,10 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
 
       });
       dispatch(saveWorkplanSuccess(data))
-      dispatch(onSelectWorkplan(data?.id))
+      dispatch(onSelectWorkplan(data?.id, 'save'))
 
       dispatch(setWorkplanAllFilter({
         showWorkplanRoute: true,
-        editWorkplan: data
 
       }))
       if (cb) {
@@ -690,8 +700,8 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         "city_list": finalCity ? finalCity : '',
         "dumping_list": finalDumping ? finalDumping : '',
         "location_list": finalLocation ? finalLocation : '',
-        "start_date": workplanState?.start_date + " " + `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
-        "start_time": workplanState?.start_date + " " + `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+        "start_date": workplanState?.start_date && workplanState?.start_date.split(" ").length === 2 ? workplanState?.start_date : workplanState?.start_date + " " + `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+        "start_time": workplanState?.start_date && workplanState?.start_date.split(" ").length === 2 ? workplanState?.start_date : workplanState?.start_date + " " + `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
         "start_time_type": `${workplanState?.start_time?.type}`,
         "repeat": workplanState?.repeat,
         "period": workplanState?.period,
@@ -712,7 +722,15 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
 
       });
       dispatch(saveWorkplanSuccess({ ...data, edit: true }))
-      dispatch(onSelectWorkplan(data?.id))
+      //update workplan list in mapreducer
+      if (preSelectedWorkplan) {
+        dispatch(updateWorkplanListStart({ ...data, edit: true }))
+
+      }
+      if (!preSelectedWorkplan) {
+        dispatch(onSelectWorkplan(data?.id, 'edit', data))
+
+      }
       if (cb) {
         cb(data)
       }
@@ -745,24 +763,30 @@ export const saveWorkplanFail = (value) => {
     type: SAVE_WORKPLAN_FAIL
   };
 };
-export const executeWorkplanSave = (id, cb) => async (dispatch, getState) => {
+export const executeWorkplanSave = (id, autoSelect, preSelectedWorkplan = false, cb) => async (dispatch, getState) => {
   try {
     dispatch(executeWorkplanStart())
 
 
     const workplanState = getState().workplanReducer;
-    if (workplanState.driver) {
-      const { data } = await axios.get(`/api/work_plan/execute_work_plan_now/${id}`);
-      dispatch(executeWorkplanSuccess(data))
+    const { data } = await axios.get(`/api/work_plan/execute_work_plan_now/${id}`);
+    dispatch(executeWorkplanSuccess(data))
+    if (autoSelect) {
+      const { data: containerData } = await axios.get(`/api/container/get_filtered_containers/${id}`)
 
+      dispatch(selectWorkplan(id, containerData ?? []))
 
-      if (cb) {
-        cb()
-      }
-    } else {
-      toast.error("Workplan saved but not executed as Diver not assigned.")
-      dispatch(executeWorkplanFail("Diver not assigned."))
+    }
+    if (preSelectedWorkplan) {
+      dispatch(updateWorkplanListStart({
+        ...preSelectedWorkplan,
+        last_schedule_date: data.last_schedule_date,
+        next_schedule_date: data.next_schedule_date,
+      }))
 
+    }
+    if (cb) {
+      cb()
     }
 
 
@@ -798,6 +822,7 @@ export const fetchWorkplan = () => async (dispatch, getState) => {
     const authState = getState().authReducer;
 
     dispatch(fetchWorkplanStart());
+
 
     const { data } = await axios.get(
       `/api/work_plan/list/${authState?.AuthData?.user_id}`
@@ -862,7 +887,7 @@ export const workplanDashboardDeleteFail = () => {
   };
 };
 
-export const onSelectWorkplan = (id, type) => async (dispatch, getState) => {
+export const onSelectWorkplan = (id, type, workplan) => async (dispatch, getState) => {
   const { workplanList } = getState().workplanReducer;
   try {
     if (id) {
@@ -874,7 +899,6 @@ export const onSelectWorkplan = (id, type) => async (dispatch, getState) => {
 
         dispatch(setWorkplanAllFilter({
           showWorkplanRoute: true,
-          editWorkplan: null,
           previewWorkplan: false
 
         }))
@@ -882,7 +906,6 @@ export const onSelectWorkplan = (id, type) => async (dispatch, getState) => {
     } else {
       dispatch(setWorkplanAllFilter({
         selectedWorkplan: null,
-        editWorkplan: null
       }))
 
 
@@ -895,7 +918,7 @@ export const onSelectWorkplan = (id, type) => async (dispatch, getState) => {
         dispatch(selectWorkplan(id, []))
         dispatch(setWorkplanAllFilter({
           showWorkplanRoute: true,
-          editWorkplan: null,
+
           previewWorkplan: false
 
         }))
@@ -904,7 +927,6 @@ export const onSelectWorkplan = (id, type) => async (dispatch, getState) => {
     } else {
       dispatch(setWorkplanAllFilter({
         selectedWorkplan: null,
-        editWorkplan: null
       }, []))
 
     }
@@ -948,20 +970,28 @@ export const fetchDriverListSuccess = (data) => ({
   payload: data
 });
 
-export const compareWorkplan = () => async (dispatch, getState) => {
+export const compareWorkplan = (page = 1, offset = 10) => async (dispatch, getState) => {
   try {
     const workplanState = getState().workplanReducer;
 
     dispatch(compareWorkplanStart());
 
-    const { data } = await axios.get(`/api/work_plan/executed_data/${workplanState?.selectedWorkplan?.id}`);
-    dispatch(compareWorkplanSuccess(data?.results));
+    const { data } = await axios.get(`/api/work_plan/executed_data/${workplanState?.selectedWorkplan?.id}`, {
+      params: {
+        page: page ?? 1,
+        offset: offset ?? 0,
+        occurence_from: workplanState?.selectedDate.dateFrom,
+        occurence_to: workplanState?.selectedDate.dateTo
+      }
+    });
+    dispatch(compareWorkplanSuccess(data));
     dispatch(setWorkplanAllFilter({
       isCompareMode: true
     }))
   } catch (error) {
     console.log('error', error);
-    compareWorkplanFail(error);
+    dispatch(compareWorkplanFail(error))
+
   }
 };
 
@@ -974,5 +1004,82 @@ export const compareWorkplanFail = (data) => ({
 });
 export const compareWorkplanSuccess = (data) => ({
   type: COMPARE_WORKPLAN_SUCCESS,
+  payload: data
+});
+
+export const onGetSummaryWorkplan = (page = 1, offset = 0, cb) => async (dispatch, getState) => {
+  try {
+    const workplanState = getState().workplanReducer;
+
+    dispatch(getSummaryWorkplanStart(workplanState?.executedData));
+    const { data } = await axios.get(`/api/work_plan/report/summery/${workplanState?.selectedWorkplan?.id}`, {
+      params: {
+        page: page ?? 1,
+        offset: 10 ?? 0,
+        occurence_from: workplanState?.executedData?.EXECUTION_DATE ?? moment().format('YYYY-MM-DD'),
+        occurence_to: workplanState?.executedData?.EXECUTION_DATE ?? moment().format('YYYY-MM-DD')
+      }
+    });
+    dispatch(getSummaryWorkplanSuccess(data));
+    if (cb) {
+      cb()
+    }
+
+  } catch (error) {
+    console.log('error', error);
+    getSummaryWorkplanFail(error);
+  }
+};
+
+
+export const getSummaryWorkplanStart = (data) => ({
+  type: GET_SUMMARY_WORKPLAN_START
+});
+export const getSummaryWorkplanFail = (data) => ({
+  type: GET_SUMMARY_WORKPLAN_FAIL,
+  payload: data
+});
+export const getSummaryWorkplanSuccess = (data) => ({
+  type: GET_SUMMARY_WORKPLAN_SUCCESS,
+  payload: data
+});
+
+
+export const onGetDetailedWorkplan = (page = 1, offset = 0, cb) => async (dispatch, getState) => {
+  try {
+    const workplanState = getState().workplanReducer;
+
+    dispatch(getDetailedWorkplanStart(workplanState?.executedData));
+
+    const { data } = await axios.get(`/api/work_plan/report/details/${workplanState?.selectedWorkplan?.id}`, {
+      params: {
+        page: page ?? 1,
+        offset: 10 ?? 0,
+        occurence_from: workplanState?.executedData?.EXECUTION_DATE ?? moment().format('YYYY-MM-DD'),
+        occurence_to: workplanState?.executedData?.EXECUTION_DATE ?? moment().format('YYYY-MM-DD')
+      }
+    });
+    dispatch(getDetailedWorkplanSuccess(data));
+    if (cb) {
+      cb()
+    }
+
+
+  } catch (error) {
+    console.log('error', error);
+    getDetailedWorkplanFail(error);
+  }
+};
+
+
+export const getDetailedWorkplanStart = (data) => ({
+  type: GET_DETAILED_WORKPLAN_START
+});
+export const getDetailedWorkplanFail = (data) => ({
+  type: GET_DETAILED_WORKPLAN_FAIL,
+  payload: data
+});
+export const getDetailedWorkplanSuccess = (data) => ({
+  type: GET_DETAILED_WORKPLAN_SUCCESS,
   payload: data
 });

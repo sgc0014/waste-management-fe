@@ -7,6 +7,7 @@ import pin from '../../../../assets/images/pin.svg'
 import route from '../../../../assets/images/route.svg'
 import { AdapterMoment } from '../../../../Components/DatePickers/AdapterMoment';
 import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction'
+import FilterHeader from './FilterHeader'
 
 
 
@@ -33,6 +34,11 @@ function VehicleRoute({ newVechiles, setPickDate,
       <Box>
 
         <Typography>Vehicle Route Visualization</Typography>
+        <Box display={'flex'} alignItems={'center'}>
+
+        </Box>
+        <FilterHeader />
+
         <Box p={'18px 15px'} display={'flex'} alignItems={'center'}>
 
           <LocalizationProvider dateAdapter={AdapterMoment}>

@@ -503,6 +503,8 @@ function Location() {
     );
   };
 
+  const roles = ['admin', 'serviceProvider', 'serviceProviderAdmin'];
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -833,8 +835,7 @@ function Location() {
                                     ) : (
                                       ''
                                     )}
-                                    {AuthData?.user_id === data.created_by.id &&
-                                    CheckIsItAccessible(
+                                    {CheckIsItAccessible(
                                       'change',
                                       'location'
                                     ) ? (
@@ -851,13 +852,20 @@ function Location() {
                                     ) : (
                                       ''
                                     )}
-                                    {AuthData?.user_id === data.created_by.id &&
-                                    CheckIsItAccessible(
-                                      'delete',
-                                      'location'
-                                    ) ? (
+
+                                    {(roles.indexOf(AuthData?.role) !== -1 &&
+                                      CheckIsItAccessible(
+                                        'delete',
+                                        'location'
+                                      )) ||
+                                    (AuthData?.role === 'customer' &&
+                                      AuthData?.user_id ===
+                                        data?.created_by?.id &&
+                                      CheckIsItAccessible(
+                                        'delete',
+                                        'location'
+                                      )) ? (
                                       <Dropdown.Item
-                                        href="#"
                                         onClick={() => {
                                           setLocationDetailsForDelete(data);
                                           setVisibilityDeleteLocationModel(

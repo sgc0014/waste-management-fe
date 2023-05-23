@@ -187,15 +187,55 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
   };
 
 
-
+  const weekOrder = {
+    Sunday: 0,
+    Monday: 1,
+    Tuesday: 2,
+    Wednesday: 3,
+    Thursday: 4,
+    Friday: 5,
+    Saturday: 6
+  }
+  const monthOrder = {
+    January: 0,
+    February: 1,
+    March: 2,
+    April: 3,
+    May: 4,
+    June: 5,
+    July: 6,
+    August: 7,
+    September: 8,
+    October: 9,
+    November: 10,
+    December: 11
+  };
   const handleSetSelectedDate = (name) => {
+    let final = []
     if (day_week_month.find(el => el === name)) {
+      final = day_week_month.filter(el => el !== name)
+      if (repeat === 'weekly') {
+        final = final.sort((a, b) => weekOrder[a] - weekOrder[b])
+      } else if (repeat === 'monthly') {
+        final = final.sort((a, b) => monthOrder[a] - monthOrder[b])
+
+      }
+
       dispatch(setWorkplanAllFilter({
-        day_week_month: day_week_month.filter(el => el !== name)
+        day_week_month: final
       }))
+
     } else {
+      final = [...day_week_month, name]
+      if (repeat === 'weekly') {
+        final = final.sort((a, b) => weekOrder[a] - weekOrder[b])
+      } else if (repeat === 'monthly') {
+        final = final.sort((a, b) => monthOrder[a] - monthOrder[b])
+
+      }
+
       dispatch(setWorkplanAllFilter({
-        day_week_month: [...day_week_month, name]
+        day_week_month: final
       }))
     }
 

@@ -1,13 +1,15 @@
+import RoomIcon from '@mui/icons-material/Room'
 import {
   Box,
+  ClickAwayListener,
   Collapse,
+  Divider,
   Drawer,
-  Fade,
   Grid,
   InputAdornment,
-  SwipeableDrawer,
   Tab,
   Tabs,
+  TextField,
   Tooltip,
   Typography
 } from '@mui/material'
@@ -16,15 +18,6 @@ import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import moment from 'moment'
 import { useDispatch, useSelector } from 'react-redux'
-import RoomIcon from '@mui/icons-material/Room'
-import {
-  Autocomplete,
-  ClickAwayListener,
-  Divider,
-  FormControl,
-  FormLabel,
-  TextField
-} from '@mui/material'
 
 import _, { debounce, groupBy } from 'lodash'
 import mapFilterSvg from '../../../../assets/images/mapFilter.svg'
@@ -32,9 +25,6 @@ import mapFilterSvg from '../../../../assets/images/mapFilter.svg'
 import '../custom.css'
 
 // import Test from '../../../../assets/images/Marker.png';
-import { IconButton, Popper } from '@mui/material'
-import { useMemo, useRef, useState } from 'react'
-import { useEffect } from 'react'
 import {
   Check,
   Close,
@@ -42,13 +32,15 @@ import {
   Search,
   Settings
 } from '@mui/icons-material'
+import { IconButton, Popper } from '@mui/material'
 import { styled } from '@mui/system'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import ContainerList from './ContainerList'
 import VehicleList from './VehicleList'
 
-import VehicleRoute from './VehicleRoute'
+import { onFetchContainerStart, onFetchWorkplanStart } from '../../../../Redux/Action/mapAction'
 import ContainerRoute from './ContainerRoute'
-import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction'
+import VehicleRoute from './VehicleRoute'
 import WorkplanList from './WorkplanList'
 
 function Header({
@@ -276,6 +268,7 @@ export const MapFilter = ({
       return
     }
     setOpen(null)
+    setValue(1)
   }
 
   const [value, setValue] = useState(1)
@@ -812,6 +805,7 @@ export const ContainerFilter = ({
     if (event && event?.target?.localName === 'body') {
       return
     }
+
     setOpen(null)
   }
 
@@ -849,7 +843,7 @@ export const ContainerFilter = ({
 
   const [allList, setAllList] = useState([])
 
-  // useEffect(() => {
+ // useEffect(() => {
   //   setAllList([
   //     ...cityData?.map(el => {
   //       return {
@@ -1076,6 +1070,11 @@ export const WorkplanFilter = ({
     zonesData,
     vechiles
   } = useSelector(state => state.mapReducer)
+
+  useEffect(() => {
+    dispatch(onFetchWorkplanStart())
+    dispatch(onFetchContainerStart())
+  }, [])
 
   const [open, setOpen] = useState(null)
   const [selectedStateCity, setStateSelectedCity] = useState([])
