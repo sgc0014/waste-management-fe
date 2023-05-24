@@ -218,6 +218,7 @@ export const validateContainerDetails = (containerProps) => {
     empty_alarm,
     latitude,
     longitude,
+    description,
     // city,
     // zone,
     // location,
@@ -242,6 +243,7 @@ export const validateContainerDetails = (containerProps) => {
     toast.error("Please enter container sensor ID");
     return false;
   }
+
   if (collection_cost && !currency) {
     toast.error("Please select currency");
     return false;
@@ -293,6 +295,11 @@ export const validateContainerDetails = (containerProps) => {
     return false;
   }
 
+  if (!description) {
+    toast.error("Please enter container description.");
+    return false;
+  }
+
   // if (collection_day.length === 0) {
   //   toast.error("Please select container collection day");
   //   return false;
@@ -341,10 +348,10 @@ export const validateContainerGroupDetails = (containerGroupProps) => {
     return false;
   }
 
-  if (work_plan.length === 0) {
-    toast.error("Please select work plan");
-    return false;
-  }
+  // if (work_plan.length === 0) {
+  //   toast.error("Please select work plan");
+  //   return false;
+  // }
 
 
 

@@ -45,7 +45,7 @@ const Typography2 = styled(Typography, {
 }));
 
 function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavoriteMode }) {
-  const { selectedWorkplan, start_date, name, workplanList, selectedCity, selectedZone, selectedLocation, is_active, drivers, driver, vehicles, vehicle, assignedVechile } = useSelector(state => state.workplanReducer)
+  const { selectedWorkplan, start_date, name, workplanList, selectedCity, selectedZone, selectedLocation,selectedDumpingStation, is_active, drivers, driver, vehicles, vehicle, assignedVechile } = useSelector(state => state.workplanReducer)
 
 
 
@@ -296,6 +296,9 @@ function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavor
               {!!selectedLocation.length &&
                 <RowData title={'Location'} value={selectedLocation.join(',')} img={marker} />
               }
+              {!!selectedDumpingStation.length &&
+                <RowData title={'Dumping Station'} value={selectedDumpingStation.join(',')} img={marker} />
+              }
 
               <RowData title={'Start Date'} img={start} value={selectedWorkplan?.start_date ?? start_date
                 ? moment(selectedWorkplan?.start_date).format(
@@ -305,7 +308,7 @@ function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavor
               <RowData title={'Assigned to'} value={getAssignedTo()} img={assign} />
               <RowData title={'Active'} value={getActive()} img={activeImg} />
               <RowData title={'Created By'} img={user} value={selectedWorkplan?.created_by
-                ? `${selectedWorkplan?.created_by?.first_name} ${selectedWorkplan?.created_by?.last_name}`
+                ? `${selectedWorkplan?.created_by?.email ?? '-'}`
                 : '-'} />
               <RowData title={'Last Execution:'} img={lastExec} value={selectedWorkplan?.last_schedule_date
                 ? moment(selectedWorkplan?.last_schedule_date).format(
@@ -533,7 +536,7 @@ export const When = () => {
 
 export const What = () => {
   const dispatch = useDispatch()
-  const { selectedWorkplan, vechiles, selectedVechile, selectedContainers, containers, bins_quote, bestRoute, containers_quote, type, containerAlarmsOptions, container_alarm } = useSelector(state => state.workplanReducer)
+  const { selectedWorkplan, vechiles, selectedVechile, selectedContainers, containers, bins_quote, bestRoute, containers_quote, type, containerAlarmsOptions, container_alarm, typeOptions } = useSelector(state => state.workplanReducer)
 
   const handleClickCity = (selectedData, type = 'city') => {
     if (type === 'selectedVechile') {
@@ -581,6 +584,15 @@ export const What = () => {
 
 
   }
+
+  const handleClickAddOption = (value) => {
+    dispatch(
+      setWorkplanAllFilter({
+        type: (value && !!value.length) ? value[0] : 'container'
+      })
+    );
+  }
+
   return (
     <Box p={'20px'}>
       <Box>
@@ -595,19 +607,24 @@ export const What = () => {
         {type !== 'container' ?
           <Box >
 
-            <CustomSelect title={'Trucks'} selected={selectedVechile} options={vechiles} handleClickRemove={(head) => handleClickRemoveCity(head, 'selectedVechile')} handleClickOption={(data) => handleClickCity(data, 'selectedVechile')} />
+            <CustomSelect singleSelectType title={'Trucks'} typeSelected={[type]} typeOptions={typeOptions}
+              handleClickAddOption={(data) => handleClickAddOption(data)}
+              selected={selectedVechile} options={vechiles} handleClickRemove={(head) => handleClickRemoveCity(head, 'selectedVechile')} handleClickOption={(data) => handleClickCity(data, 'selectedVechile')} />
 
           </Box>
           :
           <Box >
 
-            <CustomSelect title={'Containers'} selected={selectedContainers} options={containers} handleClickRemove={(head) => handleClickRemoveCity(head, 'selectedContainers')} handleClickOption={(data) => handleClickCity(data, 'selectedContainers')} />
+            <CustomSelect singleSelectType title={'Containers'}
+              typeSelected={[type]} typeOptions={typeOptions}
+              handleClickAddOption={(data) => handleClickAddOption(data)}
+              selected={selectedContainers} options={containers} handleClickRemove={(head) => handleClickRemoveCity(head, 'selectedContainers')} handleClickOption={(data) => handleClickCity(data, 'selectedContainers')} />
 
           </Box>
         }
 
         <Box>
-          <Typography variant='subtitle2'>QUANTITY</Typography>
+          <Typography variant='subtitle2'>TARGET</Typography>
           {type !== 'container' ?
             <Box mt={'10px'}>
               <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
@@ -632,12 +649,14 @@ export const What = () => {
                     >
                       <Add />
                     </IconButton>
-                    <input type={'number'} style={{
-                      border: 'none',
-                      outline: 'none',
-                      fontSize: '13px',
-                      width: '30px',
-                    }}
+                    <input
+                      className={'custom-quote'}
+                      type={'number'} style={{
+                        border: 'none',
+                        outline: 'none',
+                        fontSize: '13px',
+                        width: '30px',
+                      }}
                       id='setInput'
                       value={bins_quote === 0 ? null : bins_quote}
                       onChange={(e) => {
@@ -713,12 +732,15 @@ export const What = () => {
                     >
                       <Add />
                     </IconButton>
-                    <input type={'number'} style={{
-                      border: 'none',
-                      outline: 'none',
-                      fontSize: '13px',
-                      width: '30px',
-                    }}
+                    <input
+                      className={'custom-quote'}
+
+                      type={'number'} style={{
+                        border: 'none',
+                        outline: 'none',
+                        fontSize: '13px',
+                        width: '30px',
+                      }}
                       id='setInput'
                       value={containers_quote === 0 ? null : containers_quote}
                       onChange={(e) => {

@@ -95,9 +95,9 @@ export const EditContainerGroupDialog = (props) => {
             (Object.keys(err?.response?.data)[0] === "detail"
               ? err?.response?.data?.detail
               : Object.keys(err?.response?.data)[0] +
-                ": " +
-                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
-              "Something went wrong. Please try again!!"
+              ": " +
+              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+            "Something went wrong. Please try again!!"
           );
           dispatch({
             type: UPDATE_CONATINER_GROUP,
@@ -150,6 +150,9 @@ export const EditContainerGroupDialog = (props) => {
                   </div>
                 </div>
                 <div className="col-lg-6">
+
+                </div>
+                <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">
                       {translate("Collection_Cost")}
@@ -184,24 +187,54 @@ export const EditContainerGroupDialog = (props) => {
                     </div>
                   </div>
                 </div>
-                <div className="col-lg-12">
+                <div className="col-lg-3">
                   <div className="mb-3">
                     <label className="form-label">
                       {translate("Full_Alarm")}
                       <span className="require-star">*</span>
                     </label>
-                    <input
-                      placeholder=""
-                      name="full_alarm"
-                      type="number"
-                      min="1"
-                      max="100"
-                      className="form-control"
-                      value={form?.full_alarm}
-                      onChange={(e) =>
-                        onHandleChange(e.target.name, e.target.value)
-                      }
-                    />
+                    <div className="input-container">
+
+                      <input
+                        placeholder=""
+                        name="full_alarm"
+                        type="number"
+                        min="1"
+                        max="100"
+                        className="form-control"
+                        value={form?.full_alarm}
+                        onChange={(e) =>
+                          onHandleChange(e.target.name, e.target.value)
+                        }
+                      />
+                      <span className="">%</span>
+
+                    </div>
+                  </div>
+                </div>
+                <div className="col-lg-3">
+                  <div className="mb-3">
+                    <label className="form-label">
+                      Empty Alarm
+                      <span className="require-star">*</span>
+                    </label>
+                    <div className="input-container">
+
+                      <input
+                        placeholder=""
+                        name="empty_alarm"
+                        type="number"
+                        min="1"
+                        max="100"
+                        className="form-control"
+                        value={form?.empty_alarm}
+                        onChange={(e) =>
+                          onHandleChange(e.target.name, e.target.value)
+                        }
+                      />
+                      <span className="">%</span>
+
+                    </div>
                   </div>
                 </div>
                 <div className="col-lg-12">
@@ -223,23 +256,24 @@ export const EditContainerGroupDialog = (props) => {
                     </label>
                     <div className="form-floating">
                       <textarea
-                        placeholder={translate(
-                          "Short_Description_Here_(50_words)"
-                        )}
-                        id="floatingTextarea2"
-                        className="form-control"
+                        placeholder="Short Dercription Here (50 words)"
+                        type="text"
                         name="description"
+                        id=""
+                        rows="5"
+                        className="form-control"
+                        value={form?.description}
                         onChange={(e) =>
                           onHandleChange(e.target.name, e.target.value)
                         }
-                        value={form?.description}
-                      ></textarea>
+                      />
+
                       <label htmlFor="floatingTextarea2"></label>
                     </div>
                   </div>
                 </div>
 
-                <div className="col-lg-12">
+                {/* <div className="col-lg-12">
                   <div className="mb-3 zone-type-created add-location-field">
                     <label className="form-label">
                       {translate("Select_Workplan")}
@@ -254,8 +288,8 @@ export const EditContainerGroupDialog = (props) => {
                       onRemove={(data) => handleAssignWorkPlan(data)}
                     />
                   </div>
-                </div>
-                {CheckIsItAccessible("assignCustomer", "customer") && (
+                </div> */}
+                {/* {CheckIsItAccessible("assignCustomer", "customer") && (
                   <div className="col-lg-12">
                     <label className="form-label">
                       {translate("Assign_Customer(s)")}
@@ -268,7 +302,7 @@ export const EditContainerGroupDialog = (props) => {
                       onRemove={(data) => handleAssignCustomer(data)}
                     />
                   </div>
-                )}
+                )} */}
               </div>
             </form>
           </div>
