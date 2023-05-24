@@ -218,6 +218,7 @@ export const validateContainerDetails = (containerProps) => {
     empty_alarm,
     latitude,
     longitude,
+    description,
     // city,
     // zone,
     // location,
@@ -242,6 +243,7 @@ export const validateContainerDetails = (containerProps) => {
     toast.error("Please enter container sensor ID");
     return false;
   }
+
   if (collection_cost && !currency) {
     toast.error("Please select currency");
     return false;
@@ -290,6 +292,11 @@ export const validateContainerDetails = (containerProps) => {
   }
   if (!address) {
     toast.error("Please select Address location");
+    return false;
+  }
+
+  if (!description) {
+    toast.error("Please enter container description.");
     return false;
   }
 
