@@ -249,6 +249,7 @@ export const ViewContainerDialog = (props) => {
                             placeholder={translate("Container_Lat")}
                             name="latitude"
                             type="name"
+                            readOnly=""
                             id=""
                             className="form-control"
                             value={data?.latitude}
@@ -262,6 +263,7 @@ export const ViewContainerDialog = (props) => {
                             name="longitude"
                             type="name"
                             id=""
+                            readOnly=""
                             className="form-control"
                             value={data?.longitude}
                           />
@@ -270,8 +272,8 @@ export const ViewContainerDialog = (props) => {
                     </div>
                   </div>
                 </div>
-                <div className="col-lg-12 d-flex">
-                  <div className="col-lg-6 pe-2 ">
+                <div className="col-lg-12">
+                  <div className="col-lg-12 pe-2 ">
                     <div className="mb-3 ">
                       <label className="form-label">
                         {translate("Container_Map_Address")}
@@ -301,62 +303,77 @@ export const ViewContainerDialog = (props) => {
                       <p>{translate("WORKING_AREA")}</p>
                     </div>
                   </div>
-                  <div className="col-lg-6 ps-3">
-                    <div className="mb-3 ">
-                      <label className="form-label">
-                        {translate("City")}
-                        <span className="require-star">*</span>{" "}
-                      </label>
-                      <input
-                        placeholder=""
-                        type="name"
-                        readonly=""
-                        id=""
-                        className="form-control"
-                        value={data?.city?.name}
-                      />
+                  <div className="row">
+
+                    <div className="col-lg-6 ps-3">
+                      <div className="mb-3 ">
+                        <label className="form-label">
+                          {translate("City")}
+                          <span className="require-star">*</span>{" "}
+                        </label>
+                        <input
+                          placeholder=""
+                          type="name"
+                          readonly=""
+                          id=""
+                          className="form-control"
+                          value={data?.city?.name}
+                        />
+                      </div>
                     </div>
-                    <div className="mb-3">
-                      <label className="form-label">
-                        {translate("Zone")}
-                        <span className="require-star">*</span>{" "}
-                      </label>
-                      <input
-                        placeholder=""
-                        type="name"
-                        readonly=""
-                        id=""
-                        className="form-control"
-                        value={data?.zone?.name}
-                      />
+                    <div className="col-lg-6 ps-3">
+
+                      <div className="mb-3">
+                        <label className="form-label">
+                          {translate("Zone")}
+                          <span className="require-star">*</span>{" "}
+                        </label>
+                        <input
+                          placeholder=""
+                          type="name"
+                          readonly=""
+                          id=""
+                          className="form-control"
+                          value={data?.zone?.name}
+                        />
+                      </div>
                     </div>
-                    <div className="mb-3">
-                      <label className="form-label">
-                        {translate("Location")}
-                        <span className="require-star">*</span>{" "}
-                      </label>
-                      <input
-                        placeholder=""
-                        type="name"
-                        readonly=""
-                        id=""
-                        className="form-control"
-                        value={data?.location?.name}
-                      />
+                  </div>
+                  <div className="row">
+
+                    <div className="col-lg-6 ps-3">
+
+                      <div className="mb-3">
+                        <label className="form-label">
+                          {translate("Location")}
+                          <span className="require-star">*</span>{" "}
+                        </label>
+                        <input
+                          placeholder=""
+                          type="name"
+                          readonly=""
+                          id=""
+                          className="form-control"
+                          value={data?.location?.name}
+                        />
+                      </div>
                     </div>
-                    <div className="mb-3">
-                      <label className="form-label">
-                        {translate("Address")}
-                        <span className="require-star">*</span>{" "}
-                      </label>
-                      <input
-                        placeholder=""
-                        type="name"
-                        readonly=""
-                        id=""
-                        className="form-control"
-                        value={data?.address}
-                      />
+                    <div className="col-lg-6 ps-3">
+
+                      <div className="mb-3">
+                        <label className="form-label">
+                          {translate("Address")}
+                          <span className="require-star">*</span>{" "}
+                        </label>
+                        <input
+                          placeholder=""
+                          type="name"
+                          readonly=""
+                          id=""
+                          className="form-control"
+                          value={data?.address}
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>
