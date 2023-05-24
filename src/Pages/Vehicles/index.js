@@ -109,7 +109,6 @@ function Vehicles() {
   const [hourlyCost, setHourlyCost] = useState("");
   const [currency, setCurrency] = useState("");
   const [LicensePlate, setLicensePlate] = useState("");
-  const [sensorWeightId, setSensorWeightId] = useState("");
   const [VehicleIdentiNumber, setVehicleIdentiNumber] = useState("");
   const [sensorWeightID, setSensorWeightID] = useState("");
   const [ScheduleDataId, setScheduleDataId] = useState("");
@@ -235,7 +234,6 @@ function Vehicles() {
     setVehicleIdentiNumber("");
     setSensorWeightID("");
     setLicensePlate("");
-    setSensorWeightId("");
     setVehicleName("");
     setScheduleName("");
   };
@@ -268,7 +266,7 @@ function Vehicles() {
       toast.error("Please enter license plate");
       return false;
     }
-    if (sensorWeightId === "") {
+    if (sensorWeightID === "") {
       toast.error("Please enter sensor weight id.");
       return false;
     }
@@ -376,7 +374,6 @@ function Vehicles() {
     setVehicleIdentiNumber("");
     setSensorWeightID("");
     setLicensePlate("");
-    setSensorWeightId("");
     setVehicleName("");
     setScheduleName("");
     setAddVehicleWorkingHours(DefaultscheValue);
@@ -554,7 +551,6 @@ function Vehicles() {
       setVehicleIdentiNumber(singleVehicle.vehicle_identification_number);
       setSensorWeightID(singleVehicle.sensor_weight_id);
       setLicensePlate(singleVehicle.licence_plate);
-      setSensorWeightId(singleVehicle.sensorWeightId);
       setVehicleName(singleVehicle.vehicle_name);
       setScheduleName(singleVehicle.schedule_name);
       setHourlyCost(singleVehicle.hourly_cost);
@@ -998,23 +994,7 @@ function Vehicles() {
                           />
                         </Form.Group>
                       </Col> */}
-                      <Col lg={6}>
-                        <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            Sensor Weight ID
-                            <span className="require-star">*</span>{" "}
-                          </Form.Label>
-                          <Form.Control
-                            type="name"
-                            placeholder=""
-                            value={sensorWeightID}
-                            onChange={(e) =>
-                              setSensorWeightID(e.target.value)
-                            }
-                            readOnly={ActionType === "view"}
-                          />
-                        </Form.Group>
-                      </Col>
+
                       {CheckIsItAccessible("assignCustomer", "customer") && (
                         <>
                           <Col lg={6}>
@@ -1070,18 +1050,21 @@ function Vehicles() {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            {translate("Sensor_Weight_ID")}{" "}
+                            Sensor Weight ID
                             <span className="require-star">*</span>{" "}
                           </Form.Label>
                           <Form.Control
                             type="name"
                             placeholder="4545-4564-5646"
-                            value={sensorWeightId}
-                            onChange={(e) => setSensorWeightId(e.target.value)}
+                            value={sensorWeightID}
+                            onChange={(e) =>
+                              setSensorWeightID(e.target.value)
+                            }
                             readOnly={ActionType === "view"}
                           />
                         </Form.Group>
                       </Col>
+
                       {/* <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>{translate("Status")}</Form.Label>
