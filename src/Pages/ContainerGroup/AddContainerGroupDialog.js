@@ -15,7 +15,7 @@ import { CurrencyInput } from "../../Components/Currency";
 export const AddContainerGroupDialog = (props) => {
   const [form, setForm] = useState({
     name: "",
-    work_plan: [],
+    // work_plan: [],
     currency: "",
   });
   const dispatch = useDispatch();
