@@ -61,7 +61,7 @@ const CustomMultiSelect = ({ dontShowSelected = false, onlyShowSelected = false,
             </div>}
             {onlyShowSelected === false && <Form.Control
                 className={styles.custom_select_input}
-                style={onlyShowSelected === false ? { background: '#fff', border: '1px solid #E9E9ED' } : {}}
+                style={dontShowSelected ? { background: '#fff', border: '1px solid #E9E9ED' } : {}}
                 type="text"
                 placeholder={placeholder || translate("Select")}
                 value={searchString}

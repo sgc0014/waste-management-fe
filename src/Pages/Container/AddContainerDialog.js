@@ -11,6 +11,7 @@ import { GET_ALL_CONTAINER_SUCCESS } from "../../Redux/Action/types";
 import { validateContainerDetails } from "../../helpers/Validation";
 import { CheckIsItAccessible } from "../../Helper";
 import { CurrencyInput } from "../../Components/Currency";
+import { Divider } from "@mui/material";
 
 
 
@@ -34,6 +35,7 @@ export const AddContainerDialog = (props) => {
     currency: "",
     full_alarm: "",
     empty_alarm: "",
+    description: ''
   });
   const [address, setAddress] = useState("");
   const [geofenceRadius, setGeofenceRadius] = useState(500);
@@ -314,7 +316,21 @@ export const AddContainerDialog = (props) => {
                     />
                   </div>
                 </div>
-
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <Form.Label>{translate("Waste_Fraction")}</Form.Label>
+                    <CustomMultiSelect
+                      singleSelect
+                      options={allWasteFractions}
+                      displayValue={"title"}
+                      selectedValues={wasteFractions}
+                      onSelect={(data) => handleAssignWasteFractions(data)}
+                      onRemove={(data) => handleAssignWasteFractions(data)}
+                    />
+                  </div>
+                </div>
+                <div className="col-lg-6">
+                </div>
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">
@@ -339,6 +355,8 @@ export const AddContainerDialog = (props) => {
                   <div className="mb-3">
                     <label className="form-label">
                       {translate("Sensor_ID")}
+                      <span className="require-star">*</span>
+
                     </label>
                     <input
                       placeholder=""
@@ -478,58 +496,7 @@ export const AddContainerDialog = (props) => {
                   </div>
                 </div>
 
-                <div className="col-lg-6">
-                  <div className="mb-3">
-                    <Form.Label>{translate("Waste_Fraction")}</Form.Label>
-                    <CustomMultiSelect
-                      singleSelect
-                      options={allWasteFractions}
-                      displayValue={"title"}
-                      selectedValues={wasteFractions}
-                      onSelect={(data) => handleAssignWasteFractions(data)}
-                      onRemove={(data) => handleAssignWasteFractions(data)}
-                    />
-                  </div>
-                </div>
-                <div className="col-lg-6">
-                  <div className="mb-3 ">
-                    <Form.Label>{translate("City")}</Form.Label>
-                    <CustomMultiSelect
-                      singleSelect
-                      options={Cities}
-                      displayValue={"name"}
-                      selectedValues={cities}
-                      onSelect={(data) => handleAssignCities(data)}
-                      onRemove={(data) => handleAssignCities(data)}
-                    />
-                  </div>
-                </div>
-                <div className="col-lg-6">
-                  <div className="mb-3">
-                    <Form.Label>{translate("Zone")}</Form.Label>
-                    <CustomMultiSelect
-                      singleSelect
-                      options={Zones}
-                      displayValue={"name"}
-                      selectedValues={zones}
-                      onSelect={(data) => handleAssignZones(data)}
-                      onRemove={(data) => handleAssignZones(data)}
-                    />
-                  </div>
-                </div>
-                <div className="col-lg-6">
-                  <div className="mb-3">
-                    <Form.Label>{translate("Location")}</Form.Label>
-                    <CustomMultiSelect
-                      singleSelect
-                      options={Locations}
-                      displayValue={"name"}
-                      selectedValues={locations}
-                      onSelect={(data) => handleAssignLocations(data)}
-                      onRemove={(data) => handleAssignLocations(data)}
-                    />
-                  </div>
-                </div>
+
                 <div className="col-lg-12">
                   <div className="mb-3">
                     <label className="form-label">
@@ -639,16 +606,65 @@ export const AddContainerDialog = (props) => {
                     />
                   </div>
                 </div>
+                <div className="col-lg-12 mt-9">
 
-                <div className="form-floating col-lg-12">
+
+                  <Divider />
+                </div>
+                <div className="col-lg-12">
+                  <div className="working-schedule-text mt-3">
+                    <p>{translate("WORKING_AREA")}</p>
+                  </div>
+                </div>
+
+                <div className="col-lg-6">
+                  <div className="mb-3 ">
+                    <Form.Label>{translate("City")}</Form.Label>
+                    <CustomMultiSelect
+                      singleSelect
+                      options={Cities}
+                      displayValue={"name"}
+                      selectedValues={cities}
+                      onSelect={(data) => handleAssignCities(data)}
+                      onRemove={(data) => handleAssignCities(data)}
+                    />
+                  </div>
+                </div>
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <Form.Label>{translate("Zone")}</Form.Label>
+                    <CustomMultiSelect
+                      singleSelect
+                      options={Zones}
+                      displayValue={"name"}
+                      selectedValues={zones}
+                      onSelect={(data) => handleAssignZones(data)}
+                      onRemove={(data) => handleAssignZones(data)}
+                    />
+                  </div>
+                </div>
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <Form.Label>{translate("Location")}</Form.Label>
+                    <CustomMultiSelect
+                      singleSelect
+                      options={Locations}
+                      displayValue={"name"}
+                      selectedValues={locations}
+                      onSelect={(data) => handleAssignLocations(data)}
+                      onRemove={(data) => handleAssignLocations(data)}
+                    />
+                  </div>
+                </div>
+                {/* <div className="form-floating col-lg-12">
                   <textarea
                     placeholder="Short Description Here (50 words)"
                     id="floatingTextarea2"
                     className="form-control"
                   ></textarea>
                   <label htmlFor="floatingTextarea2"></label>
-                </div>
-                <div className="col-lg-12">
+                </div> */}
+                {/* <div className="col-lg-12">
                   <div className="mb-3">
                     <label className="form-label">
                       {translate("Linked_Vehicle(S)")}
@@ -664,8 +680,8 @@ export const AddContainerDialog = (props) => {
                       />
                     </div>
                   </div>
-                </div>
-                {CheckIsItAccessible("assignCustomer", "customer") && (
+                </div> */}
+                {/* {CheckIsItAccessible("assignCustomer", "customer") && (
                   <div className="col-lg-12">
                     <div className="mb-3">
                       <label className="form-label">
@@ -683,8 +699,8 @@ export const AddContainerDialog = (props) => {
                       </div>
                     </div>
                   </div>
-                )}
-                <div className="col-lg-6 pe-2 ">
+                )} */}
+                {/* <div className="col-lg-6 pe-2 ">
                   <div className="mb-3">
                     <Form.Label>{translate("Operational_Status")}</Form.Label>
                     <CustomMultiSelect
@@ -696,9 +712,9 @@ export const AddContainerDialog = (props) => {
                       onRemove={(data) => handleAssignOperationalStatus(data)}
                     />
                   </div>
-                </div>
+                </div> */}
 
-                <div className="col-lg-12">
+                {/* <div className="col-lg-12">
                   <div className="working-schedule-text mt-3">
                     <p>{translate("workplan")}</p>
                   </div>
@@ -722,8 +738,8 @@ export const AddContainerDialog = (props) => {
                       </p>
                     </div>
                   </div>
-                </div>
-                <div className="col-lg-6">
+                </div> */}
+                {/* <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">
                       {translate("Container_Collection_Days")}
@@ -802,6 +818,26 @@ export const AddContainerDialog = (props) => {
                         </li>
                       </ul>
                     </div>
+                  </div>
+                </div> */}
+                <div className="col-lg-12">
+                  <div className="mb-3">
+                    <label className="form-label">
+                      {translate("Description")}
+                      <span className="require-star">*</span>
+                    </label>
+                    <textarea
+                      placeholder="Short Dercription Here (50 words)"
+                      type="text"
+                      name="description"
+                      id=""
+                      rows="5"
+                      className="form-control"
+                      value={form?.description}
+                      onChange={(e) =>
+                        onHandleChange(e.target.name, e.target.value)
+                      }
+                    />
                   </div>
                 </div>
               </div>

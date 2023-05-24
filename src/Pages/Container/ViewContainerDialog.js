@@ -12,6 +12,7 @@ import { toast } from "react-toastify";
 import { useDispatch, useSelector } from "react-redux";
 import { CheckIsItAccessible } from "../../Helper";
 import { CurrencyInput } from "../../Components/Currency";
+import { Divider } from "@mui/material";
 export const ViewContainerDialog = (props) => {
   const dispatch = useDispatch();
   const data = props?.data;
@@ -105,6 +106,24 @@ export const ViewContainerDialog = (props) => {
                       value={data?.container_type?.name}
                     />
                   </div>
+                </div>
+                <div className="col-lg-6">
+                  <div className="mb-3">
+                    <label className="form-label">
+                      {translate("Waste_Fraction")}
+                      <span className="require-star">*</span>{" "}
+                    </label>
+                    <input
+                      placeholder=""
+                      type="name"
+                      readonly=""
+                      id=""
+                      className="form-control"
+                      value={data?.waste_fraction?.title}
+                    />
+                  </div>
+                </div>
+                <div className="col-lg-6">
                 </div>
 
                 <div className="col-lg-6">
@@ -217,22 +236,7 @@ export const ViewContainerDialog = (props) => {
                     />
                   </div>
                 </div>
-                <div className="col-lg-6">
-                  <div className="mb-3">
-                    <label className="form-label">
-                      {translate("Waste_Fraction")}
-                      <span className="require-star">*</span>{" "}
-                    </label>
-                    <input
-                      placeholder=""
-                      type="name"
-                      readonly=""
-                      id=""
-                      className="form-control"
-                      value={data?.waste_fraction?.title}
-                    />
-                  </div>
-                </div>
+
                 <div className="col-lg-12">
                   <div className="mb-3">
                     <label className="form-label">
@@ -280,9 +284,21 @@ export const ViewContainerDialog = (props) => {
                             coords={coords}
                             address={address}
                             geofenceRadius={geofenceRadius}
+                            containerMarker={true}
+
                           />
                         </div>
                       </div>
+                    </div>
+                  </div>
+                  <div className="col-lg-12 mt-9">
+
+
+                    <Divider />
+                  </div>
+                  <div className="col-lg-12">
+                    <div className="working-schedule-text mt-3">
+                      <p>{translate("WORKING_AREA")}</p>
                     </div>
                   </div>
                   <div className="col-lg-6 ps-3">
@@ -344,7 +360,7 @@ export const ViewContainerDialog = (props) => {
                     </div>
                   </div>
                 </div>
-                <div className="col-lg-6">
+                {/* <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">
                       {translate("Linked_Vehicle(S)")}
@@ -358,8 +374,8 @@ export const ViewContainerDialog = (props) => {
                       value={vehicle?.toString()}
                     />
                   </div>
-                </div>
-                {CheckIsItAccessible("assignCustomer", "customer") && (
+                </div> */}
+                {/* {CheckIsItAccessible("assignCustomer", "customer") && (
                   <div className="col-lg-6">
                     <div className="mb-3">
                       <label className="form-label">
@@ -375,8 +391,8 @@ export const ViewContainerDialog = (props) => {
                       />
                     </div>
                   </div>
-                )}
-                <div className="row">
+                )} */}
+                {/* <div className="row">
                   <div className="col-lg-12">
                     <div className="working-schedule-text mt-3">
                       <p>{translate("COLLECTION_LOG")}</p>
@@ -406,8 +422,8 @@ export const ViewContainerDialog = (props) => {
                       </div>
                     </div>
                   </div>
-                </div>
-                <div className="col-lg-6">
+                </div> */}
+                {/* <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">
                       {translate("By_Vehicle")}
@@ -436,8 +452,8 @@ export const ViewContainerDialog = (props) => {
                       value="Mark Cuban"
                     />
                   </div>
-                </div>
-                <div className="col-lg-6">
+                </div> */}
+                {/* <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">{translate("Status")}</label>
                     <div className="viwe progress">
@@ -450,8 +466,8 @@ export const ViewContainerDialog = (props) => {
                       ></div>
                     </div>
                   </div>
-                </div>
-                <div className="col-lg-6">
+                </div> */}
+                {/* <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">
                       {translate("Operational_Status")}
@@ -465,8 +481,8 @@ export const ViewContainerDialog = (props) => {
                       value={data?.operational_status?.title}
                     />
                   </div>
-                </div>
-                <div className="col-lg-12">
+                </div> */}
+                {/* <div className="col-lg-12">
                   <div className="working-schedule-text mt-3">
                     <p>{translate("workplan")}</p>
                   </div>
@@ -494,8 +510,8 @@ export const ViewContainerDialog = (props) => {
                       </div>
                     </div>
                   </div>
-                </div>
-                <div className="col-lg-6">
+                </div> */}
+                {/* <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">
                       {translate("Container_Collection_Days")}
@@ -550,6 +566,26 @@ export const ViewContainerDialog = (props) => {
                         </li>
                       </ul>
                     </div>
+                  </div>
+                </div> */}
+                <div className="col-lg-12">
+                  <div className="mb-3">
+                    <label className="form-label">
+                      {translate("Description")}
+                      <span className="require-star">*</span>
+                    </label>
+                    <textarea
+                      placeholder="Short Dercription Here (50 words)"
+                      type="text"
+                      name="description"
+                      id=""
+                      rows="5"
+                      readonly=""
+
+                      className="form-control"
+                      value={data?.description}
+
+                    />
                   </div>
                 </div>
               </div>
