@@ -3,7 +3,8 @@ import React from 'react'
 import ShareIcon from '@mui/icons-material/Share';
 import { useDispatch, useSelector } from 'react-redux';
 import { onGetDetailedWorkplan, onGetSummaryWorkplan } from '../../../../Redux/Action/workplanAction';
-import { Close } from '@mui/icons-material';
+import { Close, Download } from '@mui/icons-material';
+import downloadIcon from '../../../../assets/images/editWorkplan/download.svg'
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -326,7 +327,7 @@ function DetailedWorkpanReport({ setDetailed }) {
 
         >
           <TableHead>
-            <TableRow>
+            <TableRow style={{ borderBottom: '1px solid #9BCAFA' }}>
               {headCells.map(head => (
                 <TableCell key={head?.id}><StyledTypo> {head?.label}</StyledTypo></TableCell>
 
@@ -359,12 +360,20 @@ function DetailedWorkpanReport({ setDetailed }) {
           </TableBody>
         </Table>
       </TableContainer>
-      <Box pt={'50px'} pb={'10px'}>
+      <Box pt={"50px"} pb={"10px"} pr={'10px'} display={'flex'} justifyContent={'space-between'}>
+        <Box>
 
-        <Pagination onChange={handleChange} renderItem={(params) => (
-          <PaginationItem {...params} size='small' />
-        )} color="primary" count={Math.ceil(totalCount / 10)} />
+          <Pagination onChange={handleChange} renderItem={(params) => (
+            <PaginationItem {...params} size='small' />
+          )} color="primary" count={Math.ceil(totalCount / 10)} />
+        </Box>
+        <Box display={'flex'} alignItems={'center'} gap={'20px'}>
+          <Button size='large' variant={'contained'} color="inherit" endIcon={<img src={downloadIcon} />} >Download</Button>
+          <Button size='large' variant={'contained'} color="success" endIcon={<ShareIcon />} >Share</Button>
+        </Box>
+
       </Box>
+
 
 
     </Box>

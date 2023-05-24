@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import DetailedWorkplan from './DetailedWorkplan'
 import { Search } from '@mui/icons-material';
 
+
 const StyledTypo = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
