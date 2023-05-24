@@ -111,6 +111,7 @@ function Vehicles() {
   const [LicensePlate, setLicensePlate] = useState("");
   const [sensorWeightId, setSensorWeightId] = useState("");
   const [VehicleIdentiNumber, setVehicleIdentiNumber] = useState("");
+  const [sensorWeightID, setSensorWeightID] = useState("");
   const [ScheduleDataId, setScheduleDataId] = useState("");
   const [VehicleCity, setVehicleCity] = useState([]);
   const [VehicleDriver, setVehicleDriver] = useState([]);
@@ -232,6 +233,7 @@ function Vehicles() {
     setVehicleCity([]);
     setScheduleDataId("");
     setVehicleIdentiNumber("");
+    setSensorWeightID("");
     setLicensePlate("");
     setSensorWeightId("");
     setVehicleName("");
@@ -337,6 +339,7 @@ function Vehicles() {
       vehicle_name: VehicleName,
       licence_plate: LicensePlate,
       vehicle_identification_number: VehicleIdentiNumber,
+      sensor_weight_id: sensorWeightID,
       status: VehicleStatus,
       schedule_name: ScheduleName,
       selected_schedule: SelectedSchedule.length ? SelectedSchedule : null,
@@ -371,6 +374,7 @@ function Vehicles() {
     setVehicleCity([]);
     setScheduleDataId("");
     setVehicleIdentiNumber("");
+    setSensorWeightID("");
     setLicensePlate("");
     setSensorWeightId("");
     setVehicleName("");
@@ -548,6 +552,7 @@ function Vehicles() {
       setVehicleCustomer(singleVehicle?.customer);
       setVehicleCity(singleVehicle?.link_city);
       setVehicleIdentiNumber(singleVehicle.vehicle_identification_number);
+      setSensorWeightID(singleVehicle.sensor_weight_id);
       setLicensePlate(singleVehicle.licence_plate);
       setSensorWeightId(singleVehicle.sensorWeightId);
       setVehicleName(singleVehicle.vehicle_name);
@@ -685,6 +690,7 @@ function Vehicles() {
       vehicle_name: VehicleName,
       licence_plate: LicensePlate,
       vehicle_identification_number: VehicleIdentiNumber,
+      sensor_weight_id: sensorWeightID,
       status: VehicleStatus,
       schedule_name: ScheduleName,
       selected_schedule: SelectedSchedule,
@@ -992,6 +998,23 @@ function Vehicles() {
                           />
                         </Form.Group>
                       </Col> */}
+                      <Col lg={6}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>
+                            Sensor Weight ID
+                            <span className="require-star">*</span>{" "}
+                          </Form.Label>
+                          <Form.Control
+                            type="name"
+                            placeholder=""
+                            value={sensorWeightID}
+                            onChange={(e) =>
+                              setSensorWeightID(e.target.value)
+                            }
+                            readOnly={ActionType === "view"}
+                          />
+                        </Form.Group>
+                      </Col>
                       {CheckIsItAccessible("assignCustomer", "customer") && (
                         <>
                           <Col lg={6}>
