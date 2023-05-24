@@ -56,7 +56,7 @@ function What({
   setSelectedMeasure,
   stateGroupBy,
   setStateGroupBy,
-
+  newWorkplanMode,
   selectedVechile,
   setSelectedVechile
 }) {
@@ -78,10 +78,10 @@ function What({
         previewWorkplan: false
       }))
     } else {
-      dispatch(setWorkplanAllFilter({
-        showWorkplanRoute: false,
-        previewWorkplan: true
-      }))
+      // dispatch(setWorkplanAllFilter({
+      //   showWorkplanRoute: false,
+      //   previewWorkplan: true
+      // }))
     }
     setActiveTab(null)
     toggleExpand()
@@ -95,7 +95,7 @@ function What({
     }))
     dispatch(setAllFilter({
       resetMap: true,
-  
+
     }))
     handleReset()
     // toggleExpand()
@@ -171,6 +171,7 @@ function What({
                   }}
                   variant='contained'
                   onClick={handleShow}
+                  disabled={newWorkplanMode}
                 >
                   <img src={charger} alt='charger' />
                   <Typography variant={'subtitle1'} sx={{ marginLeft: '6px' }}>

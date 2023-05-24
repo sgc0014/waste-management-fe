@@ -49,11 +49,9 @@ function Header({
   selectedVechile,
   selectedDate,
   selectedMeasures,
-  handleGetCity,
   newVechiles,
   setNewVechiles,
   setPickDate,
-  handleSelectCity,
   setVechilesList,
   vechilesList,
   pickDate,
@@ -88,12 +86,9 @@ function Header({
             <MapFilter
               setPickDate={setPickDate}
               pickDate={pickDate}
-              handleGetCity={handleGetCity}
-              newVechiles={newVechiles}
               setNewVechiles={setNewVechiles}
               setVechilesList={setVechilesList}
               vechilesList={vechilesList}
-              handleSelectCity={handleSelectCity}
               singleVehicleMode={singleVehicleMode}
               handleVehicleClick={handleVehicleClick}
               isLoaded={isLoaded}
@@ -101,38 +96,31 @@ function Header({
               containersList={containersList}
               setContainersList={setContainersList}
               handleResetSearchMode={handleResetSearchMode}
+              newVechiles={newVechiles}
+
             />
             <ContainerFilter
-              setPickDate={setPickDate}
-              pickDate={pickDate}
-              handleGetCity={handleGetCity}
               newVechiles={newVechiles}
               setNewVechiles={setNewVechiles}
               setVechilesList={setVechilesList}
               vechilesList={vechilesList}
-              handleSelectCity={handleSelectCity}
-              singleVehicleMode={singleVehicleMode}
-              handleVehicleClick={handleVehicleClick}
               isLoaded={isLoaded}
               handleCitySearchClick={handleCitySearchClick}
               containersList={containersList}
               setContainersList={setContainersList}
+
+
             />
             <WorkplanFilter
-              setPickDate={setPickDate}
-              pickDate={pickDate}
-              handleGetCity={handleGetCity}
               newVechiles={newVechiles}
               setNewVechiles={setNewVechiles}
               setVechilesList={setVechilesList}
               vechilesList={vechilesList}
-              handleSelectCity={handleSelectCity}
-              singleVehicleMode={singleVehicleMode}
-              handleVehicleClick={handleVehicleClick}
               isLoaded={isLoaded}
-              handleCitySearchClick={handleCitySearchClick}
               containersList={containersList}
               setContainersList={setContainersList}
+
+
             />
           </Box>
         </Box>
@@ -206,18 +194,12 @@ const StyledTab = styled(Tab, {
 const autocompleteService = { current: null }
 
 export const MapFilter = ({
-  showPolygon,
-  setShowPolygon,
-  map,
-  setZoom,
-  handleGetCity,
   newVechiles,
   setNewVechiles,
   setPickDate,
   pickDate,
   setVechilesList,
   vechilesList,
-  handleSelectCity,
   singleVehicleMode,
   handleVehicleClick,
   isLoaded,
@@ -228,13 +210,8 @@ export const MapFilter = ({
 }) => {
   const dispatch = useDispatch()
   const {
-    cityData,
     selectedCity,
-    zones,
-    locations,
-    locationsData,
-    zonesData,
-    vechiles
+
   } = useSelector(state => state.mapReducer)
 
   const [open, setOpen] = useState(null)
@@ -667,20 +644,7 @@ export const MapFilter = ({
                           </Typography>
                         ))}
                   </Box>
-                  {/* <Box maxHeight={'82vh'} sx={{ overflowX: 'auto' }} >
-                    {filteredList && filteredList.map(data => (
-                      <Box sx={{ cursor: 'pointer' }} onClick={() => handleSelectCity(data)} p={'10px'} display={'flex'} alignItems={'center'} gap={'20px'}>
-
-                        <Box display={'flex'} gap={'14px'} alignItems={'center'}>
-                          <RoomIcon sx={{ color: 'grey1.main' }} />
-                          <Typography>{data?.name}</Typography>
-                        </Box>
-                        <KeyboardArrowRight />
-                      </Box>
-                    ))}
-
-
-                  </Box> */}
+                
                   <Box maxHeight={'82vh'} sx={{ overflowX: 'auto' }}>
                     {options &&
                       options.map(data => (
@@ -745,20 +709,10 @@ export const MapFilter = ({
   )
 }
 export const ContainerFilter = ({
-  showPolygon,
-  setShowPolygon,
-  map,
-  setZoom,
-  handleGetCity,
   newVechiles,
   setNewVechiles,
-  setPickDate,
-  pickDate,
   setVechilesList,
   vechilesList,
-  handleSelectCity,
-  singleVehicleMode,
-  handleVehicleClick,
   isLoaded,
   handleCitySearchClick,
   containersList,
@@ -766,13 +720,8 @@ export const ContainerFilter = ({
 }) => {
   const dispatch = useDispatch()
   const {
-    cityData,
     selectedCity,
-    zones,
-    locations,
-    locationsData,
-    zonesData,
-    vechiles
+
   } = useSelector(state => state.mapReducer)
 
   const [open, setOpen] = useState(null)
@@ -843,7 +792,7 @@ export const ContainerFilter = ({
 
   const [allList, setAllList] = useState([])
 
- // useEffect(() => {
+  // useEffect(() => {
   //   setAllList([
   //     ...cityData?.map(el => {
   //       return {
@@ -1055,20 +1004,14 @@ export const WorkplanFilter = ({
   setNewVechiles,
   setVechilesList,
   vechilesList,
-
   isLoaded,
   containersList,
   setContainersList
 }) => {
   const dispatch = useDispatch()
   const {
-    cityData,
     selectedCity,
-    zones,
-    locations,
-    locationsData,
-    zonesData,
-    vechiles
+
   } = useSelector(state => state.mapReducer)
 
   useEffect(() => {

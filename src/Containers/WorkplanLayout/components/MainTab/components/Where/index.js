@@ -256,7 +256,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
               </FavoriteButton>
 
 
-              {selectedWorkplan && <Execute />}
+              { <Execute />}
 
             </Box>}
 
