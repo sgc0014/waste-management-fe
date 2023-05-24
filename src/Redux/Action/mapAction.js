@@ -160,7 +160,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   dispatch(fetchDefaultStart());
   try {
 
-    const endpoint = 'http://193.122.156.165:8000/api/';
+    const endpoint = 'http://129.213.47.213:8000/api/';
 
 
     const queryParams = filterQueryParams(authState, filterState, false, getState);

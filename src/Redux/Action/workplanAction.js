@@ -185,7 +185,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   dispatch(fetchDefaultStart());
 
   try {
-    const endpoint = 'http://193.122.156.165:8000/api/';
+    const endpoint = 'http://129.213.47.213:8000/api/';
 
     const queryParams = filterQueryParams(authState, filterState, false, getState);
 
@@ -949,7 +949,7 @@ export const selectWorkplan = (id, data) => {
 export const fetchDriverList = () => async (dispatch, getState) => {
   try {
     dispatch(fetchDriverListStart());
-    const endpoint = 'http://193.122.156.165:8000/api/';
+    const endpoint = 'http://129.213.47.213:8000/api/';
 
     const { data } = await axios.get(endpoint + `fleet/driversNameListing/`);
     dispatch(fetchDriverListSuccess(data?.results));
