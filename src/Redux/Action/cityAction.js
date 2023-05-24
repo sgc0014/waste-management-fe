@@ -117,7 +117,7 @@ export const getCityContacts = (id, page, page_size) => (dispatch) => {
   axios
     .get(
       `city/allContacts/${id}/?` +
-        (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
+      (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
     )
     .then((response) => dispatch(getCityContactsResponse(response.data)));
 };
@@ -152,18 +152,18 @@ const getAllCitiesRequest = () => ({
 
 export const getAllCities =
   (page, page_size, queryString = "", searchString = "") =>
-  (dispatch) => {
-    dispatch(getAllCitiesRequest());
-    const pageNo = (page - 1) * page_size;
-    let baseurl =
-      `/city/allCities/?` +
-      queryString +
-      (searchString ? `&q=${searchString}` : ``) +
-      (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
-    axios
-      .get(baseurl)
-      .then((response) => dispatch(getAllCitiesResponse(response.data)));
-  };
+    (dispatch) => {
+      dispatch(getAllCitiesRequest());
+      const pageNo = (page - 1) * page_size;
+      let baseurl =
+        `/city/allCities/?` +
+        queryString +
+        (searchString ? `&q=${searchString}` : ``) +
+        (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
+      axios
+        .get(baseurl)
+        .then((response) => dispatch(getAllCitiesResponse(response.data)));
+    };
 
 export const getAllCitiesWithLimitedData = () => (dispatch) => {
   axios.get(`city/allCitiesLimited/`).then((response) => {
@@ -173,17 +173,17 @@ export const getAllCitiesWithLimitedData = () => (dispatch) => {
 
 export const getAllCitiesByCustomer =
   (customerIds = []) =>
-  (dispatch) => {
-    dispatch(getAllCitiesRequest());
-    let baseurl = `/city/allCityByCustomer/${customerIds.join(",")}`;
-    axios
-      .get(baseurl)
-      .then((response) => ({ type: GET_ALL_CITIES, payload: response.data }))
-      .catch((error) => ({
-        type: GET_ALL_CITY_REQUEST_FAIL,
-        payload: error.response,
-      }));
-  };
+    (dispatch) => {
+      dispatch(getAllCitiesRequest());
+      let baseurl = `/city/allCityByCustomer/${customerIds.join(",")}`;
+      axios
+        .get(baseurl)
+        .then((response) => ({ type: GET_ALL_CITIES, payload: response.data }))
+        .catch((error) => ({
+          type: GET_ALL_CITY_REQUEST_FAIL,
+          payload: error.response,
+        }));
+    };
 
 export const getAllCitiesResponse = (allCities) => {
   return { type: GET_ALL_CITIES, payload: allCities };
