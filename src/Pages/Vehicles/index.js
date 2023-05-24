@@ -1859,7 +1859,7 @@ function Vehicles() {
                                 </td>
                                 <td>{data?.vehicle_type?.name}</td>
                                 <td>{data?.customer && !!data?.customer.length && data?.customer[0]?.customer_name}</td>
-                                <td>{data?.drivers && !!data?.drivers.length && data?.drivers[0]?.drivers_name}</td>
+                                <td>{data?.drivers && !!data?.drivers.length && data?.drivers.map(el => (`${el?.first_name} ${el?.first_name} ${el?.last_name}`)).join(', ')}</td>
 
                                 {/* <td>
                                   {data.schedule &&
