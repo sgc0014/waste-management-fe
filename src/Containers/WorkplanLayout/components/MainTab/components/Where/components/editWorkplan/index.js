@@ -45,7 +45,7 @@ const Typography2 = styled(Typography, {
 }));
 
 function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavoriteMode }) {
-  const { selectedWorkplan, start_date, name, workplanList, selectedCity, selectedZone, selectedLocation, is_active, drivers, driver, vehicles, vehicle, assignedVechile } = useSelector(state => state.workplanReducer)
+  const { selectedWorkplan, start_date, name, workplanList, selectedCity, selectedZone, selectedLocation,selectedDumpingStation, is_active, drivers, driver, vehicles, vehicle, assignedVechile } = useSelector(state => state.workplanReducer)
 
 
 
@@ -295,6 +295,9 @@ function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavor
               }
               {!!selectedLocation.length &&
                 <RowData title={'Location'} value={selectedLocation.join(',')} img={marker} />
+              }
+              {!!selectedDumpingStation.length &&
+                <RowData title={'Dumping Station'} value={selectedDumpingStation.join(',')} img={marker} />
               }
 
               <RowData title={'Start Date'} img={start} value={selectedWorkplan?.start_date ?? start_date

@@ -105,6 +105,7 @@ function Filter({ expand, toggleExpand,
         stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
         stateIsFlexible={stateIsFlexible} setStateIsFlexible={setStateIsFlexible}
         setStateIsDynamicDate={setStateIsDynamicDate} stateIsDynamicDate={stateIsDynamicDate}
+        newWorkplanMode={newWorkplanMode} setNewWorkplanMode={setNewWorkplanMode}
 
 
       />
@@ -121,6 +122,7 @@ function Filter({ expand, toggleExpand,
 
         stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
         stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
+        newWorkplanMode={newWorkplanMode} setNewWorkplanMode={setNewWorkplanMode}
 
         handleFilter={handleFilter}
 

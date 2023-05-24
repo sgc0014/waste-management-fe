@@ -65,7 +65,7 @@ function Execute({ autoSelect, preSelectedWorkplan }) {
 
   }
   const handleExec = () => {
-    dispatch(executeWorkplanSave(preSelectedWorkplan?.id ?? selectedWorkplan?.id, autoSelect,preSelectedWorkplan, () => {
+    dispatch(executeWorkplanSave(preSelectedWorkplan?.id ?? selectedWorkplan?.id, autoSelect, preSelectedWorkplan, () => {
       toast.success(
         'Workplan executed successfully'
       )
@@ -82,7 +82,7 @@ function Execute({ autoSelect, preSelectedWorkplan }) {
 
       <Button
         onClick={() => handleExec()}
-
+        disabled={!selectedWorkplan}
         sx={{ borderRadius: '20px' }} startIcon={<img src={StarSvg} />} color='primary' variant='contained'  > Execute Now</Button>
 
     </div>
