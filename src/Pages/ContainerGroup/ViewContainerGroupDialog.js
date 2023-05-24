@@ -43,6 +43,8 @@ export const ViewContainerGroupDialog = (props) => {
                   </div>
                 </div>
                 <div className="col-lg-6">
+                </div>
+                <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">
                       {translate("Collection_Cost")}
@@ -69,7 +71,7 @@ export const ViewContainerGroupDialog = (props) => {
                     </div>
                   </div>
                 </div>
-                <div className="col-lg-12">
+                <div className="col-lg-3">
                   <div className="mb-3">
                     <label className="form-label">
                       {translate("Full_Alarm")}
@@ -85,6 +87,30 @@ export const ViewContainerGroupDialog = (props) => {
                       value={props?.singleContainerGroup?.full_alarm}
                       readOnly={true}
                     />
+                  </div>
+                </div>
+                <div className="col-lg-3">
+                  <div className="mb-3">
+                    <label className="form-label">
+                      Empty Alarm
+                      <span className="require-star">*</span>
+                    </label>
+                    <div className="input-container">
+
+                      <input
+                        placeholder=""
+                        name="empty_alarm"
+                        type="number"
+                        min="1"
+                        max="100"
+                        className="form-control"
+                        readOnly=''
+                        value={props?.singleContainerGroup?.empty_alarm}
+
+                      />
+                      <span className="">%</span>
+
+                    </div>
                   </div>
                 </div>
                 <div className="col-lg-12">
@@ -112,6 +138,28 @@ export const ViewContainerGroupDialog = (props) => {
                     </label>
                     <div className="form-floating">
                       <textarea
+                        placeholder="Short Dercription Here (50 words)"
+                        type="text"
+                        name="description"
+                        id=""
+                        rows="5"
+                        className="form-control"
+                        readOnly={true}
+                        value={props?.singleContainerGroup?.description}
+
+                      />
+
+                      <label htmlFor="floatingTextarea2"></label>
+                    </div>
+                  </div>
+                </div>
+                {/* <div className="col-lg-12">
+                  <div className="mb-3">
+                    <label className="form-label">
+                      {translate("Description")}{" "}
+                    </label>
+                    <div className="form-floating">
+                      <textarea
                         placeholder={translate(
                           "Short_Description_Here_(50_words)"
                         )}
@@ -123,7 +171,7 @@ export const ViewContainerGroupDialog = (props) => {
                       <label htmlFor="floatingTextarea2"></label>
                     </div>
                   </div>
-                </div>
+                </div> */}
 
                 <br />
                 <div className="hide-option-preview col-lg-12">
