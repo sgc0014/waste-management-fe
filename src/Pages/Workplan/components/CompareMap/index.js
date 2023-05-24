@@ -358,8 +358,6 @@ export default function Index() {
     selectedDate,
     selectedMeasures,
     stateCluster,
-    vss_plates,
-    plate_event,
     selectedDate: {
       dateFrom
     },
@@ -368,8 +366,13 @@ export default function Index() {
     selectedContainers,
     containersData,
     selectedWorkplan,
-    containerSensorData
+    containerSensorData,
+    executedData,
+    detailed: {
+      detailedWorkplanReport
+    }
   } = useSelector((state) => state.workplanReducer);
+
 
 
   const [mapLoading, setMapLoading] = React.useState(false);
@@ -516,8 +519,23 @@ export default function Index() {
   }
 
   const [search, setSearch] = React.useState('')
+  const [containerData, setContainerData] = React.useState(false)
 
-  console.log('route', route)
+  const onSearch = (e) => {
+    e.preventDefault()
+    const selectedContainer = detailedWorkplanReport && detailedWorkplanReport.find(el => Number(el?.CONTAINER_ID) === Number(search))
+
+    if (selectedContainer) {
+      setContainerData(selectedContainer)
+    } else {
+      setContainerData(false)
+
+    }
+  }
+
+  const checkStatus = containerData ? containerData?.DRIVER_REPORT ? (containerData?.COLLECTED && containerData?.COLLECTED === 'YES') ? 'collected' : 'notCollected' : 'skipped' : 'none'
+
+  console.log('detailedWorkplanReport', detailedWorkplanReport)
   return (
     <Card >
       <Header
@@ -555,10 +573,10 @@ export default function Index() {
               <CircularProgress />
             </Box>
           )}
-          <Box
+          {executedData && <Box
             position={'absolute'}
-            right={6}
-            bottom={8}
+            right={34}
+            bottom={3}
             p={'20px'}
           >
             <Card>
@@ -568,7 +586,7 @@ export default function Index() {
                 display={'flex'}
                 flexDirection={'column'}
               >
-                <Box width={'100%'} pb={'10px'}>
+                {checkStatus !== 'none' ? <Box width={'100%'} pb={'10px'}>
                   <Box display={'flex'} width={'100%'} justifyContent={'space-between'} alignItems={'center'}>
                     <Typography textAlign={'start'}>
                       Collected
@@ -577,7 +595,7 @@ export default function Index() {
                       <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M2.25 13.75C1.8375 13.75 1.4845 13.6033 1.191 13.3097C0.897 13.0157 0.75 12.6625 0.75 12.25V2.5H0V1H3.75V0.25H8.25V1H12V2.5H11.25V12.25C11.25 12.6625 11.1033 13.0157 10.8097 13.3097C10.5157 13.6033 10.1625 13.75 9.75 13.75H2.25ZM9.75 2.5H2.25V12.25H9.75V2.5ZM3.75 10.75H5.25V4H3.75V10.75ZM6.75 10.75H8.25V4H6.75V10.75Z" fill="#41C76D" />
                       </svg>
-                      <Typography>37</Typography>
+                      <Typography>{(checkStatus === 'collected' || containerData?.COLLECTED === 'YES') ? 1 : 0} </Typography>
 
                     </Box>
                   </Box>
@@ -589,7 +607,7 @@ export default function Index() {
                       <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M2.25 13.75C1.8375 13.75 1.4845 13.6033 1.191 13.3097C0.897 13.0157 0.75 12.6625 0.75 12.25V2.5H0V1H3.75V0.25H8.25V1H12V2.5H11.25V12.25C11.25 12.6625 11.1033 13.0157 10.8097 13.3097C10.5157 13.6033 10.1625 13.75 9.75 13.75H2.25ZM9.75 2.5H2.25V12.25H9.75V2.5ZM3.75 10.75H5.25V4H3.75V10.75ZM6.75 10.75H8.25V4H6.75V10.75Z" fill="#EF0C1A" />
                       </svg>
-                      <Typography>01</Typography>
+                      <Typography>{(checkStatus === 'notCollected' || containerData?.COLLECTED === 'NO') ? 1 : 0}</Typography>
 
                     </Box>
                   </Box>
@@ -601,18 +619,62 @@ export default function Index() {
                       <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M2.25 13.75C1.8375 13.75 1.4845 13.6033 1.191 13.3097C0.897 13.0157 0.75 12.6625 0.75 12.25V2.5H0V1H3.75V0.25H8.25V1H12V2.5H11.25V12.25C11.25 12.6625 11.1033 13.0157 10.8097 13.3097C10.5157 13.6033 10.1625 13.75 9.75 13.75H2.25ZM9.75 2.5H2.25V12.25H9.75V2.5ZM3.75 10.75H5.25V4H3.75V10.75ZM6.75 10.75H8.25V4H6.75V10.75Z" fill="#FFC530" />
                       </svg>
-                      <Typography>01</Typography>
+                      <Typography>{(checkStatus === 'skipped') ? 1 : 0}</Typography>
 
                     </Box>
                   </Box>
 
-                </Box>
+                </Box> : <Box width={'100%'} pb={'10px'}>
+                  <Box display={'flex'} width={'100%'} justifyContent={'space-between'} alignItems={'center'}>
+                    <Typography textAlign={'start'}>
+                      Collected
+                    </Typography>
+                    <Box display={'flex'} gap={'10px'} alignItems={'center'}>
+                      <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2.25 13.75C1.8375 13.75 1.4845 13.6033 1.191 13.3097C0.897 13.0157 0.75 12.6625 0.75 12.25V2.5H0V1H3.75V0.25H8.25V1H12V2.5H11.25V12.25C11.25 12.6625 11.1033 13.0157 10.8097 13.3097C10.5157 13.6033 10.1625 13.75 9.75 13.75H2.25ZM9.75 2.5H2.25V12.25H9.75V2.5ZM3.75 10.75H5.25V4H3.75V10.75ZM6.75 10.75H8.25V4H6.75V10.75Z" fill="#41C76D" />
+                      </svg>
+                      <Typography>{executedData?.COLLECTED_COUNT ?? '-'}</Typography>
+
+                    </Box>
+                  </Box>
+                  <Box display={'flex'} width={'100%'} justifyContent={'space-between'} alignItems={'center'}>
+                    <Typography textAlign={'start'}>
+                      Not Collected
+                    </Typography>
+                    <Box display={'flex'} gap={'10px'} alignItems={'center'}>
+                      <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2.25 13.75C1.8375 13.75 1.4845 13.6033 1.191 13.3097C0.897 13.0157 0.75 12.6625 0.75 12.25V2.5H0V1H3.75V0.25H8.25V1H12V2.5H11.25V12.25C11.25 12.6625 11.1033 13.0157 10.8097 13.3097C10.5157 13.6033 10.1625 13.75 9.75 13.75H2.25ZM9.75 2.5H2.25V12.25H9.75V2.5ZM3.75 10.75H5.25V4H3.75V10.75ZM6.75 10.75H8.25V4H6.75V10.75Z" fill="#EF0C1A" />
+                      </svg>
+                      <Typography>{(executedData?.COLLECTED_COUNT && executedData?.TOTAL_CONTAINER_COUNT
+                        ? executedData?.TOTAL_CONTAINER_COUNT - executedData?.COLLECTED_COUNT
+                        : 0
+                      ) ?? '-'}</Typography>
+
+                    </Box>
+                  </Box>
+                  <Box display={'flex'} width={'100%'} justifyContent={'space-between'} alignItems={'center'}>
+                    <Typography textAlign={'start'}>
+                      Skipped
+                    </Typography>
+                    <Box display={'flex'} gap={'10px'} alignItems={'center'}>
+                      <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2.25 13.75C1.8375 13.75 1.4845 13.6033 1.191 13.3097C0.897 13.0157 0.75 12.6625 0.75 12.25V2.5H0V1H3.75V0.25H8.25V1H12V2.5H11.25V12.25C11.25 12.6625 11.1033 13.0157 10.8097 13.3097C10.5157 13.6033 10.1625 13.75 9.75 13.75H2.25ZM9.75 2.5H2.25V12.25H9.75V2.5ZM3.75 10.75H5.25V4H3.75V10.75ZM6.75 10.75H8.25V4H6.75V10.75Z" fill="#FFC530" />
+                      </svg>
+                      <Typography>{(executedData?.REASON_COUNT && executedData?.TOTAL_CONTAINER_COUNT
+                        ? executedData?.TOTAL_CONTAINER_COUNT - executedData?.REASON_COUNT
+                        : 0
+                      ) ?? '-'}</Typography>
+
+                    </Box>
+                  </Box>
+
+                </Box>}
                 <Box p={'15px 0 '} textAlign={'start'}>
                   <Typography fontSize="small" fontWeight={300}>Distance:23km</Typography>
                   <Typography fontSize="small" fontWeight={300}>Duration:01:03:04</Typography>
                 </Box>
 
-                <Box>
+                <Box component={'form'} onSubmit={(e) => onSearch(e)}>
                   <TextField
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
@@ -653,7 +715,7 @@ export default function Index() {
 
               </Box>
             </Card>
-          </Box>
+          </Box>}
 
           {
             routePolygon.map((marker, i) => (

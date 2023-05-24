@@ -504,7 +504,7 @@ const Test = () => {
                           <th>{translate("Container_Group_Name")}</th>
                           <th>{translate("description")}</th>
                           <th>{translate("grouped_Containers")}</th>
-                          <th className="w-2">{translate("Workplan")}</th>
+                          {/* <th className="w-2">{translate("Workplan")}</th> */}
                           <th>{translate("Created_by")}</th>
 
                           <th>{translate("Actions")}</th>
@@ -555,7 +555,7 @@ const Test = () => {
                                   </div>
                                 )}
                               </td>
-                              <td>{item?.work_plan?.title}</td>
+                              {/* <td>{item?.work_plan?.title}</td> */}
                               <td>{item?.created_by?.username}</td>
 
                               <td>
