@@ -348,10 +348,10 @@ export const validateContainerGroupDetails = (containerGroupProps) => {
     return false;
   }
 
-  if (work_plan.length === 0) {
-    toast.error("Please select work plan");
-    return false;
-  }
+  // if (work_plan.length === 0) {
+  //   toast.error("Please select work plan");
+  //   return false;
+  // }
 
 
 
