@@ -19,7 +19,9 @@ import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import { FiChevronRight } from "react-icons/fi";
 import { MdChevronLeft } from "react-icons/md";
-import moment from "moment";
+import styles from "../../Components/CustomMultiSelect/CustomMultiSelect.module.css"
+import closeIcon from "../../assets/images/close.svg";
+
 import {
   getAllVehicleGroups,
   getAllVehicles,
@@ -60,6 +62,7 @@ import { translate } from "./../../helpers/common";
 import { getLimitedDriver } from "../../Redux/Action/driverAction";
 import { AddDriver } from "../Drivers/AddDriver";
 import { CurrencyInput } from "../../Components/Currency";
+import { Divider } from "@mui/material";
 
 let PageSize = 10;
 
@@ -862,8 +865,8 @@ function VehicleGroups() {
                     {ActionType === "add"
                       ? translate("Add_New")
                       : ActionType === "edit"
-                      ? translate("Edit")
-                      : translate("View")}{" "}
+                        ? translate("Edit")
+                        : translate("View")}{" "}
                     {translate("Vehicle_Group")}
                   </Modal.Title>
                 </Modal.Header>
@@ -893,50 +896,85 @@ function VehicleGroups() {
                             "assignCustomer",
                             "customer"
                           ) && (
-                            <>
-                              <Col lg={6}>
-                                <Form.Group className="mb-3" controlId="">
-                                  <Form.Label>
-                                    {translate("Assign_to_Customer")}
-                                    <span className="require-star">*</span>
-                                  </Form.Label>
-                                  <CustomMultiSelect
-                                    options={CustomerOptions}
-                                    displayValue="name"
-                                    selectedValues={VehicleCustomer}
-                                    onSelect={(data) =>
-                                      setVehicleCustomer(data)
-                                    }
-                                    onRemove={(data) =>
-                                      setVehicleCustomer(data)
-                                    }
-                                    disable={ActionType === "view"}
-                                  />
-                                </Form.Group>
-                              </Col>
-                            </>
-                          )}
-                          <Col lg={6}>
-                            <Form.Group
-                              className="mb-3 zone-type-created add-location-field"
-                              controlId=""
-                            >
-                              <Form.Label>
-                                {translate("Add_vehicle(s)")}
-                              </Form.Label>{" "}
-                              <span className="require-star">*</span>{" "}
-                              <CustomMultiSelect
-                                options={VehicleData}
-                                displayValue="vehicle_name"
-                                selectedValues={SelectedVehicle}
-                                onSelect={(data) => setSelectedVehicle(data)}
-                                onRemove={(data) => setSelectedVehicle(data)}
-                                disable={ActionType === "view"}
-                              />
-                            </Form.Group>
-                          </Col>
+                              <>
+                                <Col lg={6}>
+                                  <Form.Group className="mb-3" controlId="">
+                                    <Form.Label>
+                                      {translate("Assign_to_Customer")}
+                                      <span className="require-star">*</span>
+                                    </Form.Label>
+                                    <CustomMultiSelect
+                                      options={CustomerOptions}
+                                      displayValue="name"
+                                      selectedValues={VehicleCustomer}
+                                      onSelect={(data) =>
+                                        setVehicleCustomer(data)
+                                      }
+                                      onRemove={(data) =>
+                                        setVehicleCustomer(data)
+                                      }
+                                      disable={ActionType === "view"}
+                                    />
+                                  </Form.Group>
+                                </Col>
+                              </>
+                            )}
+                          <Row style={{ background: '#F5F8FA', padding: '16px 10px', margin: '0 auto', width: '96%' }}>
+                            <Col lg={6}>
+                              <Form.Group
+                                className="mb-3 zone-type-created add-location-field"
+                                controlId=""
+                              >
+                                <Form.Label>
+                                  {translate("Add_vehicle(s)")}
+                                </Form.Label>{" "}
+                                <span className="require-star">*</span>{" "}
+                                <CustomMultiSelect
+                                  dontShowSelected={true}
+                                  options={VehicleData}
+                                  displayValue="vehicle_name"
+                                  selectedValues={SelectedVehicle}
+                                  placeholder={'Search Vehicles'}
+                                  onSelect={(data) => setSelectedVehicle(data)}
+                                  onRemove={(data) => setSelectedVehicle(data)}
+                                  disable={ActionType === "view"}
+                                />
+                              </Form.Group>
+                            </Col>
+                            <Col lg={6}>
+                              <Form.Group
+                                className="mb-3 zone-type-created add-location-field"
+                                controlId=""
+                              >
+                                <Form.Label>
+                                  {translate("Groupped_Vehicles")}
+                                </Form.Label>{" "}
+                                <CustomMultiSelect
+                                  onlyShowSelected={true}
+                                  options={VehicleData}
+                                  displayValue="vehicle_name"
+                                  selectedValues={SelectedVehicle}
+                                  onSelect={(data) => setSelectedVehicle(data)}
+                                  onRemove={(data) => setSelectedVehicle(data)}
+                                  disable={ActionType === "view"}
+                                />
+
+
+                              </Form.Group>
+                            </Col>
+                          </Row>
+
                         </Row>
                       </div>
+                      <Col lg={12} className="mb-3">
+
+                        <Divider />
+                      </Col>
+                      <Col lg={12}>
+                        <div className="working-schedule-text mt-3">
+                          <p>{translate("WORKING_AREA")}</p>
+                        </div>
+                      </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>{translate("Link_City")}</Form.Label>
@@ -946,12 +984,26 @@ function VehicleGroups() {
                             selectedValues={VehicleCity}
                             onSelect={(data) => setVehicleCity(data)}
                             onRemove={(data) => setVehicleCity(data)}
-                            // disablePreSelectedValues={ActionType === "view"}
-                            // disable={ActionType === "view"}
+                          // disablePreSelectedValues={ActionType === "view"}
+                          // disable={ActionType === "view"}
                           />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>Link Zone</Form.Label>
+                          <CustomMultiSelect
+                            options={Zones}
+                            displayValue="name"
+                            selectedValues={VehicleZone}
+                            onSelect={(data) => setVehicleZone(data)}
+                            onRemove={(data) => setVehicleZone(data)}
+                            // disablePreSelectedValues={ActionType === "view"}
+                            disable={ActionType === "view"}
+                          />
+                        </Form.Group>
+                      </Col>
+                      {/* <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>{translate("Status")}</Form.Label>
                           <Form.Select
@@ -971,8 +1023,8 @@ function VehicleGroups() {
                             </option>
                           </Form.Select>
                         </Form.Group>
-                      </Col>
-                      <Col lg={6}>
+                      </Col> */}
+                      {/* <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>{translate("Link_Object")}</Form.Label>
                           <CustomMultiSelect
@@ -984,8 +1036,8 @@ function VehicleGroups() {
                             disable={ActionType === "view"}
                           />
                         </Form.Group>
-                      </Col>
-                      <Col lg={6}>
+                      </Col> */}
+                      {/* <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
                             {translate("Link_Location_Type")}
@@ -998,7 +1050,7 @@ function VehicleGroups() {
                             onRemove={(data) => setVehicleLocationType(data)}
                           />
                         </Form.Group>
-                      </Col>
+                      </Col> */}
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>{translate("Link_Location")}</Form.Label>
@@ -1011,7 +1063,7 @@ function VehicleGroups() {
                           />
                         </Form.Group>
                       </Col>
-                      <Col lg={6}>
+                      {/* <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>{translate("Hourly_Cost")}</Form.Label>
                           <div className="d-flex">
@@ -1039,8 +1091,8 @@ function VehicleGroups() {
                             </Col>
                           </div>
                         </Form.Group>
-                      </Col>
-                      <Row className="mb-3">
+                      </Col> */}
+                      {/* <Row className="mb-3">
                         <Col lg={6}>
                           <div className="working-schedule-text mt-3">
                             <p>{translate("Driver_Information")}</p>
@@ -1073,7 +1125,7 @@ function VehicleGroups() {
                             </Form.Text>
                           )}
                         </Col>
-                      </Row>
+                      </Row> */}
                       {/* <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>Link Zone</Form.Label>
@@ -1106,7 +1158,7 @@ function VehicleGroups() {
                           </Form.Text>
                         </Form.Group>
                       </Col> */}
-                      <Row className="mb-3">
+                      {/* <Row className="mb-3">
                         <Col lg={6}>
                           <div className="working-schedule-text mt-3">
                             <p>{translate("Schedule_-_Working_Days/_Hours")}</p>
@@ -1127,7 +1179,7 @@ function VehicleGroups() {
                             </Form.Select>
                           </Form.Group>
                         </Col>
-                      </Row>
+                      </Row> */}
                       {/* <Row>
                         <Col lg={7}>
                           <Form.Group className="mb-3 inherit-schedule">
@@ -1139,7 +1191,7 @@ function VehicleGroups() {
                           </Form.Group>
                         </Col>
                       </Row> */}
-                      <Row>
+                      {false && <Row>
                         <Col lg={12}>
                           <div className="schedule-sheet">
                             <Row>
@@ -1418,10 +1470,12 @@ function VehicleGroups() {
                             )}
                           </div>
                         </Col>
-                      </Row>
+                      </Row>}
+
                     </Row>
                   </Form>
                 </Modal.Body>
+
                 <Modal.Footer>
                   <div className="model-footer-left">
                     <Button
@@ -1434,7 +1488,7 @@ function VehicleGroups() {
                   </div>
                   <div className="model-footer-right">
                     {ActionType !== "add" &&
-                    CheckIsItAccessible("delete", "vehiclegroup") ? (
+                      CheckIsItAccessible("delete", "vehiclegroup") ? (
                       <Button
                         className="btn-outline"
                         variant=""
@@ -1530,23 +1584,23 @@ function VehicleGroups() {
                                 "assignCustomer",
                                 "customer"
                               ) && (
-                                <Col lg={12}>
-                                  <Form.Label>
-                                    {translate("Customer(s)")}
-                                  </Form.Label>
-                                  <CustomMultiSelect
-                                    options={CustomersOptions}
-                                    displayValue="name"
-                                    selectedValues={CustomersFilter}
-                                    onSelect={(data) =>
-                                      setCustomersFilter(data)
-                                    }
-                                    onRemove={(data) =>
-                                      setCustomersFilter(data)
-                                    }
-                                  />
-                                </Col>
-                              )}
+                                  <Col lg={12}>
+                                    <Form.Label>
+                                      {translate("Customer(s)")}
+                                    </Form.Label>
+                                    <CustomMultiSelect
+                                      options={CustomersOptions}
+                                      displayValue="name"
+                                      selectedValues={CustomersFilter}
+                                      onSelect={(data) =>
+                                        setCustomersFilter(data)
+                                      }
+                                      onRemove={(data) =>
+                                        setCustomersFilter(data)
+                                      }
+                                    />
+                                  </Col>
+                                )}
                               <Col lg={12}>
                                 <Form.Label>{translate("Cities")}</Form.Label>
                                 <CustomMultiSelect
@@ -1676,12 +1730,12 @@ function VehicleGroups() {
                           />
                         </th>
                         <th>{translate("Group_Name")}</th>
-                        <th>{translate("VehicleData")}</th>
+                        <th>{translate("Vehicles")}</th>
                         {CheckIsItAccessible("assignCustomer", "customer") && (
                           <th>{translate("Customer")}</th>
                         )}
                         {/* <th>Driver</th> */}
-                        <th>{translate("Driver")}</th>
+                        {/* <th>{translate("Driver")}</th> */}
                         <th>{translate("CREATED_BY")}</th>
                         <th>{translate("Action")}</th>
                       </tr>
@@ -1728,18 +1782,18 @@ function VehicleGroups() {
                                 "assignCustomer",
                                 "customer"
                               ) && (
-                                <td>
-                                  <div className="customer-detail">
-                                    {data?.customer.map((custData) => {
-                                      return <p>{custData?.customer_name}</p>;
-                                    })}
-                                  </div>
-                                </td>
-                              )}
+                                  <td>
+                                    <div className="customer-detail">
+                                      {data?.customer.map((custData) => {
+                                        return <p>{custData?.customer_name}</p>;
+                                      })}
+                                    </div>
+                                  </td>
+                                )}
                               {/* <td>
                                 <span className="driver-name">Andrew Thjomaski</span>{" "}
                               </td> */}
-                              <td>
+                              {/* <td>
                                 {data.driver && (
                                   <p
                                     className="date-data"
@@ -1753,7 +1807,7 @@ function VehicleGroups() {
                                     {data?.driver?.email}
                                   </p>
                                 )}
-                              </td>
+                              </td> */}
                               <td>{data?.created_by?.email}</td>
 
                               <td>
@@ -1769,49 +1823,49 @@ function VehicleGroups() {
                                       "view",
                                       "vehiclegroup"
                                     ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() =>
-                                          handleEditViewAction(
-                                            "view",
-                                            data.id,
-                                            data
-                                          )
-                                        }
-                                      >
-                                        {translate("View")}
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() =>
+                                            handleEditViewAction(
+                                              "view",
+                                              data.id,
+                                              data
+                                            )
+                                          }
+                                        >
+                                          {translate("View")}
+                                        </Dropdown.Item>
+                                      )}
                                     {CheckIsItAccessible(
                                       "edit",
                                       "vehiclegroup"
                                     ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() =>
-                                          handleEditViewAction(
-                                            "edit",
-                                            data.id,
-                                            data
-                                          )
-                                        }
-                                      >
-                                        {translate("Edit")}
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() =>
+                                            handleEditViewAction(
+                                              "edit",
+                                              data.id,
+                                              data
+                                            )
+                                          }
+                                        >
+                                          {translate("Edit")}
+                                        </Dropdown.Item>
+                                      )}
                                     {CheckIsItAccessible(
                                       "delete",
                                       "vehiclegroup"
                                     ) && (
-                                      <Dropdown.Item
-                                        href="#"
-                                        onClick={() =>
-                                          handleDeleteAction(data.id)
-                                        }
-                                      >
-                                        {translate("Delete")}
-                                      </Dropdown.Item>
-                                    )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() =>
+                                            handleDeleteAction(data.id)
+                                          }
+                                        >
+                                          {translate("Delete")}
+                                        </Dropdown.Item>
+                                      )}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
