@@ -4,8 +4,8 @@ import { isEmpty } from 'lodash';
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
-import { saveWorkplanSave, setWorkplanAllFilter } from '../../../../../Redux/Action/workplanAction';
-import { ReactComponent as WorkplanBtn } from '../../../../../assets/images/workplanBtn.svg';
+import { saveWorkplanSave, setWorkplanAllFilter } from '@/Redux/Action/workplanAction';
+import { ReactComponent as WorkplanBtn from '@/assets/images/workplanBtn.svg';
 import FavoriteButton from './FavoriteButton';
 
 

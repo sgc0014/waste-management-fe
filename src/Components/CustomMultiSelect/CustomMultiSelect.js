@@ -19,7 +19,7 @@ function useOutsideAlerter(ref, setState) {
     }, [ref]);
 }
 
-const CustomMultiSelect = ({ dontShowSelected = false, onlyShowSelected = false, options = [], selectedValues = [], onSelect = () => { }, onRemove = () => { }, placeholder, displayValue, label, disabled, singleSelect = false }) => {
+const CustomMultiSelect = ({ dontShowSelected = false, onlyShowSelected = false, options = [], selectedValues = [], onSelect = () => { }, onRemove = () => { }, placeholder, displayValue, label, disabled, singleSelect = false, hideSelect = false }) => {
     const [openSelectMenu, setOpenSelectMenu] = useState(false)
     const [searchString, setSearchString] = useState("")
     const menuRef = useRef(null)
@@ -51,15 +51,16 @@ const CustomMultiSelect = ({ dontShowSelected = false, onlyShowSelected = false,
     return (
         <div className={styles.custom_select_box}>
             {/* <Form.Label>{label}</Form.Label> */}
-            {dontShowSelected === false && <div style={onlyShowSelected ? { minHeight: 200, padding: '5px', background: '#fff', border: '1px solid #E9E9ED' } : {}} className={styles.selected_item_list}>
-                {selectedValues && selectedValues?.length > 0 &&
-                    selectedValues?.map((value, key) => {
-                        if (value?.hasOwnProperty(displayValue))
-                            return (<span key={key}>{value[displayValue]} <span className={styles.close_selected_item}><img onClick={() => hanldeRemove(value)} src={closeIcon} alt="close" /></span></span>)
-                    })
-                }
-            </div>}
-            {onlyShowSelected === false && <Form.Control
+            {dontShowSelected === false &&
+                <div style={onlyShowSelected ? { opacity: hideSelect ? 0 : 1, minHeight: 200, padding: '5px', background: '#fff', border: '1px solid #E9E9ED' } : { opacity: hideSelect ? 0 : 1, }} className={styles.selected_item_list}>
+                    {selectedValues && selectedValues?.length > 0 &&
+                        selectedValues?.map((value, key) => {
+                            if (value?.hasOwnProperty(displayValue))
+                                return (<span key={key}>{value[displayValue]} <span className={styles.close_selected_item}><img onClick={() => hanldeRemove(value)} src={closeIcon} alt="close" /></span></span>)
+                        })
+                    }
+                </div>}
+            {(onlyShowSelected === false && hideSelect === false) && <Form.Control
                 className={styles.custom_select_input}
                 style={dontShowSelected ? { background: '#fff', border: '1px solid #E9E9ED' } : {}}
                 type="text"

@@ -30,16 +30,14 @@ function CalendarComponent({ }) {
 
       <ClickAwayListener onClickAway={handleClose}>
 
-        <Popover
-
+        <Popper
           disableEnforceFocus
           open={open}
           anchorEl={anchorEl}
           onClose={handleClose}
-          anchorOrigin={{
-            vertical: 'bottom',
-            horizontal: 'left',
-          }}
+          placement="bottom"
+          transformOrigin='center center'
+          style={{ zIndex: 1300 }}
         >
 
           <Box
@@ -53,7 +51,7 @@ function CalendarComponent({ }) {
 
           </Box>
 
-        </Popover>
+        </Popper>
       </ClickAwayListener>
 
     </div>

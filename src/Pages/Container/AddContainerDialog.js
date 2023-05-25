@@ -824,7 +824,7 @@ export const AddContainerDialog = (props) => {
                   <div className="mb-3">
                     <label className="form-label">
                       {translate("Description")}
-                      <span className="require-star">*</span>
+                      {/* <span className="require-star">*</span> */}
                     </label>
                     <textarea
                       placeholder="Short Dercription Here (50 words)"

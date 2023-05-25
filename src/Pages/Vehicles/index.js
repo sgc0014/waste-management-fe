@@ -111,6 +111,7 @@ function Vehicles() {
   const [LicensePlate, setLicensePlate] = useState("");
   const [VehicleIdentiNumber, setVehicleIdentiNumber] = useState("");
   const [sensorWeightID, setSensorWeightID] = useState("");
+  const [gps_id, setGpsId] = useState("");
   const [ScheduleDataId, setScheduleDataId] = useState("");
   const [VehicleCity, setVehicleCity] = useState([]);
   const [VehicleDriver, setVehicleDriver] = useState([]);
@@ -233,6 +234,7 @@ function Vehicles() {
     setScheduleDataId("");
     setVehicleIdentiNumber("");
     setSensorWeightID("");
+    setGpsId("");
     setLicensePlate("");
     setVehicleName("");
     setScheduleName("");
@@ -266,10 +268,10 @@ function Vehicles() {
       toast.error("Please enter license plate");
       return false;
     }
-    if (sensorWeightID === "") {
-      toast.error("Please enter sensor weight id.");
-      return false;
-    }
+    // if (sensorWeightID === "") {
+    //   toast.error("Please enter sensor weight id.");
+    //   return false;
+    // }
     if (VehicleIdentiNumber === "") {
       toast.error("Please enter Vehicle Identification Number");
       return false;
@@ -373,6 +375,7 @@ function Vehicles() {
     setScheduleDataId("");
     setVehicleIdentiNumber("");
     setSensorWeightID("");
+    setGpsId("");
     setLicensePlate("");
     setVehicleName("");
     setScheduleName("");
@@ -550,6 +553,7 @@ function Vehicles() {
       setVehicleCity(singleVehicle?.link_city);
       setVehicleIdentiNumber(singleVehicle.vehicle_identification_number);
       setSensorWeightID(singleVehicle.sensor_weight_id);
+      setGpsId(singleVehicle.gps_id);
       setLicensePlate(singleVehicle.licence_plate);
       setVehicleName(singleVehicle.vehicle_name);
       setScheduleName(singleVehicle.schedule_name);
@@ -1005,6 +1009,7 @@ function Vehicles() {
                                 <span className="require-star">*</span>{" "}
                               </Form.Label>
                               <CustomMultiSelect
+
                                 options={CustomerOptions}
                                 displayValue="customer_name"
                                 selectedValues={VehicleCustomer}
@@ -1022,6 +1027,13 @@ function Vehicles() {
                           <Form.Label>
                             {translate("Hourly_Cost")}
                           </Form.Label>
+                          <CustomMultiSelect
+                            hideSelect={true}
+                            options={CustomerOptions}
+                            displayValue="customer_name"
+                            selectedValues={VehicleCustomer}
+                          // disablePreSelectedValues={ActionType === "view"}
+                          />
                           <div className="d-flex">
                             <Col lg={6}>
                               <Form.Control
@@ -1051,7 +1063,7 @@ function Vehicles() {
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
                             Sensor Weight ID
-                            <span className="require-star">*</span>{" "}
+                            {/* <span className="require-star">*</span>{" "} */}
                           </Form.Label>
                           <Form.Control
                             type="name"
@@ -1059,6 +1071,22 @@ function Vehicles() {
                             value={sensorWeightID}
                             onChange={(e) =>
                               setSensorWeightID(e.target.value)
+                            }
+                            readOnly={ActionType === "view"}
+                          />
+                        </Form.Group>
+                      </Col>
+                      <Col lg={6}>
+                        <Form.Group className="mb-3" controlId="">
+                          <Form.Label>
+                            GPS ID
+                          </Form.Label>
+                          <Form.Control
+                            type="name"
+                            placeholder=""
+                            value={gps_id}
+                            onChange={(e) =>
+                              setGpsId(e.target.value)
                             }
                             readOnly={ActionType === "view"}
                           />

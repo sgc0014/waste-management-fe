@@ -2,7 +2,7 @@ import { Box, Button, Collapse, FormControlLabel, IconButton, Table, TableBody, 
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import DetailedWorkplan from './DetailedWorkplan'
-import { Search } from '@mui/icons-material';
+import { KeyboardArrowDown, KeyboardArrowUp, Search } from '@mui/icons-material';
 
 
 const StyledTypo = styled((props) => {
@@ -159,6 +159,7 @@ function SummaryWorkpanReport({ detailed, setDetailed }) {
   )
   const handleOpen = () => {
     setDetailed(prev => !prev)
+
   }
 
   return (
@@ -193,12 +194,16 @@ function SummaryWorkpanReport({ detailed, setDetailed }) {
                 >
                   {headCells.map(head => (
                     head?.id === 'actions' ?
-                      <TableCell>
+                      <TableCell sx={{ borderBottom: 'none' }}>
 
                         <Button onClick={handleOpen} color="primary" variant="contained" ><Search /></Button>
+                        {detailed ? <KeyboardArrowDown fontSize={'small'} /> :
+                          <KeyboardArrowUp fontSize={'small'} />
+                        }
+
                       </TableCell>
                       :
-                      <TableCell>
+                      <TableCell sx={{ borderBottom: 'none' }}>
                         <StyledTypo1 >{row[head?.id] ?? '-'}</StyledTypo1></TableCell>
 
                   ))}

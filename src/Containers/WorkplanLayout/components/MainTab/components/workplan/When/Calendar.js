@@ -20,15 +20,15 @@ import { useDispatch, useSelector } from 'react-redux';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick-theme.css';
 import 'slick-carousel/slick/slick.css';
-import { StyledTab, StyledTabs } from '../../../../../../../Components/CustomTabs';
+import { StyledTab, StyledTabs } from '@/Components/CustomTabs';
 import {
   DatePicker,
   LocalizationProvider,
   DateRangePickerDay as PickersDay
-} from '../../../../../../../Components/DatePickers';
-import { AdapterMoment } from '../../../../../../../Components/DatePickers/AdapterMoment';
-import { setWorkplanAllFilter } from '../../../../../../../Redux/Action/workplanAction';
-import { ReactComponent as CalendarTodayIcon } from '../../../../../../../assets/images/calendar.svg';
+} from '@/Components/DatePickers';
+import { AdapterMoment } from '@/Components/DatePickers/AdapterMoment';
+import { setWorkplanAllFilter } from '@/Redux/Action/workplanAction';
+import CalendarTodayIcon from '@/assets/images/calendar.svg';
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
 })(({ theme, open, expand }) => ({
@@ -529,7 +529,9 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                 <Chip
                   onClick={() => {
                     dispatch(setWorkplanAllFilter({
-                      repeat: 'weekly'
+                      repeat: 'weekly',
+                      day_week_month: ['Sunday']
+
                     }))
                   }}
                   sx={{
@@ -542,7 +544,9 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                 <Chip
                   onClick={() => {
                     dispatch(setWorkplanAllFilter({
-                      repeat: 'monthly'
+                      repeat: 'monthly',
+                      day_week_month: ['January']
+
                     }))
                   }}
                   sx={{
@@ -561,7 +565,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                   onChange={handleChangeDay}
                   disablePortal
                   IconComponent={KeyboardArrowDownIcon}
-                  style={{ height: '35px' }}
+                  style={{ height: '35px', zIndex: 1301 }}
 
                 >
                   <MenuItem value={1}>1</MenuItem>

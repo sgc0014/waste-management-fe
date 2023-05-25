@@ -1,9 +1,9 @@
-import { Box, Button, Card, CardContent, FormControl, FormControlLabel, IconButton, LinearProgress, Pagination, PaginationItem, Radio, RadioGroup, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow, Typography, styled } from '@mui/material';
-import React from 'react'
+import { Box, Button, Card, CardContent, Fade, FormControl, FormControlLabel, IconButton, LinearProgress, Pagination, PaginationItem, Radio, RadioGroup, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow, Typography, styled } from '@mui/material';
+import React, { useEffect, useRef } from 'react'
 import ShareIcon from '@mui/icons-material/Share';
 import { useDispatch, useSelector } from 'react-redux';
 import { onGetDetailedWorkplan, onGetSummaryWorkplan } from '../../../../Redux/Action/workplanAction';
-import { Close, Download } from '@mui/icons-material';
+import { Close, Download, KeyboardArrowRight } from '@mui/icons-material';
 import downloadIcon from '../../../../assets/images/editWorkplan/download.svg'
 
 const StyledTypo = styled((props) => {
@@ -35,6 +35,7 @@ const StyledFormControlLabel = styled((props) => {
 
 function DetailedWorkpanReport({ setDetailed }) {
   const dispatch = useDispatch()
+  const tableRef = useRef()
   const { detailed: { detailedWorkplanReport, totalCount }, executedData } = useSelector(state => state.workplanReducer)
 
 
@@ -303,79 +304,103 @@ function DetailedWorkpanReport({ setDetailed }) {
   ]
   )
 
+  useEffect(() => {
+    setTimeout(() => {
+      window.scrollTo(0, document.body.scrollHeight);
+
+    }, 1000);
+
+  }, [])
+
   const handleClose = () => {
     setDetailed(false)
   }
+  const scrollToLeft = () => {
+    tableRef.current.scrollLeft += 900
+  }
 
   return (
-    <Box position={'relative'} borderTop={'1px solid #9BCAFA'}>
+    <Box p={'4px'}>
+
+      <Box position={'relative'} p={'4px 69px 4px 15px'} borderRadius={'11px'} boxShadow={' 0px 10px 35px rgba(56, 71, 109, 0.075)'} border={'1px solid #CED3FF'} overflow={'hidden'}>
 
 
-      <TableContainer>
-        <Box position="absolute" right={0} top={0}>
-          <IconButton onClick={handleClose}>
-            <Close style={{ fill: '#000' }} fontSize={'small'} />
-          </IconButton>
+        <TableContainer sx={{ maxHeight: 440 }} ref={tableRef}>
+          <Box position="absolute" right={0} top={0} zIndex={5}>
+            <IconButton onClick={handleClose}>
+              <Close style={{ fill: '#000' }} fontSize={'small'} />
+            </IconButton>
+          </Box>
+          <Box position="absolute" right={24} top={37} zIndex={5}>
+            <IconButton onClick={scrollToLeft}>
+              <KeyboardArrowRight style={{ fill: '#A1A5B7' }}  />
+            </IconButton>
+
+          </Box>
+
+
+          <Table
+            sx={{ minWidth: 500 }}
+            aria-labelledby="tableTitle"
+            size={'medium'}
+            key={10}
+            stickyHeader
+
+          >
+            <TableHead>
+              <TableRow >
+                {headCells.map(head => (
+                  head?.id === 'WORK_PLAN'
+                    ?
+                    <TableCell style={{ borderBottom: '4px solid #B5B5C3', borderBottomLeftRadius: '3px' }} key={head?.id}><StyledTypo sx={{ whiteSpace: 'nowrap' }}> {head?.label}</StyledTypo></TableCell> :
+                    <TableCell style={{ borderBottom: '1px solid #9BCAFA' }} key={head?.id}><StyledTypo> {head?.label}</StyledTypo></TableCell>
+
+                ))}
+
+
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {detailedWorkplanReport && detailedWorkplanReport.map((row, index) => {
+                return (
+                  <TableRow
+                    hover
+                  >
+                    {headCells.map(head => (
+                      head?.id === 'WORKPLAN_EXECUTED_DATE' ?
+
+                        <TableCell>
+                          <StyledTypo1 >{executedData?.EXECUTION_DATE ?? '-'}</StyledTypo1></TableCell>
+                        :
+                        <TableCell>
+                          <StyledTypo1 >{row[head?.id] ?? '-'}</StyledTypo1></TableCell>
+
+                    ))}
+                  </TableRow>
+                );
+              })}
+
+
+            </TableBody>
+          </Table>
+        </TableContainer>
+        <Box pt={"35px"} pb={"10px"} pr={'10px'} display={'flex'} justifyContent={'space-between'}>
+          <Box>
+
+            <Pagination onChange={handleChange} renderItem={(params) => (
+              <PaginationItem {...params} size='small' />
+            )} color="primary" count={Math.ceil(totalCount / 10)} />
+          </Box>
+          <Box display={'flex'} alignItems={'center'} gap={'20px'}>
+            <Button size='large' variant={'contained'} color="inherit" endIcon={<img src={downloadIcon} />} >Download</Button>
+            <Button size='large' variant={'contained'} color="success" endIcon={<ShareIcon />} >Share</Button>
+          </Box>
+
         </Box>
 
 
-        <Table
-          sx={{ minWidth: 500 }}
-          aria-labelledby="tableTitle"
-          size={'medium'}
-          key={10}
-
-        >
-          <TableHead>
-            <TableRow style={{ borderBottom: '1px solid #9BCAFA' }}>
-              {headCells.map(head => (
-                <TableCell key={head?.id}><StyledTypo> {head?.label}</StyledTypo></TableCell>
-
-              ))}
-
-
-            </TableRow>
-          </TableHead>
-          <TableBody>
-            {detailedWorkplanReport && detailedWorkplanReport.map((row, index) => {
-              return (
-                <TableRow
-                  hover
-                >
-                  {headCells.map(head => (
-                    head?.id === 'WORKPLAN_EXECUTED_DATE' ?
-
-                      <TableCell>
-                        <StyledTypo1 >{executedData?.EXECUTION_DATE ?? '-'}</StyledTypo1></TableCell>
-                      :
-                      <TableCell>
-                        <StyledTypo1 >{row[head?.id] ?? '-'}</StyledTypo1></TableCell>
-
-                  ))}
-                </TableRow>
-              );
-            })}
-
-
-          </TableBody>
-        </Table>
-      </TableContainer>
-      <Box pt={"50px"} pb={"10px"} pr={'10px'} display={'flex'} justifyContent={'space-between'}>
-        <Box>
-
-          <Pagination onChange={handleChange} renderItem={(params) => (
-            <PaginationItem {...params} size='small' />
-          )} color="primary" count={Math.ceil(totalCount / 10)} />
-        </Box>
-        <Box display={'flex'} alignItems={'center'} gap={'20px'}>
-          <Button size='large' variant={'contained'} color="inherit" endIcon={<img src={downloadIcon} />} >Download</Button>
-          <Button size='large' variant={'contained'} color="success" endIcon={<ShareIcon />} >Share</Button>
-        </Box>
 
       </Box>
-
-
-
     </Box>
   )
 }
