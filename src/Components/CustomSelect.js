@@ -22,6 +22,15 @@ const CheckboxLabel = styled((props) => {
   color: '#7E8299',
   textTransform: 'uppercase'
 }));
+const StyledBox = styled((props) => {
+  const { ...other } = props;
+  return <Box {...other} />;
+})(({ theme, }) => ({
+  overflow: 'auto',
+  '&::-webkit-scrollbar': { display: 'none' },
+  msOverflowStyle: 'none',
+  scrollbarWidth: 'none',
+}));
 
 function CustomSelect({
   options,
@@ -60,13 +69,8 @@ function CustomSelect({
         </Box>
 
         <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}`, width: '100%' }} p={1} mb={'10px'} borderRadius={'7px'} >
-          <Box
-            style={{
-              overflow: 'auto',
-              '&::-webkit-scrollbar': { display: 'none' },
-              msOverflowStyle: 'none',
-              scrollbarWidth: 'none',
-            }}
+          <StyledBox
+
             display={'flex'} alignItems={'center'} gap={'7px'} maxWidth={'68%'} >
 
             {selected.map(head => (
@@ -84,7 +88,7 @@ function CustomSelect({
               </Box>
 
             ))}
-          </Box>
+          </StyledBox>
 
 
           {selected && selected.length > 2 &&
