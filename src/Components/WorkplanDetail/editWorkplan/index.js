@@ -55,7 +55,7 @@ const Typography1 = styled(Typography, {
 const Typography2 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== 'isFavorite'
 })(({ theme, isFavorite }) => ({
-  fontSize: '12px',
+  fontSize: '14px',
   fontWeight: 400,
 
 }));
@@ -81,7 +81,7 @@ function EditWorkplan() {
           // "'Sunday'" => 'Sunday'
           return el.replace(/^'|'$/g, "");
 
-        }) : ['Sunday']
+        }) : []
       dispatch(setWorkplanAllFilter({
         selectedCity: (selectedWorkplan?.city_list ? selectedWorkplan?.city_list.split(',') : []) ?? [],
         selectedZone: (selectedWorkplan?.zone_list
@@ -99,7 +99,7 @@ function EditWorkplan() {
         },
         "repeat": selectedWorkplan?.repeat ?? 'daily',
         "period": selectedWorkplan?.period ?? 3,
-        "day_week_month": finalDayWeekMonth ?? ['Sunday'],
+        "day_week_month": finalDayWeekMonth ?? [],
         "containers_quote": (selectedWorkplan?.containers_quote ? Number(selectedWorkplan?.containers_quote) : 0) ?? 0,
         "name": selectedWorkplan?.name ?? 'Workplan ' + workplanList.length,
         "type": selectedWorkplan?.type ?? "container",
@@ -205,9 +205,9 @@ function EditWorkplan() {
       <Box mb={'10px'} display={'flex'} alignItems="center" gap={'12px'}>
         <img src={img ?? StarSvg} alt={'logo'} />
 
-        <Box display={'flex'} flexWrap={'wrap'} alignItems="center" gap={'2px'}>
+        <Box display={'flex'} flexWrap={'wrap'} alignItems="center" gap={'4px'}>
 
-          <Typography2 fontSize={'12px'}>{title}
+          <Typography2 fontSize={'14px'}>{title}
           </Typography2>
           <Typography2 sx={{ fontWeight: 500 }}>{value ?? '-'}</Typography2>
         </Box>
@@ -263,9 +263,9 @@ function EditWorkplan() {
               <ArrowBackIosNewIcon sx={{ width: '16px' }} fontSize='small' />
             </IconButton>
             <>
-              <Typography  >
-                Preview Workplan
-                <Typography color="primary" >
+              <Typography fontSize={'24px'} >
+                Workplan{' '}
+                <Typography component={'span'} fontSize={'24px'} color="primary" >
                   {name ?? 'Workplan'}
                 </Typography>
               </Typography>
@@ -282,6 +282,7 @@ function EditWorkplan() {
 
 
           <Box textAlign={'left'} p={'10px'}>
+            <Box mb={'5px'}><Typography fontSize={'14px'} color="grey">PREVIEW</Typography></Box>
             <Box>
               {!!selectedCity.length &&
                 <RowData title={'City'} value={selectedCity.join(',')} img={marker} />
@@ -348,8 +349,7 @@ function EditWorkplan() {
         sx={{
           borderRight: '1px solid #EBEBEB',
           paddingRight: '15px',
-          maxHeight: '500px',
-          overflow: 'auto'
+
         }}
       >
 
@@ -364,8 +364,7 @@ function EditWorkplan() {
         sx={{
           borderRight: '1px solid #EBEBEB',
           paddingRight: '15px',
-          maxHeight: '500px',
-          overflow: 'auto'
+
         }}
       >
 
@@ -380,8 +379,7 @@ function EditWorkplan() {
         sx={{
           borderRight: '1px solid #EBEBEB',
           paddingRight: '15px',
-          maxHeight: '500px',
-          overflow: 'auto'
+
         }}
       >
 
@@ -492,36 +490,41 @@ export const Where = () => {
 
   }
   return (
-    <Box p={'20px'}>
+    <Box p={'20px'} >
       <Box>
         <CustomAccordion value={'where'} title={'Where'} />
 
       </Box>
+      <Box sx={{
+        maxHeight: '450px',
+        overflow: 'auto'
+      }}>
 
-      <Box mt={'10px'}>
+        <Box mt={'21px'} >
 
-        <CustomSelect title={'Cities'} selected={selectedCity} options={destinations} handleClickRemove={(head) => handleClickRemoveCity(head, 'city')} handleClickOption={(data) => handleClickCity(data, 'city')} />
+          <CustomSelect title={'Cities'} selected={selectedCity} options={destinations} handleClickRemove={(head) => handleClickRemoveCity(head, 'city')} handleClickOption={(data) => handleClickCity(data, 'city')} />
 
-      </Box>
-      <Box mt={'10px'}>
-        <CustomSelect title={'Zones'} selected={selectedZone} options={zones} handleClickRemove={(head) => handleClickRemoveCity(head, 'zone')} handleClickOption={(data) => handleClickCity(data, 'zone')} />
-
-
-      </Box>
-      <Box mt={'10px'}>
-        <CustomSelect title={'Location'} selected={selectedLocation} options={locations} handleClickRemove={(head) => handleClickRemoveCity(head, 'location')} handleClickOption={(data) => handleClickCity(data, 'location')} />
-
-
-
-      </Box>
-      <Box mt={'10px'}>
-
-        <Box display={'flex'} alignItems={'center'} gap={'14px'}>
-          <CustomSelect limit={8} title={'Dumping Station'} selected={selectedDumpingStation} options={dumpingStations} handleClickRemove={(head) => handleClickRemoveCity(head, 'dumping_station')} handleClickOption={(data) => handleClickCity(data, 'dumping_station')} />
+        </Box>
+        <Box mt={'21px'}>
+          <CustomSelect title={'Zones'} selected={selectedZone} options={zones} handleClickRemove={(head) => handleClickRemoveCity(head, 'zone')} handleClickOption={(data) => handleClickCity(data, 'zone')} />
 
 
         </Box>
+        <Box mt={'21px'}>
+          <CustomSelect title={'Location'} selected={selectedLocation} options={locations} handleClickRemove={(head) => handleClickRemoveCity(head, 'location')} handleClickOption={(data) => handleClickCity(data, 'location')} />
 
+
+
+        </Box>
+        <Box mt={'21px'}>
+
+          <Box display={'flex'} alignItems={'center'} gap={'14px'}>
+            <CustomSelect limit={8} title={'Dumping Station'} selected={selectedDumpingStation} options={dumpingStations} handleClickRemove={(head) => handleClickRemoveCity(head, 'dumping_station')} handleClickOption={(data) => handleClickCity(data, 'dumping_station')} />
+
+
+          </Box>
+
+        </Box>
       </Box>
 
 
@@ -545,7 +548,10 @@ export const When = () => {
 
       </Box>
 
-      <Box mt={'10px'}>
+      <Box mt={'21px'} sx={{
+        maxHeight: '450px',
+        overflow: 'auto'
+      }}>
         <Typography variant='subtitle2'>Working Period</Typography>
         <Box display={'flex'} alignItems={'center'} flexWrap={'wrap'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
           <Box>
@@ -641,7 +647,10 @@ export const What = () => {
       </Box>
 
 
-      <Box mt={'10px'}>
+      <Box mt={'21px'} sx={{
+        maxHeight: '450px',
+        overflow: 'auto'
+      }}>
 
         <Typography variant='subtitle2'>SOURCE</Typography>
         {type !== 'container' ?
@@ -663,10 +672,10 @@ export const What = () => {
           </Box>
         }
 
-        <Box>
+        <Box mt={'21px'}>
           <Typography variant='subtitle2'>QUANTITY</Typography>
           {type !== 'container' ?
-            <Box mt={'10px'}>
+            <Box mt={'21px'}>
               <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
                 <Typography>
                   <span>Bins:</span><Typography component={'span'} variant='subtitle2' fontWeight={'300'}>{' '}{bins_quote}</Typography>
@@ -722,7 +731,7 @@ export const What = () => {
               </Box>
             </Box>
             :
-            <Box mt={'10px'}>
+            <Box mt={'21px'}>
               {console.log('containers_quote', containers_quote, containers.length)}
               <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
                 <Typography>
@@ -782,13 +791,13 @@ export const What = () => {
 
         </Box>
         <Box>
-          <Box>
+          <Box mt={'21px'}>
             <Typography variant='subtitle2'>Threshold</Typography>
 
             <CustomSelect nestedOptions title={'Collection Cause'} selected={container_alarm} options={containerAlarmsOptions} handleClickRemove={(head) => handleClickRemoveCity(head, 'container_alarm')} handleClickOption={(data) => handleClickCity(data, 'container_alarm')} />
           </Box>
         </Box>
-        <Box>
+        <Box mt={'21px'}>
           <Typography variant='subtitle2'>Logic</Typography>
           <Box mt={'10px'}>
             <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
