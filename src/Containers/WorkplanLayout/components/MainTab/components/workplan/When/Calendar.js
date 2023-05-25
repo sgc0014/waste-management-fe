@@ -529,7 +529,9 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                 <Chip
                   onClick={() => {
                     dispatch(setWorkplanAllFilter({
-                      repeat: 'weekly'
+                      repeat: 'weekly',
+                      day_week_month: ['Sunday']
+
                     }))
                   }}
                   sx={{
@@ -542,7 +544,9 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                 <Chip
                   onClick={() => {
                     dispatch(setWorkplanAllFilter({
-                      repeat: 'monthly'
+                      repeat: 'monthly',
+                      day_week_month: ['January']
+
                     }))
                   }}
                   sx={{
@@ -561,7 +565,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                   onChange={handleChangeDay}
                   disablePortal
                   IconComponent={KeyboardArrowDownIcon}
-                  style={{ height: '35px' }}
+                  style={{ height: '35px', zIndex: 1301 }}
 
                 >
                   <MenuItem value={1}>1</MenuItem>

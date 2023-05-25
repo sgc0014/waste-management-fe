@@ -42,10 +42,10 @@ function CustomSelect({
   console.log('previewMode', title, previewMode, typeOptions)
 
   return (
-    <div style={{ width: '100%' }}>
+    <div style={{ width: '100%', marginTop: '10px', marginBottom: '21px' }}>
       <Box>
         <Box display={'flex'} alignItems={'center'} >
-          <Typography sx={{ color: 'black' }} fontSize={'medium'}>
+          <Typography sx={{ color: 'black' }} fontSize={'14px'}>
 
             {title ?? 'City'} <span style={{ fontSize: '12px' }}>{`(${selected ? selected.length : '0'} Selected)`}</span>
           </Typography>
@@ -60,9 +60,17 @@ function CustomSelect({
         </Box>
 
         <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}`, width: '100%' }} p={1} mb={'10px'} borderRadius={'7px'} >
-          <Box display={'flex'} alignItems={'center'} gap={'7px'}>
-            {selected?.slice(0, limit).map(head => (
-              <Box maxWidth={'78px'} overflow={'hidden'} textOverflow={'ellipsis'} display={'flex'} alignItems={'center'} gap={'20px'} sx={{ background: theme => theme.palette.grey10.main, padding: '3px 10px' }} >
+          <Box
+            style={{
+              overflow: 'auto',
+              '&::-webkit-scrollbar': { display: 'none' },
+              msOverflowStyle: 'none',
+              scrollbarWidth: 'none',
+            }}
+            display={'flex'} alignItems={'center'} gap={'7px'} maxWidth={'68%'} >
+
+            {selected.map(head => (
+              <Box minWidth={'78px'} maxWidth={'78px'} overflow={'hidden'} textOverflow={'ellipsis'} display={'inline-flex'} alignItems={'center'} gap={'20px'} sx={{ background: theme => theme.palette.grey10.main, padding: '3px 10px' }} >
                 <Tooltip title={head}>
                   <Box>
                     <Typography fontSize={'small'} sx={{ color: theme => theme.palette.grey4.main }}>{head?.slice(0, 4)}{head.length > 4 ? '...' : ''}</Typography>
@@ -79,7 +87,7 @@ function CustomSelect({
           </Box>
 
 
-          {selected && selected.length > 3 &&
+          {selected && selected.length > 2 &&
             <Box >
 
               <ShowMore previewMode={previewMode} selected={selected} handleClickRemove={handleClickRemove} />

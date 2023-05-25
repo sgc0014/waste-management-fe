@@ -268,10 +268,10 @@ function Vehicles() {
       toast.error("Please enter license plate");
       return false;
     }
-    if (sensorWeightID === "") {
-      toast.error("Please enter sensor weight id.");
-      return false;
-    }
+    // if (sensorWeightID === "") {
+    //   toast.error("Please enter sensor weight id.");
+    //   return false;
+    // }
     if (VehicleIdentiNumber === "") {
       toast.error("Please enter Vehicle Identification Number");
       return false;
@@ -1063,7 +1063,7 @@ function Vehicles() {
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
                             Sensor Weight ID
-                            <span className="require-star">*</span>{" "}
+                            {/* <span className="require-star">*</span>{" "} */}
                           </Form.Label>
                           <Form.Control
                             type="name"
