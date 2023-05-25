@@ -60,7 +60,7 @@ const Typography2 = styled(Typography, {
 
 }));
 
-function EditWorkplan() {
+function EditWorkplan({onClose}) {
   const { start_date, name, workplanList, selectedCity, selectedZone, selectedLocation } = useSelector(state => state.workplanReducer)
   const { selectedWorkplan, } = useSelector(state => state.mapReducer)
 
@@ -129,7 +129,8 @@ function EditWorkplan() {
   const quitEditMode = () => {
     dispatch(resetWorkplanFilter())
     dispatch(setWorkplanAllFilter({
-      selectedWorkplan: null
+      selectedWorkplan: null,
+      showWorkplanRoute: null
     }))
 
 
@@ -258,7 +259,7 @@ function EditWorkplan() {
 
         <Box maxWidth={'1140px'} margin={'0 auto'}>
           <Box mt={'48px'} cursor={'pointer'} display={'flex'} alignItems={'flex-start'}  >
-            <IconButton disableRipple onClick={quitEditMode}>
+            <IconButton disableRipple onClick={onClose}>
 
               <ArrowBackIosNewIcon sx={{ width: '16px' }} fontSize='small' />
             </IconButton>
