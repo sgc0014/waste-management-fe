@@ -18,6 +18,12 @@ app.get("*", function (req, res) {
     res.sendFile(path.join(DIST_DIR, "index.html"));
 });
 
+app.get("*.js", function (req, res, next) {
+    req.url = req.url + ".gz";
+    res.set("Content-Encoding", "gzip");
+    next();
+  }); 
+
 // Start the server
 app.listen(PORT, () => {
     console.log(`Server is running on port ${PORT}`);
