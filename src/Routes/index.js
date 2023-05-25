@@ -9,6 +9,51 @@ import { fetchDefaultData as fetchWorkplanDefaultData } from '../Redux/Action/wo
 import { onFetchDriverContainer } from '../Redux/Action/workplanDriverAction';
 
 import Dashboard from "../Pages/Dashboard1.1"
+
+
+
+import AdminContract from '../Pages/AdminDashboard/contract';
+import CustomFields from '../Pages/AdminDashboard/customfields';
+import General from '../Pages/AdminDashboard/general';
+import Setup from '../Pages/AdminDashboard/setup';
+import SLA from '../Pages/AdminDashboard/sla';
+import Bins from '../Pages/Bins';
+import Cities from '../Pages/Cities';
+import Contracts from '../Pages/Contracts';
+import Customers from '../Pages/Customers';
+import Customertypes from '../Pages/Customertypes';
+import MapDashboard from '../Pages/MapFilter';
+import Drivers from '../Pages/Drivers';
+import Location from '../Pages/Location';
+import LocationTypeGroup from '../Pages/LocationTypeGroup';
+import LocationTypes from '../Pages/LocationTypes';
+import Login from '../Pages/Login';
+import Objects from '../Pages/Objects';
+import ObjectsProperties from '../Pages/Objects/ObjectsProperties';
+import ObjectsTypes from '../Pages/Objects/ObjectsTypes';
+import Places from '../Pages/Places';
+import Register from '../Pages/Register';
+import Reports from '../Pages/Reports';
+import Roles from '../Pages/Roles';
+import UserVerify from '../Pages/UserVerify';
+import Users from '../Pages/Users';
+import GeneralSettings from '../Pages/Users/generalSettings';
+import Profile from '../Pages/Users/profile';
+import UserDetails from '../Pages/Users/userdetails';
+import VehicleGroups from '../Pages/VehicleGroups';
+import Vehicles from '../Pages/Vehicles';
+import ZoneGroups from '../Pages/ZoneGroups';
+import ZoneTypes from '../Pages/ZoneTypes';
+import Zones from '../Pages/Zones';
+import Workplan from '../Pages/Workplan';
+import Container from "../Pages/Container";
+import ContainerGroup from "../Pages/ContainerGroup";
+import ContainerType from "../Pages/ContainerType";
+import DriverLogin from '../Pages/DriverLogin';
+import DriverDashboard from '../Pages/DriverDashboard';
+
+import SetPassword from "../Pages/Users/SetPassword";
+
 import useSetFilterFromQuery from '../hooks/useSetFilterFromQuery';
 import { PrivateRoute } from './PrivateRoutes';
 import { PublicRoute } from './PublicRoutes';
@@ -46,50 +91,6 @@ import "../Css/ZoneTypes.css";
 import "../Css/container.css";
 
 
-
-
-const AdminContract = loadable(() => import('../Pages/AdminDashboard/contract'));
-const CustomFields = loadable(() => import('../Pages/AdminDashboard/customfields'));
-const General = loadable(() => import('../Pages/AdminDashboard/general'));
-const Setup = loadable(() => import('../Pages/AdminDashboard/setup'));
-const SLA = loadable(() => import('../Pages/AdminDashboard/sla'));
-const Bins = loadable(() => import('../Pages/Bins'));
-const Cities = loadable(() => import('../Pages/Cities'));
-const Contracts = loadable(() => import('../Pages/Contracts'));
-const Customers = loadable(() => import('../Pages/Customers'));
-const Customertypes = loadable(() => import('../Pages/Customertypes'));
-const MapDashboard = loadable(() => import('../Pages/MapFilter'));
-const Drivers = loadable(() => import('../Pages/Drivers'));
-const Location = loadable(() => import('../Pages/Location'));
-const LocationTypeGroup = loadable(() => import('../Pages/LocationTypeGroup'));
-const LocationTypes = loadable(() => import('../Pages/LocationTypes'));
-const Login = loadable(() => import('../Pages/Login'));
-const Objects = loadable(() => import('../Pages/Objects'));
-const ObjectsProperties = loadable(() => import('../Pages/Objects/ObjectsProperties'));
-const ObjectsTypes = loadable(() => import('../Pages/Objects/ObjectsTypes'));
-const Places = loadable(() => import('../Pages/Places'));
-const Register = loadable(() => import('../Pages/Register'));
-const Reports = loadable(() => import('../Pages/Reports'));
-const Roles = loadable(() => import('../Pages/Roles'));
-const UserVerify = loadable(() => import('../Pages/UserVerify'));
-const Users = loadable(() => import('../Pages/Users'));
-const GeneralSettings = loadable(() => import('../Pages/Users/generalSettings'));
-const Profile = loadable(() => import('../Pages/Users/profile'));
-const UserDetails = loadable(() => import('../Pages/Users/userdetails'));
-const VehicleGroups = loadable(() => import('../Pages/VehicleGroups'));
-const Vehicles = loadable(() => import('../Pages/Vehicles'));
-const ZoneGroups = loadable(() => import('../Pages/ZoneGroups'));
-const ZoneTypes = loadable(() => import('../Pages/ZoneTypes'));
-const Zones = loadable(() => import('../Pages/Zones'));
-const Workplan = loadable(() => import('../Pages/Workplan'));
-const Container = loadable(() => import("../Pages/Container"));
-const ContainerGroup = loadable(() => import("../Pages/ContainerGroup"));
-const ContainerType = loadable(() => import("../Pages/ContainerType"));
-const DriverLogin = loadable(() => import('../Pages/DriverLogin'));
-const DriverDashboard = loadable(() => import('../Pages/DriverDashboard'));
-
-
-const SetPassword = loadable(() => import("../Pages/Users/SetPassword"));
 
 
 export default function RoutesWrapper() {

@@ -20,15 +20,15 @@ import { useDispatch, useSelector } from 'react-redux';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick-theme.css';
 import 'slick-carousel/slick/slick.css';
-import { StyledTab, StyledTabs } from '../../../../../../../Components/CustomTabs';
+import { StyledTab, StyledTabs } from '@/Components/CustomTabs';
 import {
   DatePicker,
   LocalizationProvider,
   DateRangePickerDay as PickersDay
-} from '../../../../../../../Components/DatePickers';
-import { AdapterMoment } from '../../../../../../../Components/DatePickers/AdapterMoment';
-import { setWorkplanAllFilter } from '../../../../../../../Redux/Action/workplanAction';
-import { ReactComponent as CalendarTodayIcon } from '../../../../../../../assets/images/calendar.svg';
+} from '@/Components/DatePickers';
+import { AdapterMoment } from '@/Components/DatePickers/AdapterMoment';
+import { setWorkplanAllFilter } from '@/Redux/Action/workplanAction';
+import CalendarTodayIcon from '@/assets/images/calendar.svg';
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
 })(({ theme, open, expand }) => ({
