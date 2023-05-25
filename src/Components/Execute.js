@@ -65,24 +65,26 @@ function Execute({ autoSelect, preSelectedWorkplan }) {
 
   }
   const handleExec = () => {
-    dispatch(executeWorkplanSave(preSelectedWorkplan?.id ?? selectedWorkplan?.id, autoSelect, preSelectedWorkplan, () => {
-      toast.success(
-        'Workplan executed successfully'
-      )
-      setOpenFavModal(false)
+    dispatch(saveWorkplanSave(preSelectedWorkplan ? preSelectedWorkplan : null, (data) => {
+      dispatch(executeWorkplanSave(preSelectedWorkplan?.id ?? selectedWorkplan?.id, autoSelect, preSelectedWorkplan, () => {
+        toast.success(
+          'Workplan executed successfully'
+        )
+        setOpenFavModal(false)
 
 
+      }))
     }))
+
   }
 
 
   return (
     <div>
       <SaveWorkplanModal handleSaveWorkplan={handleClickSaveAndExecute} open={openFavModal} setOpen={setOpenFavModal} />
-
       <Button
         onClick={() => handleExec()}
-        disabled={!selectedWorkplan}
+        disabled={!selectedWorkplan && !preSelectedWorkplan}
         sx={{ borderRadius: '20px' }} startIcon={<img src={StarSvg} />} color='primary' variant='contained'  > Execute Now</Button>
 
     </div>
