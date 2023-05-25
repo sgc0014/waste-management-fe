@@ -194,6 +194,8 @@ function LocationTypes() {
     }
   };
 
+  const roles = ['admin', 'serviceProvider', 'serviceProviderAdmin'];
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -497,46 +499,50 @@ function LocationTypes() {
                                           {translate('View')}
                                         </Dropdown.Item>
                                       )}
-                                      {AuthData?.user_id ===
-                                        data.created_by.id &&
-                                        CheckIsItAccessible(
-                                          'change',
-                                          'locationtype'
-                                        ) && (
-                                          <Dropdown.Item
-                                            href="#"
-                                            onClick={() => {
-                                              setLocationTypeDetailsForEdit(
-                                                data
-                                              );
-                                              setVisibilityEditLocationTypeModal(
-                                                true
-                                              );
-                                            }}
-                                          >
-                                            {translate('Edit')}
-                                          </Dropdown.Item>
-                                        )}
-                                      {AuthData?.user_id ===
-                                        data.created_by.id &&
+                                      {CheckIsItAccessible(
+                                        'change',
+                                        'locationtype'
+                                      ) && (
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            setLocationTypeDetailsForEdit(data);
+                                            setVisibilityEditLocationTypeModal(
+                                              true
+                                            );
+                                          }}
+                                        >
+                                          {translate('Edit')}
+                                        </Dropdown.Item>
+                                      )}
+                                      {(roles.indexOf(AuthData?.role) !== -1 &&
                                         CheckIsItAccessible(
                                           'delete',
-                                          'locationtype'
-                                        ) && (
-                                          <Dropdown.Item
-                                            href="#"
-                                            onClick={() => {
-                                              setVisibilityDeleteLocationTypeModal(
-                                                true
-                                              );
-                                              setLocationTypeDetailsForDelete(
-                                                data
-                                              );
-                                            }}
-                                          >
-                                            {translate('Delete')}
-                                          </Dropdown.Item>
-                                        )}
+                                          'location'
+                                        )) ||
+                                      (AuthData?.role === 'customer' &&
+                                        AuthData?.user_id ===
+                                          data?.created_by?.id &&
+                                        CheckIsItAccessible(
+                                          'delete',
+                                          'location'
+                                        )) ? (
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            setVisibilityDeleteLocationTypeModal(
+                                              true
+                                            );
+                                            setLocationTypeDetailsForDelete(
+                                              data
+                                            );
+                                          }}
+                                        >
+                                          {translate('Delete')}
+                                        </Dropdown.Item>
+                                      ) : (
+                                        ''
+                                      )}
                                     </Dropdown.Menu>
                                   </Dropdown>
                                 </td>

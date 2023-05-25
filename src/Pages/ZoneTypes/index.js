@@ -396,6 +396,8 @@ function Zones() {
     setCurrentPage(page);
   }, [page]);
 
+  const roles = ['admin', 'serviceProvider', 'serviceProviderAdmin'];
+
   return (
     <LayoutContainer>
       <div className="dashboard-view">
@@ -557,40 +559,43 @@ function Zones() {
                                           {translate('View')}
                                         </Dropdown.Item>
                                       )}
-                                      {AuthData?.user_id ===
-                                        data.created_by.id &&
-                                        CheckIsItAccessible(
-                                          'change',
-                                          'zonetype'
-                                        ) && (
-                                          <Dropdown.Item
-                                            href="#"
-                                            onClick={() => {
-                                              handleLocationEdit(
-                                                data.id,
-                                                'Edit'
-                                              );
-                                            }}
-                                          >
-                                            {translate('Edit')}
-                                          </Dropdown.Item>
-                                        )}
-                                      {AuthData?.user_id ===
-                                        data.created_by.id &&
+                                      {CheckIsItAccessible(
+                                        'change',
+                                        'zonetype'
+                                      ) && (
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            handleLocationEdit(data.id, 'Edit');
+                                          }}
+                                        >
+                                          {translate('Edit')}
+                                        </Dropdown.Item>
+                                      )}
+                                      {(roles.indexOf(AuthData?.role) !== -1 &&
                                         CheckIsItAccessible(
                                           'delete',
-                                          'zonetype'
-                                        ) && (
-                                          <Dropdown.Item
-                                            href="#"
-                                            onClick={() => {
-                                              handleLocationTypeDelete(data.id);
-                                            }}
-                                            // onClick={setshowDeleteModal}
-                                          >
-                                            {translate('Delete')}
-                                          </Dropdown.Item>
-                                        )}
+                                          'location'
+                                        )) ||
+                                      (AuthData?.role === 'customer' &&
+                                        AuthData?.user_id ===
+                                          data?.created_by?.id &&
+                                        CheckIsItAccessible(
+                                          'delete',
+                                          'location'
+                                        )) ? (
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() => {
+                                            handleLocationTypeDelete(data.id);
+                                          }}
+                                          // onClick={setshowDeleteModal}
+                                        >
+                                          {translate('Delete')}
+                                        </Dropdown.Item>
+                                      ) : (
+                                        ''
+                                      )}
                                     </Dropdown.Menu>
                                   </Dropdown>
                                 </td>

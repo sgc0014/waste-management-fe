@@ -21,6 +21,7 @@ import SourceComponent from './components/Source'
 import Wrapper from '../Wrapper'
 import { useDispatch, useSelector } from 'react-redux'
 import { setWorkplanAllFilter } from '../../../../../../../Redux/Action/workplanAction'
+import { setAllFilter } from '../../../../../../../Redux/Action/mapAction'
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: prop => prop !== 'open'
@@ -55,7 +56,7 @@ function What({
   setSelectedMeasure,
   stateGroupBy,
   setStateGroupBy,
-
+  newWorkplanMode,
   selectedVechile,
   setSelectedVechile
 }) {
@@ -77,10 +78,10 @@ function What({
         previewWorkplan: false
       }))
     } else {
-      dispatch(setWorkplanAllFilter({
-        showWorkplanRoute: false,
-        previewWorkplan: true
-      }))
+      // dispatch(setWorkplanAllFilter({
+      //   showWorkplanRoute: false,
+      //   previewWorkplan: true
+      // }))
     }
     setActiveTab(null)
     toggleExpand()
@@ -92,8 +93,12 @@ function What({
       selectedWorkplan: null,
       previewWorkplan: false
     }))
+    dispatch(setAllFilter({
+      resetMap: true,
+
+    }))
     handleReset()
-    toggleExpand()
+    // toggleExpand()
     setActiveTab(null)
 
 
@@ -166,6 +171,7 @@ function What({
                   }}
                   variant='contained'
                   onClick={handleShow}
+                  disabled={newWorkplanMode}
                 >
                   <img src={charger} alt='charger' />
                   <Typography variant={'subtitle1'} sx={{ marginLeft: '6px' }}>

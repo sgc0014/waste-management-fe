@@ -16,6 +16,7 @@ import AddIcon from '@mui/icons-material/Add';
 import FavoriteButton from './components/FavoriteButton'
 import Assign from '../../../../Components/Assign'
 import { toast } from 'react-toastify'
+import Execute from '../../../../Components/Execute'
 
 function Preview() {
   const { start_date } = useSelector(state => state.workplanReducer)
@@ -129,7 +130,7 @@ export const Where = () => {
 
 
         </Box>
-        
+
       </Box>
       <Box mt={'10px'}>
 
@@ -195,7 +196,8 @@ export const What = () => {
   const { selectedWorkplan, selectedVechile, selectedContainers, vechiles, containers, type, containers_quote, bins_quote, bestRoute, lifts_quote, container_alarm, containerAlarmsOptions,
     is_active,
     assignedVechile,
-    drivers
+    drivers,
+    vehicles
   } = useSelector(state => state.workplanReducer)
 
   const [openFavModal, setOpenFavModal] = React.useState(false);
@@ -236,7 +238,8 @@ export const What = () => {
       }))
     } else if (type === 'container_alarm') {
       dispatch(setWorkplanAllFilter({
-        container_alarm: [],
+        container_alarm: container_alarm.filter(el => el !== selectedData),
+
       }))
     }
 
@@ -246,21 +249,17 @@ export const What = () => {
 
   const handleSaveWorkplan = (type = 'workplan') => {
 
-    dispatch(saveWorkplanSave((data) => {
+    dispatch(saveWorkplanSave(null, (data) => {
       if (is_active && ((drivers && drivers.length) || (assignedVechile && assignedVechile.length))) {
         dispatch(
           assignWorkplanSave(
             {
-              drivers: data?.finalDrivers.map(el => el?.id), assignedVechile: assignedVechile, id: data?.id,
-              driver: data?.finalDrivers && !!data?.finalDrivers.length ? data?.finalDrivers[0]?.id : undefined,
-              vechile: data?.finalVehicle && !!data?.finalVehicle.length ? data?.finalVehicle[0] : undefined,
+              drivers: drivers.map(el => el?.id), assignedVechile: vehicles, id: data?.id,
+              driver: drivers && !!drivers.length ? drivers[0]?.id : undefined,
+              vechile: vehicles && !!vehicles.length ? vehicles[0] : undefined,
             },
             is_active,
-            () => {
-              toast.success(
-                selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
-              )
-            }
+
           )
         );
       }
@@ -271,20 +270,6 @@ export const What = () => {
     }))
   }
 
-  const handleClickExecute = () => {
-    dispatch(saveWorkplanSave(() => {
-
-      dispatch(executeWorkplanSave(selectedWorkplan?._id, () => {
-        toast.success(
-          'Workplan executed successfully'
-        )
-
-
-      }))
-
-    }))
-
-  }
 
   const handleReset = () => {
     dispatch(resetWorkplanFilter())
@@ -555,7 +540,7 @@ export const What = () => {
           {<FavoriteButton
             sx={{}}
             favoriteSelected={selectedWorkplan}
-            onClick={() => setOpenFavModal(true)}
+            onClick={() => setOpenFavModal('save')}
             variant={'outlined'} color={'inherit'} startIcon={
               selectedWorkplan ? (
                 <FavoriteOutlined fontSize="small" />
@@ -569,7 +554,7 @@ export const What = () => {
             </Typography1>
           </FavoriteButton>}
 
-          <Button sx={{ borderRadius: '20px' }} startIcon={<img src={StarSvg} />} color='primary' variant='contained' onClick={handleClickExecute} >Save and Execute Now</Button>
+          <Execute autoSelect={true} />
 
         </Box>
       </Box>

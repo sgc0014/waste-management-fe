@@ -447,7 +447,9 @@ const initialState = {
   vehiclegroupResponse: [],
   containergroupResponse: [],
   selectedContainerGroup: [],
-  selectedVehicleGroup: []
+  selectedVehicleGroup: [],
+  favoriteList: [],
+
 
 };
 

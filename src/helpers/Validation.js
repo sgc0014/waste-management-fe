@@ -218,6 +218,7 @@ export const validateContainerDetails = (containerProps) => {
     empty_alarm,
     latitude,
     longitude,
+    description,
     // city,
     // zone,
     // location,
@@ -225,7 +226,7 @@ export const validateContainerDetails = (containerProps) => {
     address,
     // collection_day,
   } = containerProps;
-  
+
   if (!container_name) {
     toast.error("Please enter container name");
     return false;
@@ -242,6 +243,7 @@ export const validateContainerDetails = (containerProps) => {
     toast.error("Please enter container sensor ID");
     return false;
   }
+
   if (collection_cost && !currency) {
     toast.error("Please select currency");
     return false;
@@ -255,10 +257,23 @@ export const validateContainerDetails = (containerProps) => {
     return false;
   }
 
-  if (parseInt(full_alarm) < 0 || parseInt(full_alarm) > 100) {
-    toast.error("Please enter valid value from (0-100)");
+
+  if (parseInt(full_alarm) < 20 || parseInt(full_alarm) > 100) {
+    toast.error("Please enter valid value from (20-100) for full alarm");
     return false;
   }
+  if (parseInt(empty_alarm) < 0 || parseInt(empty_alarm) > 50) {
+    toast.error("Please enter valid value from (0-50) for empty alarm");
+    return false;
+  }
+
+  if
+    (parseInt(empty_alarm) > parseInt(full_alarm)) {
+    toast.error("Empty alarm cannot be greater than full alarm.");
+    return false;
+  }
+
+
   // if (!waste_fraction) {
   //   toast.error("Please select waste fraction");
   //   return false;
@@ -280,6 +295,11 @@ export const validateContainerDetails = (containerProps) => {
     return false;
   }
 
+  if (!description) {
+    toast.error("Please enter container description.");
+    return false;
+  }
+
   // if (collection_day.length === 0) {
   //   toast.error("Please select container collection day");
   //   return false;
@@ -294,15 +314,15 @@ export const validateContainerDetails = (containerProps) => {
 };
 
 export const validateContainerGroupDetails = (containerGroupProps) => {
-  const { 
-    name, 
-    work_plan, 
-    collection_cost, 
-    currency, 
-    full_alarm, 
-    empty_alarm 
+  const {
+    name,
+    work_plan,
+    collection_cost,
+    currency,
+    full_alarm,
+    empty_alarm
   } = containerGroupProps;
-  
+
   if (name === "") {
     toast.error("Please enter container group name");
     return false;
@@ -328,15 +348,12 @@ export const validateContainerGroupDetails = (containerGroupProps) => {
     return false;
   }
 
-  if (parseInt(empty_alarm) < 0 || parseInt(empty_alarm) > 100) {
-    toast.error("Please enter valid value from (0-100)");
-    return false;
-  }
-  
-  if (work_plan.length === 0) {
-    toast.error("Please select work plan");
-    return false;
-  }
+  // if (work_plan.length === 0) {
+  //   toast.error("Please select work plan");
+  //   return false;
+  // }
+
+
 
   return true;
 };

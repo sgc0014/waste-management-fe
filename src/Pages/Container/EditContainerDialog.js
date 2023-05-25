@@ -1,17 +1,17 @@
-import React, { useEffect, useState } from "react";
-import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
-import { useDispatch, useSelector } from "react-redux";
-import { Col, Form } from "react-bootstrap";
-import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
-import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
+import React, { useEffect, useState } from 'react';
+import GoogleCustomMap from '../../Components/Map/GoogleCustomMap';
+import { useDispatch, useSelector } from 'react-redux';
+import { Col, Form } from 'react-bootstrap';
+import CustomMultiSelect from '../../Components/CustomMultiSelect/CustomMultiSelect';
+import GoogleSearchBox from '../../Components/Map/GoogleSearchBox';
 import {
   DeleteSingleContainer,
   addContainer,
   getAllContainers,
-  updateSingleContainer,
-} from "../../API/Container/Container";
-import { toast } from "react-toastify";
-import { translate } from "../../helpers/common";
+  updateSingleContainer
+} from '../../API/Container/Container';
+import { toast } from 'react-toastify';
+import { translate } from '../../helpers/common';
 import {
   Add_CONTAINER,
   DELETE_SINGLE_CONTAINER_SUCCESS,
@@ -23,12 +23,13 @@ import { validateContainerDetails } from "../../helpers/Validation";
 import { CheckIsItAccessible } from "../../Helper";
 import DeleteAllContainerModal from "./DeleteAllContainerModal";
 import { CurrencyInput } from "../../Components/Currency";
+import { Divider } from "@mui/material";
 
 export const EditContainerDialog = (props) => {
   const [form, setForm] = useState(props?.form);
   const [coords, setCoords] = useState({
     lat: parseFloat(props?.form?.latitude),
-    lng: parseFloat(props?.form?.longitude),
+    lng: parseFloat(props?.form?.longitude)
   });
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [address, setAddress] = useState(form?.address);
@@ -39,7 +40,7 @@ export const EditContainerDialog = (props) => {
   const [locations, setLocations] = useState([form?.location]);
   const [wasteFractions, setWasteFractions] = useState([form?.waste_fraction]);
   const [operationalStatus, setOperationalStatus] = useState([
-    form?.operational_status,
+    form?.operational_status
   ]);
   const [workPlan, setWorkPlan] = useState([form?.work_plan]);
   const [customerGroups, setCustomerGroups] = useState(form?.customer);
@@ -63,34 +64,51 @@ export const EditContainerDialog = (props) => {
   };
 
   const hanndleLatLongChange = (name, value) => {
-    if (name === "latitude") {
-      setCoords({ ...coords, lat: parseFloat(value) || "" });
+    if (name === 'latitude') {
+      setCoords({ ...coords, lat: parseFloat(value) || '' });
     }
-    if (name === "longitude") {
-      setCoords({ ...coords, lng: parseFloat(value) || "" });
+    if (name === 'longitude') {
+      setCoords({ ...coords, lng: parseFloat(value) || '' });
     }
     setForm({ ...form, [name]: value });
   };
 
   const handleAssignTypes = (selectedTypeList = []) => {
     setTypes(selectedTypeList);
-    setForm({ ...form, container_type: selectedTypeList[0] });
+    setForm({
+      ...form,
+      container_type: selectedTypeList.length ? selectedTypeList[0] : null
+    });
   };
   const handleAssignCities = (selectedTypeList = []) => {
     setCities(selectedTypeList);
-    setForm({ ...form, city: selectedTypeList[0] });
+    setForm({
+      ...form,
+      city: selectedTypeList.length ? selectedTypeList[0] : null
+    });
   };
   const handleAssignZones = (selectedZoneList = []) => {
     setZones(selectedZoneList);
-    setForm({ ...form, zone: selectedZoneList[0] });
+    setForm({
+      ...form,
+      zone: selectedZoneList.length ? selectedZoneList[0] : null
+    });
   };
   const handleAssignLocations = (selectedLocationList = []) => {
     setLocations(selectedLocationList);
-    setForm({ ...form, location: selectedLocationList[0] });
+    setForm({
+      ...form,
+      location: selectedLocationList.length ? selectedLocationList[0] : null
+    });
   };
   const handleAssignWasteFractions = (selectedWasteFractionsList = []) => {
     setWasteFractions(selectedWasteFractionsList);
-    setForm({ ...form, waste_fraction: selectedWasteFractionsList[0] });
+    setForm({
+      ...form,
+      waste_fraction: selectedWasteFractionsList.length
+        ? selectedWasteFractionsList[0]
+        : null
+    });
   };
   const handleAssignOperationalStatus = (
     selectedOperationalStatusList = []
@@ -98,7 +116,7 @@ export const EditContainerDialog = (props) => {
     setOperationalStatus(selectedOperationalStatusList);
     setForm({
       ...form,
-      operational_status: selectedOperationalStatusList[0],
+      operational_status: selectedOperationalStatusList[0]
     });
   };
   const handleAssignWorkPlan = (selectedWorkPlanList = []) => {
@@ -133,7 +151,7 @@ export const EditContainerDialog = (props) => {
       ...form,
       latitude: data.lat,
       longitude: data.lng,
-      address: data.address,
+      address: data.address
     });
   };
   useEffect(() => {
@@ -150,12 +168,12 @@ export const EditContainerDialog = (props) => {
         if (results[0]) {
           var formattedAddress = results[0].formatted_address;
           setAddress(formattedAddress);
-          setForm({ ...form, ["address"]: formattedAddress });
+          setForm({ ...form, ['address']: formattedAddress });
         } else {
-          console.log("No results found");
+          console.log('No results found');
         }
       } else {
-        console.log("Geocoder failed due to: " + status);
+        console.log('Geocoder failed due to: ' + status);
       }
     });
   };
@@ -169,48 +187,58 @@ export const EditContainerDialog = (props) => {
       const customer = [];
       const vehicle = [];
       const formData = { ...form };
-      formData["container_type"] = types[0];
-      formData["city"] = cities[0];
-      formData["zone"] = zones[0];
-      formData["location"] = locations[0];
-      formData["waste_fraction"] = wasteFractions[0];
-      formData["operational_status"] = operationalStatus[0];
-      formData["work_plan"] = workPlan[0];
-      formData["collection_day"] = dayName;
-      formData["customer"] = customerGroups;
-      formData["vehicles"] = vehicles;
+      console.log('before>>>', formData);
+      console.log('cities>>>', cities);
+      formData['container_type'] = types[0];
+      formData['city'] = cities.length ? cities[0] : null;
+      formData['zone'] = zones.length ? zones[0] : null;
+      formData['location'] = locations.length ? locations[0] : null;
+      formData['waste_fraction'] = wasteFractions.length
+        ? wasteFractions[0]
+        : null;
+      formData['operational_status'] = operationalStatus.length
+        ? operationalStatus[0]
+        : null;
+      formData['work_plan'] = workPlan.length ? workPlan[0] : null;
+      formData['collection_day'] = dayName;
+      formData['customer'] = customerGroups;
+      formData['vehicles'] = vehicles;
+
+      console.log('before>>>', form);
       customerGroups?.map((item) => customer.push(item.id));
       form?.vehicles?.map((item) => vehicle.push(item.id));
-      form["customer"] = customer;
-      form["vehicles"] = vehicle;
-      form["container_type"] = form?.container_type?.id;
-      form["city"] = form?.city?.id;
-      form["zone"] = form?.zone?.id;
-      form["location"] = form?.location?.id;
-      form["waste_fraction"] = form?.waste_fraction?.id;
-      form["operational_status"] = form?.operational_status?.id;
-      form["work_plan"] = form?.work_plan?.id;
-      form["collection_day"] = form?.collection_day;
+      form['customer'] = customer;
+      form['vehicles'] = vehicle;
+      form['container_type'] = form?.container_type?.id ?? null;
+      form['city'] = form?.city?.id ?? null;
+      form['zone'] = form?.zone?.id ?? null;
+      form['location'] = form?.location?.id ?? null;
+      form['waste_fraction'] = form?.waste_fraction?.id ?? null;
+      form['operational_status'] = form?.operational_status?.id ?? null;
+      form['work_plan'] = form?.work_plan?.id ?? null;
+      form['collection_day'] = form?.collection_day;
+      console.log('after>>>', form);
+
       dispatch({
         type: UPDATE_CONATINER,
-        payload: formData,
+        payload: formData
       });
       updateSingleContainer(form?.id, form)
         .then((response) => {
-          toast.success("Container Updated Successfully!");
+          toast.success('Container Updated Successfully!');
         })
         .catch((err) => {
           toast.error(
-            (Object.keys(err?.response?.data)[0] === "detail"
+            (Object.keys(err?.response?.data)[0] === 'detail'
               ? err?.response?.data?.detail
               : Object.keys(err?.response?.data)[0] +
-              ": " +
-              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
-            "Something went wrong. Please try again!!"
+                ': ' +
+                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+              'Something went wrong. Please try again!!'
           );
           dispatch({
             type: UPDATE_CONATINER,
-            payload: props?.form,
+            payload: props?.form
           });
         });
       props?.onHide();
@@ -224,17 +252,17 @@ export const EditContainerDialog = (props) => {
       .then((response) => {
         dispatch({
           type: DELETE_SINGLE_CONTAINER_SUCCESS,
-          payload: response?.data?.results,
+          payload: response?.data?.results
         });
-        toast.success("Container delete successfully!!");
+        toast.success('Container delete successfully!!');
         props?.onHide();
       })
       .catch((error) => {
         dispatch({
           type: Add_CONTAINER,
-          payload: deletedData,
+          payload: deletedData
         });
-        toast.error("Something went wrong. Please try again!!");
+        toast.error('Something went wrong. Please try again!!');
       });
   };
   return (
@@ -256,7 +284,7 @@ export const EditContainerDialog = (props) => {
           <div className="modal-content">
             <div className="modal-header">
               <div className="modal-title h4">
-                {translate("Edit_Container")}
+                {translate('Edit_Container')}
               </div>
               <button
                 type="button"
@@ -271,7 +299,7 @@ export const EditContainerDialog = (props) => {
                   <div className="col-lg-6">
                     <div className="mb-3">
                       <label className="form-label">
-                        {translate("Container_Name")}
+                        {translate('Container_Name')}
                         <span className="require-star">*</span>
                       </label>
                       <input
@@ -291,24 +319,42 @@ export const EditContainerDialog = (props) => {
                   <div className="col-lg-6">
                     <div className="mb-3">
                       <Form.Label>
-                        {translate("Type")}
+                        {translate('Type')}
                         <span className="require-star">*</span>
                       </Form.Label>
                       <CustomMultiSelect
                         singleSelect
                         options={allContainerType?.results}
-                        displayValue={"name"}
+                        displayValue={'name'}
                         selectedValues={types}
                         onSelect={(data) => handleAssignTypes(data)}
                         onRemove={(data) => handleAssignTypes(data)}
                       />
                     </div>
                   </div>
+                  <div className="col-lg-6">
+                    <div className="mb-3">
+                      <Form.Label>
+                        {translate("Waste_Fraction")}
+                        <span className="require-star">*</span>
+                      </Form.Label>
+                      <CustomMultiSelect
+                        singleSelect
+                        options={allWasteFractions}
+                        displayValue={"title"}
+                        selectedValues={wasteFractions}
+                        onSelect={(data) => handleAssignWasteFractions(data)}
+                        onRemove={(data) => handleAssignWasteFractions(data)}
+                      />
+                    </div>
+                  </div>
+                  <div className="col-lg-6">
+                  </div>
 
                   <div className="col-lg-6">
                     <div className="mb-3">
                       <label className="form-label">
-                        {translate("Container_ID")}
+                        {translate('Container_ID')}
                         <span className="require-star">*</span>
                       </label>
                       <input
@@ -328,7 +374,7 @@ export const EditContainerDialog = (props) => {
                   <div className="col-lg-6">
                     <div className="mb-3">
                       <label className="form-label">
-                        {translate("Sensor_ID")}
+                        {translate('Sensor_ID')}
                         <span className="require-star">*</span>
                       </label>
                       <input
@@ -347,7 +393,7 @@ export const EditContainerDialog = (props) => {
                   <div className="col-lg-6">
                     <div className="mb-3">
                       <label className="form-label">
-                        {translate("Site_ID")}
+                        {translate('Site_ID')}
                       </label>
                       <input
                         placeholder=""
@@ -366,7 +412,7 @@ export const EditContainerDialog = (props) => {
                   <div className="col-lg-6">
                     <div className="mb-3">
                       <label className="form-label">
-                        {translate("Sim_ID")}
+                        {translate('Sim_ID')}
                       </label>
                       <input
                         placeholder=""
@@ -385,7 +431,7 @@ export const EditContainerDialog = (props) => {
                   <div className="col-lg-6">
                     <div className="mb-3">
                       <label className="form-label">
-                        {translate("Collection_Cost")}
+                        {translate('Collection_Cost')}
                         <span className="require-star"></span>
                       </label>
                       <div className="d-flex">
@@ -421,21 +467,27 @@ export const EditContainerDialog = (props) => {
                   <div className="col-lg-3">
                     <div className="mb-3">
                       <label className="form-label">
-                        {translate("Full_Alarm")}
+                        {translate('Full_Alarm')}
                         <span className="require-star">*</span>
                       </label>
-                      <input
-                        placeholder=""
-                        name="full_alarm"
-                        type="number"
-                        min="1"
-                        max="100"
-                        className="form-control"
-                        value={form?.full_alarm}
-                        onChange={(e) =>
-                          onHandleChange(e.target.name, Number.parseFloat(e.target.value))
-                        }
-                      />
+                      <div className="input-container">
+                        <input
+                          placeholder=""
+                          name="full_alarm"
+                          type="number"
+                          min="1"
+                          max="100"
+                          className="form-control"
+                          value={form?.full_alarm}
+                          onChange={(e) =>
+                            onHandleChange(
+                              e.target.name,
+                              Number.parseFloat(e.target.value)
+                            )
+                          }
+                        />
+                        <span className="">%</span>
+                      </div>
                     </div>
                   </div>
 
@@ -445,35 +497,137 @@ export const EditContainerDialog = (props) => {
                         Empty Alarm
                         <span className="require-star">*</span>
                       </label>
-                      <input
-                        placeholder=""
-                        name="empty_alarm"
-                        type="number"
-                        min="1"
-                        max="100"
-                        className="form-control"
-                        value={form?.empty_alarm}
-                        onChange={(e) =>
-                          onHandleChange(e.target.name, Number.parseFloat(e.target.value))
-                        }
-                      />
+                      <div className="input-container">
+                        <input
+                          placeholder=""
+                          name="empty_alarm"
+                          type="number"
+                          min="1"
+                          max="100"
+                          className="form-control"
+                          value={form?.empty_alarm}
+                          onChange={(e) =>
+                            onHandleChange(
+                              e.target.name,
+                              Number.parseFloat(e.target.value)
+                            )
+                          }
+                        />
+                        <span className="">%</span>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="col-lg-6">
+
+
+                  <div className="col-lg-12">
                     <div className="mb-3">
-                      <Form.Label>
-                        {translate("Waste_Fraction")}
-                        <span className="require-star">*</span>
-                      </Form.Label>
-                      <CustomMultiSelect
-                        singleSelect
-                        options={allWasteFractions}
-                        displayValue={"title"}
-                        selectedValues={wasteFractions}
-                        onSelect={(data) => handleAssignWasteFractions(data)}
-                        onRemove={(data) => handleAssignWasteFractions(data)}
+                      <label className="form-label">
+                        {translate('Container_Geolocation')}
+                      </label>
+                      <div className="row">
+                        <div className="col-lg-6">
+                          <div className="mb-3">
+                            <input
+                              placeholder={translate('Container_Lat')}
+                              name="latitude"
+                              type="name"
+                              id=""
+                              className="form-control"
+                              value={coords?.lat}
+                              onChange={(e) =>
+                                hanndleLatLongChange(
+                                  e.target.name,
+                                  e.target.value
+                                )
+                              }
+                            />
+                          </div>
+                        </div>
+                        <div className="col-lg-6">
+                          <div className="mb-3">
+                            <input
+                              placeholder={translate('Container_Lng')}
+                              name="longitude"
+                              type="name"
+                              id=""
+                              className="form-control"
+                              value={coords?.lng}
+                              onChange={(e) =>
+                                hanndleLatLongChange(
+                                  e.target.name,
+                                  e.target.value
+                                )
+                              }
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="col-lg-12">
+                    <div className="mb-3">
+                      <label className="form-label">
+                        {translate('Container_Map_Address')}
+                        <span className="require-star">*</span>{' '}
+                      </label>
+                      <div className="CustomMultiSelect_custom_select_box__Dw+CY">
+                        <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
+                        <GoogleSearchBox
+                          handleAddressCoords={handleAddressCoords}
+                          address={address}
+                          setAddress={setAddress}
+                          disabled={coords?.lat || coords?.lng}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  {/* <Col lg={6} className="my-3">
+                  <Form.Label>{translate("Geofence_radius")}</Form.Label>
+                  <Form.Select
+                    value={geofenceRadius}
+                    onChange={(e) => {
+                      setGeofenceRadius(parseInt(e.target.value));
+                      setForm({
+                        ...form,
+                        geofence_radius: parseInt(e.target.value),
+                      });
+                    }}
+                  >
+                    <option value={500}>{translate("500_meters")}</option>
+                    <option value={1000}>{translate("1000_meters")}</option>
+                    <option value={1500}>{translate("1500_meters")}</option>
+                  </Form.Select>
+                </Col> */}
+                  {/* <Col lg={6} className="my-3">
+                  <p className="model-text-details">
+                    {translate(
+                      `The_geofence_radius_is_used_to_determine_the_location_entries_that_are_associated_to_this_place.`
+                    )}
+                  </p>
+                </Col> */}
+                  {/* <p className="map-container">
+                  Drag n’ drop the pin on map to select address
+                </p> */}
+                  <div className="map-view">
+                    <div className="map-control">
+                      <GoogleCustomMap
+                        type="location"
+                        coords={coords}
+                        address={address}
+                        geofenceRadius={geofenceRadius}
+                        containerMarker={true}
                       />
+                    </div>
+                  </div>
+                  <div className="col-lg-12 mt-9">
+
+
+                    <Divider />
+                  </div>
+                  <div className="col-lg-12">
+                    <div className="working-schedule-text mt-3">
+                      <p>{translate("WORKING_AREA")}</p>
                     </div>
                   </div>
                   <div className="col-lg-6">
@@ -524,142 +678,43 @@ export const EditContainerDialog = (props) => {
                       />
                     </div>
                   </div>
-                  <div className="col-lg-12">
-                    <div className="mb-3">
-                      <label className="form-label">
-                        {translate("Container_Geolocation")}
-                      </label>
-                      <div className="row">
-                        <div className="col-lg-6">
-                          <div className="mb-3">
-                            <input
-                              placeholder={translate("Container_Lat")}
-                              name="latitude"
-                              type="name"
-                              id=""
-                              className="form-control"
-                              value={coords?.lat}
-                              onChange={(e) =>
-                                hanndleLatLongChange(
-                                  e.target.name,
-                                  e.target.value
-                                )
-                              }
-                            />
-                          </div>
-                        </div>
-                        <div className="col-lg-6">
-                          <div className="mb-3">
-                            <input
-                              placeholder={translate("Container_Lng")}
-                              name="longitude"
-                              type="name"
-                              id=""
-                              className="form-control"
-                              value={coords?.lng}
-                              onChange={(e) =>
-                                hanndleLatLongChange(
-                                  e.target.name,
-                                  e.target.value
-                                )
-                              }
-                            />
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="col-lg-12">
-                    <div className="mb-3">
-                      <label className="form-label">
-                        {translate("Container_Map_Address")}
-                        <span className="require-star">*</span>{" "}
-                      </label>
-                      <div className="CustomMultiSelect_custom_select_box__Dw+CY">
-                        <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
-                        <GoogleSearchBox
-                          handleAddressCoords={handleAddressCoords}
-                          address={address}
-                          setAddress={setAddress}
-                          disabled={coords?.lat || coords?.lng}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                  {/* <Col lg={6} className="my-3">
-                  <Form.Label>{translate("Geofence_radius")}</Form.Label>
-                  <Form.Select
-                    value={geofenceRadius}
-                    onChange={(e) => {
-                      setGeofenceRadius(parseInt(e.target.value));
-                      setForm({
-                        ...form,
-                        geofence_radius: parseInt(e.target.value),
-                      });
-                    }}
-                  >
-                    <option value={500}>{translate("500_meters")}</option>
-                    <option value={1000}>{translate("1000_meters")}</option>
-                    <option value={1500}>{translate("1500_meters")}</option>
-                  </Form.Select>
-                </Col> */}
-                  {/* <Col lg={6} className="my-3">
-                  <p className="model-text-details">
-                    {translate(
-                      `The_geofence_radius_is_used_to_determine_the_location_entries_that_are_associated_to_this_place.`
-                    )}
-                  </p>
-                </Col> */}
-                  {/* <p className="map-container">
-                  Drag n’ drop the pin on map to select address
-                </p> */}
-                  <div className="map-view">
-                    <div className="map-control">
-                      <GoogleCustomMap
-                        type="location"
-                        coords={coords}
-                        address={address}
-                        geofenceRadius={geofenceRadius}
-                      />
-                    </div>
-                  </div>
 
-                  <div className="form-floating col-lg-12">
+                  {/* <div className="form-floating col-lg-12">
                     <textarea
                       placeholder="Short Description Here (50 words)"
                       id="floatingTextarea2"
                       className="form-control"
                     ></textarea>
                     <label htmlFor="floatingTextarea2"></label>
-                  </div>
-                  <div className="col-lg-12">
+                  </div> */}
+                  {/* <div className="col-lg-12">
                     <div className="mb-3">
                       <label className="form-label">
-                        {translate("Linked_Vehicle(S)")}
+                        {translate('Linked_Vehicle(S)')}
                       </label>
                       <div className="CustomMultiSelect_custom_select_box__Dw+CY">
                         <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
                         <CustomMultiSelect
                           options={Vehicles}
-                          displayValue={"vehicle_name"}
+                          displayValue={'vehicle_name'}
                           selectedValues={vehicles}
                           onSelect={(data) => handleAssignVehicle(data)}
                           onRemove={(data) => handleAssignVehicle(data)}
                         />
                       </div>
                     </div>
-                  </div>
-                  {CheckIsItAccessible("assignCustomer", "customer") && (
+                  </div> */}
+                  {/* {CheckIsItAccessible("assignCustomer", "customer") && (
                     <div className="col-lg-12">
                       <div className="mb-3">
                         <label className="form-label">
-                          {translate("Linked_Customer(S)")}
+                          {translate('Linked_Customer(S)')}
                         </label>
                         <div className="CustomMultiSelect_custom_select_box__Dw+CY">
                           <div className="CustomMultiSelect_selected_item_list__PLbn2"></div>
                           <CustomMultiSelect
                             options={AllCustomer?.results}
-                            displayValue={"customer_name"}
+                            displayValue={'customer_name'}
                             selectedValues={customerGroups}
                             onSelect={(data) => handleAssignCustomer(data)}
                             onRemove={(data) => handleAssignCustomer(data)}
@@ -667,33 +722,33 @@ export const EditContainerDialog = (props) => {
                         </div>
                       </div>
                     </div>
-                  )}
-                  <div className="col-lg-6 pe-2 ">
+                  )} */}
+                  {/* <div className="col-lg-6 pe-2 ">
                     <div className="mb-3">
-                      <Form.Label>{translate("Operational_Status")}</Form.Label>
+                      <Form.Label>{translate('Operational_Status')}</Form.Label>
                       <CustomMultiSelect
                         singleSelect
                         options={allOperationalStatus}
-                        displayValue={"title"}
+                        displayValue={'title'}
                         selectedValues={operationalStatus}
                         onSelect={(data) => handleAssignOperationalStatus(data)}
                         onRemove={(data) => handleAssignOperationalStatus(data)}
                       />
                     </div>
-                  </div>
+                  </div> */}
 
-                  <div className="col-lg-12">
+                  {/* <div className="col-lg-12">
                     <div className="working-schedule-text mt-3">
-                      <p>{translate("workplan")}</p>
+                      <p>{translate('workplan')}</p>
                     </div>
                     <div className="mb-3 row">
                       <div className="col-lg-6">
                         <div className="mb-3">
-                          <Form.Label>{translate("Work_Plan")}</Form.Label>
+                          <Form.Label>{translate('Work_Plan')}</Form.Label>
                           <CustomMultiSelect
                             singleSelect
                             options={allWorkPlan}
-                            displayValue={"title"}
+                            displayValue={'title'}
                             selectedValues={workPlan}
                             onSelect={(data) => handleAssignWorkPlan(data)}
                             onRemove={(data) => handleAssignWorkPlan(data)}
@@ -702,91 +757,111 @@ export const EditContainerDialog = (props) => {
                       </div>
                       <div className="my-3 col-lg-6">
                         <p className="model-text-details">
-                          {translate("Edit_New_Workplan")}{" "}
+                          {translate('Edit_New_Workplan')}{' '}
                         </p>
                       </div>
                     </div>
-                  </div>
-                  <div className="col-lg-6">
+                  </div> */}
+                  {/* <div className="col-lg-6">
                     <div className="mb-3">
                       <label className="form-label">
-                        {translate("Container_Collection_Days")}
+                        {translate('Container_Collection_Days')}
                         <span className="require-star">*</span>
                       </label>
                       <div className="col-lg-12">
                         <ul className="weekblock">
                           <li
                             className={
-                              dayName.includes("sunday")
-                                ? "week-item active"
-                                : "week-item"
+                              dayName.includes('sunday')
+                                ? 'week-item active'
+                                : 'week-item'
                             }
-                            onClick={() => onHandleDayName("sunday")}
+                            onClick={() => onHandleDayName('sunday')}
                           >
-                            <span className="week-link">{translate("S")}</span>
+                            <span className="week-link">{translate('S')}</span>
                           </li>
                           <li
                             className={
-                              dayName.includes("monday")
-                                ? "week-item active"
-                                : "week-item"
+                              dayName.includes('monday')
+                                ? 'week-item active'
+                                : 'week-item'
                             }
-                            onClick={() => onHandleDayName("monday")}
+                            onClick={() => onHandleDayName('monday')}
                           >
-                            <span className="week-link">{translate("M")}</span>
+                            <span className="week-link">{translate('M')}</span>
                           </li>
                           <li
                             className={
-                              dayName.includes("tuesday")
-                                ? "week-item active"
-                                : "week-item"
+                              dayName.includes('tuesday')
+                                ? 'week-item active'
+                                : 'week-item'
                             }
-                            onClick={() => onHandleDayName("tuesday")}
+                            onClick={() => onHandleDayName('tuesday')}
                           >
-                            <span className="week-link">{translate("T")}</span>
+                            <span className="week-link">{translate('T')}</span>
                           </li>
                           <li
                             className={
-                              dayName.includes("wednesday")
-                                ? "week-item active"
-                                : "week-item"
+                              dayName.includes('wednesday')
+                                ? 'week-item active'
+                                : 'week-item'
                             }
-                            onClick={() => onHandleDayName("wednesday")}
+                            onClick={() => onHandleDayName('wednesday')}
                           >
-                            <span className="week-link">{translate("W")}</span>
+                            <span className="week-link">{translate('W')}</span>
                           </li>
                           <li
                             className={
-                              dayName.includes("thursday")
-                                ? "week-item active"
-                                : "week-item"
+                              dayName.includes('thursday')
+                                ? 'week-item active'
+                                : 'week-item'
                             }
-                            onClick={() => onHandleDayName("thursday")}
+                            onClick={() => onHandleDayName('thursday')}
                           >
-                            <span className="week-link">{translate("T")}</span>
+                            <span className="week-link">{translate('T')}</span>
                           </li>
                           <li
                             className={
-                              dayName.includes("friday")
-                                ? "week-item active"
-                                : "week-item"
+                              dayName.includes('friday')
+                                ? 'week-item active'
+                                : 'week-item'
                             }
-                            onClick={() => onHandleDayName("friday")}
+                            onClick={() => onHandleDayName('friday')}
                           >
-                            <span className="week-link">{translate("F")}</span>
+                            <span className="week-link">{translate('F')}</span>
                           </li>
                           <li
                             className={
-                              dayName.includes("saturday")
-                                ? "week-item active"
-                                : "week-item"
+                              dayName.includes('saturday')
+                                ? 'week-item active'
+                                : 'week-item'
                             }
-                            onClick={() => onHandleDayName("saturday")}
+                            onClick={() => onHandleDayName('saturday')}
                           >
-                            <span className="week-link">{translate("S")}</span>
+                            <span className="week-link">{translate('S')}</span>
                           </li>
                         </ul>
                       </div>
+                    </div>
+                  </div> */}
+                  <div className="col-lg-12">
+                    <div className="mb-3">
+                      <label className="form-label">
+                        {translate("Description")}
+                        <span className="require-star">*</span>
+                      </label>
+                      <textarea
+                        placeholder="Short Dercription Here (50 words)"
+                        type="text"
+                        name="description"
+                        id=""
+                        rows="5"
+                        className="form-control"
+                        value={form?.description}
+                        onChange={(e) =>
+                          onHandleChange(e.target.name, e.target.value)
+                        }
+                      />
                     </div>
                   </div>
                 </div>
@@ -799,7 +874,7 @@ export const EditContainerDialog = (props) => {
                   onClick={props?.onHide}
                   className="btn-null btn"
                 >
-                  {translate("Cancel")}
+                  {translate('Cancel')}
                 </button>
               </div>
               <div className="model-footer-right">
@@ -808,14 +883,14 @@ export const EditContainerDialog = (props) => {
                   className="btn-outline btn"
                   onClick={() => setShowMultipleDeleteModal(true)}
                 >
-                  {translate("Delete")}
+                  {translate('Delete')}
                 </button>
                 <button
                   type="button"
                   onClick={onHandleSubmit}
                   className="btn-fill btn"
                 >
-                  {translate("Save")}
+                  {translate('Save')}
                 </button>
               </div>
             </div>

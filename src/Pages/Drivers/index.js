@@ -203,7 +203,7 @@ function Drivers(props) {
       return;
     }
     let setPasswordPayload = {
-      user_id: DriverID,
+      user_email: singleDriver?.email,
       password: password,
       confirm_password: cnfpassword
     };
@@ -1296,28 +1296,28 @@ function Drivers(props) {
                                         {translate('View')}
                                       </Dropdown.Item>
                                     )}
-                                    {CheckIsItAccessible('edit', 'driver') &&
-                                      AuthData?.user_id ===
-                                        data?.created_by?.id && (
-                                        <Dropdown.Item
-                                          onClick={() => {
-                                            EditViewGroup('edit', data.id);
-                                          }}
-                                        >
-                                          {translate('Edit')}
-                                        </Dropdown.Item>
-                                      )}
-                                    {CheckIsItAccessible('delete', 'driver') &&
-                                      AuthData?.user_id ===
-                                        data?.created_by?.id && (
-                                        <Dropdown.Item
-                                          onClick={() => {
-                                            EditViewGroup('delete', data.id);
-                                          }}
-                                        >
-                                          {translate('Delete')}
-                                        </Dropdown.Item>
-                                      )}
+                                    {CheckIsItAccessible('edit', 'driver') && (
+                                      <Dropdown.Item
+                                        onClick={() => {
+                                          EditViewGroup('edit', data.id);
+                                        }}
+                                      >
+                                        {translate('Edit')}
+                                      </Dropdown.Item>
+                                    )}
+                                    {AuthData?.user_id ===
+                                      data?.created_by?.id &&
+                                    CheckIsItAccessible('delete', 'driver') ? (
+                                      <Dropdown.Item
+                                        onClick={() => {
+                                          EditViewGroup('delete', data.id);
+                                        }}
+                                      >
+                                        {translate('Delete')}
+                                      </Dropdown.Item>
+                                    ) : (
+                                      ''
+                                    )}
                                   </Dropdown.Menu>
                                 </Dropdown>
                               </td>
@@ -1753,7 +1753,7 @@ function Drivers(props) {
                   {translate('Cancel')}
                 </Button>
               </div>
-              <div className="model-footer-right">
+              {/* <div className="model-footer-right">
                 <Button
                   variant=""
                   className="btn-outline"
@@ -1761,7 +1761,7 @@ function Drivers(props) {
                 >
                   {translate('Reset_Password')}
                 </Button>
-              </div>
+              </div> */}
             </Modal.Footer>
           </Modal>
         )}

@@ -84,26 +84,32 @@ function When({
 
               <IconButton
                 onClick={() => {
-                  if (isCompareMode) {
-                    dispatch(setWorkplanAllFilter({
-                      isCompareMode: false
-                    }))
+                  if (activeTab === 'when') {
+                    if (isCompareMode) {
+                      dispatch(setWorkplanAllFilter({
+                        isCompareMode: false
+                      }))
 
+                    } else {
+                      dispatch(onSelectWorkplan(null))
+
+                      dispatch(setWorkplanAllFilter({
+                        showWorkplanRoute: false,
+                        editWorkplan: null,
+                        previewWorkplan: false,
+                        isCompareMode: false
+
+
+                      }))
+                      dispatch(resetWorkplanFilter())
+                    }
+                    setActiveTab(null)
+                    toggleExpand()
                   } else {
-                    dispatch(onSelectWorkplan(null))
-
-                    dispatch(setWorkplanAllFilter({
-                      showWorkplanRoute: false,
-                      editWorkplan: null,
-                      previewWorkplan: false,
-                      isCompareMode: false
-
-
-                    }))
-                    dispatch(resetWorkplanFilter())
+                    setActiveTab(null)
+                    toggleExpand()
                   }
-                  setActiveTab(null)
-                  toggleExpand()
+
                 }}
                 sx={{
                   background:
@@ -153,19 +159,20 @@ function When({
                   }}
                   variant='contained'
                   onClick={() => {
-                    
-                    if (isCompareMode) {
-                      dispatch(setWorkplanAllFilter({
-                        isCompareMode: false
-                      }))
-                    } else {
+                    if (activeTab === 'when') {
+
                       dispatch(setWorkplanAllFilter({
                         isCompareMode: true
                       }))
-                      // dispatch(compareWorkplan())
+                      dispatch(compareWorkplan())
+                      setActiveTab(null)
+                      toggleExpand()
+                    } else {
+                      setActiveTab(null)
+
+                      toggleExpand()
+
                     }
-                    setActiveTab(null)
-                    toggleExpand()
 
                   }}
                 >

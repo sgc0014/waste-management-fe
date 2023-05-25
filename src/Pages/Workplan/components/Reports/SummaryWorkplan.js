@@ -1,6 +1,9 @@
-import { Box, Button, Card, CardContent, FormControl, FormControlLabel, LinearProgress, Pagination, PaginationItem, Radio, RadioGroup, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow, Typography, styled } from '@mui/material';
-import React from 'react'
-import ShareIcon from '@mui/icons-material/Share';
+import { Box, Button, Collapse, FormControlLabel, IconButton, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography, styled } from '@mui/material';
+import React, { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import DetailedWorkplan from './DetailedWorkplan'
+import { Search } from '@mui/icons-material';
+
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -16,7 +19,8 @@ const StyledTypo1 = styled((props) => {
   return <Typography {...other} />;
 })(({ theme }) => ({
   color: theme.palette.grey4.main,
-  fontSize: '14px'
+  fontSize: '14px',
+  textTransform: 'uppercase'
 }));
 const StyledFormControlLabel = styled((props) => {
   const { ...other } = props;
@@ -27,13 +31,135 @@ const StyledFormControlLabel = styled((props) => {
 }));
 
 
-function SummaryWorkpanReport() {
-  const [value, setValue] = React.useState('summary');
+function SummaryWorkpanReport({ detailed, setDetailed }) {
+  const dispatch = useDispatch()
+  const { summary: { summaryWorkplanReport } } = useSelector(state => state.workplanReducer)
 
-  const handleRadioChange = (event) => {
-    setValue((event.target).value);
 
-  };
+  const [headCells, setHeadCells] = React.useState([
+    {
+      id: 'WORK_PLAN_NAME',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('Work Plan Name'),
+      visible: true,
+      sortKey: 'WORK_PLAN_NAME'
+
+
+    },
+
+    {
+      id: 'DATES',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: ('Execution Date'),
+      visible: true,
+      sortKey: 'DATES'
+    },
+    {
+      id: 'CITY',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: ('Work Plan Area'),
+      visible: true,
+      sortKey: 'CITY'
+    },
+
+    {
+      id: 'DRIVER',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: ('DRIVER'),
+      visible: true,
+      sortKey: 'DRIVER'
+    },
+    {
+      id: 'LICENCE_PLATE',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: ('Vehicle'),
+      visible: true,
+      sortKey: 'LICENCE_PLATE'
+
+    },
+    {
+      id: 'TOTAL_WORKPLAN_CONTAINERS',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('Total Plan Containers'),
+      visible: true,
+      sortKey: 'TOTAL_WORKPLAN_CONTAINERS'
+
+
+    },
+
+    {
+      id: 'TOTAL_COLLECTED',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: ('Total Planned Collected'),
+      visible: true,
+      sortKey: 'TOTAL_COLLECTED'
+
+
+    },
+    {
+      id: 'TOTAL_NOT_COLLECTED',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: ('Total Planned Not Collected'),
+      visible: true,
+      sortKey: 'TOTAL_NOT_COLLECTED'
+
+
+    },
+    {
+      id: 'TOTAL_UNPLANNED_COLLECTED',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('Total Unplanned Collected'),
+      visible: true,
+      sortKey: 'TOTAL_UNPLANNED_COLLECTED'
+
+
+    },
+    {
+      id: 'TOTAL_OVERALL_COLLECTED',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: ('Total Planned & Unplanned Collected'),
+      visible: true,
+      sortKey: 'TOTAL_OVERALL_COLLECTED'
+
+
+    },
+
+
+
+    {
+      id: 'actions',
+      numeric: true,
+      sortable: false,
+      disablePadding: false,
+      label: 'Detailed Report',
+      visible: true
+
+    }
+  ]
+  )
+  const handleOpen = () => {
+    setDetailed(prev => !prev)
+  }
 
   return (
     <Box >
@@ -50,180 +176,48 @@ function SummaryWorkpanReport() {
         >
           <TableHead>
             <TableRow>
-              <TableCell></TableCell>
-              <TableCell><StyledTypo> Planned</StyledTypo></TableCell>
-              <TableCell><StyledTypo> Actual</StyledTypo></TableCell>
-              <TableCell><StyledTypo> Percentile</StyledTypo></TableCell>
-              <TableCell><StyledTypo> Trend</StyledTypo></TableCell>
-              <TableCell><StyledTypo> Notes</StyledTypo></TableCell>
-              <TableCell><StyledTypo> Share</StyledTypo></TableCell>
+              {headCells.map(head => (
+                <TableCell key={head?.id}><StyledTypo> {head?.label}</StyledTypo></TableCell>
+
+              ))}
+
 
             </TableRow>
           </TableHead>
           <TableBody>
-            <TableRow
-              hover
-              role="checkbox"
-              tabIndex={-1}
-            >
-              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.primary.main }}> Total Lifts</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1>
-                <Box>
-                  <LinearProgress color="success" sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={100} />
-                </Box>
-                100%</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> Missed 2 times</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.success.main }}> Note 1</StyledTypo1></TableCell>
-              <TableCell> <Button endIcon={<ShareIcon />} color="success" variant='contained'>Share</Button></TableCell>
-            </TableRow>
-            <TableRow
-              hover
-              role="checkbox"
-              tabIndex={-1}
-            >
-              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.primary.main }}> Total Bins</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1>
-                <Box>
-                  <LinearProgress color="success" sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={100} />
-                </Box>
-                100%</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> Missed 2 times</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.success.main }}> Position Open</StyledTypo1></TableCell>
-              <TableCell> <Button endIcon={<ShareIcon />} color="success" variant='contained'>Share</Button></TableCell>
-            </TableRow>
-            <TableRow
-              hover
-              role="checkbox"
-              tabIndex={-1}
-            >
-              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.primary.main }}> Position Close</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1>
-                <Box>
-                  <LinearProgress color="success" sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={100} />
-                </Box>
-                100%</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> Missed 2 times</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.success.main }}> Note 1</StyledTypo1></TableCell>
-              <TableCell> <Button endIcon={<ShareIcon />} color="success" variant='contained'>Share</Button></TableCell>
-            </TableRow>
-            <TableRow
-              hover
-              role="checkbox"
-              tabIndex={-1}
-            >
-              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.primary.main }}> 240/360</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1>
-                <Box>
-                  <LinearProgress color="success" sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={100} />
-                </Box>
-                100%</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> Missed 2 times</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.success.main }}> Note 1</StyledTypo1></TableCell>
-              <TableCell> <Button endIcon={<ShareIcon />} color="success" variant='contained'>Share</Button></TableCell>
-            </TableRow>
-            <TableRow
-              hover
-              role="checkbox"
-              tabIndex={-1}
-            >
-              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.primary.main }}> Total Lifts</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1>
-                <Box>
-                  <LinearProgress color="success" sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={100} />
-                </Box>
-                100%</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> Missed 2 times</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.success.main }}> Note 1</StyledTypo1></TableCell>
-              <TableCell> <Button endIcon={<ShareIcon />} color="success" variant='contained'>Share</Button></TableCell>
-            </TableRow>
-            <TableRow
-              hover
-              role="checkbox"
-              tabIndex={-1}
-            >
-              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.primary.main }}> Total Lifts</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1>
-                <Box>
-                  <LinearProgress color="success" sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={100} />
-                </Box>
-                100%</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> Missed 2 times</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.success.main }}> Note 1</StyledTypo1></TableCell>
-              <TableCell> <Button endIcon={<ShareIcon />} color="success" variant='contained'>Share</Button></TableCell>
-            </TableRow>
-            <TableRow
-              hover
-              role="checkbox"
-              tabIndex={-1}
-            >
-              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.primary.main }}> Total Lifts</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1>
-                <Box>
-                  <LinearProgress color="success" sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={100} />
-                </Box>
-                100%</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> Missed 2 times</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.success.main }}> Note 1</StyledTypo1></TableCell>
-              <TableCell> <Button endIcon={<ShareIcon />} color="success" variant='contained'>Share</Button></TableCell>
-            </TableRow>
-            <TableRow
-              hover
-              role="checkbox"
-              tabIndex={-1}
-            >
-              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.primary.main }}> Total Lifts</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1>
-                <Box>
-                  <LinearProgress color="success" sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={100} />
-                </Box>
-                100%</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> Missed 2 times</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.success.main }}> Note 1</StyledTypo1></TableCell>
-              <TableCell> <Button endIcon={<ShareIcon />} color="success" variant='contained'>Share</Button></TableCell>
-            </TableRow>
-            <TableRow
-              hover
-              role="checkbox"
-              tabIndex={-1}
-            >
-              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.primary.main }}> Total Lifts</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> 34</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1>
-                <Box>
-                  <LinearProgress color="success" sx={{ height: '12px', borderRadius: '12px', }} variant="determinate" value={100} />
-                </Box>
-                100%</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1> Missed 2 times</StyledTypo1></TableCell>
-              <TableCell><StyledTypo1 sx={{ color: theme => theme.palette.success.main }}> Note 1</StyledTypo1></TableCell>
-              <TableCell> <Button endIcon={<ShareIcon />} color="success" variant='contained'>Share</Button></TableCell>
-            </TableRow>
+            {summaryWorkplanReport && summaryWorkplanReport.map((row, index) => {
+
+              return (
+                <TableRow
+                  hover
+                >
+                  {headCells.map(head => (
+                    head?.id === 'actions' ?
+                      <TableCell>
+
+                        <Button onClick={handleOpen} color="primary" variant="contained" ><Search /></Button>
+                      </TableCell>
+                      :
+                      <TableCell>
+                        <StyledTypo1 >{row[head?.id] ?? '-'}</StyledTypo1></TableCell>
+
+                  ))}
+                </TableRow>
+              );
+            })}
+
+
           </TableBody>
         </Table>
       </TableContainer>
-      <Box pt={'50px'} pb={'10px'}>
 
-        <Pagination renderItem={(params) => (
-          <PaginationItem {...params} size='small' />
-        )} color="primary" count={10} />
-      </Box>
+      {
 
+        <Collapse in={detailed}>
+
+          <DetailedWorkplan setDetailed={setDetailed} />
+        </Collapse>
+      }
 
     </Box>
   )

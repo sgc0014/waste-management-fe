@@ -1,76 +1,83 @@
-import { Box, Button, Card, TextField, Typography } from '@mui/material'
-import React from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { Box, Typography } from '@mui/material'
 import { isEmpty } from 'lodash'
 import moment from 'moment'
-import { setWorkplanAllFilter } from '../../../../../../../../Redux/Action/workplanAction'
-import CustomAccordion from '../../../../../../../../Pages/Workplan/components/previewWorkplan/components/CustomAccordion'
-import CustomSelect from '../../../../../../../../Components/CustomSelect'
+import React from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import CustomAccordion from './components/CustomAccordion'
+import CustomSelect from '../../CustomSelect'
 
-function Preview({ toggleExpand, setActiveTab }) {
-  const { selectedWorkplan, name, selectedCity, start_date, activeDriver
-  } = useSelector(state => state.workplanReducer)
+function Preview({ selectedWorkplan, }) {
+
   const dispatch = useDispatch()
 
-  const selectWorkplan = () => {
 
-    dispatch(setWorkplanAllFilter({
-      editWorkplan: selectedWorkplan,
-      selectedWorkplan: null,
-      showWorkplanRoute: false,
-      isCompareMode: false
 
-    }))
-    setTimeout(() => {
-      setActiveTab('where');
-    }, 200);
+  { console.log('selectedWorkplan', selectedWorkplan) }
+
+
+  const getAssignedTo = () => {
+    if (selectedWorkplan?.is_active === 'driver') {
+      return (selectedWorkplan && selectedWorkplan.drivers) ? selectedWorkplan.drivers.map(el => {
+        return `${el?.first_name} ${el?.last_name}`
+      }).join(', ')
+        : 'Not Assigned currently.'
+    }
+    return (selectedWorkplan && selectedWorkplan.vehicles) ? selectedWorkplan.vehicles.map(el => {
+      return `${el?.licence_plate}`
+    }).join(', ')
+      : 'Not Assigned currently.'
+  }
+  const getActive = () => {
+    if (selectedWorkplan?.is_active === 'driver') {
+      return (selectedWorkplan && selectedWorkplan.driver) ? `${selectedWorkplan.driver?.first_name} ${selectedWorkplan.driver?.last_name}`
+        : 'No active driver/vehicle'
+    }
+    return (selectedWorkplan && selectedWorkplan.vehicle) ? `${selectedWorkplan.vehicle?.licence_plate}`
+      : 'No active driver/vehicle'
   }
   return (
-    <Box maxWidth={'1140px'} margin={'0 auto'}>
-      <Box textAlign={'left'} p={'10px'}>
-        <Box>
 
-          <Box maxHeight={'300px'} overflow={'auto'} pt={'20px'}>
-            <Box pb={'30px'}>
-              <Typography>{name}</Typography>
-              <Typography variant='subtitle2' >Preview</Typography>
-              <Box display={'flex'} gap={'8px'} flexDirection={'column'}>
-                <Typography variant='subtitle2' >City:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}>{selectedCity && selectedCity?.join(',')}</Typography></Typography>
-                <Typography variant='subtitle2' >Start Date:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}>{start_date && moment(start_date).format('dddd DD MMMM YYYY ')}</Typography></Typography>
-                <Typography variant='subtitle2' >Assigned to:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}>{activeDriver && ` ${activeDriver?.first_name} ${activeDriver?.last_name}`}</Typography></Typography>
-                <Typography variant='subtitle2' >Last Execution:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}> Monday 24 April 2023, 5:57 PM</Typography></Typography>
-                <Typography variant='subtitle2' >Next Execution:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'} >Monday 24 April 2023, 5:57 PM</Typography></Typography>
+    <Box textAlign={'left'} p={'10px'}>
+      <Box>
 
-              </Box>
+        <Box minWidth={'600px'} overflow={'auto'} p={'20px 25px'}>
+          <Box pb={'30px'}>
+            <Typography>{selectedWorkplan?.name}</Typography>
+            <Typography variant='subtitle2' >Preview</Typography>
+            <Box display={'flex'} gap={'8px'} flexDirection={'column'}>
+              <Typography variant='subtitle2' >City:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}>{selectedWorkplan?.city_list && selectedWorkplan?.city_list}</Typography></Typography>
+              <Typography variant='subtitle2' >Start Date:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}>{selectedWorkplan?.start_date && moment(selectedWorkplan?.start_date).format('dddd DD MMMM YYYY ')}</Typography></Typography>
+              <Typography variant='subtitle2' >Assigned to:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}> {getAssignedTo()}</Typography></Typography>
+              <Typography variant='subtitle2' >Active:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}> {getActive()}</Typography></Typography>
+              <Typography variant='subtitle2' >Created By:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}> {selectedWorkplan?.created_by ? `${selectedWorkplan?.created_by?.first_name} ${selectedWorkplan?.created_by?.last_name}` : '-'}</Typography></Typography>
+              <Typography variant='subtitle2' >Last Execution:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'}> Monday 24 April 2023, 5:57 PM</Typography></Typography>
+              <Typography variant='subtitle2' >Next Execution:<Typography component={'span'} fontSize={'14px'} fontWeight={300} color={'black'} >Monday 24 April 2023, 5:57 PM</Typography></Typography>
+
             </Box>
-            <CustomAccordion title={'Where'} >
-              <Where />
-            </CustomAccordion>
-
-            <CustomAccordion title={'When'} >
-              <When />
-            </CustomAccordion>
-
-            <CustomAccordion title={'What'} isLast={true} >
-              <What />
-            </CustomAccordion>
-
-
           </Box>
-          <Box pt={'10px'} textAlign={'end'}>
-            <Button onClick={selectWorkplan} >
-              <Typography fontSize={'small'} style={{ color: '#717171' }}>Edit</Typography>
-            </Button>
-          </Box>
+          <CustomAccordion title={'Where'} >
+            <Where selectedWorkplan={selectedWorkplan} />
+          </CustomAccordion>
+
+          <CustomAccordion title={'When'} >
+            <When selectedWorkplan={selectedWorkplan} />
+          </CustomAccordion>
+
+          <CustomAccordion title={'What'} isLast={true} >
+            <What selectedWorkplan={selectedWorkplan} />
+          </CustomAccordion>
+
 
         </Box>
+
+
       </Box>
     </Box>
+
   )
 }
 
-export const Where = () => {
-  const { selectedWorkplan } = useSelector(state => state.workplanReducer)
+export const Where = ({ selectedWorkplan }) => {
   return (
     <Box p={'20px'}>
       {!isEmpty(selectedWorkplan?.city_list) &&
@@ -114,8 +121,7 @@ export const Where = () => {
   )
 }
 
-export const When = () => {
-  const { selectedWorkplan } = useSelector(state => state.workplanReducer)
+export const When = ({ selectedWorkplan }) => {
   return (
     <Box p={'20px'}>
       <Box mt={'10px'}>
@@ -132,8 +138,7 @@ export const When = () => {
 }
 
 
-export const What = () => {
-  const { selectedWorkplan, containerAlarmsOptions, container_alarm, containers } = useSelector(state => state.workplanReducer)
+export const What = ({ selectedWorkplan }) => {
   return (
     <Box p={'20px'}>
       <Box>
@@ -146,7 +151,7 @@ export const What = () => {
           </Box>
         </Box>}
         {!isEmpty(selectedWorkplan?.container_id) && <Box mt={'10px'}>
-          <CustomSelect previewMode title={'Containers'} selected={selectedWorkplan?.container_id.split(',')} options={containers} handleClickRemove={(head) => { }} handleClickOption={(data) => { }} />
+          <CustomSelect previewMode title={'Containers'} selected={selectedWorkplan?.container_id.split(',')} options={[]} handleClickRemove={(head) => { }} handleClickOption={(data) => { }} />
         </Box>}
       </Box>
       <Box>

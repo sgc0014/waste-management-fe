@@ -1,7 +1,7 @@
-import { Box, Button, Card, CardContent, FormControl, FormControlLabel, Radio, RadioGroup, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow, Typography, styled } from '@mui/material';
-import React from 'react'
+import { Box, Button, Card, FormControl, FormControlLabel, Typography, styled } from '@mui/material';
+import React, { useState } from 'react';
+import { useSelector } from 'react-redux';
 import SummaryWorkpanReport from './SummaryWorkplan';
-import DetailedWorkplan from './DetailedWorkplan';
 import WorkpanReportList from './workplanList';
 
 
@@ -31,14 +31,15 @@ const StyledFormControlLabel = styled((props) => {
 
 
 function WorkpanReport() {
-  const [value, setValue] = React.useState('summary');
+  const { executedData } = useSelector(state => state.workplanReducer)
+
   const [workplanMode, setWorkplanMode] = React.useState(true);
+  const [detailed, setDetailed] = useState(false)
+
+
 
   console.log('workplanMode', workplanMode)
-  const handleRadioChange = (event) => {
-    setValue((event.target).value);
 
-  };
 
   return (
     <Box mt={'15px'}>
@@ -52,36 +53,25 @@ function WorkpanReport() {
           <Button onClick={() => {
             setWorkplanMode(true);
           }}>
-            <Typography color={'black'} textTransform={'capitalize'} sx={{ cursor: 'pointer', }} fontWeight={600}>{'<'} Workplan 1 </Typography>
+            <Typography color={'black'} textTransform={'capitalize'} sx={{ cursor: 'pointer', }} fontWeight={600}>{'<'} {executedData?.WORK_PLAN_NAME ?? 'Workplan'} </Typography>
           </Button>
 
 
 
         }
-        <FormControl>
-          <RadioGroup
-            row
-            aria-labelledby="demo-row-radio-buttons-group-label"
-            name="row-radio-buttons-group"
-            onChange={handleRadioChange}
-            value={value}
-          >
-            <StyledFormControlLabel value="summary" control={<Radio />} sx={{ color: value === 'summary' ? 'black' : 'grey' }} label="Summary Report" />
-            <StyledFormControlLabel value="detailed" control={<Radio />} sx={{ color: value === 'detailed' ? 'black' : 'grey' }} label="Detailed Report" />
-
-
-          </RadioGroup>
-        </FormControl>
+        {executedData && !workplanMode &&
+          (<Box display={'flex'} alignItems={'center'}>
+            <Typography label="Summary Report" >Summary Report</Typography>
+            {detailed && <Typography label="Detailed Report" > {'>'} Detailed Report</Typography>}
+          </Box>)}
       </Box>
-      <Card>
+      <Card sx={{ maxWidth: '93vw', overflow: 'scroll' }}>
         {
           workplanMode ?
             <WorkpanReportList setWorkplanMode={setWorkplanMode} />
             :
-            value === 'summary' ?
-              <SummaryWorkpanReport />
-              :
-              <DetailedWorkplan />
+            <SummaryWorkpanReport detailed={detailed} setDetailed={setDetailed} />
+
         }
 
 

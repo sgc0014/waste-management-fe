@@ -47,12 +47,11 @@ const Typo5 = styled(Typography, {
   fontWeight: 400,
   lineHeight: '18.75px'
 }));
-function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hideBtn = false }) {
+function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hideBtn = false, preSelectedWorkplan }) {
   const dispatch = useDispatch();
   const {
     is_active,
     selectedWorkplan,
-    editWorkplan,
     destinations,
     assignedVechile,
     drivers,
@@ -60,7 +59,8 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
     disposal_city,
     type,
     driverList,
-    disposal_vehicle
+    disposal_vehicle,
+    vehicles
   } = useSelector((state) => state.workplanReducer);
 
   const [open, setOpen] = React.useState(false);
@@ -83,7 +83,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
     if (saveWorkplan) {
 
 
-      dispatch(saveWorkplanSave((data) => {
+      dispatch(saveWorkplanSave(null,(data) => {
         console.log('testt==>', data)
         dispatch(
           assignWorkplanSave(
@@ -103,28 +103,33 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
       }))
       return
     } else {
-      const selected = selectedWorkplan ?? editWorkplan
-      const driverIds = drivers.map(el => el?.id)
-      const oldDriverIds = selected?.drivers.map(el => el?.id)
+      const selected = preSelectedWorkplan ?? selectedWorkplan
+      const driverIds = drivers && drivers.map(el => el?.id)
+      const oldDriverIds = selected?.drivers && selected?.drivers.map(el => el?.id)
       const newDriverIds = difference(oldDriverIds, driverIds)
 
-      const newVechileIds = difference(selected?.vehicles.map(el => el?.licence_plate), assignedVechile)
-      dispatch(
-        assignWorkplanSave(
-          {
-            drivers: drivers.map(el => el?.id), assignedVechile: assignedVechile, id: selectedWorkplan?.id ?? editWorkplan?.id,
-            driver: drivers && !!drivers.length ? drivers[0]?.id : undefined,
-            vechile: assignedVechile && !!assignedVechile.length ? assignedVechile[0] : undefined,
-            removeDriverIds: newDriverIds,
-            removeVechileIds: newVechileIds
-          },
-          is_active,
-          () => {
-            toast.success('Workplan assigned successfully.');
-            setOpen(false);
-          }
-        )
-      );
+      const newVechileIds = selected?.vehicles ? difference(selected?.vehicles.map(el => el?.licence_plate), vehicles) : []
+      if ((is_active === 'driver' && drivers && !!drivers.length) || (is_active === 'vehicle' && vehicles && !!vehicles.length)) {
+        dispatch(
+          assignWorkplanSave(
+            {
+              drivers: drivers && drivers.map(el => el?.id), assignedVechile: vehicles, id: preSelectedWorkplan?.id ?? selectedWorkplan?.id,
+              driver: drivers && !!drivers.length ? drivers[0]?.id : undefined,
+              vechile: vehicles && !!vehicles.length ? vehicles[0] : undefined,
+              removeDriverIds: newDriverIds,
+              removeVechileIds: newVechileIds
+            },
+            is_active,
+            () => {
+              toast.success('Workplan assigned successfully.');
+              setOpen(false);
+            }
+          )
+        );
+      } else {
+        toast.error(is_active === 'driver' ? 'Please choose atleast one driver/vehicle' : 'Please choose atleast one vehicle/driver')
+      }
+
     }
 
   };
@@ -182,7 +187,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
         >
           {({ TransitionProps }) => (
             <Fade {...TransitionProps} timeout={350}>
-              <Card>
+              <Card >
                 <CardContent>
                   <Box
                     sx={{
@@ -194,7 +199,6 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
                       Assign to Vehicle/Drivers
                     </Typography>
                   </Box>
-                  {console.log('type', type)}
                   {type === 'truck' ? (
                     <Box pt={'20px'}>
                       <Box>
@@ -221,7 +225,6 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
                             value={disposal_city}
                             noOptionsText="No City"
                             onChange={(event, newValue) => {
-                              console.log('newValue', newValue);
                               dispatch(
                                 setWorkplanAllFilter({
                                   disposal_city: newValue
@@ -332,7 +335,6 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
                             flexDirection: 'row-reverse',
                             margin: 0
                           }}
-                          required
                           control={<Checkbox size="small" color={'success'} />}
                           label={<Typo5 fontSize={'small'}>Vehicle</Typo5>}
                         />
@@ -355,7 +357,6 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
                             flexDirection: 'row-reverse',
                             margin: 0
                           }}
-                          required
                           control={<Checkbox size="small" color={'success'} />}
                           label={<Typo5 fontSize={'small'}>Driver</Typo5>}
                         />
@@ -385,7 +386,6 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
                               noOptionsText="No driver"
                               multiple
                               onChange={(event, newValue) => {
-                                console.log('newValue', newValue)
                                 dispatch(
                                   setWorkplanAllFilter({
                                     drivers: newValue
@@ -435,12 +435,56 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
                           <FormControl>
                             <Autocomplete
                               id="google-map-demo"
+                              sx={{ width: 200 }}
+
+                              options={vechiles}
+                              getOptionLabel={(option) =>
+                                typeof option === 'string'
+                                  ? option
+                                  : option?.licence_plate
+                              }
+                              autoComplete
+                              includeInputInList
+                              value={vehicles ?? []}
+                              noOptionsText="No Vechile"
+                              multiple
+                              onChange={(event, newValue) => {
+                                dispatch(
+                                  setWorkplanAllFilter({
+                                    vehicles: newValue
+                                  })
+                                );
+                              }}
+
+                              renderInput={(params) => {
+                                params.InputLabelProps['disableUnderline'] = true
+                                params.InputLabelProps['padding'] = '2px 4px 4px 4px'
+
+                                return (
+                                  <TextField {...params}
+                                    style={{ borderBottom: 'none', background: 'none', fontSize: '12px' }}
+                                    variant={'outlined'}
+                                    color={'info'}
+                                    placeholder={'Vehicle'}
+                                    size='small'
+
+                                    fullWidth
+
+
+                                    sx={{ background: 'none', fontSize: '12px' }} />
+
+                                )
+                              }}
+
+                            />
+                            {/* <Autocomplete
+                              id="google-map-demo"
                               sx={{ width: 300 }}
                               options={vechiles}
                               autoComplete
                               includeInputInList
                               filterSelectedOptions
-                              value={assignedVechile}
+                              value={vehicles && vehicles.map(el => el?.licence_plate)}
                               noOptionsText="No vehicle"
                               onClose={(e, reason) => { }}
                               onChange={(event, newValue) => {
@@ -474,7 +518,7 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
                                   />
                                 );
                               }}
-                            />
+                            /> */}
                           </FormControl>
                         </Box>
                       )}

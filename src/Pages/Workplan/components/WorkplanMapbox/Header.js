@@ -29,8 +29,18 @@ function Header({
   const handleChange = (event) => {
     setSelectedValue(event.target.value);
   };
-
-
+  const getAssignedTo = () => {
+    if (selectedWorkplan?.is_active === 'driver') {
+      return (selectedWorkplan && selectedWorkplan.drivers) ? selectedWorkplan.drivers.map(el => {
+        return `${el?.first_name} ${el?.last_name}`
+      }).join(', ')
+        : ''
+    }
+    return (selectedWorkplan && selectedWorkplan.vehicles) ? selectedWorkplan.vehicles.map(el => {
+      return `${el?.licence_plate}`
+    }).join(', ')
+      : ''
+  }
   return (
     <Grid
       container
@@ -59,8 +69,7 @@ function Header({
             Assigned to:
             <Typography variant="body2" color={'grey3.main'} component={'span'}>
               {' '}
-
-              {selectedWorkplan?.driver?.first_name ?? '-'} {'|'}
+              {getAssignedTo() ?? '-'} {'|'}
             </Typography>
           </Typography>
         </Grid>
@@ -69,7 +78,8 @@ function Header({
             Last Execution:
             <Typography variant="body2" color={'grey3.main'} component={'span'}>
               {' '}
-              {moment().format('D MMM YYYY')} {'|'}
+              {moment(selectedWorkplan?.last_schedule_date).format('D MMM YYYY')} {'|'}
+
             </Typography>
           </Typography>
         </Grid>
@@ -78,7 +88,8 @@ function Header({
             Next Execution:
             <Typography variant="body2" color={'grey3.main'} component={'span'}>
               {' '}
-              {moment().format('D MMM YYYY')}
+              {moment(selectedWorkplan?.next_schedule_date).format('D MMM YYYY')}
+
             </Typography>
           </Typography>
         </Grid>

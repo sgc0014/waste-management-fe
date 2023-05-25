@@ -1,6 +1,6 @@
-import { Tab, Tabs, Typography, styled } from '@mui/material';
+import { Button, Tab, Tabs, Typography, styled } from '@mui/material';
 import { Box } from '@mui/system';
-import React from 'react';
+import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useLocation } from 'react-router-dom';
 import { ToastContainer, toast } from 'react-toastify';
@@ -44,7 +44,7 @@ function MainTab({ toggleExpand, expand,
 
   const dispatch = useDispatch()
   const router = useLocation()
-  const { selectedWorkplan, destinations, driver, vechiles, disposal_city, type, driverList, disposal_vehicle } = useSelector(state => state.workplanReducer)
+  const { selectedWorkplan } = useSelector(state => state.workplanReducer)
 
 
   const handleFavorite = () => {
@@ -70,7 +70,7 @@ function MainTab({ toggleExpand, expand,
   const id = canBeOpen ? 'transition-popper' : undefined;
 
   const handleSaveWorkplan = (type = 'workplan') => {
-    dispatch(saveWorkplanSave(() => {
+    dispatch(saveWorkplanSave(null, () => {
       toast.success(type === 'workplan' ?
         selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
         :
@@ -85,7 +85,8 @@ function MainTab({ toggleExpand, expand,
     }))
   }
 
-  console.log('activeTab', activeTab, 'expand', expand)
+  const [newWorkplanMode, setNewWorkplanMode] = useState(false)
+
   return (
     <Box
       display={'flex'}
@@ -117,6 +118,20 @@ function MainTab({ toggleExpand, expand,
 
       <div role="tabpanel" >
         <Box display={'flex'} justifyContent={'center'} alignItems={'center'} mt={'33px'} gap={'25px'}>
+          <Box>
+
+            {expand &&
+              <Button
+                onClick={() => {
+                  setNewWorkplanMode(prev => !prev)
+                }} variant={'contained'}
+                disabled={!selectedWorkplan && !newWorkplanMode ? false : true}
+                sx={{ borderRadius: '100px', opacity: !selectedWorkplan && !newWorkplanMode ? 1 : 0 }}
+                color={'info'}>
+                <span style={{ paddingRight: '5px' }}>+</span>
+                New workplan
+              </Button>}
+          </Box>
           {selectedWorkplan ?
 
             <Compare
@@ -133,6 +148,7 @@ function MainTab({ toggleExpand, expand,
               setStateIsDynamicDate={setStateIsDynamicDate} stateIsDynamicDate={stateIsDynamicDate}
               stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
               stateSelectedLocation={stateSelectedLocation} setSelectedLocation={setSelectedLocation}
+              setNewWorkplanMode={setNewWorkplanMode}
 
 
             />
@@ -151,11 +167,14 @@ function MainTab({ toggleExpand, expand,
               setStateIsDynamicDate={setStateIsDynamicDate} stateIsDynamicDate={stateIsDynamicDate}
               stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
               stateSelectedLocation={stateSelectedLocation} setSelectedLocation={setSelectedLocation}
+              newWorkplanMode={newWorkplanMode} setNewWorkplanMode={setNewWorkplanMode}
+
 
 
             />
 
           }
+
           {/* {selectedWorkplan && <FavoriteButton
             sx={{}}
             id={'assign'}
