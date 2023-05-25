@@ -548,7 +548,7 @@ export const assignWorkplanSave = (workplanData, type = 'driver', cb) => async (
       dispatch(assignWorkplanSuccess(data))
       const { data: containerresData } = await axios.get(`/api/container/get_filtered_containers/${workplanData?.id}`)
       containerData = containerresData
-      
+
       dispatch(selectWorkplan(workplanData?.id, containerData ?? []))
     }
 
@@ -624,8 +624,8 @@ export const saveWorkplanSave = (preSelectedWorkplan, cb) => async (dispatch, ge
     const finalAlarm = !!workplanState?.container_alarm.length
       ? workplanState?.container_alarm.reduce((f, s) => `${f}','${s}`)
       : undefined
-
-    const finalDay = !!workplanState?.day_week_month.length
+    console.log('workplanState?.day_week_month', workplanState?.day_week_month)
+    const finalDay = workplanState?.day_week_month && !isEmpty(workplanState?.day_week_month) && !!workplanState?.day_week_month.length
       ? workplanState?.day_week_month.reduce((f, s) => `${f}'","'${s}`)
       : undefined;
 
@@ -657,7 +657,7 @@ export const saveWorkplanSave = (preSelectedWorkplan, cb) => async (dispatch, ge
         "start_time_type": `${workplanState?.start_time?.type}`,
         "repeat": workplanState?.repeat,
         "period": workplanState?.period,
-        "day_week_month": `["'${finalDay}'"]`,
+        "day_week_month": finalDay ? `["'${finalDay}'"]` : null,
         "containers_quote": workplanState?.containers_quote,
         "name": workplanState?.name ?? 'Workplan ' + workplanState?.workplanList.length,
         "type": workplanState?.type ?? "truck",
@@ -705,7 +705,7 @@ export const saveWorkplanSave = (preSelectedWorkplan, cb) => async (dispatch, ge
         "start_time_type": `${workplanState?.start_time?.type}`,
         "repeat": workplanState?.repeat,
         "period": workplanState?.period,
-        "day_week_month": `["'${finalDay}'"]`,
+        "day_week_month": finalDay ? `["'${finalDay}'"]` : null,
         "containers_quote": workplanState?.containers_quote,
         "name": workplanState?.name ?? 'Workplan ' + workplanState?.workplanList.length,
         "type": workplanState?.type ?? "truck",
@@ -722,6 +722,7 @@ export const saveWorkplanSave = (preSelectedWorkplan, cb) => async (dispatch, ge
 
       });
       dispatch(saveWorkplanSuccess({ ...data, edit: true }))
+      console.log('preSelectedWorkplan', preSelectedWorkplan)
       //update workplan list in mapreducer
       if (preSelectedWorkplan) {
         dispatch(updateWorkplanListStart({ ...data, edit: true }))

@@ -141,7 +141,7 @@ function DestinationFilter({
           // "'Sunday'" => 'Sunday'
           return el.replace(/^'|'$/g, "");
 
-        }) : ['Sunday']
+        }) : []
       dispatch(setWorkplanAllFilter({
         selectedCity: (selectedWorkplan?.city_list ? selectedWorkplan?.city_list.split(',') : []) ?? [],
         selectedZone: (selectedWorkplan?.zone_list
@@ -159,7 +159,7 @@ function DestinationFilter({
         },
         "repeat": selectedWorkplan?.repeat ?? 'daily',
         "period": selectedWorkplan?.period ?? 3,
-        "day_week_month": finalDayWeekMonth ?? ['Sunday'],
+        "day_week_month": finalDayWeekMonth ?? [],
         "containers_quote": (selectedWorkplan?.containers_quote ? Number(selectedWorkplan?.containers_quote) : 0) ?? 0,
         "name": selectedWorkplan?.name ?? 'Workplan ' + workplanList.length,
         "type": selectedWorkplan?.type ?? "container",

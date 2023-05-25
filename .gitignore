@@ -26,3 +26,7 @@ yarn.lock
 .env
 Dockerfile
 Jenkinesfile
+
+.idea
+
+/dist
