@@ -295,10 +295,10 @@ export const validateContainerDetails = (containerProps) => {
     return false;
   }
 
-  if (!description) {
-    toast.error("Please enter container description.");
-    return false;
-  }
+  // if (!description) {
+  //   toast.error("Please enter container description.");
+  //   return false;
+  // }
 
   // if (collection_day.length === 0) {
   //   toast.error("Please select container collection day");
