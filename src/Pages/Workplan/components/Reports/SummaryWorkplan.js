@@ -195,11 +195,13 @@ function SummaryWorkpanReport({ detailed, setDetailed }) {
                   {headCells.map(head => (
                     head?.id === 'actions' ?
                       <TableCell sx={{ borderBottom: 'none' }}>
+                        <Box display={'flex'} alignItems={'center'} gap={'8px'}>
+                          <Button onClick={handleOpen} color="primary" variant="contained" ><Search /></Button>
+                          {detailed ? <KeyboardArrowDown fontSize={'small'} /> :
+                            <KeyboardArrowUp fontSize={'small'} />
+                          }
 
-                        <Button onClick={handleOpen} color="primary" variant="contained" ><Search /></Button>
-                        {detailed ? <KeyboardArrowDown fontSize={'small'} /> :
-                          <KeyboardArrowUp fontSize={'small'} />
-                        }
+                        </Box>
 
                       </TableCell>
                       :
