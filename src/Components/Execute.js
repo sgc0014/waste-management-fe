@@ -8,7 +8,7 @@ import StarSvg from '../assets/images/star.svg'
 
 
 
-function Execute({ autoSelect, preSelectedWorkplan }) {
+function Execute({ autoSelect, preSelectedWorkplan, toggleExpand }) {
   const dispatch = useDispatch()
   const { selectedWorkplan, selectedVechile, selectedContainers, vechiles, containers, type, containers_quote, bins_quote, bestRoute, lifts_quote, container_alarm, containerAlarmsOptions,
     is_active,
@@ -71,6 +71,10 @@ function Execute({ autoSelect, preSelectedWorkplan }) {
           'Workplan executed successfully'
         )
         setOpenFavModal(false)
+        if (toggleExpand) {
+
+          toggleExpand()
+        }
 
 
       }))

@@ -88,7 +88,26 @@ const WorkplanListTable = ({ data, city, page, total, type, search, setSearch, w
 
 
   }
+  const getAssignedToDriver = (selectedWorkplan) => {
+    if (selectedWorkplan?.is_active === 'driver') {
+      return (selectedWorkplan && selectedWorkplan.drivers) ? selectedWorkplan.drivers.map(el => {
+        return `${el?.first_name} ${el?.last_name}`
+      }).join(', ')
+        : '-'
+    }
+    return '-'
 
+  }
+  const getAssignedToVehicle = (selectedWorkplan) => {
+    if (selectedWorkplan?.is_active !== 'driver') {
+      return (selectedWorkplan && selectedWorkplan.vehicles) ? selectedWorkplan.vehicles.map(el => {
+        return `${el?.licence_plate}`
+      }).join(', ')
+        : '-'
+    }
+    return '-'
+
+  }
 
   return (
     <Box>
@@ -161,13 +180,14 @@ const WorkplanListTable = ({ data, city, page, total, type, search, setSearch, w
                   </Box>
                 </TableCell>
                 <TableCell>
-                  -
+                  {getAssignedToDriver(data) ?? '-'}
+                </TableCell>
+                <TableCell>
+                  {getAssignedToVehicle(data) ?? '-'}
+
                 </TableCell>
                 <TableCell>
                   -
-                </TableCell>
-                <TableCell>
-                  80%
 
                 </TableCell>
               </TableRow>

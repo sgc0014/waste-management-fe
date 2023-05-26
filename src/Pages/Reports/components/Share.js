@@ -223,7 +223,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
     const finalQuery = {
       ...filterQueryParams,
       event_ids: (reportType !== 'summary' && finalEventId && !allEvents) ? "'" + finalEventId + "'" : undefined,
-      offset: allEvents ? allowAll && type === 'csv' ? 6000 : 500 : rows.length >= 500 ? 500 : rows.length,
+      offset: allEvents ? allowAll && type === 'csv' ? undefined : 500 : rows.length >= 500 ? 500 : rows.length,
       type: 'email',
       file_format: type,
       email,
@@ -236,7 +236,9 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
 
     axios1
       .post(reportType === 'detailed' ?
-        '/api/export_details_report' :
+        allEvents && allowAll && type === 'csv' ?
+          '/api/details_report_v2' :
+          '/api/export_details_report' :
         reportType === 'summary' ?
           '/api/export_summary_report'
           :
@@ -247,7 +249,14 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         }
       )
       .then((res) => {
-        toast.success('Email sent successfully');
+        if (reportType === 'detailed' &&
+          allEvents && allowAll && type === 'csv') {
+          toast.success('File being generated. You will receive an email soon.');
+
+        } else {
+
+          toast.success('Email sent successfully');
+        }
 
         handleClose()
       });
