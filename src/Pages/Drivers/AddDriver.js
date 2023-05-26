@@ -97,14 +97,14 @@ export const AddDriver = ({ setShowPopup }) => {
       toast.error("Please Enter Password!");
       return requiredCheck;
     }
-    if (DriverData.phone === "" || !DriverData.phone) {
-      toast.error("Please Enter Phone!");
-      return requiredCheck;
-    }
-    if (DriverData.phone && !phoneValidation.test(DriverData.phone)) {
-      toast.error("Please Enter valid Phone!");
-      return requiredCheck;
-    }
+    // if (DriverData.phone === "" || !DriverData.phone) {
+    //   toast.error("Please Enter Phone!");
+    //   return requiredCheck;
+    // }
+    // if (DriverData.phone && !phoneValidation.test(DriverData.phone)) {
+    //   toast.error("Please Enter valid Phone!");
+    //   return requiredCheck;
+    // }
     if (DriverData.work_status === "" || !DriverData.work_status) {
       toast.error("Please Select Work Status!");
       return requiredCheck;
