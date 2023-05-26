@@ -113,7 +113,9 @@ function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavor
     if (selectedWorkplan) {
       dispatch(resetWorkplanFilter())
       dispatch(setWorkplanAllFilter({
-        selectedWorkplan: null
+        selectedWorkplan: null,
+        showWorkplanRoute: false
+
       }))
       setFavoriteMode(true)
       setNewWorkplanMode && setNewWorkplanMode(false)

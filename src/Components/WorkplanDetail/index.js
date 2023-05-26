@@ -7,6 +7,7 @@ import * as React from 'react';
 import { Card } from 'react-bootstrap';
 import { useDispatch } from 'react-redux';
 import Preview from './editWorkplan';
+import { resetWorkplanFilter, setWorkplanAllFilter } from '@/Redux/Action/workplanAction';
 
 
 
@@ -64,6 +65,13 @@ export default function Detail({ openDialog, setOpenDialog, noBtn = false }) {
   const handleClose = (value) => {
     setOpen(null);
     setOpenDialog && setOpenDialog(false)
+    dispatch(resetWorkplanFilter())
+    dispatch(setWorkplanAllFilter({
+      selectedWorkplan: null,
+      showWorkplanRoute: false
+    }))
+
+
 
   };
   console.log(open)
