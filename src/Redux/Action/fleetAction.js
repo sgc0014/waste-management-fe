@@ -129,11 +129,11 @@ export const getAddedVehicleGroupsResponse = (AddedVehicle) => {
 };
 
 export const allVehicleByCustomer = (customerIds = []) => (dispatch) => {
-  var baseurl = `/vehicle/allVehicleByCustomer/${customerIds.join(',')}`;
+  var baseurl = `/fleet/allVehicleByCustomer/${customerIds.join(',')}`;
   axios.get(baseurl).then((response) => {
     return dispatch({
       type: GET_ALL_VEHICLE_BY_CUSTOMER_SUCCESS,
-      payload: response?.data?.results,
+      payload: response?.data,
     });
   });
 };
