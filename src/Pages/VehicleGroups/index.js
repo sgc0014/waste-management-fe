@@ -32,6 +32,7 @@ import {
   getAllCreatedByVehiclesGroups,
   getVehicalSchedules,
   getAllVehicleLimited,
+  allVehicleByCustomer,
 } from "../../Redux/Action/fleetAction.js";
 import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
 import { ToastContainer, toast } from "react-toastify";
@@ -840,6 +841,7 @@ function VehicleGroups() {
   useEffect(() => {
     if (VehicleCustomer && VehicleCustomer.length) {
       const customerIds = VehicleCustomer.map((customer) => customer.id);
+      dispatch(allVehicleByCustomer(customerIds));
       dispatch(allZoneByCustomer(customerIds));
       dispatch(getLocationByCustomer(customerIds.join(",")));
       dispatch(getLocationTypesListByCustomer(customerIds.join(",")));
