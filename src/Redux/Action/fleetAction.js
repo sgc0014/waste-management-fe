@@ -133,7 +133,7 @@ export const allVehicleByCustomer = (customerIds = []) => (dispatch) => {
   axios.get(baseurl).then((response) => {
     return dispatch({
       type: GET_ALL_VEHICLE_BY_CUSTOMER_SUCCESS,
-      payload: response?.data,
+      payload: response?.data?.results,
     });
   });
 };
