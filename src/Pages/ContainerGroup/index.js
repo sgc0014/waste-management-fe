@@ -253,8 +253,10 @@ const Test = () => {
         .catch((error) => {
           toast.error("Something went wrong. Please try again!!");
         });
+
     !Object.keys(AllCustomer)?.includes("results") &&
       dispatch(allCustomersList());
+      
     allWorkPlan?.length === 0 &&
       getAllWorkPlan()
         .then((response) => {

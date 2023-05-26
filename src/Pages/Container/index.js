@@ -113,6 +113,7 @@ const ContainerList = () => {
       debouncedSearch
     )
       .then((response) => {
+        setInitial(true);
         getContainerDetails(response?.data?.results)
           .then((containerDetails) => {
             const newContainerData = response?.data?.results.map(el => {
@@ -125,8 +126,6 @@ const ContainerList = () => {
               }
               return el
             })
-
-            setInitial(true);
 
             dispatch({
               type: GET_ALL_CONTAINER_SUCCESS,

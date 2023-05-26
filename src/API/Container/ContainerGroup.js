@@ -1,4 +1,4 @@
-import axios from "../../axiosConfig";
+import axios from '../../axiosConfig';
 
 export const getAllContainerGroup = async (
   page,
@@ -13,7 +13,7 @@ export const getAllContainerGroup = async (
   if (customer) url += `&customer=${customer}`;
   if (createdBy) url += `&created_by=${createdBy}`;
   if (container) url += `&container_id=${container}`;
-  if (search) url += `&search=${search}`
+  if (search) url += `&search=${search}`;
   const response = await axios.get(
     page && pageSize ? url : `container/allContainersGroup/`
   );
@@ -43,4 +43,10 @@ export const updateSingleContainerGroup = async (id, data) => {
 
 export const getAllContainerGroupUser = async () => {
   return await axios.get(`container/allUserOfContainerGroup`);
+};
+
+export const allContainersByCustomer = async (customerIds = []) => {
+  return await axios.get(
+    `container/allContainersByCustomer/${customerIds.join(',')}`
+  );
 };
