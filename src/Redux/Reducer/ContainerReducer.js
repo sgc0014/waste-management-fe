@@ -22,12 +22,14 @@ import {
   UPDATE_CONATINER_GROUP,
   ALL_CONTAINER_GROUP_USER,
   ALL_CONTAINER,
-} from "../Action/types";
+  GET_ALL_CONTAINER_BY_CUSTOMER_SUCCESS
+} from '../Action/types';
 
 const initialState = {
   getAllContainerType: [],
   getAllContainerTypePosition: [],
   allContainers: [],
+  allContainerByCustomer: [],
   allWasteFractions: [],
   allOperationalStatus: [],
   allWorkPlan: [],
@@ -48,7 +50,14 @@ const containerReducer = (state = initialState, action) => {
     case GET_ALL_CONTAINER_TYPE_SUCCESS:
       return {
         ...state,
-        getAllContainerType: action.payload,
+        getAllContainerType: action.payload
+      };
+
+    case GET_ALL_CONTAINER_BY_CUSTOMER_SUCCESS:
+      return {
+        ...state,
+        allContainerByCustomer: action.payload,
+        loading: false
       };
 
     case Add_CONTAINER_TYPE:
@@ -56,7 +65,7 @@ const containerReducer = (state = initialState, action) => {
       const data = isMultiple ? [...action.payload] : [action.payload];
       return {
         ...state,
-        getAllContainerType: [...state.getAllContainerType, ...data],
+        getAllContainerType: [...state.getAllContainerType, ...data]
       };
 
     case REMOVE_CONTAINER_TYPE:
@@ -75,7 +84,7 @@ const containerReducer = (state = initialState, action) => {
       }
       return {
         ...state,
-        getAllContainerType: updatedValue,
+        getAllContainerType: updatedValue
       };
 
     case UPDATE_CONATINER_TYPE:
@@ -88,37 +97,37 @@ const containerReducer = (state = initialState, action) => {
       });
       return {
         ...state,
-        getAllContainerType: newData,
+        getAllContainerType: newData
       };
 
     case GET_ALL_CONTAINER_POSITION:
       return {
         ...state,
-        getAllContainerPosition: action.payload,
+        getAllContainerPosition: action.payload
       };
 
     case GET_ALL_CONTAINER_SUCCESS:
       return {
         ...state,
-        allContainers: action.payload,
+        allContainers: action.payload
       };
 
     case GET_ALL_WASTE_FRACTIONS_SUCCESS:
       return {
         ...state,
-        allWasteFractions: action.payload,
+        allWasteFractions: action.payload
       };
 
     case GET_ALL_OPERATIONAL_STATUS_SUCCESS:
       return {
         ...state,
-        allOperationalStatus: action.payload,
+        allOperationalStatus: action.payload
       };
 
     case GET_ALL_WORK_PLAN_SUCCESS:
       return {
         ...state,
-        allWorkPlan: action.payload,
+        allWorkPlan: action.payload
       };
 
     case Add_CONTAINER:
@@ -128,7 +137,7 @@ const containerReducer = (state = initialState, action) => {
         : [action.payload];
       return {
         ...state,
-        allContainers: [...state.allContainers, ...containerData],
+        allContainers: [...state.allContainers, ...containerData]
       };
 
     case REMOVE_CONTAINER:
@@ -147,7 +156,7 @@ const containerReducer = (state = initialState, action) => {
       }
       return {
         ...state,
-        allContainers: updatedContainerValue,
+        allContainers: updatedContainerValue
       };
 
     case UPDATE_CONATINER:
@@ -160,43 +169,43 @@ const containerReducer = (state = initialState, action) => {
       });
       return {
         ...state,
-        allContainers: newDataContainer,
+        allContainers: newDataContainer
       };
 
     case GET_CONTAINER_MANUFACTURE:
       return {
         ...state,
-        conatinerManufacture: action.payload,
+        conatinerManufacture: action.payload
       };
 
     case GET_CONTAINER_SHAPE:
       return {
         ...state,
-        containerShape: action.payload,
+        containerShape: action.payload
       };
 
     case ALL_CONTAINER_TYPE:
       return {
         ...state,
-        allContainerType: action.payload,
+        allContainerType: action.payload
       };
 
     case ALL_CONTAINER_USER:
       return {
         ...state,
-        allContainerUser: action.payload,
+        allContainerUser: action.payload
       };
 
     case ALL_CONTAINER_TYPE_USER:
       return {
         ...state,
-        allContainerTypeUser: action.payload,
+        allContainerTypeUser: action.payload
       };
 
     case ALL_CONTAINER_GROUP:
       return {
         ...state,
-        allContainerGroup: action.payload,
+        allContainerGroup: action.payload
       };
 
     case Add_CONTAINER_GROUP:
@@ -206,7 +215,7 @@ const containerReducer = (state = initialState, action) => {
         : [action.payload];
       return {
         ...state,
-        allContainerGroup: [...state.allContainerGroup, ...containerGroupData],
+        allContainerGroup: [...state.allContainerGroup, ...containerGroupData]
       };
 
     case REMOVE_CONTAINER_GROUP:
@@ -225,7 +234,7 @@ const containerReducer = (state = initialState, action) => {
       }
       return {
         ...state,
-        allContainerGroup: updatedContainerGroupValue,
+        allContainerGroup: updatedContainerGroupValue
       };
 
     case UPDATE_CONATINER_GROUP:
@@ -239,19 +248,19 @@ const containerReducer = (state = initialState, action) => {
       });
       return {
         ...state,
-        allContainerGroup: newDataContainerGroup,
+        allContainerGroup: newDataContainerGroup
       };
 
     case ALL_CONTAINER_GROUP_USER:
       return {
         ...state,
-        allContainerGroupUser: action.payload,
+        allContainerGroupUser: action.payload
       };
 
     case ALL_CONTAINER:
       return {
         ...state,
-        allContainersLimited: action.payload,
+        allContainersLimited: action.payload
       };
 
     default:

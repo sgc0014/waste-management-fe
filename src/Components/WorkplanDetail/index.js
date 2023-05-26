@@ -1,54 +1,17 @@
-import { DeleteOutline } from '@mui/icons-material';
-import LocationOnIcon from '@mui/icons-material/LocationOn';
-import { Box, Divider, Grid, styled } from '@mui/material';
+import { Close } from '@mui/icons-material';
+import { Box, Grid, IconButton } from '@mui/material';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
-import Typography from '@mui/material/Typography';
-import moment from 'moment-timezone';
 import PropTypes from 'prop-types';
 import * as React from 'react';
 import { Card } from 'react-bootstrap';
-import Preview from './editWorkplan';
 import { useDispatch } from 'react-redux';
-import { setAllFilter } from '../../Redux/Action/mapAction';
+import Preview from './editWorkplan';
+import { resetWorkplanFilter, setWorkplanAllFilter } from '@/Redux/Action/workplanAction';
 
 
 
 
-const StyledTypo = styled((props) => {
-  const { ...other } = props;
-  return <Typography {...other} />;
-})(({ theme }) => ({
-  color: '#1C1536',
-  textTransform: 'uppercase',
-  fontSize: '12px',
-  fontWeight: 400
-}));
-const StyledTypo1 = styled((props) => {
-  const { ...other } = props;
-  return <Typography {...other} />;
-})(({ theme }) => ({
-  color: '#CECCDB',
-  fontSize: '14px',
-
-}));
-const StyledTypo3 = styled((props) => {
-  const { ...other } = props;
-  return <Typography {...other} />;
-})(({ theme }) => ({
-  color: '#707070',
-  fontSize: '11px',
-
-}));
-const StyledTypo2 = styled((props) => {
-  const { ...other } = props;
-  return <Typography {...other} />;
-})(({ theme }) => ({
-  color: '#363636',
-  fontSize: '12px',
-  fontWeight: 500
-
-}));
 function SimpleDialog(props) {
   const { onClose, open, openDialog: setOpenDialog } = props;
 
@@ -59,11 +22,18 @@ function SimpleDialog(props) {
     <Dialog components={'card'} PaperProps={{
       style: { maxWidth: '1300px' }
     }} onClose={onClose} open={open}>
-      <Card style={{ maxWidth: '1300px' }}>
+      <Card style={{ maxWidth: '1300px', overflow: 'hidden', padding: '25px 5px', position: 'relative' }}>
         <Grid container spacing={1}>
 
 
           <Preview onClose={onClose} selectedWorkplan={open} />
+          <Box position={'absolute'} top={'2px'} right={'10px'}>
+
+            <IconButton onClick={onClose}>
+              <Close sx={{ fill: '#000' }} fontSize={'small'} />
+            </IconButton>
+          </Box>
+
         </Grid>
 
       </Card>
@@ -95,6 +65,13 @@ export default function Detail({ openDialog, setOpenDialog, noBtn = false }) {
   const handleClose = (value) => {
     setOpen(null);
     setOpenDialog && setOpenDialog(false)
+    dispatch(resetWorkplanFilter())
+    dispatch(setWorkplanAllFilter({
+      selectedWorkplan: null,
+      showWorkplanRoute: false
+    }))
+
+
 
   };
   console.log(open)

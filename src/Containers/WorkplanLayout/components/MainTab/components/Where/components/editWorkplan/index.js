@@ -45,7 +45,7 @@ const Typography2 = styled(Typography, {
 }));
 
 function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavoriteMode }) {
-  const { selectedWorkplan, start_date, name, workplanList, selectedCity, selectedZone, selectedLocation,selectedDumpingStation, is_active, drivers, driver, vehicles, vehicle, assignedVechile } = useSelector(state => state.workplanReducer)
+  const { selectedWorkplan, start_date, name, workplanList, selectedCity, selectedZone, selectedLocation, selectedDumpingStation, is_active, drivers, driver, vehicles, vehicle, assignedVechile } = useSelector(state => state.workplanReducer)
 
 
 
@@ -64,7 +64,7 @@ function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavor
           // "'Sunday'" => 'Sunday'
           return el.replace(/^'|'$/g, "");
 
-        }) : ['Sunday']
+        }) : []
       dispatch(setWorkplanAllFilter({
         selectedCity: (selectedWorkplan?.city_list ? selectedWorkplan?.city_list.split(',') : []) ?? [],
         selectedZone: (selectedWorkplan?.zone_list
@@ -82,7 +82,7 @@ function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavor
         },
         "repeat": selectedWorkplan?.repeat ?? 'daily',
         "period": selectedWorkplan?.period ?? 3,
-        "day_week_month": finalDayWeekMonth ?? ['Sunday'],
+        "day_week_month": finalDayWeekMonth ?? [],
         "containers_quote": (selectedWorkplan?.containers_quote ? Number(selectedWorkplan?.containers_quote) : 0) ?? 0,
         "name": selectedWorkplan?.name ?? 'Workplan ' + workplanList.length,
         "type": selectedWorkplan?.type ?? "container",
@@ -113,7 +113,9 @@ function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavor
     if (selectedWorkplan) {
       dispatch(resetWorkplanFilter())
       dispatch(setWorkplanAllFilter({
-        selectedWorkplan: null
+        selectedWorkplan: null,
+        showWorkplanRoute: false
+
       }))
       setFavoriteMode(true)
       setNewWorkplanMode && setNewWorkplanMode(false)
@@ -204,14 +206,15 @@ function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavor
 
 
 
+
   const RowData = ({ title, value, img }) => {
     return (
       <Box mb={'10px'} display={'flex'} alignItems="center" gap={'12px'}>
         <img src={img ?? StarSvg} alt={'logo'} />
 
-        <Box display={'flex'} flexWrap={'wrap'} alignItems="center" gap={'2px'}>
+        <Box display={'flex'} flexWrap={'wrap'} alignItems="center" gap={'4px'}>
 
-          <Typography2 fontSize={'12px'}>{title}
+          <Typography2 fontSize={'14px'}>{title}
           </Typography2>
           <Typography2 sx={{ fontWeight: 500 }}>{value ?? '-'}</Typography2>
         </Box>
@@ -355,8 +358,7 @@ function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavor
         sx={{
           borderRight: '1px solid #EBEBEB',
           paddingRight: '15px',
-          maxHeight: '500px',
-          overflow: 'auto'
+
         }}
       >
 
@@ -371,8 +373,7 @@ function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavor
         sx={{
           borderRight: '1px solid #EBEBEB',
           paddingRight: '15px',
-          maxHeight: '500px',
-          overflow: 'auto'
+
         }}
       >
 
@@ -387,8 +388,7 @@ function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavor
         sx={{
           borderRight: '1px solid #EBEBEB',
           paddingRight: '15px',
-          maxHeight: '500px',
-          overflow: 'auto'
+
         }}
       >
 
@@ -461,23 +461,28 @@ export const Where = () => {
 
       </Box>
 
-      <Box mt={'10px'}>
+      <Box mt={'21px'}
+        sx={{
+          maxHeight: '450px',
+          overflow: 'auto'
+        }}
+      >
 
         <CustomSelect title={'Cities'} selected={selectedCity} options={destinations} handleClickRemove={(head) => handleClickRemoveCity(head, 'city')} handleClickOption={(data) => handleClickCity(data, 'city')} />
 
       </Box>
-      <Box mt={'10px'}>
+      <Box mt={'21px'}>
         <CustomSelect title={'Zones'} selected={selectedZone} options={zones} handleClickRemove={(head) => handleClickRemoveCity(head, 'zone')} handleClickOption={(data) => handleClickCity(data, 'zone')} />
 
 
       </Box>
-      <Box mt={'10px'}>
+      <Box mt={'21px'}>
         <CustomSelect title={'Location'} selected={selectedLocation} options={locations} handleClickRemove={(head) => handleClickRemoveCity(head, 'location')} handleClickOption={(data) => handleClickCity(data, 'location')} />
 
 
 
       </Box>
-      <Box mt={'10px'}>
+      <Box mt={'21px'}>
 
         <Box display={'flex'} alignItems={'center'} gap={'14px'}>
           <CustomSelect limit={8} title={'Dumping Station'} selected={selectedDumpingStation} options={dumpingStations} handleClickRemove={(head) => handleClickRemoveCity(head, 'dumping_station')} handleClickOption={(data) => handleClickCity(data, 'dumping_station')} />
@@ -508,7 +513,11 @@ export const When = () => {
 
       </Box>
 
-      <Box mt={'10px'}>
+      <Box mt={'10px'}
+        sx={{
+          maxHeight: '450px',
+          overflow: 'auto'
+        }}>
         <Typography variant='subtitle2'>Working Period</Typography>
         <Box display={'flex'} alignItems={'center'} flexWrap={'wrap'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
           <Box>
@@ -601,7 +610,10 @@ export const What = () => {
       </Box>
 
 
-      <Box mt={'10px'}>
+      <Box mt={'21px'} sx={{
+        maxHeight: '450px',
+        overflow: 'auto'
+      }}>
 
         <Typography variant='subtitle2'>SOURCE</Typography>
         {type !== 'container' ?
@@ -626,7 +638,7 @@ export const What = () => {
         <Box>
           <Typography variant='subtitle2'>TARGET</Typography>
           {type !== 'container' ?
-            <Box mt={'10px'}>
+            <Box mt={'21px'}>
               <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
                 <Typography>
                   <span>Bins:</span><Typography component={'span'} variant='subtitle2' fontWeight={'300'}>{' '}{bins_quote}</Typography>
@@ -708,7 +720,7 @@ export const What = () => {
               </Box>
             </Box>
             :
-            <Box mt={'10px'}>
+            <Box mt={'21px'}>
               {console.log('containers_quote', containers_quote, containers.length)}
               <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
                 <Typography>
@@ -794,16 +806,16 @@ export const What = () => {
             </Box>}
 
         </Box>
-        <Box>
-          <Box>
-            <Typography variant='subtitle2'>Threshold</Typography>
+        <Box mt={'21px'}>
+          <Box mb={'21px'}>
+            <Typography variant='subtitle2'>THRESHOLD</Typography>
 
             <CustomSelect nestedOptions title={'Collection Cause'} selected={container_alarm} options={containerAlarmsOptions} handleClickRemove={(head) => handleClickRemoveCity(head, 'container_alarm')} handleClickOption={(data) => handleClickCity(data, 'container_alarm')} />
           </Box>
         </Box>
-        <Box>
-          <Typography variant='subtitle2'>Logic</Typography>
-          <Box mt={'10px'}>
+        <Box mt={'21px'} >
+          <Typography variant='subtitle2'>LOGIC</Typography>
+          <Box mt={'21px'} >
             <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}` }} p={1} mb={'10px'} borderRadius={'7px'} >
               <Typography>
                 <span>Best Route:</span><Typography component={'span'} variant='subtitle2' fontWeight={'300'}>{' '}</Typography>

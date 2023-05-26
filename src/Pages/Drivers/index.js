@@ -19,6 +19,8 @@ import CustomPagination from '../../CustomPagination';
 import { CheckIsItAccessible } from '../../Helper.js';
 import moment from 'moment';
 import {
+  deleteSelectedUsers,
+  deleteSingleUser,
   getAllCustomers,
   getAllCustomerTypes
 } from '../../Redux/Action/userAction.js';
@@ -295,6 +297,8 @@ function Drivers(props) {
   //delete driver
   const deleteDriver = (id) => {
     dispatch(deleteSingleDriver(id));
+    dispatch(deleteSingleUser(id));
+
   };
 
   useEffect(() => {
@@ -567,6 +571,8 @@ function Drivers(props) {
   const handleMultipleDriverDelete = () => {
     const Ids = SelectedLocationGroup.join(',');
     dispatch(deleteMultipleDriver(Ids));
+    dispatch(deleteSelectedUsers(Ids));
+
   };
 
   useEffect(() => {

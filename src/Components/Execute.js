@@ -8,7 +8,7 @@ import StarSvg from '../assets/images/star.svg'
 
 
 
-function Execute({ autoSelect, preSelectedWorkplan }) {
+function Execute({ autoSelect, preSelectedWorkplan, toggleExpand }) {
   const dispatch = useDispatch()
   const { selectedWorkplan, selectedVechile, selectedContainers, vechiles, containers, type, containers_quote, bins_quote, bestRoute, lifts_quote, container_alarm, containerAlarmsOptions,
     is_active,
@@ -65,24 +65,30 @@ function Execute({ autoSelect, preSelectedWorkplan }) {
 
   }
   const handleExec = () => {
-    dispatch(executeWorkplanSave(preSelectedWorkplan?.id ?? selectedWorkplan?.id, autoSelect, preSelectedWorkplan, () => {
-      toast.success(
-        'Workplan executed successfully'
-      )
-      setOpenFavModal(false)
+    dispatch(saveWorkplanSave(preSelectedWorkplan ? preSelectedWorkplan : null, (data) => {
+      dispatch(executeWorkplanSave(preSelectedWorkplan?.id ?? selectedWorkplan?.id, autoSelect, preSelectedWorkplan, () => {
+        toast.success(
+          'Workplan executed successfully'
+        )
+        setOpenFavModal(false)
+        if (toggleExpand) {
+
+          toggleExpand()
+        }
 
 
+      }))
     }))
+
   }
 
 
   return (
     <div>
       <SaveWorkplanModal handleSaveWorkplan={handleClickSaveAndExecute} open={openFavModal} setOpen={setOpenFavModal} />
-
       <Button
         onClick={() => handleExec()}
-        disabled={!selectedWorkplan}
+        disabled={!selectedWorkplan && !preSelectedWorkplan}
         sx={{ borderRadius: '20px' }} startIcon={<img src={StarSvg} />} color='primary' variant='contained'  > Execute Now</Button>
 
     </div>

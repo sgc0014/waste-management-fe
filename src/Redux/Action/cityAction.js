@@ -207,7 +207,7 @@ export const getAddedCitiesResponse = (addedCities) => {
 
 // delete city
 export const deleteCity = (id) => (dispatch) =>
-  axios.delete(`/city/deleteSingleCity/${id}`).then((response) => {
+  axios.delete(`/city/deleteSelectedCity/${id}/`).then((response) => {
     if (response?.status === 204) {
       dispatch({ type: REMOVE_ALL_CITIES, payload: id });
     }
