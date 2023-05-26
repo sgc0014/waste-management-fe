@@ -31,6 +31,7 @@ import {
   REMOVE_ALL_VEHICLE,
   UPDATE_ALL_VEHICLE,
   SET_DRIVER_PASSWORD,
+  GET_ALL_VEHICLE_BY_CUSTOMER_SUCCESS,
 } from "./types.js";
 
 // Get all vehicles
@@ -127,14 +128,15 @@ export const getAddedVehicleGroupsResponse = (AddedVehicle) => {
   };
 };
 
-export const allVehicleByCustomer =
-  (customerIds = []) =>
-  (dispatch) => {
-    let baseurl = `/zone/allVehicleByCustomer/${customerIds.join(',')}`;
-    axios
-      .get(baseurl)
-      .then((response) => dispatch(getAllVehiclesResponse(response.data)));
-  };
+export const allVehicleByCustomer = (customerIds = []) => (dispatch) => {
+  var baseurl = `/vehicle/allVehicleByCustomer/${customerIds.join(',')}`;
+  axios.get(baseurl).then((response) => {
+    return dispatch({
+      type: GET_ALL_VEHICLE_BY_CUSTOMER_SUCCESS,
+      payload: response?.data?.results,
+    });
+  });
+};
 
 export const getAddVehicleGroupErrorResponse = (AddedVehicle) => {
   return {
