@@ -127,6 +127,15 @@ export const getAddedVehicleGroupsResponse = (AddedVehicle) => {
   };
 };
 
+export const allVehicleByCustomer =
+  (customerIds = []) =>
+  (dispatch) => {
+    let baseurl = `/zone/allVehicleByCustomer/${customerIds.join(',')}`;
+    axios
+      .get(baseurl)
+      .then((response) => dispatch(getAllVehiclesResponse(response.data)));
+  };
+
 export const getAddVehicleGroupErrorResponse = (AddedVehicle) => {
   return {
     type: GET_ADDED_VEHICLE_GROUP_SUCCESS,
