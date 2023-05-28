@@ -1302,7 +1302,9 @@ function Drivers(props) {
                                         {translate('View')}
                                       </Dropdown.Item>
                                     )}
-                                    {CheckIsItAccessible('edit', 'driver') && (
+                                    {AuthData?.user_id ===
+                                      data?.created_by?.id && 
+                                      CheckIsItAccessible('edit', 'driver') ? (
                                       <Dropdown.Item
                                         onClick={() => {
                                           EditViewGroup('edit', data.id);
@@ -1310,6 +1312,8 @@ function Drivers(props) {
                                       >
                                         {translate('Edit')}
                                       </Dropdown.Item>
+                                    ) : (
+                                      ''
                                     )}
                                     {AuthData?.user_id ===
                                       data?.created_by?.id &&

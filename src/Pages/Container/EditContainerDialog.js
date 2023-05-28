@@ -24,6 +24,9 @@ import { CheckIsItAccessible } from "../../Helper";
 import DeleteAllContainerModal from "./DeleteAllContainerModal";
 import { CurrencyInput } from "../../Components/Currency";
 import { Divider } from "@mui/material";
+import { allZoneByCustomer } from './../../Redux/Action/zoneAction';
+import { getLocationByCustomer } from './../../Redux/Action/locationAction';
+import { getAllCitiesByCustomer } from '../../Redux/Action/cityAction.js';
 
 export const EditContainerDialog = (props) => {
   const [form, setForm] = useState(props?.form);
@@ -35,6 +38,8 @@ export const EditContainerDialog = (props) => {
   const [address, setAddress] = useState(form?.address);
   const [geofenceRadius, setGeofenceRadius] = useState(500);
   const [types, setTypes] = useState([form?.container_type]);
+  const [CustomersOptions, setCustomersOptions] = useState([]);
+  const [VehicleCustomer, setVehicleCustomer] = useState([form?.customer]);
   const [cities, setCities] = useState([form?.city]);
   const [zones, setZones] = useState([form?.zone]);
   const [locations, setLocations] = useState([form?.location]);
@@ -50,9 +55,9 @@ export const EditContainerDialog = (props) => {
     (state) => state.containerReducer
   );
   const { Vehicles } = useSelector((state) => state.fleetReducer);
-  const { Zones } = useSelector((state) => state.zoneReducer);
-  const { Cities } = useSelector((state) => state.cityReducer);
-  const { Locations } = useSelector((state) => state.locationReducer);
+  const { Zones, allZone } = useSelector((state) => state.zoneReducer);
+  const { Cities, allCity } = useSelector((state) => state.cityReducer);
+  const { Locations, allLocationByCustomer } = useSelector((state) => state.locationReducer);
   const { AllCustomer } = useSelector((state) => state.userReducer);
   const { allWasteFractions, allOperationalStatus, allWorkPlan } = useSelector(
     (state) => state.containerReducer
@@ -265,6 +270,27 @@ export const EditContainerDialog = (props) => {
         toast.error('Something went wrong. Please try again!!');
       });
   };
+
+  useEffect(() => {
+    let temp = [];
+    AllCustomer?.results?.forEach((data) => {
+      temp.push({
+        id: data.id,
+        name: data.customer_name
+      });
+    });
+    setCustomersOptions(temp);
+  }, [AllCustomer]);
+
+  useEffect(() => {
+    if (VehicleCustomer && VehicleCustomer.length) {
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
+      dispatch(allZoneByCustomer(customerIds));
+      dispatch(getLocationByCustomer(customerIds.join(',')));
+      dispatch(getAllCitiesByCustomer(customerIds));
+    }
+  }, [VehicleCustomer]);
+
   return (
     <>
       <div
@@ -630,6 +656,20 @@ export const EditContainerDialog = (props) => {
                       <p>{translate("WORKING_AREA")}</p>
                     </div>
                   </div>
+                  {CheckIsItAccessible('assignCustomer', 'customer') && (
+                  <div className="col-lg-12">
+                    <label className="form-label">
+                      {translate('Customer(s)')}
+                    </label>
+                    <CustomMultiSelect
+                      options={CustomersOptions}
+                      displayValue="name"
+                      selectedValues={VehicleCustomer}
+                      onSelect={(data) => setVehicleCustomer(data)}
+                      onRemove={(data) => setVehicleCustomer(data)}
+                    />
+                  </div>
+                  )}
                   <div className="col-lg-6">
                     <div className="mb-3 ">
                       <Form.Label>
