@@ -66,14 +66,15 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
   setSelectedZone,
   setSelectedVechile,
   selectedLocation, setSelectedLocation,
-  newWorkplanMode, setNewWorkplanMode
+  newWorkplanMode, setNewWorkplanMode,
+  favoriteMode,setFavoriteMode,
+
 
 }) {
   const dispatch = useDispatch()
   const { selectedWorkplan, is_active, drivers, assignedVechile, vehicles } = useSelector((state) => state.workplanReducer);
   const anchorRef = React.useRef(null);
 
-  const [favoriteMode, setFavoriteMode] = useState(false);
 
   const handleSaveWorkplan = (type = 'workplan') => {
     dispatch(saveWorkplanSave(null, (data) => {

@@ -86,6 +86,7 @@ function MainTab({ toggleExpand, expand,
   }
 
   const [newWorkplanMode, setNewWorkplanMode] = useState(false)
+  const [favoriteMode, setFavoriteMode] = useState(false);
 
   return (
     <Box
@@ -148,9 +149,9 @@ function MainTab({ toggleExpand, expand,
               setStateIsDynamicDate={setStateIsDynamicDate} stateIsDynamicDate={stateIsDynamicDate}
               stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
               stateSelectedLocation={stateSelectedLocation} setSelectedLocation={setSelectedLocation}
-              setNewWorkplanMode={setNewWorkplanMode}
+              newWorkplanMode={newWorkplanMode} setNewWorkplanMode={setNewWorkplanMode}
 
-
+              favoriteMode={favoriteMode} setFavoriteMode={setFavoriteMode}
             />
             :
             <Filter
@@ -169,6 +170,7 @@ function MainTab({ toggleExpand, expand,
               stateSelectedLocation={stateSelectedLocation} setSelectedLocation={setSelectedLocation}
               newWorkplanMode={newWorkplanMode} setNewWorkplanMode={setNewWorkplanMode}
 
+              favoriteMode={favoriteMode} setFavoriteMode={setFavoriteMode}
 
 
             />

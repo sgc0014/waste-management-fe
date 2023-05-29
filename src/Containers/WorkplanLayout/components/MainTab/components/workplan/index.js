@@ -25,7 +25,9 @@ function Filter({ expand, toggleExpand,
   stateSelectedLocation, setSelectedLocation,
 
   handleFilter,
-  newWorkplanMode, setNewWorkplanMode
+  newWorkplanMode, setNewWorkplanMode,
+  favoriteMode, setFavoriteMode,
+
 }) {
 
   const dispatch = useDispatch()
@@ -93,6 +95,7 @@ function Filter({ expand, toggleExpand,
         selectedLocation={stateSelectedLocation} setSelectedLocation={setSelectedLocation}
        
         newWorkplanMode={newWorkplanMode} setNewWorkplanMode={setNewWorkplanMode}
+        favoriteMode={favoriteMode} setFavoriteMode={setFavoriteMode}
 
 
       />
@@ -106,6 +109,7 @@ function Filter({ expand, toggleExpand,
         stateIsFlexible={stateIsFlexible} setStateIsFlexible={setStateIsFlexible}
         setStateIsDynamicDate={setStateIsDynamicDate} stateIsDynamicDate={stateIsDynamicDate}
         newWorkplanMode={newWorkplanMode} setNewWorkplanMode={setNewWorkplanMode}
+        favoriteMode={favoriteMode} setFavoriteMode={setFavoriteMode}
 
 
       />
@@ -123,6 +127,7 @@ function Filter({ expand, toggleExpand,
         stateSelectedMeasure={stateSelectedMeasure} setSelectedMeasure={setSelectedMeasure}
         stateGroupBy={stateGroupBy} setStateGroupBy={setStateGroupBy}
         newWorkplanMode={newWorkplanMode} setNewWorkplanMode={setNewWorkplanMode}
+        favoriteMode={favoriteMode} setFavoriteMode={setFavoriteMode}
 
         handleFilter={handleFilter}
 

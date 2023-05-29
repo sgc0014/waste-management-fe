@@ -84,31 +84,26 @@ function When({
 
               <IconButton
                 onClick={() => {
-                  if (activeTab === 'when') {
-                    if (isCompareMode) {
-                      dispatch(setWorkplanAllFilter({
-                        isCompareMode: false
-                      }))
+                  if (isCompareMode) {
+                    dispatch(setWorkplanAllFilter({
+                      isCompareMode: false
+                    }))
 
-                    } else {
-                      dispatch(onSelectWorkplan(null))
-
-                      dispatch(setWorkplanAllFilter({
-                        showWorkplanRoute: false,
-                        editWorkplan: null,
-                        previewWorkplan: false,
-                        isCompareMode: false
-
-
-                      }))
-                      dispatch(resetWorkplanFilter())
-                    }
-                    setActiveTab(null)
-                    toggleExpand()
                   } else {
-                    setActiveTab(null)
-                    toggleExpand()
+                    dispatch(onSelectWorkplan(null))
+
+                    dispatch(setWorkplanAllFilter({
+                      showWorkplanRoute: false,
+                      editWorkplan: null,
+                      previewWorkplan: false,
+                      isCompareMode: false
+
+
+                    }))
+                    dispatch(resetWorkplanFilter())
                   }
+                  setActiveTab(null)
+                  toggleExpand()
 
                 }}
                 sx={{

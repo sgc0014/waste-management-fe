@@ -118,12 +118,12 @@ function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavor
 
       }))
       setFavoriteMode(true)
-      setNewWorkplanMode && setNewWorkplanMode(false)
+       setNewWorkplanMode(false)
 
 
     } else {
       setFavoriteMode(true)
-      setNewWorkplanMode && setNewWorkplanMode(false)
+       setNewWorkplanMode(false)
 
 
 

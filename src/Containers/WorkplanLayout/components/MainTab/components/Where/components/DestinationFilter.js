@@ -86,7 +86,8 @@ function DestinationFilter({
   setActiveTab,
   setFavoriteMode,
   favoriteMode,
-  newWorkplanMode, setNewWorkplanMode
+  newWorkplanMode, setNewWorkplanMode,
+
 }) {
   const dispatch = useDispatch()
 
