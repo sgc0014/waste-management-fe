@@ -224,16 +224,23 @@ const mapReducer = (state = initialState, action) => {
     case UPDATE_WORKPLAN_LIST_SUCCESS:
       let updatedWorkplan = state.workplan.workplanlist;
       updatedWorkplan = updatedWorkplan && updatedWorkplan.map((elem) => {
+        console.log('update', elem, action.payload, elem?.id === action?.payload?.id)
+
         if (elem?.id === action?.payload?.id) {
           return {
             ...elem,
             last_schedule_date: action?.payload.last_schedule_date,
             next_schedule_date: action?.payload.next_schedule_date,
+            driver: action.payload?.driver,
+            drivers: action.payload?.drivers,
+            vehicles: action.payload?.vehicles,
+            is_active: action.payload?.is_active,
 
           };
         }
         return elem;
       });
+      console.log('updatedWorkplan', updatedWorkplan)
       return {
         ...state,
         workplanLoading: false,

@@ -66,14 +66,15 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
   setSelectedZone,
   setSelectedVechile,
   selectedLocation, setSelectedLocation,
-  newWorkplanMode, setNewWorkplanMode
+  newWorkplanMode, setNewWorkplanMode,
+  favoriteMode, setFavoriteMode,
+
 
 }) {
   const dispatch = useDispatch()
   const { selectedWorkplan, is_active, drivers, assignedVechile, vehicles } = useSelector((state) => state.workplanReducer);
   const anchorRef = React.useRef(null);
 
-  const [favoriteMode, setFavoriteMode] = useState(false);
 
   const handleSaveWorkplan = (type = 'workplan') => {
     dispatch(saveWorkplanSave(null, (data) => {
@@ -204,8 +205,8 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
             p={'22px 24px'}
             sx={{ borderRadius: '30px' }}
             boxShadow={'0px 4px 6px rgba(0, 0, 0, 0.08)'}
-            width={((selectedWorkplan) || newWorkplanMode) ? '1400px' : '577px'}
-
+            width={((selectedWorkplan) || newWorkplanMode) ? '92vw' : '577px'}
+            margin={'0 auto'}
 
           >
             <DestinationFilter
@@ -256,7 +257,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
               </FavoriteButton>
 
 
-              { <Execute />}
+              {<Execute />}
 
             </Box>}
 
