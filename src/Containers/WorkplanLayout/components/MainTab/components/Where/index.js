@@ -67,7 +67,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
   setSelectedVechile,
   selectedLocation, setSelectedLocation,
   newWorkplanMode, setNewWorkplanMode,
-  favoriteMode,setFavoriteMode,
+  favoriteMode, setFavoriteMode,
 
 
 }) {
@@ -206,7 +206,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
             sx={{ borderRadius: '30px' }}
             boxShadow={'0px 4px 6px rgba(0, 0, 0, 0.08)'}
             width={((selectedWorkplan) || newWorkplanMode) ? '92vw' : '577px'}
-
+            margin={'0 auto'}
 
           >
             <DestinationFilter
@@ -257,7 +257,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
               </FavoriteButton>
 
 
-              { <Execute />}
+              {<Execute />}
 
             </Box>}
 
