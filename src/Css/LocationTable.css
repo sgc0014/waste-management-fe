@@ -451,7 +451,7 @@ a.dropdown-item {
 }
 
 .btn-close {
-    background: url("../assets/images/close.svg");
+    /* background: url("../assets/images/close.svg"); */
     background-repeat: no-repeat;
     background-position: center;
 }

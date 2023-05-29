@@ -116,6 +116,13 @@ export const deleteZone = (id) => (dispatch) =>
     }
     dispatch(getZonedeletedSuccess(response.status));
   });
+export const deleteSelectedZone = (ids) => (dispatch) =>
+  axios.delete("/zone/deleteSelectedZone/" + ids).then((response) => {
+    if (response?.status === 204) {
+      dispatch({ type: REMOVE_ALL_ZONES, payload: ids });
+    }
+    dispatch(getZonedeletedSuccess(response.status));
+  });
 
 export const getZonedeletedSuccess = (AddedZone) => {
   return { type: SUCCESS_DELETE_ZONE, payload: AddedZone };

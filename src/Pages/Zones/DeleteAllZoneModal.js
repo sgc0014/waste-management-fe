@@ -1,0 +1,40 @@
+
+import { Button, Modal } from "react-bootstrap";
+import { translate } from "../../helpers/common";
+
+export default function DeleteAllZoneModal(props) {
+  return (
+    <Modal
+      className="delete-location"
+      show={props?.ShowMultipleDeleteModal}
+      onHide={props?.handleMultipleDeleteModalClose}
+    >
+      <Modal.Header closeButton>
+        {" "}
+        <Modal.Title>{'Delete Zone'}</Modal.Title>
+      </Modal.Header>
+      <Modal.Body>
+        {" "}
+        {("Are you sure you want to delete this zones?")}
+      </Modal.Body>
+      <Modal.Footer>
+        <Button
+          variant=""
+          className="btn-null"
+          onClick={props?.handleMultipleDeleteModalClose}
+        >
+          {" "}
+          {translate("Cancel")}
+        </Button>
+        <Button
+          variant=""
+          className="delete"
+          onClick={props?.handleMultipleLocationDelete}
+        >
+          {" "}
+          {translate("Delete")}
+        </Button>
+      </Modal.Footer>
+    </Modal>
+  );
+}
