@@ -118,12 +118,12 @@ function EditWorkplan({ toggleExpand, setActiveTab, setNewWorkplanMode, setFavor
 
       }))
       setFavoriteMode(true)
-       setNewWorkplanMode(false)
+      setNewWorkplanMode(false)
 
 
     } else {
       setFavoriteMode(true)
-       setNewWorkplanMode(false)
+      setNewWorkplanMode(false)
 
 
 
@@ -462,7 +462,7 @@ export const Where = () => {
       </Box>
       <Box
         sx={{
-          maxHeight: '350px',
+          maxHeight: '47vh',
           overflow: 'auto'
         }}
       >
@@ -516,7 +516,7 @@ export const When = () => {
 
       <Box mt={'10px'}
         sx={{
-          maxHeight: '350px',
+          maxHeight: '47vh',
           overflow: 'auto'
         }}>
         <Typography variant='subtitle2'>Working Period</Typography>
@@ -612,7 +612,7 @@ export const What = () => {
 
 
       <Box mt={'21px'} sx={{
-        maxHeight: '350px',
+        maxHeight: '47vh',
         overflow: 'auto'
       }}>
 
