@@ -1052,7 +1052,7 @@ export default function Index() {
 
           try {
             //get container data
-            const { data } = await axios.get('http://193.122.156.165:8000/api/' + `container/allContainers/`, {
+            const { data } = await axios.get('http://129.213.47.213:8000/api/' + `container/allContainers/`, {
               params: {
                 city_list: res[0]?.city_name,
                 page: 1,
@@ -1170,7 +1170,7 @@ export default function Index() {
         })
         data = res
         try {
-          const { data } = await axios.get('http://193.122.156.165:8000/api/' + `container/allContainers/`, {
+          const { data } = await axios.get('http://129.213.47.213:8000/api/' + `container/allContainers/`, {
             params: {
               city_list: res[0]?.city_name,
               page: 1,

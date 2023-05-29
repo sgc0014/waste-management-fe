@@ -578,7 +578,7 @@ export const onFetchContainerStart = (city = undefined, page = 0, page_size = 10
     const authState = getState().authReducer;
     dispatch(fetchContainerStart(city = undefined, page, page_size, type, search = ''))
 
-    const endpoint = 'http://193.122.156.165:8000/api/';
+    const endpoint = 'http://129.213.47.213:8000/api/';
 
     const { data } = await axios.get(endpoint + `container/allContainers/`, {
       params: {

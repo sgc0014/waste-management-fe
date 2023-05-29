@@ -109,10 +109,10 @@ export const AddAndEditUserModal = ({
       return requiredCheck;
     }
     console.log(isValidInput(Email))
-    if (Email && !isValidInput(Email)) {
-      toast.error("Invalid special character.");
-      return requiredCheck;
-    }
+    // if (Email && !isValidInput(Email)) {
+    //   toast.error("Invalid special character.");
+    //   return requiredCheck;
+    // }
     if (ActionType === "add" && !Password) {
       toast.error("Please Enter Password");
       requiredCheck = true;
