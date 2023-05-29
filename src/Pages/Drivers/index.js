@@ -715,23 +715,23 @@ function Drivers(props) {
                                 'assignCustomer',
                                 'customer'
                               ) && (
-                                <Col lg={12}>
-                                  <Form.Label>
-                                    {translate('Customer(s)')}
-                                  </Form.Label>
-                                  <CustomMultiSelect
-                                    options={CustomersOptions}
-                                    displayValue="name"
-                                    selectedValues={CustomersFilter}
-                                    onSelect={(data) =>
-                                      setCustomersFilter(data)
-                                    }
-                                    onRemove={(data) =>
-                                      setCustomersFilter(data)
-                                    }
-                                  />
-                                </Col>
-                              )}
+                                  <Col lg={12}>
+                                    <Form.Label>
+                                      {translate('Customer(s)')}
+                                    </Form.Label>
+                                    <CustomMultiSelect
+                                      options={CustomersOptions}
+                                      displayValue="name"
+                                      selectedValues={CustomersFilter}
+                                      onSelect={(data) =>
+                                        setCustomersFilter(data)
+                                      }
+                                      onRemove={(data) =>
+                                        setCustomersFilter(data)
+                                      }
+                                    />
+                                  </Col>
+                                )}
                               <Col lg={12}>
                                 <Form.Label>{translate('Vehicle')}</Form.Label>
                                 <CustomMultiSelect
@@ -863,7 +863,7 @@ function Drivers(props) {
                           <Button
                             className="btn-fill"
                             variant=""
-                            onClick={() => {}}
+                            onClick={() => { }}
                           >
                             {translate('Apply')}
                           </Button>
@@ -1302,7 +1302,9 @@ function Drivers(props) {
                                         {translate('View')}
                                       </Dropdown.Item>
                                     )}
-                                    {CheckIsItAccessible('edit', 'driver') && (
+                                    {AuthData?.user_id ===
+                                      data?.created_by?.id && 
+                                      CheckIsItAccessible('edit', 'driver') ? (
                                       <Dropdown.Item
                                         onClick={() => {
                                           EditViewGroup('edit', data.id);
@@ -1310,10 +1312,12 @@ function Drivers(props) {
                                       >
                                         {translate('Edit')}
                                       </Dropdown.Item>
+                                    ) : (
+                                      ''
                                     )}
                                     {AuthData?.user_id ===
                                       data?.created_by?.id &&
-                                    CheckIsItAccessible('delete', 'driver') ? (
+                                      CheckIsItAccessible('delete', 'driver') ? (
                                       <Dropdown.Item
                                         onClick={() => {
                                           EditViewGroup('delete', data.id);
@@ -1545,7 +1549,7 @@ function Drivers(props) {
                   </Form.Group>
                 </Col>
                 <Row>
-                  {!viewAction && editAction ? (
+                  {(viewAction || editAction) ? (
                     <Col lg={12}>
                       {CheckIsItAccessible('assignCustomer', 'customer') && (
                         <>
@@ -1559,7 +1563,7 @@ function Drivers(props) {
                               selectedValues={EditDriverCustomer}
                               onSelect={(data) => setEditDriverCustomer(data)}
                               onRemove={(data) => setEditDriverCustomer(data)}
-                              disable={viewAction}
+                              disabled={viewAction}
                             />
                           </Form.Group>
                           <br />
@@ -1576,6 +1580,8 @@ function Drivers(props) {
                             selectedValues={DriverVehicle}
                             onSelect={(data) => setDriverVehicle(data)}
                             onRemove={(data) => setDriverVehicle(data)}
+                            disabled={viewAction}
+
                           />
                         </div>
                       </Form.Group>
@@ -1637,8 +1643,8 @@ function Drivers(props) {
                   </Button>
                 )}
                 {viewAction &&
-                !editAction &&
-                CheckIsItAccessible('edit', 'driver') ? (
+                  !editAction &&
+                  CheckIsItAccessible('edit', 'driver') ? (
                   <Button
                     className="btn-fill"
                     variant=""

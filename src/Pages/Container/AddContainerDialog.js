@@ -12,7 +12,9 @@ import { validateContainerDetails } from "../../helpers/Validation";
 import { CheckIsItAccessible } from "../../Helper";
 import { CurrencyInput } from "../../Components/Currency";
 import { Divider } from "@mui/material";
-
+import { allZoneByCustomer } from './../../Redux/Action/zoneAction';
+import { getLocationByCustomer } from './../../Redux/Action/locationAction';
+import { getAllCitiesByCustomer } from '../../Redux/Action/cityAction.js';
 
 
 export const AddContainerDialog = (props) => {
@@ -40,6 +42,8 @@ export const AddContainerDialog = (props) => {
   const [address, setAddress] = useState("");
   const [geofenceRadius, setGeofenceRadius] = useState(500);
   const [types, setTypes] = useState([]);
+  const [CustomersOptions, setCustomersOptions] = useState([]);
+  const [VehicleCustomer, setVehicleCustomer] = useState([]);
   const [cities, setCities] = useState([]);
   const [zones, setZones] = useState([]);
   const [locations, setLocations] = useState([]);
@@ -53,9 +57,9 @@ export const AddContainerDialog = (props) => {
   const [locationBy, setLocationBy] = useState("");
   const { allContainerType } = useSelector((state) => state.containerReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
-  const { Zones } = useSelector((state) => state.zoneReducer);
-  const { Cities } = useSelector((state) => state.cityReducer);
-  const { Locations } = useSelector((state) => state.locationReducer);
+  const { Zones, allZone } = useSelector((state) => state.zoneReducer);
+  const { Cities, allCity } = useSelector((state) => state.cityReducer);
+  const { Locations, allLocationByCustomer } = useSelector((state) => state.locationReducer);
   const { allWasteFractions, allOperationalStatus, allWorkPlan } = useSelector(
     (state) => state.containerReducer
   );
@@ -257,6 +261,26 @@ export const AddContainerDialog = (props) => {
         });
     }
   };
+  useEffect(() => {
+    let temp = [];
+    AllCustomer?.results?.forEach((data) => {
+      temp.push({
+        id: data.id,
+        name: data.customer_name
+      });
+    });
+    setCustomersOptions(temp);
+  }, [AllCustomer]);
+
+  useEffect(() => {
+    if (VehicleCustomer && VehicleCustomer.length) {
+      const customerIds = VehicleCustomer.map((customer) => customer.id);
+      dispatch(allZoneByCustomer(customerIds));
+      dispatch(getLocationByCustomer(customerIds.join(',')));
+      dispatch(getAllCitiesByCustomer(customerIds));
+    }
+  }, [VehicleCustomer]);
+
   return (
     <div
       role="dialog"
@@ -607,8 +631,6 @@ export const AddContainerDialog = (props) => {
                   </div>
                 </div>
                 <div className="col-lg-12 mt-9">
-
-
                   <Divider />
                 </div>
                 <div className="col-lg-12">
@@ -616,13 +638,31 @@ export const AddContainerDialog = (props) => {
                     <p>{translate("WORKING_AREA")}</p>
                   </div>
                 </div>
-
+                
+                {CheckIsItAccessible('assignCustomer', 'customer') && (
+                  <div className="col-lg-12">
+                    <label className="form-label">
+                      {translate('Customer(s)')}
+                    </label>
+                    <CustomMultiSelect
+                      options={CustomersOptions}
+                      displayValue="name"
+                      selectedValues={VehicleCustomer}
+                      onSelect={(data) => setVehicleCustomer(data)}
+                      onRemove={(data) => setVehicleCustomer(data)}
+                    />
+                  </div>
+                )}
                 <div className="col-lg-6">
                   <div className="mb-3 ">
                     <Form.Label>{translate("City")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={Cities}
+                      options={ 
+                        VehicleCustomer.length === 0
+                        ? Cities
+                        : allCity
+                      }
                       displayValue={"name"}
                       selectedValues={cities}
                       onSelect={(data) => handleAssignCities(data)}
@@ -635,7 +675,11 @@ export const AddContainerDialog = (props) => {
                     <Form.Label>{translate("Zone")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={Zones}
+                      options={ 
+                        VehicleCustomer.length === 0
+                        ? Zones
+                        : allZone
+                      }
                       displayValue={"name"}
                       selectedValues={zones}
                       onSelect={(data) => handleAssignZones(data)}
@@ -648,7 +692,11 @@ export const AddContainerDialog = (props) => {
                     <Form.Label>{translate("Location")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={Locations}
+                      options={ 
+                        VehicleCustomer.length === 0
+                        ? Locations
+                        : allLocationByCustomer
+                      }
                       displayValue={"name"}
                       selectedValues={locations}
                       onSelect={(data) => handleAssignLocations(data)}

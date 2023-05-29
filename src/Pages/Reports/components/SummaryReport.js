@@ -225,7 +225,7 @@ function SummaryReport({
 
 
 
- 
+
 
   const handleRequestSort = async (event, property) => {
     const isAsc = orderBy === property && order === 'asc';
@@ -297,6 +297,7 @@ function SummaryReport({
         setTabValue={setTabValue}
         headers={headCells.filter(head => head?.visible).map(el => el?.id)}
         hidePageEvents={true}
+        allowAll={true}
 
       />
       <TableContainer>

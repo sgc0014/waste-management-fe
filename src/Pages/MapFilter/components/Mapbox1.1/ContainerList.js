@@ -20,9 +20,9 @@ import FilterHeader from './FilterHeader';
 
 
 export default function VehicleList({
-  containersList,
 }) {
-  const { container: { total }, } = useSelector((state) => state.mapReducer);
+
+  const { container: { total, containerlist: containersList }, } = useSelector((state) => state.mapReducer);
 
   const dispatch = useDispatch()
 

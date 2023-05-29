@@ -434,9 +434,9 @@ export function EnhancedTableToolbar(props) {
     hidePageEvents = false,
     allowAll = false
   } = props;
-  const [allEvents1, setAllEvents1] = React.useState(false);
-  const [allEvents2, setAllEvents2] = React.useState(false);
-  const [allEvents3, setAllEvents3] = React.useState(false);
+  const [allEvents1, setAllEvents1] = React.useState(true);
+  const [allEvents2, setAllEvents2] = React.useState(true);
+  const [allEvents3, setAllEvents3] = React.useState(true);
   const [detailedReports, setDetailedReports] = React.useState(true);
   const [pendingTask, setPendingTask] = React.useState(null)
 

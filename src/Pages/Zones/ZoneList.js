@@ -1,4 +1,4 @@
-import { Nav } from "react-bootstrap";
+import { Button, Form, Nav } from "react-bootstrap";
 import { CheckIsItAccessible } from "../../Helper";
 import { AiOutlineSetting } from "react-icons/ai";
 import { RiDeleteBin6Line } from "react-icons/ri";
@@ -14,21 +14,55 @@ export const ZoneList = ({
   CurrentPageZone,
   PageSize,
   hanldePageChange,
+  selectedZone,
+  handleChecked,
+  setShowMultipleDeleteModal
 }) => {
   return (
     <>
       <div className="zone-list">
         <ul className="zone-list-data">
+
           <li>
-            <div className="left-items">
-              {/* <Form.Check aria-label="option 1" /> */}
-              <p>{translate("Zone_Name")}</p>
+            <div className="left-items" style={selectedZone.length > 0 ? { width: '100%' } : {}}>
+              {allZone && allZone?.results && allZone?.results.length > 0 &&
+                <Form.Check aria-label="option 1" checked={allZone?.results?.length ===
+                  selectedZone.length} onChange={() => handleChecked()} />}
+              <p>{translate("Zone_Name")}1</p>
+              {
+
+                selectedZone.length > 0 &&
+                <Button
+                  className="btn-delete"
+                  variant=""
+                  onClick={() => setShowMultipleDeleteModal(true)}
+
+                >
+                  <RiDeleteBin6Line />
+
+                </Button>}
             </div>
           </li>
-          {allZone?.results?.length > 0 &&
+          {allZone && allZone?.results &&
             allZone?.results?.map((data, index) => {
               return (
                 <li key={index}>
+                  <div>
+                    <Form.Check
+                      className="table-check-box"
+                      aria-label="option 1"
+                      value="all"
+                      checked={
+
+                        selectedZone.find(el => el === data?.id)
+                      }
+                      onChange={(e) =>
+                        handleChecked(
+                          data,
+                        )
+                      }
+                    />
+                  </div>
                   <div
                     className="left-items"
                     onClick={() => {
@@ -72,7 +106,7 @@ export const ZoneList = ({
               );
             })}
         </ul>
-      </div>
+      </div >
 
       <div className="zone-pagination">
         <div className="pagination-left">

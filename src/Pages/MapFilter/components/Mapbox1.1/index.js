@@ -619,7 +619,8 @@ export default function Index() {
     cityData,
     container: {
       containerlist },
-    searchMode: dataSearchMode, searchValue
+    searchMode: dataSearchMode, searchValue,
+    containersData
   } = useSelector((state) => state.mapReducer);
 
 
@@ -641,8 +642,8 @@ export default function Index() {
   }, [plate_event])
 
   React.useEffect(() => {
-    if (containerlist) {
-      setContainersList(containerlist?.map(el => {
+    if (containersData) {
+      setContainersList(containersData?.map(el => {
 
         return {
           ...el,
@@ -652,7 +653,8 @@ export default function Index() {
         }
       }))
     }
-  }, [containerlist])
+  }, [containersData])
+
 
 
 
@@ -848,7 +850,7 @@ export default function Index() {
   }
 
 
-  
+
 
   const onClickMarker = (e) => {
 
@@ -1017,7 +1019,7 @@ export default function Index() {
 
 
   const handleCitySearchClick = async (city) => {
-   
+
     const formattedCity = city[0]
     setMapLoading(true)
     try {
@@ -1168,7 +1170,7 @@ export default function Index() {
         })
         data = res
         try {
-          const { data } = await axios.get('http://132.145.186.226:8000/api/' + `container/allContainers/`, {
+          const { data } = await axios.get('http://193.122.156.165:8000/api/' + `container/allContainers/`, {
             params: {
               city_list: res[0]?.city_name,
               page: 1,
@@ -1347,15 +1349,27 @@ export default function Index() {
     setMapSelectedCity(null)
     setZoom(6)
     setLineCoord([]);
-    setContainersList(containerlist?.map(el => {
+    if (containersData) {
+      setContainersList(containersData?.map(el => {
 
-      return {
-        ...el,
-        name: el?.sensor_id,
-        show: true
+        return {
+          ...el,
+          name: el?.sensor_id,
+          show: true
 
-      }
-    }))
+        }
+      }))
+    }
+
+    // setContainersList(containerlist?.map(el => {
+
+    //   return {
+    //     ...el,
+    //     name: el?.sensor_id,
+    //     show: true
+
+    //   }
+    // }))
     dispatch(setAllFilter({ searchValue: 'Israel', searchMode: 'country' }))
     dispatch(
       filterDestinationStart()
