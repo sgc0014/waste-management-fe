@@ -1168,7 +1168,7 @@ export default function Index() {
         })
         data = res
         try {
-          const { data } = await axios.get('http://132.145.186.226:8000/api/' + `container/allContainers/`, {
+          const { data } = await axios.get('http://193.122.156.165:8000/api/' + `container/allContainers/`, {
             params: {
               city_list: res[0]?.city_name,
               page: 1,
