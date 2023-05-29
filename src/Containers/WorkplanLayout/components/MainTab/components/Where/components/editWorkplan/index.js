@@ -604,7 +604,7 @@ export const What = () => {
   }
 
   return (
-    <Box p={'20px'}>
+    <Box p={'4px'}>
       <Box>
         <CustomAccordion value={'what'} title={'What'} />
 

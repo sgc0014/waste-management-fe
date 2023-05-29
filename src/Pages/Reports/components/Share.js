@@ -132,7 +132,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
 
   const [open, setOpen] = React.useState(false);
   const [email, setEmail] = React.useState('');
-  const [type, setType] = React.useState('xls');
+  const [type, setType] = React.useState('csv');
 
   console.log('altEvent', altEvent, rows)
   const handleClickOpen = () => {
