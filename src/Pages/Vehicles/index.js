@@ -1850,7 +1850,7 @@ function Vehicles() {
                         </th>
                         <th>{translate("Name")}</th>
                         <th>{translate("Type")}</th>
-                        <th>{translate("Customer")}</th>
+                        {/* <th>{translate("Customer")}</th> */}
                         <th>{translate("Driver")}</th>
                         {/* <th>{translate("Working_Shift")}</th> */}
                         {CheckIsItAccessible("assignCustomer", "customer") && (
@@ -1886,7 +1886,7 @@ function Vehicles() {
                                   </p>
                                 </td>
                                 <td>{data?.vehicle_type?.name}</td>
-                                <td>{data?.customer && !!data?.customer.length && data?.customer[0]?.customer_name}</td>
+                                {/* <td>{data?.customer && !!data?.customer.length && data?.customer[0]?.customer_name}</td> */}
                                 <td>{data?.drivers && !!data?.drivers.length && data?.drivers.map(el => (`${el?.first_name} ${el?.first_name} ${el?.last_name}`)).join(', ')}</td>
 
                                 {/* <td>
