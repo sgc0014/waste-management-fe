@@ -460,40 +460,41 @@ export const Where = () => {
         <CustomAccordion value={'where'} title={'Where'} />
 
       </Box>
-
-      <Box mt={'21px'}
+      <Box
         sx={{
-          maxHeight: '450px',
+          maxHeight: '350px',
           overflow: 'auto'
         }}
       >
+        <Box mt={'21px'} >
 
-        <CustomSelect title={'Cities'} selected={selectedCity} options={destinations} handleClickRemove={(head) => handleClickRemoveCity(head, 'city')} handleClickOption={(data) => handleClickCity(data, 'city')} />
+          <CustomSelect title={'Cities'} selected={selectedCity} options={destinations} handleClickRemove={(head) => handleClickRemoveCity(head, 'city')} handleClickOption={(data) => handleClickCity(data, 'city')} />
 
-      </Box>
-      <Box mt={'21px'}>
-        <CustomSelect title={'Zones'} selected={selectedZone} options={zones} handleClickRemove={(head) => handleClickRemoveCity(head, 'zone')} handleClickOption={(data) => handleClickCity(data, 'zone')} />
-
-
-      </Box>
-      <Box mt={'21px'}>
-        <CustomSelect title={'Location'} selected={selectedLocation} options={locations} handleClickRemove={(head) => handleClickRemoveCity(head, 'location')} handleClickOption={(data) => handleClickCity(data, 'location')} />
-
-
-
-      </Box>
-      <Box mt={'21px'}>
-
-        <Box display={'flex'} alignItems={'center'} gap={'14px'}>
-          <CustomSelect limit={8} title={'Dumping Station'} selected={selectedDumpingStation} options={dumpingStations} handleClickRemove={(head) => handleClickRemoveCity(head, 'dumping_station')} handleClickOption={(data) => handleClickCity(data, 'dumping_station')} />
+        </Box>
+        <Box mt={'21px'}>
+          <CustomSelect title={'Zones'} selected={selectedZone} options={zones} handleClickRemove={(head) => handleClickRemoveCity(head, 'zone')} handleClickOption={(data) => handleClickCity(data, 'zone')} />
 
 
         </Box>
+        <Box mt={'21px'}>
+          <CustomSelect title={'Location'} selected={selectedLocation} options={locations} handleClickRemove={(head) => handleClickRemoveCity(head, 'location')} handleClickOption={(data) => handleClickCity(data, 'location')} />
+
+
+
+        </Box>
+        <Box mt={'21px'}>
+
+          <Box display={'flex'} alignItems={'center'} gap={'14px'}>
+            <CustomSelect limit={8} title={'Dumping Station'} selected={selectedDumpingStation} options={dumpingStations} handleClickRemove={(head) => handleClickRemoveCity(head, 'dumping_station')} handleClickOption={(data) => handleClickCity(data, 'dumping_station')} />
+
+
+          </Box>
+
+        </Box>
+
 
       </Box>
-
-
-    </Box>
+    </Box >
   )
 }
 
@@ -515,7 +516,7 @@ export const When = () => {
 
       <Box mt={'10px'}
         sx={{
-          maxHeight: '450px',
+          maxHeight: '350px',
           overflow: 'auto'
         }}>
         <Typography variant='subtitle2'>Working Period</Typography>
@@ -611,7 +612,7 @@ export const What = () => {
 
 
       <Box mt={'21px'} sx={{
-        maxHeight: '450px',
+        maxHeight: '350px',
         overflow: 'auto'
       }}>
 
