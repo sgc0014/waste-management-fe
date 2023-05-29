@@ -205,7 +205,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
             p={'22px 24px'}
             sx={{ borderRadius: '30px' }}
             boxShadow={'0px 4px 6px rgba(0, 0, 0, 0.08)'}
-            width={((selectedWorkplan) || newWorkplanMode) ? '1400px' : '577px'}
+            width={((selectedWorkplan) || newWorkplanMode) ? '92vw' : '577px'}
 
 
           >
