@@ -18,6 +18,7 @@ import {
   getSingleZone,
   updateSingleZone,
   getAllCreatedByZone,
+  deleteSelectedZone,
 } from "../../Redux/Action/zoneAction.js";
 import {
   getAllVehicles,
@@ -41,6 +42,7 @@ import { getZoneTypesListByCustomer } from "./../../Redux/Action/zoneAction";
 import { CSVModule } from "../../Components/CSV/CSVModule.js";
 import { CustomizedButton } from "../../Components/index.js";
 import { translate } from "../../helpers/common.js";
+import DeleteAllZoneModal from "./DeleteAllZoneModal.js";
 
 const Zones = () => {
   const browserLocation = useLocation();
@@ -105,6 +107,10 @@ const Zones = () => {
   const [ZoneTypeFilter, setZoneTypeFilter] = useState([]);
   const debouncedSearch = useDebounce(searchString, 600);
   const isExpired = !!(localStorage.getItem("is_expired") === "true");
+  const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
+  const [selectedZone, setSelectedZone] = useState([]);
+
+
 
   const saveModelHandleClose = () => setModalShow(false);
   const saveModelHandleShow = () => setModalShow(true);
@@ -437,8 +443,47 @@ const Zones = () => {
     hideZoneModel();
   };
 
+  const handleMultipleDeleteModalClose = () => {
+
+
+    setShowMultipleDeleteModal(false);
+  }
+  const handleMultipleLocationDelete = (e) => {
+    dispatch(deleteSelectedZone(selectedZone.join(',')));
+    setSelectedZone([])
+    setShowMultipleDeleteModal(false);
+
+  };
+
+  const handleChecked = (e) => {
+    if (e) {
+      setSelectedZone((prev) => {
+        if (prev.find(el => el === e?.id)) {
+          return prev.filter(el => el !== e?.id)
+        }
+        return [...prev, e.id]
+
+      })
+    } else {
+      //select or deselect all
+      if (selectedZone.length === allZone?.results?.length) {
+        setSelectedZone([])
+      } else {
+        setSelectedZone(allZone?.results && allZone?.results.map(el => el?.id))
+
+      }
+
+    }
+
+  }
+
   return (
     <LayoutContainer>
+      <DeleteAllZoneModal
+        ShowMultipleDeleteModal={ShowMultipleDeleteModal}
+        handleMultipleDeleteModalClose={handleMultipleDeleteModalClose}
+        handleMultipleLocationDelete={handleMultipleLocationDelete}
+      />
       <div className="dashboard-view">
         {isLoading ? (
           <div className="loader-box">
@@ -541,6 +586,7 @@ const Zones = () => {
                   )}
                 </div>
                 <ZoneList
+                  setSelectedZone={setSelectedZone}
                   allZone={allZone}
                   handleEditZone={handleEditZone}
                   setMapEditMode={setMapEditMode}
@@ -549,6 +595,9 @@ const Zones = () => {
                   CurrentPageZone={CurrentPageZone}
                   PageSize={PageSize}
                   hanldePageChange={hanldePageChange}
+                  selectedZone={selectedZone}
+                  handleChecked={handleChecked}
+                  setShowMultipleDeleteModal={setShowMultipleDeleteModal}
                 />
               </div>
             </Col>
