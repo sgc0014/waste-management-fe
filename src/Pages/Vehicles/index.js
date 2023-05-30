@@ -354,7 +354,8 @@ function Vehicles() {
       link_object: tempObject,
       drivers: tempDriver,
       hourly_cost: hourlyCost,
-      currency: currency
+      currency: currency,
+      gps_id:gps_id
     };
     if (validateStatus) {
       dispatch(AddVehicle(vehicleData));
