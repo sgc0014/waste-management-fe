@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-export const API = "http://129.213.47.213:8080/";
+export const API = "http://193.122.142.55:8080/";
 
 const axios1 = axios.create({
   baseURL: API
