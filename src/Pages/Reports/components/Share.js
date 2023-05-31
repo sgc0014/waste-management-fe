@@ -252,7 +252,7 @@ export default function Share({ filterParamsData, selected, rows, headCells, all
         }
       )
       .then((res) => {
-        if (reportType === 'detailed' &&
+        if ((reportType === 'detailed' || reportType === 'summary') &&
           allEvents && allowAll && type === 'csv') {
           toast.success('File being generated. You will receive an email soon.');
 
