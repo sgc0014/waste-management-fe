@@ -735,7 +735,7 @@ function Vehicles() {
           });
         });
       setVehicleCustomer(tempcustomer);
-      if (typeof updateVehicleError.data.detail === "string") {
+      if (typeof updateVehicleError?.data?.detail === "string") {
         toast.error(updateVehicleError.data.detail);
       } else
         toast.error("Something went wrong while updating vehicle details.");
