@@ -1,10 +1,11 @@
 FROM node:14.18.0
+# FROM node:16.10.0
 
 WORKDIR /app
 
 COPY package.json /app/
 #COPY yarn.lock .
-RUN yarn install
+RUN npm install
 
 COPY . /app
 
@@ -14,8 +15,8 @@ ENV REACT_APP_BASE_API_URL=http://129.213.47.213:8000/api/
 ENV REACT_APP_FILE_URL=http://129.213.47.213:8000
 ENV NEW_BACKEND_URL=https://bi.projaix.com/
 
-RUN yarn run build
+RUN npm run build
 
 EXPOSE 3000
 
-CMD yarn run start
+CMD npm run start
