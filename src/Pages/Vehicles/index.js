@@ -706,7 +706,9 @@ function Vehicles() {
       link_object: tempObject,
       hourly_cost: hourlyCost,
       drivers: selectedDriversId,
-      currency: currency
+      currency: currency,
+      gps_id:gps_id
+
     };
     validateStatus && dispatch(updateVehicle(vehicleData, ActionId));
   };
@@ -733,7 +735,7 @@ function Vehicles() {
           });
         });
       setVehicleCustomer(tempcustomer);
-      if (typeof updateVehicleError.data.detail === "string") {
+      if (typeof updateVehicleError?.data?.detail === "string") {
         toast.error(updateVehicleError.data.detail);
       } else
         toast.error("Something went wrong while updating vehicle details.");
