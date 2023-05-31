@@ -175,7 +175,7 @@ export default function RoutesWrapper() {
           <Route path="/admin/general" element={<General />} />
           <Route path="/admin/sla" element={<SLA />} />
           <Route path="/admin/contract" element={<AdminContract />} />
-          <Route pamath="/admin/customFields" element={<CustomFields />} />
+          <Route path="/admin/customFields" element={<CustomFields />} />
           <Route path="/users" element={<Users />} />
           <Route path="/container" element={<Container />} />
           <Route path="/containerGroup" element={<ContainerGroup />} />
