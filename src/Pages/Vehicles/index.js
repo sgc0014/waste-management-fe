@@ -706,7 +706,9 @@ function Vehicles() {
       link_object: tempObject,
       hourly_cost: hourlyCost,
       drivers: selectedDriversId,
-      currency: currency
+      currency: currency,
+      gps_id:gps_id
+
     };
     validateStatus && dispatch(updateVehicle(vehicleData, ActionId));
   };
