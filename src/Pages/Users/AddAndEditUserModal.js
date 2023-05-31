@@ -87,7 +87,7 @@ export const AddAndEditUserModal = ({
   const dispatch = useDispatch();
 
   function isValidInput(inputValue) {
-    const regex = /^[a-zA-Z0-9_.-@]+$/;
+    const regex = /^[a-zA-Z0-9_.@-]+$/;
     return regex.test(inputValue);
   }
   const handleCreateUser = () => {
