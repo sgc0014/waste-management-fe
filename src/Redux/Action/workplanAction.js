@@ -51,6 +51,7 @@ import {
 } from './types';
 
 import axios from '../../axiosConfig1';
+import axios3 from '../../axiosConfig3';
 import { toast } from 'react-toastify';
 import moment from 'moment';
 import { updateWorkplanListStart } from './mapAction';
@@ -192,8 +193,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
 
 
     const [userFilterData,] = await Promise.all([
-      axios.get(
-        endpoint + `user/user_live_data/`
+      axios3.get(
+         `user/user_live_data/`
       ),
 
     ])

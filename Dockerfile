@@ -10,10 +10,11 @@ RUN npm install
 COPY . /app
 
 ENV RUN_TIME=123
-ENV REACT_APP_SERVER_URL=http://193.122.156.165:8000/
-ENV REACT_APP_BASE_API_URL=http://193.122.156.165:8000/api/
-ENV REACT_APP_FILE_URL=http://193.122.156.165:8000
+ENV REACT_APP_SERVER_URL=https://qa-mgmt.projaix.com/
+ENV REACT_APP_BASE_API_URL=https://qa-mgmt.projaix.com/api/
+ENV REACT_APP_FILE_URL=https://qa-mgmt.projaix.com
 ENV NEW_BACKEND_URL=https://bi.projaix.com/
+ENV REACT_APP_DWH=https://dwh-qa.projaix.com/
 
 RUN npm run build
 
