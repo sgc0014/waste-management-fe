@@ -14,7 +14,7 @@ import {
   FETCH_MAP_MARKER_START,
   FETCH_MAP_ZONE_POLYGON, FETCH_VSS_DATA_FAIL, FETCH_VSS_DATA_START,
   FETCH_VSS_DATA_SUCCESS, FETCH_WORKPLAN_LIST_FAIL, FETCH_WORKPLAN_LIST_START, FETCH_WORKPLAN_LIST_SUCCESS, FILTER_MAP_FAIL,
-  FILTER_MAP_START, RESET_MAP_FILTER, SET_MAP_ALL_FILTER,
+  FILTER_MAP_START, GET_GRAPH_DETAILS_FAIL, GET_GRAPH_DETAILS_SUCCESS, RESET_MAP_FILTER, SET_MAP_ALL_FILTER,
   SET_MAP_FILTER,
   UPDATE_WORKPLAN_LIST_SUCCESS
 } from '../Action/types.js';
@@ -276,6 +276,17 @@ const mapReducer = (state = initialState, action) => {
       return {
         ...state,
         containerLoading: true
+      }
+
+    case GET_GRAPH_DETAILS_SUCCESS:
+      return {
+        ...state,
+        graphData: action.payload
+      }
+    case GET_GRAPH_DETAILS_FAIL:
+      return {
+       ...state,
+        error: action.payload
       }
 
     default:
