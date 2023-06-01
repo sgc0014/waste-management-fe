@@ -186,15 +186,10 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   dispatch(fetchDefaultStart());
 
   try {
-    const endpoint = 'http://132.145.186.226:8000/api/';
-
-    const queryParams = filterQueryParams(authState, filterState, false, getState);
-
-
 
     const [userFilterData,] = await Promise.all([
       axios3.get(
-         `user/user_live_data/`
+        `user/user_live_data/`
       ),
 
     ])
@@ -951,9 +946,8 @@ export const selectWorkplan = (id, data) => {
 export const fetchDriverList = () => async (dispatch, getState) => {
   try {
     dispatch(fetchDriverListStart());
-    const endpoint = 'http://132.145.186.226:8000/api/';
 
-    const { data } = await axios.get(endpoint + `fleet/driversNameListing/`);
+    const { data } = await axios3.get(`fleet/driversNameListing/`);
     dispatch(fetchDriverListSuccess(data?.results));
   } catch (error) {
     console.log('error', error);

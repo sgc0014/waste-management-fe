@@ -161,14 +161,11 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   dispatch(fetchDefaultStart());
   try {
 
-    const endpoint = 'http://132.145.186.226:8000/api/';
-
-
     const queryParams = filterQueryParams(authState, filterState, false, getState);
 
     const [userFilterData,] = await Promise.all([
       axios3.get(
-         `user/user_live_data/`
+        `user/user_live_data/`
       ),
 
     ])
@@ -574,14 +571,9 @@ export const fetchWorkplanListFail = (value) => {
 }
 export const onFetchContainerStart = (city = undefined, page = 0, page_size = 10, type, search = '') => async (dispatch, getState) => {
   try {
-    const filterState = getState().mapReducer;
-
-    const authState = getState().authReducer;
     dispatch(fetchContainerStart(city = undefined, page, page_size, type, search = ''))
 
-    const endpoint = 'http://132.145.186.226:8000/api/';
-
-    const { data } = await axios.get(endpoint + `container/allContainers/`, {
+    const { data } = await axios3.get(`container/allContainers/`, {
       params: {
         city_list: city,
         page: page,
