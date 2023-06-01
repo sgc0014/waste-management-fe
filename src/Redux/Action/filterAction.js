@@ -264,7 +264,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     // const userFilterData = await axios3.get(
     //   `user/user_live_data/`
     // );
-    const endpoint = 'http://193.122.156.165:8000/api/';
     const [userFilterData, containerTypeResponse, groupResponse] = await Promise.all([
       axios3.get(
         `user/user_live_data/`
