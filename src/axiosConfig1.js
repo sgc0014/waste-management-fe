@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-export const API = "http://132.145.201.64:8080/";
+export const API = "https://dwh-qa.projaix.com/";
 
 const axios1 = axios.create({
   baseURL: API
