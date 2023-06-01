@@ -55,7 +55,7 @@ const StyledTypo4 = styled((props) => {
   return <Typography {...other} />;
 })(({ theme }) => ({
   cursor: "pointer",
-  fontSize: "10px",
+  fontSize: "12px",
 }));
 function SimpleDialog(props) {
   const dispatch = useDispatch();
@@ -83,7 +83,7 @@ function SimpleDialog(props) {
     <Dialog components={"card"} onClose={handleClose} open={open}>
       <Card>
         <Box p={"20px 30px"} display={"flex"} gap={"10px"} alignItems={"start"}>
-          <Box width={"200px"}>
+          <Box width={"300px"}>
             <Box pb={"30px"}>
               <Typography>Container details</Typography>
             </Box>
@@ -110,8 +110,8 @@ function SimpleDialog(props) {
                       containerData?.ACTUAL_VOLUME >= 90
                         ? theme.palette.error.main
                         : containerData?.ACTUAL_VOLUME === 0
-                        ? "#1CB000"
-                        : "#FFBC51",
+                          ? "#1CB000"
+                          : "#FFBC51",
                   }}
                 >
                   {Math.round(containerData?.ACTUAL_VOLUME)}%
@@ -219,7 +219,7 @@ function SimpleDialog(props) {
           <Box
             width={"400px"}
 
-            sx={{ display: "flex", flexDirection: "column", gap: "1rem",flexGrow:"1" }}
+            sx={{ display: "flex", flexDirection: "column", gap: "1rem", flexGrow: "1" }}
           >
             <Box
               pb={"30px"}
