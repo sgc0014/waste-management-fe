@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-export const API = "https://dwh-qa.projaix.com/";
+export const API = process.env.REACT_APP_DWH;
 
 const axios1 = axios.create({
   baseURL: API
