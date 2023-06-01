@@ -43,6 +43,7 @@ import {
 
 import moment from 'moment';
 import axios from '../../axiosConfig1';
+import axios3 from '../../axiosConfig3';
 import { logout } from './authAction';
 
 const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
@@ -263,16 +264,15 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     // const userFilterData = await axios3.get(
     //   `user/user_live_data/`
     // );
-    const endpoint = 'http://132.145.186.226:8000/api/';
     const [userFilterData, containerTypeResponse, groupResponse] = await Promise.all([
-      axios.get(
-        endpoint + `user/user_live_data/`
+      axios3.get(
+        `user/user_live_data/`
       ),
-      axios.get(
-        endpoint + `container/allContainerTypeLimitedDashboard/`
+      axios3.get(
+        `container/allContainerTypeLimitedDashboard/`
       ),
-      axios.get(
-        endpoint + `user/getContainerAndVehicleGroups/`
+      axios3.get(
+        `user/getContainerAndVehicleGroups/`
       ),
     ])
     console.log('groupResponse', groupResponse)

@@ -5,6 +5,7 @@ import Typography from '@mui/material/Typography';
 import * as React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import axios from '../../../../axiosConfig';
+import axios3 from '../../../../axiosConfig3';
 import axiosConfig from 'axios';
 
 import _ from 'lodash'
@@ -1053,7 +1054,7 @@ export default function Index() {
 
           try {
             //get container data
-            const { data } = await axios.get('http://132.145.186.226:8000/api/' + `container/allContainers/`, {
+            const { data } = await axios3.get(`container/allContainers/`, {
               params: {
                 city_list: res[0]?.city_name,
                 page: 1,
@@ -1171,7 +1172,7 @@ export default function Index() {
         })
         data = res
         try {
-          const { data } = await axios.get('http://132.145.186.226:8000/api/' + `container/allContainers/`, {
+          const { data } = await axios3.get(`container/allContainers/`, {
             params: {
               city_list: res[0]?.city_name,
               page: 1,
