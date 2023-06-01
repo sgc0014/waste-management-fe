@@ -9,66 +9,15 @@ import moment from "moment-timezone";
 import PropTypes from "prop-types";
 import * as React from "react";
 import { Card } from "react-bootstrap";
-import FusionCharts from "fusioncharts";
-import TimeSeries from "fusioncharts/fusioncharts.timeseries";
+
 import ReactFC from "react-fusioncharts";
 import printer from "../../assets/images/printer.svg";
 import fileExcel from "../../assets/images/file-excel.svg";
 import email from "../../assets/images/email.svg";
 
-import charts from "fusioncharts/fusioncharts.charts";
-import ReactFusioncharts from "react-fusioncharts";
-
-const dataSource = {
-  chart: {
-    // caption: "Average Fastball Velocity",
-    // yaxisname: "Velocity (in mph)",
-    // subcaption: "[2005-2016]",
-    // numbersuffix: " mph",
-    // rotatelabels: "1",
-    setadaptiveymin: "1",
-    // datalabels:'0',
-    // caption: "Chart Title",
-    // subcaption: "Chart Subtitle",
-    // xAxisName: "X Axis Label",
-    // yAxisName: "Y Axis Label",
-    // xAxisNameFontSize: "12",
-    // yAxisNameFontSize: "12",
-    theme: "fusion",
-    // paletteColors: "#0075c2",
-    bgColor: "#ffffff",
-    showBorder: "0",
-    showCanvasBorder: "0",
-    plotBorderAlpha: "10",
-    usePlotGradientColor: "1",
-    placeValuesInside: "1",
-    valueFontColor: "#ffffff",
-    showXAxisLine: "1",
-    xAxisLineColor: "#999999",
-    divLineAlpha: "10",
-    divLineColor: "#999999",
-    showAlternateHGridColor: "0",
-    subcaptionFontBold: "0",
-    subcaptionFontSize: "14",
-    numDivLines: "4",
-    rotateLabels: "1",
-    labelDisplay: "auto",
-    slantLabels: "1",
-    showValues: "0",
-    decimals: "0",
-    forceDecimals: "1",
-    showLabels: "1",
-    showYAxisValues: "1",
-    showLimits: "1",
-    showToolTip: "1",
-    // plotToolText: "<b>$dataValue</b>",
-  },
-  data: [],
-};
-
-// Resolves charts dependancy
-charts(FusionCharts);
-ReactFC.fcRoot(FusionCharts, TimeSeries);
+import { ContainerDetailsChart } from "./components/ContainerDetailsChart";
+import { useDispatch, useSelector } from "react-redux";
+import { getGraphDetails } from "@/Redux/Action/mapAction";
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -106,38 +55,18 @@ const StyledTypo4 = styled((props) => {
   return <Typography {...other} />;
 })(({ theme }) => ({
   cursor: "pointer",
+  fontSize: "10px",
 }));
 function SimpleDialog(props) {
+  const dispatch = useDispatch();
+  const { graphData } = useSelector((state) => state.mapReducer);
   const { onClose, open, openDialog: containerData } = props;
-
-  console.log(
-    "CONATINER ID=>>>>>>>>>>>>>>>>>>>>>>>>",
-    containerData?.container_id
-  );
-
-  const [period, setPeriod] = useState("day");
-
-  const [ds, setds] = useState(dataSource);
-  const loadData = useCallback(async () => {
-    try {
-      const response = await fetch(
-        `http://132.145.201.64:8080/api/container/get_graph_details_v2?container_id=${containerData?.container_id}&group_by=${period}`
-      );
-      const data = await response.json();
-
-      setds({ ...ds, data: data });
-    } catch (err) {
-      console.log(err);
-    }
-  }, [containerData?.container_id, period]);
+  const [period, setPeriod] = useState("week");
 
   useEffect(() => {
-    console.log("render");
     const id = containerData?.container_id;
-    if (id && period) {
-      loadData();
-    }
-  }, [loadData]);
+    dispatch(getGraphDetails(id, period));
+  }, [containerData?.container_id, period]);
 
   const handleClose = () => {
     onClose();
@@ -147,11 +76,14 @@ function SimpleDialog(props) {
     onClose(value);
   };
 
+  const handlePeriodChange = (value) => {
+    setPeriod(value);
+  };
   return (
     <Dialog components={"card"} onClose={handleClose} open={open}>
       <Card>
-        <Box p={"20px 30px"} display={"flex"} gap={"15px"} alignItems={"start"}>
-          <Box width={"315px"}>
+        <Box p={"20px 30px"} display={"flex"} gap={"10px"} alignItems={"start"}>
+          <Box width={"200px"}>
             <Box pb={"30px"}>
               <Typography>Container details</Typography>
             </Box>
@@ -285,8 +217,9 @@ function SimpleDialog(props) {
             </Box>
           </Box>
           <Box
-            width={"350px"}
-            sx={{ display: "flex", flexDirection: "column" }}
+            width={"400px"}
+
+            sx={{ display: "flex", flexDirection: "column", gap: "1rem",flexGrow:"1" }}
           >
             <Box
               pb={"30px"}
@@ -295,31 +228,31 @@ function SimpleDialog(props) {
               alignItems={"start"}
               justifyContent={"space-between"}
             >
-              <Box>
-                <StyledTypo4 onClick={() => setPeriod("day")}>Day</StyledTypo4>
-                <StyledTypo4 onClick={() => setPeriod("week")}>
+              <Box sx={{ display: "flex", gap: "10px" }}>
+                <StyledTypo4
+                  onClick={() => handlePeriodChange("week")}
+                  sx={{ color: `${period === "week" && "#7D5AF9"}` }}
+                >
                   Week
                 </StyledTypo4>
-                <StyledTypo4 onClick={() => setPeriod("month")}>
+                <StyledTypo4
+                  onClick={() => handlePeriodChange("year")}
+                  sx={{ color: `${period === "year" && "#7D5AF9"}` }}
+                >
                   Month
-                </StyledTypo4>
-                <StyledTypo4 onClick={() => setPeriod("quarter")}>
-                  Quarter
-                </StyledTypo4>
-                <StyledTypo4 onClick={() => setPeriod("year")}>
-                  Year
                 </StyledTypo4>
               </Box>
               <Box display={"flex"} gap={"15px"} alignItems={"start"}>
-                <Typography>Export as</Typography>
+                <Typography fontSize={"10px"}>Export as</Typography>
 
-                <img src={fileExcel} />
-                <img src={printer} />
-                <img src={email} />
+                <img src={fileExcel} style={{ cursor: "pointer" }} />
+                <img src={printer} style={{ cursor: "pointer" }} />
+                <img src={email} style={{ cursor: "pointer" }} />
               </Box>
             </Box>
             <Box
               pb={"30px"}
+              mb={"30px"}
               sx={{
                 height: "300px",
                 overflow: "hidden",
@@ -327,22 +260,11 @@ function SimpleDialog(props) {
               }}
             >
               {/* <TimeSeriesGraph /> */}
-              {/* <ReactFC {...ds.timeseriesDs} /> */}
-
-              {containerData?.container_id && (
-                <ReactFusioncharts
-                  type="line"
-                  width="100%"
-                  height="100%"
-                  dataFormat="JSON"
-                  dataSource={ds && ds}
-                />
-              )}
+              <ContainerDetailsChart />
             </Box>
             <Box>
-              {/* <TimeSeriesGraph /> */}
 
-              <div>
+              <div style={{ maxHeight: "300px", overflowY: "scroll" }}>
                 <Box display={"flex"} alignItems={"center"} gap="10px">
                   <Box width={"33%"}>
                     <StyledTypo3>Time of reading</StyledTypo3>
@@ -355,7 +277,7 @@ function SimpleDialog(props) {
                   </Box>
                 </Box>
 
-                {ds?.data?.map((row) => {
+                {graphData?.map((row) => {
                   return (
                     <>
                       <Box
@@ -371,7 +293,10 @@ function SimpleDialog(props) {
                           <StyledTypo2>{row?.ACTUAL_VOLUME}</StyledTypo2>
                         </Box>
                         <Box width={"33%"}>
-                          <StyledTypo2> {row?.TEMPERATURE}C</StyledTypo2>
+                          <StyledTypo2>
+                            {" "}
+                            {row?.TEMPERATURE} <sup>0</sup>C
+                          </StyledTypo2>
                         </Box>
                       </Box>
                       <Divider />
