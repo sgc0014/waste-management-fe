@@ -1,53 +1,56 @@
-import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
-import { styled } from '@mui/material/styles';
-import Typography from '@mui/material/Typography';
-import * as React from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import axios from '../../../../axiosConfig';
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import { styled } from "@mui/material/styles";
+import Typography from "@mui/material/Typography";
+import * as React from "react";
+import { useDispatch, useSelector } from "react-redux";
+import axios from "../../../../axiosConfig";
 
-import deleteDriver from '../../../../assets/images/deleteDriver.svg'
-import alarmSvg from '../../../../assets/images/alarm.svg'
-import thermostat from '../../../../assets/images/thermostat.svg'
-import greenTruck from '../../../../assets/images/greenTruck.svg'
-import redTruck from '../../../../assets/images/redTruck.svg'
-import greyTruck from '../../../../assets/images/greyTruck.svg'
-
-
+import deleteDriver from "../../../../assets/images/deleteDriver.svg";
+import alarmSvg from "../../../../assets/images/alarm.svg";
+import thermostat from "../../../../assets/images/thermostat.svg";
+import greenTruck from "../../../../assets/images/greenTruck.svg";
+import redTruck from "../../../../assets/images/redTruck.svg";
+import greyTruck from "../../../../assets/images/greyTruck.svg";
 
 import {
-  Circle, GoogleMap, InfoWindow, InfoWindowF, Marker, Polygon, Polyline, useJsApiLoader
-} from '@react-google-maps/api';
+  Circle,
+  GoogleMap,
+  InfoWindow,
+  InfoWindowF,
+  Marker,
+  Polygon,
+  Polyline,
+  useJsApiLoader,
+} from "@react-google-maps/api";
 
-
-import axios1 from '../../../../axiosConfig1';
-
+import axios1 from "../../../../axiosConfig1";
 
 // import Test from '../../../../assets/images/Marker.png';
-import { CircularProgress, InputAdornment, TextField } from '@mui/material';
-import { isArray, orderBy } from 'lodash';
-import moment from 'moment';
-import { fetchVssPlateDataSuccess } from '../../../../Redux/Action/mapAction';
-import Header from './Header';
-import { filterStart } from '../../../../Redux/Action/mapAction';
-import { Search } from '@mui/icons-material';
-import { translate } from '../../../../helpers/common';
+import { CircularProgress, InputAdornment, TextField } from "@mui/material";
+import { isArray, orderBy } from "lodash";
+import moment from "moment";
+import { fetchVssPlateDataSuccess } from "../../../../Redux/Action/mapAction";
+import Header from "./Header";
+import { filterStart } from "../../../../Redux/Action/mapAction";
+import { Search } from "@mui/icons-material";
+import { translate } from "../../../../helpers/common";
 
 const StyledTypo1 = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  color: '#3F4254',
-  fontSize: '13px',
-  lineHeight: '20.96px'
+  color: "#3F4254",
+  fontSize: "13px",
+  lineHeight: "20.96px",
 }));
 const StyledTypo2 = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  color: '#3F4254',
-  fontSize: '12px',
-  lineHeight: '20.96px'
+  color: "#3F4254",
+  fontSize: "12px",
+  lineHeight: "20.96px",
 }));
 
 const ITEM_HEIGHT = 48;
@@ -56,13 +59,13 @@ const MenuProps = {
   PaperProps: {
     style: {
       maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
-      width: 250
-    }
-  }
+      width: 250,
+    },
+  },
 };
 const containerStyle = {
-  width: '100%',
-  height: '500px'
+  width: "100%",
+  height: "500px",
 };
 
 const StyledTypo = styled((props) => {
@@ -70,26 +73,32 @@ const StyledTypo = styled((props) => {
   return <Typography {...other} />;
 })(({ theme }) => ({
   fontWeight: 300,
-  fontSize: '12px',
-  lineHeight: '20px',
-  color: '#7E8299'
+  fontSize: "12px",
+  lineHeight: "20px",
+  color: "#7E8299",
 }));
 const Content = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  fontSize: '12px',
-  lineHeight: '20px',
-  color: '#3F4254',
+  fontSize: "12px",
+  lineHeight: "20px",
+  color: "#3F4254",
   fontWeight: 300,
-
 }));
 
 const CustomMarker = (props) => {
+  const { clickedContainer } = useSelector((state) => state.mapReducer);
 
-  const { lat, lng, num, isLast, data, selectedPoint, setSelectedPoint } = props;
+  const { lat, lng, num, isLast, data, selectedPoint, setSelectedPoint } =
+    props;
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
-  const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.ACTUAL_VOLUME <= data?.EMPTY_ALARM_THRESHOLD ? "#41C76D" : "#FFC530"
+  const color =
+    data?.FULL_ALARM === 1
+      ? "#EF0C1A"
+      : data?.ACTUAL_VOLUME <= data?.EMPTY_ALARM_THRESHOLD
+      ? "#41C76D"
+      : "#FFC530";
 
   const svg = `
   <svg width="50" height="50" viewBox="0 0 60 81" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -112,23 +121,23 @@ const CustomMarker = (props) => {
 </defs>
 </svg>
 
-  `
+  `;
   const flagSVG = `
   <svg width="26" height="26" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.14845 3.11084C3.00325 3.11084 2.02558 3.51675 1.21524 4.32608C0.405344 5.13642 0 6.1142 0 7.25929C0 8.01538 0.188994 8.70688 0.567323 9.33323C0.945083 9.9598 1.44759 10.4566 2.07394 10.8241V51.8522C2.07394 52.1548 2.17099 52.4034 2.36566 52.5976C2.55999 52.7922 2.80824 52.8889 3.11108 52.8889H5.18502C5.48764 52.8889 5.73622 52.7921 5.93044 52.5976C6.12488 52.4034 6.22193 52.1548 6.22193 51.8522V10.8241C6.84851 10.4566 7.35079 9.9598 7.72878 9.33323C8.10699 8.70688 8.29587 8.01504 8.29587 7.25929C8.29587 6.11454 7.89098 5.13688 7.0812 4.32608C6.27097 3.51641 5.29319 3.11084 4.14845 3.11084Z" fill="black"/>
   <path d="M54.9969 7.55068C54.3268 7.16203 53.6575 7.14069 52.9866 7.48621C52.7929 7.59461 52.4576 7.77793 51.9825 8.03719C47.9209 10.4569 44.5725 11.6669 41.9364 11.6669C40.8344 11.6669 39.8725 11.4616 39.0518 11.0512C36.6326 9.86299 34.3745 8.9338 32.2788 8.26387C30.1831 7.59461 27.9254 7.25953 25.5058 7.25953C23.9287 7.25953 22.2541 7.46487 20.4827 7.87543C18.7111 8.28577 17.0634 8.82052 15.5403 9.4791C14.0173 10.1381 12.7854 10.6998 11.846 11.1644C10.9056 11.629 10.0576 12.0877 9.30178 12.5416C8.63196 12.9736 8.29688 13.5677 8.29688 14.324V38.3702C8.29688 39.1695 8.64263 39.7748 9.3339 40.185C9.67954 40.3582 10.0253 40.444 10.371 40.444C10.7597 40.444 11.1165 40.347 11.4402 40.1531C13.4926 38.9 15.9607 37.7976 18.845 36.847C21.7296 35.8965 24.2737 35.4211 26.4774 35.4211C27.73 35.4211 28.9621 35.5722 30.1718 35.8748C31.3814 36.1771 32.365 36.4909 33.1208 36.8144C33.8763 37.1387 34.9457 37.657 36.3291 38.3702L37.2365 38.8239C38.7483 39.5806 40.4551 39.9589 42.3559 39.9589C45.6188 39.9589 49.6047 38.7057 54.3146 36.1996C54.4661 36.1133 54.6494 36.0162 54.8655 35.9078C55.6214 35.519 56.0001 34.9036 56.0001 34.0608V9.33313C56.0007 8.57704 55.6657 7.98316 54.9969 7.55068ZM12.4445 15.5233C17.025 12.9737 21.1729 11.6127 24.8893 11.4399V17.824C21.2377 17.9755 17.0892 19.25 12.4445 21.6483V15.5233ZM24.8894 31.3704C21.0218 31.6727 16.8733 32.8613 12.4446 34.9356V28.9396C16.8304 26.758 20.9789 25.494 24.8894 25.1482V31.3704ZM51.852 32.8296C48.1143 34.8168 44.9492 35.8104 42.3568 35.8104C41.2987 35.8104 40.3152 35.6263 39.4078 35.2594V29.1673C42.6272 30.1395 46.775 29.3731 51.8521 26.8663V32.8296H51.852ZM51.852 18.9912C46.754 21.8428 42.6054 22.8149 39.4077 21.9081V29.1665C38.9757 29.0375 38.5545 28.8752 38.1436 28.6806C35.832 27.5355 33.6981 26.6495 31.7435 26.0229C29.7879 25.3966 27.7083 25.0831 25.5046 25.0831H24.889V17.8886C25.4505 17.8237 25.9799 17.7915 26.4767 17.7915C26.9517 17.7915 27.4275 17.8135 27.9026 17.8564C28.3781 17.8993 28.8052 17.9426 29.1828 17.9858C29.5603 18.029 29.9868 18.1097 30.4631 18.2288C30.9385 18.3473 31.3168 18.4391 31.5973 18.5039C31.8786 18.5692 32.2673 18.7041 32.7646 18.9093C33.2618 19.115 33.6122 19.2554 33.8176 19.331C34.0228 19.4066 34.3956 19.5739 34.9361 19.8332C35.4756 20.0927 35.8163 20.2548 35.9564 20.3194C36.0975 20.3842 36.4699 20.568 37.0748 20.8708C37.6797 21.173 38.0367 21.3568 38.1443 21.4217C38.5544 21.6163 38.9759 21.7785 39.4079 21.9079V15.5561C40.1211 15.7287 40.9637 15.8156 41.9356 15.8156C44.8955 15.8156 48.2013 14.8322 51.8527 12.8665V18.9913H51.852V18.9912Z" fill="black"/>
 </svg>
-  `
+  `;
 
+  
   return (
     <>
       <Marker
         position={{ lat, lng }}
         icon={{
           // path: google.maps.SymbolPath.CIRCLE,
-          url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
-          fillColor: '#EB00FF',
-        }
-        }
+          url: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg),
+          fillColor: "#EB00FF",
+        }}
         onClick={() => {
           if (!selectedPoint || selectedPoint?.IMEI !== data?.IMEI) {
             setSelectedPoint(data);
@@ -148,156 +157,156 @@ const CustomMarker = (props) => {
           >
             <Box>
               <Box sx={{ borderBottom: (theme) => theme.palette.grey.main }}>
-                <Typography fontSize={'medium'} fontWeight={'300'}>
-                  Container:{' '}
+                <Typography fontSize={"medium"} fontWeight={"300"}>
+                  Container:{" "}
                   <Typography
-                    component={'span'}
-                    fontSize={'medium'}
-                    fontWeight={'400'}
+                    component={"span"}
+                    fontSize={"medium"}
+                    fontWeight={"400"}
                   >
                     {data?.IMEI}
                   </Typography>
                 </Typography>
               </Box>
               <Box>
-                <StyledTypo2 fontSize={'small'} fontWeight={'400'}>
+                <StyledTypo2 fontSize={"small"} fontWeight={"400"}>
                   {data?.address}
                 </StyledTypo2>
-                <Box textAlign={'left'}>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    Type:{' '}
+                <Box textAlign={"left"}>
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    Type:{" "}
                     <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
                     >
                       {data?.CONTAINER_TYPE}
                     </StyledTypo2>
                   </StyledTypo2>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    Last Updated at:{' '}
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    Last Updated at:{" "}
                     <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
                     >
-                      {data?.UPDATED_AT ?? '-'}
+                      {data?.UPDATED_AT ?? "-"}
                     </StyledTypo2>
                   </StyledTypo2>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    Sensor ID:{' '}
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    Sensor ID:{" "}
                     <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
                     >
-                      {data?.SENSOR_ID ?? '-'}
-                      { }
+                      {data?.SENSOR_ID ?? "-"}
+                      {}
                     </StyledTypo2>
                   </StyledTypo2>
-                  <Box pt={'10px'} pb={'10px'}>
-                    <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                      Last Collected:{' '}
+                  <Box pt={"10px"} pb={"10px"}>
+                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                      Last Collected:{" "}
                       <StyledTypo2
-                        component={'span'}
-                        fontSize={'medium'}
-                        fontWeight={'400'}
+                        component={"span"}
+                        fontSize={"medium"}
+                        fontWeight={"400"}
                       >
-                        {data?.LAST_PICKUP_DATE ?? ''}
+                        {data?.LAST_PICKUP_DATE ?? ""}
                       </StyledTypo2>
                     </StyledTypo2>
-                    <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                      Next Collection:{' '}
+                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                      Next Collection:{" "}
                       <StyledTypo2
-                        component={'span'}
-                        fontSize={'medium'}
-                        fontWeight={'400'}
+                        component={"span"}
+                        fontSize={"medium"}
+                        fontWeight={"400"}
                       >
-                        {moment(data?.next_schedule_date).format('YYYY-MM-DD LT')}
-
+                        {moment(data?.next_schedule_date).format(
+                          "YYYY-MM-DD LT"
+                        )}
                       </StyledTypo2>
                     </StyledTypo2>
-                    <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                      Volume:{' '}
+                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                      Volume:{" "}
                       <StyledTypo2
-                        component={'span'}
-                        fontSize={'medium'}
-                        fontWeight={'400'}
+                        component={"span"}
+                        fontSize={"medium"}
+                        fontWeight={"400"}
                       >
-                        {(data?.ACTUAL_VOLUME)}
+                        {data?.ACTUAL_VOLUME}
                       </StyledTypo2>
                     </StyledTypo2>
-                    <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                      Weight:{' '}
+                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                      Weight:{" "}
                       <StyledTypo2
-                        component={'span'}
-                        fontSize={'medium'}
-                        fontWeight={'400'}
+                        component={"span"}
+                        fontSize={"medium"}
+                        fontWeight={"400"}
                       >
                         {Math.round(data?.ACTUAL_WEIGHT)}KG
-
                       </StyledTypo2>
                     </StyledTypo2>
                   </Box>
 
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    Visit Frequency:{' '}
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    Visit Frequency:{" "}
                     <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
                     >
                       Once a week
                     </StyledTypo2>
                   </StyledTypo2>
                 </Box>
                 <Box
-                  pt={'15px'}
-                  display={'flex'}
-                  alignItems={'center'}
-                  gap={'14px'}
+                  pt={"15px"}
+                  display={"flex"}
+                  alignItems={"center"}
+                  gap={"14px"}
                 >
                   <Box
-                    display={'flex'}
-                    alignItems={'center'}
+                    display={"flex"}
+                    alignItems={"center"}
                     sx={{
-                      width: '33%',
-                      height: '58px',
-                      borderRadius: '6.18px',
-                      background: '#41C76D'
+                      width: "33%",
+                      height: "58px",
+                      borderRadius: "6.18px",
+                      background: "#41C76D",
                     }}
-                    justifyContent={'center'}
+                    justifyContent={"center"}
                   >
-                    <img src={deleteDriver} alt={'del'} />
+                    <img src={deleteDriver} alt={"del"} />
                   </Box>
                   <Box
-                    display={'flex'}
-                    alignItems={'center'}
-                    flexDirection={'column'}
-                    pt={'14px'}
+                    display={"flex"}
+                    alignItems={"center"}
+                    flexDirection={"column"}
+                    pt={"14px"}
                     sx={{
-                      width: '33%',
-                      height: '58px',
-                      borderRadius: '6.18px',
-                      background: '#E2963D'
+                      width: "33%",
+                      height: "58px",
+                      borderRadius: "6.18px",
+                      background: "#E2963D",
                     }}
-                    justifyContent={'center'}
+                    justifyContent={"center"}
                   >
-                    <img src={thermostat} alt={'dthermostatel'} />
-                    <p style={{ color: '#fff' }}>{data?.TEMPERATURE}C</p>
+                    <img src={thermostat} alt={"dthermostatel"} />
+                    <p style={{ color: "#fff" }}>{data?.TEMPERATURE}C</p>
                   </Box>
                   <Box
-                    display={'flex'}
-                    alignItems={'center'}
+                    display={"flex"}
+                    alignItems={"center"}
                     sx={{
-                      width: '33%',
-                      height: '58px',
-                      borderRadius: '6.18px',
-                      background: '#FFB9BD'
+                      width: "33%",
+                      height: "58px",
+                      borderRadius: "6.18px",
+                      background: "#FFB9BD",
                     }}
-                    justifyContent={'center'}
+                    justifyContent={"center"}
                   >
-                    <img src={alarmSvg} alt={'alarmSvg'} />
+                    <img src={alarmSvg} alt={"alarmSvg"} />
                   </Box>
                 </Box>
               </Box>
@@ -305,30 +314,27 @@ const CustomMarker = (props) => {
           </InfoWindowF>
         )}
       </Marker>
-      {isLast && <Marker
-        position={{ lat, lng }}
-        icon={{
-          // path: google.maps.SymbolPath.CIRCLE,
-          url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(flagSVG),
-          fillColor: '#EB00FF',
-        }
-        }
-        onClick={() => {
-          if (!selectedPoint || selectedPoint?.IMEI !== data?.IMEI) {
-            setSelectedPoint(data);
-          } else {
-            setSelectedPoint(null);
-          }
-        }}
-      >
-
-      </Marker>}
+      {isLast && (
+        <Marker
+          position={{ lat, lng }}
+          icon={{
+            // path: google.maps.SymbolPath.CIRCLE,
+            url:
+              "data:image/svg+xml;charset=utf-8," + encodeURIComponent(flagSVG),
+            fillColor: "#EB00FF",
+          }}
+          onClick={() => {
+            if (!selectedPoint || selectedPoint?.IMEI !== data?.IMEI) {
+              setSelectedPoint(data);
+            } else {
+              setSelectedPoint(null);
+            }
+          }}
+        ></Marker>
+      )}
     </>
   );
 };
-
-
-
 
 export default function Index() {
   const dispatch = useDispatch();
@@ -336,16 +342,17 @@ export default function Index() {
   const [cityMode, setCityMode] = React.useState(true);
   const [searchMode, setSearchMode] = React.useState(true);
   const [mapSelectedCity, setMapSelectedCity] = React.useState(null);
+  const { clickedContainer } = useSelector((state) => state.mapReducer);
 
   const [zoom, setZoom] = React.useState(6);
   const [center, setCenter] = React.useState({
     lat: 32.0879994,
-    lng: 34.7622266
+    lng: 34.7622266,
   });
 
   const { isLoaded } = useJsApiLoader({
-    id: 'google-map-script',
-    googleMapsApiKey: 'AIzaSyD41J5aqoRdhjqHy40gGuf_Yi6c2ducdyU'
+    id: "google-map-script",
+    googleMapsApiKey: "AIzaSyD41J5aqoRdhjqHy40gGuf_Yi6c2ducdyU",
   });
 
   const {
@@ -358,9 +365,7 @@ export default function Index() {
     selectedDate,
     selectedMeasures,
     stateCluster,
-    selectedDate: {
-      dateFrom
-    },
+    selectedDate: { dateFrom },
     cityData,
     showWorkplanRoute,
     selectedContainers,
@@ -368,22 +373,14 @@ export default function Index() {
     selectedWorkplan,
     containerSensorData,
     executedData,
-    detailed: {
-      detailedWorkplanReport
-    }
+    detailed: { detailedWorkplanReport },
   } = useSelector((state) => state.workplanReducer);
-
-
 
   const [mapLoading, setMapLoading] = React.useState(false);
   const [route, setRoute] = React.useState([]);
   const [routePolygon, setRoutePolygon] = React.useState([]);
 
   const [selectedPoint, setSelectedPoint] = React.useState([]);
-
-
-
-
 
   const [map, setMap] = React.useState(null);
 
@@ -406,13 +403,11 @@ export default function Index() {
 
   React.useEffect(() => {
     if (isLoaded && map !== null && !loading) {
-
-
       setZoom(7);
       setCenter({
         lat: 32.0879994,
-        lng: 34.7622266
-      })
+        lng: 34.7622266,
+      });
     }
   }, [isLoaded, map, stateCluster, loading]);
 
@@ -423,61 +418,73 @@ export default function Index() {
     setZoom(this.getZoom());
   }
 
+  /* Handling  zoom and center for the report container clicked */
+  React.useEffect(() => {
+    routePolygon?.map((marker) => {
+      if (marker?.IMEI === clickedContainer?.CONTAINER_ID) {
+        setSelectedPoint(marker);
+        setZoom(7);
+        setCenter({
+          lat: marker?.latitude,
+          lng: marker?.longitude,
+        });
+      }
+    });
+  }, [clickedContainer]);
 
   React.useEffect(() => {
     if (selectedWorkplan) {
-      let polygonsList = isArray(selectedWorkplan?.filteredContainerList) ? selectedWorkplan?.filteredContainerList.map(el => {
-        return {
-          ...el,
-          longitude: el?.LONGITUDE,
-          latitude: el?.LATITUDE
-        }
-      }) : []
+      let polygonsList = isArray(selectedWorkplan?.filteredContainerList)
+        ? selectedWorkplan?.filteredContainerList.map((el) => {
+            return {
+              ...el,
+              longitude: el?.LONGITUDE,
+              latitude: el?.LATITUDE,
+            };
+          })
+        : [];
 
       // let polygonsList = containersData.filter(el => selectedContainers.includes(el?.container_id))
-      console.log('polygonsList', polygonsList)
-      setRoutePolygon(polygonsList)
+      console.log("polygonsList", polygonsList);
+      setRoutePolygon(polygonsList);
       const lineCoord1 = getDirectionCoord(
-
-        polygonsList.map(el => {
+        polygonsList.map((el) => {
           return {
             location: {
               lat: Number(el?.latitude),
               lng: Number(el?.longitude),
-
-            }
-          }
+            },
+          };
         })
-      )
-      console.log('lineCoord1==>', lineCoord1)
-
+      );
+      console.log("lineCoord1==>", lineCoord1);
     } else {
-      setRoute([])
-      setRoutePolygon([])
-
-
+      setRoute([]);
+      setRoutePolygon([]);
     }
-  }, [selectedWorkplan, selectedContainers])
-  console.log('routePolygon', routePolygon)
-
+  }, [selectedWorkplan, selectedContainers]);
+  console.log("routePolygon", routePolygon);
 
   const getDirectionCoord = (formattedMapRoute) => {
-    var routeCoord = []
+    var routeCoord = [];
     //lineCoordinates
-    for (var i = 0, parts = [], max = 15; i < formattedMapRoute.length; i = i + max)
+    for (
+      var i = 0, parts = [], max = 15;
+      i < formattedMapRoute.length;
+      i = i + max
+    )
       parts.push(formattedMapRoute.slice(i, i + max + 1));
 
     const directionsService = new window.google.maps.DirectionsService();
 
     for (var i = 0; i < parts.length; i++) {
-
-      var lastIndex = parts[i].length - 1
-      var start = parts[i][0].location
-      var end = parts[i][lastIndex].location
+      var lastIndex = parts[i].length - 1;
+      var start = parts[i][0].location;
+      var end = parts[i][lastIndex].location;
       // Waypoints does not include first station (origin) and last station (destination)
       var waypoints = [];
-      waypoints = parts[i]
-      waypoints = orderBy(parts[i], 'EVENT_START')
+      waypoints = parts[i];
+      waypoints = orderBy(parts[i], "EVENT_START");
 
       waypoints.splice(0, 1);
       waypoints.splice(waypoints.length - 1, 1);
@@ -488,56 +495,79 @@ export default function Index() {
       // Service options
 
       // Send request
-      directionsService.route({
-        origin: start,
-        destination: end,
-        waypoints: waypoints,
-        travelMode: window.google.maps.TravelMode.DRIVING,
-        optimizeWaypoints: true,
-
-      },
+      directionsService.route(
+        {
+          origin: start,
+          destination: end,
+          waypoints: waypoints,
+          travelMode: window.google.maps.TravelMode.DRIVING,
+          optimizeWaypoints: true,
+        },
 
         (result, status) => {
-
           setZoom(15);
           setCenter({
             lat: formattedMapRoute[0]?.location?.lat,
-            lng: formattedMapRoute[0]?.location?.lng
-          })
+            lng: formattedMapRoute[0]?.location?.lng,
+          });
 
           if (status === window.google.maps.DirectionsStatus.OK) {
             const overViewCoords = result.routes[0].overview_path;
-            console.log('overViewCoords', overViewCoords, route);
-            setRoute(overViewCoords)
+            console.log("overViewCoords", overViewCoords, route);
+            setRoute(overViewCoords);
           } else {
             console.warn(`error fetching directions ${status}`);
           }
-        });
+        }
+      );
     }
-    console.log('lineCoord', routeCoord)
-    return routeCoord
-  }
+    console.log("lineCoord", routeCoord);
+    return routeCoord;
+  };
 
-  const [search, setSearch] = React.useState('')
-  const [containerData, setContainerData] = React.useState(false)
+  const [search, setSearch] = React.useState("");
+  const [containerData, setContainerData] = React.useState(false);
+
+  /* Handling the zoom and center on change on change of search field */
+  React.useEffect(() => {
+    routePolygon?.map((marker) => {
+      if (marker?.IMEI === search) {
+        setSelectedPoint(marker);
+        setCenter({
+          lat: marker?.latitude,
+          lng: marker?.longitude,
+        });
+        setZoom(7);
+      }
+    });
+  }, [search]);
 
   const onSearch = (e) => {
-    e.preventDefault()
-    const selectedContainer = detailedWorkplanReport && detailedWorkplanReport.find(el => Number(el?.CONTAINER_ID) === Number(search))
+    e.preventDefault();
+    const selectedContainer =
+      detailedWorkplanReport &&
+      detailedWorkplanReport.find(
+        (el) => Number(el?.CONTAINER_ID) === Number(search)
+      );
 
     if (selectedContainer) {
-      setContainerData(selectedContainer)
+      setContainerData(selectedContainer);
     } else {
-      setContainerData(false)
-
+      setContainerData(false);
     }
-  }
+  };
 
-  const checkStatus = containerData ? containerData?.DRIVER_REPORT ? (containerData?.COLLECTED && containerData?.COLLECTED === 'YES') ? 'collected' : 'notCollected' : 'skipped' : 'none'
+  const checkStatus = containerData
+    ? containerData?.DRIVER_REPORT
+      ? containerData?.COLLECTED && containerData?.COLLECTED === "YES"
+        ? "collected"
+        : "notCollected"
+      : "skipped"
+    : "none";
 
-  console.log('detailedWorkplanReport', detailedWorkplanReport)
+  console.log("detailedWorkplanReport", detailedWorkplanReport);
   return (
-    <Card >
+    <Card>
       <Header
         selectedCity={selectedCity}
         selectedDate={selectedDate}
@@ -557,195 +587,313 @@ export default function Index() {
           onUnmount={onUnmount}
           onZoomChanged={handleZoomChanged}
         >
-
           {mapLoading && (
             <Box
               sx={{
-                position: 'absolute',
+                position: "absolute",
                 inset: 0,
                 zIndex: 999,
-                background: 'rgba(0, 0, 0, 0.5)',
-                display: 'flex'
-                , justifyContent: 'center',
-                alignItems: 'center'
+                background: "rgba(0, 0, 0, 0.5)",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
               }}
             >
               <CircularProgress />
             </Box>
           )}
-          {executedData && <Box
-            position={'absolute'}
-            right={34}
-            bottom={3}
-            p={'20px'}
-          >
-            <Card>
-              <Box
-                p={'11px'}
-                alignItems={'flex-start'}
-                display={'flex'}
-                flexDirection={'column'}
-              >
-                {checkStatus !== 'none' ? <Box width={'100%'} pb={'10px'}>
-                  <Box display={'flex'} width={'100%'} justifyContent={'space-between'} alignItems={'center'}>
-                    <Typography textAlign={'start'}>
-                      Collected
+          {executedData && (
+            <Box position={"absolute"} right={34} bottom={3} p={"20px"}>
+              <Card>
+                <Box
+                  p={"11px"}
+                  alignItems={"flex-start"}
+                  display={"flex"}
+                  flexDirection={"column"}
+                >
+                  {checkStatus !== "none" ? (
+                    <Box width={"100%"} pb={"10px"}>
+                      <Box
+                        display={"flex"}
+                        width={"100%"}
+                        justifyContent={"space-between"}
+                        alignItems={"center"}
+                      >
+                        <Typography textAlign={"start"}>Collected</Typography>
+                        <Box
+                          display={"flex"}
+                          gap={"10px"}
+                          alignItems={"center"}
+                        >
+                          <svg
+                            width="12"
+                            height="14"
+                            viewBox="0 0 12 14"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M2.25 13.75C1.8375 13.75 1.4845 13.6033 1.191 13.3097C0.897 13.0157 0.75 12.6625 0.75 12.25V2.5H0V1H3.75V0.25H8.25V1H12V2.5H11.25V12.25C11.25 12.6625 11.1033 13.0157 10.8097 13.3097C10.5157 13.6033 10.1625 13.75 9.75 13.75H2.25ZM9.75 2.5H2.25V12.25H9.75V2.5ZM3.75 10.75H5.25V4H3.75V10.75ZM6.75 10.75H8.25V4H6.75V10.75Z"
+                              fill="#41C76D"
+                            />
+                          </svg>
+                          <Typography>
+                            {checkStatus === "collected" ||
+                            containerData?.COLLECTED === "YES"
+                              ? 1
+                              : 0}{" "}
+                          </Typography>
+                        </Box>
+                      </Box>
+                      <Box
+                        display={"flex"}
+                        width={"100%"}
+                        justifyContent={"space-between"}
+                        alignItems={"center"}
+                      >
+                        <Typography textAlign={"start"}>
+                          Not Collected
+                        </Typography>
+                        <Box
+                          display={"flex"}
+                          gap={"10px"}
+                          alignItems={"center"}
+                        >
+                          <svg
+                            width="12"
+                            height="14"
+                            viewBox="0 0 12 14"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M2.25 13.75C1.8375 13.75 1.4845 13.6033 1.191 13.3097C0.897 13.0157 0.75 12.6625 0.75 12.25V2.5H0V1H3.75V0.25H8.25V1H12V2.5H11.25V12.25C11.25 12.6625 11.1033 13.0157 10.8097 13.3097C10.5157 13.6033 10.1625 13.75 9.75 13.75H2.25ZM9.75 2.5H2.25V12.25H9.75V2.5ZM3.75 10.75H5.25V4H3.75V10.75ZM6.75 10.75H8.25V4H6.75V10.75Z"
+                              fill="#EF0C1A"
+                            />
+                          </svg>
+                          <Typography>
+                            {checkStatus === "notCollected" ||
+                            containerData?.COLLECTED === "NO"
+                              ? 1
+                              : 0}
+                          </Typography>
+                        </Box>
+                      </Box>
+                      <Box
+                        display={"flex"}
+                        width={"100%"}
+                        justifyContent={"space-between"}
+                        alignItems={"center"}
+                      >
+                        <Typography textAlign={"start"}>Skipped</Typography>
+                        <Box
+                          display={"flex"}
+                          gap={"10px"}
+                          alignItems={"center"}
+                        >
+                          <svg
+                            width="12"
+                            height="14"
+                            viewBox="0 0 12 14"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M2.25 13.75C1.8375 13.75 1.4845 13.6033 1.191 13.3097C0.897 13.0157 0.75 12.6625 0.75 12.25V2.5H0V1H3.75V0.25H8.25V1H12V2.5H11.25V12.25C11.25 12.6625 11.1033 13.0157 10.8097 13.3097C10.5157 13.6033 10.1625 13.75 9.75 13.75H2.25ZM9.75 2.5H2.25V12.25H9.75V2.5ZM3.75 10.75H5.25V4H3.75V10.75ZM6.75 10.75H8.25V4H6.75V10.75Z"
+                              fill="#FFC530"
+                            />
+                          </svg>
+                          <Typography>
+                            {checkStatus === "skipped" ? 1 : 0}
+                          </Typography>
+                        </Box>
+                      </Box>
+                    </Box>
+                  ) : (
+                    <Box width={"100%"} pb={"10px"}>
+                      <Box
+                        display={"flex"}
+                        width={"100%"}
+                        justifyContent={"space-between"}
+                        alignItems={"center"}
+                      >
+                        <Typography textAlign={"start"}>Collected</Typography>
+                        <Box
+                          display={"flex"}
+                          gap={"10px"}
+                          alignItems={"center"}
+                        >
+                          <svg
+                            width="12"
+                            height="14"
+                            viewBox="0 0 12 14"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M2.25 13.75C1.8375 13.75 1.4845 13.6033 1.191 13.3097C0.897 13.0157 0.75 12.6625 0.75 12.25V2.5H0V1H3.75V0.25H8.25V1H12V2.5H11.25V12.25C11.25 12.6625 11.1033 13.0157 10.8097 13.3097C10.5157 13.6033 10.1625 13.75 9.75 13.75H2.25ZM9.75 2.5H2.25V12.25H9.75V2.5ZM3.75 10.75H5.25V4H3.75V10.75ZM6.75 10.75H8.25V4H6.75V10.75Z"
+                              fill="#41C76D"
+                            />
+                          </svg>
+                          <Typography>
+                            {executedData?.COLLECTED_COUNT ?? "-"}
+                          </Typography>
+                        </Box>
+                      </Box>
+                      <Box
+                        display={"flex"}
+                        width={"100%"}
+                        justifyContent={"space-between"}
+                        alignItems={"center"}
+                      >
+                        <Typography textAlign={"start"}>
+                          Not Collected
+                        </Typography>
+                        <Box
+                          display={"flex"}
+                          gap={"10px"}
+                          alignItems={"center"}
+                        >
+                          <svg
+                            width="12"
+                            height="14"
+                            viewBox="0 0 12 14"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M2.25 13.75C1.8375 13.75 1.4845 13.6033 1.191 13.3097C0.897 13.0157 0.75 12.6625 0.75 12.25V2.5H0V1H3.75V0.25H8.25V1H12V2.5H11.25V12.25C11.25 12.6625 11.1033 13.0157 10.8097 13.3097C10.5157 13.6033 10.1625 13.75 9.75 13.75H2.25ZM9.75 2.5H2.25V12.25H9.75V2.5ZM3.75 10.75H5.25V4H3.75V10.75ZM6.75 10.75H8.25V4H6.75V10.75Z"
+                              fill="#EF0C1A"
+                            />
+                          </svg>
+                          <Typography>
+                            {(executedData?.COLLECTED_COUNT &&
+                            executedData?.TOTAL_CONTAINER_COUNT
+                              ? executedData?.TOTAL_CONTAINER_COUNT -
+                                executedData?.COLLECTED_COUNT
+                              : 0) ?? "-"}
+                          </Typography>
+                        </Box>
+                      </Box>
+                      <Box
+                        display={"flex"}
+                        width={"100%"}
+                        justifyContent={"space-between"}
+                        alignItems={"center"}
+                      >
+                        <Typography textAlign={"start"}>Skipped</Typography>
+                        <Box
+                          display={"flex"}
+                          gap={"10px"}
+                          alignItems={"center"}
+                        >
+                          <svg
+                            width="12"
+                            height="14"
+                            viewBox="0 0 12 14"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M2.25 13.75C1.8375 13.75 1.4845 13.6033 1.191 13.3097C0.897 13.0157 0.75 12.6625 0.75 12.25V2.5H0V1H3.75V0.25H8.25V1H12V2.5H11.25V12.25C11.25 12.6625 11.1033 13.0157 10.8097 13.3097C10.5157 13.6033 10.1625 13.75 9.75 13.75H2.25ZM9.75 2.5H2.25V12.25H9.75V2.5ZM3.75 10.75H5.25V4H3.75V10.75ZM6.75 10.75H8.25V4H6.75V10.75Z"
+                              fill="#FFC530"
+                            />
+                          </svg>
+                          <Typography>
+                            {(executedData?.REASON_COUNT &&
+                            executedData?.TOTAL_CONTAINER_COUNT
+                              ? executedData?.TOTAL_CONTAINER_COUNT -
+                                executedData?.REASON_COUNT
+                              : 0) ?? "-"}
+                          </Typography>
+                        </Box>
+                      </Box>
+                    </Box>
+                  )}
+                  <Box p={"15px 0 "} textAlign={"start"}>
+                    <Typography fontSize="small" fontWeight={300}>
+                      Distance:23km
                     </Typography>
-                    <Box display={'flex'} gap={'10px'} alignItems={'center'}>
-                      <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M2.25 13.75C1.8375 13.75 1.4845 13.6033 1.191 13.3097C0.897 13.0157 0.75 12.6625 0.75 12.25V2.5H0V1H3.75V0.25H8.25V1H12V2.5H11.25V12.25C11.25 12.6625 11.1033 13.0157 10.8097 13.3097C10.5157 13.6033 10.1625 13.75 9.75 13.75H2.25ZM9.75 2.5H2.25V12.25H9.75V2.5ZM3.75 10.75H5.25V4H3.75V10.75ZM6.75 10.75H8.25V4H6.75V10.75Z" fill="#41C76D" />
-                      </svg>
-                      <Typography>{(checkStatus === 'collected' || containerData?.COLLECTED === 'YES') ? 1 : 0} </Typography>
+                    <Typography fontSize="small" fontWeight={300}>
+                      Duration:01:03:04
+                    </Typography>
+                  </Box>
 
+                  <Box component={"form"} onSubmit={(e) => onSearch(e)}>
+                    <TextField
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
+                      InputProps={{
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <Search />
+                          </InputAdornment>
+                        ),
+                        style: {
+                          height: "33px",
+                          borderRadius: "7px",
+                        },
+                      }}
+                      placeholder={translate("Search")}
+                    />
+                  </Box>
+                  <Box
+                    width={"100%"}
+                    pt={"20px"}
+                    display={"flex"}
+                    alignItems={"center"}
+                    justifyContent={"space-between"}
+                  >
+                    <Box>
+                      <img src={greenTruck} alt={"green"} />
+                      <Typography fontSize={"small"} fontWeight={300}>
+                        On the move
+                      </Typography>
+                      <Typography>01</Typography>
+                    </Box>
+                    <Box>
+                      <img src={redTruck} alt={"green"} />
+                      <Typography fontSize={"small"} fontWeight={300}>
+                        Inactive
+                      </Typography>
+                      <Typography>01</Typography>
+                    </Box>
+                    <Box>
+                      <img src={greyTruck} alt={"green"} />
+                      <Typography fontSize={"small"} fontWeight={300}>
+                        Pending
+                      </Typography>
+                      <Typography>01</Typography>
                     </Box>
                   </Box>
-                  <Box display={'flex'} width={'100%'} justifyContent={'space-between'} alignItems={'center'}>
-                    <Typography textAlign={'start'}>
-                      Not Collected
-                    </Typography>
-                    <Box display={'flex'} gap={'10px'} alignItems={'center'}>
-                      <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M2.25 13.75C1.8375 13.75 1.4845 13.6033 1.191 13.3097C0.897 13.0157 0.75 12.6625 0.75 12.25V2.5H0V1H3.75V0.25H8.25V1H12V2.5H11.25V12.25C11.25 12.6625 11.1033 13.0157 10.8097 13.3097C10.5157 13.6033 10.1625 13.75 9.75 13.75H2.25ZM9.75 2.5H2.25V12.25H9.75V2.5ZM3.75 10.75H5.25V4H3.75V10.75ZM6.75 10.75H8.25V4H6.75V10.75Z" fill="#EF0C1A" />
-                      </svg>
-                      <Typography>{(checkStatus === 'notCollected' || containerData?.COLLECTED === 'NO') ? 1 : 0}</Typography>
-
-                    </Box>
-                  </Box>
-                  <Box display={'flex'} width={'100%'} justifyContent={'space-between'} alignItems={'center'}>
-                    <Typography textAlign={'start'}>
-                      Skipped
-                    </Typography>
-                    <Box display={'flex'} gap={'10px'} alignItems={'center'}>
-                      <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M2.25 13.75C1.8375 13.75 1.4845 13.6033 1.191 13.3097C0.897 13.0157 0.75 12.6625 0.75 12.25V2.5H0V1H3.75V0.25H8.25V1H12V2.5H11.25V12.25C11.25 12.6625 11.1033 13.0157 10.8097 13.3097C10.5157 13.6033 10.1625 13.75 9.75 13.75H2.25ZM9.75 2.5H2.25V12.25H9.75V2.5ZM3.75 10.75H5.25V4H3.75V10.75ZM6.75 10.75H8.25V4H6.75V10.75Z" fill="#FFC530" />
-                      </svg>
-                      <Typography>{(checkStatus === 'skipped') ? 1 : 0}</Typography>
-
-                    </Box>
-                  </Box>
-
-                </Box> : <Box width={'100%'} pb={'10px'}>
-                  <Box display={'flex'} width={'100%'} justifyContent={'space-between'} alignItems={'center'}>
-                    <Typography textAlign={'start'}>
-                      Collected
-                    </Typography>
-                    <Box display={'flex'} gap={'10px'} alignItems={'center'}>
-                      <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M2.25 13.75C1.8375 13.75 1.4845 13.6033 1.191 13.3097C0.897 13.0157 0.75 12.6625 0.75 12.25V2.5H0V1H3.75V0.25H8.25V1H12V2.5H11.25V12.25C11.25 12.6625 11.1033 13.0157 10.8097 13.3097C10.5157 13.6033 10.1625 13.75 9.75 13.75H2.25ZM9.75 2.5H2.25V12.25H9.75V2.5ZM3.75 10.75H5.25V4H3.75V10.75ZM6.75 10.75H8.25V4H6.75V10.75Z" fill="#41C76D" />
-                      </svg>
-                      <Typography>{executedData?.COLLECTED_COUNT ?? '-'}</Typography>
-
-                    </Box>
-                  </Box>
-                  <Box display={'flex'} width={'100%'} justifyContent={'space-between'} alignItems={'center'}>
-                    <Typography textAlign={'start'}>
-                      Not Collected
-                    </Typography>
-                    <Box display={'flex'} gap={'10px'} alignItems={'center'}>
-                      <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M2.25 13.75C1.8375 13.75 1.4845 13.6033 1.191 13.3097C0.897 13.0157 0.75 12.6625 0.75 12.25V2.5H0V1H3.75V0.25H8.25V1H12V2.5H11.25V12.25C11.25 12.6625 11.1033 13.0157 10.8097 13.3097C10.5157 13.6033 10.1625 13.75 9.75 13.75H2.25ZM9.75 2.5H2.25V12.25H9.75V2.5ZM3.75 10.75H5.25V4H3.75V10.75ZM6.75 10.75H8.25V4H6.75V10.75Z" fill="#EF0C1A" />
-                      </svg>
-                      <Typography>{(executedData?.COLLECTED_COUNT && executedData?.TOTAL_CONTAINER_COUNT
-                        ? executedData?.TOTAL_CONTAINER_COUNT - executedData?.COLLECTED_COUNT
-                        : 0
-                      ) ?? '-'}</Typography>
-
-                    </Box>
-                  </Box>
-                  <Box display={'flex'} width={'100%'} justifyContent={'space-between'} alignItems={'center'}>
-                    <Typography textAlign={'start'}>
-                      Skipped
-                    </Typography>
-                    <Box display={'flex'} gap={'10px'} alignItems={'center'}>
-                      <svg width="12" height="14" viewBox="0 0 12 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M2.25 13.75C1.8375 13.75 1.4845 13.6033 1.191 13.3097C0.897 13.0157 0.75 12.6625 0.75 12.25V2.5H0V1H3.75V0.25H8.25V1H12V2.5H11.25V12.25C11.25 12.6625 11.1033 13.0157 10.8097 13.3097C10.5157 13.6033 10.1625 13.75 9.75 13.75H2.25ZM9.75 2.5H2.25V12.25H9.75V2.5ZM3.75 10.75H5.25V4H3.75V10.75ZM6.75 10.75H8.25V4H6.75V10.75Z" fill="#FFC530" />
-                      </svg>
-                      <Typography>{(executedData?.REASON_COUNT && executedData?.TOTAL_CONTAINER_COUNT
-                        ? executedData?.TOTAL_CONTAINER_COUNT - executedData?.REASON_COUNT
-                        : 0
-                      ) ?? '-'}</Typography>
-
-                    </Box>
-                  </Box>
-
-                </Box>}
-                <Box p={'15px 0 '} textAlign={'start'}>
-                  <Typography fontSize="small" fontWeight={300}>Distance:23km</Typography>
-                  <Typography fontSize="small" fontWeight={300}>Duration:01:03:04</Typography>
                 </Box>
+              </Card>
+            </Box>
+          )}
 
-                <Box component={'form'} onSubmit={(e) => onSearch(e)}>
-                  <TextField
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    InputProps={{
-                      startAdornment: (
-                        <InputAdornment position="start">
-                          <Search />
-                        </InputAdornment>
-                      ),
-                      style: {
-                        height: "33px",
-                        borderRadius: "7px",
-                      },
-                    }}
-                    placeholder={translate("Search")}
-                  />
-                </Box>
-                <Box width={'100%'} pt={'20px'} display={'flex'} alignItems={'center'} justifyContent={'space-between'}>
-                  <Box>
-                    <img src={greenTruck} alt={'green'} />
-                    <Typography fontSize={'small'} fontWeight={300}>On the move</Typography>
-                    <Typography >01</Typography>
-
-                  </Box>
-                  <Box>
-                    <img src={redTruck} alt={'green'} />
-                    <Typography fontSize={'small'} fontWeight={300}>Inactive</Typography>
-                    <Typography >01</Typography>
-
-                  </Box>
-                  <Box>
-                    <img src={greyTruck} alt={'green'} />
-                    <Typography fontSize={'small'} fontWeight={300}>Pending</Typography>
-                    <Typography >01</Typography>
-
-                  </Box>
-                </Box>
-
-              </Box>
-            </Card>
-          </Box>}
-
-          {
-            routePolygon.map((marker, i) => (
-              <CustomMarker
-                lat={
-                  Number(marker.latitude)
-                }
-                lng={
-                  Number(marker.longitude)
-                }
-                num={i}
-                isLast={i + 1 === routePolygon.length}
-                data={marker}
-                selectedPoint={selectedPoint} setSelectedPoint={setSelectedPoint}
-
-              />
-            ))
-          }
-          {route.length > 0 &&
+          {routePolygon.map((marker, i) => (
+            <CustomMarker
+              lat={Number(marker.latitude)}
+              lng={Number(marker.longitude)}
+              num={i}
+              isLast={i + 1 === routePolygon.length}
+              data={marker}
+              clickedContainer={clickedContainer}
+              selectedPoint={selectedPoint}
+              setSelectedPoint={setSelectedPoint}
+            />
+          ))}
+          {route.length > 0 && (
             <Polyline
               path={route}
               geodesic={false}
               options={{
-                strokeColor: '#7854C2',
+                strokeColor: "#7854C2",
                 strokeOpacity: 1,
                 strokeWeight: 7,
               }}
-            />}
-
-
+            />
+          )}
         </GoogleMap>
       ) : (
         <Box sx={{ height: 400 }}></Box>
@@ -753,5 +901,3 @@ export default function Index() {
     </Card>
   );
 }
-
-

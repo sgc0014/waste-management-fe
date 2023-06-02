@@ -3,8 +3,10 @@ import React, { useEffect, useRef } from 'react'
 import ShareIcon from '@mui/icons-material/Share';
 import { useDispatch, useSelector } from 'react-redux';
 import { onGetDetailedWorkplan, onGetSummaryWorkplan } from '../../../../Redux/Action/workplanAction';
-import { Close, Download, KeyboardArrowRight } from '@mui/icons-material';
+import { Close, Download, KeyboardArrowRight, RouteTwoTone } from '@mui/icons-material';
 import downloadIcon from '../../../../assets/images/editWorkplan/download.svg'
+import { GET_DATA_FROM_CLICKED_CONTAINER } from '@/Redux/Action/types';
+import { getDataFromClickedContainer } from '@/Redux/Action/mapAction';
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -362,9 +364,13 @@ function DetailedWorkpanReport({ setDetailed }) {
             </TableHead>
             <TableBody>
               {detailedWorkplanReport && detailedWorkplanReport.map((row, index) => {
+
+             
                 return (
                   <TableRow
                     hover
+
+                    onClick={()=>dispatch(getDataFromClickedContainer(row))}
                   >
                     {headCells.map(head => (
                       head?.id === 'WORKPLAN_EXECUTED_DATE' ?
