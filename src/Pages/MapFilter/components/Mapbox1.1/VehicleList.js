@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 import { AccountCircle, Delete, DirectionsCar, Filter, FilterAlt, LocationOn, Search } from '@mui/icons-material';
 import { Box, Button, Checkbox, Divider, FormControlLabel, FormGroup, Input, InputAdornment, MenuItem, Select, TextField } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction';
+import { filterStart, onFetchContainerStart, setAllFilter } from '../../../../Redux/Action/mapAction';
 import { StyledCheckbox } from '../../../../Components/StyledCheckbox';
 import containerSvg from '../../../../assets/images/container.svg';
 import onlineContainer from '../../../../assets/images/onlineContainer.svg';
@@ -71,7 +71,7 @@ export default function VehicleList({ newVechiles, setNewVechiles,
   containersList,
   setContainersList
 }) {
-  const { selectedVechile, vechiles, plate_event } = useSelector((state) => state.mapReducer);
+  const { selectedVechile, vechiles, plate_event, searchValue, searchType } = useSelector((state) => state.mapReducer);
 
   const dispatch = useDispatch()
 
@@ -189,6 +189,18 @@ export default function VehicleList({ newVechiles, setNewVechiles,
     setNewVechiles(updatedList)
   }
 
+  const handleChangeContainerType = (newType) => {
+    dispatch(setAllFilter({ searchType: newType }))
+
+    dispatch(onFetchContainerStart(searchValue, 0, undefined, newType))
+
+  }
+  const handleChangeVehicleType = (newType) => {
+    // dispatch(onFetchContainerStart(searchValue, 0, undefined, newType))
+
+  }
+
+
   return (
     <div>
       <FilterHeader />
@@ -207,12 +219,14 @@ export default function VehicleList({ newVechiles, setNewVechiles,
 
       </Box> */}
 
-      <VehicleCollapse listType={'vehicle'} name={'Vehicle List'} data={newVechiles} onShowAll={handleShowAllList} onHideAll={handleHideAllList} expandedValue={'panel1'} expanded={expanded} handleChange={handleChange} handleShowHide={handleShowHideList} selectedVechile={selectedVechile} Icon={<DirectionsCar />} />
+      <VehicleCollapse handleChangeType={handleChangeVehicleType} listType={'vehicle'} name={'Vehicle List'} data={newVechiles} onShowAll={handleShowAllList} onHideAll={handleHideAllList} expandedValue={'panel1'} expanded={expanded} handleChange={handleChange} handleShowHide={handleShowHideList} selectedVechile={selectedVechile} Icon={<DirectionsCar />} />
 
-      <VehicleCollapse listType={'lift'} name={'Vehicle Lift'} data={vechilesList} onShowAll={handleShowAll} onHideAll={handleHideAll} expandedValue={'panel2'} expanded={expanded} handleChange={handleChange} handleShowHide={handleShowHide} selectedVechile={selectedVechile} Icon={<LocationOn />} />
+      <VehicleCollapse listType={'lift'} handleChangeType={handleChangeVehicleType} name={'Vehicle Lift'} data={vechilesList} onShowAll={handleShowAll} onHideAll={handleHideAll} expandedValue={'panel2'} expanded={expanded} handleChange={handleChange} handleShowHide={handleShowHide} selectedVechile={selectedVechile} Icon={<LocationOn />} />
 
-      <VehicleCollapse listType={'container'} name={'Containers Lift'} data={containersList} onShowAll={handleShowAllContainer} onHideAll={handleHideAllContainer} expandedValue={'panel3'} expanded={expanded} handleChange={handleChange} handleShowHide={
-        (show, name) => handleShowHide(show, name, 'container')} selectedVechile={selectedVechile} Icon={
+      <VehicleCollapse filterType={searchType} listType={'container'} handleChangeType={handleChangeContainerType} name={'Containers Lift'} data={containersList} onShowAll={handleShowAllContainer} onHideAll={handleHideAllContainer} expandedValue={'panel3'} expanded={expanded} handleChange={handleChange} handleShowHide={
+        (show, name) => handleShowHide(show, name, 'container')}
+
+        selectedVechile={selectedVechile} Icon={
           <img src={containerSvg} alt={'img'} />} />
 
 
@@ -221,7 +235,7 @@ export default function VehicleList({ newVechiles, setNewVechiles,
   );
 }
 
-export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expandedValue, handleChange, data, onShowAll, onHideAll, selectedVechile, handleShowHide, Icon }) => {
+export const VehicleCollapse = ({ filterType, listType = 'vehicle', name, expanded, expandedValue, handleChange, data, onShowAll, onHideAll, selectedVechile, handleShowHide, Icon, handleChangeType }) => {
   const dispatch = useDispatch()
   const [showAll, setShowAll] = React.useState(true);
   const [hideAll, setHideAll] = React.useState(false);
@@ -277,6 +291,8 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
       ? el?.deviceName?.toLowerCase()?.includes(search?.toLowerCase()) || el?.name?.toLowerCase()?.includes(search?.toLowerCase())
       : true
     )
+
+
   return (
     <Accordion expanded={expanded === expandedValue} onChange={handleChange(expandedValue)}>
       <AccordionSummary aria-controls="panel1d-content" id="panel1d-header">
@@ -328,20 +344,29 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
 
           />
           <FormGroup>
-            <FormControlLabel control={<StyledCheckbox checked={type === 'All'} onChange={() => { setType('All') }} />} label={
+            <FormControlLabel control={<StyledCheckbox checked={filterType ? filterType === 'All' : type === 'All'} onChange={() => {
+              handleChangeType && handleChangeType('All');
+              !filterType && setType('All')
+            }} />} label={
               <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }} >ALL</Typography>
 
             } />
           </FormGroup>
           <FormGroup>
-            <FormControlLabel control={<StyledCheckbox checked={type === 'Online'} onChange={() => { setType('Online') }} />} label={
+            <FormControlLabel control={<StyledCheckbox checked={filterType ? filterType === 'Online' : type === 'Online'} onChange={() => {
+              handleChangeType && handleChangeType('Online')
+
+              !filterType && setType('Online')
+            }} />} label={
               <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }} >ONLINE</Typography>
 
             } />
           </FormGroup>
           <FormGroup>
-            <FormControlLabel control={<StyledCheckbox color={'success'} checked={type === 'Offline'} onChange={() => {
-              setType('Offline')
+            <FormControlLabel control={<StyledCheckbox color={'success'} checked={filterType ? filterType === 'Offline' : type === 'Offline'} onChange={() => {
+              handleChangeType && handleChangeType('Offline')
+
+              !filterType && setType('Offline')
             }} />} label={
               <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }} >OFFLINE</Typography>
 
@@ -388,7 +413,7 @@ export const VehicleShow = ({ dispatch, selectedVechile, data, status, handleSho
       <Box display={'flex'} alignItems={'center'} gap={'10px'}>
         <img src={logo} alt="logo-img" />
         <Typography fontSize={'small'} >{name ?? ''}</Typography>
-        <Typography color={'grey.main'} fontSize={'small'} >{(isOnline ? 'ONLINE' : 'OFFLINE') ?? 'OFFLINE'}</Typography>
+        {/* <Typography color={'grey.main'} fontSize={'small'} >{(isOnline ? 'ONLINE' : 'OFFLINE') ?? 'OFFLINE'}</Typography> */}
       </Box>
       <FormGroup>
         <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<StyledCheckbox color={'success'} checked={show} onChange={handleShowHide} />} label={

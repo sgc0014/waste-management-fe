@@ -590,7 +590,8 @@ const filterQueryForDjango = (getState, page, page_size, type, search) => {
     link_location,
     page,
     page_size,
-    search
+    search,
+
   }
 
 }
@@ -601,8 +602,8 @@ export const onFetchVehicleStart = (id = undefined, page = 0, page_size = 999999
 
     const { data } = await axios3.get(`fleet/allVehicles/`, {
       params: {
-        ...filterQueryForDjango(getState, page = 0, page_size = 999999, type, search = '')
-
+        ...filterQueryForDjango(getState, page = 0, page_size = 999999, type, search = ''),
+        status: (!type || type === 'All') ? undefined : type
       }
     })
 
@@ -647,7 +648,9 @@ export const onFetchContainerStart = (city = undefined, page = 0, page_size = 10
 
     const { data } = await axios3.get(`container/allContainers/`, {
       params: {
-        ...filterQueryForDjango(getState, page = 0, page_size = 999999, type, search = '')
+        ...filterQueryForDjango(getState, page = 0, page_size = 999999, type, search = ''),
+        is_online: (!type || type === 'All') ? undefined : type === 'Online' ? true : false
+
 
       }
     })

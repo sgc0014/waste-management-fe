@@ -65,7 +65,7 @@ const initialState = {
   },
   selectedDate: {
     name: '2023',
-    dateFrom: moment().subtract(1, 'days').format('YYYY-MM-DD'),
+    dateFrom: moment().subtract(7, 'days').format('YYYY-MM-DD'),
     dateTo: moment().subtract(1, 'days').format('YYYY-MM-DD')
   },
   containers: [],
@@ -92,7 +92,8 @@ const initialState = {
   searchId: null,
   workplanSearchType: 'All',
   workplanSearchValue: '',
-  selectedWorkplan: null
+  selectedWorkplan: null,
+  searchType: 'All'
 
 };
 
@@ -197,7 +198,7 @@ const mapReducer = (state = initialState, action) => {
         ...state,
         loading: false,
       }
-      
+
     case FILTER_MAP_FAIL:
       return {
         ...state,
