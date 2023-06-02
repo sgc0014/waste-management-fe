@@ -22,9 +22,8 @@ function FilterHeader({ handleFilter }) {
   const handleSearchInput = (e, value) => {
     if (searchMode !== 'country') {
       //get searchValue id for django api
-      const id = cityData.find(el => el?.name === value)?.id ?? null
 
-      dispatch(setAllFilter({ searchValue: value, searchId: id }))
+      dispatch(setAllFilter({ searchValue: value,  }))
 
     }
   }

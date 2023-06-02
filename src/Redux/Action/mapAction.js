@@ -429,13 +429,18 @@ export const filterDestinationStart = (address) => async (dispatch, getState) =>
 
   const authState = getState().authReducer;
 
+  const id = filterState.searchMode === 'country' ? undefined : filterState.searchMode === 'city' ? filterState?.cityData.find(el => el?.name === filterState?.searchValue)?.id : filterState.searchMode === 'zone' ? filterState?.zonesData.find(el => el?.name === filterState?.searchValue)?.id : filterState.searchMode === 'location' ? filterState?.locationsData.find(el => el?.name === filterState?.searchValue)?.id : undefined
+
+  dispatch(setAllFilter({ searchId: id }))
+
+
   // dispatch(filterBegin());
 
   try {
 
-    dispatch(onFetchContainerStart(filterState.searchMode === 'country' ? undefined : filterState.searchValue, 0, 10, filterState.searchMode, ''))
+    dispatch(onFetchContainerStart(filterState.searchMode === 'country' ? undefined : filterState.searchId, 0, 10, filterState.searchType, ''))
     dispatch(onFetchWorkplanStart(filterState.searchMode === 'country' ? undefined : filterState.searchValue, 1, 10, filterState?.workplanSearchType, filterState?.workplanSearchValue))
-    dispatch(onFetchVehicleStart(filterState.searchMode === 'country' ? undefined : filterState.searchId, 1, 10, filterState?.workplanSearchType, filterState?.workplanSearchValue))
+    dispatch(onFetchVehicleStart(filterState.searchMode === 'country' ? undefined : filterState.searchId, 1, 10, filterState?.searchType, filterState?.workplanSearchValue))
     dispatch(filterStart(undefined, filterState.searchMode === 'country' ? undefined : filterState.searchValue))
 
   } catch (error) {
@@ -568,7 +573,7 @@ export const fetchWorkplanListFail = (value) => {
 
 const filterQueryForDjango = (getState, page, page_size, type, search) => {
   const { searchMode, searchId } = getState().mapReducer;
-
+  console.log("searchMode", searchMode, 'searchId', searchId)
   let link_city, link_zone, link_location;
 
   if (searchMode === 'city') {
@@ -645,7 +650,7 @@ export const fetchVehicleFail = (value) => {
 export const onFetchContainerStart = (city = undefined, page = 0, page_size = 10, type, search = '') => async (dispatch, getState) => {
   try {
     dispatch(fetchContainerStart(city = undefined, page, page_size, type, search = ''))
-
+    console.log('type', type)
     const { data } = await axios3.get(`container/allContainers/`, {
       params: {
         ...filterQueryForDjango(getState, page = 0, page_size = 999999, type, search = ''),
