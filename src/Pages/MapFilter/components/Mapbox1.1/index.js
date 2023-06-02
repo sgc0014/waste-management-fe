@@ -584,10 +584,12 @@ export default function Index() {
   });
   const [allMarkers, setAllMarkers] = React.useState([]);
   const [selectedMarker, setSelectedMarker] = React.useState(null);
-  const [cityMarkers, setCityMarkers] = React.useState([]);
+
 
   const [vechilesList, setVechilesList] = React.useState([]);
   const [containersList, setContainersList] = React.useState([]);
+  const [newVechiles, setNewVechiles] = React.useState([]);
+
 
   const [polygons, setPolygon] = React.useState([]);
 
@@ -622,14 +624,31 @@ export default function Index() {
     container: {
       containerlist },
     searchMode: dataSearchMode, searchValue,
-    containersData
+    containersData,
+    vehicle: {
+      vehicleList
+
+    }
   } = useSelector((state) => state.mapReducer);
 
 
 
-  const [newVechiles, setNewVechiles] = React.useState([])
 
 
+  React.useEffect(() => {
+    if (vehicleList) {
+      setNewVechiles(vehicleList?.map(el => {
+        return {
+          ...el,
+          name: el?.vehicle_name,
+          show: true,
+
+        }
+      }))
+    }else{
+      setNewVechiles([])
+    }
+  }, [vehicleList])
   React.useEffect(() => {
     if (plate_event) {
       setVechilesList(plate_event?.map(el => {
@@ -640,22 +659,25 @@ export default function Index() {
 
         }
       }))
+    }else{
+      setVechilesList([])
     }
   }, [plate_event])
 
   React.useEffect(() => {
-    if (containersData) {
-      setContainersList(containersData?.map(el => {
-
+    if (containerlist) {
+      setContainersList(containerlist?.map(el => {
         return {
           ...el,
-          name: el?.sensor_id,
+          name: el?.container_id,
           show: true
 
         }
       }))
+    }else{
+      setContainersList([]) 
     }
-  }, [containersData])
+  }, [containerlist])
 
 
 
@@ -1378,8 +1400,11 @@ export default function Index() {
     )
     dispatch(filterStart())
   }
+
+  { console.log('newVechiles', newVechiles) }
+
   return (
-    <Card >
+    <Card>
       <Header
         selectedCity={selectedCity}
         selectedDate={selectedDate}

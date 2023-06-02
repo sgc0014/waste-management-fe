@@ -6,13 +6,13 @@ import { filterDestinationStart, setAllFilter } from '../../../../Redux/Action/m
 
 function FilterHeader({ handleFilter }) {
   const dispatch = useDispatch()
-  const { destinations, zones, locations, searchMode, searchValue } = useSelector(state => state.mapReducer)
+  const { destinations, zones, locations, searchMode, searchValue, cityData } = useSelector(state => state.mapReducer)
 
 
 
   useEffect(() => {
     if (searchMode === 'country') {
-      dispatch(setAllFilter({ searchValue: 'Israel' }))
+      dispatch(setAllFilter({ searchValue: 'Israel',searchId: null }))
 
     }
 
@@ -21,8 +21,10 @@ function FilterHeader({ handleFilter }) {
 
   const handleSearchInput = (e, value) => {
     if (searchMode !== 'country') {
+      //get searchValue id for django api
+      const id = cityData.find(el => el?.name === value)?.id ?? null
 
-      dispatch(setAllFilter({ searchValue: value }))
+      dispatch(setAllFilter({ searchValue: value, searchId: id }))
 
     }
   }

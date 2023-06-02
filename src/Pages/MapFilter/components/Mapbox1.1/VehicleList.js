@@ -215,84 +215,7 @@ export default function VehicleList({ newVechiles, setNewVechiles,
         (show, name) => handleShowHide(show, name, 'container')} selectedVechile={selectedVechile} Icon={
           <img src={containerSvg} alt={'img'} />} />
 
-      {/* <Accordion expanded={expanded === 'panel3'} onChange={handleChange('panel3')}>
-        <AccordionSummary aria-controls="panel1d-content" id="panel1d-header">
 
-          <Box pl={'5px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
-
-            <Delete />
-            <Typography fontSize={'small'} >Containers {'(4)'}</Typography>
-            <FormGroup>
-              <FormControlLabel sx={{ flexDirection: 'row-reverse', marginLeft: 'auto' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >Show All</Typography>
-
-              } />
-            </FormGroup>
-            <FormGroup>
-              <FormControlLabel sx={{ flexDirection: 'row-reverse', marginLeft: 'auto' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >Hide All</Typography>
-
-              } />
-            </FormGroup>
-          </Box>
-        </AccordionSummary>
-        <AccordionDetails>
-          <Box pl={'20px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
-            <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-              <Typography fontSize={'small'} >Container 1</Typography>
-              <Typography color={'grey.main'} fontSize={'small'} >ON ROUTE</Typography>
-            </Box>
-            <FormGroup>
-              <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >Show</Typography>
-
-              } />
-            </FormGroup>
-            <FormGroup>
-              <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >Hide</Typography>
-
-              } />
-            </FormGroup>
-          </Box>
-          <Box pl={'20px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
-            <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-              <Typography fontSize={'small'} >Container 2</Typography>
-              <Typography color={'grey.main'} fontSize={'small'} >OFFLINE</Typography>
-            </Box>
-            <FormGroup>
-              <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >Show</Typography>
-
-              } />
-            </FormGroup>
-            <FormGroup>
-              <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >PARKED</Typography>
-
-              } />
-            </FormGroup>
-          </Box>
-          <Box pl={'20px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
-            <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-              <Typography fontSize={'small'} >Container 3</Typography>
-              <Typography color={'grey.main'} fontSize={'small'} >ON ROUTE</Typography>
-            </Box>
-            <FormGroup>
-              <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >Show</Typography>
-
-              } />
-            </FormGroup>
-            <FormGroup>
-              <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >Hide</Typography>
-
-              } />
-            </FormGroup>
-          </Box>
-        </AccordionDetails>
-      </Accordion> */}
 
     </div>
   );
@@ -347,7 +270,7 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
 
   }
 
-  const isOnline = (data) => (data && data?.online);
+  const isOnline = (data) => (data && (data?.is_online || data?.status));
 
   const filteredData = data.filter(el => type === 'All' ? true :
     type === 'Online' ? isOnline(el) : !isOnline(el)).filter(el => !!search.length

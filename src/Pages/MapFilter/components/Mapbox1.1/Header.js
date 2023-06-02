@@ -38,7 +38,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import ContainerList from './ContainerList'
 import VehicleList from './VehicleList'
 
-import { onFetchContainerStart, onFetchWorkplanStart } from '../../../../Redux/Action/mapAction'
+import { onFetchContainerStart, onFetchVehicleStart, onFetchWorkplanStart } from '../../../../Redux/Action/mapAction'
 import ContainerRoute from './ContainerRoute'
 import VehicleRoute from './VehicleRoute'
 import WorkplanList from './WorkplanList'
@@ -473,62 +473,58 @@ export const MapFilter = ({
             </Box>
             <Divider />
             <Box>
-              {
-                <Collapse in={value !== 0}>
-                  <Tabs
-                    indicatorColor='white'
-                    value={value}
-                    onChange={handleChangeTab}
-                    aria-label='basic tabs example'
-                  >
-                    <StyledTab
-                      disableRipple
-                      label={
-                        <Box display={'flex'} gap={'2px'} alignItem={'center'}>
-                          <Search fontSize='small' sx={{ fill: '#000' }} />
+              <Tabs
+                indicatorColor='white'
+                value={value}
+                onChange={handleChangeTab}
+                aria-label='basic tabs example'
+              >
+                <StyledTab
+                  disableRipple
+                  label={
+                    <Box display={'flex'} gap={'2px'} alignItem={'center'}>
+                      <Search fontSize='small' sx={{ fill: '#000' }} />
 
-                          <Typography
-                            textTransform={'capitalize'}
-                            fontSize={'13px'}
-                          >
-                            Search Map
-                          </Typography>
-                        </Box>
-                      }
-                    />
-                    <StyledTab
-                      label={
-                        <Typography
-                          textTransform={'capitalize'}
-                          fontSize={'13px'}
-                        >
-                          Map Elements
-                        </Typography>
-                      }
-                    />
-                    <StyledTab
-                      label={
-                        <Typography
-                          textTransform={'capitalize'}
-                          fontSize={'13px'}
-                        >
-                          Vehicle Route{' '}
-                        </Typography>
-                      }
-                    />
-                    <StyledTab
-                      label={
-                        <Typography
-                          textTransform={'capitalize'}
-                          fontSize={'13px'}
-                        >
-                          Container Route{' '}
-                        </Typography>
-                      }
-                    />
-                  </Tabs>
-                </Collapse>
-              }
+                      <Typography
+                        textTransform={'capitalize'}
+                        fontSize={'13px'}
+                      >
+                        Search Map
+                      </Typography>
+                    </Box>
+                  }
+                />
+                <StyledTab
+                  label={
+                    <Typography
+                      textTransform={'capitalize'}
+                      fontSize={'13px'}
+                    >
+                      Map Elements
+                    </Typography>
+                  }
+                />
+                <StyledTab
+                  label={
+                    <Typography
+                      textTransform={'capitalize'}
+                      fontSize={'13px'}
+                    >
+                      Vehicle Route{' '}
+                    </Typography>
+                  }
+                />
+                <StyledTab
+                  label={
+                    <Typography
+                      textTransform={'capitalize'}
+                      fontSize={'13px'}
+                    >
+                      Container Route{' '}
+                    </Typography>
+                  }
+                />
+              </Tabs>
               <Divider />
               {value === 0 && (
                 <Box>
@@ -644,7 +640,7 @@ export const MapFilter = ({
                           </Typography>
                         ))}
                   </Box>
-                
+
                   <Box maxHeight={'82vh'} sx={{ overflowX: 'auto' }}>
                     {options &&
                       options.map(data => (
@@ -673,6 +669,7 @@ export const MapFilter = ({
               )}
 
               <TabPanel value={value} index={1}>
+               
                 <VehicleList
                   newVechiles={newVechiles}
                   setNewVechiles={setNewVechiles}
@@ -1017,6 +1014,7 @@ export const WorkplanFilter = ({
   useEffect(() => {
     dispatch(onFetchWorkplanStart())
     dispatch(onFetchContainerStart())
+    dispatch(onFetchVehicleStart())
   }, [])
 
   const [open, setOpen] = useState(null)
