@@ -654,7 +654,7 @@ export const onFetchContainerStart = (city = undefined, page = 0, page_size = 10
     const { data } = await axios3.get(`container/allContainers/`, {
       params: {
         ...filterQueryForDjango(getState, page = 0, page_size = 999999, type, search = ''),
-        is_online: (!type || type === 'All') ? undefined : type === 'Online' ? true : false
+        is_online: (!type || type === 'All') ? undefined : type.toLowerCase() === 'online' ? true : false
 
 
       }
