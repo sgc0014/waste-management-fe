@@ -16,7 +16,12 @@ import {
   FETCH_VSS_DATA_SUCCESS, FETCH_WORKPLAN_LIST_FAIL, FETCH_WORKPLAN_LIST_START, FETCH_WORKPLAN_LIST_SUCCESS, FILTER_DESTINATION_FAIL, FILTER_DESTINATION_START, FILTER_DESTINATION_SUCCESS, FILTER_MAP_FAIL,
   FILTER_MAP_START, RESET_MAP_FILTER, SET_MAP_ALL_FILTER,
   SET_MAP_FILTER,
-  UPDATE_WORKPLAN_LIST_SUCCESS
+  UPDATE_WORKPLAN_LIST_SUCCESS,
+  GET_GRAPH_DETAILS_SUCCESS,
+  GET_GRAPH_DETAILS_FAIL,
+  FETCH_VEHICLES_LIST_START,
+  FETCH_VEHICLES_LIST_SUCCESS,
+  FETCH_VEHICLES_LIST_FAIL,
 } from './types';
 
 import axios from '../../axiosConfig1';
@@ -163,10 +168,11 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
 
     const queryParams = filterQueryParams(authState, filterState, false, getState);
 
-    const [userFilterData,] = await Promise.all([
+    const [userFilterData] = await Promise.all([
       axios3.get(
         `user/user_live_data/`
       ),
+
 
     ])
     let containerSensorData = []
@@ -192,7 +198,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       vechiles = [],
       locations = [],
       plate_event = [],
-      containers = []
+      containers = [],
+      mapVehicleList = []
       ;
     // if (vechileList?.data) {
     //   const formattedValue = vechileList?.data.map(el => ({
@@ -227,6 +234,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
 
     }
 
+
+
     const cityPolygon = !!city_list.length
       ? city_list.map((data) => data?.city_coordinates)
       : [];
@@ -247,7 +256,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         containersData: userFilterData?.data?.containers.map(elem => {
           const selected = containerSensorData.find(el => el?.CONTAINER_ID === elem?.container_id)
           return { ...elem, ...selected }
-        })
+        }),
       })
     );
   } catch (error) {
@@ -334,7 +343,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false, getSt
   return params;
 };
 
-export const filterStart = (address) => async (dispatch, getState) => {
+export const filterStart = (address, name) => async (dispatch, getState) => {
   const filterState = getState().mapReducer;
 
   const authState = getState().authReducer;
@@ -347,7 +356,7 @@ export const filterStart = (address) => async (dispatch, getState) => {
       ? filterState?.destinations.reduce((f, s) => `${f}','${s}`)
       : undefined;
 
-    const cityQuery = address ? address?.name ? "'" + address?.name + "'" : undefined : "'" + finalCity + "'"
+    const cityQuery = address ? address?.name ? "'" + address?.name + "'" : undefined : name ? name : "'" + finalCity + "'"
     const [vechileList] = await Promise.all([
 
       axios.get(`api/plate_id_list_by_event_date`, {
@@ -376,21 +385,6 @@ export const filterStart = (address) => async (dispatch, getState) => {
       plate_event = formattedValue
     }
 
-    const array = [{ lat: "31.729939350000002", lng: "35.06660631082383" }, { lat: "31.8768863", lng: "34.7382974" }, { lat: "29.5569348", lng: "34.9497949" }, { lat: "31.9085744", lng: "35.0069297" }]
-    const randomNumber = Math.floor(Math.random() * ((array.length - 1) - 0 + 1) + 0)
-    // const finalData = mapResponse?.data.filter((el) => el?.GPSLAT_POLYGON !== 0)
-    //   .map((el) => {
-    //     if (el?.GPSLAT_POLYGON !== null) {
-    //       return { ...el, lat: Number(el?.GPSLAT_POLYGON), lng: Number(el?.GPSLNG_POLYGON) };
-    //     }
-
-    //     const latLngData = array[randomNumber]
-    //     console.log('latLngData', latLngData, Number(latLngData?.lat), randomNumber)
-
-    //     return { ...el, lat: Number(latLngData?.lat), lng: Number(latLngData?.lng), GPSLAT_POLYGON: Number(latLngData?.lat), GPSLNG_POLYGON: Number(latLngData?.lng) };
-    //   })
-
-    // dispatch(fetchMapCluster(finalData));
 
 
     // filterState?.destinations
@@ -409,7 +403,7 @@ export const filterStart = (address) => async (dispatch, getState) => {
 
   } catch (error) {
     console.log('error', error);
-    dispatch(filterFail());
+    dispatch(filterFail('lift'));
   }
 };
 
@@ -435,12 +429,19 @@ export const filterDestinationStart = (address) => async (dispatch, getState) =>
 
   const authState = getState().authReducer;
 
+  const id = filterState.searchMode === 'country' ? undefined : filterState.searchMode === 'city' ? filterState?.cityData.find(el => el?.name === filterState?.searchValue)?.id : filterState.searchMode === 'zone' ? filterState?.zonesData.find(el => el?.name === filterState?.searchValue)?.id : filterState.searchMode === 'location' ? filterState?.locationsData.find(el => el?.name === filterState?.searchValue)?.id : undefined
+
+  dispatch(setAllFilter({ searchId: id }))
+
+
   // dispatch(filterBegin());
 
   try {
 
-    dispatch(onFetchContainerStart(filterState.searchMode === 'country' ? undefined : filterState.searchValue, 0, 10, filterState.searchMode, ''))
+    dispatch(onFetchContainerStart(filterState.searchMode === 'country' ? undefined : filterState.searchId, 0, 10, filterState.searchType, ''))
     dispatch(onFetchWorkplanStart(filterState.searchMode === 'country' ? undefined : filterState.searchValue, 1, 10, filterState?.workplanSearchType, filterState?.workplanSearchValue))
+    dispatch(onFetchVehicleStart(filterState.searchMode === 'country' ? undefined : filterState.searchId, 1, 10, filterState?.searchType, filterState?.workplanSearchValue))
+    dispatch(filterStart(undefined, filterState.searchMode === 'country' ? undefined : filterState.searchValue))
 
   } catch (error) {
     console.log('error', error);
@@ -569,32 +570,114 @@ export const fetchWorkplanListFail = (value) => {
 
   }
 }
+
+const filterQueryForDjango = (getState, page, page_size, type, search) => {
+  const { searchMode, searchId } = getState().mapReducer;
+  console.log("searchMode", searchMode, 'searchId', searchId)
+  let link_city, link_zone, link_location;
+
+  if (searchMode === 'city') {
+    link_city = searchId
+  } else if (searchMode === 'zone') {
+    link_zone = searchId
+  } else if (searchMode === 'location') {
+    link_location = searchId
+
+  } else {
+    link_city = undefined
+    link_zone = undefined
+    link_location = undefined
+  }
+
+  return {
+    link_city,
+    link_zone,
+    link_location,
+    page,
+    page_size,
+    search,
+
+  }
+
+}
+export const onFetchVehicleStart = (id = undefined, page = 0, page_size = 999999, type, search = '') => async (dispatch, getState) => {
+  try {
+
+    dispatch(fetchVehicleStart(id = undefined, page, page_size, type, search = ''))
+
+    const { data } = await axios3.get(`fleet/allVehicles/`, {
+      params: {
+        ...filterQueryForDjango(getState, page = 0, page_size = 999999, type, search = ''),
+        status: (!type || type === 'All') ? undefined : type
+      }
+    })
+
+
+
+
+
+    dispatch(fetchVehicleSuccess(data))
+
+  } catch (error) {
+    console.log('error', error)
+    dispatch(fetchVehicleFail(error))
+
+  }
+}
+
+export const fetchVehicleStart = (value) => {
+  return {
+    type: FETCH_VEHICLES_LIST_START,
+    payload: value
+  };
+};
+
+
+export const fetchVehicleSuccess = (value, containerSensorData) => {
+  return {
+    type: FETCH_VEHICLES_LIST_SUCCESS,
+    payload: { ...value, containerSensorData }
+
+  }
+}
+
+export const fetchVehicleFail = (value) => {
+  return {
+    type: FETCH_VEHICLES_LIST_FAIL,
+
+  }
+}
 export const onFetchContainerStart = (city = undefined, page = 0, page_size = 10, type, search = '') => async (dispatch, getState) => {
   try {
     dispatch(fetchContainerStart(city = undefined, page, page_size, type, search = ''))
-
+    console.log('type', type)
     const { data } = await axios3.get(`container/allContainers/`, {
       params: {
-        city_list: city,
-        page: page,
-        page_size: 10 ?? 0,
-        search: !!search.length ? search : undefined,
+        ...filterQueryForDjango(getState, page = 0, page_size = 999999, type, search = ''),
+        is_online: (!type || type === 'All') ? undefined : type.toLowerCase() === 'online' ? true : false
+
+
       }
     })
 
     const finalContainer =
-      data?.results?.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`)
+      (data?.results && data?.results.length) ? data?.results?.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`) : undefined
+
+    let containerSensorData = []
+    if (finalContainer) {
+      const [containerSensorResponse,] = await Promise.all([
+        axios.get(`/api/container/latest_container_details`, {
+          params: {
+            imei: finalContainer ? "'" + finalContainer + "'" : undefined
+          }
+        })
+
+      ])
+      containerSensorData = containerSensorResponse?.data ?? []
+
+    }
 
 
-    const [containerSensorResponse,] = await Promise.all([
-      axios.get(`/api/container/latest_container_details`, {
-        params: {
-          imei: finalContainer ? "'" + finalContainer + "'" : undefined
-        }
-      })
-
-    ])
-    let containerSensorData = containerSensorResponse?.data ?? []
 
 
 
@@ -630,3 +713,29 @@ export const fetchContainerFail = (value) => {
   }
 }
 
+
+
+export const getGraphDetails = (containerId, period) => async (dispatch, getState) => {
+  try {
+    const { data } = await axios.get(
+      `/api/container/get_graph_details_v2?container_id=${containerId}&group_by=${period}`
+    );
+    dispatch(getGraphDetailsSuccess(data))
+  } catch (error) {
+    console.log('error', error)
+    dispatch(getGraphDetailsFail(error))
+  }
+}
+
+export const getGraphDetailsSuccess = (data) => {
+  return {
+    type: GET_GRAPH_DETAILS_SUCCESS,
+    payload: data
+  }
+}
+export const getGraphDetailsFail = (error) => {
+  return {
+    type: GET_GRAPH_DETAILS_FAIL,
+    payload: error
+  }
+}

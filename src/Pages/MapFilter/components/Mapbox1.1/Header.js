@@ -38,7 +38,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import ContainerList from './ContainerList'
 import VehicleList from './VehicleList'
 
-import { onFetchContainerStart, onFetchWorkplanStart } from '../../../../Redux/Action/mapAction'
+import { onFetchContainerStart, onFetchVehicleStart, onFetchWorkplanStart } from '../../../../Redux/Action/mapAction'
 import ContainerRoute from './ContainerRoute'
 import VehicleRoute from './VehicleRoute'
 import WorkplanList from './WorkplanList'
@@ -59,6 +59,7 @@ function Header({
   handleVehicleClick,
   isLoaded,
   handleCitySearchClick,
+  handleLocationClick,
   containersList,
   setContainersList,
   handleResetSearchMode
@@ -97,6 +98,7 @@ function Header({
               setContainersList={setContainersList}
               handleResetSearchMode={handleResetSearchMode}
               newVechiles={newVechiles}
+              handleLocationClick={handleLocationClick}
 
             />
             <ContainerFilter
@@ -204,6 +206,7 @@ export const MapFilter = ({
   handleVehicleClick,
   isLoaded,
   handleCitySearchClick,
+  handleLocationClick,
   containersList,
   setContainersList,
   handleResetSearchMode
@@ -211,7 +214,10 @@ export const MapFilter = ({
   const dispatch = useDispatch()
   const {
     selectedCity,
-
+    cityData,
+    vechiles,
+    zonesData,
+    locationsData
   } = useSelector(state => state.mapReducer)
 
   const [open, setOpen] = useState(null)
@@ -267,11 +273,8 @@ export const MapFilter = ({
   const searchSetting = [
     { name: 'All', selected: true },
     { name: 'City', selected: false },
-    { name: 'Address', selected: false },
     { name: 'Zone', selected: false },
     { name: 'Location', selected: false },
-    { name: 'Vehicle', selected: false },
-    { name: 'Container', selected: false }
   ]
 
   const [checked, setChecked] = useState(false)
@@ -282,36 +285,39 @@ export const MapFilter = ({
 
   const [allList, setAllList] = useState([])
 
-  // useEffect(() => {
-  //   setAllList([
-  //     ...cityData?.map(el => {
-  //       return {
-  //         name: el?.name, type: 'city',
-  //         lat: el?.city_coordinates?.lat,
-  //         lng: el?.city_coordinates?.lon
-  //       }
-  //     }),
-  //     ...vechiles?.map(el => { return { ...el, type: 'vehicle' } })
-  //     ,
-  //     ...zonesData?.map(el => {
-  //       return {
-  //         name: el?.name, type: 'zones',
-  //         lat: el?.city_coordinates?.lat,
-  //         lng: el?.city_coordinates?.lon
-  //       }
-  //     }), ...locationsData?.map(el => {
-  //       return {
-  //         ...el,
-  //         name: el?.address, type: 'location',
-  //         lat: el?.latitude,
-  //         lng: el?.longitude
-  //       }
-  //     })])
-  // }, [cityData, vechiles, zonesData, locationsData])
+  useEffect(() => {
+    setAllList([
+      ...cityData?.map(el => {
+        return {
+          ...el
+          ,
+          name: el?.name, type: 'city',
+          lat: el?.city_coordinates?.lat,
+          lng: el?.city_coordinates?.lon,
+        }
+      }),
+      // ...vechiles?.map(el => { return { ...el, type: 'vehicle' } })
+      // ,
+      ...zonesData?.map(el => {
+        return {
+          ...el
+          ,
+          name: el?.name, type: 'zones',
+          lat: el?.city_coordinates?.lat,
+          lng: el?.city_coordinates?.lon,
+        }
+      }), ...locationsData?.map(el => {
+        return {
+          ...el,
+          name: el?.address, type: 'location',
+          lat: el?.latitude,
+          lng: el?.longitude,
+        }
+      })])
+  }, [cityData, vechiles, zonesData, locationsData])
 
   const [filteredList, setFilteredList] = useState([])
   const [groubByData, setGroubByData] = useState([])
-
   useEffect(() => {
     if (mapSearch && allList) {
       const data = allList?.filter(el =>
@@ -320,13 +326,17 @@ export const MapFilter = ({
           : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
           el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
       )
+      console.log('allList', data, mapSearchType, allList)
 
       var debounce_fun = _.debounce(function () {
         setFilteredList(data)
-        setGroubByData(groupBy(filteredList, 'type'))
+        setGroubByData(groupBy(data, 'type'))
       }, 2000)
 
       debounce_fun()
+    } else {
+      setFilteredList([])
+      setGroubByData(groupBy([], 'type'))
     }
   }, [mapSearch, allList])
 
@@ -473,62 +483,58 @@ export const MapFilter = ({
             </Box>
             <Divider />
             <Box>
-              {
-                <Collapse in={value !== 0}>
-                  <Tabs
-                    indicatorColor='white'
-                    value={value}
-                    onChange={handleChangeTab}
-                    aria-label='basic tabs example'
-                  >
-                    <StyledTab
-                      disableRipple
-                      label={
-                        <Box display={'flex'} gap={'2px'} alignItem={'center'}>
-                          <Search fontSize='small' sx={{ fill: '#000' }} />
+              <Tabs
+                indicatorColor='white'
+                value={value}
+                onChange={handleChangeTab}
+                aria-label='basic tabs example'
+              >
+                <StyledTab
+                  disableRipple
+                  label={
+                    <Box display={'flex'} gap={'2px'} alignItem={'center'}>
+                      <Search fontSize='small' sx={{ fill: '#000' }} />
 
-                          <Typography
-                            textTransform={'capitalize'}
-                            fontSize={'13px'}
-                          >
-                            Search Map
-                          </Typography>
-                        </Box>
-                      }
-                    />
-                    <StyledTab
-                      label={
-                        <Typography
-                          textTransform={'capitalize'}
-                          fontSize={'13px'}
-                        >
-                          Map Elements
-                        </Typography>
-                      }
-                    />
-                    <StyledTab
-                      label={
-                        <Typography
-                          textTransform={'capitalize'}
-                          fontSize={'13px'}
-                        >
-                          Vehicle Route{' '}
-                        </Typography>
-                      }
-                    />
-                    <StyledTab
-                      label={
-                        <Typography
-                          textTransform={'capitalize'}
-                          fontSize={'13px'}
-                        >
-                          Container Route{' '}
-                        </Typography>
-                      }
-                    />
-                  </Tabs>
-                </Collapse>
-              }
+                      <Typography
+                        textTransform={'capitalize'}
+                        fontSize={'13px'}
+                      >
+                        Search Map
+                      </Typography>
+                    </Box>
+                  }
+                />
+                <StyledTab
+                  label={
+                    <Typography
+                      textTransform={'capitalize'}
+                      fontSize={'13px'}
+                    >
+                      Map Elements
+                    </Typography>
+                  }
+                />
+                <StyledTab
+                  label={
+                    <Typography
+                      textTransform={'capitalize'}
+                      fontSize={'13px'}
+                    >
+                      Vehicle Route{' '}
+                    </Typography>
+                  }
+                />
+                <StyledTab
+                  label={
+                    <Typography
+                      textTransform={'capitalize'}
+                      fontSize={'13px'}
+                    >
+                      Container Route{' '}
+                    </Typography>
+                  }
+                />
+              </Tabs>
               <Divider />
               {value === 0 && (
                 <Box>
@@ -598,7 +604,12 @@ export const MapFilter = ({
                       </IconButton>
                     </ClickAwayListener>
 
-                    <IconButton onClick={() => handleChangeTab(null, 1)}>
+                    <IconButton onClick={() => {
+                      setMapSearch('')
+                      handleResetSearchMode()
+                      setOptions([])
+                      setFilteredList([])
+                    }}>
                       <Close fontSize='small' sx={{ fill: '#000' }} />
                     </IconButton>
                   </Box>
@@ -617,11 +628,6 @@ export const MapFilter = ({
                     </Box>
 
 
-                    <Button onClick={() => handleResetSearchMode()}>
-                      <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>
-                        Reset
-                      </Typography>
-                    </Button>
 
 
                     {groubByData &&
@@ -644,7 +650,36 @@ export const MapFilter = ({
                           </Typography>
                         ))}
                   </Box>
-                
+
+                  <Box maxHeight={'82vh'} sx={{ overflowX: 'auto' }}>
+                    {filteredList &&
+                      filteredList.map(data => (
+                        <Box
+                          sx={{ cursor: 'pointer' }}
+                          onClick={() => handleLocationClick(data)}
+                          p={'10px'}
+                          display={'flex'}
+                          alignItems={'center'}
+                          justifyContent={'space-between'}
+                        >
+                          <Box display={'flex'}
+                            alignItems={'center'}
+                            gap={'20px'}>
+                            <Box
+                              display={'flex'}
+                              gap={'14px'}
+                              alignItems={'center'}
+                            >
+                              <RoomIcon sx={{ color: 'grey1.main' }} />
+                              <Typography>{data?.name}</Typography>
+                            </Box>
+                            <KeyboardArrowRight />
+                          </Box>
+
+                          <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>{data?.type ?? 'google'}</Typography>
+                        </Box>
+                      ))}
+                  </Box>
                   <Box maxHeight={'82vh'} sx={{ overflowX: 'auto' }}>
                     {options &&
                       options.map(data => (
@@ -654,18 +689,23 @@ export const MapFilter = ({
                           p={'10px'}
                           display={'flex'}
                           alignItems={'center'}
-                          gap={'20px'}
+                          justifyContent={'space-between'}
                         >
-                          {console.log('data', data)}
-                          <Box
-                            display={'flex'}
-                            gap={'14px'}
+                          <Box display={'flex'}
                             alignItems={'center'}
-                          >
-                            <RoomIcon sx={{ color: 'grey1.main' }} />
-                            <Typography>{data?.description}</Typography>
+                            gap={'20px'}>
+                            <Box
+                              display={'flex'}
+                              gap={'14px'}
+                              alignItems={'center'}
+                            >
+                              <RoomIcon sx={{ color: 'grey1.main' }} />
+                              <Typography>{data?.description}</Typography>
+                            </Box>
+                            <KeyboardArrowRight />
                           </Box>
-                          <KeyboardArrowRight />
+                          <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>{'google'}</Typography>
+
                         </Box>
                       ))}
                   </Box>
@@ -673,6 +713,7 @@ export const MapFilter = ({
               )}
 
               <TabPanel value={value} index={1}>
+
                 <VehicleList
                   newVechiles={newVechiles}
                   setNewVechiles={setNewVechiles}
@@ -792,32 +833,6 @@ export const ContainerFilter = ({
 
   const [allList, setAllList] = useState([])
 
-  // useEffect(() => {
-  //   setAllList([
-  //     ...cityData?.map(el => {
-  //       return {
-  //         name: el?.name, type: 'city',
-  //         lat: el?.city_coordinates?.lat,
-  //         lng: el?.city_coordinates?.lon
-  //       }
-  //     }),
-  //     ...vechiles?.map(el => { return { ...el, type: 'vehicle' } })
-  //     ,
-  //     ...zonesData?.map(el => {
-  //       return {
-  //         name: el?.name, type: 'zones',
-  //         lat: el?.city_coordinates?.lat,
-  //         lng: el?.city_coordinates?.lon
-  //       }
-  //     }), ...locationsData?.map(el => {
-  //       return {
-  //         ...el,
-  //         name: el?.address, type: 'location',
-  //         lat: el?.latitude,
-  //         lng: el?.longitude
-  //       }
-  //     })])
-  // }, [cityData, vechiles, zonesData, locationsData])
 
   const [filteredList, setFilteredList] = useState([])
   const [groubByData, setGroubByData] = useState([])
@@ -1017,6 +1032,7 @@ export const WorkplanFilter = ({
   useEffect(() => {
     dispatch(onFetchWorkplanStart())
     dispatch(onFetchContainerStart())
+    dispatch(onFetchVehicleStart())
   }, [])
 
   const [open, setOpen] = useState(null)
@@ -1079,32 +1095,6 @@ export const WorkplanFilter = ({
 
   const [allList, setAllList] = useState([])
 
-  // useEffect(() => {
-  //   setAllList([
-  //     ...cityData?.map(el => {
-  //       return {
-  //         name: el?.name, type: 'city',
-  //         lat: el?.city_coordinates?.lat,
-  //         lng: el?.city_coordinates?.lon
-  //       }
-  //     }),
-  //     ...vechiles?.map(el => { return { ...el, type: 'vehicle' } })
-  //     ,
-  //     ...zonesData?.map(el => {
-  //       return {
-  //         name: el?.name, type: 'zones',
-  //         lat: el?.city_coordinates?.lat,
-  //         lng: el?.city_coordinates?.lon
-  //       }
-  //     }), ...locationsData?.map(el => {
-  //       return {
-  //         ...el,
-  //         name: el?.address, type: 'location',
-  //         lat: el?.latitude,
-  //         lng: el?.longitude
-  //       }
-  //     })])
-  // }, [cityData, vechiles, zonesData, locationsData])
 
   const [filteredList, setFilteredList] = useState([])
   const [groubByData, setGroubByData] = useState([])

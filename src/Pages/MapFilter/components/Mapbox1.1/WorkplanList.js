@@ -187,7 +187,7 @@ const WorkplanListTable = ({ data, city, page, total, type, search, setSearch, w
 
                 </TableCell>
                 <TableCell>
-                  -
+                  {data?.result ?? '-'}
 
                 </TableCell>
               </TableRow>
