@@ -416,7 +416,7 @@ const SideBar = () => {
                           ) : (
                             ""
                           )}
-                          {/* <OverlayTrigger
+                          <OverlayTrigger
                             placement="right"
                             delay={{ show: 250, hide: 400 }}
                             overlay={WorkplanTooltip}
@@ -438,7 +438,7 @@ const SideBar = () => {
                                 alt=""
                               />
                             </Nav.Link>
-                          </OverlayTrigger> */}
+                          </OverlayTrigger>
                         </Nav>
                       </Navbar>
                     </div>
