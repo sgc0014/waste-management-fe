@@ -1792,7 +1792,8 @@ export default function Index() {
                 newVechiles
                   ?.filter((el) => el?.show && el?.gps_id)
                   .map((mark) => {
-                    const detail = currentLatLng.find(data => data?.id === mark?.gps_id)
+                    const detail = currentLatLng.find(data => String(data?.id) === String(mark?.gps_id))
+                    console.log('detail', detail)
                     return (
                       <VechileMarker
                         lat={detail?.latitude}
