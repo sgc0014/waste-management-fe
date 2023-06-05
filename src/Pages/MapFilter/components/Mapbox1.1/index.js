@@ -1,40 +1,62 @@
-import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
-import { styled } from '@mui/material/styles';
-import Typography from '@mui/material/Typography';
-import * as React from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import axios from '../../../../axiosConfig';
-import axios3 from '../../../../axiosConfig3';
-import axiosConfig from 'axios';
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import { styled } from "@mui/material/styles";
+import Typography from "@mui/material/Typography";
+import * as React from "react";
+import { useDispatch, useSelector } from "react-redux";
+import axios from "../../../../axiosConfig";
+import axios3 from "../../../../axiosConfig3";
+import axiosConfig from "axios";
+import useWebSocket, { ReadyState } from "react-use-websocket";
+import { isEmpty } from "lodash";
 
-import _ from 'lodash'
-
+import _ from "lodash";
 
 import {
-  Circle, GoogleMap, InfoWindow, InfoWindowF, Marker, MarkerClusterer, Polygon, Polyline, useJsApiLoader
-} from '@react-google-maps/api';
+  Circle,
+  GoogleMap,
+  InfoWindow,
+  InfoWindowF,
+  Marker,
+  MarkerClusterer,
+  Polygon,
+  Polyline,
+  useJsApiLoader,
+} from "@react-google-maps/api";
 
-
-import axios1 from '../../../../axiosConfig1';
-import '../custom.css';
-
+import axios1 from "../../../../axiosConfig1";
+import "../custom.css";
 
 // import Test from '../../../../assets/images/Marker.png';
-import { Autocomplete, Button, CircularProgress, TextField } from '@mui/material';
-import { orderBy } from 'lodash';
-import moment from 'moment';
-import momentTz from 'moment-timezone';
-import { fetchContainerSuccess, fetchVssPlateDataFail, fetchVssPlateDataStart, fetchVssPlateDataSuccess, filterDestinationStart, onFetchWorkplanStart, setAllFilter } from '../../../../Redux/Action/mapAction';
-import Header from './Header';
-import { filterStart } from '../../../../Redux/Action/mapAction';
-import { executeWorkplanSave, executeWorkplanSuccess, saveWorkplanSuccess } from '../../../../Redux/Action/workplanAction';
-import { toast } from 'react-toastify';
-import deleteDriver from '../../../../assets/images/deleteDriver.svg'
-import alarmSvg from '../../../../assets/images/alarm.svg'
-import thermostat from '../../../../assets/images/thermostat.svg'
-
-
+import {
+  Autocomplete,
+  Button,
+  CircularProgress,
+  TextField,
+} from "@mui/material";
+import { orderBy } from "lodash";
+import moment from "moment";
+import momentTz from "moment-timezone";
+import {
+  fetchContainerSuccess,
+  fetchVssPlateDataFail,
+  fetchVssPlateDataStart,
+  fetchVssPlateDataSuccess,
+  filterDestinationStart,
+  onFetchWorkplanStart,
+  setAllFilter,
+} from "../../../../Redux/Action/mapAction";
+import Header from "./Header";
+import { filterStart } from "../../../../Redux/Action/mapAction";
+import {
+  executeWorkplanSave,
+  executeWorkplanSuccess,
+  saveWorkplanSuccess,
+} from "../../../../Redux/Action/workplanAction";
+import { toast } from "react-toastify";
+import deleteDriver from "../../../../assets/images/deleteDriver.svg";
+import alarmSvg from "../../../../assets/images/alarm.svg";
+import thermostat from "../../../../assets/images/thermostat.svg";
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -42,14 +64,13 @@ const MenuProps = {
   PaperProps: {
     style: {
       maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
-      width: 250
-    }
-  }
+      width: 250,
+    },
+  },
 };
 const containerStyle = {
-  width: '100%',
-  height: '80vh'
-
+  width: "100%",
+  height: "80vh",
 };
 
 const StyledTypo = styled((props) => {
@@ -57,51 +78,45 @@ const StyledTypo = styled((props) => {
   return <Typography {...other} />;
 })(({ theme }) => ({
   fontWeight: 300,
-  fontSize: '12px',
-  lineHeight: '20px',
-  color: '#7E8299'
+  fontSize: "12px",
+  lineHeight: "20px",
+  color: "#7E8299",
 }));
 const StyledTypo1 = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  color: '#CECCDB',
-  fontSize: '14px',
-
+  color: "#CECCDB",
+  fontSize: "14px",
 }));
 const StyledTypo3 = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  color: '#707070',
-  fontSize: '11px',
-
+  color: "#707070",
+  fontSize: "11px",
 }));
 const StyledTypo2 = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  color: '#363636',
-  fontSize: '12px',
-  fontWeight: 500
-
+  color: "#363636",
+  fontSize: "12px",
+  fontWeight: 500,
 }));
 const Content = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
 })(({ theme }) => ({
-  fontSize: '12px',
-  lineHeight: '20px',
-  color: '#3F4254',
+  fontSize: "12px",
+  lineHeight: "20px",
+  color: "#3F4254",
   fontWeight: 300,
-
 }));
 
 const controller = new AbortController();
 
-
 const CustomMarker = (props) => {
-
   const { lat, lng, num, isLast } = props;
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
   const svg = `
@@ -125,36 +140,51 @@ const CustomMarker = (props) => {
 </defs>
 </svg>
 
-  `
+  `;
   const flagSVG = `
   <svg width="26" height="26" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.14845 3.11084C3.00325 3.11084 2.02558 3.51675 1.21524 4.32608C0.405344 5.13642 0 6.1142 0 7.25929C0 8.01538 0.188994 8.70688 0.567323 9.33323C0.945083 9.9598 1.44759 10.4566 2.07394 10.8241V51.8522C2.07394 52.1548 2.17099 52.4034 2.36566 52.5976C2.55999 52.7922 2.80824 52.8889 3.11108 52.8889H5.18502C5.48764 52.8889 5.73622 52.7921 5.93044 52.5976C6.12488 52.4034 6.22193 52.1548 6.22193 51.8522V10.8241C6.84851 10.4566 7.35079 9.9598 7.72878 9.33323C8.10699 8.70688 8.29587 8.01504 8.29587 7.25929C8.29587 6.11454 7.89098 5.13688 7.0812 4.32608C6.27097 3.51641 5.29319 3.11084 4.14845 3.11084Z" fill="black"/>
   <path d="M54.9969 7.55068C54.3268 7.16203 53.6575 7.14069 52.9866 7.48621C52.7929 7.59461 52.4576 7.77793 51.9825 8.03719C47.9209 10.4569 44.5725 11.6669 41.9364 11.6669C40.8344 11.6669 39.8725 11.4616 39.0518 11.0512C36.6326 9.86299 34.3745 8.9338 32.2788 8.26387C30.1831 7.59461 27.9254 7.25953 25.5058 7.25953C23.9287 7.25953 22.2541 7.46487 20.4827 7.87543C18.7111 8.28577 17.0634 8.82052 15.5403 9.4791C14.0173 10.1381 12.7854 10.6998 11.846 11.1644C10.9056 11.629 10.0576 12.0877 9.30178 12.5416C8.63196 12.9736 8.29688 13.5677 8.29688 14.324V38.3702C8.29688 39.1695 8.64263 39.7748 9.3339 40.185C9.67954 40.3582 10.0253 40.444 10.371 40.444C10.7597 40.444 11.1165 40.347 11.4402 40.1531C13.4926 38.9 15.9607 37.7976 18.845 36.847C21.7296 35.8965 24.2737 35.4211 26.4774 35.4211C27.73 35.4211 28.9621 35.5722 30.1718 35.8748C31.3814 36.1771 32.365 36.4909 33.1208 36.8144C33.8763 37.1387 34.9457 37.657 36.3291 38.3702L37.2365 38.8239C38.7483 39.5806 40.4551 39.9589 42.3559 39.9589C45.6188 39.9589 49.6047 38.7057 54.3146 36.1996C54.4661 36.1133 54.6494 36.0162 54.8655 35.9078C55.6214 35.519 56.0001 34.9036 56.0001 34.0608V9.33313C56.0007 8.57704 55.6657 7.98316 54.9969 7.55068ZM12.4445 15.5233C17.025 12.9737 21.1729 11.6127 24.8893 11.4399V17.824C21.2377 17.9755 17.0892 19.25 12.4445 21.6483V15.5233ZM24.8894 31.3704C21.0218 31.6727 16.8733 32.8613 12.4446 34.9356V28.9396C16.8304 26.758 20.9789 25.494 24.8894 25.1482V31.3704ZM51.852 32.8296C48.1143 34.8168 44.9492 35.8104 42.3568 35.8104C41.2987 35.8104 40.3152 35.6263 39.4078 35.2594V29.1673C42.6272 30.1395 46.775 29.3731 51.8521 26.8663V32.8296H51.852ZM51.852 18.9912C46.754 21.8428 42.6054 22.8149 39.4077 21.9081V29.1665C38.9757 29.0375 38.5545 28.8752 38.1436 28.6806C35.832 27.5355 33.6981 26.6495 31.7435 26.0229C29.7879 25.3966 27.7083 25.0831 25.5046 25.0831H24.889V17.8886C25.4505 17.8237 25.9799 17.7915 26.4767 17.7915C26.9517 17.7915 27.4275 17.8135 27.9026 17.8564C28.3781 17.8993 28.8052 17.9426 29.1828 17.9858C29.5603 18.029 29.9868 18.1097 30.4631 18.2288C30.9385 18.3473 31.3168 18.4391 31.5973 18.5039C31.8786 18.5692 32.2673 18.7041 32.7646 18.9093C33.2618 19.115 33.6122 19.2554 33.8176 19.331C34.0228 19.4066 34.3956 19.5739 34.9361 19.8332C35.4756 20.0927 35.8163 20.2548 35.9564 20.3194C36.0975 20.3842 36.4699 20.568 37.0748 20.8708C37.6797 21.173 38.0367 21.3568 38.1443 21.4217C38.5544 21.6163 38.9759 21.7785 39.4079 21.9079V15.5561C40.1211 15.7287 40.9637 15.8156 41.9356 15.8156C44.8955 15.8156 48.2013 14.8322 51.8527 12.8665V18.9913H51.852V18.9912Z" fill="black"/>
 </svg>
-  `
+  `;
 
   return (
     <Marker
       position={{ lat, lng }}
       icon={{
         // path: google.maps.SymbolPath.CIRCLE,
-        url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(isLast ? flagSVG : svg),
-        fillColor: '#EB00FF',
-      }
-      }
-    >
-    </Marker>
+        url:
+          "data:image/svg+xml;charset=utf-8," +
+          encodeURIComponent(isLast ? flagSVG : svg),
+        fillColor: "#EB00FF",
+      }}
+    ></Marker>
   );
 };
 const ContainerMarker = (props) => {
-  const { clusterer, lat, lng, data, handleClickContainer, selectedContainer, workplanList, handleSaveExecuteNow, handleSaveExecuteNext, } = props;
+  const {
+    clusterer,
+    lat,
+    lng,
+    data,
+    handleClickContainer,
+    selectedContainer,
+    workplanList,
+    handleSaveExecuteNow,
+    handleSaveExecuteNext,
+  } = props;
 
-  const [selectedWorkplan, setSelectedWorkplan] = React.useState(null)
-  const [showDetail, setShowDetail] = React.useState(null)
+  const [selectedWorkplan, setSelectedWorkplan] = React.useState(null);
+  const [showDetail, setShowDetail] = React.useState(null);
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
   // const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.VOLUME_EMPTY === 1 ? "#41C76D" : "#FFC530"
-  const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.ACTUAL_VOLUME <= data?.EMPTY_ALARM_THRESHOLD ? "#41C76D" : "#FFC530"
+  const color =
+    data?.FULL_ALARM === 1
+      ? "#EF0C1A"
+      : data?.ACTUAL_VOLUME <= data?.EMPTY_ALARM_THRESHOLD
+      ? "#41C76D"
+      : "#FFC530";
 
-  console.log("data", data)
+  console.log("data", data);
 
   const svg = `
   <svg width="30" height="40" viewBox="0 0 59 80" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -171,15 +201,14 @@ const ContainerMarker = (props) => {
   </svg>
   
 
-  `
-  console.log(' showDetail', selectedContainer);
+  `;
+  console.log(" showDetail", selectedContainer);
 
   const handleClick = (e) => {
-    console.log(' click', e);
+    console.log(" click", e);
 
-    handleClickContainer(data?.container_id)
-
-  }
+    handleClickContainer(data?.container_id);
+  };
 
   return (
     <Marker
@@ -187,69 +216,98 @@ const ContainerMarker = (props) => {
       position={{ lat, lng }}
       icon={{
         // path: google.maps.SymbolPath.CIRCLE,
-        url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
-        fillColor: '#EB00FF',
-      }
-      }
+        url: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg),
+        fillColor: "#EB00FF",
+      }}
       onClick={handleClick}
     >
-      {selectedContainer === data?.container_id &&
+      {selectedContainer === data?.container_id && (
         <InfoWindowF
           visible={selectedContainer === data?.container_id}
           onCloseClick={() => {
-            handleClickContainer(null)
+            handleClickContainer(null);
           }}
           position={{ lat, lng }}
         >
-          {showDetail ?
-            <Box textAlign={'start'}>
-              <Typography sx={{ fontSize: '15px', fontWeight: 400 }} variant='h5'>Add <Typography style={{ cursor: 'pointer' }} onClick={() => {
-                setShowDetail(null)
-              }} component="span" color="purple"> {selectedContainer}</Typography> <br /> to workplan </Typography>
-              <Box textAlign="left" mt={'10px'}>
-                <Box pb={'5px'}>
-
-                  <Typography fontSize='small'>Add to Workplan</Typography>
+          {showDetail ? (
+            <Box textAlign={"start"}>
+              <Typography
+                sx={{ fontSize: "15px", fontWeight: 400 }}
+                variant="h5"
+              >
+                Add{" "}
+                <Typography
+                  style={{ cursor: "pointer" }}
+                  onClick={() => {
+                    setShowDetail(null);
+                  }}
+                  component="span"
+                  color="purple"
+                >
+                  {" "}
+                  {selectedContainer}
+                </Typography>{" "}
+                <br /> to workplan{" "}
+              </Typography>
+              <Box textAlign="left" mt={"10px"}>
+                <Box pb={"5px"}>
+                  <Typography fontSize="small">Add to Workplan</Typography>
                 </Box>
                 <Autocomplete
                   id="combo-box-demo"
                   options={workplanList}
                   selectedWorkplan={selectedWorkplan}
                   getOptionLabel={(option) => option.name}
-                  sx={{ width: 200, borderRadius: '7px', }}
+                  sx={{ width: 200, borderRadius: "7px" }}
                   onChange={(e, value) => {
-                    console.log('value', value)
-                    setSelectedWorkplan(value)
-
+                    console.log("value", value);
+                    setSelectedWorkplan(value);
                   }}
-                  renderInput={(params) => <TextField {...params} placeholder="Search" size="small" />}
+                  renderInput={(params) => (
+                    <TextField {...params} placeholder="Search" size="small" />
+                  )}
                 />
-                <Box mt={'10px'}>
-                  <Button onClick={() => handleSaveExecuteNow(selectedContainer, selectedWorkplan)} size='small' fullWidth variant="contained" color="info" >
+                <Box mt={"10px"}>
+                  <Button
+                    onClick={() =>
+                      handleSaveExecuteNow(selectedContainer, selectedWorkplan)
+                    }
+                    size="small"
+                    fullWidth
+                    variant="contained"
+                    color="info"
+                  >
                     Execute Now
                   </Button>
                 </Box>
-                <Box mt={'10px'}>
-
-                  <Button onClick={() => handleSaveExecuteNext(selectedContainer, selectedWorkplan)} size='small' fullWidth variant="contained" color="primary" >
+                <Box mt={"10px"}>
+                  <Button
+                    onClick={() =>
+                      handleSaveExecuteNext(selectedContainer, selectedWorkplan)
+                    }
+                    size="small"
+                    fullWidth
+                    variant="contained"
+                    color="primary"
+                  >
                     Execute Next
                   </Button>
                 </Box>
               </Box>
             </Box>
-            :
+          ) : (
             <Box>
               <Box sx={{ borderBottom: (theme) => theme.palette.grey.main }}>
-                <Typography fontSize={'medium'} fontWeight={'300'}>
-                  Container:{' '}
+                <Typography fontSize={"medium"} fontWeight={"300"}>
+                  Container:{" "}
                   <Typography
-                    component={'span'}
-                    fontSize={'medium'}
-                    fontWeight={'400'}
-                    style={{ cursor: 'pointer' }}
-                    color={'purple'}
+                    component={"span"}
+                    fontSize={"medium"}
+                    fontWeight={"400"}
+                    style={{ cursor: "pointer" }}
+                    color={"purple"}
                     onClick={() => {
-                      setShowDetail(selectedContainer)
+                      setShowDetail(selectedContainer);
                     }}
                   >
                     {Number(data?.CONTAINER_ID)}
@@ -257,183 +315,166 @@ const ContainerMarker = (props) => {
                 </Typography>
               </Box>
               <Box>
-                <StyledTypo2 fontSize={'small'} fontWeight={'400'}>
+                <StyledTypo2 fontSize={"small"} fontWeight={"400"}>
                   {data?.address}
                 </StyledTypo2>
-                <Box textAlign={'left'}>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    Type:{' '}
+                <Box textAlign={"left"}>
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    Type:{" "}
                     <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
                     >
-                      {data?.CONTAINER_TYPE ?? '-'}
-
+                      {data?.CONTAINER_TYPE ?? "-"}
                     </StyledTypo2>
                   </StyledTypo2>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    Last Updated at:{' '}
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    Last Updated at:{" "}
                     <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
                     >
-                      {momentTz(data?.UPDATED_AT).tz('Israel').format('LT ddd, MMM DD') ?? '-'}
-
-
+                      {momentTz(data?.UPDATED_AT)
+                        .tz("Israel")
+                        .format("LT ddd, MMM DD") ?? "-"}
                     </StyledTypo2>
                   </StyledTypo2>
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    Sensor ID:{' '}
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    Sensor ID:{" "}
                     <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
                     >
-                      {data?.sensor_id ?? '-'}
-                      { }
+                      {data?.sensor_id ?? "-"}
+                      {}
                     </StyledTypo2>
                   </StyledTypo2>
-                  <Box pt={'10px'} pb={'10px'}>
-                    <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                      Last Collected:{' '}
+                  <Box pt={"10px"} pb={"10px"}>
+                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                      Last Collected:{" "}
                       <StyledTypo2
-                        component={'span'}
-                        fontSize={'medium'}
-                        fontWeight={'400'}
+                        component={"span"}
+                        fontSize={"medium"}
+                        fontWeight={"400"}
                       >
-                        {data?.LAST_PICKUP_DATE ?? '-'}
+                        {data?.LAST_PICKUP_DATE ?? "-"}
                       </StyledTypo2>
                     </StyledTypo2>
-                    <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                      Next Collection:{' '}
+                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                      Next Collection:{" "}
                       <StyledTypo2
-                        component={'span'}
-                        fontSize={'medium'}
-                        fontWeight={'400'}
+                        component={"span"}
+                        fontSize={"medium"}
+                        fontWeight={"400"}
                       >
-                        {moment(data?.next_schedule_date).format('YYYY-MM-DD LT')}
+                        {moment(data?.next_schedule_date).format(
+                          "YYYY-MM-DD LT"
+                        )}
                       </StyledTypo2>
                     </StyledTypo2>
-                    <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                      Volume:{' '}
+                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                      Volume:{" "}
                       <StyledTypo2
-                        component={'span'}
-                        fontSize={'medium'}
-                        fontWeight={'400'}
+                        component={"span"}
+                        fontSize={"medium"}
+                        fontWeight={"400"}
                       >
                         {Math.round(data?.ACTUAL_VOLUME)}%
                       </StyledTypo2>
                     </StyledTypo2>
-                    <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                      Weight:{' '}
+                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                      Weight:{" "}
                       <StyledTypo2
-                        component={'span'}
-                        fontSize={'medium'}
-                        fontWeight={'400'}
+                        component={"span"}
+                        fontSize={"medium"}
+                        fontWeight={"400"}
                       >
                         {Math.round(data?.ACTUAL_WEIGHT)}KG
-
                       </StyledTypo2>
                     </StyledTypo2>
                   </Box>
 
-                  <StyledTypo2 fontSize={'medium'} fontWeight={'300'}>
-                    Visit Frequency:{' '}
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    Visit Frequency:{" "}
                     <StyledTypo2
-                      component={'span'}
-                      fontSize={'medium'}
-                      fontWeight={'400'}
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
                     >
                       Once a week
                     </StyledTypo2>
                   </StyledTypo2>
                 </Box>
                 <Box
-                  pt={'15px'}
-                  display={'flex'}
-                  alignItems={'center'}
-                  gap={'14px'}
+                  pt={"15px"}
+                  display={"flex"}
+                  alignItems={"center"}
+                  gap={"14px"}
                 >
                   <Box
-                    display={'flex'}
-                    alignItems={'center'}
+                    display={"flex"}
+                    alignItems={"center"}
                     sx={{
-                      width: '33%',
-                      height: '58px',
-                      borderRadius: '6.18px',
-                      background: '#41C76D'
+                      width: "33%",
+                      height: "58px",
+                      borderRadius: "6.18px",
+                      background: "#41C76D",
                     }}
-                    justifyContent={'center'}
+                    justifyContent={"center"}
                   >
-                    <img src={deleteDriver} alt={'del'} />
+                    <img src={deleteDriver} alt={"del"} />
                   </Box>
                   <Box
-                    display={'flex'}
-                    alignItems={'center'}
-                    flexDirection={'column'}
-                    pt={'14px'}
+                    display={"flex"}
+                    alignItems={"center"}
+                    flexDirection={"column"}
+                    pt={"14px"}
                     sx={{
-                      width: '33%',
-                      height: '58px',
-                      borderRadius: '6.18px',
-                      background: '#E2963D'
+                      width: "33%",
+                      height: "58px",
+                      borderRadius: "6.18px",
+                      background: "#E2963D",
                     }}
-                    justifyContent={'center'}
+                    justifyContent={"center"}
                   >
-                    <img src={thermostat} alt={'dthermostatel'} />
-                    <p style={{ color: '#fff' }}>{data?.TEMPERATURE}C</p>
+                    <img src={thermostat} alt={"dthermostatel"} />
+                    <p style={{ color: "#fff" }}>{data?.TEMPERATURE}C</p>
                   </Box>
                   <Box
-                    display={'flex'}
-                    alignItems={'center'}
+                    display={"flex"}
+                    alignItems={"center"}
                     sx={{
-                      width: '33%',
-                      height: '58px',
-                      borderRadius: '6.18px',
-                      background: '#FFB9BD'
+                      width: "33%",
+                      height: "58px",
+                      borderRadius: "6.18px",
+                      background: "#FFB9BD",
                     }}
-                    justifyContent={'center'}
+                    justifyContent={"center"}
                   >
-                    <img src={alarmSvg} alt={'alarmSvg'} />
+                    <img src={alarmSvg} alt={"alarmSvg"} />
                   </Box>
                 </Box>
               </Box>
             </Box>
-          }
-
-
-
+          )}
         </InfoWindowF>
-
-      }
+      )}
     </Marker>
   );
 };
 
 const CustomMarker1 = (props) => {
+  const { lat, lng } = props;
 
-  const { lat, lng, } = props;
-
-
-
-  return (
-    <Marker
-      position={{ lat, lng }}
-    >
-
-    </Marker>
-  );
+  return <Marker position={{ lat, lng }}></Marker>;
 };
-
-
 
 const CityMarker = (props) => {
   const { lat, lng, data, handleClick } = props;
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
-
-
 
   const handleMouseOver = (e) => {
     setShowInfoWindow(data?.PLATE_ID);
@@ -442,14 +483,12 @@ const CityMarker = (props) => {
     setShowInfoWindow(null);
   };
 
-
   const svg = `
   <svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
   <path d="M25 1.19922C29.5301 1.19922 34.0601 3.25853 37.3547 6.5531C40.6492 10.2595 42.7083 14.3776 42.7083 19.3195C42.7083 24.2613 40.6492 29.6149 37.3547 32.9095L25 45.6761L12.6454 32.9095C9.3508 29.6149 7.29175 24.6731 7.29175 19.3195C7.29175 14.3776 8.93898 10.2595 12.6454 6.5531C15.9399 3.25853 20.47 1.19922 25 1.19922Z" fill="#EF5411"/>
   <path d="M25 36.4584C33.9169 36.4584 41.1457 29.2297 41.1457 20.3127C41.1457 11.3957 33.9169 4.16699 25 4.16699C16.083 4.16699 8.85425 11.3957 8.85425 20.3127C8.85425 29.2297 16.083 36.4584 25 36.4584Z" fill="white"/>
   <text x="12" y="22" fill="red" font-size="12" alignment-baseline="middle">${data?.LIFT_COUNT}</text>
-  </svg>`
-
+  </svg>`;
 
   return (
     <Marker
@@ -457,21 +496,18 @@ const CityMarker = (props) => {
       onMouseOver={handleMouseOver}
       onMouseOut={handleMouseExit}
       onClick={() => {
-        handleClick(data)
+        handleClick(data);
       }}
       icon={{
         // path: google.maps.SymbolPath.CIRCLE,
-        url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
-        fillColor: '#EB00FF',
-      }
-      }
+        url: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg),
+        fillColor: "#EB00FF",
+      }}
     >
-      {(showInfoWindow === data?.PLATE_ID) && (
+      {showInfoWindow === data?.PLATE_ID && (
         <InfoWindow
-          visible={(showInfoWindow === data?.PLATE_ID)}
-
+          visible={showInfoWindow === data?.PLATE_ID}
           options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
-
         >
           <table>
             <tr>
@@ -493,16 +529,18 @@ const CityMarker = (props) => {
           </table>
         </InfoWindow>
       )}
-
     </Marker>
   );
 };
 
 const VechileMarker = (props) => {
-  const { lat, lng, data: { name }, handleClick } = props;
+  const {
+    lat,
+    lng,
+    data: { name },
+    handleClick,
+  } = props;
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
-
-
 
   const handleMouseOver = (e) => {
     setShowInfoWindow(name);
@@ -511,35 +549,27 @@ const VechileMarker = (props) => {
     setShowInfoWindow(null);
   };
 
-
   const svg = `
-  <svg width="24" height="24" viewBox="0 0 640 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 32C451.3 32 480 60.65 480 96V144H528.8C545.6 144 561.5 151.5 572.2 164.5L630.1 236.4C636.8 243.5 640 252.5 640 261.7V352C640 369.7 625.7 384 608 384H606.4C607.4 389.2 608 394.5 608 400C608 444.2 572.2 480 528 480C483.8 480 448 444.2 448 400C448 394.5 448.6 389.2 449.6 384H286.4C287.4 389.2 288 394.5 288 400C288 444.2 252.2 480 208 480C181.8 480 158.6 467.4 144 448C129.4 467.4 106.2 480 80 480C35.82 480 0 444.2 0 400V96C0 60.65 28.65 32 64 32H416zM535 194.9C533.5 193.1 531.2 192 528.8 192H480V256H584.1L535 194.9zM528 432C545.7 432 560 417.7 560 400C560 382.3 545.7 368 528 368C510.3 368 496 382.3 496 400C496 417.7 510.3 432 528 432zM208 368C190.3 368 176 382.3 176 400C176 417.7 190.3 432 208 432C225.7 432 240 417.7 240 400C240 382.3 225.7 368 208 368zM80 432C97.67 432 112 417.7 112 400C112 382.3 97.67 368 80 368C62.33 368 48 382.3 48 400C48 417.7 62.33 432 80 432z" fill="#1F9978"/></svg>`
-
+  <svg width="24" height="24" viewBox="0 0 640 512" xmlns="http://www.w3.org/2000/svg"><path d="M416 32C451.3 32 480 60.65 480 96V144H528.8C545.6 144 561.5 151.5 572.2 164.5L630.1 236.4C636.8 243.5 640 252.5 640 261.7V352C640 369.7 625.7 384 608 384H606.4C607.4 389.2 608 394.5 608 400C608 444.2 572.2 480 528 480C483.8 480 448 444.2 448 400C448 394.5 448.6 389.2 449.6 384H286.4C287.4 389.2 288 394.5 288 400C288 444.2 252.2 480 208 480C181.8 480 158.6 467.4 144 448C129.4 467.4 106.2 480 80 480C35.82 480 0 444.2 0 400V96C0 60.65 28.65 32 64 32H416zM535 194.9C533.5 193.1 531.2 192 528.8 192H480V256H584.1L535 194.9zM528 432C545.7 432 560 417.7 560 400C560 382.3 545.7 368 528 368C510.3 368 496 382.3 496 400C496 417.7 510.3 432 528 432zM208 368C190.3 368 176 382.3 176 400C176 417.7 190.3 432 208 432C225.7 432 240 417.7 240 400C240 382.3 225.7 368 208 368zM80 432C97.67 432 112 417.7 112 400C112 382.3 97.67 368 80 368C62.33 368 48 382.3 48 400C48 417.7 62.33 432 80 432z" fill="#1F9978"/></svg>`;
 
   return (
-
-
     <Marker
       position={{ lat, lng }}
       onMouseOver={handleMouseOver}
       onMouseOut={handleMouseExit}
       onClick={() => {
-        handleClick(name)
+        handleClick(name);
       }}
       icon={{
         // path: google.maps.SymbolPath.CIRCLE,
-        url: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
-        fillColor: '#EB00FF',
-      }
-      }
+        url: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg),
+        fillColor: "#EB00FF",
+      }}
     >
-
-      {(showInfoWindow === name) && (
+      {showInfoWindow === name && (
         <InfoWindow
-          visible={(showInfoWindow === name)}
-
+          visible={showInfoWindow === name}
           options={{ minWidth: 150, maxWidth: 250, minHeight: 226 }}
-
         >
           <table>
             <tr>
@@ -551,13 +581,9 @@ const VechileMarker = (props) => {
               </td>
             </tr>
           </table>
-
         </InfoWindow>
       )}
     </Marker>
-
-
-
   );
 };
 export default function Index() {
@@ -567,30 +593,26 @@ export default function Index() {
   const [searchMode, setSearchMode] = React.useState(true);
   const [mapSelectedCity, setMapSelectedCity] = React.useState(null);
 
-
   const [firstLoading, setFirstLoading] = React.useState(false);
   const [showPolygon, setShowPolygon] = React.useState(false);
   const [singleVehicleMode, setSingleVehicleMode] = React.useState(null);
 
-  const [pickDate, setPickDate] = React.useState(moment().format('YYYY-MM-DD'));
-
-
+  const [pickDate, setPickDate] = React.useState(moment().format("YYYY-MM-DD"));
 
   const [radiusCircle, setRadiusCircle] = React.useState(1000);
 
   const [zoom, setZoom] = React.useState(6);
   const [center, setCenter] = React.useState({
     lat: 32.0879994,
-    lng: 34.7622266
+    lng: 34.7622266,
   });
   const [allMarkers, setAllMarkers] = React.useState([]);
   const [selectedMarker, setSelectedMarker] = React.useState(null);
 
-
   const [vechilesList, setVechilesList] = React.useState([]);
   const [containersList, setContainersList] = React.useState([]);
   const [newVechiles, setNewVechiles] = React.useState([]);
-
+  const [gpsIds, setGpsIds] = React.useState([]);
 
   const [polygons, setPolygon] = React.useState([]);
 
@@ -599,14 +621,11 @@ export default function Index() {
   const intervalRef = React.useRef(null);
 
   const [selectedContainer, setSelectedContainer] = React.useState(null);
-
-
-
-
+  const [currentLatLng, setCurrentLatLng] = React.useState([]);
 
   const { isLoaded } = useJsApiLoader({
-    id: 'google-map-script',
-    googleMapsApiKey: 'AIzaSyD41J5aqoRdhjqHy40gGuf_Yi6c2ducdyU'
+    id: "google-map-script",
+    googleMapsApiKey: "AIzaSyD41J5aqoRdhjqHy40gGuf_Yi6c2ducdyU",
   });
 
   const {
@@ -618,72 +637,124 @@ export default function Index() {
     selectedMeasures,
     stateCluster,
     plate_event,
-    selectedDate: {
-      dateFrom
-    },
+    selectedDate: { dateFrom },
     cityData,
-    container: {
-      containerlist },
-    searchMode: dataSearchMode, searchValue,
+    container: { containerlist },
+    searchMode: dataSearchMode,
+    searchValue,
     containersData,
-    vehicle: {
-      vehicleList
-
-    }
+    vehicle: { vehicleList },
   } = useSelector((state) => state.mapReducer);
 
+  const { readyState, lastJsonMessage, sendMessage } = useWebSocket(
+    process.env.VITE_WS_URL,
+    {
+      share: true,
+    }
+  );
+  console.log("readyState", readyState, lastJsonMessage);
 
-
-
+  console.log("VEHICLELIST", vehicleList,gpsIds);
 
   React.useEffect(() => {
     if (vehicleList) {
-      setNewVechiles(vehicleList?.map(el => {
-        return {
-          ...el,
-          name: el?.vehicle_name,
-          show: true,
-
-        }
-      }))
+      setNewVechiles(
+        vehicleList?.map((el) => {
+          return {
+            ...el,
+            name: el?.vehicle_name,
+            show: true,
+          };
+        })
+      );
     } else {
-      setNewVechiles([])
+      setNewVechiles([]);
     }
-  }, [vehicleList])
+
+    //collecting the gps ids
+    if (vehicleList) {
+      let ids = vehicleList?.map((el) => el.gps_id);
+      setGpsIds(ids);
+    } else {
+      setGpsIds([]);
+    }
+  }, [vehicleList]);
+
+  /* Sending the message to web socker every 5 sec to get latest lat lng */
+  React.useEffect(() => {
+    let interval;
+    if (readyState === 1 && gpsIds) {
+      let formattedIds = gpsIds.filter((el) => el !== null);
+      console.log("SEND MESSAGE", formattedIds);
+      sendMessage(formattedIds);
+      interval = setInterval(() => {
+        sendMessage(formattedIds);
+      }, 5000);
+
+      return () => {
+        clearInterval(interval);
+      };
+    }
+  }, [readyState, gpsIds]);
+
+
+// Getting the current location of the vehicle (id, lat,lng)
+  React.useEffect(() => {
+    if (
+      readyState === 1 &&
+      currentLatLng &&
+      lastJsonMessage !== null &&
+      lastJsonMessage?.result &&
+      !!lastJsonMessage?.result.length &&
+      !isEmpty(lastJsonMessage?.result[0]?.telemetry)
+    ) {
+    setCurrentLatLng(lastJsonMessage?.result.map((el) => ({
+        id: el?.id,
+        latitude: el?.telemetry['position.latitude']?.value,
+        longitude: el?.telemetry['position.longitude']?.value
+      })));
+    }
+
+    },[ lastJsonMessage,
+      readyState, currentLatLng])
+
+  console.log('CURRENT LOCATION', currentLatLng)
+
   React.useEffect(() => {
     if (plate_event) {
-      setVechilesList(plate_event?.map(el => {
-        return {
-          ...el,
-          name: el?.PLATE_ID,
-          show: plate_event.length === 0 || plate_event.find(data => data === el) ? true : false,
-
-        }
-      }))
+      setVechilesList(
+        plate_event?.map((el) => {
+          return {
+            ...el,
+            name: el?.PLATE_ID,
+            show:
+              plate_event.length === 0 ||
+              plate_event.find((data) => data === el)
+                ? true
+                : false,
+          };
+        })
+      );
     } else {
-      setVechilesList([])
+      setVechilesList([]);
     }
-  }, [plate_event])
+  }, [plate_event]);
 
   React.useEffect(() => {
     if (containerlist) {
-      setContainersList(containerlist?.map(el => {
-        return {
-          ...el,
-          name: el?.container_id,
-          show: true
-
-        }
-      }))
+      setContainersList(
+        containerlist?.map((el) => {
+          return {
+            ...el,
+            name: el?.container_id,
+            show: true,
+          };
+        })
+      );
     } else {
-      setContainersList([])
+      setContainersList([]);
     }
-  }, [containerlist])
-
-
-
-
-
+  }, [containerlist]);
 
   // React.useEffect(() => {
 
@@ -720,7 +791,6 @@ export default function Index() {
   //       withCredentials: false
   //     })
 
-
   //     if (plateResponse?.data?.msg && plateResponse?.data?.msg.includes('expired')) {
   //       getToken()
   //       interval = setInterval(() => {
@@ -750,7 +820,6 @@ export default function Index() {
   //   let onlineResponses = []
 
   //   try {
-
 
   //     vss_plates.map((v) => {
   //       if (t) {
@@ -784,7 +853,6 @@ export default function Index() {
   //     let final = await Promise.all(responses);
   //     let final1 = await Promise.all(onlineResponses);
 
-
   //     const finalVechile = final.map(el => el?.data.data[0])
   //     console.log('final==>', final, 'final==>', final1)
 
@@ -813,27 +881,21 @@ export default function Index() {
   //   }
   // }
 
-
-
   React.useEffect(() => {
     if (zoom < 10) {
       setCityMode(true);
       setSelectedMarker(null);
       setSingleVehicleMode(null);
       setSearchMode(null);
-      setMapSelectedCity(null)
-      setMapSelectedCity(null)
+      setMapSelectedCity(null);
+      setMapSelectedCity(null);
 
       setLineCoord([]);
-
     }
   }, [zoom]);
 
   const [lineCoord, setLineCoord] = React.useState([]);
   const [mapLoading, setMapLoading] = React.useState(false);
-
-
-
 
   const [map, setMap] = React.useState(null);
 
@@ -845,24 +907,21 @@ export default function Index() {
     if (isLoaded && map !== null && !loading) {
       const bounds = new window.google.maps.LatLngBounds();
 
-
       if (stateCluster.length) {
         //only use bound for first time loading to avoid too much zoom in one marker
         if (firstLoading) {
           setZoom(7);
           setCenter({
             lat: 32.0879994,
-            lng: 34.7622266
-          })
-
+            lng: 34.7622266,
+          });
         } else {
           stateCluster.forEach((pos) => {
             bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
           });
           map.fitBounds(bounds);
-          setFirstLoading(true)
+          setFirstLoading(true);
         }
-
       }
     }
   }, [isLoaded, map, stateCluster, loading]);
@@ -874,31 +933,28 @@ export default function Index() {
     setZoom(this.getZoom());
   }
 
+  const onClickMarker = (e) => {};
+  const authState = useSelector((state) => state.authReducer);
+  const filterState = useSelector((state) => state.mapReducer);
 
-
-
-  const onClickMarker = (e) => {
-
-  };
-  const authState = useSelector(state => state.authReducer)
-  const filterState = useSelector(state => state.mapReducer)
-
-
-  console.log("mapSelectedCity", mapSelectedCity, polygons)
+  console.log("mapSelectedCity", mapSelectedCity, polygons);
 
   const handleVehicleClick = async (vehicle) => {
-    setMapLoading(true)
+    setMapLoading(true);
     try {
-      setSingleVehicleMode(vehicle)
+      setSingleVehicleMode(vehicle);
 
       const finalCity = !!filterState?.destinations.length
         ? filterState?.destinations.reduce((f, s) => `${f}','${s}`)
         : undefined;
-      const cityQuery = mapSelectedCity ? mapSelectedCity?.name ? "'" + mapSelectedCity?.name + "'" : undefined : "'" + finalCity + "'"
+      const cityQuery = mapSelectedCity
+        ? mapSelectedCity?.name
+          ? "'" + mapSelectedCity?.name + "'"
+          : undefined
+        : "'" + finalCity + "'";
 
       const { data: mapRoute } = await axios1.get(`/api/event_route`, {
         params: {
-
           cid: authState?.AuthData?.user_id ?? undefined,
           occurence_from: dateFrom,
           occurence_to: dateFrom,
@@ -907,64 +963,65 @@ export default function Index() {
           lat: !cityQuery ? mapSelectedCity?.lat : undefined,
           lng: !cityQuery ? mapSelectedCity?.lng : undefined,
           distance: !cityQuery ? radiusCircle : undefined,
-        }
-      })
-      const cityList = Object.keys(mapRoute)
-      let allCityMarker = []
-      cityList?.forEach(city => (
-        allCityMarker = [...allCityMarker, ...mapRoute[city]]
-      ))
+        },
+      });
+      const cityList = Object.keys(mapRoute);
+      let allCityMarker = [];
+      cityList?.forEach(
+        (city) => (allCityMarker = [...allCityMarker, ...mapRoute[city]])
+      );
 
-      const newMap = allCityMarker?.map(el => ({
+      const newMap = allCityMarker?.map((el) => ({
         lat: Number(el?.LAT),
         lng: Number(el?.LNG),
-        EVENT_START: new Date(el?.EVENT_START).getTime()
-      }))
-      console.log('newMap', newMap)
+        EVENT_START: new Date(el?.EVENT_START).getTime(),
+      }));
+      console.log("newMap", newMap);
 
-
-      let allLineCords = []
-      cityList?.forEach(city => {
+      let allLineCords = [];
+      cityList?.forEach((city) => {
         let obj = {
           name: city,
           lineCoord: [],
           markers: [],
-          polygon: []
-        }
-        const newMap = allCityMarker?.map(el => ({
+          polygon: [],
+        };
+        const newMap = allCityMarker?.map((el) => ({
           lat: Number(el?.LAT),
           lng: Number(el?.LNG),
-          EVENT_START: new Date(el?.EVENT_START).getTime()
-        }))
+          EVENT_START: new Date(el?.EVENT_START).getTime(),
+        }));
         //markers
-        const formattedMapMarkers = orderBy(newMap, 'EVENT_START')
-        obj.markers = formattedMapMarkers
-        const formattedMapRoute = orderBy(newMap, 'EVENT_START').map(el => {
+        const formattedMapMarkers = orderBy(newMap, "EVENT_START");
+        obj.markers = formattedMapMarkers;
+        const formattedMapRoute = orderBy(newMap, "EVENT_START").map((el) => {
           return {
             location: {
               lat: Number(el?.lat),
               lng: Number(el?.lng),
-              EVENT_START: el?.EVENT_START
-
-            }
-          }
-        })
+              EVENT_START: el?.EVENT_START,
+            },
+          };
+        });
         //lineCoordinates
-        for (var i = 0, parts = [], max = 20; i < formattedMapRoute.length; i = i + max)
+        for (
+          var i = 0, parts = [], max = 20;
+          i < formattedMapRoute.length;
+          i = i + max
+        )
           parts.push(formattedMapRoute.slice(i, i + max + 1));
 
         const directionsService = new window.google.maps.DirectionsService();
 
         for (var i = 0; i < parts.length; i++) {
-
-          var lastIndex = parts[i].length - 1
-          var start = parts[i][0].location
-          var end = parts[i][lastIndex].location
-          console.log('test', lastIndex, start, end)
+          var lastIndex = parts[i].length - 1;
+          var start = parts[i][0].location;
+          var end = parts[i][lastIndex].location;
+          console.log("test", lastIndex, start, end);
           // Waypoints does not include first station (origin) and last station (destination)
           var waypoints = [];
-          waypoints = parts[i]
-          waypoints = orderBy(parts[i], 'EVENT_START')
+          waypoints = parts[i];
+          waypoints = orderBy(parts[i], "EVENT_START");
 
           waypoints.splice(0, 1);
           waypoints.splice(waypoints.length - 1, 1);
@@ -974,35 +1031,42 @@ export default function Index() {
           // Service options
 
           // Send request
-          directionsService.route({
-            origin: start,
-            destination: end,
-            waypoints: waypoints,
-            travelMode: window.google.maps.TravelMode.DRIVING,
-          },
+          directionsService.route(
+            {
+              origin: start,
+              destination: end,
+              waypoints: waypoints,
+              travelMode: window.google.maps.TravelMode.DRIVING,
+            },
             (result, status) => {
-              console.log("result", result, status)
+              console.log("result", result, status);
               setZoom(15);
               setCenter({
                 lat: formattedMapRoute[0]?.location?.lat,
-                lng: formattedMapRoute[0]?.location?.lng
-              })
+                lng: formattedMapRoute[0]?.location?.lng,
+              });
 
               if (status === window.google.maps.DirectionsStatus.OK) {
                 const overViewCoords = result.routes[0].overview_path;
 
-                obj.lineCoord = [...obj?.lineCoord, overViewCoords]
+                obj.lineCoord = [...obj?.lineCoord, overViewCoords];
               } else {
                 console.warn(`error fetching directions ${status}`);
               }
-            });
+            }
+          );
         }
 
         //polygon
-        const selectedCityPolygon = cityData?.find(el => el.name === city)?.city_coordinates
+        const selectedCityPolygon = cityData?.find(
+          (el) => el.name === city
+        )?.city_coordinates;
         let coordArr = [];
         if (selectedCityPolygon) {
-          let coordinates = selectedCityPolygon.geojson?.type === "MultiPolygon" ? selectedCityPolygon.geojson?.coordinates[0][0] : selectedCityPolygon.geojson?.coordinates[0] ?? [];
+          let coordinates =
+            selectedCityPolygon.geojson?.type === "MultiPolygon"
+              ? selectedCityPolygon.geojson?.coordinates[0][0]
+              : selectedCityPolygon.geojson?.coordinates[0] ?? [];
           if (selectedCityPolygon.geojson) {
             if (!!coordinates.length) {
               coordinates.map((coordinate) =>
@@ -1012,24 +1076,19 @@ export default function Index() {
           } else {
             coordArr = selectedCityPolygon.CITY_POLYGON;
           }
-
         }
-        obj.polygon = coordArr
+        obj.polygon = coordArr;
 
-        allLineCords.push(obj)
-      })
-      console.log('allLineCords', allLineCords)
-      setLineCoord(allLineCords)
-      setMapLoading(false)
-
+        allLineCords.push(obj);
+      });
+      console.log("allLineCords", allLineCords);
+      setLineCoord(allLineCords);
+      setMapLoading(false);
     } catch (err) {
-      console.log('err==>', err)
-      setMapLoading(false)
-
+      console.log("err==>", err);
+      setMapLoading(false);
     }
-
-
-  }
+  };
 
   // React.useEffect(() => {
   //   if (searchMode) {
@@ -1040,25 +1099,23 @@ export default function Index() {
   //   }
   // }, [searchMode, singleVehicleMode])
 
-
-
-
   const handleCitySearchClick = async (city) => {
-
-    const formattedCity = city[0]
-    setMapLoading(true)
+    const formattedCity = city[0];
+    setMapLoading(true);
     try {
       let data;
       if (formattedCity?.types.includes("locality")) {
-
-        const { data: res } = await axios1.get(`/api/work_plan/get_city_near_polygon`, {
-          params: {
-            latitude: formattedCity?.geometry?.location?.lat() ?? '',
-            longitude: formattedCity?.geometry?.location?.lng() ?? '',
+        const { data: res } = await axios1.get(
+          `/api/work_plan/get_city_near_polygon`,
+          {
+            params: {
+              latitude: formattedCity?.geometry?.location?.lat() ?? "",
+              longitude: formattedCity?.geometry?.location?.lng() ?? "",
+            },
           }
-        })
-        console.log('res', res)
-        let eventResponse = []
+        );
+        console.log("res", res);
+        let eventResponse = [];
         if (res) {
           //get bin lift data
           const { data: eventRes } = await axios1.get(`/api/map_list`, {
@@ -1067,79 +1124,86 @@ export default function Index() {
               offset: 9999999,
               cid: authState?.AuthData?.user_id ?? undefined,
               city_list: res[0]?.city_name,
-              occurence_from: moment().startOf('months').format('YYYY-MM-DD'),
-              occurence_to: moment().endOf('months').format('YYYY-MM-DD'),
-
-
-            }
-          })
-          eventResponse = eventRes
+              occurence_from: moment().startOf("months").format("YYYY-MM-DD"),
+              occurence_to: moment().endOf("months").format("YYYY-MM-DD"),
+            },
+          });
+          eventResponse = eventRes;
 
           try {
-
-            const cityId = cityData.find(el => el?.name === res[0]?.city_name)
+            const cityId = cityData.find(
+              (el) => el?.name === res[0]?.city_name
+            );
             //get container data
             const { data } = await axios3.get(`container/allContainers/`, {
               params: {
                 link_city: cityId?.id,
                 page: 0,
                 page_size: 9999999 ?? 0,
-              }
-            })
+              },
+            });
             if (data?.results && data?.results.length) {
-              const finalContainer =
-                data?.results?.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`)
+              const finalContainer = data?.results
+                ?.map((elem) => elem?.container_id)
+                .reduce((f, s) => `${f}','${s}`);
 
-
-              const [containerSensorResponse,] = await Promise.all([
+              const [containerSensorResponse] = await Promise.all([
                 axios1.get(`/api/container/latest_container_details`, {
                   params: {
-                    imei: finalContainer ? "'" + finalContainer + "'" : undefined
-                  }
+                    imei: finalContainer
+                      ? "'" + finalContainer + "'"
+                      : undefined,
+                  },
+                }),
+              ]);
+              let containerSensorData = containerSensorResponse?.data ?? [];
+              setContainersList(
+                data.results?.map((elem) => {
+                  const selected = containerSensorData.find(
+                    (el) => el?.CONTAINER_ID === elem?.container_id
+                  );
+                  return {
+                    ...elem,
+                    ...selected,
+                    name: elem?.sensor_id,
+                    show: true,
+                  };
                 })
-
-              ])
-              let containerSensorData = containerSensorResponse?.data ?? []
-              setContainersList(data.results?.map(elem => {
-                const selected = containerSensorData.find(el => el?.CONTAINER_ID === elem?.container_id)
-                return {
-                  ...elem, ...selected,
-                  name: elem?.sensor_id,
-                  show: true
-
-                }
-              }))
+              );
             }
-
-
           } catch (error) {
-            setContainersList(containerlist?.map(el => {
-
-              return {
-                ...el,
-                name: el?.sensor_id,
-                show: true
-
-              }
-            }))
-
-
+            setContainersList(
+              containerlist?.map((el) => {
+                return {
+                  ...el,
+                  name: el?.sensor_id,
+                  show: true,
+                };
+              })
+            );
           }
-
-
-
-
-
         }
 
         if (res[0]?.city_name) {
-          const formattedLatLng = eventResponse && eventResponse.map(el => ({ lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) }))
+          const formattedLatLng =
+            eventResponse &&
+            eventResponse.map((el) => ({
+              lat: Number(el?.GPSLAT),
+              lng: Number(el?.GPSLNG),
+            }));
 
-          const selectedCityPolygon = res[0].polygons
+          const selectedCityPolygon = res[0].polygons;
           let coordArr = [];
           if (selectedCityPolygon) {
-            let coordinates = selectedCityPolygon.geojson?.type === "MultiPolygon" ? selectedCityPolygon.geojson?.coordinates[0][0] : selectedCityPolygon.geojson?.coordinates[0] ?? [];
-            console.log('selectedCityPolygon', selectedCityPolygon, coordinates)
+            let coordinates =
+              selectedCityPolygon.geojson?.type === "MultiPolygon"
+                ? selectedCityPolygon.geojson?.coordinates[0][0]
+                : selectedCityPolygon.geojson?.coordinates[0] ?? [];
+            console.log(
+              "selectedCityPolygon",
+              selectedCityPolygon,
+              coordinates
+            );
             if (selectedCityPolygon.geojson) {
               if (!!coordinates.length) {
                 coordinates.map((coordinate) =>
@@ -1149,168 +1213,153 @@ export default function Index() {
             } else {
               coordArr = selectedCityPolygon.CITY_POLYGON;
             }
-
           }
-          setPolygon(coordArr)
+          setPolygon(coordArr);
 
           if (eventResponse.length && formattedLatLng) {
-            setAllMarkers(formattedLatLng)
-
+            setAllMarkers(formattedLatLng);
           } else {
-            setAllMarkers([])
-
+            setAllMarkers([]);
           }
-
-
-
         } else {
-          setAllMarkers([])
-          setPolygon([])
-
-
+          setAllMarkers([]);
+          setPolygon([]);
         }
         setCenter({
-          lat: formattedCity?.geometry?.location?.lat() ?? '',
-          lng: formattedCity?.geometry?.location?.lng() ?? '',
-        })
+          lat: formattedCity?.geometry?.location?.lat() ?? "",
+          lng: formattedCity?.geometry?.location?.lng() ?? "",
+        });
         setMapSelectedCity({
           name: data?.CITY,
-          lat: formattedCity?.geometry?.location?.lat() ?? '',
-          lng: formattedCity?.geometry?.location?.lng() ?? '',
-        })
-        dispatch(filterStart({
-          name: data?.CITY,
-          lat: formattedCity?.geometry?.location?.lat() ?? '',
-          lng: formattedCity?.geometry?.location?.lng() ?? '',
-        }))
-        setZoom(12);
-        setMapLoading(false)
-        setSearchMode(true)
-
-      } else {
-        const { data: res } = await axios1.get(`/api/radius_event_data_by_lat_lng`, {
-          params: {
-            cid: authState?.AuthData?.user_id ?? undefined,
-            occurence_from: moment().startOf('months').format('YYYY-MM-DD'),
-            occurence_to: moment().endOf('months').format('YYYY-MM-DD'),
-            lat: formattedCity?.geometry?.location?.lat() ?? '',
-            lng: formattedCity?.geometry?.location?.lng() ?? '',
-            distance: radiusCircle,
-          }
-        })
-        data = res
-        try {
-          const { data } = await axios1.get(`/api/container/get_containers_by_lat_lng`, {
-            params: {
-              latitude: formattedCity?.geometry?.location?.lat() ?? '',
-              longitude: formattedCity?.geometry?.location?.lng() ?? '',
-              distance: radiusCircle,
-            }
+          lat: formattedCity?.geometry?.location?.lat() ?? "",
+          lng: formattedCity?.geometry?.location?.lng() ?? "",
+        });
+        dispatch(
+          filterStart({
+            name: data?.CITY,
+            lat: formattedCity?.geometry?.location?.lat() ?? "",
+            lng: formattedCity?.geometry?.location?.lng() ?? "",
           })
+        );
+        setZoom(12);
+        setMapLoading(false);
+        setSearchMode(true);
+      } else {
+        const { data: res } = await axios1.get(
+          `/api/radius_event_data_by_lat_lng`,
+          {
+            params: {
+              cid: authState?.AuthData?.user_id ?? undefined,
+              occurence_from: moment().startOf("months").format("YYYY-MM-DD"),
+              occurence_to: moment().endOf("months").format("YYYY-MM-DD"),
+              lat: formattedCity?.geometry?.location?.lat() ?? "",
+              lng: formattedCity?.geometry?.location?.lng() ?? "",
+              distance: radiusCircle,
+            },
+          }
+        );
+        data = res;
+        try {
+          const { data } = await axios1.get(
+            `/api/container/get_containers_by_lat_lng`,
+            {
+              params: {
+                latitude: formattedCity?.geometry?.location?.lat() ?? "",
+                longitude: formattedCity?.geometry?.location?.lng() ?? "",
+                distance: radiusCircle,
+              },
+            }
+          );
           if (data?.results && data?.results.length) {
             const finalContainer =
-              data?.results && data?.results?.reduce((f, s) => `${f}','${s}`)
+              data?.results && data?.results?.reduce((f, s) => `${f}','${s}`);
 
-
-            const [containerSensorResponse,] = await Promise.all([
+            const [containerSensorResponse] = await Promise.all([
               axios1.get(`/api/container/latest_container_details`, {
                 params: {
-                  imei: finalContainer ? "'" + finalContainer + "'" : undefined
-                }
+                  imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+                },
+              }),
+            ]);
+            let containerSensorData = containerSensorResponse?.data ?? [];
+            setContainersList(
+              data.results?.map((elem) => {
+                const selected = containerSensorData.find(
+                  (el) => el?.CONTAINER_ID === elem?.container_id
+                );
+                return {
+                  ...elem,
+                  ...selected,
+                  name: elem?.sensor_id,
+                  show: true,
+                };
               })
-
-            ])
-            let containerSensorData = containerSensorResponse?.data ?? []
-            setContainersList(data.results?.map(elem => {
-              const selected = containerSensorData.find(el => el?.CONTAINER_ID === elem?.container_id)
-              return {
-                ...elem, ...selected,
-                name: elem?.sensor_id,
-                show: true
-
-              }
-            }))
+            );
           }
-
-
         } catch (error) {
-          setContainersList([])
-
-
+          setContainersList([]);
         }
 
-
-        setMapLoading(false)
+        setMapLoading(false);
         setSearchMode({
-          lat: formattedCity?.geometry?.location?.lat() ?? '',
-          lng: formattedCity?.geometry?.location?.lng() ?? '',
-        })
+          lat: formattedCity?.geometry?.location?.lat() ?? "",
+          lng: formattedCity?.geometry?.location?.lng() ?? "",
+        });
         setMapSelectedCity({
-          name: '',
-          lat: formattedCity?.geometry?.location?.lat() ?? '',
-          lng: formattedCity?.geometry?.location?.lng() ?? '',
-        })
+          name: "",
+          lat: formattedCity?.geometry?.location?.lat() ?? "",
+          lng: formattedCity?.geometry?.location?.lng() ?? "",
+        });
 
-
-        const formattedLatLng = data.map(el => ({ lat: Number(el?.LAT), lng: Number(el?.LNG) }))
-        setAllMarkers(formattedLatLng)
-        setPolygon([])
+        const formattedLatLng = data.map((el) => ({
+          lat: Number(el?.LAT),
+          lng: Number(el?.LNG),
+        }));
+        setAllMarkers(formattedLatLng);
+        setPolygon([]);
 
         const bounds = new window.google.maps.LatLngBounds();
 
         if (formattedLatLng.length) {
-
           formattedLatLng.slice(0, 10).forEach((pos) => {
             bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
             map.fitBounds(bounds);
-
-          })
+          });
         } else {
           setCenter({
-            lat: formattedCity?.geometry?.location?.lat() ?? '',
-            lng: formattedCity?.geometry?.location?.lng() ?? '',
-          })
+            lat: formattedCity?.geometry?.location?.lat() ?? "",
+            lng: formattedCity?.geometry?.location?.lng() ?? "",
+          });
           setZoom(12);
-
         }
       }
-
-
-
-
-
-    }
-    catch {
-      setMapLoading(false)
+    } catch {
+      setMapLoading(false);
       setZoom(12);
       setCenter({
-        lat: formattedCity?.geometry?.location?.lat() ?? '',
-        lng: formattedCity?.geometry?.location?.lng() ?? '',
-      })
+        lat: formattedCity?.geometry?.location?.lat() ?? "",
+        lng: formattedCity?.geometry?.location?.lng() ?? "",
+      });
       setMapSelectedCity({
-        lat: formattedCity?.geometry?.location?.lat() ?? '',
-        lng: formattedCity?.geometry?.location?.lng() ?? '',
-      })
+        lat: formattedCity?.geometry?.location?.lat() ?? "",
+        lng: formattedCity?.geometry?.location?.lng() ?? "",
+      });
     }
-
-
   };
 
   const filterQueryForDjango = (searchMode, searchId, page, page_size) => {
-
     let link_city, link_zone, link_location;
 
-    if (searchMode === 'city') {
-      link_city = searchId
-    } else if (searchMode === 'zone') {
-      link_zone = searchId
-    } else if (searchMode === 'location') {
-      link_location = searchId
-
+    if (searchMode === "city") {
+      link_city = searchId;
+    } else if (searchMode === "zone") {
+      link_zone = searchId;
+    } else if (searchMode === "location") {
+      link_location = searchId;
     } else {
-      link_city = undefined
-      link_zone = undefined
-      link_location = undefined
+      link_city = undefined;
+      link_zone = undefined;
+      link_location = undefined;
     }
 
     return {
@@ -1319,15 +1368,13 @@ export default function Index() {
       link_location,
       page,
       page_size,
-
-    }
-
-  }
+    };
+  };
   const handleLocationClick = async (selectedData) => {
-    setMapLoading(true)
-    console.log('selectedData', selectedData)
+    setMapLoading(true);
+    console.log("selectedData", selectedData);
     try {
-      let eventResponse
+      let eventResponse;
       try {
         const { data: eventRes } = await axios1.get(`/api/map_list`, {
           params: {
@@ -1335,22 +1382,32 @@ export default function Index() {
             offset: 9999999,
             cid: authState?.AuthData?.user_id ?? undefined,
             city_list: selectedData?.name,
-            occurence_from: moment().startOf('months').format('YYYY-MM-DD'),
-            occurence_to: moment().endOf('months').format('YYYY-MM-DD'),
-
-
-          }
-        })
-        eventResponse = eventRes
-        const formattedLatLng = eventResponse && eventResponse.map(el => ({ lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) }))
+            occurence_from: moment().startOf("months").format("YYYY-MM-DD"),
+            occurence_to: moment().endOf("months").format("YYYY-MM-DD"),
+          },
+        });
+        eventResponse = eventRes;
+        const formattedLatLng =
+          eventResponse &&
+          eventResponse.map((el) => ({
+            lat: Number(el?.GPSLAT),
+            lng: Number(el?.GPSLNG),
+          }));
 
         if (selectedData?.city_coordinates) {
-          const selectedCityPolygon = selectedData?.city_coordinates
+          const selectedCityPolygon = selectedData?.city_coordinates;
 
           let coordArr = [];
           if (selectedCityPolygon) {
-            let coordinates = selectedCityPolygon.geojson?.type === "MultiPolygon" ? selectedCityPolygon.geojson?.coordinates[0][0] : selectedCityPolygon.geojson?.coordinates[0] ?? [];
-            console.log('selectedCityPolygon', selectedCityPolygon, coordinates)
+            let coordinates =
+              selectedCityPolygon.geojson?.type === "MultiPolygon"
+                ? selectedCityPolygon.geojson?.coordinates[0][0]
+                : selectedCityPolygon.geojson?.coordinates[0] ?? [];
+            console.log(
+              "selectedCityPolygon",
+              selectedCityPolygon,
+              coordinates
+            );
 
             if (selectedCityPolygon.geojson) {
               if (!!coordinates.length) {
@@ -1361,204 +1418,180 @@ export default function Index() {
             } else {
               coordArr = selectedCityPolygon.CITY_POLYGON;
             }
-
           }
-          setPolygon(coordArr)
-
-
+          setPolygon(coordArr);
         } else {
-          setPolygon([])
-          setRadiusCircle(selectedData?.geofence_radius ?? 1000)
-
+          setPolygon([]);
+          setRadiusCircle(selectedData?.geofence_radius ?? 1000);
         }
 
         if (eventResponse.length && formattedLatLng) {
-          setAllMarkers(formattedLatLng)
-
+          setAllMarkers(formattedLatLng);
         } else {
-          setAllMarkers([])
-
+          setAllMarkers([]);
         }
-
-      }
-      catch {
-        setAllMarkers([])
-
-
+      } catch {
+        setAllMarkers([]);
       }
 
       try {
         const { data } = await axios3.get(`container/allContainers/`, {
           params: {
-            ...filterQueryForDjango(selectedData?.type, selectedData?.id, 0, 99999)
-          }
-        })
-        const finalContainer =
-          data?.results?.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`)
+            ...filterQueryForDjango(
+              selectedData?.type,
+              selectedData?.id,
+              0,
+              99999
+            ),
+          },
+        });
+        const finalContainer = data?.results
+          ?.map((elem) => elem?.container_id)
+          .reduce((f, s) => `${f}','${s}`);
 
-
-        const [containerSensorResponse,] = await Promise.all([
+        const [containerSensorResponse] = await Promise.all([
           axios1.get(`/api/container/latest_container_details`, {
             params: {
-              imei: finalContainer ? "'" + finalContainer + "'" : undefined
-            }
+              imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+            },
+          }),
+        ]);
+        let containerSensorData = containerSensorResponse?.data ?? [];
+        setContainersList(
+          data.results?.map((elem) => {
+            const selected = containerSensorData.find(
+              (el) => el?.CONTAINER_ID === elem?.container_id
+            );
+            return {
+              ...elem,
+              ...selected,
+              name: elem?.sensor_id,
+              show: true,
+            };
           })
-
-        ])
-        let containerSensorData = containerSensorResponse?.data ?? []
-        setContainersList(data.results?.map(elem => {
-          const selected = containerSensorData.find(el => el?.CONTAINER_ID === elem?.container_id)
-          return {
-            ...elem, ...selected,
-            name: elem?.sensor_id,
-            show: true
-
-          }
-        }))
-
+        );
       } catch (error) {
-        setContainersList([])
-
-
+        setContainersList([]);
       }
       try {
         const { data } = await axios3.get(`fleet/allVehicles/`, {
           params: {
-            ...filterQueryForDjango(selectedData?.type, selectedData?.id, 0, 99999)
-          }
-        })
+            ...filterQueryForDjango(
+              selectedData?.type,
+              selectedData?.id,
+              0,
+              99999
+            ),
+          },
+        });
 
-
-        setNewVechiles(data?.results?.map(el => {
-          return {
-            ...el,
-            name: el?.vehicle_name,
-            show: true,
-
-          }
-        }))
-
-
+        setNewVechiles(
+          data?.results?.map((el) => {
+            return {
+              ...el,
+              name: el?.vehicle_name,
+              show: true,
+            };
+          })
+        );
       } catch (error) {
-        setNewVechiles([])
-
-
+        setNewVechiles([]);
       }
 
       setCenter({
-        lat: Number(selectedData?.lat) ?? '',
-        lng: Number(selectedData?.lng) ?? '',
-      })
+        lat: Number(selectedData?.lat) ?? "",
+        lng: Number(selectedData?.lng) ?? "",
+      });
       setMapSelectedCity({
         name: selectedData?.name,
-        lat: Number(selectedData?.lat) ?? '',
-        lng: Number(selectedData?.lng) ?? '',
-      })
+        lat: Number(selectedData?.lat) ?? "",
+        lng: Number(selectedData?.lng) ?? "",
+      });
       if (selectedData?.geofence_radius) {
         setSearchMode({
           name: selectedData?.name,
-          lat: Number(selectedData?.lat) ?? '',
-          lng: Number(selectedData?.lng) ?? '',
-        })
+          lat: Number(selectedData?.lat) ?? "",
+          lng: Number(selectedData?.lng) ?? "",
+        });
       } else {
-        setSearchMode(true)
+        setSearchMode(true);
       }
 
-      setMapLoading(false)
+      setMapLoading(false);
       setZoom(12);
-
-
     } catch {
-      setMapLoading(false)
+      setMapLoading(false);
       setZoom(12);
-
     }
   };
 
   const handleClickContainer = (id) => {
-    setSelectedContainer(id)
-  }
+    setSelectedContainer(id);
+  };
 
-  const { workplanList } = useSelector((state) => state.workplanReducer)
-
+  const { workplanList } = useSelector((state) => state.workplanReducer);
 
   const handleSaveExecuteNow = async (container, workplan) => {
-
     try {
-
       const { data } = await axios1.put(`/api/work_plan/${workplan?.id}`, {
         container_id: workplan?.container_id + `,${container}`,
-
-      })
-      dispatch(saveWorkplanSuccess({ ...data, edit: true }))
-      const { data: exeucteData } = await axios1.get(`/api/work_plan/execute_work_plan_now/${workplan?.id}`);
-      dispatch(executeWorkplanSuccess(data))
-      toast.success(
-        'Workplan executed successfully'
-      )
-
+      });
+      dispatch(saveWorkplanSuccess({ ...data, edit: true }));
+      const { data: exeucteData } = await axios1.get(
+        `/api/work_plan/execute_work_plan_now/${workplan?.id}`
+      );
+      dispatch(executeWorkplanSuccess(data));
+      toast.success("Workplan executed successfully");
     } catch (error) {
-      console.log('error', error)
-      toast.error(
-        'Something went wrong'
-      )
+      console.log("error", error);
+      toast.error("Something went wrong");
     }
-
-  }
+  };
   const handleSaveExecuteNext = async (container, workplan) => {
-
     try {
-
       const { data } = await axios1.put(`/api/work_plan/${workplan?.id}`, {
-        container_id: workplan?.container_id + `,${container}`
-      })
-      dispatch(saveWorkplanSuccess({ ...data, edit: true }))
+        container_id: workplan?.container_id + `,${container}`,
+      });
+      dispatch(saveWorkplanSuccess({ ...data, edit: true }));
 
-      toast.success(
-        'Workplan updated successfully'
-      )
+      toast.success("Workplan updated successfully");
     } catch (error) {
-      console.log('error', error)
-      toast.error(
-        'Something went wrong'
-      )
+      console.log("error", error);
+      toast.error("Something went wrong");
     }
-
-  }
-  console.log('searchMode', searchMode)
-
+  };
+  console.log("searchMode", searchMode);
 
   React.useEffect(() => {
     if (filterState?.resetMap) {
-      dispatch(setAllFilter({
-        resetMap: false,
-
-      }))
+      dispatch(
+        setAllFilter({
+          resetMap: false,
+        })
+      );
+    } else {
+      handleResetSearchMode();
     }
-    else {
-      handleResetSearchMode()
-    }
-  }, [filterState?.resetMap])
-
+  }, [filterState?.resetMap]);
 
   const handleResetSearchMode = () => {
     setCityMode(true);
     setSelectedMarker(null);
     setSingleVehicleMode(null);
     setSearchMode(null);
-    setMapSelectedCity(null)
-    setZoom(6)
+    setMapSelectedCity(null);
+    setZoom(6);
     setLineCoord([]);
     if (containersData) {
-      setContainersList(containersData?.map(el => {
-
-        return {
-          ...el,
-          name: el?.sensor_id,
-          show: true
-
-        }
-      }))
+      setContainersList(
+        containersData?.map((el) => {
+          return {
+            ...el,
+            name: el?.sensor_id,
+            show: true,
+          };
+        })
+      );
     }
 
     // setContainersList(containerlist?.map(el => {
@@ -1570,14 +1603,14 @@ export default function Index() {
 
     //   }
     // }))
-    dispatch(setAllFilter({ searchValue: 'Israel', searchMode: 'country' }))
-    dispatch(
-      filterDestinationStart()
-    )
-    dispatch(filterStart())
-  }
+    dispatch(setAllFilter({ searchValue: "Israel", searchMode: "country" }));
+    dispatch(filterDestinationStart());
+    dispatch(filterStart());
+  };
 
-  { console.log('newVechiles', newVechiles) }
+  {
+    console.log("newVechiles", newVechiles);
+  }
 
   return (
     <Card>
@@ -1596,16 +1629,14 @@ export default function Index() {
         singleVehicleMode={singleVehicleMode}
         handleVehicleClick={(data) => {
           if (data) {
-            handleVehicleClick(data)
-
+            handleVehicleClick(data);
           } else {
-            setSingleVehicleMode(null)
+            setSingleVehicleMode(null);
             setZoom(10);
             setCenter({
               lat: 32.0879994,
-              lng: 34.7622266
-            })
-
+              lng: 34.7622266,
+            });
           }
         }}
         isLoaded={isLoaded}
@@ -1615,7 +1646,6 @@ export default function Index() {
         containersList={containersList}
         setContainersList={setContainersList}
       />
-
 
       {isLoaded ? (
         <GoogleMap
@@ -1629,123 +1659,168 @@ export default function Index() {
           {mapLoading && (
             <Box
               sx={{
-                position: 'absolute',
+                position: "absolute",
                 inset: 0,
-                background: '#fff',
+                background: "#fff",
                 zIndex: 999,
-                background: 'rgba(0, 0, 0, 0.5)',
-                display: 'flex'
-                , justifyContent: 'center',
-                alignItems: 'center'
+                background: "rgba(0, 0, 0, 0.5)",
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
               }}
             >
               <CircularProgress />
             </Box>
           )}
 
-          {
-            singleVehicleMode ?
-              <>
-                {
-                  lineCoord.length &&
-                  lineCoord?.map(lineCord => (
-                    <>
-                      {lineCord?.lineCoord.map(data => (
-                        <Polyline
-                          path={data}
-                          geodesic={false}
-                          options={{
-                            strokeColor: '#7854C2',
-                            strokeOpacity: 1,
-                            strokeWeight: 7,
-                          }}
-                        />
-                      ))}
-                      {lineCord?.markers.map((mark, i) => (
-                        <CustomMarker
-                          key={mark['EVENT_ID']}
-                          lat={mark?.lat}
-                          lng={mark?.lng}
-                          onClick={onClickMarker}
-                          id={mark['EVENT_ID']}
-                          num={i + 1}
-                          isLast={i + 1 === allMarkers.length}
-                          selectedMarker={selectedMarker}
-                          setSelectedMarker={setSelectedMarker}
-                          mark={mark}
-                        />)
-                      )}
-                      {lineCord?.polygon &&
-                        (
-                          <Polygon
-                            paths={lineCord?.polygon}
-                            options={{
-                              fillColor: '#E4E3E1',
-                              strokeColor: '#228B22',
-                              strokeWeight: 1
-                            }}
-                          />
-                        )
-
-                      }
-                    </>
-                  ))
-
-                }
-                {
-                  newVechiles &&
-                  newVechiles?.filter(el => el?.latitude && el?.show).map((mark) => {
+          {singleVehicleMode ? (
+            <>
+              {lineCoord.length &&
+                lineCoord?.map((lineCord) => (
+                  <>
+                    {lineCord?.lineCoord.map((data) => (
+                      <Polyline
+                        path={data}
+                        geodesic={false}
+                        options={{
+                          strokeColor: "#7854C2",
+                          strokeOpacity: 1,
+                          strokeWeight: 7,
+                        }}
+                      />
+                    ))}
+                    {lineCord?.markers.map((mark, i) => (
+                      <CustomMarker
+                        key={mark["EVENT_ID"]}
+                        lat={mark?.lat}
+                        lng={mark?.lng}
+                        onClick={onClickMarker}
+                        id={mark["EVENT_ID"]}
+                        num={i + 1}
+                        isLast={i + 1 === allMarkers.length}
+                        selectedMarker={selectedMarker}
+                        setSelectedMarker={setSelectedMarker}
+                        mark={mark}
+                      />
+                    ))}
+                    {lineCord?.polygon && (
+                      <Polygon
+                        paths={lineCord?.polygon}
+                        options={{
+                          fillColor: "#E4E3E1",
+                          strokeColor: "#228B22",
+                          strokeWeight: 1,
+                        }}
+                      />
+                    )}
+                  </>
+                ))}
+              {newVechiles &&
+                newVechiles
+                  ?.filter((el) => el?.latitude && el?.show)
+                  .map((mark) => {
                     return (
                       <VechileMarker
                         lat={mark?.latitude}
                         lng={mark?.longitude}
                         data={mark}
                         handleClick={(name) => {
-                          handleVehicleClick(name)
+                          handleVehicleClick(name);
                         }}
                         singleVehicleMode={singleVehicleMode}
                         setSingleVehicleMode={setSingleVehicleMode}
                       />
                     );
-                  })
-                }
+                  })}
+            </>
+          ) : searchMode ? (
+            <>
+              {allMarkers &&
+                allMarkers.map((mark, i) => (
+                  <CustomMarker1
+                    key={mark["EVENT_ID"]}
+                    lat={mark?.lat}
+                    lng={mark?.lng}
+                  />
+                ))}
+              {searchMode?.lat && (
+                <Circle center={searchMode} radius={radiusCircle} />
+              )}
 
-              </>
-              :
-              searchMode ?
-                <>
-                  {allMarkers && allMarkers.map(
-                    (mark, i) => (
-                      <CustomMarker1
-                        key={mark['EVENT_ID']}
-                        lat={mark?.lat}
-                        lng={mark?.lng}
-
+              {polygons && (
+                <Polygon
+                  paths={polygons}
+                  options={{
+                    fillColor: "#E4E3E1",
+                    strokeColor: "#228B22",
+                    strokeWeight: 1,
+                  }}
+                />
+              )}
+              {containersList &&
+                containersList
+                  ?.filter((el) => el?.show)
+                  .map((mark) => {
+                    return (
+                      <ContainerMarker
+                        lat={mark?.latitude}
+                        lng={mark?.longitude}
+                        data={mark}
+                        handleClickContainer={handleClickContainer}
+                        selectedContainer={selectedContainer}
+                        workplanList={workplanList}
+                        handleSaveExecuteNow={handleSaveExecuteNow}
+                        handleSaveExecuteNext={handleSaveExecuteNext}
                       />
-                    )
-                  )
+                    );
+                  })}
+            </>
+          ) : (
+            <>
+              {vechilesList &&
+                vechilesList
+                  ?.filter((el) => el?.show)
+                  .map((mark) => (
+                    <CityMarker
+                      lat={Number(mark?.lat)}
+                      lng={Number(mark?.lng)}
+                      data={mark}
+                      handleClick={(data) => handleVehicleClick(data?.PLATE_ID)}
+                    />
+                  ))}
 
-                  }
-                  {searchMode?.lat && <Circle center={searchMode} radius={radiusCircle} />}
-
-                  {polygons &&
-                    (
-                      <Polygon
-                        paths={polygons}
-                        options={{
-                          fillColor: '#E4E3E1',
-                          strokeColor: '#228B22',
-                          strokeWeight: 1
+              {newVechiles &&
+                newVechiles
+                  ?.filter((el) => el?.latitude && el?.show && el?.online)
+                  .map((mark) => {
+                    return (
+                      <VechileMarker
+                        lat={mark?.latitude}
+                        lng={mark?.longitude}
+                        data={mark}
+                        handleClick={(name) => {
+                          handleVehicleClick(name);
                         }}
+                        singleVehicleMode={singleVehicleMode}
+                        setSingleVehicleMode={setSingleVehicleMode}
                       />
-                    )
-
-                  }
-                  {containersList &&
-                    containersList?.filter(el => (el?.show)).map((mark) => {
+                    );
+                  })}
+              <MarkerClusterer
+                minimumClusterSize={5}
+                gridSize={80}
+                maxZoom={30}
+                zoomOnClick={true}
+              >
+                {/* Child components, such as markers, info windows, etc. */}
+                {(clusterer) =>
+                  containersList &&
+                  containersList
+                    ?.filter((el) => el?.show)
+                    .map((mark) => {
                       return (
                         <ContainerMarker
-
+                          clusterer={clusterer}
                           lat={mark?.latitude}
                           lng={mark?.longitude}
                           data={mark}
@@ -1756,80 +1831,11 @@ export default function Index() {
                           handleSaveExecuteNext={handleSaveExecuteNext}
                         />
                       );
-                    }
-                    )
-                  }
-
-
-                </>
-                : <>
-
-                  {
-                    vechilesList && vechilesList?.filter(el => el?.show).map(mark => (
-                      <CityMarker
-                        lat={Number(mark?.lat)}
-                        lng={Number(mark?.lng)}
-                        data={mark}
-                        handleClick={(data) => handleVehicleClick(data?.PLATE_ID)}
-                      />
-                    ))
-                  }
-
-                  {
-                    newVechiles &&
-                    newVechiles?.filter(el => el?.latitude && el?.show && el?.online).map((mark) => {
-
-                      return (
-                        <VechileMarker
-                          lat={mark?.latitude}
-                          lng={mark?.longitude}
-                          data={mark}
-                          handleClick={(name) => {
-                            handleVehicleClick(name)
-                          }}
-                          singleVehicleMode={singleVehicleMode}
-                          setSingleVehicleMode={setSingleVehicleMode}
-                        />
-                      );
                     })
-                  }
-                  <MarkerClusterer
-                    minimumClusterSize={5}
-                    gridSize={80}
-                    maxZoom={30}
-                    zoomOnClick={true}
-
-                  >
-
-                    {/* Child components, such as markers, info windows, etc. */}
-                    {
-                      (clusterer) =>
-
-                        containersList &&
-                        containersList?.filter(el => (el?.show)).map((mark) => {
-                          return (
-                            <ContainerMarker
-                              clusterer={clusterer}
-
-                              lat={mark?.latitude}
-                              lng={mark?.longitude}
-                              data={mark}
-                              handleClickContainer={handleClickContainer}
-                              selectedContainer={selectedContainer}
-                              workplanList={workplanList}
-                              handleSaveExecuteNow={handleSaveExecuteNow}
-                              handleSaveExecuteNext={handleSaveExecuteNext}
-                            />
-                          );
-                        })
-                    }
-                  </MarkerClusterer>
-                </>
-
-          }
-
-
-
+                }
+              </MarkerClusterer>
+            </>
+          )}
         </GoogleMap>
       ) : (
         <Box sx={{ height: 400 }}></Box>
@@ -1837,5 +1843,3 @@ export default function Index() {
     </Card>
   );
 }
-
-

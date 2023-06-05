@@ -8,10 +8,19 @@ import { persistStore } from "redux-persist";
 import { ThemeProvider } from "@mui/system";
 import { appTheme } from "./styles/theme";
 
+import useWebSocket from 'react-use-websocket';
+
 
 let persistor = persistStore(store);
 
 function App() {
+  useWebSocket(process.env.VITE_WS_URL, {
+    onOpen: () => {
+      console.log('WebSocket connection established.');
+    }
+  });
+
+  
   return (
     <Provider store={store}>
       <PersistGate persistor={persistor} loading={<>Loading...</>}>
