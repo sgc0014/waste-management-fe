@@ -14,7 +14,8 @@ ENV REACT_APP_SERVER_URL=https://qa-mgmt.projaix.com/
 ENV REACT_APP_BASE_API_URL=https://qa-mgmt.projaix.com/api/
 ENV REACT_APP_FILE_URL=https://qa-mgmt.projaix.com
 ENV NEW_BACKEND_URL=https://bi.projaix.com/
-ENV REACT_APP_DWH=https://dwh-qa.projaix.com/
+ENV REACT_APP_DWH=https://dwh-pre-qa.projaix.com/
+ENV REACT_APP_WS_URL=wss://dwh-pre-qa.projaix.com/ws/flespi
 
 RUN npm run build
 

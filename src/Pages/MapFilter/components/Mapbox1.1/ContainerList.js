@@ -17,6 +17,7 @@ import Stack from '@mui/material/Stack';
 import Detail from '../../../../Components/ContainerDetail';
 import moment from 'moment';
 import FilterHeader from './FilterHeader';
+import CustomCheckbox from '@/Components/CustomCheckbox';
 
 
 export default function VehicleList({
@@ -89,10 +90,10 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
   return (
     <Box>
       <Detail openDialog={openDialog} setOpenDialog={setOpenDialog} noBtn={true} />
-      <Box display={'flex'} alignItems={'center'} justifyContent={'space-around'} pt={'30px'} >
+      <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} pt={'30px'} >
         <TextField
           sx={{
-            maxWidth: "160px", mr: '10px',
+            maxWidth: "241px", mr: '10px', width: '50%'
 
           }}
           value={search}
@@ -104,48 +105,74 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
             startAdornment: <InputAdornment position="start"><Search /></InputAdornment>,
             style: {
               height: "35px",
+              borderRadius: '7px'
             },
           }}
 
         />
-        <FormGroup>
-          <FormControlLabel control={<StyledCheckbox checked={type === 'All'} onChange={() => { handleChangeType('All') }} />} label={
-            <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }} >ALL</Typography>
+        <Box display={'flex'} alignItems={'center'} justifyContent={'space-around'}>
 
-          } />
-        </FormGroup>
-        <FormGroup>
-          <FormControlLabel control={<StyledCheckbox checked={type === 'online'} onChange={() => { handleChangeType('online') }} />} label={
-            <Box display={'flex'} gap={'2px'} alignItems={'center'}>
-              <img src={onlineContainer} alt="logo-img" />
-              <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
-                ONLINE</Typography>
-            </Box>
+          <FormGroup>
+            <FormControlLabel control={<CustomCheckbox checked={type === 'All'} onChange={() => { handleChangeType('All') }} />} label={
+              <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }} >ALL</Typography>
+
+            } />
+          </FormGroup>
+          <FormGroup>
+            <FormControlLabel control={<CustomCheckbox checked={type === 'online'} onChange={() => { handleChangeType('online') }} />} label={
+              <Box display={'flex'} gap={'2px'} alignItems={'center'}>
+                <img src={onlineContainer} alt="logo-img" />
+                <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
+                  ONLINE</Typography>
+              </Box>
 
 
-          } />
-        </FormGroup>
-        <FormGroup>
-          <FormControlLabel control={<StyledCheckbox color={'success'} checked={type === 'offline'} onChange={() => {
-            handleChangeType('offline')
-          }} />} label={
-            <Box display={'flex'} gap={'2px'} alignItems={'center'}>
-              <img src={offlineContainer} alt="logo-img" />
-              <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
-                OFFLINE</Typography>
-            </Box>
-          } />
-        </FormGroup>
+            } />
+          </FormGroup>
+          <FormGroup>
+            <FormControlLabel control={<CustomCheckbox color={'success'} checked={type === 'offline'} onChange={() => {
+              handleChangeType('offline')
+            }} />} label={
+              <Box display={'flex'} gap={'2px'} alignItems={'center'}>
+                <img src={offlineContainer} alt="logo-img" />
+                <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
+                  OFFLINE</Typography>
+              </Box>
+            } />
+          </FormGroup>
+        </Box>
+
+
       </Box>
       <Box maxHeight={'70vh'} sx={{ overflowX: 'auto' }}>
         <Table>
           <TableHead>
             <TableRow>
-              <TableCell sortDirection={'asc'}>Container Id</TableCell>
-              <TableCell sortDirection={'asc'}>Sensor Id</TableCell>
-              <TableCell align="left">Location</TableCell>
-              <TableCell align="left">Fulless</TableCell>
-              <TableCell align="left">Last serviced time</TableCell>
+              <TableCell sortDirection={'asc'}>
+                <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
+                  Container Id
+                </Typography>
+              </TableCell>
+              <TableCell sortDirection={'asc'}>
+                <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
+                  Sensor Id
+                </Typography>
+              </TableCell>
+              <TableCell align="left">
+                <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
+                  Location
+                </Typography>
+              </TableCell>
+              <TableCell align="left">
+                <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
+                  Fulless
+                </Typography>
+              </TableCell>
+              <TableCell align="left">
+                <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
+                  Last serviced time
+                </Typography>
+              </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
