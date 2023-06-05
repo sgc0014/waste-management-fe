@@ -21,6 +21,9 @@ import { useDispatch, useSelector } from 'react-redux'
 
 import _, { debounce, groupBy } from 'lodash'
 import mapFilterSvg from '../../../../assets/images/mapFilter.svg'
+import containerFilter from '../../../../assets/images/containerFilter.svg';
+import workplanFilter from '../../../../assets/images/workplanFilter.svg';
+import dumpTruck from '../../../../assets/images/dump-truck.svg';
 
 import '../custom.css'
 
@@ -114,6 +117,17 @@ function Header({
 
             />
             <WorkplanFilter
+              newVechiles={newVechiles}
+              setNewVechiles={setNewVechiles}
+              setVechilesList={setVechilesList}
+              vechilesList={vechilesList}
+              isLoaded={isLoaded}
+              containersList={containersList}
+              setContainersList={setContainersList}
+
+
+            />
+            <TruckWeight
               newVechiles={newVechiles}
               setNewVechiles={setNewVechiles}
               setVechilesList={setVechilesList}
@@ -953,7 +967,7 @@ export const ContainerFilter = ({
       >
         <Box display={'flex'} gap={'5px'} alignItems={'center'}>
           <IconButton disableRipple onClick={handleClick}>
-            <img src={mapFilterSvg} alt={'map'} />
+            <img src={containerFilter} alt={'map'} />
           </IconButton>
           <Typography
             onClick={handleClick}
@@ -1205,7 +1219,259 @@ export const WorkplanFilter = ({
       >
         <Box display={'flex'} gap={'5px'} alignItems={'center'}>
           <IconButton disableRipple onClick={handleClick}>
-            <img src={mapFilterSvg} alt={'map'} />
+            <img src={workplanFilter} alt={'map'} />
+          </IconButton>
+          <Typography
+            onClick={handleClick}
+            whiteSpace={'pre'}
+            variant='body2'
+            color='grey.main'
+          >
+            Workplan
+          </Typography>
+        </Box>
+
+        <Drawer
+          anchor={'right'}
+          open={open}
+          onClose={() => handleCloseFilter()}
+          onOpen={() => handleClick()}
+          ModalProps={{
+            slots: { backdrop: 'div' },
+            slotProps: {
+              root: {
+                //override the fixed position + the size of backdrop
+                style: {
+                  position: 'absolute',
+                  top: 'unset',
+                  bottom: 'unset',
+                  left: 'unset',
+                  right: 'unset'
+                }
+              }
+            }
+          }}
+        >
+          <Box width={'464px'} p={2}>
+            <Box
+              display={'flex'}
+              alignItems={'center'}
+              justifyContent={'space-between'}
+            >
+              <Typography>Workplan List</Typography>
+              <IconButton onClick={handleCloseFilter}>
+                <Close fontSize='small' sx={{ fill: '#000' }} />
+              </IconButton>
+            </Box>
+            <Divider />
+            <Box>
+              <WorkplanList
+                newVechiles={newVechiles}
+                setNewVechiles={setNewVechiles}
+                setVechilesList={setVechilesList}
+                vechilesList={vechilesList}
+                containersList={containersList}
+                setContainersList={setContainersList}
+              />
+            </Box>
+          </Box>
+        </Drawer>
+      </Box>
+    </ClickAwayListener>
+  )
+}
+export const TruckWeight = ({
+  newVechiles,
+  setNewVechiles,
+  setVechilesList,
+  vechilesList,
+  isLoaded,
+  containersList,
+  setContainersList
+}) => {
+  const dispatch = useDispatch()
+  const {
+    selectedCity,
+
+  } = useSelector(state => state.mapReducer)
+
+  useEffect(() => {
+    dispatch(onFetchWorkplanStart())
+    dispatch(onFetchContainerStart())
+    dispatch(onFetchVehicleStart())
+  }, [])
+
+  const [open, setOpen] = useState(null)
+  const [selectedStateCity, setStateSelectedCity] = useState([])
+  const [selectedStateVechile, setSelectedStateVechile] = useState([])
+  const [personName, setPersonName] = useState([])
+  const [mapSearch, setMapSearch] = useState('')
+
+  useEffect(() => {
+    if (selectedCity) {
+      setStateSelectedCity(selectedCity)
+    } else {
+      setStateSelectedCity(selectedStateCity)
+    }
+  }, [selectedCity])
+
+  const handleClick = event => {
+    setOpen(prev => !prev)
+  }
+
+
+  const handleCloseFilter = event => {
+    if (event && event?.target?.localName === 'body') {
+      return
+    }
+    setOpen(null)
+  }
+
+  const [value, setValue] = useState(0)
+
+  const handleChangeTab = (event, newValue) => {
+    setValue(newValue)
+  }
+
+  const [anchorEl, setAnchorEl] = useState(null)
+  const [mapSearchType, setMapSearchType] = useState('All')
+
+  const handleClickSetting = event => {
+    setAnchorEl(anchorEl ? null : event.currentTarget)
+  }
+
+  const openSetting = Boolean(anchorEl)
+  const id = openSetting ? 'simple-popper' : undefined
+
+  const searchSetting = [
+    { name: 'All', selected: true },
+    { name: 'City', selected: false },
+    { name: 'Address', selected: false },
+    { name: 'Zone', selected: false },
+    { name: 'Location', selected: false },
+    { name: 'Vehicle', selected: false },
+    { name: 'Container', selected: false }
+  ]
+
+  const [checked, setChecked] = useState(false)
+
+  const handleChangeCollapse = () => {
+    setChecked(prev => !prev)
+  }
+
+  const [allList, setAllList] = useState([])
+
+
+  const [filteredList, setFilteredList] = useState([])
+  const [groubByData, setGroubByData] = useState([])
+
+  useEffect(() => {
+    if (mapSearch && allList) {
+      const data = allList?.filter(el =>
+        mapSearchType === 'All'
+          ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+          : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
+          el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+      )
+
+      var debounce_fun = _.debounce(function () {
+        setFilteredList(data)
+        setGroubByData(groupBy(filteredList, 'type'))
+      }, 2000)
+
+      debounce_fun()
+    }
+  }, [mapSearch, allList])
+
+  // useEffect(() => {
+  //   if (!!filteredList.length) {
+  //     const latLngValue = filteredList.filter(el => el?.lat && el?.lng) ?? []
+
+  //     handleGetCity(latLngValue)
+  //   } else {
+  //     handleGetCity()
+  //   }
+  // }, [filteredList])
+
+  const [placeValue, setPlaceValue] = useState(null)
+  const [inputValue, setInputValue] = useState('')
+  const [options, setOptions] = useState([])
+  const loaded = useRef(false)
+
+  loaded.current = isLoaded
+
+  const { loading } = useSelector(state => state.mapReducer)
+
+  useEffect(() => {
+    //reset input value after filter
+    if (!loading) {
+      setPlaceValue(null)
+    }
+  }, [loading])
+
+  const fetch = useMemo(
+    () =>
+      debounce((request, callback) => {
+        autocompleteService.current.getPlacePredictions(request, callback)
+      }, 400),
+    []
+  )
+
+  useEffect(() => {
+    let active = true
+    if (!autocompleteService.current && window.google) {
+      autocompleteService.current =
+        new window.google.maps.places.AutocompleteService()
+    }
+    if (!autocompleteService.current) {
+      return undefined
+    }
+
+    if (mapSearch === '') {
+      setOptions(value ? [value] : [])
+      return undefined
+    }
+
+    fetch(
+      { input: mapSearch, componentRestrictions: { country: 'IL' } },
+      results => {
+        if (active) {
+          let newOptions = []
+
+          if (value) {
+            newOptions = [value]
+          }
+
+          if (results) {
+            newOptions = [...newOptions, ...results]
+          }
+
+          setOptions(newOptions)
+        }
+      }
+    )
+
+    return () => {
+      active = false
+    }
+  }, [value, mapSearch, fetch])
+
+
+  return (
+    <ClickAwayListener onClickAway={handleCloseFilter}>
+      <Box
+        width={'34px'}
+        height={'34px'}
+        borderRadius={'6.14px'}
+        sx={{
+          border: theme =>
+            open ? `1px solid ${theme.palette.success.main}` : 'none'
+        }}
+        bgcolor={'grey2.main'}
+      >
+        <Box display={'flex'} gap={'5px'} alignItems={'center'}>
+          <IconButton disableRipple onClick={handleClick}>
+            <img src={dumpTruck} alt={'map'} />
           </IconButton>
           <Typography
             onClick={handleClick}
