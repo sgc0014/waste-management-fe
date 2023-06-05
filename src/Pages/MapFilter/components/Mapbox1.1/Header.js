@@ -43,6 +43,7 @@ import VehicleList from './VehicleList'
 
 import { onFetchContainerStart, onFetchVehicleStart, onFetchWorkplanStart } from '../../../../Redux/Action/mapAction'
 import ContainerRoute from './ContainerRoute'
+import TruckWeightTab from './TruckWeight'
 import VehicleRoute from './VehicleRoute'
 import WorkplanList from './WorkplanList'
 
@@ -447,13 +448,18 @@ export const MapFilter = ({
         }}
         width={'34px'}
         height={'34px'}
-        borderRadius={'6.14px'}
-        bgcolor={'grey2.main'}
       >
         <Box display={'flex'} gap={'5px'} alignItems={'center'}>
-          <IconButton disableRipple onClick={handleClick}>
-            <img src={mapFilterSvg} alt={'map'} />
-          </IconButton>
+          <Box
+            bgcolor={'grey2.main'}
+            borderRadius={'6.14px'}
+
+          >
+            <IconButton disableRipple onClick={handleClick}>
+              <img src={mapFilterSvg} alt={'map'} />
+            </IconButton>
+          </Box>
+
           <Typography
             onClick={handleClick}
             whiteSpace={'pre'}
@@ -484,7 +490,7 @@ export const MapFilter = ({
             }
           }}
         >
-          <Box width={'585px'} p={2}>
+          <Box width={'510px'} p={2}>
             <Box
               display={'flex'}
               alignItems={'center'}
@@ -545,6 +551,16 @@ export const MapFilter = ({
                       fontSize={'13px'}
                     >
                       Container Route{' '}
+                    </Typography>
+                  }
+                />
+                <StyledTab
+                  label={
+                    <Typography
+                      textTransform={'capitalize'}
+                      fontSize={'13px'}
+                    >
+                      Truck Weight{' '}
                     </Typography>
                   }
                 />
@@ -756,6 +772,12 @@ export const MapFilter = ({
                   setContainersList={setContainersList}
                 />
               </TabPanel>
+              <TabPanel value={value} index={4}>
+                <TruckWeightTab
+                  containersList={containersList}
+                  setContainersList={setContainersList}
+                />
+              </TabPanel>
             </Box>
           </Box>
         </Drawer>
@@ -963,12 +985,19 @@ export const ContainerFilter = ({
           border: theme =>
             open ? `1px solid ${theme.palette.success.main}` : 'none'
         }}
-        bgcolor={'grey2.main'}
+
       >
         <Box display={'flex'} gap={'5px'} alignItems={'center'}>
-          <IconButton disableRipple onClick={handleClick}>
-            <img src={containerFilter} alt={'map'} />
-          </IconButton>
+          <Box
+            bgcolor={'grey2.main'}
+            borderRadius={'6.14px'}
+
+          >
+            <IconButton disableRipple onClick={handleClick}>
+              <img src={containerFilter} alt={'map'} />
+            </IconButton>
+          </Box>
+
           <Typography
             onClick={handleClick}
             whiteSpace={'pre'}
@@ -1215,12 +1244,20 @@ export const WorkplanFilter = ({
           border: theme =>
             open ? `1px solid ${theme.palette.success.main}` : 'none'
         }}
-        bgcolor={'grey2.main'}
+
       >
         <Box display={'flex'} gap={'5px'} alignItems={'center'}>
-          <IconButton disableRipple onClick={handleClick}>
-            <img src={workplanFilter} alt={'map'} />
-          </IconButton>
+          <Box
+            bgcolor={'grey2.main'}
+            borderRadius={'6.14px'}
+
+          >
+            <IconButton disableRipple onClick={handleClick}>
+              <img src={workplanFilter} alt={'map'} />
+            </IconButton>
+          </Box>
+
+
           <Typography
             onClick={handleClick}
             whiteSpace={'pre'}
@@ -1467,12 +1504,20 @@ export const TruckWeight = ({
           border: theme =>
             open ? `1px solid ${theme.palette.success.main}` : 'none'
         }}
-        bgcolor={'grey2.main'}
+
       >
         <Box display={'flex'} gap={'5px'} alignItems={'center'}>
-          <IconButton disableRipple onClick={handleClick}>
-            <img src={dumpTruck} alt={'map'} />
-          </IconButton>
+          <Box
+            bgcolor={'grey2.main'}
+            borderRadius={'6.14px'}
+
+          >
+            <IconButton disableRipple onClick={handleClick}>
+              <img src={dumpTruck} alt={'map'} />
+            </IconButton>
+          </Box>
+
+
           <Typography
             onClick={handleClick}
             whiteSpace={'pre'}

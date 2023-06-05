@@ -87,11 +87,11 @@ function EditWorkplan({
     if (selectedWorkplan && name !== selectedWorkplan?.name) {
       const finalDayWeekMonth =
         selectedWorkplan?.day_week_month &&
-        !!selectedWorkplan?.day_week_month.length
+          !!selectedWorkplan?.day_week_month.length
           ? JSON.parse(selectedWorkplan?.day_week_month).map((el) => {
-              // "'Sunday'" => 'Sunday'
-              return el.replace(/^'|'$/g, "");
-            })
+            // "'Sunday'" => 'Sunday'
+            return el.replace(/^'|'$/g, "");
+          })
           : [];
       dispatch(
         setWorkplanAllFilter({
@@ -165,15 +165,15 @@ function EditWorkplan({
           driversData: selectedWorkplan?.drivers,
           custom_full_alarm:
             selectedWorkplan?.custom_full_alarm &&
-            selectedWorkplan?.custom_full_alarm
+              selectedWorkplan?.custom_full_alarm
               ? Number(selectedWorkplan?.custom_full_alarm)
               : null,
           container_alarm:
             (selectedWorkplan?.container_alarm
               ? selectedWorkplan?.container_alarm.split(",").map((el) => {
-                  //" 'test' " ==> 'test'
-                  return el.replace(/^'|'$/g, "");
-                })
+                //" 'test' " ==> 'test'
+                return el.replace(/^'|'$/g, "");
+              })
               : ["FULL_ALARM"]) ?? "Offline",
         })
       );
@@ -317,18 +317,18 @@ function EditWorkplan({
     if (is_active === "driver") {
       return drivers
         ? drivers
-            .map((el) => {
-              return `${el?.first_name} ${el?.last_name}`;
-            })
-            .join(", ")
+          .map((el) => {
+            return `${el?.first_name} ${el?.last_name}`;
+          })
+          .join(", ")
         : "Not Assigned currently.";
     }
     return vehicles && vehicles.length
       ? vehicles
-          .map((el) => {
-            return `${el?.licence_plate ?? el}`;
-          })
-          .join(", ")
+        .map((el) => {
+          return `${el?.licence_plate ?? el}`;
+        })
+        .join(", ")
       : "Not Assigned currently.";
   };
   const getActive = () => {
@@ -438,8 +438,8 @@ function EditWorkplan({
                 value={
                   selectedWorkplan?.last_schedule_date
                     ? moment(selectedWorkplan?.last_schedule_date).format(
-                        "D MMM YYYY "
-                      )
+                      "D MMM YYYY "
+                    )
                     : "-"
                 }
               />
@@ -449,8 +449,8 @@ function EditWorkplan({
                 value={
                   selectedWorkplan?.next_schedule_date
                     ? moment(selectedWorkplan?.next_schedule_date).format(
-                        "D MMM YYYY "
-                      )
+                      "D MMM YYYY "
+                    )
                     : "-"
                 }
               />
@@ -478,7 +478,7 @@ function EditWorkplan({
 
                 <Execute /> */}
 
-            <Box
+            {!selectedWorkplan && <Box
               sx={{
                 padding: "2rem",
                 border: "1.4px solid lightgrey",
@@ -509,10 +509,14 @@ function EditWorkplan({
                   textTransform: "capitalize",
                   margin: "2rem auto 0 auto",
                 }}
+                onClick={() => {
+                  setActiveTab('when');
+
+                }}
               >
                 Compare Now
               </Button>
-            </Box>
+            </Box>}
           </Box>
         </Box>
       </Grid>
@@ -733,8 +737,8 @@ export const When = () => {
             {repeat === "daily"
               ? "Days"
               : repeat === "weekly"
-              ? "Weeks"
-              : "Months"}
+                ? "Weeks"
+                : "Months"}
           </Box>
           <Box>
             {start_time?.hours}:{start_time?.minutes}:{start_time?.type}
@@ -939,7 +943,7 @@ export const What = () => {
                           "check",
                           e.target.value,
                           Number(e.target.value) <= vechiles.length &&
-                            Number(e.target.value) <= selectedVechile.length
+                          Number(e.target.value) <= selectedVechile.length
                         );
                         if (
                           Number(e.target.value) <= vechiles.length &&
@@ -1063,7 +1067,7 @@ export const What = () => {
                           "check",
                           e.target.value,
                           Number(e.target.value) <= containers.length &&
-                            Number(e.target.value) <= selectedContainers.length
+                          Number(e.target.value) <= selectedContainers.length
                         );
                         if (
                           Number(e.target.value) <= containers.length &&
