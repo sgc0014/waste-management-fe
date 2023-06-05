@@ -5,6 +5,7 @@ import React, { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import pin from '../../../../assets/images/pin.svg'
 import route from '../../../../assets/images/route.svg'
+import pinDrop from '../../../../assets/images/pin.svg'
 import { AdapterMoment } from '../../../../Components/DatePickers/AdapterMoment';
 import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction'
 import FilterHeader from './FilterHeader'
@@ -33,13 +34,13 @@ function VehicleRoute({ newVechiles, setPickDate,
     <Box p={'20px'}>
       <Box>
 
-        <Typography>Vehicle Route Visualization</Typography>
+        <Typography>Vehicle Route</Typography>
         <Box display={'flex'} alignItems={'center'}>
 
         </Box>
         <FilterHeader />
 
-        <Box p={'18px 15px'} display={'flex'} alignItems={'center'}>
+        <Box p={'18px 0'} display={'flex'} alignItems={'center'} justifyContent={'flex-start'}>
 
           <LocalizationProvider dateAdapter={AdapterMoment}>
             <DatePicker
@@ -76,6 +77,48 @@ function VehicleRoute({ newVechiles, setPickDate,
 
             } />
           </FormGroup> */}
+        </Box>
+
+        <Divider />
+
+      </Box>
+      <Divider />
+      <Box sx={{marginTop:"7px"}}>
+
+        <Typography>Vehicle Route Visualization</Typography>
+      
+
+        <Box p={'18px 0'} display={'flex'} alignItems={'center'} justifyContent={'flex-start'}>
+
+        
+        <FormGroup>
+            <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} checked={checked2}
+              onChange={() => setchecked2(!checked2)}
+
+            />} label={
+              <Box display={'flex'} alignItems={'center'} gap={'7px'}>
+                <img src={pinDrop} alt={'route'} />
+                <Typography sx={{ color: 'grey4.main', opacity: !checked2 ? 0.4 : 1 }} fontSize={'13px'}>Pins</Typography>
+
+              </Box>
+
+            } />
+          </FormGroup>
+
+
+          <FormGroup>
+            <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} checked={checked2}
+              onChange={() => setchecked2(!checked2)}
+
+            />} label={
+              <Box display={'flex'} alignItems={'center'} gap={'7px'}>
+                <img src={route} alt={'route'} />
+                <Typography sx={{ color: 'grey4.main', opacity: !checked2 ? 0.4 : 1 }} fontSize={'13px'}>Route</Typography>
+
+              </Box>
+
+            } />
+          </FormGroup>
         </Box>
 
         <Divider />

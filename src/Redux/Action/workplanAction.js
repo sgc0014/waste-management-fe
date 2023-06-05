@@ -1013,8 +1013,8 @@ export const onGetSummaryWorkplan = (page = 1, offset = 0, cb) => async (dispatc
       params: {
         page: page ?? 1,
         offset: 10 ?? 0,
-        occurence_from:  moment(workplanState?.executedData?.EXECUTION_DATE).format('YYYY-MM-DD') ?? moment().format('YYYY-MM-DD'),
-        occurence_to:  moment(workplanState?.executedData?.EXECUTION_DATE).format('YYYY-MM-DD') ?? moment().format('YYYY-MM-DD')
+        occurence_from: moment(workplanState?.executedData?.EXECUTION_DATE).format('YYYY-MM-DD') ?? moment().format('YYYY-MM-DD'),
+        occurence_to: moment(workplanState?.executedData?.EXECUTION_DATE).format('YYYY-MM-DD') ?? moment().format('YYYY-MM-DD')
       }
     });
     dispatch(getSummaryWorkplanSuccess(data));
@@ -1052,8 +1052,9 @@ export const onGetDetailedWorkplan = (page = 1, offset = 0, cb) => async (dispat
       params: {
         page: page ?? 1,
         offset: 10 ?? 0,
-        occurence_from:  moment(workplanState?.executedData?.EXECUTION_DATE).format('YYYY-MM-DD') ?? moment().format('YYYY-MM-DD'),
-        occurence_to:  moment(workplanState?.executedData?.EXECUTION_DATE).format('YYYY-MM-DD') ?? moment().format('YYYY-MM-DD')    }
+        occurence_from: moment(workplanState?.executedData?.EXECUTION_DATE).format('YYYY-MM-DD') ?? moment().format('YYYY-MM-DD'),
+        occurence_to: moment(workplanState?.executedData?.EXECUTION_DATE).format('YYYY-MM-DD') ?? moment().format('YYYY-MM-DD')
+      }
     });
     dispatch(getDetailedWorkplanSuccess(data));
     if (cb) {

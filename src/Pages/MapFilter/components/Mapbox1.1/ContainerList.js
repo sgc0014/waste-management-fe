@@ -22,14 +22,13 @@ import FilterHeader from './FilterHeader';
 export default function VehicleList({
 }) {
 
-  const { container: { total, containerlist: containersList }, } = useSelector((state) => state.mapReducer);
+  const { container: { total, containerlist: containersList }, searchType } = useSelector((state) => state.mapReducer);
 
   const dispatch = useDispatch()
 
   const [expanded, setExpanded] = React.useState(null);
   const [city, setCity] = React.useState(null);
   const [page, setPage] = React.useState(1)
-  const [type, setType] = React.useState('All');
   const [search, setSearch] = React.useState('')
 
 
@@ -41,7 +40,9 @@ export default function VehicleList({
 
 
   const handleFilter = (searchValue) => {
-    dispatch(onFetchContainerStart(searchValue, page, (page - 1) * 10, type))
+    dispatch(onFetchContainerStart(searchValue, page, (page - 1) * 10, searchType))
+
+
 
   }
 
@@ -49,7 +50,7 @@ export default function VehicleList({
     <div>
       <FilterHeader handleFilter={handleFilter} />
 
-      <VehicleCollapse page={page} setPage={setPage} city={city} data={containersList} total={total} type={type} setType={setType}
+      <VehicleCollapse page={page} setPage={setPage} city={city} data={containersList} total={total} type={searchType}
         search={search} setSearch={setSearch}
       />
 
@@ -80,8 +81,9 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
   }
 
   const handleChangeType = (newType) => {
+    dispatch(setAllFilter({ searchType: newType }))
+
     dispatch(onFetchContainerStart(city, page, (page - 1) * 10, newType))
-    setType(newType)
 
   }
   return (
@@ -135,7 +137,7 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
           } />
         </FormGroup>
       </Box>
-      <Box maxHeight={'400px'} sx={{ overflowX: 'auto' }}>
+      <Box maxHeight={'70vh'} sx={{ overflowX: 'auto' }}>
         <Table>
           <TableHead>
             <TableRow>
@@ -151,13 +153,13 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
               <TableRow hover onClick={() => handleClickContainer(data)}>
                 <TableCell key={data?.container_id}>
                   <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-                    <img src={data?.online === 'true' ? onlineContainer : offlineContainer} alt="logo-img" />
+                    <img src={data?.is_online ? onlineContainer : offlineContainer} alt="logo-img" />
                     <Typography fontSize={'small'} >{data?.container_id ?? ''}</Typography>
                   </Box>
                 </TableCell>
                 <TableCell key={data?.sensor_id}>
                   <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-                    <img src={data?.online === 'true' ? onlineContainer : offlineContainer} alt="logo-img" />
+                    <img src={data?.is_online ? onlineContainer : offlineContainer} alt="logo-img" />
                     <Typography fontSize={'small'} >{data?.sensor_id ?? ''}</Typography>
                   </Box>
                 </TableCell>
@@ -178,11 +180,11 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
           </TableBody>
         </Table>
       </Box>
-      <Box display={'flex'} justifyContent={'center'} p={'20px 0'} margin={'0 auto'}>
+      {/* <Box display={'flex'} justifyContent={'center'} p={'20px 0'} margin={'0 auto'}>
 
         <Pagination onChange={handlePagination} size={'small'} count={Math.ceil(total / 10)} variant="outlined" color="primary" />
 
-      </Box>
+      </Box> */}
     </Box>)
 }
 

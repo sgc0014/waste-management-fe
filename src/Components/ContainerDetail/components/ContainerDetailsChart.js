@@ -1,26 +1,26 @@
-import FusionCharts from "fusioncharts";
-import TimeSeries from "fusioncharts/fusioncharts.timeseries";
-import ReactFC from "react-fusioncharts";
+import TimeSeries from "fusioncharts/viz/timeseries";
+import FusionCharts from 'fusioncharts/core';
+import ReactFC from 'react-fusioncharts';
+import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
 
-import charts from "fusioncharts/fusioncharts.charts";
-import ReactFusioncharts from "react-fusioncharts";
 import { useSelector } from "react-redux";
 import { useEffect } from "react";
 
+
 // Resolves charts dependancy
-charts(FusionCharts);
-ReactFC.fcRoot(FusionCharts, TimeSeries);
+// charts(FusionCharts);
+ReactFC.fcRoot(FusionCharts, TimeSeries, FusionTheme);
 
 
 
 
 export const ContainerDetailsChart = () => {
   const { graphData } = useSelector(state => state.mapReducer)
+
+  const finalValue = graphData && !!graphData.length ? graphData.map(el => ({ label: el?.LABEL, value: el?.VALUE })) : []
   const dataSource = {
     chart: {
-      legend: {
-        enabled: "0"
-      },
+      
       theme: 'fusion',
       caption: '',
       subCaption: '',
@@ -73,19 +73,31 @@ export const ContainerDetailsChart = () => {
       canvasTopMargin: '30',
       canvasBottomMargin: '30',
     },
-    data: graphData ? graphData : [],
+    data: [["01-Feb-11", 8866], ["02-Feb-11", 2174]] ?? [],
   };
-  console.log(graphData)
+  console.log('graphData', finalValue)
   return (
     <>
+      {finalValue &&
+        <div key={finalValue && finalValue.length}>
 
-      <ReactFusioncharts
+          <ReactFC
+            type="timeseries"
+            width="360"
+            height="100%"
+            dataFormat="JSON"
+            dataSource={dataSource}
+          />
+        </div>
+      }
+
+      {/* <ReactFusioncharts
         type="line"
         width="360"
         height="100%"
         dataFormat="JSON"
         dataSource={dataSource && dataSource}
-      />
+      /> */}
     </>
   );
 };
