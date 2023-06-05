@@ -14,7 +14,7 @@ import useWebSocket from 'react-use-websocket';
 let persistor = persistStore(store);
 
 function App() {
-  useWebSocket(process.env.VITE_WS_URL, {
+  useWebSocket(process.env.REACT_APP_WS_URL, {
     onOpen: () => {
       console.log('WebSocket connection established.');
     }

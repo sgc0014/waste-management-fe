@@ -181,8 +181,8 @@ const ContainerMarker = (props) => {
     data?.FULL_ALARM === 1
       ? "#EF0C1A"
       : data?.ACTUAL_VOLUME <= data?.EMPTY_ALARM_THRESHOLD
-      ? "#41C76D"
-      : "#FFC530";
+        ? "#41C76D"
+        : "#FFC530";
 
   console.log("data", data);
 
@@ -349,7 +349,7 @@ const ContainerMarker = (props) => {
                       fontWeight={"400"}
                     >
                       {data?.sensor_id ?? "-"}
-                      {}
+                      { }
                     </StyledTypo2>
                   </StyledTypo2>
                   <Box pt={"10px"} pb={"10px"}>
@@ -647,14 +647,14 @@ export default function Index() {
   } = useSelector((state) => state.mapReducer);
 
   const { readyState, lastJsonMessage, sendMessage } = useWebSocket(
-    process.env.VITE_WS_URL,
+    process.env.REACT_APP_WS_URL,
     {
       share: true,
     }
   );
   console.log("readyState", readyState, lastJsonMessage);
 
-  console.log("VEHICLELIST", vehicleList,gpsIds);
+  console.log("VEHICLELIST", vehicleList, currentLatLng, gpsIds);
 
   React.useEffect(() => {
     if (vehicleList) {
@@ -673,7 +673,7 @@ export default function Index() {
 
     //collecting the gps ids
     if (vehicleList) {
-      let ids = vehicleList?.map((el) => el.gps_id);
+      let ids = vehicleList?.map((el) => el?.gps_id);
       setGpsIds(ids);
     } else {
       setGpsIds([]);
@@ -698,7 +698,7 @@ export default function Index() {
   }, [readyState, gpsIds]);
 
 
-// Getting the current location of the vehicle (id, lat,lng)
+  // Getting the current location of the vehicle (id, lat,lng)
   React.useEffect(() => {
     if (
       readyState === 1 &&
@@ -708,15 +708,15 @@ export default function Index() {
       !!lastJsonMessage?.result.length &&
       !isEmpty(lastJsonMessage?.result[0]?.telemetry)
     ) {
-    setCurrentLatLng(lastJsonMessage?.result.map((el) => ({
+      setCurrentLatLng(lastJsonMessage?.result.map((el) => ({
         id: el?.id,
         latitude: el?.telemetry['position.latitude']?.value,
         longitude: el?.telemetry['position.longitude']?.value
       })));
     }
 
-    },[ lastJsonMessage,
-      readyState, currentLatLng])
+  }, [lastJsonMessage,
+    readyState, currentLatLng])
 
   console.log('CURRENT LOCATION', currentLatLng)
 
@@ -729,7 +729,7 @@ export default function Index() {
             name: el?.PLATE_ID,
             show:
               plate_event.length === 0 ||
-              plate_event.find((data) => data === el)
+                plate_event.find((data) => data === el)
                 ? true
                 : false,
           };
@@ -933,7 +933,7 @@ export default function Index() {
     setZoom(this.getZoom());
   }
 
-  const onClickMarker = (e) => {};
+  const onClickMarker = (e) => { };
   const authState = useSelector((state) => state.authReducer);
   const filterState = useSelector((state) => state.mapReducer);
 
@@ -1791,12 +1791,13 @@ export default function Index() {
 
               {newVechiles &&
                 newVechiles
-                  ?.filter((el) => el?.latitude && el?.show && el?.online)
+                  ?.filter((el) => el?.show && el?.gps_id)
                   .map((mark) => {
+                    const detail = currentLatLng.find(data => data?.id === mark?.gps_id)
                     return (
                       <VechileMarker
-                        lat={mark?.latitude}
-                        lng={mark?.longitude}
+                        lat={detail?.latitude}
+                        lng={detail?.longitude}
                         data={mark}
                         handleClick={(name) => {
                           handleVehicleClick(name);
