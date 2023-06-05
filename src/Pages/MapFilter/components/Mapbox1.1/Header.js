@@ -982,8 +982,7 @@ export const ContainerFilter = ({
         height={'34px'}
         borderRadius={'6.14px'}
         sx={{
-          border: theme =>
-            open ? `1px solid ${theme.palette.success.main}` : 'none'
+          border: 'none'
         }}
 
       >
@@ -1241,8 +1240,7 @@ export const WorkplanFilter = ({
         height={'34px'}
         borderRadius={'6.14px'}
         sx={{
-          border: theme =>
-            open ? `1px solid ${theme.palette.success.main}` : 'none'
+          border: 'none'
         }}
 
       >
@@ -1501,8 +1499,7 @@ export const TruckWeight = ({
         height={'34px'}
         borderRadius={'6.14px'}
         sx={{
-          border: theme =>
-            open ? `1px solid ${theme.palette.success.main}` : 'none'
+          border: 'none'
         }}
 
       >

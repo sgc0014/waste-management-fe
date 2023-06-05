@@ -148,11 +148,31 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
         <Table>
           <TableHead>
             <TableRow>
-              <TableCell sortDirection={'asc'}>Container Id</TableCell>
-              <TableCell sortDirection={'asc'}>Sensor Id</TableCell>
-              <TableCell align="left">Location</TableCell>
-              <TableCell align="left">Fulless</TableCell>
-              <TableCell align="left">Last serviced time</TableCell>
+              <TableCell sortDirection={'asc'}>
+                <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
+                  Container Id
+                </Typography>
+              </TableCell>
+              <TableCell sortDirection={'asc'}>
+                <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
+                  Sensor Id
+                </Typography>
+              </TableCell>
+              <TableCell align="left">
+                <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
+                  Location
+                </Typography>
+              </TableCell>
+              <TableCell align="left">
+                <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
+                  Fulless
+                </Typography>
+              </TableCell>
+              <TableCell align="left">
+                <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
+                  Last serviced time
+                </Typography>
+              </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>

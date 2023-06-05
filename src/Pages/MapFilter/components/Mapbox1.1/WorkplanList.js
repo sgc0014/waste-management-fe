@@ -22,6 +22,7 @@ export default function WorkplanList() {
   const dispatch = useDispatch()
 
   const workplanType = [
+
     { value: 'open', label: 'ACTIVE', color: '#41C76D' },//workplan executed
     { value: 'active', label: 'IN PROGRESS', color: '#3292EB' },//workplan currently in_progress
     { value: 'completed', label: 'INACTIVE', color: '#EF0C1A' },//workplan ended
@@ -133,6 +134,13 @@ const WorkplanListTable = ({ data, city, page, total, type, search, setSearch, w
           }}
 
         />
+        <FormGroup>
+          <FormControlLabel control={<CustomCheckbox checked={type === 'All'} onChange={() => { handleChangeType('All') }} />} label={
+            <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }} >ALL</Typography>
+
+          } />
+        </FormGroup>
+
         {workplanType.map(data => (
           <FormGroup>
             <FormControlLabel control={<CustomCheckbox checked={type === data?.value} onChange={() => {
@@ -153,29 +161,33 @@ const WorkplanListTable = ({ data, city, page, total, type, search, setSearch, w
           </FormGroup>
 
         ))}
-
-        {/* <FormGroup>
-          <FormControlLabel control={<StyledCheckbox color={'success'} checked={type === 'offline'} onChange={() => {
-            setType('offline')
-          }} />} label={
-            <Box display={'flex'} gap={'2px'} alignItems={'center'}>
-              <img src={offlineContainer} alt="logo-img" />
-              <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
-                End</Typography>
-            </Box>
-          } />
-        </FormGroup> */}
       </Box>
-      <Box maxHeight={'700px'} sx={{ overflowX: 'auto' }}>
+      <Box maxHeight={'700px'} sx={{ overflowX: 'auto',mt:'10px' }}>
         <Table>
           <TableHead>
             <TableRow>
-              <TableCell sortDirection={'asc'}>Workplan name</TableCell>
-              <TableCell align="left">Assign To Driver</TableCell>
-              <TableCell align="left">Assign To Vehicle</TableCell>
-              <TableCell align="left">Results</TableCell>
+              <TableCell sortDirection={'asc'}>
+                <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
+                  Workplan name
+                </Typography>
+              </TableCell>
+              <TableCell align="left">
+                <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
+                  Assign To Driver
+                </Typography>
+              </TableCell>
+              <TableCell align="left">
+                <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
+                  Assign To Vehicle
+                </Typography>
+              </TableCell>
+              <TableCell align="left">
+                <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
+                  Results
+                </Typography>
+              </TableCell>
             </TableRow>
-          </TableHead>
+          </TableHead >
           <TableBody>
             {filteredData && filteredData?.map(data => (
               <TableRow hover onClick={() => handleClickWorkplan(data)} >
@@ -200,14 +212,14 @@ const WorkplanListTable = ({ data, city, page, total, type, search, setSearch, w
               </TableRow>
             ))}
           </TableBody>
-        </Table>
-      </Box>
+        </Table >
+      </Box >
       <Box display={'flex'} justifyContent={'center'} p={'20px 0'} margin={'0 auto'}>
 
         <Pagination onChange={handlePagination} size={'small'} count={Math.ceil(total / 10)} variant="outlined" color="primary" />
 
 
       </Box>
-    </Box>)
+    </Box >)
 }
 
