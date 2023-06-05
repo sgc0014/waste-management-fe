@@ -702,7 +702,6 @@ export default function Index() {
   React.useEffect(() => {
     if (
       readyState === 1 &&
-      currentLatLng &&
       lastJsonMessage !== null &&
       lastJsonMessage?.result &&
       !!lastJsonMessage?.result.length &&
@@ -716,7 +715,7 @@ export default function Index() {
     }
 
   }, [lastJsonMessage,
-    readyState, currentLatLng])
+    readyState])
 
   console.log('CURRENT LOCATION', currentLatLng)
 
