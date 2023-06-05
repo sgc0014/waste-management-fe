@@ -640,6 +640,9 @@ export const saveWorkplanSave = (preSelectedWorkplan, cb) => async (dispatch, ge
     const selected = !isEmpty(preSelectedWorkplan) ? preSelectedWorkplan : !isEmpty(workplanState?.selectedWorkplan) ? workplanState?.selectedWorkplan : null
     if (isEmpty(selected)) {
       const { data } = await axios.post(`/api/work_plan/create`, {
+        is_customer_admin: authState?.AuthData?.is_customer_admin,
+        is_customer_user_administrator: authState?.AuthData?.is_customer_administrator_user,
+        is_customer: authState?.AuthData?.is_customer,
         user_id: authState?.AuthData?.user_id ?? undefined,
         "container_id": finalWorkplan ? finalWorkplan : undefined,
         "container_unique_id": finalSensorId ? finalSensorId : undefined,
