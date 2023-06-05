@@ -17,6 +17,7 @@ import Stack from '@mui/material/Stack';
 import Detail from '../../../../Components/ContainerDetail';
 import moment from 'moment';
 import FilterHeader from './FilterHeader';
+import CustomCheckbox from '@/Components/CustomCheckbox';
 
 
 export default function VehicleList({
@@ -109,13 +110,13 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
 
         />
         <FormGroup>
-          <FormControlLabel control={<StyledCheckbox checked={type === 'All'} onChange={() => { handleChangeType('All') }} />} label={
+          <FormControlLabel control={<CustomCheckbox checked={type === 'All'} onChange={() => { handleChangeType('All') }} />} label={
             <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }} >ALL</Typography>
 
           } />
         </FormGroup>
         <FormGroup>
-          <FormControlLabel control={<StyledCheckbox checked={type === 'online'} onChange={() => { handleChangeType('online') }} />} label={
+          <FormControlLabel control={<CustomCheckbox checked={type === 'online'} onChange={() => { handleChangeType('online') }} />} label={
             <Box display={'flex'} gap={'2px'} alignItems={'center'}>
               <img src={onlineContainer} alt="logo-img" />
               <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
@@ -126,7 +127,7 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
           } />
         </FormGroup>
         <FormGroup>
-          <FormControlLabel control={<StyledCheckbox color={'success'} checked={type === 'offline'} onChange={() => {
+          <FormControlLabel control={<CustomCheckbox color={'success'} checked={type === 'offline'} onChange={() => {
             handleChangeType('offline')
           }} />} label={
             <Box display={'flex'} gap={'2px'} alignItems={'center'}>

@@ -484,7 +484,7 @@ export const MapFilter = ({
             }
           }}
         >
-          <Box width={'464px'} p={2}>
+          <Box width={'585px'} p={2}>
             <Box
               display={'flex'}
               alignItems={'center'}
@@ -1000,7 +1000,7 @@ export const ContainerFilter = ({
             }
           }}
         >
-          <Box width={'464px'} p={2}>
+          <Box width={'585px'} p={2}>
             <Box
               display={'flex'}
               alignItems={'center'}
@@ -1252,7 +1252,7 @@ export const WorkplanFilter = ({
             }
           }}
         >
-          <Box width={'464px'} p={2}>
+          <Box width={'585px'} p={2}>
             <Box
               display={'flex'}
               alignItems={'center'}
@@ -1479,7 +1479,7 @@ export const TruckWeight = ({
             variant='body2'
             color='grey.main'
           >
-            Workplan
+            Truck Weight
           </Typography>
         </Box>
 
@@ -1504,7 +1504,7 @@ export const TruckWeight = ({
             }
           }}
         >
-          <Box width={'464px'} p={2}>
+          <Box width={'585px'} p={2}>
             <Box
               display={'flex'}
               alignItems={'center'}

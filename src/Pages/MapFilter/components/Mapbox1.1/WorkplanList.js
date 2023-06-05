@@ -12,6 +12,7 @@ import onlineContainer from '../../../../assets/images/onlineContainer.svg';
 import FilterHeader from './FilterHeader';
 import { debounce } from 'lodash';
 import moment from 'moment';
+import CustomCheckbox from '@/Components/CustomCheckbox';
 
 
 export default function WorkplanList() {
@@ -21,10 +22,10 @@ export default function WorkplanList() {
   const dispatch = useDispatch()
 
   const workplanType = [
-    { value: 'open', label: 'Active' },//workplan executed
-    { value: 'active', label: 'In progress' },//workplan currently in_progress
-    { value: 'completed', label: 'End' },//workplan ended
-    { value: 'in_active', label: 'Inactive' },//workplan not scheduled for today or not executed
+    { value: 'open', label: 'ACTIVE', color: '#41C76D' },//workplan executed
+    { value: 'active', label: 'IN PROGRESS', color: '#3292EB' },//workplan currently in_progress
+    { value: 'completed', label: 'INACTIVE', color: '#EF0C1A' },//workplan ended
+    { value: 'in_active', label: 'FINISHED', color: '#7239EA' },//workplan not scheduled for today or not executed
   ]
   const [expanded, setExpanded] = React.useState(null);
   const [city, setCity] = React.useState(null);
@@ -127,20 +128,26 @@ const WorkplanListTable = ({ data, city, page, total, type, search, setSearch, w
             startAdornment: <InputAdornment position="start"><Search /></InputAdornment>,
             style: {
               height: "35px",
+              borderRadius: '7px'
             },
           }}
 
         />
         {workplanType.map(data => (
           <FormGroup>
-            <FormControlLabel control={<StyledCheckbox checked={type === data?.value} onChange={() => {
+            <FormControlLabel control={<CustomCheckbox checked={type === data?.value} onChange={() => {
               if (type === data?.value) {
                 handleChangeType('All')
                 return
               }
               handleChangeType(data?.value)
             }} />} label={
-              <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }} >{data?.label}</Typography>
+              <Box display={'flex'} alignItems={'center'} gap={'5px'} >
+
+                <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '10px', color: data?.color }} >{data?.label}
+                </Typography>
+                <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: data?.color }} ></div>
+              </Box>
 
             } />
           </FormGroup>
