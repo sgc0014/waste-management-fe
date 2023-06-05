@@ -291,7 +291,8 @@ const mapReducer = (state = initialState, action) => {
     case GET_DATA_FROM_CLICKED_CONTAINER:
       return {
         ...state,
-        clickedContainer: action.payload
+        clickedContainer: action.payload.row,
+        toggle:action.payload.toggle
       }
 
     default:

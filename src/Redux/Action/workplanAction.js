@@ -32,6 +32,7 @@ import {
   GET_DETAILED_WORKPLAN_FAIL,
   GET_DETAILED_WORKPLAN_START,
   GET_DETAILED_WORKPLAN_SUCCESS,
+  GET_SUMMARY_DOWNLOAD_DATA,
   GET_SUMMARY_WORKPLAN_FAIL,
   GET_SUMMARY_WORKPLAN_START,
   GET_SUMMARY_WORKPLAN_SUCCESS,
@@ -1078,3 +1079,19 @@ export const getDetailedWorkplanSuccess = (data) => ({
   type: GET_DETAILED_WORKPLAN_SUCCESS,
   payload: data
 });
+
+export const onDownloadSummary  = ()=>async(dispatch, getState)=>{
+  try {
+    const {data}  = await axios.get('/api/work_plan/report/summery/4/download');
+    dispatch(getSummaryDownloadData(data));
+  } catch (error) {
+    console.log(error);
+  }
+}
+
+export const  getSummaryDownloadData = (data)=>{
+  return {
+    type: GET_SUMMARY_DOWNLOAD_DATA,
+    payload: data
+  }
+}

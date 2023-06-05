@@ -28,6 +28,7 @@ import {
   GET_DETAILED_WORKPLAN_FAIL,
   GET_DETAILED_WORKPLAN_START,
   GET_DETAILED_WORKPLAN_SUCCESS,
+  GET_SUMMARY_DOWNLOAD_DATA,
   GET_SUMMARY_WORKPLAN_FAIL,
   GET_SUMMARY_WORKPLAN_START,
   GET_SUMMARY_WORKPLAN_SUCCESS,
@@ -445,8 +446,15 @@ const workplanReducer = (state = initialState, action) => {
         ...state,
         containerList: action.payload
       };
+    case GET_SUMMARY_DOWNLOAD_DATA:
+      return {
+      ...state,
+        summaryDownloadData: action.payload
+      };
     default:
       return state;
   }
 };
 export default workplanReducer;
+
+

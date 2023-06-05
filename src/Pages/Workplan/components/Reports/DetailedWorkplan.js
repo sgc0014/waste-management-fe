@@ -39,7 +39,7 @@ function DetailedWorkpanReport({ setDetailed }) {
   const dispatch = useDispatch()
   const tableRef = useRef()
   const { detailed: { detailedWorkplanReport, totalCount }, executedData } = useSelector(state => state.workplanReducer)
-
+const [toggle, setToggle] = React.useState(false);
 
   const [page, setPage] = React.useState(1);
   const handleChange = (event, value) => {
@@ -320,7 +320,11 @@ function DetailedWorkpanReport({ setDetailed }) {
   const scrollToLeft = () => {
     tableRef.current.scrollLeft += 900
   }
+const handleClickContainer = (row)=>{
+setToggle(!toggle);
 
+  dispatch(getDataFromClickedContainer({row,toggle}))
+}
   return (
     <Box p={'4px'}>
 
@@ -370,7 +374,7 @@ function DetailedWorkpanReport({ setDetailed }) {
                   <TableRow
                     hover
 
-                    onClick={()=>dispatch(getDataFromClickedContainer(row))}
+                    onClick={()=>handleClickContainer(row)}
                   >
                     {headCells.map(head => (
                       head?.id === 'WORKPLAN_EXECUTED_DATE' ?

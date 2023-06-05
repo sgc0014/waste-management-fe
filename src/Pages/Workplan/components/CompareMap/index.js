@@ -33,7 +33,7 @@ import moment from "moment";
 import { fetchVssPlateDataSuccess } from "../../../../Redux/Action/mapAction";
 import Header from "./Header";
 import { filterStart } from "../../../../Redux/Action/mapAction";
-import { Search } from "@mui/icons-material";
+import { FreeBreakfast, Search } from "@mui/icons-material";
 import { translate } from "../../../../helpers/common";
 
 const StyledTypo1 = styled((props) => {
@@ -128,7 +128,6 @@ const CustomMarker = (props) => {
 </svg>
   `;
 
-  
   return (
     <>
       <Marker
@@ -342,8 +341,8 @@ export default function Index() {
   const [cityMode, setCityMode] = React.useState(true);
   const [searchMode, setSearchMode] = React.useState(true);
   const [mapSelectedCity, setMapSelectedCity] = React.useState(null);
-  const { clickedContainer } = useSelector((state) => state.mapReducer);
-
+  const { clickedContainer, toggle } = useSelector((state) => state.mapReducer);
+  console.log("CONTAINER ID TOP========>", clickedContainer?.CONTAINER_ID);
   const [zoom, setZoom] = React.useState(6);
   const [center, setCenter] = React.useState({
     lat: 32.0879994,
@@ -381,6 +380,7 @@ export default function Index() {
   const [routePolygon, setRoutePolygon] = React.useState([]);
 
   const [selectedPoint, setSelectedPoint] = React.useState([]);
+  const [container, setContainer] = React.useState(0);
 
   const [map, setMap] = React.useState(null);
 
@@ -420,17 +420,30 @@ export default function Index() {
 
   /* Handling  zoom and center for the report container clicked */
   React.useEffect(() => {
-    routePolygon?.map((marker) => {
-      if (marker?.IMEI === clickedContainer?.CONTAINER_ID) {
-        setSelectedPoint(marker);
-        setZoom(7);
-        setCenter({
-          lat: marker?.latitude,
-          lng: marker?.longitude,
-        });
-      }
-    });
-  }, [clickedContainer]);
+    setContainer(prev=> prev+1);
+    if (container % 2 === 0 ) {
+      setSelectedPoint(null);
+
+    }else {
+      routePolygon?.map((marker) => {
+        
+        // console.log("MARKER=============>", marker);
+        // console.log("CONTAINER ID========>", clickedContainer?.CONTAINER_ID);
+     
+  
+        if (Number(marker?.IMEI) === Number(clickedContainer?.CONTAINER_ID) ) {
+         
+          setSelectedPoint(marker);
+          setZoom(7);
+          setCenter({
+            lat: marker?.latitude,
+            lng: marker?.longitude,
+          });
+        }
+      });
+    }
+
+  }, [clickedContainer, toggle]);
 
   React.useEffect(() => {
     if (selectedWorkplan) {
