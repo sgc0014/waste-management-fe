@@ -51,6 +51,8 @@ import { DeleteSingleUserModal } from "./DeleteSingleUserModal";
 import { DeleteMultipleUserModal } from "./DeleteMultipleUserModal";
 import {
   GET_SUCCESS_ADD_CUSTOMER_USER,
+  GET_SUCCESS_DELETE_SELECTED_USER,
+  GET_SUCCESS_DELETE_SINGLE_USER,
   GET_SUCCESS_UPDATE_SINGLE_USER,
 } from "../../Redux/Action/types";
 import { Switch } from "@mui/material";
@@ -73,6 +75,7 @@ const Users = () => {
     allCustomerNamesList,
     total,
     getAllCreatedByUser,
+    currentAction
   } = useSelector((state) => state.userReducer);
   // const [InviteUserShow, setShow] = useState(false);
   const [addUserShow, setAddShow] = useState(false);
@@ -99,7 +102,7 @@ const Users = () => {
 
   const [getChangePage, setChangePage] = useState("users");
 
-  
+
   // const editUserHandleClose = () => editUserSetShow(false);
   // const editUserHandleShow = () => editUserSetShow(true);
   // const deleteModalhandleShow = () => deleteModaSetShow(true);
@@ -268,14 +271,14 @@ const Users = () => {
   }, [successUpdateUser]);
 
   useEffect(() => {
-    if (successDeleteUser === 200) {
+    if (successDeleteUser === 200 && currentAction === GET_SUCCESS_DELETE_SINGLE_USER) {
       dispatch(getAllCustomerUsers(currentPage, PageSize));
       // dispatch(setInitialVal());
       setShowDeleteModal(false);
       clearAllCheckbox();
       toast.success("User deleted successfully.");
     } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [successDeleteUser]);
+  }, [successDeleteUser, currentAction]);
 
   const handleDeleteUserModal = (id) => {
     setActionId(id);
@@ -301,257 +304,257 @@ const Users = () => {
   };
 
   useEffect(() => {
-    if (successDeleteSelectedUser === 204) {
+    if (successDeleteSelectedUser === 204 && currentAction === GET_SUCCESS_DELETE_SELECTED_USER) {
       toast.success("Selected users Deleted Successfully!");
       dispatch(getAllCustomerUsers(currentPage, PageSize));
       // dispatch(setInitialVal());
       clearAllCheckbox();
       handleMultipleDeleteModalClose();
     } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [successDeleteSelectedUser]);
+  }, [successDeleteSelectedUser, currentAction]);
 
-const setChange=()=>{
-  setChangePage(getChangePage!=="users"?"users":"drivers")
-}
+  const setChange = () => {
+    setChangePage(getChangePage !== "users" ? "users" : "drivers")
+  }
   //END DELETE SELECTED  VEHICLE
-const label = { inputProps: { 'aria-label': 'Size switch demo', color:"#7239EA" } };
+  const label = { inputProps: { 'aria-label': 'Size switch demo', color: "#7239EA" } };
   return (
     <>
-    {getChangePage==="users"?
-    <LayoutContainer>
-      <div className="dashboard-view">
-        <Container fluid>
-          <Row>
-            <Col lg={12}>
-              <Header />
-            </Col>
-            <Col lg={12}>
-              <div className="dashboard-table-box">
-                <div className="table-top">
-                  <div className="table-top-left">
-                    <Form.Group
-                      className="search-box"
-                      controlId="formBasicEmail"
-                    >
-                      <BiSearch />
-                      <Form.Control
-                        type="search"
-                        placeholder="Search"
-                        onChange={(e) => {
-                          applyFilter(e.target.value);
-                        }}
-                      />
-                    </Form.Group>
-                    <div className="filter-box">
-                      <Button
-                        variant=""
-                        className="btn btn-filter"
-                        onClick={() => setShowFilterModal(!false)}
-                      >
-                        <HiFilter /> Filter
-                      </Button>
-                      {showFilterModal === true ? (
-                        <FilterUserModal
-                          PageSize={PageSize}
-                          onHide={() => setShowFilterModal(false)}
-                          CreatedByFilter={CreatedByFilter}
-                          RoleByFilter={RoleByFilter}
-                          setCreatedByFilter={setCreatedByFilter}
-                          setRoleByFilter={setRoleByFilter}
-                          CustomersFilter={CustomersFilter}
-                          setCustomersFilter={setCustomersFilter}
-                          queryString={queryString} 
-                          setQueryString={setQueryString}
-                        />
-                      ) : null}
-                    </div>
-                    Drivers <Switch {...label}  defaultChecked onChange={()=>setChange()}  /> Users List
-                  </div>
-                  <div className="table-top-right">
-                    {buttonVisible ? (
-                      <div className="delete-items">
-                        <button>
-                          <span>{CheckboxListCount}</span> Selected
-                        </button>
-                        {CheckIsItAccessible("delete", "user_data") && (
+      {getChangePage === "users" ?
+        <LayoutContainer>
+          <div className="dashboard-view">
+            <Container fluid>
+              <Row>
+                <Col lg={12}>
+                  <Header />
+                </Col>
+                <Col lg={12}>
+                  <div className="dashboard-table-box">
+                    <div className="table-top">
+                      <div className="table-top-left">
+                        <Form.Group
+                          className="search-box"
+                          controlId="formBasicEmail"
+                        >
+                          <BiSearch />
+                          <Form.Control
+                            type="search"
+                            placeholder="Search"
+                            onChange={(e) => {
+                              applyFilter(e.target.value);
+                            }}
+                          />
+                        </Form.Group>
+                        <div className="filter-box">
                           <Button
-                            className="btn-delete"
                             variant=""
-                            onClick={() => setShowMultipleDeleteModal(true)}
+                            className="btn btn-filter"
+                            onClick={() => setShowFilterModal(!false)}
                           >
-                            Delete Selected
+                            <HiFilter /> Filter
+                          </Button>
+                          {showFilterModal === true ? (
+                            <FilterUserModal
+                              PageSize={PageSize}
+                              onHide={() => setShowFilterModal(false)}
+                              CreatedByFilter={CreatedByFilter}
+                              RoleByFilter={RoleByFilter}
+                              setCreatedByFilter={setCreatedByFilter}
+                              setRoleByFilter={setRoleByFilter}
+                              CustomersFilter={CustomersFilter}
+                              setCustomersFilter={setCustomersFilter}
+                              queryString={queryString}
+                              setQueryString={setQueryString}
+                            />
+                          ) : null}
+                        </div>
+                        Drivers <Switch {...label} defaultChecked onChange={() => setChange()} /> Users List
+                      </div>
+                      <div className="table-top-right">
+                        {buttonVisible ? (
+                          <div className="delete-items">
+                            <button>
+                              <span>{CheckboxListCount}</span> Selected
+                            </button>
+                            {CheckIsItAccessible("delete", "user_data") && (
+                              <Button
+                                className="btn-delete"
+                                variant=""
+                                onClick={() => setShowMultipleDeleteModal(true)}
+                              >
+                                Delete Selected
+                              </Button>
+                            )}
+                          </div>
+                        ) : (
+                          <Button
+                            variant=""
+                            className="btn invite-user-btn"
+                            onClick={() => addUserHandleShow("invite")}
+                          >
+                            <img src={addInviteUser} alt="" /> Invite User
                           </Button>
                         )}
-                      </div>
-                    ) : (
-                      <Button
-                        variant=""
-                        className="btn invite-user-btn"
-                        onClick={() => addUserHandleShow("invite")}
-                      >
-                        <img src={addInviteUser} alt="" /> Invite User
-                      </Button>
-                    )}
 
-                    {!buttonVisible &&
-                      CheckIsItAccessible("add", "user_data") ? (
-                      <Button
-                        variant=""
-                        className="btn btn-fill"
-                        onClick={() => addUserHandleShow("add")}
-                      >
-                        <img src={addIconColor} alt="" /> Create User
-                      </Button>
-                    ) : (
-                      ""
-                    )}
-                  </div>
-                </div>
-                <div className="dashboard-table user-list-table">
-                  <Table responsive>
-                    <thead>
-                      <tr>
-                        <th>
-                          <Form.Check
-                            className="table-check-box"
-                            aria-label="option 1"
-                            checked={selectAllUsers}
-                            onChange={(e) => handleAllChange(e)}
-                          />
-                        </th>
-                        <th>User Name</th>
-                        <th>ROLE</th>
-                        <th>Service Provider</th>
-                        <th>Customer</th>
-                        <th>Created By</th>
-                        <th>lAST LOGIN</th>
-                        <th>Joined date</th>
-                        <th>Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {allCustomerUsers?.results?.map((data, index) => (
-                        <tr>
-                          <td>
-                            {data.disable_action === false && (
+                        {!buttonVisible &&
+                          CheckIsItAccessible("add", "user_data") ? (
+                          <Button
+                            variant=""
+                            className="btn btn-fill"
+                            onClick={() => addUserHandleShow("add")}
+                          >
+                            <img src={addIconColor} alt="" /> Create User
+                          </Button>
+                        ) : (
+                          ""
+                        )}
+                      </div>
+                    </div>
+                    <div className="dashboard-table user-list-table">
+                      <Table responsive>
+                        <thead>
+                          <tr>
+                            <th>
                               <Form.Check
                                 className="table-check-box"
                                 aria-label="option 1"
-                                onChange={(e) =>
-                                  handleSingleChecked(e, data.id)
-                                }
-                                checked={CheckboxList[data.id]}
+                                checked={selectAllUsers}
+                                onChange={(e) => handleAllChange(e)}
                               />
-                            )}
-                          </td>
-                          <td>
-                            {data.first_name} {data.last_name} <br />
-                            {data.username}
-                          </td>
-                          <td>{data?.role?.name}</td>
-                          <td>{data?.contract?.contract_name}</td>
-                          <td>{data?.customer?.customer_name}</td>
-                          <td>{data?.created_by?.email}</td>
-                          <td>
-                            {moment(data.updated_at).format(
-                              "DD-MM-YYYY hh:mm:ss"
-                            )}
-                          </td>
-                          <td>
-                            {moment(data.created_at).format(
-                              "DD-MM-YYYY hh:mm:ss"
-                            )}
-                          </td>
-                          <td>
-                            <Nav.Link href="/contracts">
-                              {/* <MdOutlineWork /> */}{" "}
-                            </Nav.Link>
-                            <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic">
-                                Action
-                              </Dropdown.Toggle>
-                              <Dropdown.Menu>
-                                {CheckIsItAccessible("view", "user_data") && (
-                                  <Dropdown.Item
-                                    href={"/userdetails/" + data.id}
-                                  // onClick={userViewHandleShow}
-                                  >
-                                    View
-                                  </Dropdown.Item>
+                            </th>
+                            <th>User Name</th>
+                            <th>ROLE</th>
+                            <th>Service Provider</th>
+                            <th>Customer</th>
+                            <th>Created By</th>
+                            <th>lAST LOGIN</th>
+                            <th>Joined date</th>
+                            <th>Actions</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {allCustomerUsers?.results?.map((data, index) => (
+                            <tr>
+                              <td>
+                                {data.disable_action === false && (
+                                  <Form.Check
+                                    className="table-check-box"
+                                    aria-label="option 1"
+                                    onChange={(e) =>
+                                      handleSingleChecked(e, data.id)
+                                    }
+                                    checked={CheckboxList[data.id]}
+                                  />
                                 )}
-                                {data.disable_action === false &&
-                                  CheckIsItAccessible("edit", "user_data") && (
-                                    <Dropdown.Item
-                                      href=""
-                                      onClick={() => handleUserUpdate(data.id)}
-                                    >
-                                      Edit
-                                    </Dropdown.Item>
-                                  )}
-                                {data.disable_action === false &&
-                                  CheckIsItAccessible(
-                                    "delete",
-                                    "user_data"
-                                  ) && (
-                                    <Dropdown.Item
-                                      href=""
-                                      onClick={() =>
-                                        handleDeleteUserModal(data.id)
-                                      }
-                                    >
-                                      Delete
-                                    </Dropdown.Item>
-                                  )}
-                              </Dropdown.Menu>
-                            </Dropdown>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </Table>
-                  <Row>
-                    <Col lg={12}>
-                      <CustomPagination
-                        className="pagination-bar"
-                        currentPage={currentPage}
-                        totalCount={total}
-                        pageSize={PageSize}
-                        onPageChange={(page) => handlePageChange(page)}
-                      />
-                    </Col>
-                  </Row>
-                </div>
-              </div>
-            </Col>
-          </Row>
-          <Row>{/* <DataTable /> */}</Row>
-          <DeleteSingleUserModal
-            userId={ActionId}
-            visibility={showDeleteModal}
-            onHide={() => setShowDeleteModal(false)}
-          />
-          <DeleteMultipleUserModal
-            visibility={ShowMultipleDeleteModal}
-            SelectedUsers={SelectedUsers}
-            onHide={() => setShowMultipleDeleteModal(false)}
-          />
-          {/* Add User model  */}
-          <AddAndEditUserModal
-            visibility={addUserShow}
-            onHide={() => {
-              setAddShow(false);
-              setSingleUserForEdit({});
-            }}
-            ActionType={ActionType}
-            ActionId={ActionId}
-            singleUserForEdit={singleUserForEdit}
-          />
-          {/* Add User model  over */}
-        </Container>
-        <ToastContainer />
-      </div>
-    </LayoutContainer>
-    :<Drivers isFromUser setChange={setChange}/>}
+                              </td>
+                              <td>
+                                {data.first_name} {data.last_name} <br />
+                                {data.username}
+                              </td>
+                              <td>{data?.role?.name}</td>
+                              <td>{data?.contract?.contract_name}</td>
+                              <td>{data?.customer?.customer_name}</td>
+                              <td>{data?.created_by?.email}</td>
+                              <td>
+                                {moment(data.updated_at).format(
+                                  "DD-MM-YYYY hh:mm:ss"
+                                )}
+                              </td>
+                              <td>
+                                {moment(data.created_at).format(
+                                  "DD-MM-YYYY hh:mm:ss"
+                                )}
+                              </td>
+                              <td>
+                                <Nav.Link href="/contracts">
+                                  {/* <MdOutlineWork /> */}{" "}
+                                </Nav.Link>
+                                <Dropdown className="action-dropdown">
+                                  <Dropdown.Toggle variant="" id="dropdown-basic">
+                                    Action
+                                  </Dropdown.Toggle>
+                                  <Dropdown.Menu>
+                                    {CheckIsItAccessible("view", "user_data") && (
+                                      <Dropdown.Item
+                                        href={"/userdetails/" + data.id}
+                                      // onClick={userViewHandleShow}
+                                      >
+                                        View
+                                      </Dropdown.Item>
+                                    )}
+                                    {data.disable_action === false &&
+                                      CheckIsItAccessible("edit", "user_data") && (
+                                        <Dropdown.Item
+                                          href=""
+                                          onClick={() => handleUserUpdate(data.id)}
+                                        >
+                                          Edit
+                                        </Dropdown.Item>
+                                      )}
+                                    {data.disable_action === false &&
+                                      CheckIsItAccessible(
+                                        "delete",
+                                        "user_data"
+                                      ) && (
+                                        <Dropdown.Item
+                                          href=""
+                                          onClick={() =>
+                                            handleDeleteUserModal(data.id)
+                                          }
+                                        >
+                                          Delete
+                                        </Dropdown.Item>
+                                      )}
+                                  </Dropdown.Menu>
+                                </Dropdown>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </Table>
+                      <Row>
+                        <Col lg={12}>
+                          <CustomPagination
+                            className="pagination-bar"
+                            currentPage={currentPage}
+                            totalCount={total}
+                            pageSize={PageSize}
+                            onPageChange={(page) => handlePageChange(page)}
+                          />
+                        </Col>
+                      </Row>
+                    </div>
+                  </div>
+                </Col>
+              </Row>
+              <Row>{/* <DataTable /> */}</Row>
+              <DeleteSingleUserModal
+                userId={ActionId}
+                visibility={showDeleteModal}
+                onHide={() => setShowDeleteModal(false)}
+              />
+              <DeleteMultipleUserModal
+                visibility={ShowMultipleDeleteModal}
+                SelectedUsers={SelectedUsers}
+                onHide={() => setShowMultipleDeleteModal(false)}
+              />
+              {/* Add User model  */}
+              <AddAndEditUserModal
+                visibility={addUserShow}
+                onHide={() => {
+                  setAddShow(false);
+                  setSingleUserForEdit({});
+                }}
+                ActionType={ActionType}
+                ActionId={ActionId}
+                singleUserForEdit={singleUserForEdit}
+              />
+              {/* Add User model  over */}
+            </Container>
+            <ToastContainer />
+          </div>
+        </LayoutContainer>
+        : <Drivers isFromUser setChange={setChange} />}
     </>
   );
 };
