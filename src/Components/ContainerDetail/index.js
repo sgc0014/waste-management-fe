@@ -64,9 +64,12 @@ function SimpleDialog(props) {
   const [period, setPeriod] = useState("week");
 
   useEffect(() => {
-    console.log('containerData', containerData)
-    const id = containerData?.container_id ?? containerData?.CONTAINER_ID;
-    dispatch(getGraphDetails(id, period));
+    if (containerData) {
+      console.log('containerData', containerData)
+      const id = containerData?.container_id ?? containerData?.CONTAINER_ID;
+      dispatch(getGraphDetails(id, period));
+    }
+
   }, [containerData?.container_id, period]);
 
   const handleClose = () => {
