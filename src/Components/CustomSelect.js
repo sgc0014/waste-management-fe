@@ -178,7 +178,7 @@ const AddMore = ({ options, selected, handleClickOption, plain = false, nestedOp
             <IconButton disableRipple onClick={handleClick}>
               <Typography color="black" fontSize={'small'}>
 
-                New {'>'}
+                Select {'>'}
               </Typography>
             </IconButton>
             :

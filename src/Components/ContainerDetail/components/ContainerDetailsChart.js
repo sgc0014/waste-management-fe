@@ -16,11 +16,11 @@ ReactFC.fcRoot(FusionCharts, TimeSeries, FusionTheme);
 
 export const ContainerDetailsChart = () => {
   const { graphData } = useSelector(state => state.mapReducer)
+
+  const finalValue = graphData && !!graphData.length ? graphData.map(el => ({ label: el?.LABEL, value: el?.VALUE })) : []
   const dataSource = {
     chart: {
-      legend: {
-        enabled: "0"
-      },
+      
       theme: 'fusion',
       caption: '',
       subCaption: '',
@@ -73,18 +73,23 @@ export const ContainerDetailsChart = () => {
       canvasTopMargin: '30',
       canvasBottomMargin: '30',
     },
-    data: graphData ? graphData : [],
+    data: [["01-Feb-11", 8866], ["02-Feb-11", 2174]] ?? [],
   };
-  console.log(graphData)
+  console.log('graphData', finalValue)
   return (
     <>
-      <ReactFC
-        type="timeseries"
-        width="360"
-        height="100%"
-        dataFormat="JSON"
-        dataSource={dataSource}
-      />
+      {finalValue &&
+        <div key={finalValue && finalValue.length}>
+
+          <ReactFC
+            type="timeseries"
+            width="360"
+            height="100%"
+            dataFormat="JSON"
+            dataSource={dataSource}
+          />
+        </div>
+      }
 
       {/* <ReactFusioncharts
         type="line"
