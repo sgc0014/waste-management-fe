@@ -407,7 +407,15 @@ function EditWorkplan({
                   img={marker}
                 />
               )}
-
+              <RowData
+                title={"Status:"}
+                img={nextExec}
+                value={
+                  selectedWorkplan?.status
+                    ? selectedWorkplan?.status
+                    : "-"
+                }
+              />
               <RowData
                 title={"Start Date"}
                 img={start}
