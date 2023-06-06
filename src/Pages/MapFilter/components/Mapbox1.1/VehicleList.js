@@ -18,6 +18,7 @@ import offlineVehicle from '../../../../assets/images/offlineVehicle.svg';
 import offlineLift from '../../../../assets/images/offlineLift.svg';
 import onlineLift from '../../../../assets/images/onlineLift.svg';
 import FilterHeader from './FilterHeader';
+import FilterCalendar from './FilterCalendar';
 
 
 
@@ -204,20 +205,12 @@ export default function VehicleList({ newVechiles, setNewVechiles,
   return (
     <div>
       <FilterHeader />
-      {/* <Box mt={'10px'} display={'flex'} alignItems={'center'} gap={'10px'} >
-
-        <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Results:</Typography>
-        <Typography fontSize={'small'}> 4 Vehicles | 4 Vehicle Lifts | 4</Typography>
+      <Box p={'18px 0'} display={'flex'} alignItems={'center'} justifyContent={'flex-start'}>
 
 
-      </Box> */}
-      {/* <Box mt={'10px'} display={'flex'} alignItems={'center'} gap={'10px'} >
+        <FilterCalendar />
+      </Box>
 
-        <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Country:</Typography>
-        <Typography fontSize={'small'}> Israel</Typography>
-
-
-      </Box> */}
 
       <VehicleCollapse handleChangeType={handleChangeVehicleType} listType={'vehicle'} name={'Vehicle List'} data={newVechiles} onShowAll={handleShowAllList} onHideAll={handleHideAllList} expandedValue={'panel1'} expanded={expanded} handleChange={handleChange} handleShowHide={handleShowHideList} selectedVechile={selectedVechile} Icon={<DirectionsCar />} />
 

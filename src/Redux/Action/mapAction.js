@@ -19,6 +19,7 @@ import {
   UPDATE_WORKPLAN_LIST_SUCCESS,
   GET_GRAPH_DETAILS_SUCCESS,
   GET_GRAPH_DETAILS_FAIL,
+  GET_DATA_FROM_CLICKED_CONTAINER,
   FETCH_VEHICLES_LIST_START,
   FETCH_VEHICLES_LIST_SUCCESS,
   FETCH_VEHICLES_LIST_FAIL,
@@ -333,8 +334,8 @@ export const filterQueryParams = (authState, filterState, noQuery = false, getSt
     zone_list: finalZone ? "'" + finalZone + "'" : undefined,
     city_list: finalCity ? "'" + finalCity + "'" : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
-    occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
-    occurence_to: selectedDate?.dateTo ?? '2022-01-01',
+    occurence_from: (selectedDate?.dateFrom) ?? '2022-01-01',
+    occurence_to: (selectedDate?.dateTo) ?? '2022-01-01',
     group_by: group_by ? group_by?.value : undefined,
     measures: `'Home_Waste_Bin_Position', 'Home_Waste_Bin_Capacity', 'Home_Waste_Bin_Color', 'Home_Waste_Bin_Size'`
 
@@ -356,7 +357,7 @@ export const filterStart = (address, name) => async (dispatch, getState) => {
       ? filterState?.destinations.reduce((f, s) => `${f}','${s}`)
       : undefined;
 
-    const cityQuery = address ? address?.name ? "'" + address?.name + "'" : undefined : name ? name : "'" + finalCity + "'"
+    const cityQuery = address ? address?.name ? "'" + address?.name + "'" : undefined : name ? "'" + name + "'" : "'" + finalCity + "'"
     const [vechileList] = await Promise.all([
 
       axios.get(`api/plate_id_list_by_event_date`, {
@@ -737,5 +738,12 @@ export const getGraphDetailsFail = (error) => {
   return {
     type: GET_GRAPH_DETAILS_FAIL,
     payload: error
+  }
+}
+
+export const getDataFromClickedContainer = (data) => {
+  return {
+    type: GET_DATA_FROM_CLICKED_CONTAINER,
+    payload: data
   }
 }

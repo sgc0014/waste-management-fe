@@ -46,6 +46,7 @@ import ContainerRoute from './ContainerRoute'
 import TruckWeightTab from './TruckWeight'
 import VehicleRoute from './VehicleRoute'
 import WorkplanList from './WorkplanList'
+import TruckWeightList from './TruckWeightList'
 
 function Header({
   selectedCity,
@@ -986,6 +987,7 @@ export const ContainerFilter = ({
         }}
 
       >
+
         <Box display={'flex'} gap={'5px'} alignItems={'center'}>
           <Box
             bgcolor={'grey2.main'}
@@ -1034,7 +1036,16 @@ export const ContainerFilter = ({
               alignItems={'center'}
               justifyContent={'space-between'}
             >
-              <Typography>Containers List</Typography>
+              <Box
+                display={'flex'}
+                alignItems={'center'}
+                gap={'10px'}
+                p={'10px 0'}
+              >
+                <img src={containerFilter} alt={'map'} />
+
+                <Typography fontSize={'19px'} fontWeight={500}>Containers</Typography>
+              </Box>
               <IconButton onClick={handleCloseFilter}>
                 <Close fontSize='small' sx={{ fill: '#000' }} />
               </IconButton>
@@ -1288,16 +1299,26 @@ export const WorkplanFilter = ({
           }}
         >
           <Box width={'585px'} p={2}>
+
             <Box
               display={'flex'}
               alignItems={'center'}
               justifyContent={'space-between'}
             >
-              <Typography>Workplan List</Typography>
+              <Box
+                display={'flex'}
+                alignItems={'center'}
+                gap={'10px'}
+              >
+                <img src={workplanFilter} alt={'map'} />
+
+                <Typography fontSize={'19px'} fontWeight={500}>Workplan List</Typography>
+              </Box>
               <IconButton onClick={handleCloseFilter}>
                 <Close fontSize='small' sx={{ fill: '#000' }} />
               </IconButton>
             </Box>
+
             <Divider />
             <Box>
               <WorkplanList
@@ -1552,14 +1573,25 @@ export const TruckWeight = ({
               alignItems={'center'}
               justifyContent={'space-between'}
             >
-              <Typography>Workplan List</Typography>
+              <Box
+                display={'flex'}
+                alignItems={'center'}
+                gap={'10px'}
+                p={'10px 0'}
+              >
+                <img src={dumpTruck} alt={'map'} />
+
+
+                <Typography fontSize={'19px'} fontWeight={500}>Truck Weight</Typography>
+              </Box>
               <IconButton onClick={handleCloseFilter}>
                 <Close fontSize='small' sx={{ fill: '#000' }} />
               </IconButton>
             </Box>
+
             <Divider />
             <Box>
-              <WorkplanList
+              <TruckWeightList
                 newVechiles={newVechiles}
                 setNewVechiles={setNewVechiles}
                 setVechilesList={setVechilesList}

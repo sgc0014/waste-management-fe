@@ -20,7 +20,7 @@ export const ContainerDetailsChart = () => {
   const finalValue = graphData && !!graphData.length ? graphData.map(el => ({ label: el?.LABEL, value: el?.VALUE })) : []
   const dataSource = {
     chart: {
-      
+
       theme: 'fusion',
       caption: '',
       subCaption: '',
@@ -73,9 +73,8 @@ export const ContainerDetailsChart = () => {
       canvasTopMargin: '30',
       canvasBottomMargin: '30',
     },
-    data: [["01-Feb-11", 8866], ["02-Feb-11", 2174]] ?? [],
+    data: graphData ?? [],
   };
-  console.log('graphData', finalValue)
   return (
     <>
       {finalValue &&
