@@ -46,6 +46,7 @@ import ContainerRoute from './ContainerRoute'
 import TruckWeightTab from './TruckWeight'
 import VehicleRoute from './VehicleRoute'
 import WorkplanList from './WorkplanList'
+import TruckWeightList from './TruckWeightList'
 
 function Header({
   selectedCity,
@@ -1552,14 +1553,14 @@ export const TruckWeight = ({
               alignItems={'center'}
               justifyContent={'space-between'}
             >
-              <Typography>Workplan List</Typography>
+              <Typography>Truck Weight</Typography>
               <IconButton onClick={handleCloseFilter}>
                 <Close fontSize='small' sx={{ fill: '#000' }} />
               </IconButton>
             </Box>
             <Divider />
             <Box>
-              <WorkplanList
+              <TruckWeightList
                 newVechiles={newVechiles}
                 setNewVechiles={setNewVechiles}
                 setVechilesList={setVechilesList}
