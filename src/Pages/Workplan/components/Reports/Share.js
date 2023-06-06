@@ -79,7 +79,7 @@ function SimpleDialog(props) {
               }}
               sx={{ flex: "1" }}
             ></StyledTextField>
-            <Select
+            {/* <Select
               labelId="demo-simple-select-label"
               id="demo-simple-select"
               value={type}
@@ -89,7 +89,7 @@ function SimpleDialog(props) {
               <MenuItem value={"xls"}>{translate("Share as .XLS")}</MenuItem>
               <MenuItem value={"csv"}>{translate("Share as .CSV")}</MenuItem>
               <MenuItem value={"pdf"}>{translate("Share as .Pdf")}</MenuItem>
-            </Select>
+            </Select> */}
             <Button
               sx={{
                 backgroundColor: "purple",
@@ -119,9 +119,15 @@ SimpleDialog.propTypes = {
 };
 
 export default function Share({ reportType, data }) {
+  const {
+    executedData,
+  } = useSelector((state) => state.workplanReducer);
+
   const [open, setOpen] = React.useState(false);
   const [email, setEmail] = React.useState("");
   const [type, setType] = React.useState("csv");
+
+
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -133,15 +139,21 @@ export default function Share({ reportType, data }) {
   };
   const sendData = async () => {
     axios1
-      .post(
+      .get(
         reportType === "detailed"
-          ? `api/work_plan/report/details/${data?.WORK_PLAN_ID}/download?occurence_from=${data?.EXECUTION_DATE}&occurence_to=${data?.EXECUTION_DATE}`
-          : `api/work_plan/report/summery/${data?.WORK_PLAN_ID}/download?occurence_from=${data?.EXECUTION_DATE}&occurence_to=${data?.EXECUTION_DATE}`
+          ? `api/work_plan/report/details/${data?.WORK_PLAN_ID ?? executedData?.WORK_PLAN_ID}/download`
+          : `api/work_plan/report/summery/${data?.WORK_PLAN_ID ?? executedData?.WORK_PLAN_ID}/download`,
+        {
+          params: {
+            occurence_from: data?.EXECUTION_DATE ?? executedData?.EXECUTION_DATE,
+            occurence_to: data?.EXECUTION_DATE ?? executedData?.EXECUTION_DATE,
+            email: email
+          }
+        }
       )
       .then((res) => {
         if (
           (reportType === "detailed" || reportType === "summary") &&
-          allowAll &&
           type === "csv"
         ) {
           toast.success(

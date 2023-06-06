@@ -96,54 +96,59 @@ function WorkpanReportList({ setWorkplanMode }) {
   const {
     compareWorkplan: { compareWorkplanList, totalCount },
   } = useSelector((state) => state.workplanReducer);
-  const [loading, setLoading]  = React.useState(false);
+  const [loading, setLoading] = React.useState(false);
   const [pendingTask, setPendingTask] = React.useState(null)
-const generateDoc = async (data) => {
-  setLoading(true)
-console.log('summary data',data)
-  const link = document.createElement('a');
-  link.target = '_blank';
-  link.download = 'report_' + new Date().getTime();
+  
+  const generateDoc = async (data) => {
+    setLoading(true)
+    console.log('summary data', data)
+    const link = document.createElement('a');
+    link.target = '_blank';
+    link.download = 'report_' + new Date().getTime();
 
 
-  await axios1
-    .get(`api/work_plan/report/details/${data?.WORK_PLAN_ID}/download?occurence_from=${data?.EXECUTION_DATE}&occurence_to=${data?.EXECUTION_DATE}`,
- 
-      { responseType: 'json' }
-    )
-    .then((res) => {
-      setPendingTask(res.data)
+    await axios1
+      .get(`api/work_plan/report/summery/${data?.WORK_PLAN_ID}/download`,
+        {
+          params: {
+            occurence_from: data?.EXECUTION_DATE,
+            occurence_to: data?.EXECUTION_DATE,
+          }
+        }
+      )
+      .then((res) => {
+        setPendingTask(res.data)
 
-      setLoading(false)
+        setLoading(false)
 
-    }).catch((err) => {
-      console.log(err)
-      setLoading(false)
+      }).catch((err) => {
+        console.log(err)
+        setLoading(false)
 
-    })
-    ;
-};
-React.useEffect(() => {
-  if (pendingTask) {
-    toast.info('Please wait preparing your file.')
+      })
+      ;
+  };
+  React.useEffect(() => {
+    if (pendingTask) {
+      toast.info('Please wait preparing your file.')
 
-    getLinkForPending()
-  }
-}, [pendingTask])
-
-const getLinkForPending = async () => {
-  const status = await axios1
-    .get(`/api/${pendingTask?.task_id}/status`)
-  if (status?.data?.state === 'SUCCESS') {
-    setPendingTask(null)
-    window.open(API.slice(0, -1) + pendingTask?.path, '_blank');
-
-  } else {
-    setTimeout(() => {
       getLinkForPending()
-    }, 5000);
+    }
+  }, [pendingTask])
+
+  const getLinkForPending = async () => {
+    const status = await axios1
+      .get(`/api/${pendingTask?.task_id}/status`)
+    if (status?.data?.state === 'SUCCESS') {
+      setPendingTask(null)
+      window.open(API.slice(0, -1) + pendingTask?.path, '_blank');
+
+    } else {
+      setTimeout(() => {
+        getLinkForPending()
+      }, 5000);
+    }
   }
-}
   const [page, setPage] = React.useState(1);
   const handleChange = (event, value) => {
     setPage(value);
@@ -298,11 +303,11 @@ const getLinkForPending = async () => {
                         {/* <ShareIcon
                           sx={{ color: "#BFC0CC", fontSize: "2rem" }}
                         /> */}
-                        <Share reportType={"summary"} data={data}/>
+                        <Share reportType={"summary"} data={data} />
                       </StyledBox>
                       <StyledBox
-                       onClick={() => generateDoc(data)}
-                       disabled={loading ||  pendingTask}
+                        onClick={() => generateDoc(data)}
+                        disabled={loading || pendingTask}
                       >
                         <DownloadIcon
                           sx={{ color: "#BFC0CC", fontSize: "2rem" }}

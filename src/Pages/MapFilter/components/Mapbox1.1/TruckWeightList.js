@@ -49,7 +49,6 @@ export default function TruckWeightList() {
     <div>
       <Box
         p={'10px'}
-        mb={'10px'}
 
       >
         <Typography fontSize={'14px'}>Truck Weight List</Typography>
