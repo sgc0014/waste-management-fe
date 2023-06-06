@@ -183,7 +183,7 @@ function FilterCalendar() {
                     <StaticDateRangePicker
                       disableFuture
                       displayStaticWrapperAs="desktop"
-                      value={[dateFrom, dateTo]}
+                      value={[moment(dateFrom), moment(dateTo)]}
                       calendars={1}
                       onChange={(newValue) => {
                         if (newValue[0] && !newValue[1]) {
