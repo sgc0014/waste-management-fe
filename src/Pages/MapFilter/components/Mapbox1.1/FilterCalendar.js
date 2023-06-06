@@ -134,7 +134,7 @@ function FilterCalendar() {
   };
 
   function formatCheckInOutDate(date) {
-    return moment(date).format('DD/MM/YY');
+    return moment(date).format('YYYY-MM-DD');
   }
   return (
     <Box position={'relative'}>
@@ -183,7 +183,9 @@ function FilterCalendar() {
                     <StaticDateRangePicker
                       disableFuture
                       displayStaticWrapperAs="desktop"
-                      value={[moment(dateFrom), moment(dateTo)]}
+                      value={[dateFrom, dateTo]}
+                      renderDay={renderWeekPickerDay}
+
                       calendars={1}
                       onChange={(newValue) => {
                         if (newValue[0] && !newValue[1]) {

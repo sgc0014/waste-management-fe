@@ -27,7 +27,6 @@ import {
 
 import axios from '../../axiosConfig1';
 import axios3 from '../../axiosConfig3';
-import moment from 'moment';
 
 const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
   const getValueFromQueryString = (value) => {
@@ -335,8 +334,8 @@ export const filterQueryParams = (authState, filterState, noQuery = false, getSt
     zone_list: finalZone ? "'" + finalZone + "'" : undefined,
     city_list: finalCity ? "'" + finalCity + "'" : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
-    occurence_from: moment(selectedDate?.dateFrom).format('YYYY-MM-DD') ?? '2022-01-01',
-    occurence_to: moment(selectedDate?.dateTo).format('YYYY-MM-DD') ?? '2022-01-01',
+    occurence_from: (selectedDate?.dateFrom) ?? '2022-01-01',
+    occurence_to: (selectedDate?.dateTo) ?? '2022-01-01',
     group_by: group_by ? group_by?.value : undefined,
     measures: `'Home_Waste_Bin_Position', 'Home_Waste_Bin_Capacity', 'Home_Waste_Bin_Color', 'Home_Waste_Bin_Size'`
 
@@ -742,7 +741,7 @@ export const getGraphDetailsFail = (error) => {
   }
 }
 
-export const getDataFromClickedContainer = (data)=>{
+export const getDataFromClickedContainer = (data) => {
   return {
     type: GET_DATA_FROM_CLICKED_CONTAINER,
     payload: data
