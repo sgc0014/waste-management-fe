@@ -357,7 +357,7 @@ export const filterStart = (address, name) => async (dispatch, getState) => {
       ? filterState?.destinations.reduce((f, s) => `${f}','${s}`)
       : undefined;
 
-    const cityQuery = address ? address?.name ? "'" + address?.name + "'" : undefined : name ? name : "'" + finalCity + "'"
+    const cityQuery = address ? address?.name ? "'" + address?.name + "'" : undefined : name ? "'" + name + "'" : "'" + finalCity + "'"
     const [vechileList] = await Promise.all([
 
       axios.get(`api/plate_id_list_by_event_date`, {
