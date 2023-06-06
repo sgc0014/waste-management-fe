@@ -13,6 +13,7 @@ import pinDrop from '../../../../assets/images/pin.svg'
 import { AdapterMoment } from '../../../../Components/DatePickers/AdapterMoment';
 import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction'
 import FilterHeader from './FilterHeader'
+import FilterCalendar from './FilterCalendar'
 
 
 
@@ -50,28 +51,8 @@ function VehicleRoute({ newVechiles, setPickDate,
 
         <Box p={'18px 0'} display={'flex'} alignItems={'center'} justifyContent={'flex-start'}>
 
-          <LocalizationProvider dateAdapter={AdapterMoment}>
-            <DatePicker
-              label="Select date"
-              value={dateFrom}
-              onChange={(newValue) => {
-                dispatch(
-                  setAllFilter({
-                    selectedDate: {
-                      name: '2023',
-                      dateFrom: moment(newValue).format('YYYY-MM-DD'),
-                      dateTo: moment(newValue).format('YYYY-MM-DD')
-                    }
-                  })
-                )
-                dispatch(
-                  filterStart()
-                )
-              }}
-              renderInput={(params) => <TextField {...params} />}
-              disableFuture
-            />
-          </LocalizationProvider>
+          <FilterCalendar />
+
           {/* <FormGroup>
             <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} checked={checked2}
               onChange={() => setchecked2(!checked2)}
@@ -135,7 +116,7 @@ function VehicleRoute({ newVechiles, setPickDate,
 
 
         <Grid container>
-          <Grid container item xs={6}>
+          <Grid container item xs={7}>
             <Box display={'inline-flex'} alignItems={'start'} gap={'5px'}>
               <FormGroup style={{ transform: 'translateY(-8px) translateX(13px)' }}>
                 <FormControlLabel control={<Checkbox size='small' color={'success'} checked={selectAll} onChange={() => setSelectAll(prev => !prev)} />} />
@@ -144,12 +125,12 @@ function VehicleRoute({ newVechiles, setPickDate,
             </Box>
           </Grid>
 
-          <Grid item xs={3}>
+          <Grid item xs={2}>
             <Typography fontSize={'10px'} color={'grey.main'} >Total time
               Planned</Typography>
 
           </Grid>
-          <Grid item xs={3}>
+          <Grid item xs={2}>
             <Typography fontSize={'10px'} color={'grey.main'} >Total time
               worked</Typography>
 
@@ -158,7 +139,7 @@ function VehicleRoute({ newVechiles, setPickDate,
             <Grid container spacing={1}>
               {containersList && containersList?.map(data => (
                 <>
-                  <Grid item xs={6}>
+                  <Grid item xs={7}>
                     <Box display={'flex'} flexDirection={'column'}>
                       <Box display={'flex'} alignItems={'center'} gap={'10px'}>
                         <FormGroup style={{ transform: 'translateX(13px)' }}>
@@ -173,10 +154,10 @@ function VehicleRoute({ newVechiles, setPickDate,
                       </Box>
                     </Box>
                   </Grid>
-                  <Grid item xs={3}>
+                  <Grid item xs={2}>
                     <Typography fontSize={'small'} >08:56</Typography>
                   </Grid>
-                  <Grid item xs={3}>
+                  <Grid item xs={2}>
                     <Typography fontSize={'small'} >09:56</Typography>
                   </Grid>
                 </>

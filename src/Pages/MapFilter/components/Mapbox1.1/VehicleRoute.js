@@ -9,6 +9,7 @@ import pinDrop from '../../../../assets/images/pin.svg'
 import { AdapterMoment } from '../../../../Components/DatePickers/AdapterMoment';
 import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction'
 import FilterHeader from './FilterHeader'
+import FilterCalendar from './FilterCalendar'
 
 
 
@@ -46,41 +47,8 @@ function VehicleRoute({ newVechiles, setPickDate,
 
         <Box p={'18px 0'} display={'flex'} alignItems={'center'} justifyContent={'flex-start'}>
 
-          <LocalizationProvider dateAdapter={AdapterMoment}>
-            <DatePicker
-              label="Select date"
-              value={dateFrom}
-              onChange={(newValue) => {
-                dispatch(
-                  setAllFilter({
-                    selectedDate: {
-                      name: '2023',
-                      dateFrom: moment(newValue).format('YYYY-MM-DD'),
-                      dateTo: moment(newValue).format('YYYY-MM-DD')
-                    }
-                  })
-                )
-                dispatch(
-                  filterStart()
-                )
-              }}
-              renderInput={(params) => <TextField {...params} />}
-              disableFuture
-            />
-          </LocalizationProvider>
-          {/* <FormGroup>
-            <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} checked={checked2}
-              onChange={() => setchecked2(!checked2)}
 
-            />} label={
-              <Box display={'flex'} alignItems={'center'} gap={'7px'}>
-                <img src={route} alt={'route'} />
-                <Typography sx={{ color: 'grey4.main', opacity: !checked2 ? 0.4 : 1 }} fontSize={'13px'}>Route</Typography>
-
-              </Box>
-
-            } />
-          </FormGroup> */}
+          <FilterCalendar />
         </Box>
 
 

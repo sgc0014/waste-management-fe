@@ -687,9 +687,9 @@ export default function Index() {
       let formattedIds = gpsIds.filter((el) => el !== null);
       console.log("SEND MESSAGE", formattedIds);
       sendMessage(formattedIds);
-      interval = setInterval(() => {
-        sendMessage(formattedIds);
-      }, 5000);
+      // interval = setInterval(() => {
+      //   sendMessage(formattedIds);
+      // }, 5000);
 
       return () => {
         clearInterval(interval);

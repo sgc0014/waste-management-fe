@@ -65,8 +65,8 @@ const initialState = {
   },
   selectedDate: {
     name: '2023',
-    dateFrom: moment().subtract(7, 'days').format('YYYY-MM-DD'),
-    dateTo: moment().subtract(1, 'days').format('YYYY-MM-DD')
+    dateFrom: moment().subtract(1, 'days').format('DD/MM/YY'),
+    dateTo: moment().format('DD/MM/YY')
   },
   containers: [],
   containerSensorData: [],
@@ -323,7 +323,7 @@ const mapReducer = (state = initialState, action) => {
       return {
         ...state,
         clickedContainer: action.payload.row,
-        toggle:action.payload.toggle
+        toggle: action.payload.toggle
       }
 
     default:
