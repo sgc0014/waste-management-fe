@@ -31,7 +31,8 @@ function FilterHeader({ handleFilter }) {
   const options = searchMode === 'country' ? ['Isreal'] : searchMode === 'city' ? destinations : searchMode === 'zone' ? zones : locations
 
   return (
-    <div>  <Box sx={{ border: theme => `1px solid ${theme.palette.grey.main}` }} padding={'5px'} borderRadius={'7px'} display={'flex'} alignItems={'center'}>
+    <div>  
+      <Box sx={{ border: theme => `1px solid ${theme.palette.grey.main}` }} padding={'5px'} borderRadius={'7px'} display={'flex'} alignItems={'center'}>
       <FilterAlt fontSize='small' sx={{ opacity: '0.4' }} />
       <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Filter by</Typography>
       <Select

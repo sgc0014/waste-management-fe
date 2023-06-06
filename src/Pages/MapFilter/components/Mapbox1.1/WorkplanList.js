@@ -38,6 +38,15 @@ export default function WorkplanList() {
 
   return (
     <div>
+
+      <Box
+        p={'10px'}
+        mb={'10px'}
+
+      >
+        <Typography fontSize={'14px'}>Workplan List</Typography>
+
+      </Box>
       <FilterHeader />
 
 
@@ -162,7 +171,7 @@ const WorkplanListTable = ({ data, city, page, total, type, search, setSearch, w
 
         ))}
       </Box>
-      <Box maxHeight={'700px'} sx={{ overflowX: 'auto',mt:'10px' }}>
+      <Box maxHeight={'700px'} sx={{ overflowX: 'auto', mt: '10px' }}>
         <Table>
           <TableHead>
             <TableRow>

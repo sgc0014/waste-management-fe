@@ -1,6 +1,6 @@
 import CustomCheckbox from '@/Components/CustomCheckbox';
-import { Search } from '@mui/icons-material';
-import { Box, FormControlLabel, FormGroup, InputAdornment, Table, TableBody, TableCell, TableHead, TableRow, TextField } from '@mui/material';
+import { Close, Search } from '@mui/icons-material';
+import { Box, Divider, FormControlLabel, FormGroup, IconButton, InputAdornment, Table, TableBody, TableCell, TableHead, TableRow, TextField } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import moment from 'moment';
 import * as React from 'react';
@@ -41,6 +41,15 @@ export default function VehicleList({
 
   return (
     <div>
+      <Box
+        p={'10px'}
+        mb={'10px'}
+      >
+        <Typography fontSize={'14px'}>Containers List</Typography>
+
+      </Box>
+      <Divider />
+
       <FilterHeader handleFilter={handleFilter} />
 
       <VehicleCollapse page={page} setPage={setPage} city={city} data={containersList} total={total} type={searchType}
@@ -81,6 +90,7 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
   }
   return (
     <Box>
+
       <Detail openDialog={openDialog} setOpenDialog={setOpenDialog} noBtn={true} />
       <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} pt={'30px'} >
         <TextField
