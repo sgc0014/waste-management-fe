@@ -19,6 +19,7 @@ import {
   UPDATE_WORKPLAN_LIST_SUCCESS,
   GET_GRAPH_DETAILS_SUCCESS,
   GET_GRAPH_DETAILS_FAIL,
+  GET_DATA_FROM_CLICKED_CONTAINER,
   FETCH_VEHICLES_LIST_START,
   FETCH_VEHICLES_LIST_SUCCESS,
   FETCH_VEHICLES_LIST_FAIL,
@@ -737,5 +738,12 @@ export const getGraphDetailsFail = (error) => {
   return {
     type: GET_GRAPH_DETAILS_FAIL,
     payload: error
+  }
+}
+
+export const getDataFromClickedContainer = (data)=>{
+  return {
+    type: GET_DATA_FROM_CLICKED_CONTAINER,
+    payload: data
   }
 }
