@@ -98,7 +98,7 @@ function WorkpanReportList({ setWorkplanMode }) {
   } = useSelector((state) => state.workplanReducer);
   const [loading, setLoading] = React.useState(false);
   const [pendingTask, setPendingTask] = React.useState(null)
-  
+
   const generateDoc = async (data) => {
     setLoading(true)
     console.log('summary data', data)
@@ -209,6 +209,9 @@ function WorkpanReportList({ setWorkplanMode }) {
                 <StyledTypo> Execution date</StyledTypo>
               </TableCell>
               <TableCell>
+                <StyledTypo> Scheduled date</StyledTypo>
+              </TableCell>
+              <TableCell>
                 <StyledTypo> ASSIGNED TO</StyledTypo>
               </TableCell>
               <TableCell>
@@ -240,6 +243,13 @@ function WorkpanReportList({ setWorkplanMode }) {
                       {" "}
                       {moment(data?.EXECUTION_DATE).format("MMM DD YYYY, LT") ??
                         "June 21 2023, 5:45PM"}
+                    </StyledTypo1>
+                  </TableCell>
+                  <TableCell>
+                    <StyledTypo1>
+                      {" "}
+                      {moment(data?.SCHEDULE_DATE).format("MMM DD YYYY, LT") ??
+                        "-"}
                     </StyledTypo1>
                   </TableCell>
                   <TableCell>
