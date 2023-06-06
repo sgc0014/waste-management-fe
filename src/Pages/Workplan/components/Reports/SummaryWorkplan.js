@@ -51,29 +51,15 @@ const StyledFormControlLabel = styled((props) => {
 }));
 
 function SummaryWorkpanReport({ detailed, setDetailed }) {
+
   const dispatch = useDispatch();
   const {
     summary: { summaryWorkplanReport },
     summaryDownloadData
   } = useSelector((state) => state.workplanReducer);
-
-
-
-  React.useEffect(()=>{
-    const link = document.createElement('a');
-
-    // Set the URL of the file you want to download
-    link.href = summaryDownloadData?.path;
   
-    // Set the filename for the downloaded file
-    link.download = 'filename.pdf';
   
-    // Simulate a click event on the link
-    link.click();
-
-  },[summaryDownloadData])
  
-
   const [headCells, setHeadCells] = React.useState([
     {
       id: "WORK_PLAN_NAME",
@@ -247,7 +233,9 @@ function SummaryWorkpanReport({ detailed, setDetailed }) {
         </Collapse>
       }
 
-      <Box
+
+
+      {/* <Box
         display={"flex"}
         alignItems={"center"}
         gap={"10px"}
@@ -258,14 +246,15 @@ function SummaryWorkpanReport({ detailed, setDetailed }) {
           variant={"contained"}
           color="inherit"
           endIcon={<DownloadIcon />}
-          onClick={()=>dispatch(onDownloadSummary())}
+      
+          onClick={() => generateDoc()}
+          disabled={loading ||  pendingTask}
         >
-          Download
-        </Button>
+          {pendingTask ? 'Generating' : translate('Save_as_CSV')} </Button>
         <Button variant={"contained"} color="success" endIcon={<ShareIcon />}>
           Share
         </Button>
-      </Box>
+      </Box> */}
     </Box>
   );
 }

@@ -48,6 +48,11 @@ import CloseIcon from "@mui/icons-material/Close";
 import { Popper } from "@mui/material";
 import { borderRadius } from "@mui/system";
 
+import axios1, { API } from '../../../../axiosConfig1'
+import { translate } from "@/helpers/common";
+import { ToastContainer, toast } from 'react-toastify';
+import Share from './Share';
+
 const StyledTypo = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
@@ -85,12 +90,60 @@ const StyledFormControlLabel = styled((props) => {
   justifyContent: "space-between",
 }));
 
+
 function WorkpanReportList({ setWorkplanMode }) {
   const dispatch = useDispatch();
   const {
     compareWorkplan: { compareWorkplanList, totalCount },
   } = useSelector((state) => state.workplanReducer);
+  const [loading, setLoading]  = React.useState(false);
+  const [pendingTask, setPendingTask] = React.useState(null)
+const generateDoc = async (data) => {
+  setLoading(true)
+console.log('summary data',data)
+  const link = document.createElement('a');
+  link.target = '_blank';
+  link.download = 'report_' + new Date().getTime();
 
+
+  await axios1
+    .get(`api/work_plan/report/details/${data?.WORK_PLAN_ID}/download?occurence_from=${data?.EXECUTION_DATE}&occurence_to=${data?.EXECUTION_DATE}`,
+ 
+      { responseType: 'json' }
+    )
+    .then((res) => {
+      setPendingTask(res.data)
+
+      setLoading(false)
+
+    }).catch((err) => {
+      console.log(err)
+      setLoading(false)
+
+    })
+    ;
+};
+React.useEffect(() => {
+  if (pendingTask) {
+    toast.info('Please wait preparing your file.')
+
+    getLinkForPending()
+  }
+}, [pendingTask])
+
+const getLinkForPending = async () => {
+  const status = await axios1
+    .get(`/api/${pendingTask?.task_id}/status`)
+  if (status?.data?.state === 'SUCCESS') {
+    setPendingTask(null)
+    window.open(API.slice(0, -1) + pendingTask?.path, '_blank');
+
+  } else {
+    setTimeout(() => {
+      getLinkForPending()
+    }, 5000);
+  }
+}
   const [page, setPage] = React.useState(1);
   const handleChange = (event, value) => {
     setPage(value);
@@ -242,11 +295,14 @@ function WorkpanReportList({ setWorkplanMode }) {
                       </StyledBox>
                       <StyledBox
                       >
-                        <ShareIcon
+                        {/* <ShareIcon
                           sx={{ color: "#BFC0CC", fontSize: "2rem" }}
-                        />
+                        /> */}
+                        <Share reportType={"summary"} data={data}/>
                       </StyledBox>
                       <StyledBox
+                       onClick={() => generateDoc(data)}
+                       disabled={loading ||  pendingTask}
                       >
                         <DownloadIcon
                           sx={{ color: "#BFC0CC", fontSize: "2rem" }}
@@ -274,10 +330,10 @@ function WorkpanReportList({ setWorkplanMode }) {
             count={Math.ceil(totalCount / 10)}
           />
         </Box>
-        <Box display={'flex'} alignItems={'center'} gap={'10px'}>
+        {/* <Box display={'flex'} alignItems={'center'} gap={'10px'}>
           <Button variant={'contained'} color="inherit" endIcon={<DownloadIcon />} >Download</Button>
           <Button variant={'contained'} color="success" endIcon={<ShareIcon />} >Share</Button>
-        </Box>
+        </Box> */}
 
       </Box>
     </Box>
