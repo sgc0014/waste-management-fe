@@ -187,7 +187,6 @@ function FilterCalendar() {
                       calendars={1}
                       onChange={(newValue) => {
                         if (newValue[0] && !newValue[1]) {
-                          setValue([formatCheckInOutDate(newValue[0]), formatCheckInOutDate(newValue[0])]);
                           dispatch(
                             setAllFilter({
                               selectedDate: {
