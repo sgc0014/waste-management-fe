@@ -11,6 +11,7 @@ import onlineDump from '../../../../assets/images/onlineDump.svg';
 import offlineDump from '../../../../assets/images/offlineDump.svg';
 import dumpTruck from '../../../../assets/images/dumpTruck.svg';
 import FilterHeader from './FilterHeader';
+import FilterCalendar from './FilterCalendar';
 
 const OfflineTruck = () => {
   return (
@@ -55,7 +56,11 @@ export default function TruckWeightList() {
 
       </Box>
       <FilterHeader />
+      <Box p={'18px 0'} display={'flex'} alignItems={'center'} justifyContent={'flex-start'}>
 
+
+        <FilterCalendar />
+      </Box>
 
       <TruckWeightListTable workplanType={workplanType} page={page} setPage={setPage} total={total} city={city} data={workplanList ? workplanList : []}
         type={workplanSearchType}

@@ -10,6 +10,7 @@ import { onFetchContainerStart, setAllFilter } from '../../../../Redux/Action/ma
 import offlineContainer from '../../../../assets/images/offlineContainer.svg';
 import onlineContainer from '../../../../assets/images/onlineContainer.svg';
 import FilterHeader from './FilterHeader';
+import FilterCalendar from './FilterCalendar';
 
 
 export default function VehicleList({
@@ -51,6 +52,11 @@ export default function VehicleList({
       <Divider />
 
       <FilterHeader handleFilter={handleFilter} />
+      <Box p={'18px 0'} display={'flex'} alignItems={'center'} justifyContent={'flex-start'}>
+
+
+        <FilterCalendar />
+      </Box>
 
       <VehicleCollapse page={page} setPage={setPage} city={city} data={containersList} total={total} type={searchType}
         search={search} setSearch={setSearch}
