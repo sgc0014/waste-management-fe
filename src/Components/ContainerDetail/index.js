@@ -61,7 +61,7 @@ function SimpleDialog(props) {
   const dispatch = useDispatch();
   const { graphData } = useSelector((state) => state.mapReducer);
   const { onClose, open, openDialog: containerData } = props;
-  const [period, setPeriod] = useState("week");
+  const [period, setPeriod] = useState("week" );
 
   useEffect(() => {
     if (containerData) {
