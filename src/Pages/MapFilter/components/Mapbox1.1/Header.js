@@ -643,7 +643,7 @@ export const MapFilter = ({
                 <Divider />
                
 
-                <TabPanel value={value} index={1}>
+                <TabPanel value={value} index={0}>
 
                   <VehicleList
                     newVechiles={newVechiles}
@@ -654,7 +654,7 @@ export const MapFilter = ({
                     setContainersList={setContainersList}
                   />
                 </TabPanel>
-                <TabPanel value={value} index={2}>
+                <TabPanel value={value} index={1}>
                   <VehicleRoute
                     newVechiles={newVechiles}
                     setPickDate={setPickDate}
@@ -667,13 +667,13 @@ export const MapFilter = ({
                     setContainersList={setContainersList}
                   />
                 </TabPanel>
-                <TabPanel value={value} index={3}>
+                <TabPanel value={value} index={2}>
                   <ContainerRoute
                     containersList={containersList}
                     setContainersList={setContainersList}
                   />
                 </TabPanel>
-                <TabPanel value={value} index={4}>
+                <TabPanel value={value} index={3}>
                   <TruckWeightTab
                     containersList={containersList}
                     setContainersList={setContainersList}
