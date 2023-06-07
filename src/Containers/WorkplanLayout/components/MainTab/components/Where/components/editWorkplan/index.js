@@ -486,17 +486,17 @@ function EditWorkplan({
 
                 <Execute /> */}
 
-            {!selectedWorkplan && <Box
+            {selectedWorkplan && <Box
               sx={{
-                padding: "2rem",
                 border: "1.4px solid lightgrey",
                 borderRadius: "5px",
-                marginTop: "2rem",
 
               }}
+              p={'13px'}
             >
               <Typography
                 variant="h6"
+                fontSize={'small'}
                 color="initial"
                 style={{ textShadow: "1px 1px 2px rgba(0, 0, 0, 0.1)" }}
               >
@@ -505,18 +505,16 @@ function EditWorkplan({
               <Typography
                 variant="body1"
                 color="initial"
-                sx={{ margin: "1rem 0" }}
+                fontSize={'small'}
+
+                sx={{ margin: "7px 0" }}
               >
                 Finish setting ? <br /> Compare the workplan
               </Typography>
 
               <Button
                 variant="contained"
-                sx={{
-                  backgroundColor: "#3292EB;",
-                  textTransform: "capitalize",
-                  margin: "2rem auto 0 auto",
-                }}
+                color="info"
                 onClick={() => {
                   setActiveTab('when');
 

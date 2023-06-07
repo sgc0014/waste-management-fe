@@ -1,7 +1,8 @@
 import { LocalizationProvider, PickersDay, StaticDateRangePicker } from '@/Components/DatePickers';
 import { AdapterMoment } from '@/Components/DatePickers/AdapterMoment';
 import { setAllFilter } from '@/Redux/Action/mapAction';
-import { Box, ClickAwayListener, Grow, Popper, TextField, Typography, styled } from '@mui/material'
+import { CalendarMonth, Close, InsertInvitation } from '@mui/icons-material';
+import { Box, Card, ClickAwayListener, Grow, IconButton, Popper, TextField, Typography, styled } from '@mui/material'
 import moment from 'moment';
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux';
@@ -9,94 +10,63 @@ import { useDispatch, useSelector } from 'react-redux';
 
 
 const CustomTextField = styled((props) => (
-  <TextField disableGutters elevation={0} square {...props} />
+  <TextField disableGutters elevation={0} square {...props} InputProps={{
+    endAdornment: <InsertInvitation />
+  }} />
 ))(({ theme }) => ({
-  fontSize: '13px'
-
+  fontSize: '13px',
+  borderRadius: '7px'
 }));
 
 const CustomPickersDay = styled(PickersDay, {
   shouldForwardProp: (prop) =>
     prop !== 'isExact' && prop !== 'isFirstDay' && prop !== 'isLastDay'
 })(({ theme, dayIsBetween, isFirstDay, isLastDay, isExact }) => ({
-  ...(!isExact && {
-    '.Mui-selected': {
-      background: '#8260CA',
+  '.Mui-selected': {
+    background: '#8260CA',
+    color: '#fff'
+  },
+  '&.Mui-selected:hover': {
+    background: '#8260CA',
+    color: '#fff'
+  },
+  '&.Mui-selected:focus': {
+    background: '#8260CA',
+    color: '#fff'
+  },
+  '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight':
+  {
+    background:
+      'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
+    color: '#fff',
+    '&>div>button': {
       color: '#fff'
-    },
-    '&.Mui-selected:hover': {
-      background: '#8260CA',
-      color: '#fff'
-    },
-    '&.Mui-selected:focus': {
-      background: '#8260CA',
-      color: '#fff'
-    },
-    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight':
-    {
-      background:
-        'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
-      color: '#fff',
-      '&>div>button': {
-        color: '#fff'
-      }
-    },
-    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:hover':
-    {
-      background:
-        'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
-      color: '#fff',
-      '&>div>button': {
-        color: '#fff'
-      }
-    },
-    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:focus':
-    {
-      background:
-        'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
-      color: '#fff',
-      '&>div>button': {
-        color: '#fff'
-      }
     }
-  }),
-
-  ...(isExact && {
-    '.Mui-selected': {
-      background: '#000000',
+  },
+  '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:hover':
+  {
+    background:
+      'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
+    color: '#fff',
+    '&>div>button': {
       color: '#fff'
-    },
-    '.Mui-selected:hover': {
-      background: '#000000',
-      color: '#fff'
-    },
-    '.Mui-selected:focus': {
-      background: '#000000',
-      color: '#fff'
-    },
-    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight':
-    {
-      background: '#F1F1F1',
-      color: '#000'
-    },
-    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval':
-    {
-      color: '#000'
-    },
-    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval:hover':
-    {
-      color: '#000'
-    },
-    '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval:focus':
-    {
-      color: '#000'
     }
-  })
+  },
+  '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:focus':
+  {
+    background:
+      'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
+    color: '#fff',
+    '&>div>button': {
+      color: '#fff'
+    }
+  }
 }));
 const renderWeekPickerDay = (day, DateRangeDayProps) => {
   return (
     <CustomPickersDay
       {...DateRangeDayProps}
+      isExact={false}
     />
   );
 };
@@ -119,9 +89,7 @@ function FilterCalendar() {
   };
 
   const handleClose = (event) => {
-    console.log(event, anchorRef.current &&
-      event &&
-      anchorRef.current.contains(event.target))
+
     if (
       anchorRef.current &&
       event &&
@@ -145,7 +113,7 @@ function FilterCalendar() {
         <Box display={'flex'} flexDirection={'column'} gap={'5px'}>
 
           <Typography fontSize={'small'} color={'grey'} >
-            Select Date(s):
+            Select Date:
           </Typography>
 
           <CustomTextField
@@ -157,10 +125,10 @@ function FilterCalendar() {
 
             value={
               Boolean(dateFrom) && !Boolean(dateTo)
-                ? String((dateFrom))
+                ? String(moment(String((dateFrom))).format('DD/MM/YY'))
                 :
                 Boolean(dateTo)
-                  ? `${String((dateFrom))}-${String((dateTo))}`
+                  ? `${moment(String((dateFrom))).format('DD/MM/YY')} - ${moment(String((dateTo))).format('DD/MM/YY')}`
                   : ''
             }
           />
@@ -178,43 +146,53 @@ function FilterCalendar() {
             >
               {({ TransitionProps }) => (
                 <Grow {...TransitionProps} timeout={350}>
-                  <div>
+                  <Box component={Card} borderRadius={'20px'} boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}>
+                    <Box display={'flex'} width={'100%'} justifyContent={'end'}>
 
-                    <StaticDateRangePicker
-                      disableFuture
-                      displayStaticWrapperAs="desktop"
-                      value={[dateFrom, dateTo]}
-                      renderDay={renderWeekPickerDay}
+                      <IconButton onClick={() => handleClose()}>
+                        <Close />
+                      </IconButton>
+                    </Box>
+                    <Box>
+                      <Typography textAlign={'center'} fontSize={'15px'}>Select Date(s):</Typography>
 
-                      calendars={1}
-                      onChange={(newValue) => {
-                        if (newValue[0] && !newValue[1]) {
-                          dispatch(
-                            setAllFilter({
-                              selectedDate: {
-                                name: '2023',
-                                dateFrom: formatCheckInOutDate(newValue[0]),
-                                dateTo: formatCheckInOutDate(newValue[0])
-                              }
-                            })
-                          )
-                        } else {
-                          dispatch(
-                            setAllFilter({
-                              selectedDate: {
-                                name: '2023',
-                                dateFrom: formatCheckInOutDate(newValue[0]),
-                                dateTo: formatCheckInOutDate(newValue[1])
-                              }
-                            })
-                          )
+                      <StaticDateRangePicker
+                        disableFuture
+                        displayStaticWrapperAs="desktop"
+                        value={[dateFrom, dateTo]}
+
+                        renderDay={renderWeekPickerDay}
+                        calendars={1}
+                        onChange={(newValue) => {
+                          if (newValue[0] && !newValue[1]) {
+                            dispatch(
+                              setAllFilter({
+                                selectedDate: {
+                                  name: '2023',
+                                  dateFrom: formatCheckInOutDate(newValue[0]),
+                                  dateTo: formatCheckInOutDate(newValue[0])
+                                }
+                              })
+                            )
+                          } else {
+                            dispatch(
+                              setAllFilter({
+                                selectedDate: {
+                                  name: '2023',
+                                  dateFrom: formatCheckInOutDate(newValue[0]),
+                                  dateTo: formatCheckInOutDate(newValue[1])
+                                }
+                              })
+                            )
 
 
-                        }
-                      }}
+                          }
+                        }}
 
-                    />
-                  </div>
+                      />
+                    </Box>
+
+                  </Box>
 
                 </Grow>
 

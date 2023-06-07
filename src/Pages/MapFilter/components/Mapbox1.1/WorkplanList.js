@@ -13,6 +13,7 @@ import FilterHeader from './FilterHeader';
 import { debounce } from 'lodash';
 import moment from 'moment';
 import CustomCheckbox from '@/Components/CustomCheckbox';
+import FilterCalendar from './FilterCalendar';
 
 
 export default function WorkplanList() {
@@ -48,6 +49,11 @@ export default function WorkplanList() {
 
       </Box>
       <FilterHeader />
+      <Box p={'18px 0'} display={'flex'} alignItems={'center'} justifyContent={'flex-start'}>
+
+
+        <FilterCalendar />
+      </Box>
 
 
       <WorkplanListTable workplanType={workplanType} page={page} setPage={setPage} total={total} city={city} data={workplanList ? workplanList : []}

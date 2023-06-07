@@ -401,7 +401,7 @@ export const MapFilter = ({
     }
 
     if (mapSearch === '') {
-      setOptions(value ? [value] : [])
+      setOptions([])
       return undefined
     }
 
@@ -411,9 +411,7 @@ export const MapFilter = ({
         if (active) {
           let newOptions = []
 
-          if (value) {
-            newOptions = [value]
-          }
+
 
           if (results) {
             newOptions = [...newOptions, ...results]
@@ -491,7 +489,7 @@ export const MapFilter = ({
             }
           }}
         >
-          <Box width={'510px'} p={2}>
+          <Box width={'465px'} p={2}>
             <Box
               display={'flex'}
               alignItems={'center'}
@@ -502,288 +500,294 @@ export const MapFilter = ({
                 <Close fontSize='small' sx={{ fill: '#000' }} />
               </IconButton>
             </Box>
-            <Divider />
-            <Box>
-              <Tabs
-                indicatorColor='white'
-                value={value}
-                onChange={handleChangeTab}
-                aria-label='basic tabs example'
-              >
-                <StyledTab
-                  disableRipple
-                  label={
-                    <Box display={'flex'} gap={'2px'} alignItem={'center'}>
-                      <Search fontSize='small' sx={{ fill: '#000' }} />
 
+            {/* Map Search Section Start */}
+            <Box>
+              <Box display={'flex'} alignItems={'center'}>
+                <TextField
+                  id='input-with-icon-textfield'
+                  label=''
+                  value={mapSearch}
+                  onChange={e => setMapSearch(e.target.value)}
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position='start'>
+                        <Search fontSize='small' sx={{ fill: '#000' }} />
+                      </InputAdornment>
+                    ),
+                    disableUnderline: true
+                  }}
+                  fullWidth
+                  variant='standard'
+                />
+                <ClickAwayListener onClickAway={() => setAnchorEl(null)}>
+                  <IconButton onClick={handleClickSetting}>
+                    <Settings fontSize='small' sx={{ fill: '#000' }} />
+                    <Popper
+                      style={{ zIndex: 9999 }}
+                      id={id}
+                      open={openSetting}
+                      anchorEl={anchorEl}
+                    >
+                      <Card>
+                        <CardContent>
+                          <Box
+                            display={'flex'}
+                            gap={'20px'}
+                            flexDirection={'column'}
+                          >
+                            {searchSetting?.map(option => (
+                              <Box
+                                display={'flex'}
+                                gap={'30px'}
+                                sx={{ cursor: 'pointer' }}
+                                justifyContent={'space-between'}
+                                onClick={() => {
+                                  setMapSearchType(option?.name)
+                                }}
+                              >
+                                <Typography
+                                  color={
+                                    mapSearchType?.toLowerCase() ===
+                                      option?.name?.toLowerCase()
+                                      ? 'success.main'
+                                      : 'grey4.main'
+                                  }
+                                >
+                                  {option?.name}
+                                </Typography>
+                                {mapSearchType?.toLowerCase() ===
+                                  option?.name?.toLowerCase() && (
+                                    <Check color={'success'} />
+                                  )}
+                              </Box>
+                            ))}
+                          </Box>
+                        </CardContent>
+                      </Card>
+                    </Popper>
+                  </IconButton>
+                </ClickAwayListener>
+
+                <IconButton onClick={() => {
+                  setMapSearch('')
+                  handleResetSearchMode()
+                  setOptions([])
+                  setFilteredList([])
+                }}>
+                  <Close fontSize='small' sx={{ fill: '#000' }} />
+                </IconButton>
+              </Box>
+              <Divider />
+              {!!mapSearch.length &&
+                <>
+                  <MapSearch filteredList={filteredList} groubByData={groubByData} handleCityData={handleCityData} handleLocationClick={handleLocationClick} mapSearchType={mapSearchType} options={options} />
+                </>
+
+              }
+            </Box>
+            {/* Map Search Section End */}
+
+
+            <Divider />
+            {mapSearch.length === 0 &&
+              <Box>
+                <Tabs
+                  indicatorColor='white'
+                  value={value}
+                  onChange={handleChangeTab}
+                  aria-label='basic tabs example'
+                >
+                 
+                  <StyledTab
+                    label={
                       <Typography
                         textTransform={'capitalize'}
                         fontSize={'13px'}
                       >
-                        Search Map
+                        Map Elements
                       </Typography>
-                    </Box>
-                  }
-                />
-                <StyledTab
-                  label={
-                    <Typography
-                      textTransform={'capitalize'}
-                      fontSize={'13px'}
-                    >
-                      Map Elements
-                    </Typography>
-                  }
-                />
-                <StyledTab
-                  label={
-                    <Typography
-                      textTransform={'capitalize'}
-                      fontSize={'13px'}
-                    >
-                      Vehicle Route{' '}
-                    </Typography>
-                  }
-                />
-                <StyledTab
-                  label={
-                    <Typography
-                      textTransform={'capitalize'}
-                      fontSize={'13px'}
-                    >
-                      Container Route{' '}
-                    </Typography>
-                  }
-                />
-                <StyledTab
-                  label={
-                    <Typography
-                      textTransform={'capitalize'}
-                      fontSize={'13px'}
-                    >
-                      Truck Weight{' '}
-                    </Typography>
-                  }
-                />
-              </Tabs>
-              <Divider />
-              {value === 0 && (
-                <Box>
-                  <Box display={'flex'} alignItems={'center'}>
-                    <TextField
-                      id='input-with-icon-textfield'
-                      label=''
-                      value={mapSearch}
-                      onChange={e => setMapSearch(e.target.value)}
-                      InputProps={{
-                        startAdornment: (
-                          <InputAdornment position='start'>
-                            <Search fontSize='small' sx={{ fill: '#000' }} />
-                          </InputAdornment>
-                        ),
-                        disableUnderline: true
-                      }}
-                      fullWidth
-                      variant='standard'
-                    />
-                    <ClickAwayListener onClickAway={() => setAnchorEl(null)}>
-                      <IconButton onClick={handleClickSetting}>
-                        <Settings fontSize='small' sx={{ fill: '#000' }} />
-                        <Popper
-                          style={{ zIndex: 9999 }}
-                          id={id}
-                          open={openSetting}
-                          anchorEl={anchorEl}
-                        >
-                          <Card>
-                            <CardContent>
-                              <Box
-                                display={'flex'}
-                                gap={'20px'}
-                                flexDirection={'column'}
-                              >
-                                {searchSetting?.map(option => (
-                                  <Box
-                                    display={'flex'}
-                                    gap={'30px'}
-                                    sx={{ cursor: 'pointer' }}
-                                    justifyContent={'space-between'}
-                                    onClick={() => {
-                                      setMapSearchType(option?.name)
-                                    }}
-                                  >
-                                    <Typography
-                                      color={
-                                        mapSearchType?.toLowerCase() ===
-                                          option?.name?.toLowerCase()
-                                          ? 'success.main'
-                                          : 'grey4.main'
-                                      }
-                                    >
-                                      {option?.name}
-                                    </Typography>
-                                    {mapSearchType?.toLowerCase() ===
-                                      option?.name?.toLowerCase() && (
-                                        <Check color={'success'} />
-                                      )}
-                                  </Box>
-                                ))}
-                              </Box>
-                            </CardContent>
-                          </Card>
-                        </Popper>
-                      </IconButton>
-                    </ClickAwayListener>
-
-                    <IconButton onClick={() => {
-                      setMapSearch('')
-                      handleResetSearchMode()
-                      setOptions([])
-                      setFilteredList([])
-                    }}>
-                      <Close fontSize='small' sx={{ fill: '#000' }} />
-                    </IconButton>
-                  </Box>
-                  <Divider />
-                  <Box display={'flex'} gap={'5px'} justifyContent={'space-between'} alignItems={'center'}>
-                    <Box>
-                      <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>
-                        {filteredList?.length} Results
+                    }
+                  />
+                  <StyledTab
+                    label={
+                      <Typography
+                        textTransform={'capitalize'}
+                        fontSize={'13px'}
+                      >
+                        Vehicle Route{' '}
                       </Typography>
-                      <Box
-                        width={'4px'}
-                        borderRadius={'50%'}
-                        height={'4px'}
-                        bgcolor={'grey5.main'}
-                      ></Box>
-                    </Box>
+                    }
+                  />
+                  <StyledTab
+                    label={
+                      <Typography
+                        textTransform={'capitalize'}
+                        fontSize={'13px'}
+                      >
+                        Container Route{' '}
+                      </Typography>
+                    }
+                  />
+                  <StyledTab
+                    label={
+                      <Typography
+                        textTransform={'capitalize'}
+                        fontSize={'13px'}
+                      >
+                        Truck Weight{' '}
+                      </Typography>
+                    }
+                  />
+                </Tabs>
+                <Divider />
+               
 
+                <TabPanel value={value} index={1}>
 
-
-
-                    {groubByData &&
-                      Object.keys(groubByData)
-                        ?.filter(el => {
-                          if (mapSearchType?.toLowerCase() === 'all') {
-                            return el
-                          }
-                          return (
-                            mapSearchType?.toLowerCase() === el.toLowerCase()
-                          )
-                        })
-                        ?.map(key => (
-                          <Typography
-                            sx={{ fontSize: '13px' }}
-                            textTransform='capitalize'
-                            color={'grey5.main'}
-                          >
-                            {key} &gt; {groubByData[key]?.length} item .
-                          </Typography>
-                        ))}
-                  </Box>
-
-                  <Box maxHeight={'82vh'} sx={{ overflowX: 'auto' }}>
-                    {filteredList &&
-                      filteredList.map(data => (
-                        <Box
-                          sx={{ cursor: 'pointer' }}
-                          onClick={() => handleLocationClick(data)}
-                          p={'10px'}
-                          display={'flex'}
-                          alignItems={'center'}
-                          justifyContent={'space-between'}
-                        >
-                          <Box display={'flex'}
-                            alignItems={'center'}
-                            gap={'20px'}>
-                            <Box
-                              display={'flex'}
-                              gap={'14px'}
-                              alignItems={'center'}
-                            >
-                              <RoomIcon sx={{ color: 'grey1.main' }} />
-                              <Typography>{data?.name}</Typography>
-                            </Box>
-                            <KeyboardArrowRight />
-                          </Box>
-
-                          <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>{data?.type ?? 'google'}</Typography>
-                        </Box>
-                      ))}
-                  </Box>
-                  <Box maxHeight={'82vh'} sx={{ overflowX: 'auto' }}>
-                    {options &&
-                      options.map(data => (
-                        <Box
-                          sx={{ cursor: 'pointer' }}
-                          onClick={() => handleCityData(data)}
-                          p={'10px'}
-                          display={'flex'}
-                          alignItems={'center'}
-                          justifyContent={'space-between'}
-                        >
-                          <Box display={'flex'}
-                            alignItems={'center'}
-                            gap={'20px'}>
-                            <Box
-                              display={'flex'}
-                              gap={'14px'}
-                              alignItems={'center'}
-                            >
-                              <RoomIcon sx={{ color: 'grey1.main' }} />
-                              <Typography>{data?.description}</Typography>
-                            </Box>
-                            <KeyboardArrowRight />
-                          </Box>
-                          <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>{'google'}</Typography>
-
-                        </Box>
-                      ))}
-                  </Box>
-                </Box>
-              )}
-
-              <TabPanel value={value} index={1}>
-
-                <VehicleList
-                  newVechiles={newVechiles}
-                  setNewVechiles={setNewVechiles}
-                  setVechilesList={setVechilesList}
-                  vechilesList={vechilesList}
-                  containersList={containersList}
-                  setContainersList={setContainersList}
-                />
-              </TabPanel>
-              <TabPanel value={value} index={2}>
-                <VehicleRoute
-                  newVechiles={newVechiles}
-                  setPickDate={setPickDate}
-                  pickDate={pickDate}
-                  setVechilesList={setVechilesList}
-                  vechilesList={vechilesList}
-                  singleVehicleMode={singleVehicleMode}
-                  handleVehicleClick={handleVehicleClick}
-                  containersList={containersList}
-                  setContainersList={setContainersList}
-                />
-              </TabPanel>
-              <TabPanel value={value} index={3}>
-                <ContainerRoute
-                  containersList={containersList}
-                  setContainersList={setContainersList}
-                />
-              </TabPanel>
-              <TabPanel value={value} index={4}>
-                <TruckWeightTab
-                  containersList={containersList}
-                  setContainersList={setContainersList}
-                />
-              </TabPanel>
-            </Box>
+                  <VehicleList
+                    newVechiles={newVechiles}
+                    setNewVechiles={setNewVechiles}
+                    setVechilesList={setVechilesList}
+                    vechilesList={vechilesList}
+                    containersList={containersList}
+                    setContainersList={setContainersList}
+                  />
+                </TabPanel>
+                <TabPanel value={value} index={2}>
+                  <VehicleRoute
+                    newVechiles={newVechiles}
+                    setPickDate={setPickDate}
+                    pickDate={pickDate}
+                    setVechilesList={setVechilesList}
+                    vechilesList={vechilesList}
+                    singleVehicleMode={singleVehicleMode}
+                    handleVehicleClick={handleVehicleClick}
+                    containersList={containersList}
+                    setContainersList={setContainersList}
+                  />
+                </TabPanel>
+                <TabPanel value={value} index={3}>
+                  <ContainerRoute
+                    containersList={containersList}
+                    setContainersList={setContainersList}
+                  />
+                </TabPanel>
+                <TabPanel value={value} index={4}>
+                  <TruckWeightTab
+                    containersList={containersList}
+                    setContainersList={setContainersList}
+                  />
+                </TabPanel>
+              </Box>}
           </Box>
         </Drawer>
       </Box>
     </ClickAwayListener>
+  )
+}
+
+export const MapSearch = ({ filteredList, groubByData, mapSearchType, handleLocationClick, options, handleCityData }) => {
+
+  console.log('filteredList', filteredList, options)
+  return (
+    <>
+      <Box display={'flex'} gap={'5px'} justifyContent={'space-between'} alignItems={'center'}>
+        <Box>
+          <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>
+            {filteredList?.length} Results
+          </Typography>
+          <Box
+            width={'4px'}
+            borderRadius={'50%'}
+            height={'4px'}
+            bgcolor={'grey5.main'}
+          ></Box>
+        </Box>
+
+
+
+
+        {groubByData &&
+          Object.keys(groubByData)
+            ?.filter(el => {
+              if (mapSearchType?.toLowerCase() === 'all') {
+                return el
+              }
+              return (
+                mapSearchType?.toLowerCase() === el.toLowerCase()
+              )
+            })
+            ?.map(key => (
+              <Typography
+                sx={{ fontSize: '13px' }}
+                textTransform='capitalize'
+                color={'grey5.main'}
+              >
+                {key} &gt; {groubByData[key]?.length} item .
+              </Typography>
+            ))}
+      </Box>
+
+      <Box maxHeight={'82vh'} sx={{ overflowX: 'auto' }}>
+        {filteredList &&
+          filteredList.map(data => (
+            <Box
+              sx={{ cursor: 'pointer' }}
+              onClick={() => handleLocationClick(data)}
+              p={'10px'}
+              display={'flex'}
+              alignItems={'center'}
+              justifyContent={'space-between'}
+            >
+              <Box display={'flex'}
+                alignItems={'center'}
+                gap={'20px'}>
+                <Box
+                  display={'flex'}
+                  gap={'14px'}
+                  alignItems={'center'}
+                >
+                  <RoomIcon sx={{ color: 'grey1.main' }} />
+                  <Typography>{data?.name}</Typography>
+                </Box>
+                <KeyboardArrowRight />
+              </Box>
+
+              <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>{data?.type ?? 'google'}</Typography>
+            </Box>
+          ))}
+      </Box>
+      <Box maxHeight={'82vh'} sx={{ overflowX: 'auto' }}>
+        {options &&
+          options.map(data => (
+            <Box
+              sx={{ cursor: 'pointer' }}
+              onClick={() => handleCityData(data)}
+              p={'10px'}
+              display={'flex'}
+              alignItems={'center'}
+              justifyContent={'space-between'}
+            >
+              <Box display={'flex'}
+                alignItems={'center'}
+                gap={'20px'}>
+                <Box
+                  display={'flex'}
+                  gap={'14px'}
+                  alignItems={'center'}
+                >
+                  <RoomIcon sx={{ color: 'grey1.main' }} />
+                  <Typography>{data?.description}</Typography>
+                </Box>
+                <KeyboardArrowRight />
+              </Box>
+              <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>{'google'}</Typography>
+
+            </Box>
+          ))}
+      </Box>
+    </>
   )
 }
 export const ContainerFilter = ({
@@ -937,7 +941,7 @@ export const ContainerFilter = ({
     }
 
     if (mapSearch === '') {
-      setOptions(value ? [value] : [])
+      setOptions([])
       return undefined
     }
 
@@ -947,9 +951,7 @@ export const ContainerFilter = ({
         if (active) {
           let newOptions = []
 
-          if (value) {
-            newOptions = [value]
-          }
+
 
           if (results) {
             newOptions = [...newOptions, ...results]
@@ -1215,7 +1217,7 @@ export const WorkplanFilter = ({
     }
 
     if (mapSearch === '') {
-      setOptions(value ? [value] : [])
+      setOptions([])
       return undefined
     }
 
@@ -1225,9 +1227,7 @@ export const WorkplanFilter = ({
         if (active) {
           let newOptions = []
 
-          if (value) {
-            newOptions = [value]
-          }
+
 
           if (results) {
             newOptions = [...newOptions, ...results]

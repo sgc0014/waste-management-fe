@@ -74,13 +74,16 @@ const initialState = {
   workplanLoading: false,
   workplan: {
     workplanlist: [],
-    total: 0
+    total: 0,
+
   },
+  workplanPageData:false,
   containerLoading: false,
   container: {
     containerlist: [],
-    total: 0
+    total: 0,
   },
+  containerPageData:false,
   vehicleLoading: false,
   vehicle: {
     vehicleList: [],

@@ -650,12 +650,18 @@ export const fetchVehicleFail = (value) => {
 }
 export const onFetchContainerStart = (city = undefined, page = 0, page_size = 10, type, search = '') => async (dispatch, getState) => {
   try {
+    const { containerPageData: pageData } = getState().mapReducer;
+
+
+
     dispatch(fetchContainerStart(city = undefined, page, page_size, type, search = ''))
-    console.log('type', type)
+    console.log('type', type, type === 'All' || !pageData, pageData)
     const { data } = await axios3.get(`container/allContainers/`, {
       params: {
         ...filterQueryForDjango(getState, page = 0, page_size = 999999, type, search = ''),
-        is_online: (!type || type === 'All') ? undefined : type.toLowerCase() === 'online' ? true : false
+        is_online: (!type || type === 'All') ? undefined : type.toLowerCase() === 'online' ? true : false,
+        page,
+        page_size: (type === 'All' || !pageData) ? 999999 : 10,
 
 
       }
