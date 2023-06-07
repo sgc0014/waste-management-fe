@@ -1,6 +1,6 @@
 import CustomCheckbox from '@/Components/CustomCheckbox';
 import { Close, Search } from '@mui/icons-material';
-import { Box, Divider, FormControlLabel, FormGroup, IconButton, InputAdornment, Table, TableBody, TableCell, TableHead, TableRow, TextField } from '@mui/material';
+import { Box, Divider, FormControlLabel, FormGroup, IconButton, InputAdornment, Pagination, Stack, Table, TableBody, TableCell, TableHead, TableRow, TextField } from '@mui/material';
 import Typography from '@mui/material/Typography';
 import moment from 'moment';
 import * as React from 'react';
@@ -11,12 +11,13 @@ import offlineContainer from '../../../../assets/images/offlineContainer.svg';
 import onlineContainer from '../../../../assets/images/onlineContainer.svg';
 import FilterHeader from './FilterHeader';
 import FilterCalendar from './FilterCalendar';
+import CustomSwitch from '@/Pages/Reports/components/CustomSwitch';
 
 
 export default function VehicleList({
 }) {
 
-  const { container: { total, containerlist: containersList }, searchType } = useSelector((state) => state.mapReducer);
+  const { container: { total, containerlist: containersList, }, searchType, containerPageData } = useSelector((state) => state.mapReducer);
 
   const dispatch = useDispatch()
 
@@ -58,7 +59,7 @@ export default function VehicleList({
         <FilterCalendar />
       </Box>
 
-      <VehicleCollapse page={page} setPage={setPage} city={city} data={containersList} total={total} type={searchType}
+      <VehicleCollapse pageData={containerPageData} page={page} setPage={setPage} city={city} data={containersList} total={total} type={searchType}
         search={search} setSearch={setSearch}
       />
 
@@ -68,9 +69,10 @@ export default function VehicleList({
   );
 }
 
-export const VehicleCollapse = ({ data, city, page, total, type, setType, search, setSearch }) => {
+export const VehicleCollapse = ({ data, city, page, total, type, setType, search, setSearch, pageData }) => {
   const dispatch = useDispatch()
   const [openDialog, setOpenDialog] = React.useState(false);
+  const [pageEvents, setPageEvents] = React.useState(false);
 
 
   const handlePagination = (e, value) => {
@@ -89,7 +91,11 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
   }
 
   const handleChangeType = (newType) => {
-    dispatch(setAllFilter({ searchType: newType }))
+    dispatch(setAllFilter({
+      searchType: newType,
+
+      containerPageData: newType === 'All' ? false : true
+    }))
 
     dispatch(onFetchContainerStart(city, page, (page - 1) * 10, newType))
 
@@ -149,6 +155,32 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
             } />
           </FormGroup>
         </Box>
+
+
+      </Box>
+      <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} pt={'10px'} >
+        <div />
+        {type !== 'All' && <Box display={'flex'} alignItems={'center'} justifyContent={'space-around'}>
+
+          <FormGroup>
+            <Stack direction="row" spacing={1} alignItems="center">
+              <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
+                {("All data")}</Typography>
+
+              <CustomSwitch checked={
+                pageData
+              } onChange={() => {
+                dispatch(setAllFilter({ containerPageData: !pageData }))
+
+
+              }} inputProps={{ 'aria-label': 'ant design' }} />
+              <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
+                {("Page data")}</Typography>
+
+
+            </Stack>
+          </FormGroup>
+        </Box>}
 
 
       </Box>
@@ -215,11 +247,11 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
           </TableBody>
         </Table>
       </Box>
-      {/* <Box display={'flex'} justifyContent={'center'} p={'20px 0'} margin={'0 auto'}>
+      {pageData && <Box display={'flex'} justifyContent={'center'} p={'20px 0'} margin={'0 auto'}>
 
         <Pagination onChange={handlePagination} size={'small'} count={Math.ceil(total / 10)} variant="outlined" color="primary" />
 
-      </Box> */}
+      </Box>}
     </Box>)
 }
 
