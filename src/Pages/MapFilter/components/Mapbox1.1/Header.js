@@ -70,6 +70,8 @@ function Header({
   handleResetSearchMode,
   setTruckWeightList,
   truckWeightList,
+  pins, setShowPins,
+  route, setShowRoute,
 }) {
   return (
     <Grid
@@ -108,6 +110,8 @@ function Header({
               handleLocationClick={handleLocationClick}
               setTruckWeightList={setTruckWeightList}
               truckWeightList={truckWeightList}
+              pins={pins} setShowPins={setShowPins}
+              route={route} setShowRoute={setShowRoute}
 
             />
             <ContainerFilter
@@ -227,6 +231,8 @@ export const MapFilter = ({
   handleResetSearchMode,
   setTruckWeightList,
   truckWeightList,
+  pins, setShowPins,
+  route, setShowRoute,
 }) => {
   const dispatch = useDispatch()
   const {
@@ -666,6 +672,8 @@ export const MapFilter = ({
                     handleVehicleClick={handleVehicleClick}
                     containersList={containersList}
                     setContainersList={setContainersList}
+                    pins={pins} setShowPins={setShowPins}
+                    route={route} setShowRoute={setShowRoute}
                   />
                 </TabPanel>
                 <TabPanel value={value} index={2}>

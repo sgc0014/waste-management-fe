@@ -656,6 +656,8 @@ export default function Index() {
 
   const [firstLoading, setFirstLoading] = React.useState(false);
   const [showPolygon, setShowPolygon] = React.useState(false);
+  const [pins, setShowPins] = React.useState(true);
+  const [route, setShowRoute] = React.useState(true);
   const [singleVehicleMode, setSingleVehicleMode] = React.useState(null);
 
   const [pickDate, setPickDate] = React.useState(moment().format("YYYY-MM-DD"));
@@ -1730,6 +1732,8 @@ export default function Index() {
         setContainersList={setContainersList}
         setTruckWeightList={setTruckWeightList}
         truckWeightList={truckWeightlist}
+        pins={pins} setShowPins={setShowPins}
+        route={route} setShowRoute={setShowRoute}
       />
 
       {isLoaded ? (
@@ -1763,7 +1767,7 @@ export default function Index() {
               {lineCoord.length &&
                 lineCoord?.map((lineCord) => (
                   <>
-                    {lineCord?.lineCoord.map((data) => (
+                    {route && lineCord?.lineCoord.map((data) => (
                       <Polyline
                         path={data}
                         geodesic={false}
@@ -1774,7 +1778,7 @@ export default function Index() {
                         }}
                       />
                     ))}
-                    {lineCord?.markers.map((mark, i) => (
+                    {pins && lineCord?.markers.map((mark, i) => (
                       <CustomMarker
                         key={mark["EVENT_ID"]}
                         lat={mark?.lat}
