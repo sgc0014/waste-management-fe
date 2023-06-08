@@ -827,8 +827,9 @@ export const fetchWorkplan = () => async (dispatch, getState) => {
     dispatch(fetchWorkplanStart());
 
 
-    const { data } = await axios3.get(
-      `/workplan/allWorkplan/`
+
+    const { data } = await axios.get(
+      `/api/work_plan/list/${authState?.AuthData?.user_id}`
     );
     dispatch(fetchWorkplanSuccess(data?.results));
   } catch (error) {
