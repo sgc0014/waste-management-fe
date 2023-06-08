@@ -1804,9 +1804,11 @@ export default function Index() {
                     )}
                   </>
                 ))}
+              {console.log("newVechiles", newVechiles, newVechiles
+                ?.filter((el) => el?.status === 'online' && el?.status !== 'offline' && el?.show))}
               {newVechiles &&
                 newVechiles
-                  ?.filter((el) => el?.latitude && el?.show)
+                  ?.filter((el) => el?.status === 'online' && el?.status !== 'offline' && el?.show)
                   .map((mark) => {
                     return (
                       <VechileMarker

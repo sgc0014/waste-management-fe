@@ -564,10 +564,10 @@ const SideBar = () => {
                                       <div
                                         key={index}
                                         className={`${showAddNewContract &&
-                                            currentlySelectedContract?.id ===
-                                            data?.id
-                                            ? "active"
-                                            : ""
+                                          currentlySelectedContract?.id ===
+                                          data?.id
+                                          ? "active"
+                                          : ""
                                           } contract-main d-flex align-items-center`}
                                       >
                                         <div
