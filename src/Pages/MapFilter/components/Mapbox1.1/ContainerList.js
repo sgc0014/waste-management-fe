@@ -154,6 +154,28 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
               </Box>
             } />
           </FormGroup>
+          <FormGroup>
+            <FormControlLabel control={<CustomCheckbox checked={type === 'collected'} onChange={() => { handleChangeType('collected') }} />} label={
+              <Box display={'flex'} gap={'2px'} alignItems={'center'}>
+                <img src={onlineContainer} alt="logo-img" />
+                <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
+                  Collected</Typography>
+              </Box>
+
+
+            } />
+          </FormGroup>
+          <FormGroup>
+            <FormControlLabel control={<CustomCheckbox color={'success'} checked={type === 'notCollected'} onChange={() => {
+              handleChangeType('notCollected')
+            }} />} label={
+              <Box display={'flex'} gap={'2px'} alignItems={'center'}>
+                <img src={offlineContainer} alt="logo-img" />
+                <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
+                  Not Collected</Typography>
+              </Box>
+            } />
+          </FormGroup>
         </Box>
 
 

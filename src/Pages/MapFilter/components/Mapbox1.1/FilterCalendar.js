@@ -1,5 +1,6 @@
 import { LocalizationProvider, PickersDay, StaticDateRangePicker } from '@/Components/DatePickers';
 import { AdapterMoment } from '@/Components/DatePickers/AdapterMoment';
+import SingleCalendarRangePicker from '@/Components/SingleCalendarRangePicker';
 import { setAllFilter } from '@/Redux/Action/mapAction';
 import { CalendarMonth, Close, InsertInvitation } from '@mui/icons-material';
 import { Box, Card, ClickAwayListener, Grow, IconButton, Popper, TextField, Typography, styled } from '@mui/material'
@@ -106,104 +107,36 @@ function FilterCalendar() {
   }
   return (
     <Box position={'relative'}>
-      <Box
-        ref={anchorRef}
-        display={'inline-flex'}
-      >
-        <Box display={'flex'} flexDirection={'column'} gap={'5px'}>
-
-          <Typography fontSize={'small'} color={'grey'} >
-            Select Date:
-          </Typography>
-
-          <CustomTextField
-            onClick={() => {
-
-              handleOpen();
-            }}
-            size={'small'}
-
-            value={
-              Boolean(dateFrom) && !Boolean(dateTo)
-                ? String(moment(String((dateFrom))).format('DD/MM/YY'))
-                :
-                Boolean(dateTo)
-                  ? `${moment(String((dateFrom))).format('DD/MM/YY')} - ${moment(String((dateTo))).format('DD/MM/YY')}`
-                  : ''
-            }
-          />
-        </Box>
-        <LocalizationProvider dateAdapter={AdapterMoment}>
-          <ClickAwayListener onClickAway={handleClose}>
-
-            <Popper
-              open={open}
-              anchorEl={anchorRef.current}
-              transition
-              placement="bottom-start"
-              sx={{ zIndex: 1700 }}
-
-            >
-              {({ TransitionProps }) => (
-                <Grow {...TransitionProps} timeout={350}>
-                  <Box component={Card} borderRadius={'20px'} boxShadow={'0px 0px 20px 10px rgba(0, 0, 0, 0.05)'}>
-                    <Box display={'flex'} width={'100%'} justifyContent={'end'}>
-
-                      <IconButton onClick={() => handleClose()}>
-                        <Close />
-                      </IconButton>
-                    </Box>
-                    <Box>
-                      <Typography textAlign={'center'} fontSize={'15px'}>Select Date(s):</Typography>
-
-                      <StaticDateRangePicker
-                        disableFuture
-                        displayStaticWrapperAs="desktop"
-                        value={[dateFrom, dateTo]}
-
-                        renderDay={renderWeekPickerDay}
-                        calendars={1}
-                        onChange={(newValue) => {
-                          if (newValue[0] && !newValue[1]) {
-                            dispatch(
-                              setAllFilter({
-                                selectedDate: {
-                                  name: '2023',
-                                  dateFrom: formatCheckInOutDate(newValue[0]),
-                                  dateTo: formatCheckInOutDate(newValue[0])
-                                }
-                              })
-                            )
-                          } else {
-                            dispatch(
-                              setAllFilter({
-                                selectedDate: {
-                                  name: '2023',
-                                  dateFrom: formatCheckInOutDate(newValue[0]),
-                                  dateTo: formatCheckInOutDate(newValue[1])
-                                }
-                              })
-                            )
+      <SingleCalendarRangePicker
+        dateFrom={dateFrom}
+        dateTo={dateTo}
+        onChange={(newValue) => {
+          if (newValue[0] && !newValue[1]) {
+            dispatch(
+              setAllFilter({
+                selectedDate: {
+                  name: '2023',
+                  dateFrom: formatCheckInOutDate(newValue[0]),
+                  dateTo: formatCheckInOutDate(newValue[0])
+                }
+              })
+            )
+          } else {
+            dispatch(
+              setAllFilter({
+                selectedDate: {
+                  name: '2023',
+                  dateFrom: formatCheckInOutDate(newValue[0]),
+                  dateTo: formatCheckInOutDate(newValue[1])
+                }
+              })
+            )
 
 
-                          }
-                        }}
+          }
+        }}
+      />
 
-                      />
-                    </Box>
-
-                  </Box>
-
-                </Grow>
-
-              )}
-            </Popper>
-
-
-          </ClickAwayListener>
-        </LocalizationProvider>
-
-      </Box >
     </Box>
   )
 }

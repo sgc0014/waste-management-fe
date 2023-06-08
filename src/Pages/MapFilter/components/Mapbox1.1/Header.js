@@ -41,7 +41,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import ContainerList from './ContainerList'
 import VehicleList from './VehicleList'
 
-import { onFetchContainerStart, onFetchVehicleStart, onFetchWorkplanStart } from '../../../../Redux/Action/mapAction'
+import { onFetchContainerStart, onFetchTruckWeight, onFetchVehicleStart, onFetchWorkplanStart } from '../../../../Redux/Action/mapAction'
 import ContainerRoute from './ContainerRoute'
 import TruckWeightTab from './TruckWeight'
 import VehicleRoute from './VehicleRoute'
@@ -67,8 +67,28 @@ function Header({
   handleLocationClick,
   containersList,
   setContainersList,
-  handleResetSearchMode
+  handleResetSearchMode,
+  setTruckWeightList,
+  truckWeightList,
+  pins, setShowPins,
+  route, setShowRoute,
+  containerPins, setShowContainerPins
 }) {
+  const dispatch = useDispatch()
+  const {
+    containers
+  } = useSelector(state => state.mapReducer)
+  useEffect(() => {
+    if (!!containers.length) {
+
+      dispatch(onFetchContainerStart())
+    }
+    dispatch(onFetchWorkplanStart())
+    dispatch(onFetchVehicleStart())
+    dispatch(onFetchTruckWeight())
+  }, [containers])
+
+
   return (
     <Grid
       container
@@ -104,6 +124,12 @@ function Header({
               handleResetSearchMode={handleResetSearchMode}
               newVechiles={newVechiles}
               handleLocationClick={handleLocationClick}
+              setTruckWeightList={setTruckWeightList}
+              truckWeightList={truckWeightList}
+              pins={pins} setShowPins={setShowPins}
+              route={route} setShowRoute={setShowRoute}
+              containerPins
+               setShowContainerPins
 
             />
             <ContainerFilter
@@ -130,14 +156,9 @@ function Header({
 
             />
             <TruckWeight
-              newVechiles={newVechiles}
-              setNewVechiles={setNewVechiles}
-              setVechilesList={setVechilesList}
-              vechilesList={vechilesList}
+              setTruckWeightList={setTruckWeightList}
+              truckWeightList={truckWeightList}
               isLoaded={isLoaded}
-              containersList={containersList}
-              setContainersList={setContainersList}
-
 
             />
           </Box>
@@ -225,7 +246,12 @@ export const MapFilter = ({
   handleLocationClick,
   containersList,
   setContainersList,
-  handleResetSearchMode
+  handleResetSearchMode,
+  setTruckWeightList,
+  truckWeightList,
+  pins, setShowPins,
+  route, setShowRoute,
+  containerPins, setShowContainerPins
 }) => {
   const dispatch = useDispatch()
   const {
@@ -270,7 +296,7 @@ export const MapFilter = ({
     setValue(1)
   }
 
-  const [value, setValue] = useState(1)
+  const [value, setValue] = useState(0)
 
   const handleChangeTab = (event, newValue) => {
     setValue(newValue)
@@ -598,7 +624,7 @@ export const MapFilter = ({
                   onChange={handleChangeTab}
                   aria-label='basic tabs example'
                 >
-                 
+
                   <StyledTab
                     label={
                       <Typography
@@ -641,9 +667,9 @@ export const MapFilter = ({
                   />
                 </Tabs>
                 <Divider />
-               
 
-                <TabPanel value={value} index={1}>
+
+                <TabPanel value={value} index={0}>
 
                   <VehicleList
                     newVechiles={newVechiles}
@@ -654,7 +680,7 @@ export const MapFilter = ({
                     setContainersList={setContainersList}
                   />
                 </TabPanel>
-                <TabPanel value={value} index={2}>
+                <TabPanel value={value} index={1}>
                   <VehicleRoute
                     newVechiles={newVechiles}
                     setPickDate={setPickDate}
@@ -665,18 +691,24 @@ export const MapFilter = ({
                     handleVehicleClick={handleVehicleClick}
                     containersList={containersList}
                     setContainersList={setContainersList}
+                    pins={pins} setShowPins={setShowPins}
+                    route={route} setShowRoute={setShowRoute}
                   />
                 </TabPanel>
-                <TabPanel value={value} index={3}>
+                <TabPanel value={value} index={2}>
                   <ContainerRoute
                     containersList={containersList}
                     setContainersList={setContainersList}
+                    containerPins
+                     setShowContainerPins
                   />
                 </TabPanel>
-                <TabPanel value={value} index={4}>
+                <TabPanel value={value} index={3}>
                   <TruckWeightTab
                     containersList={containersList}
                     setContainersList={setContainersList}
+                    setTruckWeightList={setTruckWeightList}
+                    truckWeightList={truckWeightList}
                   />
                 </TabPanel>
               </Box>}
@@ -1084,11 +1116,11 @@ export const WorkplanFilter = ({
 
   } = useSelector(state => state.mapReducer)
 
-  useEffect(() => {
-    dispatch(onFetchWorkplanStart())
-    dispatch(onFetchContainerStart())
-    dispatch(onFetchVehicleStart())
-  }, [])
+  // useEffect(() => {
+  //   dispatch(onFetchWorkplanStart())
+  //   dispatch(onFetchContainerStart())
+  //   dispatch(onFetchVehicleStart())
+  // }, [])
 
   const [open, setOpen] = useState(null)
   const [selectedStateCity, setStateSelectedCity] = useState([])
@@ -1337,25 +1369,25 @@ export const WorkplanFilter = ({
   )
 }
 export const TruckWeight = ({
-  newVechiles,
-  setNewVechiles,
-  setVechilesList,
-  vechilesList,
-  isLoaded,
-  containersList,
-  setContainersList
+  setTruckWeightList,
+  truckWeightList,
+  isLoaded
 }) => {
   const dispatch = useDispatch()
   const {
     selectedCity,
-
+    containers
   } = useSelector(state => state.mapReducer)
 
-  useEffect(() => {
-    dispatch(onFetchWorkplanStart())
-    dispatch(onFetchContainerStart())
-    dispatch(onFetchVehicleStart())
-  }, [])
+  // useEffect(() => {
+  //   if (!!containers.length) {
+
+  //     dispatch(onFetchContainerStart())
+  //   }
+  //   dispatch(onFetchWorkplanStart())
+  //   dispatch(onFetchVehicleStart())
+  //   dispatch(onFetchTruckWeight())
+  // }, [containers])
 
   const [open, setOpen] = useState(null)
   const [selectedStateCity, setStateSelectedCity] = useState([])
@@ -1592,12 +1624,9 @@ export const TruckWeight = ({
             <Divider />
             <Box>
               <TruckWeightList
-                newVechiles={newVechiles}
-                setNewVechiles={setNewVechiles}
-                setVechilesList={setVechilesList}
-                vechilesList={vechilesList}
-                containersList={containersList}
-                setContainersList={setContainersList}
+                setTruckWeightList={setTruckWeightList}
+                truckWeightList={truckWeightList}
+                isLoaded={isLoaded}
               />
             </Box>
           </Box>

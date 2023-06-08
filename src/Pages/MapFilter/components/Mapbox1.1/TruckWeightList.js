@@ -5,7 +5,7 @@ import Pagination from '@mui/material/Pagination';
 import Typography from '@mui/material/Typography';
 import * as React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import Detail from '../../../../Components/WorkplanDetail';
+import Detail from '../../../../Components/TruckWeightDialog';
 import { onFetchWorkplanStart, setAllFilter } from '../../../../Redux/Action/mapAction';
 import onlineDump from '../../../../assets/images/onlineDump.svg';
 import offlineDump from '../../../../assets/images/offlineDump.svg';
@@ -27,8 +27,10 @@ const OnlineTruck = () => {
     </Box>
   )
 }
-export default function TruckWeightList() {
-  const { workplan: { workplanlist: workplanList, total, }, workplanSearchType, workplanSearchValue } = useSelector((state) => state.mapReducer);
+export default function TruckWeightList({ setTruckWeightList,
+  truckWeightList }) {
+
+
   // const { workplanList } = useSelector((state) => state.workplanReducer);
   // const { workplanList } = useSelector((state) => state.workplanReducer);
   const dispatch = useDispatch()
@@ -62,9 +64,9 @@ export default function TruckWeightList() {
         <FilterCalendar />
       </Box>
 
-      <TruckWeightListTable workplanType={workplanType} page={page} setPage={setPage} total={total} city={city} data={workplanList ? workplanList : []}
-        type={workplanSearchType}
-        search={workplanSearchValue} setSearch={setSearch}
+      <TruckWeightListTable workplanType={workplanType} page={page} setPage={setPage} total={1} city={city} data={truckWeightList ? truckWeightList : []}
+        type={''}
+        search={''} setSearch={setSearch}
       />
 
 
@@ -86,17 +88,11 @@ const TruckWeightListTable = ({ data, city, page, total, type, search, setSearch
     : true
   )
   const handleClickWorkplan = (data) => {
-    dispatch(setAllFilter({
-      selectedWorkplan: data,
-      resetWorkplan: data
-    }))
 
     setOpenDialog(data)
   }
 
-  const handlePagination = (e, value) => {
-    dispatch(onFetchWorkplanStart(city, page, 10, type))
-  }
+ 
 
   const handleChangeType = (newType) => {
     dispatch(onFetchWorkplanStart(city, page, 10, newType))
@@ -111,26 +107,7 @@ const TruckWeightListTable = ({ data, city, page, total, type, search, setSearch
 
 
   }
-  const getAssignedToDriver = (selectedWorkplan) => {
-    if (selectedWorkplan?.is_active === 'driver') {
-      return (selectedWorkplan && selectedWorkplan.drivers) ? selectedWorkplan.drivers.map(el => {
-        return `${el?.first_name} ${el?.last_name}`
-      }).join(', ')
-        : '-'
-    }
-    return '-'
-
-  }
-  const getAssignedToVehicle = (selectedWorkplan) => {
-    if (selectedWorkplan?.is_active !== 'driver') {
-      return (selectedWorkplan && selectedWorkplan.vehicles) ? selectedWorkplan.vehicles.map(el => {
-        return `${el?.licence_plate}`
-      }).join(', ')
-        : '-'
-    }
-    return '-'
-
-  }
+ 
 
   return (
     <Box>
@@ -203,52 +180,60 @@ const TruckWeightListTable = ({ data, city, page, total, type, search, setSearch
               </TableCell>
               <TableCell align="left">
                 <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
-                  Location
+                  Name
                 </Typography>
               </TableCell>
               <TableCell align="left">
                 <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
-                  Fullness
+                  Net
                 </Typography>
               </TableCell>
               <TableCell align="left">
                 <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
-                  Last serviced time
+                  Gross
+                </Typography>
+              </TableCell>
+              <TableCell align="left">
+                <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
+                  Update time
                 </Typography>
               </TableCell>
             </TableRow>
           </TableHead >
           <TableBody>
-            {/* {filteredData && filteredData?.map(data => (
+            {filteredData && filteredData.map(data => (
               <TableRow hover onClick={() => handleClickWorkplan(data)} >
-                {console.log('filteredData', filteredData)}
-                <TableCell key={data?.sensor_id}>
+                <TableCell key={data?.SENSOR_WEIGHT_ID}>
                   <Box display={'flex'} alignItems={'center'} gap={'10px'}>
                     <img src={isOnline(data) ? onlineDump : offlineDump} alt="logo-img" />
+                    <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
+                      {data?.SENSOR_WEIGHT_ID ?? '-'}</Typography>
                   </Box>
                 </TableCell>
                 <TableCell>
-                  {getAssignedToDriver(data) ?? '-'}
+                  {data?.NAME ?? ''}
                 </TableCell>
                 <TableCell>
-                  {getAssignedToVehicle(data) ?? '-'}
+                  {data?.WEIGHT_DATA_NET ?? ''}
+
 
                 </TableCell>
                 <TableCell>
-                  {data?.result ?? '-'}
+                  {data?.WEIGHT_DATA_GROSS ?? ''}
+
+
+                </TableCell>
+                <TableCell>
+                  {data?.TRUCK_UPDATE_TIME ?? '-'}
 
                 </TableCell>
               </TableRow>
-            ))} */}
+            ))}
+
           </TableBody>
         </Table >
       </Box >
-      {/* <Box display={'flex'} justifyContent={'center'} p={'20px 0'} margin={'0 auto'}>
 
-        <Pagination onChange={handlePagination} size={'small'} count={Math.ceil(total / 10)} variant="outlined" color="primary" />
-
-
-      </Box> */}
     </Box >)
 }
 

@@ -44,7 +44,8 @@ import chevronRight from "../../../src/assets/images/chevron_right.svg";
 import backArrow from "../../../src/assets/images/back-arrow.svg";
 import { useNavigate, useLocation } from "react-router-dom";
 import ProjaxLogo from "../../../src/assets/images/projaxlogo.png";
-
+import documentSvg from '../../assets/images/document.svg';
+import documentActive from '../../assets/images/documentActive.svg'
 
 // sidebar-view
 import { Accordion } from "react-bootstrap";
@@ -94,7 +95,11 @@ const SideBar = () => {
   const myPorfileRef = useRef(null);
   const { showSidebar = false } = useSelector((state) => state.uiReducer);
   const { AuthData, userProfile } = useSelector((state) => state.authReducer);
-  const { containerList, navigate: navigateState, selectedContainer } = useSelector((state) => state.workplanDriverReducer);
+  const {
+    containerList,
+    navigate: navigateState,
+    selectedContainer,
+  } = useSelector((state) => state.workplanDriverReducer);
   const { profile_image } = AuthData || {};
   const {
     showAddNewContract,
@@ -240,6 +245,12 @@ const SideBar = () => {
       Work Plan
     </Tooltip>
   );
+
+  const NotificationTooltip = (props) => (
+    <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
+      Notifications
+    </Tooltip>
+  )
   return (
     <>
       <ConfrimModal
@@ -258,7 +269,10 @@ const SideBar = () => {
         }
         style={{
           zIndex:
-            path.includes("dashboard") || path.includes("reports") || path.includes("workplan")
+            path.includes("dashboard") ||
+              path.includes("reports") ||
+              path.includes("workplan") ||
+              path.includes("notifications")
               ? "1100"
               : "",
         }}
@@ -285,6 +299,15 @@ const SideBar = () => {
               >
                 <Offcanvas.Body className="">
                   <div className="left-side-menu">
+                    {/***
+                     *
+                     *
+                     * Start :: Sidebar icons
+                     * Main icons on left most sidebar which has icons on it.
+                     *
+                     *
+                     *
+                     */}
                     <div className="sidebar">
                       <Navbar bg="" variant=" " className="sidebar-nav">
                         <Navbar.Brand
@@ -439,6 +462,32 @@ const SideBar = () => {
                               />
                             </Nav.Link>
                           </OverlayTrigger>
+                          <OverlayTrigger
+                            placement="right"
+                            delay={{ show: 250, hide: 400 }}
+                            overlay={NotificationTooltip}
+                          >
+                            <Nav.Link
+                              onClick={() => navigate("/notifications")}
+                              className={
+                                location.pathname.includes("notifications")
+                                  ? "active"
+                                  : ""
+                              }
+                            >
+                              <img
+                                src={
+                                  location.pathname.includes("notifications")
+                                    ? documentActive
+                                    : documentSvg
+                                }
+                                style={{ maxWidth: '16px' }}
+                                alt=""
+                              />
+                            </Nav.Link>
+                          </OverlayTrigger>
+
+
                         </Nav>
                       </Navbar>
                     </div>
@@ -591,6 +640,20 @@ const SideBar = () => {
                     ) : (
                       ""
                     )}
+
+
+
+
+                    {/***
+                     * 
+                     * 
+                     * 
+                     * 
+                     * Start :: Profile button on left most sidebar
+                     * On click leads to popup dialog and toggle
+                     * 
+                     * 
+                     */}
                     {localStorage.getItem("token") ? (
                       <div ref={myPorfileRef}>
                         <div className="account-box">
@@ -630,6 +693,17 @@ const SideBar = () => {
                             </div>
                           </div>
                         )}
+
+
+
+                        {/***
+                     * 
+                     * 
+                     * 
+                     * Start:: Popup on Profile button Click on left most sidebar bottom
+                     * 
+                     * 
+                     *  */ }
 
                         {showUserDetail && (
                           <div className="user-detail">
@@ -779,6 +853,19 @@ const SideBar = () => {
                     ) : (
                       ""
                     )}
+
+                    {/***
+                     *
+                     *
+                     *
+                     * Start:: Sidebar right part view which toggles
+                     * You can see what is visible in the sidebar right part , has accordions on it
+                     *
+                     * 
+                     * 
+                     * 
+                     * 
+                     *   ***/}
                     {path !== "/" &&
                       path !== "/register" &&
                       path !== "/users" &&
@@ -1281,103 +1368,126 @@ const SideBar = () => {
                       </div>
                     ) : path === "/users" ||
                       path === "/roles" ||
-                      path.indexOf("userdetail") !== -1 &&
-                      path !== "/driver-dashboard"
-
-                      ? (
-                        <>
-                          <div className="sidebar-view">
-                            <div className="sidebar-view-page-title">
-                              <h6>Users Management</h6>
-                            </div>
-                            <div className="sidebar-view-sub-menu">
-                              <div className="subMenu-List">
-                                <Accordion defaultActiveKey="1">
-                                  <Accordion.Item eventKey="1">
-                                    <Accordion.Header>
-                                      {/* <TiGroup /> */}
-                                      <img src={listicon6} alt="" />
-                                      <Nav.Link>Users & Roles</Nav.Link>
-                                    </Accordion.Header>
-                                    <Accordion.Body>
+                      (path.indexOf("userdetail") !== -1 &&
+                        path !== "/driver-dashboard") ? (
+                      <>
+                        <div className="sidebar-view">
+                          <div className="sidebar-view-page-title">
+                            <h6>Users Management</h6>
+                          </div>
+                          <div className="sidebar-view-sub-menu">
+                            <div className="subMenu-List">
+                              <Accordion defaultActiveKey="1">
+                                <Accordion.Item eventKey="1">
+                                  <Accordion.Header>
+                                    {/* <TiGroup /> */}
+                                    <img src={listicon6} alt="" />
+                                    <Nav.Link>Users & Roles</Nav.Link>
+                                  </Accordion.Header>
+                                  <Accordion.Body>
+                                    <Nav className="">
+                                      <Nav.Link
+                                        onClick={() => navigate("/users")}
+                                        className={
+                                          path === "/users" ? "active" : ""
+                                        }
+                                      >
+                                        User List
+                                      </Nav.Link>
+                                    </Nav>
+                                    {CheckIsItAccessible("view", "role") && (
                                       <Nav className="">
                                         <Nav.Link
-                                          onClick={() => navigate("/users")}
+                                          onClick={() => navigate("/roles")}
                                           className={
-                                            path === "/users" ? "active" : ""
+                                            path === "/roles" ? "active" : ""
                                           }
                                         >
-                                          User List
+                                          Roles List
                                         </Nav.Link>
                                       </Nav>
-                                      {CheckIsItAccessible("view", "role") && (
-                                        <Nav className="">
-                                          <Nav.Link
-                                            onClick={() => navigate("/roles")}
-                                            className={
-                                              path === "/roles" ? "active" : ""
-                                            }
-                                          >
-                                            Roles List
-                                          </Nav.Link>
-                                        </Nav>
-                                      )}
-                                    </Accordion.Body>
-                                  </Accordion.Item>
-                                </Accordion>
-                              </div>
+                                    )}
+                                  </Accordion.Body>
+                                </Accordion.Item>
+                              </Accordion>
                             </div>
                           </div>
-                        </>
-                      ) :
-                      path === "/driver-dashboard" ?
-                        <>
-                          <div className="sidebar-view" style={{ padding: '9px 15px' }}>
-                            <div className="sidebar-view-page-title">
-                              <Box width={'100%'} p={2} borderRadius={'6px'} sx={{ background: theme => theme.palette.grey2.main }}  >
-                                <Typography variant="body2" >
-                                  Workplan A</Typography>
-                              </Box>
-                              <Box p={'10px 0'}>
-
-                                <Typography fontSize={'small'} textTransform={'uppercase'} variant="body2" >
-                                  today workplan  |  5 STOPS</Typography>
-                              </Box>
-                              {navigateState === false && isEmpty(selectedContainer) &&
+                        </div>
+                      </>
+                    ) : path === "/driver-dashboard" ? (
+                      <>
+                        <div
+                          className="sidebar-view"
+                          style={{ padding: "9px 15px" }}
+                        >
+                          <div className="sidebar-view-page-title">
+                            <Box
+                              width={"100%"}
+                              p={2}
+                              borderRadius={"6px"}
+                              sx={{
+                                background: (theme) => theme.palette.grey2.main,
+                              }}
+                            >
+                              <Typography variant="body2">
+                                Workplan A
+                              </Typography>
+                            </Box>
+                            <Box p={"10px 0"}>
+                              <Typography
+                                fontSize={"small"}
+                                textTransform={"uppercase"}
+                                variant="body2"
+                              >
+                                today workplan | 5 STOPS
+                              </Typography>
+                            </Box>
+                            {navigateState === false &&
+                              isEmpty(selectedContainer) && (
                                 <MuiButton
-                                  color={'success'}
-                                  variant={'contained'}
-                                  sx={{ borderRadius: '40px' }}
+                                  color={"success"}
+                                  variant={"contained"}
+                                  sx={{ borderRadius: "40px" }}
                                   disabled={navigateState}
                                   onClick={() => {
-                                    dispatch(updateDriverContainerStart({
-                                      navigate: true
-                                    }))
+                                    dispatch(
+                                      updateDriverContainerStart({
+                                        navigate: true,
+                                      })
+                                    );
                                   }}
-                                  endIcon={<img src={NavigateLogo} alt={'nav'} />}>
+                                  endIcon={
+                                    <img src={NavigateLogo} alt={"nav"} />
+                                  }
+                                >
                                   Navigate
-                                </MuiButton>}
-                              <Box mt={'20px'} display={'flex'} flexDirection={'column'} gap={'5px'}>
-                                {selectedContainer ?
-                                  <SelectedRoutePoint selectedContainer={selectedContainer} />
-                                  :
-                                  containerList.map((container, index) => (
-                                    <RoutePoint container={container} num={index + 1} />
-
-                                  ))
-                                }
-
-
-                              </Box>
-
-                            </div>
-
+                                </MuiButton>
+                              )}
+                            <Box
+                              mt={"20px"}
+                              display={"flex"}
+                              flexDirection={"column"}
+                              gap={"5px"}
+                            >
+                              {selectedContainer ? (
+                                <SelectedRoutePoint
+                                  selectedContainer={selectedContainer}
+                                />
+                              ) : (
+                                containerList.map((container, index) => (
+                                  <RoutePoint
+                                    container={container}
+                                    num={index + 1}
+                                  />
+                                ))
+                              )}
+                            </Box>
                           </div>
-                        </>
-                        :
-                        (
-                          ""
-                        )}
+                        </div>
+                      </>
+                    ) : (
+                      ""
+                    )}
                     {(path === "/myprofile" || path === "/generalSettings") && (
                       <>
                         <div className="sidebar-view">
