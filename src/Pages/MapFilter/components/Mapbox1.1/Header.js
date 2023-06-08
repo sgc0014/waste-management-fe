@@ -106,7 +106,7 @@ function Header({
               handleResetSearchMode={handleResetSearchMode}
               newVechiles={newVechiles}
               handleLocationClick={handleLocationClick}
-      
+
             />
             <ContainerFilter
               newVechiles={newVechiles}
@@ -267,7 +267,7 @@ export const MapFilter = ({
     setValue(1)
   }
 
-  const [value, setValue] = useState(1)
+  const [value, setValue] = useState(0)
 
   const handleChangeTab = (event, newValue) => {
     setValue(newValue)
@@ -1588,6 +1588,7 @@ export const TruckWeight = ({
               <TruckWeightList
                 setTruckWeightList={setTruckWeightList}
                 truckWeightList={truckWeightList}
+                isLoaded={isLoaded}
               />
             </Box>
           </Box>

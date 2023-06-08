@@ -5,7 +5,7 @@ import Pagination from '@mui/material/Pagination';
 import Typography from '@mui/material/Typography';
 import * as React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import Detail from '../../../../Components/WorkplanDetail';
+import Detail from '../../../../Components/TruckWeightDialog';
 import { onFetchWorkplanStart, setAllFilter } from '../../../../Redux/Action/mapAction';
 import onlineDump from '../../../../assets/images/onlineDump.svg';
 import offlineDump from '../../../../assets/images/offlineDump.svg';
@@ -30,7 +30,7 @@ const OnlineTruck = () => {
 export default function TruckWeightList({ setTruckWeightList,
   truckWeightList }) {
 
-  const { workplan: { workplanlist: workplanList, total, }, workplanSearchType, workplanSearchValue } = useSelector((state) => state.mapReducer);
+
   // const { workplanList } = useSelector((state) => state.workplanReducer);
   // const { workplanList } = useSelector((state) => state.workplanReducer);
   const dispatch = useDispatch()
@@ -64,9 +64,9 @@ export default function TruckWeightList({ setTruckWeightList,
         <FilterCalendar />
       </Box>
 
-      <TruckWeightListTable workplanType={workplanType} page={page} setPage={setPage} total={total} city={city} data={workplanList ? workplanList : []}
-        type={workplanSearchType}
-        search={workplanSearchValue} setSearch={setSearch}
+      <TruckWeightListTable workplanType={workplanType} page={page} setPage={setPage} total={1} city={city} data={truckWeightList ? truckWeightList : []}
+        type={''}
+        search={''} setSearch={setSearch}
       />
 
 
@@ -88,10 +88,6 @@ const TruckWeightListTable = ({ data, city, page, total, type, search, setSearch
     : true
   )
   const handleClickWorkplan = (data) => {
-    dispatch(setAllFilter({
-      selectedWorkplan: data,
-      resetWorkplan: data
-    }))
 
     setOpenDialog(data)
   }
@@ -205,52 +201,60 @@ const TruckWeightListTable = ({ data, city, page, total, type, search, setSearch
               </TableCell>
               <TableCell align="left">
                 <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
-                  Location
+                  Name
                 </Typography>
               </TableCell>
               <TableCell align="left">
                 <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
-                  Fullness
+                  Net
                 </Typography>
               </TableCell>
               <TableCell align="left">
                 <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
-                  Last serviced time
+                  Gross
+                </Typography>
+              </TableCell>
+              <TableCell align="left">
+                <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
+                  Update time
                 </Typography>
               </TableCell>
             </TableRow>
           </TableHead >
           <TableBody>
-            {/* {filteredData && filteredData?.map(data => (
+            {filteredData && filteredData.map(data => (
               <TableRow hover onClick={() => handleClickWorkplan(data)} >
-                {console.log('filteredData', filteredData)}
-                <TableCell key={data?.sensor_id}>
+                <TableCell key={data?.SENSOR_WEIGHT_ID}>
                   <Box display={'flex'} alignItems={'center'} gap={'10px'}>
                     <img src={isOnline(data) ? onlineDump : offlineDump} alt="logo-img" />
+                    <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
+                      {data?.SENSOR_WEIGHT_ID ?? '-'}</Typography>
                   </Box>
                 </TableCell>
                 <TableCell>
-                  {getAssignedToDriver(data) ?? '-'}
+                  {data?.NAME ?? ''}
                 </TableCell>
                 <TableCell>
-                  {getAssignedToVehicle(data) ?? '-'}
+                  {data?.WEIGHT_DATA_NET ?? ''}
+
 
                 </TableCell>
                 <TableCell>
-                  {data?.result ?? '-'}
+                  {data?.WEIGHT_DATA_GROSS ?? ''}
+
+
+                </TableCell>
+                <TableCell>
+                  {data?.TRUCK_UPDATE_TIME ?? '-'}
 
                 </TableCell>
               </TableRow>
-            ))} */}
+            ))}
+
           </TableBody>
         </Table >
       </Box >
-      {/* <Box display={'flex'} justifyContent={'center'} p={'20px 0'} margin={'0 auto'}>
 
-        <Pagination onChange={handlePagination} size={'small'} count={Math.ceil(total / 10)} variant="outlined" color="primary" />
-
-
-      </Box> */}
     </Box >)
 }
 

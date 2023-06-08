@@ -14,6 +14,10 @@ import { AdapterMoment } from '../../../../Components/DatePickers/AdapterMoment'
 import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction'
 import FilterHeader from './FilterHeader'
 import FilterCalendar from './FilterCalendar'
+import CustomCheckbox from '@/Components/CustomCheckbox'
+
+import offlineContainer from '../../../../assets/images/offlineContainer.svg';
+import onlineContainer from '../../../../assets/images/onlineContainer.svg';
 
 
 
@@ -28,8 +32,10 @@ function VehicleRoute({ newVechiles, setPickDate,
 }) {
   const dispatch = useDispatch()
   const [checked1, setchecked1] = useState(false)
-  const [checked2, setchecked2] = useState(true)
+  const [checked2, setchecked2] = useState(false)
   const [selectAll, setSelectAll] = useState(true)
+  const [type, setType] = useState('')
+
 
 
 
@@ -38,7 +44,9 @@ function VehicleRoute({ newVechiles, setPickDate,
     dateFrom
   } } = useSelector((state) => state.mapReducer);
 
-
+  const handleChangeType = (newT) => {
+    setType(newT)
+  }
   return (
     <Box >
       <Box p={'15px'}>
@@ -53,19 +61,7 @@ function VehicleRoute({ newVechiles, setPickDate,
 
           <FilterCalendar />
 
-          {/* <FormGroup>
-            <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} checked={checked2}
-              onChange={() => setchecked2(!checked2)}
 
-            />} label={
-              <Box display={'flex'} alignItems={'center'} gap={'7px'}>
-                <img src={route} alt={'route'} />
-                <Typography sx={{ color: 'grey4.main', opacity: !checked2 ? 0.4 : 1 }} fontSize={'13px'}>Route</Typography>
-
-              </Box>
-
-            } />
-          </FormGroup> */}
         </Box>
 
 
@@ -76,9 +72,8 @@ function VehicleRoute({ newVechiles, setPickDate,
         <Typography fontSize={'13px'}>Container Route Visualization</Typography>
 
 
-        <Box p={'18px 0'} marginLeft={'18px'} display={'flex'} alignItems={'center'} justifyContent={'flex-start'}>
 
-
+        <Box p={'18px 0'} display={'flex'} alignItems={'center'} justifyContent={'space-around'}>
           <FormGroup>
             <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox size={'small'} color={'success'} checked={checked1}
               onChange={() => setchecked1(!checked1)}
@@ -93,18 +88,26 @@ function VehicleRoute({ newVechiles, setPickDate,
             } />
           </FormGroup>
 
-
           <FormGroup>
-            <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox size={'small'} color={'success'} checked={checked2}
-              onChange={() => setchecked2(!checked2)}
-
-            />} label={
-              <Box display={'flex'} alignItems={'center'} gap={'7px'}>
-                <img src={route} alt={'route'} />
-                <Typography sx={{ color: 'grey4.main', opacity: !checked2 ? 0.4 : 1 }} fontSize={'13px'}>Route</Typography>
-
+            <FormControlLabel control={<CustomCheckbox checked={type === 'online'} onChange={() => { handleChangeType('online') }} />} label={
+              <Box display={'flex'} gap={'2px'} alignItems={'center'}>
+                <img src={onlineContainer} alt="logo-img" />
+                <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
+                  ONLINE</Typography>
               </Box>
 
+
+            } />
+          </FormGroup>
+          <FormGroup>
+            <FormControlLabel control={<CustomCheckbox color={'success'} checked={type === 'offline'} onChange={() => {
+              handleChangeType('offline')
+            }} />} label={
+              <Box display={'flex'} gap={'2px'} alignItems={'center'}>
+                <img src={offlineContainer} alt="logo-img" />
+                <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
+                  OFFLINE</Typography>
+              </Box>
             } />
           </FormGroup>
         </Box>

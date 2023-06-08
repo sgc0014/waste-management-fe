@@ -21,7 +21,7 @@ import {
 
 const initialState = {
   destinations: [],
-  truckDetails:[],
+  truckDetails: [],
   zones: [],
   vechiles: [],
   cityPolygon: null,
@@ -101,7 +101,7 @@ const initialState = {
     truckWeightList: [],
     total: 0
   },
-  truckWeightPageData:false,
+  truckWeightPageData: false,
   truckWeightLoading: false
 
 };
@@ -344,11 +344,11 @@ const mapReducer = (state = initialState, action) => {
       return {
         ...state,
         truckWeightLoading: false,
-       
+
         truckWeight: {
-          truckWeightlist: action.payload.results?.map(elem => {
-            const selected = action.payload?.weightSensorData.find(el => el?.SENSOR_WEIGHT_ID === elem?.SENSOR_WEIGHT_ID)
-            return { ...elem, ...selected }
+          truckWeightList: action.payload.data?.map(elem => {
+            const truckDataList = action.payload?.weightSensorList
+            return { ...elem, truckDataList }
           }),
           total: action.payload.total
         }

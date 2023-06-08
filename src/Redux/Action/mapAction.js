@@ -179,7 +179,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         `user/user_live_data/`
       ),
       axios3.get(
-        `fleet/allVehiclesList/`, {
+        `fleet/allVehicles/`, {
         params: {
           page: 0,
           page_size: 999999
@@ -782,40 +782,42 @@ export const onFetchTruckWeight = (city = undefined, page = 0, page_size = 10, t
     const workplanState = getState().workplanReducer;
     const { truckWeightPageData: pageData, truckDetails } = getState().mapReducer;
 
-    const sensorList = truckDetails && truckDetails.map(el => el?.sensor_id)
-
+    const sensorList = truckDetails && truckDetails.filter(data => data?.sensor_weight_id && data?.sensor_weight_id !== '' && data?.sensor_weight_id !== null).map(el => el?.sensor_weight_id)
+    console.log("sensorList==>", sensorList)
     dispatch(fetchTruckWeightStart(workplanState?.executedData));
     console.log('type', type, type === 'All' || !pageData, pageData)
-    const { data } = await axios1.get(`/api/truck_weight/list_truck_weight_data`, {
-      params: {
-        ...filterQueryForDjango(getState, page = 0, page_size = 999999, type, search = ''),
-        is_online: (!type || type === 'All') ? undefined : type.toLowerCase() === 'online' ? true : false,
-        page,
-        page_size: (type === 'All' || !pageData) ? 999999 : 10,
-        sensor_weight_id: sensorList ? sensorList.join(',') : '350317178670695' ?? '350317178670695'
-
-
-
-
-      }
-    })
-
-    const finalContainer =
-      (data?.results && data?.results.length) ? data?.results?.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`) : undefined
 
     let weightSensorData = []
-    if (finalContainer) {
-      const [weightSensorDataResponse,] = await Promise.all([
-        axios.get(`/api/truck_weight/latest_truck_weight_data`, {
-          params: {
-            ...filterQueryForDjango(getState, page = 0, page_size = 999999, type, search = ''),
-            sensor_weight_id: '350317178670695'
-          }
-        })
+    let weightSensorList = []
+    const [weightSensorDataResponse,] = await Promise.all([
+      axios.get(`/api/truck_weight/latest_truck_weight_data`, {
+        params: {
+          ...filterQueryForDjango(getState, page = 0, page_size = 999999, type, search = ''),
+          sensor_weight_id: sensorList && sensorList.length ? sensorList.join(',') : '350317178670695' ?? '350317178670695'
 
-      ])
-      weightSensorData = weightSensorDataResponse?.data ?? []
+        }
+      })
 
+    ])
+
+    weightSensorData = weightSensorDataResponse?.data ?? []
+
+    if (weightSensorData && !!weightSensorData.length) {
+      const { data } = await axios1.get(`/api/truck_weight/list_truck_weight_data`, {
+        params: {
+          ...filterQueryForDjango(getState, page = 0, page_size = 999999, type, search = ''),
+          is_online: (!type || type === 'All') ? undefined : type.toLowerCase() === 'online' ? true : false,
+          page,
+          page_size: (type === 'All' || !pageData) ? 999999 : 10,
+          sensor_weight_id: '350317178670695'
+
+
+
+
+        }
+      })
+      weightSensorList = data
+      dispatch(fetchTruckWeightSuccess(weightSensorData, weightSensorList))
 
     }
 
@@ -823,7 +825,10 @@ export const onFetchTruckWeight = (city = undefined, page = 0, page_size = 10, t
 
 
 
-    dispatch(fetchTruckWeightSuccess(data, weightSensorData))
+
+
+
+
 
 
 
@@ -841,7 +846,7 @@ export const fetchTruckWeightFail = (data) => ({
   type: FETCH_TRUCK_WEIGHT_LIST_FAIL,
   payload: data
 });
-export const fetchTruckWeightSuccess = (data, weightSensorData) => ({
+export const fetchTruckWeightSuccess = (data, weightSensorList) => ({
   type: FETCH_TRUCK_WEIGHT_LIST_SUCCESS,
-  payload: data
+  payload: { data, weightSensorList }
 });
