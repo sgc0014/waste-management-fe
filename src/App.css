@@ -9,7 +9,7 @@
 }
 
 .zindex {
-  z-index: 9999;
+  z-index: 1200 !important;
 }
 /* Firefox */
 .custom-quote[type='number'] {
