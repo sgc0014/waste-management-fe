@@ -71,7 +71,7 @@ const renderWeekPickerDay = (day, DateRangeDayProps) => {
   );
 };
 
-function SingleCalendarRangePicker({ dateFrom, dateTo, onChange }) {
+function SingleCalendarRangePicker({ dateFrom, dateTo, onChange , label}) {
   const dispatch = useDispatch()
   const anchorRef = React.useRef(null)
 
@@ -110,7 +110,7 @@ function SingleCalendarRangePicker({ dateFrom, dateTo, onChange }) {
         <Box display={'flex'} flexDirection={'column'} gap={'5px'}>
 
           <Typography fontSize={'small'} color={'grey'} >
-            Select Date:
+           {label ? label : 'Select Date:'} 
           </Typography>
 
           <CustomTextField

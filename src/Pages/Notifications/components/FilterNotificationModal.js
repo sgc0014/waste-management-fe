@@ -1,16 +1,31 @@
 import { Col, Form, Row } from "react-bootstrap";
+import React from "react";
+import SingleCalendarRangePicker from "@/Components/SingleCalendarRangePicker";
+import { setAllFilter } from "@/Redux/Action/mapAction";
+import { useDispatch,useSelector } from "react-redux";
+import moment from "moment";
 
-export const FilterNotificationModal = ({onHide}) => {
+
+
+export const FilterNotificationModal = ({ onHide }) => {
+  const dispatch = useDispatch();
+  const { selectedDate: {
+    dateFrom,
+    dateTo
+  } } = useSelector((state) => state.mapReducer);
   const applyFilter = () => {
     onHide();
   };
+
+  function formatCheckInOutDate(date) {
+    return moment(date).format("YYYY-MM-DD");
+  }
   return (
-    <div className="filter-model filter-model-detail">
+    <div className="filter-model filter-model-detail  mt-3">
       <div className="filter-header">
         <h3>Filter Options</h3>
       </div>
       <div className="filter-body">
- 
         <Row>
           <Col lg={12} className="">
             <Form.Label>Created By</Form.Label>
@@ -70,17 +85,36 @@ export const FilterNotificationModal = ({onHide}) => {
           </Col>
 
           <Col lg={12} className="d-flex align-items-center">
-            <Form.Label className="me-2">Choose Period</Form.Label>
-            <Form.Select
-              aria-label="Default select example"
-              defaultValue={"Select Period"}
-              className="me-2"
-            >
-              <option value="">Select Period</option>
-              <option value="">Select Period</option>
-              <option value="">Select Period</option>
-              <option value="">Select Period</option>
-            </Form.Select>
+        
+
+            <SingleCalendarRangePicker
+              dateFrom={dateFrom}
+              dateTo={dateTo}
+              label="Choose Period"
+              onChange={(newValue) => {
+                if (newValue[0] && !newValue[1]) {
+                  dispatch(
+                    setAllFilter({
+                      selectedDate: {
+                        name: "2023",
+                        dateFrom: formatCheckInOutDate(newValue[0]),
+                        dateTo: formatCheckInOutDate(newValue[0]),
+                      },
+                    })
+                  );
+                } else {
+                  dispatch(
+                    setAllFilter({
+                      selectedDate: {
+                        name: "2023",
+                        dateFrom: formatCheckInOutDate(newValue[0]),
+                        dateTo: formatCheckInOutDate(newValue[1]),
+                      },
+                    })
+                  );
+                }
+              }}
+            />
           </Col>
         </Row>
       </div>
@@ -88,7 +122,7 @@ export const FilterNotificationModal = ({onHide}) => {
         <div className="model-footer-left"></div>
         <div className="model-footer-right">
           <button type="button" className="btn-null btn">
-            Reset
+            Reset 
           </button>
           <button type="button" className="btn-fill btn" onClick={applyFilter}>
             Apply

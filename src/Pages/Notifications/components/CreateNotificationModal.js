@@ -19,6 +19,7 @@ import { Divider } from "@mui/material";
 import { allZoneByCustomer } from "./../../../Redux/Action/zoneAction";
 import { getLocationByCustomer } from "./../../../Redux/Action/locationAction";
 import { getAllCitiesByCustomer } from "../../../Redux/Action/cityAction.js";
+import CustomSwitch from "@/Pages/Reports/components/CustomSwitch";
 
 export const CreateNotificationModal = ({ visibility, onHide }) => {
   const [coords, setCoords] = useState({});
