@@ -692,8 +692,8 @@ export const onFetchContainerStart = (city = undefined, page = 0, page_size = 10
           container_online: searchType && searchType.toLowerCase() === 'online' ? '1' : undefined,
           container_collected: searchType && searchType.toLowerCase() === 'collected' ? '1' : undefined,
           container_not_collected: searchType && searchType.toLowerCase() === 'notCollected' ? '1' : undefined,
-          offset: page,
-          max: (searchType === 'All' || !pageData) ? 999999 : 10,
+          page: page,
+          offset: (searchType === 'All' || !pageData) ? 999999 : 10,
           containers_ids: finalContainerIds ? "'" + finalContainerIds + "'" : undefined,
           occurence_from: dateFrom,
           occurence_to: dateTo
