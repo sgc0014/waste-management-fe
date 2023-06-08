@@ -32,7 +32,7 @@ const StyledBox = styled((props) => {
   scrollbarWidth: 'none',
 }));
 
-function CustomSelect({
+export function CustomSelect({
   options,
   handleClickOption,
   selected,
@@ -56,7 +56,7 @@ function CustomSelect({
         <Box display={'flex'} alignItems={'center'} >
           <Typography sx={{ color: 'black' }} fontSize={'14px'}>
 
-            {title ?? 'City'} <span style={{ fontSize: '12px' }}>{`(${selected ? selected.length : '0'} Selected)`}</span>
+            {title ?? 'City'} <span style={{ fontSize: '12px' }}>{`(${selected ? selected?.length : '0'} Selected)`}</span>
           </Typography>
           {typeOptions && <AddMoreTypes
             singleSelect={singleSelectType} plain={true}
@@ -73,7 +73,7 @@ function CustomSelect({
 
             display={'flex'} alignItems={'center'} gap={'7px'} maxWidth={'68%'} >
 
-            {selected.map(head => (
+            {selected && selected?.map(head => (
               <Box minWidth={'78px'} maxWidth={'78px'} overflow={'hidden'} textOverflow={'ellipsis'} display={'inline-flex'} alignItems={'center'} gap={'20px'} sx={{ background: theme => theme.palette.grey10.main, padding: '3px 10px' }} >
                 <Tooltip title={head}>
                   <Box>
@@ -91,7 +91,7 @@ function CustomSelect({
           </StyledBox>
 
 
-          {selected && selected.length > 2 &&
+          {selected && selected?.length > 2 &&
             <Box >
 
               <ShowMore previewMode={previewMode} selected={selected} handleClickRemove={handleClickRemove} />
