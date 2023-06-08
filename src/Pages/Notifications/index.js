@@ -151,7 +151,9 @@ const Notifications = () => {
                       </thead>
                       <tbody>
                         <tr>
-                          <td>
+                          <td onClick={() => {
+                            handleNotificationDialog()
+                          }}>
                             <img src={documentActive} alt="notification" />
                           </td>
                           <td>
