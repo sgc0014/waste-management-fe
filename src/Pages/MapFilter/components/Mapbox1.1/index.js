@@ -610,6 +610,7 @@ export default function Index() {
   const [selectedMarker, setSelectedMarker] = React.useState(null);
 
   const [vechilesList, setVechilesList] = React.useState([]);
+  const [truckWeightlist, setTruckWeightList] = React.useState([]);
   const [containersList, setContainersList] = React.useState([]);
   const [newVechiles, setNewVechiles] = React.useState([]);
   const [gpsIds, setGpsIds] = React.useState([]);
@@ -644,6 +645,9 @@ export default function Index() {
     searchValue,
     containersData,
     vehicle: { vehicleList },
+    truckWeight: {
+      truckWeightList
+    },
   } = useSelector((state) => state.mapReducer);
 
   const { readyState, lastJsonMessage, sendMessage } = useWebSocket(
@@ -679,6 +683,25 @@ export default function Index() {
       setGpsIds([]);
     }
   }, [vehicleList]);
+
+
+  React.useEffect(() => {
+    if (truckWeightList) {
+      setTruckWeightList(
+        truckWeightList?.map((el) => {
+          return {
+            ...el,
+            name: el?.vehicle_name,
+            show: true,
+          };
+        })
+      );
+    } else {
+      setTruckWeightList([]);
+    }
+
+
+  }, [truckWeightList]);
 
   /* Sending the message to web socker every 5 sec to get latest lat lng */
   React.useEffect(() => {
@@ -1644,6 +1667,8 @@ export default function Index() {
         handleResetSearchMode={handleResetSearchMode}
         containersList={containersList}
         setContainersList={setContainersList}
+        setTruckWeightList={setTruckWeightList}
+        truckWeightList={truckWeightList}
       />
 
       {isLoaded ? (

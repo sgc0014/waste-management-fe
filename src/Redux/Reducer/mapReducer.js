@@ -12,7 +12,7 @@ import {
   FETCH_MAP_MARKER_CLUSTER,
   FETCH_MAP_MARKER_FAIL,
   FETCH_MAP_MARKER_START,
-  FETCH_MAP_ZONE_POLYGON, FETCH_VEHICLES_LIST_FAIL, FETCH_VEHICLES_LIST_START, FETCH_VEHICLES_LIST_SUCCESS, FETCH_VSS_DATA_FAIL, FETCH_VSS_DATA_START,
+  FETCH_MAP_ZONE_POLYGON, FETCH_TRUCK_WEIGHT_LIST_FAIL, FETCH_TRUCK_WEIGHT_LIST_START, FETCH_TRUCK_WEIGHT_LIST_SUCCESS, FETCH_VEHICLES_LIST_FAIL, FETCH_VEHICLES_LIST_START, FETCH_VEHICLES_LIST_SUCCESS, FETCH_VSS_DATA_FAIL, FETCH_VSS_DATA_START,
   FETCH_VSS_DATA_SUCCESS, FETCH_WORKPLAN_LIST_FAIL, FETCH_WORKPLAN_LIST_START, FETCH_WORKPLAN_LIST_SUCCESS, FILTER_MAP_FAIL,
   FILTER_MAP_START, GET_DATA_FROM_CLICKED_CONTAINER, GET_GRAPH_DETAILS_FAIL, GET_GRAPH_DETAILS_SUCCESS, RESET_MAP_FILTER, SET_MAP_ALL_FILTER,
   SET_MAP_FILTER,
@@ -21,7 +21,7 @@ import {
 
 const initialState = {
   destinations: [],
-
+  truckDetails:[],
   zones: [],
   vechiles: [],
   cityPolygon: null,
@@ -77,13 +77,13 @@ const initialState = {
     total: 0,
 
   },
-  workplanPageData:false,
+  workplanPageData: false,
   containerLoading: false,
   container: {
     containerlist: [],
     total: 0,
   },
-  containerPageData:false,
+  containerPageData: false,
   vehicleLoading: false,
   vehicle: {
     vehicleList: [],
@@ -96,7 +96,13 @@ const initialState = {
   workplanSearchType: 'All',
   workplanSearchValue: '',
   selectedWorkplan: null,
-  searchType: 'All'
+  searchType: 'All',
+  truckWeight: {
+    truckWeightList: [],
+    total: 0
+  },
+  truckWeightPageData:false,
+  truckWeightLoading: false
 
 };
 
@@ -328,6 +334,33 @@ const mapReducer = (state = initialState, action) => {
         clickedContainer: action.payload.row,
         toggle: action.payload.toggle
       }
+
+    case FETCH_TRUCK_WEIGHT_LIST_START:
+      return {
+        ...state,
+        truckWeightLoading: true
+      }
+    case FETCH_TRUCK_WEIGHT_LIST_SUCCESS:
+      return {
+        ...state,
+        truckWeightLoading: false,
+       
+        truckWeight: {
+          truckWeightlist: action.payload.results?.map(elem => {
+            const selected = action.payload?.weightSensorData.find(el => el?.SENSOR_WEIGHT_ID === elem?.SENSOR_WEIGHT_ID)
+            return { ...elem, ...selected }
+          }),
+          total: action.payload.total
+        }
+      }
+
+    case FETCH_TRUCK_WEIGHT_LIST_FAIL:
+      return {
+        ...state,
+        truckWeightLoading: false,
+
+      }
+
 
     default:
       return state;

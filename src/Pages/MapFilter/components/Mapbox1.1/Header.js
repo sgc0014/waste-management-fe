@@ -41,7 +41,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import ContainerList from './ContainerList'
 import VehicleList from './VehicleList'
 
-import { onFetchContainerStart, onFetchVehicleStart, onFetchWorkplanStart } from '../../../../Redux/Action/mapAction'
+import { onFetchContainerStart, onFetchTruckWeight, onFetchVehicleStart, onFetchWorkplanStart } from '../../../../Redux/Action/mapAction'
 import ContainerRoute from './ContainerRoute'
 import TruckWeightTab from './TruckWeight'
 import VehicleRoute from './VehicleRoute'
@@ -67,7 +67,9 @@ function Header({
   handleLocationClick,
   containersList,
   setContainersList,
-  handleResetSearchMode
+  handleResetSearchMode,
+  setTruckWeightList,
+  truckWeightList,
 }) {
   return (
     <Grid
@@ -130,14 +132,9 @@ function Header({
 
             />
             <TruckWeight
-              newVechiles={newVechiles}
-              setNewVechiles={setNewVechiles}
-              setVechilesList={setVechilesList}
-              vechilesList={vechilesList}
+              setTruckWeightList={setTruckWeightList}
+              truckWeightList={truckWeightList}
               isLoaded={isLoaded}
-              containersList={containersList}
-              setContainersList={setContainersList}
-
 
             />
           </Box>
@@ -598,7 +595,7 @@ export const MapFilter = ({
                   onChange={handleChangeTab}
                   aria-label='basic tabs example'
                 >
-                 
+
                   <StyledTab
                     label={
                       <Typography
@@ -641,7 +638,7 @@ export const MapFilter = ({
                   />
                 </Tabs>
                 <Divider />
-               
+
 
                 <TabPanel value={value} index={0}>
 
@@ -1337,13 +1334,9 @@ export const WorkplanFilter = ({
   )
 }
 export const TruckWeight = ({
-  newVechiles,
-  setNewVechiles,
-  setVechilesList,
-  vechilesList,
-  isLoaded,
-  containersList,
-  setContainersList
+  setTruckWeightList,
+  truckWeightList,
+  isLoaded
 }) => {
   const dispatch = useDispatch()
   const {
@@ -1355,6 +1348,7 @@ export const TruckWeight = ({
     dispatch(onFetchWorkplanStart())
     dispatch(onFetchContainerStart())
     dispatch(onFetchVehicleStart())
+    dispatch(onFetchTruckWeight())
   }, [])
 
   const [open, setOpen] = useState(null)
@@ -1592,12 +1586,8 @@ export const TruckWeight = ({
             <Divider />
             <Box>
               <TruckWeightList
-                newVechiles={newVechiles}
-                setNewVechiles={setNewVechiles}
-                setVechilesList={setVechilesList}
-                vechilesList={vechilesList}
-                containersList={containersList}
-                setContainersList={setContainersList}
+                setTruckWeightList={setTruckWeightList}
+                truckWeightList={truckWeightList}
               />
             </Box>
           </Box>

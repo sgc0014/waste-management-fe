@@ -27,7 +27,9 @@ const OnlineTruck = () => {
     </Box>
   )
 }
-export default function TruckWeightList() {
+export default function TruckWeightList({ setTruckWeightList,
+  truckWeightList }) {
+
   const { workplan: { workplanlist: workplanList, total, }, workplanSearchType, workplanSearchValue } = useSelector((state) => state.mapReducer);
   // const { workplanList } = useSelector((state) => state.workplanReducer);
   // const { workplanList } = useSelector((state) => state.workplanReducer);

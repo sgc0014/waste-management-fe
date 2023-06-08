@@ -196,6 +196,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     ])
 
 
+
+
     let containerSensorData = []
     if (userFilterData?.data?.containers) {
 
@@ -825,10 +827,10 @@ export const fetchWorkplan = () => async (dispatch, getState) => {
     dispatch(fetchWorkplanStart());
 
 
-    const { data } = await axios.get(
-      `/api/work_plan/list/${authState?.AuthData?.user_id}`
+    const { data } = await axios3.get(
+      `/workplan/allWorkplan/`
     );
-    dispatch(fetchWorkplanSuccess(data));
+    dispatch(fetchWorkplanSuccess(data?.results));
   } catch (error) {
     dispatch(fetchWorkplanFail(error));
   }
@@ -1084,16 +1086,16 @@ export const getDetailedWorkplanSuccess = (data) => ({
   payload: data
 });
 
-export const onDownloadSummary  = ()=>async(dispatch, getState)=>{
+export const onDownloadSummary = () => async (dispatch, getState) => {
   try {
-    const {data}  = await axios.get('/api/work_plan/report/summery/4/download');
+    const { data } = await axios.get('/api/work_plan/report/summery/4/download');
     dispatch(getSummaryDownloadData(data));
   } catch (error) {
     console.log(error);
   }
 }
 
-export const  getSummaryDownloadData = (data)=>{
+export const getSummaryDownloadData = (data) => {
   return {
     type: GET_SUMMARY_DOWNLOAD_DATA,
     payload: data
