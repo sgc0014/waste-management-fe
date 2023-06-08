@@ -632,7 +632,7 @@ export const onFetchVehicleStart = (id = undefined, page = 0, page_size = 999999
     const { data } = await axios3.get(`fleet/allVehicles/`, {
       params: {
         ...filterQueryForDjango(getState, page = 0, page_size = 999999, type, search = ''),
-        status: (!type || type === 'All') ? undefined : type
+        status: (!type || type === 'All') ? undefined : type.toLowerCase()
       }
     })
 
@@ -783,7 +783,7 @@ export const onFetchTruckWeight = (city = undefined, page = 0, page_size = 10, t
     const { truckWeightPageData: pageData, truckDetails } = getState().mapReducer;
 
     const sensorList = truckDetails && truckDetails.map(el => el?.sensor_id)
-    
+
     dispatch(fetchTruckWeightStart(workplanState?.executedData));
     console.log('type', type, type === 'All' || !pageData, pageData)
     const { data } = await axios1.get(`/api/truck_weight/list_truck_weight_data`, {

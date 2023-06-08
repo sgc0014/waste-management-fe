@@ -106,7 +106,7 @@ function Header({
               handleResetSearchMode={handleResetSearchMode}
               newVechiles={newVechiles}
               handleLocationClick={handleLocationClick}
-
+      
             />
             <ContainerFilter
               newVechiles={newVechiles}

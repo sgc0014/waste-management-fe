@@ -677,7 +677,7 @@ export default function Index() {
 
     //collecting the gps ids
     if (vehicleList) {
-      let ids = vehicleList?.map((el) => el?.gps_id);
+      let ids = vehicleList?.filter(el => el?.status === 'online').map((el) => el?.gps_id);
       setGpsIds(ids);
     } else {
       setGpsIds([]);
