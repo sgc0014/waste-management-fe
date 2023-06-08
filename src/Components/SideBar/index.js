@@ -271,7 +271,8 @@ const SideBar = () => {
           zIndex:
             path.includes("dashboard") ||
               path.includes("reports") ||
-              path.includes("workplan")
+              path.includes("workplan") ||
+              path.includes("notifications")
               ? "1100"
               : "",
         }}
