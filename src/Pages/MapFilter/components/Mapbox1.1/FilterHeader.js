@@ -12,7 +12,7 @@ function FilterHeader({ handleFilter }) {
 
   useEffect(() => {
     if (searchMode === 'country') {
-      dispatch(setAllFilter({ searchValue: 'Israel',searchId: null }))
+      dispatch(setAllFilter({ searchValue: 'Israel', searchId: null }))
 
     }
 
@@ -22,73 +22,78 @@ function FilterHeader({ handleFilter }) {
   const handleSearchInput = (e, value) => {
     if (searchMode !== 'country') {
       //get searchValue id for django api
+      console.log('searchValue==>', value)
+      const cityPolygon = cityData?.find(el => el?.name === value)
+      dispatch(setAllFilter({ searchValue: value, searchPolygon: cityPolygon ?? null }))
 
-      dispatch(setAllFilter({ searchValue: value,  }))
+    } else {
 
+      dispatch(setAllFilter({ searchValue: value, searchPolygon: null }))
     }
+
   }
 
   const options = searchMode === 'country' ? ['Isreal'] : searchMode === 'city' ? destinations : searchMode === 'zone' ? zones : locations
 
   return (
-    <div>  
+    <div>
       <Box sx={{ border: theme => `1px solid ${theme.palette.grey.main}` }} padding={'5px'} borderRadius={'7px'} display={'flex'} alignItems={'center'}>
-      <FilterAlt fontSize='small' sx={{ opacity: '0.4' }} />
-      <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Filter by</Typography>
-      <Select
-        value={searchMode}
-        onChange={(e,) => {
-          dispatch(setAllFilter({ searchMode: e.target.value }))
+        <FilterAlt fontSize='small' sx={{ opacity: '0.4' }} />
+        <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Filter by</Typography>
+        <Select
+          value={searchMode}
+          onChange={(e,) => {
+            dispatch(setAllFilter({ searchMode: e.target.value }))
 
-        }}
-        disableUnderline
-        variant='standard'
-        sx={{ border: 'none', boxShadow: 'none', '.MuiOutlinedInput-notchedOutline': { border: 0 }, paddingLeft: '10px', paddingTop: '4px' }}
-      >
-        <MenuItem value={'country'}> <Typography fontSize={'small'}>Country</Typography></MenuItem>
-        <MenuItem value={'city'}> <Typography fontSize={'small'}>City</Typography></MenuItem>
-        <MenuItem value={'zone'}> <Typography fontSize={'small'}>Zone</Typography></MenuItem>
-        <MenuItem value={'location'}> <Typography fontSize={'small'}>Location</Typography></MenuItem>
-      </Select>
+          }}
+          disableUnderline
+          variant='standard'
+          sx={{ border: 'none', boxShadow: 'none', '.MuiOutlinedInput-notchedOutline': { border: 0 }, paddingLeft: '10px', paddingTop: '4px' }}
+        >
+          <MenuItem value={'country'}> <Typography fontSize={'small'}>Country</Typography></MenuItem>
+          <MenuItem value={'city'}> <Typography fontSize={'small'}>City</Typography></MenuItem>
+          <MenuItem value={'zone'}> <Typography fontSize={'small'}>Zone</Typography></MenuItem>
+          <MenuItem value={'location'}> <Typography fontSize={'small'}>Location</Typography></MenuItem>
+        </Select>
 
-      <Autocomplete
-        disablePortal
-        id="combo-box-demo"
-        options={options}
-        value={searchValue}
-        onChange={handleSearchInput}
-        sx={{ background: 'transparent', mt: '8px', flexGrow: 1 }}
-        renderInput={(params) => {
+        <Autocomplete
+          disablePortal
+          id="combo-box-demo"
+          options={options}
+          value={searchValue}
+          onChange={handleSearchInput}
+          sx={{ background: 'transparent', mt: '8px', flexGrow: 1 }}
+          renderInput={(params) => {
 
-          return (<TextField {...params}
-            fullWidth
-            size='small'
-            variant='standard'
-            InputProps={{
-              ...params.InputProps,
-              disableUnderline: true
-            }}
-            inputProps={{
-              ...params.inputProps,
+            return (<TextField {...params}
+              fullWidth
+              size='small'
+              variant='standard'
+              InputProps={{
+                ...params.InputProps,
+                disableUnderline: true
+              }}
+              inputProps={{
+                ...params.inputProps,
 
-              style: { ...params.inputProps.style, height: '10px', fontSize: '12px' }
-            }}
+                style: { ...params.inputProps.style, height: '10px', fontSize: '12px' }
+              }}
 
-          />)
-        }}
-      />
-      <Button
-        onClick={() => {
-          dispatch(
-            filterDestinationStart()
-          )
-        }}
-      >
-        <Typography textTransform={'capitalize'} fontSize={'small'} sx={{ color: (theme) => theme.palette.grey.main }}>Show</Typography>
+            />)
+          }}
+        />
+        <Button
+          onClick={() => {
+            dispatch(
+              filterDestinationStart()
+            )
+          }}
+        >
+          <Typography textTransform={'capitalize'} fontSize={'small'} sx={{ color: (theme) => theme.palette.grey.main }}>Show</Typography>
 
-      </Button>
+        </Button>
 
-    </Box></div>
+      </Box></div>
   )
 }
 

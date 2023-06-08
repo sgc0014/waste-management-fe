@@ -102,7 +102,8 @@ const initialState = {
     total: 0
   },
   truckWeightPageData: false,
-  truckWeightLoading: false
+  truckWeightLoading: false,
+  searchPolygon:null
 
 };
 
