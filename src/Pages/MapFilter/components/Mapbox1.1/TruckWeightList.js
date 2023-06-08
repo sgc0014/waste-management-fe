@@ -92,9 +92,7 @@ const TruckWeightListTable = ({ data, city, page, total, type, search, setSearch
     setOpenDialog(data)
   }
 
-  const handlePagination = (e, value) => {
-    dispatch(onFetchWorkplanStart(city, page, 10, type))
-  }
+ 
 
   const handleChangeType = (newType) => {
     dispatch(onFetchWorkplanStart(city, page, 10, newType))
@@ -109,26 +107,7 @@ const TruckWeightListTable = ({ data, city, page, total, type, search, setSearch
 
 
   }
-  const getAssignedToDriver = (selectedWorkplan) => {
-    if (selectedWorkplan?.is_active === 'driver') {
-      return (selectedWorkplan && selectedWorkplan.drivers) ? selectedWorkplan.drivers.map(el => {
-        return `${el?.first_name} ${el?.last_name}`
-      }).join(', ')
-        : '-'
-    }
-    return '-'
-
-  }
-  const getAssignedToVehicle = (selectedWorkplan) => {
-    if (selectedWorkplan?.is_active !== 'driver') {
-      return (selectedWorkplan && selectedWorkplan.vehicles) ? selectedWorkplan.vehicles.map(el => {
-        return `${el?.licence_plate}`
-      }).join(', ')
-        : '-'
-    }
-    return '-'
-
-  }
+ 
 
   return (
     <Box>

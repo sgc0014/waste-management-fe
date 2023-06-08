@@ -101,9 +101,9 @@ function VehicleRoute({ newVechiles, setPickDate,
         <Grid container>
           <Grid container item xs={6}>
             <Box display={'inline-flex'} alignItems={'start'} gap={'5px'}>
-              <FormGroup style={{ transform: 'translateY(-8px) translateX(13px)' }}>
+              {/* <FormGroup style={{ transform: 'translateY(-8px) translateX(13px)' }}>
                 <FormControlLabel control={<Checkbox size='small' color={'success'} checked={selectAll} onChange={() => setSelectAll(prev => !prev)} />} />
-              </FormGroup>
+              </FormGroup> */}
               <Typography fontSize={'13px'}>Vehicle Route Duration</Typography>
             </Box>
           </Grid>

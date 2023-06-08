@@ -106,6 +106,8 @@ function Header({
               handleResetSearchMode={handleResetSearchMode}
               newVechiles={newVechiles}
               handleLocationClick={handleLocationClick}
+              setTruckWeightList={setTruckWeightList}
+              truckWeightList={truckWeightList}
 
             />
             <ContainerFilter
@@ -222,7 +224,9 @@ export const MapFilter = ({
   handleLocationClick,
   containersList,
   setContainersList,
-  handleResetSearchMode
+  handleResetSearchMode,
+  setTruckWeightList,
+  truckWeightList,
 }) => {
   const dispatch = useDispatch()
   const {
@@ -674,6 +678,8 @@ export const MapFilter = ({
                   <TruckWeightTab
                     containersList={containersList}
                     setContainersList={setContainersList}
+                    setTruckWeightList={setTruckWeightList}
+                    truckWeightList={truckWeightList}
                   />
                 </TabPanel>
               </Box>}
