@@ -43,6 +43,7 @@ const StyledTypo = styled((props) => {
   padding: "7px 15px",
   width: "max-content",
   borderRadius: "5px",
+  fontSize:'11px'
 }));
 
 const Notifications = () => {
@@ -155,8 +156,11 @@ const Notifications = () => {
                             <img src={documentActive} alt="notification" />
                           </td>
                           <td>
+                        <Typography sx={{fontSize:'14px'}}>
                             2453-454534 <br />{" "}
                             <small> Nov 27, 2022, 10:44:44 PM</small>
+
+                            </Typography>
                           </td>
                           <td>User A</td>
                           <td>
@@ -208,7 +212,7 @@ const Notifications = () => {
                               >
                                 <StyledTypo
                                   sx={{
-                                    color: theme.palette.violet.main,
+                                    color: theme.palette.blue.main,
                                     backgroundColor: theme.palette.blue.light,
                                   }}
                                 >
@@ -216,7 +220,7 @@ const Notifications = () => {
                                 </StyledTypo>
                                 <StyledTypo
                                   sx={{
-                                    color: theme.palette.violet.main,
+                                    color: theme.palette.blue.main,
                                     backgroundColor: theme.palette.blue.light,
                                   }}
                                 >
@@ -242,7 +246,7 @@ const Notifications = () => {
                               >
                                 <StyledTypo
                                   sx={{
-                                    color: theme.palette.violet.main,
+                                    color: theme.palette.blue.main,
                                     backgroundColor: theme.palette.blue.light,
                                   }}
                                 >
@@ -250,7 +254,7 @@ const Notifications = () => {
                                 </StyledTypo>
                                 <StyledTypo
                                   sx={{
-                                    color: theme.palette.violet.main,
+                                    color: theme.palette.blue.main,
                                     backgroundColor: theme.palette.blue.light,
                                   }}
                                 >
@@ -276,7 +280,7 @@ const Notifications = () => {
                               >
                                 <StyledTypo
                                   sx={{
-                                    color: theme.palette.violet.main,
+                                    color: theme.palette.blue.main,
                                     backgroundColor: theme.palette.blue.light,
                                   }}
                                 >
@@ -284,7 +288,7 @@ const Notifications = () => {
                                 </StyledTypo>
                                 <StyledTypo
                                   sx={{
-                                    color: theme.palette.violet.main,
+                                    color: theme.palette.blue.main,
                                     backgroundColor: theme.palette.blue.light,
                                   }}
                                 >
@@ -330,7 +334,7 @@ const Notifications = () => {
                           </td>
 
                           <td>
-                            <Typography>
+                            <Typography fontSize={"14px"}>
                               Sunday, Nov 27, 2022, 10:44:44{" "}
                             </Typography>{" "}
                           </td>
@@ -343,12 +347,12 @@ const Notifications = () => {
                                 wordBreak: "keep-all",
                               }}
                             >
-                              Primary
+                        <span style={{fontSize:'10px'}}>Primary</span>    
                             </Button>
                           </td>
                           <td>
                             <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic">
+                              <Dropdown.Toggle variant="" id="dropdown-basic" style={{fontSize:'10px'}}>
                                 Action{" "}
                                 <img
                                   src={dropdownSvg}

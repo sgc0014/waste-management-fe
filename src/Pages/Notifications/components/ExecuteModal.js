@@ -47,6 +47,8 @@ export const ExecuteModal = (props) => {
       size="lg"
       aria-labelledby="contained-modal-title-vcenter"
       centered
+
+   
     >
       <Modal.Header closeButton>
         <Modal.Title id="contained-modal-title-vcenter" style={{fontSize:'16px', fontWeight:'500'}}>
@@ -58,7 +60,7 @@ export const ExecuteModal = (props) => {
           Now ?
         </Modal.Title>
       </Modal.Header>
-      <Modal.Body>
+      <Modal.Body >
         <p>
         Are you sure you want to execute  notification   <span style={{ color: theme.palette.violet.main }}>3454-4543534 </span> now?
         </p>
