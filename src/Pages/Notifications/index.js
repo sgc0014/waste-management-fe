@@ -347,12 +347,12 @@ const Notifications = () => {
                                 wordBreak: "keep-all",
                               }}
                             >
-                              Primary
+                        <span style={{fontSize:'10px'}}>Primary</span>    
                             </Button>
                           </td>
                           <td>
                             <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic">
+                              <Dropdown.Toggle variant="" id="dropdown-basic" style={{fontSize:'10px'}}>
                                 Action{" "}
                                 <img
                                   src={dropdownSvg}
