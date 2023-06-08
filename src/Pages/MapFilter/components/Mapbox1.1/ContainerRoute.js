@@ -93,7 +93,7 @@ function VehicleRoute({ newVechiles, setPickDate,
               <Box display={'flex'} gap={'2px'} alignItems={'center'}>
                 <img src={onlineContainer} alt="logo-img" />
                 <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
-                  ONLINE</Typography>
+                  Collected</Typography>
               </Box>
 
 
@@ -106,7 +106,7 @@ function VehicleRoute({ newVechiles, setPickDate,
               <Box display={'flex'} gap={'2px'} alignItems={'center'}>
                 <img src={offlineContainer} alt="logo-img" />
                 <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
-                  OFFLINE</Typography>
+                  Not Collected</Typography>
               </Box>
             } />
           </FormGroup>
