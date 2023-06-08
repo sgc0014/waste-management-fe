@@ -286,11 +286,11 @@ const mapReducer = (state = initialState, action) => {
         ...state,
         containerLoading: false,
         container: {
-          containerlist: action.payload.results?.map(elem => {
+          containerlist: action.payload.data?.map(elem => {
             const selected = action.payload?.containerSensorData.find(el => el?.CONTAINER_ID === elem?.container_id)
             return { ...elem, ...selected }
           }),
-          total: action.payload.total
+          total: action.payload.count
         }
       }
     case FETCH_CONTAINER_LIST_FAIL:

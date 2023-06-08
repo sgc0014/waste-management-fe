@@ -671,47 +671,61 @@ export const fetchVehicleFail = (value) => {
 
   }
 }
-export const onFetchContainerStart = (city = undefined, page = 0, page_size = 10, type, search = '') => async (dispatch, getState) => {
+export const onFetchContainerStart = (city = undefined, page = 0, page_size = 10, type = 'All', search = '') => async (dispatch, getState) => {
   try {
-    const { containerPageData: pageData } = getState().mapReducer;
+    const { containerPageData: pageData, searchType, containers, selectedDate: {
+      dateFrom, dateTo
+    } } = getState().mapReducer;
 
 
+    if (!!containers.length) {
 
-    dispatch(fetchContainerStart(city = undefined, page, page_size, type, search = ''))
-    console.log('type', type, type === 'All' || !pageData, pageData)
-    const { data } = await axios3.get(`container/allContainers/`, {
-      params: {
-        ...filterQueryForDjango(getState, page = 0, page_size = 999999, type, search = ''),
-        is_online: (!type || type === 'All') ? undefined : type.toLowerCase() === 'online' ? true : false,
-        page,
-        page_size: (type === 'All' || !pageData) ? 999999 : 10,
+      dispatch(fetchContainerStart(city = undefined, page, page_size, searchType, search = ''))
 
+      const finalContainerIds =
+        (containers && containers.length) ? containers?.map(elem => elem).reduce((f, s) => `${f}','${s}`) : undefined
+      console.log('searchType', searchType, searchType === 'All' || !pageData, pageData, finalContainerIds, containers)
+      const { data } = await axios1.get(`/api/container/list_all_containers`, {
+        params: {
+
+          container_offline: searchType && searchType.toLowerCase() === 'offline' ? '1' : undefined,
+          container_online: searchType && searchType.toLowerCase() === 'online' ? '1' : undefined,
+          container_collected: searchType && searchType.toLowerCase() === 'collected' ? '1' : undefined,
+          container_not_collected: searchType && searchType.toLowerCase() === 'notCollected' ? '1' : undefined,
+          offset: page,
+          limit: (searchType === 'All' || !pageData) ? 999999 : 10,
+          containers_ids: finalContainerIds ? "'" + finalContainerIds + "'" : undefined,
+          occurence_from: dateFrom,
+          occurence_to: dateTo
+
+
+        }
+      })
+
+      const finalContainer =
+        (data?.data && data?.data.length) ? data?.data?.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`) : undefined
+
+      let containerSensorData = []
+      if (finalContainer) {
+        const [containerSensorResponse,] = await Promise.all([
+          axios.get(`/api/container/latest_container_details`, {
+            params: {
+              imei: finalContainer ? "'" + finalContainer + "'" : undefined
+            }
+          })
+
+        ])
+        containerSensorData = containerSensorResponse?.data ?? []
 
       }
-    })
 
-    const finalContainer =
-      (data?.results && data?.results.length) ? data?.results?.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`) : undefined
 
-    let containerSensorData = []
-    if (finalContainer) {
-      const [containerSensorResponse,] = await Promise.all([
-        axios.get(`/api/container/latest_container_details`, {
-          params: {
-            imei: finalContainer ? "'" + finalContainer + "'" : undefined
-          }
-        })
 
-      ])
-      containerSensorData = containerSensorResponse?.data ?? []
 
+
+      dispatch(fetchContainerSuccess(data, containerSensorData))
     }
 
-
-
-
-
-    dispatch(fetchContainerSuccess(data, containerSensorData))
 
   } catch (error) {
     console.log('error', error)

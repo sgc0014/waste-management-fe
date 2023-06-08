@@ -657,6 +657,7 @@ export default function Index() {
   const [firstLoading, setFirstLoading] = React.useState(false);
   const [showPolygon, setShowPolygon] = React.useState(false);
   const [pins, setShowPins] = React.useState(true);
+  const [containerPins, setShowContainerPins] = React.useState(true);
   const [route, setShowRoute] = React.useState(true);
   const [singleVehicleMode, setSingleVehicleMode] = React.useState(null);
 
@@ -1734,6 +1735,8 @@ export default function Index() {
         truckWeightList={truckWeightlist}
         pins={pins} setShowPins={setShowPins}
         route={route} setShowRoute={setShowRoute}
+        containerPins
+        setShowContainerPins
       />
 
       {isLoaded ? (
@@ -1850,7 +1853,7 @@ export default function Index() {
               )}
               {containersList &&
                 containersList
-                  ?.filter((el) => el?.show)
+                  ?.filter((el) => el?.show && containerPins)
                   .map((mark) => {
                     return (
                       <ContainerMarker
