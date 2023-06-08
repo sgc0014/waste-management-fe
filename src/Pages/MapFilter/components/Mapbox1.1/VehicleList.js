@@ -195,7 +195,7 @@ export default function VehicleList({ newVechiles, setNewVechiles,
   const handleChangeContainerType = (newType) => {
     dispatch(setAllFilter({ searchType: newType }))
 
-    dispatch(onFetchContainerStart(searchValue, 0, undefined, newType))
+    dispatch(onFetchContainerStart(searchValue, 1, undefined, newType))
 
   }
   const handleChangeVehicleType = (newType) => {

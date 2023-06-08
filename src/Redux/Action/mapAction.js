@@ -459,7 +459,7 @@ export const filterDestinationStart = (address) => async (dispatch, getState) =>
 
   try {
 
-    dispatch(onFetchContainerStart(filterState.searchMode === 'country' ? undefined : filterState.searchId, 0, 10, filterState.searchType, ''))
+    dispatch(onFetchContainerStart(filterState.searchMode === 'country' ? undefined : filterState.searchId, 1, 10, filterState.searchType, ''))
     dispatch(onFetchWorkplanStart(filterState.searchMode === 'country' ? undefined : filterState.searchValue, 1, 10, filterState?.workplanSearchType, filterState?.workplanSearchValue))
     dispatch(onFetchVehicleStart(filterState.searchMode === 'country' ? undefined : filterState.searchId, 1, 10, filterState?.searchType, filterState?.workplanSearchValue))
     dispatch(onFetchTruckWeight(filterState.searchMode === 'country' ? undefined : filterState.searchId, 1, 10, filterState?.searchType, filterState?.workplanSearchValue))
@@ -671,7 +671,7 @@ export const fetchVehicleFail = (value) => {
 
   }
 }
-export const onFetchContainerStart = (city = undefined, page = 0, page_size = 10, type = 'All', search = '') => async (dispatch, getState) => {
+export const onFetchContainerStart = (city = undefined, page = 1, page_size = 10, type = 'All', search = '') => async (dispatch, getState) => {
   try {
     const { containerPageData: pageData, searchType, containers, selectedDate: {
       dateFrom, dateTo
@@ -692,8 +692,8 @@ export const onFetchContainerStart = (city = undefined, page = 0, page_size = 10
           container_online: searchType && searchType.toLowerCase() === 'online' ? '1' : undefined,
           container_collected: searchType && searchType.toLowerCase() === 'collected' ? '1' : undefined,
           container_not_collected: searchType && searchType.toLowerCase() === 'notCollected' ? '1' : undefined,
-          page: page + 1,
-          offset: (searchType === 'All' || !pageData) ? 999999 : 10,
+          page: page,
+          limit: (searchType === 'All' || !pageData) ? 999999 : 10,
           containers_ids: finalContainerIds ? "'" + finalContainerIds + "'" : undefined,
           occurence_from: dateFrom,
           occurence_to: dateTo

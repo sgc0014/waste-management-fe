@@ -77,7 +77,7 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
 
   const handlePagination = (e, value) => {
     console.log("value", value)
-    dispatch(onFetchContainerStart(city, value - 1, 10, type))
+    dispatch(onFetchContainerStart(city, value, 10, type))
 
   }
 
@@ -91,10 +91,11 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
   }
 
   const handleChangeType = (newType) => {
+    console.log("newType", newType)
     dispatch(setAllFilter({
       searchType: newType,
 
-      containerPageData: newType === 'All' ? false : true
+      containerPageData: newType === 'All' ? false : pageData
     }))
 
     dispatch(onFetchContainerStart(city, page, (page - 1) * 10, newType))
@@ -193,6 +194,8 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
                 pageData
               } onChange={() => {
                 dispatch(setAllFilter({ containerPageData: !pageData }))
+                dispatch(onFetchContainerStart(city, page, (page - 1) * 10, type))
+
 
 
               }} inputProps={{ 'aria-label': 'ant design' }} />
