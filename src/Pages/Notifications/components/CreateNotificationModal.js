@@ -19,6 +19,7 @@ import { Divider } from "@mui/material";
 import { allZoneByCustomer } from "./../../../Redux/Action/zoneAction";
 import { getLocationByCustomer } from "./../../../Redux/Action/locationAction";
 import { getAllCitiesByCustomer } from "../../../Redux/Action/cityAction.js";
+import CustomSwitch from "@/Pages/Reports/components/CustomSwitch";
 import CalendarDialog from "./CalendarDialog";
 
 export const CreateNotificationModal = ({ visibility, onHide }) => {
@@ -312,7 +313,7 @@ export const CreateNotificationModal = ({ visibility, onHide }) => {
             <form className="">
               <div className="row">
                 <div className="row">
-                  <CalendarDialog ></CalendarDialog>
+                  {/* <CalendarDialog ></CalendarDialog> */}
                   <div className="col-lg-6">
                     <div className="mb-3">
                       <label className="form-label">
