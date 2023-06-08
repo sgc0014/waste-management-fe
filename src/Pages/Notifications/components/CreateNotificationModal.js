@@ -19,6 +19,7 @@ import { Divider } from "@mui/material";
 import { allZoneByCustomer } from "./../../../Redux/Action/zoneAction";
 import { getLocationByCustomer } from "./../../../Redux/Action/locationAction";
 import { getAllCitiesByCustomer } from "../../../Redux/Action/cityAction.js";
+import CalendarDialog from "./CalendarDialog";
 
 export const CreateNotificationModal = ({ visibility, onHide }) => {
   const [coords, setCoords] = useState({});
@@ -262,9 +263,9 @@ export const CreateNotificationModal = ({ visibility, onHide }) => {
             (Object.keys(err?.response?.data)[0] === "detail"
               ? err?.response?.data?.detail
               : Object.keys(err?.response?.data)[0] +
-                ": " +
-                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
-              "Something went wrong. Please try again!!"
+              ": " +
+              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+            "Something went wrong. Please try again!!"
           );
         });
     }
@@ -311,6 +312,7 @@ export const CreateNotificationModal = ({ visibility, onHide }) => {
             <form className="">
               <div className="row">
                 <div className="row">
+                  <CalendarDialog ></CalendarDialog>
                   <div className="col-lg-6">
                     <div className="mb-3">
                       <label className="form-label">
