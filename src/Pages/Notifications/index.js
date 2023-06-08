@@ -34,6 +34,7 @@ import { FilterNotificationModal } from "./components/FilterNotificationModal";
 import { CheckIsItAccessible } from "../../Helper";
 import { CreateNotificationModal } from "./components/CreateNotificationModal";
 
+
 let PageSize = 10;
 
 const StyledTypo = styled((props) => {
@@ -43,7 +44,7 @@ const StyledTypo = styled((props) => {
   padding: "7px 15px",
   width: "max-content",
   borderRadius: "5px",
-  fontSize:'11px'
+  fontSize: '11px'
 }));
 
 const Notifications = () => {
@@ -59,10 +60,8 @@ const Notifications = () => {
   const { total } = useSelector((state) => state.userReducer);
 
   const handlePageChange = (page) => {
-    dispatch(handleShowLoader(true));
     if (page !== currentPage) {
       setcurrentPage(page);
-      dispatch(getAllCustomerUsers(page, PageSize, queryString));
     }
   };
 
@@ -89,7 +88,7 @@ const Notifications = () => {
                           type="search"
                           placeholder="Search"
                           onChange={(e) => {
-                            applyFilter(e.target.value);
+
                           }}
                         />
                       </Form.Group>
@@ -156,9 +155,9 @@ const Notifications = () => {
                             <img src={documentActive} alt="notification" />
                           </td>
                           <td>
-                        <Typography sx={{fontSize:'14px'}}>
-                            2453-454534 <br />{" "}
-                            <small> Nov 27, 2022, 10:44:44 PM</small>
+                            <Typography sx={{ fontSize: '14px' }}>
+                              2453-454534 <br />{" "}
+                              <small> Nov 27, 2022, 10:44:44 PM</small>
 
                             </Typography>
                           </td>
@@ -347,12 +346,12 @@ const Notifications = () => {
                                 wordBreak: "keep-all",
                               }}
                             >
-                        <span style={{fontSize:'10px'}}>Primary</span>    
+                              <span style={{ fontSize: '10px' }}>Primary</span>
                             </Button>
                           </td>
                           <td>
                             <Dropdown className="action-dropdown">
-                              <Dropdown.Toggle variant="" id="dropdown-basic" style={{fontSize:'10px'}}>
+                              <Dropdown.Toggle variant="" id="dropdown-basic" style={{ fontSize: '10px' }}>
                                 Action{" "}
                                 <img
                                   src={dropdownSvg}
@@ -378,7 +377,9 @@ const Notifications = () => {
                                   show={showExecute}
                                   onHide={() => setShowExecute(false)}
                                 />
-                                <Dropdown.Item>
+                                <Dropdown.Item onClick={() => {
+                                  handleNotificationDialog()
+                                }}>
                                   <img src={pencilSvg} width="14px" />
                                   &nbsp; &nbsp; Edit
                                 </Dropdown.Item>
