@@ -540,7 +540,9 @@ export const fetchVssPlateDataFail = (value) => {
 
 export const onFetchWorkplanStart = (city = undefined, page = 1, limit = 10, type = 'All', search = '') => async (dispatch, getState) => {
   try {
-    const filterState = getState().mapReducer;
+    const { containerPageData: pageData, searchType, containers, selectedDate: {
+      dateFrom, dateTo
+    } } = getState().mapReducer;
 
     const authState = getState().authReducer;
     dispatch(fetchWorkplanListStart())
@@ -552,7 +554,9 @@ export const onFetchWorkplanStart = (city = undefined, page = 1, limit = 10, typ
         max: 10 ?? 0,
         cid: authState?.AuthData?.user_id,
         name: !!search.length ? search : undefined,
-        status: type && !!type.length && type !== 'All' ? type : undefined
+        status: type && !!type.length && type !== 'All' ? type : undefined,
+        occurence_from: dateFrom,
+        occurence_to: dateTo
       }
     })
 
