@@ -34,6 +34,7 @@ import CalendarComponent from "../../../../../../../../Components/Calendar";
 import CustomSelect from "../../../../../../../../Components/CustomSelect";
 import SaveWorkplanModal from "../../../../../../../../Components/SaveWorkplan";
 import { isEmpty } from "lodash";
+import { getWorkplanType } from "@/Helper";
 
 const Typography1 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== "isFavorite",
@@ -412,7 +413,7 @@ function EditWorkplan({
                 img={nextExec}
                 value={
                   selectedWorkplan?.status
-                    ? selectedWorkplan?.status
+                    ? (getWorkplanType[selectedWorkplan?.status] ?? 'open')
                     : "-"
                 }
               />

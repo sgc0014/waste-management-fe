@@ -24,6 +24,7 @@ import { setAllFilter } from '../../../Redux/Action/mapAction'
 import FavoriteButton from '../../FavoriteButton'
 import Assign from '../../Assign'
 import Execute from '../../Execute'
+import { getWorkplanType } from '@/Helper'
 
 
 const ActiveTypo = styled(Typography, {
@@ -290,7 +291,7 @@ function EditWorkplan({ onClose }) {
                 img={nextExec}
                 value={
                   selectedWorkplan?.status
-                    ? selectedWorkplan?.status
+                    ? (getWorkplanType[selectedWorkplan?.status] ?? 'open')
                     : "-"
                 }
               />
