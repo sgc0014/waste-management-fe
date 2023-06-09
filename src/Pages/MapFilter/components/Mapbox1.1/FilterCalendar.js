@@ -132,11 +132,11 @@ function FilterCalendar() {
               })
             )
 
-            dispatch(
-              filterDestinationStart()
-            )
-          }
 
+          }
+          dispatch(
+            filterDestinationStart()
+          )
         }}
       />
 
