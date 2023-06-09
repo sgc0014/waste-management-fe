@@ -542,7 +542,7 @@ export const What = () => {
             favoriteSelected={selectedWorkplan}
             onClick={() => setOpenFavModal('save')}
             variant={'outlined'} color={'inherit'} startIcon={
-              selectedWorkplan ? (
+              !selectedWorkplan ? (
                 <FavoriteOutlined fontSize="small" />
               ) : (
                 <FavoriteBorder fontSize="small" sx={{ fill: "#000" }} />

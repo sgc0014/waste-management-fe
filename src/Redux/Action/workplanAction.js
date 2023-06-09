@@ -785,6 +785,7 @@ export const executeWorkplanSave = (id, autoSelect, preSelectedWorkplan = false,
         ...preSelectedWorkplan,
         last_schedule_date: data.last_schedule_date,
         next_schedule_date: data.next_schedule_date,
+        status: data?.status
       }))
 
     }
