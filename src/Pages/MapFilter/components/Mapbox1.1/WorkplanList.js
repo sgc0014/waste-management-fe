@@ -24,11 +24,10 @@ export default function WorkplanList() {
 
 
   const workplanType = [
-
-    { value: 'active', label: 'ACTIVE', color: '#41C76D' },//workplan executed
-    { value: 'in-progress', label: 'IN PROGRESS', color: '#3292EB' },//workplan currently in_progress
-    { value: 'in-active', label: 'INACTIVE', color: '#EF0C1A' },//workplan ended
-    { value: 'finished', label: 'FINISHED', color: '#7239EA' },//workplan not scheduled for today or not executed
+    { value: 'open', label: 'ACTIVE', color: '#41C76D' },//workplan executed
+    { value: 'active', label: 'IN PROGRESS', color: '#3292EB' },//workplan currently in_progress
+    { value: 'completed', label: 'INACTIVE', color: '#EF0C1A' },//workplan ended
+    { value: 'in_active', label: 'FINISHED', color: '#7239EA' },//workplan not scheduled for today or not executed
   ]
   const [expanded, setExpanded] = React.useState(null);
   const [city, setCity] = React.useState(null);
