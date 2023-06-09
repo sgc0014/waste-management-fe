@@ -60,7 +60,7 @@ const Typography2 = styled(Typography, {
 
 }));
 
-function EditWorkplan({onClose}) {
+function EditWorkplan({ onClose }) {
   const { start_date, name, workplanList, selectedCity, selectedZone, selectedLocation } = useSelector(state => state.workplanReducer)
   const { selectedWorkplan, } = useSelector(state => state.mapReducer)
 
@@ -74,7 +74,7 @@ function EditWorkplan({onClose}) {
 
 
   useEffect(() => {
-    if (selectedWorkplan && name !== selectedWorkplan?.name) {
+    if (selectedWorkplan) {
       console.log('selectedWorkplan', selectedWorkplan)
       const finalDayWeekMonth = (selectedWorkplan?.day_week_month) && !!selectedWorkplan?.day_week_month.length ?
         JSON.parse(selectedWorkplan?.day_week_month).map(el => {
@@ -285,6 +285,15 @@ function EditWorkplan({onClose}) {
           <Box textAlign={'left'} p={'10px'}>
             <Box mb={'5px'}><Typography fontSize={'14px'} color="grey">PREVIEW</Typography></Box>
             <Box>
+              <RowData
+                title={"Status:"}
+                img={nextExec}
+                value={
+                  selectedWorkplan?.status
+                    ? selectedWorkplan?.status
+                    : "-"
+                }
+              />
               {!!selectedCity.length &&
                 <RowData title={'City'} value={selectedCity.join(',')} img={marker} />
               }

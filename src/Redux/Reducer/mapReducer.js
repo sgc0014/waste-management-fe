@@ -103,7 +103,7 @@ const initialState = {
   },
   truckWeightPageData: false,
   truckWeightLoading: false,
-  searchPolygon:null
+  searchPolygon: null
 
 };
 
@@ -250,7 +250,7 @@ const mapReducer = (state = initialState, action) => {
 
         if (elem?.id === action?.payload?.id) {
           return {
-            ...elem,
+            ...action.payload,
             last_schedule_date: action?.payload.last_schedule_date,
             next_schedule_date: action?.payload.next_schedule_date,
             driver: action.payload?.driver,
