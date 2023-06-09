@@ -62,7 +62,7 @@ const Typography2 = styled(Typography, {
 }));
 
 function EditWorkplan({ onClose }) {
-  const { start_date, name, workplanList, selectedCity, selectedZone, selectedLocation } = useSelector(state => state.workplanReducer)
+  const { start_date, name, workplanList, selectedCity, selectedZone, selectedLocation, is_active, drivers, vehicles } = useSelector(state => state.workplanReducer)
   const { selectedWorkplan, } = useSelector(state => state.mapReducer)
 
 
@@ -189,12 +189,17 @@ function EditWorkplan({ onClose }) {
   }
 
   const handleSaveWorkplan = (type = 'workplan') => {
-    dispatch(saveWorkplanSave(selectedWorkplan, () => {
-      toast.success(
-        selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
-      );
-      setOpenFavModal(false)
-    }))
+    if ((is_active === 'driver' && drivers && !!drivers.length) || (is_active === 'vehicle' && vehicles && !!vehicles.length)) {
+
+      dispatch(saveWorkplanSave(selectedWorkplan, () => {
+        toast.success(
+          selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
+        );
+        setOpenFavModal(false)
+      }))
+    } else {
+      toast.error(is_active === 'driver' ? 'Please choose atleast one driver/vehicle' : 'Please choose atleast one vehicle/driver')
+    }
   }
 
   const [editName, setEditName] = useState(false)
