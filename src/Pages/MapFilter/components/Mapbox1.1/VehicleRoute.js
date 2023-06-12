@@ -4,7 +4,7 @@ import moment from 'moment'
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import pin from '../../../../assets/images/pin.svg'
-import route from '../../../../assets/images/route.svg'
+import routeImg from '../../../../assets/images/route.svg'
 import pinDrop from '../../../../assets/images/pin.svg'
 import { AdapterMoment } from '../../../../Components/DatePickers/AdapterMoment';
 import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction'
@@ -21,6 +21,8 @@ function VehicleRoute({ newVechiles, setPickDate,
   handleVehicleClick,
   containersList,
   setContainersList,
+  pins, setShowPins,
+  route, setShowRoute,
 }) {
   const dispatch = useDispatch()
   const [checked1, setchecked1] = useState(false)
@@ -63,8 +65,8 @@ function VehicleRoute({ newVechiles, setPickDate,
 
 
           <FormGroup>
-            <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox size={'small'} color={'success'} checked={checked2}
-              onChange={() => setchecked2(!checked2)}
+            <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox size={'small'} color={'success'} checked={pins}
+              onChange={() => setShowPins(!pins)}
 
             />} label={
               <Box display={'flex'} alignItems={'center'} gap={'7px'}>
@@ -78,12 +80,12 @@ function VehicleRoute({ newVechiles, setPickDate,
 
 
           <FormGroup>
-            <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox size={'small'} color={'success'} checked={checked2}
-              onChange={() => setchecked2(!checked2)}
+            <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox size={'small'} color={'success'} checked={route}
+              onChange={() => setShowRoute(!route)}
 
             />} label={
               <Box display={'flex'} alignItems={'center'} gap={'7px'}>
-                <img src={route} alt={'route'} />
+                <img src={routeImg} alt={'route'} />
                 <Typography sx={{ color: 'grey4.main', opacity: !checked2 ? 0.4 : 1 }} fontSize={'13px'}>Route</Typography>
 
               </Box>
@@ -101,9 +103,9 @@ function VehicleRoute({ newVechiles, setPickDate,
         <Grid container>
           <Grid container item xs={6}>
             <Box display={'inline-flex'} alignItems={'start'} gap={'5px'}>
-              <FormGroup style={{ transform: 'translateY(-8px) translateX(13px)' }}>
+              {/* <FormGroup style={{ transform: 'translateY(-8px) translateX(13px)' }}>
                 <FormControlLabel control={<Checkbox size='small' color={'success'} checked={selectAll} onChange={() => setSelectAll(prev => !prev)} />} />
-              </FormGroup>
+              </FormGroup> */}
               <Typography fontSize={'13px'}>Vehicle Route Duration</Typography>
             </Box>
           </Grid>

@@ -23,10 +23,15 @@ import {
   FETCH_VEHICLES_LIST_START,
   FETCH_VEHICLES_LIST_SUCCESS,
   FETCH_VEHICLES_LIST_FAIL,
+  FETCH_TRUCK_WEIGHT_LIST_START,
+  FETCH_TRUCK_WEIGHT_LIST_FAIL,
+  FETCH_TRUCK_WEIGHT_LIST_SUCCESS,
 } from './types';
 
 import axios from '../../axiosConfig1';
 import axios3 from '../../axiosConfig3';
+import moment from 'moment';
+import axios1 from '../../axiosConfig1';
 
 const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
   const getValueFromQueryString = (value) => {
@@ -169,10 +174,19 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
 
     const queryParams = filterQueryParams(authState, filterState, false, getState);
 
-    const [userFilterData] = await Promise.all([
+    const [userFilterData, allVehicleResponse] = await Promise.all([
       axios3.get(
         `user/user_live_data/`
       ),
+      axios3.get(
+        `fleet/allVehicles/`, {
+        params: {
+          page: 0,
+          page_size: 999999
+        }
+      }
+      )
+
 
 
     ])
@@ -200,7 +214,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       locations = [],
       plate_event = [],
       containers = [],
-      mapVehicleList = []
+      mapVehicleList = [],
+      trucKDetails = []
       ;
     // if (vechileList?.data) {
     //   const formattedValue = vechileList?.data.map(el => ({
@@ -235,6 +250,10 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
 
     }
 
+    if (allVehicleResponse?.data?.results) {
+      trucKDetails = allVehicleResponse?.data?.results
+    }
+
 
 
     const cityPolygon = !!city_list.length
@@ -258,6 +277,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
           const selected = containerSensorData.find(el => el?.CONTAINER_ID === elem?.container_id)
           return { ...elem, ...selected }
         }),
+        truckDetails: trucKDetails
       })
     );
   } catch (error) {
@@ -439,9 +459,10 @@ export const filterDestinationStart = (address) => async (dispatch, getState) =>
 
   try {
 
-    dispatch(onFetchContainerStart(filterState.searchMode === 'country' ? undefined : filterState.searchId, 0, 10, filterState.searchType, ''))
+    dispatch(onFetchContainerStart(filterState.searchMode === 'country' ? undefined : filterState.searchId, 1, 10, filterState.searchType, ''))
     dispatch(onFetchWorkplanStart(filterState.searchMode === 'country' ? undefined : filterState.searchValue, 1, 10, filterState?.workplanSearchType, filterState?.workplanSearchValue))
     dispatch(onFetchVehicleStart(filterState.searchMode === 'country' ? undefined : filterState.searchId, 1, 10, filterState?.searchType, filterState?.workplanSearchValue))
+    dispatch(onFetchTruckWeight(filterState.searchMode === 'country' ? undefined : filterState.searchId, 1, 10, filterState?.searchType, filterState?.workplanSearchValue))
     dispatch(filterStart(undefined, filterState.searchMode === 'country' ? undefined : filterState.searchValue))
 
   } catch (error) {
@@ -573,8 +594,9 @@ export const fetchWorkplanListFail = (value) => {
 }
 
 const filterQueryForDjango = (getState, page, page_size, type, search) => {
-  const { searchMode, searchId } = getState().mapReducer;
-  console.log("searchMode", searchMode, 'searchId', searchId)
+  const { searchMode, searchId, selectedDate: {
+    dateFrom, dateTo
+  } } = getState().mapReducer;
   let link_city, link_zone, link_location;
 
   if (searchMode === 'city') {
@@ -597,7 +619,8 @@ const filterQueryForDjango = (getState, page, page_size, type, search) => {
     page,
     page_size,
     search,
-
+    occurence_from: dateFrom,
+    occurence_to: dateTo
   }
 
 }
@@ -609,7 +632,7 @@ export const onFetchVehicleStart = (id = undefined, page = 0, page_size = 999999
     const { data } = await axios3.get(`fleet/allVehicles/`, {
       params: {
         ...filterQueryForDjango(getState, page = 0, page_size = 999999, type, search = ''),
-        status: (!type || type === 'All') ? undefined : type
+        status: (!type || type === 'All') ? undefined : type.toLowerCase()
       }
     })
 
@@ -648,47 +671,61 @@ export const fetchVehicleFail = (value) => {
 
   }
 }
-export const onFetchContainerStart = (city = undefined, page = 0, page_size = 10, type, search = '') => async (dispatch, getState) => {
+export const onFetchContainerStart = (city = undefined, page = 1, page_size = 10, type = 'All', search = '') => async (dispatch, getState) => {
   try {
-    const { containerPageData: pageData } = getState().mapReducer;
+    const { containerPageData: pageData, searchType, containers, selectedDate: {
+      dateFrom, dateTo
+    } } = getState().mapReducer;
 
 
+    if (!!containers.length) {
 
-    dispatch(fetchContainerStart(city = undefined, page, page_size, type, search = ''))
-    console.log('type', type, type === 'All' || !pageData, pageData)
-    const { data } = await axios3.get(`container/allContainers/`, {
-      params: {
-        ...filterQueryForDjango(getState, page = 0, page_size = 999999, type, search = ''),
-        is_online: (!type || type === 'All') ? undefined : type.toLowerCase() === 'online' ? true : false,
-        page,
-        page_size: (type === 'All' || !pageData) ? 999999 : 10,
+      dispatch(fetchContainerStart(city = undefined, page, page_size, searchType, search = ''))
 
+      const finalContainerIds =
+        (containers && containers.length) ? containers?.map(elem => elem).reduce((f, s) => `${f}','${s}`) : undefined
+      console.log('searchType', searchType, searchType === 'All' || !pageData, pageData, finalContainerIds, containers)
+      const { data } = await axios1.get(`/api/container/list_all_containers`, {
+        params: {
+
+          container_offline: searchType && searchType.toLowerCase() === 'offline' ? '1' : undefined,
+          container_online: searchType && searchType.toLowerCase() === 'online' ? '1' : undefined,
+          container_collected: searchType && searchType.toLowerCase() === 'collected' ? '1' : undefined,
+          container_not_collected: searchType && searchType === 'notCollected' ? '1' : undefined,
+          page: page,
+          limit: (searchType === 'All' || !pageData) ? 999999 : 10,
+          containers_ids: finalContainerIds ? "'" + finalContainerIds + "'" : undefined,
+          occurence_from: dateFrom,
+          occurence_to: dateTo
+
+
+        }
+      })
+
+      const finalContainer =
+        (data?.data && data?.data.length) ? data?.data?.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`) : undefined
+
+      let containerSensorData = []
+      if (finalContainer) {
+        const [containerSensorResponse,] = await Promise.all([
+          axios.get(`/api/container/latest_container_details`, {
+            params: {
+              imei: finalContainer ? "'" + finalContainer + "'" : undefined
+            }
+          })
+
+        ])
+        containerSensorData = containerSensorResponse?.data ?? []
 
       }
-    })
 
-    const finalContainer =
-      (data?.results && data?.results.length) ? data?.results?.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`) : undefined
 
-    let containerSensorData = []
-    if (finalContainer) {
-      const [containerSensorResponse,] = await Promise.all([
-        axios.get(`/api/container/latest_container_details`, {
-          params: {
-            imei: finalContainer ? "'" + finalContainer + "'" : undefined
-          }
-        })
 
-      ])
-      containerSensorData = containerSensorResponse?.data ?? []
 
+
+      dispatch(fetchContainerSuccess(data, containerSensorData))
     }
 
-
-
-
-
-    dispatch(fetchContainerSuccess(data, containerSensorData))
 
   } catch (error) {
     console.log('error', error)
@@ -753,3 +790,77 @@ export const getDataFromClickedContainer = (data) => {
     payload: data
   }
 }
+
+export const onFetchTruckWeight = (city = undefined, page = 0, page_size = 10, type, search = '') => async (dispatch, getState) => {
+  try {
+    const workplanState = getState().workplanReducer;
+    const { truckWeightPageData: pageData, truckDetails } = getState().mapReducer;
+
+    const sensorList = truckDetails && truckDetails.filter(data => data?.sensor_weight_id && data?.sensor_weight_id !== '' && data?.sensor_weight_id !== null).map(el => el?.sensor_weight_id)
+    console.log("sensorList==>", sensorList)
+    dispatch(fetchTruckWeightStart(workplanState?.executedData));
+    console.log('type', type, type === 'All' || !pageData, pageData)
+
+    let weightSensorData = []
+    let weightSensorList = []
+    const [weightSensorDataResponse,] = await Promise.all([
+      axios.get(`/api/truck_weight/latest_truck_weight_data`, {
+        params: {
+          ...filterQueryForDjango(getState, page = 0, page_size = 999999, type, search = ''),
+          sensor_weight_id: sensorList && sensorList.length ? sensorList.join(',') : '350317178670695' ?? '350317178670695'
+
+        }
+      })
+
+    ])
+
+    weightSensorData = weightSensorDataResponse?.data ?? []
+
+    if (weightSensorData && !!weightSensorData.length) {
+      const { data } = await axios1.get(`/api/truck_weight/list_truck_weight_data`, {
+        params: {
+          ...filterQueryForDjango(getState, page = 0, page_size = 999999, type, search = ''),
+          is_online: (!type || type === 'All') ? undefined : type.toLowerCase() === 'online' ? true : false,
+          page,
+          page_size: (type === 'All' || !pageData) ? 999999 : 10,
+          sensor_weight_id: '350317178670695'
+
+
+
+
+        }
+      })
+      weightSensorList = data
+      dispatch(fetchTruckWeightSuccess(weightSensorData, weightSensorList))
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+  } catch (error) {
+    console.log('error', error);
+    fetchTruckWeightFail(error);
+  }
+};
+
+
+export const fetchTruckWeightStart = (data) => ({
+  type: FETCH_TRUCK_WEIGHT_LIST_START
+});
+export const fetchTruckWeightFail = (data) => ({
+  type: FETCH_TRUCK_WEIGHT_LIST_FAIL,
+  payload: data
+});
+export const fetchTruckWeightSuccess = (data, weightSensorList) => ({
+  type: FETCH_TRUCK_WEIGHT_LIST_SUCCESS,
+  payload: { data, weightSensorList }
+});

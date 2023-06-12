@@ -271,7 +271,8 @@ const SideBar = () => {
           zIndex:
             path.includes("dashboard") ||
               path.includes("reports") ||
-              path.includes("workplan")
+              path.includes("workplan") ||
+              path.includes("notifications")
               ? "1100"
               : "",
         }}
@@ -563,10 +564,10 @@ const SideBar = () => {
                                       <div
                                         key={index}
                                         className={`${showAddNewContract &&
-                                            currentlySelectedContract?.id ===
-                                            data?.id
-                                            ? "active"
-                                            : ""
+                                          currentlySelectedContract?.id ===
+                                          data?.id
+                                          ? "active"
+                                          : ""
                                           } contract-main d-flex align-items-center`}
                                       >
                                         <div

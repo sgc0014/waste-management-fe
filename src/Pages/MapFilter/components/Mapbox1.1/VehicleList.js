@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 import { AccountCircle, Delete, DirectionsCar, Filter, FilterAlt, LocationOn, Search } from '@mui/icons-material';
 import { Box, Button, Checkbox, Divider, FormControlLabel, FormGroup, Input, InputAdornment, MenuItem, Select, TextField } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, onFetchContainerStart, setAllFilter } from '../../../../Redux/Action/mapAction';
+import { filterStart, onFetchContainerStart, onFetchVehicleStart, setAllFilter } from '../../../../Redux/Action/mapAction';
 import { StyledCheckbox } from '../../../../Components/StyledCheckbox';
 import containerSvg from '../../../../assets/images/container.svg';
 import onlineContainer from '../../../../assets/images/onlineContainer.svg';
@@ -70,8 +70,10 @@ export default function VehicleList({ newVechiles, setNewVechiles,
   setVechilesList,
   vechilesList,
   containersList,
-  setContainersList
+  setContainersList,
+
 }) {
+  console.log("newVechiles", newVechiles)
   const { selectedVechile, vechiles, plate_event, searchValue, searchType } = useSelector((state) => state.mapReducer);
 
   const dispatch = useDispatch()
@@ -193,14 +195,18 @@ export default function VehicleList({ newVechiles, setNewVechiles,
   const handleChangeContainerType = (newType) => {
     dispatch(setAllFilter({ searchType: newType }))
 
-    dispatch(onFetchContainerStart(searchValue, 0, undefined, newType))
+    dispatch(onFetchContainerStart(searchValue, 1, undefined, newType))
 
   }
   const handleChangeVehicleType = (newType) => {
-    // dispatch(onFetchContainerStart(searchValue, 0, undefined, newType))
+    dispatch(onFetchVehicleStart(searchValue, 0, undefined, newType))
 
   }
 
+
+  const filteredVehicles = vechilesList.filter(el => newVechiles?.map(data => data?.licence_plate).includes(el?.PLATE_ID))
+
+  console.log("filteredVehicles", filteredVehicles, newVechiles, vechilesList)
 
   return (
     <div>
@@ -277,13 +283,12 @@ export const VehicleCollapse = ({ filterType, listType = 'vehicle', name, expand
 
   }
 
-  const isOnline = (data) => (data && (data?.is_online || data?.status));
+  const isOnline = (data) => (data && (data?.is_online || data?.status === 'online'));
 
-  const filteredData = data.filter(el => type === 'All' ? true :
-    type === 'Online' ? isOnline(el) : !isOnline(el)).filter(el => !!search.length
-      ? el?.deviceName?.toLowerCase()?.includes(search?.toLowerCase()) || el?.name?.toLowerCase()?.includes(search?.toLowerCase())
-      : true
-    )
+  const filteredData = data.filter(el => !!search.length
+    ? el?.deviceName?.toLowerCase()?.includes(search?.toLowerCase()) || el?.name?.toLowerCase()?.includes(search?.toLowerCase())
+    : true
+  )
 
 
   return (
@@ -395,7 +400,7 @@ export const VehicleShow = ({ dispatch, selectedVechile, data, status, handleSho
 
   }
 
-  const isOnline = listType === 'vehicle' ? (data?.online) : (!!data?.latitude);
+  const isOnline = listType === 'vehicle' ? (data?.online || data?.status === 'online') : (data?.status === 'online' || data?.is_online);
   const logo = listType === 'vehicle' ? (isOnline ? onlineVehicle : offlineVehicle) :
     listType === 'container' ? (isOnline ? onlineContainer : offlineContainer) :
       (isOnline ? onlineLift : offlineLift)
