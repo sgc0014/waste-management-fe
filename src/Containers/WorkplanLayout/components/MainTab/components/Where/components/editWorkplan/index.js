@@ -8,6 +8,7 @@ import {
   styled,
 } from "@mui/material";
 import moment from "moment";
+import momentTz from "moment-timezone";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import {
@@ -422,7 +423,8 @@ function EditWorkplan({
                 img={start}
                 value={
                   selectedWorkplan?.start_date ?? start_date
-                    ? moment(selectedWorkplan?.start_date).format("D MMM YYYY ")
+                    ?
+                    momentTz(selectedWorkplan?.start_date).tz("Israel").format("D MMM YYYY ")
                     : "-"
                 }
               />
@@ -446,8 +448,8 @@ function EditWorkplan({
                 img={lastExec}
                 value={
                   selectedWorkplan?.last_schedule_date
-                    ? moment(selectedWorkplan?.last_schedule_date).format(
-                      "D MMM YYYY "
+                    ? momentTz(selectedWorkplan?.last_schedule_date).tz("Israel").format(
+                      "D MMM YYYY LT"
                     )
                     : "-"
                 }
@@ -457,8 +459,8 @@ function EditWorkplan({
                 img={nextExec}
                 value={
                   selectedWorkplan?.next_schedule_date
-                    ? moment(selectedWorkplan?.next_schedule_date).format(
-                      "D MMM YYYY "
+                    ? momentTz(selectedWorkplan?.next_schedule_date).tz("Israel").format(
+                      "D MMM YYYY LT"
                     )
                     : "-"
                 }
@@ -646,7 +648,9 @@ export const Where = () => {
   return (
     <Box p={"20px"}>
       <Box>
-        <CustomAccordion value={"where"} title={"Where"} />
+        <CustomAccordion value={"where"} title={"Where"}
+          date={selectedWorkplan ? `Last Modified at ${momentTz(selectedWorkplan?.updated_at).tz("Israel").format("D MMM  LT")}` : ''} />
+
       </Box>
       <Box
         sx={{
@@ -718,7 +722,8 @@ export const When = () => {
   return (
     <Box p={"20px"}>
       <Box>
-        <CustomAccordion value={"when"} title={"When"} />
+        <CustomAccordion value={"when"} title={"When"}
+          date={selectedWorkplan ? `Last Modified at ${momentTz(selectedWorkplan?.updated_at).tz("Israel").format("D MMM LT")}` : ''} />
       </Box>
 
       <Box
@@ -838,9 +843,11 @@ export const What = () => {
   };
 
   return (
-    <Box p={"4px"}>
+    <Box p={"20px"}>
       <Box>
-        <CustomAccordion value={"what"} title={"What"} />
+        <CustomAccordion value={"what"} title={"What"}
+          date={selectedWorkplan ? `Last Modified at ${momentTz(selectedWorkplan?.updated_at).tz("Israel").format("D MMM LT")}` : ''} />
+
       </Box>
 
       <Box

@@ -22,7 +22,7 @@ function CustomAccordion({ children, title, date, isLast, value, }) {
           <Grid item xs={8}>
             <Box cursor={'pointer'} onClick={() => handleChange()}>
               <Typography color={'black'}>{title ?? 'Where'}</Typography>
-              <Typography fontSize={'small'} variant='subtitle2' color={'textSecondary'} >{date ?? 'Last Updated at 4:23 PM'} </Typography>
+              <Typography fontSize={'small'} variant='subtitle2' color={'textSecondary'} >{date ?? ''} </Typography>
 
             </Box>
           </Grid>
