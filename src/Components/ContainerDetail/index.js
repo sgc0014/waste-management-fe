@@ -121,14 +121,14 @@ function SimpleDialog(props) {
                   {Math.round(containerData?.ACTUAL_VOLUME)}%
                 </StyledTypo2>
               </Box>
-              <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
+              {/* <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
                 <StyledTypo1>Last serviced time</StyledTypo1>
                 <StyledTypo2>
                   {moment(containerData?.CREATED_AT_DATE)
                     .tz("Israel")
                     .format("LT ddd, MMM DD") ?? "-"}
                 </StyledTypo2>
-              </Box>
+              </Box> */}
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
                 <StyledTypo1>Last updated</StyledTypo1>
                 <StyledTypo2>
@@ -240,10 +240,16 @@ function SimpleDialog(props) {
                   Week
                 </StyledTypo4>
                 <StyledTypo4
+                  onClick={() => handlePeriodChange("month")}
+                  sx={{ color: `${period === "month" && "#7D5AF9"}` }}
+                >
+                  Month
+                </StyledTypo4>
+                <StyledTypo4
                   onClick={() => handlePeriodChange("year")}
                   sx={{ color: `${period === "year" && "#7D5AF9"}` }}
                 >
-                  Month
+                  Year
                 </StyledTypo4>
               </Box>
               <Box display={"flex"} gap={"15px"} alignItems={"start"}>

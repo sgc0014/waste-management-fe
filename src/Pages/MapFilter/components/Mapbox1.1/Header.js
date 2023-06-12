@@ -76,7 +76,9 @@ function Header({
 }) {
   const dispatch = useDispatch()
   const {
-    containers
+    containers,
+    searchValue,
+    searchMode
   } = useSelector(state => state.mapReducer)
   useEffect(() => {
     if (!!containers.length) {
@@ -129,7 +131,7 @@ function Header({
               pins={pins} setShowPins={setShowPins}
               route={route} setShowRoute={setShowRoute}
               containerPins
-               setShowContainerPins
+              setShowContainerPins
 
             />
             <ContainerFilter
@@ -178,7 +180,8 @@ function Header({
                 City:
                 <Typography color={'grey3.main'} component={'span'}>
                   {' '}
-                  {selectedCity?.length} {'|'}
+                  {searchMode === 'city' && searchValue !== 'Israel' ? searchValue : ''}
+                  {'|'}
                 </Typography>
               </Typography>
             </Tooltip>
@@ -189,7 +192,8 @@ function Header({
                 Zones:
                 <Typography color={'grey3.main'} component={'span'}>
                   {' '}
-                  {selectedZone?.length} {'|'}
+                  {searchMode === 'zone' && searchValue !== 'Israel' ? searchValue : ''}
+                  {'|'}
                 </Typography>
               </Typography>
             </Tooltip>
@@ -200,7 +204,9 @@ function Header({
                 Vehicles:
                 <Typography color={'grey3.main'} component={'span'}>
                   {' '}
-                  {selectedVechile?.length} {'|'}
+                  {singleVehicleMode ? singleVehicleMode : ''}
+
+                  {'|'}
                 </Typography>
               </Typography>
             </Tooltip>
@@ -700,7 +706,7 @@ export const MapFilter = ({
                     containersList={containersList}
                     setContainersList={setContainersList}
                     containerPins
-                     setShowContainerPins
+                    setShowContainerPins
                   />
                 </TabPanel>
                 <TabPanel value={value} index={3}>
