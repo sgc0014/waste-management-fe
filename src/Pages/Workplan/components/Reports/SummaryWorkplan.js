@@ -123,7 +123,7 @@ function SummaryWorkpanReport({ detailed, setDetailed }) {
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: "Containers Quote",
+      label: "Target",
       visible: true,
       sortKey: "CONTAINERS_QUOTES",
     },
