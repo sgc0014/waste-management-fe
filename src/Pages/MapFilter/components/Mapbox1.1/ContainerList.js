@@ -77,7 +77,7 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
 
   const handlePagination = (e, value) => {
     console.log("value", value)
-    dispatch(onFetchContainerStart(city, value - 1, 10, type))
+    dispatch(onFetchContainerStart(city, value, 10, type))
 
   }
 
@@ -91,10 +91,11 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
   }
 
   const handleChangeType = (newType) => {
+    console.log("newType", newType)
     dispatch(setAllFilter({
       searchType: newType,
 
-      containerPageData: newType === 'All' ? false : true
+      containerPageData: newType === 'All' ? false : pageData
     }))
 
     dispatch(onFetchContainerStart(city, page, (page - 1) * 10, newType))
@@ -154,6 +155,28 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
               </Box>
             } />
           </FormGroup>
+          <FormGroup>
+            <FormControlLabel control={<CustomCheckbox checked={type === 'collected'} onChange={() => { handleChangeType('collected') }} />} label={
+              <Box display={'flex'} gap={'2px'} alignItems={'center'}>
+                <img src={onlineContainer} alt="logo-img" />
+                <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
+                  Collected</Typography>
+              </Box>
+
+
+            } />
+          </FormGroup>
+          <FormGroup>
+            <FormControlLabel control={<CustomCheckbox color={'success'} checked={type === 'notCollected'} onChange={() => {
+              handleChangeType('notCollected')
+            }} />} label={
+              <Box display={'flex'} gap={'2px'} alignItems={'center'}>
+                <img src={offlineContainer} alt="logo-img" />
+                <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
+                  Not Collected</Typography>
+              </Box>
+            } />
+          </FormGroup>
         </Box>
 
 
@@ -171,6 +194,8 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
                 pageData
               } onChange={() => {
                 dispatch(setAllFilter({ containerPageData: !pageData }))
+                dispatch(onFetchContainerStart(city, page, (page - 1) * 10, type))
+
 
 
               }} inputProps={{ 'aria-label': 'ant design' }} />

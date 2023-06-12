@@ -119,7 +119,7 @@ const initialState = {
   selectedWorkplan: null,
   name: 'Workplan 0',
   type: 'container',
-  typeOptions: ['container','truck'],
+  typeOptions: ['container', 'truck'],
   lifts_quote: 0,
   bins_quote: 0,
   disposal_city: [],
@@ -307,6 +307,7 @@ const workplanReducer = (state = initialState, action) => {
             ...elem,
             last_schedule_date: action?.payload.last_schedule_date,
             next_schedule_date: action?.payload.next_schedule_date,
+            status: action?.payload?.status
 
           };
         }
@@ -323,6 +324,8 @@ const workplanReducer = (state = initialState, action) => {
               ...state.selectedWorkplan,
               last_schedule_date: action?.payload.last_schedule_date,
               next_schedule_date: action?.payload.next_schedule_date,
+              status: action?.payload?.status
+
 
             }
             : null,
@@ -448,7 +451,7 @@ const workplanReducer = (state = initialState, action) => {
       };
     case GET_SUMMARY_DOWNLOAD_DATA:
       return {
-      ...state,
+        ...state,
         summaryDownloadData: action.payload
       };
     default:

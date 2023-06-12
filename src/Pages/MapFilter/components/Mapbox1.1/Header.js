@@ -72,7 +72,25 @@ function Header({
   truckWeightList,
   pins, setShowPins,
   route, setShowRoute,
+  containerPins, setShowContainerPins
 }) {
+  const dispatch = useDispatch()
+  const {
+    containers,
+    searchValue,
+    searchMode
+  } = useSelector(state => state.mapReducer)
+  useEffect(() => {
+    if (!!containers.length) {
+
+      dispatch(onFetchContainerStart())
+    }
+    dispatch(onFetchWorkplanStart())
+    dispatch(onFetchVehicleStart())
+    dispatch(onFetchTruckWeight())
+  }, [containers])
+
+
   return (
     <Grid
       container
@@ -112,6 +130,8 @@ function Header({
               truckWeightList={truckWeightList}
               pins={pins} setShowPins={setShowPins}
               route={route} setShowRoute={setShowRoute}
+              containerPins
+              setShowContainerPins
 
             />
             <ContainerFilter
@@ -160,7 +180,8 @@ function Header({
                 City:
                 <Typography color={'grey3.main'} component={'span'}>
                   {' '}
-                  {selectedCity?.length} {'|'}
+                  {searchMode === 'city' && searchValue !== 'Israel' ? searchValue : ''}
+                  {'|'}
                 </Typography>
               </Typography>
             </Tooltip>
@@ -171,7 +192,8 @@ function Header({
                 Zones:
                 <Typography color={'grey3.main'} component={'span'}>
                   {' '}
-                  {selectedZone?.length} {'|'}
+                  {searchMode === 'zone' && searchValue !== 'Israel' ? searchValue : ''}
+                  {'|'}
                 </Typography>
               </Typography>
             </Tooltip>
@@ -182,7 +204,9 @@ function Header({
                 Vehicles:
                 <Typography color={'grey3.main'} component={'span'}>
                   {' '}
-                  {selectedVechile?.length} {'|'}
+                  {singleVehicleMode ? singleVehicleMode : ''}
+
+                  {'|'}
                 </Typography>
               </Typography>
             </Tooltip>
@@ -233,6 +257,7 @@ export const MapFilter = ({
   truckWeightList,
   pins, setShowPins,
   route, setShowRoute,
+  containerPins, setShowContainerPins
 }) => {
   const dispatch = useDispatch()
   const {
@@ -680,6 +705,8 @@ export const MapFilter = ({
                   <ContainerRoute
                     containersList={containersList}
                     setContainersList={setContainersList}
+                    containerPins
+                    setShowContainerPins
                   />
                 </TabPanel>
                 <TabPanel value={value} index={3}>
@@ -1095,11 +1122,11 @@ export const WorkplanFilter = ({
 
   } = useSelector(state => state.mapReducer)
 
-  useEffect(() => {
-    dispatch(onFetchWorkplanStart())
-    dispatch(onFetchContainerStart())
-    dispatch(onFetchVehicleStart())
-  }, [])
+  // useEffect(() => {
+  //   dispatch(onFetchWorkplanStart())
+  //   dispatch(onFetchContainerStart())
+  //   dispatch(onFetchVehicleStart())
+  // }, [])
 
   const [open, setOpen] = useState(null)
   const [selectedStateCity, setStateSelectedCity] = useState([])
@@ -1355,15 +1382,18 @@ export const TruckWeight = ({
   const dispatch = useDispatch()
   const {
     selectedCity,
-
+    containers
   } = useSelector(state => state.mapReducer)
 
-  useEffect(() => {
-    dispatch(onFetchWorkplanStart())
-    dispatch(onFetchContainerStart())
-    dispatch(onFetchVehicleStart())
-    dispatch(onFetchTruckWeight())
-  }, [])
+  // useEffect(() => {
+  //   if (!!containers.length) {
+
+  //     dispatch(onFetchContainerStart())
+  //   }
+  //   dispatch(onFetchWorkplanStart())
+  //   dispatch(onFetchVehicleStart())
+  //   dispatch(onFetchTruckWeight())
+  // }, [containers])
 
   const [open, setOpen] = useState(null)
   const [selectedStateCity, setStateSelectedCity] = useState([])

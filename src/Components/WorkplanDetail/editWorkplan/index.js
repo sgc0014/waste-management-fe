@@ -24,6 +24,7 @@ import { setAllFilter } from '../../../Redux/Action/mapAction'
 import FavoriteButton from '../../FavoriteButton'
 import Assign from '../../Assign'
 import Execute from '../../Execute'
+import { getWorkplanType } from '@/Helper'
 
 
 const ActiveTypo = styled(Typography, {
@@ -60,8 +61,8 @@ const Typography2 = styled(Typography, {
 
 }));
 
-function EditWorkplan({onClose}) {
-  const { start_date, name, workplanList, selectedCity, selectedZone, selectedLocation } = useSelector(state => state.workplanReducer)
+function EditWorkplan({ onClose }) {
+  const { start_date, name, workplanList, selectedCity, selectedZone, selectedLocation, is_active, drivers, vehicles } = useSelector(state => state.workplanReducer)
   const { selectedWorkplan, } = useSelector(state => state.mapReducer)
 
 
@@ -74,7 +75,7 @@ function EditWorkplan({onClose}) {
 
 
   useEffect(() => {
-    if (selectedWorkplan && name !== selectedWorkplan?.name) {
+    if (selectedWorkplan) {
       console.log('selectedWorkplan', selectedWorkplan)
       const finalDayWeekMonth = (selectedWorkplan?.day_week_month) && !!selectedWorkplan?.day_week_month.length ?
         JSON.parse(selectedWorkplan?.day_week_month).map(el => {
@@ -188,12 +189,17 @@ function EditWorkplan({onClose}) {
   }
 
   const handleSaveWorkplan = (type = 'workplan') => {
-    dispatch(saveWorkplanSave(selectedWorkplan, () => {
-      toast.success(
-        selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
-      );
-      setOpenFavModal(false)
-    }))
+    if ((is_active === 'driver' && drivers && !!drivers.length) || (is_active === 'vehicle' && vehicles && !!vehicles.length)) {
+
+      dispatch(saveWorkplanSave(selectedWorkplan, () => {
+        toast.success(
+          selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
+        );
+        setOpenFavModal(false)
+      }))
+    } else {
+      toast.error(is_active === 'driver' ? 'Please choose atleast one driver/vehicle' : 'Please choose atleast one vehicle/driver')
+    }
   }
 
   const [editName, setEditName] = useState(false)
@@ -285,6 +291,15 @@ function EditWorkplan({onClose}) {
           <Box textAlign={'left'} p={'10px'}>
             <Box mb={'5px'}><Typography fontSize={'14px'} color="grey">PREVIEW</Typography></Box>
             <Box>
+              <RowData
+                title={"Status:"}
+                img={nextExec}
+                value={
+                  selectedWorkplan?.status
+                    ? (getWorkplanType[selectedWorkplan?.status] ?? 'open')
+                    : "-"
+                }
+              />
               {!!selectedCity.length &&
                 <RowData title={'City'} value={selectedCity.join(',')} img={marker} />
               }

@@ -57,9 +57,9 @@ function SummaryWorkpanReport({ detailed, setDetailed }) {
     summary: { summaryWorkplanReport },
     summaryDownloadData
   } = useSelector((state) => state.workplanReducer);
-  
-  
- 
+
+
+
   const [headCells, setHeadCells] = React.useState([
     {
       id: "WORK_PLAN_NAME",
@@ -119,6 +119,15 @@ function SummaryWorkpanReport({ detailed, setDetailed }) {
     },
 
     {
+      id: "CONTAINERS_QUOTES",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: "Target",
+      visible: true,
+      sortKey: "CONTAINERS_QUOTES",
+    },
+    {
       id: "TOTAL_COLLECTED",
       numeric: false,
       disablePadding: true,
@@ -166,7 +175,7 @@ function SummaryWorkpanReport({ detailed, setDetailed }) {
   ]);
   const handleOpen = () => {
     setDetailed((prev) => !prev);
-   
+
   };
 
   return (

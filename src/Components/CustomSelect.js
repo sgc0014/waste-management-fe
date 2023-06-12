@@ -333,7 +333,7 @@ const AddMoreTypes = ({ options, selected, handleClickOption, plain = false, nes
             <IconButton disableRipple onClick={handleClick}>
               <Typography color="black" fontSize={'small'}>
 
-                New {'>'}
+                Select {'>'}
               </Typography>
             </IconButton>
             :

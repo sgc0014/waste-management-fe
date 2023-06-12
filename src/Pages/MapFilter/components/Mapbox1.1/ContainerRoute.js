@@ -11,7 +11,7 @@ import pin from '../../../../assets/images/pin.svg'
 import route from '../../../../assets/images/route.svg'
 import pinDrop from '../../../../assets/images/pin.svg'
 import { AdapterMoment } from '../../../../Components/DatePickers/AdapterMoment';
-import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction'
+import { filterStart, onFetchContainerStart, setAllFilter } from '../../../../Redux/Action/mapAction'
 import FilterHeader from './FilterHeader'
 import FilterCalendar from './FilterCalendar'
 import CustomCheckbox from '@/Components/CustomCheckbox'
@@ -29,6 +29,7 @@ function VehicleRoute({ newVechiles, setPickDate,
   handleVehicleClick,
   containersList,
   setContainersList,
+  containerPins, setShowContainerPins
 }) {
   const dispatch = useDispatch()
   const [checked1, setchecked1] = useState(false)
@@ -40,12 +41,21 @@ function VehicleRoute({ newVechiles, setPickDate,
 
 
 
-  const { selectedVechile, vechiles, selectedDate: {
+  const { selectedVechile, vechiles, searchType, selectedDate: {
     dateFrom
   } } = useSelector((state) => state.mapReducer);
 
-  const handleChangeType = (newT) => {
-    setType(newT)
+
+
+  const handleChangeType = (newType) => {
+    dispatch(setAllFilter({
+      searchType: newType,
+
+      containerPageData: true
+    }))
+
+    dispatch(onFetchContainerStart(null, undefined, undefined, newType))
+
   }
   return (
     <Box >
@@ -75,8 +85,8 @@ function VehicleRoute({ newVechiles, setPickDate,
 
         <Box p={'18px 0'} display={'flex'} alignItems={'center'} justifyContent={'space-around'}>
           <FormGroup>
-            <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox size={'small'} color={'success'} checked={checked1}
-              onChange={() => setchecked1(!checked1)}
+            <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox size={'small'} color={'success'} checked={containerPins}
+              onChange={() => setShowContainerPins(!containerPins)}
 
             />} label={
               <Box display={'flex'} alignItems={'center'} gap={'7px'}>
@@ -89,7 +99,7 @@ function VehicleRoute({ newVechiles, setPickDate,
           </FormGroup>
 
           <FormGroup>
-            <FormControlLabel control={<CustomCheckbox checked={type === 'online'} onChange={() => { handleChangeType('online') }} />} label={
+            <FormControlLabel control={<CustomCheckbox checked={searchType === 'collected'} onChange={() => { handleChangeType('collected') }} />} label={
               <Box display={'flex'} gap={'2px'} alignItems={'center'}>
                 <img src={onlineContainer} alt="logo-img" />
                 <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
@@ -100,8 +110,8 @@ function VehicleRoute({ newVechiles, setPickDate,
             } />
           </FormGroup>
           <FormGroup>
-            <FormControlLabel control={<CustomCheckbox color={'success'} checked={type === 'offline'} onChange={() => {
-              handleChangeType('offline')
+            <FormControlLabel control={<CustomCheckbox color={'success'} checked={searchType === 'notCollected'} onChange={() => {
+              handleChangeType('notCollected')
             }} />} label={
               <Box display={'flex'} gap={'2px'} alignItems={'center'}>
                 <img src={offlineContainer} alt="logo-img" />

@@ -657,6 +657,7 @@ export default function Index() {
   const [firstLoading, setFirstLoading] = React.useState(false);
   const [showPolygon, setShowPolygon] = React.useState(false);
   const [pins, setShowPins] = React.useState(true);
+  const [containerPins, setShowContainerPins] = React.useState(true);
   const [route, setShowRoute] = React.useState(true);
   const [singleVehicleMode, setSingleVehicleMode] = React.useState(null);
 
@@ -679,6 +680,7 @@ export default function Index() {
   const [gpsIds, setGpsIds] = React.useState([]);
 
   const [polygons, setPolygon] = React.useState([]);
+  const [polygonObj, setPolygonObj] = React.useState(null);
 
   const [token, setToken] = React.useState(null);
 
@@ -711,6 +713,7 @@ export default function Index() {
     truckWeight: {
       truckWeightList: truckWeightListData
     },
+    searchPolygon
   } = useSelector((state) => state.mapReducer);
 
   const { readyState, lastJsonMessage, sendMessage } = useWebSocket(
@@ -825,6 +828,69 @@ export default function Index() {
     }
   }, [plate_event]);
 
+
+  React.useEffect(() => {
+    if (searchPolygon) {
+      if (searchPolygon?.city_coordinates) {
+        let obj;
+        if (searchPolygon?.city_coordinates?.geojson?.type === "MultiPolygon") {
+          let coordinates = searchPolygon?.city_coordinates?.geojson?.coordinates.flat()
+          let coordArr = [];
+          let collection = []
+          collection = coordinates.map(polygon => (
+            polygon.map(ring => ({
+              lat: ring[1],
+              lng: ring[0],
+            }))
+          ))
+          obj = {
+            type: 'multi',
+            data: collection
+          }
+
+
+        }
+        let coordinates = searchPolygon?.city_coordinates?.geojson?.coordinates[0] ?? []
+        let coordArr = [];
+        if (searchPolygon?.city_coordinates?.geojson) {
+          if (!!coordinates.length) {
+            coordinates.map((coordinate) =>
+              coordArr.push({ lat: coordinate[1], lng: coordinate[0] })
+            );
+          }
+        } else {
+          let coordinates = searchPolygon?.city_coordinates?.geojson?.coordinates[0] ?? [];
+          let coordArr = [];
+          if (searchPolygon?.city_coordinates?.geojson) {
+            if (!!coordinates.length) {
+              coordinates.map((coordinate) =>
+                coordArr.push({ lat: coordinate[1], lng: coordinate[0] })
+              );
+            }
+          } else {
+            coordArr = searchPolygon?.city_coordinates?.CITY_POLYGON;
+          }
+          return coordArr;
+        }
+        obj = {
+          type: 'single',
+          data: coordArr
+        };
+
+
+
+
+        setPolygonObj(obj);
+      } else {
+        setPolygonObj([]);
+      }
+    } else {
+      setPolygonObj([]);
+
+    }
+  }, [searchPolygon])
+
+  console.log('coordArr', polygons)
   React.useEffect(() => {
     if (containerlist) {
       setContainersList(
@@ -1688,7 +1754,7 @@ export default function Index() {
 
     //   }
     // }))
-    dispatch(setAllFilter({ searchValue: "Israel", searchMode: "country" }));
+    dispatch(setAllFilter({ searchValue: "Israel", searchMode: "country", searchPolygon: null }));
     dispatch(filterDestinationStart());
     dispatch(filterStart());
   };
@@ -1734,6 +1800,8 @@ export default function Index() {
         truckWeightList={truckWeightlist}
         pins={pins} setShowPins={setShowPins}
         route={route} setShowRoute={setShowRoute}
+        containerPins
+        setShowContainerPins
       />
 
       {isLoaded ? (
@@ -1850,7 +1918,7 @@ export default function Index() {
               )}
               {containersList &&
                 containersList
-                  ?.filter((el) => el?.show)
+                  ?.filter((el) => el?.show && containerPins)
                   .map((mark) => {
                     return (
                       <ContainerMarker
@@ -1937,6 +2005,28 @@ export default function Index() {
                   />
                 ))
               }
+              {polygonObj?.type === 'multi'
+                ? polygonObj?.data?.map(poly => (
+                  <Polygon
+                    paths={poly}
+                    options={{
+                      fillColor: '#E4E3E1',
+                      strokeColor: '#228B22',
+                      strokeWeight: 1
+                    }}
+                  />
+                ))
+                :
+                <Polygon
+                  paths={polygonObj?.data}
+                  options={{
+                    fillColor: '#E4E3E1',
+                    strokeColor: '#228B22',
+                    strokeWeight: 1
+                  }}
+                />
+              }
+
             </>
           )}
         </GoogleMap>

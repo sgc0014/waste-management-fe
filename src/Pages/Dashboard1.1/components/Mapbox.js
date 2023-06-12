@@ -613,7 +613,8 @@ export default function MapBox() {
 
   const polygons =
     !loading && (!!selectedCity.length || showPolygon)
-      ? cityPolygon?.map((el) => {
+      ? 
+      cityPolygon?.map((el) => {
         if (el?.geojson?.type === "MultiPolygon") {
           let coordinates = el?.geojson?.coordinates.flat()
           let coordArr = [];

@@ -102,7 +102,8 @@ const initialState = {
     total: 0
   },
   truckWeightPageData: false,
-  truckWeightLoading: false
+  truckWeightLoading: false,
+  searchPolygon: null
 
 };
 
@@ -249,7 +250,7 @@ const mapReducer = (state = initialState, action) => {
 
         if (elem?.id === action?.payload?.id) {
           return {
-            ...elem,
+            ...action.payload,
             last_schedule_date: action?.payload.last_schedule_date,
             next_schedule_date: action?.payload.next_schedule_date,
             driver: action.payload?.driver,
@@ -286,11 +287,11 @@ const mapReducer = (state = initialState, action) => {
         ...state,
         containerLoading: false,
         container: {
-          containerlist: action.payload.results?.map(elem => {
+          containerlist: action.payload.data?.map(elem => {
             const selected = action.payload?.containerSensorData.find(el => el?.CONTAINER_ID === elem?.container_id)
             return { ...elem, ...selected }
           }),
-          total: action.payload.total
+          total: action.payload.count
         }
       }
     case FETCH_CONTAINER_LIST_FAIL:

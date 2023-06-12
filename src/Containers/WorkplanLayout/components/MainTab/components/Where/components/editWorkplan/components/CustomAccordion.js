@@ -20,10 +20,10 @@ function CustomAccordion({ children, title, date, isLast, value, }) {
             </Box>
           </Grid>
           <Grid item xs={8}>
-            <Box cursor={'pointer'} onClick={() => handleChange()}>
+            <Box sx={!date ? { display: 'flex', alignItems: 'center', height: '100%' } : {}} cursor={'pointer'} onClick={() => handleChange()}>
               <Typography color={'black'}>{title ?? 'Where'}</Typography>
-              <Typography fontSize={'small'} variant='subtitle2' color={'textSecondary'} >{date ?? 'Last Updated at 4:23 PM'} </Typography>
-
+              {date && <Typography fontSize={'small'} variant='subtitle2' color={'textSecondary'} >{date ?? ''} </Typography>
+              }
             </Box>
           </Grid>
 

@@ -77,27 +77,34 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
 
 
   const handleSaveWorkplan = (type = 'workplan') => {
-    dispatch(saveWorkplanSave(null, (data) => {
-      console.log('selectedWorkplan', selectedWorkplan, drivers, vehicles)
-      if (!selectedWorkplan && (is_active && ((drivers && drivers.length) || (vehicles && vehicles.length)))) {
-        dispatch(
-          assignWorkplanSave(
-            {
-              drivers: drivers && drivers.map(el => el?.id), assignedVechile: vehicles, id: data?.id,
-              driver: drivers && !!drivers.length ? drivers[0]?.id : undefined,
-              vechile: vehicles && !!vehicles.length ? vehicles[0] : undefined,
-            },
-            is_active,
+    if ((is_active === 'driver' && drivers && !!drivers.length) || (is_active === 'vehicle' && vehicles && !!vehicles.length)) {
 
-          )
+      dispatch(saveWorkplanSave(null, (data) => {
+        console.log('selectedWorkplan', selectedWorkplan, drivers, vehicles)
+        if (!selectedWorkplan && (is_active && ((drivers && drivers.length) || (vehicles && vehicles.length)))) {
+          dispatch(
+            assignWorkplanSave(
+              {
+                drivers: drivers && drivers.map(el => el?.id), assignedVechile: vehicles, id: data?.id,
+                driver: drivers && !!drivers.length ? drivers[0]?.id : undefined,
+                vechile: vehicles && !!vehicles.length ? vehicles[0] : undefined,
+              },
+              is_active,
+
+            )
+          );
+        }
+
+        toast.success(
+          selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
         );
-      }
+        setOpenFavModal(false)
+      }))
 
-      toast.success(
-        selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
-      );
-      setOpenFavModal(false)
-    }))
+    }
+    else {
+      toast.error(is_active === 'driver' ? 'Please choose atleast one driver/vehicle' : 'Please choose atleast one vehicle/driver')
+    }
   }
 
   const [editName, setEditName] = useState(false)
@@ -241,8 +248,16 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
               <FavoriteButton
                 sx={{}}
                 favoriteSelected={selectedWorkplan}
-                onClick={() => setOpenFavModal(true)
-                }
+                onClick={() => {
+                  if ((is_active === 'driver' && drivers && !!drivers.length) || (is_active === 'vehicle' && vehicles && !!vehicles.length)) {
+
+                    setOpenFavModal(true)
+                  }
+                  else {
+                    toast.error(is_active === 'driver' ? 'Please choose atleast one driver/vehicle' : 'Please choose atleast one vehicle/driver')
+                  }
+
+                }}
                 variant={'outlined'} color={'inherit'} startIcon={
                   selectedWorkplan ? (
                     <FavoriteOutlined fontSize="small" sx={{ fill: "#fff" }} />

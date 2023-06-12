@@ -265,9 +265,9 @@ export const CreateNotificationModal = ({ visibility, onHide }) => {
             (Object.keys(err?.response?.data)[0] === "detail"
               ? err?.response?.data?.detail
               : Object.keys(err?.response?.data)[0] +
-                ": " +
-                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
-              "Something went wrong. Please try again!!"
+              ": " +
+              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+            "Something went wrong. Please try again!!"
           );
         });
     }
@@ -485,7 +485,7 @@ export const CreateNotificationModal = ({ visibility, onHide }) => {
 
                   <div className="col-lg-6">
                     <label className="my-2">Rule Schedule</label>
-                    <Checkbox {...label} />
+                    {/* <Checkbox {...label} /> */}
                     <CustomMultiSelect
                       options={CustomersOptions}
                       displayValue="name"

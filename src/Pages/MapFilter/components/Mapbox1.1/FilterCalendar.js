@@ -1,7 +1,7 @@
 import { LocalizationProvider, PickersDay, StaticDateRangePicker } from '@/Components/DatePickers';
 import { AdapterMoment } from '@/Components/DatePickers/AdapterMoment';
 import SingleCalendarRangePicker from '@/Components/SingleCalendarRangePicker';
-import { setAllFilter } from '@/Redux/Action/mapAction';
+import { filterDestinationStart, setAllFilter } from '@/Redux/Action/mapAction';
 import { CalendarMonth, Close, InsertInvitation } from '@mui/icons-material';
 import { Box, Card, ClickAwayListener, Grow, IconButton, Popper, TextField, Typography, styled } from '@mui/material'
 import moment from 'moment';
@@ -134,6 +134,9 @@ function FilterCalendar() {
 
 
           }
+          dispatch(
+            filterDestinationStart()
+          )
         }}
       />
 

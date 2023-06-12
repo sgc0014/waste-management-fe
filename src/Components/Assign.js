@@ -78,8 +78,6 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
   const id = canBeOpen ? 'transition-popper' : undefined;
 
   const handleSaveWorkplan = () => {
-    console.log('testt==>', saveWorkplan)
-
     if (saveWorkplan) {
 
 
@@ -421,7 +419,6 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
                                   />
                                 );
                               }}
-
                             />
                           </FormControl>
                         </Box>
