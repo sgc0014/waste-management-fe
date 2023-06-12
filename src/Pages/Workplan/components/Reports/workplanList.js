@@ -248,8 +248,8 @@ function WorkpanReportList({ setWorkplanMode }) {
                   <TableCell>
                     <StyledTypo1>
                       {" "}
-                      {moment(data?.SCHEDULE_DATE).format("MMM DD YYYY, LT") ??
-                        "-"}
+                      {data?.SCHEDULE_DATE ? (moment(data?.SCHEDULE_DATE).format("MMM DD YYYY, LT") ??
+                        "-") : '-'}
                     </StyledTypo1>
                   </TableCell>
                   <TableCell>
