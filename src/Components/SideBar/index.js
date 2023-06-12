@@ -44,8 +44,9 @@ import chevronRight from "../../../src/assets/images/chevron_right.svg";
 import backArrow from "../../../src/assets/images/back-arrow.svg";
 import { useNavigate, useLocation } from "react-router-dom";
 import ProjaxLogo from "../../../src/assets/images/projaxlogo.png";
-import documentSvg from '../../assets/images/document.svg';
-import documentActive from '../../assets/images/documentActive.svg'
+
+import notificationActiveSvg from "../../assets/images/notificationActiveSvg.svg";
+import notificationInactiveSvg from "../../assets/images/notificationInactiveSvg.svg";
 
 // sidebar-view
 import { Accordion } from "react-bootstrap";
@@ -122,8 +123,8 @@ const SideBar = () => {
   var profileImage = userProfile?.profile_image
     ? process.env.REACT_APP_FILE_URL + userProfile?.profile_image
     : profile_image
-      ? process.env.REACT_APP_FILE_URL + profile_image
-      : avatar;
+    ? process.env.REACT_APP_FILE_URL + profile_image
+    : avatar;
 
   useOutsideAlerter(myPorfileRef, setshowUserDetail);
 
@@ -250,7 +251,7 @@ const SideBar = () => {
     <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
       Notifications
     </Tooltip>
-  )
+  );
   return (
     <>
       <ConfrimModal
@@ -270,9 +271,9 @@ const SideBar = () => {
         style={{
           zIndex:
             path.includes("dashboard") ||
-              path.includes("reports") ||
-              path.includes("workplan") ||
-              path.includes("notifications")
+            path.includes("reports") ||
+            path.includes("workplan") ||
+            path.includes("notifications")
               ? "1100"
               : "",
         }}
@@ -360,32 +361,32 @@ const SideBar = () => {
                           {(localStorage.getItem("role") ===
                             "serviceProvider" ||
                             localStorage.getItem("role") === "admin") && (
-                              // {CheckIsItAccessible("menu", "contract") ? (
-                              <OverlayTrigger
-                                placement="right"
-                                delay={{ show: 250, hide: 400 }}
-                                overlay={ContractTooltip}
+                            // {CheckIsItAccessible("menu", "contract") ? (
+                            <OverlayTrigger
+                              placement="right"
+                              delay={{ show: 250, hide: 400 }}
+                              overlay={ContractTooltip}
+                            >
+                              <Nav.Link
+                                onClick={() => navigate("/contracts")}
+                                className={
+                                  location.pathname.includes("contracts")
+                                    ? "active"
+                                    : ""
+                                }
                               >
-                                <Nav.Link
-                                  onClick={() => navigate("/contracts")}
-                                  className={
+                                <img
+                                  src={
                                     location.pathname.includes("contracts")
-                                      ? "active"
-                                      : ""
+                                      ? listicon1
+                                      : listicon1_inactive
                                   }
-                                >
-                                  <img
-                                    src={
-                                      location.pathname.includes("contracts")
-                                        ? listicon1
-                                        : listicon1_inactive
-                                    }
-                                    alt=""
-                                  />
-                                  {/* <MdDashboard />{" "} */}
-                                </Nav.Link>
-                              </OverlayTrigger>
-                            )}
+                                  alt=""
+                                />
+                                {/* <MdDashboard />{" "} */}
+                              </Nav.Link>
+                            </OverlayTrigger>
+                          )}
                           <OverlayTrigger
                             placement="right"
                             delay={{ show: 250, hide: 400 }}
@@ -420,7 +421,7 @@ const SideBar = () => {
                                 onClick={() => navigate("/users")}
                                 className={
                                   location.pathname.includes("users") ||
-                                    location.pathname.includes("roles")
+                                  location.pathname.includes("roles")
                                     ? "active"
                                     : ""
                                 }
@@ -478,16 +479,14 @@ const SideBar = () => {
                               <img
                                 src={
                                   location.pathname.includes("notifications")
-                                    ? documentActive
-                                    : documentSvg
+                                    ? notificationActiveSvg
+                                    : notificationInactiveSvg
                                 }
-                                style={{ maxWidth: '16px' }}
+                                style={{ width:'22px' }}
                                 alt=""
                               />
                             </Nav.Link>
                           </OverlayTrigger>
-
-
                         </Nav>
                       </Navbar>
                     </div>
@@ -563,12 +562,13 @@ const SideBar = () => {
                                     return (
                                       <div
                                         key={index}
-                                        className={`${showAddNewContract &&
+                                        className={`${
+                                          showAddNewContract &&
                                           currentlySelectedContract?.id ===
-                                          data?.id
-                                          ? "active"
-                                          : ""
-                                          } contract-main d-flex align-items-center`}
+                                            data?.id
+                                            ? "active"
+                                            : ""
+                                        } contract-main d-flex align-items-center`}
                                       >
                                         <div
                                           className="d-flex"
@@ -594,9 +594,9 @@ const SideBar = () => {
                                         <div
                                           className={
                                             showAddNewContract &&
-                                              currentlySelectedContract?.id ===
+                                            currentlySelectedContract?.id ===
                                               data?.id &&
-                                              contractActionType === "edit"
+                                            contractActionType === "edit"
                                               ? "contract-detail-mouse-icon active"
                                               : "contract-detail-mouse-icon"
                                           }
@@ -641,18 +641,15 @@ const SideBar = () => {
                       ""
                     )}
 
-
-
-
                     {/***
-                     * 
-                     * 
-                     * 
-                     * 
+                     *
+                     *
+                     *
+                     *
                      * Start :: Profile button on left most sidebar
                      * On click leads to popup dialog and toggle
-                     * 
-                     * 
+                     *
+                     *
                      */}
                     {localStorage.getItem("token") ? (
                       <div ref={myPorfileRef}>
@@ -694,16 +691,14 @@ const SideBar = () => {
                           </div>
                         )}
 
-
-
                         {/***
-                     * 
-                     * 
-                     * 
-                     * Start:: Popup on Profile button Click on left most sidebar bottom
-                     * 
-                     * 
-                     *  */ }
+                         *
+                         *
+                         *
+                         * Start:: Popup on Profile button Click on left most sidebar bottom
+                         *
+                         *
+                         *  */}
 
                         {showUserDetail && (
                           <div className="user-detail">
@@ -861,21 +856,21 @@ const SideBar = () => {
                      * Start:: Sidebar right part view which toggles
                      * You can see what is visible in the sidebar right part , has accordions on it
                      *
-                     * 
-                     * 
-                     * 
-                     * 
+                     *
+                     *
+                     *
+                     *
                      *   ***/}
                     {path !== "/" &&
-                      path !== "/register" &&
-                      path !== "/users" &&
-                      path !== "/roles" &&
-                      path !== "/myprofile" &&
-                      path !== "/generalSettings" &&
-                      path !== "/admin/setup" &&
-                      path !== "/admin/general" &&
-                      path !== "/driver-dashboard" &&
-                      path.indexOf("userdetail") === -1 ? (
+                    path !== "/register" &&
+                    path !== "/users" &&
+                    path !== "/roles" &&
+                    path !== "/myprofile" &&
+                    path !== "/generalSettings" &&
+                    path !== "/admin/setup" &&
+                    path !== "/admin/general" &&
+                    path !== "/driver-dashboard" &&
+                    path.indexOf("userdetail") === -1 ? (
                       <div>
                         {path !== "/contracts" && (
                           <div className="sidebar-view">
@@ -899,7 +894,7 @@ const SideBar = () => {
                                       <Nav.Link
                                         className={
                                           path === "/location" ||
-                                            path === "/zones"
+                                          path === "/zones"
                                             ? "active"
                                             : ""
                                         }
@@ -1029,10 +1024,10 @@ const SideBar = () => {
                                     //   "serviceProviderAdmin") &&
                                     //   (
                                     CheckIsItAccessible("view", "customer") ||
-                                      CheckIsItAccessible(
-                                        "view",
-                                        "customer_type"
-                                      ) ? (
+                                    CheckIsItAccessible(
+                                      "view",
+                                      "customer_type"
+                                    ) ? (
                                       // )
                                       <Accordion.Item eventKey="1">
                                         <Accordion.Header>
@@ -1099,8 +1094,8 @@ const SideBar = () => {
                                     )
                                   }
                                   {CheckIsItAccessible("view", "vehicle") ||
-                                    CheckIsItAccessible("view", "vehiclegroup") ||
-                                    CheckIsItAccessible("view", "driver") ? (
+                                  CheckIsItAccessible("view", "vehiclegroup") ||
+                                  CheckIsItAccessible("view", "driver") ? (
                                     <Accordion.Item eventKey="2">
                                       <Accordion.Header>
                                         <img src={listicon7} alt="" />
@@ -1180,77 +1175,77 @@ const SideBar = () => {
                                       "view",
                                       "containertype"
                                     )) && (
-                                      <Accordion.Item eventKey="3">
-                                        <Accordion.Header>
-                                          <img
-                                            src={listicon15}
-                                            style={{ height: "14px" }}
-                                            alt=""
-                                          />
-                                          Containers
-                                        </Accordion.Header>
-                                        <Accordion.Body>
-                                          <Nav className="">
-                                            {CheckIsItAccessible(
-                                              "view",
-                                              "container"
-                                            ) && (
-                                                <Nav.Link
-                                                  onClick={() =>
-                                                    navigate("/container")
-                                                  }
-                                                  className={
-                                                    path === "/container"
-                                                      ? "active"
-                                                      : ""
-                                                  }
-                                                >
-                                                  Containers
-                                                </Nav.Link>
-                                              )}
-                                            {CheckIsItAccessible(
-                                              "view",
-                                              "containertype"
-                                            ) && (
-                                                <Nav.Link
-                                                  onClick={() =>
-                                                    navigate("/containerType")
-                                                  }
-                                                  className={
-                                                    path === "/containerType"
-                                                      ? "active"
-                                                      : ""
-                                                  }
-                                                >
-                                                  Container Types
-                                                </Nav.Link>
-                                              )}
-                                            {CheckIsItAccessible(
-                                              "view",
-                                              "containergroup"
-                                            ) && (
-                                                <Nav.Link
-                                                  onClick={() =>
-                                                    navigate("/containerGroup")
-                                                  }
-                                                  className={
-                                                    path === "/containerGroup"
-                                                      ? "active"
-                                                      : ""
-                                                  }
-                                                >
-                                                  Contrainer Groups
-                                                </Nav.Link>
-                                              )}
-                                          </Nav>
-                                        </Accordion.Body>
-                                      </Accordion.Item>
-                                    )}
+                                    <Accordion.Item eventKey="3">
+                                      <Accordion.Header>
+                                        <img
+                                          src={listicon15}
+                                          style={{ height: "14px" }}
+                                          alt=""
+                                        />
+                                        Containers
+                                      </Accordion.Header>
+                                      <Accordion.Body>
+                                        <Nav className="">
+                                          {CheckIsItAccessible(
+                                            "view",
+                                            "container"
+                                          ) && (
+                                            <Nav.Link
+                                              onClick={() =>
+                                                navigate("/container")
+                                              }
+                                              className={
+                                                path === "/container"
+                                                  ? "active"
+                                                  : ""
+                                              }
+                                            >
+                                              Containers
+                                            </Nav.Link>
+                                          )}
+                                          {CheckIsItAccessible(
+                                            "view",
+                                            "containertype"
+                                          ) && (
+                                            <Nav.Link
+                                              onClick={() =>
+                                                navigate("/containerType")
+                                              }
+                                              className={
+                                                path === "/containerType"
+                                                  ? "active"
+                                                  : ""
+                                              }
+                                            >
+                                              Container Types
+                                            </Nav.Link>
+                                          )}
+                                          {CheckIsItAccessible(
+                                            "view",
+                                            "containergroup"
+                                          ) && (
+                                            <Nav.Link
+                                              onClick={() =>
+                                                navigate("/containerGroup")
+                                              }
+                                              className={
+                                                path === "/containerGroup"
+                                                  ? "active"
+                                                  : ""
+                                              }
+                                            >
+                                              Contrainer Groups
+                                            </Nav.Link>
+                                          )}
+                                        </Nav>
+                                      </Accordion.Body>
+                                    </Accordion.Item>
+                                  )}
                                 </Accordion>
                               </div>
                               {(CheckIsItAccessible("view", "object") ||
                                 CheckIsItAccessible("view", "city")) &&
-                                localStorage.getItem("role") === "admin" ? (
+                              localStorage.getItem("role") === "admin" ? (
                                 <p>Objects & Fields Properties</p>
                               ) : (
                                 ""

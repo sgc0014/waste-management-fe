@@ -17,8 +17,10 @@ import { Divider, styled, Typography } from "@mui/material";
 import { HiFilter } from "react-icons/hi";
 import LayoutContainer from "@/Containers/DashboardLayout";
 import { useSelector } from "react-redux";
-import documentSvg from "./../../assets/images/document.svg";
-import documentActive from "./../../assets/images/documentActive.svg";
+
+
+import notificationFilledSvg from "./../../assets/images/notificationFilledSvg.svg";
+import notificationInactiveSvg from "./../../assets/images/notificationInactiveSvg.svg";
 import printerSvg from "../../assets/images/printer-filled.svg";
 import emailSvg from "../../assets/images/email-filled.svg";
 import excelSvg from "../../assets/images/file-excel.svg";
@@ -77,6 +79,13 @@ const Notifications = () => {
             <Row>
               <Col lg={12}>
                 <div className="dashboard-table-box">
+                  {/***
+                   * 
+                   * 
+                   * 
+                   * Start:: Table Header 
+                   * 
+                   *  */}
                   <div className="table-top">
                     <div className="table-top-left">
                       <Form.Group
@@ -114,19 +123,27 @@ const Notifications = () => {
                           className="btn btn-fill"
                           onClick={() => handleNotificationDialog()}
                         >
-                          <img src={addIconColor} alt="" /> Create Notification
+                          <img src={addIconColor} alt="" /> Create New Alert
                         </Button>
                       ) : (
                         ""
                       )}
                     </div>
                   </div>
-                  <div className="dashboard-table user-list-table">
+
+                  {/***
+                   * 
+                   * 
+                   * Start:: Table to show notifications
+                   * 
+                   * 
+                   *  */}
+                  <div className="dashboard-table user-list-table my-5">
                     <Table responsive>
                       <thead>
                         <tr>
                           <th>
-                            <img src={documentSvg} alt="notification" />
+                            <img src={notificationInactiveSvg} alt="notification" />
                           </th>
                           <th>NOTIFICATION NAME</th>
                           <th>CREATED BY</th>
@@ -152,7 +169,7 @@ const Notifications = () => {
                       <tbody>
                         <tr>
                           <td>
-                            <img src={documentActive} alt="notification" />
+                            <img src={notificationFilledSvg} alt="notification" />
                           </td>
                           <td>
                             <Typography sx={{ fontSize: '14px' }}>
@@ -363,7 +380,7 @@ const Notifications = () => {
                                   onClick={() => setShowExecute(true)}
                                 >
                                   <img src={refreshSvg} width="14px" />
-                                  &nbsp; &nbsp;Execute
+                                  &nbsp; &nbsp;Send
                                 </Dropdown.Item>
 
                                 {/***

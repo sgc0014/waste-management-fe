@@ -27,7 +27,7 @@ export const FilterNotificationModal = ({ onHide }) => {
       </div>
       <div className="filter-body">
         <Row>
-          <Col lg={12} className="">
+          <Col lg={12} className="" style={{marginBottom:'1.5rem'}} >
             <Form.Label>Created By</Form.Label>
             <Form.Select
               aria-label="Default select example"
@@ -41,11 +41,10 @@ export const FilterNotificationModal = ({ onHide }) => {
             </Form.Select>
           </Col>
 
-          <Col lg={12} className="">
-            <Form.Label>Customer</Form.Label>
+          <Col lg={12} className="" style={{marginBottom:'1.5rem'}}>
             <Form.Select
               aria-label="Default select example"
-              defaultValue={"Select "}
+              defaultValue={"Select Customer "}
             >
               <option value="">Select </option>
               <option value="">Select </option>
@@ -55,7 +54,7 @@ export const FilterNotificationModal = ({ onHide }) => {
             </Form.Select>
           </Col>
 
-          <Col lg={12} className="">
+          <Col lg={12} className="" style={{marginBottom:'1.5rem'}}>
             <Form.Label>City, Zone, Location</Form.Label>
             <Form.Select
               aria-label="Default select example"
@@ -69,11 +68,10 @@ export const FilterNotificationModal = ({ onHide }) => {
             </Form.Select>
           </Col>
 
-          <Col lg={12} className="">
-            <Form.Label>Severity</Form.Label>
+          <Col lg={12} className="" style={{marginBottom:'1.5rem'}}>
             <Form.Select
               aria-label="Default select example"
-              defaultValue={"Select Customer"}
+              defaultValue={"Select Severity"}
             >
               <option value="">Select Severity</option>
               <option value="">Select Severity</option>
@@ -84,7 +82,7 @@ export const FilterNotificationModal = ({ onHide }) => {
             </Form.Select>
           </Col>
 
-          <Col lg={12} className="d-flex align-items-center">
+          <Col lg={12} className="d-flex align-items-center" style={{marginBottom:'1.5rem'}}>
         
 
             <SingleCalendarRangePicker

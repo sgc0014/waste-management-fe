@@ -19,12 +19,13 @@ import { Divider } from "@mui/material";
 import { allZoneByCustomer } from "./../../../Redux/Action/zoneAction";
 import { getLocationByCustomer } from "./../../../Redux/Action/locationAction";
 import { getAllCitiesByCustomer } from "../../../Redux/Action/cityAction.js";
-import CustomSwitch from "@/Pages/Reports/components/CustomSwitch";
+import { Switch, Checkbox } from "@mui/material";
+
 
 export const CreateNotificationModal = ({ visibility, onHide }) => {
   const [coords, setCoords] = useState({});
   const [form, setForm] = useState({
-    container_name: "",
+    alert_name: "",
     container_id: "",
     sensor_id: "",
     sim_id: "",
@@ -43,15 +44,16 @@ export const CreateNotificationModal = ({ visibility, onHide }) => {
     empty_alarm: "",
     description: "",
   });
+  const [vehicleContainerSwitch, setVehicleContainerSwitch] = useState(0);
   const [address, setAddress] = useState("");
   const [geofenceRadius, setGeofenceRadius] = useState(500);
-  const [types, setTypes] = useState([]);
+  const [alertStatus, setAlertStatus] = useState([]);
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [VehicleCustomer, setVehicleCustomer] = useState([]);
   const [cities, setCities] = useState([]);
   const [zones, setZones] = useState([]);
   const [locations, setLocations] = useState([]);
-  const [wasteFractions, setWasteFractions] = useState([]);
+  const [customer, setWasteFractions] = useState([]);
   const [operationalStatus, setOperationalStatus] = useState([]);
   const [workPlan, setWorkPlan] = useState([]);
   const [customerGroups, setCustomerGroups] = useState([]);
@@ -109,7 +111,7 @@ export const CreateNotificationModal = ({ visibility, onHide }) => {
     setForm({ ...form, [name]: value });
   };
   const handleAssignTypes = (selectedTypeList = []) => {
-    setTypes(selectedTypeList);
+    setAlertStatus(selectedTypeList);
 
     const typeIds = selectedTypeList.map(
       (selectedTypeDetails) => selectedTypeDetails.id
@@ -290,6 +292,13 @@ export const CreateNotificationModal = ({ visibility, onHide }) => {
     }
   }, [VehicleCustomer]);
 
+  const handleSwitch = (e) => {
+    if (e.target.checked) {
+      setVehicleContainerSwitch(1);
+    } else {
+      setVehicleContainerSwitch(0);
+    }
+  };
   return (
     <div
       role="dialog"
@@ -300,7 +309,7 @@ export const CreateNotificationModal = ({ visibility, onHide }) => {
       <div className="modal-dialog">
         <div className="modal-content">
           <div className="modal-header">
-            <div className="modal-title h4">Create New Notification</div>
+            <div className="modal-title h4">Create New Alert</div>
             <button
               type="button"
               className="btn-close"
@@ -312,19 +321,16 @@ export const CreateNotificationModal = ({ visibility, onHide }) => {
             <form className="">
               <div className="row">
                 <div className="row">
-                  <div className="col-lg-6">
+                  <div className="col-lg-6" style={{ marginBottom: ".6rem" }}>
                     <div className="mb-3">
-                      <label className="form-label">
-                        Notification Name
-                        <span className="require-star">*</span>
-                      </label>
+                      <label className="my-2">Alert Name</label>
                       <input
-                        placeholder=""
+                        placeholder="Name here"
                         type="text"
-                        name="notification_name"
+                        name="alert_name"
                         id=""
                         className="form-control"
-                        value={form?.container_name}
+                        value={form?.alert_name}
                         onChange={(e) =>
                           onHandleChange(e.target.name, e.target.value)
                         }
@@ -332,29 +338,34 @@ export const CreateNotificationModal = ({ visibility, onHide }) => {
                     </div>
                   </div>
 
-                  <div className="col-lg-6">
+                  <div className="col-lg-6" style={{ marginBottom: ".6rem" }}>
                     <div className="mb-3">
-                      <Form.Label>
-                        Notification Status
-                        <span className="require-star">*</span>
-                      </Form.Label>
+                      <label className="my-2">Alert Status</label>
                       <CustomMultiSelect
                         singleSelect
-                        options={allContainerType?.results}
+                        options={[
+                          { id: "1", name: "ON" },
+                          { id: "2", name: "OFF" },
+                        ]}
                         displayValue={"name"}
-                        selectedValues={types}
+                        placeholder={"Status"}
+                        selectedValues={alertStatus}
                         onSelect={(data) => handleAssignTypes(data)}
                         onRemove={(data) => handleAssignTypes(data)}
                       />
                     </div>
                   </div>
-                  <div className="col-lg-6">
+                  <div className="col-lg-6" style={{ marginBottom: ".6rem" }}>
                     <div className="mb-3">
-                      <Form.Label>Customer</Form.Label>
+                      <label className="my-2">Customer</label>
                       <CustomMultiSelect
-                        options={allWasteFractions}
+                        options={[
+                          { id: "1", title: "Customer 1" },
+                          { id: "2", title: "Customer 1" },
+                          { id: "2", title: "Customer 1" },
+                        ]}
                         displayValue={"title"}
-                        selectedValues={wasteFractions}
+                        selectedValues={customer}
                         onSelect={(data) => handleAssignWasteFractions(data)}
                         onRemove={(data) => handleAssignWasteFractions(data)}
                       />
@@ -364,10 +375,14 @@ export const CreateNotificationModal = ({ visibility, onHide }) => {
                 <Divider />
 
                 <div className="row py-3">
-                  <div className="col-lg-6">
-                    <label className="form-label">City</label>
+                  <div className="col-lg-6" style={{ marginBottom: "1rem" }}>
+                    <label className="my-2">City</label>
                     <CustomMultiSelect
-                      options={CustomersOptions}
+                      options={[
+                        { id: "1", name: "kathmandu" },
+                        { id: "2", name: "butwal" },
+                        { id: "3", name: "pokhara" },
+                      ]}
                       displayValue="name"
                       selectedValues={VehicleCustomer}
                       onSelect={(data) => setVehicleCustomer(data)}
@@ -375,20 +390,28 @@ export const CreateNotificationModal = ({ visibility, onHide }) => {
                     />
                   </div>
 
-                  <div className="col-lg-6">
-                    <label className="form-label">Zone</label>
+                  <div className="col-lg-6" style={{ marginBottom: "1rem" }}>
+                    <label className="my-2">Zone</label>
                     <CustomMultiSelect
-                      options={CustomersOptions}
+                      options={[
+                        { id: "1", name: "zone1" },
+                        { id: "2", name: "zone2" },
+                        { id: "3", name: "zone2" },
+                      ]}
                       displayValue="name"
                       selectedValues={VehicleCustomer}
                       onSelect={(data) => setVehicleCustomer(data)}
                       onRemove={(data) => setVehicleCustomer(data)}
                     />
                   </div>
-                  <div className="col-lg-6">
-                    <label className="form-label">Location</label>
+                  <div className="col-lg-6" style={{ marginBottom: "1rem" }}>
+                    <label className="my-2">Location</label>
                     <CustomMultiSelect
-                      options={CustomersOptions}
+                      options={[
+                        { id: "1", name: "location1" },
+                        { id: "2", name: "location2" },
+                        { id: "3", name: "location3" },
+                      ]}
                       displayValue="name"
                       selectedValues={VehicleCustomer}
                       onSelect={(data) => setVehicleCustomer(data)}
@@ -400,17 +423,39 @@ export const CreateNotificationModal = ({ visibility, onHide }) => {
 
                 <div className="row py-3">
                   <div className="col-lg-6">
-                    <label className="form-label">Vehicles</label>
+                    <label className="my-2">
+                      Vehicles
+                      <span className="create-notification-switch px-2">
+                        <Switch
+                          inputProps={{
+                            "aria-label": "vehicle_container_switch",
+                          }}
+                          onClick={handleSwitch}
+                          defaultChecked
+                          size="small"
+                        />
+                      </span>
+                      Containers
+                    </label>
                     <CustomMultiSelect
-                      options={CustomersOptions}
+                      options={[
+                        { id: "1", name: "vehicle1" },
+                        { id: "2", name: "vehicle2" },
+                        { id: "3", name: "vehicle3" },
+                      ]}
                       displayValue="name"
+                      placeholder={
+                        vehicleContainerSwitch === 1
+                          ? "Select Containers"
+                          : "Assign to Vehicles"
+                      }
                       selectedValues={VehicleCustomer}
                       onSelect={(data) => setVehicleCustomer(data)}
                       onRemove={(data) => setVehicleCustomer(data)}
                     />
                   </div>
                   <div className="col-lg-6">
-                    <label className="form-label">Users (to be notified)</label>
+                    <label className="my-2">Users (to be notified)</label>
                     <CustomMultiSelect
                       options={CustomersOptions}
                       displayValue="name"
@@ -423,9 +468,14 @@ export const CreateNotificationModal = ({ visibility, onHide }) => {
                 <Divider />
                 <div className="row py-3">
                   <div className="col-lg-6">
-                    <label className="form-label">Rules</label>
+                    <label className="my-2">Rules</label>
                     <CustomMultiSelect
-                      options={CustomersOptions}
+                      singleSelect
+                      options={[
+                        { id: "1", name: "rule1" },
+                        { id: "2", name: "rule2" },
+                        { id: "3", name: "rule2" },
+                      ]}
                       displayValue="name"
                       selectedValues={VehicleCustomer}
                       onSelect={(data) => setVehicleCustomer(data)}
@@ -434,13 +484,15 @@ export const CreateNotificationModal = ({ visibility, onHide }) => {
                   </div>
 
                   <div className="col-lg-6">
-                    <label className="form-label">Rule Schedule</label>
+                    <label className="my-2">Rule Schedule</label>
+                    <Checkbox {...label} />
                     <CustomMultiSelect
                       options={CustomersOptions}
                       displayValue="name"
                       selectedValues={VehicleCustomer}
                       onSelect={(data) => setVehicleCustomer(data)}
                       onRemove={(data) => setVehicleCustomer(data)}
+                      disabled
                     />
                   </div>
                 </div>
