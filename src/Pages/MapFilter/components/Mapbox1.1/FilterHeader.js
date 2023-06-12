@@ -30,6 +30,9 @@ function FilterHeader({ handleFilter }) {
 
       dispatch(setAllFilter({ searchValue: value, searchPolygon: null }))
     }
+    dispatch(
+      filterDestinationStart()
+    )
 
   }
 

@@ -65,20 +65,25 @@ function Execute({ autoSelect, preSelectedWorkplan, toggleExpand }) {
 
   }
   const handleExec = () => {
-    dispatch(saveWorkplanSave(preSelectedWorkplan ? preSelectedWorkplan : null, (data) => {
-      dispatch(executeWorkplanSave(preSelectedWorkplan?.id ?? selectedWorkplan?.id, autoSelect, preSelectedWorkplan, () => {
-        toast.success(
-          'Workplan executed successfully'
-        )
-        setOpenFavModal(false)
-        if (toggleExpand) {
+    if ((is_active === 'driver' && drivers && !!drivers.length) || (is_active === 'vehicle' && vehicles && !!vehicles.length)) {
 
-          toggleExpand()
-        }
+      dispatch(saveWorkplanSave(preSelectedWorkplan ? preSelectedWorkplan : null, (data) => {
+        dispatch(executeWorkplanSave(preSelectedWorkplan?.id ?? selectedWorkplan?.id, autoSelect, preSelectedWorkplan, () => {
+          toast.success(
+            'Workplan executed successfully'
+          )
+          setOpenFavModal(false)
+          if (toggleExpand) {
+
+            toggleExpand()
+          }
 
 
+        }))
       }))
-    }))
+    } else {
+      toast.error(is_active === 'driver' ? 'Please choose atleast one driver/vehicle' : 'Please choose atleast one vehicle/driver')
+    }
 
   }
 

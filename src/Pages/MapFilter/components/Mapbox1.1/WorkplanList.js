@@ -22,8 +22,8 @@ export default function WorkplanList() {
   // const { workplanList } = useSelector((state) => state.workplanReducer);
   const dispatch = useDispatch()
 
-  const workplanType = [
 
+  const workplanType = [
     { value: 'open', label: 'ACTIVE', color: '#41C76D' },//workplan executed
     { value: 'active', label: 'IN PROGRESS', color: '#3292EB' },//workplan currently in_progress
     { value: 'completed', label: 'INACTIVE', color: '#EF0C1A' },//workplan ended
@@ -158,21 +158,23 @@ const WorkplanListTable = ({ data, city, page, total, type, search, setSearch, w
 
         {workplanType.map(data => (
           <FormGroup>
-            <FormControlLabel control={<CustomCheckbox checked={type === data?.value} onChange={() => {
-              if (type === data?.value) {
-                handleChangeType('All')
-                return
-              }
-              handleChangeType(data?.value)
-            }} />} label={
-              <Box display={'flex'} alignItems={'center'} gap={'5px'} >
+            <FormControlLabel
+              style={{ marginRight: '7px' }}
+              control={<CustomCheckbox checked={type === data?.value} onChange={() => {
+                if (type === data?.value) {
+                  handleChangeType('All')
+                  return
+                }
+                handleChangeType(data?.value)
+              }} />} label={
+                <Box display={'flex'} alignItems={'center'} gap={'2px'} >
 
-                <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '10px', color: data?.color }} >{data?.label}
-                </Typography>
-                <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: data?.color }} ></div>
-              </Box>
+                  <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '10px', color: data?.color }} >{data?.label}
+                  </Typography>
+                  <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: data?.color }} ></div>
+                </Box>
 
-            } />
+              } />
           </FormGroup>
 
         ))}
