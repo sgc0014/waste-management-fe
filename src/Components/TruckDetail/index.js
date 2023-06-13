@@ -9,6 +9,8 @@ import moment from "moment-timezone";
 import PropTypes from "prop-types";
 import * as React from "react";
 import { Card } from "react-bootstrap";
+import truckMark from '../../assets/images/truckMark.svg';
+import dTruck from '../../assets/images/dTruck.svg';
 
 import ReactFC from "react-fusioncharts";
 import printer from "../../assets/images/printer.svg";
@@ -64,6 +66,9 @@ function SimpleDialog(props) {
   const { onClose, open, openDialog: containerData } = props;
   const [period, setPeriod] = useState("week");
 
+
+
+
   useEffect(() => {
     if (containerData) {
       console.log('containerData', containerData)
@@ -109,17 +114,19 @@ function SimpleDialog(props) {
             <Box pb={"30px"}>
               <Typography>Truck Weight details</Typography>
             </Box>
-            {console.log("selectedTruckWeightDetail", selectedTruckWeight, selectedTruckWeightDetail)}
             <Box>
-              <Box display={"flex"} mb={"10px"} alignItems={"center"}>
-                <DeleteOutline />{" "}
+              <Box display={"flex"} mb={"10px"} gap={'5px'} alignItems={"center"}>
+                <img src={dTruck} style={{ width: '18px' }} />
+
+
                 <StyledTypo>{selectedTruckWeight?.TRUCK_GPS_ID ?? "-"}</StyledTypo>
               </Box>
 
             </Box>
             <Box>
-              <Box display={"flex"} mb={"10px"} alignItems={"center"}>
-                <DeleteOutline />{" "}
+              <Box display={"flex"} gap={'5px'} mb={"10px"} alignItems={"center"}>
+                <img src={truckMark} style={{ width: '18px' }} />
+
                 <StyledTypo>{selectedTruckWeight?.SENSOR_WEIGHT_ID ?? "-"}</StyledTypo>
               </Box>
               <Box display={"flex"} alignItems={"center"}>
@@ -166,7 +173,7 @@ function SimpleDialog(props) {
 
             sx={{ display: "flex", flexDirection: "column", gap: "1rem", flexGrow: "1" }}
           >
-         
+
             <Box
               pb={"30px"}
               mb={"30px"}
