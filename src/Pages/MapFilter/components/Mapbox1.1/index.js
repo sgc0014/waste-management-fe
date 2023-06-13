@@ -584,8 +584,10 @@ const TruckWeightMarker = (props) => {
                         .tz("Israel")
                         .format("LT ddd, MMM DD")
                         :
-                        data?.WEIGHT_DATA_TIME
-                        
+                        data?.WEIGHT_DATA_TIME + " " + momentTz(selectedTruckWeight?.TRUCK_UPDATE_TIMESTAMP)
+                          .tz("Israel")
+                          .format("ddd, MMM DD")
+
                       )
                         ?? "-"}
                     </StyledTypo2>
