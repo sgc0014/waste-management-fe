@@ -1,0 +1,35 @@
+pipeline {
+    agent any 
+    environment {
+        registry="projaixdev/waste-mgmt-fe"
+        registryCredential='dockerhub_id'
+        dockerImage=''
+    }
+    
+    stages {
+    
+        stage('BuildingImage') {
+      steps{
+        script {
+          dockerImage = docker.build registry + ":FE-PRE-QA-$BUILD_NUMBER"
+        
+        
+            }
+      }
+    }
+      stage('UpdateDockerHub') {
+     steps{    
+         script {
+            docker.withRegistry( '', registryCredential ) {
+            dockerImage.push()
+            }
+        }
+      }
+    }
+    
+    stage('Creating Artifact'){
+        steps {
+            archiveArtifacts artifacts: '**', followSymlinks: false
+        }
+    }
+}
