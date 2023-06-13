@@ -743,7 +743,7 @@ export const saveWorkplanSave = (preSelectedWorkplan, cb) => async (dispatch, ge
 
 
   } catch (error) {
-    console.log(error);
+    console.log('workplan save error', error);
     dispatch(saveWorkplanFail(error));
   }
 };
@@ -763,7 +763,8 @@ export const saveWorkplanSuccess = (value) => {
 
 export const saveWorkplanFail = (value) => {
   return {
-    type: SAVE_WORKPLAN_FAIL
+    type: SAVE_WORKPLAN_FAIL,
+    payload: value
   };
 };
 export const executeWorkplanSave = (id, autoSelect, preSelectedWorkplan = false, cb) => async (dispatch, getState) => {
@@ -796,7 +797,7 @@ export const executeWorkplanSave = (id, autoSelect, preSelectedWorkplan = false,
 
 
   } catch (error) {
-    console.log(error)
+    console.log('error execute', error)
     dispatch(executeWorkplanFail(error))
   }
 

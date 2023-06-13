@@ -8,6 +8,7 @@ import { Card } from 'react-bootstrap';
 import { useDispatch } from 'react-redux';
 import onlineDump from '../assets/images/onlineDump.svg';
 import offlineDump from '../assets/images/offlineDump.svg';
+import { setAllFilter } from '@/Redux/Action/mapAction';
 
 
 
@@ -34,7 +35,7 @@ function SimpleDialog(props) {
                       Truck Weight ID
                     </Typography>
                   </TableCell>
-                 
+
                   <TableCell align="left">
                     <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
                       Net
@@ -61,7 +62,7 @@ function SimpleDialog(props) {
                           {el?.SENSOR_WEIGHT_ID ?? '-'}</Typography>
                       </Box>
                     </TableCell>
-                    
+
                     <TableCell>
                       {el?.WEIGHT_DATA_NET ?? ''}
 
@@ -123,7 +124,7 @@ export default function Detail({ openDialog, setOpenDialog, noBtn = false }) {
   const handleClose = (value) => {
     setOpen(null);
     setOpenDialog && setOpenDialog(false)
-
+  
 
 
 

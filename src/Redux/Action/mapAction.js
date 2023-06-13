@@ -26,6 +26,9 @@ import {
   FETCH_TRUCK_WEIGHT_LIST_START,
   FETCH_TRUCK_WEIGHT_LIST_FAIL,
   FETCH_TRUCK_WEIGHT_LIST_SUCCESS,
+  FETCH_TRUCK_WEIGHT_DETAIL_LIST_START,
+  FETCH_TRUCK_WEIGHT_DETAIL_LIST_FAIL,
+  FETCH_TRUCK_WEIGHT_DETAIL_LIST_SUCCESS,
 } from './types';
 
 import axios from '../../axiosConfig1';
@@ -873,5 +876,46 @@ export const fetchTruckWeightFail = (data) => ({
 });
 export const fetchTruckWeightSuccess = (data, weightSensorList) => ({
   type: FETCH_TRUCK_WEIGHT_LIST_SUCCESS,
+  payload: { data, weightSensorList }
+});
+
+
+export const onFetchTruckWeighDetailtList = (city = undefined, page = 0, page_size = 10, type, search = '') => async (dispatch, getState) => {
+  try {
+    const workplanState = getState().workplanReducer;
+    const { truckWeightPageData: pageData, truckDetails, selectedTruckWeight } = getState().mapReducer;
+
+    dispatch(fetchTruckWeighDetailListtStart())
+
+    const { data } = await axios1.get(`/api/truck_weight/list_truck_weight_data`, {
+      params: {
+        ...filterQueryForDjango(getState, page = 0, page_size = 999999, type, search = ''),
+        is_online: (!type || type === 'All') ? undefined : type.toLowerCase() === 'online' ? true : false,
+        page,
+        page_size: (type === 'All' || !pageData) ? 999999 : 10,
+        sensor_weight_id: selectedTruckWeight?.SENSOR_WEIGHT_ID ?? '350317178670695'
+      }
+    })
+
+    dispatch(fetchTruckWeightDetailListSuccess(data))
+
+
+
+  } catch (error) {
+    console.log('error', error);
+    fetchTruckWeightDetailListFail(error);
+  }
+};
+
+
+export const fetchTruckWeighDetailListtStart = (data) => ({
+  type: FETCH_TRUCK_WEIGHT_DETAIL_LIST_START
+});
+export const fetchTruckWeightDetailListFail = (data) => ({
+  type: FETCH_TRUCK_WEIGHT_DETAIL_LIST_FAIL,
+  payload: data
+});
+export const fetchTruckWeightDetailListSuccess = (data, weightSensorList) => ({
+  type: FETCH_TRUCK_WEIGHT_DETAIL_LIST_SUCCESS,
   payload: { data, weightSensorList }
 });

@@ -6,7 +6,8 @@ import Typography from '@mui/material/Typography';
 import * as React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import Detail from '../../../../Components/TruckWeightDialog';
-import { onFetchWorkplanStart, setAllFilter } from '../../../../Redux/Action/mapAction';
+import TruckDetail from '../../../../Components/TruckDetail';
+import { onFetchTruckWeighDetailtList, onFetchWorkplanStart, setAllFilter } from '../../../../Redux/Action/mapAction';
 import onlineDump from '../../../../assets/images/onlineDump.svg';
 import offlineDump from '../../../../assets/images/offlineDump.svg';
 import dumpTruck from '../../../../assets/images/dumpTruck.svg';
@@ -77,6 +78,7 @@ export default function TruckWeightList({ setTruckWeightList,
 
 const TruckWeightListTable = ({ data, city, page, total, type, search, setSearch, workplanType }) => {
   const dispatch = useDispatch()
+  const { selectedTruckWeight } = useSelector(state => state.mapReducer)
 
   const [openDialog, setOpenDialog] = React.useState(false);
 
@@ -88,11 +90,25 @@ const TruckWeightListTable = ({ data, city, page, total, type, search, setSearch
     : true
   )
   const handleClickWorkplan = (data) => {
-
-    setOpenDialog(data)
+    dispatch(setAllFilter({
+      selectedTruckWeight: data
+    }))
+    dispatch(onFetchTruckWeighDetailtList())
   }
 
- 
+  React.useEffect(() => {
+    if (selectedTruckWeight) {
+      setOpenDialog(selectedTruckWeight)
+
+    } else {
+      setOpenDialog(null)
+
+    }
+
+  }, [selectedTruckWeight])
+
+
+
 
   const handleChangeType = (newType) => {
     dispatch(onFetchWorkplanStart(city, page, 10, newType))
@@ -107,11 +123,12 @@ const TruckWeightListTable = ({ data, city, page, total, type, search, setSearch
 
 
   }
- 
+
 
   return (
     <Box>
-      <Detail openDialog={openDialog} setOpenDialog={setOpenDialog} noBtn={true} />
+      {/* <Detail openDialog={openDialog} setOpenDialog={setOpenDialog} noBtn={true} /> */}
+      <TruckDetail openDialog={openDialog} setOpenDialog={setOpenDialog} noBtn={true} />
       <Box display={'flex'} alignItems={'center'} justifyContent={'space-around'} pt={'30px'} >
         <TextField
           sx={{
@@ -195,7 +212,7 @@ const TruckWeightListTable = ({ data, city, page, total, type, search, setSearch
               </TableCell>
               <TableCell align="left">
                 <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
-                  Update time
+                  Update at
                 </Typography>
               </TableCell>
             </TableRow>
