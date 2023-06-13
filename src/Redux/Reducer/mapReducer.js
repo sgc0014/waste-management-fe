@@ -1,4 +1,4 @@
-import { uniq } from 'lodash';
+import { uniq, random } from 'lodash';
 import moment from 'moment';
 import {
   FETCH_CONTAINER_LIST_FAIL,
@@ -18,6 +18,7 @@ import {
   SET_MAP_FILTER,
   UPDATE_WORKPLAN_LIST_SUCCESS
 } from '../Action/types.js';
+import { randomId } from '@/Helper.js';
 
 const initialState = {
   destinations: [],
@@ -104,8 +105,8 @@ const initialState = {
   truckWeightPageData: false,
   truckWeightLoading: false,
   searchPolygon: null,
-  selectedTruckWeight:null,
-  selectedTruckWeightDetail:null,
+  selectedTruckWeight: null,
+  selectedTruckWeightDetail: null,
 
 };
 
@@ -349,7 +350,7 @@ const mapReducer = (state = initialState, action) => {
         truckWeightLoading: false,
 
         truckWeight: {
-          truckWeightList: action.payload.data,
+          truckWeightList: action.payload.data ? action.payload.data && action.payload.data.map(el => ({ ...el, id: randomId() })) : [],
           total: action.payload.total
         }
       }

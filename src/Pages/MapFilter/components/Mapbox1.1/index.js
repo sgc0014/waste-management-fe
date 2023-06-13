@@ -510,7 +510,7 @@ const TruckWeightMarker = (props) => {
   const handleClick = (e) => {
     console.log(" click", e);
 
-    handleClickTruckWeight(data?.SENSOR_WEIGHT_ID);
+    handleClickTruckWeight(data?.id ?? data?.SENSOR_WEIGHT_ID);
   };
   return (
     <Marker
@@ -524,9 +524,9 @@ const TruckWeightMarker = (props) => {
       onClick={handleClick}
 
     >
-      {selectedTruckWeight === data?.SENSOR_WEIGHT_ID && (
+      {(data?.id ? selectedTruckWeight === data?.id : selectedTruckWeight === data?.SENSOR_WEIGHT_ID) && (
         <InfoWindowF
-          visible={selectedTruckWeight === data?.container_id}
+          visible={data?.id ? selectedTruckWeight === data?.id : selectedTruckWeight === data?.SENSOR_WEIGHT_ID}
           onCloseClick={() => {
             handleClickTruckWeight(null);
           }}
@@ -1971,7 +1971,6 @@ export default function Index() {
                     })
                 }
               </MarkerClusterer>
-              {console.log('selectedTruckWeightDetail', selectedTruckWeightDetail)}
               <MarkerClusterer
                 minimumClusterSize={5}
                 gridSize={80}
