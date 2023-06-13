@@ -90,23 +90,13 @@ const TruckWeightListTable = ({ data, city, page, total, type, search, setSearch
     : true
   )
   const handleClickWorkplan = (data) => {
+    setOpenDialog(selectedTruckWeight)
+
     dispatch(setAllFilter({
       selectedTruckWeight: data
     }))
     dispatch(onFetchTruckWeighDetailtList())
   }
-
-  React.useEffect(() => {
-    if (selectedTruckWeight) {
-      setOpenDialog(selectedTruckWeight)
-
-    } else {
-      setOpenDialog(null)
-
-    }
-
-  }, [selectedTruckWeight])
-
 
 
 

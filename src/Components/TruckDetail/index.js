@@ -75,10 +75,7 @@ function SimpleDialog(props) {
 
   const handleClose = () => {
     onClose();
-    dispatch(setAllFilter({
-      selectedTruckWeight: null,
-      selectedTruckWeightDetail: null,
-    }))
+
   };
 
   const handleListItemClick = (value) => {
@@ -112,28 +109,23 @@ function SimpleDialog(props) {
             <Box pb={"30px"}>
               <Typography>Truck Weight details</Typography>
             </Box>
-
+            {console.log("selectedTruckWeightDetail", selectedTruckWeight, selectedTruckWeightDetail)}
             <Box>
               <Box display={"flex"} mb={"10px"} alignItems={"center"}>
                 <DeleteOutline />{" "}
-                <StyledTypo>{selectedTruckWeightDetail?.container_id ?? "-"}</StyledTypo>
+                <StyledTypo>{selectedTruckWeight?.TRUCK_GPS_ID ?? "-"}</StyledTypo>
               </Box>
-              <Box display={"flex"} alignItems={"center"}>
-                <LocationOnIcon />{" "}
-                <StyledTypo>
-                  {selectedTruckWeightDetail?.CONTAINER_ADDRESS ?? "-"}
-                </StyledTypo>
-              </Box>
+
             </Box>
             <Box>
               <Box display={"flex"} mb={"10px"} alignItems={"center"}>
                 <DeleteOutline />{" "}
-                <StyledTypo>{containerData?.container_id ?? "-"}</StyledTypo>
+                <StyledTypo>{selectedTruckWeight?.SENSOR_WEIGHT_ID ?? "-"}</StyledTypo>
               </Box>
               <Box display={"flex"} alignItems={"center"}>
                 <LocationOnIcon />{" "}
                 <StyledTypo>
-                  {containerData?.CONTAINER_ADDRESS ?? "-"}
+                  {selectedTruckWeight?.CONTAINER_ADDRESS ?? "-"}
                 </StyledTypo>
               </Box>
             </Box>
@@ -142,38 +134,24 @@ function SimpleDialog(props) {
               <Box display={"flex"} flexDirection={"column"}>
                 <StyledTypo1>Net Weight</StyledTypo1>
                 <StyledTypo2
-                  sx={{
-                    color: (theme) =>
-                      containerData?.ACTUAL_VOLUME >= 90
-                        ? theme.palette.error.main
-                        : containerData?.ACTUAL_VOLUME === 0
-                          ? "#1CB000"
-                          : "#FFBC51",
-                  }}
+
                 >
-                  {Math.round(containerData?.ACTUAL_VOLUME)}%
+                  {Math.round(selectedTruckWeight?.WEIGHT_DATA_NET)}
                 </StyledTypo2>
               </Box>
               <Box display={"flex"} flexDirection={"column"}>
                 <StyledTypo1>Gross Weight</StyledTypo1>
                 <StyledTypo2
-                  sx={{
-                    color: (theme) =>
-                      containerData?.ACTUAL_VOLUME >= 90
-                        ? theme.palette.error.main
-                        : containerData?.ACTUAL_VOLUME === 0
-                          ? "#1CB000"
-                          : "#FFBC51",
-                  }}
+
                 >
-                  {Math.round(containerData?.ACTUAL_VOLUME)}%
+                  {Math.round(selectedTruckWeight?.WEIGHT_DATA_GROSS)}
                 </StyledTypo2>
               </Box>
 
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
                 <StyledTypo1>Last updated</StyledTypo1>
                 <StyledTypo2>
-                  {moment(containerData?.UPDATED_AT)
+                  {moment(selectedTruckWeight?.TRUCK_UPDATE_TIME)
                     .tz("Israel")
                     .format("LT ddd, MMM DD") ?? "-"}
                 </StyledTypo2>
@@ -188,41 +166,7 @@ function SimpleDialog(props) {
 
             sx={{ display: "flex", flexDirection: "column", gap: "1rem", flexGrow: "1" }}
           >
-            {/* <Box
-              pb={"30px"}
-              display={"flex"}
-              gap={"15px"}
-              alignItems={"start"}
-              justifyContent={"space-between"}
-            >
-              <Box sx={{ display: "flex", gap: "10px" }}>
-                <StyledTypo4
-                  onClick={() => handlePeriodChange("week")}
-                  sx={{ color: `${period === "week" && "#7D5AF9"}` }}
-                >
-                  Week
-                </StyledTypo4>
-                <StyledTypo4
-                  onClick={() => handlePeriodChange("month")}
-                  sx={{ color: `${period === "month" && "#7D5AF9"}` }}
-                >
-                  Month
-                </StyledTypo4>
-                <StyledTypo4
-                  onClick={() => handlePeriodChange("year")}
-                  sx={{ color: `${period === "year" && "#7D5AF9"}` }}
-                >
-                  Year
-                </StyledTypo4>
-              </Box>
-              <Box display={"flex"} gap={"15px"} alignItems={"start"}>
-                <Typography fontSize={"10px"}>Export as</Typography>
-
-                <img src={fileExcel} style={{ cursor: "pointer" }} />
-                <img src={printer} style={{ cursor: "pointer" }} />
-                <img src={email} style={{ cursor: "pointer" }} />
-              </Box>
-            </Box> */}
+         
             <Box
               pb={"30px"}
               mb={"30px"}
@@ -251,7 +195,7 @@ function SimpleDialog(props) {
 
                 </Box>
 
-                {graphData?.map((row) => {
+                {selectedTruckWeightDetail?.map((row) => {
                   return (
                     <>
                       <Box
@@ -261,20 +205,15 @@ function SimpleDialog(props) {
                         gap="10px"
                       >
                         <Box width={"33%"}>
-                          <StyledTypo2>{row?.LABEL}</StyledTypo2>
+                          <StyledTypo2>{row?.WEIGHT_DATA_TIME}</StyledTypo2>
                         </Box>
                         <Box width={"33%"}>
-                          <StyledTypo2>{row?.ACTUAL_VOLUME}</StyledTypo2>
+                          <StyledTypo2>{row?.WEIGHT_DATA_NET}</StyledTypo2>
                         </Box>
                         <Box width={"33%"}>
-                          <StyledTypo2>{row?.ACTUAL_VOLUME}</StyledTypo2>
+                          <StyledTypo2>{row?.WEIGHT_DATA_GROSS}</StyledTypo2>
                         </Box>
-                        <Box width={"33%"}>
-                          <StyledTypo2>
-                            {" "}
-                            {row?.TEMPERATURE} <sup>0</sup>C
-                          </StyledTypo2>
-                        </Box>
+
                       </Box>
                       <Divider />
                     </>

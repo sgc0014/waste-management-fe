@@ -13,11 +13,12 @@ import React from 'react';
 
 
 export const ContainerDetailsChart = () => {
-  const { graphData } = useSelector((state) => state.mapReducer);
+  const {  selectedTruckWeightDetail, truckWeightLoading, selectedTruckWeight } = useSelector((state) => state.mapReducer);
+
 
   const finalValue =
-    graphData && !!graphData.length
-      ? graphData.map((el) => ({ label: el?.LABEL, value: el?.VALUE }))
+    selectedTruckWeightDetail && !!selectedTruckWeightDetail.length
+      ? selectedTruckWeightDetail.map((el) => ({ label: el?.WEIGHT_DATA_TIME, value: el?.WEIGHT_DATA_NET }))
       : [];
 
 

@@ -471,17 +471,12 @@ const TruckWeightMarker = (props) => {
     lat,
     lng,
     data,
-
+    handleClickTruckWeight,
+    selectedTruckWeight,
   } = props;
 
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
   // const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.VOLUME_EMPTY === 1 ? "#41C76D" : "#FFC530"
-  const color =
-    data?.FULL_ALARM === 1
-      ? "#EF0C1A"
-      : data?.ACTUAL_VOLUME <= data?.EMPTY_ALARM_THRESHOLD
-        ? "#41C76D"
-        : "#FFC530";
 
   console.log("data", data);
 
@@ -511,6 +506,12 @@ const TruckWeightMarker = (props) => {
 
   `;
 
+
+  const handleClick = (e) => {
+    console.log(" click", e);
+
+    handleClickTruckWeight(data?.SENSOR_WEIGHT_ID);
+  };
   return (
     <Marker
       clusterer={clusterer}
@@ -520,9 +521,89 @@ const TruckWeightMarker = (props) => {
         url: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg),
         fillColor: "#EB00FF",
       }}
+      onClick={handleClick}
 
     >
+      {selectedTruckWeight === data?.SENSOR_WEIGHT_ID && (
+        <InfoWindowF
+          visible={selectedTruckWeight === data?.container_id}
+          onCloseClick={() => {
+            handleClickTruckWeight(null);
+          }}
+          position={{ lat, lng }}
+        >
+          {(
+            <Box>
+              <Box sx={{ borderBottom: (theme) => theme.palette.grey.main }}>
+                <Typography fontSize={"medium"} fontWeight={"300"}>
+                  Truck Weight:{" "}
+                  <Typography
+                    component={"span"}
+                    fontSize={"medium"}
+                    fontWeight={"400"}
+                    style={{ cursor: "pointer" }}
+                    color={"purple"}
 
+                  >
+
+                    {Number(data?.SENSOR_WEIGHT_ID)}
+                  </Typography>
+                </Typography>
+              </Box>
+              <Box>
+
+                <Box textAlign={"left"}>
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    Weight Net:{" "}
+                    <StyledTypo2
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
+                    >
+                      {data?.WEIGHT_DATA_NET ?? "-"}
+                    </StyledTypo2>
+                  </StyledTypo2>
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    Weight Gross:{" "}
+                    <StyledTypo2
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
+                    >
+                      {data?.WEIGHT_DATA_GROSS ?? "-"}
+                    </StyledTypo2>
+                  </StyledTypo2>
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    Last Updated at:{" "}
+                    <StyledTypo2
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
+                    >
+                      {momentTz(data?.TRUCK_UPDATE_TIMESTAMP)
+                        .tz("Israel")
+                        .format("LT ddd, MMM DD") ?? "-"}
+                    </StyledTypo2>
+                  </StyledTypo2>
+                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                    GPS ID:{" "}
+                    <StyledTypo2
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
+                    >
+                      {data?.TRUCK_GPS_ID ?? "-"}
+                      { }
+                    </StyledTypo2>
+                  </StyledTypo2>
+
+                </Box>
+
+              </Box>
+            </Box>
+          )}
+        </InfoWindowF>
+      )}
     </Marker>
   );
 };
@@ -689,6 +770,11 @@ export default function Index() {
   const [selectedContainer, setSelectedContainer] = React.useState(null);
   const [currentLatLng, setCurrentLatLng] = React.useState([]);
 
+  const [activeMapTab, setActiveMapTab] = React.useState('mapFilter');
+  const [selectedTruckWeight, setSelectedTruckWeight] = React.useState(null);
+
+
+
   const { isLoaded } = useJsApiLoader({
     id: "google-map-script",
     googleMapsApiKey: "AIzaSyD41J5aqoRdhjqHy40gGuf_Yi6c2ducdyU",
@@ -713,8 +799,10 @@ export default function Index() {
     truckWeight: {
       truckWeightList: truckWeightListData
     },
-    searchPolygon
+    searchPolygon,
+    selectedTruckWeightDetail,
   } = useSelector((state) => state.mapReducer);
+
 
   const { readyState, lastJsonMessage, sendMessage } = useWebSocket(
     process.env.REACT_APP_WS_URL,
@@ -907,130 +995,7 @@ export default function Index() {
     }
   }, [containerlist]);
 
-  // React.useEffect(() => {
 
-  //   if (!vss_plates.length) {
-  //     return;
-  //   }
-
-  //   let interval;
-  //   console.log('vss_plates>>>', vss_plates)
-
-  //   let t = localStorage.getItem('vssToken');
-
-  //   const getToken = async () => {
-  //     const { data: tokenData } = await axios.get(`/user/getVSSToken/`)
-  //     t = tokenData?.token
-  //     setToken(tokenData?.token)
-  //     localStorage.setItem('vssToken', tokenData?.token);
-  //     return t
-  //   }
-  //   if (!t) {
-  //     getToken()
-  //   }
-
-  //   if (newVechiles.length === 0) {
-  //     // dispatch(fetchVssPlateDataStart())
-  //   }
-  //   const fetchFirstPlateId = async () => {
-  //     const plateResponse = await axiosConfig.get('https://vms.genio.co.il:9967/vss/vehicle/getDeviceStatus.action', {
-  //       params: {
-  //         "token": '',
-  //         "deviceID": vss_plates[0]
-  //       }
-  //     }, {
-  //       withCredentials: false
-  //     })
-
-  //     if (plateResponse?.data?.msg && plateResponse?.data?.msg.includes('expired')) {
-  //       getToken()
-  //       interval = setInterval(() => {
-  //         fetchVssData(t)
-  //       }
-  //         , 3000);
-  //     } else {
-  //       interval = setInterval(() => {
-  //         fetchVssData(t)
-  //       }
-  //         , 3000);
-  //     }
-  //     intervalRef.current = interval;
-  //   }
-  //   fetchFirstPlateId()
-
-  //   console.log('interval', interval, intervalRef)
-  //   return () => {
-  //     console.log("Unmount!!!")
-  //     clearInterval(intervalRef.current)
-  //     controller.abort()
-  //   };
-  // }, [vss_plates])
-
-  // const fetchVssData = async (t) => {
-  //   let responses = []
-  //   let onlineResponses = []
-
-  //   try {
-
-  //     vss_plates.map((v) => {
-  //       if (t) {
-  //         const response = axiosConfig.get('https://vms.genio.co.il:9967/vss/vehicle/getDeviceStatus.action', {
-  //           signal: controller.signal,
-  //           params: {
-  //             "token": t,
-  //             "deviceID": v
-  //           }
-  //         }, {
-  //           withCredentials: false
-  //         })
-  //         const onlineResponse = axiosConfig.get('https://vms.genio.co.il:9967/vss/onoffline/queryDeviceStatus.action', {
-  //           signal: controller.signal,
-  //           params: {
-  //             "token": t,
-  //             "deviceID": v
-  //           }
-  //         }, {
-  //           withCredentials: false
-  //         })
-  //         responses.push(response)
-  //         onlineResponses.push(onlineResponse)
-
-  //       }
-
-  //       // const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
-
-  //     })
-
-  //     let final = await Promise.all(responses);
-  //     let final1 = await Promise.all(onlineResponses);
-
-  //     const finalVechile = final.map(el => el?.data.data[0])
-  //     console.log('final==>', final, 'final==>', final1)
-
-  //     if (newVechiles.length === 0) {
-  //       dispatch(fetchVssPlateDataSuccess())
-
-  //     }
-  //     setNewVechiles(prev => {
-  //       return vss_plates.map((el, i) => {
-  //         const data = finalVechile[i];
-  //         console.log('testt', (final1[i].data?.data?.accessMode === -1 || final1[i].data?.data?.accessMode === 0) ? false : true, final1[i].data?.data?.accessMode, final1[i].data)
-  //         return {
-  //           name: el,
-  //           ...data,
-  //           show:
-  //             !!prev.length ? prev?.find(d => d?.name === el)?.show :
-  //               true,
-  //           online: ((final1[i].data?.data?.accessMode === -1 || final1[i].data?.data?.accessMode === 0) ? false : true) ?? false
-  //         }
-  //       })
-  //     }
-  //     )
-  //   } catch (error) {
-  //     dispatch(fetchVssPlateDataFail(error))
-
-  //   }
-  // }
 
   React.useEffect(() => {
     if (zoom < 10) {
@@ -1679,6 +1644,9 @@ export default function Index() {
   const handleClickContainer = (id) => {
     setSelectedContainer(id);
   };
+  const handleClickTruckWeight = (id) => {
+    setSelectedTruckWeight(id);
+  };
 
   const { workplanList } = useSelector((state) => state.workplanReducer);
 
@@ -1766,6 +1734,7 @@ export default function Index() {
   return (
     <Card>
       <Header
+        activeMapTab={activeMapTab} setActiveMapTab={setActiveMapTab}
         selectedCity={selectedCity}
         selectedDate={selectedDate}
         selectedMeasures={selectedMeasures}
@@ -1936,7 +1905,10 @@ export default function Index() {
             </>
           ) : (
             <>
-              {vechilesList &&
+              {
+                (activeMapTab === null || activeMapTab === 'mapFilter') &&
+
+                vechilesList &&
                 vechilesList
                   ?.filter((el) => el?.show)
                   .map((mark) => (
@@ -1948,7 +1920,10 @@ export default function Index() {
                     />
                   ))}
 
-              {newVechiles &&
+              {
+                (activeMapTab === null || activeMapTab === 'mapFilter') &&
+
+                newVechiles &&
                 newVechiles
                   ?.filter((el) => el?.show && el?.gps_id)
                   .map((mark) => {
@@ -1975,6 +1950,7 @@ export default function Index() {
               >
                 {/* Child components, such as markers, info windows, etc. */}
                 {(clusterer) =>
+                  (activeMapTab === null || activeMapTab === 'container' || activeMapTab === 'mapFilter') &&
                   containersList &&
                   containersList
                     ?.filter((el) => el?.show)
@@ -1995,12 +1971,41 @@ export default function Index() {
                     })
                 }
               </MarkerClusterer>
-              {
+              {console.log('selectedTruckWeightDetail', selectedTruckWeightDetail)}
+              <MarkerClusterer
+                minimumClusterSize={5}
+                gridSize={80}
+                maxZoom={30}
+                zoomOnClick={true}
+              >
+                {/* Child components, such as markers, info windows, etc. */}
+                {(clusterer) =>
+                  (activeMapTab === null || activeMapTab === 'truck' || activeMapTab === 'mapFilter') &&
+                  selectedTruckWeightDetail && selectedTruckWeightDetail
+                    .map((data) => {
+                      return (
+                        <TruckWeightMarker
+                          clusterer={clusterer}
+
+                          lat={data?.LATITUDE}
+                          lng={data?.LONGITUDE}
+                          data={data}
+                          handleClickTruckWeight={handleClickTruckWeight}
+                          selectedTruckWeight={selectedTruckWeight}
+
+                        />
+                      );
+                    })
+                }
+              </MarkerClusterer>
+              {(activeMapTab === null || activeMapTab === 'truck' || activeMapTab === 'mapFilter') &&
                 truckWeightlist && truckWeightlist.map(data => (
                   <TruckWeightMarker
                     lat={data?.LATITUDE}
                     lng={data?.LONGITUDE}
                     data={data}
+                    handleClickTruckWeight={handleClickTruckWeight}
+                    selectedTruckWeight={selectedTruckWeight}
 
                   />
                 ))
