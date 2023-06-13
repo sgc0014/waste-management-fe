@@ -370,7 +370,7 @@ const mapReducer = (state = initialState, action) => {
       return {
         ...state,
         truckWeightLoading: false,
-        selectedTruckWeightDetail: action.payload.data
+        selectedTruckWeightDetail: action.payload.data ? action.payload.data && action.payload.data.map(el => ({ ...el, id: randomId() })) : [],
 
       }
 
