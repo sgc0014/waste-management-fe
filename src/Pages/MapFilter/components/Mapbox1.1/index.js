@@ -574,15 +574,20 @@ const TruckWeightMarker = (props) => {
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    Last Updated at:{" "}
+                    {data?.TRUCK_UPDATE_TIMESTAMP ? 'Date' : 'Time'}:{" "}
                     <StyledTypo2
                       component={"span"}
                       fontSize={"medium"}
                       fontWeight={"400"}
                     >
-                      {momentTz(data?.TRUCK_UPDATE_TIMESTAMP)
+                      {(data?.TRUCK_UPDATE_TIMESTAMP ? momentTz(data?.TRUCK_UPDATE_TIMESTAMP)
                         .tz("Israel")
-                        .format("LT ddd, MMM DD") ?? "-"}
+                        .format("LT ddd, MMM DD")
+                        :
+                        momentTz(data?.WEIGHT_DATA_TIME)
+                          .tz("Israel")
+                          .format("LT ddd, MMM DD"))
+                        ?? "-"}
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
