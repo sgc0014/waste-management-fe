@@ -1,5 +1,4 @@
 {
-
   "Map": "מפה",
   ":City": "עיר",
   ":Zones": "אזורים",
@@ -138,7 +137,7 @@
   "Temperature": "טמפרטורה",
   "No data to display": "אין מידע להציג",
   "Export as": "יצא כ-",
-    "WORKPLAN NAME": "שם תוכנית עבודה",
+  "WORKPLAN NAME": "שם תוכנית עבודה",
   "EXECUTION DATE": "תאריך ביצוע",
   "SCHEDULED DATE": "תאריך הרצה",
   "ASSIGNED TO": "משוייך אל",
