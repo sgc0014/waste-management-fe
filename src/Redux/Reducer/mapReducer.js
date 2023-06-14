@@ -27,21 +27,13 @@ const initialState = {
   vechiles: [],
   cityPolygon: null,
   zonePolygon: null,
-  locationsData: []
-  ,
+  locationsData: [],
   locations: [],
   cityData: [],
   zonesData: [],
   vss_plates: [],
-
-  liftData: [
-
-  ],
-  binData: [
-
-  ],
-
-
+  liftData: [],
+  binData: [],
   selectedCity: [],
   selectedZone: [],
   selectedVechile: [],
@@ -54,10 +46,6 @@ const initialState = {
   stateCluster: [],
   plate_event: [],
   loading: false,
-
-  cityPolygon: null,
-  zonePolygon: null,
-  cityData: [],
   mapLoading: false,
   vssLoading: false,
   group_by: { name: 'Vehicle', value: 'plate' },
