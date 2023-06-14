@@ -105,10 +105,11 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
     <Box>
 
       <Detail openDialog={openDialog} setOpenDialog={setOpenDialog} noBtn={true} />
-      <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} pt={'30px'} >
+      <Box display={'flex'} alignItems={'center'} justifyContent={'space-around'} pt={'30px'} >
+
         <TextField
           sx={{
-            maxWidth: "241px", mr: '10px', width: '50%'
+            maxWidth: "160px", mr: '10px',
 
           }}
           value={search}
@@ -128,54 +129,69 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
         <Box display={'flex'} alignItems={'center'} justifyContent={'space-around'}>
 
           <FormGroup>
-            <FormControlLabel control={<CustomCheckbox checked={type === 'All'} onChange={() => { handleChangeType('All') }} />} label={
-              <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }} >ALL</Typography>
+            <FormControlLabel
+              style={{ marginRight: '7px' }}
 
-            } />
+              control={<CustomCheckbox checked={type === 'All'} onChange={() => { handleChangeType('All') }} />} label={
+                <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }} >ALL</Typography>
+
+              } />
           </FormGroup>
           <FormGroup>
-            <FormControlLabel control={<CustomCheckbox checked={type === 'online'} onChange={() => { handleChangeType('online') }} />} label={
-              <Box display={'flex'} gap={'2px'} alignItems={'center'}>
-                <img src={onlineContainer} alt="logo-img" />
-                <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
-                  ONLINE</Typography>
-              </Box>
+            <FormControlLabel
+              style={{ marginRight: '7px' }}
+
+              control={<CustomCheckbox checked={type === 'online'} onChange={() => { handleChangeType('online') }} />} label={
+                <Box display={'flex'} gap={'2px'} alignItems={'center'}>
+                  <img src={onlineContainer} alt="logo-img" />
+                  <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
+                    ONLINE</Typography>
+                </Box>
 
 
-            } />
+              } />
           </FormGroup>
           <FormGroup>
-            <FormControlLabel control={<CustomCheckbox color={'success'} checked={type === 'offline'} onChange={() => {
-              handleChangeType('offline')
-            }} />} label={
-              <Box display={'flex'} gap={'2px'} alignItems={'center'}>
-                <img src={offlineContainer} alt="logo-img" />
-                <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
-                  OFFLINE</Typography>
-              </Box>
-            } />
+            <FormControlLabel
+              style={{ marginRight: '7px' }}
+
+              control={<CustomCheckbox color={'success'} checked={type === 'offline'} onChange={() => {
+                handleChangeType('offline')
+              }} />} label={
+                <Box display={'flex'} gap={'2px'} alignItems={'center'}>
+                  <img src={offlineContainer} alt="logo-img" />
+                  <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
+                    OFFLINE</Typography>
+                </Box>
+              } />
           </FormGroup>
           <FormGroup>
-            <FormControlLabel control={<CustomCheckbox checked={type === 'collected'} onChange={() => { handleChangeType('collected') }} />} label={
-              <Box display={'flex'} gap={'2px'} alignItems={'center'}>
-                <img src={onlineContainer} alt="logo-img" />
-                <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
-                  Collected</Typography>
-              </Box>
+            <FormControlLabel
+              style={{ marginRight: '7px' }}
+
+              control={<CustomCheckbox checked={type === 'collected'} onChange={() => { handleChangeType('collected') }} />} label={
+                <Box display={'flex'} gap={'2px'} alignItems={'center'}>
+                  <img src={onlineContainer} alt="logo-img" />
+                  <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
+                    Collected</Typography>
+                </Box>
 
 
-            } />
+              } />
           </FormGroup>
           <FormGroup>
-            <FormControlLabel control={<CustomCheckbox color={'success'} checked={type === 'notCollected'} onChange={() => {
-              handleChangeType('notCollected')
-            }} />} label={
-              <Box display={'flex'} gap={'2px'} alignItems={'center'}>
-                <img src={offlineContainer} alt="logo-img" />
-                <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
-                  Not Collected</Typography>
-              </Box>
-            } />
+            <FormControlLabel
+              style={{ marginRight: '7px' }}
+
+              control={<CustomCheckbox color={'success'} checked={type === 'notCollected'} onChange={() => {
+                handleChangeType('notCollected')
+              }} />} label={
+                <Box display={'flex'} gap={'2px'} alignItems={'center'}>
+                  <img src={offlineContainer} alt="logo-img" />
+                  <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
+                    Not Collected</Typography>
+                </Box>
+              } />
           </FormGroup>
         </Box>
 
