@@ -448,9 +448,9 @@ function EditWorkplan({
                 img={lastExec}
                 value={
                   selectedWorkplan?.last_schedule_date
-                    ? momentTz(selectedWorkplan?.last_schedule_date).tz("Israel").format(
-                      "D MMM YYYY LT"
-                    )
+                    ?
+                    moment(selectedWorkplan?.last_schedule_date).format("D MMM YYYY LT")
+
                     : "-"
                 }
               />
@@ -459,9 +459,7 @@ function EditWorkplan({
                 img={nextExec}
                 value={
                   selectedWorkplan?.next_schedule_date
-                    ? momentTz(selectedWorkplan?.next_schedule_date).tz("Israel").format(
-                      "D MMM YYYY LT"
-                    )
+                    ? moment(selectedWorkplan?.next_schedule_date).format("D MMM YYYY LT")
                     : "-"
                 }
               />
