@@ -71,7 +71,7 @@ const CollapseList = ({
               <Typography3
                 sx={{ fontWeight: 400, textTransform: 'capitalize' }}
               >
-                {title ?? 'Truck Disposals'}
+                {title ?? translate("Truck Disposals")}
               </Typography3>
             </Button>
             <Typography1 sx={{ fontWeight: 400 }} color={'grey1.main'}>

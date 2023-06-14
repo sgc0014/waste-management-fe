@@ -13,6 +13,7 @@ import moment from 'moment';
 import { styled } from '@mui/system';
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
+import { translate } from '@/helpers/common';
 
 function Header({
   selectedCity,
@@ -75,7 +76,7 @@ function Header({
         </Grid>
         <Grid item xs={3}>
           <Typography variant="body2" color="grey.main">
-            Last Execution:
+            {translate("Last Execution")}
             <Typography variant="body2" color={'grey3.main'} component={'span'}>
               {' '}
               {moment(selectedWorkplan?.last_schedule_date).format('D MMM YYYY')} {'|'}
@@ -85,7 +86,7 @@ function Header({
         </Grid>
         <Grid item xs={3}>
           <Typography variant="body2" color="grey.main">
-            Next Execution:
+            {translate("Next Execution")}
             <Typography variant="body2" color={'grey3.main'} component={'span'}>
               {' '}
               {moment(selectedWorkplan?.next_schedule_date).format('D MMM YYYY')}
@@ -102,7 +103,9 @@ function Header({
             checked={selectedValue === 'Planned'}
             onChange={handleChange}
             control={<Radio />}
-            label={<Typography whiteSpace={'nowrap'} fontSize={'small'}>Planned Route</Typography>}
+            label={<Typography whiteSpace={'nowrap'} fontSize={'small'}>
+              {translate("Planned Route")}
+          </Typography>}
           />
         </Grid>
         {/* <Grid item xs={4}>

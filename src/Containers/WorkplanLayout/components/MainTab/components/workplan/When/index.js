@@ -9,6 +9,7 @@ import React from 'react';
 import styles from '../../../../../layout.module.css';
 import Wrapper from '../Wrapper';
 import Calendar from './Calendar';
+import { translate } from '@/helpers/common';
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
@@ -63,7 +64,7 @@ function When({
             sx={{}}
             className={styles.box}
           >
-            <Typography color="black">When</Typography>
+            <Typography color="black">{translate("When")}</Typography>
           </Box>
         ) : (
           <Box
@@ -75,12 +76,12 @@ function When({
               [styles.active]: activeTab === 'when'
             })}
           >
-            <Typography1 color="black">Compare</Typography1>
+            <Typography1 color="black">{translate('Compare')}</Typography1>
 
             {activeTab === 'when' ? (
-              <Typography1 color="black">Week, Month</Typography1>
+              <Typography1 color="black">{translate("Week")}, {translate("Month")}</Typography1>
             ) : (
-              <Typography2 color="black">Week, Month</Typography2>
+              <Typography2 color="black">{translate("Week")}, {translate("Month")}</Typography2>
             )}
           </Box>
         )}

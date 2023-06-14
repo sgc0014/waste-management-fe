@@ -47,6 +47,7 @@ import TruckWeightTab from './TruckWeight'
 import VehicleRoute from './VehicleRoute'
 import WorkplanList from './WorkplanList'
 import TruckWeightList from './TruckWeightList'
+import { translate } from '@/helpers/common'
 
 function Header({
   selectedCity,
@@ -109,7 +110,8 @@ function Header({
           alignItems={'start'}
         >
           <Typography level='h2' fontSize='lg' sx={{ mb: 0.5 }}>
-            Map
+
+            {translate("Map")}
           </Typography>
           <Box display={'flex'} gap={'85px'}>
             <MapFilter
@@ -174,13 +176,13 @@ function Header({
         <Grid container spacing={2} item xs={6}>
           <Grid item xs={3}>
             <Typography level='h2' fontSize='md' sx={{ mb: 0.5 }}>
-              Showing:
+              {translate("Showing")}:
             </Typography>
           </Grid>
           <Grid item xs={3}>
             <Tooltip title={selectedCity.join(',')}>
               <Typography variant='body2' color='grey.main'>
-                City:
+              {translate("City")}
                 <Typography color={'grey3.main'} component={'span'}>
                   {' '}
                   {searchMode === 'city' && searchValue !== 'Israel' ? searchValue : ''}
@@ -192,7 +194,7 @@ function Header({
           <Grid item xs={3}>
             <Tooltip title={selectedZone.join(',')}>
               <Typography variant='body2' color='grey.main'>
-                Zones:
+                {translate("Zones")}
                 <Typography color={'grey3.main'} component={'span'}>
                   {' '}
                   {searchMode === 'zone' && searchValue !== 'Israel' ? searchValue : ''}
@@ -204,7 +206,7 @@ function Header({
           <Grid item xs={3}>
             <Tooltip title={selectedVechile.join(',')}>
               <Typography variant='body2' color='grey.main'>
-                Vehicles:
+                {translate("Vehicles")}
                 <Typography color={'grey3.main'} component={'span'}>
                   {' '}
                   {singleVehicleMode ? singleVehicleMode : ''}
@@ -218,7 +220,7 @@ function Header({
         <Grid item xs={4}>
           {selectedDate?.dateFrom && selectedDate?.dateTo && (
             <Typography variant='body2' color='text.secondary'>
-              Date: {moment(selectedDate?.dateFrom).format('D MMM YYYY')}
+         {translate("Date")}  {moment(selectedDate?.dateFrom).format('D MMM YYYY')}
             </Typography>
           )}
         </Grid>
@@ -502,7 +504,8 @@ export const MapFilter = ({
             variant='body2'
             color='grey.main'
           >
-            Filter Map
+
+            {translate("Filter Map")}
           </Typography>
         </Box>
         <Drawer
@@ -532,7 +535,7 @@ export const MapFilter = ({
               alignItems={'center'}
               justifyContent={'space-between'}
             >
-              <Typography>Filter map</Typography>
+              <Typography>{translate('Filter Map')}</Typography>
               <IconButton onClick={handleCloseFilter}>
                 <Close fontSize='small' sx={{ fill: '#000' }} />
               </IconButton>
@@ -642,7 +645,7 @@ export const MapFilter = ({
                         textTransform={'capitalize'}
                         fontSize={'13px'}
                       >
-                        Map Elements
+                        {translate('Map Elements')}
                       </Typography>
                     }
                   />
@@ -652,7 +655,7 @@ export const MapFilter = ({
                         textTransform={'capitalize'}
                         fontSize={'13px'}
                       >
-                        Vehicle Route{' '}
+                        {translate("Vehicle Route")}
                       </Typography>
                     }
                   />
@@ -662,7 +665,7 @@ export const MapFilter = ({
                         textTransform={'capitalize'}
                         fontSize={'13px'}
                       >
-                        Container Route{' '}
+                        {translate('Container Route')}
                       </Typography>
                     }
                   />
@@ -672,7 +675,7 @@ export const MapFilter = ({
                         textTransform={'capitalize'}
                         fontSize={'13px'}
                       >
-                        Truck Weight{' '}
+                        {translate('Truck Weight')}
                       </Typography>
                     }
                   />
@@ -738,7 +741,7 @@ export const MapSearch = ({ filteredList, groubByData, mapSearchType, handleLoca
       <Box display={'flex'} gap={'5px'} justifyContent={'space-between'} alignItems={'center'}>
         <Box>
           <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>
-            {filteredList?.length} Results
+            {filteredList?.length}    {translate("Results")}
           </Typography>
           <Box
             width={'4px'}
@@ -1048,7 +1051,7 @@ export const ContainerFilter = ({
             variant='body2'
             color='grey.main'
           >
-            Containers
+               {translate("Containers")}
           </Typography>
         </Box>
 
@@ -1087,7 +1090,7 @@ export const ContainerFilter = ({
               >
                 <img src={containerFilter} alt={'map'} />
 
-                <Typography fontSize={'19px'} fontWeight={500}>Containers</Typography>
+                <Typography fontSize={'19px'} fontWeight={500}>{translate('Containers')}</Typography>
               </Box>
               <IconButton onClick={handleCloseFilter}>
                 <Close fontSize='small' sx={{ fill: '#000' }} />
@@ -1314,7 +1317,7 @@ export const WorkplanFilter = ({
             variant='body2'
             color='grey.main'
           >
-            Workplan
+            {translate("Workplan")}
           </Typography>
         </Box>
 
@@ -1353,7 +1356,7 @@ export const WorkplanFilter = ({
               >
                 <img src={workplanFilter} alt={'map'} />
 
-                <Typography fontSize={'19px'} fontWeight={500}>Workplan List</Typography>
+                <Typography fontSize={'19px'} fontWeight={500}>{translate('Workplan List')}</Typography>
               </Box>
               <IconButton onClick={handleCloseFilter}>
                 <Close fontSize='small' sx={{ fill: '#000' }} />
@@ -1584,7 +1587,7 @@ export const TruckWeight = ({
             variant='body2'
             color='grey.main'
           >
-            Truck Weight
+            {translate("Truck Weight")}
           </Typography>
         </Box>
 
@@ -1624,7 +1627,7 @@ export const TruckWeight = ({
                 <img src={dumpTruck} alt={'map'} />
 
 
-                <Typography fontSize={'19px'} fontWeight={500}>Truck Weight</Typography>
+                <Typography fontSize={'19px'} fontWeight={500}>   {translate("Truck Weight")}</Typography>
               </Box>
               <IconButton onClick={handleCloseFilter}>
                 <Close fontSize='small' sx={{ fill: '#000' }} />
