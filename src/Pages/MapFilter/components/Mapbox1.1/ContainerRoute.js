@@ -36,7 +36,18 @@ function VehicleRoute({ newVechiles, setPickDate,
   const [checked1, setchecked1] = useState(false)
   const [checked2, setchecked2] = useState(false)
   const [selectAll, setSelectAll] = useState(true)
+  const [showAll, setShowAll] = useState(false)
   const [type, setType] = useState('')
+
+  useEffect(() => {
+    if (containersList) {
+      setShowAll(containersList.find(el => el?.show === false) ? false : true)
+    } else {
+
+      setShowAll(false)
+    }
+  }, [containersList])
+
 
 
 
@@ -57,6 +68,37 @@ function VehicleRoute({ newVechiles, setPickDate,
 
     dispatch(onFetchContainerStart(null, undefined, undefined, newType))
 
+  }
+
+  const handleShowAllContainer = (showAll) => {
+    const updatedList = containersList.map(vechile => {
+      return { ...vechile, show: true }
+    })
+    setContainersList(updatedList)
+    setShowAll(true)
+
+  }
+
+  const handleHideAllContainer = (e) => {
+    const updatedList = containersList.map(vechile => {
+      return { ...vechile, show: false }
+    })
+    setContainersList(updatedList)
+    setShowAll(false)
+
+
+  }
+
+  const handleShowHide = (show, name,) => {
+    const updatedList = containersList.map(vechile => {
+      if (vechile?.name === name) {
+
+        return { ...vechile, show: !vechile.show }
+      }
+      return vechile
+
+    })
+    setContainersList(updatedList)
   }
   return (
     <Box >
@@ -133,7 +175,15 @@ function VehicleRoute({ newVechiles, setPickDate,
           <Grid container item xs={7}>
             <Box display={'inline-flex'} alignItems={'start'} gap={'5px'}>
               <FormGroup style={{ transform: 'translateY(-8px) translateX(13px)' }}>
-                <FormControlLabel control={<Checkbox size='small' color={'success'} checked={selectAll} onChange={() => setSelectAll(prev => !prev)} />} />
+                <FormControlLabel control={<Checkbox size='small' color={'success'} checked={selectAll} onChange={() => {
+                  if (!showAll) {
+                    handleShowAllContainer()
+                  } else {
+                    handleHideAllContainer()
+
+                  }
+                  setSelectAll(prev => !prev)
+                }} />} />
               </FormGroup>
               <Typography fontSize={'13px'}>{translate('Container Router Duration')}</Typography>
             </Box>
@@ -156,8 +206,14 @@ function VehicleRoute({ newVechiles, setPickDate,
                       <Box display={'flex'} alignItems={'center'} gap={'10px'}>
                         <FormGroup style={{ transform: 'translateX(13px)' }}>
 
-                          <FormControlLabel control={<Checkbox color="success" checked={data?.name} onChange={() => {
+                          <FormControlLabel control={<Checkbox color="success" checked={data?.show} onChange={() => {
                             // handleVehicleClick(data?.name ? null : data?.name)
+                            if (!data?.show) {
+                              handleShowHide(data?.show, data?.name)
+                            } else {
+                              handleHideAllContainer()
+
+                            }
                           }} />} />
                         </FormGroup>
                         <Typography fontSize={'small'} >{data?.name}</Typography>

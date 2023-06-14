@@ -23,6 +23,7 @@ import {
   Fade,
   IconButton,
   ClickAwayListener,
+  Popover,
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import ShareIcon from "@mui/icons-material/Share";
@@ -157,14 +158,7 @@ function WorkpanReportList({ setWorkplanMode }) {
     dispatch(compareWorkplan(value, 10));
   };
 
-  const [anchorEl, setAnchorEl] = React.useState(null);
 
-  const handleClick = (event) => {
-    setAnchorEl(anchorEl ? null : event.currentTarget);
-  };
-
-  const open = Boolean(anchorEl);
-  const id = open ? "simple-popper" : undefined;
 
   const handleClickWorkplan = (data) => {
     dispatch(
@@ -290,7 +284,7 @@ function WorkpanReportList({ setWorkplanMode }) {
                     </StyledTypo1>
                   </TableCell>
                   <TableCell>
-                    <AddNote data={data} setAnchorEl={setAnchorEl} id={id} handleClick={handleClick} open={open} anchorEl={anchorEl} />
+                    <AddNote data={data} />
                   </TableCell>
                   <TableCell>
                     {" "}
@@ -356,9 +350,18 @@ function WorkpanReportList({ setWorkplanMode }) {
   );
 }
 
-const AddNote = ({ setAnchorEl, id, handleClick, open, anchorEl, data }) => {
+const AddNote = ({ data }) => {
   const dispatch = useDispatch()
   const [note, setNote] = useState('')
+
+  const [anchorEl, setAnchorEl] = React.useState(null);
+
+  const handleClick = (event) => {
+    setAnchorEl(anchorEl ? null : event.currentTarget);
+  };
+
+  const open = Boolean(anchorEl);
+  const id = open ? "simple-popper" : undefined;
 
   useEffect(() => {
     if (data?.NOTES && !!data?.NOTES.length) {
@@ -370,10 +373,7 @@ const AddNote = ({ setAnchorEl, id, handleClick, open, anchorEl, data }) => {
 
 
   const handleAway = (e) => {
-    if (e && ((e.target && e.target.id === 'note') || e.target.localName === 'body')) {
 
-      return
-    }
     setAnchorEl(null)
   }
 
@@ -416,61 +416,56 @@ const AddNote = ({ setAnchorEl, id, handleClick, open, anchorEl, data }) => {
 
 
       </button>
+      <Popover onClose={handleAway} id={data?.WORK_PLAN_SCHEDULE_ID} open={open} anchorEl={anchorEl} transition>
 
-      <Popper id={data?.WORK_PLAN_SCHEDULE_ID} open={open} anchorEl={anchorEl} transition>
-        {({ TransitionProps }) => (
+        <Box>
 
-          <Fade {...TransitionProps} timeout={350}>
-            <Box>
+          <Card
+            style={{ boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)' }}
+          >
+            <Box p={'10px 15px'}>
 
-              <Card
-                style={{ boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)' }}
+              <TextField
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                autoFocus
+                multiline
+                placeholder={'Write your note here and then press save.'}
+                sx={{ border: 'none', "& fieldset": { border: 'none' }, fontSize: '12px' }}
+                minRows={5}
+                InputProps={{
+                  disableUnderline: true, // <== added this
+                }}
+              />
+
+              <Box
+                sx={{
+                  textAlign: "end",
+                  margin: "5px",
+                }}
               >
-                <Box p={'10px 15px'}>
+                <IconButton
+                  onClick={handleSave}
+                >
 
-                  <TextField
-                    value={note}
-                    onChange={(e) => setNote(e.target.value)}
-                    autoFocus
-                    multiline
-                    placeholder={'Write your note here and then press save.'}
-                    sx={{ border: 'none', "& fieldset": { border: 'none' }, fontSize: '12px' }}
-                    minRows={5}
-                    InputProps={{
-                      disableUnderline: true, // <== added this
-                    }}
+                  <SaveIcon
+
+                    sx={{ marginRight: "5px", cursor: "pointer" }}
                   />
-
-                  <Box
-                    sx={{
-                      textAlign: "end",
-                      margin: "5px",
-                    }}
-                  >
-                    <IconButton
-                      onClick={handleSave}
-                    >
-
-                      <SaveIcon
-
-                        sx={{ marginRight: "5px", cursor: "pointer" }}
-                      />
-                    </IconButton>
-                    <IconButton>
-                      <CloseIcon
-                        onClick={() => setAnchorEl(false)}
-                      />
-                    </IconButton>
-                  </Box>
-                </Box>
-              </Card>
-
+                </IconButton>
+                <IconButton>
+                  <CloseIcon
+                    onClick={() => setAnchorEl(false)}
+                  />
+                </IconButton>
+              </Box>
             </Box>
+          </Card>
 
-          </Fade>
+        </Box>
 
-        )}
-      </Popper>
+
+      </Popover>
 
     </Box>
   )

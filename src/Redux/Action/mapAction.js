@@ -680,13 +680,16 @@ export const fetchVehicleFail = (value) => {
 }
 export const onFetchContainerStart = (city = undefined, page = 1, page_size = 10, type = 'All', search = '') => async (dispatch, getState) => {
   try {
-    const { containerPageData: pageData, searchType, containers, selectedDate: {
-      dateFrom, dateTo
-    } } = getState().mapReducer;
+    const { containerPageData: pageData,
+      searchMode,
+      searchValue,
+      searchType, containers, selectedDate: {
+        dateFrom, dateTo
+      } } = getState().mapReducer;
 
     const authState = getState().authReducer;
 
-
+    console.log("city_list", city)
 
     if (!!containers.length) {
 
@@ -697,7 +700,7 @@ export const onFetchContainerStart = (city = undefined, page = 1, page_size = 10
       console.log('searchType', searchType, searchType === 'All' || !pageData, pageData, finalContainerIds, containers)
       const { data } = await axios1.get(`/api/container/list_all_containers`, {
         params: {
-
+          city_list: searchMode === 'city' ? "'" + searchValue + "'" : undefined,
           container_offline: searchType && searchType.toLowerCase() === 'offline' ? '1' : undefined,
           container_online: searchType && searchType.toLowerCase() === 'online' ? '1' : undefined,
           container_collected: searchType && searchType.toLowerCase() === 'collected' ? '1' : undefined,
