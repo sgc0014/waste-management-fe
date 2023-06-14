@@ -182,8 +182,8 @@ const ContainerMarker = (props) => {
     data?.FULL_ALARM === 1
       ? "#EF0C1A"
       : data?.ACTUAL_VOLUME <= data?.EMPTY_ALARM_THRESHOLD
-      ? "#41C76D"
-      : "#FFC530";
+        ? "#41C76D"
+        : "#FFC530";
 
   console.log("data", data);
 
@@ -350,7 +350,7 @@ const ContainerMarker = (props) => {
                       fontWeight={"400"}
                     >
                       {data?.sensor_id ?? "-"}
-                      {}
+                      { }
                     </StyledTypo2>
                   </StyledTypo2>
                   <Box pt={"10px"} pb={"10px"}>
@@ -526,90 +526,90 @@ const TruckWeightMarker = (props) => {
       {(data?.id
         ? selectedTruckWeight === data?.id
         : selectedTruckWeight === data?.SENSOR_WEIGHT_ID) && (
-        <InfoWindowF
-          visible={
-            data?.id
-              ? selectedTruckWeight === data?.id
-              : selectedTruckWeight === data?.SENSOR_WEIGHT_ID
-          }
-          onCloseClick={() => {
-            handleClickTruckWeight(null);
-          }}
-          position={{ lat, lng }}
-        >
-          {
-            <Box>
-              <Box sx={{ borderBottom: (theme) => theme.palette.grey.main }}>
-                <Typography fontSize={"medium"} fontWeight={"300"}>
-                  {translate("Truck Weight")} :{" "}
-                  <Typography
-                    component={"span"}
-                    fontSize={"medium"}
-                    fontWeight={"400"}
-                    style={{ cursor: "pointer" }}
-                    color={"purple"}
-                  >
-                    {Number(data?.SENSOR_WEIGHT_ID)}
-                  </Typography>
-                </Typography>
-              </Box>
+          <InfoWindowF
+            visible={
+              data?.id
+                ? selectedTruckWeight === data?.id
+                : selectedTruckWeight === data?.SENSOR_WEIGHT_ID
+            }
+            onCloseClick={() => {
+              handleClickTruckWeight(null);
+            }}
+            position={{ lat, lng }}
+          >
+            {
               <Box>
-                <Box textAlign={"left"}>
-                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    {translate("Weight Net")} :{" "}
-                    <StyledTypo2
+                <Box sx={{ borderBottom: (theme) => theme.palette.grey.main }}>
+                  <Typography fontSize={"medium"} fontWeight={"300"}>
+                    {translate("Truck Weight")} :{" "}
+                    <Typography
                       component={"span"}
                       fontSize={"medium"}
                       fontWeight={"400"}
+                      style={{ cursor: "pointer" }}
+                      color={"purple"}
                     >
-                      {data?.WEIGHT_DATA_NET ?? "-"}
+                      {Number(data?.SENSOR_WEIGHT_ID)}
+                    </Typography>
+                  </Typography>
+                </Box>
+                <Box>
+                  <Box textAlign={"left"}>
+                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                      {translate("Weight Net")} :{" "}
+                      <StyledTypo2
+                        component={"span"}
+                        fontSize={"medium"}
+                        fontWeight={"400"}
+                      >
+                        {data?.WEIGHT_DATA_NET ?? "-"}
+                      </StyledTypo2>
                     </StyledTypo2>
-                  </StyledTypo2>
-                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    {translate("Weight Gross")}:{" "}
-                    <StyledTypo2
-                      component={"span"}
-                      fontSize={"medium"}
-                      fontWeight={"400"}
-                    >
-                      {data?.WEIGHT_DATA_GROSS ?? "-"}
+                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                      {translate("Weight Gross")}:{" "}
+                      <StyledTypo2
+                        component={"span"}
+                        fontSize={"medium"}
+                        fontWeight={"400"}
+                      >
+                        {data?.WEIGHT_DATA_GROSS ?? "-"}
+                      </StyledTypo2>
                     </StyledTypo2>
-                  </StyledTypo2>
-                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    {data?.TRUCK_UPDATE_TIMESTAMP ? "Date" : "Time"}:{" "}
-                    <StyledTypo2
-                      component={"span"}
-                      fontSize={"medium"}
-                      fontWeight={"400"}
-                    >
-                      {(data?.TRUCK_UPDATE_TIMESTAMP
-                        ? momentTz(data?.TRUCK_UPDATE_TIMESTAMP)
+                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                      {data?.TRUCK_UPDATE_TIMESTAMP ? "Date" : "Time"}:{" "}
+                      <StyledTypo2
+                        component={"span"}
+                        fontSize={"medium"}
+                        fontWeight={"400"}
+                      >
+                        {(data?.TRUCK_UPDATE_TIMESTAMP
+                          ? momentTz(data?.TRUCK_UPDATE_TIMESTAMP)
                             .tz("Israel")
                             .format("LT ddd, MMM DD")
-                        : data?.WEIGHT_DATA_TIME +
+                          : data?.WEIGHT_DATA_TIME +
                           " " +
                           momentTz(selectedTruckWeight?.TRUCK_UPDATE_TIMESTAMP)
                             .tz("Israel")
                             .format("ddd, MMM DD")) ?? "-"}
+                      </StyledTypo2>
                     </StyledTypo2>
-                  </StyledTypo2>
-                  <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    {translate("GPS ID")}:{" "}
-                    <StyledTypo2
-                      component={"span"}
-                      fontSize={"medium"}
-                      fontWeight={"400"}
-                    >
-                      {data?.TRUCK_GPS_ID ?? "-"}
-                      {}
+                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                      {translate("GPS ID")}:{" "}
+                      <StyledTypo2
+                        component={"span"}
+                        fontSize={"medium"}
+                        fontWeight={"400"}
+                      >
+                        {data?.TRUCK_GPS_ID ?? "-"}
+                        { }
+                      </StyledTypo2>
                     </StyledTypo2>
-                  </StyledTypo2>
+                  </Box>
                 </Box>
               </Box>
-            </Box>
-          }
-        </InfoWindowF>
-      )}
+            }
+          </InfoWindowF>
+        )}
     </Marker>
   );
 };
@@ -904,7 +904,7 @@ export default function Index() {
             name: el?.PLATE_ID,
             show:
               plate_event.length === 0 ||
-              plate_event.find((data) => data === el)
+                plate_event.find((data) => data === el)
                 ? true
                 : false,
           };
@@ -1042,7 +1042,7 @@ export default function Index() {
     setZoom(this.getZoom());
   }
 
-  const onClickMarker = (e) => {};
+  const onClickMarker = (e) => { };
   const authState = useSelector((state) => state.authReducer);
   const filterState = useSelector((state) => state.mapReducer);
 
@@ -1771,6 +1771,8 @@ export default function Index() {
         route={route} setShowRoute={setShowRoute}
         containerPins={containerPins}
         setShowContainerPins={setShowContainerPins}
+        setZoom={setZoom}
+
       />
 
       {isLoaded ? (

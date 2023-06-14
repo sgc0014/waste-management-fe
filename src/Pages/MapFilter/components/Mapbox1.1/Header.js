@@ -74,7 +74,9 @@ function Header({
   pins, setShowPins,
   route, setShowRoute,
   containerPins, setShowContainerPins,
-  activeMapTab, setActiveMapTab
+  activeMapTab, setActiveMapTab,
+  setZoom
+
 }) {
   const dispatch = useDispatch()
   const {
@@ -136,6 +138,7 @@ function Header({
               containerPins={containerPins}
               setShowContainerPins={setShowContainerPins}
               activeMapTab={activeMapTab} setActiveMapTab={setActiveMapTab}
+              setZoom={setZoom}
             />
             <ContainerFilter
               newVechiles={newVechiles}
@@ -149,6 +152,7 @@ function Header({
               activeMapTab={activeMapTab} setActiveMapTab={setActiveMapTab}
               containerPins={containerPins}
               setShowContainerPins={setShowContainerPins}
+              setZoom={setZoom}
 
             />
             <WorkplanFilter
@@ -160,6 +164,8 @@ function Header({
               containersList={containersList}
               setContainersList={setContainersList}
               activeMapTab={activeMapTab} setActiveMapTab={setActiveMapTab}
+              setZoom={setZoom}
+
 
             />
             <TruckWeight
@@ -167,6 +173,8 @@ function Header({
               truckWeightList={truckWeightList}
               isLoaded={isLoaded}
               activeMapTab={activeMapTab} setActiveMapTab={setActiveMapTab}
+              setZoom={setZoom}
+
 
 
             />
@@ -265,7 +273,9 @@ export const MapFilter = ({
   pins, setShowPins,
   route, setShowRoute,
   containerPins, setShowContainerPins,
-  setActiveMapTab, activeMapTab
+  setActiveMapTab, activeMapTab,
+  setZoom={setZoom}
+
 }) => {
   const dispatch = useDispatch()
   const {

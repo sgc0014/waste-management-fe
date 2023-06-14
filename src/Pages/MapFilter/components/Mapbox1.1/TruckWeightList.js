@@ -13,6 +13,7 @@ import offlineDump from '../../../../assets/images/offlineDump.svg';
 import dumpTruck from '../../../../assets/images/dumpTruck.svg';
 import FilterHeader from './FilterHeader';
 import FilterCalendar from './FilterCalendar';
+import { translate } from '@/helpers/common';
 
 const OfflineTruck = () => {
   return (

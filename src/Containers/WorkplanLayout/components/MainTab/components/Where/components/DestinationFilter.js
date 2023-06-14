@@ -158,7 +158,7 @@ function DestinationFilter({
           type: selectedWorkplan.start_time_type ?? 'am',
 
         },
-        "repeat": selectedWorkplan?.repeat ?? translate('daily'),
+        "repeat": selectedWorkplan?.repeat ?? ('daily'),
         "period": selectedWorkplan?.period ?? 3,
         "day_week_month": finalDayWeekMonth ?? [],
         "containers_quote": (selectedWorkplan?.containers_quote ? Number(selectedWorkplan?.containers_quote) : 0) ?? 0,
