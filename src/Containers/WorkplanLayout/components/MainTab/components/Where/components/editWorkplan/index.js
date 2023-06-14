@@ -90,9 +90,9 @@ function EditWorkplan({
       const finalDayWeekMonth =
         selectedWorkplan?.day_week_month &&
           !!selectedWorkplan?.day_week_month.length
-          ? JSON.parse(selectedWorkplan?.day_week_month).map((el) => {
+          ? selectedWorkplan?.day_week_month.map((el) => {
             // "'Sunday'" => 'Sunday'
-            return el.replace(/^'|'$/g, "");
+            return el
           })
           : [];
       dispatch(
@@ -449,17 +449,18 @@ function EditWorkplan({
                 value={
                   selectedWorkplan?.last_schedule_date
                     ?
-                    moment(selectedWorkplan?.last_schedule_date).format("D MMM YYYY LT")
+                    momentTz(selectedWorkplan?.last_schedule_date).tz("Israel").format("D MMM YYYY LT")
 
                     : "-"
                 }
               />
+              {console.log('Next Execution', moment(selectedWorkplan?.next_schedule_date).format("D MMM YYYY LT"), selectedWorkplan?.next_schedule_date)}
               <RowData
                 title={"Next Execution:"}
                 img={nextExec}
                 value={
                   selectedWorkplan?.next_schedule_date
-                    ? moment(selectedWorkplan?.next_schedule_date).format("D MMM YYYY LT")
+                    ? momentTz(selectedWorkplan?.next_schedule_date).tz("Israel").format("D MMM YYYY LT")
                     : "-"
                 }
               />

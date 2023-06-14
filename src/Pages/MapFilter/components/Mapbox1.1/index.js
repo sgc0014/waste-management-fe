@@ -1776,8 +1776,8 @@ export default function Index() {
         truckWeightList={truckWeightlist}
         pins={pins} setShowPins={setShowPins}
         route={route} setShowRoute={setShowRoute}
-        containerPins
-        setShowContainerPins
+        containerPins={containerPins}
+        setShowContainerPins={setShowContainerPins}
       />
 
       {isLoaded ? (
@@ -1894,7 +1894,7 @@ export default function Index() {
               )}
               {containersList &&
                 containersList
-                  ?.filter((el) => el?.show && containerPins)
+                  ?.filter((el) => el?.show)
                   .map((mark) => {
                     return (
                       <ContainerMarker
@@ -1957,7 +1957,7 @@ export default function Index() {
               >
                 {/* Child components, such as markers, info windows, etc. */}
                 {(clusterer) =>
-                  (activeMapTab === null || activeMapTab === 'container' || activeMapTab === 'mapFilter') &&
+                  (activeMapTab === null || activeMapTab === 'container' || activeMapTab === 'mapFilter') && containerPins &&
                   containersList &&
                   containersList
                     ?.filter((el) => el?.show)

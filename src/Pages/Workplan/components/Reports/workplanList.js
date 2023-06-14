@@ -24,7 +24,7 @@ import {
   IconButton,
   ClickAwayListener,
 } from "@mui/material";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import ShareIcon from "@mui/icons-material/Share";
 import { useDispatch, useSelector } from "react-redux";
 import moment from "moment";
@@ -32,6 +32,7 @@ import {
   compareWorkplan,
   onGetDetailedWorkplan,
   onGetSummaryWorkplan,
+  onSaveNote,
   setWorkplanAllFilter,
 } from "../../../../Redux/Action/workplanAction";
 
@@ -242,7 +243,7 @@ function WorkpanReportList({ setWorkplanMode }) {
                     <StyledTypo1>
                       {" "}
                       {moment(data?.EXECUTION_DATE).format("MMM DD YYYY, LT") ??
-                        "June 21 2023, 5:45PM"}
+                        "-"}
                     </StyledTypo1>
                   </TableCell>
                   <TableCell>
@@ -289,7 +290,7 @@ function WorkpanReportList({ setWorkplanMode }) {
                     </StyledTypo1>
                   </TableCell>
                   <TableCell>
-                    <AddNote setAnchorEl={setAnchorEl} id={id} handleClick={handleClick} open={open} anchorEl={anchorEl} />
+                    <AddNote data={data} setAnchorEl={setAnchorEl} id={id} handleClick={handleClick} open={open} anchorEl={anchorEl} />
                   </TableCell>
                   <TableCell>
                     {" "}
@@ -355,21 +356,38 @@ function WorkpanReportList({ setWorkplanMode }) {
   );
 }
 
-const AddNote = ({ setAnchorEl, id, handleClick, open, anchorEl }) => {
+const AddNote = ({ setAnchorEl, id, handleClick, open, anchorEl, data }) => {
+  const dispatch = useDispatch()
+  const [note, setNote] = useState('')
+
+  useEffect(() => {
+    if (data?.NOTES && !!data?.NOTES.length) {
+      setNote(data?.NOTES)
+    } else {
+      setNote("")
+    }
+  }, [data])
+
+
   const handleAway = (e) => {
-    if (e && ((e.target && e.target.id === 'report') || e.target.localName === 'body')) {
+    if (e && ((e.target && e.target.id === 'note') || e.target.localName === 'body')) {
 
       return
     }
     setAnchorEl(null)
   }
+
+  const handleSave = () => {
+    dispatch(onSaveNote({ executedData: data, note }))
+  }
   return (
-    <StyledTypo1
+    <Box
       sx={{ color: (theme) => theme.palette.success.main }}
+      key={data?.WORK_PLAN_SCHEDULE_ID}
     >
       <button
-        aria-describedby={id}
         type="button"
+        id="note"
         onClick={handleClick}
         style={{
           padding: ".7rem 1rem",
@@ -385,7 +403,8 @@ const AddNote = ({ setAnchorEl, id, handleClick, open, anchorEl }) => {
         }}
       >
         <>
-          <span>Add Note</span>{" "}
+          {console.log('executedData', data, data?.NOTES && !!data?.NOTES.length)}
+          <span>{data?.NOTES && !!data?.NOTES.length ? 'See Note' : 'Add Note'}</span>{" "}
           <EditIcon sx={{ fontSize: "18px" }} />
         </>
 
@@ -397,57 +416,65 @@ const AddNote = ({ setAnchorEl, id, handleClick, open, anchorEl }) => {
 
 
       </button>
-      <Popper id={id} open={open} anchorEl={anchorEl} transition>
-        {({ TransitionProps }) => (
+      <ClickAwayListener onClickAway={handleAway}>
 
-          <Fade {...TransitionProps} timeout={350}>
-            <Box>
+        <Popper id={data?.WORK_PLAN_SCHEDULE_ID} open={open} anchorEl={anchorEl} transition>
+          {({ TransitionProps }) => (
 
-              <Card
-                style={{ boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)' }}
-              >
-                <Box p={'10px 15px'}>
+            <Fade {...TransitionProps} timeout={350}>
+              <Box>
 
-                  <TextField
-                    autoFocus
-                    multiline
-                    placeholder={'Write your note here and then press save.'}
-                    sx={{ border: 'none', "& fieldset": { border: 'none' }, fontSize: '12px' }}
-                    minRows={5}
-                    InputProps={{
-                      disableUnderline: true, // <== added this
-                    }}
-                  />
+                <Card
+                  style={{ boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)' }}
+                >
+                  <Box p={'10px 15px'}>
 
-                  <Box
-                    sx={{
-                      textAlign: "end",
-                      margin: "5px",
-                    }}
-                  >
-                    <IconButton>
+                    <TextField
+                      value={note}
+                      onChange={(e) => setNote(e.target.value)}
+                      autoFocus
+                      multiline
+                      placeholder={'Write your note here and then press save.'}
+                      sx={{ border: 'none', "& fieldset": { border: 'none' }, fontSize: '12px' }}
+                      minRows={5}
+                      InputProps={{
+                        disableUnderline: true, // <== added this
+                      }}
+                    />
 
-                      <SaveIcon
+                    <Box
+                      sx={{
+                        textAlign: "end",
+                        margin: "5px",
+                      }}
+                    >
+                      <IconButton
+                        onClick={handleSave}
+                      >
 
-                        sx={{ marginRight: "5px", cursor: "pointer" }}
-                      />
-                    </IconButton>
-                    <IconButton>
-                      <CloseIcon
-                        onClick={() => setAnchorEl(false)}
-                      />
-                    </IconButton>
+                        <SaveIcon
+
+                          sx={{ marginRight: "5px", cursor: "pointer" }}
+                        />
+                      </IconButton>
+                      <IconButton>
+                        <CloseIcon
+                          onClick={() => setAnchorEl(false)}
+                        />
+                      </IconButton>
+                    </Box>
                   </Box>
-                </Box>
-              </Card>
+                </Card>
 
-            </Box>
+              </Box>
 
-          </Fade>
+            </Fade>
 
-        )}
-      </Popper>
-    </StyledTypo1>
+          )}
+        </Popper>
+      </ClickAwayListener>
+
+    </Box>
   )
 }
 

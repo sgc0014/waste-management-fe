@@ -131,8 +131,8 @@ function Header({
               truckWeightList={truckWeightList}
               pins={pins} setShowPins={setShowPins}
               route={route} setShowRoute={setShowRoute}
-              containerPins
-              setShowContainerPins
+              containerPins={containerPins}
+              setShowContainerPins={setShowContainerPins}
               activeMapTab={activeMapTab} setActiveMapTab={setActiveMapTab}
             />
             <ContainerFilter
@@ -145,6 +145,8 @@ function Header({
               containersList={containersList}
               setContainersList={setContainersList}
               activeMapTab={activeMapTab} setActiveMapTab={setActiveMapTab}
+              containerPins={containerPins}
+              setShowContainerPins={setShowContainerPins}
 
             />
             <WorkplanFilter
@@ -710,8 +712,8 @@ export const MapFilter = ({
                   <ContainerRoute
                     containersList={containersList}
                     setContainersList={setContainersList}
-                    containerPins
-                    setShowContainerPins
+                    containerPins={containerPins}
+                    setShowContainerPins={setShowContainerPins}
                   />
                 </TabPanel>
                 <TabPanel value={value} index={3}>
@@ -842,7 +844,8 @@ export const ContainerFilter = ({
   handleCitySearchClick,
   containersList,
   setContainersList,
-  activeMapTab, setActiveMapTab
+  activeMapTab, setActiveMapTab,
+  setShowContainerPins
 }) => {
   const dispatch = useDispatch()
   const {
@@ -867,6 +870,7 @@ export const ContainerFilter = ({
   const handleClick = event => {
     setActiveMapTab(!open ? 'container' : null)
     setOpen(prev => !prev)
+    setShowContainerPins(true)
   }
 
   const handleChange = (value, city = false) => {

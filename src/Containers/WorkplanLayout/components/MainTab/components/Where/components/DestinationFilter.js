@@ -138,9 +138,9 @@ function DestinationFilter({
     if (selectedWorkplan) {
 
       const finalDayWeekMonth = selectedWorkplan?.day_week_month && !!selectedWorkplan?.day_week_month.length ?
-        JSON.parse(selectedWorkplan?.day_week_month).map(el => {
+        (selectedWorkplan?.day_week_month).map(el => {
           // "'Sunday'" => 'Sunday'
-          return el.replace(/^'|'$/g, "");
+          return el
 
         }) : []
       dispatch(setWorkplanAllFilter({
