@@ -74,8 +74,8 @@ function FilterHeader({ handleFilter }) {
         >
           <MenuItem value={'country'}> <Typography fontSize={'small'}>{translate('Country')}</Typography></MenuItem>
           <MenuItem value={'city'}> <Typography fontSize={'small'}>{translate('City')}</Typography></MenuItem>
-          <MenuItem value={'zone'}> <Typography fontSize={'small'}>{translate('Zone')}</Typography></MenuItem>
-          <MenuItem value={'location'}> <Typography fontSize={'small'}>{translate('Location')}</Typography></MenuItem>
+          {/* <MenuItem value={'zone'}> <Typography fontSize={'small'}>{translate('Zone')}</Typography></MenuItem>
+          <MenuItem value={'location'}> <Typography fontSize={'small'}>{translate('Location')}</Typography></MenuItem> */}
         </Select>
 
         <Autocomplete

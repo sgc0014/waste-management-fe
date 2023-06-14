@@ -140,13 +140,13 @@ const TruckWeightListTable = ({ data, city, page, total, type, search, setSearch
           }}
 
         />
-        <FormGroup>
+        {/* <FormGroup>
           <FormControlLabel control={<CustomCheckbox checked={type === 'All'} onChange={() => { handleChangeType('All') }} />} label={
             <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }} >ALL</Typography>
 
           } />
-        </FormGroup>
-        <Box display={'flex'} alignItems={'center'} justifyContent={'space-around'}>
+        </FormGroup> */}
+        {/* <Box display={'flex'} alignItems={'center'} justifyContent={'space-around'}>
 
           {workplanType.map(data => (
             <FormGroup>
@@ -159,12 +159,10 @@ const TruckWeightListTable = ({ data, city, page, total, type, search, setSearch
               }} />} label={
                 <Box display={'flex'} alignItems={'center'} gap={'5px'} >
 
-                  {/* <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '10px', color: data?.color }} >{data?.label}
-                  </Typography> */}
+                
                   <Box display={'flex'} alignItems={'center'} gap={'10px'}>
                     {data?.value === 'online' ? < OnlineTruck /> : <OfflineTruck />
                     }
-                    {/* <Typography fontSize={'small'} >{data?.label ?? ''}</Typography> */}
                     <Typography color={'grey.main'} fontSize={'small'} >{(data?.value === 'online' ? translate('ONLINE') : translate('OFFLINE')) ?? translate('OFFLINE')}</Typography>
                   </Box>
 
@@ -174,7 +172,7 @@ const TruckWeightListTable = ({ data, city, page, total, type, search, setSearch
             </FormGroup>
 
           ))}
-        </Box>
+        </Box> */}
 
       </Box>
       <Box maxHeight={'700px'} sx={{ overflowX: 'auto', mt: '10px' }}>

@@ -111,14 +111,14 @@ function VehicleRoute({ newVechiles, setPickDate,
             </Box>
           </Grid>
 
-          <Grid item xs={3}>
+          {/* <Grid item xs={3}>
             <Typography fontSize={'10px'} color={'grey.main'} >{translate('Total time Planned')}</Typography>
 
           </Grid>
           <Grid item xs={3}>
             <Typography fontSize={'10px'} color={'grey.main'} >{translate('Total time worked')}</Typography>
 
-          </Grid>
+          </Grid> */}
           <Box pt={'10px'} maxHeight={'450px'} overflow={'auto'}>
             <Grid container spacing={1}>
               {vechilesList && vechilesList?.map(data => (
@@ -135,12 +135,12 @@ function VehicleRoute({ newVechiles, setPickDate,
                       </Box>
                     </Box>
                   </Grid>
-                  <Grid item xs={3}>
+                  {/* <Grid item xs={3}>
                     <Typography fontSize={'small'} >08:56</Typography>
                   </Grid>
                   <Grid item xs={3}>
                     <Typography fontSize={'small'} >09:56</Typography>
-                  </Grid>
+                  </Grid> */}
                 </>
               ))}
 
