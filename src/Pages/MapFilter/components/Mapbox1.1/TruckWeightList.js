@@ -82,6 +82,7 @@ const TruckWeightListTable = ({ data, city, page, total, type, search, setSearch
   const { selectedTruckWeight } = useSelector(state => state.mapReducer)
 
   const [openDialog, setOpenDialog] = React.useState(false);
+  const [searchWord, setSearchWord] = React.useState('');
 
 
   const isOnline = (data) => (!!data?.latitude);
@@ -108,10 +109,10 @@ const TruckWeightListTable = ({ data, city, page, total, type, search, setSearch
   }
 
   const handleSearch = (value) => {
-    dispatch(setAllFilter({ workplanSearchValue: value }))
+    // dispatch(setAllFilter({ workplanSearchValue: value }))
 
-    dispatch(onFetchWorkplanStart(city, page, 10, type, value))
-
+    // dispatch(onFetchWorkplanStart(city, page, 10, type, value))
+    setSearchWord(value)
 
   }
 
@@ -120,13 +121,13 @@ const TruckWeightListTable = ({ data, city, page, total, type, search, setSearch
     <Box>
       {/* <Detail openDialog={openDialog} setOpenDialog={setOpenDialog} noBtn={true} /> */}
       <TruckDetail openDialog={openDialog} setOpenDialog={setOpenDialog} noBtn={true} />
-      <Box display={'flex'} alignItems={'center'} justifyContent={'space-around'} pt={'30px'} >
+      <Box display={'flex'} alignItems={'center'} justifyContent={'start'} pt={'30px'} >
         <TextField
           sx={{
-            maxWidth: "160px", mr: '10px',
+            maxWidth: "220px", mr: '10px',
 
           }}
-          value={search}
+          value={searchWord}
           onChange={(e) => handleSearch(e.target
             .value)}
           variant="outlined"
