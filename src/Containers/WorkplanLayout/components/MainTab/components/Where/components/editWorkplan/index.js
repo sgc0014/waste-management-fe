@@ -309,7 +309,7 @@ function EditWorkplan({
         <img src={img ?? StarSvg} alt={"logo"} />
 
         <Box display={"flex"} flexWrap={"wrap"} alignItems="center" gap={"4px"}>
-          <Typography2 fontSize={"14px"}>{title}</Typography2>
+          <Typography2 fontSize={"14px"}>{translate(title)}</Typography2>
           <Typography2 sx={{ fontWeight: 500 }}>{value ?? "-"}</Typography2>
         </Box>
       </Box>
@@ -324,7 +324,7 @@ function EditWorkplan({
               return `${el?.first_name} ${el?.last_name}`;
             })
             .join(", ")
-        : "Not Assigned currently.";
+        : translate("Not Assigned currently");
     }
     return vehicles && vehicles.length
       ? vehicles
@@ -332,17 +332,17 @@ function EditWorkplan({
             return `${el?.licence_plate ?? el}`;
           })
           .join(", ")
-      : "Not Assigned currently.";
+      : translate("Not Assigned currently");
   };
   const getActive = () => {
     if (is_active === "driver") {
       return driver && !!driver.length
         ? `${driver?.first_name} ${driver?.last_name}`
-        : "No active driver/vehicle";
+        : translate("No active driver/vehicle");
     }
     return vehicle && !!vehicle.length
       ? `${vehicle?.licence_plate}`
-      : "No active driver/vehicle";
+      : translate("No active driver/vehicle");
   };
   return (
     <>
@@ -384,34 +384,34 @@ function EditWorkplan({
             <Box>
               {!!selectedCity.length && (
                 <RowData
-                  title={translate("City")}
+                  title={"City"}
                   value={selectedCity.join(",")}
                   img={marker}
                 />
               )}
               {!!selectedZone.length && (
                 <RowData
-                  title={translate("Zone")}
+                  title={"Zone"}
                   value={selectedZone.join(",")}
                   img={marker}
                 />
               )}
               {!!selectedLocation.length && (
                 <RowData
-                  title={translate("Location")}
+                  title={"Location"}
                   value={selectedLocation.join(",")}
                   img={marker}
                 />
               )}
               {!!selectedDumpingStation.length && (
                 <RowData
-                  title={translate("Dumping Station")}
+                  title={"Dumping Station"}
                   value={selectedDumpingStation.join(",")}
                   img={marker}
                 />
               )}
               <RowData
-                title={translate("Status:")}
+                title={"Status"}
                 img={nextExec}
                 value={
                   selectedWorkplan?.status
@@ -420,7 +420,7 @@ function EditWorkplan({
                 }
               />
               <RowData
-                title={translate("Start Date")}
+                title={"Start Date"}
                 img={start}
                 value={
                   selectedWorkplan?.start_date ?? start_date
@@ -431,17 +431,17 @@ function EditWorkplan({
                 }
               />
               <RowData
-                title={translate("Assigned to")}
+                title={"Assigned to"}
                 value={getAssignedTo()}
                 img={assign}
               />
               <RowData
-                title={translate("Active")}
+                title={"Active"}
                 value={getActive()}
                 img={activeImg}
               />
               <RowData
-                title={translate("Created By")}
+                title={"Created By"}
                 img={user}
                 value={
                   selectedWorkplan?.created_by
@@ -450,7 +450,7 @@ function EditWorkplan({
                 }
               />
               <RowData
-                title={translate("Last Execution:")}
+                title={"Last Execution"}
                 img={lastExec}
                 value={
                   selectedWorkplan?.last_schedule_date
@@ -461,7 +461,7 @@ function EditWorkplan({
                 }
               />
               <RowData
-                title={translate("Next Execution:")}
+                title={"Next Execution"}
                 img={nextExec}
                 value={
                   selectedWorkplan?.next_schedule_date
@@ -1191,7 +1191,7 @@ export const What = () => {
           </Box>
         </Box>
         <Box mt={"21px"}>
-          <Typography variant="subtitle2">{translate('Logic')}</Typography>
+          <Typography variant="subtitle2">{translate('LOGIC')}</Typography>
           <Box mt={"21px"}>
             <Box
               display={"flex"}

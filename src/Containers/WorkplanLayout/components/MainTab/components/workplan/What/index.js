@@ -201,16 +201,16 @@ function What({
             onChange={handleChange}
             whatSection={true}
           >
-            <StyledTab whatSection={true} label={translate('Source')} />
-            <StyledTab whatSection={true} label={translate('Target')} />
+            <StyledTab whatSection={true} label='Source' />
+            <StyledTab whatSection={true} label='Target' />
             {type === 'container' &&
 
-              <StyledTab whatSection={true} label={translate('Threshold')} />
+              <StyledTab whatSection={true} label='Threshold' />
 
             }
             {type === 'container' &&
 
-              <StyledTab whatSection={true} label={"Logic"} />
+              <StyledTab whatSection={true} label='Logic' />
             }
           </StyledTabs>
           <Box pt={'30px'}>

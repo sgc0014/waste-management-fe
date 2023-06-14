@@ -2,6 +2,7 @@ import { Button, ClickAwayListener, Grow, Paper, Popover, Popper } from '@mui/ma
 import { Box } from '@mui/system'
 import React from 'react'
 import Calendar from '../Containers/WorkplanLayout/components/MainTab/components/workplan/When/Calendar';
+import { translate } from '@/helpers/common';
 
 function CalendarComponent({ }) {
 
@@ -26,7 +27,7 @@ function CalendarComponent({ }) {
 
   return (
     <div>
-      <Button id="calendar" onClick={handleClick} variant='contained' color={'secondary'} >Set again</Button>
+      <Button id="calendar" onClick={handleClick} variant='contained' color={'secondary'} >{translate("Set Again")}</Button>
 
       <ClickAwayListener onClickAway={handleClose}>
 
