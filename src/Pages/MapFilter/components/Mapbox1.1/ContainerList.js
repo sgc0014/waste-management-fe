@@ -152,7 +152,8 @@ export const VehicleCollapse = ({ data, city, page, total, type, setType, search
               <Box display={'flex'} gap={'2px'} alignItems={'center'}>
                 <img src={offlineContainer} alt="logo-img" />
                 <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '10px' }} >
-                  OFFLINE</Typography>
+                {translate('OFFLINE')}</Typography>
+                
               </Box>
             } />
           </FormGroup>

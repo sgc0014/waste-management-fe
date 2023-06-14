@@ -1,5 +1,4 @@
 {
-
   "Map": "מפה",
   ":City": "עיר",
   ":Zones": "אזורים",
@@ -52,11 +51,11 @@
   "Preview Workplan": "פרטי תוכנית עבודה",
   "Start Date": "תאריך התחלה",
   "Assigned to": "משוייך אל",
-  "Not Assigend currently": "לא משוייך כרגע",
+  "Not Assigned currently": "לא משוייך כרגע",
   "No active driver/vehicle": "אין נהג.רכב פעילים",
   "Created By": "נוצר על ידי",
-  "Last Exection": "תאריך הרצה קודם",
-  "Next Exection": "תאריך הרצה הבאה",
+  "Last Execution": "תאריך הרצה קודם",
+  "Next Execution": "תאריך הרצה הבאה",
 
   "Dumping Station": "נקודת שפיכה",
   "DESELECT ALL": "הסר בחירה מהכל",
@@ -138,7 +137,7 @@
   "Temperature": "טמפרטורה",
   "No data to display": "אין מידע להציג",
   "Export as": "יצא כ-",
-    "WORKPLAN NAME": "שם תוכנית עבודה",
+  "WORKPLAN NAME": "שם תוכנית עבודה",
   "EXECUTION DATE": "תאריך ביצוע",
   "SCHEDULED DATE": "תאריך הרצה",
   "ASSIGNED TO": "משוייך אל",

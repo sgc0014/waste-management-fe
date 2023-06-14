@@ -47,7 +47,7 @@ function Header({
       <Grid container item xs={8} sx={{ mt: '14px' }}>
         <Grid item xs={3} alignItems={'center'}>
           <Typography variant="body2" color="grey.main">
-            Workplan:
+            {translate('Workplan')}:
             <Typography variant="body2" color={'grey3.main'} component={'span'}>
               {' '}
               {selectedWorkplan?.name ?? ''} {'|'}
@@ -56,7 +56,7 @@ function Header({
         </Grid>
         <Grid item xs={3} alignItems={'center'}>
           <Typography variant="body2" color="grey.main">
-            Assigned to:
+            {translate('Assigned to')}:
             <Typography variant="body2" color={'grey3.main'} component={'span'}>
               {' '}
 

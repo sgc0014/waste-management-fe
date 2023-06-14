@@ -138,7 +138,7 @@ function EditWorkplan({ onClose }) {
               selectedWorkplan.start_time?.split("T")[1]?.split(":")[1] ?? "00",
             type: selectedWorkplan.start_time_type ?? "am",
           },
-          repeat: selectedWorkplan?.repeat ?? "daily",
+          repeat: selectedWorkplan?.repeat ?? translate("daily"),
           period: selectedWorkplan?.period ?? 3,
           day_week_month: finalDayWeekMonth ?? [],
           containers_quote:
@@ -245,7 +245,7 @@ function EditWorkplan({ onClose }) {
             selectedWorkplan.start_time?.split("T")[1]?.split(":")[1] ?? "00",
           type: selectedWorkplan.start_time_type ?? "am",
         },
-        repeat: selectedWorkplan?.repeat ?? "daily",
+        repeat: selectedWorkplan?.repeat ?? translate("daily"),
         period: selectedWorkplan?.period ?? 3,
         day_week_month: finalDayWeekMonth ?? ["Sunday"],
         containers_quote:
@@ -349,7 +349,7 @@ function EditWorkplan({ onClose }) {
               return `${el?.first_name} ${el?.last_name}`;
             })
             .join(", ")
-        : "Not Assigned currently.";
+        : translate("Not Assigned currently");
     }
     return selectedWorkplan && selectedWorkplan.vehicles
       ? selectedWorkplan.vehicles
@@ -357,17 +357,17 @@ function EditWorkplan({ onClose }) {
             return `${el?.licence_plate}`;
           })
           .join(", ")
-      : "Not Assigned currently.";
+      : translate('Not Assigned currently');
   };
   const getActive = () => {
     if (selectedWorkplan?.is_active === "driver") {
       return selectedWorkplan && selectedWorkplan.driver
         ? `${selectedWorkplan.driver?.first_name} ${selectedWorkplan.driver?.last_name}`
-        : "No active driver/vehicle";
+        : translate("No active driver/vehicle");
     }
     return selectedWorkplan && selectedWorkplan.vehicle
       ? `${selectedWorkplan.vehicle?.licence_plate}`
-      : "No active driver/vehicle";
+      : translate("No active driver/vehicle");
   };
   return (
     <>
@@ -474,7 +474,7 @@ function EditWorkplan({ onClose }) {
                 }
               />
               <RowData
-                title={"Last Execution:"}
+                title={"Last Execution"}
                 img={lastExec}
                 value={
                   selectedWorkplan?.last_schedule_date
@@ -485,7 +485,7 @@ function EditWorkplan({ onClose }) {
                 }
               />
               <RowData
-                title={"Next Execution:"}
+                title={"Next Execution"}
                 img={nextExec}
                 value={
                   selectedWorkplan?.next_schedule_date
@@ -1108,7 +1108,7 @@ export const What = () => {
         </Box>
         <Box>
           <Box mt={"21px"}>
-            <Typography variant="subtitle2">Threshold</Typography>
+            <Typography variant="subtitle2">{translate('THRESHOLD')}</Typography>
 
             <CustomSelect
               nestedOptions
@@ -1125,7 +1125,7 @@ export const What = () => {
           </Box>
         </Box>
         <Box mt={"21px"}>
-          <Typography variant="subtitle2">Logic</Typography>
+          <Typography variant="subtitle2">{translate("LOGIC")}</Typography>
           <Box mt={"10px"}>
             <Box
               display={"flex"}
@@ -1139,7 +1139,7 @@ export const What = () => {
               borderRadius={"7px"}
             >
               <Typography>
-                <span>Best Route:</span>
+                <span>{translate("Best Route:")}</span>
                 <Typography
                   component={"span"}
                   variant="subtitle2"

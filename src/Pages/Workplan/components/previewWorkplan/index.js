@@ -240,10 +240,10 @@ export const When = () => {
           <Box>
             Every {period}{" "}
             {repeat === "daily"
-              ? "Days"
+              ? translate("Days")
               : repeat === "weekly"
-              ? "Weeks"
-              : "Months"}
+              ? translate("Weeks")
+              : translate("Months")}
           </Box>
           <Box>
             <CalendarComponent />
@@ -587,7 +587,7 @@ export const What = () => {
                       );
                     }}
                   >
-                    Reset
+                    {translate('Reset')}
                   </Button>
                 </Box>
               </Box>
@@ -664,7 +664,7 @@ export const What = () => {
                       );
                     }}
                   >
-                    Reset
+                    {translate('Reset')}
                   </Button>
                 </Box>
               </Box>
@@ -673,7 +673,7 @@ export const What = () => {
         )}
       </Box>
       <Box>
-        <Typography variant="subtitle2">Threshold</Typography>
+        <Typography variant="subtitle2">{translate("THRESHOLD")}</Typography>
 
         <CustomSelect
           nestedOptions
@@ -688,7 +688,7 @@ export const What = () => {
       </Box>
 
       <Box>
-        <Typography variant="subtitle2">Logic</Typography>
+        <Typography variant="subtitle2">{translate("LOGIC")}</Typography>
         <Box mt={"10px"}>
           <Box
             display={"flex"}
@@ -700,7 +700,7 @@ export const What = () => {
             borderRadius={"7px"}
           >
             <Typography>
-              <span>Best Route:</span>
+              <span>{translate("Best Route:")}</span>
               <Typography
                 component={"span"}
                 variant="subtitle2"

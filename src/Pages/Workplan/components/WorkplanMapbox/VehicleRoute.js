@@ -86,7 +86,7 @@ function VehicleRoute({ newVechiles, setPickDate,
 
           </Grid>
           <Grid item xs={3}>
-            <Typography fontSize={'small'} color={'grey.main'} >{translate('Total time Worked')}</Typography>
+            <Typography fontSize={'small'} color={'grey.main'} >{translate('Total time worked')}</Typography>
 
           </Grid>
           <Box pt={'10px'} maxHeight={'450px'} overflow={'auto'}>
