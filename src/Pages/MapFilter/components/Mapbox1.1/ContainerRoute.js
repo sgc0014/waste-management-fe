@@ -18,6 +18,7 @@ import CustomCheckbox from '@/Components/CustomCheckbox'
 
 import offlineContainer from '../../../../assets/images/offlineContainer.svg';
 import onlineContainer from '../../../../assets/images/onlineContainer.svg';
+import { translate } from '@/helpers/common'
 
 
 
@@ -134,18 +135,16 @@ function VehicleRoute({ newVechiles, setPickDate,
               <FormGroup style={{ transform: 'translateY(-8px) translateX(13px)' }}>
                 <FormControlLabel control={<Checkbox size='small' color={'success'} checked={selectAll} onChange={() => setSelectAll(prev => !prev)} />} />
               </FormGroup>
-              <Typography fontSize={'13px'}>Container Route Duration</Typography>
+              <Typography fontSize={'13px'}>{translate('Container Router Duration')}</Typography>
             </Box>
           </Grid>
 
           <Grid item xs={2}>
-            <Typography fontSize={'10px'} color={'grey.main'} >Total time
-              Planned</Typography>
+            <Typography fontSize={'10px'} color={'grey.main'} >{translate('Total time Planned')}</Typography>
 
           </Grid>
           <Grid item xs={2}>
-            <Typography fontSize={'10px'} color={'grey.main'} >Total time
-              worked</Typography>
+            <Typography fontSize={'10px'} color={'grey.main'} >{translate('Total time Worked')}</Typography>
 
           </Grid>
           <Box pt={'10px'} maxHeight={'450px'} overflow={'auto'}>

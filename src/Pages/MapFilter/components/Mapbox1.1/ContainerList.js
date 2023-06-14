@@ -12,6 +12,7 @@ import onlineContainer from '../../../../assets/images/onlineContainer.svg';
 import FilterHeader from './FilterHeader';
 import FilterCalendar from './FilterCalendar';
 import CustomSwitch from '@/Pages/Reports/components/CustomSwitch';
+import { translate } from '@/helpers/common';
 
 
 export default function VehicleList({
@@ -47,7 +48,7 @@ export default function VehicleList({
         p={'10px'}
         mb={'10px'}
       >
-        <Typography fontSize={'14px'}>Containers List</Typography>
+        <Typography fontSize={'14px'}>{translate('Containers List')}</Typography>
 
       </Box>
       <Divider />
