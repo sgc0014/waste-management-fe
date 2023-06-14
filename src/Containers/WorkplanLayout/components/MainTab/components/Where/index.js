@@ -133,7 +133,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
         type: selectedWorkplan.start_time_type ?? 'am',
 
       },
-      "repeat": selectedWorkplan?.repeat ?? translate('daily'),
+      "repeat": selectedWorkplan?.repeat ?? ('daily'),
       "period": selectedWorkplan?.period ?? 3,
       "day_week_month": finalDayWeekMonth ?? ['Sunday'],
       "containers_quote": (selectedWorkplan?.containers_quote ? Number(selectedWorkplan?.containers_quote) : 0) ?? 0,
@@ -194,7 +194,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
               <Typography2 color="black">
                 {inWords(selectedCity.length)} ({selectedCity.length}){translate('City')},{' '}
                 {inWords(selectedZone.length)} ({selectedZone.length}) {translate('Zone')},{' '}
-            
+
                 {inWords(selectedLocation.length)} ({selectedLocation.length})
 
                 {translate("Location")}
