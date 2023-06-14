@@ -20,6 +20,7 @@ import Execute from '../../../../../../Components/Execute'
 import { toast } from 'react-toastify';
 import { FavoriteBorder, FavoriteOutlined } from '@mui/icons-material';
 import moment from 'moment';
+import { translate } from '@/helpers/common';
 
 
 const Typography = styled(MuiTypography, {
@@ -132,7 +133,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
         type: selectedWorkplan.start_time_type ?? 'am',
 
       },
-      "repeat": selectedWorkplan?.repeat ?? 'daily',
+      "repeat": selectedWorkplan?.repeat ?? ('daily'),
       "period": selectedWorkplan?.period ?? 3,
       "day_week_month": finalDayWeekMonth ?? ['Sunday'],
       "containers_quote": (selectedWorkplan?.containers_quote ? Number(selectedWorkplan?.containers_quote) : 0) ?? 0,
@@ -176,7 +177,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
             sx={{}}
             className={styles.box}
           >
-            <Typography color="black">Where</Typography>
+            <Typography color="black">{translate("Where")}</Typography>
           </Box>
         ) : (
           <Box
@@ -188,16 +189,18 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
               [styles.active]: activeTab === ('where')
             })}
           >
-            <Typography1 color="black">Destination</Typography1>
+            <Typography1 color="black">{translate("Destination")}</Typography1>
             {activeTab === 'where' ? (
               <Typography2 color="black">
-                {inWords(selectedCity.length)} ({selectedCity.length}) City,{' '}
-                {inWords(selectedZone.length)} ({selectedZone.length}) Zone,{' '}
+                {inWords(selectedCity.length)} ({selectedCity.length}){translate('City')},{' '}
+                {inWords(selectedZone.length)} ({selectedZone.length}) {translate('Zone')},{' '}
+
                 {inWords(selectedLocation.length)} ({selectedLocation.length})
-                Location
+
+                {translate("Location")}
               </Typography2>
             ) : (
-              <Typography1 color="black">{'Search Destination'}</Typography1>
+              <Typography1 color="black">{translate('Search Destination')}</Typography1>
             )}
           </Box>
         )}
@@ -239,7 +242,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
                 color={'inherit'}
               >
                 <Typography1>
-                  Cancel
+                  {translate("Cancel")}
                 </Typography1>
               </FavoriteButton>
               <Assign saveWorkplan={newWorkplanMode} previewScreen={newWorkplanMode} hideBtn={newWorkplanMode} customPopper={{ zIndex: 1300 }} />
@@ -267,7 +270,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
 
                 }>
                 <ActiveTypo isFavorite={selectedWorkplan}>
-                  Save to My List
+                  {translate("Save To My List")}
                 </ActiveTypo>
               </FavoriteButton>
 

@@ -1,35 +1,42 @@
-import * as React from 'react';
+import * as React from "react";
 // import Container from '@mui/material/Container';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
 
-
-import { FormControlLabel, IconButton, InputAdornment, Popover, TextField, Tooltip, Typography, styled } from '@mui/material';
-import { StyledCheckbox } from './StyledCheckbox';
-import { Close, Search } from '@mui/icons-material';
-import playList from '../assets/images/playlist.svg'
-import { translate } from '../helpers/common';
-import { isArray } from 'lodash';
-
+import {
+  FormControlLabel,
+  IconButton,
+  InputAdornment,
+  Popover,
+  TextField,
+  Tooltip,
+  Typography,
+  styled,
+} from "@mui/material";
+import { StyledCheckbox } from "./StyledCheckbox";
+import { Close, Search } from "@mui/icons-material";
+import playList from "../assets/images/playlist.svg";
+import { translate } from "../helpers/common";
+import { isArray } from "lodash";
 
 const CheckboxLabel = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
-})(({ theme, }) => ({
+})(({ theme }) => ({
   fontWeight: 400,
-  fontSize: '14px',
-  lineHeight: '19px',
-  color: '#7E8299',
-  textTransform: 'uppercase'
+  fontSize: "14px",
+  lineHeight: "19px",
+  color: "#7E8299",
+  textTransform: "uppercase",
 }));
 const StyledBox = styled((props) => {
   const { ...other } = props;
   return <Box {...other} />;
-})(({ theme, }) => ({
-  overflow: 'auto',
-  '&::-webkit-scrollbar': { display: 'none' },
-  msOverflowStyle: 'none',
-  scrollbarWidth: 'none',
+})(({ theme }) => ({
+  overflow: "auto",
+  "&::-webkit-scrollbar": { display: "none" },
+  msOverflowStyle: "none",
+  scrollbarWidth: "none",
 }));
 
 export function CustomSelect({
@@ -44,75 +51,129 @@ export function CustomSelect({
   previewMode = false,
   singleSelectType = false,
   handleClickAddOption,
-  typeSelected, typeOptions,
-  nestedOptionsType = false
+  typeSelected,
+  typeOptions,
+  nestedOptionsType = false,
 }) {
-
-  console.log('previewMode', title, previewMode, typeOptions)
+  console.log("previewMode", title, previewMode, typeOptions);
 
   return (
-    <div style={{ width: '100%', marginTop: '10px', marginBottom: '21px' }}>
+    <div style={{ width: "100%", marginTop: "10px", marginBottom: "21px" }}>
       <Box>
-        <Box display={'flex'} alignItems={'center'} >
-          <Typography sx={{ color: 'black' }} fontSize={'14px'}>
-
-            {title ?? 'City'} <span style={{ fontSize: '12px' }}>{`(${selected ? selected?.length : '0'} Selected)`}</span>
+        <Box display={"flex"} alignItems={"center"}>
+          <Typography sx={{ color: "black" }} fontSize={"14px"}>
+            {translate(title) ?? translate("City")}{" "}
+            <span style={{ fontSize: "12px" }}>{`(${
+              selected ? selected?.length : "0"
+            } ${translate("Selected")}`}</span>
           </Typography>
-          {typeOptions && <AddMoreTypes
-            singleSelect={singleSelectType} plain={true}
-            nestedOptions={nestedOptionsType}
-            options={typeOptions}
-            selected={typeSelected}
-            handleClickOption={handleClickAddOption}
-            previewMode={previewMode}
-          />}
+          {typeOptions && (
+            <AddMoreTypes
+              singleSelect={singleSelectType}
+              plain={true}
+              nestedOptions={nestedOptionsType}
+              options={typeOptions}
+              selected={typeSelected}
+              handleClickOption={handleClickAddOption}
+              previewMode={previewMode}
+            />
+          )}
         </Box>
 
-        <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'} sx={{ border: theme => `1px solid ${theme.palette.grey9.main}`, width: '100%' }} p={1} mb={'10px'} borderRadius={'7px'} >
+        <Box
+          display={"flex"}
+          alignItems={"center"}
+          justifyContent={"space-between"}
+          sx={{
+            border: (theme) => `1px solid ${theme.palette.grey9.main}`,
+            width: "100%",
+          }}
+          p={1}
+          mb={"10px"}
+          borderRadius={"7px"}
+        >
           <StyledBox
-
-            display={'flex'} alignItems={'center'} gap={'7px'} maxWidth={'68%'} >
-
-            {selected && selected?.map(head => (
-              <Box minWidth={'78px'} maxWidth={'78px'} overflow={'hidden'} textOverflow={'ellipsis'} display={'inline-flex'} alignItems={'center'} gap={'20px'} sx={{ background: theme => theme.palette.grey10.main, padding: '3px 10px' }} >
-                <Tooltip title={head}>
-                  <Box>
-                    <Typography fontSize={'small'} sx={{ color: theme => theme.palette.grey4.main }}>{head?.slice(0, 4)}{head.length > 4 ? '...' : ''}</Typography>
-                  </Box>
-                </Tooltip>
-                {!previewMode && <Box>
-                  <IconButton onClick={
-                    () => handleClickRemove(head)
-                  }  ><Close sx={{ width: '14px', height: '14px', fill: theme => theme.palette.grey5.main }} /></IconButton>
-                </Box>}
-              </Box>
-
-            ))}
+            display={"flex"}
+            alignItems={"center"}
+            gap={"7px"}
+            maxWidth={"68%"}
+          >
+            {selected &&
+              selected?.map((head) => (
+                <Box
+                  minWidth={"78px"}
+                  maxWidth={"78px"}
+                  overflow={"hidden"}
+                  textOverflow={"ellipsis"}
+                  display={"inline-flex"}
+                  alignItems={"center"}
+                  gap={"20px"}
+                  sx={{
+                    background: (theme) => theme.palette.grey10.main,
+                    padding: "3px 10px",
+                  }}
+                >
+                  <Tooltip title={head}>
+                    <Box>
+                      <Typography
+                        fontSize={"small"}
+                        sx={{ color: (theme) => theme.palette.grey4.main }}
+                      >
+                        {head?.slice(0, 4)}
+                        {head.length > 4 ? "..." : ""}
+                      </Typography>
+                    </Box>
+                  </Tooltip>
+                  {!previewMode && (
+                    <Box>
+                      <IconButton onClick={() => handleClickRemove(head)}>
+                        <Close
+                          sx={{
+                            width: "14px",
+                            height: "14px",
+                            fill: (theme) => theme.palette.grey5.main,
+                          }}
+                        />
+                      </IconButton>
+                    </Box>
+                  )}
+                </Box>
+              ))}
           </StyledBox>
 
-
-          {selected && selected?.length > 2 &&
-            <Box >
-
-              <ShowMore previewMode={previewMode} selected={selected} handleClickRemove={handleClickRemove} />
-            </Box>}
+          {selected && selected?.length > 2 && (
+            <Box>
+              <ShowMore
+                previewMode={previewMode}
+                selected={selected}
+                handleClickRemove={handleClickRemove}
+              />
+            </Box>
+          )}
           <AddMore
-
             nestedOptions={nestedOptions}
             singleSelect={singleSelect}
             options={options}
             selected={selected}
             handleClickOption={handleClickOption}
-            previewMode={previewMode} />
-
+            previewMode={previewMode}
+          />
         </Box>
       </Box>
     </div>
-  )
+  );
 }
-const AddMore = ({ options, selected, handleClickOption, plain = false, nestedOptions = false, singleSelect = false, previewMode = false }) => {
+const AddMore = ({
+  options,
+  selected,
+  handleClickOption,
+  plain = false,
+  nestedOptions = false,
+  singleSelect = false,
+  previewMode = false,
+}) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
-  console.log("previewMode", previewMode)
+  console.log("previewMode", previewMode);
 
   const open = Boolean(anchorEl);
 
@@ -128,93 +189,102 @@ const AddMore = ({ options, selected, handleClickOption, plain = false, nestedOp
 
   React.useEffect(() => {
     if (selected) {
-      setSelectedOptions(selected)
+      setSelectedOptions(selected);
     }
-  }, [selected])
-
-
+  }, [selected]);
 
   const handleSelect = (data) => {
     if (!singleSelect) {
-      if (selectedOptions.find(el => el === data)) {
-        setSelectedOptions(selectedOptions.filter(el => el !== data))
+      if (selectedOptions.find((el) => el === data)) {
+        setSelectedOptions(selectedOptions.filter((el) => el !== data));
       } else {
-        setSelectedOptions([...selectedOptions, data])
-
+        setSelectedOptions([...selectedOptions, data]);
       }
     } else {
-      if (selectedOptions.find(el => el === data)) {
-        setSelectedOptions([])
+      if (selectedOptions.find((el) => el === data)) {
+        setSelectedOptions([]);
       } else {
-        setSelectedOptions([data])
-
+        setSelectedOptions([data]);
       }
     }
-
-  }
+  };
 
   const handleSelectDeselect = () => {
     if (selectedOptions.length === options.length) {
-      setSelectedOptions([])
-
+      setSelectedOptions([]);
     } else {
-      setSelectedOptions(options && options.map(el => {
-        return nestedOptions ? el?.value : el
-      }))
-
+      setSelectedOptions(
+        options &&
+          options.map((el) => {
+            return nestedOptions ? el?.value : el;
+          })
+      );
     }
-  }
+  };
 
-  const [search, setSearch] = React.useState('')
+  const [search, setSearch] = React.useState("");
 
   return (
     <>
-      <Box width={'100%'} justifyContent={'end'} flex={1} display={'flex'} alignItems={'center'} gap={'20px'} sx={{ padding: '3px 10px' }} >
-        {previewMode ?
+      <Box
+        width={"100%"}
+        justifyContent={"end"}
+        flex={1}
+        display={"flex"}
+        alignItems={"center"}
+        gap={"20px"}
+        sx={{ padding: "3px 10px" }}
+      >
+        {previewMode ? (
           <></>
-          :
-          (!previewMode && plain ?
-
-            <IconButton disableRipple onClick={handleClick}>
-              <Typography color="black" fontSize={'small'}>
-
-                Select {'>'}
-              </Typography>
-            </IconButton>
-            :
-            <IconButton onClick={handleClick}>
-
-              <img src={playList} alt={'playlist'} />
-            </IconButton>)}
+        ) : !previewMode && plain ? (
+          <IconButton disableRipple onClick={handleClick}>
+            <Typography color="black" fontSize={"small"}>
+              {translate("Select")}
+              {">"}
+            </Typography>
+          </IconButton>
+        ) : (
+          <IconButton onClick={handleClick}>
+            <img src={playList} alt={"playlist"} />
+          </IconButton>
+        )}
       </Box>
       <Popover
         open={open}
         anchorEl={anchorEl}
         onClose={handleClose}
         anchorOrigin={{
-          vertical: 'bottom',
-          horizontal: 'left',
+          vertical: "bottom",
+          horizontal: "left",
         }}
         disableScrollLock={true}
-
         PaperProps={{
           sx: {
-            boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)',
-            borderRadius: '6px',
-            marginTop: '6px',
-            padding: '24px 19px 2px 19px',
-            width: '259px',
-          }
+            boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+            borderRadius: "6px",
+            marginTop: "6px",
+            padding: "24px 19px 2px 19px",
+            width: "259px",
+          },
         }}
       >
         <Box>
-
-          <Box overflow={'scroll'} maxHeight={'157px'} display={'flex'} flexDirection={'column'}>
-            <Box padding={'5px 0 10px 0'} >
-              <Button onClick={handleSelectDeselect}>{selectedOptions.length === options.length ? 'Deselect all' : 'Select all'}</Button>
+          <Box
+            overflow={"scroll"}
+            maxHeight={"157px"}
+            display={"flex"}
+            flexDirection={"column"}
+          >
+            <Box padding={"5px 0 10px 0"}>
+              <Button onClick={handleSelectDeselect}>
+                {selectedOptions.length === options.length
+                  ? "Deselect all"
+                  : "Select all"}
+              </Button>
             </Box>
 
-            <Box padding={'5px 0 10px 0'} >
+            <Box padding={"5px 0 10px 0"}>
               <TextField
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -228,46 +298,79 @@ const AddMore = ({ options, selected, handleClickOption, plain = false, nestedOp
                     borderRadius: "40px",
                   },
                 }}
-                size='small'
+                size="small"
                 placeholder={translate("Search")}
               />
             </Box>
 
-            {options && isArray(options) &&
+            {options &&
+              isArray(options) &&
               options
                 .filter((el) =>
                   nestedOptions
                     ? el?.value.toLowerCase().includes(search.toLowerCase())
-                    : el.toLowerCase().includes(search.toLowerCase()))
-                .map(head => (
-                  <FormControlLabel sx={{
-
-                  }} control={<StyledCheckbox color="primary" isActive={selectedOptions.includes(nestedOptions ? head?.value : head)} checked={selectedOptions.includes(nestedOptions ? head?.value : head)} onClick={() => handleSelect(nestedOptions ? head?.value : head)}
-                  />}
-                    label={<CheckboxLabel>{nestedOptions ? head?.name : head}
-                    </CheckboxLabel>
+                    : el.toLowerCase().includes(search.toLowerCase())
+                )
+                .map((head) => (
+                  <FormControlLabel
+                    sx={{}}
+                    control={
+                      <StyledCheckbox
+                        color="primary"
+                        isActive={selectedOptions.includes(
+                          nestedOptions ? head?.value : head
+                        )}
+                        checked={selectedOptions.includes(
+                          nestedOptions ? head?.value : head
+                        )}
+                        onClick={() =>
+                          handleSelect(nestedOptions ? head?.value : head)
+                        }
+                      />
+                    }
+                    label={
+                      <CheckboxLabel>
+                        {nestedOptions ? head?.name : head}
+                      </CheckboxLabel>
                     }
                   />
-
                 ))}
           </Box>
 
-          <Box display={'flex'} gap={'10px'} alignItems={'center'} p={'5px 19px 10px 0'}>
-
-            <Button fullWidth variant={'contained'} color="info" onClick={() => {
-              handleClose()
-              handleClickOption(selectedOptions)
-            }} >Apply</Button>
+          <Box
+            display={"flex"}
+            gap={"10px"}
+            alignItems={"center"}
+            p={"5px 19px 10px 0"}
+          >
+            <Button
+              fullWidth
+              variant={"contained"}
+              color="info"
+              onClick={() => {
+                handleClose();
+                handleClickOption(selectedOptions);
+              }}
+            >
+              {translate("Apply")}
+            </Button>
           </Box>
-
         </Box>
       </Popover>
     </>
-  )
-}
-const AddMoreTypes = ({ options, selected, handleClickOption, plain = false, nestedOptions = false, singleSelect = false, previewMode = false }) => {
+  );
+};
+const AddMoreTypes = ({
+  options,
+  selected,
+  handleClickOption,
+  plain = false,
+  nestedOptions = false,
+  singleSelect = false,
+  previewMode = false,
+}) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
-  console.log("previewMode", previewMode)
+  console.log("previewMode", previewMode);
 
   const open = Boolean(anchorEl);
 
@@ -283,93 +386,102 @@ const AddMoreTypes = ({ options, selected, handleClickOption, plain = false, nes
 
   React.useEffect(() => {
     if (selected) {
-      setSelectedOptions(selected)
+      setSelectedOptions(selected);
     }
-  }, [selected])
-
-
+  }, [selected]);
 
   const handleSelect = (data) => {
     if (!singleSelect) {
-      if (selectedOptions.find(el => el === data)) {
-        setSelectedOptions(selectedOptions.filter(el => el !== data))
+      if (selectedOptions.find((el) => el === data)) {
+        setSelectedOptions(selectedOptions.filter((el) => el !== data));
       } else {
-        setSelectedOptions([...selectedOptions, data])
-
+        setSelectedOptions([...selectedOptions, data]);
       }
     } else {
-      if (selectedOptions.find(el => el === data)) {
-        setSelectedOptions([])
+      if (selectedOptions.find((el) => el === data)) {
+        setSelectedOptions([]);
       } else {
-        setSelectedOptions([data])
-
+        setSelectedOptions([data]);
       }
     }
-
-  }
+  };
 
   const handleSelectDeselect = () => {
     if (selectedOptions.length === options.length) {
-      setSelectedOptions([])
-
+      setSelectedOptions([]);
     } else {
-      setSelectedOptions(options && options.map(el => {
-        return nestedOptions ? el?.value : el
-      }))
-
+      setSelectedOptions(
+        options &&
+          options.map((el) => {
+            return nestedOptions ? el?.value : el;
+          })
+      );
     }
-  }
+  };
 
-  const [search, setSearch] = React.useState('')
+  const [search, setSearch] = React.useState("");
 
   return (
     <>
-      <Box width={'100%'} justifyContent={'end'} flex={1} display={'flex'} alignItems={'center'} gap={'20px'} sx={{ padding: '3px 10px' }} >
-        {previewMode ?
+      <Box
+        width={"100%"}
+        justifyContent={"end"}
+        flex={1}
+        display={"flex"}
+        alignItems={"center"}
+        gap={"20px"}
+        sx={{ padding: "3px 10px" }}
+      >
+        {previewMode ? (
           <></>
-          :
-          (!previewMode && plain ?
-
-            <IconButton disableRipple onClick={handleClick}>
-              <Typography color="black" fontSize={'small'}>
-
-                New {'>'}
-              </Typography>
-            </IconButton>
-            :
-            <IconButton onClick={handleClick}>
-
-              <img src={playList} alt={'playlist'} />
-            </IconButton>)}
+        ) : !previewMode && plain ? (
+          <IconButton disableRipple onClick={handleClick}>
+            <Typography color="black" fontSize={"small"}>
+              {translate("Select")}
+              {">"}
+            </Typography>
+          </IconButton>
+        ) : (
+          <IconButton onClick={handleClick}>
+            <img src={playList} alt={"playlist"} />
+          </IconButton>
+        )}
       </Box>
       <Popover
         open={open}
         anchorEl={anchorEl}
         onClose={handleClose}
         anchorOrigin={{
-          vertical: 'bottom',
-          horizontal: 'left',
+          vertical: "bottom",
+          horizontal: "left",
         }}
         disableScrollLock={true}
-
         PaperProps={{
           sx: {
-            boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)',
-            borderRadius: '6px',
-            marginTop: '6px',
-            padding: '24px 19px 2px 19px',
-            width: '259px',
-          }
+            boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+            borderRadius: "6px",
+            marginTop: "6px",
+            padding: "24px 19px 2px 19px",
+            width: "259px",
+          },
         }}
       >
         <Box>
-
-          <Box overflow={'scroll'} maxHeight={'157px'} display={'flex'} flexDirection={'column'}>
-            <Box padding={'5px 0 10px 0'} >
-              <Button onClick={handleSelectDeselect}>{selectedOptions.length === options.length ? 'Deselect all' : 'Select all'}</Button>
+          <Box
+            overflow={"scroll"}
+            maxHeight={"157px"}
+            display={"flex"}
+            flexDirection={"column"}
+          >
+            <Box padding={"5px 0 10px 0"}>
+              <Button onClick={handleSelectDeselect}>
+                {selectedOptions.length === options.length
+                  ? "Deselect all"
+                  : "Select all"}
+              </Button>
             </Box>
 
-            <Box padding={'5px 0 10px 0'} >
+            <Box padding={"5px 0 10px 0"}>
               <TextField
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
@@ -383,44 +495,68 @@ const AddMoreTypes = ({ options, selected, handleClickOption, plain = false, nes
                     borderRadius: "40px",
                   },
                 }}
-                size='small'
+                size="small"
                 placeholder={translate("Search")}
               />
             </Box>
 
-            {options && isArray(options) &&
+            {options &&
+              isArray(options) &&
               options
                 .filter((el) =>
                   nestedOptions
                     ? el?.value.toLowerCase().includes(search.toLowerCase())
-                    : el.toLowerCase().includes(search.toLowerCase()))
-                .map(head => (
-                  <FormControlLabel sx={{
-
-                  }} control={<StyledCheckbox color="primary" isActive={selectedOptions.includes(nestedOptions ? head?.value : head)} checked={selectedOptions.includes(nestedOptions ? head?.value : head)} onClick={() => handleSelect(nestedOptions ? head?.value : head)}
-                  />}
-                    label={<CheckboxLabel>{nestedOptions ? head?.name : head}
-                    </CheckboxLabel>
+                    : el.toLowerCase().includes(search.toLowerCase())
+                )
+                .map((head) => (
+                  <FormControlLabel
+                    sx={{}}
+                    control={
+                      <StyledCheckbox
+                        color="primary"
+                        isActive={selectedOptions.includes(
+                          nestedOptions ? head?.value : head
+                        )}
+                        checked={selectedOptions.includes(
+                          nestedOptions ? head?.value : head
+                        )}
+                        onClick={() =>
+                          handleSelect(nestedOptions ? head?.value : head)
+                        }
+                      />
+                    }
+                    label={
+                      <CheckboxLabel>
+                        {nestedOptions ? head?.name : head}
+                      </CheckboxLabel>
                     }
                   />
-
                 ))}
           </Box>
 
-          <Box display={'flex'} gap={'10px'} alignItems={'center'} p={'5px 19px 10px 0'}>
-
-            <Button fullWidth variant={'contained'} color="info" onClick={() => {
-              handleClose()
-              handleClickOption(selectedOptions)
-            }} >Apply</Button>
+          <Box
+            display={"flex"}
+            gap={"10px"}
+            alignItems={"center"}
+            p={"5px 19px 10px 0"}
+          >
+            <Button
+              fullWidth
+              variant={"contained"}
+              color="info"
+              onClick={() => {
+                handleClose();
+                handleClickOption(selectedOptions);
+              }}
+            >
+              Apply
+            </Button>
           </Box>
-
         </Box>
       </Popover>
     </>
-  )
-}
-
+  );
+};
 
 const ShowMore = ({ selected, handleClickRemove, previewMode }) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -435,62 +571,67 @@ const ShowMore = ({ selected, handleClickRemove, previewMode }) => {
     setAnchorEl(null);
   };
 
-
-
-
   return (
     <>
       <Box>
-        <IconButton disableRipple onClick={handleClick} >
+        <IconButton disableRipple onClick={handleClick}>
           <Typography>...</Typography>
         </IconButton>
-
       </Box>
       <Popover
         open={open}
         anchorEl={anchorEl}
         onClose={handleClose}
         anchorOrigin={{
-          vertical: 'bottom',
-          horizontal: 'left',
+          vertical: "bottom",
+          horizontal: "left",
         }}
         disableScrollLock={true}
-
         PaperProps={{
           sx: {
-            boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)',
-            borderRadius: '6px',
-            marginTop: '6px',
-            padding: '14px 19px',
-            width: '186px',
-          }
+            boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+            borderRadius: "6px",
+            marginTop: "6px",
+            padding: "14px 19px",
+            width: "186px",
+          },
         }}
       >
         <Box>
-
-          <Box overflow={'scroll'} maxHeight={'134px'} display={'flex'} flexDirection={'column'}>
-
-            {selected && selected?.slice(3).map(head => (
-              <Box display={'flex'} justifyContent={'space-between'} width={'100%'} alignItems={'center'} gap={'2px'} >
-                <Typography fontSize={'small'}>{head}</Typography>
-                {!previewMode && <IconButton disableRipple onClick={() => {
-                  handleClose();
-                  handleClickRemove(head)
-                }}>
-                  <Close fontSize='small' />
-                </IconButton>}
-              </Box>
-
-
-            ))}
+          <Box
+            overflow={"scroll"}
+            maxHeight={"134px"}
+            display={"flex"}
+            flexDirection={"column"}
+          >
+            {selected &&
+              selected?.slice(3).map((head) => (
+                <Box
+                  display={"flex"}
+                  justifyContent={"space-between"}
+                  width={"100%"}
+                  alignItems={"center"}
+                  gap={"2px"}
+                >
+                  <Typography fontSize={"small"}>{head}</Typography>
+                  {!previewMode && (
+                    <IconButton
+                      disableRipple
+                      onClick={() => {
+                        handleClose();
+                        handleClickRemove(head);
+                      }}
+                    >
+                      <Close fontSize="small" />
+                    </IconButton>
+                  )}
+                </Box>
+              ))}
           </Box>
-
-
-
         </Box>
       </Popover>
     </>
-  )
-}
+  );
+};
 
-export default CustomSelect
+export default CustomSelect;

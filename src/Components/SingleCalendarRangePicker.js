@@ -6,7 +6,7 @@ import { Box, Card, ClickAwayListener, Grow, IconButton, Popper, TextField, Typo
 import moment from 'moment';
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux';
-
+import {translate} from '@/helpers/common';
 
 
 const CustomTextField = styled((props) => (
@@ -110,7 +110,7 @@ function SingleCalendarRangePicker({ dateFrom, dateTo, onChange , label}) {
         <Box display={'flex'} flexDirection={'column'} gap={'5px'}>
 
           <Typography fontSize={'small'} color={'grey'} >
-           {label ? label : 'Select Date:'} 
+           {label ? label : `${translate('Select Date')}:`} 
           </Typography>
 
           <CustomTextField

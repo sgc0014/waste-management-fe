@@ -138,9 +138,9 @@ function DestinationFilter({
     if (selectedWorkplan) {
 
       const finalDayWeekMonth = selectedWorkplan?.day_week_month && !!selectedWorkplan?.day_week_month.length ?
-        JSON.parse(selectedWorkplan?.day_week_month).map(el => {
+        (selectedWorkplan?.day_week_month).map(el => {
           // "'Sunday'" => 'Sunday'
-          return el.replace(/^'|'$/g, "");
+          return el
 
         }) : []
       dispatch(setWorkplanAllFilter({
@@ -158,7 +158,7 @@ function DestinationFilter({
           type: selectedWorkplan.start_time_type ?? 'am',
 
         },
-        "repeat": selectedWorkplan?.repeat ?? 'daily',
+        "repeat": selectedWorkplan?.repeat ?? ('daily'),
         "period": selectedWorkplan?.period ?? 3,
         "day_week_month": finalDayWeekMonth ?? [],
         "containers_quote": (selectedWorkplan?.containers_quote ? Number(selectedWorkplan?.containers_quote) : 0) ?? 0,

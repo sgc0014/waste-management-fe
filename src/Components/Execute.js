@@ -5,6 +5,7 @@ import { assignWorkplanSave, executeWorkplanSave, saveWorkplanSave } from '../Re
 import { toast } from 'react-toastify';
 import SaveWorkplanModal from '../Components/SaveWorkplan'
 import StarSvg from '../assets/images/star.svg'
+import { translate } from '@/helpers/common';
 
 
 
@@ -94,7 +95,7 @@ function Execute({ autoSelect, preSelectedWorkplan, toggleExpand }) {
       <Button
         onClick={() => handleExec()}
         disabled={!selectedWorkplan && !preSelectedWorkplan}
-        sx={{ borderRadius: '20px' }} startIcon={<img src={StarSvg} />} color='primary' variant='contained'  > Execute Now</Button>
+        sx={{ borderRadius: '20px' }} startIcon={<img src={StarSvg} />} color='primary' variant='contained'  >{translate('EXECUTE NOW')}</Button>
 
     </div>
   )

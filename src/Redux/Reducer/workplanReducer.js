@@ -1,5 +1,8 @@
 import moment from 'moment';
 import {
+  ADD_NOTE_WORKPLAN_FAIL,
+  ADD_NOTE_WORKPLAN_START,
+  ADD_NOTE_WORKPLAN_SUCCESS,
   ASSIGN_WORKPLAN_FAIL,
   ASSIGN_WORKPLAN_START,
   ASSIGN_WORKPLAN_SUCCESS,
@@ -454,6 +457,37 @@ const workplanReducer = (state = initialState, action) => {
         ...state,
         summaryDownloadData: action.payload
       };
+
+    case ADD_NOTE_WORKPLAN_START:
+      return {
+        ...state,
+        noteLoading: true,
+
+      }
+    case ADD_NOTE_WORKPLAN_SUCCESS:
+      let list = []
+      list = state.compareWorkplan.compareWorkplanList
+      const selectedIndex = list.findIndex(el => el?.WORK_PLAN_SCHEDULE_ID === action.payload?.WORK_PLAN_SCHEDULE_ID)
+      if (selectedIndex !== -1) {
+        list[selectedIndex] = {
+          ...list[selectedIndex],
+          NOTES: action.payload?.note
+        }
+      }
+      return {
+        ...state,
+        noteLoading: false,
+        compareWorkplan: {
+          compareWorkplanList: list
+
+        }
+      }
+    case ADD_NOTE_WORKPLAN_FAIL:
+      return {
+        ...state,
+        noteLoading: false,
+
+      }
     default:
       return state;
   }

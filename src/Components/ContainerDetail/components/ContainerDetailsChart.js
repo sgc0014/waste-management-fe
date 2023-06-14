@@ -1,102 +1,56 @@
-import TimeSeries from "fusioncharts/viz/timeseries";
-import FusionCharts from 'fusioncharts/core';
-import ReactFC from 'react-fusioncharts';
-import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
-
 import { useSelector } from "react-redux";
-import { useEffect } from "react";
-
-
-// Resolves charts dependancy
-// charts(FusionCharts);
-ReactFC.fcRoot(FusionCharts, TimeSeries, FusionTheme);
-
-
+import {
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+} from "recharts";
+import React from 'react';
 
 
 export const ContainerDetailsChart = () => {
-  const { graphData } = useSelector(state => state.mapReducer)
+  const { graphData } = useSelector((state) => state.mapReducer);
 
-  const finalValue = graphData && !!graphData.length ? graphData.map(el => ({ label: el?.LABEL, value: el?.VALUE })) : []
-  const dataSource = {
-    chart: {
+  const finalValue =
+    graphData && !!graphData.length
+      ? graphData.map((el) => ({ label: el?.LABEL, value: el?.VALUE }))
+      : [];
 
-      theme: 'fusion',
-      caption: '',
-      subCaption: '',
-      captionFont: 'Roboto',
-      captionFontSize: '14',
-      captionFontColor: '#666666',
-      subCaptionFont: 'Roboto',
-      subCaptionFontSize: '10',
-      subCaptionFontColor: '#666666',
-      bgColor: '#ffffff',
-      baseFont: 'Roboto',
-      baseFontSize: '12',
-      baseFontColor: '#666666',
-      showBorder: '0',
-      showCanvasBorder: '0',
-      showAlternateHGridColor: '0',
-      numDivLines: '4',
-      xAxisLineColor: '#dcdcdc',
-      yAxisLineColor: '#dcdcdc',
-      yAxisValueDecimals: '2',
-      rotateLabels: '1',
-      labelDisplay: 'auto',
-      slantLabels: '0',
-      showValues: '0',
-      paletteColors: '#F86181',
-      plotHighlightFillAlpha: '10',
-      showToolTip: '1',
-      toolTipColor: '#ffffff',
-      toolTipBorderThickness: '0',
-      toolTipBgColor: '#000000',
-      toolTipBgAlpha: '80',
-      toolTipPadding: '10',
-      toolTipBorderRadius: '3',
 
-      yAxisValueFont: 'Roboto',
-      yAxisValueFontSize: '10',
-      yAxisValueFontColor: '#666666',
-      xAxisLabelFont: 'Roboto',
-      xAxisLabelFontSize: '10',
-      xAxisLabelFontColor: '#666666',
-      yAxisLabelFont: 'Roboto',
-      yAxisLabelFontSize: '10',
-      yAxisLabelFontColor: '#666666',
-      crosslineColor: '#aaaaaa',
-      crosslineAlpha: '60',
-      crosslineThickness: '1',
-      drawCrossLineOnTop: '0',
-      canvasLeftMargin: '50',
-      canvasRightMargin: '50',
-      canvasTopMargin: '30',
-      canvasBottomMargin: '30',
-    },
-    data: graphData ?? [],
-  };
   return (
-    <>
-      {finalValue &&
-        <div key={finalValue && finalValue.length}>
-
-          <ReactFC
-            type="timeseries"
-            width="360"
-            height="100%"
-            dataFormat="JSON"
-            dataSource={dataSource}
+    <div style={{ width: "100%", height: 300 }}>
+      <ResponsiveContainer  width="100%" height="100%">
+        <AreaChart
+          width={730}
+          height={250}
+          data={finalValue}
+          margin={{ top: 10, right: 30, left: -25, bottom: 0 }}
+          style={{ paddingTop: '5px', borderRadius: "5px"}}
+        >
+          <defs>
+            <linearGradient id="colorUv" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="5%" stopColor="#f86181" stopOpacity={0.8} />
+              <stop offset="95%" stopColor="#f86181" stopOpacity={0} />
+            </linearGradient>
+          </defs>
+          <XAxis dataKey="label" tick={{ fontSize: 10 }} />
+          <YAxis tick={{ fontSize: 10 }} />
+          <CartesianGrid strokeDasharray="3 3" />
+          <Tooltip />
+          <Area
+            type="monotone"
+            dataKey="value"
+            stroke="#f86181"
+            fillOpacity={1}
+            fill="url(#colorUv)"
+         
           />
-        </div>
-      }
-
-      {/* <ReactFusioncharts
-        type="line"
-        width="360"
-        height="100%"
-        dataFormat="JSON"
-        dataSource={dataSource && dataSource}
-      /> */}
-    </>
+        </AreaChart>
+      </ResponsiveContainer>
+    </div>
   );
 };

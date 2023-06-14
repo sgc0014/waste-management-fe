@@ -47,6 +47,7 @@ import TruckWeightTab from './TruckWeight'
 import VehicleRoute from './VehicleRoute'
 import WorkplanList from './WorkplanList'
 import TruckWeightList from './TruckWeightList'
+import { translate } from '@/helpers/common'
 
 function Header({
   selectedCity,
@@ -72,11 +73,16 @@ function Header({
   truckWeightList,
   pins, setShowPins,
   route, setShowRoute,
-  containerPins, setShowContainerPins
+  containerPins, setShowContainerPins,
+  activeMapTab, setActiveMapTab,
+  setZoom
+
 }) {
   const dispatch = useDispatch()
   const {
-    containers
+    containers,
+    searchValue,
+    searchMode
   } = useSelector(state => state.mapReducer)
   useEffect(() => {
     if (!!containers.length) {
@@ -106,7 +112,8 @@ function Header({
           alignItems={'start'}
         >
           <Typography level='h2' fontSize='lg' sx={{ mb: 0.5 }}>
-            Map
+
+            {translate("Map")}
           </Typography>
           <Box display={'flex'} gap={'85px'}>
             <MapFilter
@@ -128,9 +135,10 @@ function Header({
               truckWeightList={truckWeightList}
               pins={pins} setShowPins={setShowPins}
               route={route} setShowRoute={setShowRoute}
-              containerPins
-               setShowContainerPins
-
+              containerPins={containerPins}
+              setShowContainerPins={setShowContainerPins}
+              activeMapTab={activeMapTab} setActiveMapTab={setActiveMapTab}
+              setZoom={setZoom}
             />
             <ContainerFilter
               newVechiles={newVechiles}
@@ -141,7 +149,10 @@ function Header({
               handleCitySearchClick={handleCitySearchClick}
               containersList={containersList}
               setContainersList={setContainersList}
-
+              activeMapTab={activeMapTab} setActiveMapTab={setActiveMapTab}
+              containerPins={containerPins}
+              setShowContainerPins={setShowContainerPins}
+              setZoom={setZoom}
 
             />
             <WorkplanFilter
@@ -152,6 +163,8 @@ function Header({
               isLoaded={isLoaded}
               containersList={containersList}
               setContainersList={setContainersList}
+              activeMapTab={activeMapTab} setActiveMapTab={setActiveMapTab}
+              setZoom={setZoom}
 
 
             />
@@ -159,6 +172,10 @@ function Header({
               setTruckWeightList={setTruckWeightList}
               truckWeightList={truckWeightList}
               isLoaded={isLoaded}
+              activeMapTab={activeMapTab} setActiveMapTab={setActiveMapTab}
+              setZoom={setZoom}
+
+
 
             />
           </Box>
@@ -169,16 +186,17 @@ function Header({
         <Grid container spacing={2} item xs={6}>
           <Grid item xs={3}>
             <Typography level='h2' fontSize='md' sx={{ mb: 0.5 }}>
-              Showing:
+              {translate("Showing")}:
             </Typography>
           </Grid>
           <Grid item xs={3}>
             <Tooltip title={selectedCity.join(',')}>
               <Typography variant='body2' color='grey.main'>
-                City:
+              {translate("City")}
                 <Typography color={'grey3.main'} component={'span'}>
                   {' '}
-                  {selectedCity?.length} {'|'}
+                  {searchMode === 'city' && searchValue !== 'Israel' ? searchValue : ''}
+                  {'|'}
                 </Typography>
               </Typography>
             </Tooltip>
@@ -186,10 +204,11 @@ function Header({
           <Grid item xs={3}>
             <Tooltip title={selectedZone.join(',')}>
               <Typography variant='body2' color='grey.main'>
-                Zones:
+                {translate("Zones")}
                 <Typography color={'grey3.main'} component={'span'}>
                   {' '}
-                  {selectedZone?.length} {'|'}
+                  {searchMode === 'zone' && searchValue !== 'Israel' ? searchValue : ''}
+                  {'|'}
                 </Typography>
               </Typography>
             </Tooltip>
@@ -197,10 +216,12 @@ function Header({
           <Grid item xs={3}>
             <Tooltip title={selectedVechile.join(',')}>
               <Typography variant='body2' color='grey.main'>
-                Vehicles:
+                {translate("Vehicles")}
                 <Typography color={'grey3.main'} component={'span'}>
                   {' '}
-                  {selectedVechile?.length} {'|'}
+                  {singleVehicleMode ? singleVehicleMode : ''}
+
+                  {'|'}
                 </Typography>
               </Typography>
             </Tooltip>
@@ -209,7 +230,7 @@ function Header({
         <Grid item xs={4}>
           {selectedDate?.dateFrom && selectedDate?.dateTo && (
             <Typography variant='body2' color='text.secondary'>
-              Date: {moment(selectedDate?.dateFrom).format('D MMM YYYY')}
+         {translate("Date")}  {moment(selectedDate?.dateFrom).format('D MMM YYYY')}
             </Typography>
           )}
         </Grid>
@@ -251,7 +272,10 @@ export const MapFilter = ({
   truckWeightList,
   pins, setShowPins,
   route, setShowRoute,
-  containerPins, setShowContainerPins
+  containerPins, setShowContainerPins,
+  setActiveMapTab, activeMapTab,
+  setZoom={setZoom}
+
 }) => {
   const dispatch = useDispatch()
   const {
@@ -277,6 +301,7 @@ export const MapFilter = ({
   }, [selectedCity])
 
   const handleClick = event => {
+    setActiveMapTab(!open ? 'mapFilter' : null)
     setOpen(prev => !prev)
   }
 
@@ -491,7 +516,8 @@ export const MapFilter = ({
             variant='body2'
             color='grey.main'
           >
-            Filter Map
+
+            {translate("Filter Map")}
           </Typography>
         </Box>
         <Drawer
@@ -521,7 +547,7 @@ export const MapFilter = ({
               alignItems={'center'}
               justifyContent={'space-between'}
             >
-              <Typography>Filter map</Typography>
+              <Typography>{translate('Filter Map')}</Typography>
               <IconButton onClick={handleCloseFilter}>
                 <Close fontSize='small' sx={{ fill: '#000' }} />
               </IconButton>
@@ -631,7 +657,7 @@ export const MapFilter = ({
                         textTransform={'capitalize'}
                         fontSize={'13px'}
                       >
-                        Map Elements
+                        {translate('Map Elements')}
                       </Typography>
                     }
                   />
@@ -641,7 +667,7 @@ export const MapFilter = ({
                         textTransform={'capitalize'}
                         fontSize={'13px'}
                       >
-                        Vehicle Route{' '}
+                        {translate("Vehicle Route")}
                       </Typography>
                     }
                   />
@@ -651,7 +677,7 @@ export const MapFilter = ({
                         textTransform={'capitalize'}
                         fontSize={'13px'}
                       >
-                        Container Route{' '}
+                        {translate('Container Route')}
                       </Typography>
                     }
                   />
@@ -661,7 +687,7 @@ export const MapFilter = ({
                         textTransform={'capitalize'}
                         fontSize={'13px'}
                       >
-                        Truck Weight{' '}
+                        {translate('Truck Weight')}
                       </Typography>
                     }
                   />
@@ -699,8 +725,8 @@ export const MapFilter = ({
                   <ContainerRoute
                     containersList={containersList}
                     setContainersList={setContainersList}
-                    containerPins
-                     setShowContainerPins
+                    containerPins={containerPins}
+                    setShowContainerPins={setShowContainerPins}
                   />
                 </TabPanel>
                 <TabPanel value={value} index={3}>
@@ -727,7 +753,7 @@ export const MapSearch = ({ filteredList, groubByData, mapSearchType, handleLoca
       <Box display={'flex'} gap={'5px'} justifyContent={'space-between'} alignItems={'center'}>
         <Box>
           <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>
-            {filteredList?.length} Results
+            {filteredList?.length}    {translate("Results")}
           </Typography>
           <Box
             width={'4px'}
@@ -830,7 +856,9 @@ export const ContainerFilter = ({
   isLoaded,
   handleCitySearchClick,
   containersList,
-  setContainersList
+  setContainersList,
+  activeMapTab, setActiveMapTab,
+  setShowContainerPins
 }) => {
   const dispatch = useDispatch()
   const {
@@ -853,7 +881,9 @@ export const ContainerFilter = ({
   }, [selectedCity])
 
   const handleClick = event => {
+    setActiveMapTab(!open ? 'container' : null)
     setOpen(prev => !prev)
+    setShowContainerPins(true)
   }
 
   const handleChange = (value, city = false) => {
@@ -874,16 +904,12 @@ export const ContainerFilter = ({
 
   const [value, setValue] = useState(0)
 
-  const handleChangeTab = (event, newValue) => {
-    setValue(newValue)
-  }
+
 
   const [anchorEl, setAnchorEl] = useState(null)
   const [mapSearchType, setMapSearchType] = useState('All')
 
-  const handleClickSetting = event => {
-    setAnchorEl(anchorEl ? null : event.currentTarget)
-  }
+
 
   const openSetting = Boolean(anchorEl)
   const id = openSetting ? 'simple-popper' : undefined
@@ -1039,7 +1065,7 @@ export const ContainerFilter = ({
             variant='body2'
             color='grey.main'
           >
-            Containers
+               {translate("Containers")}
           </Typography>
         </Box>
 
@@ -1078,7 +1104,7 @@ export const ContainerFilter = ({
               >
                 <img src={containerFilter} alt={'map'} />
 
-                <Typography fontSize={'19px'} fontWeight={500}>Containers</Typography>
+                <Typography fontSize={'19px'} fontWeight={500}>{translate('Containers')}</Typography>
               </Box>
               <IconButton onClick={handleCloseFilter}>
                 <Close fontSize='small' sx={{ fill: '#000' }} />
@@ -1108,7 +1134,8 @@ export const WorkplanFilter = ({
   vechilesList,
   isLoaded,
   containersList,
-  setContainersList
+  setContainersList,
+  setActiveMapTab, activeMapTab
 }) => {
   const dispatch = useDispatch()
   const {
@@ -1137,6 +1164,7 @@ export const WorkplanFilter = ({
   }, [selectedCity])
 
   const handleClick = event => {
+
     setOpen(prev => !prev)
   }
 
@@ -1157,9 +1185,7 @@ export const WorkplanFilter = ({
   const [anchorEl, setAnchorEl] = useState(null)
   const [mapSearchType, setMapSearchType] = useState('All')
 
-  const handleClickSetting = event => {
-    setAnchorEl(anchorEl ? null : event.currentTarget)
-  }
+
 
   const openSetting = Boolean(anchorEl)
   const id = openSetting ? 'simple-popper' : undefined
@@ -1305,7 +1331,7 @@ export const WorkplanFilter = ({
             variant='body2'
             color='grey.main'
           >
-            Workplan
+            {translate("Workplan")}
           </Typography>
         </Box>
 
@@ -1344,7 +1370,7 @@ export const WorkplanFilter = ({
               >
                 <img src={workplanFilter} alt={'map'} />
 
-                <Typography fontSize={'19px'} fontWeight={500}>Workplan List</Typography>
+                <Typography fontSize={'19px'} fontWeight={500}>{translate('Workplan List')}</Typography>
               </Box>
               <IconButton onClick={handleCloseFilter}>
                 <Close fontSize='small' sx={{ fill: '#000' }} />
@@ -1371,7 +1397,8 @@ export const WorkplanFilter = ({
 export const TruckWeight = ({
   setTruckWeightList,
   truckWeightList,
-  isLoaded
+  isLoaded,
+  setActiveMapTab, activeMapTab
 }) => {
   const dispatch = useDispatch()
   const {
@@ -1404,6 +1431,8 @@ export const TruckWeight = ({
   }, [selectedCity])
 
   const handleClick = event => {
+    setActiveMapTab(!open ? 'truck' : null)
+
     setOpen(prev => !prev)
   }
 
@@ -1424,9 +1453,7 @@ export const TruckWeight = ({
   const [anchorEl, setAnchorEl] = useState(null)
   const [mapSearchType, setMapSearchType] = useState('All')
 
-  const handleClickSetting = event => {
-    setAnchorEl(anchorEl ? null : event.currentTarget)
-  }
+
 
   const openSetting = Boolean(anchorEl)
   const id = openSetting ? 'simple-popper' : undefined
@@ -1574,7 +1601,7 @@ export const TruckWeight = ({
             variant='body2'
             color='grey.main'
           >
-            Truck Weight
+            {translate("Truck Weight")}
           </Typography>
         </Box>
 
@@ -1614,7 +1641,7 @@ export const TruckWeight = ({
                 <img src={dumpTruck} alt={'map'} />
 
 
-                <Typography fontSize={'19px'} fontWeight={500}>Truck Weight</Typography>
+                <Typography fontSize={'19px'} fontWeight={500}>   {translate("Truck Weight")}</Typography>
               </Box>
               <IconButton onClick={handleCloseFilter}>
                 <Close fontSize='small' sx={{ fill: '#000' }} />

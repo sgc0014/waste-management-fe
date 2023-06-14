@@ -10,6 +10,7 @@ import { AdapterMoment } from '../../../../Components/DatePickers/AdapterMoment'
 import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction'
 import FilterHeader from './FilterHeader'
 import FilterCalendar from './FilterCalendar'
+import { translate } from '@/helpers/common'
 
 
 
@@ -41,7 +42,7 @@ function VehicleRoute({ newVechiles, setPickDate,
     <Box >
       <Box p={'15px'}>
 
-        <Typography fontSize={'13px'}>Vehicle Route</Typography>
+        <Typography fontSize={'13px'}>{translate("Vehicle Route")}</Typography>
         <Box display={'flex'} alignItems={'center'}>
 
         </Box>
@@ -58,7 +59,7 @@ function VehicleRoute({ newVechiles, setPickDate,
       <Divider />
       <Box p={'10px 25px'} sx={{ marginTop: "7px", }}>
 
-        <Typography fontSize={'13px'}>Vehicle Route Visualization</Typography>
+        <Typography fontSize={'13px'}>{translate("Vehicle Route Visualization")}</Typography>
 
 
         <Box p={'18px 0'} marginLeft={'18px'} display={'flex'} alignItems={'center'} justifyContent={'flex-start'}>
@@ -71,7 +72,7 @@ function VehicleRoute({ newVechiles, setPickDate,
             />} label={
               <Box display={'flex'} alignItems={'center'} gap={'7px'}>
                 <img src={pinDrop} alt={'route'} />
-                <Typography sx={{ color: 'grey4.main', opacity: !checked2 ? 0.4 : 1 }} fontSize={'13px'}>Pins</Typography>
+                <Typography sx={{ color: 'grey4.main', opacity: !checked2 ? 0.4 : 1 }} fontSize={'13px'}>{translate('Pins')}</Typography>
 
               </Box>
 
@@ -86,7 +87,7 @@ function VehicleRoute({ newVechiles, setPickDate,
             />} label={
               <Box display={'flex'} alignItems={'center'} gap={'7px'}>
                 <img src={routeImg} alt={'route'} />
-                <Typography sx={{ color: 'grey4.main', opacity: !checked2 ? 0.4 : 1 }} fontSize={'13px'}>Route</Typography>
+                <Typography sx={{ color: 'grey4.main', opacity: !checked2 ? 0.4 : 1 }} fontSize={'13px'}>{translate('Route')}</Typography>
 
               </Box>
 
@@ -106,18 +107,16 @@ function VehicleRoute({ newVechiles, setPickDate,
               {/* <FormGroup style={{ transform: 'translateY(-8px) translateX(13px)' }}>
                 <FormControlLabel control={<Checkbox size='small' color={'success'} checked={selectAll} onChange={() => setSelectAll(prev => !prev)} />} />
               </FormGroup> */}
-              <Typography fontSize={'13px'}>Vehicle Route Duration</Typography>
+              <Typography fontSize={'13px'}>{translate('Vehicle Route Duration')}</Typography>
             </Box>
           </Grid>
 
           <Grid item xs={3}>
-            <Typography fontSize={'10px'} color={'grey.main'} >Total time
-              Planned</Typography>
+            <Typography fontSize={'10px'} color={'grey.main'} >{translate('Total time Planned')}</Typography>
 
           </Grid>
           <Grid item xs={3}>
-            <Typography fontSize={'10px'} color={'grey.main'} >Total time
-              worked</Typography>
+            <Typography fontSize={'10px'} color={'grey.main'} >{translate('Total time worked')}</Typography>
 
           </Grid>
           <Box pt={'10px'} maxHeight={'450px'} overflow={'auto'}>
@@ -131,7 +130,7 @@ function VehicleRoute({ newVechiles, setPickDate,
                           <FormControlLabel control={<Checkbox size={'small'} color={'success'} checked={singleVehicleMode === data?.name} onChange={() => handleVehicleClick(singleVehicleMode === data?.name ? null : data?.name)} />} />
                         </FormGroup>
                         <Typography fontSize={'small'} >{data?.name}</Typography>
-                        <Typography color={'grey.main'} fontSize={'small'} >{((data?.device_gps_data && data?.device_gps_data[0]?.latitude) ? 'ONLINE' : 'OFFLINE') ?? 'OFFLINE'}</Typography>
+                        <Typography color={'grey.main'} fontSize={'small'} >{((data?.device_gps_data && data?.device_gps_data[0]?.latitude) ? translate('ONLINE') : translate('OFFLINE')) ?? translate('OFFLINE')}</Typography>
 
                       </Box>
                     </Box>

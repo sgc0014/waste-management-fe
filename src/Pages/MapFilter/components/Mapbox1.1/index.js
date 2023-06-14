@@ -57,6 +57,7 @@ import { toast } from "react-toastify";
 import deleteDriver from "../../../../assets/images/deleteDriver.svg";
 import alarmSvg from "../../../../assets/images/alarm.svg";
 import thermostat from "../../../../assets/images/thermostat.svg";
+import { translate } from "@/helpers/common";
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -277,7 +278,7 @@ const ContainerMarker = (props) => {
                     variant="contained"
                     color="info"
                   >
-                    Execute Now
+                    {translate("EXECUTE NOW")}
                   </Button>
                 </Box>
                 <Box mt={"10px"}>
@@ -290,7 +291,7 @@ const ContainerMarker = (props) => {
                     variant="contained"
                     color="primary"
                   >
-                    Execute Next
+                    {translate("Execute Next")}
                   </Button>
                 </Box>
               </Box>
@@ -299,7 +300,7 @@ const ContainerMarker = (props) => {
             <Box>
               <Box sx={{ borderBottom: (theme) => theme.palette.grey.main }}>
                 <Typography fontSize={"medium"} fontWeight={"300"}>
-                  Container:{" "}
+                  {translate("Container")} :{" "}
                   <Typography
                     component={"span"}
                     fontSize={"medium"}
@@ -320,7 +321,7 @@ const ContainerMarker = (props) => {
                 </StyledTypo2>
                 <Box textAlign={"left"}>
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    Type:{" "}
+                    {translate("Type")} :{" "}
                     <StyledTypo2
                       component={"span"}
                       fontSize={"medium"}
@@ -330,7 +331,7 @@ const ContainerMarker = (props) => {
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    Last Updated at:{" "}
+                    {translate("Last Updated at")}:{" "}
                     <StyledTypo2
                       component={"span"}
                       fontSize={"medium"}
@@ -342,7 +343,7 @@ const ContainerMarker = (props) => {
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    Sensor ID:{" "}
+                    {translate("Sensor ID")}{" "}
                     <StyledTypo2
                       component={"span"}
                       fontSize={"medium"}
@@ -354,7 +355,7 @@ const ContainerMarker = (props) => {
                   </StyledTypo2>
                   <Box pt={"10px"} pb={"10px"}>
                     <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                      Last Collected:{" "}
+                      {translate("Last Collected")}:{" "}
                       <StyledTypo2
                         component={"span"}
                         fontSize={"medium"}
@@ -364,7 +365,7 @@ const ContainerMarker = (props) => {
                       </StyledTypo2>
                     </StyledTypo2>
                     <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                      Next Collection:{" "}
+                      {translate("Next Collection")} :{" "}
                       <StyledTypo2
                         component={"span"}
                         fontSize={"medium"}
@@ -376,7 +377,7 @@ const ContainerMarker = (props) => {
                       </StyledTypo2>
                     </StyledTypo2>
                     <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                      Volume:{" "}
+                      {translate("Volume")}{" "}
                       <StyledTypo2
                         component={"span"}
                         fontSize={"medium"}
@@ -386,7 +387,7 @@ const ContainerMarker = (props) => {
                       </StyledTypo2>
                     </StyledTypo2>
                     <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                      Weight:{" "}
+                      {translate("Weight")} :{" "}
                       <StyledTypo2
                         component={"span"}
                         fontSize={"medium"}
@@ -398,13 +399,13 @@ const ContainerMarker = (props) => {
                   </Box>
 
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    Visit Frequency:{" "}
+                    {translate("Visit Frequency")} :{" "}
                     <StyledTypo2
                       component={"span"}
                       fontSize={"medium"}
                       fontWeight={"400"}
                     >
-                      Once a week
+                      {translate("Once a week")}
                     </StyledTypo2>
                   </StyledTypo2>
                 </Box>
@@ -471,17 +472,12 @@ const TruckWeightMarker = (props) => {
     lat,
     lng,
     data,
-
+    handleClickTruckWeight,
+    selectedTruckWeight,
   } = props;
 
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
   // const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.VOLUME_EMPTY === 1 ? "#41C76D" : "#FFC530"
-  const color =
-    data?.FULL_ALARM === 1
-      ? "#EF0C1A"
-      : data?.ACTUAL_VOLUME <= data?.EMPTY_ALARM_THRESHOLD
-        ? "#41C76D"
-        : "#FFC530";
 
   console.log("data", data);
 
@@ -511,6 +507,11 @@ const TruckWeightMarker = (props) => {
 
   `;
 
+  const handleClick = (e) => {
+    console.log(" click", e);
+
+    handleClickTruckWeight(data?.id ?? data?.SENSOR_WEIGHT_ID);
+  };
   return (
     <Marker
       clusterer={clusterer}
@@ -520,9 +521,95 @@ const TruckWeightMarker = (props) => {
         url: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg),
         fillColor: "#EB00FF",
       }}
-
+      onClick={handleClick}
     >
-
+      {(data?.id
+        ? selectedTruckWeight === data?.id
+        : selectedTruckWeight === data?.SENSOR_WEIGHT_ID) && (
+          <InfoWindowF
+            visible={
+              data?.id
+                ? selectedTruckWeight === data?.id
+                : selectedTruckWeight === data?.SENSOR_WEIGHT_ID
+            }
+            onCloseClick={() => {
+              handleClickTruckWeight(null);
+            }}
+            position={{ lat, lng }}
+          >
+            {
+              <Box>
+                <Box sx={{ borderBottom: (theme) => theme.palette.grey.main }}>
+                  <Typography fontSize={"medium"} fontWeight={"300"}>
+                    {translate("Truck Weight")} :{" "}
+                    <Typography
+                      component={"span"}
+                      fontSize={"medium"}
+                      fontWeight={"400"}
+                      style={{ cursor: "pointer" }}
+                      color={"purple"}
+                    >
+                      {Number(data?.SENSOR_WEIGHT_ID)}
+                    </Typography>
+                  </Typography>
+                </Box>
+                <Box>
+                  <Box textAlign={"left"}>
+                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                      {translate("Weight Net")} :{" "}
+                      <StyledTypo2
+                        component={"span"}
+                        fontSize={"medium"}
+                        fontWeight={"400"}
+                      >
+                        {data?.WEIGHT_DATA_NET ?? "-"}
+                      </StyledTypo2>
+                    </StyledTypo2>
+                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                      {translate("Weight Gross")}:{" "}
+                      <StyledTypo2
+                        component={"span"}
+                        fontSize={"medium"}
+                        fontWeight={"400"}
+                      >
+                        {data?.WEIGHT_DATA_GROSS ?? "-"}
+                      </StyledTypo2>
+                    </StyledTypo2>
+                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                      {data?.TRUCK_UPDATE_TIMESTAMP ? "Date" : "Time"}:{" "}
+                      <StyledTypo2
+                        component={"span"}
+                        fontSize={"medium"}
+                        fontWeight={"400"}
+                      >
+                        {(data?.TRUCK_UPDATE_TIMESTAMP
+                          ? momentTz(data?.TRUCK_UPDATE_TIMESTAMP)
+                            .tz("Israel")
+                            .format("LT ddd, MMM DD")
+                          : data?.WEIGHT_DATA_TIME +
+                          " " +
+                          momentTz(selectedTruckWeight?.TRUCK_UPDATE_TIMESTAMP)
+                            .tz("Israel")
+                            .format("ddd, MMM DD")) ?? "-"}
+                      </StyledTypo2>
+                    </StyledTypo2>
+                    <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
+                      {translate("GPS ID")}:{" "}
+                      <StyledTypo2
+                        component={"span"}
+                        fontSize={"medium"}
+                        fontWeight={"400"}
+                      >
+                        {data?.TRUCK_GPS_ID ?? "-"}
+                        { }
+                      </StyledTypo2>
+                    </StyledTypo2>
+                  </Box>
+                </Box>
+              </Box>
+            }
+          </InfoWindowF>
+        )}
     </Marker>
   );
 };
@@ -635,7 +722,7 @@ const VechileMarker = (props) => {
           <table>
             <tr>
               <th>
-                <StyledTypo>Truck No</StyledTypo>
+                <StyledTypo>{translate('Truck No')}</StyledTypo>
               </th>
               <td>
                 <Content>{name}</Content>
@@ -689,6 +776,9 @@ export default function Index() {
   const [selectedContainer, setSelectedContainer] = React.useState(null);
   const [currentLatLng, setCurrentLatLng] = React.useState([]);
 
+  const [activeMapTab, setActiveMapTab] = React.useState("mapFilter");
+  const [selectedTruckWeight, setSelectedTruckWeight] = React.useState(null);
+
   const { isLoaded } = useJsApiLoader({
     id: "google-map-script",
     googleMapsApiKey: "AIzaSyD41J5aqoRdhjqHy40gGuf_Yi6c2ducdyU",
@@ -710,10 +800,9 @@ export default function Index() {
     searchValue,
     containersData,
     vehicle: { vehicleList },
-    truckWeight: {
-      truckWeightList: truckWeightListData
-    },
-    searchPolygon
+    truckWeight: { truckWeightList: truckWeightListData },
+    searchPolygon,
+    selectedTruckWeightDetail,
   } = useSelector((state) => state.mapReducer);
 
   const { readyState, lastJsonMessage, sendMessage } = useWebSocket(
@@ -743,13 +832,14 @@ export default function Index() {
 
     //collecting the gps ids
     if (vehicleList) {
-      let ids = vehicleList?.filter(el => el?.status === 'online').map((el) => el?.gps_id);
+      let ids = vehicleList
+        ?.filter((el) => el?.status === "online")
+        .map((el) => el?.gps_id);
       setGpsIds(ids);
     } else {
       setGpsIds([]);
     }
   }, [vehicleList]);
-
 
   React.useEffect(() => {
     if (truckWeightListData) {
@@ -765,8 +855,6 @@ export default function Index() {
     } else {
       setTruckWeightList([]);
     }
-
-
   }, [truckWeightListData]);
 
   /* Sending the message to web socker every 5 sec to get latest lat lng */
@@ -786,7 +874,6 @@ export default function Index() {
     }
   }, [readyState, gpsIds]);
 
-
   // Getting the current location of the vehicle (id, lat,lng)
   React.useEffect(() => {
     if (
@@ -796,17 +883,17 @@ export default function Index() {
       !!lastJsonMessage?.result.length &&
       !isEmpty(lastJsonMessage?.result[0]?.telemetry)
     ) {
-      setCurrentLatLng(lastJsonMessage?.result.map((el) => ({
-        id: el?.id,
-        latitude: el?.telemetry['position.latitude']?.value,
-        longitude: el?.telemetry['position.longitude']?.value
-      })));
+      setCurrentLatLng(
+        lastJsonMessage?.result.map((el) => ({
+          id: el?.id,
+          latitude: el?.telemetry["position.latitude"]?.value,
+          longitude: el?.telemetry["position.longitude"]?.value,
+        }))
+      );
     }
+  }, [lastJsonMessage, readyState]);
 
-  }, [lastJsonMessage,
-    readyState])
-
-  console.log('CURRENT LOCATION', currentLatLng)
+  console.log("CURRENT LOCATION", currentLatLng);
 
   React.useEffect(() => {
     if (plate_event) {
@@ -828,29 +915,28 @@ export default function Index() {
     }
   }, [plate_event]);
 
-
   React.useEffect(() => {
     if (searchPolygon) {
       if (searchPolygon?.city_coordinates) {
         let obj;
         if (searchPolygon?.city_coordinates?.geojson?.type === "MultiPolygon") {
-          let coordinates = searchPolygon?.city_coordinates?.geojson?.coordinates.flat()
+          let coordinates =
+            searchPolygon?.city_coordinates?.geojson?.coordinates.flat();
           let coordArr = [];
-          let collection = []
-          collection = coordinates.map(polygon => (
-            polygon.map(ring => ({
+          let collection = [];
+          collection = coordinates.map((polygon) =>
+            polygon.map((ring) => ({
               lat: ring[1],
               lng: ring[0],
             }))
-          ))
+          );
           obj = {
-            type: 'multi',
-            data: collection
-          }
-
-
+            type: "multi",
+            data: collection,
+          };
         }
-        let coordinates = searchPolygon?.city_coordinates?.geojson?.coordinates[0] ?? []
+        let coordinates =
+          searchPolygon?.city_coordinates?.geojson?.coordinates[0] ?? [];
         let coordArr = [];
         if (searchPolygon?.city_coordinates?.geojson) {
           if (!!coordinates.length) {
@@ -859,7 +945,8 @@ export default function Index() {
             );
           }
         } else {
-          let coordinates = searchPolygon?.city_coordinates?.geojson?.coordinates[0] ?? [];
+          let coordinates =
+            searchPolygon?.city_coordinates?.geojson?.coordinates[0] ?? [];
           let coordArr = [];
           if (searchPolygon?.city_coordinates?.geojson) {
             if (!!coordinates.length) {
@@ -873,12 +960,9 @@ export default function Index() {
           return coordArr;
         }
         obj = {
-          type: 'single',
-          data: coordArr
+          type: "single",
+          data: coordArr,
         };
-
-
-
 
         setPolygonObj(obj);
       } else {
@@ -886,11 +970,10 @@ export default function Index() {
       }
     } else {
       setPolygonObj([]);
-
     }
-  }, [searchPolygon])
+  }, [searchPolygon]);
 
-  console.log('coordArr', polygons)
+  console.log("coordArr", polygons);
   React.useEffect(() => {
     if (containerlist) {
       setContainersList(
@@ -906,131 +989,6 @@ export default function Index() {
       setContainersList([]);
     }
   }, [containerlist]);
-
-  // React.useEffect(() => {
-
-  //   if (!vss_plates.length) {
-  //     return;
-  //   }
-
-  //   let interval;
-  //   console.log('vss_plates>>>', vss_plates)
-
-  //   let t = localStorage.getItem('vssToken');
-
-  //   const getToken = async () => {
-  //     const { data: tokenData } = await axios.get(`/user/getVSSToken/`)
-  //     t = tokenData?.token
-  //     setToken(tokenData?.token)
-  //     localStorage.setItem('vssToken', tokenData?.token);
-  //     return t
-  //   }
-  //   if (!t) {
-  //     getToken()
-  //   }
-
-  //   if (newVechiles.length === 0) {
-  //     // dispatch(fetchVssPlateDataStart())
-  //   }
-  //   const fetchFirstPlateId = async () => {
-  //     const plateResponse = await axiosConfig.get('https://vms.genio.co.il:9967/vss/vehicle/getDeviceStatus.action', {
-  //       params: {
-  //         "token": '',
-  //         "deviceID": vss_plates[0]
-  //       }
-  //     }, {
-  //       withCredentials: false
-  //     })
-
-  //     if (plateResponse?.data?.msg && plateResponse?.data?.msg.includes('expired')) {
-  //       getToken()
-  //       interval = setInterval(() => {
-  //         fetchVssData(t)
-  //       }
-  //         , 3000);
-  //     } else {
-  //       interval = setInterval(() => {
-  //         fetchVssData(t)
-  //       }
-  //         , 3000);
-  //     }
-  //     intervalRef.current = interval;
-  //   }
-  //   fetchFirstPlateId()
-
-  //   console.log('interval', interval, intervalRef)
-  //   return () => {
-  //     console.log("Unmount!!!")
-  //     clearInterval(intervalRef.current)
-  //     controller.abort()
-  //   };
-  // }, [vss_plates])
-
-  // const fetchVssData = async (t) => {
-  //   let responses = []
-  //   let onlineResponses = []
-
-  //   try {
-
-  //     vss_plates.map((v) => {
-  //       if (t) {
-  //         const response = axiosConfig.get('https://vms.genio.co.il:9967/vss/vehicle/getDeviceStatus.action', {
-  //           signal: controller.signal,
-  //           params: {
-  //             "token": t,
-  //             "deviceID": v
-  //           }
-  //         }, {
-  //           withCredentials: false
-  //         })
-  //         const onlineResponse = axiosConfig.get('https://vms.genio.co.il:9967/vss/onoffline/queryDeviceStatus.action', {
-  //           signal: controller.signal,
-  //           params: {
-  //             "token": t,
-  //             "deviceID": v
-  //           }
-  //         }, {
-  //           withCredentials: false
-  //         })
-  //         responses.push(response)
-  //         onlineResponses.push(onlineResponse)
-
-  //       }
-
-  //       // const response = axios.get(`/fleet/getLiveDeviceData/${v}/`)
-
-  //     })
-
-  //     let final = await Promise.all(responses);
-  //     let final1 = await Promise.all(onlineResponses);
-
-  //     const finalVechile = final.map(el => el?.data.data[0])
-  //     console.log('final==>', final, 'final==>', final1)
-
-  //     if (newVechiles.length === 0) {
-  //       dispatch(fetchVssPlateDataSuccess())
-
-  //     }
-  //     setNewVechiles(prev => {
-  //       return vss_plates.map((el, i) => {
-  //         const data = finalVechile[i];
-  //         console.log('testt', (final1[i].data?.data?.accessMode === -1 || final1[i].data?.data?.accessMode === 0) ? false : true, final1[i].data?.data?.accessMode, final1[i].data)
-  //         return {
-  //           name: el,
-  //           ...data,
-  //           show:
-  //             !!prev.length ? prev?.find(d => d?.name === el)?.show :
-  //               true,
-  //           online: ((final1[i].data?.data?.accessMode === -1 || final1[i].data?.data?.accessMode === 0) ? false : true) ?? false
-  //         }
-  //       })
-  //     }
-  //     )
-  //   } catch (error) {
-  //     dispatch(fetchVssPlateDataFail(error))
-
-  //   }
-  // }
 
   React.useEffect(() => {
     if (zoom < 10) {
@@ -1679,6 +1637,9 @@ export default function Index() {
   const handleClickContainer = (id) => {
     setSelectedContainer(id);
   };
+  const handleClickTruckWeight = (id) => {
+    setSelectedTruckWeight(id);
+  };
 
   const { workplanList } = useSelector((state) => state.workplanReducer);
 
@@ -1754,7 +1715,13 @@ export default function Index() {
 
     //   }
     // }))
-    dispatch(setAllFilter({ searchValue: "Israel", searchMode: "country", searchPolygon: null }));
+    dispatch(
+      setAllFilter({
+        searchValue: "Israel",
+        searchMode: "country",
+        searchPolygon: null,
+      })
+    );
     dispatch(filterDestinationStart());
     dispatch(filterStart());
   };
@@ -1766,6 +1733,8 @@ export default function Index() {
   return (
     <Card>
       <Header
+        activeMapTab={activeMapTab}
+        setActiveMapTab={setActiveMapTab}
         selectedCity={selectedCity}
         selectedDate={selectedDate}
         selectedMeasures={selectedMeasures}
@@ -1800,8 +1769,10 @@ export default function Index() {
         truckWeightList={truckWeightlist}
         pins={pins} setShowPins={setShowPins}
         route={route} setShowRoute={setShowRoute}
-        containerPins
-        setShowContainerPins
+        containerPins={containerPins}
+        setShowContainerPins={setShowContainerPins}
+        setZoom={setZoom}
+
       />
 
       {isLoaded ? (
@@ -1835,31 +1806,33 @@ export default function Index() {
               {lineCoord.length &&
                 lineCoord?.map((lineCord) => (
                   <>
-                    {route && lineCord?.lineCoord.map((data) => (
-                      <Polyline
-                        path={data}
-                        geodesic={false}
-                        options={{
-                          strokeColor: "#7854C2",
-                          strokeOpacity: 1,
-                          strokeWeight: 7,
-                        }}
-                      />
-                    ))}
-                    {pins && lineCord?.markers.map((mark, i) => (
-                      <CustomMarker
-                        key={mark["EVENT_ID"]}
-                        lat={mark?.lat}
-                        lng={mark?.lng}
-                        onClick={onClickMarker}
-                        id={mark["EVENT_ID"]}
-                        num={i + 1}
-                        isLast={i + 1 === allMarkers.length}
-                        selectedMarker={selectedMarker}
-                        setSelectedMarker={setSelectedMarker}
-                        mark={mark}
-                      />
-                    ))}
+                    {route &&
+                      lineCord?.lineCoord.map((data) => (
+                        <Polyline
+                          path={data}
+                          geodesic={false}
+                          options={{
+                            strokeColor: "#7854C2",
+                            strokeOpacity: 1,
+                            strokeWeight: 7,
+                          }}
+                        />
+                      ))}
+                    {pins &&
+                      lineCord?.markers.map((mark, i) => (
+                        <CustomMarker
+                          key={mark["EVENT_ID"]}
+                          lat={mark?.lat}
+                          lng={mark?.lng}
+                          onClick={onClickMarker}
+                          id={mark["EVENT_ID"]}
+                          num={i + 1}
+                          isLast={i + 1 === allMarkers.length}
+                          selectedMarker={selectedMarker}
+                          setSelectedMarker={setSelectedMarker}
+                          mark={mark}
+                        />
+                      ))}
                     {lineCord?.polygon && (
                       <Polygon
                         paths={lineCord?.polygon}
@@ -1872,11 +1845,24 @@ export default function Index() {
                     )}
                   </>
                 ))}
-              {console.log("newVechiles", newVechiles, newVechiles
-                ?.filter((el) => el?.status === 'online' && el?.status !== 'offline' && el?.show))}
+              {console.log(
+                "newVechiles",
+                newVechiles,
+                newVechiles?.filter(
+                  (el) =>
+                    el?.status === "online" &&
+                    el?.status !== "offline" &&
+                    el?.show
+                )
+              )}
               {newVechiles &&
                 newVechiles
-                  ?.filter((el) => el?.status === 'online' && el?.status !== 'offline' && el?.show)
+                  ?.filter(
+                    (el) =>
+                      el?.status === "online" &&
+                      el?.status !== "offline" &&
+                      el?.show
+                  )
                   .map((mark) => {
                     return (
                       <VechileMarker
@@ -1918,7 +1904,7 @@ export default function Index() {
               )}
               {containersList &&
                 containersList
-                  ?.filter((el) => el?.show && containerPins)
+                  ?.filter((el) => el?.show)
                   .map((mark) => {
                     return (
                       <ContainerMarker
@@ -1936,7 +1922,8 @@ export default function Index() {
             </>
           ) : (
             <>
-              {vechilesList &&
+              {(activeMapTab === null || activeMapTab === "mapFilter") &&
+                vechilesList &&
                 vechilesList
                   ?.filter((el) => el?.show)
                   .map((mark) => (
@@ -1948,12 +1935,15 @@ export default function Index() {
                     />
                   ))}
 
-              {newVechiles &&
+              {(activeMapTab === null || activeMapTab === "mapFilter") &&
+                newVechiles &&
                 newVechiles
                   ?.filter((el) => el?.show && el?.gps_id)
                   .map((mark) => {
-                    const detail = currentLatLng.find(data => String(data?.id) === String(mark?.gps_id))
-                    console.log('detail', detail)
+                    const detail = currentLatLng.find(
+                      (data) => String(data?.id) === String(mark?.gps_id)
+                    );
+                    console.log("detail", detail);
                     return (
                       <VechileMarker
                         lat={detail?.latitude}
@@ -1975,6 +1965,7 @@ export default function Index() {
               >
                 {/* Child components, such as markers, info windows, etc. */}
                 {(clusterer) =>
+                  (activeMapTab === null || activeMapTab === 'container' || activeMapTab === 'mapFilter') && containerPins &&
                   containersList &&
                   containersList
                     ?.filter((el) => el?.show)
@@ -1995,38 +1986,66 @@ export default function Index() {
                     })
                 }
               </MarkerClusterer>
-              {
-                truckWeightlist && truckWeightlist.map(data => (
+              <MarkerClusterer
+                minimumClusterSize={5}
+                gridSize={80}
+                maxZoom={30}
+                zoomOnClick={true}
+              >
+                {/* Child components, such as markers, info windows, etc. */}
+                {(clusterer) =>
+                  (activeMapTab === null ||
+                    activeMapTab === "truck" ||
+                    activeMapTab === "mapFilter") &&
+                  selectedTruckWeightDetail &&
+                  selectedTruckWeightDetail.map((data) => {
+                    return (
+                      <TruckWeightMarker
+                        clusterer={clusterer}
+                        lat={data?.LATITUDE}
+                        lng={data?.LONGITUDE}
+                        data={data}
+                        handleClickTruckWeight={handleClickTruckWeight}
+                        selectedTruckWeight={selectedTruckWeight}
+                      />
+                    );
+                  })
+                }
+              </MarkerClusterer>
+              {(activeMapTab === null ||
+                activeMapTab === "truck" ||
+                activeMapTab === "mapFilter") &&
+                truckWeightlist &&
+                truckWeightlist.map((data) => (
                   <TruckWeightMarker
                     lat={data?.LATITUDE}
                     lng={data?.LONGITUDE}
                     data={data}
-
+                    handleClickTruckWeight={handleClickTruckWeight}
+                    selectedTruckWeight={selectedTruckWeight}
                   />
-                ))
-              }
-              {polygonObj?.type === 'multi'
-                ? polygonObj?.data?.map(poly => (
+                ))}
+              {polygonObj?.type === "multi" ? (
+                polygonObj?.data?.map((poly) => (
                   <Polygon
                     paths={poly}
                     options={{
-                      fillColor: '#E4E3E1',
-                      strokeColor: '#228B22',
-                      strokeWeight: 1
+                      fillColor: "#E4E3E1",
+                      strokeColor: "#228B22",
+                      strokeWeight: 1,
                     }}
                   />
                 ))
-                :
+              ) : (
                 <Polygon
                   paths={polygonObj?.data}
                   options={{
-                    fillColor: '#E4E3E1',
-                    strokeColor: '#228B22',
-                    strokeWeight: 1
+                    fillColor: "#E4E3E1",
+                    strokeColor: "#228B22",
+                    strokeWeight: 1,
                   }}
                 />
-              }
-
+              )}
             </>
           )}
         </GoogleMap>

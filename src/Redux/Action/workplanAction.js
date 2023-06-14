@@ -1,6 +1,9 @@
 import _, { add, isEmpty, uniq, uniqBy } from 'lodash';
 
 import {
+  ADD_NOTE_WORKPLAN_FAIL,
+  ADD_NOTE_WORKPLAN_START,
+  ADD_NOTE_WORKPLAN_SUCCESS,
   ASSIGN_WORKPLAN_FAIL,
   ASSIGN_WORKPLAN_START,
   ASSIGN_WORKPLAN_SUCCESS,
@@ -625,7 +628,7 @@ export const saveWorkplanSave = (preSelectedWorkplan, cb) => async (dispatch, ge
       : undefined
     console.log('workplanState?.day_week_month', workplanState?.day_week_month)
     const finalDay = workplanState?.day_week_month && !isEmpty(workplanState?.day_week_month) && !!workplanState?.day_week_month.length
-      ? workplanState?.day_week_month.reduce((f, s) => `${f}'","'${s}`)
+      ? workplanState?.day_week_month
       : undefined;
 
     if (workplanState?.selectedContainers.length === 0) {
@@ -659,7 +662,7 @@ export const saveWorkplanSave = (preSelectedWorkplan, cb) => async (dispatch, ge
         "start_time_type": `${workplanState?.start_time?.type}`,
         "repeat": workplanState?.repeat,
         "period": workplanState?.period,
-        "day_week_month": finalDay ? `["'${finalDay}'"]` : null,
+        "day_week_month": finalDay ? finalDay : null,
         "containers_quote": workplanState?.containers_quote,
         "name": workplanState?.name ?? 'Workplan ' + workplanState?.workplanList.length,
         "type": workplanState?.type ?? "truck",
@@ -707,7 +710,8 @@ export const saveWorkplanSave = (preSelectedWorkplan, cb) => async (dispatch, ge
         "start_time_type": `${workplanState?.start_time?.type}`,
         "repeat": workplanState?.repeat,
         "period": workplanState?.period,
-        "day_week_month": finalDay ? `["'${finalDay}'"]` : null,
+        "day_week_month": finalDay ? finalDay : null,
+
         "containers_quote": workplanState?.containers_quote,
         "name": workplanState?.name ?? 'Workplan ' + workplanState?.workplanList.length,
         "type": workplanState?.type ?? "truck",
@@ -743,7 +747,7 @@ export const saveWorkplanSave = (preSelectedWorkplan, cb) => async (dispatch, ge
 
 
   } catch (error) {
-    console.log(error);
+    console.log('workplan save error', error);
     dispatch(saveWorkplanFail(error));
   }
 };
@@ -763,7 +767,8 @@ export const saveWorkplanSuccess = (value) => {
 
 export const saveWorkplanFail = (value) => {
   return {
-    type: SAVE_WORKPLAN_FAIL
+    type: SAVE_WORKPLAN_FAIL,
+    payload: value
   };
 };
 export const executeWorkplanSave = (id, autoSelect, preSelectedWorkplan = false, cb) => async (dispatch, getState) => {
@@ -796,7 +801,7 @@ export const executeWorkplanSave = (id, autoSelect, preSelectedWorkplan = false,
 
 
   } catch (error) {
-    console.log(error)
+    console.log('error execute', error)
     dispatch(executeWorkplanFail(error))
   }
 
@@ -1102,3 +1107,42 @@ export const getSummaryDownloadData = (data) => {
     payload: data
   }
 }
+
+
+export const onSaveNote = ({ executedData, note }, cb) => async (dispatch, getState) => {
+  try {
+    const workplanState = getState().workplanReducer;
+
+    dispatch(onSaveNoteStart(workplanState?.executedData));
+
+
+    const { data } = await axios.post(`/api/work_plan/update_work_plan_schedule_by_schedule_id/${executedData?.WORK_PLAN_SCHEDULE_ID}`, {
+      note
+    });
+    dispatch(onSaveNoteSuccess({ ...executedData, note: data?.note }));
+
+    toast.success(executedData?.NOTES ? "Note updated" : 'Note created')
+    if (cb) {
+      cb()
+    }
+
+
+  } catch (error) {
+    console.log('error', error);
+    onSaveNoteFail(error);
+  }
+};
+
+
+export const onSaveNoteStart = (data) => ({
+  type: ADD_NOTE_WORKPLAN_START
+});
+export const onSaveNoteFail = (data) => ({
+  type: ADD_NOTE_WORKPLAN_FAIL
+  ,
+  payload: data
+});
+export const onSaveNoteSuccess = (data) => ({
+  type: ADD_NOTE_WORKPLAN_SUCCESS,
+  payload: data
+});

@@ -297,7 +297,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
 
                 <LocalizationProvider dateAdapter={AdapterMoment}>
                   <Typography fontWeight={400} >
-                    Date
+                    {translate('Date')}
                   </Typography>
                   <ClickAwayListener onClickAway={handleClose}>
 
@@ -347,7 +347,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                 </LocalizationProvider>
               </Box>
               <Box>
-                <Typography>Start Time</Typography>
+                <Typography>{translate('Start Time')}</Typography>
                 <Box display={'flex'} alignItems={'center'} gap={'6px'}>
                   <Select
                     value={start_time?.hours}
@@ -400,7 +400,7 @@ function Calendar({ stateSelectedDate, setStateSelectedDate, stateSelectedRange,
                 </Box>
               </Box>
             </Box>
-            <Typography>Repeat Period Every</Typography>
+            <Typography>{translate('Repeat Period Every')}</Typography>
             <Box
               display={'flex'}
               flexDirection={'column'}

@@ -1,26 +1,38 @@
-import { FilterAlt } from '@mui/icons-material'
-import { Autocomplete, Box, Button, MenuItem, Select, TextField, Typography } from '@mui/material'
-import React, { useEffect, useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import { filterDestinationStart, setAllFilter } from '../../../../Redux/Action/mapAction'
+import { FilterAlt } from "@mui/icons-material";
+import {
+  Autocomplete,
+  Box,
+  Button,
+  MenuItem,
+  Select,
+  TextField,
+  Typography,
+} from "@mui/material";
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  filterDestinationStart,
+  setAllFilter,
+} from "../../../../Redux/Action/mapAction";
+import { translate } from "@/helpers/common";
 
 function FilterHeader({ handleFilter }) {
-  const dispatch = useDispatch()
-  const { destinations, zones, locations, searchMode, searchValue, cityData } = useSelector(state => state.mapReducer)
-
-
+  const dispatch = useDispatch();
+  const { destinations, zones, locations, searchMode, searchValue, cityData } =
+    useSelector((state) => state.mapReducer);
+  const [currentSearch, setCurrentSearch] = React.useState(null);
 
   useEffect(() => {
     if (searchMode === 'country') {
       dispatch(setAllFilter({ searchValue: 'Israel', searchId: null }))
 
     }
-
-  }, [searchMode])
-
+  }, [searchMode]);
 
   const handleSearchInput = (e, value) => {
-    if (searchMode !== 'country') {
+    setCurrentSearch(value);
+
+    if (searchMode !== "country") {
       //get searchValue id for django api
       console.log('searchValue==>', value)
       const cityPolygon = cityData?.find(el => el?.name === value)
@@ -36,13 +48,20 @@ function FilterHeader({ handleFilter }) {
 
   }
 
-  const options = searchMode === 'country' ? ['Isreal'] : searchMode === 'city' ? destinations : searchMode === 'zone' ? zones : locations
+  const options =
+    searchMode === "country"
+      ? ["Isreal"]
+      : searchMode === "city"
+      ? destinations
+      : searchMode === "zone"
+      ? zones
+      : locations;
 
   return (
     <div>
       <Box sx={{ border: theme => `1px solid ${theme.palette.grey.main}` }} padding={'5px'} borderRadius={'7px'} display={'flex'} alignItems={'center'}>
         <FilterAlt fontSize='small' sx={{ opacity: '0.4' }} />
-        <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Filter by</Typography>
+        <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>{translate('Filter by')}</Typography>
         <Select
           value={searchMode}
           onChange={(e,) => {
@@ -53,10 +72,10 @@ function FilterHeader({ handleFilter }) {
           variant='standard'
           sx={{ border: 'none', boxShadow: 'none', '.MuiOutlinedInput-notchedOutline': { border: 0 }, paddingLeft: '10px', paddingTop: '4px' }}
         >
-          <MenuItem value={'country'}> <Typography fontSize={'small'}>Country</Typography></MenuItem>
-          <MenuItem value={'city'}> <Typography fontSize={'small'}>City</Typography></MenuItem>
-          <MenuItem value={'zone'}> <Typography fontSize={'small'}>Zone</Typography></MenuItem>
-          <MenuItem value={'location'}> <Typography fontSize={'small'}>Location</Typography></MenuItem>
+          <MenuItem value={'country'}> <Typography fontSize={'small'}>{translate('Country')}</Typography></MenuItem>
+          <MenuItem value={'city'}> <Typography fontSize={'small'}>{translate('City')}</Typography></MenuItem>
+          <MenuItem value={'zone'}> <Typography fontSize={'small'}>{translate('Zone')}</Typography></MenuItem>
+          <MenuItem value={'location'}> <Typography fontSize={'small'}>{translate('Location')}</Typography></MenuItem>
         </Select>
 
         <Autocomplete
@@ -92,7 +111,7 @@ function FilterHeader({ handleFilter }) {
             )
           }}
         >
-          <Typography textTransform={'capitalize'} fontSize={'small'} sx={{ color: (theme) => theme.palette.grey.main }}>Show</Typography>
+          <Typography textTransform={'capitalize'} fontSize={'small'} sx={{ color: (theme) => theme.palette.grey.main }}>{translate('Show')}</Typography>
 
         </Button>
 
@@ -100,4 +119,4 @@ function FilterHeader({ handleFilter }) {
   )
 }
 
-export default FilterHeader
+export default FilterHeader;

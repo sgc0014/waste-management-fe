@@ -129,3 +129,7 @@ export function convertFileToBase64(file, callback) {
   };
   reader.readAsDataURL(file);
 }
+
+export const randomId = function (length = 6) {
+  return Math.random().toString(36).substring(2, length + 2);
+};

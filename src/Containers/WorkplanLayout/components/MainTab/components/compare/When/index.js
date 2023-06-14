@@ -16,7 +16,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import charger from '../../../../../../../assets/images/charger.svg'
 import { compareWorkplan, onSelectWorkplan, resetWorkplanFilter, setWorkplanAllFilter } from '../../../../../../../Redux/Action/workplanAction';
 
-
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'open'
 })(({ theme, open, expand }) => ({
@@ -173,7 +172,7 @@ function When({
                 >
                   <img src={charger} alt='charger' />
                   <Typography variant={'subtitle1'} sx={{ marginLeft: '6px' }}>
-                    Show
+                    {translate("Show")}
                   </Typography>
                 </Button>
 
