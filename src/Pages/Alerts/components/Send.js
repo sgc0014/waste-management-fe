@@ -40,7 +40,7 @@ const StyledButton2 = styled((props) => {
   },
 }));
 
-export const ExecuteModal = (props) => {
+export const Send = (props) => {
   const theme = useTheme();
 
   return (

@@ -44,6 +44,8 @@ import chevronRight from "../../../src/assets/images/chevron_right.svg";
 import backArrow from "../../../src/assets/images/back-arrow.svg";
 import { useNavigate, useLocation } from "react-router-dom";
 import ProjaxLogo from "../../../src/assets/images/projaxlogo.png";
+import alarmActiveSvg from "../../../src/assets/images/alarmActiveSvg.svg";
+import alarmInactiveSvg from "../../../src/assets/images/AlarmInactiveSvg.svg";
 
 import notificationActiveSvg from "../../assets/images/notificationActiveSvg.svg";
 import notificationInactiveSvg from "../../assets/images/notificationInactiveSvg.svg";
@@ -54,6 +56,8 @@ import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
 import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../../Redux/Action/authAction";
+
+import Popper from "@mui/material/Popper";
 import {
   getAllContracts,
   AddNewContract,
@@ -72,6 +76,7 @@ import RoutePoint from "./components/RoutePoint";
 import { updateDriverContainerStart } from "../../Redux/Action/workplanDriverAction";
 import SelectedRoutePoint from "./components/SelectedRoutePoint";
 import { isEmpty } from "lodash";
+import { NotificationCard } from "@/Pages/Notifications/components/NotificationCard";
 
 function useOutsideAlerter(ref, setState) {
   React.useEffect(() => {
@@ -88,6 +93,14 @@ function useOutsideAlerter(ref, setState) {
 }
 
 const SideBar = () => {
+  const [anchorEl, setAnchorEl] = React.useState(null);
+
+  const handleClick = (event) => {
+    setAnchorEl(anchorEl ? null : event.currentTarget);
+  };
+
+  const open = Boolean(anchorEl);
+  const id = open ? "simple-popper" : undefined;
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const location = useLocation();
@@ -252,6 +265,11 @@ const SideBar = () => {
       Notifications
     </Tooltip>
   );
+  const AlertTooltip = (props) => (
+    <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
+      Alerts
+    </Tooltip>
+  );
   return (
     <>
       <ConfrimModal
@@ -331,7 +349,7 @@ const SideBar = () => {
                             />
                           </OverlayTrigger>
                         </Navbar.Brand>
-                        <Nav className="">
+                        <Nav className="" style={{ height: "90%" }}>
                           {showConfiguration && (
                             <OverlayTrigger
                               placement="right"
@@ -466,27 +484,94 @@ const SideBar = () => {
                           <OverlayTrigger
                             placement="right"
                             delay={{ show: 250, hide: 400 }}
-                            overlay={NotificationTooltip}
+                            overlay={AlertTooltip}
                           >
                             <Nav.Link
-                              onClick={() => navigate("/notifications")}
+                              onClick={() => navigate("/alerts")}
                               className={
-                                location.pathname.includes("notifications")
+                                location.pathname.includes("alerts")
                                   ? "active"
                                   : ""
                               }
                             >
                               <img
                                 src={
-                                  location.pathname.includes("notifications")
+                                  location.pathname.includes("alerts")
                                     ? notificationActiveSvg
                                     : notificationInactiveSvg
                                 }
-                                style={{ width:'22px' }}
+                                style={{ width: "22px" }}
                                 alt=""
                               />
                             </Nav.Link>
                           </OverlayTrigger>
+                          <OverlayTrigger
+                            placement="right"
+                            delay={{ show: 250, hide: 400 }}
+                            overlay={NotificationTooltip}
+                          >
+                            <Nav.Link
+                              onClick={(event) => {
+                                navigate("/notifications");
+                                handleClick(event);
+                              }}
+                              className={
+                                location.pathname.includes("notifications")
+                                  ? "active"
+                                  : ""
+                              }
+                              style={{
+                                marginTop: "auto",
+                                position: "relative",
+                              }}
+                              aria-describedby={id}
+                            >
+                              <span
+                                style={{
+                                  width: "17px",
+                                  height: "17px",
+                                  backgroundColor: "red",
+                                  color: "white",
+                                  borderRadius: "50%",
+                                  fontSize: "12px",
+                                  display: "flex",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  position: "absolute",
+                                  top: "-4px",
+                                  right: "-3px",
+                                }}
+                              >
+                                2
+                              </span>
+                              <img
+                                src={
+                                  location.pathname.includes("notifications")
+                                    ? alarmActiveSvg
+                                    : alarmInactiveSvg
+                                }
+                                style={{ width: "22px" }}
+                                alt=""
+                              />
+                            </Nav.Link>
+                          </OverlayTrigger>
+                          {/* notification card popper */}
+                          <Popper
+                            id={id}
+                            open={open}
+                            anchorEl={anchorEl}
+                            sx={{ zIndex: "1500" }}
+                          >
+                            <Box
+                              sx={{
+                                border: 1,
+                                p: 1,
+                                bgcolor: "background.paper",
+                              }}
+                            >
+                              <NotificationCard />
+                            </Box>
+                          </Popper>
                         </Nav>
                       </Navbar>
                     </div>
@@ -641,16 +726,17 @@ const SideBar = () => {
                       ""
                     )}
 
+                    {}
+                    {/* ========================================================= */}
                     {/***
-                     *
-                     *
                      *
                      *
                      * Start :: Profile button on left most sidebar
                      * On click leads to popup dialog and toggle
-                     *
+                     
                      *
                      */}
+
                     {localStorage.getItem("token") ? (
                       <div ref={myPorfileRef}>
                         <div className="account-box">

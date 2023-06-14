@@ -1,63 +1,65 @@
-import { isEmpty } from 'lodash';
-import React, { useEffect } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { Route, Routes, useLocation, } from 'react-router-dom';
-import loadable from '@loadable/component';
-import { fetchDefaultData, fetchFavoriteDashboard } from '../Redux/Action/filterAction';
-import { fetchDefaultData as fetchMapDefaultData } from '../Redux/Action/mapAction';
-import { fetchDefaultData as fetchWorkplanDefaultData } from '../Redux/Action/workplanAction';
-import { onFetchDriverContainer } from '../Redux/Action/workplanDriverAction';
+import { isEmpty } from "lodash";
+import React, { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { Route, Routes, useLocation } from "react-router-dom";
+import loadable from "@loadable/component";
+import {
+  fetchDefaultData,
+  fetchFavoriteDashboard,
+} from "../Redux/Action/filterAction";
+import { fetchDefaultData as fetchMapDefaultData } from "../Redux/Action/mapAction";
+import { fetchDefaultData as fetchWorkplanDefaultData } from "../Redux/Action/workplanAction";
+import { onFetchDriverContainer } from "../Redux/Action/workplanDriverAction";
 
-import Dashboard from "../Pages/Dashboard1.1"
+import Dashboard from "../Pages/Dashboard1.1";
 
-
-
-import AdminContract from '../Pages/AdminDashboard/contract';
-import CustomFields from '../Pages/AdminDashboard/customfields';
-import General from '../Pages/AdminDashboard/general';
-import Setup from '../Pages/AdminDashboard/setup';
-import SLA from '../Pages/AdminDashboard/sla';
-import Bins from '../Pages/Bins';
-import Cities from '../Pages/Cities';
-import Contracts from '../Pages/Contracts';
-import Customers from '../Pages/Customers';
-import Customertypes from '../Pages/Customertypes';
-import MapDashboard from '../Pages/MapFilter';
-import Drivers from '../Pages/Drivers';
-import Location from '../Pages/Location';
-import LocationTypeGroup from '../Pages/LocationTypeGroup';
-import LocationTypes from '../Pages/LocationTypes';
-import Login from '../Pages/Login';
-import Objects from '../Pages/Objects';
-import ObjectsProperties from '../Pages/Objects/ObjectsProperties';
-import ObjectsTypes from '../Pages/Objects/ObjectsTypes';
-import Places from '../Pages/Places';
-import Register from '../Pages/Register';
-import Reports from '../Pages/Reports';
-import Roles from '../Pages/Roles';
-import UserVerify from '../Pages/UserVerify';
-import Users from '../Pages/Users';
-import GeneralSettings from '../Pages/Users/generalSettings';
-import Profile from '../Pages/Users/profile';
-import UserDetails from '../Pages/Users/userdetails';
-import VehicleGroups from '../Pages/VehicleGroups';
-import Vehicles from '../Pages/Vehicles';
-import ZoneGroups from '../Pages/ZoneGroups';
-import ZoneTypes from '../Pages/ZoneTypes';
-import Zones from '../Pages/Zones';
-import Workplan from '../Pages/Workplan';
+import AdminContract from "../Pages/AdminDashboard/contract";
+import CustomFields from "../Pages/AdminDashboard/customfields";
+import General from "../Pages/AdminDashboard/general";
+import Setup from "../Pages/AdminDashboard/setup";
+import SLA from "../Pages/AdminDashboard/sla";
+import Bins from "../Pages/Bins";
+import Cities from "../Pages/Cities";
+import Contracts from "../Pages/Contracts";
+import Customers from "../Pages/Customers";
+import Customertypes from "../Pages/Customertypes";
+import MapDashboard from "../Pages/MapFilter";
+import Drivers from "../Pages/Drivers";
+import Location from "../Pages/Location";
+import LocationTypeGroup from "../Pages/LocationTypeGroup";
+import LocationTypes from "../Pages/LocationTypes";
+import Login from "../Pages/Login";
+import Objects from "../Pages/Objects";
+import ObjectsProperties from "../Pages/Objects/ObjectsProperties";
+import ObjectsTypes from "../Pages/Objects/ObjectsTypes";
+import Places from "../Pages/Places";
+import Register from "../Pages/Register";
+import Reports from "../Pages/Reports";
+import Roles from "../Pages/Roles";
+import UserVerify from "../Pages/UserVerify";
+import Users from "../Pages/Users";
+import GeneralSettings from "../Pages/Users/generalSettings";
+import Profile from "../Pages/Users/profile";
+import UserDetails from "../Pages/Users/userdetails";
+import VehicleGroups from "../Pages/VehicleGroups";
+import Vehicles from "../Pages/Vehicles";
+import ZoneGroups from "../Pages/ZoneGroups";
+import ZoneTypes from "../Pages/ZoneTypes";
+import Zones from "../Pages/Zones";
+import Workplan from "../Pages/Workplan";
 import Container from "../Pages/Container";
 import ContainerGroup from "../Pages/ContainerGroup";
 import ContainerType from "../Pages/ContainerType";
-import DriverLogin from '../Pages/DriverLogin';
-import DriverDashboard from '../Pages/DriverDashboard';
-import Notifications from '@/Pages/Notifications';
+import DriverLogin from "../Pages/DriverLogin";
+import DriverDashboard from "../Pages/DriverDashboard";
+import Alerts from "@/Pages/Alerts";
+import Notifications from "@/Pages/Notifications";
 
 import SetPassword from "../Pages/Users/SetPassword";
 
-import useSetFilterFromQuery from '../hooks/useSetFilterFromQuery';
-import { PrivateRoute } from './PrivateRoutes';
-import { PublicRoute } from './PublicRoutes';
+import useSetFilterFromQuery from "../hooks/useSetFilterFromQuery";
+import { PrivateRoute } from "./PrivateRoutes";
+import { PublicRoute } from "./PublicRoutes";
 import "react-toastify/dist/ReactToastify.css";
 
 import "../Css/create.css";
@@ -91,56 +93,49 @@ import "../Css/ZonesGroups.css";
 import "../Css/ZoneTypes.css";
 import "../Css/container.css";
 
-
-
-
 export default function RoutesWrapper() {
   const { isLoggedIn } = useSelector((state) => state.authReducer);
   const dispatch = useDispatch();
-  const router = useLocation()
-  useSetFilterFromQuery()
-  const {
-    vechiles,
-    destinations,
-    loading
-  } = useSelector((state) => state.filterReducer);
+  const router = useLocation();
+  useSetFilterFromQuery();
+  const { vechiles, destinations, loading } = useSelector(
+    (state) => state.filterReducer
+  );
 
   const {
     vechiles: mapVechiles,
     destinations: mapDestinations,
-    loading: mapLoading
+    loading: mapLoading,
   } = useSelector((state) => state.mapReducer);
 
-
-
-
   useEffect(() => {
-
-    if (router.pathname.includes('/workplan')) {
-
-      if (isEmpty(mapDestinations) && isEmpty(mapVechiles) && !mapLoading && isLoggedIn) {
-        console.log('router.pathname', router.pathname.includes('/workplan'))
+    if (router.pathname.includes("/workplan")) {
+      if (
+        isEmpty(mapDestinations) &&
+        isEmpty(mapVechiles) &&
+        !mapLoading &&
+        isLoggedIn
+      ) {
+        console.log("router.pathname", router.pathname.includes("/workplan"));
         dispatch(fetchMapDefaultData());
         dispatch(fetchWorkplanDefaultData());
-
-
       }
-
-    } else if (router.pathname.includes('/driver-dashboard')) {
-
-      dispatch(onFetchDriverContainer())
-    } {
-      if (isEmpty(destinations) && isEmpty(vechiles) && !loading && isLoggedIn) {
-        dispatch(fetchFavoriteDashboard())
-        console.log('router.pathname1', router.pathname.includes('/workplan'))
+    } else if (router.pathname.includes("/driver-dashboard")) {
+      dispatch(onFetchDriverContainer());
+    }
+    {
+      if (
+        isEmpty(destinations) &&
+        isEmpty(vechiles) &&
+        !loading &&
+        isLoggedIn
+      ) {
+        dispatch(fetchFavoriteDashboard());
+        console.log("router.pathname1", router.pathname.includes("/workplan"));
         dispatch(fetchDefaultData());
-
-
       }
     }
-
   }, [router.pathname]);
-
 
   return (
     <div className="App">
@@ -172,7 +167,7 @@ export default function RoutesWrapper() {
           <Route path="/userdetails/:id" element={<UserDetails />} />
           <Route path="/myprofile" element={<Profile />} />
           <Route path="/generalSettings" element={<GeneralSettings />} />
-        
+
           <Route path="/users" element={<Users />} />
           <Route path="/container" element={<Container />} />
           <Route path="/containerGroup" element={<ContainerGroup />} />
@@ -180,14 +175,14 @@ export default function RoutesWrapper() {
           <Route path="/driver-login" element={<DriverLogin />} />
           <Route path="/driver-dashboard" element={<DriverDashboard />} />
 
+          <Route path="/alerts" element={<Alerts />} />
           <Route path="/notifications" element={<Notifications />} />
-
+          
         </Route>
         <Route element={<PublicRoute isLoggedIn={isLoggedIn} />}>
           <Route index path="/" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/login" element={<Login />} />
-
         </Route>
         <Route path="/user/verify/:id" element={<UserVerify />} />
         <Route path="/reset/password/:id" element={<UserVerify />} />

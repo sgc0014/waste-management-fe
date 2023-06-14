@@ -182,7 +182,7 @@ function MainTab({
             stateContainerGroup={stateContainerGroup}
             setStateContainerGroup={setStateContainerGroup}
           />
-          {!router.pathname.includes("notifications") && 
+          {(router.pathname.includes("alerts") || router.pathname.includes('notifications')) ? "": 
           <FavoriteButton
             sx={{}}
             favoriteSelected={favoriteSelected}
