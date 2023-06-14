@@ -164,7 +164,7 @@ const TruckWeightListTable = ({ data, city, page, total, type, search, setSearch
                     {data?.value === 'online' ? < OnlineTruck /> : <OfflineTruck />
                     }
                     {/* <Typography fontSize={'small'} >{data?.label ?? ''}</Typography> */}
-                    <Typography color={'grey.main'} fontSize={'small'} >{(data?.value === 'online' ? 'ONLINE' : 'OFFLINE') ?? 'OFFLINE'}</Typography>
+                    <Typography color={'grey.main'} fontSize={'small'} >{(data?.value === 'online' ? translate('ONLINE') : translate('OFFLINE')) ?? translate('OFFLINE')}</Typography>
                   </Box>
 
                 </Box>

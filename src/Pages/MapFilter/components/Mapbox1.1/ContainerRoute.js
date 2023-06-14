@@ -144,7 +144,7 @@ function VehicleRoute({ newVechiles, setPickDate,
 
           </Grid>
           <Grid item xs={2}>
-            <Typography fontSize={'10px'} color={'grey.main'} >{translate('Total time Worked')}</Typography>
+            <Typography fontSize={'10px'} color={'grey.main'} >{translate('Total time worked')}</Typography>
 
           </Grid>
           <Box pt={'10px'} maxHeight={'450px'} overflow={'auto'}>
@@ -161,7 +161,7 @@ function VehicleRoute({ newVechiles, setPickDate,
                           }} />} />
                         </FormGroup>
                         <Typography fontSize={'small'} >{data?.name}</Typography>
-                        <Typography color={'grey.main'} fontSize={'small'} >{((data?.latitude) ? 'ONLINE' : 'OFFLINE') ?? 'OFFLINE'}</Typography>
+                        <Typography color={'grey.main'} fontSize={'small'} >{((data?.latitude) ? translate('ONLINE') : translate('OFFLINE')) ?? translate('OFFLINE')}</Typography>
 
                       </Box>
                     </Box>

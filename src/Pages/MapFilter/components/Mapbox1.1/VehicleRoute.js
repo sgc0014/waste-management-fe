@@ -112,11 +112,11 @@ function VehicleRoute({ newVechiles, setPickDate,
           </Grid>
 
           <Grid item xs={3}>
-            <Typography fontSize={'10px'} color={'grey.main'} >{translate('Total Time Planned')}</Typography>
+            <Typography fontSize={'10px'} color={'grey.main'} >{translate('Total time Planned')}</Typography>
 
           </Grid>
           <Grid item xs={3}>
-            <Typography fontSize={'10px'} color={'grey.main'} >{translate('Total Time Worked')}</Typography>
+            <Typography fontSize={'10px'} color={'grey.main'} >{translate('Total time worked')}</Typography>
 
           </Grid>
           <Box pt={'10px'} maxHeight={'450px'} overflow={'auto'}>
@@ -130,7 +130,7 @@ function VehicleRoute({ newVechiles, setPickDate,
                           <FormControlLabel control={<Checkbox size={'small'} color={'success'} checked={singleVehicleMode === data?.name} onChange={() => handleVehicleClick(singleVehicleMode === data?.name ? null : data?.name)} />} />
                         </FormGroup>
                         <Typography fontSize={'small'} >{data?.name}</Typography>
-                        <Typography color={'grey.main'} fontSize={'small'} >{((data?.device_gps_data && data?.device_gps_data[0]?.latitude) ? 'ONLINE' : 'OFFLINE') ?? 'OFFLINE'}</Typography>
+                        <Typography color={'grey.main'} fontSize={'small'} >{((data?.device_gps_data && data?.device_gps_data[0]?.latitude) ? translate('ONLINE') : translate('OFFLINE')) ?? translate('OFFLINE')}</Typography>
 
                       </Box>
                     </Box>

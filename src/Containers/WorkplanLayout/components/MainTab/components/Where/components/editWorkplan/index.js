@@ -128,7 +128,7 @@ function EditWorkplan({
               selectedWorkplan.start_time?.split("T")[1]?.split(":")[1] ?? "00",
             type: selectedWorkplan.start_time_type ?? "am",
           },
-          repeat: selectedWorkplan?.repeat ?? "daily",
+          repeat: selectedWorkplan?.repeat ?? translate("daily"),
           period: selectedWorkplan?.period ?? 3,
           day_week_month: finalDayWeekMonth ?? [],
           containers_quote:
@@ -226,7 +226,7 @@ function EditWorkplan({
           minutes: selectedWorkplan.start_time?.split(":")[1] ?? "00",
           type: selectedWorkplan.start_time_type ?? "am",
         },
-        repeat: selectedWorkplan?.repeat ?? "daily",
+        repeat: selectedWorkplan?.repeat ?? translate("daily"),
         period: selectedWorkplan?.period ?? 3,
         day_week_month: selectedWorkplan?.day_week_month,
         selectedContainers:
@@ -1206,7 +1206,7 @@ export const What = () => {
             >
               <Typography>
                 <span>
-                  {translate('Best Route')}
+                  {translate('Best Route:')}
                   :</span>
                 <Typography
                   component={"span"}

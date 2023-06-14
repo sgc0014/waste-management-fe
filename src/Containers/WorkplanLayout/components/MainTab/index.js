@@ -131,7 +131,7 @@ function MainTab({ toggleExpand, expand,
                 sx={{ borderRadius: '100px', opacity: !selectedWorkplan && !newWorkplanMode ? 1 : 0 }}
                 color={'info'}>
                 <span style={{ paddingRight: '5px' }}>+</span>
-                {translate('New Workplan')}
+                {translate('NEW WORKPLAN')}
           
               </Button>}
           </Box>

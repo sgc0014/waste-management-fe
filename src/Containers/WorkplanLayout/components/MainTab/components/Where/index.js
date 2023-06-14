@@ -133,7 +133,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
         type: selectedWorkplan.start_time_type ?? 'am',
 
       },
-      "repeat": selectedWorkplan?.repeat ?? 'daily',
+      "repeat": selectedWorkplan?.repeat ?? translate('daily'),
       "period": selectedWorkplan?.period ?? 3,
       "day_week_month": finalDayWeekMonth ?? ['Sunday'],
       "containers_quote": (selectedWorkplan?.containers_quote ? Number(selectedWorkplan?.containers_quote) : 0) ?? 0,

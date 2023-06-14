@@ -240,10 +240,10 @@ export const When = () => {
           <Box>
             Every {period}{" "}
             {repeat === "daily"
-              ? "Days"
+              ? translate("Days")
               : repeat === "weekly"
-              ? "Weeks"
-              : "Months"}
+              ? translate("Weeks")
+              : translate("Months")}
           </Box>
           <Box>
             <CalendarComponent />
