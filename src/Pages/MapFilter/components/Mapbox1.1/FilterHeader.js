@@ -16,7 +16,9 @@ import {
 } from "../../../../Redux/Action/mapAction";
 import { translate } from "@/helpers/common";
 
-function FilterHeader({ handleFilter }) {
+function FilterHeader({ handleFilter,
+  setZoom,
+}) {
   const dispatch = useDispatch();
   const { destinations, zones, locations, searchMode, searchValue, cityData } =
     useSelector((state) => state.mapReducer);
@@ -45,6 +47,10 @@ function FilterHeader({ handleFilter }) {
     dispatch(
       filterDestinationStart()
     )
+    if (setZoom) {
+
+      setZoom(6)
+    }
 
   }
 
@@ -52,10 +58,10 @@ function FilterHeader({ handleFilter }) {
     searchMode === "country"
       ? ["Isreal"]
       : searchMode === "city"
-      ? destinations
-      : searchMode === "zone"
-      ? zones
-      : locations;
+        ? destinations
+        : searchMode === "zone"
+          ? zones
+          : locations;
 
   return (
     <div>
@@ -109,6 +115,10 @@ function FilterHeader({ handleFilter }) {
             dispatch(
               filterDestinationStart()
             )
+            if (setZoom) {
+
+              setZoom(6)
+            }
           }}
         >
           <Typography textTransform={'capitalize'} fontSize={'small'} sx={{ color: (theme) => theme.palette.grey.main }}>{translate('Show')}</Typography>

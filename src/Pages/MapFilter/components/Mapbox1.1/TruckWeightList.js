@@ -30,7 +30,9 @@ const OnlineTruck = () => {
   )
 }
 export default function TruckWeightList({ setTruckWeightList,
-  truckWeightList }) {
+  truckWeightList,
+  setZoom
+}) {
 
 
   // const { workplanList } = useSelector((state) => state.workplanReducer);
@@ -59,11 +61,17 @@ export default function TruckWeightList({ setTruckWeightList,
         <Typography fontSize={'14px'}>Truck Weight List</Typography>
 
       </Box>
-      <FilterHeader />
+      <FilterHeader 
+          setZoom={setZoom}
+      
+      />
       <Box p={'18px 0'} display={'flex'} alignItems={'center'} justifyContent={'flex-start'}>
 
 
-        <FilterCalendar />
+        <FilterCalendar
+          setZoom={setZoom}
+
+        />
       </Box>
 
       <TruckWeightListTable workplanType={workplanType} page={page} setPage={setPage} total={1} city={city} data={truckWeightList ? truckWeightList : []}

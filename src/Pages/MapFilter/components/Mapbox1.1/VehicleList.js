@@ -72,7 +72,7 @@ export default function VehicleList({ newVechiles, setNewVechiles,
   vechilesList,
   containersList,
   setContainersList,
-
+  setZoom
 }) {
   console.log("newVechiles", newVechiles)
   const { selectedVechile, vechiles, plate_event, searchValue, searchType } = useSelector((state) => state.mapReducer);
@@ -211,11 +211,16 @@ export default function VehicleList({ newVechiles, setNewVechiles,
 
   return (
     <div>
-      <FilterHeader />
+      <FilterHeader
+        setZoom={setZoom}
+
+      />
       <Box p={'18px 0'} display={'flex'} alignItems={'center'} justifyContent={'flex-start'}>
 
 
-        <FilterCalendar />
+        <FilterCalendar 
+          setZoom={setZoom}
+          />
       </Box>
 
 
@@ -412,7 +417,7 @@ export const VehicleShow = ({ dispatch, selectedVechile, data, status, handleSho
     <Box pl={'20px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
       <Box display={'flex'} alignItems={'center'} gap={'10px'}>
         <img src={logo} alt="logo-img" />
-        <Typography fontSize={'small'} >{translate(name)?? ''}</Typography>
+        <Typography fontSize={'small'} >{translate(name) ?? ''}</Typography>
         {/* <Typography color={'grey.main'} fontSize={'small'} >{(isOnline ? 'ONLINE' : 'OFFLINE') ?? 'OFFLINE'}</Typography> */}
       </Box>
       <FormGroup>

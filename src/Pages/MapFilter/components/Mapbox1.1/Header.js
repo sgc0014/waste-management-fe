@@ -77,6 +77,7 @@ function Header({
   activeMapTab, setActiveMapTab,
   setZoom
 
+
 }) {
   const dispatch = useDispatch()
   const {
@@ -192,7 +193,7 @@ function Header({
           <Grid item xs={3}>
             <Tooltip title={selectedCity.join(',')}>
               <Typography variant='body2' color='grey.main'>
-              {translate("City")}
+                {translate("City")}
                 <Typography color={'grey3.main'} component={'span'}>
                   {' '}
                   {searchMode === 'city' && searchValue !== 'Israel' ? searchValue : ''}
@@ -230,7 +231,7 @@ function Header({
         <Grid item xs={4}>
           {selectedDate?.dateFrom && selectedDate?.dateTo && (
             <Typography variant='body2' color='text.secondary'>
-         {translate("Date")}  {moment(selectedDate?.dateFrom).format('D MMM YYYY')}
+              {translate("Date")}  {moment(selectedDate?.dateFrom).format('D MMM YYYY')}
             </Typography>
           )}
         </Grid>
@@ -274,7 +275,7 @@ export const MapFilter = ({
   route, setShowRoute,
   containerPins, setShowContainerPins,
   setActiveMapTab, activeMapTab,
-  setZoom={setZoom}
+  setZoom
 
 }) => {
   const dispatch = useDispatch()
@@ -704,6 +705,8 @@ export const MapFilter = ({
                     vechilesList={vechilesList}
                     containersList={containersList}
                     setContainersList={setContainersList}
+                    setZoom={setZoom}
+
                   />
                 </TabPanel>
                 <TabPanel value={value} index={1}>
@@ -719,6 +722,8 @@ export const MapFilter = ({
                     setContainersList={setContainersList}
                     pins={pins} setShowPins={setShowPins}
                     route={route} setShowRoute={setShowRoute}
+                    setZoom={setZoom}
+
                   />
                 </TabPanel>
                 <TabPanel value={value} index={2}>
@@ -727,6 +732,8 @@ export const MapFilter = ({
                     setContainersList={setContainersList}
                     containerPins={containerPins}
                     setShowContainerPins={setShowContainerPins}
+                    setZoom={setZoom}
+
                   />
                 </TabPanel>
                 <TabPanel value={value} index={3}>
@@ -735,7 +742,9 @@ export const MapFilter = ({
                     setContainersList={setContainersList}
                     setTruckWeightList={setTruckWeightList}
                     truckWeightList={truckWeightList}
+                    setZoom={setZoom}
                   />
+
                 </TabPanel>
               </Box>}
           </Box>
@@ -858,7 +867,9 @@ export const ContainerFilter = ({
   containersList,
   setContainersList,
   activeMapTab, setActiveMapTab,
-  setShowContainerPins
+  setShowContainerPins,
+  setZoom
+
 }) => {
   const dispatch = useDispatch()
   const {
@@ -1065,7 +1076,7 @@ export const ContainerFilter = ({
             variant='body2'
             color='grey.main'
           >
-               {translate("Containers")}
+            {translate("Containers")}
           </Typography>
         </Box>
 
@@ -1119,6 +1130,7 @@ export const ContainerFilter = ({
                 vechilesList={vechilesList}
                 containersList={containersList}
                 setContainersList={setContainersList}
+                setZoom={setZoom}
               />
             </Box>
           </Box>
@@ -1135,7 +1147,8 @@ export const WorkplanFilter = ({
   isLoaded,
   containersList,
   setContainersList,
-  setActiveMapTab, activeMapTab
+  setActiveMapTab, activeMapTab,
+  setZoom
 }) => {
   const dispatch = useDispatch()
   const {
@@ -1386,6 +1399,7 @@ export const WorkplanFilter = ({
                 vechilesList={vechilesList}
                 containersList={containersList}
                 setContainersList={setContainersList}
+                setZoom={setZoom}
               />
             </Box>
           </Box>
@@ -1398,7 +1412,8 @@ export const TruckWeight = ({
   setTruckWeightList,
   truckWeightList,
   isLoaded,
-  setActiveMapTab, activeMapTab
+  setActiveMapTab, activeMapTab,
+  setZoom
 }) => {
   const dispatch = useDispatch()
   const {
@@ -1654,6 +1669,7 @@ export const TruckWeight = ({
                 setTruckWeightList={setTruckWeightList}
                 truckWeightList={truckWeightList}
                 isLoaded={isLoaded}
+                setZoom={setZoom}
               />
             </Box>
           </Box>

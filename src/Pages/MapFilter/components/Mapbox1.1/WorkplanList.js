@@ -16,7 +16,9 @@ import CustomCheckbox from '@/Components/CustomCheckbox';
 import FilterCalendar from './FilterCalendar';
 
 
-export default function WorkplanList() {
+export default function WorkplanList({
+  setZoom
+}) {
   const { workplan: { workplanlist: workplanList, total, }, workplanSearchType, workplanSearchValue } = useSelector((state) => state.mapReducer);
   // const { workplanList } = useSelector((state) => state.workplanReducer);
   // const { workplanList } = useSelector((state) => state.workplanReducer);
@@ -48,11 +50,15 @@ export default function WorkplanList() {
         <Typography fontSize={'14px'}>Workplan List</Typography>
 
       </Box>
-      <FilterHeader />
+      <FilterHeader
+        setZoom={setZoom}
+      />
       <Box p={'18px 0'} display={'flex'} alignItems={'center'} justifyContent={'flex-start'}>
 
 
-        <FilterCalendar />
+        <FilterCalendar 
+          setZoom={setZoom}
+          />
       </Box>
 
 

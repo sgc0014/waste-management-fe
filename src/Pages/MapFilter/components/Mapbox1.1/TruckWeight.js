@@ -17,6 +17,8 @@ import Detail from '@/Components/TruckWeightDialog'
 
 function VehicleRoute({ setTruckWeightList,
   truckWeightList,
+  setZoom
+
 }) {
   const dispatch = useDispatch()
   const [openDialog, setOpenDialog] = React.useState(false);
@@ -47,7 +49,10 @@ function VehicleRoute({ setTruckWeightList,
         <Box display={'flex'} alignItems={'center'}>
 
         </Box>
-        <FilterHeader />
+        <FilterHeader
+          setZoom={setZoom}
+
+        />
 
         <Box p={'18px 0'} display={'flex'} alignItems={'center'} justifyContent={'flex-start'}>
 
