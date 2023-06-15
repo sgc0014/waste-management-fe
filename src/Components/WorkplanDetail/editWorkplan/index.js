@@ -100,11 +100,11 @@ function EditWorkplan({ onClose }) {
       console.log("selectedWorkplan", selectedWorkplan);
       const finalDayWeekMonth =
         selectedWorkplan?.day_week_month &&
-        !!selectedWorkplan?.day_week_month.length
-          ? JSON.parse(selectedWorkplan?.day_week_month).map((el) => {
-              // "'Sunday'" => 'Sunday'
-              return el.replace(/^'|'$/g, "");
-            })
+          !!selectedWorkplan?.day_week_month.length
+          ? (selectedWorkplan?.day_week_month).map((el) => {
+
+            return el
+          })
           : [];
       dispatch(
         setWorkplanAllFilter({
@@ -178,15 +178,15 @@ function EditWorkplan({ onClose }) {
           driversData: selectedWorkplan?.drivers,
           custom_full_alarm:
             selectedWorkplan?.custom_full_alarm &&
-            selectedWorkplan?.custom_full_alarm
+              selectedWorkplan?.custom_full_alarm
               ? Number(selectedWorkplan?.custom_full_alarm)
               : null,
           container_alarm:
             (selectedWorkplan?.container_alarm
               ? selectedWorkplan?.container_alarm.split(",").map((el) => {
-                  //" 'test' " ==> 'test'
-                  return el.replace(/^'|'$/g, "");
-                })
+                //" 'test' " ==> 'test'
+                return el.replace(/^'|'$/g, "");
+              })
               : ["FULL_ALARM"]) ?? "Offline",
         })
       );
@@ -207,11 +207,11 @@ function EditWorkplan({ onClose }) {
     console.log("selectedWorkplan", selectedWorkplan);
     const finalDayWeekMonth =
       selectedWorkplan?.day_week_month &&
-      !!selectedWorkplan?.day_week_month.length
-        ? JSON.parse(selectedWorkplan?.day_week_month).map((el) => {
-            // "'Sunday'" => 'Sunday'
-            return el.replace(/^'|'$/g, "");
-          })
+        !!selectedWorkplan?.day_week_month.length
+        ? (selectedWorkplan?.day_week_month).map((el) => {
+          // "'Sunday'" => 'Sunday'
+          return el
+        })
         : ["Sunday"];
     dispatch(
       setWorkplanAllFilter({
@@ -285,15 +285,15 @@ function EditWorkplan({ onClose }) {
         driversData: selectedWorkplan?.drivers,
         custom_full_alarm:
           selectedWorkplan?.custom_full_alarm &&
-          selectedWorkplan?.custom_full_alarm
+            selectedWorkplan?.custom_full_alarm
             ? Number(selectedWorkplan?.custom_full_alarm)
             : null,
         container_alarm:
           (selectedWorkplan?.container_alarm
             ? selectedWorkplan?.container_alarm.split(",").map((el) => {
-                //" 'test' " ==> 'test'
-                return el.replace(/^'|'$/g, "");
-              })
+              //" 'test' " ==> 'test'
+              return el.replace(/^'|'$/g, "");
+            })
             : ["FULL_ALARM"]) ?? "Offline",
       })
     );
@@ -345,18 +345,18 @@ function EditWorkplan({ onClose }) {
     if (selectedWorkplan?.is_active === "driver") {
       return selectedWorkplan && selectedWorkplan.drivers
         ? selectedWorkplan.drivers
-            .map((el) => {
-              return `${el?.first_name} ${el?.last_name}`;
-            })
-            .join(", ")
+          .map((el) => {
+            return `${el?.first_name} ${el?.last_name}`;
+          })
+          .join(", ")
         : translate("Not Assigned currently");
     }
     return selectedWorkplan && selectedWorkplan.vehicles
       ? selectedWorkplan.vehicles
-          .map((el) => {
-            return `${el?.licence_plate}`;
-          })
-          .join(", ")
+        .map((el) => {
+          return `${el?.licence_plate}`;
+        })
+        .join(", ")
       : translate('Not Assigned currently');
   };
   const getActive = () => {
@@ -479,8 +479,8 @@ function EditWorkplan({ onClose }) {
                 value={
                   selectedWorkplan?.last_schedule_date
                     ? moment(selectedWorkplan?.last_schedule_date).format(
-                        "D MMM YYYY "
-                      )
+                      "D MMM YYYY "
+                    )
                     : "-"
                 }
               />
@@ -490,8 +490,8 @@ function EditWorkplan({ onClose }) {
                 value={
                   selectedWorkplan?.next_schedule_date
                     ? moment(selectedWorkplan?.next_schedule_date).format(
-                        "D MMM YYYY "
-                      )
+                      "D MMM YYYY "
+                    )
                     : "-"
                 }
               />
@@ -791,8 +791,8 @@ export const When = () => {
             {repeat === "daily"
               ? translate("Days")
               : repeat === "weekly"
-              ? translate("Weeks")
-              : translate("Months")}
+                ? translate("Weeks")
+                : translate("Months")}
           </Box>
           <Box>
             {start_time?.hours}:{start_time?.minutes}:{start_time?.type}
