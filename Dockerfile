@@ -16,7 +16,7 @@ FROM projaixdev/fe_base_image:latest
 WORKDIR /app
 COPY package*.json ./   
 
-npm install -g webpack webpack-cli
+RUN npm install -g webpack webpack-cli
 
 ENV RUN_TIME=123
 ENV REACT_APP_SERVER_URL=https://pre-qa-api-mgmt.projaix.com/
