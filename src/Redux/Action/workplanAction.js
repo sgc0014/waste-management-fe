@@ -57,7 +57,6 @@ import {
 import axios from '../../axiosConfig1';
 import axios3 from '../../axiosConfig3';
 import { toast } from 'react-toastify';
-import momentTZ from 'moment-timezone';
 import moment from 'moment';
 import { updateWorkplanListStart } from './mapAction';
 
@@ -645,19 +644,7 @@ export const saveWorkplanSave = (preSelectedWorkplan, cb) => async (dispatch, ge
       return
     }
     const selected = !isEmpty(preSelectedWorkplan) ? preSelectedWorkplan : !isEmpty(workplanState?.selectedWorkplan) ? workplanState?.selectedWorkplan : null
-
-    const zone = 'Asia/Jerusalem';
-    var finalTime = moment(
-      `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes} ${workplanState?.start_time?.type}`
-      , ["h:mm A"]).format("HH:mm")
-
-    console.log('finalTime', finalTime,
-      `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes} ${workplanState?.start_time?.type}`
-
-    )
-    const finalDate = workplanState?.start_date + " " + finalTime
-
-    const utcDate = momentTZ.tz(finalDate, zone).utc().format();
+    console.log('time ===>', moment.utc(`${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`), moment().format('YYYY'))
     if (isEmpty(selected)) {
       const { data } = await axios.post(`/api/work_plan/create`, {
         is_customer_admin: authState?.AuthData?.is_customer_admin,
@@ -671,9 +658,8 @@ export const saveWorkplanSave = (preSelectedWorkplan, cb) => async (dispatch, ge
         "dumping_list": finalDumping ? finalDumping : '',
         "vehicle_list": finalVehicle ? finalVehicle : '',
         "location_list": finalLocation ? finalLocation : '',
-        "start_date": utcDate,
-        "next_schedule_date": utcDate,
-        "start_time": utcDate,
+        "start_date": workplanState?.start_date + " " + moment.utc(`${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`),
+        "start_time": workplanState?.start_date + " " + moment.utc(`${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`),
         "start_time_type": `${workplanState?.start_time?.type}`,
         "repeat": workplanState?.repeat,
         "period": workplanState?.period,
@@ -720,9 +706,8 @@ export const saveWorkplanSave = (preSelectedWorkplan, cb) => async (dispatch, ge
         "city_list": finalCity ? finalCity : '',
         "dumping_list": finalDumping ? finalDumping : '',
         "location_list": finalLocation ? finalLocation : '',
-        "start_date": utcDate,
-        "next_schedule_date": utcDate,
-        "start_time": utcDate,
+        "start_date": workplanState?.start_date && workplanState?.start_date.split(" ").length === 2 ? workplanState?.start_date : workplanState?.start_date + " " + moment.utc(`${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`),
+        "start_time": workplanState?.start_date && workplanState?.start_date.split(" ").length === 2 ? workplanState?.start_date : workplanState?.start_date + " " + moment.utc(`${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`),
         "start_time_type": `${workplanState?.start_time?.type}`,
         "repeat": workplanState?.repeat,
         "period": workplanState?.period,
