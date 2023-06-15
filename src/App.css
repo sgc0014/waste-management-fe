@@ -1421,8 +1421,8 @@ img.open-arrow {
 .css-mzpr4u-MuiPaper-root-MuiAppBar-root {
   z-index: 98 !important;
 }
-/* 
-.MuiCalendarPicker-root, .css-10nakn3-MuiModal-root-MuiPopover-root-MuiMenu-root {
-  z-index: 99999 !important;
+
+/* .MuiCalendarPicker-root, .css-10nakn3-MuiModal-root-MuiPopover-root-MuiMenu-root {
+  z-index: 100 !important;
 } */
 

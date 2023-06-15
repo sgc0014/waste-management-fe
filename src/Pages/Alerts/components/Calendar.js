@@ -257,187 +257,179 @@ function Calendar({
     setIsOpen(false);
   };
 
-  const handleClickAway = () => {
-    onHide();
-  };
-
   return (
-    
-      <Box>
-        <StyledTabs
-          value={value}
-          onChange={handleChange}
-          style={{ width: "auto" }}
+    <Box>
+      <StyledTabs
+        value={value}
+        onChange={handleChange}
+        style={{ width: "auto" }}
+      >
+        <StyledTab label="Set Period" />
+        <StyledTab label={`Select Dates`} />
+      </StyledTabs>
+      {value === 0 ? (
+        <Box
+        // p={'18px'}
         >
-          <StyledTab label="Set Period" />
-          <StyledTab label={`Select Dates`} />
-        </StyledTabs>
-        {value === 0 ? (
           <Box
-          // p={'18px'}
+            display={"flex"}
+            justifyContent={"center"}
+            flexDirection={"column"}
+            alignItems={"center"}
+            gap={"10px"}
+            className="calendar-dailog"
           >
-            <Box
-              display={"flex"}
-              justifyContent={"center"}
-              flexDirection={"column"}
-              alignItems={"center"}
-              gap={"10px"}
-              className="calendar-dailog"
-            >
-              <Box display={"flex"} alignItems={"center"} gap={"20px"}>
-                <Box>
-                  <LocalizationProvider dateAdapter={AdapterMoment}>
-                    <Typography fontWeight={400}>Date</Typography>
-                    <ClickAwayListener onClickAway={handleClose}>
-                      <DatePicker
-                        ref={anchorRef}
-                        value={start_date}
-                        onChange={(newValue) => {
-                          dispatch(
-                            setWorkplanAllFilter({
-                              start_date: moment(newValue).format("YYYY-MM-DD"),
-                            })
-                          );
+            <Box display={"flex"} alignItems={"center"} gap={"20px"}>
+              <Box>
+                <LocalizationProvider dateAdapter={AdapterMoment}>
+                  <Typography fontWeight={400}>Date</Typography>
+                  <ClickAwayListener onClickAway={handleClose}>
+                    <DatePicker
+                      ref={anchorRef}
+                      value={start_date}
+                      onChange={(newValue) => {
+                        dispatch(
+                          setWorkplanAllFilter({
+                            start_date: moment(newValue).format("YYYY-MM-DD"),
+                          })
+                        );
+                        setIsOpen(false);
+                      }}
+                      InputProps={{
+                        style: {
+                          flexDirection: "row-reverse",
+                        },
+                      }}
+                      components={{
+                        OpenPickerIcon: CalendarTodayIcon,
+                      }}
+                      PopoverProps={{
+                        onClose: () => {
                           setIsOpen(false);
-                        }}
-                        InputProps={{
-                          style: {
-                            flexDirection: "row-reverse",
-                          },
-                        }}
-                        components={{
-                          OpenPickerIcon: CalendarTodayIcon,
-                        }}
-                        PopoverProps={{
-                          onClose: () => {
-                            setIsOpen(false);
-                          },
-                        }}
-                        onClose={() => {
-                          setIsOpen(true);
-                        }}
-                        open={isOpen}
-                        renderInput={(params) => (
-                          <TextField
-                            onClick={() => {
-                              setIsOpen(true);
-                            }}
-                            {...params}
-                            size="small"
-                          />
-                        )}
-                      />
-                    </ClickAwayListener>
-                  </LocalizationProvider>
-                </Box>
-                <Box  >
-                  <Typography>Start Time</Typography>
-                  <Box display={"flex"} alignItems={"center"} gap={"6px"}>
-                    <Select
-                      value={start_time?.hours}
-                      onChange={handleChangeHour}
-                      disablePortal
-                      style={{ height: "35px" }}
-                      IconComponent={KeyboardArrowDownIcon}
-                    >
-                      <MenuItem value={"01"}>01</MenuItem>
-                      <MenuItem value={"02"}>02</MenuItem>
-                      <MenuItem value={"03"}>03</MenuItem>
-                      <MenuItem value={"04"}>04</MenuItem>
-                      <MenuItem value={"05"}>05</MenuItem>
-                      <MenuItem value={"06"}>06</MenuItem>
-                      <MenuItem value={"07"}>07</MenuItem>
-                      <MenuItem value={"08"}>08</MenuItem>
-                      <MenuItem value={"09"}>09</MenuItem>
-                      <MenuItem value={"10"}>10</MenuItem>
-                      <MenuItem value={"11"}>11</MenuItem>
-                      <MenuItem value={"12"}>12</MenuItem>
-                    </Select>
-                    <Select
-                      value={start_time?.minutes}
-                      onChange={handleChangeMin}
-                      disablePortal
-                      IconComponent={KeyboardArrowDownIcon}
-                      style={{ height: "35px" }}
-                 
-               
-                    >
-                      <MenuItem value={"00"}>00</MenuItem>
-                      <MenuItem value={"10"}>10</MenuItem>
-                      <MenuItem value={"20"}>20</MenuItem>
-                      <MenuItem value={"30"}>30</MenuItem>
-                      <MenuItem value={"40"}>40</MenuItem>
-                      <MenuItem value={"50"}>50</MenuItem>
-                      <MenuItem value={"60"}>60</MenuItem>
-                    </Select>
-                    <Select
-                      value={start_time?.type}
-                      onChange={handleChangeType}
-                      disablePortal
-                      IconComponent={KeyboardArrowDownIcon}
-                      style={{ height: "35px" }}
-                    >
-                      <MenuItem value={"am"}>AM</MenuItem>
-                      <MenuItem value={"pm"}>PM</MenuItem>
-                    </Select>
-                  </Box>
-                </Box>
+                        },
+                      }}
+                      onClose={() => {
+                        setIsOpen(true);
+                      }}
+                      open={isOpen}
+                      renderInput={(params) => (
+                        <TextField
+                          onClick={() => {
+                            setIsOpen(true);
+                          }}
+                          {...params}
+                          size="small"
+                        />
+                      )}
+                    />
+                  </ClickAwayListener>
+                </LocalizationProvider>
               </Box>
-              <Typography>Repeat Period Every</Typography>
-              <Box
-                display={"flex"}
-                flexDirection={"column"}
-                alignItems={"center"}
-                gap={"15px"}
-              >
-                <Box display={"flex"} gap={"5px"}>
-                  <Chip
-                    onClick={() => {}}
-                    sx={{
-                      opacity: repeat === "daily" ? "1" : "0.2",
-                      border: "1px solid #181C32",
-                    }}
-                    variant="outlined"
-                    label={<Typography1>24h</Typography1>}
-                  />
-                  <Chip
-                    onClick={() => {}}
-                    sx={{
-                      opacity: repeat === "weekly" ? "1" : "0.2",
-                      border: "1px solid #181C32",
-                    }}
-                    variant="outlined"
-                    label={<Typography1>48h</Typography1>}
-                  />
-                  <Chip
-                    onClick={() => {}}
-                    sx={{
-                      opacity: repeat === "monthly" ? "1" : "0.2",
-                      border: "1px solid #181C32",
-                    }}
-                    variant="outlined"
-                    label={<Typography1>72h</Typography1>}
-                  />
+              <Box>
+                <Typography>Start Time</Typography>
+                <Box display={"flex"} alignItems={"center"} gap={"6px"}>
+                  <Select
+                    value={start_time?.hours}
+                    onChange={handleChangeHour}
+                    disablePortal
+                    style={{ height: "35px" }}
+                    IconComponent={KeyboardArrowDownIcon}
+                  >
+                    <MenuItem value={"01"}>01</MenuItem>
+                    <MenuItem value={"02"}>02</MenuItem>
+                    <MenuItem value={"03"}>03</MenuItem>
+                    <MenuItem value={"04"}>04</MenuItem>
+                    <MenuItem value={"05"}>05</MenuItem>
+                    <MenuItem value={"06"}>06</MenuItem>
+                    <MenuItem value={"07"}>07</MenuItem>
+                    <MenuItem value={"08"}>08</MenuItem>
+                    <MenuItem value={"09"}>09</MenuItem>
+                    <MenuItem value={"10"}>10</MenuItem>
+                    <MenuItem value={"11"}>11</MenuItem>
+                    <MenuItem value={"12"}>12</MenuItem>
+                  </Select>
+                  <Select
+                    value={start_time?.minutes}
+                    onChange={handleChangeMin}
+                    disablePortal
+                    IconComponent={KeyboardArrowDownIcon}
+                    style={{ height: "35px" }}
+                  >
+                    <MenuItem value={"00"}>00</MenuItem>
+                    <MenuItem value={"10"}>10</MenuItem>
+                    <MenuItem value={"20"}>20</MenuItem>
+                    <MenuItem value={"30"}>30</MenuItem>
+                    <MenuItem value={"40"}>40</MenuItem>
+                    <MenuItem value={"50"}>50</MenuItem>
+                    <MenuItem value={"60"}>60</MenuItem>
+                  </Select>
+                  <Select
+                    value={start_time?.type}
+                    onChange={handleChangeType}
+                    disablePortal
+                    IconComponent={KeyboardArrowDownIcon}
+                    style={{ height: "35px" }}
+                  >
+                    <MenuItem value={"am"}>AM</MenuItem>
+                    <MenuItem value={"pm"}>PM</MenuItem>
+                  </Select>
                 </Box>
               </Box>
             </Box>
-          </Box>
-        ) : (
-          <Box>
-            <LocalizationProvider dateAdapter={AdapterMoment}>
-              <Box display={"flex"} justifyContent={"center"} pt={"22px"}>
-                <StaticDateRangePicker
-                  disableFuture
-                  displayStaticWrapperAs="desktop"
-                  value={date}
-                  onChange={(newValue) => {}}
+            <Typography>Repeat Period Every</Typography>
+            <Box
+              display={"flex"}
+              flexDirection={"column"}
+              alignItems={"center"}
+              gap={"15px"}
+            >
+              <Box display={"flex"} gap={"5px"}>
+                <Chip
+                  onClick={() => {}}
+                  sx={{
+                    opacity: repeat === "daily" ? "1" : "0.2",
+                    border: "1px solid #181C32",
+                  }}
+                  variant="outlined"
+                  label={<Typography1>24h</Typography1>}
+                />
+                <Chip
+                  onClick={() => {}}
+                  sx={{
+                    opacity: repeat === "weekly" ? "1" : "0.2",
+                    border: "1px solid #181C32",
+                  }}
+                  variant="outlined"
+                  label={<Typography1>48h</Typography1>}
+                />
+                <Chip
+                  onClick={() => {}}
+                  sx={{
+                    opacity: repeat === "monthly" ? "1" : "0.2",
+                    border: "1px solid #181C32",
+                  }}
+                  variant="outlined"
+                  label={<Typography1>72h</Typography1>}
                 />
               </Box>
-            </LocalizationProvider>
+            </Box>
           </Box>
-        )}
-      </Box>
-    
+        </Box>
+      ) : (
+        <Box>
+          <LocalizationProvider dateAdapter={AdapterMoment}>
+            <Box display={"flex"} justifyContent={"center"} pt={"22px"}>
+              <StaticDateRangePicker
+                disableFuture
+                displayStaticWrapperAs="desktop"
+                value={date}
+                onChange={(newValue) => {}}
+              />
+            </Box>
+          </LocalizationProvider>
+        </Box>
+      )}
+    </Box>
   );
 }
 
