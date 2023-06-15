@@ -71,7 +71,7 @@ import ConfrimModal from "../ConfirmModal/ConfirmModal";
 import { toast } from "react-toastify";
 import { handleChangeSidebar } from "../../Redux/Action/uiAction";
 import NavigateLogo from "../../../src/assets/images/nav.svg";
-import { Box, Typography, Button as MuiButton } from "@mui/material";
+import { Box, Typography, Button as MuiButton, ClickAwayListener } from "@mui/material";
 import RoutePoint from "./components/RoutePoint";
 import { updateDriverContainerStart } from "../../Redux/Action/workplanDriverAction";
 import SelectedRoutePoint from "./components/SelectedRoutePoint";
@@ -98,6 +98,7 @@ const SideBar = () => {
   const handleClick = (event) => {
     setAnchorEl(anchorEl ? null : event.currentTarget);
   };
+
 
   const open = Boolean(anchorEl);
   const id = open ? "simple-popper" : undefined;
@@ -556,22 +557,19 @@ const SideBar = () => {
                             </Nav.Link>
                           </OverlayTrigger>
                           {/* notification card popper */}
+
+                       
                           <Popper
                             id={id}
                             open={open}
                             anchorEl={anchorEl}
-                            sx={{ zIndex: "1500" }}
+                            sx={{ zIndex: "1500", marginLeft:'10px' }}
                           >
-                            <Box
-                              sx={{
-                                border: 1,
-                                p: 1,
-                                bgcolor: "background.paper",
-                              }}
-                            >
-                              <NotificationCard />
+                            <Box sx={{borderRadius:'10px'}}>
+                              <NotificationCard onHide={()=>setAnchorEl(null)}/>
                             </Box>
                           </Popper>
+                        
                         </Nav>
                       </Navbar>
                     </div>
