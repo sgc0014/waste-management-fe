@@ -16,6 +16,8 @@ import { translate } from '@/helpers/common';
 
 
 export default function VehicleList({
+  setZoom
+
 }) {
 
   const { container: { total, containerlist: containersList, }, searchType, containerPageData } = useSelector((state) => state.mapReducer);
@@ -53,11 +55,16 @@ export default function VehicleList({
       </Box>
       <Divider />
 
-      <FilterHeader handleFilter={handleFilter} />
+      <FilterHeader
+        setZoom={setZoom}
+        handleFilter={handleFilter} />
       <Box p={'18px 0'} display={'flex'} alignItems={'center'} justifyContent={'flex-start'}>
 
 
-        <FilterCalendar />
+        <FilterCalendar 
+          setZoom={setZoom}
+        
+        />
       </Box>
 
       <VehicleCollapse pageData={containerPageData} page={page} setPage={setPage} city={city} data={containersList} total={total} type={searchType}

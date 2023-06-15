@@ -30,7 +30,9 @@ function VehicleRoute({ newVechiles, setPickDate,
   handleVehicleClick,
   containersList,
   setContainersList,
-  containerPins, setShowContainerPins
+  containerPins, setShowContainerPins,
+  setZoom,
+
 }) {
   const dispatch = useDispatch()
   const [checked1, setchecked1] = useState(false)
@@ -108,11 +110,16 @@ function VehicleRoute({ newVechiles, setPickDate,
         <Box display={'flex'} alignItems={'center'}>
 
         </Box>
-        <FilterHeader />
+        <FilterHeader 
+                    setZoom={setZoom}
+                    />
 
         <Box p={'18px 0'} display={'flex'} alignItems={'center'} justifyContent={'flex-start'}>
 
-          <FilterCalendar />
+          <FilterCalendar
+          setZoom={setZoom}
+          
+          />
 
 
         </Box>

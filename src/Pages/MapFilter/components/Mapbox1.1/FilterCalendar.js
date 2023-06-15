@@ -72,7 +72,9 @@ const renderWeekPickerDay = (day, DateRangeDayProps) => {
   );
 };
 
-function FilterCalendar() {
+function FilterCalendar({
+  setZoom
+}) {
   const dispatch = useDispatch()
   const anchorRef = React.useRef(null)
   const { selectedDate: {
@@ -137,6 +139,9 @@ function FilterCalendar() {
           dispatch(
             filterDestinationStart()
           )
+          if (setZoom) {
+            setZoom(6)
+          }
         }}
       />
 
