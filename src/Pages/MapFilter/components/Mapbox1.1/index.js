@@ -1694,17 +1694,7 @@ export default function Index() {
     setMapSelectedCity(null);
     setZoom(6);
     setLineCoord([]);
-    if (containersData) {
-      setContainersList(
-        containersData?.map((el) => {
-          return {
-            ...el,
-            name: el?.sensor_id,
-            show: true,
-          };
-        })
-      );
-    }
+
 
     // setContainersList(containerlist?.map(el => {
 
@@ -1720,6 +1710,8 @@ export default function Index() {
         searchValue: "Israel",
         searchMode: "country",
         searchPolygon: null,
+        searchType: 'All',
+        containerPageData:false
       })
     );
     dispatch(filterDestinationStart());
