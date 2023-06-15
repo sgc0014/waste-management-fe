@@ -3,6 +3,7 @@ import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import CloseIcon from "@mui/icons-material/Close";
 import DoneIcon from "@mui/icons-material/Done";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { MenuProps } from "react-select";
 import {
   Chip,
   ClickAwayListener,
@@ -256,12 +257,12 @@ function Calendar({
     setIsOpen(false);
   };
 
-  const handleClickAway = ()=>{
+  const handleClickAway = () => {
     onHide();
-  }
+  };
 
   return (
-    <ClickAwayListener onClickAway={handleClickAway}>
+    
       <Box>
         <StyledTabs
           value={value}
@@ -281,6 +282,7 @@ function Calendar({
               flexDirection={"column"}
               alignItems={"center"}
               gap={"10px"}
+              className="calendar-dailog"
             >
               <Box display={"flex"} alignItems={"center"} gap={"20px"}>
                 <Box>
@@ -301,7 +303,6 @@ function Calendar({
                         InputProps={{
                           style: {
                             flexDirection: "row-reverse",
-                            
                           },
                         }}
                         components={{
@@ -311,7 +312,6 @@ function Calendar({
                           onClose: () => {
                             setIsOpen(false);
                           },
-                         
                         }}
                         onClose={() => {
                           setIsOpen(true);
@@ -330,7 +330,7 @@ function Calendar({
                     </ClickAwayListener>
                   </LocalizationProvider>
                 </Box>
-                <Box>
+                <Box  >
                   <Typography>Start Time</Typography>
                   <Box display={"flex"} alignItems={"center"} gap={"6px"}>
                     <Select
@@ -359,6 +359,8 @@ function Calendar({
                       disablePortal
                       IconComponent={KeyboardArrowDownIcon}
                       style={{ height: "35px" }}
+                 
+               
                     >
                       <MenuItem value={"00"}>00</MenuItem>
                       <MenuItem value={"10"}>10</MenuItem>
@@ -435,7 +437,7 @@ function Calendar({
           </Box>
         )}
       </Box>
-    </ClickAwayListener>
+    
   );
 }
 

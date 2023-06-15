@@ -570,7 +570,7 @@ const SideBar = () => {
                             </Box>
                           </Popper>
                         
-                        </Nav>
+                        </Nav> 
                       </Navbar>
                     </div>
 

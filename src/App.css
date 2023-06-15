@@ -1409,3 +1409,20 @@ img.open-arrow {
   font-size: 18px !important;
 }
 
+.css-zw3mfo-MuiModal-root-MuiDialog-root{
+
+  z-index:99 !important;
+}
+
+.css-advny6-MuiPopper-root   {
+  z-index: 100 !important;
+}
+
+.css-mzpr4u-MuiPaper-root-MuiAppBar-root {
+  z-index: 98 !important;
+}
+/* 
+.MuiCalendarPicker-root, .css-10nakn3-MuiModal-root-MuiPopover-root-MuiMenu-root {
+  z-index: 99999 !important;
+} */
+

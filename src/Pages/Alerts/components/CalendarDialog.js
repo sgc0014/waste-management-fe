@@ -10,6 +10,7 @@ import {
 } from "@mui/material";
 import React, { useState } from "react";
 import Calendar from "./Calendar";
+
 import { InsertInvitation } from "@mui/icons-material";
 import moment from "moment";
 import calenderSvg from "./../../../assets/images/calendar.svg";
@@ -36,16 +37,12 @@ function CalendarDialog() {
   const dateFrom = null;
   const dateTo = null;
 
-  const handleClickAway = () => {
-    setOpen(false);
-  };
-
   return (
     <div ref={anchorRef} className="create-alert-calender">
       <Box display={"flex"} flexDirection={"column"} gap={"5px"}>
         <input
           onClick={() => {
-            setOpen(true);
+            setOpen(!open);
           }}
           value={
             Boolean(dateFrom) && !Boolean(dateTo)
@@ -78,7 +75,7 @@ function CalendarDialog() {
         transition
         placement={"bottom-start"}
         disablePortal={false}
-        style={{ zIndex: 99999, paddingTop: "17px" }}
+        style={{ paddingTop: "17px" }}
         modifiers={{
           flip: {
             enabled: true,
@@ -105,20 +102,18 @@ function CalendarDialog() {
               width={"501px"}
               boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
             >
-             
-                <Calendar
-                  handleReset={() => {}}
-                  stateSelectedDate={() => {}}
-                  setStateSelectedDate={() => {}}
-                  stateSelectedRange={null}
-                  setStateSelectedRange={() => {}}
-                  stateIsFlexible={null}
-                  setStateIsFlexible={() => {}}
-                  setStateIsDynamicDate={() => {}}
-                  stateIsDynamicDate={null}
-                  onHide ={()=>setOpen(false)}
-                />
-            
+              <Calendar
+                handleReset={() => {}}
+                stateSelectedDate={() => {}}
+                setStateSelectedDate={() => {}}
+                stateSelectedRange={null}
+                setStateSelectedRange={() => {}}
+                stateIsFlexible={null}
+                setStateIsFlexible={() => {}}
+                setStateIsDynamicDate={() => {}}
+                stateIsDynamicDate={null}
+                onHide={() => setOpen(false)}
+              />
             </Box>
           </Grow>
         )}
