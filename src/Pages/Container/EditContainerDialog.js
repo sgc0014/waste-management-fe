@@ -29,6 +29,7 @@ import { getLocationByCustomer } from './../../Redux/Action/locationAction';
 import { getAllCitiesByCustomer } from '../../Redux/Action/cityAction.js';
 
 export const EditContainerDialog = (props) => {
+  console.log('props==>', props)
   const [form, setForm] = useState(props?.form);
   const [coords, setCoords] = useState({
     lat: parseFloat(props?.form?.latitude),
@@ -39,7 +40,8 @@ export const EditContainerDialog = (props) => {
   const [geofenceRadius, setGeofenceRadius] = useState(500);
   const [types, setTypes] = useState([form?.container_type]);
   const [CustomersOptions, setCustomersOptions] = useState([]);
-  const [VehicleCustomer, setVehicleCustomer] = useState([form?.customer]);
+  const [VehicleCustomer, setVehicleCustomer] = useState((form?.customer
+    && !!form?.customer.length) ? form?.customer : []);
   const [cities, setCities] = useState([form?.city]);
   const [zones, setZones] = useState([form?.zone]);
   const [locations, setLocations] = useState([form?.location]);
@@ -237,9 +239,9 @@ export const EditContainerDialog = (props) => {
             (Object.keys(err?.response?.data)[0] === 'detail'
               ? err?.response?.data?.detail
               : Object.keys(err?.response?.data)[0] +
-                ': ' +
-                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
-              'Something went wrong. Please try again!!'
+              ': ' +
+              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+            'Something went wrong. Please try again!!'
           );
           dispatch({
             type: UPDATE_CONATINER,
@@ -284,10 +286,16 @@ export const EditContainerDialog = (props) => {
 
   useEffect(() => {
     if (VehicleCustomer && VehicleCustomer.length) {
-      const customerIds = VehicleCustomer.map((customer) => customer.id);
-      dispatch(allZoneByCustomer(customerIds));
-      dispatch(getLocationByCustomer(customerIds.join(',')));
-      dispatch(getAllCitiesByCustomer(customerIds));
+
+      const customerIds = VehicleCustomer.map((customer) => customer?.id);
+      if (customerIds.length) {
+        console.log('customerIds', customerIds.join(','), VehicleCustomer)
+
+        dispatch(allZoneByCustomer(customerIds));
+        dispatch(getLocationByCustomer(customerIds.join(',')));
+        dispatch(getAllCitiesByCustomer(customerIds));
+      }
+
     }
   }, [VehicleCustomer]);
 
@@ -657,18 +665,24 @@ export const EditContainerDialog = (props) => {
                     </div>
                   </div>
                   {CheckIsItAccessible('assignCustomer', 'customer') && (
-                  <div className="col-lg-12">
-                    <label className="form-label">
-                      {translate('Customer(s)')}
-                    </label>
-                    <CustomMultiSelect
-                      options={CustomersOptions}
-                      displayValue="name"
-                      selectedValues={VehicleCustomer}
-                      onSelect={(data) => setVehicleCustomer(data)}
-                      onRemove={(data) => setVehicleCustomer(data)}
-                    />
-                  </div>
+                    <div className="col-lg-12">
+                      <label className="form-label">
+                        {translate('Customer(s)')}
+                      </label>
+                      <CustomMultiSelect
+                        options={CustomersOptions}
+                        displayValue="name"
+                        selectedValues={VehicleCustomer}
+                        onSelect={(data) => {
+                          console.log('data', data)
+                          setVehicleCustomer(data)
+                        }}
+                        onRemove={(data) => {
+                          console.log('data', data)
+                          setVehicleCustomer(data)
+                        }}
+                      />
+                    </div>
                   )}
                   <div className="col-lg-6">
                     <div className="mb-3 ">

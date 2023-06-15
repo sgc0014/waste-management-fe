@@ -644,6 +644,7 @@ export const saveWorkplanSave = (preSelectedWorkplan, cb) => async (dispatch, ge
       return
     }
     const selected = !isEmpty(preSelectedWorkplan) ? preSelectedWorkplan : !isEmpty(workplanState?.selectedWorkplan) ? workplanState?.selectedWorkplan : null
+    console.log('time ===>', moment.utc(`${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`), moment().format('YYYY'))
     if (isEmpty(selected)) {
       const { data } = await axios.post(`/api/work_plan/create`, {
         is_customer_admin: authState?.AuthData?.is_customer_admin,
@@ -657,8 +658,8 @@ export const saveWorkplanSave = (preSelectedWorkplan, cb) => async (dispatch, ge
         "dumping_list": finalDumping ? finalDumping : '',
         "vehicle_list": finalVehicle ? finalVehicle : '',
         "location_list": finalLocation ? finalLocation : '',
-        "start_date": workplanState?.start_date + " " + `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
-        "start_time": workplanState?.start_date + " " + `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+        "start_date": workplanState?.start_date + " " + moment.utc(`${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`),
+        "start_time": workplanState?.start_date + " " + moment.utc(`${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`),
         "start_time_type": `${workplanState?.start_time?.type}`,
         "repeat": workplanState?.repeat,
         "period": workplanState?.period,
@@ -705,8 +706,8 @@ export const saveWorkplanSave = (preSelectedWorkplan, cb) => async (dispatch, ge
         "city_list": finalCity ? finalCity : '',
         "dumping_list": finalDumping ? finalDumping : '',
         "location_list": finalLocation ? finalLocation : '',
-        "start_date": workplanState?.start_date && workplanState?.start_date.split(" ").length === 2 ? workplanState?.start_date : workplanState?.start_date + " " + `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
-        "start_time": workplanState?.start_date && workplanState?.start_date.split(" ").length === 2 ? workplanState?.start_date : workplanState?.start_date + " " + `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+        "start_date": workplanState?.start_date && workplanState?.start_date.split(" ").length === 2 ? workplanState?.start_date : workplanState?.start_date + " " + moment.utc(`${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`),
+        "start_time": workplanState?.start_date && workplanState?.start_date.split(" ").length === 2 ? workplanState?.start_date : workplanState?.start_date + " " + moment.utc(`${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`),
         "start_time_type": `${workplanState?.start_time?.type}`,
         "repeat": workplanState?.repeat,
         "period": workplanState?.period,
