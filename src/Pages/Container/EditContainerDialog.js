@@ -50,7 +50,8 @@ export const EditContainerDialog = (props) => {
     form?.operational_status
   ]);
   const [workPlan, setWorkPlan] = useState([form?.work_plan]);
-  const [customerGroups, setCustomerGroups] = useState(form?.customer);
+  const [customerGroups, setCustomerGroups] = useState((form?.customer
+    && !!form?.customer.length) ? form?.customer : []);
   const [dayName, setDayName] = useState(form?.collection_day);
   const [vehicles, setVehicles] = useState(form?.vehicles);
   const { allContainerType, allContainers } = useSelector(
@@ -278,7 +279,7 @@ export const EditContainerDialog = (props) => {
     AllCustomer?.results?.forEach((data) => {
       temp.push({
         id: data.id,
-        name: data.customer_name
+        customer_name: data.customer_name
       });
     });
     setCustomersOptions(temp);
@@ -295,7 +296,6 @@ export const EditContainerDialog = (props) => {
         dispatch(getLocationByCustomer(customerIds.join(',')));
         dispatch(getAllCitiesByCustomer(customerIds));
       }
-
     }
   }, [VehicleCustomer]);
 
@@ -664,22 +664,24 @@ export const EditContainerDialog = (props) => {
                       <p>{translate("WORKING_AREA")}</p>
                     </div>
                   </div>
+                  {console.log('VehicleCustomer', VehicleCustomer, customerGroups, CustomersOptions)}
                   {CheckIsItAccessible('assignCustomer', 'customer') && (
-                    <div className="col-lg-12">
+                    <div className="col-lg-12" key={VehicleCustomer.length}>
                       <label className="form-label">
                         {translate('Customer(s)')}
                       </label>
                       <CustomMultiSelect
                         options={CustomersOptions}
-                        displayValue="name"
+                        displayValue="customer_name"
                         selectedValues={VehicleCustomer}
                         onSelect={(data) => {
-                          console.log('data', data)
                           setVehicleCustomer(data)
+                          handleAssignCustomer(data)
                         }}
                         onRemove={(data) => {
-                          console.log('data', data)
                           setVehicleCustomer(data)
+                          handleAssignCustomer(data)
+
                         }}
                       />
                     </div>
