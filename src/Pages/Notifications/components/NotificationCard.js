@@ -25,7 +25,7 @@ export const NotificationCard = ({ onHide }) => {
           sx={{
             backgroundColor: "#7239EA",
             borderRadius: "5px 5px 0  0",
-            padding: ".5rem",
+            padding: "1rem .5rem",
           }}
         >
           <div className="col-10">
