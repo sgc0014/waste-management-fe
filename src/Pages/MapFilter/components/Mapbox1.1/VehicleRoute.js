@@ -102,7 +102,7 @@ function VehicleRoute({ newVechiles, setPickDate,
 
 
         <Grid container>
-          <Grid container item xs={6}>
+          <Grid container item xs={12}>
             <Box display={'inline-flex'} alignItems={'start'} gap={'5px'}>
               {/* <FormGroup style={{ transform: 'translateY(-8px) translateX(13px)' }}>
                 <FormControlLabel control={<Checkbox size='small' color={'success'} checked={selectAll} onChange={() => setSelectAll(prev => !prev)} />} />
@@ -123,7 +123,7 @@ function VehicleRoute({ newVechiles, setPickDate,
             <Grid container spacing={1}>
               {vechilesList && vechilesList?.map(data => (
                 <>
-                  <Grid item xs={6}>
+                  <Grid item xs={12}>
                     <Box display={'flex'} flexDirection={'column'}>
                       <Box display={'flex'} alignItems={'center'} gap={'10px'}>
                         <FormGroup style={{ transform: 'translateX(13px)' }}>
