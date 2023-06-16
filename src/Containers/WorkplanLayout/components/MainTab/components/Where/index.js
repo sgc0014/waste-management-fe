@@ -113,9 +113,9 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
 
   const deselectWorkplan = () => {
     const finalDayWeekMonth = selectedWorkplan?.day_week_month && !!selectedWorkplan?.day_week_month.length ?
-      JSON.parse(selectedWorkplan?.day_week_month).map(el => {
-        // "'Sunday'" => 'Sunday'
-        return el.replace(/^'|'$/g, "");
+      (selectedWorkplan?.day_week_month).map(el => {
+
+        return el
 
       }) : ['Sunday']
     dispatch(setWorkplanAllFilter({
