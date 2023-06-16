@@ -90,11 +90,11 @@ function EditWorkplan({
     if (selectedWorkplan && name !== selectedWorkplan?.name) {
       const finalDayWeekMonth =
         selectedWorkplan?.day_week_month &&
-          !!selectedWorkplan?.day_week_month.length
+        !!selectedWorkplan?.day_week_month.length
           ? selectedWorkplan?.day_week_month.map((el) => {
-            // "'Sunday'" => 'Sunday'
-            return el
-          })
+              // "'Sunday'" => 'Sunday'
+              return el;
+            })
           : [];
       dispatch(
         setWorkplanAllFilter({
@@ -168,15 +168,15 @@ function EditWorkplan({
           driversData: selectedWorkplan?.drivers,
           custom_full_alarm:
             selectedWorkplan?.custom_full_alarm &&
-              selectedWorkplan?.custom_full_alarm
+            selectedWorkplan?.custom_full_alarm
               ? Number(selectedWorkplan?.custom_full_alarm)
               : null,
           container_alarm:
             (selectedWorkplan?.container_alarm
               ? selectedWorkplan?.container_alarm.split(",").map((el) => {
-                //" 'test' " ==> 'test'
-                return el.replace(/^'|'$/g, "");
-              })
+                  //" 'test' " ==> 'test'
+                  return el.replace(/^'|'$/g, "");
+                })
               : ["FULL_ALARM"]) ?? "Offline",
         })
       );
@@ -226,7 +226,7 @@ function EditWorkplan({
           minutes: selectedWorkplan.start_time?.split(":")[1] ?? "00",
           type: selectedWorkplan.start_time_type ?? "am",
         },
-        repeat: selectedWorkplan?.repeat ?? ("daily"),
+        repeat: selectedWorkplan?.repeat ?? "daily",
         period: selectedWorkplan?.period ?? 3,
         day_week_month: selectedWorkplan?.day_week_month,
         selectedContainers:
@@ -320,18 +320,18 @@ function EditWorkplan({
     if (is_active === "driver") {
       return drivers
         ? drivers
-          .map((el) => {
-            return `${el?.first_name} ${el?.last_name}`;
-          })
-          .join(", ")
+            .map((el) => {
+              return `${el?.first_name} ${el?.last_name}`;
+            })
+            .join(", ")
         : translate("Not Assigned currently");
     }
     return vehicles && vehicles.length
       ? vehicles
-        .map((el) => {
-          return `${el?.licence_plate ?? el}`;
-        })
-        .join(", ")
+          .map((el) => {
+            return `${el?.licence_plate ?? el}`;
+          })
+          .join(", ")
       : translate("Not Assigned currently");
   };
   const getActive = () => {
@@ -425,8 +425,8 @@ function EditWorkplan({
                 value={
                   selectedWorkplan?.start_date ?? start_date
                     ? momentTz(selectedWorkplan?.start_date)
-                      .tz("Israel")
-                      .format("D MMM YYYY ")
+                        .tz("Israel")
+                        .format("D MMM YYYY ")
                     : "-"
                 }
               />
@@ -435,11 +435,7 @@ function EditWorkplan({
                 value={getAssignedTo()}
                 img={assign}
               />
-              <RowData
-                title={"Active"}
-                value={getActive()}
-                img={activeImg}
-              />
+              <RowData title={"Active"} value={getActive()} img={activeImg} />
               <RowData
                 title={"Created By"}
                 img={user}
@@ -455,20 +451,26 @@ function EditWorkplan({
                 value={
                   selectedWorkplan?.last_schedule_date
                     ? momentTz(selectedWorkplan?.last_schedule_date)
-                      .tz("Israel")
-                      .format("D MMM YYYY LT")
+                        .tz("Israel")
+                        .format("D MMM YYYY LT")
                     : "-"
                 }
               />
-              {console.log('Next Execution', moment(selectedWorkplan?.next_schedule_date).format("D MMM YYYY LT"), selectedWorkplan?.next_schedule_date)}
+              {console.log(
+                "Next Execution",
+                moment(selectedWorkplan?.next_schedule_date).format(
+                  "D MMM YYYY LT"
+                ),
+                selectedWorkplan?.next_schedule_date
+              )}
               <RowData
                 title={"Next Execution"}
                 img={nextExec}
                 value={
                   selectedWorkplan?.next_schedule_date
                     ? momentTz(selectedWorkplan?.next_schedule_date)
-                      .tz("Israel")
-                      .format("D MMM YYYY LT")
+                        .tz("Israel")
+                        .format("D MMM YYYY LT")
                     : "-"
                 }
               />
@@ -659,9 +661,11 @@ export const Where = () => {
           title={"Where"}
           date={
             selectedWorkplan
-              ? `Last Modified at ${momentTz(selectedWorkplan?.updated_at)
-                .tz("Israel")
-                .format("D MMM  LT")}`
+              ? `${translate("Last Modified at")} ${momentTz(
+                  selectedWorkplan?.updated_at
+                )
+                  .tz("Israel")
+                  .format("D MMM  LT")}`
               : ""
           }
         />
@@ -741,14 +745,15 @@ export const When = () => {
           title={"When"}
           date={
             selectedWorkplan
-              ? `Last Modified at ${momentTz(selectedWorkplan?.updated_at)
-                .tz("Israel")
-                .format("D MMM LT")}`
+              ? `${translate("Last Modified at")} ${momentTz(
+                  selectedWorkplan?.updated_at
+                )
+                  .tz("Israel")
+                  .format("D MMM LT")}`
               : ""
           }
         />
       </Box>
-
       <Box
         mt={"10px"}
         sx={{
@@ -756,7 +761,9 @@ export const When = () => {
           overflow: "auto",
         }}
       >
-        <Typography variant="subtitle2">{translate("Working Period")}</Typography>
+        <Typography variant="subtitle2">
+          {translate("Working Period")}
+        </Typography>
         <Box
           display={"flex"}
           alignItems={"center"}
@@ -768,12 +775,12 @@ export const When = () => {
           borderRadius={"7px"}
         >
           <Box>
-            {translate('Every')}  {period}{" "}
+            {translate("Every")} {period}{" "}
             {repeat === "daily"
               ? translate("Days")
               : repeat === "weekly"
-                ? translate("Weeks")
-                : translate("Months")}
+              ? translate("Weeks")
+              : translate("Months")}
           </Box>
           <Box>
             {start_time?.hours}:{start_time?.minutes}:{start_time?.type}
@@ -873,9 +880,11 @@ export const What = () => {
           title={"What"}
           date={
             selectedWorkplan
-              ? `Last Modified at ${momentTz(selectedWorkplan?.updated_at)
-                .tz("Israel")
-                .format("D MMM LT")}`
+              ? `${translate("Last Modified at")} ${momentTz(
+                  selectedWorkplan?.updated_at
+                )
+                  .tz("Israel")
+                  .format("D MMM LT")}`
               : ""
           }
         />
@@ -888,7 +897,7 @@ export const What = () => {
           overflow: "auto",
         }}
       >
-        <Typography variant="subtitle2">{translate('SOURCE')}</Typography>
+        <Typography variant="subtitle2">{translate("SOURCE")}</Typography>
         {type !== "container" ? (
           <Box>
             <CustomSelect
@@ -928,7 +937,7 @@ export const What = () => {
         )}
 
         <Box>
-          <Typography variant="subtitle2">{translate('TARGET')}</Typography>
+          <Typography variant="subtitle2">{translate("TARGET")}</Typography>
           {type !== "container" ? (
             <Box mt={"21px"}>
               <Box
@@ -943,7 +952,7 @@ export const What = () => {
                 borderRadius={"7px"}
               >
                 <Typography>
-                  <span>{translate('Bins')}:</span>
+                  <span>{translate("Bins")}:</span>
                   <Typography
                     component={"span"}
                     variant="subtitle2"
@@ -988,7 +997,7 @@ export const What = () => {
                           "check",
                           e.target.value,
                           Number(e.target.value) <= vechiles.length &&
-                          Number(e.target.value) <= selectedVechile.length
+                            Number(e.target.value) <= selectedVechile.length
                         );
                         if (
                           Number(e.target.value) <= vechiles.length &&
@@ -1064,7 +1073,7 @@ export const What = () => {
                 borderRadius={"7px"}
               >
                 <Typography>
-                  <span>{translate('Container')}:</span>
+                  <span>{translate("Container")}:</span>
                   <Typography
                     component={"span"}
                     variant="subtitle2"
@@ -1112,7 +1121,7 @@ export const What = () => {
                           "check",
                           e.target.value,
                           Number(e.target.value) <= containers.length &&
-                          Number(e.target.value) <= selectedContainers.length
+                            Number(e.target.value) <= selectedContainers.length
                         );
                         if (
                           Number(e.target.value) <= containers.length &&
@@ -1175,7 +1184,9 @@ export const What = () => {
         </Box>
         <Box mt={"21px"}>
           <Box mb={"21px"}>
-            <Typography variant="subtitle2">{translate('THRESHOLD')}</Typography>
+            <Typography variant="subtitle2">
+              {translate("THRESHOLD")}
+            </Typography>
 
             <CustomSelect
               nestedOptions
@@ -1192,7 +1203,7 @@ export const What = () => {
           </Box>
         </Box>
         <Box mt={"21px"}>
-          <Typography variant="subtitle2">{translate('LOGIC')}</Typography>
+          <Typography variant="subtitle2">{translate("LOGIC")}</Typography>
           <Box mt={"21px"}>
             <Box
               display={"flex"}
@@ -1206,9 +1217,7 @@ export const What = () => {
               borderRadius={"7px"}
             >
               <Typography>
-                <span>
-                  {translate('Best Route:')}
-                  :</span>
+                <span>{translate("Best Route:")}:</span>
                 <Typography
                   component={"span"}
                   variant="subtitle2"

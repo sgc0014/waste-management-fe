@@ -1,248 +1,319 @@
-import { Search } from '@mui/icons-material';
-import { Box, FormControlLabel, FormGroup, InputAdornment, Table, TableBody, TableCell, TableHead, TableRow, TextField } from '@mui/material';
-import Pagination from '@mui/material/Pagination';
-import Typography from '@mui/material/Typography';
-import * as React from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { StyledCheckbox } from '../../../../Components/StyledCheckbox';
-import Detail from '../../../../Components/WorkplanDetail';
-import { onFetchWorkplanStart, setAllFilter } from '../../../../Redux/Action/mapAction';
-import offlineContainer from '../../../../assets/images/offlineContainer.svg';
-import onlineContainer from '../../../../assets/images/onlineContainer.svg';
-import FilterHeader from './FilterHeader';
-import { debounce } from 'lodash';
-import moment from 'moment';
-import CustomCheckbox from '@/Components/CustomCheckbox';
-import FilterCalendar from './FilterCalendar';
+import { Search } from "@mui/icons-material";
+import {
+  Box,
+  FormControlLabel,
+  FormGroup,
+  InputAdornment,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+  TextField,
+} from "@mui/material";
+import Pagination from "@mui/material/Pagination";
+import Typography from "@mui/material/Typography";
+import * as React from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { StyledCheckbox } from "../../../../Components/StyledCheckbox";
+import Detail from "../../../../Components/WorkplanDetail";
+import {
+  onFetchWorkplanStart,
+  setAllFilter,
+} from "../../../../Redux/Action/mapAction";
+import offlineContainer from "../../../../assets/images/offlineContainer.svg";
+import onlineContainer from "../../../../assets/images/onlineContainer.svg";
+import FilterHeader from "./FilterHeader";
+import { debounce } from "lodash";
+import moment from "moment";
+import CustomCheckbox from "@/Components/CustomCheckbox";
+import FilterCalendar from "./FilterCalendar";
+import { translate } from "@/helpers/common";
 
-
-export default function WorkplanList({
-  setZoom
-}) {
-  const { workplan: { workplanlist: workplanList, total, }, workplanSearchType, workplanSearchValue } = useSelector((state) => state.mapReducer);
+export default function WorkplanList({ setZoom }) {
+  const {
+    workplan: { workplanlist: workplanList, total },
+    workplanSearchType,
+    workplanSearchValue,
+  } = useSelector((state) => state.mapReducer);
   // const { workplanList } = useSelector((state) => state.workplanReducer);
   // const { workplanList } = useSelector((state) => state.workplanReducer);
-  const dispatch = useDispatch()
-
+  const dispatch = useDispatch();
 
   const workplanType = [
-    { value: 'open', label: 'ACTIVE', color: '#41C76D' },//workplan executed
-    { value: 'active', label: 'IN PROGRESS', color: '#3292EB' },//workplan currently in_progress
-    { value: 'completed', label: 'INACTIVE', color: '#EF0C1A' },//workplan ended
-    { value: 'in_active', label: 'FINISHED', color: '#7239EA' },//workplan not scheduled for today or not executed
-  ]
+    { value: "open", label: translate("ACTIVE"), color: "#41C76D" }, //workplan executed
+    { value: "active", label: translate("IN PROGRESS"), color: "#3292EB" }, //workplan currently in_progress
+    { value: "completed", label: translate("INACTIVE"), color: "#EF0C1A" }, //workplan ended
+    { value: "in_active", label: translate("FINISHED"), color: "#7239EA" }, //workplan not scheduled for today or not executed
+  ];
   const [expanded, setExpanded] = React.useState(null);
   const [city, setCity] = React.useState(null);
-  const [page, setPage] = React.useState(1)
-  const [search, setSearch] = React.useState('')
-
-
-
+  const [page, setPage] = React.useState(1);
+  const [search, setSearch] = React.useState("");
 
   return (
     <div>
-
+      <Box p={"10px"} mb={"10px"}>
+        <Typography fontSize={"14px"}>{translate("Workplan List")}</Typography>
+      </Box>
+      <FilterHeader setZoom={setZoom} />
       <Box
-        p={'10px'}
-        mb={'10px'}
-
+        p={"18px 0"}
+        display={"flex"}
+        alignItems={"center"}
+        justifyContent={"flex-start"}
       >
-        <Typography fontSize={'14px'}>Workplan List</Typography>
-
-      </Box>
-      <FilterHeader
-        setZoom={setZoom}
-      />
-      <Box p={'18px 0'} display={'flex'} alignItems={'center'} justifyContent={'flex-start'}>
-
-
-        <FilterCalendar 
-          setZoom={setZoom}
-          />
+        <FilterCalendar setZoom={setZoom} />
       </Box>
 
-
-      <WorkplanListTable workplanType={workplanType} page={page} setPage={setPage} total={total} city={city} data={workplanList ? workplanList : []}
+      <WorkplanListTable
+        workplanType={workplanType}
+        page={page}
+        setPage={setPage}
+        total={total}
+        city={city}
+        data={workplanList ? workplanList : []}
         type={workplanSearchType}
-        search={workplanSearchValue} setSearch={setSearch}
+        search={workplanSearchValue}
+        setSearch={setSearch}
       />
-
-
-
     </div>
   );
 }
 
-const WorkplanListTable = ({ data, city, page, total, type, search, setSearch, workplanType }) => {
-  const dispatch = useDispatch()
+const WorkplanListTable = ({
+  data,
+  city,
+  page,
+  total,
+  type,
+  search,
+  setSearch,
+  workplanType,
+}) => {
+  const dispatch = useDispatch();
 
   const [openDialog, setOpenDialog] = React.useState(false);
 
+  const isOnline = (data) => !!data?.latitude;
 
-  const isOnline = (data) => (!!data?.latitude);
-
-  const filteredData = data && data.filter(el => !!search.length
-    ? el?.deviceName?.toLowerCase()?.includes(search?.toLowerCase()) || el?.name?.toLowerCase()?.includes(search?.toLowerCase())
-    : true
-  )
+  const filteredData =
+    data &&
+    data.filter((el) =>
+      !!search.length
+        ? el?.deviceName?.toLowerCase()?.includes(search?.toLowerCase()) ||
+          el?.name?.toLowerCase()?.includes(search?.toLowerCase())
+        : true
+    );
   const handleClickWorkplan = (data) => {
-    dispatch(setAllFilter({
-      selectedWorkplan: data,
-      resetWorkplan: data
-    }))
+    dispatch(
+      setAllFilter({
+        selectedWorkplan: data,
+        resetWorkplan: data,
+      })
+    );
 
-    setOpenDialog(data)
-  }
+    setOpenDialog(data);
+  };
 
   const handlePagination = (e, value) => {
-    dispatch(onFetchWorkplanStart(city, page, 10, type))
-  }
+    dispatch(onFetchWorkplanStart(city, page, 10, type));
+  };
 
   const handleChangeType = (newType) => {
-    dispatch(onFetchWorkplanStart(city, page, 10, newType))
-    dispatch(setAllFilter({ workplanSearchType: newType }))
-
-  }
+    dispatch(onFetchWorkplanStart(city, page, 10, newType));
+    dispatch(setAllFilter({ workplanSearchType: newType }));
+  };
 
   const handleSearch = (value) => {
-    dispatch(setAllFilter({ workplanSearchValue: value }))
+    dispatch(setAllFilter({ workplanSearchValue: value }));
 
-    dispatch(onFetchWorkplanStart(city, page, 10, type, value))
-
-
-  }
+    dispatch(onFetchWorkplanStart(city, page, 10, type, value));
+  };
   const getAssignedToDriver = (selectedWorkplan) => {
-    if (selectedWorkplan?.is_active === 'driver') {
-      return (selectedWorkplan && selectedWorkplan.drivers) ? selectedWorkplan.drivers.map(el => {
-        return `${el?.first_name} ${el?.last_name}`
-      }).join(', ')
-        : '-'
+    if (selectedWorkplan?.is_active === "driver") {
+      return selectedWorkplan && selectedWorkplan.drivers
+        ? selectedWorkplan.drivers
+            .map((el) => {
+              return `${el?.first_name} ${el?.last_name}`;
+            })
+            .join(", ")
+        : "-";
     }
-    return '-'
-
-  }
+    return "-";
+  };
   const getAssignedToVehicle = (selectedWorkplan) => {
-    if (selectedWorkplan?.is_active !== 'driver') {
-      return (selectedWorkplan && selectedWorkplan.vehicles) ? selectedWorkplan.vehicles.map(el => {
-        return `${el?.licence_plate}`
-      }).join(', ')
-        : '-'
+    if (selectedWorkplan?.is_active !== "driver") {
+      return selectedWorkplan && selectedWorkplan.vehicles
+        ? selectedWorkplan.vehicles
+            .map((el) => {
+              return `${el?.licence_plate}`;
+            })
+            .join(", ")
+        : "-";
     }
-    return '-'
-
-  }
+    return "-";
+  };
 
   return (
     <Box>
-      <Detail openDialog={openDialog} setOpenDialog={setOpenDialog} noBtn={true} />
-      <Box display={'flex'} alignItems={'center'} justifyContent={'space-around'} pt={'30px'} >
+      <Detail
+        openDialog={openDialog}
+        setOpenDialog={setOpenDialog}
+        noBtn={true}
+      />
+      <Box
+        display={"flex"}
+        alignItems={"center"}
+        justifyContent={"space-around"}
+        pt={"30px"}
+      >
         <TextField
           sx={{
-            maxWidth: "160px", mr: '10px',
-
+            maxWidth: "160px",
+            mr: "10px",
           }}
           value={search}
-          onChange={(e) => handleSearch(e.target
-            .value)}
+          onChange={(e) => handleSearch(e.target.value)}
           variant="outlined"
-          placeholder="Search"
+          placeholder={translate("Search")}
           InputProps={{
-            startAdornment: <InputAdornment position="start"><Search /></InputAdornment>,
+            startAdornment: (
+              <InputAdornment position="start">
+                <Search />
+              </InputAdornment>
+            ),
             style: {
               height: "35px",
-              borderRadius: '7px'
+              borderRadius: "7px",
             },
           }}
-
         />
         <FormGroup>
-          <FormControlLabel control={<CustomCheckbox checked={type === 'All'} onChange={() => { handleChangeType('All') }} />} label={
-            <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }} >ALL</Typography>
-
-          } />
+          <FormControlLabel
+            control={
+              <CustomCheckbox
+                checked={type === "All"}
+                onChange={() => {
+                  handleChangeType("All");
+                }}
+              />
+            }
+            label={
+              <Typography sx={{ opacity: true ? 1 : "0.4", fontSize: "12px" }}>
+              {translate("ALL")}
+              </Typography>
+            }
+          />
         </FormGroup>
 
-        {workplanType.map(data => (
+        {workplanType.map((data) => (
           <FormGroup>
             <FormControlLabel
-              style={{ marginRight: '7px' }}
-              control={<CustomCheckbox checked={type === data?.value} onChange={() => {
-                if (type === data?.value) {
-                  handleChangeType('All')
-                  return
-                }
-                handleChangeType(data?.value)
-              }} />} label={
-                <Box display={'flex'} alignItems={'center'} gap={'2px'} >
-
-                  <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '10px', color: data?.color }} >{data?.label}
+              style={{ marginRight: "7px" }}
+              control={
+                <CustomCheckbox
+                  checked={type === data?.value}
+                  onChange={() => {
+                    if (type === data?.value) {
+                      handleChangeType("All");
+                      return;
+                    }
+                    handleChangeType(data?.value);
+                  }}
+                />
+              }
+              label={
+                <Box display={"flex"} alignItems={"center"} gap={"2px"}>
+                  <Typography
+                    sx={{
+                      opacity: true ? 1 : "0.4",
+                      fontSize: "10px",
+                      color: data?.color,
+                    }}
+                  >
+                    {data?.label}
                   </Typography>
-                  <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: data?.color }} ></div>
+                  <div
+                    style={{
+                      width: "6px",
+                      height: "6px",
+                      borderRadius: "50%",
+                      background: data?.color,
+                    }}
+                  ></div>
                 </Box>
-
-              } />
+              }
+            />
           </FormGroup>
-
         ))}
       </Box>
-      <Box maxHeight={'700px'} sx={{ overflowX: 'auto', mt: '10px' }}>
+      <Box maxHeight={"700px"} sx={{ overflowX: "auto", mt: "10px" }}>
         <Table>
           <TableHead>
             <TableRow>
-              <TableCell sortDirection={'asc'}>
-                <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
-                  Workplan name
+              <TableCell sortDirection={"asc"}>
+                <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
+                  {translate("Workplan name")}
                 </Typography>
               </TableCell>
               <TableCell align="left">
-                <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
-                  Assign To Driver
+                <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
+                  {translate("Assign To Driver")}
                 </Typography>
               </TableCell>
               <TableCell align="left">
-                <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
-                  Assign To Vehicle
+                <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
+                  {translate("Assign To Vehicle")}
                 </Typography>
               </TableCell>
               <TableCell align="left">
-                <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
-                  Results
+                <Typography fontSize={"12px"} sx={{ color: "#707070" }}>
+                  {translate("Results")}
                 </Typography>
               </TableCell>
             </TableRow>
-          </TableHead >
+          </TableHead>
           <TableBody>
-            {filteredData && filteredData?.map(data => (
-              <TableRow hover onClick={() => handleClickWorkplan(data)} >
-                {console.log('filteredData', filteredData)}
-                <TableCell key={data?.sensor_id}>
-                  <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-                    <img src={isOnline(data) ? onlineContainer : offlineContainer} alt="logo-img" />
-                    <Typography fontSize={'small'} >{data?.name ?? ''}</Typography>
-                  </Box>
-                </TableCell>
-                <TableCell>
-                  {getAssignedToDriver(data) ?? '-'}
-                </TableCell>
-                <TableCell>
-                  {getAssignedToVehicle(data) ?? '-'}
-
-                </TableCell>
-                <TableCell>
-                  {data?.result ?? '-'}
-
-                </TableCell>
-              </TableRow>
-            ))}
+            {filteredData &&
+              filteredData?.map((data) => (
+                <TableRow hover onClick={() => handleClickWorkplan(data)}>
+                  {console.log("filteredData", filteredData)}
+                  <TableCell key={data?.sensor_id}>
+                    <Box display={"flex"} alignItems={"center"} gap={"10px"}>
+                      <img
+                        src={
+                          isOnline(data) ? onlineContainer : offlineContainer
+                        }
+                        alt="logo-img"
+                      />
+                      <Typography fontSize={"small"}>
+                        {data?.name ?? ""}
+                      </Typography>
+                    </Box>
+                  </TableCell>
+                  <TableCell>{getAssignedToDriver(data) ?? "-"}</TableCell>
+                  <TableCell>{getAssignedToVehicle(data) ?? "-"}</TableCell>
+                  <TableCell>{data?.result ?? "-"}</TableCell>
+                </TableRow>
+              ))}
           </TableBody>
-        </Table >
-      </Box >
-      <Box display={'flex'} justifyContent={'center'} p={'20px 0'} margin={'0 auto'}>
-
-        <Pagination onChange={handlePagination} size={'small'} count={Math.ceil(total / 10)} variant="outlined" color="primary" />
-
-
+        </Table>
       </Box>
-    </Box >)
-}
-
+      <Box
+        display={"flex"}
+        justifyContent={"center"}
+        p={"20px 0"}
+        margin={"0 auto"}
+      >
+        <Pagination
+          onChange={handlePagination}
+          size={"small"}
+          count={Math.ceil(total / 10)}
+          variant="outlined"
+          color="primary"
+        />
+      </Box>
+    </Box>
+  );
+};

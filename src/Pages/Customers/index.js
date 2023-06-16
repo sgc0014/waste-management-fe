@@ -42,6 +42,7 @@ import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
+import { translate } from "@/helpers/common.js";
 
 let PageSize = 10;
 function Customers() {
@@ -757,7 +758,7 @@ function Customers() {
                       <BiSearch />
                       <Form.Control
                         type="search"
-                        placeholder="Search"
+                        placeholder={translate("Search")}
                         onChange={(e) => handleSearch(e.target.value)}
                       />
                     </Form.Group>

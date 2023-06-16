@@ -23,7 +23,7 @@ const Places = () => {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" />
+                      <Form.Control type="search" placeholder={translate("Search")} />
                     </Form.Group>
                   </div>
                   <div className="table-top-right">
