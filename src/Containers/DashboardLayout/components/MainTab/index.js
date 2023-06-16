@@ -1,99 +1,120 @@
-import { Button, Tab, Tabs, Typography, styled } from '@mui/material'
-import { Box } from '@mui/system'
-import React, { useState } from 'react'
-import Filter from './components/Filter';
-import { Favorite, FavoriteBorder, FavoriteOutlined } from '@mui/icons-material';
-import { useLocation, useSearchParams } from 'react-router-dom';
-import { favoriteDashboard, filterReport, filterStart, onSelectFavorite, resetFilterAndFilter, setAllFilter, setFilterTabValue } from '../../../../Redux/Action/filterAction';
-import { useDispatch, useSelector } from 'react-redux';
-import { ToastContainer, toast } from 'react-toastify';
-import FavoriteModal from '../FavoriteModal';
-import moment from 'moment';
-import { translate } from '../../../../helpers/common';
-import { Form } from 'react-bootstrap';
-
+import { Button, Tab, Tabs, Typography, styled } from "@mui/material";
+import { Box } from "@mui/system";
+import React, { useState } from "react";
+import Filter from "./components/Filter";
+import {
+  Favorite,
+  FavoriteBorder,
+  FavoriteOutlined,
+} from "@mui/icons-material";
+import { useLocation, useSearchParams } from "react-router-dom";
+import {
+  favoriteDashboard,
+  filterReport,
+  filterStart,
+  onSelectFavorite,
+  resetFilterAndFilter,
+  setAllFilter,
+  setFilterTabValue,
+} from "../../../../Redux/Action/filterAction";
+import { useDispatch, useSelector } from "react-redux";
+import { ToastContainer, toast } from "react-toastify";
+import FavoriteModal from "../FavoriteModal";
+import moment from "moment";
+import { translate } from "../../../../helpers/common";
+import { Form } from "react-bootstrap";
 
 const Typography1 = styled(Typography, {
-  shouldForwardProp: (prop) => prop !== 'isFavorite'
+  shouldForwardProp: (prop) => prop !== "isFavorite",
 })(({ theme, isFavorite }) => ({
-  fontSize: '16px',
+  fontSize: "16px",
   fontWeight: 400,
-  lineHeight: '24px',
-  textTransform: 'capitalize',
-  color: isFavorite ? 'white' : 'black',
-  '&:hover': {
-    color: isFavorite ? 'white' : 'black',
-
-  }
+  lineHeight: "24px",
+  textTransform: "capitalize",
+  color: isFavorite ? "white" : "black",
+  "&:hover": {
+    color: isFavorite ? "white" : "black",
+  },
 }));
 const FavoriteButton = styled(Button, {
-  shouldForwardProp: (prop) => prop !== 'favoriteSelected'
+  shouldForwardProp: (prop) => prop !== "favoriteSelected",
 })(({ theme, favoriteSelected }) => ({
-  border: '1px solid #EBEBEB',
-  borderRadius: '40px',
-  background: favoriteSelected ? theme.palette.success.main : '#FBFAFA',
-  '&:hover': {
-    borderRadius: '40px',
+  border: "1px solid #EBEBEB",
+  borderRadius: "40px",
+  background: favoriteSelected ? theme.palette.success.main : "#FBFAFA",
+  "&:hover": {
+    borderRadius: "40px",
 
-    background: favoriteSelected ? theme.palette.success.main : '#FBFAFA',
-
-  }
+    background: favoriteSelected ? theme.palette.success.main : "#FBFAFA",
+  },
 }));
-function MainTab({ toggleExpand, expand,
-  activeTab, setActiveTab,
-  stateSelectedCity, setSelectedCity,
-  stateSelectedZone, setSelectedZone,
-  stateSelectedVechile, setSelectedVechile,
-  stateSelectedMeasure, setSelectedMeasure,
-  stateSelectedDate, setStateSelectedDate,
-  stateSelectedRange, setStateSelectedRange,
-  stateIsFlexible, setStateIsFlexible,
-  stateIsDynamicDate, setStateIsDynamicDate,
-  stateGroupBy, setStateGroupBy,
-  stateSelectedLocation, setSelectedLocation,
+function MainTab({
+  toggleExpand,
+  expand,
+  activeTab,
+  setActiveTab,
+  stateSelectedCity,
+  setSelectedCity,
+  stateSelectedZone,
+  setSelectedZone,
+  stateSelectedVechile,
+  setSelectedVechile,
+  stateSelectedMeasure,
+  setSelectedMeasure,
+  stateSelectedDate,
+  setStateSelectedDate,
+  stateSelectedRange,
+  setStateSelectedRange,
+  stateIsFlexible,
+  setStateIsFlexible,
+  stateIsDynamicDate,
+  setStateIsDynamicDate,
+  stateGroupBy,
+  setStateGroupBy,
+  stateSelectedLocation,
+  setSelectedLocation,
   handleFilter,
-  stateDashboardType, setStateDashboardType,
+  stateDashboardType,
+  setStateDashboardType,
   stateSelectedContainer,
   setSelectedContainer,
   stateSelectedContainerMeasures,
   setStateSelectedContainerMeasures,
-  stateSelectedPickup, setSelectedPickup,
-  stateVehicleGroup, setStateVehicleGroup,
-  stateContainerGroup, setStateContainerGroup,
+  stateSelectedPickup,
+  setSelectedPickup,
+  stateVehicleGroup,
+  setStateVehicleGroup,
+  stateContainerGroup,
+  setStateContainerGroup,
 }) {
-
   const [openFavModal, setOpenFavModal] = React.useState(false);
 
-  const dispatch = useDispatch()
-  const router = useLocation()
-  const { favorite, favoriteList, filterTabValue, vechiles } = useSelector(state => state.filterReducer)
+  const dispatch = useDispatch();
+  const router = useLocation();
+  const { favorite, favoriteList, filterTabValue, vechiles } = useSelector(
+    (state) => state.filterReducer
+  );
 
   const handleChange = (event, newValue) => {
-    setActiveTab('where')
-    dispatch(setFilterTabValue(newValue))
+    setActiveTab("where");
+    dispatch(setFilterTabValue(newValue));
     if (newValue !== 0) {
-      const selectedFavorite = favoriteList[newValue - 1] ?? null
+      const selectedFavorite = favoriteList[newValue - 1] ?? null;
       if (selectedFavorite) {
         if (!favorite || favorite?._id !== selectedFavorite?._id) {
-
-          dispatch(onSelectFavorite(selectedFavorite?._id, router))
+          dispatch(onSelectFavorite(selectedFavorite?._id, router));
         }
       }
-
     } else {
-      dispatch(resetFilterAndFilter())
-
+      dispatch(resetFilterAndFilter());
     }
-
   };
   const handleFavorite = () => {
-    setOpenFavModal(true)
-    toggleExpand()
-  }
+    setOpenFavModal(true);
+    toggleExpand();
+  };
 
-
-
-  const favoriteSelected = favorite
+  const favoriteSelected = favorite && favorite.type === "filter";
   return (
     <Box display={"flex"} flexDirection={"column"} gridgap={"26px"}>
       <Box display={"flex"} justifyContent={"center"} gridgap={"32px"}>
@@ -151,11 +172,17 @@ function MainTab({ toggleExpand, expand,
             stateSelectedContainer={stateSelectedContainer}
             setSelectedContainer={setSelectedContainer}
             stateSelectedContainerMeasures={stateSelectedContainerMeasures}
-            setStateSelectedContainerMeasures={setStateSelectedContainerMeasures}
-            stateSelectedPickup={stateSelectedPickup} setSelectedPickup={setSelectedPickup}
-            stateVehicleGroup={stateVehicleGroup} setStateVehicleGroup={setStateVehicleGroup}
-            stateContainerGroup={stateContainerGroup} setStateContainerGroup={setStateContainerGroup}
+            setStateSelectedContainerMeasures={
+              setStateSelectedContainerMeasures
+            }
+            stateSelectedPickup={stateSelectedPickup}
+            setSelectedPickup={setSelectedPickup}
+            stateVehicleGroup={stateVehicleGroup}
+            setStateVehicleGroup={setStateVehicleGroup}
+            stateContainerGroup={stateContainerGroup}
+            setStateContainerGroup={setStateContainerGroup}
           />
+          {!router.pathname.includes("notifications") &&
           <FavoriteButton
             sx={{}}
             favoriteSelected={favoriteSelected}
@@ -170,12 +197,14 @@ function MainTab({ toggleExpand, expand,
               )
             }
           >
-            <Typography1 isFavorite={favoriteSelected}>
-              {favoriteSelected
-                ? translate("Edit Favorite")
-                : translate("Add to Favorites")}
-            </Typography1>
+
+              <Typography1 isFavorite={favoriteSelected}>
+                {favoriteSelected
+                  ? translate("Edit Favorite")
+                  : translate("Add to Favorites")}
+              </Typography1>
           </FavoriteButton>
+            }
           {/* <Form.Select
             onChange={(e) => {
               localStorage.setItem("language", e?.target?.value);
@@ -205,4 +234,4 @@ function MainTab({ toggleExpand, expand,
   );
 }
 
-export default MainTab
+export default MainTab;

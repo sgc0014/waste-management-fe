@@ -1,9 +1,22 @@
 import { translate } from "./helpers/common";
 
+const workplanType = [
+  { value: "open", label: "ACTIVE", color: "#41C76D" }, //workplan executed
+  { value: "active", label: "IN PROGRESS", color: "#3292EB" }, //workplan currently in_progress
+  { value: "completed", label: "IN ACTIVE", color: "#EF0C1A" }, //workplan ended
+  { value: "in_active", label: "FINISHED", color: "#7239EA" }, //workplan not scheduled for today or not executed
+];
+
+export const getWorkplanType = {
+  open: translate("Active"),
+  active: translate("IN PROGRESS"),
+  completed: translate("FINISHED"),
+  in_active: translate("IN ACTIVE"),
+};
 export function CheckIsItAccessible(type, module) {
   var permi = localStorage.getItem("permissions");
   var permissions = JSON.parse(permi);
-  permissions = permissions[module]
+  permissions = permissions[module];
   // console.log(permissions['customer'])
   // var role = localStorage.getItem("role");
   var res = false;
@@ -30,10 +43,7 @@ export function CheckIsItAccessible(type, module) {
     res = true;
   } else if (type === "view" && permissions?.view) {
     res = true;
-  } else if (
-    type === "assignCustomer" &&
-    permissions?.view
-  ) {
+  } else if (type === "assignCustomer" && permissions?.view) {
     res = true;
   }
   return res;
@@ -97,13 +107,23 @@ export function inWords(num) {
     n[4] != 0
       ? (a[Number(n[4])] || b[n[4][0]] + " " + a[n[4][1]]) + "hundred "
       : "";
-  console.log('a[Number(n[5])])', a[Number(n[5])], ' b[n[5][0]]', b[n[5][0]], 'a[n[5][1]]', a[n[5][1]])
+  console.log(
+    "a[Number(n[5])])",
+    a[Number(n[5])],
+    " b[n[5][0]]",
+    b[n[5][0]],
+    "a[n[5][1]]",
+    a[n[5][1]]
+  );
   str +=
     n[5] != 0
       ? (str != "" ? "and " : "") +
-      ((a[Number(n[5])] && translate(a[Number(n[5])])) || (b[n[5][0]] && translate(b[n[5][0]])) + " " + a[n[5][1]] ? translate(a[n[5][1]]) : '') + " " +
-      translate("only")
-
+        ((a[Number(n[5])] && translate(a[Number(n[5])])) ||
+        (b[n[5][0]] && translate(b[n[5][0]])) + " " + a[n[5][1]]
+          ? translate(a[n[5][1]])
+          : "") +
+        " " +
+        translate("only")
       : "";
   return str;
 }
@@ -115,3 +135,9 @@ export function convertFileToBase64(file, callback) {
   };
   reader.readAsDataURL(file);
 }
+
+export const randomId = function (length = 6) {
+  return Math.random()
+    .toString(36)
+    .substring(2, length + 2);
+};

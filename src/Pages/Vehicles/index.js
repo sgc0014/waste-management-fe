@@ -340,10 +340,10 @@ function Vehicles() {
       licence_plate: LicensePlate,
       vehicle_identification_number: VehicleIdentiNumber,
       sensor_weight_id: sensorWeightID,
-      status: VehicleStatus,
-      schedule_name: ScheduleName,
-      selected_schedule: SelectedSchedule.length ? SelectedSchedule : null,
-      schedule: scheduleData,
+      // status: VehicleStatus,
+      // schedule_name: ScheduleName,
+      // selected_schedule: SelectedSchedule.length ? SelectedSchedule : null,
+      schedule: {},
       vehicle_type: VehicleType,
       link_city: tempCities,
       customer: tempCustomers,
@@ -355,7 +355,7 @@ function Vehicles() {
       drivers: tempDriver,
       hourly_cost: hourlyCost,
       currency: currency,
-      gps_id:gps_id
+      gps_id: gps_id
     };
     if (validateStatus) {
       dispatch(AddVehicle(vehicleData));
@@ -544,6 +544,7 @@ function Vehicles() {
 
   const setSingleVehicleDetails = (singleVehicle) => {
     if (singleVehicle) {
+      console.log('singleVehicle', singleVehicle, Drivers)
       setVehicleType(singleVehicle?.vehicle_type?.id);
       setVehicleZone(singleVehicle?.link_zone);
       setVehicleLocation(singleVehicle?.link_location);
@@ -560,13 +561,13 @@ function Vehicles() {
       setScheduleName(singleVehicle.schedule_name);
       setHourlyCost(singleVehicle.hourly_cost);
       setCurrency(singleVehicle?.currency);
-      const selectedDriver = []
-      Drivers?.forEach(item => {
-        if (singleVehicle?.drivers?.includes(item?.id)) {
-          selectedDriver.push(item)
-        }
-      })
-      setVehicleDriver(selectedDriver)
+      // const selectedDriver = []
+      // Drivers?.forEach(item => {
+      //   if (singleVehicle?.drivers?.filter(data => data?.id === item?.id)) {
+      //     selectedDriver.push(item)
+      //   }
+      // })
+      setVehicleDriver(singleVehicle?.drivers)
       vehicleSchedule.forEach((item) => {
         if (item && item.id === singleVehicle?.schedule_id) {
           setSelectedSchedule(item?.id);
@@ -692,10 +693,10 @@ function Vehicles() {
       licence_plate: LicensePlate,
       vehicle_identification_number: VehicleIdentiNumber,
       sensor_weight_id: sensorWeightID,
-      status: VehicleStatus,
-      schedule_name: ScheduleName,
-      selected_schedule: SelectedSchedule,
-      schedule: scheduleData,
+      // status: VehicleStatus,
+      // schedule_name: ScheduleName,
+      // selected_schedule: SelectedSchedule,
+      schedule: {},
       vehicle_type: VehicleType,
       link_city: tempCities,
       customer: tempCustomers,
@@ -707,7 +708,7 @@ function Vehicles() {
       hourly_cost: hourlyCost,
       drivers: selectedDriversId,
       currency: currency,
-      gps_id:gps_id
+      gps_id: gps_id
 
     };
     validateStatus && dispatch(updateVehicle(vehicleData, ActionId));
@@ -881,6 +882,7 @@ function Vehicles() {
     }
     return false;
   };
+  { console.log('VehicleDriver', VehicleDriver) }
 
   return (
     <LayoutContainer>

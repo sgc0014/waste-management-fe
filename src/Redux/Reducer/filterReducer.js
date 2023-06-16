@@ -42,6 +42,7 @@ import {
   SET_FILTER_TAB_VALUE
 } from '../Action/types.js';
 import { uniq } from 'lodash';
+import { translate } from '@/helpers/common.js';
 
 const initialState = {
   destinations: [],
@@ -65,10 +66,10 @@ const initialState = {
     { name: 'Zone', value: 'zone' },
   ],
   containerFilterBy: [
-    { name: 'City', value: 'city' },
-    { name: 'Vehicle', value: 'plate' },
-    { name: 'Collected', value: 'collected' },
-    { name: 'Not Collected', value: 'not_collected' },
+    { name: ('City'), value: 'city' },
+    { name: ('Vehicle'), value: 'plate' },
+    { name: ('Collected'), value: 'collected' },
+    { name: ('Not Collected'), value: 'not_collected' },
 
   ],
   group_by: { name: 'Vehicle', value: 'plate' }

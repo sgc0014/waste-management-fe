@@ -10,6 +10,7 @@ import { Box, Button, Checkbox, FormControlLabel, FormGroup, Input, InputAdornme
 import { useDispatch, useSelector } from 'react-redux';
 import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction';
 import { StyledCheckbox } from '../../../../Components/StyledCheckbox';
+import { translate } from '@/helpers/common';
 
 const Accordion = styled((props) => (
   <MuiAccordion disableGutters elevation={0} square {...props} />
@@ -145,7 +146,7 @@ export default function VehicleList({ newVechiles, setNewVechiles,
     <div>
       <Box sx={{ border: theme => `1px solid ${theme.palette.grey.main}` }} padding={'5px'} borderRadius={'7px'} display={'flex'} alignItems={'center'}>
         <FilterAlt fontSize='small' sx={{ opacity: '0.4' }} />
-        <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Filter by</Typography>
+        <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>{translate('Filter by')}</Typography>
         <Select
           value={10}
           onChange={() => {
@@ -155,21 +156,21 @@ export default function VehicleList({ newVechiles, setNewVechiles,
           variant='standard'
           sx={{ border: 'none', boxShadow: 'none', '.MuiOutlinedInput-notchedOutline': { border: 0 }, paddingLeft: '10px', paddingTop: '4px' }}
         >
-          <MenuItem value={10}> <Typography fontSize={'small'}>Country</Typography></MenuItem>
-          <MenuItem value={20}> <Typography fontSize={'small'}>Zone</Typography></MenuItem>
+          <MenuItem value={10}> <Typography fontSize={'small'}>{translate('Country')}</Typography></MenuItem>
+          <MenuItem value={20}> <Typography fontSize={'small'}>{translate('Zone')}</Typography></MenuItem>
           <MenuItem value={30}> <Typography fontSize={'small'}>Neighbourhood</Typography></MenuItem>
         </Select>
         <Typography fontSize={'small'}>: Israel</Typography>
         <div style={{ flexGrow: 1 }} />
         <Button >
-          <Typography textTransform={'capitalize'} fontSize={'small'} sx={{ color: (theme) => theme.palette.grey.main }}>Show</Typography>
+          <Typography textTransform={'capitalize'} fontSize={'small'} sx={{ color: (theme) => theme.palette.grey.main }}>{translate('Show')}</Typography>
 
         </Button>
 
       </Box>
       <Box mt={'10px'} display={'flex'} alignItems={'center'} gap={'10px'} >
 
-        <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Results:</Typography>
+        <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>{translate('Results')}:</Typography>
         <Typography fontSize={'small'}> 4 Vehicles | 4 Vehicle Lifts | 4</Typography>
 
 
@@ -192,16 +193,16 @@ export default function VehicleList({ newVechiles, setNewVechiles,
           <Box pl={'5px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
 
             <Delete />
-            <Typography fontSize={'small'} >Containers {'(4)'}</Typography>
+            <Typography fontSize={'small'} >{translate('Containers')} {'(4)'}</Typography>
             <FormGroup>
               <FormControlLabel sx={{ flexDirection: 'row-reverse', marginLeft: 'auto' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >Show All</Typography>
+                <Typography fontSize={'small'} >{translate('Show')}{" "}{translate('All')}</Typography>
 
               } />
             </FormGroup>
             <FormGroup>
               <FormControlLabel sx={{ flexDirection: 'row-reverse', marginLeft: 'auto' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >Hide All</Typography>
+                <Typography fontSize={'small'} >{translate('Hide')}{" "}{translate('All')}</Typography>
 
               } />
             </FormGroup>
@@ -210,18 +211,18 @@ export default function VehicleList({ newVechiles, setNewVechiles,
         <AccordionDetails>
           <Box pl={'20px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
             <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-              <Typography fontSize={'small'} >Container 1</Typography>
+              <Typography fontSize={'small'} >{translate('Container')} 1</Typography>
               <Typography color={'grey.main'} fontSize={'small'} >ON ROUTE</Typography>
             </Box>
             <FormGroup>
               <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >Show</Typography>
+                <Typography fontSize={'small'} >{translate('Show')}</Typography>
 
               } />
             </FormGroup>
             <FormGroup>
               <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >Hide</Typography>
+                <Typography fontSize={'small'} >{translate('Hide')}</Typography>
 
               } />
             </FormGroup>
@@ -229,35 +230,35 @@ export default function VehicleList({ newVechiles, setNewVechiles,
           <Box pl={'20px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
             <Box display={'flex'} alignItems={'center'} gap={'10px'}>
               <Typography fontSize={'small'} >Container 2</Typography>
-              <Typography color={'grey.main'} fontSize={'small'} >OFFLINE</Typography>
+              <Typography color={'grey.main'} fontSize={'small'} >{translate('OFFLINE')}</Typography>
             </Box>
             <FormGroup>
               <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >Show</Typography>
+                <Typography fontSize={'small'} >{translate('Show')}</Typography>
 
               } />
             </FormGroup>
             <FormGroup>
               <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >PARKED</Typography>
+                <Typography fontSize={'small'} >{translate('PARKED')}</Typography>
 
               } />
             </FormGroup>
           </Box>
           <Box pl={'20px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
             <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-              <Typography fontSize={'small'} >Container 3</Typography>
+              <Typography fontSize={'small'} >{translate('Container')} 3</Typography>
               <Typography color={'grey.main'} fontSize={'small'} >ON ROUTE</Typography>
             </Box>
             <FormGroup>
               <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >Show</Typography>
+                <Typography fontSize={'small'} >{translate('Show')}</Typography>
 
               } />
             </FormGroup>
             <FormGroup>
               <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >Hide</Typography>
+                <Typography fontSize={'small'} >{translate('Hide')}</Typography>
 
               } />
             </FormGroup>
@@ -323,13 +324,13 @@ export const VehicleCollapse = ({ name, expanded, expandedValue, handleChange, d
           <Typography fontSize={'small'} >{name ?? 'Vehicle'} {`(${data.length})`}</Typography>
           <FormGroup>
             <FormControlLabel sx={{ flexDirection: 'row-reverse', marginLeft: 'auto' }} control={<Checkbox color={'success'} checked={showAll} onChange={handleShowAll} />} label={
-              <Typography fontSize={'small'} >Show All</Typography>
+              <Typography fontSize={'small'} >{translate('Show')}{" "}{translate('All')}</Typography>
 
             } />
           </FormGroup>
           <FormGroup>
             <FormControlLabel sx={{ flexDirection: 'row-reverse', marginLeft: 'auto' }} control={<Checkbox color={'success'} checked={hideAll} onChange={handleHideAll} />} label={
-              <Typography fontSize={'small'} >Hide All</Typography>
+              <Typography fontSize={'small'} >{translate('Hide')} {translate('All')}</Typography>
 
             } />
           </FormGroup>
@@ -342,7 +343,7 @@ export const VehicleCollapse = ({ name, expanded, expandedValue, handleChange, d
             sx={{ maxWidth: "160px", mr: '10px' }}
 
             variant="outlined"
-            placeholder="Search"
+            placeholder={translate("Search")}
             InputProps={{
               startAdornment: <InputAdornment position="start"><Search /></InputAdornment>,
               style: {
@@ -353,19 +354,19 @@ export const VehicleCollapse = ({ name, expanded, expandedValue, handleChange, d
           />
           <FormGroup>
             <FormControlLabel control={<StyledCheckbox checked={true} onChange={() => { }} />} label={
-              <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }} >ALL</Typography>
+              <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }} >{translate('ALL')}</Typography>
 
             } />
           </FormGroup>
           <FormGroup>
             <FormControlLabel control={<StyledCheckbox checked={false} onChange={() => { }} />} label={
-              <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }} >ONLINE</Typography>
+              <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }} >{translate('ONLINE')}</Typography>
 
             } />
           </FormGroup>
           <FormGroup>
             <FormControlLabel control={<StyledCheckbox color={'success'} checked={false} onChange={() => { }} />} label={
-              <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }} >OFFLINE</Typography>
+              <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }} >{translate('OFFLINE')}</Typography>
 
             } />
           </FormGroup>
@@ -402,17 +403,17 @@ export const VehicleShow = ({ dispatch, selectedVechile, data, status, handleSho
     <Box pl={'20px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
       <Box display={'flex'} alignItems={'center'} gap={'10px'}>
         <Typography fontSize={'small'} >{name ?? ''}</Typography>
-        <Typography color={'grey.main'} fontSize={'small'} >{((data?.device_gps_data && data?.device_gps_data[0]?.latitude) ? 'ONLINE' : 'OFFLINE') ?? 'OFFLINE'}</Typography>
+        <Typography color={'grey.main'} fontSize={'small'} >{((data?.device_gps_data && data?.device_gps_data[0]?.latitude) ? translate('ONLINE') : translate('OFFLINE')) ?? translate('OFFLINE')}</Typography>
       </Box>
       <FormGroup>
         <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<StyledCheckbox color={'success'} checked={show} onChange={handleShowHide} />} label={
-          <Typography sx={{ opacity: show ? 1 : '0.4' }} fontSize={'small'} >Show</Typography>
+          <Typography sx={{ opacity: show ? 1 : '0.4' }} fontSize={'small'} >{translate('Show')}</Typography>
 
         } />
       </FormGroup>
       <FormGroup>
         <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<StyledCheckbox color={'success'} checked={!show} onChange={handleShowHide} />} label={
-          <Typography sx={{ opacity: !show ? 1 : '0.4' }} fontSize={'small'} >Hide</Typography>
+          <Typography sx={{ opacity: !show ? 1 : '0.4' }} fontSize={'small'} >{translate('Hide')}</Typography>
 
         } />
       </FormGroup>

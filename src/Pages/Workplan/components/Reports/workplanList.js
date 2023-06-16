@@ -23,8 +23,9 @@ import {
   Fade,
   IconButton,
   ClickAwayListener,
+  Popover,
 } from "@mui/material";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import ShareIcon from "@mui/icons-material/Share";
 import { useDispatch, useSelector } from "react-redux";
 import moment from "moment";
@@ -32,6 +33,7 @@ import {
   compareWorkplan,
   onGetDetailedWorkplan,
   onGetSummaryWorkplan,
+  onSaveNote,
   setWorkplanAllFilter,
 } from "../../../../Redux/Action/workplanAction";
 
@@ -47,6 +49,11 @@ import CloseIcon from "@mui/icons-material/Close";
 
 import { Popper } from "@mui/material";
 import { borderRadius } from "@mui/system";
+
+import axios1, { API } from '../../../../axiosConfig1'
+import { translate } from "@/helpers/common";
+import { ToastContainer, toast } from 'react-toastify';
+import Share from './Share';
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -85,12 +92,65 @@ const StyledFormControlLabel = styled((props) => {
   justifyContent: "space-between",
 }));
 
+
 function WorkpanReportList({ setWorkplanMode }) {
   const dispatch = useDispatch();
   const {
     compareWorkplan: { compareWorkplanList, totalCount },
   } = useSelector((state) => state.workplanReducer);
+  const [loading, setLoading] = React.useState(false);
+  const [pendingTask, setPendingTask] = React.useState(null)
 
+  const generateDoc = async (data) => {
+    setLoading(true)
+    console.log('summary data', data)
+    const link = document.createElement('a');
+    link.target = '_blank';
+    link.download = 'report_' + new Date().getTime();
+
+
+    await axios1
+      .get(`api/work_plan/report/summery/${data?.WORK_PLAN_ID}/download`,
+        {
+          params: {
+            occurence_from: data?.EXECUTION_DATE,
+            occurence_to: data?.EXECUTION_DATE,
+          }
+        }
+      )
+      .then((res) => {
+        setPendingTask(res.data)
+
+        setLoading(false)
+
+      }).catch((err) => {
+        console.log(err)
+        setLoading(false)
+
+      })
+      ;
+  };
+  React.useEffect(() => {
+    if (pendingTask) {
+      toast.info('Please wait preparing your file.')
+
+      getLinkForPending()
+    }
+  }, [pendingTask])
+
+  const getLinkForPending = async () => {
+    const status = await axios1
+      .get(`/api/${pendingTask?.task_id}/status`)
+    if (status?.data?.state === 'SUCCESS') {
+      setPendingTask(null)
+      window.open(API.slice(0, -1) + pendingTask?.path, '_blank');
+
+    } else {
+      setTimeout(() => {
+        getLinkForPending()
+      }, 5000);
+    }
+  }
   const [page, setPage] = React.useState(1);
   const handleChange = (event, value) => {
     setPage(value);
@@ -98,14 +158,7 @@ function WorkpanReportList({ setWorkplanMode }) {
     dispatch(compareWorkplan(value, 10));
   };
 
-  const [anchorEl, setAnchorEl] = React.useState(null);
 
-  const handleClick = (event) => {
-    setAnchorEl(anchorEl ? null : event.currentTarget);
-  };
-
-  const open = Boolean(anchorEl);
-  const id = open ? "simple-popper" : undefined;
 
   const handleClickWorkplan = (data) => {
     dispatch(
@@ -151,6 +204,9 @@ function WorkpanReportList({ setWorkplanMode }) {
                 <StyledTypo> Execution date</StyledTypo>
               </TableCell>
               <TableCell>
+                <StyledTypo> Scheduled date</StyledTypo>
+              </TableCell>
+              <TableCell>
                 <StyledTypo> ASSIGNED TO</StyledTypo>
               </TableCell>
               <TableCell>
@@ -181,7 +237,14 @@ function WorkpanReportList({ setWorkplanMode }) {
                     <StyledTypo1>
                       {" "}
                       {moment(data?.EXECUTION_DATE).format("MMM DD YYYY, LT") ??
-                        "June 21 2023, 5:45PM"}
+                        "-"}
+                    </StyledTypo1>
+                  </TableCell>
+                  <TableCell>
+                    <StyledTypo1>
+                      {" "}
+                      {data?.SCHEDULE_DATE ? (moment(data?.SCHEDULE_DATE).format("MMM DD YYYY, LT") ??
+                        "-") : '-'}
                     </StyledTypo1>
                   </TableCell>
                   <TableCell>
@@ -221,7 +284,7 @@ function WorkpanReportList({ setWorkplanMode }) {
                     </StyledTypo1>
                   </TableCell>
                   <TableCell>
-                    <AddNote setAnchorEl={setAnchorEl} id={id} handleClick={handleClick} open={open} anchorEl={anchorEl} />
+                    <AddNote data={data} />
                   </TableCell>
                   <TableCell>
                     {" "}
@@ -242,11 +305,14 @@ function WorkpanReportList({ setWorkplanMode }) {
                       </StyledBox>
                       <StyledBox
                       >
-                        <ShareIcon
+                        {/* <ShareIcon
                           sx={{ color: "#BFC0CC", fontSize: "2rem" }}
-                        />
+                        /> */}
+                        <Share reportType={"summary"} data={data} />
                       </StyledBox>
                       <StyledBox
+                        onClick={() => generateDoc(data)}
+                        disabled={loading || pendingTask}
                       >
                         <DownloadIcon
                           sx={{ color: "#BFC0CC", fontSize: "2rem" }}
@@ -274,31 +340,54 @@ function WorkpanReportList({ setWorkplanMode }) {
             count={Math.ceil(totalCount / 10)}
           />
         </Box>
-        <Box display={'flex'} alignItems={'center'} gap={'10px'}>
+        {/* <Box display={'flex'} alignItems={'center'} gap={'10px'}>
           <Button variant={'contained'} color="inherit" endIcon={<DownloadIcon />} >Download</Button>
           <Button variant={'contained'} color="success" endIcon={<ShareIcon />} >Share</Button>
-        </Box>
+        </Box> */}
 
       </Box>
     </Box>
   );
 }
 
-const AddNote = ({ setAnchorEl, id, handleClick, open, anchorEl }) => {
-  const handleAway = (e) => {
-    if (e && ((e.target && e.target.id === 'report') || e.target.localName === 'body')) {
+const AddNote = ({ data }) => {
+  const dispatch = useDispatch()
+  const [note, setNote] = useState('')
 
-      return
+  const [anchorEl, setAnchorEl] = React.useState(null);
+
+  const handleClick = (event) => {
+    setAnchorEl(anchorEl ? null : event.currentTarget);
+  };
+
+  const open = Boolean(anchorEl);
+  const id = open ? "simple-popper" : undefined;
+
+  useEffect(() => {
+    if (data?.NOTES && !!data?.NOTES.length) {
+      setNote(data?.NOTES)
+    } else {
+      setNote("")
     }
+  }, [data])
+
+
+  const handleAway = (e) => {
+
     setAnchorEl(null)
   }
+
+  const handleSave = () => {
+    dispatch(onSaveNote({ executedData: data, note }))
+  }
   return (
-    <StyledTypo1
+    <Box
       sx={{ color: (theme) => theme.palette.success.main }}
+      key={data?.WORK_PLAN_SCHEDULE_ID}
     >
       <button
-        aria-describedby={id}
         type="button"
+        id="note"
         onClick={handleClick}
         style={{
           padding: ".7rem 1rem",
@@ -314,7 +403,8 @@ const AddNote = ({ setAnchorEl, id, handleClick, open, anchorEl }) => {
         }}
       >
         <>
-          <span>Add Note</span>{" "}
+          {console.log('executedData', data, data?.NOTES && !!data?.NOTES.length)}
+          <span>{data?.NOTES && !!data?.NOTES.length ? 'See Note' : 'Add Note'}</span>{" "}
           <EditIcon sx={{ fontSize: "18px" }} />
         </>
 
@@ -326,57 +416,58 @@ const AddNote = ({ setAnchorEl, id, handleClick, open, anchorEl }) => {
 
 
       </button>
-      <Popper id={id} open={open} anchorEl={anchorEl} transition>
-        {({ TransitionProps }) => (
+      <Popover onClose={handleAway} id={data?.WORK_PLAN_SCHEDULE_ID} open={open} anchorEl={anchorEl} transition>
 
-          <Fade {...TransitionProps} timeout={350}>
-            <Box>
+        <Box>
 
-              <Card
-                style={{ boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)' }}
+          <Card
+            style={{ boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)' }}
+          >
+            <Box p={'10px 15px'}>
+
+              <TextField
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                autoFocus
+                multiline
+                placeholder={'Write your note here and then press save.'}
+                sx={{ border: 'none', "& fieldset": { border: 'none' }, fontSize: '12px' }}
+                minRows={5}
+                InputProps={{
+                  disableUnderline: true, // <== added this
+                }}
+              />
+
+              <Box
+                sx={{
+                  textAlign: "end",
+                  margin: "5px",
+                }}
               >
-                <Box p={'10px 15px'}>
+                <IconButton
+                  onClick={handleSave}
+                >
 
-                  <TextField
-                    autoFocus
-                    multiline
-                    placeholder={'Write your note here and then press save.'}
-                    sx={{ border: 'none', "& fieldset": { border: 'none' }, fontSize: '12px' }}
-                    minRows={5}
-                    InputProps={{
-                      disableUnderline: true, // <== added this
-                    }}
+                  <SaveIcon
+
+                    sx={{ marginRight: "5px", cursor: "pointer" }}
                   />
-
-                  <Box
-                    sx={{
-                      textAlign: "end",
-                      margin: "5px",
-                    }}
-                  >
-                    <IconButton>
-
-                      <SaveIcon
-
-                        sx={{ marginRight: "5px", cursor: "pointer" }}
-                      />
-                    </IconButton>
-                    <IconButton>
-                      <CloseIcon
-                        onClick={() => setAnchorEl(false)}
-                      />
-                    </IconButton>
-                  </Box>
-                </Box>
-              </Card>
-
+                </IconButton>
+                <IconButton>
+                  <CloseIcon
+                    onClick={() => setAnchorEl(false)}
+                  />
+                </IconButton>
+              </Box>
             </Box>
+          </Card>
 
-          </Fade>
+        </Box>
 
-        )}
-      </Popper>
-    </StyledTypo1>
+
+      </Popover>
+
+    </Box>
   )
 }
 

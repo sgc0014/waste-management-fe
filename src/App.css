@@ -8,6 +8,9 @@
   margin: 0;
 }
 
+.zindex {
+  z-index: 1200 !important;
+}
 /* Firefox */
 .custom-quote[type='number'] {
   -moz-appearance: textfield;

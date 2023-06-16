@@ -20,6 +20,7 @@ import Execute from '../../../../../../Components/Execute'
 import { toast } from 'react-toastify';
 import { FavoriteBorder, FavoriteOutlined } from '@mui/icons-material';
 import moment from 'moment';
+import { translate } from '@/helpers/common';
 
 
 const Typography = styled(MuiTypography, {
@@ -77,27 +78,34 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
 
 
   const handleSaveWorkplan = (type = 'workplan') => {
-    dispatch(saveWorkplanSave(null, (data) => {
-      console.log('selectedWorkplan', selectedWorkplan, drivers, vehicles)
-      if (!selectedWorkplan && (is_active && ((drivers && drivers.length) || (vehicles && vehicles.length)))) {
-        dispatch(
-          assignWorkplanSave(
-            {
-              drivers: drivers && drivers.map(el => el?.id), assignedVechile: vehicles, id: data?.id,
-              driver: drivers && !!drivers.length ? drivers[0]?.id : undefined,
-              vechile: vehicles && !!vehicles.length ? vehicles[0] : undefined,
-            },
-            is_active,
+    if ((is_active === 'driver' && drivers && !!drivers.length) || (is_active === 'vehicle' && vehicles && !!vehicles.length)) {
 
-          )
+      dispatch(saveWorkplanSave(null, (data) => {
+        console.log('selectedWorkplan', selectedWorkplan, drivers, vehicles)
+        if (!selectedWorkplan && (is_active && ((drivers && drivers.length) || (vehicles && vehicles.length)))) {
+          dispatch(
+            assignWorkplanSave(
+              {
+                drivers: drivers && drivers.map(el => el?.id), assignedVechile: vehicles, id: data?.id,
+                driver: drivers && !!drivers.length ? drivers[0]?.id : undefined,
+                vechile: vehicles && !!vehicles.length ? vehicles[0] : undefined,
+              },
+              is_active,
+
+            )
+          );
+        }
+
+        toast.success(
+          selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
         );
-      }
+        setOpenFavModal(false)
+      }))
 
-      toast.success(
-        selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
-      );
-      setOpenFavModal(false)
-    }))
+    }
+    else {
+      toast.error(is_active === 'driver' ? 'Please choose atleast one driver/vehicle' : 'Please choose atleast one vehicle/driver')
+    }
   }
 
   const [editName, setEditName] = useState(false)
@@ -105,9 +113,9 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
 
   const deselectWorkplan = () => {
     const finalDayWeekMonth = selectedWorkplan?.day_week_month && !!selectedWorkplan?.day_week_month.length ?
-      JSON.parse(selectedWorkplan?.day_week_month).map(el => {
-        // "'Sunday'" => 'Sunday'
-        return el.replace(/^'|'$/g, "");
+      (selectedWorkplan?.day_week_month).map(el => {
+
+        return el
 
       }) : ['Sunday']
     dispatch(setWorkplanAllFilter({
@@ -125,7 +133,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
         type: selectedWorkplan.start_time_type ?? 'am',
 
       },
-      "repeat": selectedWorkplan?.repeat ?? 'daily',
+      "repeat": selectedWorkplan?.repeat ?? ('daily'),
       "period": selectedWorkplan?.period ?? 3,
       "day_week_month": finalDayWeekMonth ?? ['Sunday'],
       "containers_quote": (selectedWorkplan?.containers_quote ? Number(selectedWorkplan?.containers_quote) : 0) ?? 0,
@@ -169,7 +177,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
             sx={{}}
             className={styles.box}
           >
-            <Typography color="black">Where</Typography>
+            <Typography color="black">{translate("Where")}</Typography>
           </Box>
         ) : (
           <Box
@@ -181,16 +189,18 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
               [styles.active]: activeTab === ('where')
             })}
           >
-            <Typography1 color="black">Destination</Typography1>
+            <Typography1 color="black">{translate("Destination")}</Typography1>
             {activeTab === 'where' ? (
               <Typography2 color="black">
-                {inWords(selectedCity.length)} ({selectedCity.length}) City,{' '}
-                {inWords(selectedZone.length)} ({selectedZone.length}) Zone,{' '}
+                {inWords(selectedCity.length)} ({selectedCity.length}){translate('City')},{' '}
+                {inWords(selectedZone.length)} ({selectedZone.length}) {translate('Zone')},{' '}
+
                 {inWords(selectedLocation.length)} ({selectedLocation.length})
-                Location
+
+                {translate("Location")}
               </Typography2>
             ) : (
-              <Typography1 color="black">{'Search Destination'}</Typography1>
+              <Typography1 color="black">{translate('Search Destination')}</Typography1>
             )}
           </Box>
         )}
@@ -232,7 +242,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
                 color={'inherit'}
               >
                 <Typography1>
-                  Cancel
+                  {translate("Cancel")}
                 </Typography1>
               </FavoriteButton>
               <Assign saveWorkplan={newWorkplanMode} previewScreen={newWorkplanMode} hideBtn={newWorkplanMode} customPopper={{ zIndex: 1300 }} />
@@ -241,8 +251,16 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
               <FavoriteButton
                 sx={{}}
                 favoriteSelected={selectedWorkplan}
-                onClick={() => setOpenFavModal(true)
-                }
+                onClick={() => {
+                  if ((is_active === 'driver' && drivers && !!drivers.length) || (is_active === 'vehicle' && vehicles && !!vehicles.length)) {
+
+                    setOpenFavModal(true)
+                  }
+                  else {
+                    toast.error(is_active === 'driver' ? 'Please choose atleast one driver/vehicle' : 'Please choose atleast one vehicle/driver')
+                  }
+
+                }}
                 variant={'outlined'} color={'inherit'} startIcon={
                   selectedWorkplan ? (
                     <FavoriteOutlined fontSize="small" sx={{ fill: "#fff" }} />
@@ -252,7 +270,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
 
                 }>
                 <ActiveTypo isFavorite={selectedWorkplan}>
-                  Save to My List
+                  {translate("Save To My List")}
                 </ActiveTypo>
               </FavoriteButton>
 

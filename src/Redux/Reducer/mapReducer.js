@@ -1,4 +1,4 @@
-import { uniq } from 'lodash';
+import { uniq, random } from 'lodash';
 import moment from 'moment';
 import {
   FETCH_CONTAINER_LIST_FAIL,
@@ -12,36 +12,28 @@ import {
   FETCH_MAP_MARKER_CLUSTER,
   FETCH_MAP_MARKER_FAIL,
   FETCH_MAP_MARKER_START,
-  FETCH_MAP_ZONE_POLYGON, FETCH_VSS_DATA_FAIL, FETCH_VSS_DATA_START,
+  FETCH_MAP_ZONE_POLYGON, FETCH_TRUCK_WEIGHT_DETAIL_LIST_FAIL, FETCH_TRUCK_WEIGHT_DETAIL_LIST_START, FETCH_TRUCK_WEIGHT_DETAIL_LIST_SUCCESS, FETCH_TRUCK_WEIGHT_LIST_FAIL, FETCH_TRUCK_WEIGHT_LIST_START, FETCH_TRUCK_WEIGHT_LIST_SUCCESS, FETCH_VEHICLES_LIST_FAIL, FETCH_VEHICLES_LIST_START, FETCH_VEHICLES_LIST_SUCCESS, FETCH_VSS_DATA_FAIL, FETCH_VSS_DATA_START,
   FETCH_VSS_DATA_SUCCESS, FETCH_WORKPLAN_LIST_FAIL, FETCH_WORKPLAN_LIST_START, FETCH_WORKPLAN_LIST_SUCCESS, FILTER_MAP_FAIL,
-  FILTER_MAP_START, RESET_MAP_FILTER, SET_MAP_ALL_FILTER,
+  FILTER_MAP_START, GET_DATA_FROM_CLICKED_CONTAINER, GET_GRAPH_DETAILS_FAIL, GET_GRAPH_DETAILS_SUCCESS, RESET_MAP_FILTER, SET_MAP_ALL_FILTER,
   SET_MAP_FILTER,
   UPDATE_WORKPLAN_LIST_SUCCESS
 } from '../Action/types.js';
+import { randomId } from '@/Helper.js';
 
 const initialState = {
   destinations: [],
-
+  truckDetails: [],
   zones: [],
-
   vechiles: [],
   cityPolygon: null,
   zonePolygon: null,
-  locationsData: []
-  ,
+  locationsData: [],
   locations: [],
   cityData: [],
   zonesData: [],
   vss_plates: [],
-
-  liftData: [
-
-  ],
-  binData: [
-
-  ],
-
-
+  liftData: [],
+  binData: [],
   selectedCity: [],
   selectedZone: [],
   selectedVechile: [],
@@ -54,10 +46,6 @@ const initialState = {
   stateCluster: [],
   plate_event: [],
   loading: false,
-
-  cityPolygon: null,
-  zonePolygon: null,
-  cityData: [],
   mapLoading: false,
   vssLoading: false,
   group_by: { name: 'Vehicle', value: 'plate' },
@@ -67,7 +55,7 @@ const initialState = {
   selectedDate: {
     name: '2023',
     dateFrom: moment().subtract(1, 'days').format('YYYY-MM-DD'),
-    dateTo: moment().subtract(1, 'days').format('YYYY-MM-DD')
+    dateTo: moment().format('YYYY-MM-DD')
   },
   containers: [],
   containerSensorData: [],
@@ -75,19 +63,38 @@ const initialState = {
   workplanLoading: false,
   workplan: {
     workplanlist: [],
-    total: 0
+    total: 0,
+
   },
+  workplanPageData: false,
   containerLoading: false,
   container: {
     containerlist: [],
+    total: 0,
+  },
+  containerPageData: false,
+  vehicleLoading: false,
+  vehicle: {
+    vehicleList: [],
     total: 0
   },
   resetMap: false,
   searchMode: 'country',
   searchValue: 'Isreal',
+  searchId: null,
   workplanSearchType: 'All',
   workplanSearchValue: '',
-  selectedWorkplan: null
+  selectedWorkplan: null,
+  searchType: 'All',
+  truckWeight: {
+    truckWeightList: [],
+    total: 0
+  },
+  truckWeightPageData: false,
+  truckWeightLoading: false,
+  searchPolygon: null,
+  selectedTruckWeight: null,
+  selectedTruckWeightDetail: null,
 
 };
 
@@ -188,10 +195,16 @@ const mapReducer = (state = initialState, action) => {
         vssLoading: false
       };
     case FETCH_MAP_DEFAULT_DATA_FAIL:
+      return {
+        ...state,
+        loading: false,
+      }
+
     case FILTER_MAP_FAIL:
       return {
         ...state,
-        loading: false
+        loading: false,
+        plate_event: []
       };
 
     case FETCH_MAP_ZONE_POLYGON:
@@ -228,7 +241,7 @@ const mapReducer = (state = initialState, action) => {
 
         if (elem?.id === action?.payload?.id) {
           return {
-            ...elem,
+            ...action.payload,
             last_schedule_date: action?.payload.last_schedule_date,
             next_schedule_date: action?.payload.next_schedule_date,
             driver: action.payload?.driver,
@@ -265,11 +278,11 @@ const mapReducer = (state = initialState, action) => {
         ...state,
         containerLoading: false,
         container: {
-          containerlist: action.payload.results?.map(elem => {
+          containerlist: action.payload.data?.map(elem => {
             const selected = action.payload?.containerSensorData.find(el => el?.CONTAINER_ID === elem?.container_id)
             return { ...elem, ...selected }
           }),
-          total: action.payload.total
+          total: action.payload.count
         }
       }
     case FETCH_CONTAINER_LIST_FAIL:
@@ -277,6 +290,85 @@ const mapReducer = (state = initialState, action) => {
         ...state,
         containerLoading: true
       }
+    case FETCH_VEHICLES_LIST_START:
+      return {
+        ...state,
+        vehicleLoading: true
+      }
+    case FETCH_VEHICLES_LIST_SUCCESS:
+      return {
+        ...state,
+        vehicleLoading: false,
+        vehicle: {
+          vehicleList: action.payload.results,
+          total: action.payload.total
+        }
+      }
+    case FETCH_VEHICLES_LIST_FAIL:
+      return {
+        ...state,
+        vehicleLoading: true
+      }
+
+    case GET_GRAPH_DETAILS_SUCCESS:
+      return {
+        ...state,
+        graphData: action.payload
+      }
+    case GET_GRAPH_DETAILS_FAIL:
+      return {
+        ...state,
+        error: action.payload
+      }
+    case GET_DATA_FROM_CLICKED_CONTAINER:
+      return {
+        ...state,
+        clickedContainer: action.payload.row,
+        toggle: action.payload.toggle
+      }
+
+    case FETCH_TRUCK_WEIGHT_LIST_START:
+      return {
+        ...state,
+        truckWeightLoading: true
+      }
+    case FETCH_TRUCK_WEIGHT_LIST_SUCCESS:
+      return {
+        ...state,
+        truckWeightLoading: false,
+
+        truckWeight: {
+          truckWeightList: action.payload.data ? action.payload.data && action.payload.data.map(el => ({ ...el, id: randomId() })) : [],
+          total: action.payload.total
+        }
+      }
+
+    case FETCH_TRUCK_WEIGHT_LIST_FAIL:
+      return {
+        ...state,
+        truckWeightLoading: false,
+
+      }
+    case FETCH_TRUCK_WEIGHT_DETAIL_LIST_START:
+      return {
+        ...state,
+        truckWeightLoading: true
+      }
+    case FETCH_TRUCK_WEIGHT_DETAIL_LIST_SUCCESS:
+      return {
+        ...state,
+        truckWeightLoading: false,
+        selectedTruckWeightDetail: action.payload.data ? action.payload.data && action.payload.data.map(el => ({ ...el, id: randomId() })) : [],
+
+      }
+
+    case FETCH_TRUCK_WEIGHT_DETAIL_LIST_FAIL:
+      return {
+        ...state,
+        truckWeightLoading: false,
+
+      }
+
 
     default:
       return state;

@@ -8,7 +8,7 @@ import Typography from '@mui/material/Typography';
 import { AccountCircle, Delete, DirectionsCar, Filter, FilterAlt, LocationOn, Search } from '@mui/icons-material';
 import { Box, Button, Checkbox, Divider, FormControlLabel, FormGroup, Input, InputAdornment, MenuItem, Select, TextField } from '@mui/material';
 import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, setAllFilter } from '../../../../Redux/Action/mapAction';
+import { filterStart, onFetchContainerStart, onFetchVehicleStart, setAllFilter } from '../../../../Redux/Action/mapAction';
 import { StyledCheckbox } from '../../../../Components/StyledCheckbox';
 import containerSvg from '../../../../assets/images/container.svg';
 import onlineContainer from '../../../../assets/images/onlineContainer.svg';
@@ -18,6 +18,8 @@ import offlineVehicle from '../../../../assets/images/offlineVehicle.svg';
 import offlineLift from '../../../../assets/images/offlineLift.svg';
 import onlineLift from '../../../../assets/images/onlineLift.svg';
 import FilterHeader from './FilterHeader';
+import FilterCalendar from './FilterCalendar';
+import { translate } from '@/helpers/common';
 
 
 
@@ -69,9 +71,11 @@ export default function VehicleList({ newVechiles, setNewVechiles,
   setVechilesList,
   vechilesList,
   containersList,
-  setContainersList
+  setContainersList,
+  setZoom
 }) {
-  const { selectedVechile, vechiles, plate_event } = useSelector((state) => state.mapReducer);
+  console.log("newVechiles", newVechiles)
+  const { selectedVechile, vechiles, plate_event, searchValue, searchType } = useSelector((state) => state.mapReducer);
 
   const dispatch = useDispatch()
 
@@ -189,116 +193,54 @@ export default function VehicleList({ newVechiles, setNewVechiles,
     setNewVechiles(updatedList)
   }
 
+  const handleChangeContainerType = (newType) => {
+    dispatch(setAllFilter({ searchType: newType }))
+
+    dispatch(onFetchContainerStart(searchValue, 1, undefined, newType))
+
+  }
+  const handleChangeVehicleType = (newType) => {
+    dispatch(onFetchVehicleStart(searchValue, 0, undefined, newType))
+
+  }
+
+
+  const filteredVehicles = vechilesList.filter(el => newVechiles?.map(data => data?.licence_plate).includes(el?.PLATE_ID))
+
+  console.log("filteredVehicles", filteredVehicles, newVechiles, vechilesList)
+
   return (
     <div>
-      <FilterHeader />
-      {/* <Box mt={'10px'} display={'flex'} alignItems={'center'} gap={'10px'} >
+      <FilterHeader
+        setZoom={setZoom}
 
-        <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Results:</Typography>
-        <Typography fontSize={'small'}> 4 Vehicles | 4 Vehicle Lifts | 4</Typography>
-
-
-      </Box> */}
-      {/* <Box mt={'10px'} display={'flex'} alignItems={'center'} gap={'10px'} >
-
-        <Typography sx={{ opacity: '0.4' }} fontSize={'small'}>Country:</Typography>
-        <Typography fontSize={'small'}> Israel</Typography>
+      />
+      <Box p={'18px 0'} display={'flex'} alignItems={'center'} justifyContent={'flex-start'}>
 
 
-      </Box> */}
+        <FilterCalendar 
+          setZoom={setZoom}
+          />
+      </Box>
 
-      <VehicleCollapse listType={'vehicle'} name={'Vehicle List'} data={newVechiles} onShowAll={handleShowAllList} onHideAll={handleHideAllList} expandedValue={'panel1'} expanded={expanded} handleChange={handleChange} handleShowHide={handleShowHideList} selectedVechile={selectedVechile} Icon={<DirectionsCar />} />
 
-      <VehicleCollapse listType={'lift'} name={'Vehicle Lift'} data={vechilesList} onShowAll={handleShowAll} onHideAll={handleHideAll} expandedValue={'panel2'} expanded={expanded} handleChange={handleChange} handleShowHide={handleShowHide} selectedVechile={selectedVechile} Icon={<LocationOn />} />
+      <VehicleCollapse handleChangeType={handleChangeVehicleType} listType={'vehicle'} name={'Vehicle List'} data={newVechiles} onShowAll={handleShowAllList} onHideAll={handleHideAllList} expandedValue={'panel1'} expanded={expanded} handleChange={handleChange} handleShowHide={handleShowHideList} selectedVechile={selectedVechile} Icon={<DirectionsCar />} />
 
-      <VehicleCollapse listType={'container'} name={'Containers Lift'} data={containersList} onShowAll={handleShowAllContainer} onHideAll={handleHideAllContainer} expandedValue={'panel3'} expanded={expanded} handleChange={handleChange} handleShowHide={
-        (show, name) => handleShowHide(show, name, 'container')} selectedVechile={selectedVechile} Icon={
+      <VehicleCollapse listType={'lift'} handleChangeType={handleChangeVehicleType} name={'Vehicle Lift'} data={vechilesList} onShowAll={handleShowAll} onHideAll={handleHideAll} expandedValue={'panel2'} expanded={expanded} handleChange={handleChange} handleShowHide={handleShowHide} selectedVechile={selectedVechile} Icon={<LocationOn />} />
+
+      <VehicleCollapse filterType={searchType} listType={'container'} handleChangeType={handleChangeContainerType} name={'Containers Lift'} data={containersList} onShowAll={handleShowAllContainer} onHideAll={handleHideAllContainer} expandedValue={'panel3'} expanded={expanded} handleChange={handleChange} handleShowHide={
+        (show, name) => handleShowHide(show, name, 'container')}
+
+        selectedVechile={selectedVechile} Icon={
           <img src={containerSvg} alt={'img'} />} />
 
-      {/* <Accordion expanded={expanded === 'panel3'} onChange={handleChange('panel3')}>
-        <AccordionSummary aria-controls="panel1d-content" id="panel1d-header">
 
-          <Box pl={'5px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
-
-            <Delete />
-            <Typography fontSize={'small'} >Containers {'(4)'}</Typography>
-            <FormGroup>
-              <FormControlLabel sx={{ flexDirection: 'row-reverse', marginLeft: 'auto' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >Show All</Typography>
-
-              } />
-            </FormGroup>
-            <FormGroup>
-              <FormControlLabel sx={{ flexDirection: 'row-reverse', marginLeft: 'auto' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >Hide All</Typography>
-
-              } />
-            </FormGroup>
-          </Box>
-        </AccordionSummary>
-        <AccordionDetails>
-          <Box pl={'20px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
-            <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-              <Typography fontSize={'small'} >Container 1</Typography>
-              <Typography color={'grey.main'} fontSize={'small'} >ON ROUTE</Typography>
-            </Box>
-            <FormGroup>
-              <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >Show</Typography>
-
-              } />
-            </FormGroup>
-            <FormGroup>
-              <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >Hide</Typography>
-
-              } />
-            </FormGroup>
-          </Box>
-          <Box pl={'20px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
-            <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-              <Typography fontSize={'small'} >Container 2</Typography>
-              <Typography color={'grey.main'} fontSize={'small'} >OFFLINE</Typography>
-            </Box>
-            <FormGroup>
-              <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >Show</Typography>
-
-              } />
-            </FormGroup>
-            <FormGroup>
-              <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >PARKED</Typography>
-
-              } />
-            </FormGroup>
-          </Box>
-          <Box pl={'20px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
-            <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-              <Typography fontSize={'small'} >Container 3</Typography>
-              <Typography color={'grey.main'} fontSize={'small'} >ON ROUTE</Typography>
-            </Box>
-            <FormGroup>
-              <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >Show</Typography>
-
-              } />
-            </FormGroup>
-            <FormGroup>
-              <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} defaultChecked />} label={
-                <Typography fontSize={'small'} >Hide</Typography>
-
-              } />
-            </FormGroup>
-          </Box>
-        </AccordionDetails>
-      </Accordion> */}
 
     </div>
   );
 }
 
-export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expandedValue, handleChange, data, onShowAll, onHideAll, selectedVechile, handleShowHide, Icon }) => {
+export const VehicleCollapse = ({ filterType, listType = 'vehicle', name, expanded, expandedValue, handleChange, data, onShowAll, onHideAll, selectedVechile, handleShowHide, Icon, handleChangeType }) => {
   const dispatch = useDispatch()
   const [showAll, setShowAll] = React.useState(true);
   const [hideAll, setHideAll] = React.useState(false);
@@ -347,13 +289,14 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
 
   }
 
-  const isOnline = (data) => (data && data?.online);
+  const isOnline = (data) => (data && (data?.is_online || data?.status === 'online'));
 
-  const filteredData = data.filter(el => type === 'All' ? true :
-    type === 'Online' ? isOnline(el) : !isOnline(el)).filter(el => !!search.length
-      ? el?.deviceName?.toLowerCase()?.includes(search?.toLowerCase()) || el?.name?.toLowerCase()?.includes(search?.toLowerCase())
-      : true
-    )
+  const filteredData = data.filter(el => !!search.length
+    ? el?.deviceName?.toLowerCase()?.includes(search?.toLowerCase()) || el?.name?.toLowerCase()?.includes(search?.toLowerCase())
+    : true
+  )
+
+
   return (
     <Accordion expanded={expanded === expandedValue} onChange={handleChange(expandedValue)}>
       <AccordionSummary aria-controls="panel1d-content" id="panel1d-header">
@@ -362,18 +305,19 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
           <Box display={'flex'} gap={'10px'} alignItems={'center'} width={'146px'}>
 
             {Icon}
-            <Typography fontSize={'small'} >{name ?? 'Vehicle'} {`(${data.length})`}</Typography>
+            <Typography fontSize={'small'} >{translate(name) ?? translate('Vehicle')} {`(${data.length})`}</Typography>
           </Box>
 
           <FormGroup>
             <FormControlLabel sx={{ flexDirection: 'row-reverse', marginLeft: 'auto' }} control={<Checkbox color={'success'} checked={showAll} onChange={handleShowAll} />} label={
-              <Typography fontWeight={400} variant="subtitle2" fontSize={'small'} >Show</Typography>
+              <Typography fontWeight={400} variant="subtitle2" fontSize={'small'} >{translate('Show')}</Typography>
 
             } />
           </FormGroup>
           <FormGroup>
             <FormControlLabel sx={{ flexDirection: 'row-reverse', marginLeft: 'auto' }} control={<Checkbox color={'success'} checked={hideAll} onChange={handleHideAll} />} label={
-              <Typography fontWeight={400} variant="subtitle2" fontSize={'small'} >Hide</Typography>
+              <Typography fontWeight={400} variant="subtitle2" fontSize={'small'} >
+                {translate('Hide')}</Typography>
 
             } />
           </FormGroup>
@@ -393,7 +337,7 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
             onChange={(e) => setSearch(e.target
               .value)}
             variant="outlined"
-            placeholder="Search"
+            placeholder={translate("Search")}
             InputProps={{
               startAdornment: <InputAdornment position="start"><Search /></InputAdornment>,
               style: {
@@ -405,22 +349,31 @@ export const VehicleCollapse = ({ listType = 'vehicle', name, expanded, expanded
 
           />
           <FormGroup>
-            <FormControlLabel control={<StyledCheckbox checked={type === 'All'} onChange={() => { setType('All') }} />} label={
-              <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }} >ALL</Typography>
-
-            } />
-          </FormGroup>
-          <FormGroup>
-            <FormControlLabel control={<StyledCheckbox checked={type === 'Online'} onChange={() => { setType('Online') }} />} label={
-              <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }} >ONLINE</Typography>
-
-            } />
-          </FormGroup>
-          <FormGroup>
-            <FormControlLabel control={<StyledCheckbox color={'success'} checked={type === 'Offline'} onChange={() => {
-              setType('Offline')
+            <FormControlLabel control={<StyledCheckbox checked={filterType ? filterType === 'All' : type === 'All'} onChange={() => {
+              handleChangeType && handleChangeType('All');
+              !filterType && setType('All')
             }} />} label={
-              <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }} >OFFLINE</Typography>
+              <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }} >{translate('ALL')}</Typography>
+
+            } />
+          </FormGroup>
+          <FormGroup>
+            <FormControlLabel control={<StyledCheckbox checked={filterType ? filterType === 'Online' : type === 'Online'} onChange={() => {
+              handleChangeType && handleChangeType('Online')
+
+              !filterType && setType('Online')
+            }} />} label={
+              <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }} >{translate('ONLINE')}</Typography>
+
+            } />
+          </FormGroup>
+          <FormGroup>
+            <FormControlLabel control={<StyledCheckbox color={'success'} checked={filterType ? filterType === 'Offline' : type === 'Offline'} onChange={() => {
+              handleChangeType && handleChangeType('Offline')
+
+              !filterType && setType('Offline')
+            }} />} label={
+              <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }} >{translate('OFFLINE')}</Typography>
 
             } />
           </FormGroup>
@@ -454,7 +407,7 @@ export const VehicleShow = ({ dispatch, selectedVechile, data, status, handleSho
 
   }
 
-  const isOnline = listType === 'vehicle' ? (data?.online) : (!!data?.latitude);
+  const isOnline = listType === 'vehicle' ? (data?.online || data?.status === 'online') : (data?.status === 'online' || data?.is_online);
   const logo = listType === 'vehicle' ? (isOnline ? onlineVehicle : offlineVehicle) :
     listType === 'container' ? (isOnline ? onlineContainer : offlineContainer) :
       (isOnline ? onlineLift : offlineLift)
@@ -464,18 +417,18 @@ export const VehicleShow = ({ dispatch, selectedVechile, data, status, handleSho
     <Box pl={'20px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
       <Box display={'flex'} alignItems={'center'} gap={'10px'}>
         <img src={logo} alt="logo-img" />
-        <Typography fontSize={'small'} >{name ?? ''}</Typography>
-        <Typography color={'grey.main'} fontSize={'small'} >{(isOnline ? 'ONLINE' : 'OFFLINE') ?? 'OFFLINE'}</Typography>
+        <Typography fontSize={'small'} >{translate(name) ?? ''}</Typography>
+        {/* <Typography color={'grey.main'} fontSize={'small'} >{(isOnline ? 'ONLINE' : 'OFFLINE') ?? 'OFFLINE'}</Typography> */}
       </Box>
       <FormGroup>
         <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<StyledCheckbox color={'success'} checked={show} onChange={handleShowHide} />} label={
-          <Typography sx={{ opacity: show ? 1 : '0.4' }} fontSize={'small'} >Show</Typography>
+          <Typography sx={{ opacity: show ? 1 : '0.4' }} fontSize={'small'} >{translate('Show')}</Typography>
 
         } />
       </FormGroup>
       <FormGroup>
         <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<StyledCheckbox color={'success'} checked={!show} onChange={handleShowHide} />} label={
-          <Typography sx={{ opacity: !show ? 1 : '0.4' }} fontSize={'small'} >Hide</Typography>
+          <Typography sx={{ opacity: !show ? 1 : '0.4' }} fontSize={'small'} >{translate('Hide')}</Typography>
 
         } />
       </FormGroup>

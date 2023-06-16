@@ -5,6 +5,7 @@ import { assignWorkplanSave, executeWorkplanSave, saveWorkplanSave } from '../Re
 import { toast } from 'react-toastify';
 import SaveWorkplanModal from '../Components/SaveWorkplan'
 import StarSvg from '../assets/images/star.svg'
+import { translate } from '@/helpers/common';
 
 
 
@@ -65,20 +66,25 @@ function Execute({ autoSelect, preSelectedWorkplan, toggleExpand }) {
 
   }
   const handleExec = () => {
-    dispatch(saveWorkplanSave(preSelectedWorkplan ? preSelectedWorkplan : null, (data) => {
-      dispatch(executeWorkplanSave(preSelectedWorkplan?.id ?? selectedWorkplan?.id, autoSelect, preSelectedWorkplan, () => {
-        toast.success(
-          'Workplan executed successfully'
-        )
-        setOpenFavModal(false)
-        if (toggleExpand) {
+    if ((is_active === 'driver' && drivers && !!drivers.length) || (is_active === 'vehicle' && vehicles && !!vehicles.length)) {
 
-          toggleExpand()
-        }
+      dispatch(saveWorkplanSave(preSelectedWorkplan ? preSelectedWorkplan : null, (data) => {
+        dispatch(executeWorkplanSave(preSelectedWorkplan?.id ?? selectedWorkplan?.id, autoSelect, preSelectedWorkplan, () => {
+          toast.success(
+            'Workplan executed successfully'
+          )
+          setOpenFavModal(false)
+          if (toggleExpand) {
+
+            toggleExpand()
+          }
 
 
+        }))
       }))
-    }))
+    } else {
+      toast.error(is_active === 'driver' ? 'Please choose atleast one driver/vehicle' : 'Please choose atleast one vehicle/driver')
+    }
 
   }
 
@@ -89,7 +95,7 @@ function Execute({ autoSelect, preSelectedWorkplan, toggleExpand }) {
       <Button
         onClick={() => handleExec()}
         disabled={!selectedWorkplan && !preSelectedWorkplan}
-        sx={{ borderRadius: '20px' }} startIcon={<img src={StarSvg} />} color='primary' variant='contained'  > Execute Now</Button>
+        sx={{ borderRadius: '20px' }} startIcon={<img src={StarSvg} />} color='primary' variant='contained'  >{translate('EXECUTE NOW')}</Button>
 
     </div>
   )

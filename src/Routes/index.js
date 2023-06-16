@@ -51,6 +51,7 @@ import ContainerGroup from "../Pages/ContainerGroup";
 import ContainerType from "../Pages/ContainerType";
 import DriverLogin from '../Pages/DriverLogin';
 import DriverDashboard from '../Pages/DriverDashboard';
+import Notifications from '@/Pages/Notifications';
 
 import SetPassword from "../Pages/Users/SetPassword";
 
@@ -171,11 +172,7 @@ export default function RoutesWrapper() {
           <Route path="/userdetails/:id" element={<UserDetails />} />
           <Route path="/myprofile" element={<Profile />} />
           <Route path="/generalSettings" element={<GeneralSettings />} />
-          <Route path="/admin/setup" element={<Setup />} />
-          <Route path="/admin/general" element={<General />} />
-          <Route path="/admin/sla" element={<SLA />} />
-          <Route path="/admin/contract" element={<AdminContract />} />
-          <Route pamath="/admin/customFields" element={<CustomFields />} />
+        
           <Route path="/users" element={<Users />} />
           <Route path="/container" element={<Container />} />
           <Route path="/containerGroup" element={<ContainerGroup />} />
@@ -183,6 +180,7 @@ export default function RoutesWrapper() {
           <Route path="/driver-login" element={<DriverLogin />} />
           <Route path="/driver-dashboard" element={<DriverDashboard />} />
 
+          <Route path="/notifications" element={<Notifications />} />
 
         </Route>
         <Route element={<PublicRoute isLoggedIn={isLoggedIn} />}>

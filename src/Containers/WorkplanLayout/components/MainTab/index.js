@@ -8,6 +8,7 @@ import SaveWorkplanModal from '../../../../Components/SaveWorkplan';
 import { saveWorkplanSave, setWorkplanAllFilter } from '../../../../Redux/Action/workplanAction';
 import Filter from './components/workplan';
 import Compare from './components/compare';
+import { translate } from '@/helpers/common';
 
 
 const Typography1 = styled(Typography, {
@@ -130,7 +131,8 @@ function MainTab({ toggleExpand, expand,
                 sx={{ borderRadius: '100px', opacity: !selectedWorkplan && !newWorkplanMode ? 1 : 0 }}
                 color={'info'}>
                 <span style={{ paddingRight: '5px' }}>+</span>
-                New workplan
+                {translate('NEW WORKPLAN')}
+          
               </Button>}
           </Box>
           {selectedWorkplan ?

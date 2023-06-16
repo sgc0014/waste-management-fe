@@ -2,6 +2,7 @@ import { Box, Checkbox, Divider, FormControlLabel, FormGroup, Grid, Typography }
 import React, { useState } from 'react'
 import pin from '../../../../assets/images/pin.svg'
 import route from '../../../../assets/images/route.svg'
+import { translate } from '@/helpers/common'
 
 
 function ContainerRoute() {
@@ -12,7 +13,7 @@ function ContainerRoute() {
     <Box p={'20px'}>
       <Box>
 
-        <Typography>Container Route Visualization</Typography>
+        <Typography>{translate('Container Route Visualization')}</Typography>
         <Box p={'10px 15px'} display={'flex'} alignItems={'center'}>
 
           <FormGroup>
@@ -21,7 +22,7 @@ function ContainerRoute() {
               checked={checked1} />} label={
                 <Box display={'flex'} alignItems={'center'} gap={'7px'}>
                   <img src={pin} alt={'pin'} />
-                  <Typography sx={{ color: 'grey4.main', opacity: !checked1 ? 0.4 : 1 }} fontSize={'13px'}>Pins</Typography>
+                  <Typography sx={{ color: 'grey4.main', opacity: !checked1 ? 0.4 : 1 }} fontSize={'13px'}>{translate('Pins')}</Typography>
 
                 </Box>
 
@@ -34,7 +35,7 @@ function ContainerRoute() {
             />} label={
               <Box display={'flex'} alignItems={'center'} gap={'7px'}>
                 <img src={route} alt={'route'} />
-                <Typography sx={{ color: 'grey4.main', opacity: !checked2 ? 0.4 : 1 }} fontSize={'13px'}>Route</Typography>
+                <Typography sx={{ color: 'grey4.main', opacity: !checked2 ? 0.4 : 1 }} fontSize={'13px'}>{translate('Route')}</Typography>
 
               </Box>
 
@@ -48,17 +49,15 @@ function ContainerRoute() {
       <Divider />
       <Box p={'10px 0'}>
 
-        <Typography>Container Route Duration</Typography>
+        <Typography>{translate("Container Route Duration")}</Typography>
         <Grid container>
           <Grid container item xs={6}></Grid>
           <Grid item xs={3}>
-            <Typography fontSize={'small'} color={'grey.main'} >Total time
-              Planned</Typography>
+            <Typography fontSize={'small'} color={'grey.main'} >{translate("Total time Planned")}</Typography>
 
           </Grid>
           <Grid item xs={3}>
-            <Typography fontSize={'small'} color={'grey.main'} >Total time
-              worked</Typography>
+            <Typography fontSize={'small'} color={'grey.main'} >{translate('Total time worked')}</Typography>
 
           </Grid>
           <Box pt={'10px'}>
@@ -67,8 +66,8 @@ function ContainerRoute() {
               <Grid item xs={6}>
                 <Box display={'flex'} flexDirection={'column'}>
                   <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-                    <Typography fontSize={'small'} >Vehicle 1</Typography>
-                    <Typography color={'grey.main'} fontSize={'small'} >ON ROUTE</Typography>
+                    <Typography fontSize={'small'} >{translate('Vehicle')} 1</Typography>
+                    <Typography color={'grey.main'} fontSize={'small'} >{translate('ON ROUTE')}</Typography>
                   </Box>
                 </Box>
               </Grid>
@@ -82,8 +81,8 @@ function ContainerRoute() {
               <Grid container item xs={6}>
                 <Box display={'flex'} flexDirection={'column'}>
                   <Box display={'flex'} alignItems={'center'} gap={'10px'}>
-                    <Typography fontSize={'small'} >Vehicle 2</Typography>
-                    <Typography color={'grey.main'} fontSize={'small'} >PARKED</Typography>
+                    <Typography fontSize={'small'} >{translate('Vehicle')} 2</Typography>
+                    <Typography color={'grey.main'} fontSize={'small'} >{translate('PARKED')}</Typography>
                   </Box>
                 </Box>
               </Grid>

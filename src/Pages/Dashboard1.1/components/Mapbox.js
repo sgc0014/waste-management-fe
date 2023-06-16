@@ -113,9 +113,9 @@ const CustomMarker = (props) => {
               'Empty',
 
         collected: data?.COLLECTED
-          ? 'Collected'
+          ? translate('Collected')
 
-          : 'NOT_COLLECTED',
+          : translate('NOT_COLLECTED'),
         actualWeight: data?.ACTUAL_WEIGHT
         ,
         actualVolume: data?.ACTUAL_WEIGHT,
@@ -231,7 +231,7 @@ const CustomMarker = (props) => {
                 </tr>
                 <tr>
                   <th>
-                    <StyledTypo>Collected</StyledTypo>
+                    <StyledTypo>{translate("Collected")}</StyledTypo>
                   </th>
                   <td>
                     <Content>{finalData?.collected}</Content>
@@ -613,7 +613,8 @@ export default function MapBox() {
 
   const polygons =
     !loading && (!!selectedCity.length || showPolygon)
-      ? cityPolygon?.map((el) => {
+      ? 
+      cityPolygon?.map((el) => {
         if (el?.geojson?.type === "MultiPolygon") {
           let coordinates = el?.geojson?.coordinates.flat()
           let coordArr = [];
