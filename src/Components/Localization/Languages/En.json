@@ -157,6 +157,7 @@
   "Exact_Dates": "Exact Dates",
   "Last_Day": "Last Day",
   "Last_7_Days": "Last 7 Days",
+  "Day":"Day",
   "Last_14_Days": "Last 14 Days",
   "Last_30_Days": "Last 30 Days",
   "From Exact Dates": "From Exact Dates",
@@ -783,5 +784,21 @@
   "ASSIGNED TO": "ASSIGNED TO",
   "PERFORMANCE": "PERFORMANCE",
   "TREND": "TREND",
-  "NOTES": "NOTES"
+  "NOTES": "NOTES",
+  "Last Modified at":"Last Modified at",
+  "SELECT ALL":"SELECT ALL",
+  "Planned Route":"Planned Route",
+  "Actual Route":"Actual Route",
+  "Both":"Both",
+  "daily":"daily",
+  "Collected":"Collected",
+  "Not Collected":"Not Collected",
+  "Truck Weight ID":"Truck Weight ID",
+  "Net":"Net",
+  "Gross":"Gross",
+  "Update time":"update time",
+  "Update at":"Update at",
+  "Truck Weight List":"Truck Weight List"
+
+
 }

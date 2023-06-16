@@ -279,8 +279,8 @@ const AddMore = ({
             <Box padding={"5px 0 10px 0"}>
               <Button onClick={handleSelectDeselect}>
                 {selectedOptions.length === options.length
-                  ? "Deselect all"
-                  : "Select all"}
+                  ? translate("DESELECT ALL")
+                  : translate("SELECT ALL")}
               </Button>
             </Box>
 
@@ -476,8 +476,8 @@ const AddMoreTypes = ({
             <Box padding={"5px 0 10px 0"}>
               <Button onClick={handleSelectDeselect}>
                 {selectedOptions.length === options.length
-                  ? "Deselect all"
-                  : "Select all"}
+                  ?   translate("DESELECT ALL")
+                  : translate("SELECT ALL")}
               </Button>
             </Box>
 

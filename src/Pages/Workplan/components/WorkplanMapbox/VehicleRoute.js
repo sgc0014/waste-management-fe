@@ -36,7 +36,7 @@ function VehicleRoute({ newVechiles, setPickDate,
 
           <LocalizationProvider dateAdapter={AdapterMoment}>
             <DatePicker
-              label="Select date"
+              label={translate("Select date")}
               value={dateFrom}
               onChange={(newValue) => {
                 dispatch(

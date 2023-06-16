@@ -86,7 +86,7 @@ const Notifications = () => {
                         <BiSearch />
                         <Form.Control
                           type="search"
-                          placeholder="Search"
+                          placeholder={translate("Search")}
                           onChange={(e) => {
 
                           }}

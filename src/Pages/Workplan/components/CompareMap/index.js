@@ -420,19 +420,15 @@ export default function Index() {
 
   /* Handling  zoom and center for the report container clicked */
   React.useEffect(() => {
-    setContainer(prev=> prev+1);
-    if (container % 2 === 0 ) {
+    setContainer((prev) => prev + 1);
+    if (container % 2 === 0) {
       setSelectedPoint(null);
-
-    }else {
+    } else {
       routePolygon?.map((marker) => {
-        
         // console.log("MARKER=============>", marker);
         // console.log("CONTAINER ID========>", clickedContainer?.CONTAINER_ID);
-     
-  
-        if (Number(marker?.IMEI) === Number(clickedContainer?.CONTAINER_ID) ) {
-         
+
+        if (Number(marker?.IMEI) === Number(clickedContainer?.CONTAINER_ID)) {
           setSelectedPoint(marker);
           setZoom(7);
           setCenter({
@@ -442,7 +438,6 @@ export default function Index() {
         }
       });
     }
-
   }, [clickedContainer, toggle]);
 
   React.useEffect(() => {
@@ -665,7 +660,7 @@ export default function Index() {
                         alignItems={"center"}
                       >
                         <Typography textAlign={"start"}>
-                          Not Collected
+                          {translate("Not Collected")}
                         </Typography>
                         <Box
                           display={"flex"}
@@ -760,7 +755,7 @@ export default function Index() {
                         alignItems={"center"}
                       >
                         <Typography textAlign={"start"}>
-                          Not Collected
+                          {translate("Not Collected")}
                         </Typography>
                         <Box
                           display={"flex"}

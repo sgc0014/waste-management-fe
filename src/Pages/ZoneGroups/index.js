@@ -485,7 +485,7 @@ function ZoneGroup() {
                       <BiSearch />
                       <Form.Control
                         type="search"
-                        placeholder="Search"
+                        placeholder={translate("Search")}
                         onChange={(e) => handleSearch(e.target.value)}
                       />
                     </Form.Group>
