@@ -1,36 +1,47 @@
 pipeline {
-    agent any 
-    environment {
-        registry="projaixdev/waste-mgmt-fe"
-        registryCredential='dockerhub_id'
-        dockerImage=''
+    agent {
+    kubernetes {
+      yaml '''
+        apiVersion: v1
+        kind: Pod
+        spec:
+            containers:
+            - name: kaniko
+              image: gcr.io/kaniko-project/executor:debug
+              command:
+              - sleep
+              args:
+              - 9999999
+              volumeMounts:
+              - name: docker-config
+                mountPath: /kaniko/.docker/
+            volumes:
+              - name: docker-config
+                secret:
+                  secretName: kaniko-docker-config-secret
+    '''
     }
-    
+  }
     stages {
-    
-        stage('BuildingImage') {
-      steps{
-        script {
-          dockerImage = docker.build registry + ":FE-PRE-QA-$BUILD_NUMBER"
-        
-        
-            }
-      }
-    }
-      stage('UpdateDockerHub') {
-     steps{    
-         script {
-            docker.withRegistry( '', registryCredential ) {
-            dockerImage.push()
+        stage('Clone Git Repository') {
+            steps {
+                container('kaniko') {
+                    git branch: 'PRE-QA', url: 'https://github.com/ProjAIX/waste-mgmt-fe', credentialsId: 'projaixgit'
+                }
             }
         }
-      }
-    }
-    
-    stage('Creating Artifact'){
-        steps {
-            archiveArtifacts artifacts: '**', followSymlinks: false
+
+        stage ('Build and Push image') {
+            steps { 
+                container('kaniko') {
+                    sh '''
+                        /kaniko/executor version
+                        echo `pwd`
+                        ls -la
+                        /kaniko/executor --context="." --dockerfile="Dockerfile" --destination="projaixdev/waste-mgmt-fe:latest" --cache="true" --cache-dir="./cache"
+                    '''
+                }
+            }
         }
-    }
     }
 }
