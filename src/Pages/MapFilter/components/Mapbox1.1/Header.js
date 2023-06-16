@@ -326,7 +326,7 @@ export const MapFilter = ({
       return;
     }
     setOpen(null);
-    setValue(1);
+    setValue(0);
   };
 
   const [value, setValue] = useState(0);

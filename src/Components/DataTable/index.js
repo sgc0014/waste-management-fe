@@ -1,3 +1,4 @@
+import { translate } from "@/helpers/common";
 import { Button, Col, Form, Table } from "react-bootstrap";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
