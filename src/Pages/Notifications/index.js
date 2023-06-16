@@ -33,6 +33,7 @@ import { ExecuteModal } from "./components/ExecuteModal";
 import { FilterNotificationModal } from "./components/FilterNotificationModal";
 import { CheckIsItAccessible } from "../../Helper";
 import { CreateNotificationModal } from "./components/CreateNotificationModal";
+import { translate } from "@/helpers/common";
 
 
 let PageSize = 10;
