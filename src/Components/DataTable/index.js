@@ -12,7 +12,7 @@ const DataTable = () => {
             <div className="table-top-left">
               <Form.Group className="search-box" controlId="formBasicEmail">
                 <BiSearch />
-                <Form.Control type="search" placeholder="Search" />
+                <Form.Control type="search" placeholder={translate("Search")} />
               </Form.Group>
             </div>
             <div className="table-top-right">

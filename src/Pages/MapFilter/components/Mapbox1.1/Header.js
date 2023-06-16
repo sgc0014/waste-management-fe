@@ -1,4 +1,4 @@
-import RoomIcon from '@mui/icons-material/Room'
+import RoomIcon from "@mui/icons-material/Room";
 import {
   Box,
   ClickAwayListener,
@@ -11,21 +11,21 @@ import {
   Tabs,
   TextField,
   Tooltip,
-  Typography
-} from '@mui/material'
-import Button from '@mui/material/Button'
-import Card from '@mui/material/Card'
-import CardContent from '@mui/material/CardContent'
-import moment from 'moment'
-import { useDispatch, useSelector } from 'react-redux'
+  Typography,
+} from "@mui/material";
+import Button from "@mui/material/Button";
+import Card from "@mui/material/Card";
+import CardContent from "@mui/material/CardContent";
+import moment from "moment";
+import { useDispatch, useSelector } from "react-redux";
 
-import _, { debounce, groupBy } from 'lodash'
-import mapFilterSvg from '../../../../assets/images/mapFilter.svg'
-import containerFilter from '../../../../assets/images/containerFilter.svg';
-import workplanFilter from '../../../../assets/images/workplanFilter.svg';
-import dumpTruck from '../../../../assets/images/dump-truck.svg';
+import _, { debounce, groupBy } from "lodash";
+import mapFilterSvg from "../../../../assets/images/mapFilter.svg";
+import containerFilter from "../../../../assets/images/containerFilter.svg";
+import workplanFilter from "../../../../assets/images/workplanFilter.svg";
+import dumpTruck from "../../../../assets/images/dump-truck.svg";
 
-import '../custom.css'
+import "../custom.css";
 
 // import Test from '../../../../assets/images/Marker.png';
 import {
@@ -33,21 +33,26 @@ import {
   Close,
   KeyboardArrowRight,
   Search,
-  Settings
-} from '@mui/icons-material'
-import { IconButton, Popper } from '@mui/material'
-import { styled } from '@mui/system'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import ContainerList from './ContainerList'
-import VehicleList from './VehicleList'
+  Settings,
+} from "@mui/icons-material";
+import { IconButton, Popper } from "@mui/material";
+import { styled } from "@mui/system";
+import { useEffect, useMemo, useRef, useState } from "react";
+import ContainerList from "./ContainerList";
+import VehicleList from "./VehicleList";
 
-import { onFetchContainerStart, onFetchTruckWeight, onFetchVehicleStart, onFetchWorkplanStart } from '../../../../Redux/Action/mapAction'
-import ContainerRoute from './ContainerRoute'
-import TruckWeightTab from './TruckWeight'
-import VehicleRoute from './VehicleRoute'
-import WorkplanList from './WorkplanList'
-import TruckWeightList from './TruckWeightList'
-import { translate } from '@/helpers/common'
+import {
+  onFetchContainerStart,
+  onFetchTruckWeight,
+  onFetchVehicleStart,
+  onFetchWorkplanStart,
+} from "../../../../Redux/Action/mapAction";
+import ContainerRoute from "./ContainerRoute";
+import TruckWeightTab from "./TruckWeight";
+import VehicleRoute from "./VehicleRoute";
+import WorkplanList from "./WorkplanList";
+import TruckWeightList from "./TruckWeightList";
+import { translate } from "@/helpers/common";
 
 function Header({
   selectedCity,
@@ -71,52 +76,49 @@ function Header({
   handleResetSearchMode,
   setTruckWeightList,
   truckWeightList,
-  pins, setShowPins,
-  route, setShowRoute,
-  containerPins, setShowContainerPins,
-  activeMapTab, setActiveMapTab,
-  setZoom
-
-
+  pins,
+  setShowPins,
+  route,
+  setShowRoute,
+  containerPins,
+  setShowContainerPins,
+  activeMapTab,
+  setActiveMapTab,
+  setZoom,
 }) {
-  const dispatch = useDispatch()
-  const {
-    containers,
-    searchValue,
-    searchMode
-  } = useSelector(state => state.mapReducer)
+  const dispatch = useDispatch();
+  const { containers, searchValue, searchMode } = useSelector(
+    (state) => state.mapReducer
+  );
   useEffect(() => {
     if (!!containers.length) {
-
-      dispatch(onFetchContainerStart())
+      dispatch(onFetchContainerStart());
     }
-    dispatch(onFetchWorkplanStart())
-    dispatch(onFetchVehicleStart())
-    dispatch(onFetchTruckWeight())
-  }, [containers])
-
+    dispatch(onFetchWorkplanStart());
+    dispatch(onFetchVehicleStart());
+    dispatch(onFetchTruckWeight());
+  }, [containers]);
 
   return (
     <Grid
       container
       spacing={2}
       sx={{
-        padding: '1rem 0'
+        padding: "1rem 0",
       }}
     >
       <Grid item xs={4}>
         <Box
-          display={'flex'}
-          ml={'30px'}
-          flexDirection={'column'}
-          justifyContent={'start'}
-          alignItems={'start'}
+          display={"flex"}
+          ml={"30px"}
+          flexDirection={"column"}
+          justifyContent={"start"}
+          alignItems={"start"}
         >
-          <Typography level='h2' fontSize='lg' sx={{ mb: 0.5 }}>
-
+          <Typography level="h2" fontSize="lg" sx={{ mb: 0.5 }}>
             {translate("Map")}
           </Typography>
-          <Box display={'flex'} gap={'85px'}>
+          <Box display={"flex"} gap={"85px"}>
             <MapFilter
               setPickDate={setPickDate}
               pickDate={pickDate}
@@ -134,11 +136,14 @@ function Header({
               handleLocationClick={handleLocationClick}
               setTruckWeightList={setTruckWeightList}
               truckWeightList={truckWeightList}
-              pins={pins} setShowPins={setShowPins}
-              route={route} setShowRoute={setShowRoute}
+              pins={pins}
+              setShowPins={setShowPins}
+              route={route}
+              setShowRoute={setShowRoute}
               containerPins={containerPins}
               setShowContainerPins={setShowContainerPins}
-              activeMapTab={activeMapTab} setActiveMapTab={setActiveMapTab}
+              activeMapTab={activeMapTab}
+              setActiveMapTab={setActiveMapTab}
               setZoom={setZoom}
             />
             <ContainerFilter
@@ -150,11 +155,11 @@ function Header({
               handleCitySearchClick={handleCitySearchClick}
               containersList={containersList}
               setContainersList={setContainersList}
-              activeMapTab={activeMapTab} setActiveMapTab={setActiveMapTab}
+              activeMapTab={activeMapTab}
+              setActiveMapTab={setActiveMapTab}
               containerPins={containerPins}
               setShowContainerPins={setShowContainerPins}
               setZoom={setZoom}
-
             />
             <WorkplanFilter
               newVechiles={newVechiles}
@@ -164,20 +169,17 @@ function Header({
               isLoaded={isLoaded}
               containersList={containersList}
               setContainersList={setContainersList}
-              activeMapTab={activeMapTab} setActiveMapTab={setActiveMapTab}
+              activeMapTab={activeMapTab}
+              setActiveMapTab={setActiveMapTab}
               setZoom={setZoom}
-
-
             />
             <TruckWeight
               setTruckWeightList={setTruckWeightList}
               truckWeightList={truckWeightList}
               isLoaded={isLoaded}
-              activeMapTab={activeMapTab} setActiveMapTab={setActiveMapTab}
+              activeMapTab={activeMapTab}
+              setActiveMapTab={setActiveMapTab}
               setZoom={setZoom}
-
-
-
             />
           </Box>
         </Box>
@@ -186,30 +188,34 @@ function Header({
         {/* Average */}
         <Grid container spacing={2} item xs={6}>
           <Grid item xs={3}>
-            <Typography level='h2' fontSize='md' sx={{ mb: 0.5 }}>
+            <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
               {translate("Showing")}:
             </Typography>
           </Grid>
           <Grid item xs={3}>
-            <Tooltip title={selectedCity.join(',')}>
-              <Typography variant='body2' color='grey.main'>
+            <Tooltip title={selectedCity.join(",")}>
+              <Typography variant="body2" color="grey.main">
                 {translate("City")}
-                <Typography color={'grey3.main'} component={'span'}>
-                  {' '}
-                  {searchMode === 'city' && searchValue !== 'Israel' ? searchValue : ''}
-                  {'|'}
+                <Typography color={"grey3.main"} component={"span"}>
+                  {" "}
+                  {searchMode === "city" && searchValue !== "Israel"
+                    ? searchValue
+                    : ""}
+                  {"|"}
                 </Typography>
               </Typography>
             </Tooltip>
           </Grid>
           <Grid item xs={3}>
-            <Tooltip title={selectedZone.join(',')}>
-              <Typography variant='body2' color='grey.main'>
+            <Tooltip title={selectedZone.join(",")}>
+              <Typography variant="body2" color="grey.main">
                 {translate("Zones")}
-                <Typography color={'grey3.main'} component={'span'}>
-                  {' '}
-                  {searchMode === 'zone' && searchValue !== 'Israel' ? searchValue : ''}
-                  {'|'}
+                <Typography color={"grey3.main"} component={"span"}>
+                  {" "}
+                  {searchMode === "zone" && searchValue !== "Israel"
+                    ? searchValue
+                    : ""}
+                  {"|"}
                 </Typography>
               </Typography>
             </Tooltip>
@@ -239,24 +245,23 @@ function Header({
             </Typography>
           )}
         </Grid>
-
       </Grid>
     </Grid >
   )
 }
 
-export default Header
+export default Header;
 const StyledTab = styled(Tab, {
-  shouldForwardProp: prop => prop !== 'isFavorite'
+  shouldForwardProp: (prop) => prop !== "isFavorite",
 })(({ theme }) => ({
-  color: '#181c3270',
-  padding: '12px 8px',
-  '&.Mui-selected': {
-    color: theme.palette.text.primary
-  }
-}))
+  color: "#181c3270",
+  padding: "12px 8px",
+  "&.Mui-selected": {
+    color: theme.palette.text.primary,
+  },
+}));
 
-const autocompleteService = { current: null }
+const autocompleteService = { current: null };
 
 export const MapFilter = ({
   newVechiles,
@@ -275,142 +280,143 @@ export const MapFilter = ({
   handleResetSearchMode,
   setTruckWeightList,
   truckWeightList,
-  pins, setShowPins,
-  route, setShowRoute,
-  containerPins, setShowContainerPins,
-  setActiveMapTab, activeMapTab,
-  setZoom
-
+  pins,
+  setShowPins,
+  route,
+  setShowRoute,
+  containerPins,
+  setShowContainerPins,
+  setActiveMapTab,
+  activeMapTab,
+  setZoom,
 }) => {
-  const dispatch = useDispatch()
-  const {
-    selectedCity,
-    cityData,
-    vechiles,
-    zonesData,
-    locationsData
-  } = useSelector(state => state.mapReducer)
+  const dispatch = useDispatch();
+  const { selectedCity, cityData, vechiles, zonesData, locationsData } =
+    useSelector((state) => state.mapReducer);
 
-  const [open, setOpen] = useState(null)
-  const [selectedStateCity, setStateSelectedCity] = useState([])
-  const [selectedStateVechile, setSelectedStateVechile] = useState([])
-  const [personName, setPersonName] = useState([])
-  const [mapSearch, setMapSearch] = useState('')
+  const [open, setOpen] = useState(null);
+  const [selectedStateCity, setStateSelectedCity] = useState([]);
+  const [selectedStateVechile, setSelectedStateVechile] = useState([]);
+  const [personName, setPersonName] = useState([]);
+  const [mapSearch, setMapSearch] = useState("");
 
   useEffect(() => {
     if (selectedCity) {
-      setStateSelectedCity(selectedCity)
+      setStateSelectedCity(selectedCity);
     } else {
-      setStateSelectedCity(selectedStateCity)
+      setStateSelectedCity(selectedStateCity);
     }
-  }, [selectedCity])
+  }, [selectedCity]);
 
-  const handleClick = event => {
-    setActiveMapTab(!open ? 'mapFilter' : null)
-    setOpen(prev => !prev)
-  }
+  const handleClick = (event) => {
+    setActiveMapTab(!open ? "mapFilter" : null);
+    setOpen((prev) => !prev);
+  };
 
   const handleChange = (value, city = false) => {
     if (!city) {
-      setSelectedStateVechile(value)
+      setSelectedStateVechile(value);
     } else {
-      setStateSelectedCity(value)
+      setStateSelectedCity(value);
     }
-  }
+  };
 
-  const handleCloseFilter = event => {
-    if (event && event?.target?.localName === 'body') {
-      return
+  const handleCloseFilter = (event) => {
+    if (event && event?.target?.localName === "body") {
+      return;
     }
-    setOpen(null)
-    setValue(1)
-  }
+    setOpen(null);
+    setValue(1);
+  };
 
-  const [value, setValue] = useState(0)
+  const [value, setValue] = useState(0);
 
   const handleChangeTab = (event, newValue) => {
-    setValue(newValue)
-  }
+    setValue(newValue);
+  };
 
-  const [anchorEl, setAnchorEl] = useState(null)
-  const [mapSearchType, setMapSearchType] = useState('All')
+  const [anchorEl, setAnchorEl] = useState(null);
+  const [mapSearchType, setMapSearchType] = useState("All");
 
-  const handleClickSetting = event => {
-    setAnchorEl(anchorEl ? null : event.currentTarget)
-  }
+  const handleClickSetting = (event) => {
+    setAnchorEl(anchorEl ? null : event.currentTarget);
+  };
 
-  const openSetting = Boolean(anchorEl)
-  const id = openSetting ? 'simple-popper' : undefined
+  const openSetting = Boolean(anchorEl);
+  const id = openSetting ? "simple-popper" : undefined;
 
   const searchSetting = [
-    { name: 'All', selected: true },
-    { name: 'City', selected: false },
-    { name: 'Zone', selected: false },
-    { name: 'Location', selected: false },
-  ]
+    { name: translate("All"), selected: true },
+    { name: translate("City"), selected: false },
+    { name: translate("Zone"), selected: false },
+    { name: translate("Location"), selected: false },
+  ];
 
-  const [checked, setChecked] = useState(false)
+  const [checked, setChecked] = useState(false);
 
   const handleChangeCollapse = () => {
-    setChecked(prev => !prev)
-  }
+    setChecked((prev) => !prev);
+  };
 
-  const [allList, setAllList] = useState([])
+  const [allList, setAllList] = useState([]);
 
   useEffect(() => {
     setAllList([
-      ...cityData?.map(el => {
+      ...cityData?.map((el) => {
         return {
-          ...el
-          ,
-          name: el?.name, type: 'city',
+          ...el,
+          name: el?.name,
+          type: "city",
           lat: el?.city_coordinates?.lat,
           lng: el?.city_coordinates?.lon,
-        }
+        };
       }),
       // ...vechiles?.map(el => { return { ...el, type: 'vehicle' } })
       // ,
-      ...zonesData?.map(el => {
-        return {
-          ...el
-          ,
-          name: el?.name, type: 'zones',
-          lat: el?.city_coordinates?.lat,
-          lng: el?.city_coordinates?.lon,
-        }
-      }), ...locationsData?.map(el => {
+      ...zonesData?.map((el) => {
         return {
           ...el,
-          name: el?.address, type: 'location',
+          name: el?.name,
+          type: "zones",
+          lat: el?.city_coordinates?.lat,
+          lng: el?.city_coordinates?.lon,
+        };
+      }),
+      ...locationsData?.map((el) => {
+        return {
+          ...el,
+          name: el?.address,
+          type: "location",
           lat: el?.latitude,
           lng: el?.longitude,
-        }
-      })])
-  }, [cityData, vechiles, zonesData, locationsData])
+        };
+      }),
+    ]);
+  }, [cityData, vechiles, zonesData, locationsData]);
 
-  const [filteredList, setFilteredList] = useState([])
-  const [groubByData, setGroubByData] = useState([])
+  const [filteredList, setFilteredList] = useState([]);
+  const [groubByData, setGroubByData] = useState([]);
   useEffect(() => {
     if (mapSearch && allList) {
-      const data = allList?.filter(el =>
-        mapSearchType === 'All'
+      const data = allList?.filter((el) =>
+        mapSearchType === "All"
           ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
           : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
           el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
-      )
-      console.log('allList', data, mapSearchType, allList)
+      );
+      console.log("allList", data, mapSearchType, allList);
 
       var debounce_fun = _.debounce(function () {
-        setFilteredList(data)
-        setGroubByData(groupBy(data, 'type'))
-      }, 2000)
+        setFilteredList(data);
+        setGroubByData(groupBy(data, "type"));
+      }, 2000);
 
-      debounce_fun()
+      debounce_fun();
     } else {
-      setFilteredList([])
-      setGroubByData(groupBy([], 'type'))
+      setFilteredList([]);
+      setGroubByData(groupBy([], "type"));
     }
-  }, [mapSearch, allList])
+  }, [mapSearch, allList]);
 
   // useEffect(() => {
   //   if (!!filteredList.length) {
@@ -422,164 +428,157 @@ export const MapFilter = ({
   //   }
   // }, [filteredList])
 
-  const [placeValue, setPlaceValue] = useState(null)
-  const [inputValue, setInputValue] = useState('')
-  const [options, setOptions] = useState([])
-  const loaded = useRef(false)
+  const [placeValue, setPlaceValue] = useState(null);
+  const [inputValue, setInputValue] = useState("");
+  const [options, setOptions] = useState([]);
+  const loaded = useRef(false);
 
-  loaded.current = isLoaded
+  loaded.current = isLoaded;
 
-  const { loading } = useSelector(state => state.mapReducer)
+  const { loading } = useSelector((state) => state.mapReducer);
 
   useEffect(() => {
     //reset input value after filter
     if (!loading) {
-      setPlaceValue(null)
+      setPlaceValue(null);
     }
-  }, [loading])
+  }, [loading]);
 
   const fetch = useMemo(
     () =>
       debounce((request, callback) => {
-        autocompleteService.current.getPlacePredictions(request, callback)
+        autocompleteService.current.getPlacePredictions(request, callback);
       }, 400),
     []
-  )
+  );
 
   useEffect(() => {
-    let active = true
+    let active = true;
     if (!autocompleteService.current && window.google) {
       autocompleteService.current =
-        new window.google.maps.places.AutocompleteService()
+        new window.google.maps.places.AutocompleteService();
     }
     if (!autocompleteService.current) {
-      return undefined
+      return undefined;
     }
 
-    if (mapSearch === '') {
-      setOptions([])
-      return undefined
+    if (mapSearch === "") {
+      setOptions([]);
+      return undefined;
     }
 
     fetch(
-      { input: mapSearch, componentRestrictions: { country: 'IL' } },
-      results => {
+      { input: mapSearch, componentRestrictions: { country: "IL" } },
+      (results) => {
         if (active) {
-          let newOptions = []
-
-
+          let newOptions = [];
 
           if (results) {
-            newOptions = [...newOptions, ...results]
+            newOptions = [...newOptions, ...results];
           }
 
-          setOptions(newOptions)
+          setOptions(newOptions);
         }
       }
-    )
+    );
 
     return () => {
-      active = false
-    }
-  }, [value, mapSearch, fetch])
+      active = false;
+    };
+  }, [value, mapSearch, fetch]);
 
-  const handleCityData = data => {
-    var geocoder = new window.google.maps.Geocoder()
+  const handleCityData = (data) => {
+    var geocoder = new window.google.maps.Geocoder();
     geocoder.geocode({ address: data.description }, function (results, status) {
       if (status === window.google.maps.GeocoderStatus.OK) {
-        handleCitySearchClick(results)
+        handleCitySearchClick(results);
       } else {
-        alert("Can't find address: " + status)
+        alert("Can't find address: " + status);
       }
-    })
-  }
+    });
+  };
 
   return (
     <ClickAwayListener onClickAway={handleCloseFilter}>
       <Box
         sx={{
-          border: theme =>
-            open ? `1px solid ${theme.palette.success.main}` : 'none'
+          border: (theme) =>
+            open ? `1px solid ${theme.palette.success.main}` : "none",
         }}
-        width={'34px'}
-        height={'34px'}
+        width={"34px"}
+        height={"34px"}
       >
-        <Box display={'flex'} gap={'5px'} alignItems={'center'}>
-          <Box
-            bgcolor={'grey2.main'}
-            borderRadius={'6.14px'}
-
-          >
+        <Box display={"flex"} gap={"5px"} alignItems={"center"}>
+          <Box bgcolor={"grey2.main"} borderRadius={"6.14px"}>
             <IconButton disableRipple onClick={handleClick}>
-              <img src={mapFilterSvg} alt={'map'} />
+              <img src={mapFilterSvg} alt={"map"} />
             </IconButton>
           </Box>
 
           <Typography
             onClick={handleClick}
-            whiteSpace={'pre'}
-            variant='body2'
-            color='grey.main'
+            whiteSpace={"pre"}
+            variant="body2"
+            color="grey.main"
           >
-
             {translate("Filter Map")}
           </Typography>
         </Box>
         <Drawer
-          anchor={'right'}
+          anchor={"right"}
           open={open}
           onClose={() => handleCloseFilter()}
           onOpen={() => handleClick()}
           ModalProps={{
-            slots: { backdrop: 'div' },
+            slots: { backdrop: "div" },
             slotProps: {
               root: {
                 //override the fixed position + the size of backdrop
                 style: {
-                  position: 'absolute',
-                  top: 'unset',
-                  bottom: 'unset',
-                  left: 'unset',
-                  right: 'unset'
-                }
-              }
-            }
+                  position: "absolute",
+                  top: "unset",
+                  bottom: "unset",
+                  left: "unset",
+                  right: "unset",
+                },
+              },
+            },
           }}
         >
-          <Box width={'465px'} p={2}>
+          <Box width={"465px"} p={2}>
             <Box
-              display={'flex'}
-              alignItems={'center'}
-              justifyContent={'space-between'}
+              display={"flex"}
+              alignItems={"center"}
+              justifyContent={"space-between"}
             >
-              <Typography>{translate('Filter Map')}</Typography>
+              <Typography>{translate("Filter Map")}</Typography>
               <IconButton onClick={handleCloseFilter}>
-                <Close fontSize='small' sx={{ fill: '#000' }} />
+                <Close fontSize="small" sx={{ fill: "#000" }} />
               </IconButton>
             </Box>
 
             {/* Map Search Section Start */}
             {/* <Box>
-              <Box display={'flex'} alignItems={'center'}>
+              <Box display={"flex"} alignItems={"center"}>
                 <TextField
-                  id='input-with-icon-textfield'
-                  label=''
+                  id="input-with-icon-textfield"
+                  label=""
                   value={mapSearch}
-                  onChange={e => setMapSearch(e.target.value)}
+                  onChange={(e) => setMapSearch(e.target.value)}
                   InputProps={{
                     startAdornment: (
-                      <InputAdornment position='start'>
-                        <Search fontSize='small' sx={{ fill: '#000' }} />
+                      <InputAdornment position="start">
+                        <Search fontSize="small" sx={{ fill: "#000" }} />
                       </InputAdornment>
                     ),
-                    disableUnderline: true
+                    disableUnderline: true,
                   }}
                   fullWidth
-                  variant='standard'
+                  variant="standard"
                 />
                 <ClickAwayListener onClickAway={() => setAnchorEl(null)}>
                   <IconButton onClick={handleClickSetting}>
-                    <Settings fontSize='small' sx={{ fill: '#000' }} />
+                    <Settings fontSize="small" sx={{ fill: "#000" }} />
                     <Popper
                       style={{ zIndex: 9999 }}
                       id={id}
@@ -589,33 +588,33 @@ export const MapFilter = ({
                       <Card>
                         <CardContent>
                           <Box
-                            display={'flex'}
-                            gap={'20px'}
-                            flexDirection={'column'}
+                            display={"flex"}
+                            gap={"20px"}
+                            flexDirection={"column"}
                           >
-                            {searchSetting?.map(option => (
+                            {searchSetting?.map((option) => (
                               <Box
-                                display={'flex'}
-                                gap={'30px'}
-                                sx={{ cursor: 'pointer' }}
-                                justifyContent={'space-between'}
+                                display={"flex"}
+                                gap={"30px"}
+                                sx={{ cursor: "pointer" }}
+                                justifyContent={"space-between"}
                                 onClick={() => {
-                                  setMapSearchType(option?.name)
+                                  setMapSearchType(option?.name);
                                 }}
                               >
                                 <Typography
                                   color={
                                     mapSearchType?.toLowerCase() ===
                                       option?.name?.toLowerCase()
-                                      ? 'success.main'
-                                      : 'grey4.main'
+                                      ? "success.main"
+                                      : "grey4.main"
                                   }
                                 >
                                   {option?.name}
                                 </Typography>
                                 {mapSearchType?.toLowerCase() ===
                                   option?.name?.toLowerCase() && (
-                                    <Check color={'success'} />
+                                    <Check color={"success"} />
                                   )}
                               </Box>
                             ))}
@@ -626,51 +625,57 @@ export const MapFilter = ({
                   </IconButton>
                 </ClickAwayListener>
 
-                <IconButton onClick={() => {
-                  setMapSearch('')
-                  handleResetSearchMode()
-                  setOptions([])
-                  setFilteredList([])
-                }}>
-                  <Close fontSize='small' sx={{ fill: '#000' }} />
+                <IconButton
+                  onClick={() => {
+                    setMapSearch("");
+                    handleResetSearchMode();
+                    setOptions([]);
+                    setFilteredList([]);
+                  }}
+                >
+                  <Close fontSize="small" sx={{ fill: "#000" }} />
                 </IconButton>
               </Box>
               <Divider />
-              {!!mapSearch.length &&
+              {!!mapSearch.length && (
                 <>
-                  <MapSearch filteredList={filteredList} groubByData={groubByData} handleCityData={handleCityData} handleLocationClick={handleLocationClick} mapSearchType={mapSearchType} options={options} />
+                  <MapSearch
+                    filteredList={filteredList}
+                    groubByData={groubByData}
+                    handleCityData={handleCityData}
+                    handleLocationClick={handleLocationClick}
+                    mapSearchType={mapSearchType}
+                    options={options}
+                  />
                 </>
-
-              }
-            </Box> */}
+              )}
+            </Box>  */}
             {/* Map Search Section End */}
 
-
             <Divider />
-            {mapSearch.length === 0 &&
+            {mapSearch.length === 0 && (
               <Box>
                 <Tabs
-                  indicatorColor='white'
+                  indicatorColor="white"
                   value={value}
                   onChange={handleChangeTab}
-                  aria-label='basic tabs example'
+                  aria-label="basic tabs example"
                 >
-
                   <StyledTab
                     label={
                       <Typography
-                        textTransform={'capitalize'}
-                        fontSize={'13px'}
+                        textTransform={"capitalize"}
+                        fontSize={"13px"}
                       >
-                        {translate('Map Elements')}
+                        {translate("Map Elements")}
                       </Typography>
                     }
                   />
                   <StyledTab
                     label={
                       <Typography
-                        textTransform={'capitalize'}
-                        fontSize={'13px'}
+                        textTransform={"capitalize"}
+                        fontSize={"13px"}
                       >
                         {translate("Vehicle Route")}
                       </Typography>
@@ -679,29 +684,27 @@ export const MapFilter = ({
                   <StyledTab
                     label={
                       <Typography
-                        textTransform={'capitalize'}
-                        fontSize={'13px'}
+                        textTransform={"capitalize"}
+                        fontSize={"13px"}
                       >
-                        {translate('Container Route')}
+                        {translate("Container Route")}
                       </Typography>
                     }
                   />
                   {/* <StyledTab
                     label={
                       <Typography
-                        textTransform={'capitalize'}
-                        fontSize={'13px'}
+                        textTransform={"capitalize"}
+                        fontSize={"13px"}
                       >
-                        {translate('Truck Weight')}
+                        {translate("Truck Weight")}
                       </Typography>
                     }
                   /> */}
                 </Tabs>
                 <Divider />
 
-
                 <TabPanel value={value} index={0}>
-
                   <VehicleList
                     newVechiles={newVechiles}
                     setNewVechiles={setNewVechiles}
@@ -710,7 +713,6 @@ export const MapFilter = ({
                     containersList={containersList}
                     setContainersList={setContainersList}
                     setZoom={setZoom}
-
                   />
                 </TabPanel>
                 <TabPanel value={value} index={1}>
@@ -724,10 +726,11 @@ export const MapFilter = ({
                     handleVehicleClick={handleVehicleClick}
                     containersList={containersList}
                     setContainersList={setContainersList}
-                    pins={pins} setShowPins={setShowPins}
-                    route={route} setShowRoute={setShowRoute}
+                    pins={pins}
+                    setShowPins={setShowPins}
+                    route={route}
+                    setShowRoute={setShowRoute}
                     setZoom={setZoom}
-
                   />
                 </TabPanel>
                 <TabPanel value={value} index={2}>
@@ -737,7 +740,6 @@ export const MapFilter = ({
                     containerPins={containerPins}
                     setShowContainerPins={setShowContainerPins}
                     setZoom={setZoom}
-
                   />
                 </TabPanel>
                 <TabPanel value={value} index={3}>
@@ -748,119 +750,116 @@ export const MapFilter = ({
                     truckWeightList={truckWeightList}
                     setZoom={setZoom}
                   />
-
                 </TabPanel>
-              </Box>}
+              </Box>
+            )}
           </Box>
         </Drawer>
       </Box>
     </ClickAwayListener>
-  )
-}
+  );
+};
 
-export const MapSearch = ({ filteredList, groubByData, mapSearchType, handleLocationClick, options, handleCityData }) => {
-
-  console.log('filteredList', filteredList, options)
+export const MapSearch = ({
+  filteredList,
+  groubByData,
+  mapSearchType,
+  handleLocationClick,
+  options,
+  handleCityData,
+}) => {
+  console.log("filteredList", filteredList, options);
   return (
     <>
-      <Box display={'flex'} gap={'5px'} justifyContent={'space-between'} alignItems={'center'}>
+      <Box
+        display={"flex"}
+        gap={"5px"}
+        justifyContent={"space-between"}
+        alignItems={"center"}
+      >
         <Box>
-          <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>
-            {filteredList?.length}    {translate("Results")}
+          <Typography sx={{ fontSize: "13px" }} color={"grey5.main"}>
+            {filteredList?.length} {translate("Results")}
           </Typography>
           <Box
-            width={'4px'}
-            borderRadius={'50%'}
-            height={'4px'}
-            bgcolor={'grey5.main'}
+            width={"4px"}
+            borderRadius={"50%"}
+            height={"4px"}
+            bgcolor={"grey5.main"}
           ></Box>
         </Box>
 
-
-
-
         {groubByData &&
           Object.keys(groubByData)
-            ?.filter(el => {
-              if (mapSearchType?.toLowerCase() === 'all') {
-                return el
+            ?.filter((el) => {
+              if (mapSearchType?.toLowerCase() === "all") {
+                return el;
               }
-              return (
-                mapSearchType?.toLowerCase() === el.toLowerCase()
-              )
+              return mapSearchType?.toLowerCase() === el.toLowerCase();
             })
-            ?.map(key => (
+            ?.map((key) => (
               <Typography
-                sx={{ fontSize: '13px' }}
-                textTransform='capitalize'
-                color={'grey5.main'}
+                sx={{ fontSize: "13px" }}
+                textTransform="capitalize"
+                color={"grey5.main"}
               >
                 {key} &gt; {groubByData[key]?.length} item .
               </Typography>
             ))}
       </Box>
 
-      <Box maxHeight={'82vh'} sx={{ overflowX: 'auto' }}>
+      <Box maxHeight={"82vh"} sx={{ overflowX: "auto" }}>
         {filteredList &&
-          filteredList.map(data => (
+          filteredList.map((data) => (
             <Box
-              sx={{ cursor: 'pointer' }}
+              sx={{ cursor: "pointer" }}
               onClick={() => handleLocationClick(data)}
-              p={'10px'}
-              display={'flex'}
-              alignItems={'center'}
-              justifyContent={'space-between'}
+              p={"10px"}
+              display={"flex"}
+              alignItems={"center"}
+              justifyContent={"space-between"}
             >
-              <Box display={'flex'}
-                alignItems={'center'}
-                gap={'20px'}>
-                <Box
-                  display={'flex'}
-                  gap={'14px'}
-                  alignItems={'center'}
-                >
-                  <RoomIcon sx={{ color: 'grey1.main' }} />
+              <Box display={"flex"} alignItems={"center"} gap={"20px"}>
+                <Box display={"flex"} gap={"14px"} alignItems={"center"}>
+                  <RoomIcon sx={{ color: "grey1.main" }} />
                   <Typography>{data?.name}</Typography>
                 </Box>
                 <KeyboardArrowRight />
               </Box>
 
-              <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>{data?.type ?? 'google'}</Typography>
+              <Typography sx={{ fontSize: "13px" }} color={"grey5.main"}>
+                {data?.type ?? "google"}
+              </Typography>
             </Box>
           ))}
       </Box>
-      <Box maxHeight={'82vh'} sx={{ overflowX: 'auto' }}>
+      <Box maxHeight={"82vh"} sx={{ overflowX: "auto" }}>
         {options &&
-          options.map(data => (
+          options.map((data) => (
             <Box
-              sx={{ cursor: 'pointer' }}
+              sx={{ cursor: "pointer" }}
               onClick={() => handleCityData(data)}
-              p={'10px'}
-              display={'flex'}
-              alignItems={'center'}
-              justifyContent={'space-between'}
+              p={"10px"}
+              display={"flex"}
+              alignItems={"center"}
+              justifyContent={"space-between"}
             >
-              <Box display={'flex'}
-                alignItems={'center'}
-                gap={'20px'}>
-                <Box
-                  display={'flex'}
-                  gap={'14px'}
-                  alignItems={'center'}
-                >
-                  <RoomIcon sx={{ color: 'grey1.main' }} />
+              <Box display={"flex"} alignItems={"center"} gap={"20px"}>
+                <Box display={"flex"} gap={"14px"} alignItems={"center"}>
+                  <RoomIcon sx={{ color: "grey1.main" }} />
                   <Typography>{data?.description}</Typography>
                 </Box>
                 <KeyboardArrowRight />
               </Box>
-              <Typography sx={{ fontSize: '13px' }} color={'grey5.main'}>{'google'}</Typography>
-
+              <Typography sx={{ fontSize: "13px" }} color={"grey5.main"}>
+                {"google"}
+              </Typography>
             </Box>
           ))}
       </Box>
     </>
-  )
-}
+  );
+};
 export const ContainerFilter = ({
   newVechiles,
   setNewVechiles,
@@ -870,104 +869,96 @@ export const ContainerFilter = ({
   handleCitySearchClick,
   containersList,
   setContainersList,
-  activeMapTab, setActiveMapTab,
+  activeMapTab,
+  setActiveMapTab,
   setShowContainerPins,
-  setZoom
-
+  setZoom,
 }) => {
-  const dispatch = useDispatch()
-  const {
-    selectedCity,
+  const dispatch = useDispatch();
+  const { selectedCity } = useSelector((state) => state.mapReducer);
 
-  } = useSelector(state => state.mapReducer)
-
-  const [open, setOpen] = useState(null)
-  const [selectedStateCity, setStateSelectedCity] = useState([])
-  const [selectedStateVechile, setSelectedStateVechile] = useState([])
-  const [personName, setPersonName] = useState([])
-  const [mapSearch, setMapSearch] = useState('')
+  const [open, setOpen] = useState(null);
+  const [selectedStateCity, setStateSelectedCity] = useState([]);
+  const [selectedStateVechile, setSelectedStateVechile] = useState([]);
+  const [personName, setPersonName] = useState([]);
+  const [mapSearch, setMapSearch] = useState("");
 
   useEffect(() => {
     if (selectedCity) {
-      setStateSelectedCity(selectedCity)
+      setStateSelectedCity(selectedCity);
     } else {
-      setStateSelectedCity(selectedStateCity)
+      setStateSelectedCity(selectedStateCity);
     }
-  }, [selectedCity])
+  }, [selectedCity]);
 
-  const handleClick = event => {
-    setActiveMapTab(!open ? 'container' : null)
-    setOpen(prev => !prev)
-    setShowContainerPins(true)
-  }
+  const handleClick = (event) => {
+    setActiveMapTab(!open ? "container" : null);
+    setOpen((prev) => !prev);
+    setShowContainerPins(true);
+  };
 
   const handleChange = (value, city = false) => {
     if (!city) {
-      setSelectedStateVechile(value)
+      setSelectedStateVechile(value);
     } else {
-      setStateSelectedCity(value)
+      setStateSelectedCity(value);
     }
-  }
+  };
 
-  const handleCloseFilter = event => {
-    if (event && event?.target?.localName === 'body') {
-      return
+  const handleCloseFilter = (event) => {
+    if (event && event?.target?.localName === "body") {
+      return;
     }
 
-    setOpen(null)
-  }
+    setOpen(null);
+  };
 
-  const [value, setValue] = useState(0)
+  const [value, setValue] = useState(0);
 
+  const [anchorEl, setAnchorEl] = useState(null);
+  const [mapSearchType, setMapSearchType] = useState("All");
 
-
-  const [anchorEl, setAnchorEl] = useState(null)
-  const [mapSearchType, setMapSearchType] = useState('All')
-
-
-
-  const openSetting = Boolean(anchorEl)
-  const id = openSetting ? 'simple-popper' : undefined
+  const openSetting = Boolean(anchorEl);
+  const id = openSetting ? "simple-popper" : undefined;
 
   const searchSetting = [
-    { name: 'All', selected: true },
-    { name: 'City', selected: false },
-    { name: 'Address', selected: false },
-    { name: 'Zone', selected: false },
-    { name: 'Location', selected: false },
-    { name: 'Vehicle', selected: false },
-    { name: 'Container', selected: false }
-  ]
+    { name: "All", selected: true },
+    { name: "City", selected: false },
+    { name: "Address", selected: false },
+    { name: "Zone", selected: false },
+    { name: "Location", selected: false },
+    { name: "Vehicle", selected: false },
+    { name: "Container", selected: false },
+  ];
 
-  const [checked, setChecked] = useState(false)
+  const [checked, setChecked] = useState(false);
 
   const handleChangeCollapse = () => {
-    setChecked(prev => !prev)
-  }
+    setChecked((prev) => !prev);
+  };
 
-  const [allList, setAllList] = useState([])
+  const [allList, setAllList] = useState([]);
 
-
-  const [filteredList, setFilteredList] = useState([])
-  const [groubByData, setGroubByData] = useState([])
+  const [filteredList, setFilteredList] = useState([]);
+  const [groubByData, setGroubByData] = useState([]);
 
   useEffect(() => {
     if (mapSearch && allList) {
-      const data = allList?.filter(el =>
-        mapSearchType === 'All'
+      const data = allList?.filter((el) =>
+        mapSearchType === "All"
           ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
           : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
           el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
-      )
+      );
 
       var debounce_fun = _.debounce(function () {
-        setFilteredList(data)
-        setGroubByData(groupBy(filteredList, 'type'))
-      }, 2000)
+        setFilteredList(data);
+        setGroubByData(groupBy(filteredList, "type"));
+      }, 2000);
 
-      debounce_fun()
+      debounce_fun();
     }
-  }, [mapSearch, allList])
+  }, [mapSearch, allList]);
 
   // useEffect(() => {
   //   if (!!filteredList.length) {
@@ -979,150 +970,144 @@ export const ContainerFilter = ({
   //   }
   // }, [filteredList])
 
-  const [placeValue, setPlaceValue] = useState(null)
-  const [inputValue, setInputValue] = useState('')
-  const [options, setOptions] = useState([])
-  const loaded = useRef(false)
+  const [placeValue, setPlaceValue] = useState(null);
+  const [inputValue, setInputValue] = useState("");
+  const [options, setOptions] = useState([]);
+  const loaded = useRef(false);
 
-  loaded.current = isLoaded
+  loaded.current = isLoaded;
 
-  const { loading } = useSelector(state => state.mapReducer)
+  const { loading } = useSelector((state) => state.mapReducer);
 
   useEffect(() => {
     //reset input value after filter
     if (!loading) {
-      setPlaceValue(null)
+      setPlaceValue(null);
     }
-  }, [loading])
+  }, [loading]);
 
   const fetch = useMemo(
     () =>
       debounce((request, callback) => {
-        autocompleteService.current.getPlacePredictions(request, callback)
+        autocompleteService.current.getPlacePredictions(request, callback);
       }, 400),
     []
-  )
+  );
 
   useEffect(() => {
-    let active = true
+    let active = true;
     if (!autocompleteService.current && window.google) {
       autocompleteService.current =
-        new window.google.maps.places.AutocompleteService()
+        new window.google.maps.places.AutocompleteService();
     }
     if (!autocompleteService.current) {
-      return undefined
+      return undefined;
     }
 
-    if (mapSearch === '') {
-      setOptions([])
-      return undefined
+    if (mapSearch === "") {
+      setOptions([]);
+      return undefined;
     }
 
     fetch(
-      { input: mapSearch, componentRestrictions: { country: 'IL' } },
-      results => {
+      { input: mapSearch, componentRestrictions: { country: "IL" } },
+      (results) => {
         if (active) {
-          let newOptions = []
-
-
+          let newOptions = [];
 
           if (results) {
-            newOptions = [...newOptions, ...results]
+            newOptions = [...newOptions, ...results];
           }
 
-          setOptions(newOptions)
+          setOptions(newOptions);
         }
       }
-    )
+    );
 
     return () => {
-      active = false
-    }
-  }, [value, mapSearch, fetch])
+      active = false;
+    };
+  }, [value, mapSearch, fetch]);
 
-  const handleCityData = data => {
-    var geocoder = new window.google.maps.Geocoder()
+  const handleCityData = (data) => {
+    var geocoder = new window.google.maps.Geocoder();
     geocoder.geocode({ address: data.description }, function (results, status) {
       if (status === window.google.maps.GeocoderStatus.OK) {
-        handleCitySearchClick(results)
+        handleCitySearchClick(results);
       } else {
-        alert("Can't find address: " + status)
+        alert("Can't find address: " + status);
       }
-    })
-  }
+    });
+  };
 
   return (
     <ClickAwayListener onClickAway={handleCloseFilter}>
       <Box
-        width={'34px'}
-        height={'34px'}
-        borderRadius={'6.14px'}
+        width={"34px"}
+        height={"34px"}
+        borderRadius={"6.14px"}
         sx={{
-          border: 'none'
+          border: "none",
         }}
-
       >
-
-        <Box display={'flex'} gap={'5px'} alignItems={'center'}>
-          <Box
-            bgcolor={'grey2.main'}
-            borderRadius={'6.14px'}
-
-          >
+        <Box display={"flex"} gap={"5px"} alignItems={"center"}>
+          <Box bgcolor={"grey2.main"} borderRadius={"6.14px"}>
             <IconButton disableRipple onClick={handleClick}>
-              <img src={containerFilter} alt={'map'} />
+              <img src={containerFilter} alt={"map"} />
             </IconButton>
           </Box>
 
           <Typography
             onClick={handleClick}
-            whiteSpace={'pre'}
-            variant='body2'
-            color='grey.main'
+            whiteSpace={"pre"}
+            variant="body2"
+            color="grey.main"
           >
             {translate("Containers")}
           </Typography>
         </Box>
 
         <Drawer
-          anchor={'right'}
+          anchor={"right"}
           open={open}
           onClose={() => handleCloseFilter()}
           onOpen={() => handleClick()}
           ModalProps={{
-            slots: { backdrop: 'div' },
+            slots: { backdrop: "div" },
             slotProps: {
               root: {
                 //override the fixed position + the size of backdrop
                 style: {
-                  position: 'absolute',
-                  top: 'unset',
-                  bottom: 'unset',
-                  left: 'unset',
-                  right: 'unset'
-                }
-              }
-            }
+                  position: "absolute",
+                  top: "unset",
+                  bottom: "unset",
+                  left: "unset",
+                  right: "unset",
+                },
+              },
+            },
           }}
         >
-          <Box width={'585px'} p={2}>
+          <Box width={"585px"} p={2}>
             <Box
-              display={'flex'}
-              alignItems={'center'}
-              justifyContent={'space-between'}
+              display={"flex"}
+              alignItems={"center"}
+              justifyContent={"space-between"}
             >
               <Box
-                display={'flex'}
-                alignItems={'center'}
-                gap={'10px'}
-                p={'10px 0'}
+                display={"flex"}
+                alignItems={"center"}
+                gap={"10px"}
+                p={"10px 0"}
               >
-                <img src={containerFilter} alt={'map'} />
+                <img src={containerFilter} alt={"map"} />
 
-                <Typography fontSize={'19px'} fontWeight={500}>{translate('Containers')}</Typography>
+                <Typography fontSize={"19px"} fontWeight={500}>
+                  {translate("Containers")}
+                </Typography>
               </Box>
               <IconButton onClick={handleCloseFilter}>
-                <Close fontSize='small' sx={{ fill: '#000' }} />
+                <Close fontSize="small" sx={{ fill: "#000" }} />
               </IconButton>
             </Box>
             <Divider />
@@ -1141,8 +1126,8 @@ export const ContainerFilter = ({
         </Drawer>
       </Box>
     </ClickAwayListener>
-  )
-}
+  );
+};
 export const WorkplanFilter = ({
   newVechiles,
   setNewVechiles,
@@ -1151,14 +1136,12 @@ export const WorkplanFilter = ({
   isLoaded,
   containersList,
   setContainersList,
-  setActiveMapTab, activeMapTab,
-  setZoom
+  setActiveMapTab,
+  activeMapTab,
+  setZoom,
 }) => {
-  const dispatch = useDispatch()
-  const {
-    selectedCity,
-
-  } = useSelector(state => state.mapReducer)
+  const dispatch = useDispatch();
+  const { selectedCity } = useSelector((state) => state.mapReducer);
 
   // useEffect(() => {
   //   dispatch(onFetchWorkplanStart())
@@ -1166,86 +1149,81 @@ export const WorkplanFilter = ({
   //   dispatch(onFetchVehicleStart())
   // }, [])
 
-  const [open, setOpen] = useState(null)
-  const [selectedStateCity, setStateSelectedCity] = useState([])
-  const [selectedStateVechile, setSelectedStateVechile] = useState([])
-  const [personName, setPersonName] = useState([])
-  const [mapSearch, setMapSearch] = useState('')
+  const [open, setOpen] = useState(null);
+  const [selectedStateCity, setStateSelectedCity] = useState([]);
+  const [selectedStateVechile, setSelectedStateVechile] = useState([]);
+  const [personName, setPersonName] = useState([]);
+  const [mapSearch, setMapSearch] = useState("");
 
   useEffect(() => {
     if (selectedCity) {
-      setStateSelectedCity(selectedCity)
+      setStateSelectedCity(selectedCity);
     } else {
-      setStateSelectedCity(selectedStateCity)
+      setStateSelectedCity(selectedStateCity);
     }
-  }, [selectedCity])
+  }, [selectedCity]);
 
-  const handleClick = event => {
+  const handleClick = (event) => {
+    setOpen((prev) => !prev);
+  };
 
-    setOpen(prev => !prev)
-  }
-
-
-  const handleCloseFilter = event => {
-    if (event && event?.target?.localName === 'body') {
-      return
+  const handleCloseFilter = (event) => {
+    if (event && event?.target?.localName === "body") {
+      return;
     }
-    setOpen(null)
-  }
+    setOpen(null);
+  };
 
-  const [value, setValue] = useState(0)
+  const [value, setValue] = useState(0);
 
   const handleChangeTab = (event, newValue) => {
-    setValue(newValue)
-  }
+    setValue(newValue);
+  };
 
-  const [anchorEl, setAnchorEl] = useState(null)
-  const [mapSearchType, setMapSearchType] = useState('All')
+  const [anchorEl, setAnchorEl] = useState(null);
+  const [mapSearchType, setMapSearchType] = useState("All");
 
-
-
-  const openSetting = Boolean(anchorEl)
-  const id = openSetting ? 'simple-popper' : undefined
+  const openSetting = Boolean(anchorEl);
+  const id = openSetting ? "simple-popper" : undefined;
 
   const searchSetting = [
-    { name: 'All', selected: true },
-    { name: 'City', selected: false },
-    { name: 'Address', selected: false },
-    { name: 'Zone', selected: false },
-    { name: 'Location', selected: false },
-    { name: 'Vehicle', selected: false },
-    { name: 'Container', selected: false }
-  ]
+    { name: "All", selected: true },
+    { name: "City", selected: false },
+    { name: "Address", selected: false },
+    { name: "Zone", selected: false },
+    { name: "Location", selected: false },
+    { name: "Vehicle", selected: false },
+    { name: "Container", selected: false },
+  ];
 
-  const [checked, setChecked] = useState(false)
+  const [checked, setChecked] = useState(false);
 
   const handleChangeCollapse = () => {
-    setChecked(prev => !prev)
-  }
+    setChecked((prev) => !prev);
+  };
 
-  const [allList, setAllList] = useState([])
+  const [allList, setAllList] = useState([]);
 
-
-  const [filteredList, setFilteredList] = useState([])
-  const [groubByData, setGroubByData] = useState([])
+  const [filteredList, setFilteredList] = useState([]);
+  const [groubByData, setGroubByData] = useState([]);
 
   useEffect(() => {
     if (mapSearch && allList) {
-      const data = allList?.filter(el =>
-        mapSearchType === 'All'
+      const data = allList?.filter((el) =>
+        mapSearchType === "All"
           ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
           : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
           el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
-      )
+      );
 
       var debounce_fun = _.debounce(function () {
-        setFilteredList(data)
-        setGroubByData(groupBy(filteredList, 'type'))
-      }, 2000)
+        setFilteredList(data);
+        setGroubByData(groupBy(filteredList, "type"));
+      }, 2000);
 
-      debounce_fun()
+      debounce_fun();
     }
-  }, [mapSearch, allList])
+  }, [mapSearch, allList]);
 
   // useEffect(() => {
   //   if (!!filteredList.length) {
@@ -1257,140 +1235,128 @@ export const WorkplanFilter = ({
   //   }
   // }, [filteredList])
 
-  const [placeValue, setPlaceValue] = useState(null)
-  const [inputValue, setInputValue] = useState('')
-  const [options, setOptions] = useState([])
-  const loaded = useRef(false)
+  const [placeValue, setPlaceValue] = useState(null);
+  const [inputValue, setInputValue] = useState("");
+  const [options, setOptions] = useState([]);
+  const loaded = useRef(false);
 
-  loaded.current = isLoaded
+  loaded.current = isLoaded;
 
-  const { loading } = useSelector(state => state.mapReducer)
+  const { loading } = useSelector((state) => state.mapReducer);
 
   useEffect(() => {
     //reset input value after filter
     if (!loading) {
-      setPlaceValue(null)
+      setPlaceValue(null);
     }
-  }, [loading])
+  }, [loading]);
 
   const fetch = useMemo(
     () =>
       debounce((request, callback) => {
-        autocompleteService.current.getPlacePredictions(request, callback)
+        autocompleteService.current.getPlacePredictions(request, callback);
       }, 400),
     []
-  )
+  );
 
   useEffect(() => {
-    let active = true
+    let active = true;
     if (!autocompleteService.current && window.google) {
       autocompleteService.current =
-        new window.google.maps.places.AutocompleteService()
+        new window.google.maps.places.AutocompleteService();
     }
     if (!autocompleteService.current) {
-      return undefined
+      return undefined;
     }
 
-    if (mapSearch === '') {
-      setOptions([])
-      return undefined
+    if (mapSearch === "") {
+      setOptions([]);
+      return undefined;
     }
 
     fetch(
-      { input: mapSearch, componentRestrictions: { country: 'IL' } },
-      results => {
+      { input: mapSearch, componentRestrictions: { country: "IL" } },
+      (results) => {
         if (active) {
-          let newOptions = []
-
-
+          let newOptions = [];
 
           if (results) {
-            newOptions = [...newOptions, ...results]
+            newOptions = [...newOptions, ...results];
           }
 
-          setOptions(newOptions)
+          setOptions(newOptions);
         }
       }
-    )
+    );
 
     return () => {
-      active = false
-    }
-  }, [value, mapSearch, fetch])
-
+      active = false;
+    };
+  }, [value, mapSearch, fetch]);
 
   return (
     <ClickAwayListener onClickAway={handleCloseFilter}>
       <Box
-        width={'34px'}
-        height={'34px'}
-        borderRadius={'6.14px'}
+        width={"34px"}
+        height={"34px"}
+        borderRadius={"6.14px"}
         sx={{
-          border: 'none'
+          border: "none",
         }}
-
       >
-        <Box display={'flex'} gap={'5px'} alignItems={'center'}>
-          <Box
-            bgcolor={'grey2.main'}
-            borderRadius={'6.14px'}
-
-          >
+        <Box display={"flex"} gap={"5px"} alignItems={"center"}>
+          <Box bgcolor={"grey2.main"} borderRadius={"6.14px"}>
             <IconButton disableRipple onClick={handleClick}>
-              <img src={workplanFilter} alt={'map'} />
+              <img src={workplanFilter} alt={"map"} />
             </IconButton>
           </Box>
 
-
           <Typography
             onClick={handleClick}
-            whiteSpace={'pre'}
-            variant='body2'
-            color='grey.main'
+            whiteSpace={"pre"}
+            variant="body2"
+            color="grey.main"
           >
             {translate("Workplan")}
           </Typography>
         </Box>
 
         <Drawer
-          anchor={'right'}
+          anchor={"right"}
           open={open}
           onClose={() => handleCloseFilter()}
           onOpen={() => handleClick()}
           ModalProps={{
-            slots: { backdrop: 'div' },
+            slots: { backdrop: "div" },
             slotProps: {
               root: {
                 //override the fixed position + the size of backdrop
                 style: {
-                  position: 'absolute',
-                  top: 'unset',
-                  bottom: 'unset',
-                  left: 'unset',
-                  right: 'unset'
-                }
-              }
-            }
+                  position: "absolute",
+                  top: "unset",
+                  bottom: "unset",
+                  left: "unset",
+                  right: "unset",
+                },
+              },
+            },
           }}
         >
-          <Box width={'585px'} p={2}>
-
+          <Box width={"585px"} p={2}>
             <Box
-              display={'flex'}
-              alignItems={'center'}
-              justifyContent={'space-between'}
+              display={"flex"}
+              alignItems={"center"}
+              justifyContent={"space-between"}
             >
-              <Box
-                display={'flex'}
-                alignItems={'center'}
-                gap={'10px'}
-              >
-                <img src={workplanFilter} alt={'map'} />
+              <Box display={"flex"} alignItems={"center"} gap={"10px"}>
+                <img src={workplanFilter} alt={"map"} />
 
-                <Typography fontSize={'19px'} fontWeight={500}>{translate('Workplan List')}</Typography>
+                <Typography fontSize={"19px"} fontWeight={500}>
+                  {translate("Workplan List")}
+                </Typography>
               </Box>
               <IconButton onClick={handleCloseFilter}>
-                <Close fontSize='small' sx={{ fill: '#000' }} />
+                <Close fontSize="small" sx={{ fill: "#000" }} />
               </IconButton>
             </Box>
 
@@ -1410,20 +1376,18 @@ export const WorkplanFilter = ({
         </Drawer>
       </Box>
     </ClickAwayListener>
-  )
-}
+  );
+};
 export const TruckWeight = ({
   setTruckWeightList,
   truckWeightList,
   isLoaded,
-  setActiveMapTab, activeMapTab,
-  setZoom
+  setActiveMapTab,
+  activeMapTab,
+  setZoom,
 }) => {
-  const dispatch = useDispatch()
-  const {
-    selectedCity,
-    containers
-  } = useSelector(state => state.mapReducer)
+  const dispatch = useDispatch();
+  const { selectedCity, containers } = useSelector((state) => state.mapReducer);
 
   // useEffect(() => {
   //   if (!!containers.length) {
@@ -1435,87 +1399,83 @@ export const TruckWeight = ({
   //   dispatch(onFetchTruckWeight())
   // }, [containers])
 
-  const [open, setOpen] = useState(null)
-  const [selectedStateCity, setStateSelectedCity] = useState([])
-  const [selectedStateVechile, setSelectedStateVechile] = useState([])
-  const [personName, setPersonName] = useState([])
-  const [mapSearch, setMapSearch] = useState('')
+  const [open, setOpen] = useState(null);
+  const [selectedStateCity, setStateSelectedCity] = useState([]);
+  const [selectedStateVechile, setSelectedStateVechile] = useState([]);
+  const [personName, setPersonName] = useState([]);
+  const [mapSearch, setMapSearch] = useState("");
 
   useEffect(() => {
     if (selectedCity) {
-      setStateSelectedCity(selectedCity)
+      setStateSelectedCity(selectedCity);
     } else {
-      setStateSelectedCity(selectedStateCity)
+      setStateSelectedCity(selectedStateCity);
     }
-  }, [selectedCity])
+  }, [selectedCity]);
 
-  const handleClick = event => {
-    setActiveMapTab(!open ? 'truck' : null)
+  const handleClick = (event) => {
+    setActiveMapTab(!open ? "truck" : null);
 
-    setOpen(prev => !prev)
-  }
+    setOpen((prev) => !prev);
+  };
 
-
-  const handleCloseFilter = event => {
-    if (event && event?.target?.localName === 'body') {
-      return
+  const handleCloseFilter = (event) => {
+    if (event && event?.target?.localName === "body") {
+      return;
     }
-    setOpen(null)
-  }
+    setOpen(null);
+  };
 
-  const [value, setValue] = useState(0)
+  const [value, setValue] = useState(0);
 
   const handleChangeTab = (event, newValue) => {
-    setValue(newValue)
-  }
+    setValue(newValue);
+  };
 
-  const [anchorEl, setAnchorEl] = useState(null)
-  const [mapSearchType, setMapSearchType] = useState('All')
+  const [anchorEl, setAnchorEl] = useState(null);
+  const [mapSearchType, setMapSearchType] = useState("All");
 
-
-
-  const openSetting = Boolean(anchorEl)
-  const id = openSetting ? 'simple-popper' : undefined
+  const openSetting = Boolean(anchorEl);
+  const id = openSetting ? "simple-popper" : undefined;
 
   const searchSetting = [
-    { name: 'All', selected: true },
-    { name: 'City', selected: false },
-    { name: 'Address', selected: false },
-    { name: 'Zone', selected: false },
-    { name: 'Location', selected: false },
-    { name: 'Vehicle', selected: false },
-    { name: 'Container', selected: false }
-  ]
+    { name: "All", selected: true },
+    { name: "City", selected: false },
+    { name: "Address", selected: false },
+    { name: "Zone", selected: false },
+    { name: "Location", selected: false },
+    { name: "Vehicle", selected: false },
+    { name: "Container", selected: false },
+  ];
 
-  const [checked, setChecked] = useState(false)
+  const [checked, setChecked] = useState(false);
 
   const handleChangeCollapse = () => {
-    setChecked(prev => !prev)
-  }
+    setChecked((prev) => !prev);
+  };
 
-  const [allList, setAllList] = useState([])
+  const [allList, setAllList] = useState([]);
 
-
-  const [filteredList, setFilteredList] = useState([])
-  const [groubByData, setGroubByData] = useState([])
+  const [filteredList, setFilteredList] = useState([]);
+  const [groubByData, setGroubByData] = useState([]);
 
   useEffect(() => {
     if (mapSearch && allList) {
-      const data = allList?.filter(el =>
-        mapSearchType === 'All'
+      const data = allList?.filter((el) =>
+        mapSearchType === "All"
           ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
           : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
           el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
-      )
+      );
 
       var debounce_fun = _.debounce(function () {
-        setFilteredList(data)
-        setGroubByData(groupBy(filteredList, 'type'))
-      }, 2000)
+        setFilteredList(data);
+        setGroubByData(groupBy(filteredList, "type"));
+      }, 2000);
 
-      debounce_fun()
+      debounce_fun();
     }
-  }, [mapSearch, allList])
+  }, [mapSearch, allList]);
 
   // useEffect(() => {
   //   if (!!filteredList.length) {
@@ -1527,143 +1487,138 @@ export const TruckWeight = ({
   //   }
   // }, [filteredList])
 
-  const [placeValue, setPlaceValue] = useState(null)
-  const [inputValue, setInputValue] = useState('')
-  const [options, setOptions] = useState([])
-  const loaded = useRef(false)
+  const [placeValue, setPlaceValue] = useState(null);
+  const [inputValue, setInputValue] = useState("");
+  const [options, setOptions] = useState([]);
+  const loaded = useRef(false);
 
-  loaded.current = isLoaded
+  loaded.current = isLoaded;
 
-  const { loading } = useSelector(state => state.mapReducer)
+  const { loading } = useSelector((state) => state.mapReducer);
 
   useEffect(() => {
     //reset input value after filter
     if (!loading) {
-      setPlaceValue(null)
+      setPlaceValue(null);
     }
-  }, [loading])
+  }, [loading]);
 
   const fetch = useMemo(
     () =>
       debounce((request, callback) => {
-        autocompleteService.current.getPlacePredictions(request, callback)
+        autocompleteService.current.getPlacePredictions(request, callback);
       }, 400),
     []
-  )
+  );
 
   useEffect(() => {
-    let active = true
+    let active = true;
     if (!autocompleteService.current && window.google) {
       autocompleteService.current =
-        new window.google.maps.places.AutocompleteService()
+        new window.google.maps.places.AutocompleteService();
     }
     if (!autocompleteService.current) {
-      return undefined
+      return undefined;
     }
 
-    if (mapSearch === '') {
-      setOptions(value ? [value] : [])
-      return undefined
+    if (mapSearch === "") {
+      setOptions(value ? [value] : []);
+      return undefined;
     }
 
     fetch(
-      { input: mapSearch, componentRestrictions: { country: 'IL' } },
-      results => {
+      { input: mapSearch, componentRestrictions: { country: "IL" } },
+      (results) => {
         if (active) {
-          let newOptions = []
+          let newOptions = [];
 
           if (value) {
-            newOptions = [value]
+            newOptions = [value];
           }
 
           if (results) {
-            newOptions = [...newOptions, ...results]
+            newOptions = [...newOptions, ...results];
           }
 
-          setOptions(newOptions)
+          setOptions(newOptions);
         }
       }
-    )
+    );
 
     return () => {
-      active = false
-    }
-  }, [value, mapSearch, fetch])
-
+      active = false;
+    };
+  }, [value, mapSearch, fetch]);
 
   return (
     <ClickAwayListener onClickAway={handleCloseFilter}>
       <Box
-        width={'34px'}
-        height={'34px'}
-        borderRadius={'6.14px'}
+        width={"34px"}
+        height={"34px"}
+        borderRadius={"6.14px"}
         sx={{
-          border: 'none'
+          border: "none",
         }}
-
       >
-        <Box display={'flex'} gap={'5px'} alignItems={'center'}>
-          <Box
-            bgcolor={'grey2.main'}
-            borderRadius={'6.14px'}
-
-          >
+        <Box display={"flex"} gap={"5px"} alignItems={"center"}>
+          <Box bgcolor={"grey2.main"} borderRadius={"6.14px"}>
             <IconButton disableRipple onClick={handleClick}>
-              <img src={dumpTruck} alt={'map'} />
+              <img src={dumpTruck} alt={"map"} />
             </IconButton>
           </Box>
 
-
           <Typography
             onClick={handleClick}
-            whiteSpace={'pre'}
-            variant='body2'
-            color='grey.main'
+            whiteSpace={"pre"}
+            variant="body2"
+            color="grey.main"
           >
             {translate("Truck Weight")}
           </Typography>
         </Box>
 
         <Drawer
-          anchor={'right'}
+          anchor={"right"}
           open={open}
           onClose={() => handleCloseFilter()}
           onOpen={() => handleClick()}
           ModalProps={{
-            slots: { backdrop: 'div' },
+            slots: { backdrop: "div" },
             slotProps: {
               root: {
                 //override the fixed position + the size of backdrop
                 style: {
-                  position: 'absolute',
-                  top: 'unset',
-                  bottom: 'unset',
-                  left: 'unset',
-                  right: 'unset'
-                }
-              }
-            }
+                  position: "absolute",
+                  top: "unset",
+                  bottom: "unset",
+                  left: "unset",
+                  right: "unset",
+                },
+              },
+            },
           }}
         >
-          <Box width={'585px'} p={2}>
+          <Box width={"585px"} p={2}>
             <Box
-              display={'flex'}
-              alignItems={'center'}
-              justifyContent={'space-between'}
+              display={"flex"}
+              alignItems={"center"}
+              justifyContent={"space-between"}
             >
               <Box
-                display={'flex'}
-                alignItems={'center'}
-                gap={'10px'}
-                p={'10px 0'}
+                display={"flex"}
+                alignItems={"center"}
+                gap={"10px"}
+                p={"10px 0"}
               >
-                <img src={dumpTruck} alt={'map'} />
+                <img src={dumpTruck} alt={"map"} />
 
-
-                <Typography fontSize={'19px'} fontWeight={500}>   {translate("Truck Weight")}</Typography>
+                <Typography fontSize={"19px"} fontWeight={500}>
+                  {" "}
+                  {translate("Truck Weight")}
+                </Typography>
               </Box>
               <IconButton onClick={handleCloseFilter}>
-                <Close fontSize='small' sx={{ fill: '#000' }} />
+                <Close fontSize="small" sx={{ fill: "#000" }} />
               </IconButton>
             </Box>
 
@@ -1680,21 +1635,21 @@ export const TruckWeight = ({
         </Drawer>
       </Box>
     </ClickAwayListener>
-  )
-}
+  );
+};
 
 function TabPanel(props) {
-  const { children, value, index, ...other } = props
+  const { children, value, index, ...other } = props;
 
   return (
     <div
-      role='tabpanel'
+      role="tabpanel"
       hidden={value !== index}
       id={`simple-tabpanel-${index}`}
       aria-labelledby={`simple-tab-${index}`}
       {...other}
     >
-      {value === index && <Box sx={{ p: '4px' }}>{children}</Box>}
+      {value === index && <Box sx={{ p: "4px" }}>{children}</Box>}
     </div>
-  )
+  );
 }

@@ -343,7 +343,7 @@ export const VehicleCollapse = ({ name, expanded, expandedValue, handleChange, d
             sx={{ maxWidth: "160px", mr: '10px' }}
 
             variant="outlined"
-            placeholder="Search"
+            placeholder={translate("Search")}
             InputProps={{
               startAdornment: <InputAdornment position="start"><Search /></InputAdornment>,
               style: {

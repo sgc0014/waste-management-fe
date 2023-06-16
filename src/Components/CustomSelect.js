@@ -63,9 +63,8 @@ export function CustomSelect({
         <Box display={"flex"} alignItems={"center"}>
           <Typography sx={{ color: "black" }} fontSize={"14px"}>
             {translate(title) ?? translate("City")}{" "}
-            <span style={{ fontSize: "12px" }}>{`(${
-              selected ? selected?.length : "0"
-            } ${translate("Selected")}`}</span>
+            <span style={{ fontSize: "12px" }}>{`(${selected ? selected?.length : "0"
+              } ${translate("Selected")}`}</span>
           </Typography>
           {typeOptions && (
             <AddMoreTypes
@@ -113,13 +112,13 @@ export function CustomSelect({
                     padding: "3px 10px",
                   }}
                 >
-                  <Tooltip title={head}>
+                  <Tooltip title={translate(head)}>
                     <Box>
                       <Typography
                         fontSize={"small"}
                         sx={{ color: (theme) => theme.palette.grey4.main }}
                       >
-                        {head?.slice(0, 4)}
+                        {translate(head)?.slice(0, 4)}
                         {head.length > 4 ? "..." : ""}
                       </Typography>
                     </Box>
@@ -215,9 +214,9 @@ const AddMore = ({
     } else {
       setSelectedOptions(
         options &&
-          options.map((el) => {
-            return nestedOptions ? el?.value : el;
-          })
+        options.map((el) => {
+          return nestedOptions ? el?.value : el;
+        })
       );
     }
   };
@@ -279,8 +278,8 @@ const AddMore = ({
             <Box padding={"5px 0 10px 0"}>
               <Button onClick={handleSelectDeselect}>
                 {selectedOptions.length === options.length
-                  ? "Deselect all"
-                  : "Select all"}
+                  ? translate("DESELECT ALL")
+                  : translate("SELECT ALL")}
               </Button>
             </Box>
 
@@ -330,7 +329,7 @@ const AddMore = ({
                     }
                     label={
                       <CheckboxLabel>
-                        {nestedOptions ? head?.name : head}
+                        {nestedOptions ? translate(head?.name) : head}
                       </CheckboxLabel>
                     }
                   />
@@ -412,9 +411,9 @@ const AddMoreTypes = ({
     } else {
       setSelectedOptions(
         options &&
-          options.map((el) => {
-            return nestedOptions ? el?.value : el;
-          })
+        options.map((el) => {
+          return nestedOptions ? el?.value : el;
+        })
       );
     }
   };
@@ -476,8 +475,8 @@ const AddMoreTypes = ({
             <Box padding={"5px 0 10px 0"}>
               <Button onClick={handleSelectDeselect}>
                 {selectedOptions.length === options.length
-                  ? "Deselect all"
-                  : "Select all"}
+                  ? translate("DESELECT ALL")
+                  : translate("SELECT ALL")}
               </Button>
             </Box>
 

@@ -132,7 +132,7 @@ function ObjectsTypes() {
                   <div className="table-top-left">
                     <Form.Group className="search-box" controlId="">
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" />
+                      <Form.Control type="search" placeholder={translate("Search")} />
                     </Form.Group>
                     <Button variant="" className="btn btn-filter btn">
                       <HiFilter /> Filter

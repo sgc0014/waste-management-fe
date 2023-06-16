@@ -52,7 +52,7 @@ function Header({
     >
       <Grid container item xs={1} sx={{ mt: '10px' }}>
         <Typography level="h2" fontSize="md" sx={{ mb: '0', pl: '8px' }}>
-          Showing:
+          {translate('Showing')}:
         </Typography>
       </Grid>
       <Grid container item xs={8} sx={{ mt: '14px' }}>

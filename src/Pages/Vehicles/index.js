@@ -340,10 +340,10 @@ function Vehicles() {
       licence_plate: LicensePlate,
       vehicle_identification_number: VehicleIdentiNumber,
       sensor_weight_id: sensorWeightID,
-      status: VehicleStatus,
-      schedule_name: ScheduleName,
-      selected_schedule: SelectedSchedule.length ? SelectedSchedule : null,
-      schedule: scheduleData,
+      // status: VehicleStatus,
+      // schedule_name: ScheduleName,
+      // selected_schedule: SelectedSchedule.length ? SelectedSchedule : null,
+      schedule: {},
       vehicle_type: VehicleType,
       link_city: tempCities,
       customer: tempCustomers,
@@ -355,7 +355,7 @@ function Vehicles() {
       drivers: tempDriver,
       hourly_cost: hourlyCost,
       currency: currency,
-      gps_id:gps_id
+      gps_id: gps_id
     };
     if (validateStatus) {
       dispatch(AddVehicle(vehicleData));
@@ -692,10 +692,10 @@ function Vehicles() {
       licence_plate: LicensePlate,
       vehicle_identification_number: VehicleIdentiNumber,
       sensor_weight_id: sensorWeightID,
-      status: VehicleStatus,
-      schedule_name: ScheduleName,
-      selected_schedule: SelectedSchedule,
-      schedule: scheduleData,
+      // status: VehicleStatus,
+      // schedule_name: ScheduleName,
+      // selected_schedule: SelectedSchedule,
+      schedule: {},
       vehicle_type: VehicleType,
       link_city: tempCities,
       customer: tempCustomers,
@@ -707,7 +707,7 @@ function Vehicles() {
       hourly_cost: hourlyCost,
       drivers: selectedDriversId,
       currency: currency,
-      gps_id:gps_id
+      gps_id: gps_id
 
     };
     validateStatus && dispatch(updateVehicle(vehicleData, ActionId));
