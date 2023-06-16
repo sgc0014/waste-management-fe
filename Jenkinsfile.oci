@@ -38,7 +38,7 @@ pipeline {
                         /kaniko/executor version
                         echo `pwd`
                         ls -la
-                        /kaniko/executor --context="." --dockerfile="Dockerfile" --destination="projaixdev/waste-mgmt-fe:latest" --cache="true" --cache-dir="./cache"
+                        /kaniko/executor --context="." --dockerfile="Dockerfile" --destination="projaixdev/waste-mgmt-fe:${BUILD_ID}" --cache="true" --cache-dir="./cache"
                     '''
                 }
             }

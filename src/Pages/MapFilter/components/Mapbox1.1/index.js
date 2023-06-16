@@ -179,11 +179,14 @@ const ContainerMarker = (props) => {
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
   // const color = data?.FULL_ALARM === 1 ? "#EF0C1A" : data?.VOLUME_EMPTY === 1 ? "#41C76D" : "#FFC530"
   const color =
-    data?.FULL_ALARM === 1
-      ? "#EF0C1A"
-      : data?.ACTUAL_VOLUME <= data?.EMPTY_ALARM_THRESHOLD
-        ? "#41C76D"
-        : "#FFC530";
+    data?.is_online === false ?
+      "#808080"
+      :
+      data?.FULL_ALARM === 1
+        ? "#EF0C1A"
+        : data?.ACTUAL_VOLUME <= data?.EMPTY_ALARM_THRESHOLD
+          ? "#41C76D"
+          : "#FFC530";
 
   console.log("data", data);
 
@@ -1711,7 +1714,7 @@ export default function Index() {
         searchMode: "country",
         searchPolygon: null,
         searchType: 'All',
-        containerPageData:false
+        containerPageData: false
       })
     );
     dispatch(filterDestinationStart());
