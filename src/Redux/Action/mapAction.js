@@ -379,7 +379,10 @@ export const filterStart = (address, name) => async (dispatch, getState) => {
     const finalCity = !!filterState?.destinations.length
       ? filterState?.destinations.reduce((f, s) => `${f}','${s}`)
       : undefined;
-
+    const finalVehicle = !!filterState?.vechiles.length
+      ? filterState?.vechiles.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+    console.log('name', name, 'address', address, 'finalCity', finalCity)
     const cityQuery = address ? address?.name ? "'" + address?.name + "'" : undefined : name ? "'" + name + "'" : "'" + finalCity + "'"
     const [vechileList] = await Promise.all([
 
@@ -392,7 +395,8 @@ export const filterStart = (address, name) => async (dispatch, getState) => {
           lat: !cityQuery ? address?.lat : undefined,
           lng: !cityQuery ? address?.lng : undefined,
           distance: !cityQuery ? 1000 : undefined,
-
+          plate_id: finalVehicle ? "'" + finalVehicle + "'"
+            : undefined
 
 
         }
@@ -811,8 +815,11 @@ export const getDataFromClickedContainer = (data) => {
 export const onFetchTruckWeight = (city = undefined, page = 0, page_size = 10, type, search = '') => async (dispatch, getState) => {
   try {
     const workplanState = getState().workplanReducer;
-    const { truckWeightPageData: pageData, truckDetails } = getState().mapReducer;
+    const { truckWeightPageData: pageData, vechiles } = getState().mapReducer;
 
+    const finalVehicle = !!vechiles.length
+      ? vechiles.reduce((f, s) => `${f}','${s}`)
+      : undefined;
 
     dispatch(fetchTruckWeightStart());
     console.log('type', type, type === 'All' || !pageData, pageData)
@@ -823,6 +830,8 @@ export const onFetchTruckWeight = (city = undefined, page = 0, page_size = 10, t
       axios.get(`/api/truck_weight/list_truck_weight_data`, {
         params: {
           ...filterQueryForDjango(getState, page = 0, page_size = 999999, type, search = ''),
+          plate_id: finalVehicle ? "'" + finalVehicle + "'"
+            : undefined
 
         }
       })
@@ -866,8 +875,10 @@ export const fetchTruckWeightSuccess = (data, weightSensorList) => ({
 
 export const onFetchTruckWeighDetailtList = (city = undefined, page = 0, page_size = 10, type, search = '') => async (dispatch, getState) => {
   try {
-    const workplanState = getState().workplanReducer;
-    const { truckWeightPageData: pageData, truckDetails, selectedTruckWeight } = getState().mapReducer;
+
+    const { truckWeightPageData: pageData, truckDetails, selectedTruckWeight, vechiles } = getState().mapReducer;
+
+
 
     dispatch(fetchTruckWeighDetailListtStart())
 
@@ -875,7 +886,8 @@ export const onFetchTruckWeighDetailtList = (city = undefined, page = 0, page_si
       params: {
 
         date: moment(selectedTruckWeight?.TRUCK_UPDATE_TIME).format('YYYY-MM-DD'),
-        vehicle_device_id: selectedTruckWeight?.SENSOR_WEIGHT_ID ?? '350317178670695'
+        vehicle_device_id: selectedTruckWeight?.SENSOR_WEIGHT_ID ?? '350317178670695',
+
       }
     })
 

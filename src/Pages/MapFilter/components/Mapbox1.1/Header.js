@@ -215,12 +215,12 @@ function Header({
             </Tooltip>
           </Grid>
           <Grid item xs={3}>
-            <Tooltip title={selectedVechile.join(',')}>
+            <Tooltip title={!!vechilesList.length ? vechilesList.map(el => el?.PLATE_ID).join(', ') : []}>
               <Typography variant='body2' color='grey.main'>
                 {translate("Vehicles")}
                 <Typography color={'grey3.main'} component={'span'}>
                   {' '}
-                  {singleVehicleMode ? singleVehicleMode : ''}
+                  {!!vechilesList.length ? vechilesList.length : ''}
 
                   {'|'}
                 </Typography>
@@ -229,15 +229,19 @@ function Header({
           </Grid>
         </Grid>
         <Grid item xs={4}>
-          {selectedDate?.dateFrom && selectedDate?.dateTo && (
+          {selectedDate?.dateFrom && (
             <Typography variant='body2' color='text.secondary'>
-              {translate("Date")}  {moment(selectedDate?.dateFrom).format('D MMM YYYY')}
+              {translate("Date")}: {' '}
+              {selectedDate?.dateFrom && selectedDate?.dateTo ? `${moment(selectedDate?.dateFrom).format('D MMM YYYY')}` + "-" +
+                `${moment(selectedDate?.dateTo).format('D MMM YYYY')}`
+                :
+                selectedDate?.dateFrom ? `${moment(selectedDate?.dateFrom).format('D MMM YYYY')}` : ''}
             </Typography>
           )}
         </Grid>
 
       </Grid>
-    </Grid>
+    </Grid >
   )
 }
 
