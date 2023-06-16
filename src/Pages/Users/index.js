@@ -339,7 +339,7 @@ const Users = () => {
                           <BiSearch />
                           <Form.Control
                             type="search"
-                            placeholder="Search"
+                            placeholder={translate("Search")}
                             onChange={(e) => {
                               applyFilter(e.target.value);
                             }}

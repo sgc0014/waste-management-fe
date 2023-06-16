@@ -265,7 +265,7 @@ const ContainerMarker = (props) => {
                     setSelectedWorkplan(value);
                   }}
                   renderInput={(params) => (
-                    <TextField {...params} placeholder="Search" size="small" />
+                    <TextField {...params} placeholder={translate("Search")} size="small" />
                   )}
                 />
                 <Box mt={"10px"}>

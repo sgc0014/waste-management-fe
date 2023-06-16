@@ -337,7 +337,7 @@ export const VehicleCollapse = ({ filterType, listType = 'vehicle', name, expand
             onChange={(e) => setSearch(e.target
               .value)}
             variant="outlined"
-            placeholder="Search"
+            placeholder={translate("Search")}
             InputProps={{
               startAdornment: <InputAdornment position="start"><Search /></InputAdornment>,
               style: {

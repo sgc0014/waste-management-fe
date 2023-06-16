@@ -2418,7 +2418,7 @@ function Cities() {
                                               <BiSearch />
                                               <Form.Control
                                                 type="search"
-                                                placeholder="Search"
+                                                placeholder={translate("Search")}
                                               />
                                             </Form.Group>
                                             <Button

@@ -9,6 +9,7 @@ import { useDispatch } from 'react-redux';
 import onlineDump from '../assets/images/onlineDump.svg';
 import offlineDump from '../assets/images/offlineDump.svg';
 import { setAllFilter } from '@/Redux/Action/mapAction';
+import { translate } from '@/helpers/common';
 
 
 
@@ -32,23 +33,23 @@ function SimpleDialog(props) {
                 <TableRow>
                   <TableCell sortDirection={'asc'}>
                     <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
-                      Truck Weight ID
+               {translate("Truck Weight ID")}     
                     </Typography>
                   </TableCell>
 
                   <TableCell align="left">
                     <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
-                      Net
+            {translate("Net")}         
                     </Typography>
                   </TableCell>
                   <TableCell align="left">
                     <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
-                      Gross
+              {translate("Gross")}   
                     </Typography>
                   </TableCell>
                   <TableCell align="left">
                     <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
-                      Update time
+                {translate("Update time")}      
                     </Typography>
                   </TableCell>
                 </TableRow>
