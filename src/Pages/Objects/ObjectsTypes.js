@@ -22,6 +22,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomPagination from "../../CustomPagination";
+import { translate } from "@/helpers/common";
 
 let PageSize = 10;
 function ObjectsTypes() {

@@ -4,6 +4,7 @@ import { MdOutlineAdd } from "react-icons/md";
 import { BiSearch } from "react-icons/bi";
 import Header from "../../Components/Header";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import { translate } from "@/helpers/common";
 
 const Places = () => {
   return (
