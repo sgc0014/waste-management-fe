@@ -544,6 +544,7 @@ function Vehicles() {
 
   const setSingleVehicleDetails = (singleVehicle) => {
     if (singleVehicle) {
+      console.log('singleVehicle', singleVehicle, Drivers)
       setVehicleType(singleVehicle?.vehicle_type?.id);
       setVehicleZone(singleVehicle?.link_zone);
       setVehicleLocation(singleVehicle?.link_location);
@@ -560,13 +561,13 @@ function Vehicles() {
       setScheduleName(singleVehicle.schedule_name);
       setHourlyCost(singleVehicle.hourly_cost);
       setCurrency(singleVehicle?.currency);
-      const selectedDriver = []
-      Drivers?.forEach(item => {
-        if (singleVehicle?.drivers?.includes(item?.id)) {
-          selectedDriver.push(item)
-        }
-      })
-      setVehicleDriver(selectedDriver)
+      // const selectedDriver = []
+      // Drivers?.forEach(item => {
+      //   if (singleVehicle?.drivers?.filter(data => data?.id === item?.id)) {
+      //     selectedDriver.push(item)
+      //   }
+      // })
+      setVehicleDriver(singleVehicle?.drivers)
       vehicleSchedule.forEach((item) => {
         if (item && item.id === singleVehicle?.schedule_id) {
           setSelectedSchedule(item?.id);
@@ -881,6 +882,7 @@ function Vehicles() {
     }
     return false;
   };
+  { console.log('VehicleDriver', VehicleDriver) }
 
   return (
     <LayoutContainer>
