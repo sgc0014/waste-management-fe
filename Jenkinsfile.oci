@@ -60,13 +60,13 @@ pipeline {
         }
 
         stage ('Build and Push image') {
-            steps { 
+            steps {
                 container('kaniko') {
                     sh '''
                         /kaniko/executor version
                         echo `pwd`
                         ls -la
-                        /kaniko/executor --context="." --dockerfile="Dockerfile.'${env.BRANCH_NAME}'" --destination="projaixdev/waste-mgmt-fe:'${env.GIT_COMMIT}'" --cache="true" --cache-dir="./cache"
+                        /kaniko/executor --context="." --dockerfile="Dockerfile.${env.BRANCH_NAME}" --destination="projaixdev/waste-mgmt-fe:${env.GIT_COMMIT}" --cache="true" --cache-dir="./cache"
                     '''
                 }
             }
