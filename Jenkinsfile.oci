@@ -1,45 +1,44 @@
 pipeline {
     agent {
-    kubernetes {
-      yaml '''
-        apiVersion: v1
-        kind: Pod
-        spec:
-            containers:
-            - name: kaniko
-              image: gcr.io/kaniko-project/executor:debug
-              command:
-              - sleep
-              args:
-              - 9999999
-              volumeMounts:
-              - name: docker-config
-                mountPath: /kaniko/.docker/
-            volumes:
-              - name: docker-config
-                secret:
-                  secretName: kaniko-docker-config-secret
-    '''
+        kubernetes {
+          yaml '''
+            apiVersion: v1
+            kind: Pod
+            spec:
+                containers:
+                - name: kaniko
+                  image: gcr.io/kaniko-project/executor:debug
+                  command:
+                  - sleep
+                  args:
+                  - 9999999
+                  volumeMounts:
+                  - name: docker-config
+                    mountPath: /kaniko/.docker/
+                volumes:
+                  - name: docker-config
+                    secret:
+                      secretName: kaniko-docker-config-secret
+        '''
+        }
     }
-  }
+
     stages {
-        stage('Clone Git Repository') {
+        
+        stage ('Build and Push image') {
             steps {
                 container('kaniko') {
-                    git branch: 'PRE-QA', url: 'https://github.com/ProjAIX/waste-mgmt-fe', credentialsId: 'projaixgit'
-                }
-            }
-        }
-
-        stage ('Build and Push image') {
-            steps { 
-                container('kaniko') {
-                    sh '''
-                        /kaniko/executor version
-                        echo `pwd`
-                        ls -la
-                        /kaniko/executor --context="." --dockerfile="Dockerfile" --destination="projaixdev/waste-mgmt-fe:${BUILD_ID}" --cache="true" --cache-dir="./cache"
-                    '''
+                    script {
+                        def branchName = env.BRANCH_NAME
+                        def commitHash = env.GIT_COMMIT
+                        
+                        sh """
+                            /kaniko/executor version
+                            echo `pwd`
+                            ls -la
+                            /kaniko/executor --context="." --dockerfile="Dockerfile.${branchName}" --destination="projaixdev/waste-mgmt-fe:${commitHash}" --cache="true" --cache-dir="./cache"
+                        """
+                    }
                 }
             }
         }
