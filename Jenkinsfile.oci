@@ -22,43 +22,9 @@ pipeline {
         '''
         }
     }
-    environment {
-        CUSTOM_COMMIT_HASH = ""
-    }
 
     stages {
         
-        /*stage('Clone Git Repository') {
-            steps {
-                //container('kaniko') {
-                    //git branch: '${env.BRANCH_NAME}', url: 'https://github.com/ProjAIX/waste-mgmt-fe', credentialsId: 'projaixgit'
-                    //checkout([$class: 'GitSCM', branches: [[name: env.BRANCH_NAME]], userRemoteConfigs: [[url: 'https://github.com/ProjAIX/waste-mgmt-fe']]])
-                //}
-                checkout([$class: 'GitSCM', branches: [[name: env.BRANCH_NAME]],
-                    userRemoteConfigs: [[url: 'https://github.com/ProjAIX/waste-mgmt-fe']],
-                    credentialsId: 'projaixgit-PAT-secrettext'
-                ])
-            }
-        }
-        
-        
-        stage('Checkout') {
-            steps {
-                checkout([$class: 'GitSCM', branches: [[name: env.BRANCH_NAME]], userRemoteConfigs: [[url: 'https://github.com/ProjAIX/waste-mgmt-fe']], credentialsId: 'projaixgit-PAT-secrettext'])
-            }
-        }
-
-        stage('Retrieve Git Commit') {
-          steps {
-            script {
-              CUSTOM_COMMIT_HASH = sh(
-                returnStdout: true,
-                script: 'git rev-parse --short HEAD'
-              ).trim()
-            }
-          }
-        }*/
-
         stage ('Build and Push image') {
             steps {
                 container('kaniko') {
