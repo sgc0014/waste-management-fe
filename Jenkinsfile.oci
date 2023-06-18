@@ -1,34 +1,49 @@
 pipeline {
     agent {
-    kubernetes {
-      yaml '''
-        apiVersion: v1
-        kind: Pod
-        spec:
-            containers:
-            - name: kaniko
-              image: gcr.io/kaniko-project/executor:debug
-              command:
-              - sleep
-              args:
-              - 9999999
-              volumeMounts:
-              - name: docker-config
-                mountPath: /kaniko/.docker/
-            volumes:
-              - name: docker-config
-                secret:
-                  secretName: kaniko-docker-config-secret
-    '''
+        kubernetes {
+          yaml '''
+            apiVersion: v1
+            kind: Pod
+            spec:
+                containers:
+                - name: kaniko
+                  image: gcr.io/kaniko-project/executor:debug
+                  command:
+                  - sleep
+                  args:
+                  - 9999999
+                  volumeMounts:
+                  - name: docker-config
+                    mountPath: /kaniko/.docker/
+                volumes:
+                  - name: docker-config
+                    secret:
+                      secretName: kaniko-docker-config-secret
+        '''
+        }
     }
-  }
+    environment {
+        CUSTOM_COMMIT_HASH = ""
+    }
+
     stages {
         stage('Clone Git Repository') {
             steps {
                 container('kaniko') {
-                    git branch: 'PRE-QA', url: 'https://github.com/ProjAIX/waste-mgmt-fe', credentialsId: 'projaixgit'
+                    git branch: ${GIT_BRANCH}, url: 'https://github.com/ProjAIX/waste-mgmt-fe', credentialsId: 'projaixgit'
                 }
             }
+        }
+
+        stage('Retrieve Git Commit') {
+          steps {
+            script {
+              CUSTOM_COMMIT_HASH = sh(
+                returnStdout: true,
+                script: 'git rev-parse --short HEAD'
+              ).trim()
+            }
+          }
         }
 
         stage ('Build and Push image') {
@@ -38,7 +53,7 @@ pipeline {
                         /kaniko/executor version
                         echo `pwd`
                         ls -la
-                        /kaniko/executor --context="." --dockerfile="Dockerfile" --destination="projaixdev/waste-mgmt-fe:${BUILD_ID}" --cache="true" --cache-dir="./cache"
+                        /kaniko/executor --context="." --dockerfile="Dockerfile" --destination="projaixdev/waste-mgmt-fe:${CUSTOM_COMMIT_HASH}" --cache="true" --cache-dir="./cache"
                     '''
                 }
             }
