@@ -28,7 +28,7 @@ pipeline {
 
     stages {
         
-        stage('Clone Git Repository') {
+        /*stage('Clone Git Repository') {
             steps {
                 //container('kaniko') {
                     //git branch: '${env.BRANCH_NAME}', url: 'https://github.com/ProjAIX/waste-mgmt-fe', credentialsId: 'projaixgit'
@@ -41,7 +41,7 @@ pipeline {
             }
         }
         
-        /*
+        
         stage('Checkout') {
             steps {
                 checkout([$class: 'GitSCM', branches: [[name: env.BRANCH_NAME]], userRemoteConfigs: [[url: 'https://github.com/ProjAIX/waste-mgmt-fe']], credentialsId: 'projaixgit-PAT-secrettext'])
@@ -66,7 +66,7 @@ pipeline {
                         /kaniko/executor version
                         echo `pwd`
                         ls -la
-                        /kaniko/executor --context="." --dockerfile="Dockerfile" --destination="projaixdev/waste-mgmt-fe:${CUSTOM_COMMIT_HASH}" --cache="true" --cache-dir="./cache"
+                        /kaniko/executor --context="." --dockerfile="Dockerfile.${env.BRANCH_NAME}" --destination="projaixdev/waste-mgmt-fe:${env.GIT_COMMIT}" --cache="true" --cache-dir="./cache"
                     '''
                 }
             }
