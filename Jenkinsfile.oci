@@ -30,7 +30,7 @@ pipeline {
         stage('Clone Git Repository') {
             steps {
                 container('kaniko') {
-                    git branch: '${GIT_BRANCH}', url: 'https://github.com/ProjAIX/waste-mgmt-fe', credentialsId: 'projaixgit'
+                    git branch: '${env.BRANCH_NAME}', url: 'https://github.com/ProjAIX/waste-mgmt-fe', credentialsId: 'projaixgit'
                 }
             }
         }
