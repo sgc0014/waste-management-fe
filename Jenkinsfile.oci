@@ -30,11 +30,14 @@ pipeline {
         
         stage('Clone Git Repository') {
             steps {
-                container('kaniko') {
+                //container('kaniko') {
                     //git branch: '${env.BRANCH_NAME}', url: 'https://github.com/ProjAIX/waste-mgmt-fe', credentialsId: 'projaixgit'
-                    checkout([$class: 'GitSCM', branches: [[name: env.BRANCH_NAME]], userRemoteConfigs: [[url: 'https://github.com/ProjAIX/waste-mgmt-fe']]])
-
-                }
+                    //checkout([$class: 'GitSCM', branches: [[name: env.BRANCH_NAME]], userRemoteConfigs: [[url: 'https://github.com/ProjAIX/waste-mgmt-fe']]])
+                //}
+                checkout([$class: 'GitSCM', branches: [[name: env.BRANCH_NAME]],
+                    userRemoteConfigs: [[url: 'https://github.com/ProjAIX/waste-mgmt-fe']],
+                    credentialsId: 'projaixgit-PAT-secrettext'
+                ])
             }
         }
         
