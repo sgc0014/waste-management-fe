@@ -46,7 +46,7 @@ pipeline {
             steps {
                 checkout([$class: 'GitSCM', branches: [[name: env.BRANCH_NAME]], userRemoteConfigs: [[url: 'https://github.com/ProjAIX/waste-mgmt-fe']], credentialsId: 'projaixgit-PAT-secrettext'])
             }
-        }*/
+        }
 
         stage('Retrieve Git Commit') {
           steps {
@@ -57,7 +57,7 @@ pipeline {
               ).trim()
             }
           }
-        }
+        }*/
 
         stage ('Build and Push image') {
             steps {
