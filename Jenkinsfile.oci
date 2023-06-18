@@ -27,15 +27,18 @@ pipeline {
     }
 
     stages {
-        /*
+        
         stage('Clone Git Repository') {
             steps {
                 container('kaniko') {
-                    git branch: '${env.BRANCH_NAME}', url: 'https://github.com/ProjAIX/waste-mgmt-fe', credentialsId: 'projaixgit'
+                    //git branch: '${env.BRANCH_NAME}', url: 'https://github.com/ProjAIX/waste-mgmt-fe', credentialsId: 'projaixgit'
+                    checkout([$class: 'GitSCM', branches: [[name: env.BRANCH_NAME]], userRemoteConfigs: [[url: 'https://github.com/ProjAIX/waste-mgmt-fe']]])
+
                 }
             }
         }
-
+        
+        /*
         stage('Checkout') {
             steps {
                 checkout([$class: 'GitSCM', branches: [[name: env.BRANCH_NAME]], userRemoteConfigs: [[url: 'https://github.com/ProjAIX/waste-mgmt-fe']], credentialsId: 'projaixgit-PAT-secrettext'])
