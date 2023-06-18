@@ -34,13 +34,13 @@ pipeline {
                     git branch: '${env.BRANCH_NAME}', url: 'https://github.com/ProjAIX/waste-mgmt-fe', credentialsId: 'projaixgit'
                 }
             }
-        }*/
+        }
 
         stage('Checkout') {
             steps {
                 checkout([$class: 'GitSCM', branches: [[name: env.BRANCH_NAME]], userRemoteConfigs: [[url: 'https://github.com/ProjAIX/waste-mgmt-fe']], credentialsId: 'projaixgit-PAT-secrettext'])
             }
-        }
+        }*/
 
         stage('Retrieve Git Commit') {
           steps {
