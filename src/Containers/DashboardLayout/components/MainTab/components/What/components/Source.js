@@ -96,12 +96,27 @@ const SourceComponent = ({
         handleRemoveData={(data) => handleRemoveVechile(data, 'vehicle')}
         enableTab={enableTab}
         handleReset={handleReset}
-        title={translate('Truck Disposals')}
+        title={'Truck Disposals'}
         handleSetTab={handleSetTab}
         data={vechiles}
         handleAddParentData={() => { handleAddParentData('truck') }}
         parentSelected={stateDashboardType === 'truck'}
         activeTab={'vehicle'}
+
+
+      />
+      <CollapseList
+        selectedData={selectedVechile}
+        handleAddData={(data) => handleAddVechile(data, 'vehicle')}
+        handleRemoveData={(data) => handleRemoveVechile(data, 'vehicle')}
+        enableTab={enableTab}
+        handleReset={handleReset}
+        title={'Input3'}
+        handleSetTab={handleSetTab}
+        data={vechiles}
+        handleAddParentData={() => { handleAddParentData('input3') }}
+        parentSelected={stateDashboardType === 'input3'}
+        activeTab={'input3'}
 
 
       />
