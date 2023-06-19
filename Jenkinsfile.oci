@@ -15,7 +15,7 @@ pipeline {
                         labels: {}
                     spec:
                         imagePullSecrets:
-                        - name: kaniko-docker-config-secret
+                        - name: regcred
                         containers:
                         - name: argo
                           image: projaixdev/argocd-cli:v2.7.5
