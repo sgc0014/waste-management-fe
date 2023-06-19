@@ -18,6 +18,7 @@ import email from "../../assets/images/email.svg";
 import { ContainerDetailsChart } from "./components/ContainerDetailsChart";
 import { useDispatch, useSelector } from "react-redux";
 import { getGraphDetails } from "@/Redux/Action/mapAction";
+import { translate } from "@/helpers/common";
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -61,7 +62,7 @@ function SimpleDialog(props) {
   const dispatch = useDispatch();
   const { graphData } = useSelector((state) => state.mapReducer);
   const { onClose, open, openDialog: containerData } = props;
-  const [period, setPeriod] = useState("week" );
+  const [period, setPeriod] = useState("week");
 
   useEffect(() => {
     if (containerData) {
@@ -89,7 +90,8 @@ function SimpleDialog(props) {
         <Box p={"20px 30px"} display={"flex"} gap={"10px"} alignItems={"start"}>
           <Box width={"300px"}>
             <Box pb={"30px"}>
-              <Typography>Container details</Typography>
+              <StyledTypo1>{translate('Container details')}</StyledTypo1>
+
             </Box>
 
             <Box>
@@ -107,7 +109,8 @@ function SimpleDialog(props) {
 
             <Box mt={"20px"}>
               <Box display={"flex"} flexDirection={"column"}>
-                <StyledTypo1>Fullness</StyledTypo1>
+                <StyledTypo1>{translate('Fullness')}</StyledTypo1>
+
                 <StyledTypo2
                   sx={{
                     color: (theme) =>
@@ -129,8 +132,9 @@ function SimpleDialog(props) {
                     .format("LT ddd, MMM DD") ?? "-"}
                 </StyledTypo2>
               </Box> */}
+
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
-                <StyledTypo1>Last updated</StyledTypo1>
+                <StyledTypo1>{translate('Last updated')}</StyledTypo1>
                 <StyledTypo2>
                   {moment(containerData?.UPDATED_AT)
                     .tz("Israel")
@@ -138,49 +142,55 @@ function SimpleDialog(props) {
                 </StyledTypo2>
               </Box>
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
-                <StyledTypo1>Container type</StyledTypo1>
+                <StyledTypo1>{translate('Container type')}</StyledTypo1>
                 <StyledTypo2>
                   {containerData?.CONTAINER_TYPE ?? "-"}
                 </StyledTypo2>
               </Box>
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
-                <StyledTypo1>Full Alarm</StyledTypo1>
+                <StyledTypo1>{translate('Full Alarm')}</StyledTypo1>
                 <StyledTypo2>
                   {containerData?.FULL_ALARM_THRESHOLD ?? "-"}
                 </StyledTypo2>
               </Box>
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
-                <StyledTypo1>Empty Alarm</StyledTypo1>
+                <StyledTypo1>{translate('Empty Alarm')}</StyledTypo1>
+
                 <StyledTypo2>
                   {containerData?.EMPTY_ALARM_THRESHOLD ?? "-"}%
                 </StyledTypo2>
               </Box>
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
-                <StyledTypo1>Last Pickup</StyledTypo1>
+                <StyledTypo1>{translate('Last Pickup')}</StyledTypo1>
+
                 <StyledTypo2>
                   {containerData?.LAST_PICKUP_DATE ?? "-"}
                 </StyledTypo2>
               </Box>
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
-                <StyledTypo1>Driver Name</StyledTypo1>
+                <StyledTypo1>{translate('Driver Name')}</StyledTypo1>
+
                 <StyledTypo2>{containerData?.DRIVER_NAME ?? "-"}</StyledTypo2>
               </Box>
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
-                <StyledTypo1>Collection Cause</StyledTypo1>
+                <StyledTypo1>{translate('Collection Cause')}</StyledTypo1>
                 <StyledTypo2>{containerData?.PICKUP_REASON ?? "-"}</StyledTypo2>
               </Box>
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
-                <StyledTypo1>Actual Weight</StyledTypo1>
+                <StyledTypo1>{translate('Actual Weight')}</StyledTypo1>
+
                 <StyledTypo2>
                   {containerData?.ACTUAL_WEIGHT ?? "-"}kg
                 </StyledTypo2>
               </Box>
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
-                <StyledTypo1>Max Height</StyledTypo1>
+                <StyledTypo1>{translate('Max Height')}</StyledTypo1>
+
                 <StyledTypo2>{containerData?.TOTAL_HEIGHT ?? "-"}m</StyledTypo2>
               </Box>
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
-                <StyledTypo1>Max Weight</StyledTypo1>
+                <StyledTypo1>{translate('Max Weight')}</StyledTypo1>
+
                 <StyledTypo2>
                   {containerData?.TOTAL_WEIGHT ?? "-"}kg
                 </StyledTypo2>
@@ -237,19 +247,25 @@ function SimpleDialog(props) {
                   onClick={() => handlePeriodChange("week")}
                   sx={{ color: `${period === "week" && "#7D5AF9"}` }}
                 >
-                  Week
+
+                  {translate('Week')}
+
                 </StyledTypo4>
                 <StyledTypo4
                   onClick={() => handlePeriodChange("month")}
                   sx={{ color: `${period === "month" && "#7D5AF9"}` }}
                 >
-                  Month
+
+                  {translate('Month')}
+
                 </StyledTypo4>
                 <StyledTypo4
                   onClick={() => handlePeriodChange("year")}
                   sx={{ color: `${period === "year" && "#7D5AF9"}` }}
                 >
-                  Year
+
+                  {translate('Month')}
+
                 </StyledTypo4>
               </Box>
               {/* <Box display={"flex"} gap={"15px"} alignItems={"start"}>
@@ -277,13 +293,16 @@ function SimpleDialog(props) {
               <div style={{ maxHeight: "300px", overflowY: "scroll" }}>
                 <Box display={"flex"} alignItems={"center"} gap="10px">
                   <Box width={"33%"}>
-                    <StyledTypo3>Time of reading</StyledTypo3>
+                    <StyledTypo3>
+                      {translate("Time of reading")}
+                    </StyledTypo3>
                   </Box>
                   <Box width={"33%"}>
-                    <StyledTypo3>Fill level</StyledTypo3>
+                    <StyledTypo3>{translate("Fill level")}</StyledTypo3>
                   </Box>
                   <Box width={"33%"}>
-                    <StyledTypo3>Temperature</StyledTypo3>
+                    <StyledTypo3>{translate("Temperature")}</StyledTypo3>
+
                   </Box>
                 </Box>
 

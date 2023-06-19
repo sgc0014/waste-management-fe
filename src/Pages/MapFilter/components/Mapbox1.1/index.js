@@ -334,7 +334,7 @@ const ContainerMarker = (props) => {
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    {translate("Last Updated at")}:{" "}
+                    {translate("Last updated")}:{" "}
                     <StyledTypo2
                       component={"span"}
                       fontSize={"medium"}
@@ -346,7 +346,8 @@ const ContainerMarker = (props) => {
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                    {translate("Sensor ID")}{" "}
+                    {translate("SENSOR_ID")}:{" "}
+
                     <StyledTypo2
                       component={"span"}
                       fontSize={"medium"}
