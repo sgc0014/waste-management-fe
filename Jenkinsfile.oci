@@ -8,9 +8,24 @@ pipeline {
         stage ('Deploy') {
             agent {
                 kubernetes {
-                    label "argo"
-                    inheritFrom 'argo'
-                    idleMinutes 1
+                    yaml '''
+                    apiVersion: v1
+                    kind: Pod
+                    metadata:
+                        labels: {}
+                    spec:
+                        imagePullSecrets:
+                            - name: kaniko-docker-config-secret
+                        containers:
+                        - name: argo
+                          image: projaixdev/argocd-cli:v2.7.5
+                          tty: true
+                          command:
+                          - cat
+                          env:
+                          - name: USER
+                            value: root
+                    '''
                 }
             }
             steps {
