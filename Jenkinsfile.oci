@@ -22,7 +22,7 @@ pipeline {
                           tty: true
                           command:
                           - sleep
-                          - infinity
+                          - 99999
                           env:
                           - name: USER
                             value: root
