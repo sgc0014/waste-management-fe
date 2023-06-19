@@ -1,6 +1,12 @@
 pipeline {
     agent none
 
+    environment {
+        APP_PRE_QA = 'fe-pre-qa'
+        DOCKER_IMAGE = 'projaixdev/waste-mgmt-fe'
+        APP_QA = 'fe-qa-prod'
+    }
+
     stages {
 
         stage ('Build and Push image') {
@@ -37,7 +43,7 @@ pipeline {
                             /kaniko/executor version
                             echo `pwd`
                             ls -la
-                            /kaniko/executor --context="." --dockerfile="Dockerfile.${branchName}" --destination="projaixdev/waste-mgmt-fe:${commitHash}" --cache="true" --cache-dir="./cache"
+                            /kaniko/executor --context="." --dockerfile="Dockerfile.${branchName}" --destination="${DOCKER_IMAGE}:${commitHash}" --cache="true" --cache-dir="./cache"
                         """
                     }
                 }
@@ -74,25 +80,63 @@ pipeline {
             steps {
                 container('argo') {
                     withCredentials([usernamePassword(credentialsId: 'argocd-credentials', usernameVariable: 'ARGO_USERNAME', passwordVariable: 'ARGO_PASSWORD')]) {
-                      // available as an env variable, but will be masked if you try to print it out any which way
-                      // note: single quotes prevent Groovy interpolation; expansion is by Bourne Shell, which is what you want
-                      sh 'echo $ARGO_PASSWORD'
-                      // also available as a Groovy variable
-                      echo ARGO_USERNAME
-                      // or inside double quotes for string interpolation
-                      echo "username is $ARGO_USERNAME"
-
-                      //def commitHash = env.GIT_COMMIT
                       retry(5) {
                           sh label: "Setting image tag", script: '''
                           argocd login  --plaintext argocd-server.argocd.svc --username $ARGO_USERNAME --password $ARGO_PASSWORD
-                          argocd --plaintext app set fe-pre-qa -p base-chart-aix.image.tag=${GIT_COMMIT}
+                          argocd --plaintext app set ${APP_PRE_QA} -p base-chart-aix.image.tag=${GIT_COMMIT}
                           '''
                       }
                       retry(2) {
                           timeout(time: 25, unit: 'MINUTES') {
                             sh label: "Wait for sync to finish", script: '''
-                            argocd --plaintext app wait fe-pre-qa --health --timeout 30
+                            argocd --plaintext app wait ${APP_PRE_QA} --health --timeout 30
+                            '''
+                          }
+                      }
+                    }
+                }
+            }
+        }
+        stage ('Deploy to QA-Prod') {
+            when {
+                branch env.BRANCH_NAME
+            }
+            agent {
+                kubernetes {
+                    yaml '''
+                    apiVersion: v1
+                    kind: Pod
+                    metadata:
+                        labels: {}
+                    spec:
+                        imagePullSecrets:
+                        - name: regcred
+                        containers:
+                        - name: argo
+                          image: projaixdev/argocd-cli:v2.7.5-ubuntu
+                          tty: true
+                          command:
+                          - sleep
+                          - 99999
+                          env:
+                          - name: USER
+                            value: root
+                    '''
+                }
+            }
+            steps {
+                container('argo') {
+                    withCredentials([usernamePassword(credentialsId: 'argocd-credentials', usernameVariable: 'ARGO_USERNAME', passwordVariable: 'ARGO_PASSWORD')]) {
+                      retry(5) {
+                          sh label: "Setting image tag", script: '''
+                          argocd login  --plaintext argocd-server.argocd.svc --username $ARGO_USERNAME --password $ARGO_PASSWORD
+                          argocd --plaintext app set ${APP_QA} -p base-chart-aix.image.tag=${GIT_COMMIT}
+                          '''
+                      }
+                      retry(2) {
+                          timeout(time: 25, unit: 'MINUTES') {
+                            sh label: "Wait for sync to finish", script: '''
+                            argocd --plaintext app wait ${APP_QA} --health --timeout 30
                             '''
                           }
                       }
