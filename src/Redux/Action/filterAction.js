@@ -764,7 +764,6 @@ export const filterStart = () => async (dispatch, getState) => {
 
     const { selectedRange, isFlexible, dashboardType } = filterState
     if (dashboardType === 'truck') {
-
       const [
         liftResponse,
         binResponse,
@@ -827,6 +826,170 @@ export const filterStart = () => async (dispatch, getState) => {
           capacityAverageFilter: null
         }))
       }
+
+      //vechile performance data sanitize
+      let vechileBin = [];
+      let vechileLift = [];
+      let vechileWorkingDays = [];
+      let vechileWorkingHours = [];
+
+      if (vechilePerformanceResponse?.data) {
+        vechilePerformanceResponse?.data?.forEach((data) => {
+          vechileBin.push({
+            label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
+            value: data?.BINS
+          });
+          vechileLift.push({
+            label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
+            value: data?.LIFTS
+          });
+          vechileWorkingDays.push({
+            label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
+            value: data?.WORKING_DAYS
+          });
+          vechileWorkingHours.push({
+            label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
+            value: data?.WORKING_HOURS
+          });
+        });
+      }
+
+      //average performance data sanitize
+      let averageBin = [];
+      let averageLift = [];
+
+      if (averageResponse?.data) {
+        averageResponse?.data?.forEach((data) => {
+          averageBin.push({
+            label: data?.LABEL,
+            value: data?.AVERAGE_BINS
+          });
+          averageLift.push({
+            label: data?.LABEL,
+            value: data?.AVERAGE_LIFTS
+          });
+        });
+      }
+
+      let positionData = filterResponse?.data?.Position ?? [];
+      let colorData = filterResponse?.data?.Color ?? [];
+      let capacityData = filterResponse?.data?.Capacity ?? [];
+      let sizeData = filterResponse?.data?.Size ?? [];
+
+      const array = [{ lat: "31.729939350000002", lng: "35.06660631082383" }, { lat: "31.8768863", lng: "34.7382974" }, { lat: "29.5569348", lng: "34.9497949" }, { lat: "31.9085744", lng: "35.0069297" }]
+      const randomNumber = Math.floor(Math.random() * ((array.length - 1) - 0 + 1) + 0)
+      const finalData = santizeMapData(mapResponse?.data)
+
+
+      dispatch(fetchMapCluster(finalData));
+
+      // filterState?.destinations
+      const filteredCity =
+        !!filterState?.selectedCity.length && filterState?.cityData.length
+          ? _.filter(filterState?.cityData, (el) =>
+            filterState?.selectedCity.includes(el?.name)
+          )
+          : [];
+      const cityPolygon = !!filteredCity.length
+        ? filteredCity.map((data) => data?.city_coordinates)
+        : [];
+
+      dispatch(fetchCity(cityPolygon));
+
+      dispatch(
+        fetchBinDataCountSuccess({
+          liftData: liftResponse?.data,
+          binData: binResponse?.data,
+          binFilterData: filterResponse?.data,
+          averageData: {
+            averageBin,
+            averageLift
+          },
+          positionData,
+          colorData,
+          capacityData,
+          sizeData,
+          vechilePerformance: {
+            vechileBin,
+            vechileLift,
+            vechileWorkingDays,
+            vechileWorkingHours
+          }
+        })
+      );
+    } else if(dashboardType === 'input3'){
+
+      const [
+        liftResponse,
+        binResponse,
+        mapResponse,
+        filterResponse,
+        averageResponse,
+        vechilePerformanceResponse,
+    
+      ] = await Promise.all([
+        axios.get(`api/input3/lift_count`, {
+          params: {
+            ...queryParams,
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
+        }),
+        axios.get(`api/input3/input3_count`, {
+          params: {
+            ...queryParams,
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
+        }),
+        axios.get(`api/bin_count_with_city`, {
+          params: {
+            ...queryParams,
+            page: 1,
+            offset: 100,
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined
+          }
+        }),
+        axios.get(`api/input3/filter`, {
+          params: {
+            ...queryParams,
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
+        }),
+        axios.get(`api/input3/avg_input3_lift`, {
+          params: {
+            ...queryParams,
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
+        }),
+        axios.get(`api/input3/vehicle_performance`, {
+          params: {
+            ...queryParams,
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
+        })
+
+
+      ]);
+      if (isFlexible) {
+        dispatch(fetchAverageFilterData())
+      } else {
+        dispatch(fetchAverageFilterDataSuccess({
+          binAverageFilter: null,
+          liftAverageFilter: null,
+          positionAverageFilter: null,
+          sizeAverageFilter: null,
+          colorAverageFilter: null,
+          capacityAverageFilter: null
+        }))
+      }
+
+      console.log('RESPONSES=========>',   
+      liftResponse,
+      binResponse,
+      mapResponse,
+      filterResponse,
+      averageResponse,
+      vechilePerformanceResponse,)
 
       //vechile performance data sanitize
       let vechileBin = [];

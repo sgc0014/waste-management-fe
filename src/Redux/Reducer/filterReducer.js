@@ -239,6 +239,8 @@ const initialState = {
     }
   ],
 
+  
+
   liftTypeOptions: [
     {
       name: 'Qualified Lift',

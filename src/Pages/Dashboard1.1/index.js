@@ -1,104 +1,104 @@
-import { Box } from '@mui/material';
-import Grid from '@mui/material/Grid';
-import _ from 'lodash';
-import React, { useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import CardOverview from '../../Components/ChartOverview';
-import ContainerChartOverview from '../../Components/ContainerChartOverview';
+import { Box } from "@mui/material";
+import Grid from "@mui/material/Grid";
+import _ from "lodash";
+import React, { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import CardOverview from "../../Components/ChartOverview";
+import ContainerChartOverview from "../../Components/ContainerChartOverview";
 
-import LayoutContainer from '../../Containers/DashboardLayout';
-import { translate } from '../../helpers/common';
-import { setFilter } from '../../Redux/Action/filterAction';
-import BarChart from './components/BarChart';
-import MapBox from './components/Mapbox';
+import LayoutContainer from "../../Containers/DashboardLayout";
+import { translate } from "../../helpers/common";
+import { setFilter } from "../../Redux/Action/filterAction";
+import BarChart from "./components/BarChart";
+import MapBox from "./components/Mapbox";
 
 function AverageChart(props) {
-  const [currentValue, setCurrentValue] = useState('Average_Bin');
+  const [currentValue, setCurrentValue] = useState("Average_Bin");
 
   const { averageBin, averageLift, name } = props;
   const chartSource = {
     chart: {
-      showLabels: '0',
-      alignCaptionWithCanvas: '0',
-      theme: 'fusion',
-      color: 'red'
+      showLabels: "0",
+      alignCaptionWithCanvas: "0",
+      theme: "fusion",
+      color: "red",
     },
   };
 
-  const final =
-    currentValue === 'Average Bin' ? averageBin : averageLift;
+  const final = currentValue === "Average Bin" ? averageBin : averageLift;
   return (
     <BarChart
       title={translate("Avg")}
       total="3489"
       filter="Last Week"
       chartConfig={chartSource.chart}
-      data={_.chain(final).orderBy('value', 'desc').value()}
+      data={_.chain(final).orderBy("value", "desc").value()}
       currentValue={translate(currentValue)}
       setCurrentValue={setCurrentValue}
-      options={[translate('Average Bin'), translate('Average Lift')]}
+      options={[translate("Average Bin"), translate("Average Lift")]}
       filterByType={true}
       name={name}
-
     />
   );
 }
 function VechileChart(props) {
-  const [currentValue, setCurrentValue] = useState('Bins');
+  const [currentValue, setCurrentValue] = useState("Bins");
 
   const {
     vechileBin,
     vechileLift,
     vechileWorkingDays,
-    vechileWorkingHours, name } = props;
+    vechileWorkingHours,
+    name,
+  } = props;
   const chartSource = {
     chart: {
-      showLabels: '0',
-      alignCaptionWithCanvas: '0',
-      theme: 'fusion'
+      showLabels: "0",
+      alignCaptionWithCanvas: "0",
+      theme: "fusion",
     },
   };
 
-
-
-
-  const final =
-    currentValue?.includes('Bins') ? vechileBin : currentValue?.includes('Lift') ? vechileLift : currentValue.includes('Hours') ? vechileWorkingHours : vechileWorkingDays
+  const final = currentValue?.includes("Bins")
+    ? vechileBin
+    : currentValue?.includes("Lift")
+    ? vechileLift
+    : currentValue.includes("Hours")
+    ? vechileWorkingHours
+    : vechileWorkingDays;
   return (
     <BarChart
       title={translate("Vehicle Performance")}
       total="3489"
       filter="Last Week"
       chartConfig={chartSource.chart}
-      data={_.chain(final).orderBy('value', 'desc').value()}
+      data={_.chain(final).orderBy("value", "desc").value()}
       currentValue={translate(currentValue)}
       setCurrentValue={setCurrentValue}
-      options={[translate('Bins Collected'), translate('Lift Completed'), translate('Working Days'), translate('Working Hours')]}
+      options={[
+        translate("Bins Collected"),
+        translate("Lift Completed"),
+        translate("Working Days"),
+        translate("Working Hours"),
+      ]}
       dateFilter
       name={name}
-
     />
   );
 }
 function TotalChart(props) {
-  const [currentValue, setCurrentValue] = useState('Active');
+  const [currentValue, setCurrentValue] = useState("Active");
 
-  const {
-    liftData, name
-  } = props;
+  const { liftData, name } = props;
   const chartSource = {
     chart: {
-      showLabels: '0',
-      alignCaptionWithCanvas: '0',
-      theme: 'fusion'
+      showLabels: "0",
+      alignCaptionWithCanvas: "0",
+      theme: "fusion",
     },
   };
 
-
-
-
-  const final =
-    liftData
+  const final = liftData;
   return (
     <BarChart
       title={translate("Total Vehicle")}
@@ -137,10 +137,12 @@ function Dashboard() {
     selectBinSizeOptions,
     selectedVechile,
     group_by,
-    vechilePerformance: { vechileBin,
+    vechilePerformance: {
+      vechileBin,
       vechileLift,
       vechileWorkingDays,
-      vechileWorkingHours, },
+      vechileWorkingHours,
+    },
     averageData: { averageBin, averageLift },
     filterControl: {
       average,
@@ -177,301 +179,356 @@ function Dashboard() {
     containerCapacityOptions,
     pickupOptions,
     containerWeightResponse,
-    containerWeightOptions
-
+    containerWeightOptions,
   } = useSelector((state) => state.filterReducer);
-  const colors = ['rgba(248, 189, 25, 0.6)', 'rgba(51, 204, 255, 0.6)', '#ffcccc', '#ccff66']
+  const colors = [
+    "rgba(248, 189, 25, 0.6)",
+    "rgba(51, 204, 255, 0.6)",
+    "#ffcccc",
+    "#ccff66",
+  ];
   const liftSource = {
     chart: {
-      showLabels: '0',
-      showLegend: '0',
-      showPercentValues: '1',
-      aligncaptionwithcanvas: '0',
-      captionpadding: '0',
-      decimals: '1',
-      theme: 'fusion'
+      showLabels: "0",
+      showLegend: "0",
+      showPercentValues: "1",
+      aligncaptionwithcanvas: "0",
+      captionpadding: "0",
+      decimals: "1",
+      theme: "fusion",
     },
-    data: liftData && liftData.map(el => {
-      return { ...el, color: '#49ccff' }
-    }),
+    data:
+      liftData &&
+      liftData.map((el) => {
+        return { ...el, color: "#49ccff" };
+      }),
     average: liftAverageFilter ?? null,
-    current:
-      liftCurrPerDay ?? null
-
+    current: liftCurrPerDay ?? null,
   };
   const binSource = {
     chart: {
-      showLabels: '0',
-      showLegend: '0',
-      showPercentValues: '1',
-      aligncaptionwithcanvas: '0',
-      captionpadding: '0',
-      decimals: '1',
-      theme: 'fusion',
-
+      showLabels: "0",
+      showLegend: "0",
+      showPercentValues: "1",
+      aligncaptionwithcanvas: "0",
+      captionpadding: "0",
+      decimals: "1",
+      theme: "fusion",
     },
-    data: binData && binData.map(el => {
-      return { ...el, color: '#f8bd19' }
-    }),
+    data:
+      binData &&
+      binData.map((el) => {
+        return { ...el, color: "#f8bd19" };
+      }),
     average: binAverageFilter ?? null,
-    current:
-      binCurrPerDay ?? null
-
+    current: binCurrPerDay ?? null,
   };
   const positionSource = {
     chart: {
-      showLabels: '0',
-      showLegend: '0',
-      showPercentValues: '1',
-      aligncaptionwithcanvas: '0',
-      captionpadding: '0',
-      decimals: '1',
-      theme: 'fusion'
+      showLabels: "0",
+      showLegend: "0",
+      showPercentValues: "1",
+      aligncaptionwithcanvas: "0",
+      captionpadding: "0",
+      decimals: "1",
+      theme: "fusion",
     },
 
-    data: [{
-      label: 'Bin Position',
-      value:
-        _.chain(positionData)
-          .filter((item) => !_.isNil(item['value']))
-          .map((item) => item['value'])
-          .sum()
-          .value() ?? 0
-      ,
-      category: positionData.map((elem, index) => { return { ...elem, showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.category?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } }) } })
-    }],
+    data: [
+      {
+        label: "Bin Position",
+        value:
+          _.chain(positionData)
+            .filter((item) => !_.isNil(item["value"]))
+            .map((item) => item["value"])
+            .sum()
+            .value() ?? 0,
+        category: positionData.map((elem, index) => {
+          return {
+            ...elem,
+            showLabel: "1",
+            color: colors[index] ?? "#DDDDDD",
+            category: elem?.category?.map((el) => {
+              return { ...el, color: colors[index] ?? "#DDDDDD" };
+            }),
+          };
+        }),
+      },
+    ],
     average: positionAverageFilter ?? null,
-    current:
-      positionCurrPerDay ?? null
+    current: positionCurrPerDay ?? null,
   };
   const colorSource = {
     chart: {
-      showLabels: '0',
-      showLegend: '0',
-      showPercentValues: '1',
-      aligncaptionwithcanvas: '0',
-      captionpadding: '0',
-      decimals: '1',
-      theme: 'fusion'
+      showLabels: "0",
+      showLegend: "0",
+      showPercentValues: "1",
+      aligncaptionwithcanvas: "0",
+      captionpadding: "0",
+      decimals: "1",
+      theme: "fusion",
     },
-    data: [{
-      label: 'Bin Color',
-      value:
-        _.chain(colorData)
-          .filter((item) => !_.isNil(item['value']))
-          .map((item) => item['value'])
-          .sum()
-          .value() ?? 0
-      ,
-
-      category: colorData.map((elem, index) => { return { ...elem, color: colors[index] ?? '#DDDDDD', showLabel: '1', category: elem?.category?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } }) } })
-    }],
+    data: [
+      {
+        label: "Bin Color",
+        value:
+          _.chain(colorData)
+            .filter((item) => !_.isNil(item["value"]))
+            .map((item) => item["value"])
+            .sum()
+            .value() ?? 0,
+        category: colorData.map((elem, index) => {
+          return {
+            ...elem,
+            color: colors[index] ?? "#DDDDDD",
+            showLabel: "1",
+            category: elem?.category?.map((el) => {
+              return { ...el, color: colors[index] ?? "#DDDDDD" };
+            }),
+          };
+        }),
+      },
+    ],
     average: colorAverageFilter ?? null,
-    current:
-      colorCurrPerDay ?? null
-
+    current: colorCurrPerDay ?? null,
   };
   const sizeSource = {
     chart: {
-      showLabels: '0',
-      showLegend: '0',
-      showPercentValues: '1',
-      aligncaptionwithcanvas: '0',
-      captionpadding: '0',
-      decimals: '1',
-      theme: 'fusion'
+      showLabels: "0",
+      showLegend: "0",
+      showPercentValues: "1",
+      aligncaptionwithcanvas: "0",
+      captionpadding: "0",
+      decimals: "1",
+      theme: "fusion",
     },
-    data: [{
-      label: 'Bin Size',
-      value:
-        _.chain(sizeData)
-          .filter((item) => !_.isNil(item['value']))
-          .map((item) => item['value'])
-          .sum()
-          .value() ?? 0
-      ,
-
-      category: sizeData.map((elem, index) => { return { ...elem, showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.category?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } }) } })
-    }],
+    data: [
+      {
+        label: "Bin Size",
+        value:
+          _.chain(sizeData)
+            .filter((item) => !_.isNil(item["value"]))
+            .map((item) => item["value"])
+            .sum()
+            .value() ?? 0,
+        category: sizeData.map((elem, index) => {
+          return {
+            ...elem,
+            showLabel: "1",
+            color: colors[index] ?? "#DDDDDD",
+            category: elem?.category?.map((el) => {
+              return { ...el, color: colors[index] ?? "#DDDDDD" };
+            }),
+          };
+        }),
+      },
+    ],
     average: sizeAverageFilter ?? null,
-    current:
-      sizeCurrPerDay ?? null
-
+    current: sizeCurrPerDay ?? null,
   };
   const capacitySource = {
     chart: {
-      showLabels: '0',
-      showLegend: '0',
-      showPercentValues: '1',
-      aligncaptionwithcanvas: '0',
-      captionpadding: '0',
-      decimals: '1',
-      theme: 'fusion'
+      showLabels: "0",
+      showLegend: "0",
+      showPercentValues: "1",
+      aligncaptionwithcanvas: "0",
+      captionpadding: "0",
+      decimals: "1",
+      theme: "fusion",
     },
-    data: [{
-      label: 'Bin Capacity',
-      value:
-        _.chain(capacityData)
-          .filter((item) => !_.isNil(item['value']))
-          .map((item) => item['value'])
-          .sum()
-          .value() ?? 0
-      ,
-      category: capacityData.map((elem, index) => { return { ...elem, showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.category?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } }) } })
-    }],
+    data: [
+      {
+        label: "Bin Capacity",
+        value:
+          _.chain(capacityData)
+            .filter((item) => !_.isNil(item["value"]))
+            .map((item) => item["value"])
+            .sum()
+            .value() ?? 0,
+        category: capacityData.map((elem, index) => {
+          return {
+            ...elem,
+            showLabel: "1",
+            color: colors[index] ?? "#DDDDDD",
+            category: elem?.category?.map((el) => {
+              return { ...el, color: colors[index] ?? "#DDDDDD" };
+            }),
+          };
+        }),
+      },
+    ],
     average: capacityAverageFilter ?? null,
-    current:
-      capacityCurrPerDay ?? null
+    current: capacityCurrPerDay ?? null,
   };
 
   const totalSource = {
     chart: {
-      showLabels: '0',
-      showLegend: '0',
-      showPercentValues: '1',
-      aligncaptionwithcanvas: '0',
-      captionpadding: '0',
-      decimals: '1',
-      theme: 'fusion'
+      showLabels: "0",
+      showLegend: "0",
+      showPercentValues: "1",
+      aligncaptionwithcanvas: "0",
+      captionpadding: "0",
+      decimals: "1",
+      theme: "fusion",
     },
-    data: totalResponse && totalResponse.map(el => {
-      return { ...el, color: '#49ccff' }
-    }),
+    data:
+      totalResponse &&
+      totalResponse.map((el) => {
+        return { ...el, color: "#49ccff" };
+      }),
     average: null,
-    current: null
-
+    current: null,
   };
   const statusSource = {
     chart: {
-      showLabels: '0',
-      showLegend: '0',
-      showPercentValues: '1',
-      aligncaptionwithcanvas: '0',
-      captionpadding: '0',
-      decimals: '1',
-      theme: 'fusion'
+      showLabels: "0",
+      showLegend: "0",
+      showPercentValues: "1",
+      aligncaptionwithcanvas: "0",
+      captionpadding: "0",
+      decimals: "1",
+      theme: "fusion",
     },
-    data: statusResponse ?
-      statusResponse.map((elem, index) => {
-        console.log('elem', elem)
-        return {
-          ...elem,
-          showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.CATEGORY?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } })
-        }
-      })
+    data: statusResponse
+      ? statusResponse.map((elem, index) => {
+          console.log("elem", elem);
+          return {
+            ...elem,
+            showLabel: "1",
+            color: colors[index] ?? "#DDDDDD",
+            category: elem?.CATEGORY?.map((el) => {
+              return { ...el, color: colors[index] ?? "#DDDDDD" };
+            }),
+          };
+        })
       : [],
 
     average: null,
-    current: null
-
+    current: null,
   };
   const collectedSource = {
     chart: {
-      showLabels: '0',
-      showLegend: '0',
-      showPercentValues: '1',
-      aligncaptionwithcanvas: '0',
-      captionpadding: '0',
-      decimals: '1',
-      theme: 'fusion'
+      showLabels: "0",
+      showLegend: "0",
+      showPercentValues: "1",
+      aligncaptionwithcanvas: "0",
+      captionpadding: "0",
+      decimals: "1",
+      theme: "fusion",
     },
-    data: collectedResponse ?
-      collectedResponse.map((elem, index) => {
-        console.log('elem', elem)
-        return {
-          ...elem,
-          showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.CATEGORY?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } })
-        }
-      })
+    data: collectedResponse
+      ? collectedResponse.map((elem, index) => {
+          console.log("elem", elem);
+          return {
+            ...elem,
+            showLabel: "1",
+            color: colors[index] ?? "#DDDDDD",
+            category: elem?.CATEGORY?.map((el) => {
+              return { ...el, color: colors[index] ?? "#DDDDDD" };
+            }),
+          };
+        })
       : [],
 
-
     average: null,
-    current: null
-
+    current: null,
   };
   const containerCapacitySource = {
     chart: {
-      showLabels: '0',
-      showLegend: '0',
-      showPercentValues: '1',
-      aligncaptionwithcanvas: '0',
-      captionpadding: '0',
-      decimals: '1',
-      theme: 'fusion'
+      showLabels: "0",
+      showLegend: "0",
+      showPercentValues: "1",
+      aligncaptionwithcanvas: "0",
+      captionpadding: "0",
+      decimals: "1",
+      theme: "fusion",
     },
 
-    data: capacityResponse ?
-      capacityResponse.map((elem, index) => {
-        console.log('elem', elem)
-        return {
-          ...elem,
-          showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.CATEGORY?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } })
-        }
-      })
+    data: capacityResponse
+      ? capacityResponse.map((elem, index) => {
+          console.log("elem", elem);
+          return {
+            ...elem,
+            showLabel: "1",
+            color: colors[index] ?? "#DDDDDD",
+            category: elem?.CATEGORY?.map((el) => {
+              return { ...el, color: colors[index] ?? "#DDDDDD" };
+            }),
+          };
+        })
       : [],
     average: null,
-    current: null
-
+    current: null,
   };
   const pickupReasonSource = {
     chart: {
-      showLabels: '0',
-      showLegend: '0',
-      showPercentValues: '1',
-      aligncaptionwithcanvas: '0',
-      captionpadding: '0',
-      decimals: '1',
-      theme: 'fusion'
+      showLabels: "0",
+      showLegend: "0",
+      showPercentValues: "1",
+      aligncaptionwithcanvas: "0",
+      captionpadding: "0",
+      decimals: "1",
+      theme: "fusion",
     },
-    data: pickupReason ?
-    pickupReason.map((elem, index) => {
-      console.log('elem', elem)
-      return {
-        ...elem,
-        showLabel: '1', color: colors[index] ?? '#DDDDDD', category: elem?.CATEGORY?.map((el) => { return { ...el, color: colors[index] ?? '#DDDDDD' } })
-      }
-    })
-    : [],
-   
-    average: null,
-    current: null
+    data: pickupReason
+      ? pickupReason.map((elem, index) => {
+          console.log("elem", elem);
+          return {
+            ...elem,
+            showLabel: "1",
+            color: colors[index] ?? "#DDDDDD",
+            category: elem?.CATEGORY?.map((el) => {
+              return { ...el, color: colors[index] ?? "#DDDDDD" };
+            }),
+          };
+        })
+      : [],
 
+    average: null,
+    current: null,
   };
   const containerWeightResponseSource = {
     chart: {
-      showLabels: '0',
-      showLegend: '0',
-      showPercentValues: '1',
-      aligncaptionwithcanvas: '0',
-      captionpadding: '0',
-      decimals: '1',
-      theme: 'fusion'
+      showLabels: "0",
+      showLegend: "0",
+      showPercentValues: "1",
+      aligncaptionwithcanvas: "0",
+      captionpadding: "0",
+      decimals: "1",
+      theme: "fusion",
     },
-    data: containerWeightResponse && containerWeightResponse.map(el => {
-      return { ...el, color: '#49ccff' }
-    }),
+    data:
+      containerWeightResponse &&
+      containerWeightResponse.map((el) => {
+        return { ...el, color: "#49ccff" };
+      }),
     average: null,
-    current: null
-
+    current: null,
   };
 
   const handleFilter = (value, name) => {
     dispatch(
       setFilter({
         name: name,
-        value: value
+        value: value,
       })
     );
   };
-  const selectedFilterRange = isFlexible ?
-    (selectedRange?.name ?
-      selectedRange?.name?.includes('Exact') ? '' : selectedRange?.name : '')
-    :
-    (selectedDate?.name ?
-      selectedDate?.name : '')
+  const selectedFilterRange = isFlexible
+    ? selectedRange?.name
+      ? selectedRange?.name?.includes("Exact")
+        ? ""
+        : selectedRange?.name
+      : ""
+    : selectedDate?.name
+    ? selectedDate?.name
+    : "";
 
-  const name = group_by?.name.toLowerCase().includes('vehicle') ? 'selectedVechile' : group_by?.name.toLowerCase().includes('city') ? 'selectedCity' : 'selectedZone'
+  const name = group_by?.name.toLowerCase().includes("vehicle")
+    ? "selectedVechile"
+    : group_by?.name.toLowerCase().includes("city")
+    ? "selectedCity"
+    : "selectedZone";
   return (
     <div>
       <LayoutContainer>
@@ -481,8 +538,7 @@ function Dashboard() {
           }}
         >
           <MapBox />
-          {dashboardType === 'truck'
-            ?
+          {dashboardType === "truck" ? (
             <Grid
               container
               spacing={2}
@@ -491,15 +547,14 @@ function Dashboard() {
               }}
             >
               {/* Total Lifts */}
-              {totalLifts
-                &&
+              {totalLifts && (
                 <Grid item xs={6} md={2}>
                   <CardOverview
                     title={translate("Total Lifts")}
                     total={
                       _.chain(liftData)
-                        .filter((item) => !_.isNil(item['VALUE']))
-                        .map((item) => item['VALUE'])
+                        .filter((item) => !_.isNil(item["VALUE"]))
+                        .map((item) => item["VALUE"])
                         .sum()
                         .value() ?? 0
                     }
@@ -507,118 +562,123 @@ function Dashboard() {
                     chartConfig={liftSource.chart}
                     data={liftSource.data}
                     options={liftData?.map((el) => ({
-                      name: el['LABEL']
+                      name: el["LABEL"],
                     }))}
                     name={name}
                     handleFilter={handleFilter}
-                    filterTitle={translate('Select Vehicle')}
+                    filterTitle={translate("Select Vehicle")}
                     currentFilterStateData={selectedVechile}
                     average={liftSource?.average}
                     current={liftSource?.current}
                   />
-                </Grid>}
+                </Grid>
+              )}
+
               {/* Total Bins */}
-              {totalBins && <Grid item xs={6} md={2}>
-                <CardOverview
-                  title={translate("Total Bin")}
-                  total={
-                    _.chain(binData)
-                      .filter((item) => !_.isNil(item['VALUE']))
-                      .map((item) => item['VALUE'])
-                      .sum()
-                      .value() ?? 0
-                  }
-                  filter={selectedFilterRange}
-                  chartConfig={binSource.chart}
-                  data={binSource?.data}
-                  options={liftData?.map((el) => ({
-                    name: el['LABEL']
-                  }))}
-                  name={name}
-                  handleFilter={handleFilter}
-                  filterTitle={translate('Select Vehicle')}
-                  currentFilterStateData={selectedVechile}
-                  average={binSource?.average}
-                  current={binSource?.current}
-
-                />
-              </Grid>}
+              {totalBins && (
+                <Grid item xs={6} md={2}>
+                  <CardOverview
+                    title={translate("Total Bin")}
+                    total={
+                      _.chain(binData)
+                        .filter((item) => !_.isNil(item["VALUE"]))
+                        .map((item) => item["VALUE"])
+                        .sum()
+                        .value() ?? 0
+                    }
+                    filter={selectedFilterRange}
+                    chartConfig={binSource.chart}
+                    data={binSource?.data}
+                    options={liftData?.map((el) => ({
+                      name: el["LABEL"],
+                    }))}
+                    name={name}
+                    handleFilter={handleFilter}
+                    filterTitle={translate("Select Vehicle")}
+                    currentFilterStateData={selectedVechile}
+                    average={binSource?.average}
+                    current={binSource?.current}
+                  />
+                </Grid>
+              )}
               {/* Bin Position */}
-              {binPosition && <Grid item xs={6} md={2}>
-                <CardOverview
-                  title={translate("Bin Position")}
-                  filter={selectedFilterRange}
-                  data={positionSource?.data}
-                  chartConfig={positionSource.chart}
-                  name={'selectBinPositionOptions'}
-                  options={binPositionOptions}
-                  total={
-                    _.chain(positionData)
-                      .filter((item) => !_.isNil(item['value']))
-                      .map((item) => item['value'])
-                      .sum()
-                      .value() ?? 0
-                  }
-                  handleFilter={handleFilter}
-                  filterTitle={translate('Select Position')}
-                  currentFilterStateData={selectBinPositionOptions}
-                  type={'multilevel'}
-                  average={positionSource?.average}
-                  current={positionSource?.current}
-
-                />
-              </Grid>}
+              {binPosition && (
+                <Grid item xs={6} md={2}>
+                  <CardOverview
+                    title={translate("Bin Position")}
+                    filter={selectedFilterRange}
+                    data={positionSource?.data}
+                    chartConfig={positionSource.chart}
+                    name={"selectBinPositionOptions"}
+                    options={binPositionOptions}
+                    total={
+                      _.chain(positionData)
+                        .filter((item) => !_.isNil(item["value"]))
+                        .map((item) => item["value"])
+                        .sum()
+                        .value() ?? 0
+                    }
+                    handleFilter={handleFilter}
+                    filterTitle={translate("Select Position")}
+                    currentFilterStateData={selectBinPositionOptions}
+                    type={"multilevel"}
+                    average={positionSource?.average}
+                    current={positionSource?.current}
+                  />
+                </Grid>
+              )}
               {/* Bin Size */}
-              {binSize && <Grid item xs={6} md={2}>
-                <CardOverview
-                  title={translate("Bin Size")}
-                  total={
-                    _.chain(sizeData)
-                      .filter((item) => !_.isNil(item['value']))
-                      .map((item) => item['value'])
-                      .sum()
-                      .value() ?? 0
-                  }
-                  filter={selectedFilterRange}
-                  data={sizeSource?.data}
-                  options={binSizeOptions}
-                  chartConfig={sizeSource.chart}
-                  name={'selectBinSizeOptions'}
-                  handleFilter={handleFilter}
-                  filterTitle={translate('Select Size')}
-
-                  currentFilterStateData={selectBinSizeOptions}
-                  type={'multilevel'}
-                  average={sizeSource?.average}
-                  current={sizeSource?.current}
-
-                />
-              </Grid>}
+              {binSize && (
+                <Grid item xs={6} md={2}>
+                  <CardOverview
+                    title={translate("Bin Size")}
+                    total={
+                      _.chain(sizeData)
+                        .filter((item) => !_.isNil(item["value"]))
+                        .map((item) => item["value"])
+                        .sum()
+                        .value() ?? 0
+                    }
+                    filter={selectedFilterRange}
+                    data={sizeSource?.data}
+                    options={binSizeOptions}
+                    chartConfig={sizeSource.chart}
+                    name={"selectBinSizeOptions"}
+                    handleFilter={handleFilter}
+                    filterTitle={translate("Select Size")}
+                    currentFilterStateData={selectBinSizeOptions}
+                    type={"multilevel"}
+                    average={sizeSource?.average}
+                    current={sizeSource?.current}
+                  />
+                </Grid>
+              )}
               {/* Bin Color */}
-              {binColor && <Grid item xs={6} md={2}>
-                <CardOverview
-                  title={translate("Bin Color")}
-                  total={
-                    _.chain(colorData)
-                      .filter((item) => !_.isNil(item['value']))
-                      .map((item) => item['value'])
-                      .sum()
-                      .value() ?? 0
-                  }
-                  filter={selectedFilterRange}
-                  data={colorSource?.data}
-                  options={binColorOptions}
-                  chartConfig={colorSource.chart}
-                  name={'selectBinColorOptions'}
-                  handleFilter={handleFilter}
-                  filterTitle={translate('Select Color')}
-                  currentFilterStateData={selectBinColorOptions}
-                  type={'multilevel'}
-                  average={colorSource?.average}
-                  current={colorSource?.current}
-
-                />
-              </Grid>}
+              {binColor && (
+                <Grid item xs={6} md={2}>
+                  <CardOverview
+                    title={translate("Bin Color")}
+                    total={
+                      _.chain(colorData)
+                        .filter((item) => !_.isNil(item["value"]))
+                        .map((item) => item["value"])
+                        .sum()
+                        .value() ?? 0
+                    }
+                    filter={selectedFilterRange}
+                    data={colorSource?.data}
+                    options={binColorOptions}
+                    chartConfig={colorSource.chart}
+                    name={"selectBinColorOptions"}
+                    handleFilter={handleFilter}
+                    filterTitle={translate("Select Color")}
+                    currentFilterStateData={selectBinColorOptions}
+                    type={"multilevel"}
+                    average={colorSource?.average}
+                    current={colorSource?.current}
+                  />
+                </Grid>
+              )}
               {/* Bin Capacity */}
               {binCapacity && (
                 <Grid item xs={6} md={2}>
@@ -646,7 +706,7 @@ function Dashboard() {
                 </Grid>
               )}
             </Grid>
-            :
+          ) : dashboardType === "input3" ? (
             <Grid
               container
               spacing={2}
@@ -655,15 +715,132 @@ function Dashboard() {
               }}
             >
               {/* Total Lifts */}
-              {totalResponse
-                &&
+              {totalLifts && (
+                <Grid item xs={6} md={3}>
+                  <CardOverview
+                    title={translate("Total Lifts")}
+                    total={
+                      _.chain(liftData)
+                        .filter((item) => !_.isNil(item["VALUE"]))
+                        .map((item) => item["VALUE"])
+                        .sum()
+                        .value() ?? 0
+                    }
+                    filter={selectedFilterRange}
+                    chartConfig={liftSource.chart}
+                    data={liftSource.data}
+                    options={liftData?.map((el) => ({
+                      name: el["LABEL"],
+                    }))}
+                    name={name}
+                    handleFilter={handleFilter}
+                    filterTitle={translate("Select Vehicle")}
+                    currentFilterStateData={selectedVechile}
+                    average={liftSource?.average}
+                    current={liftSource?.current}
+                  />
+                </Grid>
+              )}
+
+              {/* Total Bins */}
+              {totalBins && (
+                <Grid item xs={6} md={3}>
+                  <CardOverview
+                    title={translate("Total Bin")}
+                    total={
+                      _.chain(binData)
+                        .filter((item) => !_.isNil(item["VALUE"]))
+                        .map((item) => item["VALUE"])
+                        .sum()
+                        .value() ?? 0
+                    }
+                    filter={selectedFilterRange}
+                    chartConfig={binSource.chart}
+                    data={binSource?.data}
+                    options={liftData?.map((el) => ({
+                      name: el["LABEL"],
+                    }))}
+                    name={name}
+                    handleFilter={handleFilter}
+                    filterTitle={translate("Select Vehicle")}
+                    currentFilterStateData={selectedVechile}
+                    average={binSource?.average}
+                    current={binSource?.current}
+                  />
+                </Grid>
+              )}
+          {/* Serial lifts */}
+          {totalBins && (
+                <Grid item xs={6} md={3}>
+                  <CardOverview
+                    title={translate("Serial Lifts")}
+                    total={
+                      _.chain(binData)
+                        .filter((item) => !_.isNil(item["VALUE"]))
+                        .map((item) => item["VALUE"])
+                        .sum()
+                        .value() ?? 0
+                    }
+                    filter={selectedFilterRange}
+                    chartConfig={binSource.chart}
+                    data={binSource?.data}
+                    options={liftData?.map((el) => ({
+                      name: el["LABEL"],
+                    }))}
+                    name={name}
+                    handleFilter={handleFilter}
+                    filterTitle={translate("Select Vehicle")}
+                    currentFilterStateData={selectedVechile}
+                    average={binSource?.average}
+                    current={binSource?.current}
+                  />
+                </Grid>
+              )}
+
+              {/* Bin Color */}
+              {binColor && (
+                <Grid item xs={6} md={3}>
+                  <CardOverview
+                    title={translate("Bin Color")}
+                    total={
+                      _.chain(colorData)
+                        .filter((item) => !_.isNil(item["value"]))
+                        .map((item) => item["value"])
+                        .sum()
+                        .value() ?? 0
+                    }
+                    filter={selectedFilterRange}
+                    data={colorSource?.data}
+                    options={binColorOptions}
+                    chartConfig={colorSource.chart}
+                    name={"selectBinColorOptions"}
+                    handleFilter={handleFilter}
+                    filterTitle={translate("Select Color")}
+                    currentFilterStateData={selectBinColorOptions}
+                    type={"multilevel"}
+                    average={colorSource?.average}
+                    current={colorSource?.current}
+                  />
+                </Grid>
+              )}
+            </Grid>
+          ) : (
+            <Grid
+              container
+              spacing={2}
+              sx={{
+                padding: "2rem 0",
+              }}
+            >
+              {/* Total Lifts */}
+              {totalResponse && (
                 <Grid item xs={6} md={2}>
                   <ContainerChartOverview
                     title={translate("Total Container")}
                     total={
                       _.chain(totalResponse)
-                        .filter((item) => !_.isNil(item['VALUE']))
-                        .map((item) => item['VALUE'])
+                        .filter((item) => !_.isNil(item["VALUE"]))
+                        .map((item) => item["VALUE"])
                         .sum()
                         .value() ?? 0
                     }
@@ -671,170 +848,210 @@ function Dashboard() {
                     chartConfig={totalSource.chart}
                     data={totalSource.data}
                     options={totalResponse?.map((el) => ({
-                      name: el['LABEL']
+                      name: el["LABEL"],
                     }))}
-                    name={'selectedContainers'}
+                    name={"selectedContainers"}
                     handleFilter={handleFilter}
-                    filterTitle={translate('Select Vehicle')}
+                    filterTitle={translate("Select Vehicle")}
                     currentFilterStateData={selectedVechile}
                     average={totalSource?.average}
                     current={totalSource?.current}
                   />
-                </Grid>}
+                </Grid>
+              )}
               <Grid item xs={6} md={2}>
                 <ContainerChartOverview
                   title={translate("Collected")}
-                  total={_.chain(totalResponse)
-                    .filter((item) => !_.isNil(item['VALUE'] && item['LABEL'] === 'COLLECTED'))
-                    .map((item) => item['VALUE'])
-                    .sum()
-                    .value() ?? 0}
+                  total={
+                    _.chain(totalResponse)
+                      .filter(
+                        (item) =>
+                          !_.isNil(
+                            item["VALUE"] && item["LABEL"] === "COLLECTED"
+                          )
+                      )
+                      .map((item) => item["VALUE"])
+                      .sum()
+                      .value() ?? 0
+                  }
                   filter={null}
                   chartConfig={collectedSource.chart}
                   data={collectedSource.data}
                   options={containerCollectedOptions?.map((el) => ({
-                    name: el['name'].toUpperCase()
+                    name: el["name"].toUpperCase(),
                   }))}
-                  name={'show_only_collected_not_collected'}
+                  name={"show_only_collected_not_collected"}
                   handleFilter={handleFilter}
-                  filterTitle={translate('Select Type')}
+                  filterTitle={translate("Select Type")}
                   currentFilterStateData={selectedVechile}
                   average={collectedSource?.average}
                   current={collectedSource?.current}
-
                 />
               </Grid>
-              {capacityResponse && <Grid item xs={6} md={2}>
-                <ContainerChartOverview
-                  title={translate("Container Volume")}
-                  filter={null}
-                  data={containerCapacitySource?.data}
-                  chartConfig={containerCapacitySource.chart}
-                  name={'show_only_capacity'}
-                  options={containerCapacityOptions?.map((el) => ({
-                    name: el['name'].toUpperCase()
-                  }))}
-                  total={
-                    null
-                  }
-                  handleFilter={handleFilter}
-                  filterTitle={translate('Select Capacity')}
-                  currentFilterStateData={selectBinPositionOptions}
-                  type={'doughnut'}
-                  average={containerCapacitySource?.average}
-                  current={containerCapacitySource?.current}
-
-
-                />
-              </Grid>}
+              {capacityResponse && (
+                <Grid item xs={6} md={2}>
+                  <ContainerChartOverview
+                    title={translate("Container Volume")}
+                    filter={null}
+                    data={containerCapacitySource?.data}
+                    chartConfig={containerCapacitySource.chart}
+                    name={"show_only_capacity"}
+                    options={containerCapacityOptions?.map((el) => ({
+                      name: el["name"].toUpperCase(),
+                    }))}
+                    total={null}
+                    handleFilter={handleFilter}
+                    filterTitle={translate("Select Capacity")}
+                    currentFilterStateData={selectBinPositionOptions}
+                    type={"doughnut"}
+                    average={containerCapacitySource?.average}
+                    current={containerCapacitySource?.current}
+                  />
+                </Grid>
+              )}
               <Grid item xs={6} md={2}>
                 <CardOverview
                   title={translate("Container Weight")}
-                  total={
-                    null
-                  }
+                  total={null}
                   filter={null}
                   chartConfig={containerWeightResponseSource.chart}
                   data={containerWeightResponseSource?.data}
                   options={containerWeightOptions?.map((el) => ({
-                    name: el['name'].toUpperCase()
+                    name: el["name"].toUpperCase(),
                   }))}
                   name={name}
                   handleFilter={handleFilter}
-                  filterTitle={translate('Select Size')}
+                  filterTitle={translate("Select Size")}
                   currentFilterStateData={selectedVechile}
                   average={containerWeightResponseSource?.average}
                   current={containerWeightResponseSource?.current}
-
                 />
               </Grid>
               {/* Total Bins */}
-              {statusResponse && <Grid item xs={6} md={2}>
-                <ContainerChartOverview
-                  title={translate("Container Status")}
-                  total={
-                    null
-                  }
-                  filter={null}
-                  name={'show_only_status'}
-                  type={"multilevel"}
-                  chartConfig={statusSource.chart}
-                  data={statusSource?.data}
-                  options={containerStatusOptions?.map((el) => ({
-                    name: el['name'].toUpperCase()
-                  }))}
-                  handleFilter={handleFilter}
-                  filterTitle={translate('Select Vehicle')}
-                  currentFilterStateData={selectedVechile}
-                  average={statusSource?.average}
-                  current={statusSource?.current}
-                  category={''}
-
-
-                />
-              </Grid>}
+              {statusResponse && (
+                <Grid item xs={6} md={2}>
+                  <ContainerChartOverview
+                    title={translate("Container Status")}
+                    total={null}
+                    filter={null}
+                    name={"show_only_status"}
+                    type={"multilevel"}
+                    chartConfig={statusSource.chart}
+                    data={statusSource?.data}
+                    options={containerStatusOptions?.map((el) => ({
+                      name: el["name"].toUpperCase(),
+                    }))}
+                    handleFilter={handleFilter}
+                    filterTitle={translate("Select Vehicle")}
+                    currentFilterStateData={selectedVechile}
+                    average={statusSource?.average}
+                    current={statusSource?.current}
+                    category={""}
+                  />
+                </Grid>
+              )}
               {/* Bin Position */}
 
-              {pickupReasonChart && pickupReason && <Grid item xs={6} md={2}>
-                <ContainerChartOverview
-                  title={translate("Pickup Reason")}
-                  total={
-                    null
-                  }
-                  filter={null}
-                  chartConfig={pickupReasonSource.chart}
-                  data={pickupReasonSource?.data}
-                  options={pickupOptions?.map((el) => ({
-                    //GET value instead of name as its value is different from others
-                    name: el['value'].toUpperCase()
-                  }))}
-                  name={'show_only_pickup_reason'}
-                  handleFilter={handleFilter}
-                  filterTitle={translate('Select Vehicle')}
-                  currentFilterStateData={selectedVechile}
-                  average={null}
-                  current={null}
-
-                />
-              </Grid>}
+              {pickupReasonChart && pickupReason && (
+                <Grid item xs={6} md={2}>
+                  <ContainerChartOverview
+                    title={translate("Pickup Reason")}
+                    total={null}
+                    filter={null}
+                    chartConfig={pickupReasonSource.chart}
+                    data={pickupReasonSource?.data}
+                    options={pickupOptions?.map((el) => ({
+                      //GET value instead of name as its value is different from others
+                      name: el["value"].toUpperCase(),
+                    }))}
+                    name={"show_only_pickup_reason"}
+                    handleFilter={handleFilter}
+                    filterTitle={translate("Select Vehicle")}
+                    currentFilterStateData={selectedVechile}
+                    average={null}
+                    current={null}
+                  />
+                </Grid>
+              )}
             </Grid>
-          }
-          {dashboardType === 'truck' && <Grid
-            container
-            spacing={2}
-            sx={{
-              padding: "2rem 0",
-            }}
-          >
-            {/* Average */}
-            {average && (
-              <Grid item xs={6} md={4}>
-                <AverageChart
-                  averageBin={averageBin}
-                  averageLift={averageLift}
-                  name={name}
-                />
-              </Grid>
-            )}
-            {/* Total Vehicle */}
-            {totalVechile && (
-              <Grid item xs={6} md={4}>
-                <TotalChart liftData={liftData} name={name} />
-              </Grid>
-            )}
-            {/* Vehicle Performance */}
-            {vechilePerformance && (
-              <Grid item xs={6} md={4}>
-                <VechileChart
-                  vechileBin={vechileBin}
-                  vechileLift={vechileLift}
-                  vechileWorkingDays={vechileWorkingDays}
-                  vechileWorkingHours={vechileWorkingHours}
-                  name={name}
-                />
-              </Grid>
-            )}
-          </Grid>}
+          )}
+          {dashboardType === "truck" ? (
+            <Grid
+              container
+              spacing={2}
+              sx={{
+                padding: "2rem 0",
+              }}
+            >
+              {/* Average */}
+              {average && (
+                <Grid item xs={6} md={4}>
+                  <AverageChart
+                    averageBin={averageBin}
+                    averageLift={averageLift}
+                    name={name}
+                  />
+                </Grid>
+              )}
+              {/* Total Vehicle */}
+              {totalVechile && (
+                <Grid item xs={6} md={4}>
+                  <TotalChart liftData={liftData} name={name} />
+                </Grid>
+              )}
+              {/* Vehicle Performance */}
+              {vechilePerformance && (
+                <Grid item xs={6} md={4}>
+                  <VechileChart
+                    vechileBin={vechileBin}
+                    vechileLift={vechileLift}
+                    vechileWorkingDays={vechileWorkingDays}
+                    vechileWorkingHours={vechileWorkingHours}
+                    name={name}
+                  />
+                </Grid>
+              )}
+            </Grid>
+          ) : dashboardType === "input3" ? (
+            <Grid
+              container
+              spacing={2}
+              sx={{
+                padding: "2rem 0",
+              }}
+            >
+              {/* Average */}
+              {average && (
+                <Grid item xs={6} md={4}>
+                  <AverageChart
+                    averageBin={averageBin}
+                    averageLift={averageLift}
+                    name={name}
+                  />
+                </Grid>
+              )}
+              {/* Total Vehicle */}
+              {totalVechile && (
+                <Grid item xs={6} md={4}>
+                  <TotalChart liftData={liftData} name={name} />
+                </Grid>
+              )}
+              {/* Vehicle Performance */}
+              {vechilePerformance && (
+                <Grid item xs={6} md={4}>
+                  <VechileChart
+                    vechileBin={vechileBin}
+                    vechileLift={vechileLift}
+                    vechileWorkingDays={vechileWorkingDays}
+                    vechileWorkingHours={vechileWorkingHours}
+                    name={name}
+                  />
+                </Grid>
+              )}
+            </Grid>
+          ) : (
+            ""
+          )}
         </Box>
       </LayoutContainer>
     </div>
