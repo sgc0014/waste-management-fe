@@ -3,9 +3,51 @@ pipeline {
 
     stages {
 
-        
+        stage ('Build and Push image') {
+            agent {
+                kubernetes {
+                  yaml '''
+                    apiVersion: v1
+                    kind: Pod
+                    spec:
+                        containers:
+                        - name: kaniko
+                          image: gcr.io/kaniko-project/executor:debug
+                          command:
+                          - sleep
+                          args:
+                          - 9999999
+                          volumeMounts:
+                          - name: docker-config
+                            mountPath: /kaniko/.docker/
+                        volumes:
+                          - name: docker-config
+                            secret:
+                              secretName: kaniko-docker-config-secret
+                '''
+                }
+            }
+            steps {
+                container('kaniko') {
+                    script {
+                        def branchName = env.BRANCH_NAME
+                        def commitHash = env.GIT_COMMIT
+                        
+                        sh """
+                            /kaniko/executor version
+                            echo `pwd`
+                            ls -la
+                            /kaniko/executor --context="." --dockerfile="Dockerfile.${branchName}" --destination="projaixdev/waste-mgmt-fe:${commitHash}" --cache="true" --cache-dir="./cache"
+                        """
+                    }
+                }
+            }
+        }
 
-        stage ('Deploy') {
+        stage ('Deploy to PRE-QA') {
+            when {
+                branch env.BRANCH_NAME
+            }
             agent {
                 kubernetes {
                     yaml '''
@@ -44,8 +86,15 @@ pipeline {
                       retry(5) {
                           sh label: "Setting image tag", script: '''
                           argocd login  --plaintext argocd-server.argocd.svc --username $ARGO_USERNAME --password $ARGO_PASSWORD
-                          argocd --plaintext app set fe-pre-qa -p base-chart-aix.image.tag=62eb0f246efa9dc61c03ccbcb2c54e812314ee17
+                          argocd --plaintext app set fe-pre-qa -p base-chart-aix.image.tag=${GIT_COMMIT}
                           '''
+                      }
+                      retry(2) {
+                          timeout(time: 25, unit: 'MINUTES') {
+                            sh label: "Wait for sync to finish", script: '''
+                            argocd --plaintext app wait fe-pre-qa --health --timeout 30
+                            '''
+                          }
                       }
                     }
                 }
