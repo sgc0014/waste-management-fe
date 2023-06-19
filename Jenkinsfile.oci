@@ -22,6 +22,8 @@ pipeline {
                           tty: true
                           command:
                           - sleep
+                          args:
+                          - 9999999
                           env:
                           - name: USER
                             value: root
