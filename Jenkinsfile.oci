@@ -6,10 +6,12 @@ pipeline {
         
 
         stage ('Deploy') {
-            kubernetes {
-                label "argo"
-                inheritFrom 'argo'
-                idleMinutes 1
+            agent {
+                kubernetes {
+                    label "argo"
+                    inheritFrom 'argo'
+                    idleMinutes 1
+                }
             }
             steps {
                 container('argo') {
