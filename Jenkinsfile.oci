@@ -53,7 +53,7 @@ pipeline {
 
         stage ('Deploy to PRE-QA') {
             when {
-                branch env.BRANCH_NAME
+                branch 'PRE-QA'
             }
             agent {
                 kubernetes {
@@ -100,7 +100,7 @@ pipeline {
         }
         stage ('Deploy to QA-Prod') {
             when {
-                branch env.BRANCH_NAME
+                branch 'QA-Prod'
             }
             agent {
                 kubernetes {
@@ -147,7 +147,7 @@ pipeline {
         }
         stage ('Deploy to PROD') {
             when {
-                branch env.BRANCH_NAME
+                branch 'PROD'
             }
             agent {
                 kubernetes {
