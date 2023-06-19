@@ -1,4 +1,7 @@
-import { LocalizationProvider, PickersDay, StaticDateRangePicker } from '@/Components/DatePickers';
+import {
+  LocalizationProvider, DateRangePickerDay as PickersDay
+  , StaticDateRangePicker
+} from '@/Components/DatePickers';
 import { AdapterMoment } from '@/Components/DatePickers/AdapterMoment';
 import { setAllFilter } from '@/Redux/Action/mapAction';
 import { CalendarMonth, Close, InsertInvitation } from '@mui/icons-material';
@@ -6,7 +9,7 @@ import { Box, Card, ClickAwayListener, Grow, IconButton, Popper, TextField, Typo
 import moment from 'moment';
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux';
-import {translate} from '@/helpers/common';
+import { translate } from '@/helpers/common';
 
 
 const CustomTextField = styled((props) => (
@@ -71,7 +74,7 @@ const renderWeekPickerDay = (day, DateRangeDayProps) => {
   );
 };
 
-function SingleCalendarRangePicker({ dateFrom, dateTo, onChange , label}) {
+function SingleCalendarRangePicker({ dateFrom, dateTo, onChange, label }) {
   const dispatch = useDispatch()
   const anchorRef = React.useRef(null)
 
@@ -110,7 +113,7 @@ function SingleCalendarRangePicker({ dateFrom, dateTo, onChange , label}) {
         <Box display={'flex'} flexDirection={'column'} gap={'5px'}>
 
           <Typography fontSize={'small'} color={'grey'} >
-           {label ? label : `${translate('Select Date')}:`} 
+            {label ? label : `${translate('Select Date')}:`}
           </Typography>
 
           <CustomTextField
@@ -162,7 +165,7 @@ function SingleCalendarRangePicker({ dateFrom, dateTo, onChange , label}) {
                         calendars={1}
                         onChange={(newValue) => {
                           onChange(newValue)
-                         
+
                         }}
 
                       />
