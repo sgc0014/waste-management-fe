@@ -252,13 +252,13 @@ function SimpleDialog(props) {
                   Year
                 </StyledTypo4>
               </Box>
-              <Box display={"flex"} gap={"15px"} alignItems={"start"}>
+              {/* <Box display={"flex"} gap={"15px"} alignItems={"start"}>
                 <Typography fontSize={"10px"}>Export as</Typography>
 
                 <img src={fileExcel} style={{ cursor: "pointer" }} />
                 <img src={printer} style={{ cursor: "pointer" }} />
                 <img src={email} style={{ cursor: "pointer" }} />
-              </Box>
+              </Box> */}
             </Box>
             <Box
               pb={"30px"}
