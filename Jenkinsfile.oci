@@ -18,7 +18,7 @@ pipeline {
                         - name: regcred
                         containers:
                         - name: argo
-                          image: projaixdev/argocd-cli:v2.7.5
+                          image: projaixdev/argocd-cli:v2.7.5-ubuntu
                           tty: true
                           command:
                           - sleep
