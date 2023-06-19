@@ -21,7 +21,8 @@ pipeline {
                           image: projaixdev/argocd-cli:v2.7.5
                           tty: true
                           command:
-                          - cat
+                          - sleep
+                          - infinity
                           env:
                           - name: USER
                             value: root
