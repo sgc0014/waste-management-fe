@@ -543,7 +543,7 @@ const SideBar = () => {
                                       /> */}
                                       <Form.Control
                                         type="search"
-                                        placeholder={translate("Search")}
+                                        placeholder={("Search")}
                                         onChange={(e) =>
                                           searchContracts(e.target.value)
                                         }
@@ -857,7 +857,7 @@ const SideBar = () => {
 
 
 
-                    
+
                     {path !== "/" &&
                       path !== "/register" &&
                       path !== "/users" &&
