@@ -32,6 +32,9 @@ import { useTheme } from "@mui/material";
 import { Filter } from "./components/Filter";
 import { CheckIsItAccessible } from "../../Helper";
 import { View } from "./components/View";
+import { CreateNotificationModal } from "./components/CreateNotificationModal";
+import { translate } from "@/helpers/common";
+
 
 let PageSize = 10;
 
@@ -96,8 +99,10 @@ const Notifications = () => {
                         <BiSearch />
                         <Form.Control
                           type="search"
-                          placeholder="Search Notifications"
-                          onChange={(e) => {}}
+                          placeholder={translate("Search")}
+                          onChange={(e) => {
+
+                          }}
                         />
                       </Form.Group>
                       <div className="filter-box">

@@ -625,7 +625,7 @@ const SideBar = () => {
                                       /> */}
                                       <Form.Control
                                         type="search"
-                                        placeholder="Search"
+                                        placeholder={("Search")}
                                         onChange={(e) =>
                                           searchContracts(e.target.value)
                                         }
@@ -933,18 +933,10 @@ const SideBar = () => {
                       ""
                     )}
 
-                    {/***
-                     *
-                     *
-                     *
-                     * Start:: Sidebar right part view which toggles
-                     * You can see what is visible in the sidebar right part , has accordions on it
-                     *
-                     *
-                     *
-                     *
-                     *
-                     *   ***/}
+
+
+
+
                     {path !== "/" &&
                     path !== "/register" &&
                     path !== "/users" &&

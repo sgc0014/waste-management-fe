@@ -1,4 +1,4 @@
-import { uniq } from 'lodash';
+import { uniq, random } from 'lodash';
 import moment from 'moment';
 import {
   FETCH_CONTAINER_LIST_FAIL,
@@ -12,12 +12,13 @@ import {
   FETCH_MAP_MARKER_CLUSTER,
   FETCH_MAP_MARKER_FAIL,
   FETCH_MAP_MARKER_START,
-  FETCH_MAP_ZONE_POLYGON, FETCH_TRUCK_WEIGHT_LIST_FAIL, FETCH_TRUCK_WEIGHT_LIST_START, FETCH_TRUCK_WEIGHT_LIST_SUCCESS, FETCH_VEHICLES_LIST_FAIL, FETCH_VEHICLES_LIST_START, FETCH_VEHICLES_LIST_SUCCESS, FETCH_VSS_DATA_FAIL, FETCH_VSS_DATA_START,
+  FETCH_MAP_ZONE_POLYGON, FETCH_TRUCK_WEIGHT_DETAIL_LIST_FAIL, FETCH_TRUCK_WEIGHT_DETAIL_LIST_START, FETCH_TRUCK_WEIGHT_DETAIL_LIST_SUCCESS, FETCH_TRUCK_WEIGHT_LIST_FAIL, FETCH_TRUCK_WEIGHT_LIST_START, FETCH_TRUCK_WEIGHT_LIST_SUCCESS, FETCH_VEHICLES_LIST_FAIL, FETCH_VEHICLES_LIST_START, FETCH_VEHICLES_LIST_SUCCESS, FETCH_VSS_DATA_FAIL, FETCH_VSS_DATA_START,
   FETCH_VSS_DATA_SUCCESS, FETCH_WORKPLAN_LIST_FAIL, FETCH_WORKPLAN_LIST_START, FETCH_WORKPLAN_LIST_SUCCESS, FILTER_MAP_FAIL,
   FILTER_MAP_START, GET_DATA_FROM_CLICKED_CONTAINER, GET_GRAPH_DETAILS_FAIL, GET_GRAPH_DETAILS_SUCCESS, RESET_MAP_FILTER, SET_MAP_ALL_FILTER,
   SET_MAP_FILTER,
   UPDATE_WORKPLAN_LIST_SUCCESS
 } from '../Action/types.js';
+import { randomId } from '@/Helper.js';
 
 const initialState = {
   destinations: [],
@@ -26,21 +27,13 @@ const initialState = {
   vechiles: [],
   cityPolygon: null,
   zonePolygon: null,
-  locationsData: []
-  ,
+  locationsData: [],
   locations: [],
   cityData: [],
   zonesData: [],
   vss_plates: [],
-
-  liftData: [
-
-  ],
-  binData: [
-
-  ],
-
-
+  liftData: [],
+  binData: [],
   selectedCity: [],
   selectedZone: [],
   selectedVechile: [],
@@ -53,10 +46,6 @@ const initialState = {
   stateCluster: [],
   plate_event: [],
   loading: false,
-
-  cityPolygon: null,
-  zonePolygon: null,
-  cityData: [],
   mapLoading: false,
   vssLoading: false,
   group_by: { name: 'Vehicle', value: 'plate' },
@@ -103,7 +92,9 @@ const initialState = {
   },
   truckWeightPageData: false,
   truckWeightLoading: false,
-  searchPolygon: null
+  searchPolygon: null,
+  selectedTruckWeight: null,
+  selectedTruckWeightDetail: null,
 
 };
 
@@ -347,15 +338,31 @@ const mapReducer = (state = initialState, action) => {
         truckWeightLoading: false,
 
         truckWeight: {
-          truckWeightList: action.payload.data?.map(elem => {
-            const truckDataList = action.payload?.weightSensorList
-            return { ...elem, truckDataList }
-          }),
+          truckWeightList: action.payload.data ? action.payload.data && action.payload.data.map(el => ({ ...el, id: randomId() })) : [],
           total: action.payload.total
         }
       }
 
     case FETCH_TRUCK_WEIGHT_LIST_FAIL:
+      return {
+        ...state,
+        truckWeightLoading: false,
+
+      }
+    case FETCH_TRUCK_WEIGHT_DETAIL_LIST_START:
+      return {
+        ...state,
+        truckWeightLoading: true
+      }
+    case FETCH_TRUCK_WEIGHT_DETAIL_LIST_SUCCESS:
+      return {
+        ...state,
+        truckWeightLoading: false,
+        selectedTruckWeightDetail: action.payload.data ? action.payload.data && action.payload.data.map(el => ({ ...el, id: randomId() })) : [],
+
+      }
+
+    case FETCH_TRUCK_WEIGHT_DETAIL_LIST_FAIL:
       return {
         ...state,
         truckWeightLoading: false,

@@ -1,16 +1,22 @@
-FROM node:14-alpine3.15
-# FROM node:16.10.0
+# FROM node:14-alpine3.15
+# # FROM node:16.10.0
 
+# WORKDIR /app
+
+# COPY package*.json ./
+# #COPY yarn.lock .
+
+# RUN apk --no-cache add --virtual native-deps \
+#     g++ gcc libgcc libstdc++ linux-headers make python2 && \
+#     npm install --quiet node-gyp -g && \
+#     npm install && \
+#     apk del native-deps
+
+FROM projaixdev/fe_base_image:latest
 WORKDIR /app
+COPY package*.json ./   
 
-COPY package*.json ./
-#COPY yarn.lock .
-
-RUN apk --no-cache add --virtual native-deps \
-    g++ gcc libgcc libstdc++ linux-headers make python2 && \
-    npm install --quiet node-gyp -g && \
-    npm install && \
-    apk del native-deps
+RUN npm install
 
 ENV RUN_TIME=123
 ENV REACT_APP_SERVER_URL=https://pre-qa-api-mgmt.projaix.com/

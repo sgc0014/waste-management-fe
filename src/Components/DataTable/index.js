@@ -1,3 +1,4 @@
+import { translate } from "@/helpers/common";
 import { Button, Col, Form, Table } from "react-bootstrap";
 import { BiSearch } from "react-icons/bi";
 import { HiFilter } from "react-icons/hi";
@@ -12,7 +13,7 @@ const DataTable = () => {
             <div className="table-top-left">
               <Form.Group className="search-box" controlId="formBasicEmail">
                 <BiSearch />
-                <Form.Control type="search" placeholder="Search" />
+                <Form.Control type="search" placeholder={translate("Search")} />
               </Form.Group>
             </div>
             <div className="table-top-right">

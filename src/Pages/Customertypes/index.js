@@ -410,7 +410,7 @@ function Customertypes() {
                       controlId="formBasicEmail"
                     >
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" onChange={(e) => handleSearch(e.target.value)} />
+                      <Form.Control type="search" placeholder={("Search")} onChange={(e) => handleSearch(e.target.value)} />
                     </Form.Group>
                     <div className="filter-box">
                       <Button

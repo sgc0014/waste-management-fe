@@ -26,6 +26,9 @@ import {
   FETCH_TRUCK_WEIGHT_LIST_START,
   FETCH_TRUCK_WEIGHT_LIST_FAIL,
   FETCH_TRUCK_WEIGHT_LIST_SUCCESS,
+  FETCH_TRUCK_WEIGHT_DETAIL_LIST_START,
+  FETCH_TRUCK_WEIGHT_DETAIL_LIST_FAIL,
+  FETCH_TRUCK_WEIGHT_DETAIL_LIST_SUCCESS,
 } from './types';
 
 import axios from '../../axiosConfig1';
@@ -376,7 +379,10 @@ export const filterStart = (address, name) => async (dispatch, getState) => {
     const finalCity = !!filterState?.destinations.length
       ? filterState?.destinations.reduce((f, s) => `${f}','${s}`)
       : undefined;
-
+    const finalVehicle = !!filterState?.vechiles.length
+      ? filterState?.vechiles.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+    console.log('name', name, 'address', address, 'finalCity', finalCity)
     const cityQuery = address ? address?.name ? "'" + address?.name + "'" : undefined : name ? "'" + name + "'" : "'" + finalCity + "'"
     const [vechileList] = await Promise.all([
 
@@ -389,7 +395,8 @@ export const filterStart = (address, name) => async (dispatch, getState) => {
           lat: !cityQuery ? address?.lat : undefined,
           lng: !cityQuery ? address?.lng : undefined,
           distance: !cityQuery ? 1000 : undefined,
-
+          plate_id: finalVehicle ? "'" + finalVehicle + "'"
+            : undefined
 
 
         }
@@ -677,13 +684,16 @@ export const fetchVehicleFail = (value) => {
 }
 export const onFetchContainerStart = (city = undefined, page = 1, page_size = 10, type = 'All', search = '') => async (dispatch, getState) => {
   try {
-    const { containerPageData: pageData, searchType, containers, selectedDate: {
-      dateFrom, dateTo
-    } } = getState().mapReducer;
+    const { containerPageData: pageData,
+      searchMode,
+      searchValue,
+      searchType, containers, selectedDate: {
+        dateFrom, dateTo
+      } } = getState().mapReducer;
 
     const authState = getState().authReducer;
 
-
+    console.log("city_list", city)
 
     if (!!containers.length) {
 
@@ -694,7 +704,7 @@ export const onFetchContainerStart = (city = undefined, page = 1, page_size = 10
       console.log('searchType', searchType, searchType === 'All' || !pageData, pageData, finalContainerIds, containers)
       const { data } = await axios1.get(`/api/container/list_all_containers`, {
         params: {
-
+          city_list: searchMode === 'city' ? "'" + searchValue + "'" : undefined,
           container_offline: searchType && searchType.toLowerCase() === 'offline' ? '1' : undefined,
           container_online: searchType && searchType.toLowerCase() === 'online' ? '1' : undefined,
           container_collected: searchType && searchType.toLowerCase() === 'collected' ? '1' : undefined,
@@ -805,20 +815,23 @@ export const getDataFromClickedContainer = (data) => {
 export const onFetchTruckWeight = (city = undefined, page = 0, page_size = 10, type, search = '') => async (dispatch, getState) => {
   try {
     const workplanState = getState().workplanReducer;
-    const { truckWeightPageData: pageData, truckDetails } = getState().mapReducer;
+    const { truckWeightPageData: pageData, vechiles } = getState().mapReducer;
 
-    const sensorList = truckDetails && truckDetails.filter(data => data?.sensor_weight_id && data?.sensor_weight_id !== '' && data?.sensor_weight_id !== null).map(el => el?.sensor_weight_id)
-    console.log("sensorList==>", sensorList)
-    dispatch(fetchTruckWeightStart(workplanState?.executedData));
+    const finalVehicle = !!vechiles.length
+      ? vechiles.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+
+    dispatch(fetchTruckWeightStart());
     console.log('type', type, type === 'All' || !pageData, pageData)
 
     let weightSensorData = []
     let weightSensorList = []
     const [weightSensorDataResponse,] = await Promise.all([
-      axios.get(`/api/truck_weight/latest_truck_weight_data`, {
+      axios.get(`/api/truck_weight/list_truck_weight_data`, {
         params: {
           ...filterQueryForDjango(getState, page = 0, page_size = 999999, type, search = ''),
-          sensor_weight_id: sensorList && sensorList.length ? sensorList.join(',') : '350317178670695' ?? '350317178670695'
+          plate_id: finalVehicle ? "'" + finalVehicle + "'"
+            : undefined
 
         }
       })
@@ -827,24 +840,7 @@ export const onFetchTruckWeight = (city = undefined, page = 0, page_size = 10, t
 
     weightSensorData = weightSensorDataResponse?.data ?? []
 
-    if (weightSensorData && !!weightSensorData.length) {
-      const { data } = await axios1.get(`/api/truck_weight/list_truck_weight_data`, {
-        params: {
-          ...filterQueryForDjango(getState, page = 0, page_size = 999999, type, search = ''),
-          is_online: (!type || type === 'All') ? undefined : type.toLowerCase() === 'online' ? true : false,
-          page,
-          page_size: (type === 'All' || !pageData) ? 999999 : 10,
-          sensor_weight_id: '350317178670695'
-
-
-
-
-        }
-      })
-      weightSensorList = data
-      dispatch(fetchTruckWeightSuccess(weightSensorData, weightSensorList))
-
-    }
+    dispatch(fetchTruckWeightSuccess(weightSensorData))
 
 
 
@@ -873,5 +869,47 @@ export const fetchTruckWeightFail = (data) => ({
 });
 export const fetchTruckWeightSuccess = (data, weightSensorList) => ({
   type: FETCH_TRUCK_WEIGHT_LIST_SUCCESS,
+  payload: { data, weightSensorList }
+});
+
+
+export const onFetchTruckWeighDetailtList = (city = undefined, page = 0, page_size = 10, type, search = '') => async (dispatch, getState) => {
+  try {
+
+    const { truckWeightPageData: pageData, truckDetails, selectedTruckWeight, vechiles } = getState().mapReducer;
+
+
+
+    dispatch(fetchTruckWeighDetailListtStart())
+
+    const { data } = await axios1.get(`/api/truck_weight/graph_data`, {
+      params: {
+
+        date: moment(selectedTruckWeight?.TRUCK_UPDATE_TIME).format('YYYY-MM-DD'),
+        vehicle_device_id: selectedTruckWeight?.SENSOR_WEIGHT_ID ?? '350317178670695',
+
+      }
+    })
+
+    dispatch(fetchTruckWeightDetailListSuccess(data))
+
+
+
+  } catch (error) {
+    console.log('error', error);
+    fetchTruckWeightDetailListFail(error);
+  }
+};
+
+
+export const fetchTruckWeighDetailListtStart = (data) => ({
+  type: FETCH_TRUCK_WEIGHT_DETAIL_LIST_START
+});
+export const fetchTruckWeightDetailListFail = (data) => ({
+  type: FETCH_TRUCK_WEIGHT_DETAIL_LIST_FAIL,
+  payload: data
+});
+export const fetchTruckWeightDetailListSuccess = (data, weightSensorList) => ({
+  type: FETCH_TRUCK_WEIGHT_DETAIL_LIST_SUCCESS,
   payload: { data, weightSensorList }
 });

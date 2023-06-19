@@ -11,7 +11,9 @@ pipeline {
         stage('BuildingImage') {
       steps{
         script {
-          dockerImage = docker.build registry + ":wmf-DE-$BUILD_NUMBER"
+            docker.withRegistry( '', registryCredential ) {
+                dockerImage = docker.build registry + ":wmf-DE-$BUILD_NUMBER"
+            }
         
         
             }

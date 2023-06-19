@@ -2,7 +2,7 @@ import { Box, Collapse, Grid, Typography } from '@mui/material'
 import React from 'react'
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
-
+import { translate } from '@/helpers/common';
 
 function CustomAccordion({ children, title, date, isLast, value, }) {
 
@@ -21,7 +21,7 @@ function CustomAccordion({ children, title, date, isLast, value, }) {
           </Grid>
           <Grid item xs={8}>
             <Box cursor={'pointer'} onClick={() => handleChange()}>
-              <Typography color={'black'}>{title ?? 'Where'}</Typography>
+              <Typography color={'black'}>{translate(title) ?? ''}</Typography>
               <Typography fontSize={'small'} variant='subtitle2' color={'textSecondary'} >{date ?? 'Last Updated at 4:23 PM'} </Typography>
 
             </Box>

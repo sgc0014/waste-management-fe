@@ -1,25 +1,13 @@
-import {
-  LocalizationProvider,
-  PickersDay,
-  StaticDateRangePicker,
-} from "@/Components/DatePickers";
-import { AdapterMoment } from "@/Components/DatePickers/AdapterMoment";
-import { setAllFilter } from "@/Redux/Action/mapAction";
-import { CalendarMonth, Close, InsertInvitation } from "@mui/icons-material";
-import {
-  Box,
-  Card,
-  ClickAwayListener,
-  Grow,
-  IconButton,
-  Popper,
-  TextField,
-  Typography,
-  styled,
-} from "@mui/material";
-import moment from "moment";
-import React from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { LocalizationProvider, PickersDay, StaticDateRangePicker } from '@/Components/DatePickers';
+import { AdapterMoment } from '@/Components/DatePickers/AdapterMoment';
+import { setAllFilter } from '@/Redux/Action/mapAction';
+import { CalendarMonth, Close, InsertInvitation } from '@mui/icons-material';
+import { Box, Card, ClickAwayListener, Grow, IconButton, Popper, TextField, Typography, styled } from '@mui/material'
+import moment from 'moment';
+import React from 'react'
+import { useDispatch, useSelector } from 'react-redux';
+import {translate} from '@/helpers/common';
+
 
 const CustomTextField = styled((props) => (
   <TextField
@@ -110,16 +98,16 @@ function SingleCalendarRangePicker({ dateFrom, dateTo, onChange, label }) {
     return moment(date).format("YYYY-MM-DD");
   }
   return (
-    <Box position={"relative"}>
-      <Box ref={anchorRef} display={"inline-flex"}>
-        <Box display={"flex"} flexDirection={"column"} gap={"5px"}>
-          {label ? (
-            <Typography fontSize={"14px"}>Choose Period</Typography>
-          ) : (
-            <Typography fontSize={"small"} color={"grey"}>
-              Select Date:
-            </Typography>
-          )}
+    <Box position={'relative'}>
+      <Box
+        ref={anchorRef}
+        display={'inline-flex'}
+      >
+        <Box display={'flex'} flexDirection={'column'} gap={'5px'}>
+
+          <Typography fontSize={'small'} color={'grey'} >
+           {label ? label : `${translate('Select Date')}:`} 
+          </Typography>
 
           <CustomTextField
             onClick={() => {

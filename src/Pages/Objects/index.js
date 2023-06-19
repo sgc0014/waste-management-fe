@@ -22,6 +22,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
 import CustomPagination from "../../CustomPagination";
+import { translate } from "@/helpers/common";
 
 let PageSize = 10;
 function Objects() {
@@ -118,7 +119,7 @@ function Objects() {
                               type="name"
                               placeholder="Select_Type"
                             />
-                           <Form.Select className="mb-0 custom-input">
+                            <Form.Select className="mb-0 custom-input">
                               <option>Default select</option>
                             </Form.Select>
                           </div>
@@ -192,7 +193,10 @@ function Objects() {
                   <div className="table-top-left">
                     <Form.Group className="search-box" controlId="">
                       <BiSearch />
-                      <Form.Control type="search" placeholder="Search" />
+                      <Form.Control
+                        type="search"
+                        placeholder={translate("Search")}
+                      />
                     </Form.Group>
                     <Button variant="" className="btn btn-filter btn">
                       <HiFilter /> Filter
@@ -780,9 +784,7 @@ function Objects() {
                   </Table>
                   <Row>
                     <Col lg={12}>
-                      <CustomPagination
-                        className="pagination-bar"
-                      />
+                      <CustomPagination className="pagination-bar" />
                     </Col>
                   </Row>
                 </div>

@@ -19,6 +19,7 @@ import { difference, isEmpty } from 'lodash';
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { toast } from 'react-toastify';
+import { translate } from "@/helpers/common";
 import {
   assignWorkplanSave,
   saveWorkplanSave,
@@ -162,9 +163,9 @@ function Assign({ customPopper, saveWorkplan = false, previewScreen = false, hid
               : 'Assign to Vehicle / City'
             : type === 'container'
               ? drivers && !!drivers.length
-                ? 'Assigned to Driver/Vehicle'
-                : 'Assign to Driver/Vehicle'
-              : 'Assign to Driver/Vehicle'}
+                ? `${translate('Assign To Driver')}/${translate('Vehicle')}` 
+                : `${translate('Assign To Driver')}/${translate('Vehicle')}` 
+              : `${translate('Assign To Driver')}/${translate('Vehicle')}` }
         </Typography1>
       </FavoriteButton>
       <ClickAwayListener onClickAway={clickAwayHandler}>

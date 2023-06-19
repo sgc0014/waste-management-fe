@@ -23,7 +23,7 @@ function CustomAccordion({ defaultValue = false, children, title, date, isLast }
           </Grid>
           <Grid item xs={10}>
             <Box>
-              <Typography>{title ?? 'Where'}</Typography>
+              <Typography>{title ?? translate('Where')}</Typography>
               <Typography fontSize={'small'} variant='subtitle2' color={'textSecondary'}>{date ?? 'Last Updated at 4:23 PM'} </Typography>
 
             </Box>

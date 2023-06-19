@@ -16,6 +16,7 @@ import workplanDriverReducer from "./workplanDriverReducer";
 import containerReducer from "./ContainerReducer.js";
 import storage from "redux-persist/lib/storage";
 import { persistReducer } from "redux-persist";
+import { LOGOUT } from "../Action/types.js";
 
 const persistConfig = {
   key: "root",
@@ -42,6 +43,15 @@ const reducers = combineReducers({
 
 });
 
-const persistedReducer = persistReducer(persistConfig, reducers);
+const rootReducer = (state, action) => {
+  if (action.type === LOGOUT) {
+
+
+    return reducers(undefined, action);
+  }
+  return reducers(state, action);
+};
+
+const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 export default persistedReducer;

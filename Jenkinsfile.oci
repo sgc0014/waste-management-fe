@@ -1,0 +1,54 @@
+pipeline {
+    agent none
+
+    stages {
+
+        
+
+        stage ('Deploy') {
+            agent {
+                kubernetes {
+                    yaml '''
+                    apiVersion: v1
+                    kind: Pod
+                    metadata:
+                        labels: {}
+                    spec:
+                        imagePullSecrets:
+                        - name: regcred
+                        containers:
+                        - name: argo
+                          image: projaixdev/argocd-cli:v2.7.5
+                          tty: true
+                          command:
+                          - sleep
+                          env:
+                          - name: USER
+                            value: root
+                    '''
+                }
+            }
+            steps {
+                container('argo') {
+                    withCredentials([usernamePassword(credentialsId: 'argocd-credentials', usernameVariable: 'ARGO_USERNAME', passwordVariable: 'ARGO_PASSWORD')]) {
+                      // available as an env variable, but will be masked if you try to print it out any which way
+                      // note: single quotes prevent Groovy interpolation; expansion is by Bourne Shell, which is what you want
+                      sh 'echo $ARGO_PASSWORD'
+                      // also available as a Groovy variable
+                      echo ARGO_USERNAME
+                      // or inside double quotes for string interpolation
+                      echo "username is $ARGO_USERNAME"
+
+                      //def commitHash = env.GIT_COMMIT
+                      retry(5) {
+                          sh label: "Setting image tag", script: '''
+                          argocd login  --plaintext argocd-server.argocd.svc --username $ARGO_USERNAME --password $ARGO_PASSWORD
+                          argocd --plaintext app set fe-pre-qa -p base-chart-aix.image.tag=62eb0f246efa9dc61c03ccbcb2c54e812314ee17
+                          '''
+                      }
+                    }
+                }
+            }
+        }
+    }
+}

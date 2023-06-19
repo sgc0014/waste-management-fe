@@ -19,6 +19,7 @@ import offlineLift from '../../../../assets/images/offlineLift.svg';
 import onlineLift from '../../../../assets/images/onlineLift.svg';
 import FilterHeader from './FilterHeader';
 import FilterCalendar from './FilterCalendar';
+import { translate } from '@/helpers/common';
 
 
 
@@ -71,7 +72,7 @@ export default function VehicleList({ newVechiles, setNewVechiles,
   vechilesList,
   containersList,
   setContainersList,
-
+  setZoom
 }) {
   console.log("newVechiles", newVechiles)
   const { selectedVechile, vechiles, plate_event, searchValue, searchType } = useSelector((state) => state.mapReducer);
@@ -210,11 +211,16 @@ export default function VehicleList({ newVechiles, setNewVechiles,
 
   return (
     <div>
-      <FilterHeader />
+      <FilterHeader
+        setZoom={setZoom}
+
+      />
       <Box p={'18px 0'} display={'flex'} alignItems={'center'} justifyContent={'flex-start'}>
 
 
-        <FilterCalendar />
+        <FilterCalendar 
+          setZoom={setZoom}
+          />
       </Box>
 
 
@@ -299,18 +305,19 @@ export const VehicleCollapse = ({ filterType, listType = 'vehicle', name, expand
           <Box display={'flex'} gap={'10px'} alignItems={'center'} width={'146px'}>
 
             {Icon}
-            <Typography fontSize={'small'} >{name ?? 'Vehicle'} {`(${data.length})`}</Typography>
+            <Typography fontSize={'small'} >{translate(name) ?? translate('Vehicle')} {`(${data.length})`}</Typography>
           </Box>
 
           <FormGroup>
             <FormControlLabel sx={{ flexDirection: 'row-reverse', marginLeft: 'auto' }} control={<Checkbox color={'success'} checked={showAll} onChange={handleShowAll} />} label={
-              <Typography fontWeight={400} variant="subtitle2" fontSize={'small'} >Show</Typography>
+              <Typography fontWeight={400} variant="subtitle2" fontSize={'small'} >{translate('Show')}</Typography>
 
             } />
           </FormGroup>
           <FormGroup>
             <FormControlLabel sx={{ flexDirection: 'row-reverse', marginLeft: 'auto' }} control={<Checkbox color={'success'} checked={hideAll} onChange={handleHideAll} />} label={
-              <Typography fontWeight={400} variant="subtitle2" fontSize={'small'} >Hide</Typography>
+              <Typography fontWeight={400} variant="subtitle2" fontSize={'small'} >
+                {translate('Hide')}</Typography>
 
             } />
           </FormGroup>
@@ -330,7 +337,7 @@ export const VehicleCollapse = ({ filterType, listType = 'vehicle', name, expand
             onChange={(e) => setSearch(e.target
               .value)}
             variant="outlined"
-            placeholder="Search"
+            placeholder={translate("Search")}
             InputProps={{
               startAdornment: <InputAdornment position="start"><Search /></InputAdornment>,
               style: {
@@ -346,7 +353,7 @@ export const VehicleCollapse = ({ filterType, listType = 'vehicle', name, expand
               handleChangeType && handleChangeType('All');
               !filterType && setType('All')
             }} />} label={
-              <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }} >ALL</Typography>
+              <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '12px' }} >{translate('ALL')}</Typography>
 
             } />
           </FormGroup>
@@ -356,7 +363,7 @@ export const VehicleCollapse = ({ filterType, listType = 'vehicle', name, expand
 
               !filterType && setType('Online')
             }} />} label={
-              <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }} >ONLINE</Typography>
+              <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }} >{translate('ONLINE')}</Typography>
 
             } />
           </FormGroup>
@@ -366,7 +373,7 @@ export const VehicleCollapse = ({ filterType, listType = 'vehicle', name, expand
 
               !filterType && setType('Offline')
             }} />} label={
-              <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }} >OFFLINE</Typography>
+              <Typography sx={{ opacity: false ? 1 : '0.4', fontSize: '12px' }} >{translate('OFFLINE')}</Typography>
 
             } />
           </FormGroup>
@@ -410,18 +417,18 @@ export const VehicleShow = ({ dispatch, selectedVechile, data, status, handleSho
     <Box pl={'20px'} gap={'10px'} display={'flex'} justifyContent={'space-between'} alignItems={'center'}>
       <Box display={'flex'} alignItems={'center'} gap={'10px'}>
         <img src={logo} alt="logo-img" />
-        <Typography fontSize={'small'} >{name ?? ''}</Typography>
+        <Typography fontSize={'small'} >{translate(name) ?? ''}</Typography>
         {/* <Typography color={'grey.main'} fontSize={'small'} >{(isOnline ? 'ONLINE' : 'OFFLINE') ?? 'OFFLINE'}</Typography> */}
       </Box>
       <FormGroup>
         <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<StyledCheckbox color={'success'} checked={show} onChange={handleShowHide} />} label={
-          <Typography sx={{ opacity: show ? 1 : '0.4' }} fontSize={'small'} >Show</Typography>
+          <Typography sx={{ opacity: show ? 1 : '0.4' }} fontSize={'small'} >{translate('Show')}</Typography>
 
         } />
       </FormGroup>
       <FormGroup>
         <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<StyledCheckbox color={'success'} checked={!show} onChange={handleShowHide} />} label={
-          <Typography sx={{ opacity: !show ? 1 : '0.4' }} fontSize={'small'} >Hide</Typography>
+          <Typography sx={{ opacity: !show ? 1 : '0.4' }} fontSize={'small'} >{translate('Hide')}</Typography>
 
         } />
       </FormGroup>
