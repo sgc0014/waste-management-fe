@@ -1,31 +1,39 @@
 pipeline {
-    agent {
-        kubernetes {
-          yaml '''
-            apiVersion: v1
-            kind: Pod
-            spec:
-                containers:
-                - name: kaniko
-                  image: gcr.io/kaniko-project/executor:debug
-                  command:
-                  - sleep
-                  args:
-                  - 9999999
-                  volumeMounts:
-                  - name: docker-config
-                    mountPath: /kaniko/.docker/
-                volumes:
-                  - name: docker-config
-                    secret:
-                      secretName: kaniko-docker-config-secret
-        '''
-        }
+    agent none
+
+    environment {
+        APP_PRE_QA = 'fe-pre-qa'
+        APP_QA = 'fe-qa-prod'
+        APP_PROD = 'fe-prod'
+        DOCKER_IMAGE = 'projaixdev/waste-mgmt-fe'
     }
 
     stages {
-        
+
         stage ('Build and Push image') {
+            agent {
+                kubernetes {
+                  yaml '''
+                    apiVersion: v1
+                    kind: Pod
+                    spec:
+                        containers:
+                        - name: kaniko
+                          image: gcr.io/kaniko-project/executor:debug
+                          command:
+                          - sleep
+                          args:
+                          - 9999999
+                          volumeMounts:
+                          - name: docker-config
+                            mountPath: /kaniko/.docker/
+                        volumes:
+                          - name: docker-config
+                            secret:
+                              secretName: kaniko-docker-config-secret
+                '''
+                }
+            }
             steps {
                 container('kaniko') {
                     script {
@@ -36,8 +44,150 @@ pipeline {
                             /kaniko/executor version
                             echo `pwd`
                             ls -la
-                            /kaniko/executor --context="." --dockerfile="Dockerfile.${branchName}" --destination="projaixdev/waste-mgmt-fe:${commitHash}" --cache="true" --cache-dir="./cache"
+                            /kaniko/executor --context="." --dockerfile="Dockerfile.${branchName}" --destination="${DOCKER_IMAGE}:${commitHash}" --cache="true" --cache-dir="./cache"
                         """
+                    }
+                }
+            }
+        }
+
+        stage ('Deploy to PRE-QA') {
+            when {
+                branch env.BRANCH_NAME
+            }
+            agent {
+                kubernetes {
+                    yaml '''
+                    apiVersion: v1
+                    kind: Pod
+                    metadata:
+                        labels: {}
+                    spec:
+                        imagePullSecrets:
+                        - name: regcred
+                        containers:
+                        - name: argo
+                          image: projaixdev/argocd-cli:v2.7.5-ubuntu
+                          tty: true
+                          command:
+                          - sleep
+                          - 99999
+                          env:
+                          - name: USER
+                            value: root
+                    '''
+                }
+            }
+            steps {
+                container('argo') {
+                    withCredentials([usernamePassword(credentialsId: 'argocd-credentials', usernameVariable: 'ARGO_USERNAME', passwordVariable: 'ARGO_PASSWORD')]) {
+                      retry(5) {
+                          sh label: "Setting image tag", script: '''
+                          argocd login  --plaintext argocd-server.argocd.svc --username $ARGO_USERNAME --password $ARGO_PASSWORD
+                          argocd --plaintext app set ${APP_PRE_QA} -p base-chart-aix.image.tag=${GIT_COMMIT}
+                          '''
+                      }
+                      retry(2) {
+                          timeout(time: 25, unit: 'MINUTES') {
+                            sh label: "Wait for sync to finish", script: '''
+                            argocd --plaintext app wait ${APP_PRE_QA} --health --timeout 30
+                            '''
+                          }
+                      }
+                    }
+                }
+            }
+        }
+        stage ('Deploy to QA-Prod') {
+            when {
+                branch env.BRANCH_NAME
+            }
+            agent {
+                kubernetes {
+                    yaml '''
+                    apiVersion: v1
+                    kind: Pod
+                    metadata:
+                        labels: {}
+                    spec:
+                        imagePullSecrets:
+                        - name: regcred
+                        containers:
+                        - name: argo
+                          image: projaixdev/argocd-cli:v2.7.5-ubuntu
+                          tty: true
+                          command:
+                          - sleep
+                          - 99999
+                          env:
+                          - name: USER
+                            value: root
+                    '''
+                }
+            }
+            steps {
+                container('argo') {
+                    withCredentials([usernamePassword(credentialsId: 'argocd-credentials', usernameVariable: 'ARGO_USERNAME', passwordVariable: 'ARGO_PASSWORD')]) {
+                      retry(5) {
+                          sh label: "Setting image tag", script: '''
+                          argocd login  --plaintext argocd-server.argocd.svc --username $ARGO_USERNAME --password $ARGO_PASSWORD
+                          argocd --plaintext app set ${APP_QA} -p base-chart-aix.image.tag=${GIT_COMMIT}
+                          '''
+                      }
+                      retry(2) {
+                          timeout(time: 25, unit: 'MINUTES') {
+                            sh label: "Wait for sync to finish", script: '''
+                            argocd --plaintext app wait ${APP_QA} --health --timeout 30
+                            '''
+                          }
+                      }
+                    }
+                }
+            }
+        }
+        stage ('Deploy to PROD') {
+            when {
+                branch env.BRANCH_NAME
+            }
+            agent {
+                kubernetes {
+                    yaml '''
+                    apiVersion: v1
+                    kind: Pod
+                    metadata:
+                        labels: {}
+                    spec:
+                        imagePullSecrets:
+                        - name: regcred
+                        containers:
+                        - name: argo
+                          image: projaixdev/argocd-cli:v2.7.5-ubuntu
+                          tty: true
+                          command:
+                          - sleep
+                          - 99999
+                          env:
+                          - name: USER
+                            value: root
+                    '''
+                }
+            }
+            steps {
+                container('argo') {
+                    withCredentials([usernamePassword(credentialsId: 'argocd-credentials', usernameVariable: 'ARGO_USERNAME', passwordVariable: 'ARGO_PASSWORD')]) {
+                      retry(5) {
+                          sh label: "Setting image tag", script: '''
+                          argocd login  --plaintext argocd-server.argocd.svc --username $ARGO_USERNAME --password $ARGO_PASSWORD
+                          argocd --plaintext app set ${APP_PROD} -p base-chart-aix.image.tag=${GIT_COMMIT}
+                          '''
+                      }
+                      retry(2) {
+                          timeout(time: 25, unit: 'MINUTES') {
+                            sh label: "Wait for sync to finish", script: '''
+                            argocd --plaintext app wait ${APP_PROD} --health --timeout 30
+                            '''
+                          }
+                      }
                     }
                 }
             }
