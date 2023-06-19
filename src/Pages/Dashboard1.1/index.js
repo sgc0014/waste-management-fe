@@ -129,6 +129,7 @@ function Dashboard() {
     colorData,
     binData,
     liftData,
+    serialData,
     sizeData,
     capacityData,
     selectedCapacityOptions,
@@ -154,6 +155,7 @@ function Dashboard() {
       binSize,
       binColor,
       binCapacity,
+      totalSerial,
     },
     binAverageFilter,
     liftAverageFilter,
@@ -770,12 +772,12 @@ function Dashboard() {
                 </Grid>
               )}
           {/* Serial lifts */}
-          {totalBins && (
+          {totalSerial && (
                 <Grid item xs={6} md={3}>
                   <CardOverview
                     title={translate("Serial Lifts")}
                     total={
-                      _.chain(binData)
+                      _.chain(serialData)
                         .filter((item) => !_.isNil(item["VALUE"]))
                         .map((item) => item["VALUE"])
                         .sum()
@@ -784,7 +786,7 @@ function Dashboard() {
                     filter={selectedFilterRange}
                     chartConfig={binSource.chart}
                     data={binSource?.data}
-                    options={liftData?.map((el) => ({
+                    options={serialData?.map((el) => ({
                       name: el["LABEL"],
                     }))}
                     name={name}

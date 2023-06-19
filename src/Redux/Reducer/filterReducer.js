@@ -75,12 +75,11 @@ const initialState = {
   group_by: { name: 'Vehicle', value: 'plate' }
   ,
 
-  liftData: [
-
-  ],
+  liftData: [],
   binData: [
 
   ],
+  serialData:[],
   measureOptions: [
     {
       name: 'Position',
@@ -239,7 +238,7 @@ const initialState = {
     }
   ],
 
-  
+
 
   liftTypeOptions: [
     {
@@ -300,7 +299,8 @@ const initialState = {
     binCapacity: true,
     average: true,
     totalVechile: true,
-    vechilePerformance: true
+    vechilePerformance: true,
+    totalSerial: true,
   },
   favorite: null,
   filterTabValue: 0,

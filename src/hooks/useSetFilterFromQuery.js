@@ -68,6 +68,8 @@ export default function useSetFilterFromQuery() {
           totalLifts: getDataFromQuery('totalLifts', false, true),
           totalBins: getDataFromQuery('totalBins', false, true),
           average: getDataFromQuery('average', false, true),
+          totalSerial: getDataFromQuery('totalSerial', false, true),
+
 
         },
         defaultDateTo: getDataFromQuery('defaultDateTo', false),
