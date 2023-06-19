@@ -96,7 +96,7 @@ const SourceComponent = ({
         handleRemoveData={(data) => handleRemoveVechile(data, 'vehicle')}
         enableTab={enableTab}
         handleReset={handleReset}
-        title={translate('Truck Disposals')}
+        title={'Truck Disposals'}
         handleSetTab={handleSetTab}
         data={vechiles}
         handleAddParentData={() => { handleAddParentData('truck') }}
@@ -105,7 +105,22 @@ const SourceComponent = ({
 
 
       />
-      {/* <CollapseList
+      <CollapseList
+        selectedData={selectedVechile}
+        handleAddData={(data) => handleAddVechile(data, 'vehicle')}
+        handleRemoveData={(data) => handleRemoveVechile(data, 'vehicle')}
+        enableTab={enableTab}
+        handleReset={handleReset}
+        title={'Input3'}
+        handleSetTab={handleSetTab}
+        data={vechiles}
+        handleAddParentData={() => { handleAddParentData('input3') }}
+        parentSelected={stateDashboardType === 'input3'}
+        activeTab={'input3'}
+
+
+      />
+      <CollapseList
         selectedData={stateSelectedContainer}
         handleAddData={(data) => handleAddVechile(data, 'container')}
         handleRemoveData={(data) => handleRemoveVechile(data, 'container')}
@@ -120,8 +135,8 @@ const SourceComponent = ({
 
         handleSelectAll={() => handleSelectAll('container')}
 
-      /> */}
-      {/* <CollapseList
+      />
+      <CollapseList
         selectedData={stateContainerGroup}
         handleAddData={(data) => handleAddVechile(data, 'containerGroup')}
         handleRemoveData={(data) => handleRemoveVechile(data, 'containerGroup')}
@@ -135,8 +150,8 @@ const SourceComponent = ({
         activeTab={'containerGroup'}
 
 
-      /> */}
-      {/* <CollapseList
+      />
+      <CollapseList
         selectedData={selectedVechile}
         handleAddData={handleAddVechile}
         handleRemoveData={handleRemoveVechile}
@@ -167,7 +182,7 @@ const SourceComponent = ({
         activeTab={'cleaners'}
 
 
-      /> */}
+      />
 
       <ResetButton handleReset={handleReset} />
     </Box>
