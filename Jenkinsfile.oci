@@ -1,31 +1,33 @@
 pipeline {
-    agent {
-        kubernetes {
-          yaml '''
-            apiVersion: v1
-            kind: Pod
-            spec:
-                containers:
-                - name: kaniko
-                  image: gcr.io/kaniko-project/executor:debug
-                  command:
-                  - sleep
-                  args:
-                  - 9999999
-                  volumeMounts:
-                  - name: docker-config
-                    mountPath: /kaniko/.docker/
-                volumes:
-                  - name: docker-config
-                    secret:
-                      secretName: kaniko-docker-config-secret
-        '''
-        }
-    }
+    agent none
 
     stages {
+
         
         stage ('Build and Push image') {
+            agent {
+                kubernetes {
+                  yaml '''
+                    apiVersion: v1
+                    kind: Pod
+                    spec:
+                        containers:
+                        - name: kaniko
+                          image: gcr.io/kaniko-project/executor:debug
+                          command:
+                          - sleep
+                          args:
+                          - 9999999
+                          volumeMounts:
+                          - name: docker-config
+                            mountPath: /kaniko/.docker/
+                        volumes:
+                          - name: docker-config
+                            secret:
+                              secretName: kaniko-docker-config-secret
+                '''
+                }
+            }
             steps {
                 container('kaniko') {
                     script {
