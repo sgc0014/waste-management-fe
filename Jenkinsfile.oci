@@ -16,7 +16,7 @@ pipeline {
                     spec:
                         containers:
                         - name: argo
-                          image: hello-world
+                          image: projaixdev/argocd-cli:v2.7.5
                           tty: true
                           command:
                           - cat
