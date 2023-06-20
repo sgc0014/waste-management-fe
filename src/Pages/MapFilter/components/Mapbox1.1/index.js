@@ -588,13 +588,14 @@ const TruckWeightMarker = (props) => {
                           fontSize={"medium"}
                           fontWeight={"400"}
                         >
+                          {console.log('selectedTruckWeight', selectedTruckWeight, data)}
 
                           {data?.TRUCK_UPDATE_TIME
                             ? momentTz.utc(data?.TRUCK_UPDATE_TIME, "YYYY/MM/DD HH:mm:ss").tz("Israel").format("YYYY/MM/DD HH:mm:ss")
 
                             :
-                            selectedTruckWeight ?
-                              momentTz.utc(selectedTruckWeight?.TRUCK_UPDATE_TIME, "DD/MM/YY HH:mm").tz("Israel").format("YYYY/MM/DD HH:mm:ss")
+                            data?.WEIGHT_DATA_TIME ?
+                              momentTz.utc(data?.WEIGHT_DATA_TIME, "DD/MM/YY HH:mm").tz("Israel").format("YYYY/MM/DD HH:mm")
 
                               : "-"}
                         </StyledTypo2>
