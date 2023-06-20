@@ -140,7 +140,9 @@ const mapReducer = (state = initialState, action) => {
         },
         defaultDateFrom: initialState.defaultDateFrom,
         defaultDateTo: initialState.defaultDateTo,
-        isFlexible: true
+        isFlexible: true,
+        selectedTruckWeightDetail:[]
+
       }
 
     case FETCH_MAP_MARKER_START:

@@ -1,42 +1,42 @@
-import AddIcon from '@mui/icons-material/Add'
-import RemoveIcon from '@mui/icons-material/Remove'
+import AddIcon from "@mui/icons-material/Add";
+import RemoveIcon from "@mui/icons-material/Remove";
 import {
   Button,
   IconButton,
   InputAdornment,
   Typography as MuiTypography,
   TextField,
-  styled
-} from '@mui/material'
-import { Box } from '@mui/system'
-import React, { useEffect, useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+  styled,
+} from "@mui/material";
+import { Box } from "@mui/system";
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
-import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew'
-import ArrowForwardIos from '@mui/icons-material/ArrowForwardIos'
-import DoneIcon from '@mui/icons-material/Done'
-import SearchIcon from '@mui/icons-material/Search'
-import ResetButton from '../../../ResetButton'
-import { translate } from '../../../../../../../../helpers/common'
-import { setWorkplanAllFilter } from '../../../../../../../../Redux/Action/workplanAction'
-
+import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
+import ArrowForwardIos from "@mui/icons-material/ArrowForwardIos";
+import DoneIcon from "@mui/icons-material/Done";
+import SearchIcon from "@mui/icons-material/Search";
+import ResetButton from "../../../ResetButton";
+import { translate } from "../../../../../../../../helpers/common";
+import { setWorkplanAllFilter } from "../../../../../../../../Redux/Action/workplanAction";
+import { Data } from "@react-google-maps/api";
 
 const Typography1 = styled(MuiTypography, {
-  shouldForwardProp: prop => prop !== 'active'
+  shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
-  fontSize: '14px',
+  fontSize: "14px",
   fontWeight: 500,
-  lineHeight: '18px'
-}))
+  lineHeight: "18px",
+}));
 
 const Typography3 = styled(MuiTypography, {
-  shouldForwardProp: prop => prop !== 'active'
+  shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
-  fontSize: '16px',
+  fontSize: "16px",
   fontWeight: 500,
-  lineHeight: '18.72px',
-  color: active ? theme.palette.success.main : 'black'
-}))
+  lineHeight: "18.72px",
+  color: active ? theme.palette.success.main : "black",
+}));
 const CollapseList = ({
   handleReset,
   handleAddData,
@@ -54,34 +54,38 @@ const CollapseList = ({
   disableMainTab,
   singleSelect = false,
   handleSelectAll = null,
-  customValue = false
+  customValue = false,
 }) => {
-  const dispatch = useDispatch()
-  const { custom_full_alarm } = useSelector(state => state.workplanReducer)
+  const dispatch = useDispatch();
+  const { custom_full_alarm } = useSelector((state) => state.workplanReducer);
 
-  const [search, setSearch] = useState('')
-  const [filtered, setfiltered] = useState([])
-
+  const [search, setSearch] = useState("");
+  const [filtered, setfiltered] = useState([]);
 
   const findSelectedName = (selected) => {
-    return selected.map(el => data.find(value => value?.name === el)?.value?.toLowerCase()).join(', ')
-  }
+    return selected
+      .map((el) =>
+        data.find((value) => value?.name === el)?.value?.toLowerCase()
+      )
+      .join(", ");
+  };
   useEffect(() => {
+    console.log("data====>", data);
     if (data) {
-      setfiltered(data
-        .filter((el) =>
+      setfiltered(
+        data.filter((el) =>
           el?.name
             ? el?.name.toLowerCase().includes(search.toLowerCase())
-            : el.toLowerCase().includes(search.toLowerCase())
-        ))
+            : el?.toLowerCase().includes(search.toLowerCase())
+        )
+      );
     } else {
-      setfiltered([])
+      setfiltered([]);
     }
-  }, [search, data, enableTab, activeTab])
-
+  }, [search, data, enableTab, activeTab]);
 
   return (
-    <Box >
+    <Box>
       {enableTab === activeTab ? (
         <Box display={"flex"} flexDirection={"column"}>
           <Box
@@ -107,11 +111,15 @@ const CollapseList = ({
             <Typography1 sx={{ fontWeight: 400 }} color={"grey1.main"}>
               ({selectedData.length}){translate("Selected")}
             </Typography1>
-            {handleSelectAll && <Button onClick={() => handleSelectAll()}>
-              <Typography1 sx={{ fontWeight: 400 }} color={"grey1.main"}>
-                {selectedData.length === data.length ? translate("DeSelect All") : translate("Select All")}
-              </Typography1>
-            </Button>}
+            {handleSelectAll && (
+              <Button onClick={() => handleSelectAll()}>
+                <Typography1 sx={{ fontWeight: 400 }} color={"grey1.main"}>
+                  {selectedData.length === data.length
+                    ? translate("DeSelect All")
+                    : translate("Select All")}
+                </Typography1>
+              </Button>
+            )}
 
             {/* <Button variant={'outlined'} sx={{ borderRadius: '40px' }}>
               Apply
@@ -141,87 +149,95 @@ const CollapseList = ({
             flexDirection={"column"}
             overflow={"auto"}
             key={filtered.length}
-            maxHeight={'270px'}
+            maxHeight={"270px"}
           >
             {console.log(filtered)}
-            {filtered
-              .map((vechile) => {
-                console.log('vechile', vechile)
-                const selected = selectedData.includes(
-                  vechile?.name ?? vechile
-                );
-                const label = vechile?.name ?? vechile;
-                return (
-                  <Box
-                    key={label}
-                    width={"100%"}
-                    display={"flex"}
-                    alignItems={"center"}
-                    justifyContent={"space-between"}
-                    p={"16px 0"}
-                    borderBottom={"1px solid #E2E2E2"}
-                  >
-                    <Typography3 active={selected}>
-                      {vechile?.value ?? vechile}
-                      {selected && (
-                        <DoneIcon
-                          fontSize="small"
-                          style={{ color: "#41C76D", marginLeft: "9px" }}
-                        />
-                      )}
-                      {vechile?.value === 'FULL_ALARM' && customValue &&
-                        <Box component={'span'} display={'inline-flex'} alignItems={'center'} pl={'5px'}>
-                          <span style={{ color: '#000' }}>  {'<'}</span>
+            {filtered.map((vechile) => {
+              console.log("vechile", vechile);
+              const selected = selectedData.includes(vechile?.name ?? vechile);
+              const label = vechile?.name ?? vechile;
+              return (
+                <Box
+                  key={label}
+                  width={"100%"}
+                  display={"flex"}
+                  alignItems={"center"}
+                  justifyContent={"space-between"}
+                  p={"16px 0"}
+                  borderBottom={"1px solid #E2E2E2"}
+                >
+                  <Typography3 active={selected}>
+                    {vechile?.value ?? vechile}
+                    {selected && (
+                      <DoneIcon
+                        fontSize="small"
+                        style={{ color: "#41C76D", marginLeft: "9px" }}
+                      />
+                    )}
+                    {vechile?.value === "FULL_ALARM" && customValue && (
+                      <Box
+                        component={"span"}
+                        display={"inline-flex"}
+                        alignItems={"center"}
+                        pl={"5px"}
+                      >
+                        <span style={{ color: "#000" }}> {"<"}</span>
 
-                          <input type={'number'} style={{
-                            border: 'none',
-                            outline: 'none',
-                            fontSize: '13px',
-                            width: '30px',
+                        <input
+                          type={"number"}
+                          style={{
+                            border: "none",
+                            outline: "none",
+                            fontSize: "13px",
+                            width: "30px",
                           }}
-                            id='setInput'
-                            value={custom_full_alarm === 0 ? null : custom_full_alarm}
-                            onChange={(e) => {
-                              dispatch(setWorkplanAllFilter({
-                                custom_full_alarm: Number(e.target.value)
-
-                              }))
-                            }}
-                            placeholder='set'
-                          />
-                        </Box>}
-                    </Typography3>
-                    <Box display={"flex"} gap={"4px"}>
-                      <IconButton
-                        disabled={selected}
-                        onClick={() => {
-                          handleAddData(label);
-                        }}
-                        sx={{
-                          border: "1px solid #5E5E5E",
-                          width: "32px",
-                          height: "32px",
-                        }}
-                      >
-                        <AddIcon />
-                      </IconButton>
-                      <IconButton
-                        disabled={!selected}
-                        onClick={() => {
-                          handleRemoveData(label);
-                        }}
-                        sx={{
-                          border: "1px solid #5E5E5E",
-                          width: "32px",
-                          height: "32px",
-                        }}
-                      >
-                        <RemoveIcon />
-                      </IconButton>
-                    </Box>
+                          id="setInput"
+                          value={
+                            custom_full_alarm === 0 ? null : custom_full_alarm
+                          }
+                          onChange={(e) => {
+                            dispatch(
+                              setWorkplanAllFilter({
+                                custom_full_alarm: Number(e.target.value),
+                              })
+                            );
+                          }}
+                          placeholder="set"
+                        />
+                      </Box>
+                    )}
+                  </Typography3>
+                  <Box display={"flex"} gap={"4px"}>
+                    <IconButton
+                      disabled={selected}
+                      onClick={() => {
+                        handleAddData(label);
+                      }}
+                      sx={{
+                        border: "1px solid #5E5E5E",
+                        width: "32px",
+                        height: "32px",
+                      }}
+                    >
+                      <AddIcon />
+                    </IconButton>
+                    <IconButton
+                      disabled={!selected}
+                      onClick={() => {
+                        handleRemoveData(label);
+                      }}
+                      sx={{
+                        border: "1px solid #5E5E5E",
+                        width: "32px",
+                        height: "32px",
+                      }}
+                    >
+                      <RemoveIcon />
+                    </IconButton>
                   </Box>
-                );
-              })}
+                </Box>
+              );
+            })}
           </Box>
         </Box>
       ) : enableTab === null ? (
@@ -238,9 +254,8 @@ const CollapseList = ({
               onClick={() => {
                 handleSetTab(activeTab);
                 if (handleAddParentData) {
-                  handleAddParentData()
+                  handleAddParentData();
                 }
-
               }}
             >
               <Typography3
@@ -296,21 +311,21 @@ const CollapseList = ({
               >
                 <AddIcon />
               </IconButton>
-              {handleRemoveParentData && <IconButton
-                onClick={() => {
-                  handleRemoveParentData()
-                }}
-                disabled={!parentSelected || disableMainTab}
-
-                sx={{
-                  border: '1px solid #5E5E5E',
-                  width: '32px',
-                  height: '32px'
-                }}
-              >
-                <RemoveIcon />
-              </IconButton>}
-
+              {handleRemoveParentData && (
+                <IconButton
+                  onClick={() => {
+                    handleRemoveParentData();
+                  }}
+                  disabled={!parentSelected || disableMainTab}
+                  sx={{
+                    border: "1px solid #5E5E5E",
+                    width: "32px",
+                    height: "32px",
+                  }}
+                >
+                  <RemoveIcon />
+                </IconButton>
+              )}
             </Box>
           </Box>
         </Box>
@@ -320,6 +335,6 @@ const CollapseList = ({
       {/* <ResetButton handleReset={handleReset} /> */}
     </Box>
   );
-}
+};
 
-export default CollapseList
+export default CollapseList;

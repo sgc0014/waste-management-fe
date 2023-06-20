@@ -12,6 +12,7 @@ import { validateContainerGroupDetails } from '../../helpers/Validation';
 import { CheckIsItAccessible } from '../../Helper';
 import { translate } from '../../helpers/common';
 import { CurrencyInput } from '../../Components/Currency';
+import { Form } from 'react-bootstrap';
 
 export const AddContainerGroupDialog = (props) => {
   const [form, setForm] = useState({
@@ -71,15 +72,15 @@ export const AddContainerGroupDialog = (props) => {
     if (VehicleCustomer && VehicleCustomer.length) {
       const customerIds = VehicleCustomer.map((customer) => customer.id);
       allContainersByCustomer(customerIds)
-      .then((response) => {
-        dispatch({
-          type: GET_ALL_CONTAINER_BY_CUSTOMER_SUCCESS,
-          payload: response?.data?.results
+        .then((response) => {
+          dispatch({
+            type: GET_ALL_CONTAINER_BY_CUSTOMER_SUCCESS,
+            payload: response?.data?.results
+          });
+        })
+        .catch((error) => {
+          toast.error('Something went wrong. Please try again!!');
         });
-      })
-      .catch((error) => {
-        toast.error('Something went wrong. Please try again!!');
-      });
     }
   }, [VehicleCustomer]);
 
@@ -112,7 +113,16 @@ export const AddContainerGroupDialog = (props) => {
     const validationStatus = await validateContainerGroupDetails(form);
     if (validationStatus) {
       setDisableSave(true);
-      addContainerGroup(form)
+      let customer = [];
+      if (form?.customer && form?.customer.length > 0) {
+        if (Object.keys(form?.customer[0])?.includes("id")) {
+          form?.customer?.map((item) => customer.push(item.id));
+        } else {
+          customer = form?.customer;
+        }
+      }
+
+      addContainerGroup({ ...form, customer })
         .then(async (response) => {
           await getAllContainerGroupList();
           toast.success('Successfully Container group added!!');
@@ -129,9 +139,9 @@ export const AddContainerGroupDialog = (props) => {
             (Object.keys(err?.response?.data)[0] === 'detail'
               ? err?.response?.data?.detail
               : Object.keys(err?.response?.data)[0] +
-                ': ' +
-                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
-              'Something went wrong. Please try again!!'
+              ': ' +
+              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+            'Something went wrong. Please try again!!'
           );
         });
     }
@@ -260,7 +270,27 @@ export const AddContainerGroupDialog = (props) => {
                     </div>
                   </div>
                 </div>
-                {CheckIsItAccessible('assignCustomer', 'customer') && (
+                {CheckIsItAccessible("assignCustomer", "customer") && (
+                  <div className="col-lg-12">
+                    <label className="form-label">
+                      {translate("Assign_Customer(s)")}
+                    </label>
+                    <CustomMultiSelect
+                      options={AllCustomer?.results}
+                      displayValue={"customer_name"}
+                      selectedValues={customerGroups}
+                      onSelect={(data) => {
+                        handleAssignCustomer(data)
+                        setVehicleCustomer(data)
+                      }}
+                      onRemove={(data) => {
+                        handleAssignCustomer(data)
+                        setVehicleCustomer(data)
+                      }}
+                    />
+                  </div>
+                )}
+                {/* {CheckIsItAccessible('assignCustomer', 'customer') && (
                   <div className="col-lg-12">
                     <label className="form-label">
                       {translate('Customer(s)')}
@@ -273,23 +303,59 @@ export const AddContainerGroupDialog = (props) => {
                       onRemove={(data) => setVehicleCustomer(data)}
                     />
                   </div>
-                )}
-                <div className="col-lg-12">
-                  <label className="form-label">
-                    {translate('Assign_Container(s)')}
-                  </label>
-                  <CustomMultiSelect
-                    options={
-                      VehicleCustomer.length === 0
-                        ? allContainersLimited?.results
-                        : allContainerByCustomer
-                    }
-                    displayValue={'container_id'}
-                    selectedValues={containerGroups}
-                    onSelect={(data) => handleAssignContainer(data)}
-                    onRemove={(data) => handleAssignContainer(data)}
-                  />
+                )} */}
+
+                <div className="row mt-3"
+
+                  style={{
+                    background: '#F5F8FA',
+                    padding: '16px 10px',
+                    margin: '0 auto',
+                    width: '96%'
+                  }} >
+                  <div className="col-lg-6" >
+                    <label className="form-label">
+                      {translate('Assign_Container(s)')}
+                    </label>
+                    <CustomMultiSelect
+                      dontShowSelected={true}
+                      options={
+                        VehicleCustomer.length === 0
+                          ? allContainersLimited?.results
+                          : allContainerByCustomer
+                      }
+                      displayValue={'container_id'}
+                      selectedValues={containerGroups}
+                      onSelect={(data) => handleAssignContainer(data)}
+                      onRemove={(data) => handleAssignContainer(data)}
+                    />
+                  </div>
+                  <div className="col-lg-6">
+                    <Form.Group
+                      className="mb-3 zone-type-created add-location-field"
+                      controlId=""
+                    >
+                      <Form.Label>
+                        Groupped Containers
+                      </Form.Label>{' '}
+                      {console.log('containerGroups==>', containerGroups)}
+                      <CustomMultiSelect
+                        onlyShowSelected={true}
+                        options={
+                          VehicleCustomer.length === 0
+                            ? allContainersLimited?.results
+                            : allContainerByCustomer
+                        }
+                        displayValue="container_id"
+                        selectedValues={containerGroups}
+                        onSelect={(data) => handleAssignContainer(data)}
+                        onRemove={(data) => handleAssignContainer(data)}
+                        disable={disableSave}
+                      />
+                    </Form.Group>
+                  </div>
                 </div>
+
                 <div className="col-lg-12 mt-3">
                   <div className="mb-3">
                     <label className="form-label">
@@ -327,20 +393,7 @@ export const AddContainerGroupDialog = (props) => {
                     />
                   </div>
                 </div> */}
-                {/* {CheckIsItAccessible("assignCustomer", "customer") && (
-                  <div className="col-lg-12">
-                    <label className="form-label">
-                      {translate("Assign_Customer(s)")}
-                    </label>
-                    <CustomMultiSelect
-                      options={AllCustomer?.results}
-                      displayValue={"customer_name"}
-                      selectedValues={customerGroups}
-                      onSelect={(data) => handleAssignCustomer(data)}
-                      onRemove={(data) => handleAssignCustomer(data)}
-                    />
-                  </div>
-                )} */}
+
               </div>
             </form>
           </div>

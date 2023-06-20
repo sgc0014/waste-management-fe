@@ -212,7 +212,12 @@ function SimpleDialog(props) {
                         gap="10px"
                       >
                         <Box width={"33%"}>
-                          <StyledTypo2>{row?.WEIGHT_DATA_TIME}</StyledTypo2>
+                          <StyledTypo2>{
+                            row?.WEIGHT_DATA_TIME ?
+                              moment.utc(row?.WEIGHT_DATA_TIME, "DD/MM/YY HH:mm").tz("Israel").format("YYYY/MM/DD HH:mm")
+                              : '-'
+                          }</StyledTypo2>
+
                         </Box>
                         <Box width={"33%"}>
                           <StyledTypo2>{row?.WEIGHT_DATA_NET}</StyledTypo2>

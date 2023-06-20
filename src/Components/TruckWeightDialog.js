@@ -10,6 +10,7 @@ import onlineDump from '../assets/images/onlineDump.svg';
 import offlineDump from '../assets/images/offlineDump.svg';
 import { setAllFilter } from '@/Redux/Action/mapAction';
 import { translate } from '@/helpers/common';
+import momentTz from 'moment-timezone'
 
 
 
@@ -33,23 +34,23 @@ function SimpleDialog(props) {
                 <TableRow>
                   <TableCell sortDirection={'asc'}>
                     <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
-               {translate("Truck Weight ID")}     
+                      {translate("Truck Weight ID")}
                     </Typography>
                   </TableCell>
 
                   <TableCell align="left">
                     <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
-            {translate("Net")}         
+                      {translate("Net")}
                     </Typography>
                   </TableCell>
                   <TableCell align="left">
                     <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
-              {translate("Gross")}   
+                      {translate("Gross")}
                     </Typography>
                   </TableCell>
                   <TableCell align="left">
                     <Typography fontSize={'12px'} sx={{ color: '#707070' }} >
-                {translate("Update time")}      
+                      {translate("Update time")}
                     </Typography>
                   </TableCell>
                 </TableRow>
@@ -75,8 +76,10 @@ function SimpleDialog(props) {
 
                     </TableCell>
                     <TableCell>
-                      {el?.TRUCK_UPDATE_TIME ?? '-'}
+                      {el?.TRUCK_UPDATE_TIME ?
+                        momentTz.utc(el?.TRUCK_UPDATE_TIME, "DD/MM/YY HH:mm").tz("Israel").format("YYYY/MM/DD HH:mm")
 
+                        : "-"}
                     </TableCell>
                   </TableRow>
                 ))
@@ -125,7 +128,7 @@ export default function Detail({ openDialog, setOpenDialog, noBtn = false }) {
   const handleClose = (value) => {
     setOpen(null);
     setOpenDialog && setOpenDialog(false)
-  
+
 
 
 
