@@ -129,6 +129,7 @@ function Dashboard() {
     colorData,
     binData,
     liftData,
+    serialData,
     sizeData,
     capacityData,
     selectedCapacityOptions,
@@ -154,6 +155,7 @@ function Dashboard() {
       binSize,
       binColor,
       binCapacity,
+      totalSerial,
     },
     binAverageFilter,
     liftAverageFilter,
@@ -222,6 +224,24 @@ function Dashboard() {
       }),
     average: binAverageFilter ?? null,
     current: binCurrPerDay ?? null,
+  };
+  const serialSource = {
+    chart: {
+      showLabels: "0",
+      showLegend: "0",
+      showPercentValues: "1",
+      aligncaptionwithcanvas: "0",
+      captionpadding: "0",
+      decimals: "1",
+      theme: "fusion",
+    },
+    data:
+      serialData &&
+      serialData.map((el) => {
+        return { ...el, color: "#f8bd19" };
+      }),
+    average:  null,
+    current:  null,
   };
   const positionSource = {
     chart: {
@@ -528,7 +548,9 @@ function Dashboard() {
     ? "selectedVechile"
     : group_by?.name.toLowerCase().includes("city")
     ? "selectedCity"
-    : "selectedZone";
+    : 
+    
+    "selectedZone";
   return (
     <div>
       <LayoutContainer>
@@ -770,29 +792,29 @@ function Dashboard() {
                 </Grid>
               )}
           {/* Serial lifts */}
-          {totalBins && (
+          {totalSerial && (
                 <Grid item xs={6} md={3}>
                   <CardOverview
-                    title={translate("Serial Lifts")}
+                    title={translate("Serial Distribution")}
                     total={
-                      _.chain(binData)
+                      _.chain(serialData)
                         .filter((item) => !_.isNil(item["VALUE"]))
                         .map((item) => item["VALUE"])
                         .sum()
                         .value() ?? 0
                     }
                     filter={selectedFilterRange}
-                    chartConfig={binSource.chart}
-                    data={binSource?.data}
-                    options={liftData?.map((el) => ({
+                    chartConfig={serialSource.chart}
+                    data={serialSource.data}
+                    options={serialData?.map((el) => ({
                       name: el["LABEL"],
                     }))}
-                    name={name}
+                    name={'selectSerial'}
                     handleFilter={handleFilter}
-                    filterTitle={translate("Select Vehicle")}
-                    currentFilterStateData={selectedVechile}
-                    average={binSource?.average}
-                    current={binSource?.current}
+                    filterTitle={translate("Select Serial")}
+                    currentFilterStateData={[]}
+                    average={serialSource?.average}
+                    current={serialSource?.current}
                   />
                 </Grid>
               )}

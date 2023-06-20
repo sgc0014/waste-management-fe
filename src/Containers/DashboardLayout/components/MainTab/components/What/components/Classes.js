@@ -49,8 +49,12 @@ const ClassesComponent = ({
     containerWeight,
     containerType,
     containerStatus,
-    containerCollectedOptions
+    containerCollectedOptions,
+    serialsList,
   } = filterState;
+
+  console.log("SERIALS==========>", serialsList, liftTypeOptions);
+  console.log("listoptions=======>", liftStatusOptions);
 
   const dispatch = useDispatch();
   const checkifAlreadyExists = (value) =>
@@ -383,18 +387,18 @@ const ClassesComponent = ({
           />
           <CollapseList
             displaySelectedValue
-            selectedData={filterState["selectLiftTypeOptions"]}
+            selectedData={filterState["selectSerial"]}
             handleAddData={(data) =>
-              handleAddVechile(data, "selectLiftTypeOptions", true)
+              handleAddVechile(data, "selectSerial")
             }
             handleRemoveData={(data) =>
-              handleRemoveVechile(data, "selectLiftTypeOptions")
+              handleRemoveVechile(data, "selectSerial")
             }
             enableTab={enableTab}
             handleReset={handleReset}
             title={"Serial"}
             handleSetTab={handleSetTab}
-            data={liftTypeOptions}
+            data={serialsList}
             activeTab={"Serial"}
             handleAddParentData={() => {}}
             handleRemoveParentData={() => {}}
@@ -403,8 +407,6 @@ const ClassesComponent = ({
             disableMainTab={true}
             singleSelect={true}
           />
-
-
         </Box>
       ) : (
         <Box display={"flex"} flexDirection={"column"}>

@@ -50,6 +50,7 @@ const initialState = {
   zones: [],
 
   vechiles: [],
+  serials:[],
   cityPolygon: null,
   zonePolygon: null,
   userFilterData: null,
@@ -75,12 +76,11 @@ const initialState = {
   group_by: { name: 'Vehicle', value: 'plate' }
   ,
 
-  liftData: [
-
-  ],
+  liftData: [],
   binData: [
 
   ],
+  serialData:[],
   measureOptions: [
     {
       name: 'Position',
@@ -166,6 +166,7 @@ const initialState = {
   selectBinColorOptions: [],
   selectBinSizeOptions: [],
   selectLiftStatusOptions: [],
+  selectSerial: [],
   selectLiftTypeOptions: ['Qualified Lift'],
   selectContainerCapacityOptions: [],
   selectContainerWeightOptions: [],
@@ -239,7 +240,7 @@ const initialState = {
     }
   ],
 
-  
+
 
   liftTypeOptions: [
     {
@@ -300,7 +301,8 @@ const initialState = {
     binCapacity: true,
     average: true,
     totalVechile: true,
-    vechilePerformance: true
+    vechilePerformance: true,
+    totalSerial: true,
   },
   favorite: null,
   filterTabValue: 0,
@@ -522,6 +524,7 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         selectedMeasures: initialState.selectedMeasures,
         selectedCity: initialState.selectedCity,
+        selectSerial: initialState.selectSerial,
         selectedZone: initialState.selectedZone,
         selectedVechile: initialState.selectedVechile,
         selectedRange: {
