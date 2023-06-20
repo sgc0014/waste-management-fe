@@ -50,10 +50,10 @@ const ClassesComponent = ({
     containerType,
     containerStatus,
     containerCollectedOptions,
-    serials,
+    serialsList,
   } = filterState;
 
-  console.log("SERIALS==========>", serials, liftTypeOptions);
+  console.log("SERIALS==========>", serialsList, liftTypeOptions);
   console.log("listoptions=======>", liftStatusOptions);
 
   const dispatch = useDispatch();
@@ -398,7 +398,7 @@ const ClassesComponent = ({
             handleReset={handleReset}
             title={"Serial"}
             handleSetTab={handleSetTab}
-            data={serials}
+            data={serialsList}
             activeTab={"Serial"}
             handleAddParentData={() => {}}
             handleRemoveParentData={() => {}}
