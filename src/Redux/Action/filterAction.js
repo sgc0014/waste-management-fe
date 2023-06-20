@@ -412,7 +412,8 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     defaultDateTo,
     defaultDateFrom,
     dashboardType,
-    serials
+    serials,
+    serialsList
   } = filterState;
 
   let queryParams = {
@@ -492,8 +493,8 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
       : undefined;
   const finalSerial = !!selectSerial.length
     ? selectSerial.reduce((f, s) => `${f}','${s}`)
-    : !!serials.length
-      ? serials.reduce((f, s) => `${f}','${s}`)
+    : !!serialsList.length
+      ? serialsList.reduce((f, s) => `${f}','${s}`)
       : undefined;
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
