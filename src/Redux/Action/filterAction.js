@@ -76,6 +76,7 @@ export const onClickChart =
       if (filterState[name].length > 1) {
         dispatch(setFilter({ name: name, value: [label] }));
       } else {
+
         //if true dont allow reseting state. This is used in multilevel chart
         if (!dontAllowDeselection) {
           //if there is favorite reset to favorite state
@@ -270,6 +271,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         axios3.get(`user/user_live_data/`),
         axios3.get(`container/allContainerTypeLimitedDashboard/`),
         axios3.get(`user/getContainerAndVehicleGroups/`),
+        
       ]);
     console.log("groupResponse", groupResponse);
     let city_list = [],
@@ -282,6 +284,16 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       containerTypeData = [],
       containerGroupOptions = [],
       vehicleGroupOptions = [];
+
+      const tempSerials = [];
+      // if (serialResponse?.data) {
+      //   serialResponse.data.forEach((el) => {
+      //     if (el.LABEL !== null) {
+      //       tempSerials.push(el.LABEL);
+      //     }
+      //   });
+      // }
+
     if (containerTypeResponse?.data?.results) {
       containerTypeOptions = containerTypeResponse?.data?.results.map(
         (elem) => ({ name: elem?.name, value: elem?.name })
@@ -352,6 +364,9 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         vehicleGroupOptions,
         containergroupResponse: groupResponse?.data?.container_groups,
         vehiclegroupResponse: groupResponse?.data?.vehicle_groups,
+        serials: tempSerials,
+        serialData: [],
+
       })
     );
   } catch (error) {
@@ -379,6 +394,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     selectedRange,
     selectLiftStatusOptions,
     selectLiftTypeOptions,
+    selectSerial,
     filterControl: {
       totalLifts,
       totalBins,
@@ -397,12 +413,14 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     defaultDateTo,
     defaultDateFrom,
     dashboardType,
+    serials
   } = filterState;
 
   let queryParams = {
     id: favorite ? favorite?.id : undefined,
     selectedZone: !!selectedZone.length ? selectedZone.join(":") : undefined,
     selectedCity: !!selectedCity.length ? selectedCity.join(":") : undefined,
+    selectSerial: !!selectSerial.length ? selectSerial.join(":") : undefined,
     selectedVechile: !!selectedVechile.length
       ? selectedVechile.join(":")
       : undefined,
@@ -467,11 +485,16 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
     : undefined;
-
+console.log("selectSerial===>",selectSerial)
   const finalCity = !!selectedCity.length
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
     : !!destinations.length
     ? destinations.reduce((f, s) => `${f}','${s}`)
+    : undefined;
+     const finalSerial = !!selectSerial.length
+    ? selectSerial.reduce((f, s) => `${f}','${s}`)
+    : !!serials.length
+    ? serials.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
@@ -508,6 +531,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     bin_type: !noQuery ? "Waste_Bin_Lift" : undefined,
     zone_list: finalZone ? "'" + finalZone + "'" : undefined,
     city_list: finalCity ? "'" + finalCity + "'" : undefined,
+    serial: finalSerial ? "'" + finalSerial + "'" : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
     occurence_from: selectedDate?.dateFrom ?? "2022-01-01",
     occurence_to: selectedDate?.dateTo ?? "2022-01-01",
@@ -1164,12 +1188,23 @@ export const filterStart = () => async (dispatch, getState) => {
         : [];
 
       dispatch(fetchCity(cityPolygon));
+      const tempSerials = [];
+      if (serialResponse?.data) {
+        serialResponse.data.forEach((el) => {
+          if (el.LABEL !== null) {
+            tempSerials.push(el.LABEL);
+          }
+        });
+      }
+
+      console.log("tempSerialss=======>", tempSerials);
 
       dispatch(
         fetchBinDataCountSuccess({
           liftData: liftResponse?.data,
           binData: binResponse?.data,
           serialData: serialResponse?.data,
+          serials: tempSerials,
           binFilterData: filterResponse?.data,
           averageData: {
             averageBin,

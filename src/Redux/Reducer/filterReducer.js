@@ -50,6 +50,7 @@ const initialState = {
   zones: [],
 
   vechiles: [],
+  serials:[],
   cityPolygon: null,
   zonePolygon: null,
   userFilterData: null,
@@ -165,6 +166,7 @@ const initialState = {
   selectBinColorOptions: [],
   selectBinSizeOptions: [],
   selectLiftStatusOptions: [],
+  selectSerial: [],
   selectLiftTypeOptions: ['Qualified Lift'],
   selectContainerCapacityOptions: [],
   selectContainerWeightOptions: [],
@@ -522,6 +524,7 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         selectedMeasures: initialState.selectedMeasures,
         selectedCity: initialState.selectedCity,
+        selectSerial: initialState.selectSerial,
         selectedZone: initialState.selectedZone,
         selectedVechile: initialState.selectedVechile,
         selectedRange: {

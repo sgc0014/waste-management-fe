@@ -117,8 +117,6 @@ const SourceComponent = ({
         handleAddParentData={() => { handleAddParentData('input3') }}
         parentSelected={stateDashboardType === 'input3'}
         activeTab={'input3'}
-
-
       />
       {/* <CollapseList
         selectedData={stateSelectedContainer}
