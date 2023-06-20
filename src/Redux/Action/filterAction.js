@@ -76,7 +76,6 @@ export const onClickChart =
       if (filterState[name].length > 1) {
         dispatch(setFilter({ name: name, value: [label] }));
       } else {
-
         //if true dont allow reseting state. This is used in multilevel chart
         if (!dontAllowDeselection) {
           //if there is favorite reset to favorite state
@@ -271,7 +270,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         axios3.get(`user/user_live_data/`),
         axios3.get(`container/allContainerTypeLimitedDashboard/`),
         axios3.get(`user/getContainerAndVehicleGroups/`),
-        
       ]);
     console.log("groupResponse", groupResponse);
     let city_list = [],
@@ -285,14 +283,14 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       containerGroupOptions = [],
       vehicleGroupOptions = [];
 
-      const tempSerials = [];
-      // if (serialResponse?.data) {
-      //   serialResponse.data.forEach((el) => {
-      //     if (el.LABEL !== null) {
-      //       tempSerials.push(el.LABEL);
-      //     }
-      //   });
-      // }
+    const tempSerials = [];
+    // if (serialResponse?.data) {
+    //   serialResponse.data.forEach((el) => {
+    //     if (el.LABEL !== null) {
+    //       tempSerials.push(el.LABEL);
+    //     }
+    //   });
+    // }
 
     if (containerTypeResponse?.data?.results) {
       containerTypeOptions = containerTypeResponse?.data?.results.map(
@@ -366,7 +364,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         vehiclegroupResponse: groupResponse?.data?.vehicle_groups,
         serials: tempSerials,
         serialData: [],
-
       })
     );
   } catch (error) {
@@ -413,7 +410,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     defaultDateTo,
     defaultDateFrom,
     dashboardType,
-    serials
+    serials,
   } = filterState;
 
   let queryParams = {
@@ -485,13 +482,13 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
     : undefined;
-console.log("selectSerial===>",selectSerial)
+  console.log("selectSerial===>", selectSerial)
   const finalCity = !!selectedCity.length
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
     : !!destinations.length
     ? destinations.reduce((f, s) => `${f}','${s}`)
     : undefined;
-     const finalSerial = !!selectSerial.length
+  const finalSerial = !!selectSerial.length
     ? selectSerial.reduce((f, s) => `${f}','${s}`)
     : !!serials.length
     ? serials.reduce((f, s) => `${f}','${s}`)
@@ -1611,6 +1608,139 @@ export const filterReport =
         }
         if (type === "All" || type === "main") {
           mainResponse = await axios.get(`api/event_raw_list`, {
+            params: {
+              ...queryParams,
+              page: page ?? reportsData.page,
+              offset: offset ?? reportsData.limit,
+              order,
+              sort,
+              cid: authState?.AuthData?.user_id ?? undefined,
+            },
+          });
+          main = {
+            count: mainResponse.data.count,
+            data: mainResponse.data.data,
+            page: page ?? reportsData.page,
+            limit: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined,
+          };
+          dispatch(
+            filterReportSuccess({
+              main,
+            })
+          );
+        }
+      }
+      
+      else if (dashboardType === "input3") {
+        let detailedResponse = {},
+          summaryResponse = {},
+          mainResponse = {};
+        let detailed = {
+          count: 0,
+          data: [],
+          page: 1,
+          limit: 10,
+        };
+        let summary = {
+          count: 0,
+          data: [],
+          page: 1,
+          limit: 10,
+        };
+        let main = {
+          count: 0,
+          data: [],
+          page: 1,
+          limit: 10,
+        };
+        if (type === "All" || type === "detailed") {
+          detailedResponse = await axios.post(`api/input3/details_report`, {
+            ...queryParams,
+            page: page ?? reportsData.page,
+            offset: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined,
+            columns_headers: [
+              "LIFT_ID",
+              "CITY",
+              "ZONE",
+              "LICENSE_PLATE_ID",
+              "EVENT_START",
+              "EVENT_END",
+              "ADDRESS",
+              "GPS_LOCATION",
+              "TOTAL_BINS",
+              "BEGIN_URL",
+              "MIDDLE_URL",
+              "END_URL",
+            ],
+          });
+
+          detailed = {
+            count: detailedResponse.data.count,
+            data: detailedResponse.data.data,
+            page: page ?? reportsData.page,
+            limit: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined,
+          };
+        
+          dispatch(
+            filterReportSuccess({
+              detailed,
+            })
+          );
+        }
+
+        if (type === "All" || type === "summary") {
+          summaryResponse = await axios.post(`api/input3/summary_report`, {
+            ...queryParams,
+            page: page ?? reportsData.page,
+            offset: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined,
+            columns_headers: [
+              "CITY",
+              "PLATE_ID",
+              "EVENT_START",
+              "TOTAL_LIFTS",
+              "TOTAL_BINS",
+              "POSITION_OPEN",
+              "POSITION_CLOSE",
+              "SIZE_240_360",
+              "SIZE_770_1100",
+              "COLOR_GREEN",
+              "COLOR_BLUE",
+              "COLOR_ORANGE",
+              "COLOR_UNKNOWN",
+              "CAPACITY_0",
+              "CAPACITY_50",
+              "CAPACITY_100",
+            ],
+          });
+          summary = {
+            count: summaryResponse.data.count,
+            data: summaryResponse.data.data,
+            page: page ?? reportsData.page,
+            limit: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined,
+          };
+          dispatch(
+            filterReportSuccess({
+              summary,
+            })
+          );
+        }
+        if (type === "All" || type === "main") {
+          mainResponse = await axios.get(`api/input3/main_report`, {
             params: {
               ...queryParams,
               page: page ?? reportsData.page,

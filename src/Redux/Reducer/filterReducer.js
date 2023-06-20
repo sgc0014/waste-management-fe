@@ -42,7 +42,6 @@ import {
   SET_FILTER_TAB_VALUE
 } from '../Action/types.js';
 import { uniq } from 'lodash';
-import { translate } from '@/helpers/common.js';
 
 const initialState = {
   destinations: [],

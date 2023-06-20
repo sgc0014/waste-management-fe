@@ -110,6 +110,8 @@ function MainReport({
 
   } = useSelector((state) => state.filterReducer);
 
+  console.log('MAIN REPORTS ROW==>>', reportsData)
+
   const keyValues = !isEmpty(reportsData?.data) ? (Object.keys(reportsData?.data) ?? []) : []
   const rows = keyValues.length > 0 ? (keyValues.map(key => reportsData?.data[key][0]) ?? []) : [];
 
