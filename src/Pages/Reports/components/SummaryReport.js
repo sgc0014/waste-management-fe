@@ -42,6 +42,8 @@ function SummaryReport({
   const keyValues = Object.keys(reportsData?.data)
   const rows = reportsData?.data ?? [];
 
+
+  console.log(' SUMMARY row==>>', reportsData)
   const [headCells, setHeadCells] = React.useState([
 
     {

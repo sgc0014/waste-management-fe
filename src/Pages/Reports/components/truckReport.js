@@ -477,6 +477,8 @@ export function EnhancedTableToolbar(props) {
       finalHeaders = ["CITY", "PLATE_ID", ...headers]
 
     }
+
+    
     await axios1
       .post('/api/export_summary_report',
         {
