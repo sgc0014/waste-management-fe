@@ -96,7 +96,7 @@ const SourceComponent = ({
         handleRemoveData={(data) => handleRemoveVechile(data, 'vehicle')}
         enableTab={enableTab}
         handleReset={handleReset}
-        title={'Truck Disposals'}
+        title={'BIN Lifter Truck'}
         handleSetTab={handleSetTab}
         data={vechiles}
         handleAddParentData={() => { handleAddParentData('truck') }}
@@ -111,7 +111,7 @@ const SourceComponent = ({
         handleRemoveData={(data) => handleRemoveVechile(data, 'vehicle')}
         enableTab={enableTab}
         handleReset={handleReset}
-        title={'Input3'}
+        title={'Container Disposal Truck'}
         handleSetTab={handleSetTab}
         data={vechiles}
         handleAddParentData={() => { handleAddParentData('input3') }}

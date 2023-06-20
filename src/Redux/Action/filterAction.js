@@ -69,42 +69,41 @@ const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
 
 export const onClickChart =
   (label, name, dontAllowDeselection = false, checkForFavorite = false) =>
-    async (dispatch, getState) => {
-      const filterState = getState().filterReducer;
-      if (filterState[name].includes(label)) {
-        //if filterState[name] === 1 it means solo vechile is selected so reset it
-        if (filterState[name].length > 1) {
-          dispatch(setFilter({ name: name, value: [label] }));
-        } else {
-
-          //if true dont allow reseting state. This is used in multilevel chart
-          if (!dontAllowDeselection) {
-            //if there is favorite reset to favorite state
-            if (!checkForFavorite) {
-              dispatch(setFilter({ name: name, value: [] }));
+  async (dispatch, getState) => {
+    const filterState = getState().filterReducer;
+    if (filterState[name].includes(label)) {
+      //if filterState[name] === 1 it means solo vechile is selected so reset it
+      if (filterState[name].length > 1) {
+        dispatch(setFilter({ name: name, value: [label] }));
+      } else {
+        //if true dont allow reseting state. This is used in multilevel chart
+        if (!dontAllowDeselection) {
+          //if there is favorite reset to favorite state
+          if (!checkForFavorite) {
+            dispatch(setFilter({ name: name, value: [] }));
+          } else {
+            if (filterState?.favorite) {
+              dispatch(
+                setFilter({
+                  name: name,
+                  value: getDataFromQuery(filterState?.favorite?.value, name)
+                    ? getDataFromQuery(filterState?.favorite?.value, name)
+                    : [],
+                })
+              );
             } else {
-              if (filterState?.favorite) {
-                dispatch(
-                  setFilter({
-                    name: name,
-                    value: getDataFromQuery(filterState?.favorite?.value, name)
-                      ? getDataFromQuery(filterState?.favorite?.value, name)
-                      : [],
-                  })
-                );
-              } else {
-                dispatch(setFilter({ name: name, value: [] }));
-              }
+              dispatch(setFilter({ name: name, value: [] }));
             }
           }
         }
-      } else {
-        dispatch(setFilter({ name: name, value: [label] }));
       }
-      if (!dontAllowDeselection) {
-        dispatch(filterStart());
-      }
-    };
+    } else {
+      dispatch(setFilter({ name: name, value: [label] }));
+    }
+    if (!dontAllowDeselection) {
+      dispatch(filterStart());
+    }
+  };
 
 export const setFilter = (data) => {
   return (dispatch, getState) => {
@@ -1567,203 +1566,336 @@ export const filterReport =
             );
           }
 
-          if (type === "All" || type === "summary") {
-            summaryResponse = await axios.post(`api/summary_report`, {
+        if (type === "All" || type === "summary") {
+          summaryResponse = await axios.post(`api/summary_report`, {
+            ...queryParams,
+            page: page ?? reportsData.page,
+            offset: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined,
+            columns_headers: [
+              "CITY",
+              "PLATE_ID",
+              "EVENT_START",
+              "TOTAL_LIFTS",
+              "TOTAL_BINS",
+              "POSITION_OPEN",
+              "POSITION_CLOSE",
+              "SIZE_240_360",
+              "SIZE_770_1100",
+              "COLOR_GREEN",
+              "COLOR_BLUE",
+              "COLOR_ORANGE",
+              "COLOR_UNKNOWN",
+              "CAPACITY_0",
+              "CAPACITY_50",
+              "CAPACITY_100",
+            ],
+          });
+          summary = {
+            count: summaryResponse.data.count,
+            data: summaryResponse.data.data,
+            page: page ?? reportsData.page,
+            limit: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined,
+          };
+          dispatch(
+            filterReportSuccess({
+              summary,
+            })
+          );
+        }
+        if (type === "All" || type === "main") {
+          mainResponse = await axios.get(`api/event_raw_list`, {
+            params: {
               ...queryParams,
               page: page ?? reportsData.page,
               offset: offset ?? reportsData.limit,
               order,
               sort,
               cid: authState?.AuthData?.user_id ?? undefined,
-              columns_headers: [
-                "CITY",
-                "PLATE_ID",
-                "EVENT_START",
-                "TOTAL_LIFTS",
-                "TOTAL_BINS",
-                "POSITION_OPEN",
-                "POSITION_CLOSE",
-                "SIZE_240_360",
-                "SIZE_770_1100",
-                "COLOR_GREEN",
-                "COLOR_BLUE",
-                "COLOR_ORANGE",
-                "COLOR_UNKNOWN",
-                "CAPACITY_0",
-                "CAPACITY_50",
-                "CAPACITY_100",
-              ],
-            });
-            summary = {
-              count: summaryResponse.data.count,
-              data: summaryResponse.data.data,
-              page: page ?? reportsData.page,
-              limit: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
-            };
-            dispatch(
-              filterReportSuccess({
-                summary,
-              })
-            );
-          }
-          if (type === "All" || type === "main") {
-            mainResponse = await axios.get(`api/event_raw_list`, {
-              params: {
-                ...queryParams,
-                page: page ?? reportsData.page,
-                offset: offset ?? reportsData.limit,
-                order,
-                sort,
-                cid: authState?.AuthData?.user_id ?? undefined,
-              },
-            });
-            main = {
-              count: mainResponse.data.count,
-              data: mainResponse.data.data,
-              page: page ?? reportsData.page,
-              limit: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
-            };
-            dispatch(
-              filterReportSuccess({
-                main,
-              })
-            );
-          }
-        } else {
-          if (type === "All" || type === "detailed") {
-            let detailed = {
-              count: 0,
-              data: [],
-              page: 1,
-              limit: 10,
-            };
-            let detailedResponse = {};
-            detailedResponse = await axios.post(`/api/container/details_report`, {
-              page: page ?? reportsData.page,
-              offset: offset ?? reportsData.limit,
-              order,
-              sort: "CREATED_AT",
-            });
-            detailed = {
-              count: detailedResponse.data.total_count,
-              data: detailedResponse.data.data,
-              page: page ?? reportsData.page,
-              limit: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
-            };
-            dispatch(
-              filterContainerReportSuccess({
-                detailed,
-              })
-            );
-          }
-          if (type === "All" || type === "main") {
-            let main = {
-              count: 0,
-              data: [],
-              page: 1,
-              limit: 10,
-            };
-            let mainResponse = {};
-            mainResponse = await axios.post(`/api/container/main_report`, {
-              page: page ?? reportsData.page,
-              offset: offset ?? reportsData.limit,
-              order,
-              sort: "CREATED_AT",
-            });
-            main = {
-              count: mainResponse.data.total_count,
-              data: mainResponse.data.data,
-              page: page ?? reportsData.page,
-              limit: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
-            };
-            dispatch(
-              filterContainerReportSuccess({
-                main,
-              })
-            );
-          }
-          if (type === "All" || type === "summaryCity") {
-            let summaryCity = {
-              count: 0,
-              data: [],
-              page: 1,
-              limit: 10,
-            };
-            let summaryCityResponse = {};
-            summaryCityResponse = await axios.post(
-              `/api/container/summary_city_vehicle_report`,
-              {
-                page: page ?? reportsData.page,
-                offset: offset ?? reportsData.limit,
-                order,
-                sort: "CREATED_AT",
-              }
-            );
-            summaryCity = {
-              count: summaryCityResponse.data.total_count,
-              data: summaryCityResponse.data.data,
-              page: page ?? reportsData.page,
-              limit: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
-            };
-            dispatch(
-              filterContainerReportSuccess({
-                summaryCity,
-              })
-            );
-          }
-          if (type === "All" || type === "summaryWorkplan") {
-            let summaryWorkplan = {
-              count: 0,
-              data: [],
-              page: 1,
-              limit: 10,
-            };
-            let summaryWorkplanResponse = {};
-            summaryWorkplanResponse = await axios.post(
-              `/api/container/summary_workplan_report`,
-              {
-                page: page ?? reportsData.page,
-                offset: offset ?? reportsData.limit,
-                order,
-                sort: "CREATED_AT",
-              }
-            );
-            summaryWorkplan = {
-              count: summaryWorkplanResponse.data.total_count,
-              data: summaryWorkplanResponse.data.data,
-              page: page ?? reportsData.page,
-              limit: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
-            };
-            dispatch(
-              filterContainerReportSuccess({
-                summaryWorkplan,
-              })
-            );
-          }
+            },
+          });
+          main = {
+            count: mainResponse.data.count,
+            data: mainResponse.data.data,
+            page: page ?? reportsData.page,
+            limit: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined,
+          };
+          dispatch(
+            filterReportSuccess({
+              main,
+            })
+          );
         }
-      } catch (error) {
-        console.log("error", error);
-        dispatch(filterReportFail());
       }
-    };
+      
+      else if (dashboardType === "input3") {
+        let detailedResponse = {},
+          summaryResponse = {},
+          mainResponse = {};
+        let detailed = {
+          count: 0,
+          data: [],
+          page: 1,
+          limit: 10,
+        };
+        let summary = {
+          count: 0,
+          data: [],
+          page: 1,
+          limit: 10,
+        };
+        let main = {
+          count: 0,
+          data: [],
+          page: 1,
+          limit: 10,
+        };
+        if (type === "All" || type === "detailed") {
+          detailedResponse = await axios.post(`api/input3/details_report`, {
+            ...queryParams,
+            page: page ?? reportsData.page,
+            offset: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined,
+            columns_headers: [
+              "LIFT_ID",
+              "CITY",
+              "ZONE",
+              "LICENSE_PLATE_ID",
+              "EVENT_START",
+              "EVENT_END",
+              "ADDRESS",
+              "GPS_LOCATION",
+              "TOTAL_BINS",
+              "BEGIN_URL",
+              "MIDDLE_URL",
+              "END_URL",
+            ],
+          });
+
+          detailed = {
+            count: detailedResponse.data.count,
+            data: detailedResponse.data.data,
+            page: page ?? reportsData.page,
+            limit: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined,
+          };
+        
+          dispatch(
+            filterReportSuccess({
+              detailed,
+            })
+          );
+        }
+
+        if (type === "All" || type === "summary") {
+          summaryResponse = await axios.post(`api/input3/summary_report`, {
+            ...queryParams,
+            page: page ?? reportsData.page,
+            offset: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined,
+            columns_headers: [
+              "CITY",
+              "PLATE_ID",
+              "EVENT_START",
+              "TOTAL_LIFTS",
+              "TOTAL_BINS",
+              "POSITION_OPEN",
+              "POSITION_CLOSE",
+              "SIZE_240_360",
+              "SIZE_770_1100",
+              "COLOR_GREEN",
+              "COLOR_BLUE",
+              "COLOR_ORANGE",
+              "COLOR_UNKNOWN",
+              "CAPACITY_0",
+              "CAPACITY_50",
+              "CAPACITY_100",
+            ],
+          });
+          summary = {
+            count: summaryResponse.data.count,
+            data: summaryResponse.data.data,
+            page: page ?? reportsData.page,
+            limit: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined,
+          };
+          dispatch(
+            filterReportSuccess({
+              summary,
+            })
+          );
+        }
+        if (type === "All" || type === "main") {
+          mainResponse = await axios.get(`api/input3/main_report`, {
+            params: {
+              ...queryParams,
+              page: page ?? reportsData.page,
+              offset: offset ?? reportsData.limit,
+              order,
+              sort,
+              cid: authState?.AuthData?.user_id ?? undefined,
+            },
+          });
+          main = {
+            count: mainResponse.data.count,
+            data: mainResponse.data.data,
+            page: page ?? reportsData.page,
+            limit: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined,
+          };
+          dispatch(
+            filterReportSuccess({
+              main,
+            })
+          );
+        }
+      } else {
+        if (type === "All" || type === "detailed") {
+          let detailed = {
+            count: 0,
+            data: [],
+            page: 1,
+            limit: 10,
+          };
+          let detailedResponse = {};
+          detailedResponse = await axios.post(`/api/container/details_report`, {
+            page: page ?? reportsData.page,
+            offset: offset ?? reportsData.limit,
+            order,
+            sort: "CREATED_AT",
+          });
+          detailed = {
+            count: detailedResponse.data.total_count,
+            data: detailedResponse.data.data,
+            page: page ?? reportsData.page,
+            limit: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined,
+          };
+          dispatch(
+            filterContainerReportSuccess({
+              detailed,
+            })
+          );
+        }
+        if (type === "All" || type === "main") {
+          let main = {
+            count: 0,
+            data: [],
+            page: 1,
+            limit: 10,
+          };
+          let mainResponse = {};
+          mainResponse = await axios.post(`/api/container/main_report`, {
+            page: page ?? reportsData.page,
+            offset: offset ?? reportsData.limit,
+            order,
+            sort: "CREATED_AT",
+          });
+          main = {
+            count: mainResponse.data.total_count,
+            data: mainResponse.data.data,
+            page: page ?? reportsData.page,
+            limit: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined,
+          };
+          dispatch(
+            filterContainerReportSuccess({
+              main,
+            })
+          );
+        }
+        if (type === "All" || type === "summaryCity") {
+          let summaryCity = {
+            count: 0,
+            data: [],
+            page: 1,
+            limit: 10,
+          };
+          let summaryCityResponse = {};
+          summaryCityResponse = await axios.post(
+            `/api/container/summary_city_vehicle_report`,
+            {
+              page: page ?? reportsData.page,
+              offset: offset ?? reportsData.limit,
+              order,
+              sort: "CREATED_AT",
+            }
+          );
+          summaryCity = {
+            count: summaryCityResponse.data.total_count,
+            data: summaryCityResponse.data.data,
+            page: page ?? reportsData.page,
+            limit: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined,
+          };
+          dispatch(
+            filterContainerReportSuccess({
+              summaryCity,
+            })
+          );
+        }
+        if (type === "All" || type === "summaryWorkplan") {
+          let summaryWorkplan = {
+            count: 0,
+            data: [],
+            page: 1,
+            limit: 10,
+          };
+          let summaryWorkplanResponse = {};
+          summaryWorkplanResponse = await axios.post(
+            `/api/container/summary_workplan_report`,
+            {
+              page: page ?? reportsData.page,
+              offset: offset ?? reportsData.limit,
+              order,
+              sort: "CREATED_AT",
+            }
+          );
+          summaryWorkplan = {
+            count: summaryWorkplanResponse.data.total_count,
+            data: summaryWorkplanResponse.data.data,
+            page: page ?? reportsData.page,
+            limit: offset ?? reportsData.limit,
+            order,
+            sort,
+            cid: authState?.AuthData?.user_id ?? undefined,
+          };
+          dispatch(
+            filterContainerReportSuccess({
+              summaryWorkplan,
+            })
+          );
+        }
+      }
+    } catch (error) {
+      console.log("error", error);
+      dispatch(filterReportFail());
+    }
+  };
 
 export const fetchBinDataCountSuccess = (updatedDriver) => {
   return { type: FETCH_BIN_DATA_COUNT, payload: updatedDriver };
