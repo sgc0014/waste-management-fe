@@ -136,7 +136,8 @@ function SimpleDialog(props) {
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
                 <StyledTypo1>{translate('Last updated')}</StyledTypo1>
                 <StyledTypo2>
-                  {moment(containerData?.UPDATED_AT)
+                  {console.log('containerData?.UPDATED_AT', containerData?.UPDATED_AT)}
+                  {moment.utc(containerData?.UPDATED_AT)
                     .tz("Israel")
                     .format("LT ddd, MMM DD") ?? "-"}
                 </StyledTypo2>
