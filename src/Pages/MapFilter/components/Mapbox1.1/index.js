@@ -580,22 +580,25 @@ const TruckWeightMarker = (props) => {
                       </StyledTypo2>
                     </StyledTypo2>
                     <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                      {data?.TRUCK_UPDATE_TIMESTAMP ? "Date" : "Time"}:{" "}
-                      <StyledTypo2
-                        component={"span"}
-                        fontSize={"medium"}
-                        fontWeight={"400"}
-                      >
-                        {(data?.TRUCK_UPDATE_TIMESTAMP
-                          ? momentTz(data?.TRUCK_UPDATE_TIMESTAMP)
-                            .tz("Israel")
-                            .format("LT ddd, MMM DD")
-                          : data?.WEIGHT_DATA_TIME +
-                          " " +
-                          momentTz(selectedTruckWeight?.TRUCK_UPDATE_TIMESTAMP)
-                            .tz("Israel")
-                            .format("ddd, MMM DD")) ?? "-"}
-                      </StyledTypo2>
+                      Updated at:{" "}
+                      {
+
+                        <StyledTypo2
+                          component={"span"}
+                          fontSize={"medium"}
+                          fontWeight={"400"}
+                        >
+
+                          {data?.TRUCK_UPDATE_TIME
+                            ? momentTz.utc(data?.TRUCK_UPDATE_TIME, "YYYY/MM/DD HH:mm:ss").tz("Israel").format("YYYY/MM/DD HH:mm:ss")
+
+                            :
+                            selectedTruckWeight ?
+                              momentTz.utc(selectedTruckWeight?.TRUCK_UPDATE_TIME, "DD/MM/YY HH:mm").tz("Israel").format("YYYY/MM/DD HH:mm:ss")
+
+                              : "-"}
+                        </StyledTypo2>
+                      }
                     </StyledTypo2>
                     <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
                       {translate("GPS ID")}:{" "}
@@ -1715,7 +1718,9 @@ export default function Index() {
         searchMode: "country",
         searchPolygon: null,
         searchType: 'All',
-        containerPageData: false
+        containerPageData: false,
+        selectedTruckWeightDetail: []
+
       })
     );
     dispatch(filterDestinationStart());
@@ -2011,6 +2016,7 @@ export default function Index() {
               {(activeMapTab === null ||
                 activeMapTab === "truck" ||
                 activeMapTab === "mapFilter") &&
+                (!selectedTruckWeightDetail || selectedTruckWeightDetail?.length === 0) &&
                 truckWeightlist &&
                 truckWeightlist.map((data) => (
                   <TruckWeightMarker

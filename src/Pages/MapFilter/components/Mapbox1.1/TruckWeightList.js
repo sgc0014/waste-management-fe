@@ -29,6 +29,7 @@ import dumpTruck from "../../../../assets/images/dumpTruck.svg";
 import FilterHeader from "./FilterHeader";
 import FilterCalendar from "./FilterCalendar";
 import { translate } from "@/helpers/common";
+import moment from "moment-timezone";
 
 const OfflineTruck = () => {
   return (
@@ -132,7 +133,7 @@ const TruckWeightListTable = ({
     data.filter((el) =>
       !!search.length
         ? el?.deviceName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          el?.name?.toLowerCase()?.includes(search?.toLowerCase())
+        el?.name?.toLowerCase()?.includes(search?.toLowerCase())
         : true
     );
   const handleClickWorkplan = (data) => {
@@ -304,7 +305,10 @@ const TruckWeightListTable = ({
                   <TableCell>{data?.NAME ?? ""}</TableCell>
                   <TableCell>{data?.WEIGHT_DATA_NET ?? ""}</TableCell>
                   <TableCell>{data?.WEIGHT_DATA_GROSS ?? ""}</TableCell>
-                  <TableCell>{data?.TRUCK_UPDATE_TIME ?? "-"}</TableCell>
+                  <TableCell>{
+                    moment.utc(data?.TRUCK_UPDATE_TIME, "YYYY/MM/DD HH:mm:ss").tz("Israel").format("YYYY/MM/DD HH:mm:ss")
+                    ?? "-"}</TableCell>
+
                 </TableRow>
               ))}
           </TableBody>
