@@ -125,6 +125,7 @@ const TruckWeightListTable = ({
   const { selectedTruckWeight } = useSelector((state) => state.mapReducer);
 
   const [openDialog, setOpenDialog] = React.useState(false);
+  const [searchWord, setSearchWord] = React.useState('');
 
   const isOnline = (data) => !!data?.latitude;
 
@@ -153,10 +154,13 @@ const TruckWeightListTable = ({
   };
 
   const handleSearch = (value) => {
-    dispatch(setAllFilter({ workplanSearchValue: value }));
+    // dispatch(setAllFilter({ workplanSearchValue: value }))
 
-    dispatch(onFetchWorkplanStart(city, page, 10, type, value));
-  };
+    // dispatch(onFetchWorkplanStart(city, page, 10, type, value))
+    setSearchWord(value)
+
+  }
+
 
   return (
     <Box>
@@ -174,11 +178,12 @@ const TruckWeightListTable = ({
       >
         <TextField
           sx={{
-            maxWidth: "160px",
-            mr: "10px",
+            maxWidth: "220px",
+            mr: '10px',
           }}
-          value={search}
-          onChange={(e) => handleSearch(e.target.value)}
+          value={searchWord}
+          onChange={(e) => handleSearch(e.target
+            .value)}
           variant="outlined"
           placeholder={translate("Search")}
           InputProps={{
@@ -193,7 +198,7 @@ const TruckWeightListTable = ({
             },
           }}
         />
-        <FormGroup>
+        {/* <FormGroup>
           <FormControlLabel
             control={
               <CustomCheckbox
@@ -209,8 +214,8 @@ const TruckWeightListTable = ({
               </Typography>
             }
           />
-        </FormGroup>
-        <Box
+        </FormGroup>  */}
+        {/*<Box
           display={"flex"}
           alignItems={"center"}
           justifyContent={"space-around"}
@@ -232,15 +237,15 @@ const TruckWeightListTable = ({
                 }
                 label={
                   <Box display={"flex"} alignItems={"center"} gap={"5px"}>
-                    {/* <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '10px', color: data?.color }} >{data?.label}
-                  </Typography> */}
+                     <Typography sx={{ opacity: true ? 1 : '0.4', fontSize: '10px', color: data?.color }} >{data?.label}
+                  </Typography>
                     <Box display={"flex"} alignItems={"center"} gap={"10px"}>
                       {data?.value === "online" ? (
                         <OnlineTruck />
                       ) : (
                         <OfflineTruck />
                       )}
-                      {/* <Typography fontSize={'small'} >{data?.label ?? ''}</Typography> */}
+                       <Typography fontSize={'small'} >{data?.label ?? ''}</Typography>
                       <Typography color={"grey.main"} fontSize={"small"}>
                         {(data?.value === "online"
                           ? translate("ONLINE")
@@ -252,7 +257,7 @@ const TruckWeightListTable = ({
               />
             </FormGroup>
           ))}
-        </Box>
+        </Box>*/}
       </Box>
       <Box maxHeight={"700px"} sx={{ overflowX: "auto", mt: "10px" }}>
         <Table>

@@ -558,7 +558,7 @@ export const MapFilter = ({
             </Box>
 
             {/* Map Search Section Start */}
-            <Box>
+            {/* <Box>
               <Box display={"flex"} alignItems={"center"}>
                 <TextField
                   id="input-with-icon-textfield"
@@ -649,7 +649,7 @@ export const MapFilter = ({
                   />
                 </>
               )}
-            </Box>
+            </Box>  */}
             {/* Map Search Section End */}
 
             <Divider />
@@ -691,7 +691,7 @@ export const MapFilter = ({
                       </Typography>
                     }
                   />
-                  <StyledTab
+                  {/* <StyledTab
                     label={
                       <Typography
                         textTransform={"capitalize"}
@@ -700,7 +700,7 @@ export const MapFilter = ({
                         {translate("Truck Weight")}
                       </Typography>
                     }
-                  />
+                  /> */}
                 </Tabs>
                 <Divider />
 
