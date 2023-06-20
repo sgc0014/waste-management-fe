@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { useDispatch, useSelector } from "react-redux";
 import { validateContainerGroupDetails } from "../../helpers/Validation";
-import { UPDATE_CONATINER_GROUP } from "../../Redux/Action/types";
-import { updateSingleContainerGroup } from "../../API/Container/ContainerGroup";
+import { ALL_CONTAINER_GROUP, UPDATE_CONATINER_GROUP } from "../../Redux/Action/types";
+import { getAllContainerGroup, updateSingleContainerGroup } from "../../API/Container/ContainerGroup";
 import { toast } from "react-toastify";
 import { CheckIsItAccessible } from "../../Helper";
 import { translate } from "../../helpers/common";
@@ -50,6 +50,19 @@ export const EditContainerGroupDialog = (props) => {
     setForm({ ...form, ["customer"]: customerIds });
   };
 
+  const getAllContainerGroupList = (page) => {
+    getAllContainerGroup(1, 10)
+      .then((response) => {
+        dispatch({
+          type: ALL_CONTAINER_GROUP,
+          payload: response?.data?.results
+        });
+      })
+      .catch((error) => {
+        toast.error('Something went wrong. Please try again!!');
+      });
+  };
+
   const onHandleSubmit = (e) => {
     e.preventDefault();
     const validationStatus = validateContainerGroupDetails(form);
@@ -86,7 +99,9 @@ export const EditContainerGroupDialog = (props) => {
         payload: form,
       });
       updateSingleContainerGroup(form?.id, data)
-        .then(() => {
+        .then(async () => {
+          await getAllContainerGroupList();
+
           props?.setSingleContainerGroup({});
           toast.success("Container Type Updated Successfully!");
         })
@@ -237,6 +252,20 @@ export const EditContainerGroupDialog = (props) => {
                     </div>
                   </div>
                 </div>
+                {CheckIsItAccessible("assignCustomer", "customer") && (
+                  <div className="col-lg-12">
+                    <label className="form-label">
+                      {translate("Assign_Customer(s)")}
+                    </label>
+                    <CustomMultiSelect
+                      options={AllCustomer?.results}
+                      displayValue={"customer_name"}
+                      selectedValues={customerGroups}
+                      onSelect={(data) => handleAssignCustomer(data)}
+                      onRemove={(data) => handleAssignCustomer(data)}
+                    />
+                  </div>
+                )}
                 <div className="col-lg-12">
                   <label className="form-label">
                     {translate("Assign_Container(s)")}
@@ -289,20 +318,7 @@ export const EditContainerGroupDialog = (props) => {
                     />
                   </div>
                 </div> */}
-                {/* {CheckIsItAccessible("assignCustomer", "customer") && (
-                  <div className="col-lg-12">
-                    <label className="form-label">
-                      {translate("Assign_Customer(s)")}
-                    </label>
-                    <CustomMultiSelect
-                      options={AllCustomer?.results}
-                      displayValue={"customer_name"}
-                      selectedValues={customerGroups}
-                      onSelect={(data) => handleAssignCustomer(data)}
-                      onRemove={(data) => handleAssignCustomer(data)}
-                    />
-                  </div>
-                )} */}
+
               </div>
             </form>
           </div>

@@ -71,15 +71,15 @@ export const AddContainerGroupDialog = (props) => {
     if (VehicleCustomer && VehicleCustomer.length) {
       const customerIds = VehicleCustomer.map((customer) => customer.id);
       allContainersByCustomer(customerIds)
-      .then((response) => {
-        dispatch({
-          type: GET_ALL_CONTAINER_BY_CUSTOMER_SUCCESS,
-          payload: response?.data?.results
+        .then((response) => {
+          dispatch({
+            type: GET_ALL_CONTAINER_BY_CUSTOMER_SUCCESS,
+            payload: response?.data?.results
+          });
+        })
+        .catch((error) => {
+          toast.error('Something went wrong. Please try again!!');
         });
-      })
-      .catch((error) => {
-        toast.error('Something went wrong. Please try again!!');
-      });
     }
   }, [VehicleCustomer]);
 
@@ -112,7 +112,16 @@ export const AddContainerGroupDialog = (props) => {
     const validationStatus = await validateContainerGroupDetails(form);
     if (validationStatus) {
       setDisableSave(true);
-      addContainerGroup(form)
+      let customer = [];
+      if (form?.customer && form?.customer.length > 0) {
+        if (Object.keys(form?.customer[0])?.includes("id")) {
+          form?.customer?.map((item) => customer.push(item.id));
+        } else {
+          customer = form?.customer;
+        }
+      }
+
+      addContainerGroup({ ...form, customer })
         .then(async (response) => {
           await getAllContainerGroupList();
           toast.success('Successfully Container group added!!');
@@ -129,9 +138,9 @@ export const AddContainerGroupDialog = (props) => {
             (Object.keys(err?.response?.data)[0] === 'detail'
               ? err?.response?.data?.detail
               : Object.keys(err?.response?.data)[0] +
-                ': ' +
-                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
-              'Something went wrong. Please try again!!'
+              ': ' +
+              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+            'Something went wrong. Please try again!!'
           );
         });
     }
@@ -260,7 +269,21 @@ export const AddContainerGroupDialog = (props) => {
                     </div>
                   </div>
                 </div>
-                {CheckIsItAccessible('assignCustomer', 'customer') && (
+                {CheckIsItAccessible("assignCustomer", "customer") && (
+                  <div className="col-lg-12">
+                    <label className="form-label">
+                      {translate("Assign_Customer(s)")}
+                    </label>
+                    <CustomMultiSelect
+                      options={AllCustomer?.results}
+                      displayValue={"customer_name"}
+                      selectedValues={customerGroups}
+                      onSelect={(data) => handleAssignCustomer(data)}
+                      onRemove={(data) => handleAssignCustomer(data)}
+                    />
+                  </div>
+                )}
+                {/* {CheckIsItAccessible('assignCustomer', 'customer') && (
                   <div className="col-lg-12">
                     <label className="form-label">
                       {translate('Customer(s)')}
@@ -273,7 +296,7 @@ export const AddContainerGroupDialog = (props) => {
                       onRemove={(data) => setVehicleCustomer(data)}
                     />
                   </div>
-                )}
+                )} */}
                 <div className="col-lg-12">
                   <label className="form-label">
                     {translate('Assign_Container(s)')}
@@ -327,20 +350,7 @@ export const AddContainerGroupDialog = (props) => {
                     />
                   </div>
                 </div> */}
-                {/* {CheckIsItAccessible("assignCustomer", "customer") && (
-                  <div className="col-lg-12">
-                    <label className="form-label">
-                      {translate("Assign_Customer(s)")}
-                    </label>
-                    <CustomMultiSelect
-                      options={AllCustomer?.results}
-                      displayValue={"customer_name"}
-                      selectedValues={customerGroups}
-                      onSelect={(data) => handleAssignCustomer(data)}
-                      onRemove={(data) => handleAssignCustomer(data)}
-                    />
-                  </div>
-                )} */}
+
               </div>
             </form>
           </div>

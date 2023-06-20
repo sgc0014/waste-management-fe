@@ -113,6 +113,26 @@ export const ViewContainerGroupDialog = (props) => {
                     </div>
                   </div>
                 </div>
+                {CheckIsItAccessible("assignCustomer", "customer") && (
+                  <div className="col-lg-12">
+                    <label className="form-label">
+                      {translate("Assign_Customer(s)")}
+                    </label>
+                    <div className="model-customer-box">
+                      <ul>
+                        {props?.singleContainerGroup?.customer?.map(
+                          (row, key) => (
+                            <li key={key}>
+                              <span className="customer-list mb-1">
+                                {row.customer_name}
+                              </span>
+                            </li>
+                          )
+                        )}
+                      </ul>
+                    </div>
+                  </div>
+                )}
                 <div className="col-lg-12">
                   <label className="form-label">
                     {translate("Assign_Container(s)")}
@@ -192,26 +212,7 @@ export const ViewContainerGroupDialog = (props) => {
                     </div>
                   </div>
                 </div>
-                {CheckIsItAccessible("assignCustomer", "customer") && (
-                  <div className="col-lg-12">
-                    <label className="form-label">
-                      {translate("Assign_Customer(s)")}
-                    </label>
-                    <div className="model-customer-box">
-                      <ul>
-                        {props?.singleContainerGroup?.customer?.map(
-                          (row, key) => (
-                            <li key={key}>
-                              <span className="customer-list mb-1">
-                                {row.customer_name}
-                              </span>
-                            </li>
-                          )
-                        )}
-                      </ul>
-                    </div>
-                  </div>
-                )}
+
               </div>
             </form>
           </div>
