@@ -101,8 +101,8 @@ function MainTab({
     if (newValue !== 0) {
       const selectedFavorite = favoriteList[newValue - 1] ?? null;
       if (selectedFavorite) {
-        if (!favorite || favorite?._id !== selectedFavorite?._id) {
-          dispatch(onSelectFavorite(selectedFavorite?._id, router));
+        if (!favorite || favorite?._id !== selectedFavorite?.id) {
+          dispatch(onSelectFavorite(selectedFavorite?.id, router));
         }
       }
     } else {
