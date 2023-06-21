@@ -874,10 +874,11 @@ const santizeMapData = (arrayToSanitize) => {
   const randomNumber = Math.floor(
     Math.random() * (array.length - 1 - 0 + 1) + 0
   );
+
   return arrayToSanitize
-    .filter((el) => el?.GPSLAT_POLYGON !== 0)
+    .filter((el) => el?.GPSLAT_POLYGON !== 0 || el?.GPSLAT_POLYGON !== '0.0')
     .map((el) => {
-      if (el?.GPSLAT_POLYGON !== null) {
+      if (el?.GPSLAT_POLYGON !== null || el?.GPSLAT_POLYGON !== '0.0') {
         return {
           ...el,
           lat: Number(el?.GPSLAT_POLYGON),
@@ -1030,7 +1031,7 @@ export const filterStart = () => async (dispatch, getState) => {
       );
       const finalData = santizeMapData(mapResponse?.data);
 
-      dispatch(fetchMapCluster(finalData));
+      dispatch(fetchMapCluster(finalData.filter(el => el?.CITY !== 'unknown')));
 
       // filterState?.destinations
       const filteredCity =
@@ -1206,8 +1207,8 @@ export const filterStart = () => async (dispatch, getState) => {
         Math.random() * (array.length - 1 - 0 + 1) + 0
       );
       const finalData = santizeMapData(mapResponse?.data);
-
-      dispatch(fetchMapCluster(finalData));
+      console.log('finalData', finalData)
+      dispatch(fetchMapCluster(finalData.filter(el => el?.CITY !== 'unknown')));
 
       // filterState?.destinations
       const filteredCity =

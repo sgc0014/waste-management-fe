@@ -256,13 +256,15 @@ export default function Share({
         .post(
           reportType === "detailed"
             ? allEvents && allowAll && type === "csv"
-              ? "/api/mass/details_report"
+              ? "/api/input3/mass/details_report"
               : "/api/input3/details_report/download"
             : reportType === "summary"
               ? allEvents && allowAll && type === "csv"
-                ? "/api/mass/summary_report"
+                ? "/api/input3/mass/summary_report"
                 : "/api/input3/summary_report/download"
-              : "/api/export_docs_v2",
+              : allEvents && allowAll && type === "csv" ?
+                "/api/mass/export_docs_v2" :
+                "/api/export_docs_v2",
           {
             ...finalQuery,
           }

@@ -440,7 +440,7 @@ export function EnhancedTableToolbar(props) {
   const [detailedReports, setDetailedReports] = React.useState(true);
   const [pendingTask, setPendingTask] = React.useState(null)
 
-  const { group_by ,dashboardType} = useSelector(state => state.filterReducer)
+  const { group_by, dashboardType } = useSelector(state => state.filterReducer)
 
   let allEvents = tabValue === 0 ?
     allEvents1 :
@@ -481,8 +481,11 @@ export function EnhancedTableToolbar(props) {
 
     await axios1
       .post(
-        dashboardType === "input3"
-          ? "/api/input3/summary_report/download"
+        dashboardType === "input3" ?
+          allEvents ?
+            "/api/input3/mass/summary_report/download"
+            :
+            "/api/input3/summary_report/download"
           : '/api/export_summary_report',
         {
           ...filterQueryParams,

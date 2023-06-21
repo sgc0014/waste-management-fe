@@ -96,13 +96,13 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
       sortKey: "TOTAL_LIFTS",
     },
     {
-      id: dashboardType === "input3" ? "TOTAL_CONTAINERS" : "TOTAL_BINS",
+      id: dashboardType === "input3" ? "TOTAL_BINS" : "TOTAL_BINS",
       numeric: true,
       disablePadding: false,
       sortable: false,
       label: `${dashboardType === "input3"
-          ? translate("Containers")
-          : translate("TOTAL_BINS")
+        ? translate("Containers")
+        : translate("TOTAL_BINS")
         }`,
       visible:
         (rows && !!rows.length
@@ -111,7 +111,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
       sortKey: "TOTAL_BINS",
     },
     {
-      id: dashboardType === "input3" ? "CONTAINER SERIAL" : "TOTAL_BINS",
+      id: dashboardType === "input3" ? "SERIAL" : "TOTAL_BINS",
       numeric: true,
       disablePadding: false,
       sortable: true,
@@ -120,9 +120,8 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
           ? translate("Container Serial")
           : translate("POSITION_OPEN"),
       visible:
-        (rows && !!rows.length
-          ? Object.keys(rows[0]).includes("POSITION_OPEN")
-          : true) ?? true,
+        dashboardType === "input3"
+          ? true : false,
       sortKey: "SERIAL",
     },
 
