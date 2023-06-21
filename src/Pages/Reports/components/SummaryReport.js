@@ -96,15 +96,14 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
       sortKey: "TOTAL_LIFTS",
     },
     {
-      id: dashboardType === "input3" ? "CONTAINERS" : "TOTAL_BINS",
+      id: dashboardType === "input3" ? "TOTAL_CONTAINERS" : "TOTAL_BINS",
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: `${
-        dashboardType === "input3"
+      label: `${dashboardType === "input3"
           ? translate("Containers")
           : translate("TOTAL_BINS")
-      }`,
+        }`,
       visible:
         (rows && !!rows.length
           ? Object.keys(rows[0]).includes("TOTAL_BINS")
@@ -112,7 +111,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
       sortKey: "TOTAL_BINS",
     },
     {
-      id: dashboardType === "input3" ? "SERIAL" : "TOTAL_BINS",
+      id: dashboardType === "input3" ? "CONTAINER SERIAL" : "TOTAL_BINS",
       numeric: true,
       disablePadding: false,
       sortable: true,
@@ -137,8 +136,8 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("POSITION_CLOSE")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("POSITION_CLOSE")
+            : true) ?? true,
       sortKey: "POSITION_CLOSE",
     },
     {
@@ -151,8 +150,8 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("SIZE_240_360")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("SIZE_240_360")
+            : true) ?? true,
       sortKey: "SIZE_240_360",
     },
     {
@@ -165,8 +164,8 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("SIZE_770_1100")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("SIZE_770_1100")
+            : true) ?? true,
       sortKey: "SIZE_770_1100",
     },
     {
@@ -227,8 +226,8 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("CAPACITY_0")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("CAPACITY_0")
+            : true) ?? true,
       sortKey: "CAPACITY_0",
     },
     {
@@ -241,8 +240,8 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("CAPACITY_50")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("CAPACITY_50")
+            : true) ?? true,
       sortKey: "CAPACITY_50",
     },
     {
@@ -255,8 +254,8 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("CAPACITY_100")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("CAPACITY_100")
+            : true) ?? true,
       sortKey: "CAPACITY_100",
     },
   ]);
