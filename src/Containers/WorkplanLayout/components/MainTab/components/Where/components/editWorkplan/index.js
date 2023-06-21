@@ -966,7 +966,7 @@ export const What = () => {
 
             (
               <Box>
-                {console.log('containerGroupOptions', containerGroupOptions)}
+                {console.log('containerGroupOptions', containerGroupOptions, containerGroup, containerGroupOptions ? containerGroupOptions.filter(el => containerGroup?.includes(el?.value)) : [])}
                 <CustomSelect
                   singleSelectType
                   title={"Containers Group"}

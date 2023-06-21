@@ -112,13 +112,13 @@ export function CustomSelect({
                     padding: "3px 10px",
                   }}
                 >
-                  <Tooltip title={translate(head)}>
+                  <Tooltip title={head?.name ?? translate(head)}>
                     <Box>
                       <Typography
                         fontSize={"small"}
                         sx={{ color: (theme) => theme.palette.grey4.main }}
                       >
-                        {translate(head)?.slice(0, 4)}
+                        {head?.name?.slice(0, 4) ?? translate(head)?.slice(0, 4)}
                         {head.length > 4 ? "..." : ""}
                       </Typography>
                     </Box>
