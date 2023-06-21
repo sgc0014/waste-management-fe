@@ -149,7 +149,7 @@ const SourceComponent = ({
 
 
       />
-      <CollapseList
+      {/* <CollapseList
         selectedData={selectedVechile}
         handleAddData={handleAddVechile}
         handleRemoveData={handleRemoveVechile}
@@ -181,7 +181,7 @@ const SourceComponent = ({
 
 
       />
-
+ */}
       <ResetButton handleReset={handleReset} />
     </Box>
   )
