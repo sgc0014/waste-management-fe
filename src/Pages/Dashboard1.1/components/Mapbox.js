@@ -526,7 +526,7 @@ const Input3Marker = (props) => {
       const liftStatus = !!selectLiftStatusOptions.length
         ? selectLiftStatusOptions.reduce((f, s) => `${f},${s}`)
         : 'BEGIN';
-      const { data } = await axios1.get(`/api/input3/preview_input3/`, {
+      const { data } = await axios1.get(`/api/input3/preview_input3/${id}`, {
         params: { preview_bin_lift_status: liftStatus }
       });
       setLoading(false);

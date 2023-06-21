@@ -294,14 +294,20 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     // const userFilterData = await axios3.get(
     //   `user/user_live_data/`
     // );
-    const [userFilterData, containerTypeResponse, groupResponse, serialResponse] =
+    let serialResponse = null;
+    const [userFilterData, containerTypeResponse, groupResponse] =
       await Promise.all([
         axios3.get(`user/user_live_data/`),
         axios3.get(`container/allContainerTypeLimitedDashboard/`),
         axios3.get(`user/getContainerAndVehicleGroups/`),
-        axios.get(`api/input3/serial_list`),
 
       ]);
+    try {
+      serialResponse = await axios.get(`api/input3/serial_list`);
+
+    } catch (error) {
+      console.log("error", error)
+    }
     console.log("groupResponse", groupResponse);
     let city_list = [],
       zone_list = [],
@@ -315,12 +321,11 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       vehicleGroupOptions = [];
 
     let tempSerials = [];
-    if (serialResponse?.data && serialResponse?.data?.length) {
+    if (serialResponse && serialResponse?.data && serialResponse?.data?.length) {
       tempSerials = serialResponse?.data.map((el) => {
         return el.SERIAL
       });
     }
-    console.log('serialResponse', serialResponse?.data, tempSerials)
 
     if (containerTypeResponse?.data?.results) {
       containerTypeOptions = containerTypeResponse?.data?.results.map(
@@ -869,10 +874,11 @@ const santizeMapData = (arrayToSanitize) => {
   const randomNumber = Math.floor(
     Math.random() * (array.length - 1 - 0 + 1) + 0
   );
+
   return arrayToSanitize
-    .filter((el) => el?.GPSLAT_POLYGON !== 0)
+    .filter((el) => el?.GPSLAT_POLYGON !== 0 || el?.GPSLAT_POLYGON !== '0.0')
     .map((el) => {
-      if (el?.GPSLAT_POLYGON !== null) {
+      if (el?.GPSLAT_POLYGON !== null || el?.GPSLAT_POLYGON !== '0.0') {
         return {
           ...el,
           lat: Number(el?.GPSLAT_POLYGON),
@@ -1025,7 +1031,7 @@ export const filterStart = () => async (dispatch, getState) => {
       );
       const finalData = santizeMapData(mapResponse?.data);
 
-      dispatch(fetchMapCluster(finalData));
+      dispatch(fetchMapCluster(finalData.filter(el => el?.CITY !== 'unknown')));
 
       // filterState?.destinations
       const filteredCity =
@@ -1201,8 +1207,8 @@ export const filterStart = () => async (dispatch, getState) => {
         Math.random() * (array.length - 1 - 0 + 1) + 0
       );
       const finalData = santizeMapData(mapResponse?.data);
-
-      dispatch(fetchMapCluster(finalData));
+      console.log('finalData', finalData)
+      dispatch(fetchMapCluster(finalData.filter(el => el?.CITY !== 'unknown')));
 
       // filterState?.destinations
       const filteredCity =

@@ -161,8 +161,8 @@ export default function Share({
     const finalEventId = !!selected.length
       ? selected.reduce((f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`)
       : rowsId && !!rowsId.length
-      ? rowsId.reduce((f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`)
-      : undefined;
+        ? rowsId.reduce((f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`)
+        : undefined;
 
     let finalHeaders = headers;
 
@@ -235,8 +235,8 @@ export default function Share({
           ? undefined
           : 500
         : rows.length >= 500
-        ? 500
-        : rows.length,
+          ? 500
+          : rows.length,
       type: "email",
       file_format: type,
       email,
@@ -250,18 +250,21 @@ export default function Share({
           : false
         : false,
     };
+    console.log('dashboardType', dashboardType)
     if (dashboardType === "input3") {
       axios1
         .post(
           reportType === "detailed"
             ? allEvents && allowAll && type === "csv"
-              ? "/api/mass/details_report"
+              ? "/api/input3/details_report/mass"
               : "/api/input3/details_report/download"
             : reportType === "summary"
-            ? allEvents && allowAll && type === "csv"
-              ? "/api/mass/summary_report"
-              : "/api/input3/summary_report/download"
-            : "/api/export_docs_v2",
+              ? allEvents && allowAll && type === "csv"
+                ? "/api/input3/summary_report/mass"
+                : "/api/input3/summary_report/download"
+              : allEvents && allowAll && type === "csv" ?
+                "/api/input3/main_report" :
+                "/api/input3/main_report",
           {
             ...finalQuery,
           }
@@ -290,10 +293,10 @@ export default function Share({
               ? "/api/mass/details_report"
               : "/api/export_details_report"
             : reportType === "summary"
-            ? allEvents && allowAll && type === "csv"
-              ? "/api/mass/summary_report"
-              : "/api/export_summary_report"
-            : "/api/export_docs_v2",
+              ? allEvents && allowAll && type === "csv"
+                ? "/api/mass/summary_report"
+                : "/api/export_summary_report"
+              : "/api/export_docs_v2",
           {
             ...finalQuery,
           }

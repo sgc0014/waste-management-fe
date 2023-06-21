@@ -105,87 +105,7 @@ function TabPanel(props) {
   );
 }
 export default function Input3Report() {
-  const [order, setOrder] = React.useState("desc");
-  const [orderBy, setOrderBy] = React.useState("EVENT_START");
-  const [selected, setSelected] = React.useState([]);
-  const [page, setPage] = React.useState(1);
-  const [totalPage, setTotalPage] = React.useState(1);
-  const [rowsPerPage, setRowsPerPage] = React.useState(10);
-  const [headCells, setHeadCells] = React.useState([
-    {
-      id: "EVENT_ID",
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate("Lift ID"),
-      visible: true,
-      sortKey: "LIFT_ID",
-    },
-    {
-      id: "PLATE_ID",
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate("License Plate ID"),
-      visible: true,
-      sortKey: "LICENSE_PLATE_ID",
-    },
-    {
-      id: "START_TIME",
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate("Event Start"),
-      visible: true,
-      sortKey: "EVENT_START",
-    },
-    {
-      id: "END_TIME",
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate("Event End"),
-      visible: true,
-      sortKey: "EVENT_END",
-    },
-    {
-      id: "CITY",
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate("City"),
-      visible: true,
-      sortKey: "CITY",
-    },
-    {
-      id: "ZONE",
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate("Zone"),
-      visible: true,
-      sortKey: "ZONE",
-    },
 
-    {
-      id: "TOTAL_BINS",
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate("Total Bins"),
-      visible: true,
-      sortKey: "TOTAL_BINS",
-    },
-    // {
-    //   id: 'actions',
-    //   numeric: true,
-    //   sortable: false,
-    //   disablePadding: false,
-    //   label: 'Actions',
-    //   visible: true
-
-    // }
-  ]);
   const [tabValue, setTabValue] = React.useState(0);
 
   const {
@@ -218,13 +138,13 @@ export default function Input3Report() {
     const finalCity = !!selectedCity.length
       ? selectedCity.reduce((f, s) => `${f}','${s}`)
       : !!destinations.length
-      ? destinations.reduce((f, s) => `${f}','${s}`)
-      : undefined;
+        ? destinations.reduce((f, s) => `${f}','${s}`)
+        : undefined;
     const finalVechile = !!selectedVechile.length
       ? selectedVechile.reduce((f, s) => `${f}','${s}`)
       : !!vechiles.length
-      ? vechiles.reduce((f, s) => `${f}','${s}`)
-      : undefined;
+        ? vechiles.reduce((f, s) => `${f}','${s}`)
+        : undefined;
     const finalMeasure = !!selectedMeasures.length
       ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -243,13 +163,13 @@ export default function Input3Report() {
       : undefined;
     const finalLiftStatus = !!selectLiftStatusOptions.length
       ? selectLiftStatusOptions.reduce(
-          (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
-        )
+        (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
+      )
       : undefined;
     const finalLiftType = !!selectLiftTypeOptions.length
       ? selectLiftTypeOptions.reduce(
-          (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
-        )
+        (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
+      )
       : undefined;
     const params = {
       bin_type: "Waste_Bin_Lift",
@@ -475,8 +395,8 @@ export function EnhancedTableToolbar(props) {
     const finalEventId = !!selected.length
       ? selected.reduce((f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`)
       : rowsId && !!rowsId.length
-      ? rowsId.reduce((f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`)
-      : undefined;
+        ? rowsId.reduce((f, s) => `${f?.toLowerCase()}','${s?.toLowerCase()}`)
+        : undefined;
 
     let finalHeaders = [];
     if (group_by?.name?.toLowerCase()?.includes("vehicle")) {
@@ -484,7 +404,7 @@ export function EnhancedTableToolbar(props) {
     } else {
       finalHeaders = ["CITY", "PLATE_ID", ...headers];
     }
-
+    console.log("dashboardType download report", dashboardType);
     await axios1
       .post(
         dashboardType === "input3"
@@ -715,15 +635,15 @@ export function EnhancedTableToolbar(props) {
                 tabValue === 0
                   ? allEvents1
                   : tabValue === 1
-                  ? allEvents2
-                  : allEvents3
+                    ? allEvents2
+                    : allEvents3
               }
               onChange={() => {
                 tabValue === 0
                   ? setAllEvents1(!allEvents1)
                   : tabValue === 1
-                  ? setAllEvents2(!allEvents2)
-                  : setAllEvents3(!allEvents3);
+                    ? setAllEvents2(!allEvents2)
+                    : setAllEvents3(!allEvents3);
               }}
               inputProps={{ "aria-label": "ant design" }}
             />
@@ -1097,30 +1017,30 @@ export function TreeTable(props) {
                             event["BIN_POSITION_URL"] ||
                             event["BIN_SIZE_URL"] ||
                             event["PIC_URL"]) && (
-                            <a
-                              href={
-                                event["BIN_COLOR_URL"] ??
-                                event["BIN_POSITION_URL"] ??
-                                event["BIN_SIZE_URL"] ??
-                                event["PIC_URL"]
-                              }
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              <LazyLoadImage
-                                alt={"img"}
-                                src={
+                              <a
+                                href={
                                   event["BIN_COLOR_URL"] ??
                                   event["BIN_POSITION_URL"] ??
                                   event["BIN_SIZE_URL"] ??
                                   event["PIC_URL"]
                                 }
-                                width={"148px"}
-                                height={"148px"}
-                                effect="blur"
-                              />
-                            </a>
-                          )}
+                                target="_blank"
+                                rel="noreferrer"
+                              >
+                                <LazyLoadImage
+                                  alt={"img"}
+                                  src={
+                                    event["BIN_COLOR_URL"] ??
+                                    event["BIN_POSITION_URL"] ??
+                                    event["BIN_SIZE_URL"] ??
+                                    event["PIC_URL"]
+                                  }
+                                  width={"148px"}
+                                  height={"148px"}
+                                  effect="blur"
+                                />
+                              </a>
+                            )}
                         </TableCell>
                         <TableCell></TableCell>
                       </TableRow>
