@@ -294,14 +294,20 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     // const userFilterData = await axios3.get(
     //   `user/user_live_data/`
     // );
-    const [userFilterData, containerTypeResponse, groupResponse, serialResponse] =
+    let serialResponse = null;
+    const [userFilterData, containerTypeResponse, groupResponse] =
       await Promise.all([
         axios3.get(`user/user_live_data/`),
         axios3.get(`container/allContainerTypeLimitedDashboard/`),
         axios3.get(`user/getContainerAndVehicleGroups/`),
-        axios.get(`api/input3/serial_list`),
 
       ]);
+    try {
+      serialResponse = await axios.get(`api/input3/serial_list`);
+
+    } catch (error) {
+      console.log("error", error)
+    }
     console.log("groupResponse", groupResponse);
     let city_list = [],
       zone_list = [],
@@ -315,12 +321,11 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       vehicleGroupOptions = [];
 
     let tempSerials = [];
-    if (serialResponse?.data && serialResponse?.data?.length) {
+    if (serialResponse && serialResponse?.data && serialResponse?.data?.length) {
       tempSerials = serialResponse?.data.map((el) => {
         return el.SERIAL
       });
     }
-    console.log('serialResponse', serialResponse?.data, tempSerials)
 
     if (containerTypeResponse?.data?.results) {
       containerTypeOptions = containerTypeResponse?.data?.results.map(
