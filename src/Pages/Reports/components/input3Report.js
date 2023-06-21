@@ -328,16 +328,15 @@ export default function Input3Report() {
               filterParamsData={filterParamsData}
             />
           </TabPanel>
-
           <TabPanel value={tabValue} index={1}>
-            <MainReport
+            <DetailedReport
               tabValue={tabValue}
               setTabValue={setTabValue}
               filterParamsData={filterParamsData}
             />
           </TabPanel>
           <TabPanel value={tabValue} index={2}>
-            <DetailedReport
+            <MainReport
               tabValue={tabValue}
               setTabValue={setTabValue}
               filterParamsData={filterParamsData}
