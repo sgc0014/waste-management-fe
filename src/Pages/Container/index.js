@@ -55,6 +55,7 @@ import { FilterContainerDialog } from "./FilterContainerDialog.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
 import { isArray } from "lodash";
 import Detail from "../../Components/ContainerDetail/index.js";
+import moment from 'moment-timezone'
 
 const ContainerList = () => {
   const isExpired = !!(localStorage.getItem("is_expired") === "true");
@@ -616,7 +617,11 @@ const ContainerList = () => {
                                 {item?.ACTUAL_VOLUME ? item?.ACTUAL_VOLUME + "%" : "0%"}
                               </span>
                             </td>
-                            <td>{item?.UPDATED_AT}</td>
+                            <td>
+                              {moment.utc(item?.UPDATED_AT)
+                                .tz("Israel")
+                                .format("LT ddd, MMM DD") ?? "-"}
+                            </td>
                             <td>
                               <Dropdown className="action-dropdown">
                                 <Dropdown.Toggle variant="" id="dropdown-basic">
