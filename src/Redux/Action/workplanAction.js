@@ -191,12 +191,15 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
 
   try {
 
-    const [userFilterData,] = await Promise.all([
+    const [userFilterData, groupResponse] = await Promise.all([
       axios3.get(
         `user/user_live_data/`
       ),
-
+      axios3.get(
+        `user/getContainerAndVehicleGroups/`
+      ),
     ])
+
 
 
 
@@ -221,14 +224,24 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     }
 
 
+
     let city_list = [],
       zone_list = [],
       vechiles = [],
       locations = [],
       plate_event = [],
       containers = [],
-      dumpingStations = []
+      dumpingStations = [],
+      containerGroupOptions = []
       ;
+
+    if (groupResponse?.data) {
+      containerGroupOptions = groupResponse?.data?.container_groups.map(
+        (elem) => ({ name: elem?.name, value: elem?.id })
+      );
+
+    }
+
 
     // if (vechileList?.data) {
     //   const formattedValue = vechileList?.data.map(el => ({
@@ -289,7 +302,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         }),
         dumpingStations,
         dumpingStationsData: userFilterData?.data?.location_output,
-
+        containerGroupOptions,
+        containergroupResponse: groupResponse?.data?.container_groups,
 
       })
     );
@@ -603,13 +617,21 @@ export const saveWorkplanSave = (preSelectedWorkplan, cb) => async (dispatch, ge
       ? workplanState?.selectedContainers.reduce((f, s) => `${f},${s}`)
       : undefined;
 
-    const finalSensorId = !!workplanState?.selectedContainers.length
-      ? getUniqIdFromContainer(workplanState?.selectedContainers).reduce((f, s) => `${f},${s}`)
-      : undefined;
+    const finalSensorId =
+      !!workplanState?.selectedContainers.length
+        ? getUniqIdFromContainer(workplanState?.selectedContainers).reduce((f, s) => `${f},${s}`)
+        : undefined;
 
     const finalZone = !!workplanState?.selectedZone.length
       ? workplanState?.selectedZone.reduce((f, s) => `${f},${s}`)
       : undefined;
+
+
+    const finalContainerGroup = !!workplanState?.containerGroup.length
+      ? workplanState?.containerGroup.reduce((f, s) => `${f},${s}`)
+      : undefined;
+
+
     const finalCity = !!workplanState?.selectedCity.length
       ? workplanState?.selectedCity.reduce((f, s) => `${f},${s}`)
       : undefined;
@@ -669,7 +691,9 @@ export const saveWorkplanSave = (preSelectedWorkplan, cb) => async (dispatch, ge
         "type": workplanState?.type ?? "truck",
         "container_alarm": finalAlarm.length ? "'" + finalAlarm + "'" : "'FULL_ALARM",
         bestRoute: workplanState.bestRoute ?? false,
-        custom_full_alarm: (workplanState.container_alarm.includes('FULL_ALARM') && workplanState?.custom_full_alarm) > 0 ? String(workplanState?.custom_full_alarm) : ''
+        custom_full_alarm: (workplanState.container_alarm.includes('FULL_ALARM') && workplanState?.custom_full_alarm) > 0 ? String(workplanState?.custom_full_alarm) : '',
+        is_container_group: workplanState?.type === 'containerGroup' ? true : false,
+        container_group_id: workplanState?.type === 'containerGroup' ? finalContainerGroup : ''
 
 
       });

@@ -90,11 +90,11 @@ function EditWorkplan({
     if (selectedWorkplan && name !== selectedWorkplan?.name) {
       const finalDayWeekMonth =
         selectedWorkplan?.day_week_month &&
-        !!selectedWorkplan?.day_week_month.length
+          !!selectedWorkplan?.day_week_month.length
           ? selectedWorkplan?.day_week_month.map((el) => {
-              // "'Sunday'" => 'Sunday'
-              return el;
-            })
+            // "'Sunday'" => 'Sunday'
+            return el;
+          })
           : [];
       dispatch(
         setWorkplanAllFilter({
@@ -168,15 +168,15 @@ function EditWorkplan({
           driversData: selectedWorkplan?.drivers,
           custom_full_alarm:
             selectedWorkplan?.custom_full_alarm &&
-            selectedWorkplan?.custom_full_alarm
+              selectedWorkplan?.custom_full_alarm
               ? Number(selectedWorkplan?.custom_full_alarm)
               : null,
           container_alarm:
             (selectedWorkplan?.container_alarm
               ? selectedWorkplan?.container_alarm.split(",").map((el) => {
-                  //" 'test' " ==> 'test'
-                  return el.replace(/^'|'$/g, "");
-                })
+                //" 'test' " ==> 'test'
+                return el.replace(/^'|'$/g, "");
+              })
               : ["FULL_ALARM"]) ?? "Offline",
         })
       );
@@ -320,18 +320,18 @@ function EditWorkplan({
     if (is_active === "driver") {
       return drivers
         ? drivers
-            .map((el) => {
-              return `${el?.first_name} ${el?.last_name}`;
-            })
-            .join(", ")
+          .map((el) => {
+            return `${el?.first_name} ${el?.last_name}`;
+          })
+          .join(", ")
         : translate("Not Assigned currently");
     }
     return vehicles && vehicles.length
       ? vehicles
-          .map((el) => {
-            return `${el?.licence_plate ?? el}`;
-          })
-          .join(", ")
+        .map((el) => {
+          return `${el?.licence_plate ?? el}`;
+        })
+        .join(", ")
       : translate("Not Assigned currently");
   };
   const getActive = () => {
@@ -425,8 +425,8 @@ function EditWorkplan({
                 value={
                   selectedWorkplan?.start_date ?? start_date
                     ? momentTz(selectedWorkplan?.start_date)
-                        .tz("Israel")
-                        .format("D MMM YYYY ")
+                      .tz("Israel")
+                      .format("D MMM YYYY ")
                     : "-"
                 }
               />
@@ -451,8 +451,8 @@ function EditWorkplan({
                 value={
                   selectedWorkplan?.last_schedule_date
                     ? momentTz(selectedWorkplan?.last_schedule_date)
-                        .tz("Israel")
-                        .format("D MMM YYYY LT")
+                      .tz("Israel")
+                      .format("D MMM YYYY LT")
                     : "-"
                 }
               />
@@ -469,8 +469,8 @@ function EditWorkplan({
                 value={
                   selectedWorkplan?.next_schedule_date
                     ? momentTz(selectedWorkplan?.next_schedule_date)
-                        .tz("Israel")
-                        .format("D MMM YYYY LT")
+                      .tz("Israel")
+                      .format("D MMM YYYY LT")
                     : "-"
                 }
               />
@@ -662,10 +662,10 @@ export const Where = () => {
           date={
             selectedWorkplan
               ? `${translate("Last Modified at")} ${momentTz(
-                  selectedWorkplan?.updated_at
-                )
-                  .tz("Israel")
-                  .format("D MMM  LT")}`
+                selectedWorkplan?.updated_at
+              )
+                .tz("Israel")
+                .format("D MMM  LT")}`
               : ""
           }
         />
@@ -746,10 +746,10 @@ export const When = () => {
           date={
             selectedWorkplan
               ? `${translate("Last Modified at")} ${momentTz(
-                  selectedWorkplan?.updated_at
-                )
-                  .tz("Israel")
-                  .format("D MMM LT")}`
+                selectedWorkplan?.updated_at
+              )
+                .tz("Israel")
+                .format("D MMM LT")}`
               : ""
           }
         />
@@ -779,8 +779,8 @@ export const When = () => {
             {repeat === "daily"
               ? translate("Days")
               : repeat === "weekly"
-              ? translate("Weeks")
-              : translate("Months")}
+                ? translate("Weeks")
+                : translate("Months")}
           </Box>
           <Box>
             {start_time?.hours}:{start_time?.minutes}:{start_time?.type}
@@ -809,9 +809,13 @@ export const What = () => {
     containerAlarmsOptions,
     container_alarm,
     typeOptions,
+    containerGroup,
+    containerGroupOptions,
+    containergroupResponse
   } = useSelector((state) => state.workplanReducer);
 
   const handleClickCity = (selectedData, type = "city") => {
+    console.log('selectedData', selectedData)
     if (type === "selectedVechile") {
       dispatch(
         setWorkplanAllFilter({
@@ -819,7 +823,26 @@ export const What = () => {
           bins_quote: selectedData.length,
         })
       );
-    } else if (type === "selectedContainers") {
+    } else if (type === 'containerGroup') {
+      let finalGroupId = [...containerGroup, ...selectedData]
+
+      const selectedContainerGroup = containergroupResponse.filter(el => finalGroupId.includes(el?.id))
+
+      let selectedContainers = []
+
+      selectedContainerGroup.forEach(data => {
+        selectedContainers = [...selectedContainers, ...data?.containers]
+      })
+
+      dispatch(setWorkplanAllFilter({
+        containerGroup: finalGroupId,
+        selectedContainers: selectedContainers.map(data => data?.container_id),
+        containers_quote: selectedContainers.map(data => data?.container_id).length
+
+      }))
+    }
+
+    else if (type === "selectedContainers") {
       dispatch(
         setWorkplanAllFilter({
           selectedContainers: selectedData,
@@ -843,7 +866,26 @@ export const What = () => {
             .length,
         })
       );
-    } else if (type === "selectedContainers") {
+    }
+    else if (type === 'containerGroup') {
+      let finalGroupId = containerGroup.filter(el => !selectedData.includes(el?.id))
+
+      const selectedContainerGroup = containergroupResponse.filter(el => finalGroupId.includes(el?.id))
+
+      let selectedContainers = []
+
+      selectedContainerGroup.forEach(data => {
+        selectedContainers = [...selectedContainers, ...data?.containers]
+      })
+
+      dispatch(setWorkplanAllFilter({
+        containerGroup: finalGroupId,
+        selectedContainers: selectedContainers.map(data => data?.container_id),
+        containers_quote: selectedContainers.map(data => data?.container_id).length
+
+      }))
+    }
+    else if (type === "selectedContainers") {
       dispatch(
         setWorkplanAllFilter({
           selectedContainers: selectedContainers.filter(
@@ -854,7 +896,9 @@ export const What = () => {
           ).length,
         })
       );
-    } else if (type === "container_alarm") {
+    }
+
+    else if (type === "container_alarm") {
       console.log("selectedData", selectedData);
       dispatch(
         setWorkplanAllFilter({
@@ -881,10 +925,10 @@ export const What = () => {
           date={
             selectedWorkplan
               ? `${translate("Last Modified at")} ${momentTz(
-                  selectedWorkplan?.updated_at
-                )
-                  .tz("Israel")
-                  .format("D MMM LT")}`
+                selectedWorkplan?.updated_at
+              )
+                .tz("Israel")
+                .format("D MMM LT")}`
               : ""
           }
         />
@@ -898,25 +942,7 @@ export const What = () => {
         }}
       >
         <Typography variant="subtitle2">{translate("SOURCE")}</Typography>
-        {type !== "container" ? (
-          <Box>
-            <CustomSelect
-              singleSelectType
-              title={"Trucks"}
-              typeSelected={[type]}
-              typeOptions={typeOptions}
-              handleClickAddOption={(data) => handleClickAddOption(data)}
-              selected={selectedVechile}
-              options={vechiles}
-              handleClickRemove={(head) =>
-                handleClickRemoveCity(head, "selectedVechile")
-              }
-              handleClickOption={(data) =>
-                handleClickCity(data, "selectedVechile")
-              }
-            />
-          </Box>
-        ) : (
+        {type === "container" ? (
           <Box>
             <CustomSelect
               singleSelectType
@@ -934,7 +960,55 @@ export const What = () => {
               }
             />
           </Box>
-        )}
+        ) :
+          type === "containerGroup"
+            ?
+
+            (
+              <Box>
+                {console.log('containerGroupOptions', containerGroupOptions)}
+                <CustomSelect
+                  singleSelectType
+                  title={"Containers Group"}
+                  typeSelected={[type]}
+                  typeOptions={typeOptions}
+                  nestedOptions
+                  handleClickAddOption={(data) => handleClickAddOption(data)}
+                  selected={containerGroupOptions ? containerGroupOptions.filter(el => containerGroup?.includes(el?.value)) : []}
+                  options={containerGroupOptions}
+                  handleClickRemove={(head) =>
+                    handleClickRemoveCity(head, "containerGroup")
+                  }
+                  handleClickOption={(data) =>
+                    handleClickCity(data, "containerGroup")
+                  }
+                />
+              </Box>
+
+            ) : (
+
+
+              <Box>
+                <CustomSelect
+                  singleSelectType
+                  title={"Trucks"}
+                  typeSelected={[type]}
+                  typeOptions={typeOptions}
+                  handleClickAddOption={(data) => handleClickAddOption(data)}
+                  selected={selectedVechile}
+                  options={vechiles}
+                  handleClickRemove={(head) =>
+                    handleClickRemoveCity(head, "selectedVechile")
+                  }
+                  handleClickOption={(data) =>
+                    handleClickCity(data, "selectedVechile")
+                  }
+                />
+              </Box>
+
+            )
+
+        }
 
         <Box>
           <Typography variant="subtitle2">{translate("TARGET")}</Typography>
@@ -997,7 +1071,7 @@ export const What = () => {
                           "check",
                           e.target.value,
                           Number(e.target.value) <= vechiles.length &&
-                            Number(e.target.value) <= selectedVechile.length
+                          Number(e.target.value) <= selectedVechile.length
                         );
                         if (
                           Number(e.target.value) <= vechiles.length &&
@@ -1121,7 +1195,7 @@ export const What = () => {
                           "check",
                           e.target.value,
                           Number(e.target.value) <= containers.length &&
-                            Number(e.target.value) <= selectedContainers.length
+                          Number(e.target.value) <= selectedContainers.length
                         );
                         if (
                           Number(e.target.value) <= containers.length &&

@@ -307,7 +307,9 @@ const AddMore = ({
               options
                 .filter((el) =>
                   nestedOptions
-                    ? el?.value.toLowerCase().includes(search.toLowerCase())
+                    ?
+                    el?.name ? el?.name.toLowerCase().includes(search.toLowerCase()) :
+                      el?.value.toLowerCase().includes(search.toLowerCase())
                     : el.toLowerCase().includes(search.toLowerCase())
                 )
                 .map((head) => (
