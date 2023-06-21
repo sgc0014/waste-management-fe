@@ -2216,6 +2216,9 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
     selectedMeasures: getDataFromQuery("selectedMeasures")
       ? getDataFromQuery("selectedMeasures")
       : [],
+    selectSerial: getDataFromQuery("selectSerial")
+      ? getDataFromQuery("selectSerial")
+      : [],
     selectBinPositionOptions: getDataFromQuery("selectBinPositionOptions"),
     selectBinColorOptions: getDataFromQuery("selectBinColorOptions"),
     selectedCapacityOptions: getDataFromQuery("selectedCapacityOptions"),
@@ -2254,6 +2257,8 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
       average: getDataFromQuery("average", false, true),
       totalSerial: getDataFromQuery("totalSerial", false, true),
     },
+    dashboardType: getDataFromQuery("dashboardType", false),
+
   };
   if (
     queryParams?.isDynamicDate &&
