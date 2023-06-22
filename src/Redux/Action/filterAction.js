@@ -1779,15 +1779,13 @@ export const filterReport =
             );
           }
           if (type === "All" || type === "main") {
-            mainResponse = await axios.get(`api/input3/main_report`, {
-              params: {
+            mainResponse = await axios.post(`api/input3/main_report`, {
                 ...queryParams,
                 page: page ?? reportsData.page,
                 offset: offset ?? reportsData.limit,
                 order,
                 sort,
                 cid: authState?.AuthData?.user_id ?? undefined,
-              },
             });
             main = {
               count: mainResponse.data.count,
