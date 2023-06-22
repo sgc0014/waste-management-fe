@@ -83,7 +83,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
     },
 
     {
-      id: dashboardType === "input3" ? "CONTAINERS" : " TOTAL_BINS",
+      id: dashboardType === "input3" ? "TOTAL_BINS" : " TOTAL_BINS",
       numeric: true,
       disablePadding: false,
       sortable: false,

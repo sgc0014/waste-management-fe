@@ -125,6 +125,9 @@ export default function Input3Report() {
     group_by,
     selectLiftTypeOptions,
     selectLiftStatusOptions,
+    serialsList,
+    selectSerial
+
   } = useSelector((state) => state.filterReducer);
 
   const authState = useSelector((state) => state.authReducer);
@@ -132,6 +135,11 @@ export default function Input3Report() {
   const dispatch = useDispatch();
 
   const filterParamsData = () => {
+    const finalSerial = !!selectSerial.length
+    ? selectSerial.reduce((f, s) => `${f}','${s}`)
+    : !!serialsList.length
+      ? serialsList.reduce((f, s) => `${f}','${s}`)
+      : undefined;
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -173,6 +181,8 @@ export default function Input3Report() {
       : undefined;
     const params = {
       bin_type: "Waste_Bin_Lift",
+    serial: finalSerial ? "'" + finalSerial + "'" : undefined,
+
       zone_list: finalZone ? "'" + finalZone + "'" : undefined,
       city_list: finalCity ? "'" + finalCity + "'" : undefined,
       plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
