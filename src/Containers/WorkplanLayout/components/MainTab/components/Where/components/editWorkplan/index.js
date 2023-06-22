@@ -102,6 +102,10 @@ function EditWorkplan({
             (selectedWorkplan?.city_list
               ? selectedWorkplan?.city_list.split(",")
               : []) ?? [],
+          containerGroup:
+            (selectedWorkplan?.container_group_id
+              ? selectedWorkplan?.container_group_id.split(",").map(el => Number(el))
+              : []) ?? [],
           selectedZone:
             (selectedWorkplan?.zone_list
               ? selectedWorkplan?.zone_list.split(",")
@@ -136,7 +140,8 @@ function EditWorkplan({
               ? Number(selectedWorkplan?.containers_quote)
               : 0) ?? 0,
           name: selectedWorkplan?.name ?? "Workplan " + workplanList.length,
-          type: selectedWorkplan?.type ?? "container",
+          type: (selectedWorkplan?.is_container_group ? 'containerGroup' : (selectedWorkplan?.type ?? "container")) ?? "container",
+
           lifts_quote:
             (selectedWorkplan?.lifts_quote
               ? Number(selectedWorkplan?.lifts_quote)
@@ -178,6 +183,7 @@ function EditWorkplan({
                 return el.replace(/^'|'$/g, "");
               })
               : ["FULL_ALARM"]) ?? "Offline",
+
         })
       );
     }
@@ -241,7 +247,7 @@ function EditWorkplan({
           (selectedWorkplan?.containers_quote
             ? Number(selectedWorkplan?.containers_quote)
             : 0) ?? 0,
-        type: selectedWorkplan?.type ?? "truck",
+        type: selectedWorkplan?.is_container_group ? 'containerGroup' : selectedWorkplan?.type ?? "truck",
         lifts_quote:
           (selectedWorkplan?.lifts_quote
             ? Number(selectedWorkplan?.lifts_quote)
