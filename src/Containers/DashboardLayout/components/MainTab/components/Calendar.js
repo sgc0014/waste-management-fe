@@ -145,26 +145,26 @@ function Calendar({
   });
   const calendarChip = [
     {
-      name: translate("Exact_Dates"),
+      name: "Exact Dates",
     },
     {
-      name: translate("Last_Day"),
+      name: "Last Day",
       value: [moment().subtract(1, "days"), moment()],
     },
     {
-      name: translate("Last_7_Days"),
+      name: "Last 7 Days",
       value: [moment().subtract(7, "days"), moment()],
     },
     {
-      name: translate("Last_14_Days"),
+      name: "Last 14 Days",
       value: [moment().subtract(14, "days"), moment()],
     },
     {
-      name: translate("Last_30_Days"),
+      name: "Last 30 Days",
       value: [moment().subtract(30, "days"), moment()],
     },
     {
-      name: translate("Last_Month"),
+      name: "Last Month",
       value: [
         moment().subtract(1, "months").startOf("month"),
         moment().subtract(1, "months").endOf("month"),
