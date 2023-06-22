@@ -1,4 +1,12 @@
 {
+  "Select Type":"Select Type",
+  "Total Container":"Total Container",
+  "Container Volume":"Container Volume",
+  "Container Weight":"Container Weight",
+  "Container Status":"Container Status",
+  "Pickup Reason":"Pickup Reason", 
+  "From Last Quarter":"From Last Quarter",
+  "Placeholder":"Placeholder",
   "Filter": "Filter",
   "Selected": "Selected",
   "delete_selected": "Delete Selected",
