@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { setWorkplanAllFilter } from '../../../../../../../../Redux/Action/workplanAction'
 import CollapseList from '../../../../../../../DashboardLayout/components/MainTab/components/What/components/CollapseList'
 import ResetButton from '../../../ResetButton'
+import { translate } from '@/helpers/common'
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: prop => prop !== 'active'
 })(({ theme, active }) => ({
@@ -30,7 +31,7 @@ const SourceComponent = ({
 
 }) => {
   const dispatch = useDispatch()
-  const { selectedContainers, containers, type, vechiles, selectedVechile } = useSelector(state => state.workplanReducer)
+  const { selectedContainers, containers, type, vechiles, selectedVechile, containerGroup, containerGroupOptions, containergroupResponse } = useSelector(state => state.workplanReducer)
 
   const [enableTab, setEnableTab] = useState(null)
   const [mainTab, setMainTab] = useState(null)
@@ -42,6 +43,23 @@ const SourceComponent = ({
         selectedContainers: [...selectedContainers, vechile],
         selectedVechile: [],
         containers_quote: [...selectedContainers, vechile].length
+
+      }))
+    } else if (type === 'containerGroup') {
+      let finalGroupId = [...containerGroup, vechile?.value]
+
+      const selectedContainerGroup = containergroupResponse.filter(el => finalGroupId.includes(el?.id))
+
+      let selectedContainers = []
+
+      selectedContainerGroup.forEach(data => {
+        selectedContainers = [...selectedContainers, ...data?.containers]
+      })
+
+      dispatch(setWorkplanAllFilter({
+        containerGroup: finalGroupId,
+        selectedContainers: selectedContainers.map(data => data?.container_id),
+        containers_quote: selectedContainers.map(data => data?.container_id).length
 
       }))
     } else {
@@ -61,7 +79,26 @@ const SourceComponent = ({
         containers_quote: selectedContainers.filter(el => el !== vechile).length
 
       }))
-    } else {
+    }
+    else if (type === 'containerGroup') {
+      let finalGroupId = containerGroup.filter(el => el !== vechile?.value)
+
+      const selectedContainerGroup = containergroupResponse.filter(el => finalGroupId.includes(el?.id))
+
+      let selectedContainers = []
+
+      selectedContainerGroup.forEach(data => {
+        selectedContainers = [...selectedContainers, ...data?.containers]
+      })
+
+      dispatch(setWorkplanAllFilter({
+        containerGroup: finalGroupId,
+        selectedContainers: selectedContainers.map(data => data?.container_id),
+        containers_quote: selectedContainers.map(data => data?.container_id).length
+
+      }))
+    }
+    else {
       dispatch(setWorkplanAllFilter({
         selectedVechile: selectedVechile.filter(el => el !== vechile),
         bins_quote: selectedContainers.length
@@ -106,6 +143,21 @@ const SourceComponent = ({
         parentSelected={type === 'container'}
         activeTab={'containers'}
         handleSelectAll={() => handleSelectAll('container')}
+      />
+      <CollapseList
+        selectedData={containerGroup}
+        handleAddData={(label, data) => handleAddVechile(data, 'containerGroup')}
+        handleRemoveData={(label, data) => handleRemoveVechile(data, 'containerGroup')}
+        enableTab={enableTab}
+        handleReset={handleReset}
+        title={translate('Containers Group')}
+        handleSetTab={handleSetTab}
+        data={containerGroupOptions}
+        handleAddParentData={() => { handleAddParentData('containerGroup') }}
+        parentSelected={type === 'containerGroup'}
+        activeTab={'containerGroup'}
+
+
       />
       <CollapseList
         selectedData={selectedVechile}

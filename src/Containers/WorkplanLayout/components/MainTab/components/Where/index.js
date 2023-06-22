@@ -18,7 +18,7 @@ import FavoriteButton from '../../../../../../Components/FavoriteButton'
 import Assign from '../../../../../../Components/Assign'
 import Execute from '../../../../../../Components/Execute'
 import { toast } from 'react-toastify';
-import { FavoriteBorder, FavoriteOutlined } from '@mui/icons-material';
+import { FavoriteBorder, FavoriteOutlined, NumbersSharp } from '@mui/icons-material';
 import moment from 'moment';
 import { translate } from '@/helpers/common';
 
@@ -100,6 +100,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
           selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
         );
         setOpenFavModal(false)
+        setNewWorkplanMode && setNewWorkplanMode(false)
       }))
 
     }
@@ -123,6 +124,10 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
       selectedZone: (selectedWorkplan?.zone_list
         ? selectedWorkplan?.zone_list
           .split(',') : []) ?? [],
+      containerGroup:
+        (selectedWorkplan?.container_group_id
+          ? selectedWorkplan?.container_group_id.split(",").map(el => Number(el))
+          : []) ?? [],
       selectedLocation: (selectedWorkplan?.location_list ? selectedWorkplan?.location_list.split(',') : []) ?? [],
       selectedContainers: (selectedWorkplan?.container_id ? selectedWorkplan?.container_id.split(',') : []) ?? [],
       selectedVehicle: (selectedWorkplan?.selectedVehicle ? selectedWorkplan?.selectedVehicle.split(',') : []) ?? [],

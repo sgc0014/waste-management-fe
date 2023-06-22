@@ -150,17 +150,21 @@ function DestinationFilter({
     if (selectedWorkplan) {
       const finalDayWeekMonth =
         selectedWorkplan?.day_week_month &&
-        !!selectedWorkplan?.day_week_month.length
+          !!selectedWorkplan?.day_week_month.length
           ? (selectedWorkplan?.day_week_month).map((el) => {
-              // "'Sunday'" => 'Sunday'
-              return el;
-            })
+            // "'Sunday'" => 'Sunday'
+            return el;
+          })
           : [];
       dispatch(
         setWorkplanAllFilter({
           selectedCity:
             (selectedWorkplan?.city_list
               ? selectedWorkplan?.city_list.split(",")
+              : []) ?? [],
+          containerGroup:
+            (selectedWorkplan?.container_group_id
+              ? selectedWorkplan?.container_group_id.split(",").map(el => Number(el))
               : []) ?? [],
           selectedZone:
             (selectedWorkplan?.zone_list
@@ -196,7 +200,7 @@ function DestinationFilter({
               ? Number(selectedWorkplan?.containers_quote)
               : 0) ?? 0,
           name: selectedWorkplan?.name ?? "Workplan " + workplanList.length,
-          type: selectedWorkplan?.type ?? "container",
+          type: (selectedWorkplan?.is_container_group ? 'containerGroup' : (selectedWorkplan?.type ?? "container")) ?? "container",
           lifts_quote:
             (selectedWorkplan?.lifts_quote
               ? Number(selectedWorkplan?.lifts_quote)
@@ -229,15 +233,15 @@ function DestinationFilter({
           driversData: selectedWorkplan?.drivers,
           custom_full_alarm:
             selectedWorkplan?.custom_full_alarm &&
-            selectedWorkplan?.custom_full_alarm
+              selectedWorkplan?.custom_full_alarm
               ? Number(selectedWorkplan?.custom_full_alarm)
               : null,
           container_alarm:
             (selectedWorkplan?.container_alarm
               ? selectedWorkplan?.container_alarm.split(",").map((el) => {
-                  //" 'test' " ==> 'test'
-                  return el.replace(/^'|'$/g, "");
-                })
+                //" 'test' " ==> 'test'
+                return el.replace(/^'|'$/g, "");
+              })
               : ["FULL_ALARM"]) ?? "Offline",
         })
       );
@@ -464,9 +468,9 @@ const WorkplanSection = ({
 
     const newVechileIds = workplan?.vehicles
       ? difference(
-          workplan?.vehicles.map((el) => el?.licence_plate),
-          assignedVechile
-        )
+        workplan?.vehicles.map((el) => el?.licence_plate),
+        assignedVechile
+      )
       : [];
 
     if (

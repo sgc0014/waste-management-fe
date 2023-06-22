@@ -13,6 +13,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { CheckIsItAccessible } from "../../Helper";
 import { CurrencyInput } from "../../Components/Currency";
 import { Divider } from "@mui/material";
+import CustomMultiSelect from "@/Components/CustomMultiSelect/CustomMultiSelect";
 export const ViewContainerDialog = (props) => {
   const dispatch = useDispatch();
   const data = props?.data;
@@ -272,13 +273,28 @@ export const ViewContainerDialog = (props) => {
                     </div>
                   </div>
                 </div>
+                <div className="col-lg-12 ps-3">
+
+                  <div className="mb-3">
+                    <label className="form-label">
+                      {translate("Container_Map_Address")}
+
+                      <span className="require-star">*</span>{" "}
+                    </label>
+                    <input
+                      placeholder=""
+                      type="name"
+                      readonly=""
+                      id=""
+                      className="form-control"
+                      value={data?.address}
+                    />
+                  </div>
+                </div>
                 <div className="col-lg-12">
                   <div className="col-lg-12 pe-2 ">
                     <div className="mb-3 ">
-                      <label className="form-label">
-                        {translate("Container_Map_Address")}
-                        <span className="require-star">*</span>{" "}
-                      </label>
+
                       <div className="map-view">
                         <div className="map-control">
                           <GoogleCustomMap
@@ -293,11 +309,32 @@ export const ViewContainerDialog = (props) => {
                       </div>
                     </div>
                   </div>
+                  {CheckIsItAccessible("assignCustomer", "customer") && (
+                    <div className="col-lg-12">
+                      <label className="form-label">
+                        {translate("Customer(s)")}
+                      </label>
+                      <div className="model-customer-box">
+                        <ul>
+                          {data.customer?.map(
+                            (row, key) => (
+                              <li key={key}>
+                                <span className="customer-list mb-1">
+                                  {row.customer_name}
+                                </span>
+                              </li>
+                            )
+                          )}
+                        </ul>
+                      </div>
+                    </div>
+                  )}
                   <div className="col-lg-12 mt-9">
 
 
                     <Divider />
                   </div>
+
                   <div className="col-lg-12">
                     <div className="working-schedule-text mt-3">
                       <p>{translate("WORKING_AREA")}</p>
@@ -358,23 +395,7 @@ export const ViewContainerDialog = (props) => {
                         />
                       </div>
                     </div>
-                    <div className="col-lg-6 ps-3">
 
-                      <div className="mb-3">
-                        <label className="form-label">
-                          {translate("Address")}
-                          <span className="require-star">*</span>{" "}
-                        </label>
-                        <input
-                          placeholder=""
-                          type="name"
-                          readonly=""
-                          id=""
-                          className="form-control"
-                          value={data?.address}
-                        />
-                      </div>
-                    </div>
                   </div>
                 </div>
                 {/* <div className="col-lg-6">

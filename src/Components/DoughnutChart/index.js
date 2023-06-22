@@ -1,31 +1,36 @@
-import * as React from 'react';
-import { styled } from '@mui/material/styles';
-import Box from '@mui/material/Box';
-import Card from '@mui/material/Card';
-import IconButton from '@mui/material/IconButton';
-import { Typography as MuiTypography } from '@mui/material/';
-import { red } from '@mui/material/colors';
-import FilterAltIcon from '@mui/icons-material/FilterAlt';
-import Popover from '@mui/material/Popover';
-import Button from '@mui/material/Button';
-import CardContent from '@mui/material/CardContent';
-import FormLabel from '@mui/material/FormLabel';
+import * as React from "react";
+import { styled } from "@mui/material/styles";
+import Box from "@mui/material/Box";
+import Card from "@mui/material/Card";
+import IconButton from "@mui/material/IconButton";
+import { Typography as MuiTypography } from "@mui/material/";
+import { red } from "@mui/material/colors";
+import FilterAltIcon from "@mui/icons-material/FilterAlt";
+import Popover from "@mui/material/Popover";
+import Button from "@mui/material/Button";
+import CardContent from "@mui/material/CardContent";
+import FormLabel from "@mui/material/FormLabel";
 
-import { useTheme } from '@mui/material/styles';
-import OutlinedInput from '@mui/material/OutlinedInput';
-import MenuItem from '@mui/material/MenuItem';
-import FormControl from '@mui/material/FormControl';
-import Select from '@mui/material/Select';
+import { useTheme } from "@mui/material/styles";
+import OutlinedInput from "@mui/material/OutlinedInput";
+import MenuItem from "@mui/material/MenuItem";
+import FormControl from "@mui/material/FormControl";
+import Select from "@mui/material/Select";
 
-import FusionCharts from 'fusioncharts/core';
-import Doughnut2D from 'fusioncharts/viz/doughnut2d';
-import ReactFC from 'react-fusioncharts';
-import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
-import { useDispatch, useSelector } from 'react-redux';
-import { filterStart, onClickChart, onClickChart1, setAllFilter } from '../../Redux/Action/filterAction';
-import { translate } from '../../helpers/common';
-import { HiTranslate } from 'react-icons/hi';
-import { isEmpty } from 'lodash';
+import FusionCharts from "fusioncharts/core";
+import Doughnut2D from "fusioncharts/viz/doughnut2d";
+import ReactFC from "react-fusioncharts";
+import FusionTheme from "fusioncharts/themes/fusioncharts.theme.fusion";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  filterStart,
+  onClickChart,
+  onClickChart1,
+  setAllFilter,
+} from "../../Redux/Action/filterAction";
+import { translate } from "../../helpers/common";
+import { HiTranslate } from "react-icons/hi";
+import { isEmpty } from "lodash";
 
 // Resolves charts dependancy
 ReactFC.fcRoot(FusionCharts, Doughnut2D, FusionTheme);
@@ -36,31 +41,31 @@ const MenuProps = {
   PaperProps: {
     style: {
       maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
-      width: 250
-    }
-  }
+      width: 250,
+    },
+  },
 };
 const Typography1 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== 'average'
+  shouldForwardProp: (prop) => prop !== "average",
 })(({ theme, average }) => ({
-  fontSize: '13px',
+  fontSize: "13px",
   fontWeight: 700,
   color: average >= 0 ? theme.palette.success.main : theme.palette.error.main,
-  margin: '10px'
+  margin: "10px",
 }));
 const Typography2 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== 'average'
+  shouldForwardProp: (prop) => prop !== "average",
 })(({ theme, average }) => ({
-  fontSize: '13px',
+  fontSize: "13px",
   fontWeight: 500,
-  margin: '10px'
+  margin: "10px",
 }));
 function getStyles(name, personName, theme) {
   return {
     fontWeight:
       personName.indexOf(name) === -1
         ? theme.typography.fontWeightRegular
-        : theme.typography.fontWeightMedium
+        : theme.typography.fontWeightMedium,
   };
 }
 
@@ -90,19 +95,21 @@ export default function CardOverview({
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
-  const { group_by, dashboardType } = useSelector((state) => state.filterReducer);
+  const { group_by, dashboardType } = useSelector(
+    (state) => state.filterReducer
+  );
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [personName, setPersonName] = React.useState([]);
 
   const handleChange = (event) => {
     const {
-      target: { value }
+      target: { value },
     } = event;
     handleFilter(value, name);
     setPersonName(
       // On autofill we get a stringified value.
-      typeof value === 'string' ? value.split(',') : value
+      typeof value === "string" ? value.split(",") : value
     );
   };
 
@@ -115,14 +122,13 @@ export default function CardOverview({
   };
 
   const open = Boolean(anchorEl);
-  const id = open ? 'simple-popover' : undefined;
+  const id = open ? "simple-popover" : undefined;
 
   const handleResetFilter = () => {
     setPersonName([]);
     handleFilter([], name);
     dispatch(filterStart());
     handleClose();
-
 
     if (handleReset) {
       handleReset();
@@ -133,62 +139,77 @@ export default function CardOverview({
     dispatch(filterStart());
   };
   const chartClickEvent = (eventObj, dataObj) => {
-    console.log(eventObj, dataObj)
+    console.log(eventObj, dataObj);
 
     if (dataObj && dataObj?.categoryLabel) {
       let label = dataObj?.categoryLabel;
       if (specialDateMode) {
-
-        dispatch(setAllFilter({
-          selectedDate: {
-            name: 'Exact Dates',
-            dateFrom: label,
-            dateTo: label
-          },
-          dateMode: false
-
-        }))
-        dispatch(filterStart())
-
-
+        dispatch(
+          setAllFilter({
+            selectedDate: {
+              name: "Exact Dates",
+              dateFrom: label,
+              dateTo: label,
+            },
+            dateMode: false,
+          })
+        );
+        dispatch(filterStart());
       } else if (containerGroupMode) {
-        handleClickGroup(label)
-        dispatch(setAllFilter({
-          selectedContainerGroup: [label]
-        }))
-        dispatch(filterStart())
-
+        handleClickGroup(label);
+        dispatch(
+          setAllFilter({
+            selectedContainerGroup: [label],
+          })
+        );
+        dispatch(filterStart());
       } else if (categoryMode) {
-        handleClickCategory(label)
-        dispatch(setAllFilter({
-
-          dateMode: false
-
-        }))
-      }
-      else if (dataMode) {
-        handleDataModeClick()
-      }
-      else {
-
+        handleClickCategory(label);
+        dispatch(
+          setAllFilter({
+            dateMode: false,
+          })
+        );
+      } else if (dataMode) {
+        handleDataModeClick();
+      } else {
         dispatch(onClickChart(label, name, false, true));
       }
     }
-
-
   };
-  console.log('chartClickEvent', name, data)
+  console.log("chartClickEvent", name, data);
   return (
-    <Card sx={{ maxWidth: 345, position: 'relative', minHeight: '413px' }} key={`${total} ${group_by?.name} ${specialDateMode} ${categoryMode} ${dataMode} ${containerGroupMode} ${selectedCategory} ${selectedGroup} ${dashboardType} ${!!data.length ? data[0]?.label : 'null'}`}>
+    <Card
+      sx={{ maxWidth: 345, position: "relative", minHeight: "413px" }}
+      key={`${total} ${
+        group_by?.name
+      } ${specialDateMode} ${categoryMode} ${dataMode} ${containerGroupMode} ${selectedCategory} ${selectedGroup} ${dashboardType} ${
+        !!data.length ? data[0]?.label : "null"
+      }`}
+    >
       <CardContent>
         <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
-          {title}
+          {translate(title)}
         </MuiTypography>
-        <MuiTypography sx={{ height: '33px' }} variant="h5">{total}</MuiTypography>
-        {(average !== null) && <Typography1 average={average} variant="h5">{'('}{average}{'%)'}</Typography1>}
-        {(average !== null) && (current !== null) && <Typography2>{translate(`Average per day`)}{' : '}<span style={{ fontWeight: 500 }}>{current}</span></Typography2>}
+        <MuiTypography sx={{ height: "33px" }} variant="h5">
+          {total}
+        </MuiTypography>
+        {average !== null && (
+          <Typography1 average={average} variant="h5">
+            {"("}
+            {average}
+            {"%)"}
+          </Typography1>
+        )}
+        {average !== null && current !== null && (
+          <Typography2>
+            {translate(`Average per day`)}
+            {" : "}
+            <span style={{ fontWeight: 500 }}>{current}</span>
+          </Typography2>
+        )}
         <MuiTypography variant="body2" color="text.secondary">
-          {filter && !!filter.length ? `${translate(`From ${filter}`)}` : ''}
+          {filter && !!filter.length ? `${translate(`From ${filter}`)}` : ""}
         </MuiTypography>
 
         <IconButton
@@ -196,54 +217,60 @@ export default function CardOverview({
           variant="plain"
           color="neutral"
           size="sm"
-          sx={{ position: 'absolute', top: '5px', right: '5px' }}
+          sx={{ position: "absolute", top: "5px", right: "5px" }}
           onClick={handleClick}
         >
           <FilterAltIcon />
         </IconButton>
       </CardContent>
 
-      {!isEmpty(data) && <ReactFC
-        type="doughnut2d"
-        width="100%"
-        height="300"
-        dataFormat="JSON"
-        dataSource={{
-          chart: {
-            ...chartConfig,
-            "showPlotBorder": "1",
-            "plotBorderThickness": '2',
-            "plotBorderColor": '#fff',
-            showLabels: '0',
-            showValues: '0',
-            plotToolText: specialDateMode ? '$label' : '$label, $dataValue <br> $percentValue of total'
-          },
-          data: data
-        }}
-        fcEvent-dataplotClick={chartClickEvent}
-      />
-      }
+      {!isEmpty(data) && (
+        <ReactFC
+          type="doughnut2d"
+          width="100%"
+          height="300"
+          dataFormat="JSON"
+          dataSource={{
+            chart: {
+              ...chartConfig,
+              showPlotBorder: "1",
+              plotBorderThickness: "2",
+              plotBorderColor: "#fff",
+              showLabels: "0",
+              showValues: "0",
+              plotToolText: specialDateMode
+                ? "$label"
+                : "$label, $dataValue <br> $percentValue of total",
+            },
+            data: data,
+          }}
+          fcEvent-dataplotClick={chartClickEvent}
+        />
+      )}
       <Popover
         id={id}
         open={open}
         anchorEl={anchorEl}
         onClose={handleClose}
         anchorOrigin={{
-          vertical: 'bottom',
-          horizontal: 'right'
+          vertical: "bottom",
+          horizontal: "right",
         }}
         transformOrigin={{
-          vertical: 'top',
-          horizontal: 'right'
+          vertical: "top",
+          horizontal: "right",
         }}
         disableScrollLock={true}
-
       >
         <Box sx={{ p: 1 }}>
-          <MuiTypography sx={{ p: 2 }}>{translate("Filter Option")}</MuiTypography>
+          <MuiTypography sx={{ p: 2 }}>
+            {translate("Filter Option")}
+          </MuiTypography>
 
           <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-            <FormLabel>{filterTitle ?? translate('Select Graph')}</FormLabel>
+            <FormLabel>
+              {translate(filterTitle) ?? translate("Select Graph")}
+            </FormLabel>
             <Select
               multiple
               displayEmpty
@@ -252,16 +279,16 @@ export default function CardOverview({
               input={<OutlinedInput />}
               renderValue={(selected) => {
                 if (selected.length === 0) {
-                  return <em>Placeholder</em>;
+                  return <em>{translate("Placeholder")}</em>;
                 }
 
-                return selected.join(', ');
+                return selected.join(", ");
               }}
               MenuProps={MenuProps}
-              inputProps={{ 'aria-label': 'Without label' }}
+              inputProps={{ "aria-label": "Without label" }}
             >
               <MenuItem disabled value="">
-                <em>Placeholder</em>
+                <em>{translate("Placeholder")}</em>
               </MenuItem>
               {options &&
                 options.map((item) => (
@@ -276,14 +303,14 @@ export default function CardOverview({
             </Select>
           </FormControl>
 
-          <Box sx={{ display: 'flex', alignItems: 'flex-end' }}>
+          <Box sx={{ display: "flex", alignItems: "flex-end" }}>
             <Box sx={{ flexGrow: 1 }} />
             <Button
               variant="text"
               size="sm"
               color="primary"
               aria-label="Explore Bahamas Islands"
-              sx={{ ml: 'auto' }}
+              sx={{ ml: "auto" }}
               onClick={handleResetFilter}
             >
               {translate("Reset")}
@@ -293,7 +320,7 @@ export default function CardOverview({
               size="sm"
               color="primary"
               aria-label="Explore Bahamas Islands"
-              sx={{ ml: 'auto', fontWeight: 600 }}
+              sx={{ ml: "auto", fontWeight: 600 }}
               onClick={handleSave}
             >
               {translate("Apply")}
@@ -301,6 +328,6 @@ export default function CardOverview({
           </Box>
         </Box>
       </Popover>
-    </Card >
+    </Card>
   );
 }
