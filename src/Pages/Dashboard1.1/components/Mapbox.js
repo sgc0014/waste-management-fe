@@ -819,7 +819,6 @@ export default function MapBox() {
               lng: ring[0],
             }))
           ))
-
           return {
             type: 'multi',
             data: collection
