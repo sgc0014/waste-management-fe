@@ -1,8 +1,4 @@
 FROM projaixdev/fe_base_image:latest
-WORKDIR /app
-COPY package*.json ./   
-
-RUN npm install
 
 # Set the environment variables
 ARG REACT_APP_SERVER_URL=https://pre-qa-api-mgmt.projaix.com/
@@ -18,6 +14,11 @@ ENV REACT_APP_FILE_URL=$REACT_APP_FILE_URL
 ENV NEW_BACKEND_URL=$NEW_BACKEND_URL
 ENV REACT_APP_DWH=$REACT_APP_DWH
 ENV REACT_APP_WS_URL=$REACT_APP_WS_URL
+
+WORKDIR /app
+COPY package*.json ./   
+
+RUN npm install
 
 COPY . .
 
