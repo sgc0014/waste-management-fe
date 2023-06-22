@@ -151,10 +151,9 @@ const CollapseList = ({
             key={filtered.length}
             maxHeight={"270px"}
           >
-            {console.log(filtered)}
+            {console.log('filtered===>', filtered, selectedData)}
             {filtered.map((vechile) => {
-              console.log("vechile", vechile);
-              const selected = selectedData.includes(vechile?.name ?? vechile);
+              const selected = selectedData.includes(vechile?.value ? vechile?.value : vechile?.name ? vechile?.name : vechile);
               const label = vechile?.name ?? vechile;
               return (
                 <Box
@@ -167,7 +166,7 @@ const CollapseList = ({
                   borderBottom={"1px solid #E2E2E2"}
                 >
                   <Typography3 active={selected}>
-                    {vechile?.value ?? vechile}
+                    {vechile?.name ?? vechile?.value ?? vechile}
                     {selected && (
                       <DoneIcon
                         fontSize="small"
@@ -211,7 +210,7 @@ const CollapseList = ({
                     <IconButton
                       disabled={selected}
                       onClick={() => {
-                        handleAddData(label);
+                        handleAddData(label, vechile);
                       }}
                       sx={{
                         border: "1px solid #5E5E5E",
@@ -224,7 +223,7 @@ const CollapseList = ({
                     <IconButton
                       disabled={!selected}
                       onClick={() => {
-                        handleRemoveData(label);
+                        handleRemoveData(label, vechile);
                       }}
                       sx={{
                         border: "1px solid #5E5E5E",

@@ -123,7 +123,7 @@ const initialState = {
   selectedWorkplan: null,
   name: "Workplan 0",
   type: "container",
-  typeOptions: ["container", "truck"],
+  typeOptions: ["container", "truck", 'containerGroup'],
   lifts_quote: 0,
   bins_quote: 0,
   disposal_city: [],
@@ -175,6 +175,9 @@ const initialState = {
     totalCount: 0,
   },
   executedData: null,
+  containerGroupOptions: [],
+  containergroupResponse: [],
+  containerGroup: []
 };
 
 const workplanReducer = (state = initialState, action) => {
@@ -287,17 +290,17 @@ const workplanReducer = (state = initialState, action) => {
         workplanList: updatedWorkplan,
         selectedWorkplan:
           state.selectedWorkplan &&
-          state.selectedWorkplan.id === action?.payload.id
+            state.selectedWorkplan.id === action?.payload.id
             ? {
-                ...state.selectedWorkplan,
-                drivers: action?.payload.drivers ?? [],
-                driver: action?.payload.driver ?? null,
-                driver_id: action?.payload.driver_id ?? null,
-                vehicle: action?.payload?.vehicle ?? null,
-                vehicle_id: action?.payload?.vehicle_id ?? null,
-                vehicles: action?.payload?.vehicles ?? [],
-                is_active: action?.payload?.is_active,
-              }
+              ...state.selectedWorkplan,
+              drivers: action?.payload.drivers ?? [],
+              driver: action?.payload.driver ?? null,
+              driver_id: action?.payload.driver_id ?? null,
+              vehicle: action?.payload?.vehicle ?? null,
+              vehicle_id: action?.payload?.vehicle_id ?? null,
+              vehicles: action?.payload?.vehicles ?? [],
+              is_active: action?.payload?.is_active,
+            }
             : null,
       };
 
@@ -320,13 +323,13 @@ const workplanReducer = (state = initialState, action) => {
         workplanList: updatedWorkplan1,
         selectedWorkplan:
           state.selectedWorkplan &&
-          state.selectedWorkplan.id === action?.payload.id
+            state.selectedWorkplan.id === action?.payload.id
             ? {
-                ...state.selectedWorkplan,
-                last_schedule_date: action?.payload.last_schedule_date,
-                next_schedule_date: action?.payload.next_schedule_date,
-                status: action?.payload?.status,
-              }
+              ...state.selectedWorkplan,
+              last_schedule_date: action?.payload.last_schedule_date,
+              next_schedule_date: action?.payload.next_schedule_date,
+              status: action?.payload?.status,
+            }
             : null,
       };
     case FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS:
@@ -374,7 +377,7 @@ const workplanReducer = (state = initialState, action) => {
         workplanList: finalWorkplan,
         selectedWorkplan:
           state.selectedWorkplan &&
-          state.selectedWorkplan.id === action?.payload.id
+            state.selectedWorkplan.id === action?.payload.id
             ? action?.payload
             : null,
       };
