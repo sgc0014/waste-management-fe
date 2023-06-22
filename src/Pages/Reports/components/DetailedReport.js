@@ -167,8 +167,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType !== "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BEGIN_URL")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BEGIN_URL")
+            : true) ?? true,
 
       sortKey: "BEGIN_URL",
     },
@@ -179,9 +179,11 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       sortable: false,
       label: translate("BEGIN_URL"),
       visible:
-        (rows && !!rows.length
-          ? Object.keys(rows[0]).includes("BEGIN_URL")
-          : true) ?? true,
+        dashboardType === "input3"
+          ? false :
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes("BEGIN_URL")
+            : true) ?? true,
 
       sortKey: "BEGIN_URL",
     },
@@ -192,9 +194,11 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       sortable: false,
       label: translate("MIDDLE_URL"),
       visible:
-        (rows && !!rows.length
-          ? Object.keys(rows[0]).includes("MIDDLE_URL")
-          : true) ?? true,
+        dashboardType === "input3"
+          ? false :
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes("MIDDLE_URL")
+            : true) ?? true,
 
       sortKey: "MIDDLE_URL",
     },
@@ -205,9 +209,11 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       sortable: false,
       label: translate("END_URL"),
       visible:
-        (rows && !!rows.length
-          ? Object.keys(rows[0]).includes("END_URL")
-          : true) ?? true,
+        dashboardType === "input3"
+          ? false :
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes("END_URL")
+            : true) ?? true,
 
       sortKey: "END_URL",
     },
@@ -221,8 +227,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_POSITION_0")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BIN_POSITION_0")
+            : true) ?? true,
 
       sortKey: "BIN_POSITION_0",
     },
@@ -236,8 +242,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_POSITION_1")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BIN_POSITION_1")
+            : true) ?? true,
 
       sortKey: "BIN_POSITION_1",
     },
@@ -251,8 +257,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_POSITION_2")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BIN_POSITION_2")
+            : true) ?? true,
 
       sortKey: "BIN_POSITION_2",
     },
@@ -266,8 +272,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_POSITION_3")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BIN_POSITION_3")
+            : true) ?? true,
 
       sortKey: "BIN_POSITION_3",
     },
@@ -281,8 +287,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_POSITION_4")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BIN_POSITION_4")
+            : true) ?? true,
 
       sortKey: "BIN_POSITION_4",
     },
@@ -296,8 +302,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_POSITION_5")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BIN_POSITION_5")
+            : true) ?? true,
 
       sortKey: "BIN_POSITION_5",
     },
@@ -389,8 +395,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_CAPACITY_0")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BIN_CAPACITY_0")
+            : true) ?? true,
 
       sortKey: "BIN_CAPACITY_0",
     },
@@ -404,8 +410,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_CAPACITY_1")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BIN_CAPACITY_1")
+            : true) ?? true,
 
       sortKey: "BIN_CAPACITY_1",
     },
@@ -419,8 +425,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_CAPACITY_2")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BIN_CAPACITY_2")
+            : true) ?? true,
 
       sortKey: "BIN_CAPACITY_2",
     },
@@ -434,8 +440,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_CAPACITY_3")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BIN_CAPACITY_3")
+            : true) ?? true,
 
       sortKey: "BIN_CAPACITY_3",
     },
@@ -449,8 +455,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_CAPACITY_4")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BIN_CAPACITY_4")
+            : true) ?? true,
 
       sortKey: "BIN_CAPACITY_4",
     },
@@ -464,8 +470,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_CAPACITY_5")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BIN_CAPACITY_5")
+            : true) ?? true,
 
       sortKey: "BIN_CAPACITY_5",
     },
@@ -479,8 +485,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_SIZE_0")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BIN_SIZE_0")
+            : true) ?? true,
 
       sortKey: "BIN_SIZE_0",
     },
@@ -494,8 +500,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_SIZE_1")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BIN_SIZE_1")
+            : true) ?? true,
 
       sortKey: "BIN_SIZE_1",
     },
@@ -509,8 +515,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_SIZE_2")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BIN_SIZE_2")
+            : true) ?? true,
 
       sortKey: "BIN_SIZE_2",
     },
@@ -524,8 +530,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_SIZE_3")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BIN_SIZE_3")
+            : true) ?? true,
 
       sortKey: "BIN_SIZE_3",
     },
@@ -539,8 +545,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_SIZE_4")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BIN_SIZE_4")
+            : true) ?? true,
 
       sortKey: "BIN_SIZE_4",
     },
@@ -554,8 +560,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_SIZE_5")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BIN_SIZE_5")
+            : true) ?? true,
 
       sortKey: "BIN_SIZE_5",
     },
