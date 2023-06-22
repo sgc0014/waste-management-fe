@@ -100,6 +100,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
           selectedWorkplan ? 'Workplan updated successfully.' : 'Workplan created successfully.'
         );
         setOpenFavModal(false)
+        setNewWorkplanMode && setNewWorkplanMode(false)
       }))
 
     }
