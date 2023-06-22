@@ -55,7 +55,7 @@ import { FilterContainerDialog } from "./FilterContainerDialog.js";
 import useDebounce from "../../Components/useDebounce/useDebounce.js";
 import { isArray } from "lodash";
 import Detail from "../../Components/ContainerDetail/index.js";
-import moment from 'moment-timezone'
+import moment from "moment-timezone";
 
 const ContainerList = () => {
   const isExpired = !!(localStorage.getItem("is_expired") === "true");
@@ -117,29 +117,35 @@ const ContainerList = () => {
         setInitial(true);
         getContainerDetails(response?.data?.results)
           .then((containerDetails) => {
-            const newContainerData = response?.data?.results.map(el => {
-              const detailedContainerInfo = containerDetails?.data?.find(data => data?.CONTAINER_ID === el?.container_id)
+            console.log('all container --> ', containerDetails)
+            const newContainerData = response?.data?.results.map((el) => {
+              const detailedContainerInfo = containerDetails?.data?.find(
+                (data) => data?.CONTAINER_ID === el?.container_id
+              );
               if (detailedContainerInfo) {
                 return {
                   ...el,
-                  ...detailedContainerInfo
-                }
+                  ...detailedContainerInfo,
+                };
               }
-              return el
-            })
-
+              return el;
+            });
+            console.log("all containers normal====>", response?.data?.results);
+            console.log("all containers all normal====>", newContainerData);
             dispatch({
               type: GET_ALL_CONTAINER_SUCCESS,
-              payload: isArray(newContainerData) ? newContainerData : response?.data?.results,
+              payload: isArray(newContainerData)
+                ? newContainerData
+                : response?.data?.results,
             });
             setTotalLengthContainer(response?.data?.total);
-          }).catch((error) => {
+          })
+          .catch((error) => {
             dispatch({
               type: GET_ALL_CONTAINER_SUCCESS,
               payload: response?.data?.results,
             });
           });
-
       })
       .catch((error) => {
         toast.error("Something went wrong. Please try again!!");
@@ -251,6 +257,11 @@ const ContainerList = () => {
   const handleSearch = (search) => {
     let value = search.toLowerCase();
     setSearchString(value);
+
+
+    console.log("all container search", value)
+
+
   };
 
   const singleDeleteData = () => {
@@ -317,7 +328,7 @@ const ContainerList = () => {
     setCheckboxList([]);
     DeleteSelectedContainer(Ids)
       .then((response) => {
-        getAllContainerList()
+        getAllContainerList();
         dispatch({
           type: DELETE_SINGLE_CONTAINER_SUCCESS,
           payload: response?.data?.results,
@@ -366,13 +377,42 @@ const ContainerList = () => {
       debouncedSearch
     )
       .then((response) => {
-        dispatch({
-          type: GET_ALL_CONTAINER_SUCCESS,
-          payload: response?.data?.results,
+        console.log("all containers====>", response?.data?.results);
+
+        getContainerDetails(response?.data?.results)
+        .then((containerDetails) => {
+          console.log('all container --> ', containerDetails)
+          const newContainerData = response?.data?.results.map((el) => {
+            const detailedContainerInfo = containerDetails?.data?.find(
+              (data) => data?.CONTAINER_ID === el?.container_id
+            );
+            if (detailedContainerInfo) {
+              return {
+                ...el,
+                ...detailedContainerInfo,
+              };
+            }
+            return el;
+          });
+          console.log("all containers r normal====>", response?.data?.results);
+          console.log("all containers  r all normal====>", newContainerData);
+          dispatch({
+            type: GET_ALL_CONTAINER_SUCCESS,
+            payload: isArray(newContainerData)
+              ? newContainerData
+              : response?.data?.results,
+          });
+          setFilterContainerDialogShow(false);
+          setTotalLengthContainer(response?.data?.total);
+          setCurrentPage(1);
+        })
+        .catch((error) => {
+          dispatch({
+            type: GET_ALL_CONTAINER_SUCCESS,
+            payload: response?.data?.results,
+          });
         });
-        setFilterContainerDialogShow(false);
-        setTotalLengthContainer(response?.data?.total);
-        setCurrentPage(1);
+
       })
       .catch((error) => {
         toast.error("Something went wrong. Please try again!!");
@@ -398,8 +438,11 @@ const ContainerList = () => {
           />
           <Row>
             <Col lg={12}>
-              <Detail openDialog={ScheduleDataId} setOpenDialog={setScheduleDataId} noBtn={true} />
-
+              <Detail
+                openDialog={ScheduleDataId}
+                setOpenDialog={setScheduleDataId}
+                noBtn={true}
+              />
 
               <div className="dashboard-table-box">
                 <div className="table-top">
@@ -528,7 +571,7 @@ const ContainerList = () => {
                         </tr>
                       </thead>
                       <tbody>
-                        {console.log('allContainers', allContainers)}
+                        {console.log("allContainers", allContainers)}
                         {allContainers?.map((item, index) => (
                           <tr key={index}>
                             <td>
@@ -542,7 +585,8 @@ const ContainerList = () => {
                                       handleSingleChecked(e, item.id)
                                     }
                                     checked={CheckboxList[item.id]}
-                                  />)}
+                                  />
+                                )}
                               </div>
                             </td>
                             <td>{item?.container_id}</td>
@@ -602,23 +646,29 @@ const ContainerList = () => {
                                   className={
                                     item?.FULL_ALARM === 1
                                       ? "bg-danger"
-                                      : item?.ACTUAL_VOLUME <= item?.EMPTY_ALARM_THRESHOLD
-                                        ? "bg-success"
-                                        : "bg-warning"
+                                      : item?.ACTUAL_VOLUME <=
+                                        item?.EMPTY_ALARM_THRESHOLD
+                                      ? "bg-success"
+                                      : "bg-warning"
                                   }
-                                  style={{ width: `${item?.ACTUAL_VOLUME ?? 0}%` }}
+                                  style={{
+                                    width: `${item?.ACTUAL_VOLUME ?? 0}%`,
+                                  }}
                                   role="progressbar"
-                                  aria-valuenow={item?.ACTUAL_VOLUME ?? '100'}
+                                  aria-valuenow={item?.ACTUAL_VOLUME ?? "100"}
                                   aria-valuemin="0"
                                   aria-valuemax="100"
                                 ></div>
                               </div>
                               <span className="tabel-zone">
-                                {item?.ACTUAL_VOLUME ? item?.ACTUAL_VOLUME + "%" : "0%"}
+                                {item?.ACTUAL_VOLUME
+                                  ? item?.ACTUAL_VOLUME + "%"
+                                  : "0%"}
                               </span>
                             </td>
                             <td>
-                              {moment.utc(item?.UPDATED_AT)
+                              {moment
+                                .utc(item?.UPDATED_AT)
                                 .tz("Israel")
                                 .format("LT ddd, MMM DD") ?? "-"}
                             </td>
@@ -643,7 +693,7 @@ const ContainerList = () => {
                                     ""
                                   )}
                                   {item?.disable_action === false &&
-                                    CheckIsItAccessible("change", "container") ? (
+                                  CheckIsItAccessible("change", "container") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() =>
@@ -656,7 +706,7 @@ const ContainerList = () => {
                                     ""
                                   )}
                                   {item?.disable_action === false &&
-                                    CheckIsItAccessible("delete", "container") ? (
+                                  CheckIsItAccessible("delete", "container") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
