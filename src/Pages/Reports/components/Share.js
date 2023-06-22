@@ -250,69 +250,41 @@ export default function Share({
           : false
         : false,
     };
-    console.log('dashboardType', dashboardType)
+    console.log('dashboardType', dashboardType, 'reportType', reportType, allEvents, allowAll)
     if (dashboardType === "input3") {
-      if (reportType === "detailed" || reportType === "summary") {
-        axios1
-          .post(
-            reportType === "detailed"
+      axios1
+        .post(
+          reportType === "detailed"
+            ? allEvents && allowAll && type === "csv"
+              ? "/api/input3/details_report/mass"
+              : "/api/input3/details_report/download"
+            : reportType === "summary"
               ? allEvents && allowAll && type === "csv"
-                ? "/api/input3/details_report/mass"
-                : "/api/input3/details_report/download"
-              : reportType === "summary"
-                ? allEvents && allowAll && type === "csv"
-                  ? "/api/input3/summary_report/mass"
-                  : "/api/input3/summary_report/download"
-                : allEvents && allowAll && type === "csv" ?
-                  "/api/input3/main_report" :
-                  "/api/input3/main_report",
-            {
-              ...finalQuery,
-            }
-          )
-          .then((res) => {
-            if (
-              (reportType === "detailed" || reportType === "summary") &&
-              allEvents &&
-              allowAll &&
-              type === "csv"
-            ) {
-              toast.success(
-                "File being generated. You will receive an email soon."
-              );
-            } else {
-              toast.success("Email sent successfully");
-            }
+                ? "/api/input3/summary_report/mass"
+                : "/api/input3/summary_report/download"
+              : allEvents && allowAll && type === "csv" ?
+                "/api/api/input3/main_report/mass" :
+                "/api/input3/main_report/download",
+          {
+            ...finalQuery,
+          }
+        )
+        .then((res) => {
+          if (
+            (reportType === "detailed" || reportType === "summary") &&
+            allEvents &&
+            allowAll &&
+            type === "csv"
+          ) {
+            toast.success(
+              "File being generated. You will receive an email soon."
+            );
+          } else {
+            toast.success("Email sent successfully");
+          }
 
-            handleClose();
-          });
-      } else {
-        axios1
-          .get(
-            allEvents && allowAll && type === "csv" ?
-              "/api/input3/main_report/mass" :
-              "/api/input3/main_report",
-            {
-              params: { ...finalQuery }
-            }
-          )
-          .then((res) => {
-            if (
-              (reportType === "detailed" || reportType === "summary") &&
-              allEvents &&
-              allowAll &&
-              type === "csv"
-            ) {
-              toast.success(
-                "File being generated. You will receive an email soon."
-              );
-            } else {
-              toast.success("Email sent successfully");
-            }
-
-            handleClose();
-          });
-      }
+          handleClose();
+        });
 
     } else {
       axios1
