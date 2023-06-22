@@ -11,11 +11,10 @@ pipeline {
         stage('BuildingImage') {
       steps{
         script {
-            docker.withRegistry( '', registryCredential ) {
-                  #dockerImage = docker.build registry + ":wmf-FE-$BUILD_NUMBER", "-f Dockerfile.PRE-QA ."
-                dockerImage = docker.build(registry + ":wmf-FE-$BUILD_NUMBER", "-f Dockerfile.PRE-QA .")
-
-            }
+              def dockerfile = "Dockerfile.${env.BRANCH_NAME}"
+              docker.withRegistry('', registryCredential) {
+                dockerImage = docker.build(registry + ":wmf-FE-$BUILD_NUMBER", "-f ${dockerfile} .")
+              }
 
 
             }
