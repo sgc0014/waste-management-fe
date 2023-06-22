@@ -182,7 +182,7 @@ function MainTab({
             stateContainerGroup={stateContainerGroup}
             setStateContainerGroup={setStateContainerGroup}
           />
-          {!router.pathname.includes("notifications") && 
+          {!router.pathname.includes("notifications") &&
           <FavoriteButton
             sx={{}}
             favoriteSelected={favoriteSelected}
@@ -197,14 +197,14 @@ function MainTab({
               )
             }
           >
-            
+
               <Typography1 isFavorite={favoriteSelected}>
                 {favoriteSelected
                   ? translate("Edit Favorite")
                   : translate("Add to Favorites")}
               </Typography1>
           </FavoriteButton>
-            } 
+            }
           {/* <Form.Select
             onChange={(e) => {
               localStorage.setItem("language", e?.target?.value);

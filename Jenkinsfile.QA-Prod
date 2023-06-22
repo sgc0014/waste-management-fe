@@ -1,7 +1,7 @@
 pipeline {
     agent any
     environment {
-        registry="projaixdev/genio_oci_sql_qa"
+        registry="projaixdev/genio_oci_sql_prod"
         registryCredential='dockerhub_id'
         dockerImage=''
     }
@@ -15,8 +15,6 @@ pipeline {
               docker.withRegistry('', registryCredential) {
                 dockerImage = docker.build(registry + ":wmf-FE-$BUILD_NUMBER", "-f ${dockerfile} .")
               }
-
-
             }
       }
     }
