@@ -16,6 +16,7 @@ ENV REACT_APP_DWH=$REACT_APP_DWH
 ENV REACT_APP_WS_URL=$REACT_APP_WS_URL
 
 WORKDIR /app
+COPY .env.PRE-QA .env
 COPY package*.json ./   
 
 RUN npm install
