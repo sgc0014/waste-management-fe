@@ -1654,6 +1654,7 @@ export const filterReport =
                 order,
                 sort,
                 cid: authState?.AuthData?.user_id ?? undefined,
+
               },
             });
             main = {
@@ -1714,9 +1715,7 @@ export const filterReport =
                 "GPS_LOCATION",
                 "TOTAL_BINS",
                 "SERIAL_URL",
-                "BEGIN_URL",
-                "MIDDLE_URL",
-                "END_URL",
+
               ],
             });
 
@@ -1781,17 +1780,24 @@ export const filterReport =
             );
           }
           if (type === "All" || type === "main") {
-            mainResponse = await axios.post(`api/input3/main_report`, {
+            try {
+              mainResponse = await axios.post(`api/input3/main_report`, {
                 ...queryParams,
                 page: page ?? reportsData.page,
                 offset: offset ?? reportsData.limit,
                 order,
                 sort,
                 cid: authState?.AuthData?.user_id ?? undefined,
-            });
+                columns_headers: ["LIFT_ID", "LICENSE_PLATE_ID", "EVENT_START", "EVENT_END", "CITY", "ZONE", "TOTAL_BINS"
+                ]
+              });
+            } catch (error) {
+              console.log('error==>', error)
+            }
+
             main = {
-              count: mainResponse.data.count,
-              data: mainResponse.data.data,
+              count: mainResponse?.data?.count,
+              data: mainResponse?.data?.data,
               page: page ?? reportsData.page,
               limit: offset ?? reportsData.limit,
               order,
