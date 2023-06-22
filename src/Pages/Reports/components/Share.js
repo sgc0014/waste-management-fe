@@ -263,7 +263,7 @@ export default function Share({
                 ? "/api/input3/summary_report/mass"
                 : "/api/input3/summary_report/download"
               : allEvents && allowAll && type === "csv" ?
-                "/api/api/input3/main_report/mass" :
+                "/api/input3/main_report/mass" :
                 "/api/input3/main_report/download",
           {
             ...finalQuery,
