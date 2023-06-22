@@ -190,6 +190,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
         tabValue={tabValue}
         setTabValue={setTabValue}
         headers={headCells.filter((head) => head?.visible).map((el) => el?.id)}
+        allowAll={true}
       />
       <TableContainer>
         <Table
