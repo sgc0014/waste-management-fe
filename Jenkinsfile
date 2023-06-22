@@ -12,7 +12,9 @@ pipeline {
       steps{
         script {
             docker.withRegistry( '', registryCredential ) {
-                  dockerImage = docker.build registry + ":wmf-FE-$BUILD_NUMBER"
+                  #dockerImage = docker.build registry + ":wmf-FE-$BUILD_NUMBER", "-f Dockerfile.PRE-QA ."
+                dockerImage = docker.build(registry + ":wmf-FE-$BUILD_NUMBER", "-f Dockerfile.PRE-QA .")
+
             }
 
 
