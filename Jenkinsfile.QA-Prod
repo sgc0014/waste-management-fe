@@ -1,7 +1,7 @@
 pipeline {
     agent any
     environment {
-        registry="projaixdev/genio_oci_sql_prod"
+        registry="projaixdev/genio_oci_sql_qa"
         registryCredential='dockerhub_id'
         dockerImage=''
     }
