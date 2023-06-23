@@ -1750,18 +1750,12 @@ export const filterReport =
                 "EVENT_START",
                 "SERIAL",
                 "TOTAL_LIFTS",
-                "TOTAL_BINS",
-                "POSITION_OPEN",
-                "POSITION_CLOSE",
-                "SIZE_240_360",
-                "SIZE_770_1100",
+                "TOTAL_BINS",             
                 "COLOR_GREEN",
                 "COLOR_BLUE",
                 "COLOR_ORANGE",
                 "COLOR_UNKNOWN",
-                "CAPACITY_0",
-                "CAPACITY_50",
-                "CAPACITY_100",
+               
               ],
             });
             summary = {
