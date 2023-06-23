@@ -8,6 +8,7 @@ import { ViewContainerDialog } from "./ViewContainerDialog.js";
 import { EditContainerDialog } from "./EditContainerDialog.js";
 import { AddContainerDialog } from "./AddContainerDialog.js";
 import addIconColor from "../../assets/images/add-iconColor.svg";
+import errorPng from "../../assets/images/error.png";
 import csvUpload from "../../assets/images/csv-upload.svg";
 import {
   DeleteSelectedContainer,
@@ -380,44 +381,46 @@ const ContainerList = () => {
         console.log("all containers====>", response?.data?.results);
 
         getContainerDetails(response?.data?.results)
-        .then((containerDetails) => {
-          console.log('all container --> ', containerDetails)
-          const newContainerData = response?.data?.results.map((el) => {
-            const detailedContainerInfo = containerDetails?.data?.find(
-              (data) => data?.CONTAINER_ID === el?.container_id
-            );
-            if (detailedContainerInfo) {
-              return {
-                ...el,
-                ...detailedContainerInfo,
-              };
-            }
-            return el;
+          .then((containerDetails) => {
+            console.log('all container --> ', containerDetails)
+            const newContainerData = response?.data?.results.map((el) => {
+              const detailedContainerInfo = containerDetails?.data?.find(
+                (data) => data?.CONTAINER_ID === el?.container_id
+              );
+              if (detailedContainerInfo) {
+                return {
+                  ...el,
+                  ...detailedContainerInfo,
+                };
+              }
+              return el;
+            });
+            console.log("all containers r normal====>", response?.data?.results);
+            console.log("all containers  r all normal====>", newContainerData);
+            dispatch({
+              type: GET_ALL_CONTAINER_SUCCESS,
+              payload: isArray(newContainerData)
+                ? newContainerData
+                : response?.data?.results,
+            });
+            setFilterContainerDialogShow(false);
+            setTotalLengthContainer(response?.data?.total);
+            setCurrentPage(1);
+          })
+          .catch((error) => {
+            dispatch({
+              type: GET_ALL_CONTAINER_SUCCESS,
+              payload: response?.data?.results,
+            });
           });
-          console.log("all containers r normal====>", response?.data?.results);
-          console.log("all containers  r all normal====>", newContainerData);
-          dispatch({
-            type: GET_ALL_CONTAINER_SUCCESS,
-            payload: isArray(newContainerData)
-              ? newContainerData
-              : response?.data?.results,
-          });
-          setFilterContainerDialogShow(false);
-          setTotalLengthContainer(response?.data?.total);
-          setCurrentPage(1);
-        })
-        .catch((error) => {
-          dispatch({
-            type: GET_ALL_CONTAINER_SUCCESS,
-            payload: response?.data?.results,
-          });
-        });
 
       })
       .catch((error) => {
         toast.error("Something went wrong. Please try again!!");
       });
   };
+
+  const sensorError = (item) => (Number(item?.HEIGHT) === 99 || Number(item?.HEIGHT) === 9999) ? true : false
 
   return (
     <LayoutContainer>
@@ -644,15 +647,19 @@ const ContainerList = () => {
                               <div className="progress">
                                 <div
                                   className={
-                                    item?.FULL_ALARM === 1
-                                      ? "bg-danger"
-                                      : item?.ACTUAL_VOLUME <=
-                                        item?.EMPTY_ALARM_THRESHOLD
-                                      ? "bg-success"
-                                      : "bg-warning"
+                                    sensorError(item) ?
+                                      "" :
+                                      item?.FULL_ALARM === 1
+                                        ? "bg-danger"
+                                        : item?.ACTUAL_VOLUME <=
+                                          item?.EMPTY_ALARM_THRESHOLD
+                                          ? "bg-success"
+                                          : "bg-warning"
                                   }
                                   style={{
                                     width: `${item?.ACTUAL_VOLUME ?? 0}%`,
+                                    background: sensorError(item) ?
+                                      "#d7d7d7" : ''
                                   }}
                                   role="progressbar"
                                   aria-valuenow={item?.ACTUAL_VOLUME ?? "100"}
@@ -664,6 +671,7 @@ const ContainerList = () => {
                                 {item?.ACTUAL_VOLUME
                                   ? item?.ACTUAL_VOLUME + "%"
                                   : "0%"}
+                                {sensorError(item) ? <img src={errorPng} style={{ maxWidth: '24px', marginLeft: '5px' }} /> : ''}
                               </span>
                             </td>
                             <td>
@@ -693,7 +701,7 @@ const ContainerList = () => {
                                     ""
                                   )}
                                   {item?.disable_action === false &&
-                                  CheckIsItAccessible("change", "container") ? (
+                                    CheckIsItAccessible("change", "container") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() =>
@@ -706,7 +714,7 @@ const ContainerList = () => {
                                     ""
                                   )}
                                   {item?.disable_action === false &&
-                                  CheckIsItAccessible("delete", "container") ? (
+                                    CheckIsItAccessible("delete", "container") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {

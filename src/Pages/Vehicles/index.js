@@ -336,8 +336,8 @@ function Vehicles() {
     });
 
     const vehicleData = {
-      vehicle_name: VehicleName,
-      licence_plate: LicensePlate,
+      vehicle_name: VehicleName ? VehicleName.trim() : '',
+      licence_plate: LicensePlate ? LicensePlate.trim() : '',
       vehicle_identification_number: VehicleIdentiNumber,
       sensor_weight_id: sensorWeightID,
       // status: VehicleStatus,
@@ -689,8 +689,8 @@ function Vehicles() {
     });
 
     const vehicleData = {
-      vehicle_name: VehicleName,
-      licence_plate: LicensePlate,
+      vehicle_name: VehicleName ? VehicleName.trim() : '',
+      licence_plate: LicensePlate ? LicensePlate.trim() : '',
       vehicle_identification_number: VehicleIdentiNumber,
       sensor_weight_id: sensorWeightID,
       // status: VehicleStatus,
