@@ -29,7 +29,8 @@ const MeasuresComponent = ({
     },
     filterBy,
     group_by,
-    containerFilterBy
+    containerFilterBy,
+    input3FilterBy
   } = useSelector(state => state.filterReducer)
 
   const dispatch = useDispatch()
@@ -63,7 +64,7 @@ const MeasuresComponent = ({
       })
     )
   }
-  const filterByList = stateDashboardType === 'truck' ? filterBy : containerFilterBy
+  const filterByList = stateDashboardType === 'truck' ? filterBy : stateDashboardType === 'input3' ? input3FilterBy : containerFilterBy
   return (
     <Box maxHeight={'320px'} overflow={'auto'} pr={'12px'}>
       <Box>

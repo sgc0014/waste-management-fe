@@ -72,6 +72,12 @@ const initialState = {
     { name: ('Not Collected'), value: 'not_collected' },
 
   ],
+  input3FilterBy: [
+    { name: ('City'), value: 'city' },
+    { name: ('Vehicle'), value: 'plate' },
+   
+
+  ],
   group_by: { name: 'Vehicle', value: 'plate' }
   ,
 
