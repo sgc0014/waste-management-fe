@@ -1751,10 +1751,7 @@ export const filterReport =
                 "SERIAL",
                 "TOTAL_LIFTS",
                 "TOTAL_BINS",             
-                "COLOR_GREEN",
-                "COLOR_BLUE",
-                "COLOR_ORANGE",
-                "COLOR_UNKNOWN",
+              
                
               ],
             });

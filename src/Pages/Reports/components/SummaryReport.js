@@ -174,9 +174,11 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
       sortable: true,
       label: translate("COLOR_GREEN"),
       visible:
-        (rows && !!rows.length
-          ? Object.keys(rows[0]).includes("COLOR_GREEN")
-          : true) ?? true,
+        dashboardType === "input3"
+          ? false :
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes("COLOR_GREEN")
+            : true) ?? true,
       sortKey: "COLOR_GREEN",
     },
     {
@@ -186,9 +188,11 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
       sortable: true,
       label: translate("COLOR_BLUE"),
       visible:
-        (rows && !!rows.length
-          ? Object.keys(rows[0]).includes("COLOR_BLUE")
-          : true) ?? true,
+        dashboardType === "input3"
+          ? false :
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes("COLOR_BLUE")
+            : true) ?? true,
       sortKey: "COLOR_BLUE",
     },
     {
@@ -198,9 +202,11 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
       sortable: true,
       label: translate("COLOR_ORANGE"),
       visible:
-        (rows && !!rows.length
-          ? Object.keys(rows[0]).includes("COLOR_ORANGE")
-          : true) ?? true,
+        dashboardType === "input3"
+          ? false :
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes("COLOR_ORANGE")
+            : true) ?? true,
       sortKey: "COLOR_ORANGE",
     },
     {
@@ -210,9 +216,11 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
       sortable: true,
       label: translate("COLOR_UNKNOWN"),
       visible:
-        (rows && !!rows.length
-          ? Object.keys(rows[0]).includes("COLOR_UNKNOWN")
-          : true) ?? true,
+        dashboardType === "input3"
+          ? false :
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes("COLOR_UNKNOWN")
+            : true) ?? true,
       sortKey: "COLOR_UNKNOWN",
     },
     {
