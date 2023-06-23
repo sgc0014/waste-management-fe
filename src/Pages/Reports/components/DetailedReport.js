@@ -314,9 +314,11 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       sortable: true,
       label: translate("BIN_COLOR_0"),
       visible:
-        (rows && !!rows.length
-          ? Object.keys(rows[0]).includes("BIN_COLOR_0")
-          : true) ?? true,
+        dashboardType === "input3"
+          ? false :
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes("BIN_COLOR_0")
+            : true) ?? true,
 
       sortKey: "BIN_COLOR_0",
     },
@@ -340,9 +342,11 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       sortable: true,
       label: translate("BIN_COLOR_2"),
       visible:
-        (rows && !!rows.length
-          ? Object.keys(rows[0]).includes("BIN_COLOR_2")
-          : true) ?? true,
+        dashboardType === "input3"
+          ? false :
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes("BIN_COLOR_2")
+            : true) ?? true,
 
       sortKey: "BIN_COLOR_2",
     },
@@ -353,9 +357,11 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       sortable: true,
       label: translate("BIN_COLOR_3"),
       visible:
-        (rows && !!rows.length
-          ? Object.keys(rows[0]).includes("BIN_COLOR_3")
-          : true) ?? true,
+        dashboardType === "input3"
+          ? false :
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes("BIN_COLOR_3")
+            : true) ?? true,
 
       sortKey: "BIN_COLOR_3",
     },
@@ -366,9 +372,11 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       sortable: true,
       label: translate("BIN_COLOR_4"),
       visible:
-        (rows && !!rows.length
-          ? Object.keys(rows[0]).includes("BIN_COLOR_4")
-          : true) ?? true,
+        dashboardType === "input3"
+          ? false :
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes("BIN_COLOR_4")
+            : true) ?? true,
 
       sortKey: "BIN_COLOR_4",
     },
@@ -379,9 +387,11 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       sortable: true,
       label: translate("BIN_COLOR_5"),
       visible:
-        (rows && !!rows.length
-          ? Object.keys(rows[0]).includes("BIN_COLOR_5")
-          : true) ?? true,
+        dashboardType === "input3"
+          ? false :
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes("BIN_COLOR_5")
+            : true) ?? true,
 
       sortKey: "BIN_COLOR_5",
     },
