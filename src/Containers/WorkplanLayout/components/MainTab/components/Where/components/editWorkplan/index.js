@@ -840,7 +840,7 @@ export const What = () => {
       })
 
       dispatch(setWorkplanAllFilter({
-        containerGroup: finalGroupId,
+        containerGroup: finalGroupId.filter(n => n),
         selectedContainers: selectedContainers.map(data => data?.container_id),
         containers_quote: selectedContainers.map(data => data?.container_id).length
 
@@ -885,8 +885,8 @@ export const What = () => {
       })
 
       dispatch(setWorkplanAllFilter({
-        containerGroup: finalGroupId,
-        selectedContainers: selectedContainers.map(data => data?.container_id),
+        containerGroup: finalGroupId.filter(n => n),
+        selectedContainers: selectedContainers.map(data => data?.container_id).filter(n => n),
         containers_quote: selectedContainers.map(data => data?.container_id).length
 
       }))
