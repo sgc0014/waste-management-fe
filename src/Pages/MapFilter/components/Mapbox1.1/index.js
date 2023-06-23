@@ -938,20 +938,11 @@ export default function Index() {
               lng: ring[0],
             }))
           );
+          console.log("collection", collection)
           obj = {
             type: "multi",
             data: collection,
           };
-        }
-        let coordinates =
-          searchPolygon?.city_coordinates?.geojson?.coordinates[0] ?? [];
-        let coordArr = [];
-        if (searchPolygon?.city_coordinates?.geojson) {
-          if (!!coordinates.length) {
-            coordinates.map((coordinate) =>
-              coordArr.push({ lat: coordinate[1], lng: coordinate[0] })
-            );
-          }
         } else {
           let coordinates =
             searchPolygon?.city_coordinates?.geojson?.coordinates[0] ?? [];
@@ -963,14 +954,26 @@ export default function Index() {
               );
             }
           } else {
-            coordArr = searchPolygon?.city_coordinates?.CITY_POLYGON;
+            let coordinates =
+              searchPolygon?.city_coordinates?.geojson?.coordinates[0] ?? [];
+            let coordArr = [];
+            if (searchPolygon?.city_coordinates?.geojson) {
+              if (!!coordinates.length) {
+                coordinates.map((coordinate) =>
+                  coordArr.push({ lat: coordinate[1], lng: coordinate[0] })
+                );
+              }
+            } else {
+              coordArr = searchPolygon?.city_coordinates?.CITY_POLYGON;
+            }
+            return coordArr;
           }
-          return coordArr;
+          obj = {
+            type: "single",
+            data: coordArr,
+          };
+
         }
-        obj = {
-          type: "single",
-          data: coordArr,
-        };
 
         setPolygonObj(obj);
       } else {
@@ -981,7 +984,7 @@ export default function Index() {
     }
   }, [searchPolygon]);
 
-  console.log("coordArr", polygons);
+  console.log("coordArr", polygons, polygonObj);
   React.useEffect(() => {
     if (containerlist) {
       setContainersList(
