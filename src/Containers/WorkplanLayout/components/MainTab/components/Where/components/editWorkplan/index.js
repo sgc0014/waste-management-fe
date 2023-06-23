@@ -964,6 +964,8 @@ export const What = () => {
               handleClickOption={(data) =>
                 handleClickCity(data, "selectedContainers")
               }
+              hideSelectAll
+
             />
           </Box>
         ) :
@@ -1011,6 +1013,8 @@ export const What = () => {
                   handleClickOption={(data) =>
                     handleClickCity(data, "selectedVechile")
                   }
+                  hideSelectAll
+
                 />
               </Box>
 
