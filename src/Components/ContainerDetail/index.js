@@ -9,6 +9,7 @@ import moment from "moment-timezone";
 import PropTypes from "prop-types";
 import * as React from "react";
 import { Card } from "react-bootstrap";
+import errorPng from "../../assets/images/error.png";
 
 import ReactFC from "react-fusioncharts";
 import printer from "../../assets/images/printer.svg";
@@ -84,6 +85,9 @@ function SimpleDialog(props) {
   const handlePeriodChange = (value) => {
     setPeriod(value);
   };
+
+  const sensorError = (item) => (Number(item?.HEIGHT) === 99 || Number(item?.HEIGHT) === 9999) ? true : false
+
   return (
     <Dialog components={"card"} onClose={handleClose} open={open}>
       <Card>
@@ -108,17 +112,30 @@ function SimpleDialog(props) {
             </Box>
 
             <Box mt={"20px"}>
+              {sensorError(containerData) && <Box display={"flex"} flexDirection={"column"}>
+                <StyledTypo1>{('Sensor status')}:</StyledTypo1>
+                <StyledTypo2
+
+                >
+                  Sensor error detected.
+                  {sensorError(containerData) ? <img src={errorPng} style={{ maxWidth: '24px', marginLeft: '5px' }} /> : ''}
+
+                </StyledTypo2>
+              </Box>}
               <Box display={"flex"} flexDirection={"column"}>
                 <StyledTypo1>{translate('Fullness')}</StyledTypo1>
-
                 <StyledTypo2
                   sx={{
                     color: (theme) =>
-                      containerData?.ACTUAL_VOLUME >= 90
-                        ? theme.palette.error.main
-                        : containerData?.ACTUAL_VOLUME === 0
-                          ? "#1CB000"
-                          : "#FFBC51",
+                      (Number(containerData?.HEIGHT) !== 9999 || Number(containerData?.HEIGHT) === 99)
+                        ?
+                        'grey'
+                        :
+                        containerData?.ACTUAL_VOLUME >= 90
+                          ? theme.palette.error.main
+                          : containerData?.ACTUAL_VOLUME === 0
+                            ? "#1CB000"
+                            : "#FFBC51",
                   }}
                 >
                   {Math.round(containerData?.ACTUAL_VOLUME)}%
@@ -338,7 +355,7 @@ function SimpleDialog(props) {
           </Box>
         </Box>
       </Card>
-    </Dialog>
+    </Dialog >
   );
 }
 
