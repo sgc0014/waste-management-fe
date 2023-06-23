@@ -48,12 +48,14 @@ export function CustomSelect({
   limit = 2,
   singleSelect = false,
   nestedOptions = false,
+  nestedValue = false,
   previewMode = false,
   singleSelectType = false,
   handleClickAddOption,
   typeSelected,
   typeOptions,
   nestedOptionsType = false,
+  hideSelectAll = false,
 }) {
   console.log("previewMode", title, previewMode, typeOptions);
 
@@ -75,6 +77,7 @@ export function CustomSelect({
               selected={typeSelected}
               handleClickOption={handleClickAddOption}
               previewMode={previewMode}
+              hideSelectAll={hideSelectAll}
             />
           )}
         </Box>
@@ -125,7 +128,7 @@ export function CustomSelect({
                   </Tooltip>
                   {!previewMode && (
                     <Box>
-                      <IconButton onClick={() => handleClickRemove(head)}>
+                      <IconButton onClick={() => handleClickRemove(nestedValue ? head?.value : head)}>
                         <Close
                           sx={{
                             width: "14px",
@@ -151,11 +154,13 @@ export function CustomSelect({
           )}
           <AddMore
             nestedOptions={nestedOptions}
+            nestedValue={nestedValue}
             singleSelect={singleSelect}
             options={options}
             selected={selected}
             handleClickOption={handleClickOption}
             previewMode={previewMode}
+            hideSelectAll={hideSelectAll}
           />
         </Box>
       </Box>
@@ -168,8 +173,10 @@ const AddMore = ({
   handleClickOption,
   plain = false,
   nestedOptions = false,
+  nestedValue = false,
   singleSelect = false,
   previewMode = false,
+  hideSelectAll
 }) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
   console.log("previewMode", previewMode);
@@ -188,7 +195,13 @@ const AddMore = ({
 
   React.useEffect(() => {
     if (selected) {
-      setSelectedOptions(selected);
+      if (nestedValue) {
+        setSelectedOptions(selected ? selected.map(el => el?.value) : []);
+
+      } else {
+
+        setSelectedOptions(selected);
+      }
     }
   }, [selected]);
 
@@ -369,6 +382,7 @@ const AddMoreTypes = ({
   nestedOptions = false,
   singleSelect = false,
   previewMode = false,
+  hideSelectAll
 }) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
   console.log("previewMode", previewMode);
@@ -384,7 +398,6 @@ const AddMoreTypes = ({
   };
 
   const [selectedOptions, setSelectedOptions] = React.useState([]);
-
   React.useEffect(() => {
     if (selected) {
       setSelectedOptions(selected);
@@ -475,11 +488,11 @@ const AddMoreTypes = ({
             flexDirection={"column"}
           >
             <Box padding={"5px 0 10px 0"}>
-              <Button onClick={handleSelectDeselect}>
+             {!hideSelectAll && <Button onClick={handleSelectDeselect}>
                 {selectedOptions.length === options.length
                   ? translate("DESELECT ALL")
                   : translate("SELECT ALL")}
-              </Button>
+              </Button>}
             </Box>
 
             <Box padding={"5px 0 10px 0"}>
