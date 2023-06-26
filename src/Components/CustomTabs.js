@@ -23,6 +23,9 @@ export const StyledTabs = styled((props) => (
       maxWidth: 0,
       width: '100%',
     },
+    '& .MuiTabs-flexContainer':{
+      justifyContent:'space-between'
+    }
   }));
 
 export const StyledTab = styled((props) => <Tab disableRipple {...props} />)(

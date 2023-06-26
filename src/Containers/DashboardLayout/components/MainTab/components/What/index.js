@@ -185,51 +185,99 @@ function What({
               />
             )}
           </StyledTabs>
-          <Box pt={"30px"}>
-            {value === 0 ? (
-              <SourceComponent
-                handleReset={handleReset}
-                stateSelectedMeasure={stateSelectedMeasure}
-                setSelectedMeasure={setSelectedMeasure}
-                selectedVechile={selectedVechile}
-                setSelectedVechile={setSelectedVechile}
-                stateDashboardType={stateDashboardType}
-                setStateDashboardType={setStateDashboardType}
-                stateSelectedContainer={stateSelectedContainer}
-                setSelectedContainer={setSelectedContainer}
-                stateVehicleGroup={stateVehicleGroup}
-                setStateVehicleGroup={setStateVehicleGroup}
-                stateContainerGroup={stateContainerGroup}
-                setStateContainerGroup={setStateContainerGroup}
-              />
-            ) : value === 1 ? (
-              <ClassesComponent
-                handleReset={handleReset}
-                stateSelectedMeasure={stateSelectedMeasure}
-                setSelectedMeasure={setSelectedMeasure}
-                stateDashboardType={stateDashboardType}
-                stateSelectedContainerMeasures={stateSelectedContainerMeasures}
-                setStateSelectedContainerMeasures={
-                  setStateSelectedContainerMeasures
-                }
-              />
-            ) : value === 2 ? (
-              <MeasuresComponent
-                handleReset={handleReset}
-                stateGroupBy={stateGroupBy}
-                setStateGroupBy={setStateGroupBy}
-                setStateDashboardType={setStateDashboardType}
-                stateDashboardType={stateDashboardType}
-              />
-            ) : (
-              <PowerComponent
-                handleReset={handleReset}
-                stateSelectedPickup={stateSelectedPickup}
-                setSelectedPickup={setSelectedPickup}
-                stateDashboardType={stateDashboardType}
-              />
-            )}
-          </Box>
+
+          {location.pathname.includes("interactivemap") ? (
+            <Box pt={"30px"}>
+              {value === 0 ? (
+                <SourceComponent
+                  handleReset={handleReset}
+                  stateSelectedMeasure={stateSelectedMeasure}
+                  setSelectedMeasure={setSelectedMeasure}
+                  selectedVechile={selectedVechile}
+                  setSelectedVechile={setSelectedVechile}
+                  stateDashboardType={stateDashboardType}
+                  setStateDashboardType={setStateDashboardType}
+                  stateSelectedContainer={stateSelectedContainer}
+                  setSelectedContainer={setSelectedContainer}
+                  stateVehicleGroup={stateVehicleGroup}
+                  setStateVehicleGroup={setStateVehicleGroup}
+                  stateContainerGroup={stateContainerGroup}
+                  setStateContainerGroup={setStateContainerGroup}
+                />
+              ) : value === 1 ? (
+                <ClassesComponent
+                  handleReset={handleReset}
+                  stateSelectedMeasure={stateSelectedMeasure}
+                  setSelectedMeasure={setSelectedMeasure}
+                  stateDashboardType={stateDashboardType}
+                  stateSelectedContainerMeasures={
+                    stateSelectedContainerMeasures
+                  }
+                  setStateSelectedContainerMeasures={
+                    setStateSelectedContainerMeasures
+                  }
+                />
+              ) : (
+                value === 2 && (
+                  <MeasuresComponent
+                    handleReset={handleReset}
+                    stateGroupBy={stateGroupBy}
+                    setStateGroupBy={setStateGroupBy}
+                    setStateDashboardType={setStateDashboardType}
+                    stateDashboardType={stateDashboardType}
+                  />
+                )
+              )}
+            </Box>
+          ) : (
+            <Box pt={"30px"}>
+              {value === 0 ? (
+                <SourceComponent
+                  handleReset={handleReset}
+                  stateSelectedMeasure={stateSelectedMeasure}
+                  setSelectedMeasure={setSelectedMeasure}
+                  selectedVechile={selectedVechile}
+                  setSelectedVechile={setSelectedVechile}
+                  stateDashboardType={stateDashboardType}
+                  setStateDashboardType={setStateDashboardType}
+                  stateSelectedContainer={stateSelectedContainer}
+                  setSelectedContainer={setSelectedContainer}
+                  stateVehicleGroup={stateVehicleGroup}
+                  setStateVehicleGroup={setStateVehicleGroup}
+                  stateContainerGroup={stateContainerGroup}
+                  setStateContainerGroup={setStateContainerGroup}
+                />
+              ) : value === 1 ? (
+                <ClassesComponent
+                  handleReset={handleReset}
+                  stateSelectedMeasure={stateSelectedMeasure}
+                  setSelectedMeasure={setSelectedMeasure}
+                  stateDashboardType={stateDashboardType}
+                  stateSelectedContainerMeasures={
+                    stateSelectedContainerMeasures
+                  }
+                  setStateSelectedContainerMeasures={
+                    setStateSelectedContainerMeasures
+                  }
+                />
+              ) : value === 2 ? (
+                <MeasuresComponent
+                  handleReset={handleReset}
+                  stateGroupBy={stateGroupBy}
+                  setStateGroupBy={setStateGroupBy}
+                  setStateDashboardType={setStateDashboardType}
+                  stateDashboardType={stateDashboardType}
+                />
+              ) : (
+                <PowerComponent
+                  handleReset={handleReset}
+                  stateSelectedPickup={stateSelectedPickup}
+                  setSelectedPickup={setSelectedPickup}
+                  stateDashboardType={stateDashboardType}
+                />
+              )}
+            </Box>
+          )}
         </Box>
       </Wrapper>
     </div>
