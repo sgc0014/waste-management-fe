@@ -230,9 +230,16 @@ const LayoutContainer = ({ children }) => {
                     alignItems={expand ? "initial" : "center"}
                   >
                     <Typography color={"text.primary"}>
-                      {router.pathname.includes("notifications")
-                        ? <h5>Notifications List (23)</h5>
-                        : favorite?.name ?? translate("Dashboard")}
+                      {router.pathname.includes("notifications") ? (
+                        <h5>Notifications List (23)</h5>
+                      ) : (
+                        favorite?.name ?? translate("Dashboard")
+                      )}
+                      {router.pathname.includes("interactivemap") ? (
+                        <h5>Interactive Map Filter</h5>
+                      ) : (
+                        favorite?.name ?? translate("Dashboard")
+                      )}
                     </Typography>
                   </Box>
                 }
