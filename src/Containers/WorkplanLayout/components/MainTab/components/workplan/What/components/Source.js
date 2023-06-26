@@ -144,7 +144,7 @@ const SourceComponent = ({
         activeTab={'containers'}
         handleSelectAll={() => handleSelectAll('container')}
       />
-      {/* <CollapseList
+      <CollapseList
         selectedData={containerGroup}
         handleAddData={(label, data) => handleAddVechile(data, 'containerGroup')}
         handleRemoveData={(label, data) => handleRemoveVechile(data, 'containerGroup')}
@@ -158,7 +158,7 @@ const SourceComponent = ({
         activeTab={'containerGroup'}
 
 
-      /> */}
+      />
       <CollapseList
         selectedData={selectedVechile}
         handleAddData={(el) => handleAddVechile(el, 'truck')}
