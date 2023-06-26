@@ -118,7 +118,7 @@ const SourceComponent = ({
         parentSelected={stateDashboardType === 'input3'}
         activeTab={'input3'}
       />
-      {/* <CollapseList
+      <CollapseList
         selectedData={stateSelectedContainer}
         handleAddData={(data) => handleAddVechile(data, 'container')}
         handleRemoveData={(data) => handleRemoveVechile(data, 'container')}
@@ -133,8 +133,7 @@ const SourceComponent = ({
 
         handleSelectAll={() => handleSelectAll('container')}
 
-      /> */}
-      {/* <CollapseList
+      />  <CollapseList
         selectedData={stateContainerGroup}
         handleAddData={(data) => handleAddVechile(data, 'containerGroup')}
         handleRemoveData={(data) => handleRemoveVechile(data, 'containerGroup')}
@@ -148,8 +147,7 @@ const SourceComponent = ({
         activeTab={'containerGroup'}
 
 
-      /> */}
-      {/* <CollapseList
+      />  <CollapseList
         selectedData={selectedVechile}
         handleAddData={handleAddVechile}
         handleRemoveData={handleRemoveVechile}
@@ -181,7 +179,7 @@ const SourceComponent = ({
 
 
       />
- */}
+
       <ResetButton handleReset={handleReset} />
     </Box>
   )
