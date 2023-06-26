@@ -257,7 +257,7 @@ const SideBar = () => {
   )
   const InteractiveMapTooltip = (props) =>(
     <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
-      Interacive Map Filter
+      Interactive Map Filter
     </Tooltip>
   )
   return (
