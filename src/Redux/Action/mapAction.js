@@ -194,7 +194,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
 
     ])
     let containerSensorData = []
-    if (userFilterData?.data?.containers) {
+    if (userFilterData?.data?.containers && !!userFilterData?.data?.containers.length) {
 
       const finalContainer =
         userFilterData?.data?.containers.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`)
@@ -230,24 +230,24 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     //   plate_event = formattedValue
     // }
 
-    if (userFilterData?.data?.city_output) {
+    if (userFilterData?.data?.city_output && !!userFilterData?.data?.city_output.length) {
       city_list = userFilterData?.data?.city_output.map(elem => elem?.name);
     }
-    if (userFilterData?.data?.zone_output) {
+    if (userFilterData?.data?.zone_output && !!userFilterData?.data?.zone_output.length) {
 
       zone_list = userFilterData?.data?.zone_output.map(elem => elem?.name);
     }
-    if (userFilterData?.data?.liscense_plate) {
+    if (userFilterData?.data?.liscense_plate && !!userFilterData?.data?.liscense_plate.length) {
 
       vechiles = userFilterData?.data?.liscense_plate;
 
     }
-    if (userFilterData?.data?.location_output) {
+    if (userFilterData?.data?.location_output && !!userFilterData?.data?.location_output.length) {
 
       locations = userFilterData?.data?.location_output.map(elem => elem?.name);
 
     }
-    if (userFilterData?.data?.containers) {
+    if (userFilterData?.data?.containers && !!userFilterData?.data?.containers.length) {
 
       containers = userFilterData?.data?.containers.map(elem => elem?.container_id);
 
