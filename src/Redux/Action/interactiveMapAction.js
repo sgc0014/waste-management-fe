@@ -420,8 +420,6 @@ export const onFetchContainerStartInteractive =
   (city = undefined, page = 1, page_size = 10, type = "All", search = "") =>
   async (dispatch, getState) => {
     try {
-
-
       const filterState = getState().interactiveMapReducer;
 
       console.log("Interactive state", filterState);
@@ -445,13 +443,20 @@ export const onFetchContainerStartInteractive =
           containers && containers.length
             ? containers?.map((elem) => elem).reduce((f, s) => `${f}','${s}`)
             : undefined;
+
+
+        const finalCity = !!selectedCity.length
+          ? selectedCity.reduce((f, s) => `${f}','${s}`)
+          : undefined;
+
+          console.log('final city',finalCity);
         // console.log('searchType', searchType, searchType === 'All' || !pageData, pageData, finalContainerIds, containers)
 
         const { data } = await axios1.get(
           `/api/container/list_all_containers`,
           {
             params: {
-              city_list: selectedCity ?? undefined,
+              city_list: finalCity ? "'" + finalCity + "'" : undefined,
               container_offline: selectedStatusOptions.includes("Offline")
                 ? "1"
                 : undefined,
