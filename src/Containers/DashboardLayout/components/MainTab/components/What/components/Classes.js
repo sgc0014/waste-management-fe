@@ -33,14 +33,29 @@ const ClassesComponent = ({
 }) => {
   const filterState = useSelector((state) => state.filterReducer);
   const {
-    filterControl: { binPosition, binSize, binColor, binCapacity },
+    filterControl: {
+      binPosition,
+      binSize,
+      binColor,
+      binCapacity,
+      fullness,
+      status,
+      size,
+      type,
+    },
     measureOptions,
+    interactiveClassOptions,
     containerMeasureOptions,
     capacityOptions,
     binColorOptions,
     binSizeOptions,
     binPositionOptions,
     liftStatusOptions,
+    fullnessOptions,
+    statusOptions,
+    typeOptions,
+    sizeOptions,
+
     liftTypeOptions,
     containerWeightOptions,
     containerCapacityOptions,
@@ -59,10 +74,17 @@ const ClassesComponent = ({
   console.log("listoptions=======>", liftStatusOptions);
 
   const dispatch = useDispatch();
-  const checkifAlreadyExists = (value) =>
-    stateDashboardType === "truck"
+  const checkifAlreadyExists = (value) => {
+    console.log(
+      "tempcheck",
+      value,
+      stateSelectedMeasure,
+      stateSelectedContainerMeasures
+    );
+    return stateDashboardType === "truck"
       ? stateSelectedMeasure.includes(value)
       : stateSelectedContainerMeasures.includes(value);
+  };
 
   const [enableTab, setEnableTab] = useState(null);
   console.log("enableTab", enableTab);
@@ -113,6 +135,7 @@ const ClassesComponent = ({
   };
 
   const handleRemoveParentData = (option) => {
+    console.log("optionss=>", option);
     dispatch(
       setFilterControl({
         [option?.filterName]: false,
@@ -129,6 +152,7 @@ const ClassesComponent = ({
         );
   };
 
+  console.log("MEASURE OPTIONS", measureOptions);
   const newOptions = measureOptions?.map((el) => {
     if (el?.name?.toLowerCase().includes("capacity")) {
       return {
@@ -210,6 +234,45 @@ const ClassesComponent = ({
     return el;
   });
 
+  const newOptions2 = interactiveClassOptions?.map((el) => {
+    if (el?.name.toLowerCase().includes("fullness")) {
+      return {
+        ...el,
+        options: fullnessOptions,
+        filterName: "Fullness",
+        filterValue: fullness,
+        showOnlyName: "selectFullnessOptions",
+      };
+    }
+    if (el?.name.toLowerCase().includes("status")) {
+      return {
+        ...el,
+        options: statusOptions,
+        filterName: "Status",
+        filterValue: status,
+        showOnlyName: "selectStatusOptions",
+      };
+    }
+    if (el?.name.toLowerCase().includes("size")) {
+      return {
+        ...el,
+        options: sizeOptions,
+        filterName: "Size",
+        filterValue: size,
+        showOnlyName: "selectSizeOptions",
+      };
+    }
+    if (el?.name.toLowerCase().includes("type")) {
+      return {
+        ...el,
+        options: typeOptions,
+        filterName: "Type",
+        filterValue: type,
+        showOnlyName: "selectTypeOptions",
+      };
+    }
+    return el;
+  });
   const handleReset = () => {
     let finalFilterControl = {};
     let filterFinalControl = {};
@@ -245,164 +308,75 @@ const ClassesComponent = ({
   return (
     <Box>
       {stateDashboardType === "truck" ? (
-        location.pathname.includes("interactivemap") ? (
-          <Box display={"flex"} flexDirection={"column"}>
+        <Box display={"flex"} flexDirection={"column"}>
+          {newOptions.map((option, index) => (
             <CollapseList
+              key={index}
               displaySelectedValue
-              selectedData={filterState["selectLiftStatusOptions"]}
+              selectedData={filterState[option?.showOnlyName]}
               handleAddData={(data) =>
-                handleAddVechile(data, "selectLiftStatusOptions")
+                handleAddVechile(data, option?.showOnlyName)
               }
               handleRemoveData={(data) =>
-                handleRemoveVechile(data, "selectLiftStatusOptions")
+                handleRemoveVechile(data, option?.showOnlyName)
               }
               enableTab={enableTab}
               handleReset={handleReset}
-              title={"Fullness"}
+              title={option?.name}
               handleSetTab={handleSetTab}
-              data={liftStatusOptions}
-              activeTab={"Fullness"}
-              handleAddParentData={() => {}}
-              handleRemoveParentData={() => {}}
-              parentSelected={true}
+              data={option?.options}
+              activeTab={option?.name}
+              handleAddParentData={() => handleAddParentData(option)}
+              handleRemoveParentData={() => handleRemoveParentData(option)}
+              parentSelected={checkifAlreadyExists(option?.value)}
               showSelected={true}
-              disableMainTab={true}
+              customValue={true}
             />
-            <CollapseList
-              displaySelectedValue
-              selectedData={filterState["selectLiftStatusOptions"]}
-              handleAddData={(data) =>
-                handleAddVechile(data, "selectLiftStatusOptions")
-              }
-              handleRemoveData={(data) =>
-                handleRemoveVechile(data, "selectLiftStatusOptions")
-              }
-              enableTab={enableTab}
-              handleReset={handleReset}
-              title={"Status"}
-              handleSetTab={handleSetTab}
-              data={liftStatusOptions}
-              activeTab={"Status"}
-              handleAddParentData={() => {}}
-              handleRemoveParentData={() => {}}
-              parentSelected={true}
-              showSelected={true}
-              disableMainTab={true}
-            />
-            <CollapseList
-              displaySelectedValue
-              selectedData={filterState["selectLiftStatusOptions"]}
-              handleAddData={(data) =>
-                handleAddVechile(data, "selectLiftStatusOptions")
-              }
-              handleRemoveData={(data) =>
-                handleRemoveVechile(data, "selectLiftStatusOptions")
-              }
-              enableTab={enableTab}
-              handleReset={handleReset}
-              title={"Type"}
-              handleSetTab={handleSetTab}
-              data={liftStatusOptions}
-              activeTab={"Type"}
-              handleAddParentData={() => {}}
-              handleRemoveParentData={() => {}}
-              parentSelected={true}
-              showSelected={true}
-              disableMainTab={true}
-            />
-            <CollapseList
-              displaySelectedValue
-              selectedData={filterState["selectLiftStatusOptions"]}
-              handleAddData={(data) =>
-                handleAddVechile(data, "selectLiftStatusOptions")
-              }
-              handleRemoveData={(data) =>
-                handleRemoveVechile(data, "selectLiftStatusOptions")
-              }
-              enableTab={enableTab}
-              handleReset={handleReset}
-              title={"Size"}
-              handleSetTab={handleSetTab}
-              data={liftStatusOptions}
-              activeTab={"Size"}
-              handleAddParentData={() => {}}
-              handleRemoveParentData={() => {}}
-              parentSelected={true}
-              showSelected={true}
-              disableMainTab={true}
-            />
-          </Box>
-        ) : (
-          <Box display={"flex"} flexDirection={"column"}>
-            {newOptions.map((option, index) => (
-              <CollapseList
-                key={index}
-                displaySelectedValue
-                selectedData={filterState[option?.showOnlyName]}
-                handleAddData={(data) =>
-                  handleAddVechile(data, option?.showOnlyName)
-                }
-                handleRemoveData={(data) =>
-                  handleRemoveVechile(data, option?.showOnlyName)
-                }
-                enableTab={enableTab}
-                handleReset={handleReset}
-                title={option?.name}
-                handleSetTab={handleSetTab}
-                data={option?.options}
-                activeTab={option?.name}
-                handleAddParentData={() => handleAddParentData(option)}
-                handleRemoveParentData={() => handleRemoveParentData(option)}
-                parentSelected={checkifAlreadyExists(option?.value)}
-                showSelected={true}
-                customValue={true}
-              />
-            ))}
-            <CollapseList
-              displaySelectedValue
-              selectedData={filterState["selectLiftStatusOptions"]}
-              handleAddData={(data) =>
-                handleAddVechile(data, "selectLiftStatusOptions")
-              }
-              handleRemoveData={(data) =>
-                handleRemoveVechile(data, "selectLiftStatusOptions")
-              }
-              enableTab={enableTab}
-              handleReset={handleReset}
-              title={"Lift Status"}
-              handleSetTab={handleSetTab}
-              data={liftStatusOptions}
-              activeTab={"Lift Status"}
-              handleAddParentData={() => {}}
-              handleRemoveParentData={() => {}}
-              parentSelected={true}
-              showSelected={true}
-              disableMainTab={true}
-            />
-            <CollapseList
-              displaySelectedValue
-              selectedData={filterState["selectLiftTypeOptions"]}
-              handleAddData={(data) =>
-                handleAddVechile(data, "selectLiftTypeOptions", true)
-              }
-              handleRemoveData={(data) =>
-                handleRemoveVechile(data, "selectLiftTypeOptions")
-              }
-              enableTab={enableTab}
-              handleReset={handleReset}
-              title={"Lift Type"}
-              handleSetTab={handleSetTab}
-              data={liftTypeOptions}
-              activeTab={"Lift Type"}
-              handleAddParentData={() => {}}
-              handleRemoveParentData={() => {}}
-              parentSelected={true}
-              showSelected={true}
-              disableMainTab={true}
-              singleSelect={true}
-            />
-          </Box>
-        )
+          ))}
+          <CollapseList
+            displaySelectedValue
+            selectedData={filterState["selectLiftStatusOptions"]}
+            handleAddData={(data) =>
+              handleAddVechile(data, "selectLiftStatusOptions")
+            }
+            handleRemoveData={(data) =>
+              handleRemoveVechile(data, "selectLiftStatusOptions")
+            }
+            enableTab={enableTab}
+            handleReset={handleReset}
+            title={"Lift Status"}
+            handleSetTab={handleSetTab}
+            data={liftStatusOptions}
+            activeTab={"Lift Status"}
+            handleAddParentData={() => {}}
+            handleRemoveParentData={() => {}}
+            parentSelected={true}
+            showSelected={true}
+            disableMainTab={true}
+          />
+          <CollapseList
+            displaySelectedValue
+            selectedData={filterState["selectLiftTypeOptions"]}
+            handleAddData={(data) =>
+              handleAddVechile(data, "selectLiftTypeOptions", true)
+            }
+            handleRemoveData={(data) =>
+              handleRemoveVechile(data, "selectLiftTypeOptions")
+            }
+            enableTab={enableTab}
+            handleReset={handleReset}
+            title={"Lift Type"}
+            handleSetTab={handleSetTab}
+            data={liftTypeOptions}
+            activeTab={"Lift Type"}
+            handleAddParentData={() => {}}
+            handleRemoveParentData={() => {}}
+            parentSelected={true}
+            showSelected={true}
+            disableMainTab={true}
+            singleSelect={true}
+          />
+        </Box>
       ) : stateDashboardType === "input3" ? (
         <Box display={"flex"} flexDirection={"column"}>
           {newOptions.map((option, index) => (

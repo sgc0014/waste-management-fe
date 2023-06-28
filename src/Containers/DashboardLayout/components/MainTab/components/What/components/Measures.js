@@ -70,43 +70,14 @@ const MeasuresComponent = ({
   return (
     <Box maxHeight={"320px"} overflow={"auto"} pr={"12px"}>
       <Box>
-        {location.pathname.includes("interactivemap") ? (
-          <>
-            <AltListItem
-              selected={stateGroupBy}
-              value={{ name: "Collected Reason", value: "collected_reason" }}
-              handleAddFilterType={handleAddFilterType}
-            />
-            <AltListItem
-              selected={stateGroupBy}
-              value={{ name: "Total Collected", value: "total_collected" }}
-              handleAddFilterType={handleAddFilterType}
-            />
-            <AltListItem
-              selected={stateGroupBy}
-              value={{
-                name: "Total Unplanned Collected",
-                value: "total_unplanned_collected",
-              }}
-              handleAddFilterType={handleAddFilterType}
-            />
-            <AltListItem
-              selected={stateGroupBy}
-              value={{
-                name: "Total Not Collected",
-                value: "total_not_collected",
-              }}
-              handleAddFilterType={handleAddFilterType}
-            />
-          </>
-        ) : (
-          filterByList?.map((filter) => (
+       
+        {  filterByList?.map((filter) => (
             <AltListItem
               selected={stateGroupBy}
               value={filter}
               handleAddFilterType={handleAddFilterType}
             />
-          ))
+          )
         )}
       </Box>
 

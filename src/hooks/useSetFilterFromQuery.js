@@ -21,7 +21,8 @@ export default function useSetFilterFromQuery() {
   let [searchParams, setSearchParams] = useSearchParams();
 
   useEffect(() => {
-    if (vechiles.length) {
+    console.log("router",router)
+    if (vechiles.length && router.pathname !== "/interactivemap") {
       const getDataFromQuery = (name, multiple = true, boolean = false) => {
         const data = searchParams.get(name);
         if (data || boolean) {
