@@ -186,6 +186,18 @@ function WorkpanReportList({ setWorkplanMode }) {
     return 0;
   };
 
+  const getActive = (item) => {
+    console.log("item", item)
+    if (item?.IS_ACTIVE === "driver") {
+      return item?.DRIVER && item?.DRIVER?.first_name
+        ? `${item?.DRIVER?.first_name} ${item?.DRIVER?.last_name}`
+        : translate("No active driver/vehicle");
+    }
+    return item?.VEHICLE && !!item?.VEHICLE.length
+      ? `${item?.VEHICLE?.licence_plate}`
+      : translate("No active driver/vehicle");
+  };
+
   return (
     <Box>
       <TableContainer>
@@ -250,10 +262,8 @@ function WorkpanReportList({ setWorkplanMode }) {
                   <TableCell>
                     <StyledTypo1>
                       {" "}
-                      {(data?.DRIVER?.first_name
-                        ? `${data?.DRIVER?.first_name ?? data?.DRIVER?.last_name
-                        }`
-                        : "-") ?? "DRIVER NAME OR VEHICLE"}{" "}
+                      {getActive(data) ?? "DRIVER NAME OR VEHICLE"}
+
                     </StyledTypo1>
                   </TableCell>
                   <TableCell>

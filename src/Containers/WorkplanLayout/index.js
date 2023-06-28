@@ -1,13 +1,9 @@
 import {
-  AppBar as MuiAppBar,
   Box,
-  Button,
   ClickAwayListener,
-  Divider,
-  IconButton,
-  TextField,
-  Toolbar,
+  AppBar as MuiAppBar,
   Typography as MuiTypography,
+  Toolbar
 } from "@mui/material";
 import { styled } from "@mui/system";
 import React, { useEffect, useState } from "react";
@@ -23,12 +19,11 @@ import {
   fetchWorkplan,
   setWorkplanAllFilter,
 } from "../../Redux/Action/workplanAction";
-import { filterReport, filterStart } from "../../Redux/Action/filterAction";
 
+import { fetchGroupData } from '../../Redux/Action/workplanAction';
 import Loader from "../LayoutContainer/loader";
 import styles from "./layout.module.css";
-import EditIcon from "@mui/icons-material/Edit";
-import { isEmpty } from "lodash";
+
 
 const drawerWidth = 100;
 
@@ -125,6 +120,9 @@ const LayoutContainer = ({ children }) => {
   const toggleExpand = () => {
     setExpand((prev) => !prev);
     setActiveTab(null);
+   
+
+
   };
 
   const handleClickAway = (event) => {
@@ -166,6 +164,16 @@ const LayoutContainer = ({ children }) => {
     dispatch(fetchWorkplan());
     dispatch(fetchDriverList());
   }, []);
+
+  
+  useEffect(() => {
+    if (expand) {
+      dispatch(fetchGroupData())
+    }
+
+  }, [expand])
+
+
 
   const [editName, setEditName] = useState(false);
 
