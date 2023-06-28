@@ -455,6 +455,7 @@ export const filterFail = (updatedDriver) => {
 export const filterDestinationStart = (address) => async (dispatch, getState) => {
   const filterState = getState().mapReducer;
 
+
   const authState = getState().authReducer;
 
   const id = filterState.searchMode === 'country' ? undefined : filterState.searchMode === 'city' ? filterState?.cityData.find(el => el?.name === filterState?.searchValue)?.id : filterState.searchMode === 'zone' ? filterState?.zonesData.find(el => el?.name === filterState?.searchValue)?.id : filterState.searchMode === 'location' ? filterState?.locationsData.find(el => el?.name === filterState?.searchValue)?.id : undefined
@@ -691,6 +692,8 @@ export const onFetchContainerStart = (city = undefined, page = 1, page_size = 10
         dateFrom, dateTo
       } } = getState().mapReducer;
 
+    
+
     const authState = getState().authReducer;
 
     console.log("city_list", city)
@@ -702,7 +705,10 @@ export const onFetchContainerStart = (city = undefined, page = 1, page_size = 10
       const finalContainerIds =
         (containers && containers.length) ? containers?.map(elem => elem).reduce((f, s) => `${f}','${s}`) : undefined
       console.log('searchType', searchType, searchType === 'All' || !pageData, pageData, finalContainerIds, containers)
+
+
       const { data } = await axios1.get(`/api/container/list_all_containers`, {
+        
         params: {
           city_list: searchMode === 'city' ? "'" + searchValue + "'" : undefined,
           container_offline: searchType && searchType.toLowerCase() === 'offline' ? '1' : undefined,
@@ -754,6 +760,17 @@ export const onFetchContainerStart = (city = undefined, page = 1, page_size = 10
 
   }
 }
+
+
+
+
+
+
+
+
+
+
+
 
 export const fetchContainerStart = (value) => {
   return {

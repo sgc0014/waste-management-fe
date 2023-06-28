@@ -51,6 +51,9 @@ const palette = {
   grey10: {
     main: "#E9E9E9",
   },
+  grey11: {
+    main: "#CECCDB",
+  },
 
   violet: {
     main: "#7239EA",
