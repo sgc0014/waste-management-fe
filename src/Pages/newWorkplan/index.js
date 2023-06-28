@@ -11,6 +11,7 @@ import Preview from './components/previewWorkplan';
 import ContainerList from './components/ContainerList';
 import WorkplanList from './components/Workplanlist';
 import { Grid } from '@mui/material';
+import WorkplanDetails from './components/WorkplanDetails';
 
 
 function Dashboard() {
@@ -21,18 +22,19 @@ function Dashboard() {
   return (
     <div>
       <LayoutContainer>
-        <Grid container spacing={4} >
-          <Grid xs={8} item>
+        <Grid container spacing={2} >
+          <Grid sx={{ maxHeight: '560px', overflow: 'scroll' }} xs={7} item>
             <WorkplanList />
 
           </Grid>
-          <Grid xs={4} item>
+          <Grid sx={{ maxHeight: '560px', overflow: 'scroll' }} xs={5} item>
+            <WorkplanDetails />
           </Grid>
-          <Grid xs={8} item>
+          <Grid sx={{ maxHeight: '560px', overflow: 'scroll' }} xs={8} item>
             <CompareMap />
 
           </Grid>
-          <Grid xs={4} item>
+          <Grid sx={{ maxHeight: '560px', overflow: 'scroll' }} xs={4} item>
           </Grid>
         </Grid>
       </LayoutContainer>
