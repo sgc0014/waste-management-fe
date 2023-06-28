@@ -44,7 +44,7 @@ function Header({
           {translate("Showing")}:
         </Typography>
       </Grid>
-      <Grid container item xs={8} sx={{ mt: '14px' }}>
+      <Grid container item xs={6} sx={{ mt: '14px' }}>
         <Grid item xs={3} alignItems={'center'}>
           <Typography variant="body2" color="grey.main">
             {translate('Workplan')}:
@@ -74,17 +74,9 @@ function Header({
             </Typography>
           </Typography>
         </Grid>
-        <Grid item xs={3}>
-          <Typography variant="body2" color="grey.main">
-            {translate("Next Execution")}
-            <Typography variant="body2" color={'grey3.main'} component={'span'}>
-              {' '}
-              {moment(selectedWorkplan?.next_schedule_date).format('D MMM YYYY')}
-            </Typography>
-          </Typography>
-        </Grid>
+
       </Grid>
-      <Grid container item xs={3}
+      <Grid container item xs={4}
       >
         <Grid item xs={4}>
           <FormControlLabel
@@ -94,7 +86,7 @@ function Header({
             control={<Radio />}
             label={<Typography fontSize={'small'}>
               {translate('Planned Route')}
-          </Typography>}
+            </Typography>}
           />
         </Grid>
         <Grid item xs={4}>

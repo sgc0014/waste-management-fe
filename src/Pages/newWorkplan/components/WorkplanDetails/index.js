@@ -1,4 +1,4 @@
-import { Box, Button, Card, Divider, FormControlLabel, LinearProgress, Popover, Typography, styled } from '@mui/material'
+import { Box, Button, Card, Divider, FormControlLabel, IconButton, LinearProgress, Popover, Typography, styled } from '@mui/material'
 import React from 'react'
 import warnStatus from '../../../../assets/images/warnStatus.svg'
 import successStatus from '../../../../assets/images/successStatus.svg'
@@ -63,66 +63,69 @@ function WorkplanDetails() {
       <Card>
         <Box p={2}>
           <Box textAlign={'left'}>
-            <Typography >Details</Typography>
-            <Box p={'10px 0'}>
+            <Typography fontSize={'18px'} >Details</Typography>
+            <Box width={'100%'} display={'flex'} justifyContent={'space-between'} alignItems={'center'} p={'10px 0'}>
 
-              <Typography>Workplan <Typography color="success.main" component="span">3453-454534</Typography> </Typography>
+              <Typography color={'grey4.main'}>Workplan <Typography color="success.main" component="span">3453-454534</Typography> </Typography>
+              <Box display={'flex'} gap={'10px'} justifyContent={'space-between'} alignItems={'center'} p={'10px 0'}>
 
-              <Button sx={{ background: (theme) => theme.palette.grey2.main }} startIcon={<FilterAlt />}
-                onClick={handleClick}
-              >
+                <Box p={'10px'} borderRadius={'20px'} sx={{ border: (theme) => `1px solid ${theme.palette.success.main}`, borderRadius: '6px', color: 'success.main' }}>Completed</Box>
+                <IconButton sx={{ background: (theme) => theme.palette.grey2.main }}
+                  onClick={handleClick}
+                >
+                  <FilterAlt />
+                </IconButton>
+                <Popover
+                  id={'1'}
+                  open={open}
+                  anchorEl={anchorEl}
+                  onClose={handleClose}
+                  anchorOrigin={{
+                    vertical: 'bottom',
+                    horizontal: 'left',
+                  }}
+                  disableScrollLock={true}
 
-              </Button>
-              <Popover
-                id={'1'}
-                open={open}
-                anchorEl={anchorEl}
-                onClose={handleClose}
-                anchorOrigin={{
-                  vertical: 'bottom',
-                  horizontal: 'left',
-                }}
-                disableScrollLock={true}
+                  PaperProps={{
+                    sx: {
+                      boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)',
+                      borderRadius: '6px',
+                      marginTop: '6px',
+                      padding: '24px 2px 2px 19px',
+                      width: '209px'
 
-                PaperProps={{
-                  sx: {
-                    boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)',
-                    borderRadius: '6px',
-                    marginTop: '6px',
-                    padding: '24px 2px 2px 19px',
-                    width: '209px'
+                    }
+                  }}
+                >
+                  <Box display={'flex'} flexDirection={'column'}>
+                    <Box display={'flex'} gap={'10px'} alignItems={'center'} p={'5px 19px 10px 0'}>
+                      <Button onClick={handleSelect} fullWidth >
+                        <Typography5>
 
-                  }
-                }}
-              >
-                <Box display={'flex'} flexDirection={'column'}>
-                  <Box display={'flex'} gap={'10px'} alignItems={'center'} p={'5px 19px 10px 0'}>
-                    <Button onClick={handleSelect} fullWidth >
-                      <Typography5>
+                          {isAllSelected ? translate('Select') : translate('Deselect')} {translate("all")}
+                        </Typography5>
+                      </Button>
 
-                        {isAllSelected ? translate('Select') : translate('Deselect')} {translate("all")}
-                      </Typography5>
-                    </Button>
+                    </Box>
+                    <FormControlLabel sx={{
+                      flexDirection: 'row-reverse',
+                      marginRight: 0,
+                      marginLeft: '0',
+                      justifyContent: 'space-between'
+
+                    }} control={<StyledCheckbox isActive={true} checked={true} onClick={() => { }}
+                    />}
+                      label={<CheckboxLabel>{'head'}
+                      </CheckboxLabel>
+                      }
+                    />
+
+
+
 
                   </Box>
-                  <FormControlLabel sx={{
-                    flexDirection: 'row-reverse',
-                    marginRight: 0,
-                    marginLeft: '0',
-                    justifyContent: 'space-between'
-
-                  }} control={<StyledCheckbox isActive={true} checked={true} onClick={() => { }}
-                  />}
-                    label={<CheckboxLabel>{'head'}
-                    </CheckboxLabel>
-                    }
-                  />
-
-
-
-
-                </Box>
-              </Popover>
+                </Popover>
+              </Box>
             </Box>
 
             <InfoRow />

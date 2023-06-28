@@ -255,7 +255,7 @@ const SideBar = () => {
       Notifications
     </Tooltip>
   )
-  const InteractiveMapTooltip = (props) =>(
+  const InteractiveMapTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
       Interactive Map Filter
     </Tooltip>
@@ -281,6 +281,7 @@ const SideBar = () => {
             path.includes("dashboard") ||
               path.includes("reports") ||
               path.includes("workplan") ||
+              path.includes("newWorkplan") ||
               path.includes("notifications")
               ? "1100"
               : "",
@@ -474,6 +475,29 @@ const SideBar = () => {
                           <OverlayTrigger
                             placement="right"
                             delay={{ show: 250, hide: 400 }}
+                            overlay={WorkplanTooltip}
+                          >
+                            <Nav.Link
+                              onClick={() => navigate("/newWorkplan")}
+                              className={
+                                location.pathname.includes("newWorkplan")
+                                  ? "active"
+                                  : ""
+                              }
+                            >
+                              <img
+                                src={
+                                  location.pathname.includes("newWorkplan")
+                                    ? workplanSvg
+                                    : inactiveWorkplanSvg
+                                }
+                                alt=""
+                              />
+                            </Nav.Link>
+                          </OverlayTrigger>
+                          <OverlayTrigger
+                            placement="right"
+                            delay={{ show: 250, hide: 400 }}
                             overlay={InteractiveMapTooltip}
                           >
                             <Nav.Link
@@ -486,7 +510,7 @@ const SideBar = () => {
                             >
                               <img
                                 src={
-                                  location.pathname.includes("interactivemap") 
+                                  location.pathname.includes("interactivemap")
                                     ? interactiveMapSvg
                                     : interactiveMapInactiveSvg
                                 }

@@ -175,7 +175,9 @@ function WorkpanReportList({ setWorkplanMode }) {
   };
 
   return (
-    <Card>
+    <Card
+      sx={{ height: '100%' }}
+    >
       <Box
         p={"30px"}
 
@@ -223,7 +225,10 @@ function WorkpanReportList({ setWorkplanMode }) {
                   <StyledTypo> Workplan Name</StyledTypo>
                 </TableCell>
                 <TableCell>
-                  <StyledTypo> Execution date</StyledTypo>
+                  <StyledTypo> Customer</StyledTypo>
+                </TableCell>
+                <TableCell>
+                  <StyledTypo>City / Area</StyledTypo>
                 </TableCell>
                 <TableCell>
                   <StyledTypo>Last Executed</StyledTypo>
@@ -235,102 +240,36 @@ function WorkpanReportList({ setWorkplanMode }) {
               </TableRow>
             </TableHead>
             <TableBody>
-              {compareWorkplanList ? (
-                compareWorkplanList.map((data) => (
-                  <TableRow hover role="checkbox" tabIndex={-1}>
-                    <TableCell>
-                      <StyledTypo1>
-                        {" "}
-                        {data?.WORK_PLAN_NAME ?? "Workplan 1"}
-                      </StyledTypo1>
-                    </TableCell>
-                    <TableCell>
-                      <StyledTypo1>
-                        {" "}
-                        {moment(data?.EXECUTION_DATE).format("MMM DD YYYY, LT") ??
-                          "-"}
-                      </StyledTypo1>
-                    </TableCell>
-                    <TableCell>
-                      <StyledTypo1>
-                        {" "}
-                        {data?.SCHEDULE_DATE ? (moment(data?.SCHEDULE_DATE).format("MMM DD YYYY, LT") ??
-                          "-") : '-'}
-                      </StyledTypo1>
-                    </TableCell>
-                    <TableCell>
-                      <StyledTypo1>
-                        {" "}
-                        {(data?.DRIVER?.first_name
-                          ? `${data?.DRIVER?.first_name ?? data?.DRIVER?.last_name
-                          }`
-                          : "-") ?? "DRIVER NAME OR VEHICLE"}{" "}
-                      </StyledTypo1>
-                    </TableCell>
-                    <TableCell>
-                      <StyledTypo1>
-                        <Box sx={{ color: "#FFC530" }}>
-                          <LinearProgress
-                            color={
-                              getPercentage(data) < 15
-                                ? "error"
-                                : getPercentage(data) < 90
-                                  ? "inherit"
-                                  : "success"
-                            }
-                            sx={{ height: "12px", borderRadius: "12px" }}
-                            variant="determinate"
-                            value={getPercentage(data)}
-                          />
-                        </Box>
-                        {getPercentage(data)}%
-                      </StyledTypo1>
-                    </TableCell>
-                    <TableCell>
-                      <StyledTypo1>
-                        {" "}
-                        Missed{" "}
-                        {data?.TOTAL_CONTAINER_COUNT - data?.COLLECTED_COUNT}{" "}
-                        times
-                      </StyledTypo1>
-                    </TableCell>
-                    <TableCell>
-                      <AddNote data={data} />
-                    </TableCell>
-                    <TableCell>
-                      {" "}
-                      {/* <Button
-                      onClick={() => handleClickWorkplan(data)}
-                      color="info"
-                      variant="contained"
-                    >
-                      <Typography textTransform={"capitalize"}>Show</Typography>
-                    </Button> */}
-                      <Box sx={{ display: 'flex', alignItems: "center", gap: '10px' }}>
-                        <StyledBox
-                          onClick={() => handleClickWorkplan(data)}
-                        >
-                          <VisibilityIcon
-                            sx={{ color: "#BFC0CC", fontSize: "2rem" }}
-                          />
-                        </StyledBox>
-                        <StyledBox
-                          onClick={() => generateDoc(data)}
-                          disabled={loading || pendingTask}
-                        >
-                          <DownloadIcon
-                            sx={{ color: "#BFC0CC", fontSize: "2rem" }}
-                          />
-                        </StyledBox>
-                      </Box>
-                    </TableCell>
-                  </TableRow>
-                ))
-              ) : (
-                <TableRow>
-                  <TableCell colSpan={7}> No workplan report found.</TableCell>
-                </TableRow>
-              )}
+              <TableRow hover role="checkbox" tabIndex={-1}>
+                <TableCell>
+                  <StyledTypo1>
+                    {" "}
+                    {"Workplan 1"}
+                  </StyledTypo1>
+                </TableCell>
+                <TableCell>
+                  <StyledTypo1>
+                    Customer A
+                  </StyledTypo1>
+                </TableCell>
+
+                <TableCell>
+                  <StyledTypo1>
+                    City Name
+                  </StyledTypo1>
+                </TableCell>
+                <TableCell>
+                  <StyledTypo1>
+                    {moment().format('YYYY-MM-DD')}
+                  </StyledTypo1>
+                </TableCell>
+                <TableCell>
+                  <Box p={'10px'} borderRadius={'20px'} sx={{ border: (theme) => `1px solid ${theme.palette.success.main}`, borderRadius: '6px', color: 'success.main' }}>Completed</Box>
+                </TableCell>
+
+
+              </TableRow>
+
             </TableBody>
           </Table>
         </TableContainer>
