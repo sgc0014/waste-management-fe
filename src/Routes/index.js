@@ -110,7 +110,7 @@ export default function RoutesWrapper() {
   } = useSelector((state) => state.mapReducer);
 
   useEffect(() => {
-    if (router.pathname.includes("/workplan")) {
+    if (router.pathname.includes("/workplan") || router.pathname.includes("/interactivemap")) {
       if (
         isEmpty(mapDestinations) &&
         isEmpty(mapVechiles) &&
