@@ -282,6 +282,7 @@ const SideBar = () => {
               path.includes("reports") ||
               path.includes("workplan") ||
               path.includes("newWorkplan") ||
+              path.includes("interactivemap") ||
               path.includes("notifications")
               ? "1100"
               : "",
