@@ -19,9 +19,13 @@ import {
   getAllWasteFractions,
   getAllWorkPlan,
   getContainerDetails,
+  getContainerLocations,
+  getContainerSiteIds,
 } from "../../API/Container/Container.js";
 import { useDispatch, useSelector } from "react-redux";
 import {
+  ALL_CONTAINER_LOCATION,
+  ALL_CONTAINER_SITE_IDS,
   ALL_CONTAINER_TYPE,
   ALL_CONTAINER_USER,
   Add_CONTAINER,
@@ -80,12 +84,14 @@ const ContainerList = () => {
     allOperationalStatus,
     allWorkPlan,
     allWasteFractions,
+    allContainerLocations,
+    allContainerSiteIds,
   } = useSelector((state) => state.containerReducer);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState([]);
   const [selectedSiteId, setSelectedSiteId] = useState([]);
   const [selectedLocation, setSelectedLocation] = useState([]);
-  
+
   const [selectedContainerType, setSelectedContainerType] = useState("");
   const [createdBy, setCreatedBy] = useState("");
   const [searchString, setSearchString] = useState("");
@@ -107,7 +113,9 @@ const ContainerList = () => {
     customerIds,
     selectedContainerType,
     createdBy,
-    debouncedSearch
+    debouncedSearch,
+    locationIds,
+    siteIds,
   ) => {
     getAllContainers(
       page ?? currentPage,
@@ -115,7 +123,9 @@ const ContainerList = () => {
       customerIds,
       selectedContainerType,
       createdBy,
-      debouncedSearch
+      debouncedSearch,
+      locationIds,
+      siteIds,
     )
       .then((response) => {
         setInitial(true);
@@ -178,6 +188,28 @@ const ContainerList = () => {
           .then((response) => {
             dispatch({
               type: ALL_CONTAINER_USER,
+              payload: response?.data?.results,
+            });
+          })
+          .catch((error) => {
+            toast.error("Something went wrong. Please try again!!");
+          });
+      allContainerSiteIds.length === 0 &&
+        getContainerSiteIds()
+          .then((response) => {
+            dispatch({
+              type: ALL_CONTAINER_SITE_IDS,
+              payload: response?.data?.results,
+            });
+          })
+          .catch((error) => {
+            toast.error("Something went wrong. Please try again!!");
+          });
+      allContainerLocations.length === 0 &&
+        getContainerLocations()
+          .then((response) => {
+            dispatch({
+              type: ALL_CONTAINER_LOCATION,
               payload: response?.data?.results,
             });
           })
@@ -248,12 +280,16 @@ const ContainerList = () => {
 
   useEffect(() => {
     const customerIds = selectedCustomer.map((item) => item.id);
+    const locationIds = selectedLocation.map((item) => item?.id);
+    const siteIds = selectedSiteId.map((item) => item?.id);
     getAllContainerList(
       1,
       customerIds.join(","),
       selectedContainerType,
       createdBy,
-      debouncedSearch
+      debouncedSearch,
+      locationIds.join(','),
+      siteIds.join(','),
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch]);
@@ -372,13 +408,18 @@ const ContainerList = () => {
     const customerIds = selectedCustomer.map(
       (selectedWasteFractionsDetails) => selectedWasteFractionsDetails.id
     );
+    const locationIds = selectedLocation.map((item) => item?.id);
+    const siteIds = selectedSiteId.map((item) => item?.id);
+
     getAllContainers(
       1,
       10,
       customerIds.join(","),
       selectedContainerType,
       createdBy,
-      debouncedSearch
+      debouncedSearch,
+      locationIds.join(','),
+      siteIds.join(','),
     )
       .then((response) => {
         console.log("all containers====>", response?.data?.results);
@@ -505,7 +546,7 @@ const ContainerList = () => {
                           setSelectedLocation={setSelectedLocation}
                           selectedSiteId={selectedSiteId}
                           setSelectedSiteId={setSelectedSiteId}
-                          selectedContainerType={selectedContainerType}
+                          selectxedContainerType={selectedContainerType}
                           setSelectedContainerType={setSelectedContainerType}
                           createdBy={createdBy}
                           setCreatedBy={setCreatedBy}

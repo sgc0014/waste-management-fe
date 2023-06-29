@@ -19,7 +19,8 @@ export const FilterContainerDialog = ({
   setSelectedSiteId,
 }) => {
   const { AllCustomer } = useSelector((state) => state.userReducer);
-  const { allContainerType, allContainerUser } = useSelector(
+  const { allContainerType, allContainerUser, allContainerLocations,
+    allContainerSiteIds, } = useSelector(
     (state) => state.containerReducer
   );
 
@@ -59,8 +60,8 @@ export const FilterContainerDialog = ({
             <Col lg={12}>
               <Form.Label>{translate("Location")}</Form.Label>
               <CustomMultiSelect
-                options={AllCustomer?.results}
-                displayValue="location_name"
+                options={allContainerLocations?.results}
+                displayValue="name"
                 selectedValues={selectedLocation}
                 onSelect={(data) => setSelectedLocation(data)}
                 onRemove={(data) => setSelectedLocation(data)}
@@ -71,8 +72,8 @@ export const FilterContainerDialog = ({
             <Col lg={12}>
               <Form.Label>{translate("Site_ID")}</Form.Label>
               <CustomMultiSelect
-                options={AllCustomer?.results}
-                displayValue="site_name"
+                options={allContainerSiteIds?.results}
+                displayValue="id"
                 selectedValues={selectedSiteId}
                 onSelect={(data) => setSelectedSiteId(data)}
                 onRemove={(data) => setSelectedSiteId(data)}
