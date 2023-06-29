@@ -77,7 +77,7 @@ const MeasuresComponent = ({
         ))}
       </Box>
 
-      {stateDashboardType === 'truck' &&
+      {(stateDashboardType === 'truck' || stateDashboardType === 'input3') &&
         <Box display={'flex'} flexDirection={'column'}>
           {measureOptions.map(option => (
             <ListItem {...option} />
