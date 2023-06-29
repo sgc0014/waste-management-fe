@@ -1,0 +1,411 @@
+import { Grid, Card, Box, Typography, styled } from "@mui/material";
+
+import React from "react";
+import { FilterAlt } from "@mui/icons-material";
+import {
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  Legend,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+  Label,
+} from "recharts";
+import Switch from "@mui/material/Switch";
+import { Popover, IconButton } from "@mui/material";
+import truck1Svg from "../../../../assets/images/truck1Svg.svg";
+
+const StyledSwitch = styled(Switch)(({ checked, theme }) => ({
+  "&  .MuiSwitch-thumb": {
+    color: checked ? "#19AEFF" : "#E01943",
+    height: "20px",
+    width: "20px",
+  },
+
+  "& .MuiSwitch-track": {
+    border: "1.5px solid grey",
+    padding: "0 20px",
+    height: "23px",
+
+    transform: "translateY(-4px)",
+    borderRadius: "13px",
+  },
+
+  "&  .css-mggcot-MuiButtonBase-root-MuiSwitch-switchBase.Mui-checked": {
+    transform: "translateX(25px)",
+  },
+}));
+
+const StyledBox = styled((props) => {
+  const { color, ...other } = props;
+  return <Box {...other} />;
+})(({ color, ...other }) => ({
+  width: "20px",
+  height: "20px",
+  borderRadius: "50%",
+  backgroundColor: color,
+  flex: "0 0 auto",
+}));
+const StyledTypo1 = styled((props) => {
+  const { active, ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  display: "flex",
+  alignItems: "center",
+  gap: "5px",
+  fontSize: "10px",
+}));
+const StyledTypo = styled((props) => {
+  const { active, checked, ...other } = props;
+  return <Typography {...other} />;
+})(({ active, checked, theme }) => ({
+  color: active ? (checked ? "#19AEFF" : "#f86181") : "#CECCDB",
+  backgroundColor: active ? (checked ? "#B2F7FF" : "#FFD8E0") : "transparent",
+  fontSize: "12px",
+  borderRadius: "5px",
+  cursor: "pointer",
+  padding: "5px 7px",
+}));
+
+export const PerformanceGraph = () => {
+  const [checked, setChecked] = React.useState(false);
+
+  const handleChange = (event) => {
+    setChecked(event.target.checked);
+  };
+  const sampleData = [
+    { name: "Mon", value: "34" },
+    { name: "Tue", value: "45" },
+    { name: "Wed", value: "12" },
+    { name: "Thu", value: "98" },
+    { name: "Fri", value: "63" },
+    { name: "Sat", value: "27" },
+    { name: "Sun", value: "81" },
+  ];
+  const sampleDataPie = [
+    { name: "a", value: 34 },
+    { name: "b", value: 45 },
+    { name: "c", value: 12 },
+  ];
+  const colors = ["#657798", "#6395F9", "#62DAAB"];
+
+  const [lineGrEl, setAnchorlineGrEl] = React.useState(null);
+  const [pieGrEl, setAnchorpieGrEl] = React.useState(null);
+  const lineOpen = Boolean(lineGrEl);
+  const pieOpen = Boolean(pieGrEl);
+
+  const handleLineClick = (event) => {
+    setAnchorlineGrEl(event.currentTarget);
+  };
+  const handlePieClick = (event) => {
+    setAnchorpieGrEl(event.currentTarget);
+  };
+  const handleLineClose = () => {
+    setAnchorlineGrEl(null);
+  };
+  const handlePieClose = () => {
+    setAnchorpieGrEl(null);
+  };
+  return (
+    <Grid container spacing={4}>
+      {/* Pie chart */}
+      <Grid sx={{}} xs={12} item>
+        <Card>
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "flex-end",
+              padding: "20px",
+            }}
+          >
+            <Typography
+              sx={{ fontSize: "12px", marginX: "7px", textTransform: "italic" }}
+            >
+              Select Vehicle or Driver {">"}
+            </Typography>
+            <IconButton
+              sx={{ background: (theme) => theme.palette.grey2.main }}
+              onClick={handlePieClick}
+            >
+              <FilterAlt />
+            </IconButton>
+            <Popover
+              id={"1"}
+              open={pieOpen}
+              anchorEl={pieGrEl}
+              onClose={handlePieClose}
+              anchorOrigin={{
+                vertical: "bottom",
+                horizontal: "left",
+              }}
+              disableScrollLock={true}
+              PaperProps={{
+                sx: {
+                  boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+                  borderRadius: "6px",
+                  marginTop: "6px",
+                  padding: "24px 2px 2px 19px",
+                  width: "209px",
+                },
+              }}
+            >
+              <Box display={"flex"} flexDirection={"column"}>
+                <Box
+                  display={"flex"}
+                  gap={"10px"}
+                  alignItems={"center"}
+                  p={"5px 19px 10px 0"}
+                ></Box>
+                Popover pie content here
+              </Box>
+            </Popover>
+          </Box>{" "}
+          <Box
+            sx={{
+              width: "100%",
+              height: "280px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-evenly",
+              padding: "20px",
+            }}
+          >
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                flexDirection: "column",
+                gap: "10px",
+              }}
+            >
+              <img src={truck1Svg} alt="truck" />
+              <Typography sx={{ fontSize: "20px" }}>Total Vechicles</Typography>
+              <Typography sx={{ fontSize: "20px" }}>5</Typography>
+            </Box>
+            <ResponsiveContainer height="100%">
+              <PieChart>
+                <Pie
+                  data={sampleDataPie}
+                  dataKey="value"
+                  nameKey="name"
+                  cx="50%"
+                  cy="50%"
+                  outerRadius={80}
+                  innerRadius={50}
+                  fill="#f86181"
+                  label
+                >
+                  {sampleDataPie.map((entry, index) => (
+                    <Cell fill={colors[index % colors.length]} />
+                  ))}
+                </Pie>
+                <Tooltip />
+                <Legend />
+              </PieChart>
+            </ResponsiveContainer>
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "10px",
+                alignItems: "start",
+              }}
+            >
+              <StyledTypo1>
+                <StyledBox color={"#657798"} />
+                33.33% Collected
+              </StyledTypo1>
+              <StyledTypo1>
+                <StyledBox color={"#6395F9"} />
+                33.33% Skipped
+              </StyledTypo1>
+              <StyledTypo1>
+                <StyledBox color={"#62DAAB"} />
+                33.33% Missed
+              </StyledTypo1>
+              <StyledTypo1>
+                <StyledBox color={"#DDB77F"} />
+                0% Collected Unplanned
+              </StyledTypo1>
+            </Box>
+          </Box>
+        </Card>
+      </Grid>
+
+      {/* Line chart */}
+      <Grid sx={{ height: "280px", overflow: "scroll" }} xs={12} item>
+        <Card>
+          <Box
+            sx={{
+              width: "100%",
+              display: "flex",
+              justifyContent: "space-between",
+              gap: "7px",
+              padding: "25px",
+            }}
+          >
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "start",
+              }}
+            >
+              <Typography sx={{ fontSize: "20px" }}>Performance</Typography>
+              <Typography sx={{ color: "#CECCDB", fontSize: "12px" }}>
+                Driver Name
+              </Typography>
+            </Box>
+
+            <Box sx={{ display: "flex", alignItems: "center", gap: "7px" }}>
+              <Typography
+                sx={{
+                  whiteSpace: "wrap",
+                  fontSize: "12px",
+                  color: checked ? "grey" : "#E01943",
+                }}
+              >
+                WorkPlan Duration
+              </Typography>
+              <StyledSwitch
+                checked={checked}
+                onChange={handleChange}
+                inputProps={{ "aria-label": "controlled" }}
+              />
+              <Typography
+                sx={{
+                  whiteSpace: "wrap",
+                  fontSize: "12px",
+                  color: checked ? "#19AEFF" : "grey",
+                }}
+              >
+                Containers Collection
+              </Typography>
+            </Box>
+            <IconButton
+              sx={{ background: (theme) => theme.palette.grey2.main }}
+              onClick={handleLineClick}
+            >
+              <FilterAlt />
+            </IconButton>
+            <Popover
+              id={"1"}
+              open={lineOpen}
+              anchorEl={lineGrEl}
+              onClose={handleLineClose}
+              anchorOrigin={{
+                vertical: "bottom",
+                horizontal: "left",
+              }}
+              disableScrollLock={true}
+              PaperProps={{
+                sx: {
+                  boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+                  borderRadius: "6px",
+                  marginTop: "6px",
+                  padding: "24px 2px 2px 19px",
+                  width: "209px",
+                },
+              }}
+            >
+              <Box display={"flex"} flexDirection={"column"}>
+                <Box
+                  display={"flex"}
+                  gap={"10px"}
+                  alignItems={"center"}
+                  p={"5px 19px 10px 0"}
+                ></Box>
+                Popover content here
+              </Box>
+            </Popover>
+          </Box>{" "}
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "flex-end",
+              alignItems: "center",
+              padding: "25px",
+            }}
+          >
+            <Typography sx={{ fontSize: "12px" }}>
+              <span style={{ color: "#CECCDB" }}>Total :</span>{" "}
+              <span>60 Containers</span>
+            </Typography>
+          </Box>
+          <Box style={{ width: "100%", height: "280px" }}>
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart
+                width={730}
+                height={250}
+                data={sampleData}
+                margin={{ top: 35, right: 30, left: -10, bottom: 0 }}
+                style={{ paddingTop: "5px", borderRadius: "5px" }}
+              >
+                <defs>
+                  <linearGradient id="colorUv" x1="0" y1="0" x2="0" y2="1">
+                    <stop
+                      offset="5%"
+                      stopColor={checked ? "#19AEFF" : "#f86181"}
+                      stopOpacity={0.8}
+                    />
+                    <stop
+                      offset="95%"
+                      stopColor={checked ? "#19AEFF" : "#f86181"}
+                      stopOpacity={0}
+                    />
+                  </linearGradient>
+                </defs>
+                <XAxis dataKey="name" tick={{ fontSize: 10 }} />
+                <YAxis
+                  label={{
+                    value: "Collection",
+                    position: "top",
+                    offset: 13,
+                    style: {
+                      transform: "translate(45px, -7px)",
+                    },
+                  }}
+                  tick={{ fontSize: 10 }}
+                />
+                <CartesianGrid strokeDasharray="3 3" />
+                <Tooltip />
+                <Area
+                  type="monotone"
+                  dataKey="value"
+                  stroke={checked ? "#19AEFF" : "#f86181"}
+                  fillOpacity={1}
+                  fill="url(#colorUv)"
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          </Box>
+          <Box
+            sx={{
+              display: "flex",
+              gap: "10px",
+              alignItems: "center",
+              justifyContent: "center",
+              marginY: 3,
+            }}
+          >
+            <StyledTypo active={true} checked={checked}>
+              Week
+            </StyledTypo>
+            <StyledTypo active={false} checked={false}>
+              Month
+            </StyledTypo>
+            <StyledTypo active={false} checked={false}>
+              Year
+            </StyledTypo>
+          </Box>
+        </Card>
+      </Grid>
+    </Grid>
+  );
+};
