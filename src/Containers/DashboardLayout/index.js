@@ -80,13 +80,13 @@ const AppBar = styled(MuiAppBar, {
   boxShadow: "none",
   ...(expand
     ? {
-        height: "186px",
-        transition: "all .4s",
-      }
+      height: "186px",
+      transition: "all .4s",
+    }
     : {
-        height: "80px",
-        transition: "all .4s",
-      }),
+      height: "80px",
+      transition: "all .4s",
+    }),
 }));
 
 const LayoutContainer = ({ children }) => {
@@ -230,9 +230,12 @@ const LayoutContainer = ({ children }) => {
                     alignItems={expand ? "initial" : "center"}
                   >
                     <Typography color={"text.primary"}>
-                      {router.pathname.includes("notifications")
-                        ? <h5>Notifications List (23)</h5>
-                        : favorite?.name ?? translate("Dashboard")}
+                      {router.pathname.includes("notifications") ? (
+                        <h5>Notifications List (23)</h5>
+                      ) : (
+                        favorite?.name ?? translate("Dashboard")
+                      )}
+
                     </Typography>
                   </Box>
                 }
