@@ -49,6 +49,7 @@ const initialState = {
   zones: [],
 
   vechiles: [],
+  inputVechiles: [],
   serials:[],
   cityPolygon: null,
   zonePolygon: null,
