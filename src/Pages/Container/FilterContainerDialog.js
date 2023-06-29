@@ -29,7 +29,7 @@ export const FilterContainerDialog = ({
       <div className="filter-header">
         <h3>{translate("Filter_Options")}</h3>
       </div>
-      <div className="filter-body">
+      <div className="filter-body" style={{ maxHeight: '345px', overflow: 'scroll' }}>
         <Row>
           <Col lg={12} className="">
             <Form.Label>{translate("Container_Type")}</Form.Label>
