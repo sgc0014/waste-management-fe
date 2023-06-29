@@ -788,7 +788,9 @@ export const saveWorkplanSave = (preSelectedWorkplan, cb) => async (dispatch, ge
         "container_alarm": finalAlarm.length ? "'" + finalAlarm + "'" : "'FULL_ALARM",
         bestRoute: workplanState.bestRoute ?? false,
         custom_full_alarm: (workplanState.container_alarm.includes('FULL_ALARM') && workplanState?.custom_full_alarm) > 0 ? String(workplanState?.custom_full_alarm) : '',
-        container_group_id: workplanState?.type === 'containerGroup' ? finalContainerGroup : ''
+        container_group_id: workplanState?.type === 'containerGroup' ? finalContainerGroup : '',
+        is_container_group: workplanState?.type === 'containerGroup' ? true : false,
+
 
 
 
