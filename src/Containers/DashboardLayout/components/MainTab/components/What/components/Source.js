@@ -38,7 +38,7 @@ const SourceComponent = ({
   stateContainerGroup, setStateContainerGroup,
 }) => {
   const dispatch = useDispatch()
-  const { vechiles, containers, containerGroupOptions } = useSelector(state => state.filterReducer)
+  const { vechiles, containers, containerGroupOptions, inputVechiles } = useSelector(state => state.filterReducer)
 
   const [enableTab, setEnableTab] = useState(null)
 
@@ -73,6 +73,8 @@ const SourceComponent = ({
   }
   const handleAddParentData = type => {
     setStateDashboardType(type)
+
+
   }
 
   const handleSelectAll = (type) => {
@@ -113,7 +115,7 @@ const SourceComponent = ({
         handleReset={handleReset}
         title={'Container Disposal Truck'}
         handleSetTab={handleSetTab}
-        data={vechiles}
+        data={inputVechiles}
         handleAddParentData={() => { handleAddParentData('input3') }}
         parentSelected={stateDashboardType === 'input3'}
         activeTab={'input3'}

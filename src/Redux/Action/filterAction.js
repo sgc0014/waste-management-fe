@@ -297,6 +297,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     //   `user/user_live_data/`
     // );
     let serialResponse = null;
+    let vehicleResponse = null;
     const [userFilterData, containerTypeResponse, groupResponse] =
       await Promise.all([
         axios3.get(`user/user_live_data/`),
@@ -310,10 +311,17 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     } catch (error) {
       console.log("error", error)
     }
+    try {
+      vehicleResponse = await axios.get(`api/input3/vehicle_list`);
+
+    } catch (error) {
+      console.log("error", error)
+    }
     console.log("groupResponse", groupResponse);
     let city_list = [],
       zone_list = [],
       vechiles = [],
+      inputVechiles = [],
       locations = [],
       containers = [],
       containerWeightOptions = [],
@@ -321,6 +329,13 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       containerTypeData = [],
       containerGroupOptions = [],
       vehicleGroupOptions = [];
+
+    if (vehicleResponse && vehicleResponse?.data && vehicleResponse?.data.length) {
+      inputVechiles = vehicleResponse?.data.map(
+        (elem) => elem?.PLATE_ID
+
+      )
+    }
 
     let tempSerials = [];
     if (serialResponse && serialResponse?.data && serialResponse?.data?.length) {
@@ -360,6 +375,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     if (userFilterData?.data?.liscense_plate) {
       vechiles = userFilterData?.data?.liscense_plate;
     }
+
     if (userFilterData?.data?.location_output) {
       locations = userFilterData?.data?.location_output.map(
         (elem) => elem?.name
@@ -400,6 +416,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         containergroupResponse: groupResponse?.data?.container_groups,
         vehiclegroupResponse: groupResponse?.data?.vehicle_groups,
         serialsList: tempSerials,
+        inputVechiles: inputVechiles
 
       })
     );
@@ -1750,9 +1767,9 @@ export const filterReport =
                 "EVENT_START",
                 "SERIAL",
                 "TOTAL_LIFTS",
-                "TOTAL_BINS",             
-              
-               
+                "TOTAL_BINS",
+
+
               ],
             });
             summary = {
