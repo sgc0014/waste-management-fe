@@ -12,7 +12,6 @@ const palette = {
   },
   success: {
     main: "#41C76D",
-    
   },
   error: {
     main: "#EF0C1A",
@@ -59,15 +58,24 @@ const palette = {
     main: "#7239EA",
     light: "#F9F4FF",
   },
+  violet1: {
+    main: "#9B35CB",
+  },
   blue: {
     main: "#009EF7",
     light: "#F1FAFF",
   },
+  blue1: {
+    main: "#19AEFF",
+  },
 
-  fade:{
-    main:'#7E8299',
-    light:'#F1F1F1'
-  }
+  fade: {
+    main: "#7E8299",
+    light: "#F1F1F1",
+  },
+  yellow: {
+    main: "#FFBC51",
+  },
 };
 
 export default palette;
