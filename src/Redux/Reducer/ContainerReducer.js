@@ -22,7 +22,9 @@ import {
   UPDATE_CONATINER_GROUP,
   ALL_CONTAINER_GROUP_USER,
   ALL_CONTAINER,
-  GET_ALL_CONTAINER_BY_CUSTOMER_SUCCESS
+  GET_ALL_CONTAINER_BY_CUSTOMER_SUCCESS,
+  ALL_CONTAINER_SITE_IDS,
+  ALL_CONTAINER_LOCATION
 } from '../Action/types';
 
 const initialState = {
@@ -42,7 +44,9 @@ const initialState = {
   allContainerTypeUser: [],
   allContainerGroup: [],
   allContainerGroupUser: [],
-  allContainersLimited: []
+  allContainersLimited: [],
+  allContainerLocations:[],
+  allContainerSiteIds:[],
 };
 
 const containerReducer = (state = initialState, action) => {
@@ -194,6 +198,16 @@ const containerReducer = (state = initialState, action) => {
       return {
         ...state,
         allContainerUser: action.payload
+      };
+    case ALL_CONTAINER_SITE_IDS:
+      return {
+        ...state,
+        allContainerSiteIds: action.payload
+      };
+    case ALL_CONTAINER_LOCATION:
+      return {
+        ...state,
+        allContainerLocations: action.payload
       };
 
     case ALL_CONTAINER_TYPE_USER:
