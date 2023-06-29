@@ -169,7 +169,7 @@ export const PerformanceGraph = () => {
           <Box
             sx={{
               width: "100%",
-              height: "280px",
+              height: "230px",
               display: "flex",
               alignItems: "center",
               justifyContent: "space-evenly",
@@ -239,7 +239,7 @@ export const PerformanceGraph = () => {
       </Grid>
 
       {/* Line chart */}
-      <Grid sx={{ height: "280px", overflow: "scroll" }} xs={12} item>
+      <Grid sx={{ height: "330px", overflow: "scroll" }} xs={12} item>
         <Card>
           <Box
             sx={{
