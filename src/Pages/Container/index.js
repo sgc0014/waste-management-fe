@@ -83,6 +83,9 @@ const ContainerList = () => {
   } = useSelector((state) => state.containerReducer);
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState([]);
+  const [selectedSiteId, setSelectedSiteId] = useState([]);
+  const [selectedLocation, setSelectedLocation] = useState([]);
+  
   const [selectedContainerType, setSelectedContainerType] = useState("");
   const [createdBy, setCreatedBy] = useState("");
   const [searchString, setSearchString] = useState("");
@@ -498,6 +501,10 @@ const ContainerList = () => {
                           onHide={() => setFilterContainerDialogShow(false)}
                           selectedCustomer={selectedCustomer}
                           setSelectedCustomer={setSelectedCustomer}
+                          selectedLocation={selectedLocation}
+                          setSelectedLocation={setSelectedLocation}
+                          selectedSiteId={selectedSiteId}
+                          setSelectedSiteId={setSelectedSiteId}
                           selectedContainerType={selectedContainerType}
                           setSelectedContainerType={setSelectedContainerType}
                           createdBy={createdBy}
