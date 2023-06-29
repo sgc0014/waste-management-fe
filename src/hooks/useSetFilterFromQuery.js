@@ -21,7 +21,8 @@ export default function useSetFilterFromQuery() {
   let [searchParams, setSearchParams] = useSearchParams();
 
   useEffect(() => {
-    if (vechiles.length) {
+    console.log("router", router)
+    if (vechiles.length && router.pathname !== "/interactivemap") {
       const getDataFromQuery = (name, multiple = true, boolean = false) => {
         const data = searchParams.get(name);
         if (data || boolean) {
@@ -50,28 +51,28 @@ export default function useSetFilterFromQuery() {
         selectedCapacityOptions: getDataFromQuery("selectedCapacityOptions"),
         group_by:
           getDataFromQuery("groupByName", false) &&
-          getDataFromQuery("groupByValue", false)
+            getDataFromQuery("groupByValue", false)
             ? {
-                name: getDataFromQuery("groupByName", false),
-                value: getDataFromQuery("groupByValue", false),
-              }
+              name: getDataFromQuery("groupByName", false),
+              value: getDataFromQuery("groupByValue", false),
+            }
             : null,
         selectedRange: getDataFromQuery("selectedRangeName", false)
           ? {
-              name: getDataFromQuery("selectedRangeName", false),
-            }
+            name: getDataFromQuery("selectedRangeName", false),
+          }
           : null,
         selectedDate:
           getDataFromQuery("selectedDateName", false) &&
-          getDataFromQuery("dateFrom", false) &&
-          getDataFromQuery("dateTo", false)
+            getDataFromQuery("dateFrom", false) &&
+            getDataFromQuery("dateTo", false)
             ? {
-                name: getDataFromQuery("selectedDateName", false),
-                dateFrom: getDataFromQuery("dateFrom", false),
-                dateTo: getDataFromQuery("dateTo", false),
-                defaultDateTo: getDataFromQuery("defaultDateTo", false),
-                defaultDateFrom: getDataFromQuery("defaultDateFrom", false),
-              }
+              name: getDataFromQuery("selectedDateName", false),
+              dateFrom: getDataFromQuery("dateFrom", false),
+              dateTo: getDataFromQuery("dateTo", false),
+              defaultDateTo: getDataFromQuery("defaultDateTo", false),
+              defaultDateFrom: getDataFromQuery("defaultDateFrom", false),
+            }
             : null,
         filterControl: {
           binPosition: getDataFromQuery("binPosition", false, true),
@@ -142,7 +143,7 @@ export default function useSetFilterFromQuery() {
   }, [vechiles, router.pathname]);
   useEffect(() => {
     if (mapVechiles.length) {
-      if (router.pathname.includes("/workplan")) {
+      if (router.pathname.includes("/workplan") || router.pathname.includes("/interactivemap")) {
         if (mapVechiles.length) {
           dispatch(mapFilterStart());
           // dispatch(fetchWasteBinMore())

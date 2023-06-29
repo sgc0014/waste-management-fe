@@ -194,7 +194,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
 
     ])
     let containerSensorData = []
-    if (userFilterData?.data?.containers) {
+    if (userFilterData?.data?.containers && !!userFilterData?.data?.containers.length) {
 
       const finalContainer =
         userFilterData?.data?.containers.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`)
@@ -230,24 +230,24 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     //   plate_event = formattedValue
     // }
 
-    if (userFilterData?.data?.city_output) {
+    if (userFilterData?.data?.city_output && !!userFilterData?.data?.city_output.length) {
       city_list = userFilterData?.data?.city_output.map(elem => elem?.name);
     }
-    if (userFilterData?.data?.zone_output) {
+    if (userFilterData?.data?.zone_output && !!userFilterData?.data?.zone_output.length) {
 
       zone_list = userFilterData?.data?.zone_output.map(elem => elem?.name);
     }
-    if (userFilterData?.data?.liscense_plate) {
+    if (userFilterData?.data?.liscense_plate && !!userFilterData?.data?.liscense_plate.length) {
 
       vechiles = userFilterData?.data?.liscense_plate;
 
     }
-    if (userFilterData?.data?.location_output) {
+    if (userFilterData?.data?.location_output && !!userFilterData?.data?.location_output.length) {
 
       locations = userFilterData?.data?.location_output.map(elem => elem?.name);
 
     }
-    if (userFilterData?.data?.containers) {
+    if (userFilterData?.data?.containers && !!userFilterData?.data?.containers.length) {
 
       containers = userFilterData?.data?.containers.map(elem => elem?.container_id);
 
@@ -454,6 +454,7 @@ export const filterFail = (updatedDriver) => {
 };
 export const filterDestinationStart = (address) => async (dispatch, getState) => {
   const filterState = getState().mapReducer;
+
 
   const authState = getState().authReducer;
 
@@ -691,6 +692,8 @@ export const onFetchContainerStart = (city = undefined, page = 1, page_size = 10
         dateFrom, dateTo
       } } = getState().mapReducer;
 
+    
+
     const authState = getState().authReducer;
 
     console.log("city_list", city)
@@ -702,7 +705,10 @@ export const onFetchContainerStart = (city = undefined, page = 1, page_size = 10
       const finalContainerIds =
         (containers && containers.length) ? containers?.map(elem => elem).reduce((f, s) => `${f}','${s}`) : undefined
       console.log('searchType', searchType, searchType === 'All' || !pageData, pageData, finalContainerIds, containers)
+
+
       const { data } = await axios1.get(`/api/container/list_all_containers`, {
+        
         params: {
           city_list: searchMode === 'city' ? "'" + searchValue + "'" : undefined,
           container_offline: searchType && searchType.toLowerCase() === 'offline' ? '1' : undefined,
@@ -754,6 +760,17 @@ export const onFetchContainerStart = (city = undefined, page = 1, page_size = 10
 
   }
 }
+
+
+
+
+
+
+
+
+
+
+
 
 export const fetchContainerStart = (value) => {
   return {

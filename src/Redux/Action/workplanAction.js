@@ -312,6 +312,44 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     dispatch(fetchDefaultFail());
   }
 };
+export const fetchGroupData = () => async (dispatch, getState) => {
+
+
+  try {
+
+    const [groupResponse] = await Promise.all([
+
+      axios3.get(
+        `user/getContainerAndVehicleGroups/`
+      ),
+    ])
+
+
+
+
+    let containerGroupOptions = []
+      ;
+
+    if (groupResponse?.data) {
+      containerGroupOptions = groupResponse?.data?.container_groups.map(
+        (elem) => ({ name: elem?.name, value: elem?.id })
+      );
+
+    }
+
+
+    dispatch(
+      fetchDefaultSuccess({
+        containerGroupOptions,
+        containergroupResponse: groupResponse?.data?.container_groups,
+
+      })
+    );
+  } catch (error) {
+    console.log('error', error);
+    dispatch(fetchDefaultFail());
+  }
+};
 
 export const filterQueryParams = (
   authState,

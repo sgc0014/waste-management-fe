@@ -1,0 +1,419 @@
+import {
+  Box,
+  Card,
+  FormControlLabel,
+  IconButton,
+  InputAdornment,
+  LinearProgress,
+  Pagination,
+  PaginationItem,
+  Popover,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  TextField,
+  Typography,
+  styled
+} from "@mui/material";
+import moment from "moment";
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  compareWorkplan,
+  onGetDetailedWorkplan,
+  onGetSummaryWorkplan,
+  onSaveNote,
+  setWorkplanAllFilter,
+} from "../../../../Redux/Action/workplanAction";
+
+import DownloadIcon from "@mui/icons-material/Download";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+
+import EditIcon from "@mui/icons-material/Edit";
+
+import CloseIcon from "@mui/icons-material/Close";
+import SaveIcon from "@mui/icons-material/Save";
+
+
+import { toast } from 'react-toastify';
+import axios1, { API } from '../../../../axiosConfig1';
+import { Search } from "@mui/icons-material";
+
+
+const StyledTypo = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  color: theme.palette.grey3.main,
+  textTransform: "uppercase",
+  fontSize: "12px",
+  fontWeight: 600,
+}));
+const StyledBox = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  borderRadius: "50%",
+  width: "40px",
+  height: "40px",
+  border: "1px solid #BFC0CC",
+  cursor: 'pointer',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+}));
+const StyledTypo1 = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  color: theme.palette.grey4.main,
+  fontSize: "14px",
+}));
+const StyledFormControlLabel = styled((props) => {
+  const { ...other } = props;
+  return <FormControlLabel {...other} />;
+})(({ theme }) => ({
+  display: "flex",
+  justifyContent: "space-between",
+}));
+
+
+function WorkpanReportList({ setWorkplanMode }) {
+  const dispatch = useDispatch();
+  const {
+    compareWorkplan: { compareWorkplanList, totalCount },
+  } = useSelector((state) => state.workplanReducer);
+  const [loading, setLoading] = React.useState(false);
+  const [pendingTask, setPendingTask] = React.useState(null)
+
+  const generateDoc = async (data) => {
+    setLoading(true)
+    console.log('summary data', data)
+    const link = document.createElement('a');
+    link.target = '_blank';
+    link.download = 'report_' + new Date().getTime();
+
+
+    await axios1
+      .get(`api/work_plan/report/summery/${data?.WORK_PLAN_ID}/download`,
+        {
+          params: {
+            occurence_from: data?.EXECUTION_DATE,
+            occurence_to: data?.EXECUTION_DATE,
+          }
+        }
+      )
+      .then((res) => {
+        setPendingTask(res.data)
+
+        setLoading(false)
+
+      }).catch((err) => {
+        console.log(err)
+        setLoading(false)
+
+      })
+      ;
+  };
+  React.useEffect(() => {
+    if (pendingTask) {
+      toast.info('Please wait preparing your file.')
+
+      getLinkForPending()
+    }
+  }, [pendingTask])
+
+  const getLinkForPending = async () => {
+    const status = await axios1
+      .get(`/api/${pendingTask?.task_id}/status`)
+    if (status?.data?.state === 'SUCCESS') {
+      setPendingTask(null)
+      window.open(API.slice(0, -1) + pendingTask?.path, '_blank');
+
+    } else {
+      setTimeout(() => {
+        getLinkForPending()
+      }, 5000);
+    }
+  }
+  const [page, setPage] = React.useState(1);
+  const handleChange = (event, value) => {
+    setPage(value);
+
+    dispatch(compareWorkplan(value, 10));
+  };
+
+
+
+  const handleClickWorkplan = (data) => {
+    dispatch(
+      setWorkplanAllFilter({
+        executedData: data,
+      })
+    );
+    dispatch(onGetSummaryWorkplan(1, 10, () => { }));
+    dispatch(
+      onGetDetailedWorkplan(1, 10, () => {
+        setWorkplanMode(false);
+      })
+    );
+  };
+
+  const getPercentage = (data) => {
+    if (data?.TOTAL_CONTAINER_COUNT && data?.COLLECTED_COUNT) {
+      if (data?.COLLECTED_COUNT > 0) {
+        return Math.ceil(
+          (data?.COLLECTED_COUNT / data?.TOTAL_CONTAINER_COUNT) * 100
+        );
+      }
+      return 0;
+    }
+    return 0;
+  };
+
+  return (
+    <Card
+      sx={{ height: '100%' }}
+    >
+      <Box
+        p={"30px"}
+
+      >
+        <Box
+          display={"flex"}
+          alignItems={'center'}
+        >
+          <Typography>Workplan List</Typography>
+          <TextField
+            sx={{
+              maxWidth: "160px",
+              mr: "10px",
+            }}
+            value={''}
+            onChange={(e) => { }}
+            variant="outlined"
+            placeholder={("Search")}
+            InputProps={{
+              startAdornment: (
+                <InputAdornment position="start">
+                  <Search />
+                </InputAdornment>
+              ),
+              style: {
+                height: "35px",
+                borderRadius: "7px",
+              },
+            }}
+          />
+
+        </Box>
+      </Box>
+      <Box>
+        <TableContainer>
+          <Table
+            sx={{ minWidth: 500 }}
+            aria-labelledby="tableTitle"
+            size={"medium"}
+            key={10}
+          >
+            <TableHead>
+              <TableRow>
+                <TableCell>
+                  <StyledTypo> Workplan Name</StyledTypo>
+                </TableCell>
+                <TableCell>
+                  <StyledTypo> Customer</StyledTypo>
+                </TableCell>
+                <TableCell>
+                  <StyledTypo>City / Area</StyledTypo>
+                </TableCell>
+                <TableCell>
+                  <StyledTypo>Last Executed</StyledTypo>
+                </TableCell>
+                <TableCell>
+                  <StyledTypo>Status</StyledTypo>
+                </TableCell>
+
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              <TableRow hover role="checkbox" tabIndex={-1}>
+                <TableCell>
+                  <StyledTypo1>
+                    {" "}
+                    {"Workplan 1"}
+                  </StyledTypo1>
+                </TableCell>
+                <TableCell>
+                  <StyledTypo1>
+                    Customer A
+                  </StyledTypo1>
+                </TableCell>
+
+                <TableCell>
+                  <StyledTypo1>
+                    City Name
+                  </StyledTypo1>
+                </TableCell>
+                <TableCell>
+                  <StyledTypo1>
+                    {moment().format('YYYY-MM-DD')}
+                  </StyledTypo1>
+                </TableCell>
+                <TableCell>
+                  <Box p={'10px'} borderRadius={'20px'} sx={{ border: (theme) => `1px solid ${theme.palette.success.main}`, borderRadius: '6px', color: 'success.main' }}>Completed</Box>
+                </TableCell>
+
+
+              </TableRow>
+
+            </TableBody>
+          </Table>
+        </TableContainer>
+        <Box pt={"50px"} pb={"10px"} pr={'10px'} display={'flex'} justifyContent={'space-between'}>
+          <Box>
+
+            <Pagination
+              onChange={handleChange}
+              renderItem={(params) => <PaginationItem {...params} size="small" />}
+              color="primary"
+              count={Math.ceil(totalCount / 10)}
+            />
+          </Box>
+          {/* <Box display={'flex'} alignItems={'center'} gap={'10px'}>
+          <Button variant={'contained'} color="inherit" endIcon={<DownloadIcon />} >Download</Button>
+          <Button variant={'contained'} color="success" endIcon={<ShareIcon />} >Share</Button>
+        </Box> */}
+
+        </Box>
+      </Box>
+    </Card>
+
+  );
+}
+
+const AddNote = ({ data }) => {
+  const dispatch = useDispatch()
+  const [note, setNote] = useState('')
+
+  const [anchorEl, setAnchorEl] = React.useState(null);
+
+  const handleClick = (event) => {
+    setAnchorEl(anchorEl ? null : event.currentTarget);
+  };
+
+  const open = Boolean(anchorEl);
+  const id = open ? "simple-popper" : undefined;
+
+  useEffect(() => {
+    if (data?.NOTES && !!data?.NOTES.length) {
+      setNote(data?.NOTES)
+    } else {
+      setNote("")
+    }
+  }, [data])
+
+
+  const handleAway = (e) => {
+
+    setAnchorEl(null)
+  }
+
+  const handleSave = () => {
+    dispatch(onSaveNote({ executedData: data, note }))
+  }
+  return (
+    <Box
+      sx={{ color: (theme) => theme.palette.success.main }}
+      key={data?.WORK_PLAN_SCHEDULE_ID}
+    >
+      <button
+        type="button"
+        id="note"
+        onClick={handleClick}
+        style={{
+          padding: ".7rem 1rem",
+          outline: "none",
+          border: "none",
+          backgroundColor: "#BFC0CC",
+          color: "#fff",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: 'space-between',
+          gap: "1rem",
+          borderRadius: "10px",
+        }}
+      >
+        <>
+          {console.log('executedData', data, data?.NOTES && !!data?.NOTES.length)}
+          <span>{data?.NOTES && !!data?.NOTES.length ? 'See Note' : 'Add Note'}</span>{" "}
+          <EditIcon sx={{ fontSize: "18px" }} />
+        </>
+
+        {/* MAKE IT FUNCTIONAL WHEN BE READ */}
+        {/* <>
+      <span>See Note</span>{" "}
+      <NoteAddIcon sx={{ fontSize: "18px" }} />
+      </> */}
+
+
+      </button>
+      <Popover onClose={handleAway} id={data?.WORK_PLAN_SCHEDULE_ID} open={open} anchorEl={anchorEl} transition>
+
+        <Box>
+
+          <Card
+            style={{ boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)' }}
+          >
+            <Box p={'10px 15px'}>
+
+              <TextField
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                autoFocus
+                multiline
+                placeholder={'Write your note here and then press save.'}
+                sx={{ border: 'none', "& fieldset": { border: 'none' }, fontSize: '12px' }}
+                minRows={5}
+                InputProps={{
+                  disableUnderline: true, // <== added this
+                }}
+              />
+
+              <Box
+                sx={{
+                  textAlign: "end",
+                  margin: "5px",
+                }}
+              >
+                <IconButton
+                  onClick={handleSave}
+                >
+
+                  <SaveIcon
+
+                    sx={{ marginRight: "5px", cursor: "pointer" }}
+                  />
+                </IconButton>
+                <IconButton>
+                  <CloseIcon
+                    onClick={() => setAnchorEl(false)}
+                  />
+                </IconButton>
+              </Box>
+            </Box>
+          </Card>
+
+        </Box>
+
+
+      </Popover>
+
+    </Box>
+  )
+}
+
+export default WorkpanReportList;

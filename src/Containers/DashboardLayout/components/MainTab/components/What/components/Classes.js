@@ -13,6 +13,7 @@ import {
   setFilterControl,
   setAllFilter,
 } from "../../../../../../../Redux/Action/filterAction";
+import { useLocation } from "react-router-dom";
 
 const Typography3 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -32,14 +33,29 @@ const ClassesComponent = ({
 }) => {
   const filterState = useSelector((state) => state.filterReducer);
   const {
-    filterControl: { binPosition, binSize, binColor, binCapacity },
+    filterControl: {
+      binPosition,
+      binSize,
+      binColor,
+      binCapacity,
+      fullness,
+      status,
+      size,
+      type,
+    },
     measureOptions,
+    interactiveClassOptions,
     containerMeasureOptions,
     capacityOptions,
     binColorOptions,
     binSizeOptions,
     binPositionOptions,
     liftStatusOptions,
+    fullnessOptions,
+    statusOptions,
+    typeOptions,
+    sizeOptions,
+
     liftTypeOptions,
     containerWeightOptions,
     containerCapacityOptions,
@@ -53,14 +69,22 @@ const ClassesComponent = ({
     serialsList,
   } = filterState;
 
+  const location = useLocation();
   console.log("SERIALS==========>", serialsList, liftTypeOptions);
   console.log("listoptions=======>", liftStatusOptions);
 
   const dispatch = useDispatch();
-  const checkifAlreadyExists = (value) =>
-    stateDashboardType === "truck"
+  const checkifAlreadyExists = (value) => {
+    console.log(
+      "tempcheck",
+      value,
+      stateSelectedMeasure,
+      stateSelectedContainerMeasures
+    );
+    return stateDashboardType === "truck"
       ? stateSelectedMeasure.includes(value)
       : stateSelectedContainerMeasures.includes(value);
+  };
 
   const [enableTab, setEnableTab] = useState(null);
   console.log("enableTab", enableTab);
@@ -111,6 +135,7 @@ const ClassesComponent = ({
   };
 
   const handleRemoveParentData = (option) => {
+    console.log("optionss=>", option);
     dispatch(
       setFilterControl({
         [option?.filterName]: false,
@@ -127,6 +152,7 @@ const ClassesComponent = ({
         );
   };
 
+  console.log("MEASURE OPTIONS", measureOptions);
   const newOptions = measureOptions?.map((el) => {
     if (el?.name?.toLowerCase().includes("capacity")) {
       return {
@@ -208,6 +234,45 @@ const ClassesComponent = ({
     return el;
   });
 
+  const newOptions2 = interactiveClassOptions?.map((el) => {
+    if (el?.name.toLowerCase().includes("fullness")) {
+      return {
+        ...el,
+        options: fullnessOptions,
+        filterName: "Fullness",
+        filterValue: fullness,
+        showOnlyName: "selectFullnessOptions",
+      };
+    }
+    if (el?.name.toLowerCase().includes("status")) {
+      return {
+        ...el,
+        options: statusOptions,
+        filterName: "Status",
+        filterValue: status,
+        showOnlyName: "selectStatusOptions",
+      };
+    }
+    if (el?.name.toLowerCase().includes("size")) {
+      return {
+        ...el,
+        options: sizeOptions,
+        filterName: "Size",
+        filterValue: size,
+        showOnlyName: "selectSizeOptions",
+      };
+    }
+    if (el?.name.toLowerCase().includes("type")) {
+      return {
+        ...el,
+        options: typeOptions,
+        filterName: "Type",
+        filterValue: type,
+        showOnlyName: "selectTypeOptions",
+      };
+    }
+    return el;
+  });
   const handleReset = () => {
     let finalFilterControl = {};
     let filterFinalControl = {};
@@ -388,9 +453,7 @@ const ClassesComponent = ({
           <CollapseList
             displaySelectedValue
             selectedData={filterState["selectSerial"]}
-            handleAddData={(data) =>
-              handleAddVechile(data, "selectSerial")
-            }
+            handleAddData={(data) => handleAddVechile(data, "selectSerial")}
             handleRemoveData={(data) =>
               handleRemoveVechile(data, "selectSerial")
             }

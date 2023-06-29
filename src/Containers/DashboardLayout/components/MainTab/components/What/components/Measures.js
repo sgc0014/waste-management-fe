@@ -1,22 +1,22 @@
-import { Box } from '@mui/system'
-import React from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { Box } from "@mui/system";
+import React from "react";
+import { useDispatch, useSelector } from "react-redux";
 
-import ResetButton from '../../ResetButton'
-import { AltListItem, ListItem } from './ListItem'
+import ResetButton from "../../ResetButton";
+import { AltListItem, ListItem } from "./ListItem";
 import {
   setFilter,
   setFilterControl,
-  setAllFilter
-} from '../../../../../../../Redux/Action/filterAction';
+  setAllFilter,
+} from "../../../../../../../Redux/Action/filterAction";
+import { useLocation } from "react-router-dom";
 
 const MeasuresComponent = ({
-
   value,
   handleToggle,
   stateGroupBy,
   setStateGroupBy,
-  stateDashboardType
+  stateDashboardType,
 }) => {
   const {
     filterControl: {
@@ -25,68 +25,72 @@ const MeasuresComponent = ({
       binPosition,
       binSize,
       binColor,
-      binCapacity
+      binCapacity,
     },
     filterBy,
     group_by,
     containerFilterBy,
-    input3FilterBy
-  } = useSelector(state => state.filterReducer)
+    input3FilterBy,
+  } = useSelector((state) => state.filterReducer);
 
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
   // setFilterControl
   const measureOptions = [
     {
-      name: 'totalLifts',
+      name: "totalLifts",
       value: totalLifts,
-      label: 'Total Lifts'
+      label: "Total Lifts",
     },
     {
-      name: 'totalBins',
+      name: "totalBins",
       value: totalBins,
-      label: 'Total Bins'
+      label: "Total Bins",
     },
+  ];
 
-  ]
-
-  const handleAddFilterType = value => {
-    setStateGroupBy(value)
-  }
+  const handleAddFilterType = (value) => {
+    setStateGroupBy(value);
+  };
   const handleReset = () => {
-    setStateGroupBy(
-      { name: 'Vehicle', value: 'plate' }
-
-    )
+    setStateGroupBy({ name: "Vehicle", value: "plate" });
     dispatch(
       setFilterControl({
         totalLifts: true,
-        totalBins: true
+        totalBins: true,
       })
-    )
-  }
-  const filterByList = stateDashboardType === 'truck' ? filterBy : stateDashboardType === 'input3' ? input3FilterBy : containerFilterBy
+    );
+  };
+  const location = useLocation();
+  const filterByList =
+    stateDashboardType === "truck"
+      ? filterBy
+      : stateDashboardType === "input3"
+      ? input3FilterBy
+      : containerFilterBy;
   return (
-    <Box maxHeight={'320px'} overflow={'auto'} pr={'12px'}>
+    <Box maxHeight={"320px"} overflow={"auto"} pr={"12px"}>
       <Box>
-        {filterByList?.map(filter => (
-          <AltListItem
-            selected={stateGroupBy}
-            value={filter}
-            handleAddFilterType={handleAddFilterType}
-          />
-        ))}
+       
+        {  filterByList?.map((filter) => (
+            <AltListItem
+              selected={stateGroupBy}
+              value={filter}
+              handleAddFilterType={handleAddFilterType}
+            />
+          )
+        )}
       </Box>
 
-      {stateDashboardType === 'truck' &&
-        <Box display={'flex'} flexDirection={'column'}>
-          {measureOptions.map(option => (
+      {stateDashboardType === "truck" && (
+        <Box display={"flex"} flexDirection={"column"}>
+          {measureOptions.map((option) => (
             <ListItem {...option} />
           ))}
-        </Box>}
+        </Box>
+      )}
       <ResetButton handleReset={handleReset} />
-
     </Box>
-  )
-}
+  );
+};
 
-export default MeasuresComponent
+export default MeasuresComponent;

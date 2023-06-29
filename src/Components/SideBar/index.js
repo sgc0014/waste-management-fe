@@ -30,6 +30,10 @@ import listicon8 from "../../../src/assets/images/objects.svg";
 import listicon9 from "../../../src/assets/images/cities.svg";
 import setting from "../../assets/images/settings.svg";
 import rightSideCaret from "../../assets/images/right-side-caret.svg";
+import interactiveMapSvg from '../../assets/images/interactiveMap.svg';
+import interactiveMapInactiveSvg from '../../assets/images/interactiveMapInactive.svg';
+
+
 
 import accountcircle from "../../assets/images/account_circle.svg";
 import workplanSvg from "../../assets/images/workplan.svg";
@@ -251,6 +255,11 @@ const SideBar = () => {
       Notifications
     </Tooltip>
   )
+  const InteractiveMapTooltip = (props) => (
+    <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
+      Interactive Map Filter
+    </Tooltip>
+  )
   return (
     <>
       <ConfrimModal
@@ -272,6 +281,8 @@ const SideBar = () => {
             path.includes("dashboard") ||
               path.includes("reports") ||
               path.includes("workplan") ||
+              path.includes("newWorkplan") ||
+              path.includes("interactivemap") ||
               path.includes("notifications")
               ? "1100"
               : "",
@@ -457,6 +468,52 @@ const SideBar = () => {
                                   location.pathname.includes("workplan")
                                     ? workplanSvg
                                     : inactiveWorkplanSvg
+                                }
+                                alt=""
+                              />
+                            </Nav.Link>
+                          </OverlayTrigger>
+                          <OverlayTrigger
+                            placement="right"
+                            delay={{ show: 250, hide: 400 }}
+                            overlay={WorkplanTooltip}
+                          >
+                            <Nav.Link
+                              onClick={() => navigate("/newWorkplan")}
+                              className={
+                                location.pathname.includes("newWorkplan")
+                                  ? "active"
+                                  : ""
+                              }
+                            >
+                              <img
+                                src={
+                                  location.pathname.includes("newWorkplan")
+                                    ? workplanSvg
+                                    : inactiveWorkplanSvg
+                                }
+                                alt=""
+                              />
+                            </Nav.Link>
+                          </OverlayTrigger>
+                          <OverlayTrigger
+                            placement="right"
+                            delay={{ show: 250, hide: 400 }}
+                            overlay={InteractiveMapTooltip}
+                          >
+                            <Nav.Link
+                              onClick={() => navigate("/interactivemap")}
+                              className={
+                                location.pathname.includes("interactivemap")
+                                  ? "active"
+                                  : ""
+                              }
+                            >
+                              <img
+                                src={
+                                  location.pathname.includes("interactivemap")
+                                    ? interactiveMapSvg
+                                    : interactiveMapInactiveSvg
                                 }
                                 alt=""
                               />
