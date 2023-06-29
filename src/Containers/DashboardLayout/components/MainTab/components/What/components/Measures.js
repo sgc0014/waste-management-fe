@@ -65,29 +65,30 @@ const MeasuresComponent = ({
     stateDashboardType === "truck"
       ? filterBy
       : stateDashboardType === "input3"
-      ? input3FilterBy
-      : containerFilterBy;
+        ? input3FilterBy
+        : containerFilterBy;
   return (
     <Box maxHeight={"320px"} overflow={"auto"} pr={"12px"}>
       <Box>
-       
-        {  filterByList?.map((filter) => (
-            <AltListItem
-              selected={stateGroupBy}
-              value={filter}
-              handleAddFilterType={handleAddFilterType}
-            />
-          )
+
+        {filterByList?.map((filter) => (
+          <AltListItem
+            selected={stateGroupBy}
+            value={filter}
+            handleAddFilterType={handleAddFilterType}
+          />
+        )
         )}
       </Box>
 
-      {stateDashboardType === "truck" && (
-        <Box display={"flex"} flexDirection={"column"}>
-          {measureOptions.map((option) => (
+      {
+        (stateDashboardType === 'truck' || stateDashboardType === 'input3') &&
+        <Box display={'flex'} flexDirection={'column'}>
+          {measureOptions.map(option => (
             <ListItem {...option} />
           ))}
         </Box>
-      )}
+      }
       <ResetButton handleReset={handleReset} />
     </Box>
   );
