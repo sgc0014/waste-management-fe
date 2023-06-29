@@ -192,7 +192,7 @@ function WorkpanReportList({ setWorkplanMode }) {
             display: "flex",
             gap: "5px",
             alignItems: "center",
-            justifyContent: "flex-start",
+            justifyContent: "space-between",
           }}
         >
           <Typography>Workplan List</Typography>
@@ -263,15 +263,14 @@ function WorkpanReportList({ setWorkplanMode }) {
             alignItems={"center"}
             justifyContent={"flex-start"}
           >
-            <Box sx={{marginRight:'5px'}}>
+            <Box sx={{ marginRight: "5px", maxWidth: "250px" }}>
               <FilterCalendar />
             </Box>
-            <Box>
+            <Box style={{ maxWidth: "200px" }}>
               <LocalizationProvider dateAdapter={AdapterMoment}>
                 <DatePicker
                   // label={translate("Select date")}
                   value={dateFrom}
-         
                   onChange={(newValue) => {
                     dispatch(
                       setAllFilter({
@@ -284,7 +283,9 @@ function WorkpanReportList({ setWorkplanMode }) {
                     );
                     dispatch(filterStart());
                   }}
-                  renderInput={(params) => <TextField {...params} size="small" />}
+                  renderInput={(params) => (
+                    <TextField {...params} size="small" />
+                  )}
                   disableFuture
                 />
               </LocalizationProvider>
