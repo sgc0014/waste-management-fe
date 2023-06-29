@@ -187,13 +187,12 @@ function WorkpanReportList({ setWorkplanMode }) {
   };
 
   const getActive = (item) => {
-    console.log("item", item)
     if (item?.IS_ACTIVE === "driver") {
       return item?.DRIVER && item?.DRIVER?.first_name
         ? `${item?.DRIVER?.first_name} ${item?.DRIVER?.last_name}`
         : translate("No active driver/vehicle");
     }
-    return item?.VEHICLE && !!item?.VEHICLE.length
+    return item?.VEHICLE && item?.VEHICLE?.licence_plate
       ? `${item?.VEHICLE?.licence_plate}`
       : translate("No active driver/vehicle");
   };
