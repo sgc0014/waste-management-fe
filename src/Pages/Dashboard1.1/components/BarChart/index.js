@@ -24,6 +24,7 @@ import FusionTheme from 'fusioncharts/themes/fusioncharts.theme.fusion';
 import { useDispatch, useSelector } from 'react-redux';
 import { filterStart, onClickChart, setFilter } from '../../../../Redux/Action/filterAction';
 import FilterMenu from './FilterMenu';
+import { translate } from '@/helpers/common';
 
 // Resolves charts dependancy
 ReactFC.fcRoot(FusionCharts, Bar2D, FusionTheme);
@@ -120,7 +121,7 @@ export default function CardOverview({
             <Select
               size="small"
               displayEmpty
-              value={averageOption}
+              value={translate(averageOption)}
               onChange={handleAverageChange}
               inputProps={{ MenuProps: { disableScrollLock: true } }}
               input={<OutlinedInput />}
@@ -136,13 +137,13 @@ export default function CardOverview({
               <MenuItem disabled value="">
                 <em>Placeholder</em>
               </MenuItem>
-              {options.map((optionName) => (
+              {options.map((data) => (
                 <MenuItem
-                  key={optionName}
-                  value={optionName}
-                  style={getStyles(optionName, personName, theme)}
+                  key={data?.label}
+                  value={(data?.value)}
+                  style={getStyles(data?.label, personName, theme)}
                 >
-                  {optionName}
+                  {data?.label}
                 </MenuItem>
               ))}
             </Select>
