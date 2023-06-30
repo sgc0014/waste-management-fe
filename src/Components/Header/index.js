@@ -172,6 +172,11 @@ const Header = () => {
       Simple tooltip
     </Tooltip>
   );
+
+  const {
+    totalCount,
+
+  } = useSelector((state) => state.containerReducer);
   return (
     <>
       <div className="dashboard-top-header">
@@ -201,28 +206,28 @@ const Header = () => {
 
               <ul className="header-pagination">
                 {window.location.pathname != "/myprofile" &&
-                window.location.pathname != "/generalSettings" ? (
+                  window.location.pathname != "/generalSettings" ? (
                   <>
                     {placesType !== "Dashboard" && placesType !== "Reports" && (
                       <li>
                         <Nav.Link>
                           {ObjectsArray.indexOf(placesType) !== -1 ||
-                          CitiesArray.indexOf(placesType) !== -1
+                            CitiesArray.indexOf(placesType) !== -1
                             ? translate("Objects_&_Fields_Properties")
                             : UsersArray.indexOf(placesType) !== -1
-                            ? translate("Users_Management")
-                            : AdminDashArray.indexOf(placesType) !== -1
-                            ? translate("Admin_Dashboard")
-                            : translate("Fleet_&_Customers_Management")}
+                              ? translate("Users_Management")
+                              : AdminDashArray.indexOf(placesType) !== -1
+                                ? translate("Admin_Dashboard")
+                                : translate("Fleet_&_Customers_Management")}
                         </Nav.Link>
                       </li>
                     )}
                     {CitiesArray.indexOf(placesType) === -1 &&
-                    ObjectsArray.indexOf(placesType) === -1 &&
-                    UsersArray.indexOf(placesType) === -1 &&
-                    AdminDashArray.indexOf(placesType) === -1 &&
-                    placesType !== "Dashboard" &&
-                    placesType !== "Reports" ? (
+                      ObjectsArray.indexOf(placesType) === -1 &&
+                      UsersArray.indexOf(placesType) === -1 &&
+                      AdminDashArray.indexOf(placesType) === -1 &&
+                      placesType !== "Dashboard" &&
+                      placesType !== "Reports" ? (
                       <>
                         <li>/</li>
                         <li>
@@ -230,16 +235,16 @@ const Header = () => {
                             {PlacesArray.indexOf(placesType) !== -1
                               ? translate("Places")
                               : CustomersArray.indexOf(placesType) !== -1
-                              ? translate("Customers")
-                              : FleetsArray.indexOf(placesType) !== -1
-                              ? translate("Fleet")
-                              : ObjectsArray.indexOf(placesType) !== -1
-                              ? translate("Objects")
-                              : CitiesArray.indexOf(placesType) !== -1
-                              ? translate("Cities")
-                              : containersArray.indexOf(placesType) !== -1
-                              ? translate("Containers")
-                              : ""}
+                                ? translate("Customers")
+                                : FleetsArray.indexOf(placesType) !== -1
+                                  ? translate("Fleet")
+                                  : ObjectsArray.indexOf(placesType) !== -1
+                                    ? translate("Objects")
+                                    : CitiesArray.indexOf(placesType) !== -1
+                                      ? translate("Cities")
+                                      : containersArray.indexOf(placesType) !== -1
+                                        ? translate("Containers")
+                                        : ""}
                           </Nav.Link>
                         </li>
                       </>
@@ -262,19 +267,20 @@ const Header = () => {
                       window.location.pathname === "/container" ||
                       window.location.pathname === "/containerGroup") &&
                       translate("List")}
+                    {window.location.pathname === "/container" && !!totalCount ? ` (${totalCount})` : ''}
                   </Nav.Link>
                 </li>
               </ul>
             </div>
           </div>
           {window.location.pathname !== "/dashboard" &&
-          window.location.pathname !== "/users" &&
-          window.location.pathname !== "/roles" &&
-          window.location.pathname !== "/cities" &&
-          window.location.pathname !== "/container" &&
-          window.location.pathname !== "/containerType" &&
-          window.location.pathname !== "/containerGroup" &&
-          FirstheaderButton?.title ? (
+            window.location.pathname !== "/users" &&
+            window.location.pathname !== "/roles" &&
+            window.location.pathname !== "/cities" &&
+            window.location.pathname !== "/container" &&
+            window.location.pathname !== "/containerType" &&
+            window.location.pathname !== "/containerGroup" &&
+            FirstheaderButton?.title ? (
             <div className="view-zones">
               <Nav.Link onClick={() => navigate(FirstheaderButton?.url)}>
                 <Button className="btn view-header-btn">
