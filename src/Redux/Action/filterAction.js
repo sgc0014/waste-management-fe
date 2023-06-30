@@ -374,6 +374,9 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     }
     if (userFilterData?.data?.liscense_plate) {
       vechiles = userFilterData?.data?.liscense_plate;
+      if (inputVechiles && !!inputVechiles.length) {
+        vechiles = vechiles.filter(el => !inputVechiles.includes(el))
+      }
     }
 
     if (userFilterData?.data?.location_output) {
