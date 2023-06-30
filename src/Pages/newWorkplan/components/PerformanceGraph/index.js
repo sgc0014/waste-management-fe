@@ -1,4 +1,4 @@
-import { Grid, Card, Box, Typography, styled } from "@mui/material";
+import { Grid, Card, Box, Typography, styled, Button } from "@mui/material";
 
 import React from "react";
 import { FilterAlt } from "@mui/icons-material";
@@ -19,6 +19,8 @@ import {
 import Switch from "@mui/material/Switch";
 import { Popover, IconButton } from "@mui/material";
 import truck1Svg from "../../../../assets/images/truck1Svg.svg";
+import Checkbox from "@mui/material/Checkbox";
+import FormControlLabel from "@mui/material/FormControlLabel";
 
 const StyledSwitch = styled(Switch)(({ checked, theme }) => ({
   "&  .MuiSwitch-thumb": {
@@ -96,6 +98,7 @@ export const PerformanceGraph = () => {
 
   const [lineGrEl, setAnchorlineGrEl] = React.useState(null);
   const [pieGrEl, setAnchorpieGrEl] = React.useState(null);
+  const [performanceBy, setPerformanceBy] = React.useState("vehicle");
   const lineOpen = Boolean(lineGrEl);
   const pieOpen = Boolean(pieGrEl);
 
@@ -111,6 +114,7 @@ export const PerformanceGraph = () => {
   const handlePieClose = () => {
     setAnchorpieGrEl(null);
   };
+
   return (
     <Grid container spacing={4}>
       {/* Pie chart */}
@@ -151,7 +155,7 @@ export const PerformanceGraph = () => {
                   borderRadius: "6px",
                   marginTop: "6px",
                   padding: "24px 2px 2px 19px",
-                  width: "209px",
+                  width: "250px",
                 },
               }}
             >
@@ -160,9 +164,129 @@ export const PerformanceGraph = () => {
                   display={"flex"}
                   gap={"10px"}
                   alignItems={"center"}
-                  p={"5px 19px 10px 0"}
+                  p={"5px 9px 10px 0"}
                 ></Box>
-                Popover pie content here
+                <Box
+                  sx={{ display: "flex", alignItems: "center", gap: "1.5rem" }}
+                >
+                  <Typography
+                    onClick={() => setPerformanceBy("vehicle")}
+                    sx={{
+                      color: performanceBy === "vehicle" ? "#000" : "#AEAEB1",
+                      cursor: "pointer",
+                    }}
+                  >
+                    Vehicle (5)
+                  </Typography>
+                  <Typography
+                    onClick={() => setPerformanceBy("driver")}
+                    sx={{
+                      color: performanceBy === "driver" ? "#000" : "#AEAEB1",
+                      cursor: "pointer",
+                    }}
+                  >
+                    Drivers (14)
+                  </Typography>
+                </Box>
+                {/* options list  for vehicle and driver */}
+                {performanceBy === "vehicle" ? (
+                  <Box
+                    sx={{
+                      marginTop: "1rem",
+                      display: "flex",
+                      flexDirection: "column",
+                    }}
+                  >
+                    <FormControlLabel
+                      control={
+                        <Checkbox defaultChecked color="success" size="small" />
+                      }
+                      label={
+                        <Typography sx={{ fontSize: "12px" }}>
+                          Vehicle 1
+                        </Typography>
+                      }
+                    />
+                    <FormControlLabel
+                      control={
+                        <Checkbox defaultChecked color="success" size="small" />
+                      }
+                      label={
+                        <Typography sx={{ fontSize: "12px" }}>
+                          Vehicle 1
+                        </Typography>
+                      }
+                    />
+                    <FormControlLabel
+                      control={
+                        <Checkbox defaultChecked color="success" size="small" />
+                      }
+                      label={
+                        <Typography sx={{ fontSize: "12px" }}>
+                          Vehicle 1
+                        </Typography>
+                      }
+                    />
+                  </Box>
+                ) : performanceBy === "driver" ? (
+                  <Box
+                    sx={{
+                      marginTop: "1rem",
+                      display: "flex",
+                      flexDirection: "column",
+                    }}
+                  >
+                    <FormControlLabel
+                      control={
+                        <Checkbox defaultChecked color="success" size="small" />
+                      }
+                      label={
+                        <Typography sx={{ fontSize: "12px" }}>
+                          Driver 1
+                        </Typography>
+                      }
+                    />
+                    <FormControlLabel
+                      control={
+                        <Checkbox defaultChecked color="success" size="small" />
+                      }
+                      label={
+                        <Typography sx={{ fontSize: "12px" }}>
+                          Driver 1
+                        </Typography>
+                      }
+                    />
+                    <FormControlLabel
+                      control={
+                        <Checkbox defaultChecked color="success" size="small" />
+                      }
+                      label={
+                        <Typography sx={{ fontSize: "12px" }}>
+                          Driver 1
+                        </Typography>
+                      }
+                    />
+                  </Box>
+                ) : (
+                  ""
+                )}
+
+                <Button
+                  varient="contained"
+                  sx={{
+                    padding: ".6rem 1.3rem",
+                    color: "#fff",
+                    backgroundColor: "#2CB2FD",
+                    borderRadius: ".7rem",
+                    margin: "1rem 0",
+                    "&:hover": {
+                      color: "#fff",
+                      backgroundColor: "#28a0e4",
+                    },
+                  }}
+                >
+                  Show
+                </Button>
               </Box>
             </Popover>
           </Box>{" "}

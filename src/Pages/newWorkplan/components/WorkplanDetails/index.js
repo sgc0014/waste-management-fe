@@ -286,11 +286,11 @@ const InfoRow1 = ({ type = "success" }) => {
           <Typography color="grey11.main" fontSize={"13px"} fontWeight={"300"}>
             Performance
           </Typography>
-          <Box display={"flex"} alignItems={"center"}>
+          <Box>
             <Typography fontWeight={"600"} fontSize={"14px"}>
               80
             </Typography>
-            <Box sx={{ color: "#FFC530" }}>
+            <Box sx={{ flex: "0 0 auto" }}>
               <LinearProgress
                 color={"success"}
                 sx={{ height: "12px", borderRadius: "12px" }}
@@ -387,7 +387,7 @@ const InfoRow = ({ type = "success" }) => {
           <Typography color="grey11.main" fontSize={"13px"} fontWeight={"300"}>
             Performance
           </Typography>
-          <Box display={"flex"} alignItems={"center"}>
+          <Box>
             <Typography fontWeight={"600"} fontSize={"14px"}>
               80
             </Typography>
