@@ -250,7 +250,7 @@ function DestinationFilter({
 
   console.log("favoriteMode===>", favoriteMode, selectedWorkplan);
   return (
-    <Grid container spacing={1}>
+    <Grid container spacing={1} >
       {selectedWorkplan ? (
         <Fragment>
           <EditWorkplan
@@ -275,6 +275,7 @@ function DestinationFilter({
             sx={{
               borderRight: "1px solid #EBEBEB",
               paddingRight: "15px",
+               
             }}
           >
             <FavoriteSection
