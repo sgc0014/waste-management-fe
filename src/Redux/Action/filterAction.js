@@ -1815,7 +1815,7 @@ export const filterReport =
                 order,
                 sort,
                 cid: authState?.AuthData?.user_id ?? undefined,
-                columns_headers: ["LIFT_ID", "LICENSE_PLATE_ID", "EVENT_START", "EVENT_END", "CITY", "ZONE", "TOTAL_BINS"
+                columns_headers: ["LIFT_ID", "PLATE_ID", "EVENT_START", "SERIAL", "EVENT_END", "CITY", "ZONE", "TOTAL_BINS"
                 ]
               });
             } catch (error) {

@@ -28,11 +28,19 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
   const [rowsPerPage, setRowsPerPage] = React.useState(10);
   const [headCells, setHeadCells] = React.useState([
     {
-      id: "EVENT_ID",
+      id:
+        dashboardType === "input3"
+          ?
+          "LIFT_ID" :
+          "EVENT_ID",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate("EVENT_ID"),
+      label:
+        dashboardType === "input3"
+          ?
+          translate("LIFT_ID") :
+          translate("EVENT_ID"),
       visible: true,
       sortKey: "LIFT_ID",
     },
@@ -52,9 +60,9 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
       sortable: true,
       label: translate("CONTAINER_SERIAL"),
       visible:
-      dashboardType === "input3"
-      ? true :false
-        ,
+        dashboardType === "input3"
+          ? true : false
+      ,
       sortKey: "SERIAL",
     },
     {
@@ -117,15 +125,21 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
     // }
   ]);
 
-  console.log("MAIN REPORTS ROW==>>", reportsData);
 
   const keyValues = !isEmpty(reportsData?.data)
     ? Object.keys(reportsData?.data) ?? []
     : [];
   const rows =
-    keyValues.length > 0
-      ? keyValues.map((key) => reportsData?.data[key][0]) ?? []
-      : [];
+    dashboardType === 'input3'
+      ?
+      reportsData?.data
+      :
+      (keyValues.length > 0
+        ? keyValues.map((key) => reportsData?.data[key][0]) ?? []
+        : []);
+
+  console.log("MAIN REPORTS ROW==>>", reportsData);
+
 
   const authState = useSelector((state) => state.authReducer);
 
@@ -225,13 +239,14 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
             page={page}
           />
           <TableBody>
+            {console.log('rows', rows)}
             {rows.map((row, index) => {
               return (
                 <TreeTable
-                  key={row["EVENT_ID"]}
+                  key={dashboardType === 'input3' ? row["LIFT_ID"] : row["EVENT_ID"]}
                   row={row}
                   onClick={handleClick}
-                  isItemSelected={isSelected(row["EVENT_ID"])}
+                  isItemSelected={isSelected(dashboardType === 'input3' ? row["LIFT_ID"] : row["LIFT_ID"])}
                   labelId={`enhanced-table-checkbox-${index}`}
                   headCells={headCells}
                   reportsData={reportsData?.data}
