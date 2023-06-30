@@ -6,6 +6,7 @@ import {
   IconButton,
   Typography,
   styled,
+  useMediaQuery,
 } from "@mui/material";
 import moment from "moment";
 import momentTz from "moment-timezone";
@@ -659,8 +660,10 @@ export const Where = () => {
       );
     }
   };
+  const matches = useMediaQuery('(min-width:1300px)');
+
   return (
-    <Box p={"20px"}>
+    <Box p={matches ? "20px" : '10px'}>
       <Box>
         <CustomAccordion
           value={"where"}
@@ -743,8 +746,11 @@ export const When = () => {
     period,
     day_week_month,
   } = useSelector((state) => state.workplanReducer);
+  const matches = useMediaQuery('(min-width:1300px)');
+
   return (
-    <Box p={"20px"}>
+    <Box p={matches ? "20px" : '10px'}>
+
       <Box>
         <CustomAccordion
           value={"when"}
@@ -922,8 +928,11 @@ export const What = () => {
     );
   };
 
+  const matches = useMediaQuery('(min-width:1300px)');
+
   return (
-    <Box p={"20px"}>
+    <Box p={matches ? "20px" : '10px'}>
+
       <Box>
         <CustomAccordion
           value={"what"}
