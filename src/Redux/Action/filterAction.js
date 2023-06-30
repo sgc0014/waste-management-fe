@@ -1732,6 +1732,7 @@ export const filterReport =
                 "GPS_LOCATION",
                 "TOTAL_BINS",
                 "SERIAL_URL",
+                "SERIAL",
 
               ],
             });

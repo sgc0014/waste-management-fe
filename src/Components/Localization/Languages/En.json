@@ -901,7 +901,9 @@
   "Gross":"Gross",
   "Update time":"update time",
   "Update at":"Update at",
-  "Truck Weight List":"Truck Weight List"
+  "Truck Weight List":"Truck Weight List",
+  "CONTAINER_SERIAL":"Container Serial"
+
 
 
 }
