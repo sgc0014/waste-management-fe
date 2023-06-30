@@ -435,6 +435,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     zones,
     destinations,
     vechiles,
+    inputVechiles,
     selectedDate,
     selectedCity,
     selectedZone,
@@ -553,9 +554,16 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
       : undefined;
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
-    : !!vechiles.length
-      ? vechiles.reduce((f, s) => `${f}','${s}`)
-      : undefined;
+    :
+    dashboardType === 'truck'
+      ?
+      (!!vechiles.length
+        ? vechiles.reduce((f, s) => `${f}','${s}`)
+        : undefined)
+      :
+      (!!inputVechiles.length
+        ? inputVechiles.reduce((f, s) => `${f}','${s}`)
+        : undefined);
   const finalMeasure = !!selectedMeasures.length
     ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
     : undefined;
