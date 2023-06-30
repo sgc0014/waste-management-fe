@@ -56,7 +56,7 @@ export default function VehicleList({ setZoom }) {
     <div>
       <Box p={"10px"} mb={"10px"}>
         <Typography fontSize={"14px"}>
-          {translate("Containers List")}
+          {translate("Containers List")} {`(${total})`}
         </Typography>
       </Box>
       <Divider />
@@ -109,9 +109,9 @@ export const VehicleCollapse = ({
   const filteredData = data.filter((el) =>
     !!search.length
       ? el?.deviceName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-        el?.name?.toLowerCase()?.includes(search?.toLowerCase()) ||
-        el?.container_id?.toLowerCase()?.includes(search?.toLowerCase()) ||
-        el?.sensor_id?.toLowerCase()?.includes(search?.toLowerCase())
+      el?.name?.toLowerCase()?.includes(search?.toLowerCase()) ||
+      el?.container_id?.toLowerCase()?.includes(search?.toLowerCase()) ||
+      el?.sensor_id?.toLowerCase()?.includes(search?.toLowerCase())
       : true
   );
   const handleClickContainer = (data) => {
