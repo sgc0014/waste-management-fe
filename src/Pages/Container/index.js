@@ -30,6 +30,7 @@ import {
   ALL_CONTAINER_USER,
   Add_CONTAINER,
   DELETE_SINGLE_CONTAINER_SUCCESS,
+  GET_ALL_CONTAINER_COUNT_SUCCESS,
   GET_ALL_CONTAINER_SUCCESS,
   GET_ALL_CONTAINER_TYPE_SUCCESS,
   GET_ALL_OPERATIONAL_STATUS_SUCCESS,
@@ -152,12 +153,20 @@ const ContainerList = () => {
                 ? newContainerData
                 : response?.data?.results,
             });
+            dispatch({
+              type: GET_ALL_CONTAINER_COUNT_SUCCESS,
+              payload: response?.data?.total,
+            });
             setTotalLengthContainer(response?.data?.total);
           })
           .catch((error) => {
             dispatch({
               type: GET_ALL_CONTAINER_SUCCESS,
               payload: response?.data?.results,
+            });
+            dispatch({
+              type: GET_ALL_CONTAINER_COUNT_SUCCESS,
+              payload: 0,
             });
           });
       })
@@ -439,13 +448,17 @@ const ContainerList = () => {
               }
               return el;
             });
-            console.log("all containers r normal====>", response?.data?.results);
+            console.log("all containers r normal====>", response?.data?.results, response?.data);
             console.log("all containers  r all normal====>", newContainerData);
             dispatch({
               type: GET_ALL_CONTAINER_SUCCESS,
               payload: isArray(newContainerData)
                 ? newContainerData
                 : response?.data?.results,
+            });
+            dispatch({
+              type: GET_ALL_CONTAINER_COUNT_SUCCESS,
+              payload: response?.data?.total,
             });
             setFilterContainerDialogShow(false);
             setTotalLengthContainer(response?.data?.total);
@@ -455,6 +468,10 @@ const ContainerList = () => {
             dispatch({
               type: GET_ALL_CONTAINER_SUCCESS,
               payload: response?.data?.results,
+            });
+            dispatch({
+              type: GET_ALL_CONTAINER_COUNT_SUCCESS,
+              payload: response?.data?.total,
             });
           });
 
