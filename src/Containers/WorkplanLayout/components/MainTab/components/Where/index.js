@@ -2,7 +2,8 @@ import {
   Button,
   Typography as MuiTypography,
   Paper,
-  styled
+  styled,
+  useMediaQuery
 } from '@mui/material';
 import { Box } from '@mui/system';
 import clsx from 'clsx';
@@ -167,6 +168,8 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
 
   }
 
+  const matches = useMediaQuery('(min-width:1300px)');
+
   return (
     <div ref={anchorRef}>
       <Box>
@@ -220,7 +223,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
             p={'22px 24px'}
             sx={{ borderRadius: '30px' }}
             boxShadow={'0px 4px 6px rgba(0, 0, 0, 0.08)'}
-            width={((selectedWorkplan) || newWorkplanMode) ? '92vw' : '577px'}
+            width={((selectedWorkplan) || newWorkplanMode) ? matches ? '92vw' : '100vw' : '577px'}
             margin={'0 auto'}
 
           >

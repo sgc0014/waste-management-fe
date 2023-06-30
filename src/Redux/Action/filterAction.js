@@ -374,6 +374,9 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     }
     if (userFilterData?.data?.liscense_plate) {
       vechiles = userFilterData?.data?.liscense_plate;
+      if (inputVechiles && !!inputVechiles.length) {
+        vechiles = vechiles.filter(el => !inputVechiles.includes(el))
+      }
     }
 
     if (userFilterData?.data?.location_output) {
@@ -1732,6 +1735,7 @@ export const filterReport =
                 "GPS_LOCATION",
                 "TOTAL_BINS",
                 "SERIAL_URL",
+                "SERIAL",
 
               ],
             });
@@ -2275,7 +2279,7 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
       totalVechile: getDataFromQuery("totalVechile", false, true),
       vechilePerformance: getDataFromQuery("vechilePerformance", false, true),
       totalLifts: getDataFromQuery("totalLifts", false, true),
-      totalBinstotalLifts: getDataFromQuery("totalBins", false, true),
+      totalBins: getDataFromQuery("totalBins", false, true),
       average: getDataFromQuery("average", false, true),
       totalSerial: getDataFromQuery("totalSerial", false, true),
     },
@@ -2312,6 +2316,7 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
   let filteredNullValues = Object.fromEntries(
     Object.entries(queryParams).filter(([_, v]) => v != null)
   );
+  console.log('filteredNullValues', filteredNullValues)
   dispatch(setAllFilter(filteredNullValues));
 
   dispatch(setFavorite(favorite?.id));
