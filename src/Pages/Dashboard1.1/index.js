@@ -1,7 +1,7 @@
 import { Box } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import _ from "lodash";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import CardOverview from "../../Components/ChartOverview";
 import ContainerChartOverview from "../../Components/ContainerChartOverview";
@@ -13,8 +13,6 @@ import BarChart from "./components/BarChart";
 import MapBox from "./components/Mapbox";
 
 function AverageChart(props) {
-  const [currentValue, setCurrentValue] = useState("Average_Bin");
-
   const { averageBin, averageLift, name } = props;
   const chartSource = {
     chart: {
@@ -24,8 +22,36 @@ function AverageChart(props) {
       color: "red",
     },
   };
+  const { dashboardType } = useSelector((state) => state.filterReducer);
 
-  const final = currentValue === "Average Bin" ? averageBin : averageLift;
+  const [currentValue, setCurrentValue] = useState(
+    dashboardType === "input3" ? "Average Container" : "Average Bin"
+  );
+
+  useEffect(() => {
+    setCurrentValue(
+      dashboardType === "input3" ? "Average Container" : "Average Bin"
+    );
+  }, [dashboardType]);
+
+  const final =
+    currentValue === "Average Bin" || currentValue === "Average Container"
+      ? averageBin
+      : averageLift;
+
+  const avgOptions = [
+    {
+      label:
+        dashboardType === "input3"
+          ? translate("Average Container")
+          : translate("Average Bin"),
+      value: dashboardType === "input3" ? "Average Container" : "Average Bin",
+    },
+    {
+      label: translate("Average Lift"),
+      value: "Average Lift",
+    },
+  ];
   return (
     <BarChart
       title={translate("Avg")}
@@ -35,15 +61,14 @@ function AverageChart(props) {
       data={_.chain(final).orderBy("value", "desc").value()}
       currentValue={translate(currentValue)}
       setCurrentValue={setCurrentValue}
-      options={[translate("Average Bin"), translate("Average Lift")]}
+      options={avgOptions}
       filterByType={true}
       name={name}
     />
   );
 }
 function VechileChart(props) {
-  const [currentValue, setCurrentValue] = useState("Bins");
-
+  const { dashboardType } = useSelector((state) => state.filterReducer);
   const {
     vechileBin,
     vechileLift,
@@ -59,13 +84,51 @@ function VechileChart(props) {
     },
   };
 
-  const final = currentValue?.includes("Bins")
-    ? vechileBin
-    : currentValue?.includes("Lift")
-    ? vechileLift
-    : currentValue.includes("Hours")
-    ? vechileWorkingHours
-    : vechileWorkingDays;
+  const [currentValue, setCurrentValue] = useState(
+    dashboardType === "input3"
+      ? translate("Containers Collected")
+      : translate("Bins Collected")
+  );
+
+  useEffect(() => {
+    setCurrentValue(
+      dashboardType === "input3"
+        ? translate("Containers Collected")
+        : translate("Bins Collected")
+    );
+  }, [dashboardType]);
+
+  const final =
+    currentValue?.includes("Bins") || currentValue?.includes("Containers")
+      ? vechileBin
+      : currentValue?.includes("Lift")
+      ? vechileLift
+      : currentValue.includes("Hours")
+      ? vechileWorkingHours
+      : vechileWorkingDays;
+
+  const vechileOptions = [
+    {
+      label:
+        dashboardType === "input3"
+          ? translate("Containers Collected")
+          : translate("Bins Collected"),
+      value:
+        dashboardType === "input3" ? "Containers Collected" : "Bins Collected",
+    },
+    {
+      label: translate("Lift Completed"),
+      value: "Lift Completed",
+    },
+    {
+      label: translate("Working Days"),
+      value: "Working Days",
+    },
+    {
+      label: translate("Working Hours"),
+      value: "Working Hours",
+    },
+  ];
   return (
     <BarChart
       title={translate("Vehicle Performance")}
@@ -73,14 +136,9 @@ function VechileChart(props) {
       filter="Last Week"
       chartConfig={chartSource.chart}
       data={_.chain(final).orderBy("value", "desc").value()}
-      currentValue={translate(currentValue)}
+      currentValue={currentValue}
       setCurrentValue={setCurrentValue}
-      options={[
-        translate("Bins Collected"),
-        translate("Lift Completed"),
-        translate("Working Days"),
-        translate("Working Hours"),
-      ]}
+      options={vechileOptions}
       dateFilter
       name={name}
     />
@@ -99,6 +157,17 @@ function TotalChart(props) {
   };
 
   const final = liftData;
+
+  const vechileOptions = [
+    {
+      label: translate("Active"),
+      value: "Active",
+    },
+    {
+      label: translate("InActive"),
+      value: "InActive",
+    },
+  ];
   return (
     <BarChart
       title={translate("Total Vehicle")}
@@ -108,7 +177,7 @@ function TotalChart(props) {
       data={_.chain(final).orderBy("VALUE", "desc").value()}
       currentValue={translate(currentValue)}
       setCurrentValue={setCurrentValue}
-      options={[translate("Active"), translate("InActive")]}
+      options={vechileOptions}
       name={name}
     />
   );
@@ -240,8 +309,8 @@ function Dashboard() {
       serialData.map((el) => {
         return { ...el, color: "#f8bd19" };
       }),
-    average:  null,
-    current:  null,
+    average: null,
+    current: null,
   };
   const positionSource = {
     chart: {
@@ -548,9 +617,7 @@ function Dashboard() {
     ? "selectedVechile"
     : group_by?.name.toLowerCase().includes("city")
     ? "selectedCity"
-    : 
-    
-    "selectedZone";
+    : "selectedZone";
   return (
     <div>
       <LayoutContainer>
@@ -768,7 +835,7 @@ function Dashboard() {
               {totalBins && (
                 <Grid item xs={6} md={3}>
                   <CardOverview
-                    title={translate("Total Bin")}
+                    title={translate("Total Containers")}
                     total={
                       _.chain(binData)
                         .filter((item) => !_.isNil(item["VALUE"]))
@@ -791,8 +858,8 @@ function Dashboard() {
                   />
                 </Grid>
               )}
-          {/* Serial lifts */}
-          {totalSerial && (
+              {/* Serial lifts */}
+              {totalSerial && (
                 <Grid item xs={6} md={3}>
                   <CardOverview
                     title={translate("Serial Distribution")}
@@ -809,7 +876,7 @@ function Dashboard() {
                     options={serialData?.map((el) => ({
                       name: el["LABEL"],
                     }))}
-                    name={'selectSerial'}
+                    name={"selectSerial"}
                     handleFilter={handleFilter}
                     filterTitle={translate("Select Serial")}
                     currentFilterStateData={[]}
@@ -823,7 +890,7 @@ function Dashboard() {
               {binColor && (
                 <Grid item xs={6} md={3}>
                   <CardOverview
-                    title={translate("Bin Color")}
+                    title={translate("Containers Color")}
                     total={
                       _.chain(colorData)
                         .filter((item) => !_.isNil(item["value"]))
