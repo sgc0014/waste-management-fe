@@ -2276,7 +2276,7 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
       totalVechile: getDataFromQuery("totalVechile", false, true),
       vechilePerformance: getDataFromQuery("vechilePerformance", false, true),
       totalLifts: getDataFromQuery("totalLifts", false, true),
-      totalBinstotalLifts: getDataFromQuery("totalBins", false, true),
+      totalBins: getDataFromQuery("totalBins", false, true),
       average: getDataFromQuery("average", false, true),
       totalSerial: getDataFromQuery("totalSerial", false, true),
     },
@@ -2313,6 +2313,7 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
   let filteredNullValues = Object.fromEntries(
     Object.entries(queryParams).filter(([_, v]) => v != null)
   );
+  console.log('filteredNullValues', filteredNullValues)
   dispatch(setAllFilter(filteredNullValues));
 
   dispatch(setFavorite(favorite?.id));
