@@ -121,7 +121,7 @@ export const PerformanceGraph = () => {
               display: "flex",
               alignItems: "center",
               justifyContent: "flex-end",
-              padding: "20px",
+              padding: " 10px 20px 0 20px",
             }}
           >
             <Typography
@@ -239,7 +239,7 @@ export const PerformanceGraph = () => {
       </Grid>
 
       {/* Line chart */}
-      <Grid sx={{ height: "330px", overflow: "scroll" }} xs={12} item>
+      <Grid sx={{ height: "356px" }} xs={12} item>
         <Card>
           <Box
             sx={{
@@ -247,7 +247,7 @@ export const PerformanceGraph = () => {
               display: "flex",
               justifyContent: "space-between",
               gap: "7px",
-              padding: "25px",
+              padding: " 10px  25px 0 25px",
             }}
           >
             <Box
@@ -330,7 +330,7 @@ export const PerformanceGraph = () => {
               display: "flex",
               justifyContent: "flex-end",
               alignItems: "center",
-              padding: "25px",
+              padding: "0 25px",
             }}
           >
             <Typography sx={{ fontSize: "12px" }}>
@@ -338,7 +338,7 @@ export const PerformanceGraph = () => {
               <span>60 Containers</span>
             </Typography>
           </Box>
-          <Box style={{ width: "100%", height: "280px" }}>
+          <Box style={{ width: "100%", height: "270px" }}>
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart
                 width={730}
@@ -391,7 +391,7 @@ export const PerformanceGraph = () => {
               gap: "10px",
               alignItems: "center",
               justifyContent: "center",
-              marginY: 3,
+              marginY: 2,
             }}
           >
             <StyledTypo active={true} checked={checked}>

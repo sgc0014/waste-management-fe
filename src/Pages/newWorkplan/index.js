@@ -27,10 +27,10 @@ function Dashboard() {
           <Grid sx={{ height: "560px", overflow: "scroll" }} xs={5} item>
             <WorkplanDetails />
           </Grid>
-          <Grid sx={{ height: "560px", overflow: "scroll" }} xs={7} item>
+          <Grid sx={{ }} xs={7} item>
             <CompareMap />
           </Grid>
-          <Grid sx={{ height: "560px", overflow: "scroll" }} xs={5} item>
+          <Grid sx={{  }} xs={5} item>
             <PerformanceGraph />
           </Grid>
         </Grid>
