@@ -556,7 +556,7 @@ function EditWorkplan({ onClose }) {
           <What />
         </Box>
       </Grid>
-      <Grid item xs={12}>
+      <Grid item xs={12} >
         {selectedWorkplan && (
           <Box
             display={"flex"}
