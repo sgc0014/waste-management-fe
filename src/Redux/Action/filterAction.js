@@ -1756,41 +1756,8 @@ export const filterReport =
           );
         }
 
-        if (type === "All" || type === "summary") {
-          summaryResponse = await axios.post(`api/input3/summary_report`, {
-            ...queryParams,
-            page: page ?? reportsData.page,
-            offset: offset ?? reportsData.limit,
-            order,
-            sort,
-            cid: authState?.AuthData?.user_id ?? undefined,
-            columns_headers: [
-              "CITY",
-              "PLATE_ID",
-              "EVENT_START",
-              "SERIAL",
-              "TOTAL_LIFTS",
-              "TOTAL_BINS",
-            ],
-          });
-          summary = {
-            count: summaryResponse.data.count,
-            data: summaryResponse.data.data,
-            page: page ?? reportsData.page,
-            limit: offset ?? reportsData.limit,
-            order,
-            sort,
-            cid: authState?.AuthData?.user_id ?? undefined,
-          };
-          dispatch(
-            filterReportSuccess({
-              summary,
-            })
-          );
-        }
-        if (type === "All" || type === "main") {
-          try {
-            mainResponse = await axios.post(`api/input3/main_report`, {
+          if (type === "All" || type === "summary") {
+            summaryResponse = await axios.post(`api/input3/summary_report`, {
               ...queryParams,
               page: page ?? reportsData.page,
               offset: offset ?? reportsData.limit,
@@ -1798,18 +1765,46 @@ export const filterReport =
               sort,
               cid: authState?.AuthData?.user_id ?? undefined,
               columns_headers: [
-                "LIFT_ID",
-                "LICENSE_PLATE_ID",
-                "EVENT_START",
-                "EVENT_END",
                 "CITY",
-                "ZONE",
+                "PLATE_ID",
+                "EVENT_START",
+                "SERIAL",
+                "TOTAL_LIFTS",
                 "TOTAL_BINS",
+
+
               ],
             });
-          } catch (error) {
-            console.log("error==>", error);
+            summary = {
+              count: summaryResponse.data.count,
+              data: summaryResponse.data.data,
+              page: page ?? reportsData.page,
+              limit: offset ?? reportsData.limit,
+              order,
+              sort,
+              cid: authState?.AuthData?.user_id ?? undefined,
+            };
+            dispatch(
+              filterReportSuccess({
+                summary,
+              })
+            );
           }
+          if (type === "All" || type === "main") {
+            try {
+              mainResponse = await axios.post(`api/input3/main_report`, {
+                ...queryParams,
+                page: page ?? reportsData.page,
+                offset: offset ?? reportsData.limit,
+                order,
+                sort,
+                cid: authState?.AuthData?.user_id ?? undefined,
+                columns_headers: ["LIFT_ID", "PLATE_ID", "EVENT_START", "SERIAL", "EVENT_END", "CITY", "ZONE", "TOTAL_BINS"
+                ]
+              });
+            } catch (error) {
+              console.log('error==>', error)
+            }
 
           main = {
             count: mainResponse?.data?.count,
