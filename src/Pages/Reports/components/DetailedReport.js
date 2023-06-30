@@ -46,6 +46,18 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       sortKey: "LIFT_ID",
     },
     {
+      id: "SERIAL",
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate("CONTAINER_SERIAL"),
+      visible:
+        dashboardType === "input3"
+          ? true : false
+      ,
+      sortKey: "SERIAL",
+    },
+    {
       id: "CITY",
       numeric: false,
       disablePadding: true,

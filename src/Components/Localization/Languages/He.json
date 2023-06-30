@@ -927,5 +927,6 @@
   "Update time": "עדכון זמן",
   "Select date": "בחר תאריך",
   "Update at": "עדכן ב",
-  "Truck Weight List": "רשימת משקל למשאית"
+  "Truck Weight List": "רשימת משקל למשאית",
+  "CONTAINER_SERIAL":"Container Serial"
 }

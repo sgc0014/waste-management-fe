@@ -72,7 +72,7 @@ const PowerComponent = ({
     <Box>
 
       <Box display={'flex'} flexDirection={'column'}>
-        {stateDashboardType !== 'truck' && <CollapseList
+        {stateDashboardType !== 'truck' && stateDashboardType !== 'input3' && <CollapseList
           displaySelectedValue
           selectedData={stateSelectedPickup}
           handleAddData={(data) => {
