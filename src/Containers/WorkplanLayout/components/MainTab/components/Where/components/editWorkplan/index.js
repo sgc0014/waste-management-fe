@@ -395,7 +395,7 @@ function EditWorkplan({
           </Box>
           {/* <Assign customPopper={{ zIndex: 1300 }} /> */}
 
-          <Box textAlign={"left"} p={"10px"} my={"1.5rem"}>
+          <Box textAlign={"left"} p={"10px"} mt={"1.8rem"}>
             <Box>
               {!!selectedCity.length && (
                 <RowData
@@ -514,7 +514,7 @@ function EditWorkplan({
                 <Execute /> */}
           </Box>
           {selectedWorkplan && (
-            <Box textAlign={"left"} p={"10px"} my={"1rem"} width={"254px"}>
+            <Box textAlign={"left"} p={"10px"} mt={"1rem"} width={"254px"}>
               <Box
                 sx={{
                   border: "1.4px solid lightgrey",
@@ -543,7 +543,12 @@ function EditWorkplan({
                 <Button
                   variant="contained"
                   color="info"
-                  sx={{ borderRadius: "15px", textTransform:'capitalize', margin:'0 auto', whiteSpace: "nowrap"}}
+                  sx={{
+                    borderRadius: "15px",
+                    textTransform: "capitalize",
+                    margin: "0 auto",
+                    whiteSpace: "nowrap",
+                  }}
                   onClick={() => {
                     setActiveTab("when");
                   }}
@@ -583,7 +588,6 @@ function EditWorkplan({
         item
         xs={3}
         sx={{
-          borderRight: "1px solid #EBEBEB",
           paddingRight: "15px",
         }}
       >
@@ -631,13 +635,11 @@ export const Where = () => {
         })
       );
     } else {
-      {
-        dispatch(
-          setWorkplanAllFilter({
-            selectedLocation: selectedData,
-          })
-        );
-      }
+      dispatch(
+        setWorkplanAllFilter({
+          selectedLocation: selectedData,
+        })
+      );
     }
   };
   const handleClickRemoveCity = (selectedData, type = "city") => {
@@ -674,7 +676,7 @@ export const Where = () => {
   const matches = useMediaQuery("(min-width:1300px)");
 
   return (
-    <Box p={matches ? "20px" : "10px"}>
+    <Box p={"10px"}>
       <Box>
         <CustomAccordion
           value={"where"}
@@ -692,8 +694,10 @@ export const Where = () => {
       </Box>
       <Box
         sx={{
-          maxHeight: "47vh",
+          maxHeight: "50vh",
           overflow: "auto",
+
+          padding: "15px",
         }}
       >
         <Box mt={"21px"}>
@@ -760,7 +764,7 @@ export const When = () => {
   const matches = useMediaQuery("(min-width:1300px)");
 
   return (
-    <Box p={matches ? "20px" : "10px"}>
+    <Box p={"10px"}>
       <Box>
         <CustomAccordion
           value={"when"}
@@ -779,8 +783,9 @@ export const When = () => {
       <Box
         mt={"20px"}
         sx={{
-          maxHeight: "47vh",
+          maxHeight: "48vh",
           overflow: "auto",
+          padding: "15px",
         }}
       >
         <Typography variant="subtitle2">
@@ -950,7 +955,7 @@ export const What = () => {
   const matches = useMediaQuery("(min-width:1300px)");
 
   return (
-    <Box p={matches ? "20px" : "10px"}>
+    <Box p={"10px"}>
       <Box>
         <CustomAccordion
           value={"what"}
@@ -970,8 +975,9 @@ export const What = () => {
       <Box
         mt={"21px"}
         sx={{
-          maxHeight: "47vh",
+          maxHeight: "50vh",
           overflow: "auto",
+          padding: "15px",
         }}
       >
         <Typography variant="subtitle2">{translate("SOURCE")}</Typography>
