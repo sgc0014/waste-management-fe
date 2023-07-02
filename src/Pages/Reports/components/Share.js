@@ -19,6 +19,7 @@ import { ToastContainer, toast } from "react-toastify";
 import { useSelector } from "react-redux";
 import { translate } from "./../../../helpers/common";
 import moment from "moment";
+import { uniq } from "lodash";
 
 const StyledTextField = styled((props) => {
   const { ...other } = props;
@@ -247,7 +248,7 @@ export default function Share({
       page: 1,
       order,
       sort,
-      columns_headers: finalHeaders,
+      columns_headers: uniq(finalHeaders),
       isHebrew: localStorage.getItem("language")
         ? localStorage.getItem("language") === "he"
           ? true
