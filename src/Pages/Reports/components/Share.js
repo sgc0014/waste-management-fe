@@ -240,7 +240,7 @@ export default function Share({
       type: "email",
       file_format: type,
       email,
-      page: 1,
+      page: page,
       order,
       sort,
       columns_headers: finalHeaders,
