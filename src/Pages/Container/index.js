@@ -507,6 +507,15 @@ const ContainerList = () => {
 
   const [headCells, setHeadCells] = React.useState([
     {
+      id: 'container_name',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("Container Name"),
+      visible: true,
+      sortKey: 'container_name'
+    },
+    {
       id: 'container_id',
       numeric: false,
       disablePadding: true,

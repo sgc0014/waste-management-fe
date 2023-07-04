@@ -2073,7 +2073,7 @@ export const favoriteDashboard =
           {
             ...body,
             ...queryParams,
-            favorite_type: filterState?.dashboardType === 'truck' ? 'dashboard' : 'input3'
+            favorite_type: filterState?.dashboardType === 'truck' ? 'container' : 'input3'
           }
         );
 
