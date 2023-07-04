@@ -448,7 +448,7 @@ export function EnhancedTableToolbar(props) {
       : allEvents3
 
   const generateDoc = async (type) => {
-    console.log('test', selected)
+    console.log('test', selected, dashboardType)
 
     setLoading(true)
     const filterQueryParams = props.filterParamsData();
@@ -487,14 +487,15 @@ export function EnhancedTableToolbar(props) {
           : '/api/export_summary_report',
         {
           ...filterQueryParams,
-          offset: allEvents ? 6000 : rowsPerPage,
+          offset: (allEvents) ? (dashboardType === "input3" ? 1000000 : 6000) : rowsPerPage,
           occurence_from: filterQueryParams?.occurence_from,
           occurence_to: filterQueryParams?.occurence_to,
           file_format: type,
-          page: page,
+          page: (allEvents) ? 1 : page,
+
           order: order,
           sort: orderBy,
-      columns_headers: uniq(finalHeaders),
+          columns_headers: uniq(finalHeaders),
 
         },
         { responseType: 'json' }

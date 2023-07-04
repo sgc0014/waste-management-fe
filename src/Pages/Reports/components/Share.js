@@ -241,7 +241,7 @@ export default function Share({
       type: "email",
       file_format: type,
       email,
-      page: reportType === "summary" ? page : 1,
+      page: (reportType === "summary" && !allEvents) ? page : 1,
       order,
       sort,
       columns_headers: uniq(finalHeaders),
