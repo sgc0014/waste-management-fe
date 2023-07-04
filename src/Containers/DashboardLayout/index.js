@@ -178,13 +178,9 @@ const LayoutContainer = ({ children }) => {
     );
 
     if (router.pathname === "/dashboard") {
-      if (vechiles.length) {
-        dispatch(filterStart());
-      }
+      dispatch(filterStart());
     } else if (router.pathname === "/reports") {
-      if (vechiles.length) {
-        dispatch(filterReport());
-      }
+      dispatch(filterReport());
     }
     handleClickAway();
   };
