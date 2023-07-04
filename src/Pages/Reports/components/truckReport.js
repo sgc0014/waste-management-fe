@@ -494,7 +494,7 @@ export function EnhancedTableToolbar(props) {
           page: page,
           order: order,
           sort: orderBy,
-          columns_headers: finalHeaders
+      columns_headers: uniq(finalHeaders),
 
         },
         { responseType: 'json' }

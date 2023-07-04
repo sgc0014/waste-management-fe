@@ -19,6 +19,7 @@ import { ToastContainer, toast } from "react-toastify";
 import { useSelector } from "react-redux";
 import { translate } from "./../../../helpers/common";
 import moment from "moment";
+import { uniq } from "lodash";
 
 const StyledTextField = styled((props) => {
   const { ...other } = props;
@@ -240,10 +241,10 @@ export default function Share({
       type: "email",
       file_format: type,
       email,
-      page: page,
+      page: reportType === "summary" ? page : 1,
       order,
       sort,
-      columns_headers: finalHeaders,
+      columns_headers: uniq(finalHeaders),
       isHebrew: localStorage.getItem("language")
         ? localStorage.getItem("language") === "he"
           ? true
@@ -267,6 +268,8 @@ export default function Share({
                 "/api/input3/main_report/download",
           {
             ...finalQuery,
+
+
           }
         )
         .then((res) => {
