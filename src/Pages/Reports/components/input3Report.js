@@ -432,11 +432,11 @@ export function EnhancedTableToolbar(props) {
           : "/api/export_summary_report",
         {
           ...filterQueryParams,
-          offset: allEvents ? 6000 : rowsPerPage,
+          offset: allEvents ? dashboardType === "input3" ? 100000 : 6000 : rowsPerPage,
           occurence_from: filterQueryParams?.occurence_from,
           occurence_to: filterQueryParams?.occurence_to,
           file_format: type,
-          page: page,
+          page: (allEvents && dashboardType === "input3") ? 1 : page,
           order: order,
           sort: orderBy,
           columns_headers: uniq(finalHeaders),
