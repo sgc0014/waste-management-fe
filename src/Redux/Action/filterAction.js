@@ -2094,7 +2094,7 @@ export const favoriteDashboard =
             is_enable: favData?.is_enable,
             schedule_type: body?.schedule_type,
             ...queryParams,
-            favorite_type: filterState?.dashboardType === 'truck' ? 'dashboard' : 'input3'
+            favorite_type: filterState?.dashboardType === 'truck' ? 'container' : 'input3'
 
           }
         );
