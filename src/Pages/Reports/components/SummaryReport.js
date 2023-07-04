@@ -111,7 +111,7 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
       sortKey: "TOTAL_BINS",
     },
     {
-      id: dashboardType === "input3" ? "SERIAL" : "TOTAL_BINS",
+      id: dashboardType === "input3" ? "SERIAL" : "POSITION_OPEN",
       numeric: true,
       disablePadding: false,
       sortable: true,
@@ -121,8 +121,20 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
           : translate("POSITION_OPEN"),
       visible:
         dashboardType === "input3"
-          ? true : false,
-      sortKey: "SERIAL",
+          ?
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes("SERIAL")
+            : true)
+          :
+          (rows && !!rows.length
+            ? Object.keys(rows[0]).includes("POSITION_OPEN")
+            : true)
+      ,
+      sortKey:
+        dashboardType === "input3" ?
+          "SERIAL"
+          : "POSITION_OPEN"
+      ,
     },
 
     {
