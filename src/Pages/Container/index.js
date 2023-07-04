@@ -111,22 +111,25 @@ const ContainerList = () => {
     setShowMultipleDeleteModal(false);
   const getAllContainerList = (
     page,
-    customerIds,
+    customerId,
     selectedContainerType,
     createdBy,
     debouncedSearch,
-    locationIds,
-    siteIds,
+    locationId,
+    siteId,
   ) => {
+    const customerIds = selectedCustomer.map((item) => item.id);
+    const locationIds = selectedLocation.map((item) => item?.id);
+    const siteIds = selectedSiteId.map((item) => item?.id);
     getAllContainers(
       page ?? currentPage,
       10,
-      customerIds,
+      customerIds.join(','),
       selectedContainerType,
       createdBy,
       debouncedSearch,
-      locationIds,
-      siteIds,
+      locationIds.join(','),
+      siteIds.join(','),
     )
       .then((response) => {
         setInitial(true);
