@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Button, Col, Container, Dropdown, Row } from "react-bootstrap";
+
 import { CustomizedButton, Header } from "../../Components/index.js";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomPagination from "../../CustomPagination.js";
@@ -62,7 +63,30 @@ import useDebounce from "../../Components/useDebounce/useDebounce.js";
 import { isArray } from "lodash";
 import Detail from "../../Components/ContainerDetail/index.js";
 import moment from "moment-timezone";
+import { Button as MuiButton, Box, FormControlLabel, Popover, Typography, styled } from "@mui/material";
+import { FilterAlt } from "@mui/icons-material";
+import { StyledCheckbox } from "@/Components/StyledCheckbox.js";
 
+
+const Typography5 = styled(Typography, {
+  shouldForwardProp: (prop) => prop !== 'active'
+})(({ theme, active }) => ({
+  fontSize: '12px',
+  fontWeight: 400,
+  lineHeight: '21.45px',
+  color: '#B5B5C3'
+}));
+
+const CheckboxLabel = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme, }) => ({
+  fontWeight: 400,
+  fontSize: '14px',
+  lineHeight: '19px',
+  color: '#7E8299',
+  textTransform: 'uppercase'
+}));
 const ContainerList = () => {
   const isExpired = !!(localStorage.getItem("is_expired") === "true");
   const dispatch = useDispatch();
@@ -486,6 +510,159 @@ const ContainerList = () => {
 
   const sensorError = (item) => (Number(item?.HEIGHT) === 99 || Number(item?.HEIGHT) === 9999) ? true : false
 
+  const [anchorEl, setAnchorEl] = React.useState(null);
+
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const open = Boolean(anchorEl);
+
+  const [headCells, setHeadCells] = React.useState([
+    {
+      id: 'container_id',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("CONTAINER_ID"),
+      visible: true,
+      sortKey: 'container_id'
+    },
+    {
+      id: 'container_type',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("TYPE"),
+      visible: true,
+      sortKey: 'container_type'
+    },
+    {
+      id: 'address',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("ADDRESS"),
+      visible: true,
+      sortKey: 'address'
+    },
+    {
+      id: 'sensor_id',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("SENSOR_ID"),
+      visible: true,
+      sortKey: 'sensor_id'
+    },
+    {
+      id: 'sim_id',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("SIM_ID"),
+      visible: true,
+      sortKey: 'sim_id'
+    },
+    {
+      id: 'site_id',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("SITE_ID"),
+      visible: true,
+      sortKey: 'site_id'
+    },
+    {
+      id: 'location',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("Location"),
+      visible: true,
+      sortKey: 'location'
+    },
+    // {
+    //   id: 'empty_alarm',
+    //   numeric: false,
+    //   disablePadding: true,
+    //   sortable: true,
+    //   label: translate("Empty_alarm"),
+    //   visible: true,
+    //   sortKey: 'empty_alarm'
+    // },
+    // {
+    //   id: 'full_alarm',
+    //   numeric: false,
+    //   disablePadding: true,
+    //   sortable: true,
+    //   label: translate("Full_alarm"),
+    //   visible: true,
+    //   sortKey: 'full_alarm'
+    // },
+    {
+      id: 'customer',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("Customer"),
+      visible: true,
+      sortKey: 'customer'
+    },
+    {
+      id: 'LAST_COLLECTION',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("LAST_COLLECTION"),
+      visible: true,
+      sortKey: 'LAST_COLLECTION'
+    },
+    {
+      id: 'status',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("status"),
+      visible: true,
+      sortKey: 'status'
+    },
+    {
+      id: 'UPDATED_AT',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("LAST_UPDATE"),
+      visible: true,
+      sortKey: 'UPDATED_AT'
+    },
+
+  ]
+  )
+
+  const handleSelect = () => {
+    setHeadCells(headCells.map(head => {
+      return {
+        ...head,
+        visible: !isAllSelected ? false : true
+      }
+    }))
+  }
+  const isAllSelected = headCells?.find(el => !el?.visible)
+
+  const hideHeader = (selected) => {
+    setHeadCells(headCells.map(head => {
+      return {
+        ...head,
+        visible: head?.id === selected?.id ? !selected?.visible : head?.visible
+      }
+    }))
+  }
+
   return (
     <LayoutContainer>
       <div className="cls dashboard-view">
@@ -495,6 +672,7 @@ const ContainerList = () => {
               <Header />
             </Col>
           </Row>
+
           <ToastContainer />
           <CSVModule
             visibility={uploadCsvVisible}
@@ -574,6 +752,70 @@ const ContainerList = () => {
                         />
                       )}
                     </div>
+                    <div className="filter-box">
+                      <Button
+                        type="button"
+                        className="btn btn-filter btn"
+                        onClick={handleClick}
+
+                      >
+
+                        Headers
+                      </Button>
+
+                    </div>
+
+                    <Popover
+                      open={open}
+                      anchorEl={anchorEl}
+                      onClose={handleClose}
+                      anchorOrigin={{
+                        vertical: 'bottom',
+                        horizontal: 'left',
+                      }}
+                      disableScrollLock={true}
+
+                      PaperProps={{
+                        sx: {
+                          boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)',
+                          borderRadius: '6px',
+                          marginTop: '6px',
+                          padding: '24px 2px 2px 19px',
+                          width: '209px'
+
+                        }
+                      }}
+                    >
+                      <Box display={'flex'} flexDirection={'column'}>
+                        <Box display={'flex'} gap={'10px'} alignItems={'center'} p={'5px 19px 10px 0'}>
+                          <MuiButton onClick={handleSelect} fullWidth >
+                            <Typography5>
+
+                              {isAllSelected ? translate('Select') : translate('Deselect')} {translate("all")}
+                            </Typography5>
+                          </MuiButton>
+
+                        </Box>
+                        {headCells?.map(head => (
+                          <FormControlLabel sx={{
+                            flexDirection: 'row-reverse',
+                            marginRight: 0,
+                            marginLeft: '0',
+                            justifyContent: 'space-between'
+
+                          }} control={<StyledCheckbox isActive={head?.visible} checked={head?.visible} onClick={() => hideHeader(head)}
+                          />}
+                            label={<CheckboxLabel>{head?.label}
+                            </CheckboxLabel>
+                            }
+                          />
+
+                        ))}
+
+
+
+                      </Box>
+                    </Popover>
                   </div>
                   {buttonVisible ? (
                     <div className="delete-items">
@@ -631,19 +873,16 @@ const ContainerList = () => {
                               />
                             </div>
                           </th>
-                          <th>{translate("CONTAINER_ID")}</th>
-                          <th>{translate("TYPE")}</th>
-                          <th>{translate("ADDRESS")}</th>
-                          <th className="w-2">{translate("SENSOR_ID")}</th>
-                          <th>{translate("LAST_COLLECTION")}</th>
-                          <th>{translate("status")}</th>
-                          <th>{translate("LAST_UPDATE")}</th>
-                          <th>{translate("Actions")}</th>
+                          {headCells.filter(el => el?.visible).map(el => (
+                            <th>{el?.label}</th>
+                          ))}
+
                         </tr>
                       </thead>
                       <tbody>
                         {console.log("allContainers", allContainers)}
                         {allContainers?.map((item, index) => (
+
                           <tr key={index}>
                             <td>
                               <div className="table-check-box">
@@ -660,27 +899,70 @@ const ContainerList = () => {
                                 )}
                               </div>
                             </td>
-                            <td>{item?.container_id}</td>
-                            <td>{item?.container_type?.name}</td>
-                            <td>
-                              <p className="address-data">{item?.address}</p>
-                              <span className="tabel-zone">
-                                {item?.zone?.name}, {item?.city?.name}
-                              </span>
-                            </td>
-                            <td>{item?.sensor_id}</td>
-                            <td>
-                              <div className="tableBadge">
-                                <span
-                                  onClick={() => {
-                                    setScheduleData(item);
-                                  }}
-                                  className="tableBadge-schedule badge"
-                                >
-                                  {translate("See_update")}
-                                </span>
-                              </div>
-                              {/* {ScheduleDataId === item?.id &&
+                            {headCells.filter(el => el?.visible).map(el => (
+                              el?.id === 'location' ?
+                                <td>
+                                  {item?.location?.name}
+                                </td>
+                                :
+                                el?.id === 'customer' ?
+                                  <td>
+                                    {item?.customer?.customer_name}
+                                  </td>
+                                  :
+                                  el?.id === 'UPDATED_AT' ?
+                                    <td>
+                                      {moment
+                                        .utc(item?.UPDATED_AT)
+                                        .tz("Israel")
+                                        .format("LT ddd, MMM DD") ?? "-"}
+                                    </td>
+                                    : el?.id === 'status' ?
+                                      <td>
+                                        <div className="progress">
+                                          <div
+                                            className={
+                                              sensorError(item) ?
+                                                "" :
+                                                item?.FULL_ALARM === 1
+                                                  ? "bg-danger"
+                                                  : item?.ACTUAL_VOLUME <=
+                                                    item?.EMPTY_ALARM_THRESHOLD
+                                                    ? "bg-success"
+                                                    : "bg-warning"
+                                            }
+                                            style={{
+                                              width: `${item?.ACTUAL_VOLUME ?? 0}%`,
+                                              background: sensorError(item) ?
+                                                "#d7d7d7" : ''
+                                            }}
+                                            role="progressbar"
+                                            aria-valuenow={item?.ACTUAL_VOLUME ?? "100"}
+                                            aria-valuemin="0"
+                                            aria-valuemax="100"
+                                          ></div>
+                                        </div>
+                                        <span className="tabel-zone">
+                                          {item?.ACTUAL_VOLUME
+                                            ? item?.ACTUAL_VOLUME + "%"
+                                            : "0%"}
+                                          {sensorError(item) ? <img src={errorPng} style={{ maxWidth: '24px', marginLeft: '5px' }} /> : ''}
+                                        </span>
+                                      </td>
+                                      :
+                                      el?.id === 'LAST_COLLECTION' ?
+                                        <td>
+                                          <div className="tableBadge">
+                                            <span
+                                              onClick={() => {
+                                                setScheduleData(item);
+                                              }}
+                                              className="tableBadge-schedule badge"
+                                            >
+                                              {translate("See_update")}
+                                            </span>
+                                          </div>
+                                          {/* {ScheduleDataId === item?.id &&
                                 item?.last_collections?.[0] ? (
                                 <div className="schedule-box">
                                   <ul>
@@ -710,44 +992,30 @@ const ContainerList = () => {
                                   </ul>
                                 </div>
                               ) : null} */}
-                            </td>
-                            <td>
-                              <div className="progress">
-                                <div
-                                  className={
-                                    sensorError(item) ?
-                                      "" :
-                                      item?.FULL_ALARM === 1
-                                        ? "bg-danger"
-                                        : item?.ACTUAL_VOLUME <=
-                                          item?.EMPTY_ALARM_THRESHOLD
-                                          ? "bg-success"
-                                          : "bg-warning"
-                                  }
-                                  style={{
-                                    width: `${item?.ACTUAL_VOLUME ?? 0}%`,
-                                    background: sensorError(item) ?
-                                      "#d7d7d7" : ''
-                                  }}
-                                  role="progressbar"
-                                  aria-valuenow={item?.ACTUAL_VOLUME ?? "100"}
-                                  aria-valuemin="0"
-                                  aria-valuemax="100"
-                                ></div>
-                              </div>
-                              <span className="tabel-zone">
-                                {item?.ACTUAL_VOLUME
-                                  ? item?.ACTUAL_VOLUME + "%"
-                                  : "0%"}
-                                {sensorError(item) ? <img src={errorPng} style={{ maxWidth: '24px', marginLeft: '5px' }} /> : ''}
-                              </span>
-                            </td>
-                            <td>
-                              {moment
-                                .utc(item?.UPDATED_AT)
-                                .tz("Israel")
-                                .format("LT ddd, MMM DD") ?? "-"}
-                            </td>
+                                        </td>
+
+                                        : el?.id === 'address' ?
+                                          <td>
+                                            <p className="address-data">{item?.address}</p>
+                                            <span className="tabel-zone">
+                                              {item?.zone?.name}, {item?.city?.name}
+                                            </span>
+                                          </td>
+                                          :
+                                          el?.id === 'container_type' ?
+                                            <td>{item?.container_type?.name}</td>
+                                            :
+
+                                            <td>{item[el?.id]}</td>
+
+                            ))}
+
+
+
+
+
+
+
                             <td>
                               <Dropdown className="action-dropdown">
                                 <Dropdown.Toggle variant="" id="dropdown-basic">

@@ -15,7 +15,7 @@ import moment from "moment";
 export default function useSetFilterFromQuery() {
   const dispatch = useDispatch();
   const router = useLocation();
-  const { vechiles } = useSelector((state) => state.filterReducer);
+  const { vechiles,loading } = useSelector((state) => state.filterReducer);
   const { vechiles: mapVechiles } = useSelector((state) => state.mapReducer);
 
   let [searchParams, setSearchParams] = useSearchParams();
@@ -50,28 +50,28 @@ export default function useSetFilterFromQuery() {
         selectedCapacityOptions: getDataFromQuery("selectedCapacityOptions"),
         group_by:
           getDataFromQuery("groupByName", false) &&
-          getDataFromQuery("groupByValue", false)
+            getDataFromQuery("groupByValue", false)
             ? {
-                name: getDataFromQuery("groupByName", false),
-                value: getDataFromQuery("groupByValue", false),
-              }
+              name: getDataFromQuery("groupByName", false),
+              value: getDataFromQuery("groupByValue", false),
+            }
             : null,
         selectedRange: getDataFromQuery("selectedRangeName", false)
           ? {
-              name: getDataFromQuery("selectedRangeName", false),
-            }
+            name: getDataFromQuery("selectedRangeName", false),
+          }
           : null,
         selectedDate:
           getDataFromQuery("selectedDateName", false) &&
-          getDataFromQuery("dateFrom", false) &&
-          getDataFromQuery("dateTo", false)
+            getDataFromQuery("dateFrom", false) &&
+            getDataFromQuery("dateTo", false)
             ? {
-                name: getDataFromQuery("selectedDateName", false),
-                dateFrom: getDataFromQuery("dateFrom", false),
-                dateTo: getDataFromQuery("dateTo", false),
-                defaultDateTo: getDataFromQuery("defaultDateTo", false),
-                defaultDateFrom: getDataFromQuery("defaultDateFrom", false),
-              }
+              name: getDataFromQuery("selectedDateName", false),
+              dateFrom: getDataFromQuery("dateFrom", false),
+              dateTo: getDataFromQuery("dateTo", false),
+              defaultDateTo: getDataFromQuery("defaultDateTo", false),
+              defaultDateFrom: getDataFromQuery("defaultDateFrom", false),
+            }
             : null,
         filterControl: {
           binPosition: getDataFromQuery("binPosition", false, true),
