@@ -245,7 +245,7 @@ export default function Share({
       type: "email",
       file_format: type,
       email,
-      page: 1,
+      page: reportType === "summary" ? page : 1,
       order,
       sort,
       columns_headers: uniq(finalHeaders),
@@ -272,6 +272,8 @@ export default function Share({
                 "/api/input3/main_report/download",
           {
             ...finalQuery,
+
+
           }
         )
         .then((res) => {
