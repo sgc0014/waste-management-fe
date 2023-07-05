@@ -38,12 +38,17 @@ import {
   GetContractMapCoverage,
   GetContractGeneralSetting,
   GetInvitedServiceProvider,
-  GetInvitedServiceProviderAdmin
+  GetInvitedServiceProviderAdmin,
 } from "../../Redux/Action/contractAction.js";
 import { useNavigate } from "react-router-dom";
 import moment from "moment";
 import LayoutContainer from "../../Containers/LayoutContainer";
-import { getProfileDetails, postUpdateProfileDetails, postUpdateProfilePicture } from "../../Redux/Action/authAction";
+import {
+  getProfileDetails,
+  postUpdateProfileDetails,
+  postUpdateProfilePicture,
+} from "../../Redux/Action/authAction";
+import { translate } from "@/helpers/common";
 
 const Profile = (props) => {
   const {
@@ -64,10 +69,12 @@ const Profile = (props) => {
     GeneralSettingByContract,
     MapCoverageByContract,
     singleInvitedServicreProvider,
-    singleInvitedServiceProviderAdmin
+    singleInvitedServiceProviderAdmin,
   } = useSelector((state) => state.contractReducer);
-  const { AuthData, userProfile, successUpdateProfile } = useSelector((state) => state.authReducer);
-  const [userData, setUserData]=useState({});
+  const { AuthData, userProfile, successUpdateProfile } = useSelector(
+    (state) => state.authReducer
+  );
+  const [userData, setUserData] = useState({});
   const { user_id } = AuthData || {};
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -83,7 +90,7 @@ const Profile = (props) => {
   const [ActionType] = useState("edit");
   const [showDeleteModal, deleteModaSetShow] = useState(false);
   const [userId, setuserId] = useState("");
-  const [intial,setInitial]=useState(true);
+  const [intial, setInitial] = useState(true);
   // const [TimeZone, setTimeZone] = useState("");
   // const [HourFormat, setHourFormat] = useState("");
   // const [Distance, setDistance] = useState("");
@@ -113,18 +120,29 @@ const Profile = (props) => {
   }, []);
 
   useEffect(() => {
-    
     if (Object.keys(MyContracts).includes("id") && intial) {
       setMyContractDetail({ ...MyContracts });
       // dispatch(GetInvitedCustomerAdmin(MyContracts.id, MyContracts.contract_type));
       dispatch(GetInvitedCustomerUser(MyContracts.id));
       dispatch(GetContractGeneralSetting(MyContracts.id));
       dispatch(GetContractMapCoverage(MyContracts.id));
-      if (localStorage.getItem("role") === "serviceProvider" || localStorage.getItem("role") === "customerAdmin" || localStorage.getItem("role") === "customer" || localStorage.getItem("role") === "serviceProviderAdmin") {
-        dispatch(GetInvitedServiceProvider(MyContracts.id, MyContracts.contract_type));
-        dispatch(GetInvitedServiceProviderAdmin(MyContracts.id, MyContracts.contract_type));
+      if (
+        localStorage.getItem("role") === "serviceProvider" ||
+        localStorage.getItem("role") === "customerAdmin" ||
+        localStorage.getItem("role") === "customer" ||
+        localStorage.getItem("role") === "serviceProviderAdmin"
+      ) {
+        dispatch(
+          GetInvitedServiceProvider(MyContracts.id, MyContracts.contract_type)
+        );
+        dispatch(
+          GetInvitedServiceProviderAdmin(
+            MyContracts.id,
+            MyContracts.contract_type
+          )
+        );
       }
-      setInitial(false);  
+      setInitial(false);
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [MyContracts]);
 
@@ -148,28 +166,27 @@ const Profile = (props) => {
       // setRole(role);
       setUserData(userProfile);
       setUserProfileImage(profile_image);
-    }     // eslint-disable-next-line react-hooks/exhaustive-deps
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [userProfile]);
 
   const handleDeleteUser = () => {
     dispatch(deleteSingleUser(userId));
   };
-  const setInVal=()=>{
-    let { first_name, last_name, email, phone, profile_image } =
-        userData || {};
+  const setInVal = () => {
+    let { first_name, last_name, email, phone, profile_image } = userData || {};
     setFirstName(first_name);
     setLastName(last_name);
     setEmail(email);
     setPhone(phone);
-    setUserProfileImage(profile_image); 
-  }
+    setUserProfileImage(profile_image);
+  };
   useEffect(() => {
     if (successDeleteUser === 204) {
       deleteModalHandleClose();
       dispatch(setInitialVal());
       toast.success("User deleted successfully.");
       navigate("/users");
-    }     // eslint-disable-next-line react-hooks/exhaustive-deps
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successDeleteUser]);
 
   const handleUpdateUser = () => {
@@ -251,7 +268,7 @@ const Profile = (props) => {
     if (successUpdateProfile === 200) {
       dispatch(setInitialVal());
       toast.success("User updated successfully.");
-    }     // eslint-disable-next-line react-hooks/exhaustive-deps
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [successUpdateProfile]);
 
   useEffect(() => {
@@ -279,7 +296,7 @@ const Profile = (props) => {
     if (currentAction === "UPDATE_PROFILE_PICTURE") {
       toast.success("Profile Image Updated Successfully");
       localStorage.setItem("profileImage", userProfile?.profile_image);
-    }     // eslint-disable-next-line react-hooks/exhaustive-deps
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAction]);
 
   const hanldeProfileChange = (e) => {
@@ -386,11 +403,15 @@ const Profile = (props) => {
                             className="city-details-tabs-list"
                           >
                             <Nav.Item>
-                              <Nav.Link eventKey="overview">Details</Nav.Link>
+                              <Nav.Link eventKey="overview">
+                                {translate("Details")}
+                              </Nav.Link>
                             </Nav.Item>
                             {/* {userProfile?.password_info?.change_password && ( */}
                             <Nav.Item>
-                              <Nav.Link eventKey="security">Security</Nav.Link>
+                              <Nav.Link eventKey="security">
+                                {translate("Security")}
+                              </Nav.Link>
                             </Nav.Item>
                             {/* )} */}
                             {(localStorage.getItem("role") ===
@@ -400,13 +421,13 @@ const Profile = (props) => {
                                 "serviceProviderAdmin") && (
                               <Nav.Item>
                                 <Nav.Link eventKey="MyContract">
-                                  My Contract
+                                  {translate("My Contract")}
                                 </Nav.Link>
                               </Nav.Item>
                             )}
                             <Nav.Item>
                               <Nav.Link eventKey="EventsLogs">
-                                Events & Logs
+                                {translate("Event & Logs")}
                               </Nav.Link>
                             </Nav.Item>
                             {/* <Nav.Item>
@@ -426,7 +447,7 @@ const Profile = (props) => {
                               <Row>
                                 <Col lg={12}>
                                   <div className="add-contact">
-                                    <p>Edit Details</p>
+                                    <p>{translate("Edit Details")}</p>
                                   </div>
                                 </Col>
                                 <Col lg={12}>
@@ -441,7 +462,7 @@ const Profile = (props) => {
                                                 controlId=""
                                               >
                                                 <Form.Label>
-                                                  First Name
+                                                  {translate("First Name")}
                                                 </Form.Label>
                                                 <Form.Control
                                                   className=""
@@ -463,7 +484,7 @@ const Profile = (props) => {
                                                 controlId=""
                                               >
                                                 <Form.Label>
-                                                  Last Name
+                                                  {translate("Last Name")}
                                                 </Form.Label>
                                                 <Form.Control
                                                   className=""
@@ -484,7 +505,9 @@ const Profile = (props) => {
                                                 className="mb-3"
                                                 controlId=""
                                               >
-                                                <Form.Label>Email</Form.Label>
+                                                <Form.Label>
+                                                  {translate("Email")}
+                                                </Form.Label>
                                                 <Form.Control
                                                   className=""
                                                   type="email"
@@ -504,7 +527,9 @@ const Profile = (props) => {
                                                 className="mb-3"
                                                 controlId=""
                                               >
-                                                <Form.Label>Phone</Form.Label>
+                                                <Form.Label>
+                                                  {translate("Phone")}{" "}
+                                                </Form.Label>
                                                 <Form.Control
                                                   className=""
                                                   type="number"
@@ -525,7 +550,7 @@ const Profile = (props) => {
                                                 controlId=""
                                               >
                                                 <Form.Label>
-                                                  Role
+                                                  {translate("Role")}
                                                   <span className="require-star">
                                                     *
                                                   </span>{" "}
@@ -568,7 +593,7 @@ const Profile = (props) => {
                                                         handleUpdateUser()
                                                       }
                                                     >
-                                                      Save
+                                                      {translate("Save")}
                                                     </button>
                                                     {/* <button
                                                       type="button"
@@ -584,7 +609,7 @@ const Profile = (props) => {
                                                       className="btn-null"
                                                       onClick={() => setInVal()}
                                                     >
-                                                      Cancel
+                                                      {translate("Cancel")}
                                                     </Button>
                                                   </div>
                                                 )}
@@ -608,7 +633,7 @@ const Profile = (props) => {
                               <Row>
                                 <Col lg={12}>
                                   <div className="add-contact">
-                                    <p>Security</p>
+                                    <p>{translate("Security")}</p>
                                   </div>
                                 </Col>
                                 <Col lg={12}>
@@ -623,12 +648,17 @@ const Profile = (props) => {
                                                 controlId=""
                                               >
                                                 <Form.Label>
-                                                  Current Password
+                                                  {translate(
+                                                    "Current Password"
+                                                  )}{" "}
+                                                  d
                                                 </Form.Label>
                                                 <Form.Control
                                                   className=""
                                                   type="password"
-                                                  placeholder="Password"
+                                                  placeholder={translate(
+                                                    "Password"
+                                                  )}
                                                   onChange={(e) =>
                                                     setCurrentPassword(
                                                       e.target.value
@@ -644,12 +674,14 @@ const Profile = (props) => {
                                                 controlId=""
                                               >
                                                 <Form.Label>
-                                                  New Password
+                                                  {translate("New Password")}
                                                 </Form.Label>
                                                 <Form.Control
                                                   className=""
                                                   type="password"
-                                                  placeholder="Password"
+                                                  placeholder={translate(
+                                                    "Password"
+                                                  )}
                                                   onChange={(e) =>
                                                     setNewPassword(
                                                       e.target.value
@@ -664,12 +696,16 @@ const Profile = (props) => {
                                                 controlId=""
                                               >
                                                 <Form.Label>
-                                                  Confirm New Password
+                                                  {translate(
+                                                    "Confirm New Password"
+                                                  )}
                                                 </Form.Label>
                                                 <Form.Control
                                                   className=""
                                                   type="password"
-                                                  placeholder="Password"
+                                                  placeholder={translate(
+                                                    "Password"
+                                                  )}
                                                   onChange={(e) =>
                                                     setConfPassowrd(
                                                       e.target.value
@@ -688,10 +724,10 @@ const Profile = (props) => {
                                         className="zone-btn-save btn"
                                         onClick={handleChangePassword}
                                       >
-                                        Update
+                                        {translate("Update")}
                                       </button>
                                       <Button variant="" className="btn-null">
-                                        Cancel
+                                        {translate("Cancel")}
                                       </Button>
                                     </div>
                                   </div>
@@ -702,7 +738,7 @@ const Profile = (props) => {
                               <Row>
                                 <Col lg={12}>
                                   <div className="add-contact">
-                                    <p>My Contract</p>
+                                    <p>{translate("My Contract")}</p>
                                   </div>
                                 </Col>
                                 <Col lg={12}>
@@ -717,7 +753,9 @@ const Profile = (props) => {
                                         >
                                           <Col lg={8}>
                                             <div className="add-contact justify-content-between flex-wrap">
-                                              <p>Contract Details</p>
+                                              <p>
+                                                {translate("Contract Details")}
+                                              </p>
                                             </div>
                                           </Col>
                                           <Col lg={4}>
@@ -1626,8 +1664,8 @@ const Profile = (props) => {
                                     <Row>
                                       <Col lg={12}>
                                         <div className="security-options-heading">
-                                          <label className="form-label" >
-                                            Login Sessions
+                                          <label className="form-label">
+                                            {translate("Login Sessions")}
                                           </label>
                                         </div>
                                       </Col>
@@ -1636,10 +1674,12 @@ const Profile = (props) => {
                                           <Table responsive>
                                             <thead>
                                               <tr>
-                                                <th>Location</th>
-                                                <th>Device</th>
-                                                <th>IP Address</th>
-                                                <th>Time</th>
+                                                <th>{translate("Location")}</th>
+                                                <th>{translate("Device")}</th>
+                                                <th>
+                                                  {translate("IP Address")}
+                                                </th>
+                                                <th>{translate("Time")}</th>
                                               </tr>
                                             </thead>
                                             <tbody>
@@ -1672,8 +1712,8 @@ const Profile = (props) => {
                                         <div className="events">
                                           <div className="e_heading">
                                             <div className="security-options-heading">
-                                              <label className="form-label" >
-                                                Events
+                                              <label className="form-label">
+                                                {translate("Events")}
                                               </label>
                                             </div>
                                             <div className="downloadReport">
@@ -1681,7 +1721,7 @@ const Profile = (props) => {
                                                 className="Download_Report_button"
                                                 variant=""
                                               >
-                                                Download Report
+                                                {translate("Download Report")}{" "}
                                               </Button>
                                             </div>
                                           </div>

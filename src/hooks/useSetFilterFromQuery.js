@@ -15,14 +15,13 @@ import moment from "moment";
 export default function useSetFilterFromQuery() {
   const dispatch = useDispatch();
   const router = useLocation();
-  const { vechiles } = useSelector((state) => state.filterReducer);
+  const { vechiles,loading } = useSelector((state) => state.filterReducer);
   const { vechiles: mapVechiles } = useSelector((state) => state.mapReducer);
 
   let [searchParams, setSearchParams] = useSearchParams();
 
   useEffect(() => {
-    console.log("router", router)
-    if (vechiles.length && router.pathname !== "/interactivemap") {
+    if (vechiles.length) {
       const getDataFromQuery = (name, multiple = true, boolean = false) => {
         const data = searchParams.get(name);
         if (data || boolean) {
