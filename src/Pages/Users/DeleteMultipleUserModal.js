@@ -1,9 +1,14 @@
 import { Button, Modal } from "react-bootstrap";
 import { useDispatch } from "react-redux";
 import { deleteSelectedUsers } from "../../Redux/Action/userAction";
+import { translate } from "@/helpers/common";
 
-export const DeleteMultipleUserModal = ({ visibility, onHide, SelectedUsers }) => {
-  const dispatch= useDispatch();
+export const DeleteMultipleUserModal = ({
+  visibility,
+  onHide,
+  SelectedUsers,
+}) => {
+  const dispatch = useDispatch();
   const handledeleteSelectedUsers = () => {
     const Ids = SelectedUsers.join(",");
     dispatch(deleteSelectedUsers(Ids));
@@ -12,22 +17,23 @@ export const DeleteMultipleUserModal = ({ visibility, onHide, SelectedUsers }) =
     <Modal className="delete-location" show={visibility} onHide={onHide}>
       <Modal.Header closeButton>
         {" "}
-        <Modal.Title>Delete Users</Modal.Title>
+        <Modal.Title>{translate("Delete Users")}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         {" "}
-        Are you sure you want to delete all selected Users?
+        {translate("Are you sure you want to delete all selected Users?")}
       </Modal.Body>
       <Modal.Footer>
         <Button variant="" className="btn-null" onClick={onHide}>
-          Cancel
+          {translate("Cancel")}{" "}
         </Button>
         <Button
           variant=""
           className="delete"
           onClick={handledeleteSelectedUsers}
         >
-          Delete{" "}
+          {translate("Delete")}
+
         </Button>
       </Modal.Footer>
     </Modal>

@@ -23,23 +23,28 @@ import {
   setInitialVal,
   updateSingleUser,
   postChangePasswordeDetails,
-  postChangePasswordeDetailsResponse
+  postChangePasswordeDetailsResponse,
 } from "../../Redux/Action/userAction.js";
 import {
   handleResetPassword,
-  handleShowLoader
+  handleShowLoader,
 } from "../../Redux/Action/contractAction.js";
 import { useNavigate } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer";
+import { translate } from "@/helpers/common";
 
 const UserDetails = () => {
-  const { singleUser, allRoles, successDeleteUser, successUpdateUser, changePasswordStatus,
-    changePasswordMessage } =
-    useSelector((state) => state.userReducer);
   const {
-    successResetPassword,
-    showLoader
-  } = useSelector((state) => state.contractReducer);
+    singleUser,
+    allRoles,
+    successDeleteUser,
+    successUpdateUser,
+    changePasswordStatus,
+    changePasswordMessage,
+  } = useSelector((state) => state.userReducer);
+  const { successResetPassword, showLoader } = useSelector(
+    (state) => state.contractReducer
+  );
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const currentUrl = window.location.pathname;
@@ -138,24 +143,23 @@ const UserDetails = () => {
       return false;
     }
     var InviteData = {
-      email: Email
+      email: Email,
     };
     dispatch(handleShowLoader(true));
     dispatch(handleResetPassword(InviteData));
-  }
+  };
 
   useEffect(() => {
     if (successResetPassword.status === 200) {
       toast.success(successResetPassword.data.success);
       dispatch(setInitialVal());
       dispatch(handleShowLoader(false));
-    }
-    else if (successResetPassword?.status === 400) {
+    } else if (successResetPassword?.status === 400) {
       toast.error(successResetPassword?.data?.detail);
       dispatch(setInitialVal());
       dispatch(handleShowLoader(false));
     }
-  }, [successResetPassword])
+  }, [successResetPassword]);
 
   const handleChangePassword = () => {
     let complexPassRegex =
@@ -251,7 +255,7 @@ const UserDetails = () => {
                               className="city-location-btn-delete "
                               variant=""
                             >
-                              User List
+                              {translate("User List")}{" "}
                             </Button>
                           </Nav.Link>
                         </div>
@@ -270,14 +274,18 @@ const UserDetails = () => {
                             className="city-details-tabs-list"
                           >
                             <Nav.Item>
-                              <Nav.Link eventKey="overview">Details</Nav.Link>
+                              <Nav.Link eventKey="overview">
+                                {translate("Details")}{" "}
+                              </Nav.Link>
                             </Nav.Item>
                             <Nav.Item>
-                              <Nav.Link eventKey="contacts">Security</Nav.Link>
+                              <Nav.Link eventKey="contacts">
+                                {translate("Security")}
+                              </Nav.Link>
                             </Nav.Item>
                             <Nav.Item>
                               <Nav.Link eventKey="customers">
-                                Events & Logs
+                                {translate("Event & Logs")}
                               </Nav.Link>
                             </Nav.Item>
                           </Nav>
@@ -294,7 +302,7 @@ const UserDetails = () => {
                               <Row>
                                 <Col lg={12}>
                                   <div className="add-contact">
-                                    <p>User Details</p>
+                                    <p>{translate("User Details")}</p>
                                   </div>
                                 </Col>
                                 <Col lg={12}>
@@ -309,7 +317,7 @@ const UserDetails = () => {
                                                 controlId=""
                                               >
                                                 <Form.Label>
-                                                  First Name
+                                                  {translate("First Name")}
                                                 </Form.Label>
                                                 <Form.Control
                                                   className=""
@@ -331,7 +339,7 @@ const UserDetails = () => {
                                                 controlId=""
                                               >
                                                 <Form.Label>
-                                                  Last Name
+                                                  {translate("Last Name")}
                                                 </Form.Label>
                                                 <Form.Control
                                                   className=""
@@ -352,7 +360,9 @@ const UserDetails = () => {
                                                 className="mb-3"
                                                 controlId=""
                                               >
-                                                <Form.Label>Email</Form.Label>
+                                                <Form.Label>
+                                                  {translate("Email")}{" "}
+                                                </Form.Label>
                                                 <Form.Control
                                                   className=""
                                                   type="email"
@@ -372,7 +382,9 @@ const UserDetails = () => {
                                                 className="mb-3"
                                                 controlId=""
                                               >
-                                                <Form.Label>Phone</Form.Label>
+                                                <Form.Label>
+                                                  {translate("Phone")}
+                                                </Form.Label>
                                                 <Form.Control
                                                   className=""
                                                   type="number"
@@ -389,7 +401,7 @@ const UserDetails = () => {
                                                 controlId=""
                                               >
                                                 <Form.Label>
-                                                  Role
+                                                  {translate("Role")}
                                                   <span className="require-star">
                                                     *
                                                   </span>{" "}
@@ -444,7 +456,7 @@ const UserDetails = () => {
                                                         handleUpdateUser()
                                                       }
                                                     >
-                                                      Save
+                                                      {translate("Save")}{" "}
                                                     </button>
                                                     <button
                                                       type="button"
@@ -453,7 +465,7 @@ const UserDetails = () => {
                                                         deleteModaSetShow(true)
                                                       }
                                                     >
-                                                      Delete
+                                                      {translate("Delete")}
                                                     </button>
                                                     <Button
                                                       variant=""
@@ -462,7 +474,7 @@ const UserDetails = () => {
                                                         setActionType("view")
                                                       }
                                                     >
-                                                      Cancel
+                                                      {translate("Cancel")}
                                                     </Button>
                                                   </div>
                                                 )}
@@ -491,7 +503,7 @@ const UserDetails = () => {
                                             }
                                             disabled={ActionType === "edit"}
                                           >
-                                            Edit
+                                            {translate("Edit")}{" "}
                                           </Button>
                                         </div>
                                       </Col>
@@ -504,7 +516,7 @@ const UserDetails = () => {
                               <Row>
                                 <Col lg={12}>
                                   <div className="add-contact">
-                                    <p>Security</p>
+                                    <p>{translate("Security")} </p>
                                   </div>
                                 </Col>
                                 <Col lg={12}>
@@ -519,12 +531,16 @@ const UserDetails = () => {
                                                 controlId=""
                                               >
                                                 <Form.Label>
-                                                  Current Password
+                                                  {translate(
+                                                    "Current Password"
+                                                  )}
                                                 </Form.Label>
                                                 <Form.Control
                                                   className=""
                                                   type="password"
-                                                  placeholder="Password"
+                                                  placeholder={translate(
+                                                    "Password"
+                                                  )}
                                                   onChange={(e) =>
                                                     setCurrentPassword(
                                                       e.target.value
@@ -540,12 +556,14 @@ const UserDetails = () => {
                                                 controlId=""
                                               >
                                                 <Form.Label>
-                                                  New Password
+                                                  {translate("New Password")}
                                                 </Form.Label>
                                                 <Form.Control
                                                   className=""
                                                   type="password"
-                                                  placeholder="Password"
+                                                  placeholder={translate(
+                                                    "Password"
+                                                  )}
                                                   onChange={(e) =>
                                                     setNewPassword(
                                                       e.target.value
@@ -560,12 +578,16 @@ const UserDetails = () => {
                                                 controlId=""
                                               >
                                                 <Form.Label>
-                                                  Confirm New Password
+                                                  {translate(
+                                                    "Confirm New Password"
+                                                  )}
                                                 </Form.Label>
                                                 <Form.Control
                                                   className=""
                                                   type="password"
-                                                  placeholder="Password"
+                                                  placeholder={translate(
+                                                    "Password"
+                                                  )}
                                                   onChange={(e) =>
                                                     setConfPassowrd(
                                                       e.target.value
@@ -584,23 +606,29 @@ const UserDetails = () => {
                                         className="zone-btn-save btn"
                                         onClick={handleChangePassword}
                                       >
-                                        Update
+                                        {translate("Update")}
                                       </button>
                                       <Button
                                         variant=""
                                         className="btn-null"
-                                        onClick={() => { }}
+                                        onClick={() => {}}
                                       >
-                                        Cancel
+                                        {translate("Cancel")}
                                       </Button>
-                                      {(localStorage.getItem("role") === "admin" || localStorage.getItem("role") === "serviceProvider" || localStorage.getItem("role") === "serviceProviderAdminUser") &&
-                                        (<button
+                                      {(localStorage.getItem("role") ===
+                                        "admin" ||
+                                        localStorage.getItem("role") ===
+                                          "serviceProvider" ||
+                                        localStorage.getItem("role") ===
+                                          "serviceProviderAdminUser") && (
+                                        <button
                                           type="button"
                                           className="zone-btn-save btn"
                                           onClick={ResetPassword}
                                         >
-                                          Reset Password
-                                        </button>)}
+                                          {translate("Reset Password")}{" "}
+                                        </button>
+                                      )}
                                     </div>
                                   </div>
                                 </Col>
@@ -610,7 +638,9 @@ const UserDetails = () => {
                               <Row>
                                 <Col lg={6}>
                                   <div className="add-contact">
-                                    <p className="tab-title">Event & Logs</p>
+                                    <p className="tab-title">
+                                      {translate("Event & Logs")}
+                                    </p>
                                   </div>
                                 </Col>
                               </Row>
@@ -620,8 +650,8 @@ const UserDetails = () => {
                                     <Row>
                                       <Col lg={12}>
                                         <div className="security-options-heading">
-                                          <label className="form-label" >
-                                            Login Sessions
+                                          <label className="form-label">
+                                            {translate("Login Sessions")}
                                           </label>
                                         </div>
                                       </Col>
@@ -630,10 +660,12 @@ const UserDetails = () => {
                                           <Table responsive>
                                             <thead>
                                               <tr>
-                                                <th>Location</th>
-                                                <th>Device</th>
-                                                <th>IP Address</th>
-                                                <th>Time</th>
+                                                <th>{translate("Location")}</th>
+                                                <th>{translate("Device")}</th>
+                                                <th>
+                                                  {translate("IP Address")}
+                                                </th>
+                                                <th>{translate("Time")}</th>
                                               </tr>
                                             </thead>
                                             <tbody>
@@ -663,8 +695,8 @@ const UserDetails = () => {
                                         <div className="events">
                                           <div className="e_heading">
                                             <div className="security-options-heading">
-                                              <label className="form-label" >
-                                                Events
+                                              <label className="form-label">
+                                                {translate("Events")}
                                               </label>
                                             </div>
                                             <div className="downloadReport">
@@ -672,7 +704,7 @@ const UserDetails = () => {
                                                 className="Download_Report_button"
                                                 variant=""
                                               >
-                                                Download Report
+                                                {translate("Download Report")}{" "}
                                               </Button>
                                             </div>
                                           </div>
@@ -800,20 +832,20 @@ const UserDetails = () => {
           onHide={deleteModalHandleClose}
         >
           <Modal.Header closeButton>
-            <Modal.Title>Delete User</Modal.Title>
+            <Modal.Title>{translate("Delete User")}</Modal.Title>
           </Modal.Header>
-          <Modal.Body>Are you sure you want to delete this User?</Modal.Body>
+          <Modal.Body>{translate("Are you sure you want to delete this User?")}</Modal.Body>
           <Modal.Footer>
             <Button
               variant=""
               className="btn-null"
               onClick={deleteModalHandleClose}
             >
-              Cancel
+            {translate("Cancel")}  
             </Button>
 
             <Button variant="" className="delete" onClick={handleDeleteUser}>
-              Delete
+           {translate("Delete")} 
             </Button>
           </Modal.Footer>
         </Modal>

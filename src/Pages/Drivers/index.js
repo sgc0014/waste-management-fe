@@ -809,9 +809,9 @@ function Drivers(props) {
                     </div>
                     {props?.isFromUser && (
                       <>
-                        Drivers
+                       {translate("Drivers")} 
                         <Switch {...label} onChange={() => props.setChange()} />
-                        Users List
+                        {translate("Users List")}
                       </>
                     )}
                     <Modal
@@ -915,7 +915,7 @@ function Drivers(props) {
                               });
                             }}
                           >
-                            <MdOutlineAdd /> Add Driver
+                            <MdOutlineAdd /> {translate("Add Driver")} 
                           </Button>
                         )}
                       </>
@@ -1181,8 +1181,8 @@ function Drivers(props) {
                             <th>{translate('Driver_Name')}</th>
                             <th>{translate('Phone')}</th>
                             <th>{translate('Status')}</th>
-                            <th>{translate('Last_Login')}</th>
-                            <th>{translate('Joined_Date')}</th>
+                            <th>{translate('LAST LOGIN')}</th>
+                            <th>{translate('Joined date')}</th>
                             <th>{translate('Action')}</th>
                           </>
                         ) : (
