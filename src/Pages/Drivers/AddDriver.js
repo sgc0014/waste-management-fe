@@ -444,7 +444,7 @@ export const AddDriver = ({ setShowPopup }) => {
             variant=""
             onClick={() => createDriver("createAndInvite")}
           >
-            Create & Invite
+          {translate("Create & Invite")} 
           </Button>
         </div>
       </Modal.Footer>

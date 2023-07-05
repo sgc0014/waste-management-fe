@@ -1,36 +1,37 @@
-import { Button, Col, Form, Modal, Row } from 'react-bootstrap';
-import { CheckIsItAccessible } from '../../Helper';
-import CustomMultiSelect from '../../Components/CustomMultiSelect/CustomMultiSelect';
-import { useEffect, useState } from 'react';
+import { Button, Col, Form, Modal, Row } from "react-bootstrap";
+import { CheckIsItAccessible } from "../../Helper";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
+import { useEffect, useState } from "react";
 import {
   AddCustomerUser,
   InviteCustomerUser,
   getCustomerByContract,
   getPermittedRolestoAdd,
-  updateSingleUser
-} from '../../Redux/Action/userAction';
-import { toast } from 'react-toastify';
-import { useDispatch, useSelector } from 'react-redux';
-import validator from 'validator';
-import { getAllCitiesWithLimitedData } from '../../Redux/Action/cityAction';
+  updateSingleUser,
+} from "../../Redux/Action/userAction";
+import { toast } from "react-toastify";
+import { useDispatch, useSelector } from "react-redux";
+import validator from "validator";
+import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction";
+import { translate } from "@/helpers/common";
 
 export const AddAndEditUserModal = ({
   visibility,
   onHide,
   ActionType,
   ActionId,
-  singleUserForEdit
+  singleUserForEdit,
 }) => {
-  const [FirstName, setFirstName] = useState('');
-  const [LastName, setLastName] = useState('');
-  const [Email, setEmail] = useState('');
-  const [Password, setPassword] = useState('');
-  const [Role, setRole] = useState('');
+  const [FirstName, setFirstName] = useState("");
+  const [LastName, setLastName] = useState("");
+  const [Email, setEmail] = useState("");
+  const [Password, setPassword] = useState("");
+  const [Role, setRole] = useState("");
   const [ChangePassword, setChangePassword] = useState(false);
   const [PasswordComplexity, setPasswordComplexity] = useState(false);
   const [Customer, setCustomer] = useState([]);
   const [city, setCity] = useState([]);
-  const [contract, setContract] = useState('');
+  const [contract, setContract] = useState("");
   const [customerID, setCustomerID] = useState();
   const { permittedRoles, allCustomerNamesList } = useSelector(
     (state) => state.userReducer
@@ -40,7 +41,7 @@ export const AddAndEditUserModal = ({
   const { Cities } = useSelector((state) => state.cityReducer);
 
   useEffect(() => {
-    if (localStorage.getItem('is_admin') === 'true') {
+    if (localStorage.getItem("is_admin") === "true") {
       if (contract) setCustomerOptionList(allCustomerNamesList);
     } else {
       setCustomerOptionList(allCustomerNamesList);
@@ -68,7 +69,7 @@ export const AddAndEditUserModal = ({
       });
       setCity(singleUserForEdit.cities);
       setCustomer(customerData);
-      if (localStorage.getItem('is_admin') === 'true') {
+      if (localStorage.getItem("is_admin") === "true") {
         let contractData = [];
         contractData.push(singleUserForEdit?.contract);
         contractData = contractData.filter((element) => {
@@ -91,32 +92,32 @@ export const AddAndEditUserModal = ({
   const handleCreateUser = () => {
     let requiredCheck = false;
     if (!FirstName) {
-      toast.error('Please Enter First Name');
+      toast.error("Please Enter First Name");
       requiredCheck = true;
     }
     if (!LastName) {
-      toast.error('Please Enter Last Name');
+      toast.error("Please Enter Last Name");
       requiredCheck = true;
     }
     if (!Email) {
-      toast.error('Please Enter Email');
+      toast.error("Please Enter Email");
       requiredCheck = true;
     }
     if (Email && !validator.isEmail(Email)) {
-      toast.error('Please Enter Valid Email!');
+      toast.error("Please Enter Valid Email!");
       return requiredCheck;
     }
     console.log(isValidInput(Email));
     if (Email && !isValidInput(Email)) {
-      toast.error('Invalid special character.');
+      toast.error("Invalid special character.");
       return requiredCheck;
     }
-    if (ActionType === 'add' && !Password) {
-      toast.error('Please Enter Password');
+    if (ActionType === "add" && !Password) {
+      toast.error("Please Enter Password");
       requiredCheck = true;
     }
     if (!Role) {
-      toast.error('Please select role');
+      toast.error("Please select role");
       requiredCheck = true;
     }
     if (requiredCheck) {
@@ -130,11 +131,11 @@ export const AddAndEditUserModal = ({
       password: Password,
       role: Role,
       change_password: ChangePassword ? true : false,
-      password_complexity: PasswordComplexity ? true : false
+      password_complexity: PasswordComplexity ? true : false,
     };
-    if (localStorage.getItem('is_admin') === 'true') {
+    if (localStorage.getItem("is_admin") === "true") {
       if (contract.length > 0) {
-        createData['contract'] = contract?.[0]?.id;
+        createData["contract"] = contract?.[0]?.id;
       }
     }
     if (city?.length > 0) {
@@ -142,10 +143,10 @@ export const AddAndEditUserModal = ({
       city?.map((item) => {
         cityData.push(item?.id);
       });
-      createData['cities'] = cityData.length > 0 && cityData;
+      createData["cities"] = cityData.length > 0 && cityData;
     }
 
-    if (ActionType === 'invite') {
+    if (ActionType === "invite") {
       dispatch(InviteCustomerUser(createData));
     } else {
       dispatch(AddCustomerUser(createData));
@@ -155,24 +156,24 @@ export const AddAndEditUserModal = ({
   const handleUpdateUser = () => {
     let requiredCheck = false;
     if (!FirstName) {
-      toast.error('Please Enter First Name');
+      toast.error("Please Enter First Name");
       requiredCheck = true;
     }
     if (!LastName) {
-      toast.error('Please Enter Last Name');
+      toast.error("Please Enter Last Name");
       requiredCheck = true;
     }
     if (!Email) {
-      toast.error('Please Enter Email');
+      toast.error("Please Enter Email");
       requiredCheck = true;
     }
     if (Email && !validator.isEmail(Email)) {
-      toast.error('Please Enter Valid Email!');
+      toast.error("Please Enter Valid Email!");
       return requiredCheck;
     }
 
     if (!Role) {
-      toast.error('Please select role');
+      toast.error("Please select role");
       requiredCheck = true;
     }
     if (requiredCheck) {
@@ -186,10 +187,10 @@ export const AddAndEditUserModal = ({
       // password: Password,
       role: Role,
       change_password: ChangePassword,
-      password_complexity: PasswordComplexity
+      password_complexity: PasswordComplexity,
     };
     if (Customer.length > 0) {
-      createData['customer'] = Customer?.[0]?.id;
+      createData["customer"] = Customer?.[0]?.id;
     }
     if (city.length > 0) {
       let cityData = [];
@@ -197,14 +198,14 @@ export const AddAndEditUserModal = ({
         cityData.push(item?.id);
       });
       if (Role === 3) {
-        createData['cities'] = cityData.length > 0 && cityData;
+        createData["cities"] = cityData.length > 0 && cityData;
       } else {
-        createData['cities'] = [];
+        createData["cities"] = [];
       }
     }
-    if (localStorage.getItem('is_admin') === 'true') {
+    if (localStorage.getItem("is_admin") === "true") {
       if (contract.length > 0) {
-        createData['contract'] = contract?.[0]?.id;
+        createData["contract"] = contract?.[0]?.id;
       }
     }
     dispatch(updateSingleUser(ActionId, createData));
@@ -228,11 +229,11 @@ export const AddAndEditUserModal = ({
     >
       <Modal.Header closeButton>
         <Modal.Title>
-          {ActionType === 'invite'
-            ? 'Invite New User'
-            : ActionType === 'edit'
-            ? 'Edit User'
-            : 'Add New User'}
+          {ActionType === "invite"
+            ? translate("Invite New User")
+            : ActionType === "edit"
+            ? translate("Edit User")
+            : translate("Add New User")}
         </Modal.Title>
       </Modal.Header>
       <Modal.Body>
@@ -241,12 +242,13 @@ export const AddAndEditUserModal = ({
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>
-                  First Name <span className="require-star">*</span>{' '}
+                  {translate("First Name")}{" "}
+                  <span className="require-star">*</span>{" "}
                 </Form.Label>
                 <Form.Control
                   type="text"
                   name="nameLocationType"
-                  placeholder="First Name Here"
+                  placeholder={translate("First Name")}
                   value={FirstName}
                   onChange={(e) => setFirstName(e.target.value)}
                 />
@@ -255,12 +257,13 @@ export const AddAndEditUserModal = ({
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>
-                  Last Name <span className="require-star">*</span>{' '}
+                  {translate("Last Name")}{" "}
+                  <span className="require-star">*</span>{" "}
                 </Form.Label>
                 <Form.Control
                   type="text"
                   name="nameLocationType"
-                  placeholder="Last Name Here"
+                  placeholder={translate("Last Name")}
                   value={LastName}
                   onChange={(e) => setLastName(e.target.value)}
                 />
@@ -269,38 +272,39 @@ export const AddAndEditUserModal = ({
             <Col lg={6}>
               <Form.Group className="mb-3" controlId="">
                 <Form.Label>
-                  Email <span className="require-star">*</span>
+                  {translate("Email")} <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Control
                   type="text"
                   name="nameLocationType"
-                  placeholder="Email Here"
+                  placeholder={translate(" Email")}
                   value={Email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
               </Form.Group>
             </Col>
-            {ActionType !== 'invite' && ActionType !== 'edit' ? (
+            {ActionType !== "invite" && ActionType !== "edit" ? (
               <Col lg={6}>
                 <Form.Group className="mb-3" controlId="">
                   <Form.Label>
-                    Password <span className="require-star">*</span>
+                    {translate("Password")}{" "}
+                    <span className="require-star">*</span>
                   </Form.Label>
                   <Form.Control
                     type="password"
                     name="nameLocationType"
-                    placeholder="Password Here"
+                    placeholder={translate(" Password")}
                     value={Password}
                     onChange={(e) => setPassword(e.target.value)}
                   />
                 </Form.Group>
               </Col>
             ) : (
-              ''
+              ""
             )}
-            {localStorage.getItem('is_admin') === 'true' && (
+            {localStorage.getItem("is_admin") === "true" && (
               <Col lg={12} className="my-3">
-                <Form.Label>Contract</Form.Label>
+                <Form.Label>{translate("Contract")}</Form.Label>
                 <CustomMultiSelect
                   singleSelect
                   options={allContracts?.contracts}
@@ -319,9 +323,9 @@ export const AddAndEditUserModal = ({
               </Col>
             )}
 
-            {CheckIsItAccessible('assignCustomer', 'customer') && (
+            {CheckIsItAccessible("assignCustomer", "customer") && (
               <Col lg={12} className="my-3">
-                <Form.Label>Customer</Form.Label>
+                <Form.Label>{translate("Customer")}</Form.Label>
                 <CustomMultiSelect
                   singleSelect
                   options={customerOptionList}
@@ -336,12 +340,13 @@ export const AddAndEditUserModal = ({
                 />
               </Col>
             )}
-            {CheckIsItAccessible('view', 'role') && (
+            {CheckIsItAccessible("view", "role") && (
               <>
                 <Col lg={12}>
                   <Form.Group className="" controlId="">
                     <Form.Label>
-                      Role <span className="require-star">*</span>
+                      {translate("Role")}{" "}
+                      <span className="require-star">*</span>
                     </Form.Label>
                   </Form.Group>
                 </Col>
@@ -405,7 +410,7 @@ export const AddAndEditUserModal = ({
 
             <Col lg={12}>
               <Form.Group className="security-options-heading" controlId="">
-                <Form.Label>Security Options </Form.Label>
+                <Form.Label>{translate("Security Options")} </Form.Label>
               </Form.Group>
             </Col>
             <Col lg={12}>
@@ -440,7 +445,7 @@ export const AddAndEditUserModal = ({
       <Modal.Footer>
         <div className="model-footer-left">
           <Button variant="" className="btn-null" onClick={onHide}>
-            Cancel
+            {translate("Cancel")}
           </Button>
         </div>
         <div className="model-footer-right">
@@ -449,21 +454,21 @@ export const AddAndEditUserModal = ({
             className="zone-btn-save btn"
             onClick={() => {
               if (
-                ActionType === 'add' ||
-                ActionType === '' ||
-                ActionType === 'invite'
+                ActionType === "add" ||
+                ActionType === "" ||
+                ActionType === "invite"
               ) {
                 handleCreateUser();
-              } else if (ActionType === 'edit') {
+              } else if (ActionType === "edit") {
                 handleUpdateUser();
               }
             }}
           >
-            {ActionType === 'invite'
-              ? 'Invite'
-              : ActionType === 'edit'
-              ? 'Update'
-              : 'Create'}
+            {ActionType === "invite"
+              ? translate("Invite")
+              : ActionType === "edit"
+              ? translate("Update")
+              : translate("Create")}
           </button>
         </div>
       </Modal.Footer>
