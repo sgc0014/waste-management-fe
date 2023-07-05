@@ -50,7 +50,8 @@ const initialState = {
 
   vechiles: [],
   inputVechiles: [],
-  serials:[],
+  serials: [],
+  serialsList: [],
   cityPolygon: null,
   zonePolygon: null,
   userFilterData: null,
@@ -76,7 +77,7 @@ const initialState = {
   input3FilterBy: [
     { name: ('City'), value: 'city' },
     { name: ('Vehicle'), value: 'plate' },
-   
+
 
   ],
   group_by: { name: 'Vehicle', value: 'plate' }
@@ -86,7 +87,7 @@ const initialState = {
   binData: [
 
   ],
-  serialData:[],
+  serialData: [],
   measureOptions: [
     {
       name: 'Position',
@@ -460,6 +461,7 @@ const initialState = {
   selectedContainerGroup: [],
   selectedVehicleGroup: [],
   favoriteList: [],
+  defaultLoading: true
 
 
 };
@@ -504,7 +506,8 @@ const filterReducer = (state = initialState, action) => {
       return {
         ...state,
         ...action.payload,
-        loading: false
+        loading: false,
+        defaultLoading: false
       };
     case FILTER_REPORT_SUCCESS:
       return {
@@ -601,9 +604,15 @@ const filterReducer = (state = initialState, action) => {
         stateMarkers: [...state.stateMarkers, ...action.payload],
         loading: false
       };
+    case FETCH_DEFAULT_DATA_START:
+      return {
+        ...state,
+        defaultLoading: true,
+        loading: true
+
+      };
     case FETCH_VSS_DATA_START:
     case FETCH_AVERAGE_FILTER_DATA_START:
-    case FETCH_DEFAULT_DATA_START:
     case FETCH_BIN_DATA_COUNT_START:
     case FILTER_START:
     case FILTER_REPORT_START:
@@ -611,15 +620,22 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         loading: true
       };
-    case FETCH_VSS_DATA_SUCCESS:
     case FETCH_DEFAULT_DATA_FAIL:
+      return {
+        ...state,
+        loading: false,
+        reportsData: initialState.reportsData,
+        defaultLoading: false,
+      };
+
+    case FETCH_VSS_DATA_SUCCESS:
     case FETCH_BIN_DATA_COUNT_FAIL:
     case FILTER_FAIL:
     case FILTER_REPORT_FAIL:
       return {
         ...state,
         loading: false,
-        reportsData: initialState.reportsData
+        reportsData: initialState.reportsData,
       };
 
     case FETCH_ZONE_POLYGON:
