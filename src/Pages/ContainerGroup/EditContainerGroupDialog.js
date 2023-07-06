@@ -2,8 +2,16 @@ import { useEffect, useState } from "react";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import { useDispatch, useSelector } from "react-redux";
 import { validateContainerGroupDetails } from "../../helpers/Validation";
-import { ALL_CONTAINER_GROUP, GET_ALL_CONTAINER_BY_CUSTOMER_SUCCESS, UPDATE_CONATINER_GROUP } from "../../Redux/Action/types";
-import { allContainersByCustomer, getAllContainerGroup, updateSingleContainerGroup } from "../../API/Container/ContainerGroup";
+import {
+  ALL_CONTAINER_GROUP,
+  GET_ALL_CONTAINER_BY_CUSTOMER_SUCCESS,
+  UPDATE_CONATINER_GROUP,
+} from "../../Redux/Action/types";
+import {
+  allContainersByCustomer,
+  getAllContainerGroup,
+  updateSingleContainerGroup,
+} from "../../API/Container/ContainerGroup";
 import { toast } from "react-toastify";
 import { CheckIsItAccessible } from "../../Helper";
 import { translate } from "../../helpers/common";
@@ -15,9 +23,8 @@ export const EditContainerGroupDialog = (props) => {
   const [form, setForm] = useState(props?.singleContainerGroup);
   const [VehicleCustomer, setVehicleCustomer] = useState([]);
 
-  const { allWorkPlan, allContainersLimited, allContainerByCustomer } = useSelector(
-    (state) => state.containerReducer
-  );
+  const { allWorkPlan, allContainersLimited, allContainerByCustomer } =
+    useSelector((state) => state.containerReducer);
   const [customerGroups, setCustomerGroups] = useState(
     props?.singleContainerGroup?.customer
   );
@@ -58,11 +65,11 @@ export const EditContainerGroupDialog = (props) => {
       .then((response) => {
         dispatch({
           type: ALL_CONTAINER_GROUP,
-          payload: response?.data?.results
+          payload: response?.data?.results,
         });
       })
       .catch((error) => {
-        toast.error('Something went wrong. Please try again!!');
+        toast.error("Something went wrong. Please try again!!");
       });
   };
 
@@ -73,11 +80,11 @@ export const EditContainerGroupDialog = (props) => {
         .then((response) => {
           dispatch({
             type: GET_ALL_CONTAINER_BY_CUSTOMER_SUCCESS,
-            payload: response?.data?.results
+            payload: response?.data?.results,
           });
         })
         .catch((error) => {
-          toast.error('Something went wrong. Please try again!!');
+          toast.error("Something went wrong. Please try again!!");
         });
     }
   }, [VehicleCustomer]);
@@ -111,7 +118,7 @@ export const EditContainerGroupDialog = (props) => {
         containers: container,
         customer: customer,
         collection_cost: form?.collection_cost,
-        currency: form?.currency
+        currency: form?.currency,
       };
       dispatch({
         type: UPDATE_CONATINER_GROUP,
@@ -129,9 +136,9 @@ export const EditContainerGroupDialog = (props) => {
             (Object.keys(err?.response?.data)[0] === "detail"
               ? err?.response?.data?.detail
               : Object.keys(err?.response?.data)[0] +
-              ": " +
-              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
-            "Something went wrong. Please try again!!"
+                ": " +
+                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+              "Something went wrong. Please try again!!"
           );
           dispatch({
             type: UPDATE_CONATINER_GROUP,
@@ -152,7 +159,7 @@ export const EditContainerGroupDialog = (props) => {
         <div className="modal-content">
           <div className="modal-header">
             <div className="modal-title h4">
-              {translate("Edit_Container_Group")}
+              {translate("Edit Container Group")}
             </div>
             <button
               type="button"
@@ -167,11 +174,11 @@ export const EditContainerGroupDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">
-                      {translate("Container_Group_Name")}{" "}
+                      {translate("Container Group Name")}{" "}
                       <span className="require-star">*</span>{" "}
                     </label>
                     <input
-                      placeholder="Name Here"
+                      placeholder={translate("Name Here")}
                       type="text"
                       name="name"
                       id=""
@@ -183,13 +190,11 @@ export const EditContainerGroupDialog = (props) => {
                     />
                   </div>
                 </div>
-                <div className="col-lg-6">
-
-                </div>
+                <div className="col-lg-6"></div>
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">
-                      {translate("Collection_Cost")}
+                      {translate("Collection Cost")}
                       <span className="require-star"></span>
                     </label>
                     <div className="d-flex">
@@ -224,11 +229,10 @@ export const EditContainerGroupDialog = (props) => {
                 <div className="col-lg-3">
                   <div className="mb-3">
                     <label className="form-label">
-                      {translate("Full_Alarm")}
+                      {translate("Full Alarm")}
                       <span className="require-star">*</span>
                     </label>
                     <div className="input-container">
-
                       <input
                         placeholder=""
                         name="full_alarm"
@@ -242,18 +246,16 @@ export const EditContainerGroupDialog = (props) => {
                         }
                       />
                       <span className="">%</span>
-
                     </div>
                   </div>
                 </div>
                 <div className="col-lg-3">
                   <div className="mb-3">
                     <label className="form-label">
-                      Empty Alarm
+                      {translate("Empty Alarm")}
                       <span className="require-star">*</span>
                     </label>
                     <div className="input-container">
-
                       <input
                         placeholder=""
                         name="empty_alarm"
@@ -267,7 +269,6 @@ export const EditContainerGroupDialog = (props) => {
                         }
                       />
                       <span className="">%</span>
-
                     </div>
                   </div>
                 </div>
@@ -281,27 +282,28 @@ export const EditContainerGroupDialog = (props) => {
                       displayValue={"customer_name"}
                       selectedValues={customerGroups}
                       onSelect={(data) => {
-                        handleAssignCustomer(data)
-                        setVehicleCustomer(data)
+                        handleAssignCustomer(data);
+                        setVehicleCustomer(data);
                       }}
                       onRemove={(data) => {
-                        handleAssignCustomer(data)
-                        setVehicleCustomer(data)
+                        handleAssignCustomer(data);
+                        setVehicleCustomer(data);
                       }}
                     />
                   </div>
                 )}
-                <div className="row mt-3"
-
+                <div
+                  className="row mt-3"
                   style={{
-                    background: '#F5F8FA',
-                    padding: '16px 10px',
-                    margin: '0 auto',
-                    width: '96%'
-                  }} >
-                  <div className="col-lg-6" >
+                    background: "#F5F8FA",
+                    padding: "16px 10px",
+                    margin: "0 auto",
+                    width: "96%",
+                  }}
+                >
+                  <div className="col-lg-6">
                     <label className="form-label">
-                      {translate('Assign_Container(s)')}
+                      {translate("Assign_Container(s)")}
                     </label>
                     <CustomMultiSelect
                       dontShowSelected={true}
@@ -310,7 +312,7 @@ export const EditContainerGroupDialog = (props) => {
                           ? allContainersLimited?.results
                           : allContainerByCustomer
                       }
-                      displayValue={'container_id'}
+                      displayValue={"container_id"}
                       selectedValues={containerGroups}
                       onSelect={(data) => handleAssignContainer(data)}
                       onRemove={(data) => handleAssignContainer(data)}
@@ -322,8 +324,8 @@ export const EditContainerGroupDialog = (props) => {
                       controlId=""
                     >
                       <Form.Label>
-                        Groupped Containers
-                      </Form.Label>{' '}
+                        {translate("Groupped Containers")}
+                      </Form.Label>{" "}
                       <CustomMultiSelect
                         onlyShowSelected={true}
                         options={
@@ -348,7 +350,7 @@ export const EditContainerGroupDialog = (props) => {
                     </label>
                     <div className="form-floating">
                       <textarea
-                        placeholder="Short Dercription Here (50 words)"
+                        placeholder="Short Description Here(50 words)"
                         type="text"
                         name="description"
                         id=""
@@ -381,7 +383,6 @@ export const EditContainerGroupDialog = (props) => {
                     />
                   </div>
                 </div> */}
-
               </div>
             </form>
           </div>

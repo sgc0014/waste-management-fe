@@ -4,7 +4,11 @@ import { useDispatch, useSelector } from "react-redux";
 import { Col, Form } from "react-bootstrap";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
 import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
-import { addContainer, getAllContainers, getContainerDetails } from "../../API/Container/Container";
+import {
+  addContainer,
+  getAllContainers,
+  getContainerDetails,
+} from "../../API/Container/Container";
 import { toast } from "react-toastify";
 import { translate } from "../../helpers/common";
 import { GET_ALL_CONTAINER_SUCCESS } from "../../Redux/Action/types";
@@ -12,10 +16,9 @@ import { validateContainerDetails } from "../../helpers/Validation";
 import { CheckIsItAccessible } from "../../Helper";
 import { CurrencyInput } from "../../Components/Currency";
 import { Divider } from "@mui/material";
-import { allZoneByCustomer } from './../../Redux/Action/zoneAction';
-import { getLocationByCustomer } from './../../Redux/Action/locationAction';
-import { getAllCitiesByCustomer } from '../../Redux/Action/cityAction.js';
-
+import { allZoneByCustomer } from "./../../Redux/Action/zoneAction";
+import { getLocationByCustomer } from "./../../Redux/Action/locationAction";
+import { getAllCitiesByCustomer } from "../../Redux/Action/cityAction.js";
 
 export const AddContainerDialog = (props) => {
   const [coords, setCoords] = useState({});
@@ -37,7 +40,7 @@ export const AddContainerDialog = (props) => {
     currency: "",
     full_alarm: "",
     empty_alarm: "",
-    description: ''
+    description: "",
   });
   const [address, setAddress] = useState("");
   const [geofenceRadius, setGeofenceRadius] = useState(500);
@@ -59,7 +62,9 @@ export const AddContainerDialog = (props) => {
   const { Vehicles } = useSelector((state) => state.fleetReducer);
   const { Zones, allZone } = useSelector((state) => state.zoneReducer);
   const { Cities, allCity } = useSelector((state) => state.cityReducer);
-  const { Locations, allLocationByCustomer } = useSelector((state) => state.locationReducer);
+  const { Locations, allLocationByCustomer } = useSelector(
+    (state) => state.locationReducer
+  );
   const { allWasteFractions, allOperationalStatus, allWorkPlan } = useSelector(
     (state) => state.containerReducer
   );
@@ -208,23 +213,26 @@ export const AddContainerDialog = (props) => {
   const setAllConatinersData = () => {
     getAllContainers(1, 10)
       .then((response) => {
-        getContainerDetails(response?.data?.results).then((containerDetails) => {
-          const newContainerData = response?.data?.results.map(el => {
-            const detailedContainerInfo = containerDetails?.data?.find(data => data?.CONTAINER_ID === el?.container_id)
-            if (detailedContainerInfo) {
-              return {
-                ...el,
-                ...detailedContainerInfo
+        getContainerDetails(response?.data?.results)
+          .then((containerDetails) => {
+            const newContainerData = response?.data?.results.map((el) => {
+              const detailedContainerInfo = containerDetails?.data?.find(
+                (data) => data?.CONTAINER_ID === el?.container_id
+              );
+              if (detailedContainerInfo) {
+                return {
+                  ...el,
+                  ...detailedContainerInfo,
+                };
               }
-            }
-            return el
-          })
+              return el;
+            });
 
-          dispatch({
-            type: GET_ALL_CONTAINER_SUCCESS,
-            payload: newContainerData ?? response?.data?.results,
-          });
-        })
+            dispatch({
+              type: GET_ALL_CONTAINER_SUCCESS,
+              payload: newContainerData ?? response?.data?.results,
+            });
+          })
           .catch((error) => {
             dispatch({
               type: GET_ALL_CONTAINER_SUCCESS,
@@ -254,9 +262,9 @@ export const AddContainerDialog = (props) => {
             (Object.keys(err?.response?.data)[0] === "detail"
               ? err?.response?.data?.detail
               : Object.keys(err?.response?.data)[0] +
-              ": " +
-              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
-            "Something went wrong. Please try again!!"
+                ": " +
+                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+              "Something went wrong. Please try again!!"
           );
         });
     }
@@ -266,7 +274,7 @@ export const AddContainerDialog = (props) => {
     AllCustomer?.results?.forEach((data) => {
       temp.push({
         id: data.id,
-        name: data.customer_name
+        name: data.customer_name,
       });
     });
     setCustomersOptions(temp);
@@ -276,7 +284,7 @@ export const AddContainerDialog = (props) => {
     if (VehicleCustomer && VehicleCustomer.length) {
       const customerIds = VehicleCustomer.map((customer) => customer.id);
       dispatch(allZoneByCustomer(customerIds));
-      dispatch(getLocationByCustomer(customerIds.join(',')));
+      dispatch(getLocationByCustomer(customerIds.join(",")));
       dispatch(getAllCitiesByCustomer(customerIds));
     }
   }, [VehicleCustomer]);
@@ -307,7 +315,7 @@ export const AddContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">
-                      {translate("Container_Name")}
+                      {translate("Container Name")}
                       <span className="require-star">*</span>
                     </label>
                     <input
@@ -353,8 +361,7 @@ export const AddContainerDialog = (props) => {
                     />
                   </div>
                 </div>
-                <div className="col-lg-6">
-                </div>
+                <div className="col-lg-6"></div>
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">
@@ -380,7 +387,6 @@ export const AddContainerDialog = (props) => {
                     <label className="form-label">
                       {translate("Sensor_ID")}
                       <span className="require-star">*</span>
-
                     </label>
                     <input
                       placeholder=""
@@ -397,9 +403,7 @@ export const AddContainerDialog = (props) => {
                 </div>
                 <div className="col-lg-6">
                   <div className="mb-3">
-                    <label className="form-label">
-                      {translate("Site_ID")}
-                    </label>
+                    <label className="form-label">{translate("Site_ID")}</label>
                     <input
                       placeholder=""
                       type="text"
@@ -416,9 +420,7 @@ export const AddContainerDialog = (props) => {
 
                 <div className="col-lg-6">
                   <div className="mb-3">
-                    <label className="form-label">
-                      {translate("Sim_ID")}
-                    </label>
+                    <label className="form-label">{translate("Sim_ID")}</label>
                     <input
                       placeholder=""
                       name="sim_id"
@@ -436,7 +438,7 @@ export const AddContainerDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">
-                      {translate("Collection_Cost")}
+                      {translate("Collection Cost")}
                       <span className="require-star"></span>
                     </label>
                     <div className="d-flex">
@@ -472,11 +474,10 @@ export const AddContainerDialog = (props) => {
                 <div className="col-lg-3">
                   <div className="mb-3">
                     <label className="form-label">
-                      {translate("Full_Alarm")}
+                      {translate("Full Alarm")}
                       <span className="require-star">*</span>
                     </label>
                     <div className="input-container">
-
                       <input
                         placeholder=""
                         name="full_alarm"
@@ -486,7 +487,10 @@ export const AddContainerDialog = (props) => {
                         className="form-control"
                         value={form?.full_alarm}
                         onChange={(e) =>
-                          onHandleChange(e.target.name, Number.parseFloat(e.target.value))
+                          onHandleChange(
+                            e.target.name,
+                            Number.parseFloat(e.target.value)
+                          )
                         }
                       />
                       <span className="">%</span>
@@ -497,7 +501,7 @@ export const AddContainerDialog = (props) => {
                 <div className="col-lg-3">
                   <div className="mb-3">
                     <label className="form-label">
-                      Empty Alarm
+                      {translate("Empty Alarm")}
                       <span className="require-star">*</span>
                     </label>
                     <div className="input-container">
@@ -510,16 +514,16 @@ export const AddContainerDialog = (props) => {
                         className="form-control"
                         value={form?.empty_alarm}
                         onChange={(e) =>
-                          onHandleChange(e.target.name, Number.parseFloat(e.target.value))
+                          onHandleChange(
+                            e.target.name,
+                            Number.parseFloat(e.target.value)
+                          )
                         }
                       />
                       <span className="">%</span>
                     </div>
-
-
                   </div>
                 </div>
-
 
                 <div className="col-lg-12">
                   <div className="mb-3">
@@ -531,7 +535,7 @@ export const AddContainerDialog = (props) => {
                       <div className="col-lg-6">
                         <div className="mb-3">
                           <input
-                            placeholder={translate("Container_Lat")}
+                            placeholder={translate("Container Lat")}
                             name="latitude"
                             type="name"
                             id=""
@@ -553,7 +557,7 @@ export const AddContainerDialog = (props) => {
                       <div className="col-lg-6">
                         <div className="mb-3">
                           <input
-                            placeholder={translate("Container_Lng")}
+                            placeholder={translate("Container Lng")}
                             name="longitude"
                             type="name"
                             id=""
@@ -638,11 +642,11 @@ export const AddContainerDialog = (props) => {
                     <p>{translate("WORKING_AREA")}</p>
                   </div>
                 </div>
-                
-                {CheckIsItAccessible('assignCustomer', 'customer') && (
+
+                {CheckIsItAccessible("assignCustomer", "customer") && (
                   <div className="col-lg-12">
                     <label className="form-label">
-                      {translate('Customer(s)')}
+                      {translate("Customer(s)")}
                     </label>
                     <CustomMultiSelect
                       options={CustomersOptions}
@@ -658,11 +662,7 @@ export const AddContainerDialog = (props) => {
                     <Form.Label>{translate("City")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={ 
-                        VehicleCustomer.length === 0
-                        ? Cities
-                        : allCity
-                      }
+                      options={VehicleCustomer.length === 0 ? Cities : allCity}
                       displayValue={"name"}
                       selectedValues={cities}
                       onSelect={(data) => handleAssignCities(data)}
@@ -675,11 +675,7 @@ export const AddContainerDialog = (props) => {
                     <Form.Label>{translate("Zone")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={ 
-                        VehicleCustomer.length === 0
-                        ? Zones
-                        : allZone
-                      }
+                      options={VehicleCustomer.length === 0 ? Zones : allZone}
                       displayValue={"name"}
                       selectedValues={zones}
                       onSelect={(data) => handleAssignZones(data)}
@@ -692,10 +688,10 @@ export const AddContainerDialog = (props) => {
                     <Form.Label>{translate("Location")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={ 
+                      options={
                         VehicleCustomer.length === 0
-                        ? Locations
-                        : allLocationByCustomer
+                          ? Locations
+                          : allLocationByCustomer
                       }
                       displayValue={"name"}
                       selectedValues={locations}
@@ -875,7 +871,9 @@ export const AddContainerDialog = (props) => {
                       {/* <span className="require-star">*</span> */}
                     </label>
                     <textarea
-                      placeholder="Short Dercription Here (50 words)"
+                      placeholder={translate(
+                        "Short Description Here(50 words)"
+                      )}
                       type="text"
                       name="description"
                       id=""
