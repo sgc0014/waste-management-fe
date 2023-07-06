@@ -48,8 +48,10 @@ function SimpleDialog(props) {
   return (
     <Dialog disableScrollLock={true} onClose={handleClose} open={open}>
       <Box sx={{ minWidth: '600px' }}>
-        <Box p={'31px 29px 19px 29px'} display={'flex'} justifyContent={'space-between'}>
-          <Typography>{type === 'filter' ? translate('Save to favorite Power Filter') : translate('Save to Favorite Dashboard')}</Typography>
+        <Box p={'31px 29px 19px 29px'} display={'flex'} flexDirection={localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'} justifyContent={'space-between'}>
+          <Typography
+            textAlign={localStorage.getItem('language') === 'he' ? 'right' : 'left'}
+          >{type === 'filter' ? translate('Save to favorite Power Filter') : translate('Save to favorite Power Filter')}</Typography>
           <IconButton onClick={handleClose}>
             <Close />
           </IconButton>
@@ -61,8 +63,11 @@ function SimpleDialog(props) {
           flexDirection={'column'}
           gap={'10px'}
         >
-          <Typography>{type === 'filter' ? translate('Filter') : translate('Dashboard')} {translate("Name")}</Typography>
-          <Box display={'flex'} gap={'10px'}>
+          <Typography
+            textAlign={localStorage.getItem('language') === 'he' ? 'right' : 'left'}
+
+          >{type === 'filter' ? translate('Filter') : translate('Dashboard')} {translate("Name")}</Typography>
+          <Box display={'flex'} flexDirection={localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'} gap={'10px'}>
             <StyledTextField
               placeholder={translate("Favorite")}
               value={favoriteName}
