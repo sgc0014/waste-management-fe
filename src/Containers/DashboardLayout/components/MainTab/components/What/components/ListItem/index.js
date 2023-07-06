@@ -14,6 +14,7 @@ import {
   setFilterControl
 } from '../../../../../../../../Redux/Action/filterAction'
 import { translate } from '../../../../../../../../helpers/common'
+import { useLocation } from 'react-router-dom'
 
 
 const Typography3 = styled(MuiTypography, {
@@ -25,6 +26,7 @@ const Typography3 = styled(MuiTypography, {
   color: active ? theme.palette.success.main : 'black'
 }))
 export const AltListItem = ({ value, handleAddFilterType, selected }) => {
+  const location = useLocation()
   return (
     <Box
       width={'100%'}
@@ -33,6 +35,7 @@ export const AltListItem = ({ value, handleAddFilterType, selected }) => {
       justifyContent={'space-between'}
       p={'16px 0'}
       borderBottom={'1px solid #E2E2E2'}
+      flexDirection={localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? 'row-reverse' : 'row'}
     >
       <Typography3>
         {translate(value?.name)}
@@ -60,6 +63,8 @@ export const AltListItem = ({ value, handleAddFilterType, selected }) => {
 }
 export const ListItem = ({ name, value, handleToggle, label }) => {
   const dispatch = useDispatch()
+  const location = useLocation()
+
   return (
     <Box
       width={'100%'}
@@ -68,6 +73,7 @@ export const ListItem = ({ name, value, handleToggle, label }) => {
       justifyContent={'space-between'}
       p={'16px 0'}
       borderBottom={'1px solid #E2E2E2'}
+      flexDirection={localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? 'row-reverse' : 'row'}
     >
       <Typography3>
         {translate(label)}
