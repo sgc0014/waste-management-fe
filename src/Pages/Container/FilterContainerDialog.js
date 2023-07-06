@@ -19,26 +19,31 @@ export const FilterContainerDialog = ({
   setSelectedSiteId,
 }) => {
   const { AllCustomer } = useSelector((state) => state.userReducer);
-  const { allContainerType, allContainerUser, allContainerLocations,
-    allContainerSiteIds, } = useSelector(
-      (state) => state.containerReducer
-    );
+  const {
+    allContainerType,
+    allContainerUser,
+    allContainerLocations,
+    allContainerSiteIds,
+  } = useSelector((state) => state.containerReducer);
 
   return (
     <div className="filter-model filter-model-detail">
       <div className="filter-header">
         <h3>{translate("Filter_Options")}</h3>
       </div>
-      <div className="filter-body" style={{ maxHeight: '345px', overflow: 'scroll' }}>
+      <div
+        className="filter-body"
+        style={{ maxHeight: "345px", overflow: "scroll" }}
+      >
         <Row>
           <Col lg={12} className="">
-            <Form.Label>{translate("Container_Type")}</Form.Label>
+            <Form.Label>{translate("Container Type")}</Form.Label>
             <Form.Select
               aria-label="Default select example"
               defaultValue={selectedContainerType}
               onChange={(e) => setSelectedContainerType(e.target.value)}
             >
-              <option value="">{translate("Select_Container_Type")}</option>
+              <option value="">{translate("Select Container Type")}</option>
               {allContainerType?.results?.map((data) => (
                 <option value={data?.id}>{data?.name}</option>
               ))}
@@ -56,7 +61,7 @@ export const FilterContainerDialog = ({
               />
             </Col>
           )}
-          {(
+          {
             <Col lg={12}>
               <Form.Label>{translate("Location")}</Form.Label>
               <CustomMultiSelect
@@ -67,8 +72,8 @@ export const FilterContainerDialog = ({
                 onRemove={(data) => setSelectedLocation(data)}
               />
             </Col>
-          )}
-          {(
+          }
+          {
             <Col lg={12}>
               <Form.Label>{translate("Site_ID")}</Form.Label>
               <CustomMultiSelect
@@ -79,7 +84,7 @@ export const FilterContainerDialog = ({
                 onRemove={(data) => setSelectedSiteId(data)}
               />
             </Col>
-          )}
+          }
           <Col lg={12} className="">
             <Form.Label>{translate("Created_By")}</Form.Label>
             <Form.Select

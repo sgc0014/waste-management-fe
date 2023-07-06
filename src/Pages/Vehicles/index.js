@@ -336,8 +336,8 @@ function Vehicles() {
     });
 
     const vehicleData = {
-      vehicle_name: VehicleName ? VehicleName.trim() : '',
-      licence_plate: LicensePlate ? LicensePlate.trim() : '',
+      vehicle_name: VehicleName ? VehicleName.trim() : "",
+      licence_plate: LicensePlate ? LicensePlate.trim() : "",
       vehicle_identification_number: VehicleIdentiNumber,
       sensor_weight_id: sensorWeightID,
       // status: VehicleStatus,
@@ -355,7 +355,7 @@ function Vehicles() {
       drivers: tempDriver,
       hourly_cost: hourlyCost,
       currency: currency,
-      gps_id: gps_id
+      gps_id: gps_id,
     };
     if (validateStatus) {
       dispatch(AddVehicle(vehicleData));
@@ -544,7 +544,7 @@ function Vehicles() {
 
   const setSingleVehicleDetails = (singleVehicle) => {
     if (singleVehicle) {
-      console.log('singleVehicle', singleVehicle, Drivers)
+      console.log("singleVehicle", singleVehicle, Drivers);
       setVehicleType(singleVehicle?.vehicle_type?.id);
       setVehicleZone(singleVehicle?.link_zone);
       setVehicleLocation(singleVehicle?.link_location);
@@ -567,7 +567,7 @@ function Vehicles() {
       //     selectedDriver.push(item)
       //   }
       // })
-      setVehicleDriver(singleVehicle?.drivers)
+      setVehicleDriver(singleVehicle?.drivers);
       vehicleSchedule.forEach((item) => {
         if (item && item.id === singleVehicle?.schedule_id) {
           setSelectedSchedule(item?.id);
@@ -653,7 +653,7 @@ function Vehicles() {
       VehicleIdentiNumber,
       VehicleCustomer,
       hourlyCost,
-      currency
+      currency,
     });
     let tempCities = [];
     let tempCustomers = [];
@@ -675,7 +675,7 @@ function Vehicles() {
         tempLinkLocationType.push(data.id)
       );
     VehicleObject && VehicleObject?.forEach((data) => tempObject.push(data.id));
-    const selectedDriversId = []
+    const selectedDriversId = [];
     VehicleDriver?.forEach((data) => selectedDriversId.push(data?.id));
 
     var scheduleData = {};
@@ -689,8 +689,8 @@ function Vehicles() {
     });
 
     const vehicleData = {
-      vehicle_name: VehicleName ? VehicleName.trim() : '',
-      licence_plate: LicensePlate ? LicensePlate.trim() : '',
+      vehicle_name: VehicleName ? VehicleName.trim() : "",
+      licence_plate: LicensePlate ? LicensePlate.trim() : "",
       vehicle_identification_number: VehicleIdentiNumber,
       sensor_weight_id: sensorWeightID,
       // status: VehicleStatus,
@@ -708,8 +708,7 @@ function Vehicles() {
       hourly_cost: hourlyCost,
       drivers: selectedDriversId,
       currency: currency,
-      gps_id: gps_id
-
+      gps_id: gps_id,
     };
     validateStatus && dispatch(updateVehicle(vehicleData, ActionId));
   };
@@ -882,7 +881,9 @@ function Vehicles() {
     }
     return false;
   };
-  { console.log('VehicleDriver', VehicleDriver) }
+  {
+    console.log("VehicleDriver", VehicleDriver);
+  }
 
   return (
     <LayoutContainer>
@@ -906,10 +907,10 @@ function Vehicles() {
                 <Modal.Header closeButton>
                   <Modal.Title>
                     {ActionType === "view"
-                      ? "View"
+                      ? translate("View")
                       : ActionType === "add"
-                        ? "Add New"
-                        : "Edit"}{" "}
+                      ? translate("Add New")
+                      : translate("Edit")}{" "}
                     {translate("Vehicle")}
                   </Modal.Title>
                 </Modal.Header>
@@ -1010,11 +1011,9 @@ function Vehicles() {
                             <Form.Group className="mb-3" controlId="">
                               <Form.Label>
                                 {translate("Assign_to_Customer")}{" "}
-
                                 <span className="require-star">*</span>{" "}
                               </Form.Label>
                               <CustomMultiSelect
-
                                 options={CustomerOptions}
                                 displayValue="customer_name"
                                 selectedValues={VehicleCustomer}
@@ -1029,15 +1028,13 @@ function Vehicles() {
                       )}
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            {translate("Hourly_Cost")}
-                          </Form.Label>
+                          <Form.Label>{translate("Hourly_Cost")}</Form.Label>
                           <CustomMultiSelect
                             hideSelect={true}
                             options={CustomerOptions}
                             displayValue="customer_name"
                             selectedValues={VehicleCustomer}
-                          // disablePreSelectedValues={ActionType === "view"}
+                            // disablePreSelectedValues={ActionType === "view"}
                           />
                           <div className="d-flex">
                             <Col lg={6}>
@@ -1067,32 +1064,26 @@ function Vehicles() {
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
                           <Form.Label>
-                            Sensor Weight ID
+                            {translate("Sensor Weight ID")}
                             {/* <span className="require-star">*</span>{" "} */}
                           </Form.Label>
                           <Form.Control
                             type="name"
                             placeholder="4545-4564-5646"
                             value={sensorWeightID}
-                            onChange={(e) =>
-                              setSensorWeightID(e.target.value)
-                            }
+                            onChange={(e) => setSensorWeightID(e.target.value)}
                             readOnly={ActionType === "view"}
                           />
                         </Form.Group>
                       </Col>
                       <Col lg={6}>
                         <Form.Group className="mb-3" controlId="">
-                          <Form.Label>
-                            GPS ID
-                          </Form.Label>
+                          <Form.Label>{translate("GPS ID")}</Form.Label>
                           <Form.Control
                             type="name"
                             placeholder=""
                             value={gps_id}
-                            onChange={(e) =>
-                              setGpsId(e.target.value)
-                            }
+                            onChange={(e) => setGpsId(e.target.value)}
                             readOnly={ActionType === "view"}
                           />
                         </Form.Group>
@@ -1123,7 +1114,6 @@ function Vehicles() {
                       </Col> */}
 
                       <Col lg={12} className="mb-3">
-
                         <Divider />
                       </Col>
                       <Col lg={12}>
@@ -1212,7 +1202,6 @@ function Vehicles() {
                       </div> */}
                       <Row>
                         <Col lg={12} className="mb-3">
-
                           <Divider />
                         </Col>
                         <Col lg={6}>
@@ -1229,8 +1218,8 @@ function Vehicles() {
                               selectedValues={VehicleDriver}
                               onSelect={(data) => setVehicleDriver(data)}
                               onRemove={(data) => setVehicleDriver(data)}
-                            // disablePreSelectedValues={ActionType === "view"}
-                            // disabled={checkCustomerLinkedDisableField()}
+                              // disablePreSelectedValues={ActionType === "view"}
+                              // disabled={checkCustomerLinkedDisableField()}
                             />
                           </Form.Group>
                           {/* <Form.Group
@@ -1295,184 +1284,185 @@ function Vehicles() {
                         </Col>
                       </Row> */}
 
-                      {false && <Row>
-                        <Col lg={12}>
-                          <div className="schedule-sheet">
-                            <Row>
-                              <Col lg={3}>
-                                <h5 className="schedule-sheet-title">
-                                  {translate("Working_Day")}
-                                </h5>
-                              </Col>
-                              <Col lg={9}>
-                                <h5 className="schedule-sheet-title">
-                                  {translate("Working_Hours")}
-                                </h5>
-                              </Col>
-                            </Row>
-                            {Object.entries(AddVehicleWorkingHours).map(
-                              ([key, val]) => {
-                                return (
-                                  <>
-                                    <Row className="align-items-center my-3">
-                                      <Col lg={3}>
-                                        <div className="working-days-list">
-                                          <Form.Check
-                                            aria-label="option 1"
-                                            label={key}
-                                            onChange={(e) =>
-                                              handleWorkingHoursChange(e, key)
-                                            }
-                                            checked={val.Checked}
-                                            disabled={ActionType === "view"}
-                                          />
-                                        </div>
-                                      </Col>
-                                      <Col lg={9}>
-                                        <div className="working-time-slot">
-                                          <Form.Group controlId="">
-                                            <Form.Label>
-                                              {translate("From")}
-                                            </Form.Label>
-                                            <Form.Control
-                                              type="time"
-                                              placeholder=""
+                      {false && (
+                        <Row>
+                          <Col lg={12}>
+                            <div className="schedule-sheet">
+                              <Row>
+                                <Col lg={3}>
+                                  <h5 className="schedule-sheet-title">
+                                    {translate("Working_Day")}
+                                  </h5>
+                                </Col>
+                                <Col lg={9}>
+                                  <h5 className="schedule-sheet-title">
+                                    {translate("Working_Hours")}
+                                  </h5>
+                                </Col>
+                              </Row>
+                              {Object.entries(AddVehicleWorkingHours).map(
+                                ([key, val]) => {
+                                  return (
+                                    <>
+                                      <Row className="align-items-center my-3">
+                                        <Col lg={3}>
+                                          <div className="working-days-list">
+                                            <Form.Check
+                                              aria-label="option 1"
+                                              label={key}
                                               onChange={(e) =>
-                                                handleTimeVal(
-                                                  key,
-                                                  "from",
-                                                  0,
-                                                  e.target.value
-                                                )
+                                                handleWorkingHoursChange(e, key)
                                               }
-                                              value={
-                                                val?.working_hours?.[0]?.from ||
-                                                ""
-                                              }
-                                              readOnly={ActionType === "view"}
+                                              checked={val.Checked}
+                                              disabled={ActionType === "view"}
                                             />
-                                          </Form.Group>
-                                          <Form.Group>
-                                            <Form.Label>
-                                              {translate("To")}
-                                            </Form.Label>
-                                            <Form.Control
-                                              type="time"
-                                              placeholder=""
-                                              onChange={(e) =>
-                                                handleTimeVal(
-                                                  key,
-                                                  "to",
-                                                  0,
-                                                  e.target.value
-                                                )
-                                              }
-                                              value={
-                                                val?.working_hours?.[0]?.to ||
-                                                ""
-                                              }
-                                              readOnly={ActionType === "view"}
-                                            />
-                                          </Form.Group>
-                                          {val.split ? (
-                                            <>
-                                              <Form.Group controlId="">
-                                                <Form.Label>
-                                                  {translate("From")}
-                                                </Form.Label>
-                                                <Form.Control
-                                                  type="time"
-                                                  placeholder=""
-                                                  onChange={(e) =>
-                                                    handleTimeVal(
-                                                      key,
-                                                      "from",
-                                                      1,
-                                                      e.target.value
-                                                    )
-                                                  }
-                                                  value={
-                                                    val?.working_hours?.[1]
-                                                      ?.from || ""
-                                                  }
-                                                  readOnly={
-                                                    ActionType === "view"
-                                                  }
-                                                />
-                                              </Form.Group>
-                                              <Form.Group>
-                                                <Form.Label>
-                                                  {translate("To")}
-                                                </Form.Label>
-                                                <Form.Control
-                                                  type="time"
-                                                  placeholder=" "
-                                                  onChange={(e) =>
-                                                    handleTimeVal(
-                                                      key,
-                                                      "to",
-                                                      1,
-                                                      e.target.value
-                                                    )
-                                                  }
-                                                  value={
-                                                    val?.working_hours?.[1]
-                                                      ?.to || ""
-                                                  }
-                                                  readOnly={
-                                                    ActionType === "view"
-                                                  }
-                                                />
-                                              </Form.Group>
-                                            </>
-                                          ) : (
-                                            ""
-                                          )}
-                                          {/* {ActionType === "add" ? ( */}
-                                          {ActionType !== "view" ? (
-                                            val.split ? (
-                                              <Nav.Link
-                                                className="working-days-split-link"
-                                                onClick={() =>
-                                                  handleWorkingService(
+                                          </div>
+                                        </Col>
+                                        <Col lg={9}>
+                                          <div className="working-time-slot">
+                                            <Form.Group controlId="">
+                                              <Form.Label>
+                                                {translate("From")}
+                                              </Form.Label>
+                                              <Form.Control
+                                                type="time"
+                                                placeholder=""
+                                                onChange={(e) =>
+                                                  handleTimeVal(
                                                     key,
-                                                    "continuous"
+                                                    "from",
+                                                    0,
+                                                    e.target.value
                                                   )
                                                 }
-                                              >
-                                                <MdChevronLeft />{" "}
-                                                {translate(
-                                                  "continuous_service"
-                                                )}{" "}
-                                              </Nav.Link>
+                                                value={
+                                                  val?.working_hours?.[0]
+                                                    ?.from || ""
+                                                }
+                                                readOnly={ActionType === "view"}
+                                              />
+                                            </Form.Group>
+                                            <Form.Group>
+                                              <Form.Label>
+                                                {translate("To")}
+                                              </Form.Label>
+                                              <Form.Control
+                                                type="time"
+                                                placeholder=""
+                                                onChange={(e) =>
+                                                  handleTimeVal(
+                                                    key,
+                                                    "to",
+                                                    0,
+                                                    e.target.value
+                                                  )
+                                                }
+                                                value={
+                                                  val?.working_hours?.[0]?.to ||
+                                                  ""
+                                                }
+                                                readOnly={ActionType === "view"}
+                                              />
+                                            </Form.Group>
+                                            {val.split ? (
+                                              <>
+                                                <Form.Group controlId="">
+                                                  <Form.Label>
+                                                    {translate("From")}
+                                                  </Form.Label>
+                                                  <Form.Control
+                                                    type="time"
+                                                    placeholder=""
+                                                    onChange={(e) =>
+                                                      handleTimeVal(
+                                                        key,
+                                                        "from",
+                                                        1,
+                                                        e.target.value
+                                                      )
+                                                    }
+                                                    value={
+                                                      val?.working_hours?.[1]
+                                                        ?.from || ""
+                                                    }
+                                                    readOnly={
+                                                      ActionType === "view"
+                                                    }
+                                                  />
+                                                </Form.Group>
+                                                <Form.Group>
+                                                  <Form.Label>
+                                                    {translate("To")}
+                                                  </Form.Label>
+                                                  <Form.Control
+                                                    type="time"
+                                                    placeholder=" "
+                                                    onChange={(e) =>
+                                                      handleTimeVal(
+                                                        key,
+                                                        "to",
+                                                        1,
+                                                        e.target.value
+                                                      )
+                                                    }
+                                                    value={
+                                                      val?.working_hours?.[1]
+                                                        ?.to || ""
+                                                    }
+                                                    readOnly={
+                                                      ActionType === "view"
+                                                    }
+                                                  />
+                                                </Form.Group>
+                                              </>
                                             ) : (
-                                              <Nav.Link
-                                                className="working-days-split-link"
-                                                onClick={() =>
-                                                  handleWorkingService(
-                                                    key,
-                                                    "split"
-                                                  )
-                                                }
-                                              >
-                                                {translate("Split_Services")}{" "}
-                                                <FiChevronRight />{" "}
-                                              </Nav.Link>
-                                            )
-                                          ) : (
-                                            ""
-                                          )}
-                                          {/* ) : (
+                                              ""
+                                            )}
+                                            {/* {ActionType === "add" ? ( */}
+                                            {ActionType !== "view" ? (
+                                              val.split ? (
+                                                <Nav.Link
+                                                  className="working-days-split-link"
+                                                  onClick={() =>
+                                                    handleWorkingService(
+                                                      key,
+                                                      "continuous"
+                                                    )
+                                                  }
+                                                >
+                                                  <MdChevronLeft />{" "}
+                                                  {translate(
+                                                    "continuous_service"
+                                                  )}{" "}
+                                                </Nav.Link>
+                                              ) : (
+                                                <Nav.Link
+                                                  className="working-days-split-link"
+                                                  onClick={() =>
+                                                    handleWorkingService(
+                                                      key,
+                                                      "split"
+                                                    )
+                                                  }
+                                                >
+                                                  {translate("Split_Services")}{" "}
+                                                  <FiChevronRight />{" "}
+                                                </Nav.Link>
+                                              )
+                                            ) : (
+                                              ""
+                                            )}
+                                            {/* ) : (
                                             ""
                                           ) */}
-                                        </div>
-                                      </Col>
-                                    </Row>
-                                  </>
-                                );
-                              }
-                            )}
-                            {/* <Row className="align-items-center my-3">
+                                          </div>
+                                        </Col>
+                                      </Row>
+                                    </>
+                                  );
+                                }
+                              )}
+                              {/* <Row className="align-items-center my-3">
                               <Col lg={3}>
                                 <div className="working-days-list">
                                   <Form.Check
@@ -1487,13 +1477,14 @@ function Vehicles() {
                                 </div>
                               </Col>
                             </Row> */}
-                            {AnySelectedVal === 'hidethissection' ? (
-                              <Row>
-                                <Col lg={12}>
-                                  <div className="working-schedule-selected">
-                                    <h6>{translate("Your_Selection")} :</h6>
-                                    {Object.entries(AddVehicleWorkingHours).map(
-                                      ([key, val]) => {
+                              {AnySelectedVal === "hidethissection" ? (
+                                <Row>
+                                  <Col lg={12}>
+                                    <div className="working-schedule-selected">
+                                      <h6>{translate("Your_Selection")} :</h6>
+                                      {Object.entries(
+                                        AddVehicleWorkingHours
+                                      ).map(([key, val]) => {
                                         if (val.Checked) {
                                           var TimeVal = "";
                                           if (
@@ -1525,10 +1516,9 @@ function Vehicles() {
                                             </>
                                           );
                                         } else return null;
-                                      }
-                                    )}
-                                    <div className="working-schedule-bottom">
-                                      {/* <Button
+                                      })}
+                                      <div className="working-schedule-bottom">
+                                        {/* <Button
                                         className="btn save-dark"
                                         variant=""
                                         onClick={() =>
@@ -1549,34 +1539,35 @@ function Vehicles() {
                                         edit
                                       </Button> */}
 
-                                      <Form.Group
-                                        className="working-schedule-name"
-                                        controlId=""
-                                      >
-                                        <Form.Control
-                                          className="custom-input"
-                                          type="text"
-                                          placeholder={translate("Name_here")}
-                                          value={ScheduleName}
-                                          onChange={(e) =>
-                                            setScheduleName(e.target.value)
-                                          }
-                                          readOnly={
-                                            EditableScheduleName ||
-                                            ActionType === "view"
-                                          }
-                                        />
-                                      </Form.Group>
+                                        <Form.Group
+                                          className="working-schedule-name"
+                                          controlId=""
+                                        >
+                                          <Form.Control
+                                            className="custom-input"
+                                            type="text"
+                                            placeholder={translate("Name_here")}
+                                            value={ScheduleName}
+                                            onChange={(e) =>
+                                              setScheduleName(e.target.value)
+                                            }
+                                            readOnly={
+                                              EditableScheduleName ||
+                                              ActionType === "view"
+                                            }
+                                          />
+                                        </Form.Group>
+                                      </div>
                                     </div>
-                                  </div>
-                                </Col>
-                              </Row>
-                            ) : (
-                              ""
-                            )}
-                          </div>
-                        </Col>
-                      </Row>}
+                                  </Col>
+                                </Row>
+                              ) : (
+                                ""
+                              )}
+                            </div>
+                          </Col>
+                        </Row>
+                      )}
                     </Row>
                   </Form>
                 </Modal.Body>
@@ -1592,7 +1583,7 @@ function Vehicles() {
                   </div>
                   <div className="model-footer-right">
                     {(ActionType === "edit" || ActionType === "view") &&
-                      CheckIsItAccessible("delete", "vehicle") ? (
+                    CheckIsItAccessible("delete", "vehicle") ? (
                       <Button
                         className="btn-outline"
                         variant=""
@@ -1687,23 +1678,23 @@ function Vehicles() {
                                 "assignCustomer",
                                 "customer"
                               ) && (
-                                  <Col lg={12}>
-                                    <Form.Label>
-                                      {translate("Customer(s)")}
-                                    </Form.Label>
-                                    <CustomMultiSelect
-                                      options={CustomersOptions}
-                                      displayValue="name"
-                                      selectedValues={CustomersFilter}
-                                      onSelect={(data) =>
-                                        setCustomersFilter(data)
-                                      }
-                                      onRemove={(data) =>
-                                        setCustomersFilter(data)
-                                      }
-                                    />
-                                  </Col>
-                                )}
+                                <Col lg={12}>
+                                  <Form.Label>
+                                    {translate("Customer(s)")}
+                                  </Form.Label>
+                                  <CustomMultiSelect
+                                    options={CustomersOptions}
+                                    displayValue="name"
+                                    selectedValues={CustomersFilter}
+                                    onSelect={(data) =>
+                                      setCustomersFilter(data)
+                                    }
+                                    onRemove={(data) =>
+                                      setCustomersFilter(data)
+                                    }
+                                  />
+                                </Col>
+                              )}
                               <Col lg={12}>
                                 <Form.Label>{translate("Cities")}</Form.Label>
                                 <CustomMultiSelect
@@ -1892,7 +1883,16 @@ function Vehicles() {
                                 </td>
                                 <td>{data?.vehicle_type?.name}</td>
                                 {/* <td>{data?.customer && !!data?.customer.length && data?.customer[0]?.customer_name}</td> */}
-                                <td>{data?.drivers && !!data?.drivers.length && data?.drivers.map(el => (`${el?.first_name} ${el?.first_name} ${el?.last_name}`)).join(', ')}</td>
+                                <td>
+                                  {data?.drivers &&
+                                    !!data?.drivers.length &&
+                                    data?.drivers
+                                      .map(
+                                        (el) =>
+                                          `${el?.first_name} ${el?.first_name} ${el?.last_name}`
+                                      )
+                                      .join(", ")}
+                                </td>
 
                                 {/* <td>
                                   {data.schedule &&
@@ -1948,14 +1948,14 @@ function Vehicles() {
                                   "assignCustomer",
                                   "customer"
                                 ) && (
-                                    <td>
-                                      {data.customer.map((custData) => (
-                                        <div className="customer-detail">
-                                          <p>{custData?.customer_name}</p>
-                                        </div>
-                                      ))}
-                                    </td>
-                                  )}
+                                  <td>
+                                    {data.customer.map((custData) => (
+                                      <div className="customer-detail">
+                                        <p>{custData?.customer_name}</p>
+                                      </div>
+                                    ))}
+                                  </td>
+                                )}
                                 <td>{data?.created_by?.email}</td>
                                 {/* <td>
                                   <p className="date-data">
@@ -1978,49 +1978,49 @@ function Vehicles() {
                                         "view",
                                         "vehicle"
                                       ) && (
-                                          <Dropdown.Item
-                                            href="#"
-                                            onClick={() =>
-                                              handleViewEditAction(
-                                                "view",
-                                                data.id,
-                                                data
-                                              )
-                                            }
-                                          >
-                                            {translate("View")}{" "}
-                                          </Dropdown.Item>
-                                        )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() =>
+                                            handleViewEditAction(
+                                              "view",
+                                              data.id,
+                                              data
+                                            )
+                                          }
+                                        >
+                                          {translate("View")}{" "}
+                                        </Dropdown.Item>
+                                      )}
                                       {CheckIsItAccessible(
                                         "change",
                                         "vehicle"
                                       ) && (
-                                          <Dropdown.Item
-                                            href="#"
-                                            onClick={() =>
-                                              handleViewEditAction(
-                                                "edit",
-                                                data.id,
-                                                data
-                                              )
-                                            }
-                                          >
-                                            {translate("Edit")}
-                                          </Dropdown.Item>
-                                        )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() =>
+                                            handleViewEditAction(
+                                              "edit",
+                                              data.id,
+                                              data
+                                            )
+                                          }
+                                        >
+                                          {translate("Edit")}
+                                        </Dropdown.Item>
+                                      )}
                                       {CheckIsItAccessible(
                                         "delete",
                                         "vehicle"
                                       ) && (
-                                          <Dropdown.Item
-                                            href="#"
-                                            onClick={() =>
-                                              handleDeleteVehicle(data.id)
-                                            }
-                                          >
-                                            {translate("Delete")}{" "}
-                                          </Dropdown.Item>
-                                        )}
+                                        <Dropdown.Item
+                                          href="#"
+                                          onClick={() =>
+                                            handleDeleteVehicle(data.id)
+                                          }
+                                        >
+                                          {translate("Delete")}{" "}
+                                        </Dropdown.Item>
+                                      )}
                                     </Dropdown.Menu>
                                   </Dropdown>
                                 </td>
