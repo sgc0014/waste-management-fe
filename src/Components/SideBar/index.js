@@ -680,7 +680,7 @@ const SideBar = () => {
                               dispatch(handleChangeSidebar(!showSidebar))
                             }
                           >
-                            <div className="back-arrow bottom-back">
+                            <div className={(localStorage.getItem('language') === 'he' ? 'rtl-back-arrow' : 'back-arrow') + " bottom-back"}>
                               <img
                                 src={backArrow}
                                 alt="backArrowIcon"
@@ -869,7 +869,7 @@ const SideBar = () => {
                                   {translate("Fleet & Customers Management")}
                                 </p>
                               )}
-                              <div className="subMenu-List">
+                              <div className={`subMenu-List ${localStorage.getItem('language') === 'he' ? 'rtl' : ''}`}>
                                 <Accordion
                                   defaultActiveKey={getDefaultActiveKey(
                                     "MANAGEMENT"
@@ -1572,7 +1572,7 @@ const SideBar = () => {
             )}
           </div>
         </div>
-      </Container>
+      </Container >
     </>
   );
 };
