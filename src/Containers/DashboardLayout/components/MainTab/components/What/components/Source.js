@@ -1,32 +1,29 @@
-import {
-  Typography as MuiTypography,
-  styled
-} from '@mui/material'
-import { Box } from '@mui/system'
-import React, { useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
+import { Typography as MuiTypography, styled } from "@mui/material";
+import { Box } from "@mui/system";
+import React, { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
-import ResetButton from '../../ResetButton'
-import CollapseList from './CollapseList'
-import { translate } from '../../../../../../../helpers/common'
-import { setAllFilter } from '../../../../../../../Redux/Action/filterAction'
+import ResetButton from "../../ResetButton";
+import CollapseList from "./CollapseList";
+import { translate } from "../../../../../../../helpers/common";
+import { setAllFilter } from "../../../../../../../Redux/Action/filterAction";
 
 const Typography1 = styled(MuiTypography, {
-  shouldForwardProp: prop => prop !== 'active'
+  shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
-  fontSize: '14px',
+  fontSize: "14px",
   fontWeight: 500,
-  lineHeight: '18px'
-}))
+  lineHeight: "18px",
+}));
 
 const Typography3 = styled(MuiTypography, {
-  shouldForwardProp: prop => prop !== 'active'
+  shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
-  fontSize: '16px',
+  fontSize: "16px",
   fontWeight: 500,
-  lineHeight: '18.72px',
-  color: active ? theme.palette.success.main : 'black'
-}))
+  lineHeight: "18.72px",
+  color: active ? theme.palette.success.main : "black",
+}));
 const SourceComponent = ({
   selectedVechile,
   setSelectedVechile,
@@ -34,99 +31,105 @@ const SourceComponent = ({
   setStateDashboardType,
   setSelectedContainer,
   stateSelectedContainer,
-  stateVehicleGroup, setStateVehicleGroup,
-  stateContainerGroup, setStateContainerGroup,
+  stateVehicleGroup,
+  setStateVehicleGroup,
+  stateContainerGroup,
+  setStateContainerGroup,
 }) => {
-  const dispatch = useDispatch()
-  const { vechiles, containers, containerGroupOptions, inputVechiles } = useSelector(state => state.filterReducer)
+  const dispatch = useDispatch();
+  const { vechiles, containers, containerGroupOptions, inputVechiles } =
+    useSelector((state) => state.filterReducer);
 
-  const [enableTab, setEnableTab] = useState(null)
+  const [enableTab, setEnableTab] = useState(null);
 
-  const handleAddVechile = (vechile, type = 'vehicle') => {
-    if (type === 'vehicle') {
-
-      setSelectedVechile([...selectedVechile, vechile])
-    } else if (type === 'container') {
-      setSelectedContainer([...stateSelectedContainer, vechile])
-    }
-    else {
-      setStateContainerGroup([...stateContainerGroup, vechile])
-    }
-  }
-  const handleRemoveVechile = (vechile, type = 'vehicle') => {
-    if (type === 'vehicle') {
-
-      setSelectedVechile(selectedVechile.filter(el => el !== vechile))
-    } else if (type === 'container') {
-      setSelectedContainer(stateSelectedContainer.filter(el => el !== vechile))
+  const handleAddVechile = (vechile, type = "vehicle") => {
+    if (type === "vehicle") {
+      setSelectedVechile([...selectedVechile, vechile]);
+    } else if (type === "container") {
+      setSelectedContainer([...stateSelectedContainer, vechile]);
     } else {
-      setStateContainerGroup(stateContainerGroup.filter(el => el !== vechile))
-
+      setStateContainerGroup([...stateContainerGroup, vechile]);
     }
-  }
+  };
+  const handleRemoveVechile = (vechile, type = "vehicle") => {
+    if (type === "vehicle") {
+      setSelectedVechile(selectedVechile.filter((el) => el !== vechile));
+    } else if (type === "container") {
+      setSelectedContainer(
+        stateSelectedContainer.filter((el) => el !== vechile)
+      );
+    } else {
+      setStateContainerGroup(
+        stateContainerGroup.filter((el) => el !== vechile)
+      );
+    }
+  };
   const handleSetTab = (value) => {
-    setEnableTab(value)
-  }
+    setEnableTab(value);
+  };
   const handleReset = () => {
-    setSelectedVechile([])
-
-  }
-  const handleAddParentData = type => {
-    setStateDashboardType(type)
-
-
-  }
+    setSelectedVechile([]);
+  };
+  const handleAddParentData = (type) => {
+    setStateDashboardType(type);
+  };
 
   const handleSelectAll = (type) => {
-    if (type === 'container' && stateSelectedContainer.length !== containers.length) {
-      setSelectedContainer(containers.map(el => el?.name ?? el))
+    if (
+      type === "container" &&
+      stateSelectedContainer.length !== containers.length
+    ) {
+      setSelectedContainer(containers.map((el) => el?.name ?? el));
 
-      dispatch(setAllFilter({
-        selectedContainers: containers.map(el => el?.name ?? el),
-      }))
+      dispatch(
+        setAllFilter({
+          selectedContainers: containers.map((el) => el?.name ?? el),
+        })
+      );
     } else {
-      setSelectedContainer([])
-
+      setSelectedContainer([]);
     }
-  }
+  };
 
   return (
     <Box>
       <CollapseList
         selectedData={selectedVechile}
-        handleAddData={(data) => handleAddVechile(data, 'vehicle')}
-        handleRemoveData={(data) => handleRemoveVechile(data, 'vehicle')}
+        handleAddData={(data) => handleAddVechile(data, "vehicle")}
+        handleRemoveData={(data) => handleRemoveVechile(data, "vehicle")}
         enableTab={enableTab}
         handleReset={handleReset}
-        title={'BIN Lifter Truck'}
+        title={"BIN Lifter Truck"}
         handleSetTab={handleSetTab}
         data={vechiles}
-        handleAddParentData={() => { handleAddParentData('truck') }}
-        parentSelected={stateDashboardType === 'truck'}
-        activeTab={'vehicle'}
-
-
+        handleAddParentData={() => {
+          handleAddParentData("truck");
+        }}
+        parentSelected={stateDashboardType === "truck"}
+        activeTab={"vehicle"}
       />
       <CollapseList
         selectedData={selectedVechile}
-        handleAddData={(data) => handleAddVechile(data, 'vehicle')}
-        handleRemoveData={(data) => handleRemoveVechile(data, 'vehicle')}
+        handleAddData={(data) => handleAddVechile(data, "vehicle")}
+        handleRemoveData={(data) => handleRemoveVechile(data, "vehicle")}
         enableTab={enableTab}
         handleReset={handleReset}
-        title={'Container Disposal Truck'}
+        title={"Container Disposal Truck"}
         handleSetTab={handleSetTab}
         data={inputVechiles}
-        handleAddParentData={() => { handleAddParentData('input3') }}
-        parentSelected={stateDashboardType === 'input3'}
-        activeTab={'input3'}
+        handleAddParentData={() => {
+          handleAddParentData("input3");
+        }}
+        parentSelected={stateDashboardType === "input3"}
+        activeTab={"input3"}
       />
       {/* <CollapseList
         selectedData={stateSelectedContainer}
-        handleAddData={(data) => handleAddVechile(data, 'container')}
-        handleRemoveData={(data) => handleRemoveVechile(data, 'container')}
+        handleAddData={(data) => handleAddVechile(data, "container")}
+        handleRemoveData={(data) => handleRemoveVechile(data, "container")}
         enableTab={enableTab}
         handleReset={handleReset}
-        title={translate('Containers')}
+        title={"Containers"}
         handleSetTab={handleSetTab}
         data={containers}
         handleAddParentData={() => { handleAddParentData('container') }}
@@ -138,11 +141,11 @@ const SourceComponent = ({
       /> */}
       {/* <CollapseList
         selectedData={stateContainerGroup}
-        handleAddData={(data) => handleAddVechile(data, 'containerGroup')}
-        handleRemoveData={(data) => handleRemoveVechile(data, 'containerGroup')}
+        handleAddData={(data) => handleAddVechile(data, "containerGroup")}
+        handleRemoveData={(data) => handleRemoveVechile(data, "containerGroup")}
         enableTab={enableTab}
         handleReset={handleReset}
-        title={translate('Containers Group')}
+        title={"Containers Group"}
         handleSetTab={handleSetTab}
         data={containerGroupOptions}
         handleAddParentData={() => { handleAddParentData('containerGroup') }}
@@ -157,15 +160,13 @@ const SourceComponent = ({
         handleRemoveData={handleRemoveVechile}
         enableTab={enableTab}
         handleReset={handleReset}
-        title={'Street litter containers'}
+        title={"Street Litter Containers"}
         handleSetTab={handleSetTab}
         data={vechiles}
-        handleAddParentData={() => { }}
-        handleRemoveParentData={() => { }}
+        handleAddParentData={() => {}}
+        handleRemoveParentData={() => {}}
         parentSelected={false}
-        activeTab={'container'}
-
-
+        activeTab={"litter"}
       />
       <CollapseList
         selectedData={selectedVechile}
@@ -173,20 +174,18 @@ const SourceComponent = ({
         handleRemoveData={handleRemoveVechile}
         enableTab={enableTab}
         handleReset={handleReset}
-        title={'Street cleaners'}
+        title={"Street Cleaners"}
         handleSetTab={handleSetTab}
         data={vechiles}
-        handleAddParentData={() => { }}
-        handleRemoveParentData={() => { }}
+        handleAddParentData={() => {}}
+        handleRemoveParentData={() => {}}
         parentSelected={false}
-        activeTab={'cleaners'}
-
-
+        activeTab={"cleaners"}
       />
  */}
       <ResetButton handleReset={handleReset} />
     </Box>
-  )
-}
+  );
+};
 
-export default SourceComponent
+export default SourceComponent;
