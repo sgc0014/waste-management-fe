@@ -306,7 +306,14 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
 
       ]);
     try {
-      serialResponse = await axios.get(`api/input3/serial_list`);
+      const userDetails = authState?.AuthData?.userDetails
+      serialResponse = await axios.get(`api/input3/serial_list`, {
+        params: {
+          customer_id: userDetails?.customer_id ?userDetails?.customer_id : undefined,
+          contract_id: userDetails?.contract_id ?userDetails?.contract_id : undefined,
+
+        }
+      });
 
     } catch (error) {
       console.log("error", error)
