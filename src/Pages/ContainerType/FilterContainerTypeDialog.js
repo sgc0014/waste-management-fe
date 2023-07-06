@@ -86,7 +86,7 @@ export const FilterContainerTypeDialog = ({
       >
         <Row>
           <Col lg={12} className="mb-3">
-            <Form.Label>{translate("Container_Position")} </Form.Label>
+            <Form.Label>{translate("Container Position")} </Form.Label>
             <CustomMultiSelect
               options={getAllContainerPosition}
               displayValue={"title"}
@@ -97,7 +97,7 @@ export const FilterContainerTypeDialog = ({
             />
           </Col>
           <Col lg={12} className="mb-3">
-            <Form.Label>{translate("Container_Shape")}</Form.Label>
+            <Form.Label>{translate("Container Shape")}</Form.Label>
             <CustomMultiSelect
               options={containerShape}
               displayValue={"title"}
