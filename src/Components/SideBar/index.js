@@ -680,7 +680,7 @@ const SideBar = () => {
                               dispatch(handleChangeSidebar(!showSidebar))
                             }
                           >
-                            <div className={(localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? 'rtl-back-arrow' : 'back-arrow') + " bottom-back"}>
+                            <div className={(localStorage.getItem('language') === 'he' ? 'rtl-back-arrow' : 'back-arrow') + " bottom-back"}>
                               <img
                                 src={backArrow}
                                 alt="backArrowIcon"
@@ -701,7 +701,7 @@ const SideBar = () => {
 
                         {showUserDetail && (
                           <div className={
-                            localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ?
+                            localStorage.getItem('language') === 'he' ?
                               "user-detail rtl" : "user-detail"}>
                             <div className="user-detail-box-top">
                               <div className="user-image-detail">
@@ -772,8 +772,8 @@ const SideBar = () => {
                                       style={{
                                         backgroundColor: "white",
                                         position: "absolute",
-                                        left: localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? undefined : '100%',
-                                        right: localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? '100%' : undefined,
+                                        left: localStorage.getItem('language') === 'he' ? undefined : '100%',
+                                        right: localStorage.getItem('language') === 'he' ? '100%' : undefined,
 
                                         top: 0,
                                         display: "block",

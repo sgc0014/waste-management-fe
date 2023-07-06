@@ -692,7 +692,7 @@ const ZoneSection = ({
                   </IconButton>
                 )}
                 {selectedZone?.includes(item) && (
-                  <IconButton sx={{ margin: '0 auto' }}>
+                  <IconButton sx={{ margin: localStorage.getItem('language') === 'he' ? '0' : '0 auto' }}>
                     <CloseIcon sx={{ width: '12px', height: '12px' }} />
                   </IconButton>
                 )}
@@ -803,7 +803,7 @@ const VehicleSection = ({
                   </IconButton>
                 )}
                 {selectedVechile.includes(item) && (
-                  <IconButton sx={{ margin: '0 auto' }}>
+                  <IconButton sx={{ margin: localStorage.getItem('language') === 'he' ? '0' : '0 auto' }}>
                     <CloseIcon sx={{ width: '12px', height: '12px' }} />
                   </IconButton>
                 )}

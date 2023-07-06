@@ -142,8 +142,10 @@ export default function RoutesWrapper() {
   }, [router.pathname]);
 
 
+  const language = localStorage.getItem('language') ?? 'en'
+
   return (
-    <div className="App">
+    <div className="App" dir={language.includes('he') ? 'rtl' : 'ltl'} >
       <Routes>
         <Route element={<PrivateRoute isLoggedIn={isLoggedIn} />}>
           <Route path="/roles" element={<Roles />} />
@@ -172,7 +174,7 @@ export default function RoutesWrapper() {
           <Route path="/userdetails/:id" element={<UserDetails />} />
           <Route path="/myprofile" element={<Profile />} />
           <Route path="/generalSettings" element={<GeneralSettings />} />
-        
+
           <Route path="/users" element={<Users />} />
           <Route path="/container" element={<Container />} />
           <Route path="/containerGroup" element={<ContainerGroup />} />
