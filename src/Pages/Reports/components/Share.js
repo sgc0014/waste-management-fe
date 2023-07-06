@@ -54,8 +54,17 @@ function SimpleDialog(props) {
   return (
     <Dialog disableScrollLock={true} onClose={handleClose} open={open}>
       <Box sx={{ minWidth: "600px" }}>
-        <Box p={"34px 29px"} display={"flex"} justifyContent={"space-between"}>
-          <Typography>
+        <Box
+          flexDirection={
+
+            localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
+
+          }
+          p={"34px 29px"} display={"flex"} justifyContent={"space-between"}>
+          <Typography
+            textAlign={localStorage.getItem('language') === 'he' ? 'right' : 'left'}
+
+          >
             {translate("Share")}{" "}
             {!!selected.length ? `(${selected.length})` : ""}{" "}
             {translate("Reports")}
@@ -71,7 +80,10 @@ function SimpleDialog(props) {
           flexDirection={"column"}
           gap={"10px"}
         >
-          <Typography>{translate("Share via email")}</Typography>
+          <Typography
+            textAlign={localStorage.getItem('language') === 'he' ? 'right' : 'left'}
+
+          >{translate("Share via email")}</Typography>
           <Box display={"flex"} gap={"10px"}>
             <StyledTextField
               placeholder="Email"
@@ -104,7 +116,10 @@ function SimpleDialog(props) {
               {translate("Share")}
             </Button>
           </Box>
-          <Typography fontSize={"small"} color="black">
+          <Typography
+            textAlign={localStorage.getItem('language') === 'he' ? 'right' : 'left'}
+
+            fontSize={"small"} color="black">
             {translate("Add the email you want to share with")} <br />{" "}
             {translate("comma between each mail")}
           </Typography>
