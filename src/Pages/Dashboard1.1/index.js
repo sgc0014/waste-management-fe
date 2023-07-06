@@ -102,10 +102,10 @@ function VechileChart(props) {
     currentValue?.includes("Bins") || currentValue?.includes("Containers")
       ? vechileBin
       : currentValue?.includes("Lift")
-      ? vechileLift
-      : currentValue.includes("Hours")
-      ? vechileWorkingHours
-      : vechileWorkingDays;
+        ? vechileLift
+        : currentValue.includes("Hours")
+          ? vechileWorkingHours
+          : vechileWorkingDays;
 
   const vechileOptions = [
     {
@@ -480,16 +480,16 @@ function Dashboard() {
     },
     data: statusResponse
       ? statusResponse.map((elem, index) => {
-          console.log("elem", elem);
-          return {
-            ...elem,
-            showLabel: "1",
-            color: colors[index] ?? "#DDDDDD",
-            category: elem?.CATEGORY?.map((el) => {
-              return { ...el, color: colors[index] ?? "#DDDDDD" };
-            }),
-          };
-        })
+        console.log("elem", elem);
+        return {
+          ...elem,
+          showLabel: "1",
+          color: colors[index] ?? "#DDDDDD",
+          category: elem?.CATEGORY?.map((el) => {
+            return { ...el, color: colors[index] ?? "#DDDDDD" };
+          }),
+        };
+      })
       : [],
 
     average: null,
@@ -507,16 +507,16 @@ function Dashboard() {
     },
     data: collectedResponse
       ? collectedResponse.map((elem, index) => {
-          console.log("elem", elem);
-          return {
-            ...elem,
-            showLabel: "1",
-            color: colors[index] ?? "#DDDDDD",
-            category: elem?.CATEGORY?.map((el) => {
-              return { ...el, color: colors[index] ?? "#DDDDDD" };
-            }),
-          };
-        })
+        console.log("elem", elem);
+        return {
+          ...elem,
+          showLabel: "1",
+          color: colors[index] ?? "#DDDDDD",
+          category: elem?.CATEGORY?.map((el) => {
+            return { ...el, color: colors[index] ?? "#DDDDDD" };
+          }),
+        };
+      })
       : [],
 
     average: null,
@@ -535,16 +535,16 @@ function Dashboard() {
 
     data: capacityResponse
       ? capacityResponse.map((elem, index) => {
-          console.log("elem", elem);
-          return {
-            ...elem,
-            showLabel: "1",
-            color: colors[index] ?? "#DDDDDD",
-            category: elem?.CATEGORY?.map((el) => {
-              return { ...el, color: colors[index] ?? "#DDDDDD" };
-            }),
-          };
-        })
+        console.log("elem", elem);
+        return {
+          ...elem,
+          showLabel: "1",
+          color: colors[index] ?? "#DDDDDD",
+          category: elem?.CATEGORY?.map((el) => {
+            return { ...el, color: colors[index] ?? "#DDDDDD" };
+          }),
+        };
+      })
       : [],
     average: null,
     current: null,
@@ -561,16 +561,16 @@ function Dashboard() {
     },
     data: pickupReason
       ? pickupReason.map((elem, index) => {
-          console.log("elem", elem);
-          return {
-            ...elem,
-            showLabel: "1",
-            color: colors[index] ?? "#DDDDDD",
-            category: elem?.CATEGORY?.map((el) => {
-              return { ...el, color: colors[index] ?? "#DDDDDD" };
-            }),
-          };
-        })
+        console.log("elem", elem);
+        return {
+          ...elem,
+          showLabel: "1",
+          color: colors[index] ?? "#DDDDDD",
+          category: elem?.CATEGORY?.map((el) => {
+            return { ...el, color: colors[index] ?? "#DDDDDD" };
+          }),
+        };
+      })
       : [],
 
     average: null,
@@ -610,16 +610,20 @@ function Dashboard() {
         : selectedRange?.name
       : ""
     : selectedDate?.name
-    ? selectedDate?.name
-    : "";
+      ? selectedDate?.name
+      : "";
 
   const name = group_by?.name.toLowerCase().includes("vehicle")
     ? "selectedVechile"
     : group_by?.name.toLowerCase().includes("city")
-    ? "selectedCity"
-    : "selectedZone";
+      ? "selectedCity"
+      : "selectedZone";
+
+  const language = localStorage.getItem('language') ?? 'en'
+
   return (
-    <div>
+    <div dir={language.includes('he') ? 'rtl' : 'ltl'} >
+
       <LayoutContainer>
         <Box
           sx={{
@@ -786,7 +790,7 @@ function Dashboard() {
                         .sum()
                         .value() ?? 0
                     }
-                    filterTitle={translate("Select_Capacity")}
+                    filterTitle={translate("Select Capacity")}
                     currentFilterStateData={selectedCapacityOptions}
                     type={"multilevel"}
                     average={capacitySource?.average}
