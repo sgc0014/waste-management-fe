@@ -311,7 +311,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       serialResponse = await axios.get(`api/input3/serial_list`, {
         params: {
           customer_id: userDetails?.customer_id ? userDetails?.customer_id : undefined,
-          contract_id: userDetails?.contract_id ? userDetails?.contract_id : undefined,
+          created_by_id: userDetails?.created_by_id ? userDetails?.created_by_id : undefined,
+
 
         }
       });
@@ -323,7 +324,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       vehicleResponse = await axios.get(`api/input3/vehicle_list`, {
         params: {
           customer_id: userDetails?.customer_id ? userDetails?.customer_id : undefined,
-          contract_id: userDetails?.contract_id ? userDetails?.contract_id : undefined,
+          created_by_id: userDetails?.created_by_id ? userDetails?.created_by_id : undefined,
 
         }
       });
