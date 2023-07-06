@@ -208,6 +208,10 @@
   padding: 13px 0;
   transition: all 0.5s ease-in-out;
 }
+.user-detail.rtl {
+  right: 20px;
+  left: unset;
+}
 
 .user-detail-box-top {
   padding: 8px 18px;
@@ -787,7 +791,6 @@ h2.accordion-header .accordion-button:hover {
   top: 43%;
   border-radius: 100px;
 }
-
 
 .profile-menu.nav a img {
   padding-right: 13px;

@@ -563,10 +563,10 @@ const SideBar = () => {
                                       <div
                                         key={index}
                                         className={`${showAddNewContract &&
-                                            currentlySelectedContract?.id ===
-                                            data?.id
-                                            ? "active"
-                                            : ""
+                                          currentlySelectedContract?.id ===
+                                          data?.id
+                                          ? "active"
+                                          : ""
                                           } contract-main d-flex align-items-center`}
                                       >
                                         <div
@@ -700,7 +700,9 @@ const SideBar = () => {
                          *  */}
 
                         {showUserDetail && (
-                          <div className="user-detail">
+                          <div className={
+                            localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ?
+                              "user-detail rtl" : "user-detail"}>
                             <div className="user-detail-box-top">
                               <div className="user-image-detail">
                                 <img src={profileImage} alt="" />
@@ -770,7 +772,9 @@ const SideBar = () => {
                                       style={{
                                         backgroundColor: "white",
                                         position: "absolute",
-                                        left: "100%",
+                                        left: localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? undefined : '100%',
+                                        right: localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? '100%' : undefined,
+
                                         top: 0,
                                         display: "block",
                                         width: "136px",
