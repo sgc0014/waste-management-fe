@@ -735,7 +735,7 @@ const SideBar = () => {
                               dispatch(handleChangeSidebar(!showSidebar))
                             }
                           >
-                            <div className={(localStorage.getItem('language') === 'he' ? 'rtl-back-arrow' : 'back-arrow') + " bottom-back"}>
+                            <div className={(localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? 'rtl-back-arrow' : 'back-arrow') + " bottom-back"}>
                               <img
                                 src={backArrow}
                                 alt="backArrowIcon"
