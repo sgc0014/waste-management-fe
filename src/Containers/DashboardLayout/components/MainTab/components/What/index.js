@@ -154,7 +154,7 @@ function What({
         )}
       </Box>
       <Wrapper
-        placement="bottom-end"
+        placement="bottom-start"
         expand={expand} activeTab={activeTab} anchorRef={anchorRef} activeValue={'what'}
       >
 
