@@ -115,7 +115,7 @@ const CustomMarker = (props) => {
         collected: data?.COLLECTED
           ? translate('Collected')
 
-          : translate('NOT_COLLECTED'),
+          : translate('Not Collected'),
         actualWeight: data?.ACTUAL_WEIGHT
         ,
         actualVolume: data?.ACTUAL_WEIGHT,

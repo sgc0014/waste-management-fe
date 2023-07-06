@@ -129,9 +129,9 @@ const ClassesComponent = ({
     stateDashboardType === "truck"
       ? setSelectedMeasure([...stateSelectedMeasure, option?.value])
       : setStateSelectedContainerMeasures([
-        ...stateSelectedContainerMeasures,
-        option?.value,
-      ]);
+          ...stateSelectedContainerMeasures,
+          option?.value,
+        ]);
   };
 
   const handleRemoveParentData = (option) => {
@@ -143,13 +143,13 @@ const ClassesComponent = ({
     );
     stateDashboardType === "truck"
       ? setSelectedMeasure(
-        stateSelectedMeasure?.filter((value) => value !== option?.value)
-      )
-      : setStateSelectedContainerMeasures(
-        stateSelectedContainerMeasures?.filter(
-          (value) => value !== option?.value
+          stateSelectedMeasure?.filter((value) => value !== option?.value)
         )
-      );
+      : setStateSelectedContainerMeasures(
+          stateSelectedContainerMeasures?.filter(
+            (value) => value !== option?.value
+          )
+        );
   };
 
   console.log("MEASURE OPTIONS", measureOptions);
@@ -333,9 +333,11 @@ const ClassesComponent = ({
                 showSelected={true}
                 customValue={true}
               />
-              {console.log('filterState[option?.showOnlyName]', filterState[option?.showOnlyName])}
+              {console.log(
+                "filterState[option?.showOnlyName]",
+                filterState[option?.showOnlyName]
+              )}
             </>
-
           ))}
           <CollapseList
             displaySelectedValue
@@ -352,8 +354,8 @@ const ClassesComponent = ({
             handleSetTab={handleSetTab}
             data={liftStatusOptions}
             activeTab={"Lift Status"}
-            handleAddParentData={() => { }}
-            handleRemoveParentData={() => { }}
+            handleAddParentData={() => {}}
+            handleRemoveParentData={() => {}}
             parentSelected={true}
             showSelected={true}
             disableMainTab={true}
@@ -373,8 +375,8 @@ const ClassesComponent = ({
             handleSetTab={handleSetTab}
             data={liftTypeOptions}
             activeTab={"Lift Type"}
-            handleAddParentData={() => { }}
-            handleRemoveParentData={() => { }}
+            handleAddParentData={() => {}}
+            handleRemoveParentData={() => {}}
             parentSelected={true}
             showSelected={true}
             disableMainTab={true}
@@ -426,8 +428,8 @@ const ClassesComponent = ({
             handleSetTab={handleSetTab}
             data={containerCollectedOptions}
             activeTab={"Lift Status"}
-            handleAddParentData={() => { }}
-            handleRemoveParentData={() => { }}
+            handleAddParentData={() => {}}
+            handleRemoveParentData={() => {}}
             parentSelected={true}
             showSelected={true}
             disableMainTab={true}
@@ -447,8 +449,8 @@ const ClassesComponent = ({
             handleSetTab={handleSetTab}
             data={liftTypeOptions}
             activeTab={"Lift Type"}
-            handleAddParentData={() => { }}
-            handleRemoveParentData={() => { }}
+            handleAddParentData={() => {}}
+            handleRemoveParentData={() => {}}
             parentSelected={true}
             showSelected={true}
             disableMainTab={true}
@@ -467,8 +469,8 @@ const ClassesComponent = ({
             handleSetTab={handleSetTab}
             data={serialsList}
             activeTab={"Serial"}
-            handleAddParentData={() => { }}
-            handleRemoveParentData={() => { }}
+            handleAddParentData={() => {}}
+            handleRemoveParentData={() => {}}
             parentSelected={true}
             showSelected={true}
             disableMainTab={true}
