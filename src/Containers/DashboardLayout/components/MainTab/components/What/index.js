@@ -160,11 +160,8 @@ function What({
         )}
       </Box>
       <Wrapper
-        placement="bottom-end"
-        expand={expand}
-        activeTab={activeTab}
-        anchorRef={anchorRef}
-        activeValue={"what"}
+        placement="bottom-start"
+        expand={expand} activeTab={activeTab} anchorRef={anchorRef} activeValue={'what'}
       >
         <Box
           component={Paper}

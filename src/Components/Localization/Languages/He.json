@@ -89,11 +89,11 @@
   "Summary Report": "דו״ח מסכם",
   "Plate Id City": "Plate Id City",
   "Event Start": "תחילת האירוע",
-  "Total Lifts": "סה״כ מעליות",
+  "Total Lifts": "הנפות",
   "Containers": "מיכלים",
   "Container Serials": "מספרי מיכלים",
   "Plate Id": "מספר לוחית רישוי",
-  "Total Bins": "סה״כ מיכלים",
+  "Total Bins": "כלי אצירה",
   "Position Open": "פתוח",
   "Position Closed": "סגור",
   "Color Green": "ירוק",
@@ -129,11 +129,10 @@
   "SHARE": "שתף",
   "All events": "כל האירועים",
   "Page events": "אירועי הדף",
-
   "Bin Size": "גודל כלי האצירה",
   "Bin Color": "צבע כלי האצירה",
   "Bin Capacity": "קיבולת כלי האצירה",
-  "Bin Position": "מיקום פח",
+  "Bin Position": "כלי אצירה",
   "From $year": "משנה",
   "Select Position": "בחר מצב",
   "Select Color": "בחר צבע",
@@ -171,7 +170,6 @@
   "container_offline": "כלי אצירה מנותק",
   "From Last_Quarter": "רבעון קודם",
   "Select Serial": "בחר מספר סידורי",
-
   "My Contracts": "החוזים שלי",
   "Getting Started": "ניהול חוזים",
   "Welcome $user_name": "ברוך הבא $user_name",
@@ -207,7 +205,6 @@
   "Contract Owner": "בעלי חשבון",
   "Account Administrator": "מנהל חשבון",
   "invite another member": "הזמן משתמש נוסף",
-
   "Invited": "הוזמן",
   "Contract Members": "משתמשי ההסכם",
   "General Settings:": "הגדרות כלליות",
@@ -245,7 +242,6 @@
   "1000 meters": "1000 מטר",
   "1500 meters": "1500 מטר",
   "Date :": "תאריך",
-
   "Supervisor Account": "חשבון מפקח",
   "Language Selection": "בחר שפה",
   "Hebrew": "עברית",
@@ -263,7 +259,6 @@
   "Container Types": "סוגי כלי אצירה",
   "Containers Groups": "קבוצות כלי אצירה",
   "Container Groups": "קבוצות כלי אצירה",
-
   "Edit User": "ערוך משתמש",
   "Select Created By": "בחר נוצר על ידי",
   "Select Role": "בחר תפקיד",
@@ -295,12 +290,10 @@
   "Invite User": "הזמן משתמש",
   "Create User": "צור משתמש",
   "Add New User": "הוסף משתמש חדש",
-
   "First Name Here": "שם פרטי",
   "Last Name Here": "שם משפחה",
   "Email Here": "כתובת מייל",
   "Select": "בחר",
-
   "Administrator": "מנהל מערכת",
   "Customer Operator": "מפעיל חשבון",
   "City/Zone Operator": "מנהל עיר/אזור",
@@ -317,18 +310,14 @@
   "DRIVER NAME": "שם נהג",
   "PHONE": "טלפון",
   "STATUS": "סטטוס",
-
   "Device": "מכשיר",
   "IP Address": "כתובת IP",
   "Time": "זמן",
-
   "First Name": "שם פרטי",
   "Last Name": "שם משפחה",
   "Role": "תפקיד",
-
   "Download Report": "הורד דוח",
   "Events": "אירועים",
-
   "User List": "רשימת משתמש",
   "Userdetails List": " פרטי משתמש",
   "Fleet & Customers Management": "ניהול צי רכב ולקוחות",
@@ -355,7 +344,6 @@
   "My Contract": "החוזה שלי",
   "Contract": "חוֹזֶה",
   "Select City": "בחר עיר",
-
   "Select position": "בחר מצב",
   "Select size": "בחר סוג",
   "Select color": "בחר צבע",
@@ -437,7 +425,6 @@
   "Created By": "נוצר על ידי",
   "Last Execution": "תאריך הרצה קודם",
   "Next Execution": "תאריך הרצה הבאה",
-
   "Dumping Station": "נקודת שפיכה",
   "DESELECT ALL": "הסר בחירה מהכל",
   "APPLY": "אישור",
@@ -462,7 +449,6 @@
   "Sunday": "ראשון",
   "Weeks": "השבועות",
   "Months": "חודשים",
-
   "SOURCE": "מקור",
   "TARGET": "יעד",
   "THRESHOLD": "דרישות סף",
@@ -784,7 +770,6 @@
   "Favorite": "מעודף",
   "Average Bin": "ממוצע פחים",
   "Avg": "ממוצע",
-
   "Average Lift": "ממוצע הנפות",
   "Active": "פעיל",
   "InActive": "לֹא פעיל",
@@ -800,8 +785,7 @@
   "FAVORITE_LIST": "רשימת מעודפים",
   "Favorite_list": "רשימת מעודפים",
   "Total Vehicle": "כל הרכבים",
-  "Total Bin": "כלל הפחים",
-
+  "Total Bin": "כלי אצירה",
   "Select City, Zone, Location": "בחירת ערים, אזורים ומיקומים",
   "Select city": "בחר עיר",
   "FAVORITE LIST": "רשימת מעודפים",
@@ -825,7 +809,6 @@
   "BLUE": "כחול",
   "ORANGE": "כתום",
   "UNKNOWN": "לא ידוע",
-
   "Select_Position": "בחר מצב",
   "Select_Vehicle": "בחר רכב",
   "Select_Size": "בחר סוג",
@@ -840,7 +823,6 @@
   "Enter_address": "הכנס כתובת",
   "Zone_Type": "סוג אזור",
   "P": "P",
-
   "Import_file_from_computer": "העלה קובץ מהמחשב",
   "Import_CSV_File": "העלה קובץ CSV",
   "File_added": "הקובץ נוסף",
@@ -983,16 +965,13 @@
   "only": "רק",
   "LIFT_ID": "מספר אירוע",
   "CITY": "עיר",
-
   "LICENSE_PLATE_ID": "מספר לוחית רישוי",
   "EVENT_START": "תחילת אירוע",
   "EVENT_END": "סיום אירוע",
-
   "BEGIN_URL": "לינק תחילת הנפה",
   "MIDDLE_URL": "לינק אמצע הנפה",
   "END_URL": "קישור לסיום הנפה",
   "TOTAL_BINS": "כלל הפחים",
-
   "BIN_POSITION_2": "מצב פח 3",
   "BIN_POSITION_3": "מצב פח 4",
   "BIN_POSITION_4": "מצב פח 5",
@@ -1001,7 +980,6 @@
   "BIN_POSITION_7": "מצב פח 8",
   "BIN_POSITION_8": "מצב פח 9",
   "BIN_POSITION_9": "מצב פח 10",
-
   "BIN_COLOR_2": "צבע פח 3",
   "BIN_COLOR_3": "צבע פח 4",
   "BIN_COLOR_4": "צבע פח 5",
@@ -1010,7 +988,6 @@
   "BIN_COLOR_7": "צבע פח 8",
   "BIN_COLOR_8": "צבע פח 9",
   "BIN_COLOR_9": "צבע פח 10",
-
   "BIN_CAPACITY_2": "קיבולת פח 3",
   "BIN_CAPACITY_3": "קיבולת פח 4",
   "BIN_CAPACITY_4": "קיבולת פח 5",
@@ -1019,7 +996,6 @@
   "BIN_CAPACITY_7": "קיבולת פח 8",
   "BIN_CAPACITY_8": "קיבולת פח 9",
   "BIN_CAPACITY_9": "קיבולת פח 10",
-
   "BIN_SIZE_2": "גודל פח 3",
   "BIN_SIZE_3": "גודל פח 4",
   "BIN_SIZE_4": "גודל פח 5",
@@ -1071,7 +1047,6 @@
   "Attribute": "מאפיין",
   "Drag_the_map_marker_to_point_location._Address_field_given_above__can_be_used_to_search_location.": "גרור את סמן המפה לנקודת המיקום. שדה הכתובת יכול לשמש עבור חיפוש מיקום",
   "Main_Reports": "דוח ראשי",
-
   "Zone_Types": "סוגי אזורים",
   "Zone_Groups": "קבוצות אזורים",
   "Location_Types": "סוגי מיקומים",

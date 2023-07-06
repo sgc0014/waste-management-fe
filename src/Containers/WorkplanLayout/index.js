@@ -120,7 +120,7 @@ const LayoutContainer = ({ children }) => {
   const toggleExpand = () => {
     setExpand((prev) => !prev);
     setActiveTab(null);
-   
+
 
 
   };
@@ -165,7 +165,7 @@ const LayoutContainer = ({ children }) => {
     dispatch(fetchDriverList());
   }, []);
 
-  
+
   useEffect(() => {
     if (expand) {
       dispatch(fetchGroupData())
@@ -195,7 +195,9 @@ const LayoutContainer = ({ children }) => {
             open={open}
             sx={{
               width: `calc(100% - ${drawerWidth}px)`,
-              ml: `${drawerWidth}px`,
+              ml: localStorage.getItem('language') === 'en' ? `${drawerWidth}px` : undefined,
+              mr: localStorage.getItem('language') === 'he' ? `${drawerWidth}px` : undefined
+
             }}
           >
             <Toolbar>

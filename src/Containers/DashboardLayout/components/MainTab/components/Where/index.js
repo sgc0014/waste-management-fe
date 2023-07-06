@@ -125,7 +125,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
         )}
 
         <Wrapper
-          placement="bottom-start"
+          placement="bottom-end"
           transformOrigin="left bottom"
           expand={expand}
           activeTab={activeTab}
