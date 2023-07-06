@@ -298,6 +298,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     // );
     let serialResponse = null;
     let vehicleResponse = null;
+    const userDetails = authState?.AuthData?.userDetails
+
     const [userFilterData, containerTypeResponse, groupResponse] =
       await Promise.all([
         axios3.get(`user/user_live_data/`),
@@ -306,11 +308,10 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
 
       ]);
     try {
-      const userDetails = authState?.AuthData?.userDetails
       serialResponse = await axios.get(`api/input3/serial_list`, {
         params: {
-          customer_id: userDetails?.customer_id ?userDetails?.customer_id : undefined,
-          contract_id: userDetails?.contract_id ?userDetails?.contract_id : undefined,
+          customer_id: userDetails?.customer_id ? userDetails?.customer_id : undefined,
+          contract_id: userDetails?.contract_id ? userDetails?.contract_id : undefined,
 
         }
       });
@@ -319,7 +320,13 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       console.log("error", error)
     }
     try {
-      vehicleResponse = await axios.get(`api/input3/vehicle_list`);
+      vehicleResponse = await axios.get(`api/input3/vehicle_list`, {
+        params: {
+          customer_id: userDetails?.customer_id ? userDetails?.customer_id : undefined,
+          contract_id: userDetails?.contract_id ? userDetails?.contract_id : undefined,
+
+        }
+      });
 
     } catch (error) {
       console.log("error", error)
