@@ -24,6 +24,7 @@ import { ToastContainer, toast } from "react-toastify";
 import { useLocation } from "react-router-dom";
 import LayoutContainer from "../../Containers/LayoutContainer/index.js";
 import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect.js";
+import { translate } from "@/helpers/common.js";
 
 const Roles = () => {
   const dispatch = useDispatch();
@@ -180,9 +181,9 @@ const Roles = () => {
   return (
     <LayoutContainer>
       <div className="dashboard-view">
-      <Col lg={12}>
-              <Header />
-            </Col>
+        <Col lg={12}>
+          <Header />
+        </Col>
         <div className=" col-12 d-flex">
           <div className="table-box1 col-6 m-3">
             <h2 className="fs-6">Owner/ Admin</h2>
@@ -492,7 +493,7 @@ const Roles = () => {
                   </svg>
                 </h6>
                 <h6>
-                  Delete City{" "}
+                  {translate("Delete_City")}
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="24"
@@ -856,7 +857,7 @@ const Roles = () => {
                   </svg>
                 </h6>
                 <h6>
-                  Delete City{" "}
+                  {translate("Delete_City")}
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="24"
@@ -1087,7 +1088,7 @@ const Roles = () => {
                   <span className="span-text">Only C/Z, Admin & Reporter</span>
                 </h6>
                 <h6>
-                  Delete City{" "}
+                  {translate("Delete_City")}
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="25"
@@ -1433,7 +1434,7 @@ const Roles = () => {
                   </svg>
                 </h6>
                 <h6>
-                  Delete City{" "}
+                  {translate("Delete_City")}{" "}
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="24"
@@ -1790,7 +1791,7 @@ const Roles = () => {
                   </svg>
                 </h6>
                 <h6>
-                  Delete City{" "}
+                  {translate("Delete_City")}{" "}
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     width="24"

@@ -57,7 +57,10 @@ import { AddContainerDialog } from "../Container/AddContainerDialog.js";
 import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction.js";
 import { getAllZonesWithLimitedData } from "../../Redux/Action/zoneAction.js";
 import { getAllLocationWithLimitedData } from "../../Redux/Action/locationAction.js";
-import { getAllVehicleLimited, getAllVehicles } from "../../Redux/Action/fleetAction.js";
+import {
+  getAllVehicleLimited,
+  getAllVehicles,
+} from "../../Redux/Action/fleetAction.js";
 import { translate } from "../../helpers/common.js";
 // import { getAllContainerGroup } from "../../API/Container/ContainerGroup.js";
 
@@ -256,7 +259,7 @@ const Test = () => {
 
     !Object.keys(AllCustomer)?.includes("results") &&
       dispatch(allCustomersList());
-      
+
     allWorkPlan?.length === 0 &&
       getAllWorkPlan()
         .then((response) => {
@@ -471,7 +474,7 @@ const Test = () => {
                             onHandleAddContainerModalShow();
                           }}
                           icon={addIconColor}
-                          name={translate("Add_Container")}
+                          name={translate("Add Container")}
                         />
                       )}
                       {CheckIsItAccessible("add", "containergroup") && (
@@ -482,7 +485,7 @@ const Test = () => {
                             setAddContainerGroupDialogShow(true);
                           }}
                           icon={addIconColor}
-                          name={translate("Add_Container_Group")}
+                          name={translate("Add Container Group")}
                         />
                       )}
                     </div>
@@ -503,9 +506,9 @@ const Test = () => {
                               />
                             </div>
                           </th>
-                          <th>{translate("Container_Group_Name")}</th>
-                          <th>{translate("description")}</th>
-                          <th>{translate("grouped_Containers")}</th>
+                          <th>{translate("Container Group Name")}</th>
+                          <th>{translate("Description")}</th>
+                          <th>{translate("GROUPED CONTAINERS")}</th>
                           {/* <th className="w-2">{translate("Workplan")}</th> */}
                           <th>{translate("Created_by")}</th>
 
@@ -690,7 +693,8 @@ const Test = () => {
               <div className="footer">
                 <div className="footer-left">
                   <p>
-                    {translate("Created_by")} <button>{translate("Projaix")}</button>
+                    {translate("Created_by")}{" "}
+                    <button>{translate("Projaix")}</button>
                   </p>
                 </div>
                 {/* <div className="footer-right">

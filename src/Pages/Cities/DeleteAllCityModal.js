@@ -1,4 +1,3 @@
-
 import { Button, Modal } from "react-bootstrap";
 import { translate } from "../../helpers/common";
 
@@ -11,7 +10,7 @@ export default function DeleteAllCityModal(props) {
     >
       <Modal.Header closeButton>
         {" "}
-        <Modal.Title>{'Delete City'}</Modal.Title>
+        <Modal.Title>{translate("Delete_City")}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         {" "}

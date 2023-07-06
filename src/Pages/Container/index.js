@@ -62,29 +62,35 @@ import useDebounce from "../../Components/useDebounce/useDebounce.js";
 import { isArray } from "lodash";
 import Detail from "../../Components/ContainerDetail/index.js";
 import moment from "moment-timezone";
-import { Button as MuiButton, Box, FormControlLabel, Popover, Typography, styled } from "@mui/material";
+import {
+  Button as MuiButton,
+  Box,
+  FormControlLabel,
+  Popover,
+  Typography,
+  styled,
+} from "@mui/material";
 import { FilterAlt } from "@mui/icons-material";
 import { StyledCheckbox } from "@/Components/StyledCheckbox.js";
 
-
 const Typography5 = styled(Typography, {
-  shouldForwardProp: (prop) => prop !== 'active'
+  shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
-  fontSize: '12px',
+  fontSize: "12px",
   fontWeight: 400,
-  lineHeight: '21.45px',
-  color: '#B5B5C3'
+  lineHeight: "21.45px",
+  color: "#B5B5C3",
 }));
 
 const CheckboxLabel = styled((props) => {
   const { ...other } = props;
   return <Typography {...other} />;
-})(({ theme, }) => ({
+})(({ theme }) => ({
   fontWeight: 400,
-  fontSize: '14px',
-  lineHeight: '19px',
-  color: '#7E8299',
-  textTransform: 'uppercase'
+  fontSize: "14px",
+  lineHeight: "19px",
+  color: "#7E8299",
+  textTransform: "uppercase",
 }));
 const ContainerList = () => {
   const isExpired = !!(localStorage.getItem("is_expired") === "true");
@@ -139,7 +145,7 @@ const ContainerList = () => {
     createdBy,
     debouncedSearch,
     locationId,
-    siteId,
+    siteId
   ) => {
     const customerIds = selectedCustomer.map((item) => item.id);
     const locationIds = selectedLocation.map((item) => item?.id);
@@ -147,18 +153,18 @@ const ContainerList = () => {
     getAllContainers(
       page ?? currentPage,
       10,
-      customerIds.join(','),
+      customerIds.join(","),
       selectedContainerType,
       createdBy,
       debouncedSearch,
-      locationIds.join(','),
-      siteIds.join(','),
+      locationIds.join(","),
+      siteIds.join(",")
     )
       .then((response) => {
         setInitial(true);
         getContainerDetails(response?.data?.results)
           .then((containerDetails) => {
-            console.log('all container --> ', containerDetails)
+            console.log("all container --> ", containerDetails);
             const newContainerData = response?.data?.results.map((el) => {
               const detailedContainerInfo = containerDetails?.data?.find(
                 (data) => data?.CONTAINER_ID === el?.container_id
@@ -315,8 +321,8 @@ const ContainerList = () => {
       selectedContainerType,
       createdBy,
       debouncedSearch,
-      locationIds.join(','),
-      siteIds.join(','),
+      locationIds.join(","),
+      siteIds.join(",")
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch]);
@@ -325,10 +331,7 @@ const ContainerList = () => {
     let value = search.toLowerCase();
     setSearchString(value);
 
-
-    console.log("all container search", value)
-
-
+    console.log("all container search", value);
   };
 
   const singleDeleteData = () => {
@@ -445,15 +448,15 @@ const ContainerList = () => {
       selectedContainerType,
       createdBy,
       debouncedSearch,
-      locationIds.join(','),
-      siteIds.join(','),
+      locationIds.join(","),
+      siteIds.join(",")
     )
       .then((response) => {
         console.log("all containers====>", response?.data?.results);
 
         getContainerDetails(response?.data?.results)
           .then((containerDetails) => {
-            console.log('all container --> ', containerDetails)
+            console.log("all container --> ", containerDetails);
             const newContainerData = response?.data?.results.map((el) => {
               const detailedContainerInfo = containerDetails?.data?.find(
                 (data) => data?.CONTAINER_ID === el?.container_id
@@ -466,7 +469,10 @@ const ContainerList = () => {
               }
               return el;
             });
-            console.log("all containers r normal====>", response?.data?.results);
+            console.log(
+              "all containers r normal====>",
+              response?.data?.results
+            );
             console.log("all containers  r all normal====>", newContainerData);
             dispatch({
               type: GET_ALL_CONTAINER_SUCCESS,
@@ -484,17 +490,16 @@ const ContainerList = () => {
               payload: response?.data?.results,
             });
           });
-
       })
       .catch((error) => {
         toast.error("Something went wrong. Please try again!!");
       });
   };
 
-  const sensorError = (item) => (Number(item?.HEIGHT) === 99 || Number(item?.HEIGHT) === 9999) ? true : false
+  const sensorError = (item) =>
+    Number(item?.HEIGHT) === 99 || Number(item?.HEIGHT) === 9999 ? true : false;
 
   const [anchorEl, setAnchorEl] = React.useState(null);
-
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -507,76 +512,76 @@ const ContainerList = () => {
 
   const [headCells, setHeadCells] = React.useState([
     {
-      id: 'container_name',
+      id: "container_name",
       numeric: false,
       disablePadding: true,
       sortable: true,
       label: translate("Container Name"),
       visible: true,
-      sortKey: 'container_name'
+      sortKey: "container_name",
     },
     {
-      id: 'container_id',
+      id: "container_id",
       numeric: false,
       disablePadding: true,
       sortable: true,
       label: translate("CONTAINER_ID"),
       visible: true,
-      sortKey: 'container_id'
+      sortKey: "container_id",
     },
     {
-      id: 'container_type',
+      id: "container_type",
       numeric: false,
       disablePadding: true,
       sortable: true,
       label: translate("TYPE"),
       visible: true,
-      sortKey: 'container_type'
+      sortKey: "container_type",
     },
     {
-      id: 'address',
+      id: "address",
       numeric: false,
       disablePadding: true,
       sortable: true,
       label: translate("ADDRESS"),
       visible: true,
-      sortKey: 'address'
+      sortKey: "address",
     },
     {
-      id: 'sensor_id',
+      id: "sensor_id",
       numeric: false,
       disablePadding: true,
       sortable: true,
       label: translate("SENSOR_ID"),
       visible: true,
-      sortKey: 'sensor_id'
+      sortKey: "sensor_id",
     },
     {
-      id: 'sim_id',
+      id: "sim_id",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate("SIM_ID"),
+      label: translate("Sim_ID"),
       visible: true,
-      sortKey: 'sim_id'
+      sortKey: "sim_id",
     },
     {
-      id: 'site_id',
+      id: "site_id",
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate("SITE_ID"),
+      label: translate("Site_ID"),
       visible: true,
-      sortKey: 'site_id'
+      sortKey: "site_id",
     },
     {
-      id: 'location',
+      id: "location",
       numeric: false,
       disablePadding: true,
       sortable: true,
       label: translate("Location"),
       visible: true,
-      sortKey: 'location'
+      sortKey: "location",
     },
     // {
     //   id: 'empty_alarm',
@@ -597,63 +602,66 @@ const ContainerList = () => {
     //   sortKey: 'full_alarm'
     // },
     {
-      id: 'customer',
+      id: "customer",
       numeric: false,
       disablePadding: true,
       sortable: true,
       label: translate("Customer"),
       visible: true,
-      sortKey: 'customer'
+      sortKey: "customer",
     },
     {
-      id: 'LAST_COLLECTION',
+      id: "LAST_COLLECTION",
       numeric: false,
       disablePadding: true,
       sortable: true,
       label: translate("LAST_COLLECTION"),
       visible: true,
-      sortKey: 'LAST_COLLECTION'
+      sortKey: "LAST_COLLECTION",
     },
     {
-      id: 'status',
+      id: "status",
       numeric: false,
       disablePadding: true,
       sortable: true,
       label: translate("status"),
       visible: true,
-      sortKey: 'status'
+      sortKey: "status",
     },
     {
-      id: 'UPDATED_AT',
+      id: "UPDATED_AT",
       numeric: false,
       disablePadding: true,
       sortable: true,
       label: translate("LAST_UPDATE"),
       visible: true,
-      sortKey: 'UPDATED_AT'
+      sortKey: "UPDATED_AT",
     },
-
-  ]
-  )
+  ]);
 
   const handleSelect = () => {
-    setHeadCells(headCells.map(head => {
-      return {
-        ...head,
-        visible: !isAllSelected ? false : true
-      }
-    }))
-  }
-  const isAllSelected = headCells?.find(el => !el?.visible)
+    setHeadCells(
+      headCells.map((head) => {
+        return {
+          ...head,
+          visible: !isAllSelected ? false : true,
+        };
+      })
+    );
+  };
+  const isAllSelected = headCells?.find((el) => !el?.visible);
 
   const hideHeader = (selected) => {
-    setHeadCells(headCells.map(head => {
-      return {
-        ...head,
-        visible: head?.id === selected?.id ? !selected?.visible : head?.visible
-      }
-    }))
-  }
+    setHeadCells(
+      headCells.map((head) => {
+        return {
+          ...head,
+          visible:
+            head?.id === selected?.id ? !selected?.visible : head?.visible,
+        };
+      })
+    );
+  };
 
   return (
     <LayoutContainer>
@@ -725,7 +733,7 @@ const ContainerList = () => {
                             clipRule="evenodd"
                           ></path>
                         </svg>{" "}
-                        Filter
+                        {translate("Filter")}
                       </Button>
                       {filterContainerDialogShow && (
                         <FilterContainerDialog
@@ -749,12 +757,9 @@ const ContainerList = () => {
                         type="button"
                         className="btn btn-filter btn"
                         onClick={handleClick}
-
                       >
-
-                        Headers
+                        {translate("Headers")}
                       </Button>
-
                     </div>
 
                     <Popover
@@ -762,50 +767,54 @@ const ContainerList = () => {
                       anchorEl={anchorEl}
                       onClose={handleClose}
                       anchorOrigin={{
-                        vertical: 'bottom',
-                        horizontal: 'left',
+                        vertical: "bottom",
+                        horizontal: "left",
                       }}
                       disableScrollLock={true}
-
                       PaperProps={{
                         sx: {
-                          boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)',
-                          borderRadius: '6px',
-                          marginTop: '6px',
-                          padding: '24px 2px 2px 19px',
-                          width: '209px'
-
-                        }
+                          boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+                          borderRadius: "6px",
+                          marginTop: "6px",
+                          padding: "24px 2px 2px 19px",
+                          width: "209px",
+                        },
                       }}
                     >
-                      <Box display={'flex'} flexDirection={'column'}>
-                        <Box display={'flex'} gap={'10px'} alignItems={'center'} p={'5px 19px 10px 0'}>
-                          <MuiButton onClick={handleSelect} fullWidth >
+                      <Box display={"flex"} flexDirection={"column"}>
+                        <Box
+                          display={"flex"}
+                          gap={"10px"}
+                          alignItems={"center"}
+                          p={"5px 19px 10px 0"}
+                        >
+                          <MuiButton onClick={handleSelect} fullWidth>
                             <Typography5>
-
-                              {isAllSelected ? translate('Select') : translate('Deselect')} {translate("all")}
+                              {isAllSelected
+                                ? translate("Select")
+                                : translate("Deselect")}{" "}
+                              {translate("all")}
                             </Typography5>
                           </MuiButton>
-
                         </Box>
-                        {headCells?.map(head => (
-                          <FormControlLabel sx={{
-                            flexDirection: 'row-reverse',
-                            marginRight: 0,
-                            marginLeft: '0',
-                            justifyContent: 'space-between'
-
-                          }} control={<StyledCheckbox isActive={head?.visible} checked={head?.visible} onClick={() => hideHeader(head)}
-                          />}
-                            label={<CheckboxLabel>{head?.label}
-                            </CheckboxLabel>
+                        {headCells?.map((head) => (
+                          <FormControlLabel
+                            sx={{
+                              flexDirection: "row-reverse",
+                              marginRight: 0,
+                              marginLeft: "0",
+                              justifyContent: "space-between",
+                            }}
+                            control={
+                              <StyledCheckbox
+                                isActive={head?.visible}
+                                checked={head?.visible}
+                                onClick={() => hideHeader(head)}
+                              />
                             }
+                            label={<CheckboxLabel>{head?.label}</CheckboxLabel>}
                           />
-
                         ))}
-
-
-
                       </Box>
                     </Popover>
                   </div>
@@ -865,16 +874,16 @@ const ContainerList = () => {
                               />
                             </div>
                           </th>
-                          {headCells.filter(el => el?.visible).map(el => (
-                            <th>{el?.label}</th>
-                          ))}
-
+                          {headCells
+                            .filter((el) => el?.visible)
+                            .map((el) => (
+                              <th>{el?.label}</th>
+                            ))}
                         </tr>
                       </thead>
                       <tbody>
                         {console.log("allContainers", allContainers)}
                         {allContainers?.map((item, index) => (
-
                           <tr key={index}>
                             <td>
                               <div className="table-check-box">
@@ -891,70 +900,78 @@ const ContainerList = () => {
                                 )}
                               </div>
                             </td>
-                            {headCells.filter(el => el?.visible).map(el => (
-                              el?.id === 'location' ?
-                                <td>
-                                  {item?.location?.name}
-                                </td>
-                                :
-                                el?.id === 'customer' ?
+                            {headCells
+                              .filter((el) => el?.visible)
+                              .map((el) =>
+                                el?.id === "location" ? (
+                                  <td>{item?.location?.name}</td>
+                                ) : el?.id === "customer" ? (
+                                  <td>{item?.customer?.customer_name}</td>
+                                ) : el?.id === "UPDATED_AT" ? (
                                   <td>
-                                    {item?.customer?.customer_name}
+                                    {moment
+                                      .utc(item?.UPDATED_AT)
+                                      .tz("Israel")
+                                      .format("LT ddd, MMM DD") ?? "-"}
                                   </td>
-                                  :
-                                  el?.id === 'UPDATED_AT' ?
-                                    <td>
-                                      {moment
-                                        .utc(item?.UPDATED_AT)
-                                        .tz("Israel")
-                                        .format("LT ddd, MMM DD") ?? "-"}
-                                    </td>
-                                    : el?.id === 'status' ?
-                                      <td>
-                                        <div className="progress">
-                                          <div
-                                            className={
-                                              sensorError(item) ?
-                                                "" :
-                                                item?.FULL_ALARM === 1
-                                                  ? "bg-danger"
-                                                  : item?.ACTUAL_VOLUME <=
-                                                    item?.EMPTY_ALARM_THRESHOLD
-                                                    ? "bg-success"
-                                                    : "bg-warning"
-                                            }
-                                            style={{
-                                              width: `${item?.ACTUAL_VOLUME ?? 0}%`,
-                                              background: sensorError(item) ?
-                                                "#d7d7d7" : ''
-                                            }}
-                                            role="progressbar"
-                                            aria-valuenow={item?.ACTUAL_VOLUME ?? "100"}
-                                            aria-valuemin="0"
-                                            aria-valuemax="100"
-                                          ></div>
-                                        </div>
-                                        <span className="tabel-zone">
-                                          {item?.ACTUAL_VOLUME
-                                            ? item?.ACTUAL_VOLUME + "%"
-                                            : "0%"}
-                                          {sensorError(item) ? <img src={errorPng} style={{ maxWidth: '24px', marginLeft: '5px' }} /> : ''}
-                                        </span>
-                                      </td>
-                                      :
-                                      el?.id === 'LAST_COLLECTION' ?
-                                        <td>
-                                          <div className="tableBadge">
-                                            <span
-                                              onClick={() => {
-                                                setScheduleData(item);
-                                              }}
-                                              className="tableBadge-schedule badge"
-                                            >
-                                              {translate("See_update")}
-                                            </span>
-                                          </div>
-                                          {/* {ScheduleDataId === item?.id &&
+                                ) : el?.id === "status" ? (
+                                  <td>
+                                    <div className="progress">
+                                      <div
+                                        className={
+                                          sensorError(item)
+                                            ? ""
+                                            : item?.FULL_ALARM === 1
+                                            ? "bg-danger"
+                                            : item?.ACTUAL_VOLUME <=
+                                              item?.EMPTY_ALARM_THRESHOLD
+                                            ? "bg-success"
+                                            : "bg-warning"
+                                        }
+                                        style={{
+                                          width: `${item?.ACTUAL_VOLUME ?? 0}%`,
+                                          background: sensorError(item)
+                                            ? "#d7d7d7"
+                                            : "",
+                                        }}
+                                        role="progressbar"
+                                        aria-valuenow={
+                                          item?.ACTUAL_VOLUME ?? "100"
+                                        }
+                                        aria-valuemin="0"
+                                        aria-valuemax="100"
+                                      ></div>
+                                    </div>
+                                    <span className="tabel-zone">
+                                      {item?.ACTUAL_VOLUME
+                                        ? item?.ACTUAL_VOLUME + "%"
+                                        : "0%"}
+                                      {sensorError(item) ? (
+                                        <img
+                                          src={errorPng}
+                                          style={{
+                                            maxWidth: "24px",
+                                            marginLeft: "5px",
+                                          }}
+                                        />
+                                      ) : (
+                                        ""
+                                      )}
+                                    </span>
+                                  </td>
+                                ) : el?.id === "LAST_COLLECTION" ? (
+                                  <td>
+                                    <div className="tableBadge">
+                                      <span
+                                        onClick={() => {
+                                          setScheduleData(item);
+                                        }}
+                                        className="tableBadge-schedule badge"
+                                      >
+                                        {translate("See_update")}
+                                      </span>
+                                    </div>
+                                    {/* {ScheduleDataId === item?.id &&
                                 item?.last_collections?.[0] ? (
                                 <div className="schedule-box">
                                   <ul>
@@ -984,29 +1001,22 @@ const ContainerList = () => {
                                   </ul>
                                 </div>
                               ) : null} */}
-                                        </td>
-
-                                        : el?.id === 'address' ?
-                                          <td>
-                                            <p className="address-data">{item?.address}</p>
-                                            <span className="tabel-zone">
-                                              {item?.zone?.name}, {item?.city?.name}
-                                            </span>
-                                          </td>
-                                          :
-                                          el?.id === 'container_type' ?
-                                            <td>{item?.container_type?.name}</td>
-                                            :
-
-                                            <td>{item[el?.id]}</td>
-
-                            ))}
-
-
-
-
-
-
+                                  </td>
+                                ) : el?.id === "address" ? (
+                                  <td>
+                                    <p className="address-data">
+                                      {item?.address}
+                                    </p>
+                                    <span className="tabel-zone">
+                                      {item?.zone?.name}, {item?.city?.name}
+                                    </span>
+                                  </td>
+                                ) : el?.id === "container_type" ? (
+                                  <td>{item?.container_type?.name}</td>
+                                ) : (
+                                  <td>{item[el?.id]}</td>
+                                )
+                              )}
 
                             <td>
                               <Dropdown className="action-dropdown">
@@ -1029,7 +1039,7 @@ const ContainerList = () => {
                                     ""
                                   )}
                                   {item?.disable_action === false &&
-                                    CheckIsItAccessible("change", "container") ? (
+                                  CheckIsItAccessible("change", "container") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() =>
@@ -1042,7 +1052,7 @@ const ContainerList = () => {
                                     ""
                                   )}
                                   {item?.disable_action === false &&
-                                    CheckIsItAccessible("delete", "container") ? (
+                                  CheckIsItAccessible("delete", "container") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
