@@ -111,13 +111,13 @@ export default function CardOverview({
   const finalData =
     selectedSort && data.length
       ? data
-          .map((el) => {
-            return { ...el, color: "#49ccff" };
-          })
-          .slice(0, Number(selectedSort))
-      : data.map((el) => {
+        .map((el) => {
           return { ...el, color: "#49ccff" };
-        });
+        })
+        .slice(0, Number(selectedSort))
+      : data.map((el) => {
+        return { ...el, color: "#49ccff" };
+      });
   return (
     <Card
       sx={{ position: "relative" }}
@@ -168,7 +168,16 @@ export default function CardOverview({
           variant="plain"
           color="neutral"
           size="sm"
-          sx={{ position: "absolute", top: 16, right: 8 }}
+          sx={{
+            position: "absolute", top: 16,
+            right:
+              localStorage.getItem('language') === 'he' ? undefined :
+                8,
+            left: localStorage.getItem('language') === 'he' ? 8 :
+              undefined,
+
+
+          }}
           onClick={handleClick}
         >
           <FilterAltIcon />

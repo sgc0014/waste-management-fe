@@ -148,7 +148,7 @@ const LayoutContainer = ({ children }) => {
       setExpand(false);
     }, 200);
   };
-  const { loading, favoriteLoading } = useSelector(
+  const { loading, favoriteLoading,defaultLoading } = useSelector(
     (state) => state.filterReducer
   );
   const { loading: mapLoading, vssLoading } = useSelector(
@@ -187,7 +187,7 @@ const LayoutContainer = ({ children }) => {
 
   return (
     <Box>
-      {(mapLoading || loading || favoriteLoading) && <Loader />}
+      {(mapLoading || loading || favoriteLoading || defaultLoading) && <Loader />}
 
       <ToastContainer />
       {/* <FavoriteModal  open={openFavModal} setOpen={setOpenFavModal} handleFilter={handleFilter} /> */}

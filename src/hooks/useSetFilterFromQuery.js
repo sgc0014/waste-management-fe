@@ -15,13 +15,14 @@ import moment from "moment";
 export default function useSetFilterFromQuery() {
   const dispatch = useDispatch();
   const router = useLocation();
-  const { vechiles,loading } = useSelector((state) => state.filterReducer);
+  const { vechiles, defaultLoading } = useSelector((state) => state.filterReducer);
   const { vechiles: mapVechiles } = useSelector((state) => state.mapReducer);
 
   let [searchParams, setSearchParams] = useSearchParams();
 
   useEffect(() => {
-    if (vechiles.length) {
+    if (!defaultLoading) {
+
       const getDataFromQuery = (name, multiple = true, boolean = false) => {
         const data = searchParams.get(name);
         if (data || boolean) {
@@ -129,17 +130,14 @@ export default function useSetFilterFromQuery() {
       }
 
       if (router.pathname.includes("dashboard")) {
-        if (vechiles.length) {
-          dispatch(filterStart());
-          // dispatch(fetchWasteBinMore())
-        }
+        dispatch(filterStart());
+        // dispatch(fetchWasteBinMore())
       } else if (router.pathname.includes("reports")) {
-        if (vechiles.length) {
-          dispatch(filterReport());
-        }
+        dispatch(filterReport());
       }
     }
-  }, [vechiles, router.pathname]);
+
+  }, [vechiles, router.pathname, defaultLoading]);
   useEffect(() => {
     if (mapVechiles.length) {
       if (router.pathname.includes("/workplan") || router.pathname.includes("/interactivemap")) {

@@ -430,6 +430,11 @@ export function EnhancedTableToolbar(props) {
           order: order,
           sort: orderBy,
           columns_headers: uniq(finalHeaders),
+          isHebrew: localStorage.getItem("language")
+            ? localStorage.getItem("language") === "he"
+              ? true
+              : false
+            : false,
 
         },
         { responseType: "json" }

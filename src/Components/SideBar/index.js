@@ -844,7 +844,7 @@ const SideBar = () => {
                                               window.location.reload();
                                             }}
                                           >
-                                            {translate("Hebrew")}    Hebrew
+                                            {translate("Hebrew")}
                                           </div>
                                         </li>
                                         <li style={{ cursor: "pointer" }}>
