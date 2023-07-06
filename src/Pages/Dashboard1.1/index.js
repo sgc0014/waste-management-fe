@@ -790,7 +790,7 @@ function Dashboard() {
                         .sum()
                         .value() ?? 0
                     }
-                    filterTitle={translate("Select_Capacity")}
+                    filterTitle={translate("Select Capacity")}
                     currentFilterStateData={selectedCapacityOptions}
                     type={"multilevel"}
                     average={capacitySource?.average}

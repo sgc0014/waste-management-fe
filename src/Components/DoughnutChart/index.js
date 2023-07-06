@@ -297,7 +297,7 @@ export default function CardOverview({
                     value={item?.name}
                     style={getStyles(item?.name, personName, theme)}
                   >
-                    {item?.name}
+                    {translate(item?.name)}
                   </MenuItem>
                 ))}
             </Select>
