@@ -970,12 +970,12 @@ export default function MapBox() {
               selectedMeasures
                 .map((el) =>
                   el.includes('Position')
-                    ? 'Position'
+                    ? translate('Position')
                     : el.includes('Capacity')
-                      ? 'Capacity'
+                      ? translate('Capacity')
                       : el.includes('Color')
-                        ? 'Color'
-                        : 'Size'
+                        ? translate('Color')
+                        : translate('Size')
                 )
                 .join(', ')
               :

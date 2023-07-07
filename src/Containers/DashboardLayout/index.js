@@ -148,7 +148,7 @@ const LayoutContainer = ({ children }) => {
       setExpand(false);
     }, 200);
   };
-  const { loading, favoriteLoading,defaultLoading } = useSelector(
+  const { loading, favoriteLoading, defaultLoading } = useSelector(
     (state) => state.filterReducer
   );
   const { loading: mapLoading, vssLoading } = useSelector(
@@ -222,7 +222,8 @@ const LayoutContainer = ({ children }) => {
                     flexDirection={!expand ? "row" : "column"}
                     position={"absolute"}
                     bottom={"23px"}
-                    left={0}
+                    left={localStorage.getItem('language') === 'he' ? undefined : 0}
+                    right={localStorage.getItem('language') === 'he' ? "20px" : undefined}
                     gap={"11px"}
                     alignItems={expand ? "initial" : "center"}
                   >
