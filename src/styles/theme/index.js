@@ -3,6 +3,7 @@ import palette, { primary, buttonSecondary } from './palette';
 import typography from './typography';
 
 export const appTheme = createTheme({
+  direction: 'rtl',
   palette: palette,
   typography: typography,
   components: {
@@ -45,7 +46,7 @@ export const appTheme = createTheme({
             fontFamily: 'Poppins',
             boxShadow: 'none',
             border: '1px solid #D6D6D6',
-            fontSize:'10px'
+            fontSize: '10px'
           })
         })
       }

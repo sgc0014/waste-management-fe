@@ -208,50 +208,52 @@ const SideBar = () => {
   };
   const DashboardTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
-      Setting & Configuration
+      {translate('Setting & Configuration')}
     </Tooltip>
   );
   const ContractTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
-      My Contracts
+      {translate('My Contracts')}
     </Tooltip>
   );
   const RoleTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
-      Analytics
+      {translate('Analytics')}
     </Tooltip>
   );
   const UserTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
-      User & Roles
+      {translate('User & Roles')}
     </Tooltip>
   );
   const WorkplanTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
-      Workplan
+      {translate('Workplan')}
     </Tooltip>
   );
 
   const BrandTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
-      Dashboard
+      {translate('Dashboard')}
     </Tooltip>
   );
 
   const AccountTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
-      Account Setting
+      {translate('Account Setting')}
+
     </Tooltip>
   );
   const WorkPlan = (props) => (
     <Tooltip id="button-tooltip" {...props}>
-      Work Plan
+      {translate('Work Plan')}
+
     </Tooltip>
   );
 
   const NotificationTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
-      Notifications
+      {translate('Notifications')}
     </Tooltip>
   );
   const InteractiveMapTooltip = (props) => (
@@ -326,7 +328,9 @@ const SideBar = () => {
                         >
                           <OverlayTrigger
                             className="tool-tip-z-index"
-                            placement="right"
+                            placement={
+                              localStorage.getItem('language') === 'he' ? 'left' : 'right'
+                            }
                             delay={{ show: 250, hide: 400 }}
                             overlay={BrandTooltip}
                           >
@@ -343,7 +347,9 @@ const SideBar = () => {
                         <Nav className="">
                           {showConfiguration && (
                             <OverlayTrigger
-                              placement="right"
+                              placement={
+                                localStorage.getItem('language') === 'he' ? 'left' : 'right'
+                              }
                               delay={{ show: 250, hide: 400 }}
                               overlay={DashboardTooltip}
                             >
@@ -372,7 +378,11 @@ const SideBar = () => {
                             localStorage.getItem("role") === "admin") && (
                               // {CheckIsItAccessible("menu", "contract") ? (
                               <OverlayTrigger
-                                placement="right"
+                                placement={
+                                  localStorage.getItem('language') === 'he' ? 'left' : 'right'
+
+                                }
+
                                 delay={{ show: 250, hide: 400 }}
                                 overlay={ContractTooltip}
                               >
@@ -397,7 +407,10 @@ const SideBar = () => {
                               </OverlayTrigger>
                             )}
                           <OverlayTrigger
-                            placement="right"
+                            placement={
+                              localStorage.getItem('language') === 'he' ? 'left' : 'right'
+
+                            }
                             delay={{ show: 250, hide: 400 }}
                             overlay={RoleTooltip}
                           >
@@ -422,7 +435,10 @@ const SideBar = () => {
                           </OverlayTrigger>
                           {CheckIsItAccessible("view", "contractuser") ? (
                             <OverlayTrigger
-                              placement="right"
+                              placement={
+                                localStorage.getItem('language') === 'he' ? 'left' : 'right'
+
+                              }
                               delay={{ show: 250, hide: 400 }}
                               overlay={UserTooltip}
                             >
@@ -450,7 +466,10 @@ const SideBar = () => {
                             ""
                           )}
                           <OverlayTrigger
-                            placement="right"
+                            placement={
+                              localStorage.getItem('language') === 'he' ? 'left' : 'right'
+
+                            }
                             delay={{ show: 250, hide: 400 }}
                             overlay={WorkplanTooltip}
                           >
@@ -707,35 +726,71 @@ const SideBar = () => {
                      */}
                     {localStorage.getItem("token") ? (
                       <div ref={myPorfileRef}>
-                        <div className="account-box">
-                          <div className="user-image">
-                            <OverlayTrigger
-                              placement="right"
-                              delay={{ show: 250, hide: 400 }}
-                              overlay={AccountTooltip}
-                            >
-                              <div onClick={() => handleShowPopup()}>
-                                <img src={profileImage} alt="profile_image" />
+                        {localStorage.getItem('language') === 'he' ?
+                          <div className="account-box">
+
+                            {localStorage.getItem("role") === "admin" ? (
+                              <div className="user-account">
+                                <img src={userIcon} alt="userIcon" />
+                                <h6>{translate("Supervisor Account")}</h6>
+                                <img style={{ transform: 'rotate(180deg)' }} src={chevronRight} alt="chevronRight" />
                               </div>
-                            </OverlayTrigger>
-                          </div>
-                          {localStorage.getItem("role") === "admin" ? (
-                            <div className="user-account">
-                              <img src={userIcon} alt="userIcon" />
-                              <h6>{translate("Supervisor Account")}</h6>
-                              <img src={chevronRight} alt="chevronRight" />
+                            ) : (
+                              ""
+                            )}
+                            <div className="user-image rtl">
+                              <OverlayTrigger
+                                placement={
+                                  localStorage.getItem('language') === 'he' ? 'left' : 'right'
+
+                                }
+
+                                delay={{ show: 250, hide: 400 }}
+                                overlay={AccountTooltip}
+                              >
+                                <div onClick={() => handleShowPopup()}>
+                                  <img src={profileImage} alt="profile_image" />
+                                </div>
+                              </OverlayTrigger>
                             </div>
-                          ) : (
-                            ""
-                          )}
-                        </div>
+                          </div>
+                          :
+                          <div className="account-box">
+                            <div className="user-image">
+                              <OverlayTrigger
+                                placement={
+                                  localStorage.getItem('language') === 'he' ? 'left' : 'right'
+
+                                }
+
+                                delay={{ show: 250, hide: 400 }}
+                                overlay={AccountTooltip}
+                              >
+                                <div onClick={() => handleShowPopup()}>
+                                  <img src={profileImage} alt="profile_image" />
+                                </div>
+                              </OverlayTrigger>
+                            </div>
+                            {localStorage.getItem("role") === "admin" ? (
+                              <div className="user-account">
+                                <img src={userIcon} alt="userIcon" />
+                                <h6>{translate("Supervisor Account")}</h6>
+                                <img src={chevronRight} alt="chevronRight" />
+                              </div>
+                            ) : (
+                              ""
+                            )}
+                          </div>
+
+                        }
+
                         {showConfiguration && (
                           <div
                             onClick={() =>
                               dispatch(handleChangeSidebar(!showSidebar))
                             }
                           >
-                            <div className={(localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? 'rtl-back-arrow' : 'back-arrow') + " bottom-back"}>
+                            <div className={(localStorage.getItem('language') === 'he' ? 'rtl-back-arrow' : 'back-arrow') + " bottom-back"}>
                               <img
                                 src={backArrow}
                                 alt="backArrowIcon"
@@ -755,7 +810,9 @@ const SideBar = () => {
                          *  */}
 
                         {showUserDetail && (
-                          <div className="user-detail">
+                          <div className={
+                            localStorage.getItem('language') === 'he' ?
+                              "user-detail rtl" : "user-detail"}>
                             <div className="user-detail-box-top">
                               <div className="user-image-detail">
                                 <img src={profileImage} alt="" />
@@ -818,6 +875,10 @@ const SideBar = () => {
                                     <img
                                       src={rightSideCaret}
                                       alt="settingIcon"
+
+                                      style={{
+                                        transform: localStorage.getItem('language') === 'he' ? 'rotate(180deg)':''
+                                      }}
                                     />
                                   </div>
                                   {showLanguagePopup && (
@@ -825,7 +886,9 @@ const SideBar = () => {
                                       style={{
                                         backgroundColor: "white",
                                         position: "absolute",
-                                        left: "100%",
+                                        left: localStorage.getItem('language') === 'he' ? undefined : '100%',
+                                        right: localStorage.getItem('language') === 'he' ? '100%' : undefined,
+
                                         top: 0,
                                         display: "block",
                                         width: "136px",
@@ -916,11 +979,17 @@ const SideBar = () => {
                         {path !== "/contracts" && (
                           <div className="sidebar-view">
                             <div className="sidebar-view-page-title">
-                              <h6>{translate("Configuration")}</h6>
+                              <h6 style={{
+                                textAlign: localStorage.getItem('language') === 'he' ? 'right' : 'left'
+                              }}>{translate("Configuration")}</h6>
                             </div>
                             <div className="sidebar-view-sub-menu">
                               {localStorage.getItem("role") === "admin" && (
-                                <p>
+                                <p
+                                  style={{
+                                    textAlign: localStorage.getItem('language') === 'he' ? 'right' : 'left'
+                                  }}
+                                >
                                   {translate("Fleet & Customers Management")}
                                 </p>
                               )}
@@ -1243,7 +1312,7 @@ const SideBar = () => {
                                                       : ""
                                                   }
                                                 >
-                                                  {translate("Containers")}{" "}
+                                                  {translate("Containers_1")}{" "}
                                                 </Nav.Link>
                                               )}
                                             {CheckIsItAccessible(
@@ -1289,7 +1358,11 @@ const SideBar = () => {
                               {(CheckIsItAccessible("view", "object") ||
                                 CheckIsItAccessible("view", "city")) &&
                                 localStorage.getItem("role") === "admin" ? (
-                                <p>
+                                <p
+                                  style={{
+                                    textAlign: localStorage.getItem('language') === 'he' ? 'right' : 'left'
+                                  }}
+                                >
                                   {" "}
                                   {translate("Objects & Fields Properties")}
                                 </p>

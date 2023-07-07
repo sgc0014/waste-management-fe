@@ -296,6 +296,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     // );
     let serialResponse = null;
     let vehicleResponse = null;
+    const userDetails = authState?.AuthData?.userDetails
+
     const [userFilterData, containerTypeResponse, groupResponse] =
       await Promise.all([
         axios3.get(`user/user_live_data/`),
@@ -303,12 +305,27 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         axios3.get(`user/getContainerAndVehicleGroups/`),
       ]);
     try {
-      serialResponse = await axios.get(`api/input3/serial_list`);
+      serialResponse = await axios.get(`api/input3/serial_list`, {
+        params: {
+          customer_id: userDetails?.customer_id ? userDetails?.customer_id : undefined,
+          created_by_id: userDetails?.created_by_id ? userDetails?.created_by_id : undefined,
+
+
+        }
+      });
+
     } catch (error) {
       console.log("error", error);
     }
     try {
-      vehicleResponse = await axios.get(`api/input3/vehicle_list`);
+      vehicleResponse = await axios.get(`api/input3/vehicle_list`, {
+        params: {
+          customer_id: userDetails?.customer_id ? userDetails?.customer_id : undefined,
+          created_by_id: userDetails?.created_by_id ? userDetails?.created_by_id : undefined,
+
+        }
+      });
+
     } catch (error) {
       console.log("error", error);
     }
