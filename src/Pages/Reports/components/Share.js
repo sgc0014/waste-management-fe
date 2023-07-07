@@ -19,6 +19,7 @@ import { ToastContainer, toast } from "react-toastify";
 import { useSelector } from "react-redux";
 import { translate } from "./../../../helpers/common";
 import moment from "moment";
+import { uniq } from "lodash";
 
 const StyledTextField = styled((props) => {
   const { ...other } = props;
@@ -53,8 +54,17 @@ function SimpleDialog(props) {
   return (
     <Dialog disableScrollLock={true} onClose={handleClose} open={open}>
       <Box sx={{ minWidth: "600px" }}>
-        <Box p={"34px 29px"} display={"flex"} justifyContent={"space-between"}>
-          <Typography>
+        <Box
+          flexDirection={
+
+            localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
+
+          }
+          p={"34px 29px"} display={"flex"} justifyContent={"space-between"}>
+          <Typography
+            textAlign={localStorage.getItem('language') === 'he' ? 'right' : 'left'}
+
+          >
             {translate("Share")}{" "}
             {!!selected.length ? `(${selected.length})` : ""}{" "}
             {translate("Reports")}
@@ -70,7 +80,10 @@ function SimpleDialog(props) {
           flexDirection={"column"}
           gap={"10px"}
         >
-          <Typography>{translate("Share via email")}</Typography>
+          <Typography
+            textAlign={localStorage.getItem('language') === 'he' ? 'right' : 'left'}
+
+          >{translate("Share via email")}</Typography>
           <Box display={"flex"} gap={"10px"}>
             <StyledTextField
               placeholder="Email"
@@ -103,7 +116,10 @@ function SimpleDialog(props) {
               {translate("Share")}
             </Button>
           </Box>
-          <Typography fontSize={"small"} color="black">
+          <Typography
+            textAlign={localStorage.getItem('language') === 'he' ? 'right' : 'left'}
+
+            fontSize={"small"} color="black">
             {translate("Add the email you want to share with")} <br />{" "}
             {translate("comma between each mail")}
           </Typography>
@@ -240,10 +256,10 @@ export default function Share({
       type: "email",
       file_format: type,
       email,
-      page: 1,
+      page: (reportType === "summary" && !allEvents) ? page : 1,
       order,
       sort,
-      columns_headers: finalHeaders,
+      columns_headers: uniq(finalHeaders),
       isHebrew: localStorage.getItem("language")
         ? localStorage.getItem("language") === "he"
           ? true
@@ -267,6 +283,8 @@ export default function Share({
                 "/api/input3/main_report/download",
           {
             ...finalQuery,
+
+
           }
         )
         .then((res) => {

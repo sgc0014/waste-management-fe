@@ -11,7 +11,7 @@ export const DeleteCityModal = ({ visibility, onHide, ActionId }) => {
   return (
     <Modal className="delete-location" show={visibility} onHide={onHide}>
       <Modal.Header closeButton>
-        <Modal.Title>{"Delete_City"}</Modal.Title>
+        <Modal.Title>{translate("Delete_City")}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         {translate("Are_you_sure_you_want_to_delete_this_City?")}

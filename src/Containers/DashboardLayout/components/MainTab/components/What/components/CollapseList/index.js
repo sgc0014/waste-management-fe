@@ -63,9 +63,16 @@ const CollapseList = ({
   const [filtered, setfiltered] = useState([]);
 
   const findSelectedName = (selected) => {
+    console.log("selected", selected, data);
     return selected
-      .map((el) =>
-        data.find((value) => value?.name === el)?.value?.toLowerCase()
+      .map(
+        (el) =>
+          data
+            .find((value) => value?.name === el || value === el)
+            ?.value?.toLowerCase() ??
+          data
+            .find((value) => value?.name === el || value === el)
+            ?.toLowerCase()
       )
       .join(", ");
   };
@@ -151,9 +158,16 @@ const CollapseList = ({
             key={filtered.length}
             maxHeight={"270px"}
           >
-            {console.log('filtered===>', filtered, selectedData)}
+            {console.log("filtered===>", filtered, selectedData)}
             {filtered.map((vechile) => {
-              const selected = selectedData.includes(vechile?.value ? vechile?.value : vechile?.name ? vechile?.name : vechile);
+              const selected =
+                selectedData.includes(vechile?.value) ||
+                selectedData.includes(vechile?.name) ||
+                selectedData.includes(vechile);
+              {
+                console.log("selected===>", selected, vechile, selectedData);
+              }
+
               const label = vechile?.name ?? vechile;
               return (
                 <Box
@@ -261,19 +275,20 @@ const CollapseList = ({
                 active={parentSelected}
                 sx={{ textTransform: "capitalize" }}
               >
-                {translate(title)}{" "}
+                {translate(title)}
                 <Typography1
                   component={"span"}
                   sx={{ fontWeight: 400 }}
                   color={parentSelected ? "success.main" : "grey1.main"}
                 >
                   {selectedData.length > 0
-                    ? `(${showSelected
-                      ? selectedData &&
-                      showSelected &&
-                      findSelectedName(selectedData)
-                      : selectedData.length
-                    })`
+                    ? `(${
+                        showSelected
+                          ? selectedData &&
+                            showSelected &&
+                            findSelectedName(selectedData)
+                          : selectedData.length
+                      })`
                     : ""}
                 </Typography1>
               </Typography3>

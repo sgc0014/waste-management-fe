@@ -710,7 +710,7 @@ export const onFetchContainerStart = (city = undefined, page = 1, page_size = 10
       const { data } = await axios1.get(`/api/container/list_all_containers`, {
         
         params: {
-          city_list: searchMode === 'city' ? "'" + searchValue + "'" : undefined,
+          city_list:  searchMode === 'city' ? searchValue === null ? "all" :  "'" + searchValue + "'" : undefined  ?? "all",
           container_offline: searchType && searchType.toLowerCase() === 'offline' ? '1' : undefined,
           container_online: searchType && searchType.toLowerCase() === 'online' ? '1' : undefined,
           container_collected: searchType && searchType.toLowerCase() === 'collected' ? '1' : undefined,

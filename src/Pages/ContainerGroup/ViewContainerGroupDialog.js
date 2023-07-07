@@ -31,11 +31,11 @@ export const ViewContainerGroupDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">
-                      {translate("Container_Group_Name")}{" "}
+                      {translate("Container Group Name")}{" "}
                       <span className="require-star">*</span>{" "}
                     </label>
                     <input
-                      placeholder="Name Here"
+                      placeholder={translate("Name Here")}
                       type="name"
                       id=""
                       className="form-control"
@@ -44,12 +44,11 @@ export const ViewContainerGroupDialog = (props) => {
                     />
                   </div>
                 </div>
-                <div className="col-lg-6">
-                </div>
+                <div className="col-lg-6"></div>
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">
-                      {translate("Collection_Cost")}
+                      {translate("Collection Cost")}
                       <span className="require-star"></span>
                     </label>
                     <div className="d-flex">
@@ -76,7 +75,7 @@ export const ViewContainerGroupDialog = (props) => {
                 <div className="col-lg-3">
                   <div className="mb-3">
                     <label className="form-label">
-                      {translate("Full_Alarm")}
+                      {translate("Full Alarm")}
                       <span className="require-star">*</span>
                     </label>
                     <input
@@ -94,11 +93,10 @@ export const ViewContainerGroupDialog = (props) => {
                 <div className="col-lg-3">
                   <div className="mb-3">
                     <label className="form-label">
-                      Empty Alarm
+                      {translate("Empty Alarm")}
                       <span className="require-star">*</span>
                     </label>
                     <div className="input-container">
-
                       <input
                         placeholder=""
                         name="empty_alarm"
@@ -106,12 +104,10 @@ export const ViewContainerGroupDialog = (props) => {
                         min="1"
                         max="100"
                         className="form-control"
-                        readOnly=''
+                        readOnly=""
                         value={props?.singleContainerGroup?.empty_alarm}
-
                       />
                       <span className="">%</span>
-
                     </div>
                   </div>
                 </div>
@@ -140,25 +136,21 @@ export const ViewContainerGroupDialog = (props) => {
                     className="mb-3 zone-type-created add-location-field"
                     controlId=""
                   >
-                    <Form.Label>
-                      Groupped Containers
-                    </Form.Label>{' '}
+                    <Form.Label>{translate("GROUPPED CONTAINERS")}</Form.Label>{" "}
                     <CustomMultiSelect
                       onlyShowSelected={true}
-                      options={
-                        []
-                      }
+                      options={[]}
                       displayValue="container_id"
                       selectedValues={props?.singleContainerGroup?.containers}
-                      onSelect={(data) => { }}
-                      onRemove={(data) => { }}
+                      onSelect={(data) => {}}
+                      onRemove={(data) => {}}
                       disable={false}
                     />
                   </Form.Group>
                 </div>
                 <div className="col-lg-12 ">
                   <label className="form-label">
-                    {translate("Assign_Container(s)")}
+                    {translate("Assign Container(s)")}
                   </label>
                   <div className="model-customer-box">
                     <ul>
@@ -181,7 +173,7 @@ export const ViewContainerGroupDialog = (props) => {
                     </label>
                     <div className="form-floating">
                       <textarea
-                        placeholder="Short Dercription Here (50 words)"
+                        placeholder="Short Description Here(50 words)"
                         type="text"
                         name="description"
                         id=""
@@ -189,7 +181,6 @@ export const ViewContainerGroupDialog = (props) => {
                         className="form-control"
                         readOnly={true}
                         value={props?.singleContainerGroup?.description}
-
                       />
 
                       <label htmlFor="floatingTextarea2"></label>
@@ -225,7 +216,7 @@ export const ViewContainerGroupDialog = (props) => {
                     </label>
                     <div className="CustomMultiSelect_custom_select_box__Dw+CY">
                       <input
-                        placeholder="Select Workplant"
+                        placeholder={translate("Select Workplan")}
                         type="text"
                         id=""
                         className=" form-control"
@@ -235,7 +226,6 @@ export const ViewContainerGroupDialog = (props) => {
                     </div>
                   </div>
                 </div>
-
               </div>
             </form>
           </div>

@@ -148,7 +148,7 @@ const LayoutContainer = ({ children }) => {
       setExpand(false);
     }, 200);
   };
-  const { loading, favoriteLoading } = useSelector(
+  const { loading, favoriteLoading,defaultLoading } = useSelector(
     (state) => state.filterReducer
   );
   const { loading: mapLoading, vssLoading } = useSelector(
@@ -178,20 +178,16 @@ const LayoutContainer = ({ children }) => {
     );
 
     if (router.pathname === "/dashboard") {
-      if (vechiles.length) {
-        dispatch(filterStart());
-      }
+      dispatch(filterStart());
     } else if (router.pathname === "/reports") {
-      if (vechiles.length) {
-        dispatch(filterReport());
-      }
+      dispatch(filterReport());
     }
     handleClickAway();
   };
 
   return (
     <Box>
-      {(mapLoading || loading || favoriteLoading) && <Loader />}
+      {(mapLoading || loading || favoriteLoading || defaultLoading) && <Loader />}
 
       <ToastContainer />
       {/* <FavoriteModal  open={openFavModal} setOpen={setOpenFavModal} handleFilter={handleFilter} /> */}
@@ -207,7 +203,8 @@ const LayoutContainer = ({ children }) => {
             open={open}
             sx={{
               width: `calc(100% - ${drawerWidth}px)`,
-              ml: `${drawerWidth}px`,
+              ml: localStorage.getItem('language') === 'en' ? `${drawerWidth}px` : undefined,
+              mr: localStorage.getItem('language') === 'he' ? `${drawerWidth}px` : undefined
             }}
           >
             <Toolbar>

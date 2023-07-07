@@ -310,28 +310,34 @@ const ClassesComponent = ({
       {stateDashboardType === "truck" ? (
         <Box display={"flex"} flexDirection={"column"}>
           {newOptions.map((option, index) => (
-            <CollapseList
-              key={index}
-              displaySelectedValue
-              selectedData={filterState[option?.showOnlyName]}
-              handleAddData={(data) =>
-                handleAddVechile(data, option?.showOnlyName)
-              }
-              handleRemoveData={(data) =>
-                handleRemoveVechile(data, option?.showOnlyName)
-              }
-              enableTab={enableTab}
-              handleReset={handleReset}
-              title={option?.name}
-              handleSetTab={handleSetTab}
-              data={option?.options}
-              activeTab={option?.name}
-              handleAddParentData={() => handleAddParentData(option)}
-              handleRemoveParentData={() => handleRemoveParentData(option)}
-              parentSelected={checkifAlreadyExists(option?.value)}
-              showSelected={true}
-              customValue={true}
-            />
+            <>
+              <CollapseList
+                key={index}
+                displaySelectedValue
+                selectedData={filterState[option?.showOnlyName]}
+                handleAddData={(data) =>
+                  handleAddVechile(data, option?.showOnlyName)
+                }
+                handleRemoveData={(data) =>
+                  handleRemoveVechile(data, option?.showOnlyName)
+                }
+                enableTab={enableTab}
+                handleReset={handleReset}
+                title={option?.name}
+                handleSetTab={handleSetTab}
+                data={option?.options}
+                activeTab={option?.name}
+                handleAddParentData={() => handleAddParentData(option)}
+                handleRemoveParentData={() => handleRemoveParentData(option)}
+                parentSelected={checkifAlreadyExists(option?.value)}
+                showSelected={true}
+                customValue={true}
+              />
+              {console.log(
+                "filterState[option?.showOnlyName]",
+                filterState[option?.showOnlyName]
+              )}
+            </>
           ))}
           <CollapseList
             displaySelectedValue

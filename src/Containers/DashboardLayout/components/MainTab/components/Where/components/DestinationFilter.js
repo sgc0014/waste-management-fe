@@ -631,6 +631,7 @@ const ZoneSection = ({
           overflow: 'auto'
         }}
         display={'flex'}
+
         flexDirection={'column'}
         gap={'16px'}
       >
@@ -647,7 +648,10 @@ const ZoneSection = ({
                 }
               }}
             >
-              <Box display="flex" alignItems={'center'} gap={'12px'}>
+              <Box display="flex" alignItems={'center'}
+                justifyContent={localStorage.getItem('language') === 'he' ? 'end' : 'start'}
+
+                gap={'12px'}>
                 <Box
                   display="flex"
                   justifyContent={'center'}
@@ -753,7 +757,10 @@ const VehicleSection = ({
                 }
               }}
             >
-              <Box display="flex" alignItems={'center'} gap={'12px'}>
+              <Box display="flex" alignItems={'center'}
+                justifyContent={localStorage.getItem('language') === 'he' ? 'end' : 'start'}
+
+                gap={'12px'}>
                 <Box
                   display="flex"
                   justifyContent={'center'}
@@ -829,6 +836,7 @@ const DestinationHeader = ({
       alignItems="center"
       width={"100%"}
       justifyContent={"space-between"}
+      flexDirection={localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'}
       pb={"20px"}
     >
       <Box

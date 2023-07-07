@@ -46,6 +46,18 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
       sortKey: "LICENSE_PLATE_ID",
     },
     {
+      id: "SERIAL",
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate("CONTAINER_SERIAL"),
+      visible:
+      dashboardType === "input3"
+      ? true :false
+        ,
+      sortKey: "SERIAL",
+    },
+    {
       id: "START_TIME",
       numeric: true,
       disablePadding: false,
@@ -83,7 +95,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
     },
 
     {
-      id: dashboardType === "input3" ? "TOTAL_BINS" : " TOTAL_BINS",
+      id: dashboardType === "input3" ? "TOTAL_BINS" : "TOTAL_BINS",
       numeric: true,
       disablePadding: false,
       sortable: false,

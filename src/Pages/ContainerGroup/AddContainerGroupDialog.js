@@ -1,29 +1,31 @@
-import { useEffect, useState } from 'react';
-import CustomMultiSelect from '../../Components/CustomMultiSelect/CustomMultiSelect';
-import { useDispatch, useSelector } from 'react-redux';
+import { useEffect, useState } from "react";
+import CustomMultiSelect from "../../Components/CustomMultiSelect/CustomMultiSelect";
+import { useDispatch, useSelector } from "react-redux";
 import {
   addContainerGroup,
   getAllContainerGroup,
-  allContainersByCustomer
-} from '../../API/Container/ContainerGroup';
-import { toast } from 'react-toastify';
-import { ALL_CONTAINER_GROUP, GET_ALL_CONTAINER_BY_CUSTOMER_SUCCESS } from '../../Redux/Action/types';
-import { validateContainerGroupDetails } from '../../helpers/Validation';
-import { CheckIsItAccessible } from '../../Helper';
-import { translate } from '../../helpers/common';
-import { CurrencyInput } from '../../Components/Currency';
-import { Form } from 'react-bootstrap';
+  allContainersByCustomer,
+} from "../../API/Container/ContainerGroup";
+import { toast } from "react-toastify";
+import {
+  ALL_CONTAINER_GROUP,
+  GET_ALL_CONTAINER_BY_CUSTOMER_SUCCESS,
+} from "../../Redux/Action/types";
+import { validateContainerGroupDetails } from "../../helpers/Validation";
+import { CheckIsItAccessible } from "../../Helper";
+import { translate } from "../../helpers/common";
+import { CurrencyInput } from "../../Components/Currency";
+import { Form } from "react-bootstrap";
 
 export const AddContainerGroupDialog = (props) => {
   const [form, setForm] = useState({
-    name: '',
+    name: "",
     // work_plan: [],
-    currency: ''
+    currency: "",
   });
   const dispatch = useDispatch();
-  const { allWorkPlan, allContainersLimited, allContainerByCustomer } = useSelector(
-    (state) => state.containerReducer
-  );
+  const { allWorkPlan, allContainersLimited, allContainerByCustomer } =
+    useSelector((state) => state.containerReducer);
   const [customerGroups, setCustomerGroups] = useState([]);
   const { AllCustomer } = useSelector((state) => state.userReducer);
   const [workPlan, setWorkPlan] = useState([]);
@@ -41,20 +43,20 @@ export const AddContainerGroupDialog = (props) => {
     const WorkPlanIds = selectedWorkPlanList.map(
       (selectedWorkPlanDetails) => selectedWorkPlanDetails.id
     );
-    setForm({ ...form, ['work_plan']: WorkPlanIds[0] });
+    setForm({ ...form, ["work_plan"]: WorkPlanIds[0] });
   };
   const handleAssignContainer = (selectedContainerList = []) => {
     setContainerGroups(selectedContainerList);
 
     const containerIds = selectedContainerList?.map((item) => item.id);
-    setForm({ ...form, ['containers']: containerIds });
+    setForm({ ...form, ["containers"]: containerIds });
   };
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setCustomerGroups(selectedCustomerList);
 
     const customerIds = selectedCustomerList?.map((item) => item.id);
-    setForm({ ...form, ['customer']: customerIds });
+    setForm({ ...form, ["customer"]: customerIds });
   };
 
   useEffect(() => {
@@ -62,7 +64,7 @@ export const AddContainerGroupDialog = (props) => {
     AllCustomer?.results?.forEach((data) => {
       temp.push({
         id: data.id,
-        name: data.customer_name
+        name: data.customer_name,
       });
     });
     setCustomersOptions(temp);
@@ -75,34 +77,32 @@ export const AddContainerGroupDialog = (props) => {
         .then((response) => {
           dispatch({
             type: GET_ALL_CONTAINER_BY_CUSTOMER_SUCCESS,
-            payload: response?.data?.results
+            payload: response?.data?.results,
           });
         })
         .catch((error) => {
-          toast.error('Something went wrong. Please try again!!');
+          toast.error("Something went wrong. Please try again!!");
         });
     }
   }, [VehicleCustomer]);
-
-
 
   const getAllContainerGroupList = (page) => {
     getAllContainerGroup(1, 10)
       .then((response) => {
         dispatch({
           type: ALL_CONTAINER_GROUP,
-          payload: response?.data?.results
+          payload: response?.data?.results,
         });
       })
       .catch((error) => {
-        toast.error('Something went wrong. Please try again!!');
+        toast.error("Something went wrong. Please try again!!");
       });
   };
   const resetForm = () => {
     setForm({
-      name: '',
+      name: "",
       // capacity: "",
-      description: ''
+      description: "",
     });
     setContainerGroups([]);
     setWorkPlan([]);
@@ -125,8 +125,8 @@ export const AddContainerGroupDialog = (props) => {
       addContainerGroup({ ...form, customer })
         .then(async (response) => {
           await getAllContainerGroupList();
-          toast.success('Successfully Container group added!!');
-          if (type === 'save') {
+          toast.success("Successfully Container group added!!");
+          if (type === "save") {
             setForm({});
             props?.onHide();
           } else {
@@ -136,12 +136,12 @@ export const AddContainerGroupDialog = (props) => {
         .catch((err) => {
           setDisableSave(false);
           toast.error(
-            (Object.keys(err?.response?.data)[0] === 'detail'
+            (Object.keys(err?.response?.data)[0] === "detail"
               ? err?.response?.data?.detail
               : Object.keys(err?.response?.data)[0] +
-              ': ' +
-              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
-            'Something went wrong. Please try again!!'
+                ": " +
+                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+              "Something went wrong. Please try again!!"
           );
         });
     }
@@ -157,7 +157,7 @@ export const AddContainerGroupDialog = (props) => {
         <div className="modal-content">
           <div className="modal-header">
             <div className="modal-title h4">
-              {translate('Add_New_Container_Group')}
+              {translate("Add New Container Group")}
             </div>
             <button
               type="button"
@@ -172,11 +172,11 @@ export const AddContainerGroupDialog = (props) => {
                 <div className="col-lg-6 mb-3">
                   <div>
                     <label className="form-label">
-                      {translate('Container_Group_Name')}{' '}
-                      <span className="require-star">*</span>{' '}
+                      {translate("Container Group Name")}{" "}
+                      <span className="require-star">*</span>{" "}
                     </label>
                     <input
-                      placeholder={translate('Name_Here')}
+                      placeholder={translate("Name Here")}
                       type="text"
                       name="name"
                       id=""
@@ -192,7 +192,7 @@ export const AddContainerGroupDialog = (props) => {
                 <div className="col-lg-6">
                   <div className="mb-3">
                     <label className="form-label">
-                      {translate('Collection_Cost')}
+                      {translate("Collection Cost")}
                       <span className="require-star"></span>
                     </label>
                     <div className="d-flex">
@@ -227,7 +227,7 @@ export const AddContainerGroupDialog = (props) => {
                 <div className="col-lg-3">
                   <div className="mb-3">
                     <label className="form-label">
-                      {translate('Full_Alarm')}
+                      {translate("Full Alarm")}
                       <span className="require-star">*</span>
                     </label>
                     <div className="input-container">
@@ -250,7 +250,7 @@ export const AddContainerGroupDialog = (props) => {
                 <div className="col-lg-3">
                   <div className="mb-3">
                     <label className="form-label">
-                      Empty Alarm
+                      {translate("Empty Alarm")}
                       <span className="require-star">*</span>
                     </label>
                     <div className="input-container">
@@ -280,12 +280,12 @@ export const AddContainerGroupDialog = (props) => {
                       displayValue={"customer_name"}
                       selectedValues={customerGroups}
                       onSelect={(data) => {
-                        handleAssignCustomer(data)
-                        setVehicleCustomer(data)
+                        handleAssignCustomer(data);
+                        setVehicleCustomer(data);
                       }}
                       onRemove={(data) => {
-                        handleAssignCustomer(data)
-                        setVehicleCustomer(data)
+                        handleAssignCustomer(data);
+                        setVehicleCustomer(data);
                       }}
                     />
                   </div>
@@ -305,17 +305,18 @@ export const AddContainerGroupDialog = (props) => {
                   </div>
                 )} */}
 
-                <div className="row mt-3"
-
+                <div
+                  className="row mt-3"
                   style={{
-                    background: '#F5F8FA',
-                    padding: '16px 10px',
-                    margin: '0 auto',
-                    width: '96%'
-                  }} >
-                  <div className="col-lg-6" >
+                    background: "#F5F8FA",
+                    padding: "16px 10px",
+                    margin: "0 auto",
+                    width: "96%",
+                  }}
+                >
+                  <div className="col-lg-6">
                     <label className="form-label">
-                      {translate('Assign_Container(s)')}
+                      {translate("Assign Containers")}
                     </label>
                     <CustomMultiSelect
                       dontShowSelected={true}
@@ -324,7 +325,7 @@ export const AddContainerGroupDialog = (props) => {
                           ? allContainersLimited?.results
                           : allContainerByCustomer
                       }
-                      displayValue={'container_id'}
+                      displayValue={"container_id"}
                       selectedValues={containerGroups}
                       onSelect={(data) => handleAssignContainer(data)}
                       onRemove={(data) => handleAssignContainer(data)}
@@ -336,9 +337,9 @@ export const AddContainerGroupDialog = (props) => {
                       controlId=""
                     >
                       <Form.Label>
-                        Groupped Containers
-                      </Form.Label>{' '}
-                      {console.log('containerGroups==>', containerGroups)}
+                        {translate("Groupped Containers")}
+                      </Form.Label>{" "}
+                      {console.log("containerGroups==>", containerGroups)}
                       <CustomMultiSelect
                         onlyShowSelected={true}
                         options={
@@ -359,11 +360,13 @@ export const AddContainerGroupDialog = (props) => {
                 <div className="col-lg-12 mt-3">
                   <div className="mb-3">
                     <label className="form-label">
-                      {translate('Description')}
+                      {translate("Description")}
                       <span className="require-star">*</span>
                     </label>
                     <textarea
-                      placeholder="Short Dercription Here (50 words)"
+                      placeholder={translate(
+                        "Short Description Here(50 words)"
+                      )}
                       type="text"
                       name="description"
                       id=""
@@ -393,7 +396,6 @@ export const AddContainerGroupDialog = (props) => {
                     />
                   </div>
                 </div> */}
-
               </div>
             </form>
           </div>
@@ -404,7 +406,7 @@ export const AddContainerGroupDialog = (props) => {
                 className="btn-null btn"
                 onClick={props?.onHide}
               >
-                {translate('Cancel')}
+                {translate("Cancel")}
               </button>
             </div>
             <div className="model-footer-right">
@@ -412,17 +414,17 @@ export const AddContainerGroupDialog = (props) => {
                 type="button"
                 className="btn-outline btn"
                 disabled={disableSave}
-                onClick={() => onHandleSubmit('save&another')}
+                onClick={() => onHandleSubmit("save&another")}
               >
-                {translate('Save_&_Add_Another')}
+                {translate("Save_&_Add_Another")}
               </button>
               <button
                 type="button"
                 className="btn-fill btn"
-                onClick={() => onHandleSubmit('save')}
+                onClick={() => onHandleSubmit("save")}
                 disabled={disableSave}
               >
-                {translate('Save')}
+                {translate("Save")}
               </button>
             </div>
           </div>

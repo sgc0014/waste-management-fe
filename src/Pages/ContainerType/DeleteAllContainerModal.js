@@ -10,7 +10,7 @@ export default function DeleteAllContainerModal(props) {
     >
       <Modal.Header closeButton>
         {" "}
-        <Modal.Title>{translate("Delete_Container_Type")}</Modal.Title>
+        <Modal.Title>{translate("Delete Container Type")}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         {" "}

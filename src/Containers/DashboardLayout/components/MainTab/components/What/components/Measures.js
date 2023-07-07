@@ -44,7 +44,7 @@ const MeasuresComponent = ({
     {
       name: "totalBins",
       value: totalBins,
-      label: "Total Bins",
+      label:stateDashboardType === 'truck'? "Total Bins" : "Total Containers",
     },
   ];
 
