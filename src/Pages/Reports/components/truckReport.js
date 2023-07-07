@@ -592,7 +592,10 @@ export function EnhancedTableToolbar(props) {
       }}
     >
 
-      <Button sx={{ background: (theme) => theme.palette.grey2.main }} startIcon={<FilterAlt />}
+      <Button sx={{
+        background: (theme) => theme.palette.grey2.main,
+        flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
+      }} startIcon={<FilterAlt />}
         onClick={handleClick}
       >
         <Typography fontSize={'small'} textTransform={'capitalize'} >
@@ -627,7 +630,7 @@ export function EnhancedTableToolbar(props) {
             <Button onClick={handleSelect} fullWidth >
               <Typography5>
 
-                {isAllSelected ? translate('Select') : translate('Deselect')} {translate("all")}
+                {isAllSelected ? `${translate('Select')} ${translate("all")}` : translate('DESELECT_ALL')}
               </Typography5>
             </Button>
 
@@ -693,8 +696,10 @@ export function EnhancedTableToolbar(props) {
         m={'0 8px'}>
       </Box>
       {<FormGroup>
-        <Stack direction="row" spacing={1} alignItems="center">
-          <Typography fontSize={'small'}> {translate("Page_events")}</Typography>
+        <Stack direction={localStorage.getItem('language') === 'he' ? "row-reverse" : "row"} spacing={1} alignItems="center">
+          <Typography sx={{
+            marginRight: localStorage.getItem('language') === 'he' ? '8px' : '0'
+          }} fontSize={'small'}> {translate("Page_events")}</Typography>
 
           <CustomSwitch checked={
             tabValue === 0 ?
