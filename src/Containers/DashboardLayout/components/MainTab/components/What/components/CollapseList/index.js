@@ -182,7 +182,7 @@ const CollapseList = ({
                   justifyContent={"space-between"}
                   p={"16px 0"}
                   borderBottom={"1px solid #E2E2E2"}
-                  flexDirection={localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? 'row-reverse' : 'row'}
+                  flexDirection={localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'}
                 >
                   <Typography3 active={selected}>
                     {vechile?.name ?? vechile?.value ?? vechile}
@@ -267,7 +267,7 @@ const CollapseList = ({
             justifyContent={"space-between"}
             p={"16px 0"}
             borderBottom={"1px solid #E2E2E2"}
-            flexDirection={localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? 'row-reverse' : 'row'}
+            flexDirection={localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'}
           >
             <Button
               onClick={() => {
@@ -276,6 +276,7 @@ const CollapseList = ({
                   handleAddParentData();
                 }
               }}
+              sx={{ flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row' }}
             >
               <Typography3
                 active={parentSelected}
@@ -302,8 +303,10 @@ const CollapseList = ({
                   sx={{
                     width: "12px",
                     height: "12px",
-                    marginLeft: "5px",
+                    marginLeft: localStorage.getItem('language') === 'he' ? "0px" : '5px',
+                    marginRight: localStorage.getItem('language') === 'he' ? "5px" : '0px',
                     color: "black",
+                    transform: localStorage.getItem('language') === 'he' ? 'rotateZ(180deg)' : ''
                   }}
                 />
               }
