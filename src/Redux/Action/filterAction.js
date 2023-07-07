@@ -544,7 +544,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
     : !!destinations.length
     ? destinations.reduce((f, s) => `${f}','${s}`)
-    : undefined;
+    : "all";
   const finalSerial = !!selectSerial.length
     ? selectSerial.reduce((f, s) => `${f}','${s}`)
     : !!serialsList.length
@@ -554,7 +554,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
     : !!vechiles.length
     ? vechiles.reduce((f, s) => `${f}','${s}`)
-    : undefined;
+    : "all";
   const finalMeasure = !!selectedMeasures.length
     ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -703,7 +703,7 @@ export const containerFilterQueryParams = (
     selectedCity: !!selectedCity.length ? selectedCity.join(":") : "all",
     selectedVechile: !!selectedVechile.length
       ? selectedVechile.join(":")
-      : undefined,
+      : 'all',
     selectBinPositionOptions: !!selectBinPositionOptions.length
       ? selectBinPositionOptions.join(":")
       : undefined,
