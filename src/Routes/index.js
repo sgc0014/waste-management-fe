@@ -138,8 +138,11 @@ export default function RoutesWrapper() {
     }
   }, [router.pathname]);
 
+
+  const language = localStorage.getItem('language') ?? 'en'
+
   return (
-    <div className="App">
+    <div className="App" dir={language.includes('he') ? 'rtl' : 'ltl'} >
       <Routes>
         <Route element={<PrivateRoute isLoggedIn={isLoggedIn} />}>
           <Route path="/roles" element={<Roles />} />

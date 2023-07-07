@@ -343,8 +343,25 @@ export default function Share({
       <Button
         variant="contained"
         onClick={handleClickOpen}
-        endIcon={<ShareIcon />}
-        sx={{ ml: "8px" }}
+        endIcon={
+          localStorage.getItem('language') !== 'he' ?
+            undefined :
+            <ShareIcon />}
+
+        startIcon={
+          localStorage.getItem('language') !== 'he' ?
+            <ShareIcon sx={{ transform: 'rotate(180deg)' }} />
+            : undefined
+        }
+        sx={{
+          ml: '8px',
+          mr:
+            localStorage.getItem('language') === 'he' ?
+              '8px' : 0,
+          gap: '10px'
+
+        }}
+
       >
         {translate("Share")}
       </Button>
