@@ -425,7 +425,7 @@ export const filterStart = (address) => async (dispatch, getState) => {
     );
     const finalCity = !!filterState?.destinations.length
       ? filterState?.destinations.reduce((f, s) => `${f}','${s}`)
-      : undefined;
+      : "all";
 
     const cityQuery = address
       ? address?.name

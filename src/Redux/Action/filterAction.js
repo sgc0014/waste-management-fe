@@ -489,12 +489,12 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
 
   let queryParams = {
     id: favorite ? favorite?.id : undefined,
-    selectedZone: !!selectedZone.length ? selectedZone.join(":") : undefined,
-    selectedCity: !!selectedCity.length ? selectedCity.join(":") : undefined,
+    selectedZone: !!selectedZone.length ? selectedZone.join(":") : "all",
+    selectedCity: !!selectedCity.length ? selectedCity.join(":") : "all",
     selectSerial: !!selectSerial.length ? selectSerial.join(":") : undefined,
     selectedVechile: !!selectedVechile.length
       ? selectedVechile.join(":")
-      : undefined,
+      : "all",
     selectBinPositionOptions: !!selectBinPositionOptions.length
       ? selectBinPositionOptions.join(":")
       : undefined,
@@ -600,8 +600,8 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     : undefined;
   const params = {
     bin_type: !noQuery ? "Waste_Bin_Lift" : undefined,
-    zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-    city_list: finalCity ? "'" + finalCity + "'" : undefined,
+    // zone_list: finalZone ? "'" + finalZone + "'" : "all",
+    city_list: finalCity ? "'" + finalCity + "'" : "all",
     serial: finalSerial ? "'" + finalSerial + "'" : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : "all",
     occurence_from: selectedDate?.dateFrom ?? "2022-01-01",
@@ -782,15 +782,15 @@ export const containerFilterQueryParams = (
 
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
-    : undefined;
+    : "all";
 
   const finalCity = !!selectedCity.length
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
-    : undefined;
+    : "all";
 
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
-    : undefined;
+    : "all";
 
   const getSensorId = (array = []) => {
     return containersData
@@ -871,7 +871,7 @@ export const containerFilterQueryParams = (
 
   const params = {
     bin_type: !noQuery ? "Waste_Bin_Lift" : undefined,
-    zone_list: finalZone ? "'" + finalZone + "'" : "all",
+    // zone_list: finalZone ? "'" + finalZone + "'" : "all",
     city_list: finalCity ? "'" + finalCity + "'" : "all",
     imei: finalContainer ? "'" + finalContainer + "'" : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : "all",
