@@ -875,6 +875,10 @@ const SideBar = () => {
                                     <img
                                       src={rightSideCaret}
                                       alt="settingIcon"
+
+                                      style={{
+                                        transform: localStorage.getItem('language') === 'he' ? 'rotate(180deg)':''
+                                      }}
                                     />
                                   </div>
                                   {showLanguagePopup && (
@@ -975,11 +979,17 @@ const SideBar = () => {
                         {path !== "/contracts" && (
                           <div className="sidebar-view">
                             <div className="sidebar-view-page-title">
-                              <h6>{translate("Configuration")}</h6>
+                              <h6 style={{
+                                textAlign: localStorage.getItem('language') === 'he' ? 'right' : 'left'
+                              }}>{translate("Configuration")}</h6>
                             </div>
                             <div className="sidebar-view-sub-menu">
                               {localStorage.getItem("role") === "admin" && (
-                                <p>
+                                <p
+                                  style={{
+                                    textAlign: localStorage.getItem('language') === 'he' ? 'right' : 'left'
+                                  }}
+                                >
                                   {translate("Fleet & Customers Management")}
                                 </p>
                               )}
@@ -1348,7 +1358,11 @@ const SideBar = () => {
                               {(CheckIsItAccessible("view", "object") ||
                                 CheckIsItAccessible("view", "city")) &&
                                 localStorage.getItem("role") === "admin" ? (
-                                <p>
+                                <p
+                                  style={{
+                                    textAlign: localStorage.getItem('language') === 'he' ? 'right' : 'left'
+                                  }}
+                                >
                                   {" "}
                                   {translate("Objects & Fields Properties")}
                                 </p>
