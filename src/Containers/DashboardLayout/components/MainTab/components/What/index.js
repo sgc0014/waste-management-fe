@@ -95,6 +95,7 @@ function What({
               alignItems={'center'}
               justifyContent={'space-between'}
               flexDirection={'row'}
+
               gap={'5px'}
             >
               <Typography color='black'>{translate("What")}</Typography>
@@ -138,7 +139,9 @@ function What({
                   sx={{
                     borderRadius: '40px',
                     background:
-                      'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA'
+                      'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
+                    flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
+
                   }}
                   variant='contained'
                   onClick={handleFilter}

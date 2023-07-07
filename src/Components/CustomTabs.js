@@ -23,11 +23,13 @@ export const StyledTabs = styled((props) => (
       maxWidth: 0,
       width: '100%',
     },
+    
+    flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
   }));
 
 export const StyledTab = styled((props) => <Tab disableRipple {...props} />)(
   ({ theme, whatSection, whereSection }) => ({
-    textTransform: whereSection ? 'capitalize' :'none',
+    textTransform: whereSection ? 'capitalize' : 'none',
     fontWeight: theme.typography.fontWeightRegular,
     fontSize: theme.typography.pxToRem(15),
     marginRight: theme.spacing(1),
