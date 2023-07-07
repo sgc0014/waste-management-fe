@@ -1330,6 +1330,11 @@ p.description-data {
   cursor: pointer;
   text-align: center;
 }
+.user-image.rtl,
+.user-image.rtl > div {
+  right: 0;
+  left: unset;
+}
 
 .user-image img {
   height: 100%;

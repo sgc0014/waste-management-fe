@@ -184,7 +184,10 @@ function MainTab({
           />
           {!router.pathname.includes("notifications") &&
             <FavoriteButton
-              sx={{}}
+              sx={{
+                flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
+
+              }}
               favoriteSelected={favoriteSelected}
               onClick={handleFavorite}
               variant={"outlined"}
