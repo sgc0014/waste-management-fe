@@ -126,7 +126,9 @@ export default function Input3Report() {
     selectLiftTypeOptions,
     selectLiftStatusOptions,
     serialsList,
-    selectSerial
+    selectSerial,
+    inputVechiles,
+    dashboardType
 
   } = useSelector((state) => state.filterReducer);
 
@@ -136,10 +138,10 @@ export default function Input3Report() {
 
   const filterParamsData = () => {
     const finalSerial = !!selectSerial.length
-    ? selectSerial.reduce((f, s) => `${f}','${s}`)
-    : !!serialsList.length
-      ? serialsList.reduce((f, s) => `${f}','${s}`)
-      : undefined;
+      ? selectSerial.reduce((f, s) => `${f}','${s}`)
+      : !!serialsList.length
+        ? serialsList.reduce((f, s) => `${f}','${s}`)
+        : undefined;
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -150,9 +152,17 @@ export default function Input3Report() {
         : undefined;
     const finalVechile = !!selectedVechile.length
       ? selectedVechile.reduce((f, s) => `${f}','${s}`)
-      : !!vechiles.length
-        ? vechiles.reduce((f, s) => `${f}','${s}`)
-        : undefined;
+      :
+      dashboardType === 'truck'
+        ?
+        (!!vechiles.length
+          ? vechiles.reduce((f, s) => `${f}','${s}`)
+          : undefined)
+        :
+        (!!inputVechiles.length
+          ? inputVechiles.reduce((f, s) => `${f}','${s}`)
+          : undefined);
+
     const finalMeasure = !!selectedMeasures.length
       ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -181,7 +191,7 @@ export default function Input3Report() {
       : undefined;
     const params = {
       bin_type: "Waste_Bin_Lift",
-    serial: finalSerial ? "'" + finalSerial + "'" : undefined,
+      serial: finalSerial ? "'" + finalSerial + "'" : undefined,
 
       zone_list: finalZone ? "'" + finalZone + "'" : undefined,
       city_list: finalCity ? "'" + finalCity + "'" : undefined,
