@@ -185,64 +185,129 @@ function DestinationFilter({
           </Grid>
         </Fragment>
       ) : (
-        <Fragment>
-          <Grid
-            item
-            xs={4}
-            sx={{
-              borderRight: '1px solid #EBEBEB',
-              paddingRight: '15px'
-            }}
-          >
-            <CitySection
-              selectedCity={selectedCity}
-              destinations={destinations}
-              searchCity={searchCity}
-              setSearchCity={setSearchCity}
-              handleSelectAll={handleSelectAll}
-              setSelectedCity={setSelectedCity}
-            />
-          </Grid>
-          <Grid
-            item
-            xs={4}
-            sx={{
-              borderRight: '1px solid #EBEBEB',
-              paddingRight: '15px'
-            }}
-          >
-            <ZoneSection
-              selectedZone={selectedZone}
-              zones={zones}
-              searchZone={searchZone}
-              setSelectedZone={setSelectedZone}
-              handleSelectAll={handleSelectAll}
-              setSearchZone={setSearchZone}
-            />
-          </Grid>
-          <Grid item xs={4} sx={{ paddingRight: '15px' }}>
-            <VehicleSection
-              selectedVechile={selectedLocation}
-              vechiles={locations}
-              searchVechile={searchVechile}
-              setSelectedVechile={setSelectedLocation}
-              handleSelectAll={handleSelectAll}
-              setSearchVechile={setSearchVechile}
-            />
-            <Box pt={'26px'} textAlign={'end'}>
-              <Button
-                onClick={() => {
-                  setFavoriteMode(!favoriteMode);
-                }}
-                endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}
-              >
-                <Typography5 sx={{ color: '#717171' }}>
-                  {translate('Favorite_list')}
-                </Typography5>
-              </Button>
-            </Box>
-          </Grid>
-        </Fragment>
+
+        localStorage.getItem('language') === 'he' ?
+          <Fragment>
+
+
+            <Grid item xs={4} sx={{ paddingRight: '15px' }}>
+              <VehicleSection
+                selectedVechile={selectedLocation}
+                vechiles={locations}
+                searchVechile={searchVechile}
+                setSelectedVechile={setSelectedLocation}
+                handleSelectAll={handleSelectAll}
+                setSearchVechile={setSearchVechile}
+              />
+              <Box pt={'26px'} textAlign={'end'}>
+                <Button
+                  onClick={() => {
+                    setFavoriteMode(!favoriteMode);
+                  }}
+                  endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}
+                >
+                  <Typography5 sx={{ color: '#717171' }}>
+                    {translate('Favorite_list')}
+                  </Typography5>
+                </Button>
+              </Box>
+            </Grid>
+            <Grid
+              item
+              xs={4}
+              sx={{
+                borderRight: '1px solid #EBEBEB',
+                paddingRight: '15px'
+              }}
+            >
+              <ZoneSection
+                selectedZone={selectedZone}
+                zones={zones}
+                searchZone={searchZone}
+                setSelectedZone={setSelectedZone}
+                handleSelectAll={handleSelectAll}
+                setSearchZone={setSearchZone}
+              />
+            </Grid>
+            <Grid
+              item
+              xs={4}
+              sx={{
+                borderRight: '1px solid #EBEBEB',
+                paddingRight: '15px'
+              }}
+            >
+              <CitySection
+                selectedCity={selectedCity}
+                destinations={destinations}
+                searchCity={searchCity}
+                setSearchCity={setSearchCity}
+                handleSelectAll={handleSelectAll}
+                setSelectedCity={setSelectedCity}
+              />
+            </Grid>
+          </Fragment>
+          :
+          <Fragment>
+            <Grid
+              item
+              xs={4}
+              sx={{
+                borderRight: '1px solid #EBEBEB',
+                paddingRight: '15px'
+              }}
+            >
+              <CitySection
+                selectedCity={selectedCity}
+                destinations={destinations}
+                searchCity={searchCity}
+                setSearchCity={setSearchCity}
+                handleSelectAll={handleSelectAll}
+                setSelectedCity={setSelectedCity}
+              />
+            </Grid>
+            <Grid
+              item
+              xs={4}
+              sx={{
+                borderRight: '1px solid #EBEBEB',
+                paddingRight: '15px'
+              }}
+            >
+              <ZoneSection
+                selectedZone={selectedZone}
+                zones={zones}
+                searchZone={searchZone}
+                setSelectedZone={setSelectedZone}
+                handleSelectAll={handleSelectAll}
+                setSearchZone={setSearchZone}
+              />
+            </Grid>
+            <Grid item xs={4} sx={{ paddingRight: '15px' }}>
+              <VehicleSection
+                selectedVechile={selectedLocation}
+                vechiles={locations}
+                searchVechile={searchVechile}
+                setSelectedVechile={setSelectedLocation}
+                handleSelectAll={handleSelectAll}
+                setSearchVechile={setSearchVechile}
+              />
+              <Box pt={'26px'} textAlign={'end'}>
+                <Button
+                  onClick={() => {
+                    setFavoriteMode(!favoriteMode);
+                  }}
+                  endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}
+                >
+                  <Typography5 sx={{ color: '#717171' }}>
+                    {translate('Favorite_list')}
+                  </Typography5>
+                </Button>
+              </Box>
+            </Grid>
+          </Fragment>
+
+
       )}
     </Grid>
   );
@@ -506,6 +571,7 @@ const CitySection = ({
       <DestinationHeader
         selected={selectedCity}
         options={destinations}
+        flexDirection={'column'}
         value={searchCity}
         setValue={setSearchCity}
         header={'Select city'}
@@ -650,6 +716,8 @@ const ZoneSection = ({
             >
               <Box display="flex" alignItems={'center'}
                 justifyContent={localStorage.getItem('language') === 'he' ? 'end' : 'start'}
+                flexDirection={localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'}
+
 
                 gap={'12px'}>
                 <Box
@@ -692,7 +760,7 @@ const ZoneSection = ({
                   </IconButton>
                 )}
                 {selectedZone?.includes(item) && (
-                  <IconButton sx={{ margin: '0 auto' }}>
+                  <IconButton sx={{ margin: localStorage.getItem('language') === 'he' ? '0' : '0 auto' }}>
                     <CloseIcon sx={{ width: '12px', height: '12px' }} />
                   </IconButton>
                 )}
@@ -757,8 +825,11 @@ const VehicleSection = ({
                 }
               }}
             >
-              <Box display="flex" alignItems={'center'}
+              <Box
+                display="flex"
+                alignItems={'center'}
                 justifyContent={localStorage.getItem('language') === 'he' ? 'end' : 'start'}
+                flexDirection={localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'}
 
                 gap={'12px'}>
                 <Box
@@ -803,7 +874,7 @@ const VehicleSection = ({
                   </IconButton>
                 )}
                 {selectedVechile.includes(item) && (
-                  <IconButton sx={{ margin: '0 auto' }}>
+                  <IconButton sx={{ margin: localStorage.getItem('language') === 'he' ? '0' : '0 auto' }}>
                     <CloseIcon sx={{ width: '12px', height: '12px' }} />
                   </IconButton>
                 )}

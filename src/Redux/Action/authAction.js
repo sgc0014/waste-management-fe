@@ -10,12 +10,33 @@ import { resetWorkplanFilter, setWorkplanAllFilter } from "./workplanAction.js";
 export const login = (data) => (dispatch) => {
   axios1
     .post(process.env.REACT_APP_BASE_API_URL + `user/login/`, data)
-    .then((response) => dispatch(getLoginResponse(response)))
-    .catch((e) => dispatch(getLoginErrorResponse(e.response)));
+    .then(async (response) => {
+      let userDetails;
+      try {
+
+        const { data: resData } = await axios1
+          .get(process.env.REACT_APP_BASE_API_URL + `user/user_details/`, {
+            headers: {
+              'Authorization': 'Bearer ' + response.data.token.access
+            }
+          })
+        userDetails = resData
+      } catch (error) {
+        console.log('error', error)
+      }
+
+      dispatch(getLoginResponse(response, userDetails))
+    })
+    .catch((e) => {
+      console.log("error==>", e)
+      dispatch(getLoginErrorResponse(e.response))
+    });
 };
 
-const getLoginResponse = (res) => {
+const getLoginResponse = (res, userDetails) => {
   if (res.status === 200) {
+
+
     localStorage.setItem("first_name", res.data.first_name);
     localStorage.setItem("last_name", res.data.last_name);
     localStorage.setItem("email", res.data.email);
@@ -55,7 +76,7 @@ const getLoginResponse = (res) => {
     localStorage.setItem("permissions", JSON.stringify(res.data.permissions));
     return {
       type: LOGIN,
-      payload: { ...res.data, user_id, role },
+      payload: { ...res.data, user_id, role, userDetails },
     };
   } else {
     return {

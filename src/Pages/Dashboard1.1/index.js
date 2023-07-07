@@ -619,10 +619,9 @@ function Dashboard() {
       ? "selectedCity"
       : "selectedZone";
 
-  const language = localStorage.getItem('language') ?? 'en'
 
   return (
-    <div dir={language.includes('he') ? 'rtl' : 'ltl'} >
+    <div >
 
       <LayoutContainer>
         <Box

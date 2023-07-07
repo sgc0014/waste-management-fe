@@ -20,6 +20,7 @@ import ResetButton from "../../../ResetButton";
 import { translate } from "../../../../../../../../helpers/common";
 import { setWorkplanAllFilter } from "../../../../../../../../Redux/Action/workplanAction";
 import { Data } from "@react-google-maps/api";
+import { useLocation } from "react-router-dom";
 
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -90,6 +91,9 @@ const CollapseList = ({
       setfiltered([]);
     }
   }, [search, data, enableTab, activeTab]);
+
+  const location = useLocation();
+
 
   return (
     <Box>
@@ -178,6 +182,7 @@ const CollapseList = ({
                   justifyContent={"space-between"}
                   p={"16px 0"}
                   borderBottom={"1px solid #E2E2E2"}
+                  flexDirection={localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? 'row-reverse' : 'row'}
                 >
                   <Typography3 active={selected}>
                     {vechile?.name ?? vechile?.value ?? vechile}
@@ -262,6 +267,7 @@ const CollapseList = ({
             justifyContent={"space-between"}
             p={"16px 0"}
             borderBottom={"1px solid #E2E2E2"}
+            flexDirection={localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? 'row-reverse' : 'row'}
           >
             <Button
               onClick={() => {
@@ -282,13 +288,12 @@ const CollapseList = ({
                   color={parentSelected ? "success.main" : "grey1.main"}
                 >
                   {selectedData.length > 0
-                    ? `(${
-                        showSelected
-                          ? selectedData &&
-                            showSelected &&
-                            findSelectedName(selectedData)
-                          : selectedData.length
-                      })`
+                    ? `(${showSelected
+                      ? selectedData &&
+                      showSelected &&
+                      findSelectedName(selectedData)
+                      : selectedData.length
+                    })`
                     : ""}
                 </Typography1>
               </Typography3>

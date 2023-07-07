@@ -8,10 +8,9 @@ function Report() {
   const { dashboardType } = useSelector((state) => state.filterReducer);
   console.log("dashboardType", dashboardType);
 
-  const language = localStorage.getItem('language') ?? 'en'
 
   return (
-    <div dir={language.includes('he') ? 'rtl' : 'ltl'} >
+    <div>
 
       {dashboardType === "truck" ? (
         <TruckReport />
