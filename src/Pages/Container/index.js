@@ -1082,7 +1082,6 @@ const ContainerList = () => {
                   </div>
                   <Row style={{ display: "flex-end" }}>
                     <Col lg={12}>
-                      <span>{totalLengthContainer}</span>
                       <CustomPagination
                         className="pagination-bar"
                         currentPage={currentPage}
