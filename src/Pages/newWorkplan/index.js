@@ -1,4 +1,4 @@
-import LayoutContainer from "../../Containers/WorkplanLayout";
+import LayoutContainer from "../../Containers/NewWorkplanLayout";
 import CompareMap from "./components/CompareMap";
 
 import { Grid } from "@mui/material";
@@ -27,10 +27,10 @@ function Dashboard() {
           <Grid sx={{ height: "560px", overflow: "scroll" }} xs={5} item>
             <WorkplanDetails />
           </Grid>
-          <Grid sx={{ }} xs={7} item>
+          <Grid sx={{}} xs={7} item>
             <CompareMap />
           </Grid>
-          <Grid sx={{  }} xs={5} item>
+          <Grid sx={{}} xs={5} item>
             <PerformanceGraph />
           </Grid>
         </Grid>
