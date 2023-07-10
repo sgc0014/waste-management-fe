@@ -149,6 +149,7 @@ export function CustomSelect({
                 previewMode={previewMode}
                 selected={selected}
                 handleClickRemove={handleClickRemove}
+                nestedValue={nestedValue}
               />
             </Box>
           )}
@@ -443,7 +444,7 @@ const AddMoreTypes = ({
         flex={1}
         display={"flex"}
         alignItems={"center"}
-        gap={"20px"}
+        gap={"0"}
         sx={{ padding: "3px 10px" }}
       >
         {previewMode ? (
@@ -488,7 +489,7 @@ const AddMoreTypes = ({
             flexDirection={"column"}
           >
             <Box padding={"5px 0 10px 0"}>
-             {!hideSelectAll && <Button onClick={handleSelectDeselect}>
+              {!hideSelectAll && <Button onClick={handleSelectDeselect}>
                 {selectedOptions.length === options.length
                   ? translate("DESELECT ALL")
                   : translate("SELECT ALL")}
@@ -572,7 +573,7 @@ const AddMoreTypes = ({
   );
 };
 
-const ShowMore = ({ selected, handleClickRemove, previewMode }) => {
+const ShowMore = ({ selected, handleClickRemove, previewMode, nestedValue }) => {
   const [anchorEl, setAnchorEl] = React.useState(null);
 
   const open = Boolean(anchorEl);
@@ -627,13 +628,13 @@ const ShowMore = ({ selected, handleClickRemove, previewMode }) => {
                   alignItems={"center"}
                   gap={"2px"}
                 >
-                  <Typography fontSize={"small"}>{head}</Typography>
+                  <Typography fontSize={"small"}>{head?.name ?? head}</Typography>
                   {!previewMode && (
                     <IconButton
                       disableRipple
                       onClick={() => {
                         handleClose();
-                        handleClickRemove(head);
+                        handleClickRemove(nestedValue ? head?.value : head)
                       }}
                     >
                       <Close fontSize="small" />
