@@ -24,7 +24,8 @@ import {
   ALL_CONTAINER,
   GET_ALL_CONTAINER_BY_CUSTOMER_SUCCESS,
   ALL_CONTAINER_SITE_IDS,
-  ALL_CONTAINER_LOCATION
+  ALL_CONTAINER_LOCATION,
+  GET_ALL_CONTAINER_COUNT_SUCCESS
 } from '../Action/types';
 
 const initialState = {
@@ -47,6 +48,7 @@ const initialState = {
   allContainersLimited: [],
   allContainerLocations:[],
   allContainerSiteIds:[],
+  totalCount:0
 };
 
 const containerReducer = (state = initialState, action) => {
@@ -114,6 +116,11 @@ const containerReducer = (state = initialState, action) => {
       return {
         ...state,
         allContainers: action.payload
+      };
+    case GET_ALL_CONTAINER_COUNT_SUCCESS:
+      return {
+        ...state,
+        totalCount: action.payload
       };
 
     case GET_ALL_WASTE_FRACTIONS_SUCCESS:

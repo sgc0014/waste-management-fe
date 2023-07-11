@@ -228,6 +228,10 @@ export default function Share({
             return "LIFT_ID";
           }
           if (el?.includes("PLATE_ID")) {
+            if (dashboardType === "input3") {
+              return "PLATE_ID";
+
+            }
             return "LICENSE_PLATE_ID";
           }
           if (el?.includes("START_TIME")) {
