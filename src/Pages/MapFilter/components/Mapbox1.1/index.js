@@ -1268,12 +1268,10 @@ export default function Index() {
                 .reduce((f, s) => `${f}','${s}`);
 
               const [containerSensorResponse] = await Promise.all([
-                axios1.get(`/api/container/latest_container_details`, {
-                  params: {
-                    imei: finalContainer
-                      ? "'" + finalContainer + "'"
-                      : undefined,
-                  },
+                axios1.post(`/api/container/latest_container_details`, {
+                  imei: finalContainer
+                    ? "'" + finalContainer + "'"
+                    : undefined,
                 }),
               ]);
               let containerSensorData = containerSensorResponse?.data ?? [];
@@ -1395,10 +1393,8 @@ export default function Index() {
               data?.results && data?.results?.reduce((f, s) => `${f}','${s}`);
 
             const [containerSensorResponse] = await Promise.all([
-              axios1.get(`/api/container/latest_container_details`, {
-                params: {
-                  imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-                },
+              axios1.post(`/api/container/latest_container_details`, {
+                imei: finalContainer ? "'" + finalContainer + "'" : undefined,
               }),
             ]);
             let containerSensorData = containerSensorResponse?.data ?? [];
@@ -1570,10 +1566,8 @@ export default function Index() {
           .reduce((f, s) => `${f}','${s}`);
 
         const [containerSensorResponse] = await Promise.all([
-          axios1.get(`/api/container/latest_container_details`, {
-            params: {
-              imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-            },
+          axios1.post(`/api/container/latest_container_details`, {
+            imei: finalContainer ? "'" + finalContainer + "'" : undefined,
           }),
         ]);
         let containerSensorData = containerSensorResponse?.data ?? [];

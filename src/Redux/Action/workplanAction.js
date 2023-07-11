@@ -204,18 +204,19 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
 
     let containerSensorData = [];
     if (userFilterData?.data?.containers) {
-      const finalContainer = userFilterData?.data?.containers
-        .map((elem) => elem?.container_id)
-        .reduce((f, s) => `${f}','${s}`);
+    
+      const finalContainer =
+        userFilterData?.data?.containers.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`)
 
-      const [containerSensorResponse] = await Promise.all([
-        axios.get(`/api/container/latest_container_details`, {
-          params: {
-            imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-          },
-        }),
-      ]);
-      containerSensorData = containerSensorResponse?.data ?? [];
+      const [containerSensorResponse,] = await Promise.all([
+        axios.post(`/api/container/latest_container_details`, {
+          imei: finalContainer ? "'" + finalContainer + "'" : undefined
+        })
+
+      ])
+      containerSensorData = containerSensorResponse?.data ?? []
+
+
     }
 
     let city_list = [],
