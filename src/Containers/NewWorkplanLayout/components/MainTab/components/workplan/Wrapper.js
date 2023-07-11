@@ -19,7 +19,8 @@ function Wrapper({
       transition
       placement={placement ?? "bottom"}
       disablePortal={false}
-      style={{ zIndex: 1200, paddingTop: "17px" }}
+      style={{ zIndex: 1200, paddingTop: "20px",  left: "30%",
+      }}
       modifiers={{
         flip: {
           enabled: true,
@@ -27,14 +28,17 @@ function Wrapper({
         preventOverflow: {
           enabled: true,
           boundariesElement: "scrollParent",
-        },
+        }
       }}
+
       disableEnforceFocus
     >
       {({ TransitionProps, placement }) => (
         <Grow
           {...TransitionProps}
           style={{
+     
+            transform: "translate(-190px, 3px)", 
             transformOrigin:
               transformOrigin ?? placement === "bottom"
                 ? "center top"

@@ -107,6 +107,8 @@ function DestinationFilter({
   selectedLocation,
   setSelectedLocation,
 }) {
+  console.log('selectedCity',selectedCity)
+
   const [searchCity, setSearchCity] = useState("");
   const [searchZone, setSearchZone] = useState("");
   const [searchVechile, setSearchVechile] = useState("");
@@ -116,7 +118,9 @@ function DestinationFilter({
   );
 
   const handleSelectAll = (name, value) => {
-    console.log("hello", name, value);
+    console.log("hello", name, value,value?.filter((el) =>
+    el?.toLowerCase().includes(searchCity.toLowerCase())
+  ));
 
     if (name.toLowerCase().includes("city")) {
       setSelectedCity(
@@ -148,12 +152,18 @@ function DestinationFilter({
   }, [favoriteList]);
 
   return (
-    <Grid container spacing={1}>
+    <Grid
+      container
+      spacing={1}
+      sx={{
+        flexWrap: "nowrap",
+      }}
+    >
       {favoriteMode ? (
         <Fragment>
           <Grid
             item
-            xs={6}
+            xs={4}
             sx={{
               borderRight: "1px solid #EBEBEB",
               paddingRight: "15px",
@@ -163,10 +173,9 @@ function DestinationFilter({
           </Grid>
           <Grid
             item
-            xs={6}
+            xs={12}
             sx={{
               borderRight: "1px solid #EBEBEB",
-              paddingRight: "15px",
             }}
           >
             <CitySection
@@ -252,12 +261,13 @@ function DestinationFilter({
         </Fragment>
       ) : (
         <Fragment>
-          <Grid
+          <Box
             item
-            xs={4}
             sx={{
+              width: "360px",
               borderRight: "1px solid #EBEBEB",
-              paddingRight: "15px",
+              paddingLeft: "15px",
+              paddingRight: "10px",
             }}
           >
             <CitySection
@@ -268,13 +278,14 @@ function DestinationFilter({
               handleSelectAll={handleSelectAll}
               setSelectedCity={setSelectedCity}
             />
-          </Grid>
-          <Grid
+          </Box>
+          <Box
             item
-            xs={4}
             sx={{
+              width: "303px",
               borderRight: "1px solid #EBEBEB",
-              paddingRight: "15px",
+              paddingLeft: "32px",
+              paddingRight: "10px",
             }}
           >
             <ZoneSection
@@ -285,8 +296,11 @@ function DestinationFilter({
               handleSelectAll={handleSelectAll}
               setSearchZone={setSearchZone}
             />
-          </Grid>
-          <Grid item xs={4} sx={{ paddingRight: "15px" }}>
+          </Box>
+          <Box
+            item
+            sx={{ width: "328px", paddingLeft: "32px", paddingRight: "10px" }}
+          >
             <VehicleSection
               selectedVechile={selectedLocation}
               vechiles={locations}
@@ -295,19 +309,7 @@ function DestinationFilter({
               handleSelectAll={handleSelectAll}
               setSearchVechile={setSearchVechile}
             />
-            <Box pt={"26px"} textAlign={"end"}>
-              <Button
-                onClick={() => {
-                  setFavoriteMode(!favoriteMode);
-                }}
-                endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
-              >
-                <Typography5 sx={{ color: "#717171" }}>
-                  {translate("Favorite_list")}
-                </Typography5>
-              </Button>
-            </Box>
-          </Grid>
+          </Box>
         </Fragment>
       )}
     </Grid>
@@ -656,6 +658,7 @@ const CitySection = ({
   handleSelectAll,
   setSelectedCity,
 }) => {
+  console.log('selectedCity',selectedCity)
   return (
     <Fragment>
       <DestinationHeader
@@ -664,15 +667,25 @@ const CitySection = ({
         flexDirection={"column"}
         value={searchCity}
         setValue={setSearchCity}
-        header={"Select city"}
+        header={"Select City"}
         buttonText={translate("Select_All")}
         handleSelectAll={handleSelectAll}
       />
+      
       <Grid
         sx={{
-          paddingTop: "20px",
-          height: "348px",
+          marginTop: "13px",
+          height: "380px",
           overflow: "auto",
+          paddingRight: "12px",
+          "&::-webkit-scrollbar": {
+            width: "4px",
+            height: "54px",
+          },
+          "&::-webkit-scrollbar-thumb": {
+            background: "#B5B5C3",
+            borderRadius: "5px",
+          },
         }}
         container
         spacing={1}
@@ -680,19 +693,25 @@ const CitySection = ({
         {destinations
           ?.filter((el) => el?.toLowerCase().includes(searchCity.toLowerCase()))
           .map((item) => (
-            <Grid key={item} item xs={6} sx={{ cursor: "pointer" }}>
+            <Grid
+              key={item}
+              item
+              xs={4}
+              sx={{ cursor: "pointer" }}
+              style={{ paddingTop: "0" }}
+            >
               <Box
                 display="flex"
                 justifyContent={"center"}
                 alignItems="center"
-                width="124px"
-                borderRadius={"12px"}
-                height="124px"
+                width="94px"
+                borderRadius={"8px"}
+                height="94px"
                 bgcolor="#F8F8F8"
                 position="relative"
                 margin={"0rem auto"}
                 sx={{
-                  border: selectedCity.includes(item) ? "1px solid " : "none",
+                  border: selectedCity.includes(item) ? "1px solid" : "none",
                   borderColor: selectedCity.includes(item)
                     ? "success.main"
                     : "none",
@@ -712,6 +731,7 @@ const CitySection = ({
                     selectedCity?.includes(item) ? "success.main" : "black"
                   }
                   variant="body1"
+                  sx={{ fontSize: "24px" }}
                 >
                   {item.slice(0, 2).toUpperCase()}
                 </Typography3>
@@ -748,7 +768,8 @@ const CitySection = ({
                 sx={{
                   fontSize: "12px",
                   maxWidth: "97px",
-                  margin: "0 auto 1rem auto",
+                  paddingLeft: "10px",
+                  marginBottom: "14px",
                 }}
               >
                 {item}
@@ -756,9 +777,21 @@ const CitySection = ({
             </Grid>
           ))}
       </Grid>
-      <Box pt={"26px"}>
-        <Typography5 sx={{ color: "#717171" }}>
-          {selectedCity.length} {translate("City selected")} :{" "}
+      <Box>
+        <Typography5
+          sx={{
+            color: "#717171",
+            fontSize: "14px",
+            position: "absolute",
+            bottom: "0",
+            padding: "15px 0 14px",
+            fontFamily: "Poppins",
+            fontStyle: "normal",
+            fontWeight: "400",
+            lineHeight: "normal",
+          }}
+        >
+          {selectedCity?.length} {translate("City selected")} :{" "}
           {selectedCity?.join(",")}
         </Typography5>
       </Box>
@@ -787,9 +820,17 @@ const ZoneSection = ({
       />
       <Box
         sx={{
-          paddingTop: "12px",
-          height: "348px",
+          marginTop: "12px",
+          height: "320px",
           overflow: "auto",
+          "&::-webkit-scrollbar": {
+            width: "4px",
+            height: "54px",
+          },
+          "&::-webkit-scrollbar-thumb": {
+            background: "#B5B5C3",
+            borderRadius: "5px",
+          },
         }}
         display={"flex"}
         flexDirection={"column"}
@@ -800,6 +841,7 @@ const ZoneSection = ({
           .map((item) => (
             <Box
               sx={{ cursor: "pointer" }}
+              style={{ paddingTop: "0" }}
               onClick={() => {
                 if (selectedZone.includes(item)) {
                   setSelectedZone(selectedZone.filter((name) => name !== item));
@@ -841,8 +883,8 @@ const ZoneSection = ({
                       color: selectedZone?.includes(item)
                         ? "success.main"
                         : "black",
-                      width: "12px",
-                      height: "15px",
+                      width: "18px",
+                      height: "18px",
                     }}
                   />
                 </Box>
@@ -852,6 +894,7 @@ const ZoneSection = ({
                       ? "success.main"
                       : "text.primary.main"
                   }
+                  sx={{ fontSize: "16px" }}
                 >
                   {item}
                 </Typography4>
@@ -876,9 +919,21 @@ const ZoneSection = ({
             </Box>
           ))}
       </Box>
-      <Box pt={"26px"}>
-        <Typography5 sx={{ color: "#717171" }}>
-          {selectedZone.length} {translate("Zone selected")} :{" "}
+      <Box>
+        <Typography5
+          sx={{
+            color: "#717171",
+            fontSize: "14px",
+            position: "absolute",
+            bottom: "0",
+            padding: "15px 0 14px",
+            fontFamily: "Poppins",
+            fontStyle: "normal",
+            fontWeight: "400",
+            lineHeight: "normal",
+          }}
+        >
+          {selectedZone?.length} {translate("Zone selected")} :{" "}
           {selectedZone?.join(",")}
         </Typography5>
       </Box>
@@ -909,9 +964,17 @@ const VehicleSection = ({
 
       <Box
         sx={{
-          paddingTop: "12px",
-          height: "348px",
+          marginTop: "12px",
+          height: "320px",
           overflow: "auto",
+          "&::-webkit-scrollbar": {
+            width: "4px",
+            height: "54px",
+          },
+          "&::-webkit-scrollbar-thumb": {
+            background: "#B5B5C3",
+            borderRadius: "5px",
+          },
         }}
         display={"flex"}
         flexDirection={"column"}
@@ -924,6 +987,7 @@ const VehicleSection = ({
           .map((item) => (
             <Box
               sx={{ cursor: "pointer" }}
+              style={{ paddingTop: "0" }}
               onClick={() => {
                 if (selectedVechile.includes(item)) {
                   setSelectedVechile(
@@ -946,6 +1010,7 @@ const VehicleSection = ({
                     : "row"
                 }
                 gap={"12px"}
+                style={{ paddingTop: "0" }}
               >
                 <Box
                   display="flex"
@@ -963,14 +1028,15 @@ const VehicleSection = ({
                       ? "success.main"
                       : "none",
                   }}
+                  style={{ paddingTop: "0" }}
                 >
                   <FlagOutlinedIcon
                     sx={{
                       color: selectedVechile.includes(item)
                         ? "success.main"
                         : "black",
-                      width: "12px",
-                      height: "15px",
+                      width: "24px",
+                      height: "24px",
                     }}
                   />
                 </Box>
@@ -980,6 +1046,13 @@ const VehicleSection = ({
                       ? "success.main"
                       : "text.primary.main"
                   }
+                  sx={{
+                    fontFamily: "Roboto",
+                    fontSize: "16px",
+                    fontStyle: "normal",
+                    fontWeight: 400,
+                    lineHeight: "normal",
+                  }}
                 >
                   {item}
                 </Typography4>
@@ -1005,7 +1078,19 @@ const VehicleSection = ({
           ))}
       </Box>
       <Box pt={"26px"}>
-        <Typography5 sx={{ color: "#717171" }}>
+        <Typography5
+          sx={{
+            color: "#717171",
+            fontSize: "14px",
+            position: "absolute",
+            bottom: "0",
+            padding: "15px 0 14px",
+            fontFamily: "Poppins",
+            fontStyle: "normal",
+            fontWeight: "400",
+            lineHeight: "normal",
+          }}
+        >
           {selectedVechile.length} {translate("Location selected")} :{" "}
           {selectedVechile?.join(",")}
         </Typography5>
@@ -1023,6 +1108,7 @@ const DestinationHeader = ({
   selected,
   options,
 }) => {
+  
   return (
     <Box
       display={"flex"}
@@ -1032,28 +1118,30 @@ const DestinationHeader = ({
       flexDirection={
         localStorage.getItem("language") === "he" ? "row-reverse" : "row"
       }
-      pb={"20px"}
+ 
     >
       <Box
         display={"flex"}
-        alignItems={"center"}
+        alignItems={flexDirection === "column" ? "flex-start" : "center"}
         flexWrap={"wrap"}
         flexDirection={flexDirection ?? "row"}
+        textAlign="left"
         gap={"2px"}
       >
-        <Typography3>{translate(header)}</Typography3>
+        <Typography3 sx={{paddingLeft:'3px'}}>{translate(header)}</Typography3>
         <Button
           sx={{ padding: 0, marginTop: flexDirection ? "-10px" : "0" }}
           variant="text"
           onClick={() => {
             handleSelectAll(
               header,
-              selected.length === options.length ? [] : options
+              selected?.length === options?.length ? [] : options
             );
           }}
         >
           <Typography5 sx={{ padding: 0 }}>
-            {selected.length === options.length
+            
+            {selected?.length === options?.length
               ? translate("Deselect_All")
               : translate("Select_All")}
           </Typography5>
@@ -1061,19 +1149,29 @@ const DestinationHeader = ({
       </Box>
 
       <TextField
-        sx={{ maxWidth: "160px" }}
+        sx={{
+          maxWidth: "134px",
+          fontSize: "13px",
+          display: "flex",
+          justifyContent: "space-between",
+        }}
         value={value}
         onChange={(e) => {
           setValue(e.target.value);
         }}
         InputProps={{
-          startAdornment: (
+          endAdornment: (
             <InputAdornment position="start">
-              <SearchIcon />
+              <SearchIcon size={"16px"} color={"grey"} />
             </InputAdornment>
           ),
           style: {
             height: "33px",
+            fontFamily: "Poppins",
+            fontSize: "13px",
+            fontStyle: "normal",
+            fontHeight: "400",
+            lineHeight: "21.45px",
           },
         }}
         // placeholder={header && translate("Search")}

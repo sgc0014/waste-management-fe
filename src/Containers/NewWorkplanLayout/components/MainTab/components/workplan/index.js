@@ -125,7 +125,7 @@ function Filter({
       />
       <Divider className={styles.divider} />
 
-      {/* <When
+       <When
         expand={expand}
         toggleExpand={toggleExpand}
         activeTab={activeTab}
@@ -145,7 +145,7 @@ function Filter({
         setFavoriteMode={setFavoriteMode}
       />
       <Divider className={styles.divider} />
-
+{/*
       <When
         expand={expand}
         toggleExpand={toggleExpand}

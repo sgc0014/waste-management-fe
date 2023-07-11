@@ -88,8 +88,11 @@ function When({
           </Box>
         )}
       </Box>
+
+   
       <Wrapper
         placement="bottom"
+        transformOrigin="left-bottom"
         expand={expand}
         activeTab={activeTab}
         anchorRef={anchorRef}
@@ -98,9 +101,15 @@ function When({
         <Box
           component={Paper}
           p={"20px"}
-          sx={{ borderRadius: "30px" }}
-          width={"860px"}
+          sx={{
+            borderRadius: "30px",
+            width: "753px",
+            margin: "2rem auto 0 auto",
+ 
+         
+          }}
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
+     
         >
           <Calendar
             handleReset={handleReset}
@@ -115,6 +124,7 @@ function When({
           />
         </Box>
       </Wrapper>
+
     </div>
   );
 }

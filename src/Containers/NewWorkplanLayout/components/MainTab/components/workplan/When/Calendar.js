@@ -390,6 +390,15 @@ function Calendar({
             start_time?.minutes
           }`}
         />
+        <div
+          style={{
+            height: "15px",
+            width: "10px",
+            border: "1.5px solid #000",
+            borderRadius: "10px",
+            marginTop: "1.2rem",
+          }}
+        ></div>
         <StyledTab
           whereSection={true}
           label={`${translate("Every")} ${period} ${
@@ -402,7 +411,7 @@ function Calendar({
         />
       </StyledTabs>
       {value === 0 ? (
-        <Box p={"18px"}>
+        <Box p={"32px 18px"}>
           <Box
             display={"flex"}
             justifyContent={"center"}
@@ -420,7 +429,7 @@ function Calendar({
                   <ClickAwayListener onClickAway={handleClose}>
                     <DatePicker
                       ref={anchorRef}
-                      value={start_date}
+                      value={start_date } 
                       onChange={(newValue) => {
                         dispatch(
                           setWorkplanAllFilter({
@@ -430,6 +439,7 @@ function Calendar({
                         setIsOpen(false);
                       }}
                       InputProps={{
+                        placeholder: "Today",
                         style: {
                           flexDirection: "row-reverse",
                         },
@@ -453,6 +463,11 @@ function Calendar({
                           }}
                           {...params}
                           size="small"
+                          maxRows={"40px"}
+                          InputProps={{
+                            placeholder: "Today", // Placeholder text
+                            style: { maxWidth: "150px" },
+                          }}
                         />
                       )}
                     />
