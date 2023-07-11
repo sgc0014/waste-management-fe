@@ -211,10 +211,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         userFilterData?.data?.containers.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`)
 
       const [containerSensorResponse,] = await Promise.all([
-        axios.get(`/api/container/latest_container_details`, {
-          params: {
-            imei: finalContainer ? "'" + finalContainer + "'" : undefined
-          }
+        axios.post(`/api/container/latest_container_details`, {
+          imei: finalContainer ? "'" + finalContainer + "'" : undefined
         })
 
       ])

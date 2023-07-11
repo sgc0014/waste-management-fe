@@ -27,10 +27,8 @@ export const getAllContainers = async (
 export const getContainerDetails = async (containerList) => {
   const finalContainer =
     containerList.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`)
-  return dashboardAxios.get(`/api/container/latest_container_details`, {
-    params: {
-      imei: finalContainer ? "'" + finalContainer + "'" : undefined
-    }
+  return dashboardAxios.post(`/api/container/latest_container_details`, {
+    imei: finalContainer ? "'" + finalContainer + "'" : undefined
   })
 
 }
