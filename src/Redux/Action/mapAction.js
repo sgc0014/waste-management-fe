@@ -794,43 +794,41 @@ export const onFetchContainerStart =
             containers
           );
 
-          const { data } = await axios1.get(
+          const { data } = await axios1.post(
             `/api/container/list_all_containers`,
             {
-              params: {
-                city_list:
-                  searchMode === "city"
-                    ? searchValue === null
-                      ? "all"
-                      : "'" + searchValue + "'"
-                    : undefined ?? "all",
-                container_offline:
-                  searchType && searchType.toLowerCase() === "offline"
-                    ? "1"
-                    : undefined,
-                container_online:
-                  searchType && searchType.toLowerCase() === "online"
-                    ? "1"
-                    : undefined,
-                container_collected:
-                  searchType && searchType.toLowerCase() === "collected"
-                    ? "1"
-                    : undefined,
-                container_not_collected:
-                  searchType && searchType === "notCollected" ? "1" : undefined,
-                page: page,
-                limit: searchType === "All" || !pageData ? 999999 : 10,
-                containers_ids: finalContainerIds
-                  ? "'" + finalContainerIds + "'"
+              city_list:
+                searchMode === "city"
+                  ? searchValue === null
+                    ? "all"
+                    : "'" + searchValue + "'"
+                  : undefined ?? "all",
+              container_offline:
+                searchType && searchType.toLowerCase() === "offline"
+                  ? "1"
                   : undefined,
-                occurence_from: dateFrom,
-                occurence_to: dateTo,
-                is_customer_admin: authState?.AuthData?.is_customer_admin,
-                is_customer_user_administrator:
-                  authState?.AuthData?.is_customer_administrator_user,
-                is_customer: authState?.AuthData?.is_customer,
-                user_id: authState?.AuthData?.user_id ?? undefined,
-              },
+              container_online:
+                searchType && searchType.toLowerCase() === "online"
+                  ? "1"
+                  : undefined,
+              container_collected:
+                searchType && searchType.toLowerCase() === "collected"
+                  ? "1"
+                  : undefined,
+              container_not_collected:
+                searchType && searchType === "notCollected" ? "1" : undefined,
+              page: page,
+              limit: searchType === "All" || !pageData ? 999999 : 10,
+              containers_ids: finalContainerIds
+                ? "'" + finalContainerIds + "'"
+                : undefined,
+              occurence_from: dateFrom,
+              occurence_to: dateTo,
+              is_customer_admin: authState?.AuthData?.is_customer_admin,
+              is_customer_user_administrator:
+                authState?.AuthData?.is_customer_administrator_user,
+              is_customer: authState?.AuthData?.is_customer,
+              user_id: authState?.AuthData?.user_id ?? undefined,
             }
           );
 
@@ -844,10 +842,8 @@ export const onFetchContainerStart =
           let containerSensorData = [];
           if (finalContainer) {
             const [containerSensorResponse] = await Promise.all([
-              axios.get(`/api/container/latest_container_details`, {
-                params: {
-                  imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-                },
+              axios.post(`/api/container/latest_container_details`, {
+                imei: finalContainer ? "'" + finalContainer + "'" : undefined,
               }),
             ]);
             containerSensorData = containerSensorResponse?.data ?? [];
