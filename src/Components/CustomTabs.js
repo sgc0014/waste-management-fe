@@ -11,6 +11,8 @@ export const StyledTabs = styled((props) => (
     background: '#EBEBEB',
     borderRadius: '29px',
     padding: '4px 6px',
+   display:'flex',
+
     width: whatSection ? '100%' : '708px',
     margin: '0 auto',
     '& .MuiTabs-indicator': {
@@ -23,7 +25,7 @@ export const StyledTabs = styled((props) => (
       maxWidth: 0,
       width: '100%',
     },
-    
+    alignItems: 'center',
     flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
   }));
 
