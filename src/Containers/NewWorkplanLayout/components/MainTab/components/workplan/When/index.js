@@ -62,7 +62,7 @@ function When({
             sx={{}}
             className={styles.box}
           >
-            <Typography color="black">{translate("What")}</Typography>
+            <Typography color="black">{translate("When")}</Typography>
           </Box>
         ) : (
           <Box
@@ -74,15 +74,15 @@ function When({
               [styles.active]: activeTab === "when",
             })}
           >
-            <Typography1 color="black">{translate("Compare")}</Typography1>
+            <Typography1 color="black">{translate("When")}</Typography1>
 
             {activeTab === "when" ? (
               <Typography1 color="black">
-                {translate("Week")}, {translate("Month")}
+                {translate("Daily")}, {translate("Week")}, {translate("Month")}
               </Typography1>
             ) : (
               <Typography2 color="black">
-                {translate("Week")}, {translate("Month")}
+               {translate("Daily")}, {translate("Week")}, {translate("Month")}
               </Typography2>
             )}
           </Box>

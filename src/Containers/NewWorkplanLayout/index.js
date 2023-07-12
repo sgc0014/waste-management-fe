@@ -64,13 +64,13 @@ const AppBar = styled(MuiAppBar, {
   boxShadow: "none",
   ...(expand
     ? {
-        height: "186px",
-        transition: "all .4s",
-      }
+      height: "186px",
+      transition: "all .4s",
+    }
     : {
-        height: "80px",
-        transition: "all .4s",
-      }),
+      height: "80px",
+      transition: "all .4s",
+    }),
 }));
 
 const LayoutContainer = ({ children }) => {
@@ -266,11 +266,11 @@ const LayoutContainer = ({ children }) => {
 
             "&:after": {
               content: '""',
-              position: "absolute",
+              position: "fixed",
               left: "0",
               top: "0",
               width: "100%",
-              height: "155vh",
+              height: "100vh",
               backgroundColor: expand && "rgba(0,0,0, .4) ",
             },
           }}

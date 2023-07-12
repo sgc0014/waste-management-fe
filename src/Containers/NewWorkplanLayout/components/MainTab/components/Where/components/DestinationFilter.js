@@ -107,7 +107,7 @@ function DestinationFilter({
   selectedLocation,
   setSelectedLocation,
 }) {
-  console.log('selectedCity',selectedCity)
+  console.log('selectedCity', selectedCity)
 
   const [searchCity, setSearchCity] = useState("");
   const [searchZone, setSearchZone] = useState("");
@@ -118,9 +118,9 @@ function DestinationFilter({
   );
 
   const handleSelectAll = (name, value) => {
-    console.log("hello", name, value,value?.filter((el) =>
-    el?.toLowerCase().includes(searchCity.toLowerCase())
-  ));
+    console.log("hello", name, value, value?.filter((el) =>
+      el?.toLowerCase().includes(searchCity.toLowerCase())
+    ));
 
     if (name.toLowerCase().includes("city")) {
       setSelectedCity(
@@ -159,48 +159,7 @@ function DestinationFilter({
         flexWrap: "nowrap",
       }}
     >
-      {favoriteMode ? (
-        <Fragment>
-          <Grid
-            item
-            xs={4}
-            sx={{
-              borderRight: "1px solid #EBEBEB",
-              paddingRight: "15px",
-            }}
-          >
-            <FavoriteSection />
-          </Grid>
-          <Grid
-            item
-            xs={12}
-            sx={{
-              borderRight: "1px solid #EBEBEB",
-            }}
-          >
-            <CitySection
-              selectedCity={selectedCity}
-              destinations={destinations}
-              searchCity={searchCity}
-              setSearchCity={setSearchCity}
-              handleSelectAll={handleSelectAll}
-              setSelectedCity={setSelectedCity}
-            />
-            <Box pt={"26px"} textAlign={"end"}>
-              <Button
-                onClick={() => {
-                  setFavoriteMode(!favoriteMode);
-                }}
-                endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
-              >
-                <Typography5 sx={{ color: "#717171" }}>
-                  {translate("Select City, Zone, Location")}
-                </Typography5>
-              </Button>
-            </Box>
-          </Grid>
-        </Fragment>
-      ) : localStorage.getItem("language") === "he" ? (
+      {localStorage.getItem("language") === "he" ? (
         <Fragment>
           <Grid item xs={4} sx={{ paddingRight: "15px" }}>
             <VehicleSection
@@ -354,8 +313,7 @@ const FavoriteSection = () => {
     return (
       favorite?.type === "filter" &&
       getValueFromQueryString(favorite.value, name) &&
-      `(${
-        getValueFromQueryString(favorite.value, name).split(":").length
+      `(${getValueFromQueryString(favorite.value, name).split(":").length
       }) ${name}`
     );
   };
@@ -499,8 +457,8 @@ const FavoriteList = ({
                   ? sucessBar
                   : successCharger
                 : favorite?.type === "dashboard"
-                ? darkBar
-                : darkCharger
+                  ? darkBar
+                  : darkCharger
             }
             sx={{
               color: checkIfSelected(favorite) ? "success.main" : "black",
@@ -544,22 +502,21 @@ const FavoriteList = ({
             color={"grey1.main"}
           >
             {favorite?.type === "filter" &&
-            getValueFromQueryString(favorite.value, "isDynamicDate") === "true"
+              getValueFromQueryString(favorite.value, "isDynamicDate") === "true"
               ? `${getValueFromQueryString(
-                  favorite.value,
-                  "selectedDateName"
-                )} `
+                favorite.value,
+                "selectedDateName"
+              )} `
               : `${formatMomentDate(
-                  favorite.value,
-                  "dateFrom",
-                  "D MMM"
-                )}-${formatMomentDate(favorite.value, "dateTo", "D MMM")}. `}
+                favorite.value,
+                "dateFrom",
+                "D MMM"
+              )}-${formatMomentDate(favorite.value, "dateTo", "D MMM")}. `}
             {favorite?.type === "filter" &&
               getValueFromQueryString(favorite.value, "selectedCity") &&
-              `(${
-                getValueFromQueryString(favorite.value, "selectedCity").split(
-                  ":"
-                ).length
+              `(${getValueFromQueryString(favorite.value, "selectedCity").split(
+                ":"
+              ).length
               }) city`}
             {returnLength(favorite, "selectedCity", "city")}
             {returnLength(favorite, "selectedVechile", "vehicle")}
@@ -658,7 +615,7 @@ const CitySection = ({
   handleSelectAll,
   setSelectedCity,
 }) => {
-  console.log('selectedCity',selectedCity)
+  console.log('selectedCity', selectedCity)
   return (
     <Fragment>
       <DestinationHeader
@@ -671,7 +628,7 @@ const CitySection = ({
         buttonText={translate("Select_All")}
         handleSelectAll={handleSelectAll}
       />
-      
+
       <Grid
         sx={{
           marginTop: "13px",
@@ -1108,7 +1065,7 @@ const DestinationHeader = ({
   selected,
   options,
 }) => {
-  
+
   return (
     <Box
       display={"flex"}
@@ -1118,7 +1075,7 @@ const DestinationHeader = ({
       flexDirection={
         localStorage.getItem("language") === "he" ? "row-reverse" : "row"
       }
- 
+
     >
       <Box
         display={"flex"}
@@ -1128,7 +1085,7 @@ const DestinationHeader = ({
         textAlign="left"
         gap={"2px"}
       >
-        <Typography3 sx={{paddingLeft:'3px'}}>{translate(header)}</Typography3>
+        <Typography3 sx={{ paddingLeft: '3px' }}>{translate(header)}</Typography3>
         <Button
           sx={{ padding: 0, marginTop: flexDirection ? "-10px" : "0" }}
           variant="text"
@@ -1140,7 +1097,7 @@ const DestinationHeader = ({
           }}
         >
           <Typography5 sx={{ padding: 0 }}>
-            
+
             {selected?.length === options?.length
               ? translate("Deselect_All")
               : translate("Select_All")}

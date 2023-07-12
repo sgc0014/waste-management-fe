@@ -26,6 +26,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { setWorkplanAllFilter } from "../../../../../../../Redux/Action/workplanAction";
 import { setAllFilter } from "../../../../../../../Redux/Action/mapAction";
 import { translate } from "@/helpers/common";
+import ThresholdComponent from "./components/Threshold";
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "open",
@@ -123,16 +124,19 @@ function What({
             }}
             position={"relative"}
             sx={{}}
-            className={styles.whatBox}
+            className={styles.box}
+
           >
-            <Box
+            <Typography color="black"> {translate("What")}</Typography>
+
+            {/* <Box
               display={"flex"}
               alignItems={"center"}
               justifyContent={"space-between"}
               flexDirection={"row"}
               gap={"5px"}
             >
-              <Typography color="black"> {translate("Whom")}</Typography>
+              <Typography color="black"> {translate("What")}</Typography>
               <IconButton
                 onClick={handleHide}
                 sx={{
@@ -142,7 +146,7 @@ function What({
               >
                 <img src={charger} alt={"charger"} />
               </IconButton>
-            </Box>
+            </Box> */}
           </Box>
         ) : (
           <Box
@@ -150,7 +154,7 @@ function What({
               setActiveTab("what");
             }}
             position={"relative"}
-            className={clsx(styles.normalBox2, {
+            className={clsx(styles.normalBox1, {
               [styles.active]: activeTab === "what",
             })}
           >
@@ -161,17 +165,17 @@ function What({
               alignItems={"center"}
             >
               <Box>
-                <Typography1 color="black">{translate("Select")} </Typography1>
+                <Typography1 color="black">{translate("What")} </Typography1>
                 {activeTab !== "what" ? (
                   <Typography1 color="black">
                     {" "}
                     {translate("Measure")}
                   </Typography1>
                 ) : (
-                  <Typography2 color="black">{translate("Bins")}</Typography2>
+                  <Typography2 color="black">{translate("Threshold")}</Typography2>
                 )}
               </Box>
-              <Box>
+              {/* <Box>
                 <Button
                   sx={{
                     borderRadius: "40px",
@@ -187,7 +191,7 @@ function What({
                     {translate("Show")}
                   </Typography>
                 </Button>
-              </Box>
+              </Box> */}
             </Box>
           </Box>
         )}
@@ -207,18 +211,15 @@ function What({
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
         >
           <StyledTabs value={value} onChange={handleChange} whatSection={true}>
-            <StyledTab whatSection={true} label={translate("SOURCE")} />
-            <StyledTab whatSection={true} label={translate("TARGET")} />
-            {type === "container" && (
-              <StyledTab whatSection={true} label={translate("THRESHOLD")} />
-            )}
-            {type === "container" && (
-              <StyledTab whatSection={true} label={translate("LOGIC")} />
-            )}
+            <StyledTab whereSection={true} label={translate("Threshold")} />
+
+            <StyledTab whereSection={true} label={translate("Target")} />
+            <StyledTab whereSection={true} label={translate("Logic")} />
+
           </StyledTabs>
-          <Box pt={"30px"}>
+          <Box pt={"30px"} height={'53vh'} overflow={'auto'}>
             {value === 0 ? (
-              <SourceComponent
+              <ThresholdComponent
                 handleReset={handleReset}
                 stateSelectedMeasure={stateSelectedMeasure}
                 setSelectedMeasure={setSelectedMeasure}
@@ -231,15 +232,13 @@ function What({
                 stateSelectedMeasure={stateSelectedMeasure}
                 setSelectedMeasure={setSelectedMeasure}
               />
-            ) : value === 2 ? (
+            ) :
               <MeasuresComponent
                 handleReset={handleReset}
                 stateGroupBy={stateGroupBy}
                 setStateGroupBy={setStateGroupBy}
               />
-            ) : (
-              <PowerComponent handleReset={handleReset} />
-            )}
+            }
           </Box>
         </Box>
       </Wrapper>

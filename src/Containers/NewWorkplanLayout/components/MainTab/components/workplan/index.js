@@ -9,6 +9,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { resetWorkplanFilter } from "../../../../../../Redux/Action/workplanAction";
 import { useLocation } from "react-router-dom";
 import moment from "moment";
+import Whom from "./Whom";
 
 function Filter({
   expand,
@@ -125,7 +126,7 @@ function Filter({
       />
       <Divider className={styles.divider} />
 
-       <When
+      <When
         expand={expand}
         toggleExpand={toggleExpand}
         activeTab={activeTab}
@@ -145,7 +146,53 @@ function Filter({
         setFavoriteMode={setFavoriteMode}
       />
       <Divider className={styles.divider} />
-{/*
+
+      <What
+        expand={expand}
+        toggleExpand={toggleExpand}
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        handleReset={handleReset}
+        stateSelectedDate={stateSelectedDate}
+        setStateSelectedDate={setStateSelectedDate}
+        stateSelectedRange={stateSelectedRange}
+        setStateSelectedRange={setStateSelectedRange}
+        selectedCity={stateSelectedCity}
+        selectedZone={stateSelectedZone}
+        selectedVechile={stateSelectedVechile}
+        setSelectedVechile={setSelectedVechile}
+        stateSelectedMeasure={stateSelectedMeasure}
+        setSelectedMeasure={setSelectedMeasure}
+        stateGroupBy={stateGroupBy}
+        setStateGroupBy={setStateGroupBy}
+        newWorkplanMode={newWorkplanMode}
+        setNewWorkplanMode={setNewWorkplanMode}
+        favoriteMode={favoriteMode}
+        setFavoriteMode={setFavoriteMode}
+        handleFilter={handleFilter}
+      />
+      <Divider className={styles.divider} />
+
+      <Whom
+        expand={expand}
+        toggleExpand={toggleExpand}
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
+        handleReset={handleReset}
+        stateSelectedDate={stateSelectedDate}
+        setStateSelectedDate={setStateSelectedDate}
+        stateSelectedRange={stateSelectedRange}
+        setStateSelectedRange={setStateSelectedRange}
+        stateIsFlexible={stateIsFlexible}
+        setStateIsFlexible={setStateIsFlexible}
+        setStateIsDynamicDate={setStateIsDynamicDate}
+        stateIsDynamicDate={stateIsDynamicDate}
+        newWorkplanMode={newWorkplanMode}
+        setNewWorkplanMode={setNewWorkplanMode}
+        favoriteMode={favoriteMode}
+        setFavoriteMode={setFavoriteMode}
+      />
+      {/*
       <When
         expand={expand}
         toggleExpand={toggleExpand}
