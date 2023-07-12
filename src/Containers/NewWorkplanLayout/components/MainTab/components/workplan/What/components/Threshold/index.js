@@ -11,6 +11,7 @@ import ResetButton from '../../../../ResetButton'
 import { translate } from '@/helpers/common'
 import ThresholdList from './ThresholdList'
 import ThresholdAdd from './AddThreshold'
+import ThresholdView from './ViewThreshold'
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: prop => prop !== 'active'
 })(({ theme, active }) => ({
@@ -39,7 +40,11 @@ const ThresholdComponent = ({
     <Box >
       {mode === 'list' ?
         <ThresholdList setMode={setMode} />
-        : <ThresholdAdd setMode={setMode} />}
+        :
+        mode === 'view' ?
+          <ThresholdView setMode={setMode} />
+          :
+          <ThresholdAdd setMode={setMode} />}
     </Box>
   )
 }

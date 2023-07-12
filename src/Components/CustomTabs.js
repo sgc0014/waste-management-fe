@@ -7,13 +7,13 @@ export const StyledTabs = styled((props) => (
     TabIndicatorProps={{ children: <span className="MuiTabs-indicatorSpan" /> }}
   />
 ))
-  (({ theme, whatSection }) => ({
+  (({ theme, whatSection, whomSection }) => ({
     background: '#EBEBEB',
     borderRadius: '29px',
     padding: '4px 6px',
-   display:'flex',
+    display: 'flex',
 
-    width: whatSection ? '100%' : '708px',
+    width: whomSection ? '390px' : whatSection ? '100%' : '708px',
     margin: '0 auto',
     '& .MuiTabs-indicator': {
       display: 'flex',

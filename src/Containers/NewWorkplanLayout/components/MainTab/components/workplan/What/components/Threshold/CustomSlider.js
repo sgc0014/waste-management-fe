@@ -15,7 +15,7 @@ export default function CustomSlider() {
     setValue(newValue);
   };
   return (
-    <Box mt={'22px'} display={'flex'} gap={'15px'} alignItems={'center'}>
+    <Box  display={'flex'} gap={'15px'} alignItems={'center'}>
       <Box width={'55px'} padding={'5px'} display={'inline-flex'} alignItems={'center'} border={'1px solid #E1E3EA'} borderRadius={'10px'}>
         <Box display={'flex'} flexDirection={'column'}>
           <Typography fontSize={'10px'} sx={{ color: '#222222' }}>Max</Typography>
