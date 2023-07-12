@@ -143,7 +143,10 @@ const ThresholdAdd = ({
           <Typography fontSize={'13px'} fontWeight={500} sx={{ color: '#181C32' }}>
             Set Full Range (%)
           </Typography>
-          <CustomSlider />
+          <Box mt={'22px'}>
+
+            <CustomSlider />
+          </Box>
 
         </Box>
 

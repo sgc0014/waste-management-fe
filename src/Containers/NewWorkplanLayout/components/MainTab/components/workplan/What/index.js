@@ -27,6 +27,7 @@ import { setWorkplanAllFilter } from "../../../../../../../Redux/Action/workplan
 import { setAllFilter } from "../../../../../../../Redux/Action/mapAction";
 import { translate } from "@/helpers/common";
 import ThresholdComponent from "./components/Threshold";
+import Target from "./components/Target";
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "open",
@@ -197,7 +198,7 @@ function What({
         )}
       </Box>
       <Wrapper
-        placement="bottom-end"
+        placement="bottom"
         expand={expand}
         activeTab={activeTab}
         anchorRef={anchorRef}
@@ -227,7 +228,7 @@ function What({
                 setSelectedVechile={setSelectedVechile}
               />
             ) : value === 1 ? (
-              <ClassesComponent
+              <Target
                 handleReset={handleReset}
                 stateSelectedMeasure={stateSelectedMeasure}
                 setSelectedMeasure={setSelectedMeasure}

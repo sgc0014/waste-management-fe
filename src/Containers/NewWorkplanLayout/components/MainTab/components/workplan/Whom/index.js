@@ -1,13 +1,15 @@
 import { StyledTab, StyledTabs } from "@/Components/CustomTabs";
 import { translate } from "@/helpers/common";
-import { Button, IconButton, Typography as MuiTypography, Paper, styled } from "@mui/material";
+import { Button, IconButton, InputAdornment, Typography as MuiTypography, Paper, TextField, styled } from "@mui/material";
 import { Box } from "@mui/system";
 import clsx from "clsx";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import styles from "../../../../../layout.module.css";
 import Wrapper from "../Wrapper";
 import { useDispatch } from "react-redux";
 import charger from "../../../../../../../assets/images/charger.svg";
+import { Add, Done, Remove, Search } from "@mui/icons-material";
+import { useLocation } from "react-router-dom";
 
 
 const Typography = styled(MuiTypography, {
@@ -31,27 +33,49 @@ const Typography2 = styled(MuiTypography, {
   fontWeight: 500,
   lineHeight: "18px",
 }));
-
+const Typography3 = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== "active",
+})(({ theme, active }) => ({
+  fontSize: "16px",
+  fontWeight: 500,
+  lineHeight: "18.72px",
+  color: active ? theme.palette.success.main : "black",
+}));
 function Whom({
   toggleExpand,
   expand,
   activeTab,
   setActiveTab,
   handleReset,
-  stateSelectedDate,
-  setStateSelectedDate,
-  stateSelectedRange,
-  setStateSelectedRange,
-  stateIsFlexible,
-  setStateIsFlexible,
-  stateIsDynamicDate,
-  setStateIsDynamicDate,
+
 }) {
   const anchorRef = React.useRef(null);
   const dispatch = useDispatch();
+  const location = useLocation();
+
 
 
   const [value, setValue] = useState(0);
+  const [search, setSearch] = useState("");
+  const data = []
+  const selectedData = []
+  const [filtered, setfiltered] = useState([]);
+
+  const findSelectedName = (selected) => {
+    return selected
+      .map(
+        (el) =>
+          data
+            .find((value) => value?.name === el || value === el)
+            ?.value?.toLowerCase() ??
+          data
+            .find((value) => value?.name === el || value === el)
+            ?.toLowerCase()
+      )
+      .join(", ");
+  };
+
+
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
@@ -153,8 +177,7 @@ function Whom({
 
 
       <Wrapper
-        placement="bottom"
-        transformOrigin="left-bottom"
+        placement="bottom-start"
         expand={expand}
         activeTab={activeTab}
         anchorRef={anchorRef}
@@ -173,20 +196,150 @@ function Whom({
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
 
         >
-          <StyledTabs value={value} onChange={handleChange} >
-            <StyledTab whatSection={true} label={translate("Driver")} />
+          <StyledTabs whomSection={true} value={value} onChange={handleChange} >
+            <StyledTab label={translate("Driver")} />
 
-            <StyledTab whatSection={true} label={translate("Vehicle")} />
+            <StyledTab label={translate("Vehicle")} />
           </StyledTabs>
-          <Box pt={"30px"} height={'53vh'} overflow={'auto'}>
+          <Box pt={"10px"} height={'53vh'} overflow={'auto'}>
+            {value === 0 ? (
+              <ListShow
+                driver={true}
+              />
+            ) :
+              (<ListShow
+                driver={false}
 
-
+              />)}
+            <Box mt={'20px'} display={'flex'} justifyContent={'right'}>
+              <Button sx={{ borderRadius: '40px' }} variant="contained" color="info" >{value === 0 ? 'Assign Drivers' : 'Assign Vehicle'}</Button>
+            </Box>
           </Box>
         </Box>
       </Wrapper>
 
     </div>
   );
+}
+
+export const ListShow = ({ driver }) => {
+  const anchorRef = React.useRef(null);
+  const dispatch = useDispatch();
+  const location = useLocation();
+
+
+
+  const [value, setValue] = useState(0);
+  const [search, setSearch] = useState("");
+  const data = []
+  const selectedData = []
+  const [filtered, setfiltered] = useState([]);
+
+  const findSelectedName = (selected) => {
+    return selected
+      .map(
+        (el) =>
+          data
+            .find((value) => value?.name === el || value === el)
+            ?.value?.toLowerCase() ??
+          data
+            .find((value) => value?.name === el || value === el)
+            ?.toLowerCase()
+      )
+      .join(", ");
+  };
+
+
+
+  const handleChange = (event, newValue) => {
+    setValue(newValue);
+  };
+
+
+
+  return (
+    <Box display={"flex"} flexDirection={"column"}>
+
+      <Box p={'10px 0'}>
+        <Typography fontWeight={500}>{driver ? 'Assign Driver(s)' : 'Assign Vehicle(s)'}</Typography>
+      </Box>
+
+      <Box width={"100%"} pb={"10px"}>
+        <TextField
+          sx={{ maxWidth: "220px" }}
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          InputProps={{
+            startAdornment: (
+              <InputAdornment position="start">
+                <Search />
+              </InputAdornment>
+            ),
+            style: {
+              height: "33px",
+              borderRadius: "40px",
+              backgroundColor: '#FBFAFA'
+            },
+          }}
+          placeholder={translate("Search")}
+        />
+      </Box>
+      <Box
+        display={"flex"}
+        flexDirection={"column"}
+        overflow={"auto"}
+        maxHeight={"270px"}
+      >
+        <Box
+          key={'123'}
+          width={"100%"}
+          display={"flex"}
+          alignItems={"center"}
+          justifyContent={"space-between"}
+          p={"16px 0"}
+          borderBottom={"1px solid #E2E2E2"}
+          flexDirection={localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? 'row-reverse' : 'row'}
+        >
+          <Typography3 active={[]}>
+            123
+            {false && (
+              <Done
+                fontSize="small"
+                style={{ color: "#41C76D", marginLeft: "9px" }}
+              />
+            )}
+
+          </Typography3>
+          <Box display={"flex"} gap={"4px"}>
+            <IconButton
+              disabled={false}
+              onClick={() => {
+              }}
+              sx={{
+                border: "1px solid #5E5E5E",
+                width: "32px",
+                height: "32px",
+              }}
+            >
+              <Add />
+            </IconButton>
+            <IconButton
+              disabled={true}
+              onClick={() => {
+              }}
+              sx={{
+                border: "1px solid #5E5E5E",
+                width: "32px",
+                height: "32px",
+              }}
+            >
+              <Remove />
+            </IconButton>
+          </Box>
+        </Box>
+      </Box>
+    </Box>
+  )
 }
 
 export default Whom;
