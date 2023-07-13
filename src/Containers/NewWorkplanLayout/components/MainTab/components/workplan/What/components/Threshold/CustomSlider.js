@@ -8,17 +8,17 @@ function valuetext(value) {
   return `${value}°C`;
 }
 
-export default function CustomSlider() {
+export default function CustomSlider({ hideMin = false, hideMax = false }) {
   const [value, setValue] = React.useState([20, 37]);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
   return (
-    <Box  display={'flex'} gap={'15px'} alignItems={'center'}>
-      <Box width={'55px'} padding={'5px'} display={'inline-flex'} alignItems={'center'} border={'1px solid #E1E3EA'} borderRadius={'10px'}>
+    <Box display={'flex'} gap={'15px'} alignItems={'center'}>
+      {!hideMin && <Box width={'55px'} padding={'5px'} display={'inline-flex'} alignItems={'center'} border={'1px solid #E1E3EA'} borderRadius={'10px'}>
         <Box display={'flex'} flexDirection={'column'}>
-          <Typography fontSize={'10px'} sx={{ color: '#222222' }}>Max</Typography>
+          <Typography fontSize={'10px'} sx={{ color: '#222222' }}>Min</Typography>
           <Typography fontSize={'14px'} sx={{ color: '#222222' }}>0</Typography>
         </Box>
         <Box display={'flex'} alignItems={'center'} flexDirection={'column'}>
@@ -29,7 +29,7 @@ export default function CustomSlider() {
 
         </Box>
 
-      </Box>
+      </Box>}
       <Box sx={{ width: 300 }}>
         <Slider
           getAriaLabel={() => 'Temperature range'}
@@ -48,7 +48,7 @@ export default function CustomSlider() {
 
         <Box width={'55px'} padding={'5px'} display={'inline-flex'} alignItems={'center'} border={'1px solid #E1E3EA'} borderRadius={'10px'}>
           <Box display={'flex'} flexDirection={'column'}>
-            <Typography fontSize={'10px'} sx={{ color: '#222222' }}>Min</Typography>
+            <Typography fontSize={'10px'} sx={{ color: '#222222' }}>Max</Typography>
             <Typography fontSize={'14px'} sx={{ color: '#222222' }}>0</Typography>
           </Box>
           <Box display={'flex'} alignItems={'center'} flexDirection={'column'}>

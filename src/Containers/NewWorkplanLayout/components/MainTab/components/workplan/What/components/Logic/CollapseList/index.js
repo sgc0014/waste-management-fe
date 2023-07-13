@@ -3,21 +3,16 @@ import RemoveIcon from '@mui/icons-material/Remove'
 import {
   Button,
   IconButton,
-  InputAdornment,
   Typography as MuiTypography,
-  TextField,
   styled
 } from '@mui/material'
 import { Box } from '@mui/system'
-import React, { useState } from 'react'
-import { useSelector } from 'react-redux'
+import { useState } from 'react'
 
+import { translate } from '@/helpers/common'
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew'
 import ArrowForwardIos from '@mui/icons-material/ArrowForwardIos'
 import DoneIcon from '@mui/icons-material/Done'
-import SearchIcon from '@mui/icons-material/Search'
-import ResetButton from '../../../ResetButton'
-import { translate } from '@/helpers/common'
 
 
 const Typography1 = styled(MuiTypography, {
@@ -45,7 +40,8 @@ const CollapseList = ({
   data,
   handleAddParentData,
   handleRemoveParentData = null,
-  parentSelected
+  parentSelected,
+  children
 }) => {
   const [search, setSearch] = useState('')
   return (
@@ -72,21 +68,18 @@ const CollapseList = ({
                 {title ?? translate("Truck Disposals")}
               </Typography3>
             </Button>
-            <Typography1 sx={{ fontWeight: 400 }} color={'grey1.main'}>
-              ({selectedData.length} Selected)
-            </Typography1>
             {/* <Button variant={'outlined'} sx={{ borderRadius: '40px' }}>
               Apply
             </Button> */}
           </Box>
-          
+
           <Box
             display={'flex'}
             flexDirection={'column'}
             maxHeight={'250px'}
             overflow={'auto'}
           >
-           
+            {children}
           </Box>
         </Box>
       ) : enableTab === null ? (
@@ -109,15 +102,7 @@ const CollapseList = ({
                 sx={{ textTransform: 'capitalize' }}
               >
                 {title}{' '}
-                <Typography1
-                  component={'span'}
-                  sx={{ fontWeight: 400 }}
-                  color={parentSelected ? 'success.main' : 'grey1.main'}
-                >
-                  {selectedData.length > 0
-                    ? `(${selectedData.length})`
-                    : ''}
-                </Typography1>
+
               </Typography3>
               {<ArrowForwardIos
                 sx={{
