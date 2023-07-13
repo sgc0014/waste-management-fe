@@ -1,33 +1,26 @@
 import {
-  Button,
-  Grow,
-  IconButton,
   Typography as MuiTypography,
   Paper,
-  Popper,
-  styled,
+  styled
 } from "@mui/material";
 import { Box } from "@mui/system";
 import clsx from "clsx";
 import React, { useState } from "react";
 
+import { translate } from "@/helpers/common";
+import { useDispatch, useSelector } from "react-redux";
 import {
   StyledTab,
   StyledTabs,
 } from "../../../../../../../Components/CustomTabs";
-import charger from "../../../../../../../assets/images/charger.svg";
-import styles from "../../../../../layout.module.css";
-import ClassesComponent from "./components/Classes";
-import MeasuresComponent from "./components/Measures";
-import PowerComponent from "./components/Power";
-import SourceComponent from "./components/Source";
-import Wrapper from "../Wrapper";
-import { useDispatch, useSelector } from "react-redux";
-import { setWorkplanAllFilter } from "../../../../../../../Redux/Action/workplanAction";
 import { setAllFilter } from "../../../../../../../Redux/Action/mapAction";
-import { translate } from "@/helpers/common";
-import ThresholdComponent from "./components/Threshold";
+import { setWorkplanAllFilter } from "../../../../../../../Redux/Action/workplanAction";
+import styles from "../../../../../layout.module.css";
+import Wrapper from "../Wrapper";
+import MeasuresComponent from "./components/Measures";
 import Target from "./components/Target";
+import ThresholdComponent from "./components/Threshold";
+import Logic from "./components/Logic";
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "open",
@@ -234,7 +227,7 @@ function What({
                 setSelectedMeasure={setSelectedMeasure}
               />
             ) :
-              <MeasuresComponent
+              <Logic
                 handleReset={handleReset}
                 stateGroupBy={stateGroupBy}
                 setStateGroupBy={setStateGroupBy}
