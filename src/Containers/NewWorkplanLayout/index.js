@@ -263,14 +263,14 @@ const LayoutContainer = ({ children }) => {
           sx={{
             flexGrow: 1,
             p: "40px 0 0 0",
-
+        
             "&:after": {
-              content: '""',
-              position: "fixed",
-              left: "0",
-              top: "0",
-              width: "100%",
-              height: "100vh",
+              content:expand &&  '""',
+              position:expand &&  "fixed",
+              left: expand && "0",
+              top:expand &&  "0",
+              width:expand &&  "100%",
+              height:expand &&  "100vh",
               backgroundColor: expand && "rgba(0,0,0, .4) ",
             },
           }}
