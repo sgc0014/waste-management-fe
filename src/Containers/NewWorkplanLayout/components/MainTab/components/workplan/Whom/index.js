@@ -10,6 +10,7 @@ import { useDispatch } from "react-redux";
 import charger from "../../../../../../../assets/images/charger.svg";
 import { Add, Done, Remove, Search } from "@mui/icons-material";
 import { useLocation } from "react-router-dom";
+import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 
 
 const Typography = styled(MuiTypography, {
@@ -82,12 +83,20 @@ function Whom({
   };
 
   const handleShow = () => {
-
+    dispatch(
+      setWorkplanAllFilter({
+        previewMode: true
+      })
+    )
     setActiveTab(null);
     toggleExpand();
   };
   const handleHide = () => {
-
+    dispatch(
+      setWorkplanAllFilter({
+        previewMode: false
+      })
+    )
     handleReset();
     // toggleExpand()
     setActiveTab(null);
