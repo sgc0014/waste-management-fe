@@ -856,7 +856,7 @@ function Dashboard() {
                       height: "40px",
                       borderRadius: "40px",
                       padding: "8px 16px 8px 21px",
-                      backgroundColor: true ? "green" : "black",
+                      backgroundColor: true ? "#41C76D" : "black",
                       cursor: "pointer",
                       color: "white",
                     }}
@@ -918,12 +918,12 @@ function Dashboard() {
                         onChange={(e) => setWorkplanName(e.target.value)}
                         sx={{ flex: "1" }}
                       ></StyledTextField>
-                      <button className="btn btn-success" autoFocus style={{ padding: "0 1.3rem" }} >
+                      <button className="btn btn-success" autoFocus style={{ padding: "0 1.3rem",backgroundColor:'#41C76D', color:'white' }} >
                         Add
                       </button>
                     </Box>
                   ) : (
-                    <button className="btn btn-success" autoFocus>
+                    <button className="btn btn-success" autoFocus style={{backgroundColor:'#41C76D'}}>
                       <img src={addTaskSvg} alt="add task" style={{ marginRight: '5px' }} /> Workplan 1 Added
                     </button>
                   )}
