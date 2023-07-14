@@ -10,6 +10,9 @@ import { appTheme } from "./styles/theme";
 
 import useWebSocket from 'react-use-websocket';
 
+import { DndProvider } from 'react-dnd'
+import { HTML5Backend } from 'react-dnd-html5-backend'
+
 
 let persistor = persistStore(store);
 
@@ -20,15 +23,19 @@ function App() {
     }
   });
 
-  
+
   return (
-    <Provider store={store}>
-      <PersistGate persistor={persistor} loading={<>Loading...</>}>
-        <ThemeProvider theme={appTheme}>
-          <RoutesWrapper />
-        </ThemeProvider>
-      </PersistGate>
-    </Provider>
+    <DndProvider backend={HTML5Backend}>
+
+      <Provider store={store}>
+        <PersistGate persistor={persistor} loading={<>Loading...</>}>
+          <ThemeProvider theme={appTheme}>
+            <RoutesWrapper />
+          </ThemeProvider>
+        </PersistGate>
+      </Provider>
+    </DndProvider>
+
   );
 }
 
