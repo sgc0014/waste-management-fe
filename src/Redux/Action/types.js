@@ -633,3 +633,8 @@ export const ADD_NOTE_WORKPLAN_FAIL = "ADD_NOTE_WORKPLAN_FAIL"
 
 
 export const  SET_ALL_INTERACTIVE_FILTER = "SET_ALL_INTERACTIVE_FILTER";
+
+
+// new workplan types
+export const CREATE_RULE = "CREATE_RULE";
+export const DELETE_RULE = "DELETE_RULE";
