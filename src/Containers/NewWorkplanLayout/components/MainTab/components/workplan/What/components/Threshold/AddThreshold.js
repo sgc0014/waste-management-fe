@@ -1,7 +1,10 @@
 import {
   Button,
+  Chip,
   Divider,
+  MenuItem,
   Typography as MuiTypography,
+  Select,
   TextField,
   Typography,
   styled,
@@ -13,12 +16,13 @@ import emptySvg from "../../../../../../../../../assets/images/empty.svg";
 import mustSvg from "../../../../../../../../../assets/images/must.svg";
 import offlineSvg from "../../../../../../../../../assets/images/offline.svg";
 
-import { Edit } from "@mui/icons-material";
+import { Edit, KeyboardArrowDown } from "@mui/icons-material";
 import successSvg from "../../../../../../../../../assets/images/success.svg";
 import greenSuccessSvg from "../../../../../../../../../assets/images/greenSuccess.svg";
 import errorSvg from "../../../../../../../../../assets/images/error.svg";
 import CustomSlider from "./CustomSlider";
 import Rule from "./Rule";
+import { translate } from "@/helpers/common";
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
@@ -34,6 +38,22 @@ const Typography3 = styled(MuiTypography, {
   fontWeight: 500,
   lineHeight: "18.72px",
   color: active ? theme.palette.success.main : "black",
+}));
+
+const Typography5 = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== "open",
+})(({ theme, open, expand }) => ({
+  fontSize: "15px",
+  fontWeight: 500,
+  lineHeight: "23.5px",
+}));
+
+const Typography4 = styled(MuiTypography, {
+  shouldForwardProp: (prop) => prop !== "open",
+})(({ theme, open, expand }) => ({
+  fontSize: "13px",
+  fontWeight: 400,
+  lineHeight: "23.5px",
 }));
 
 const StyledTextField = styled((props) => {
@@ -91,6 +111,10 @@ const ThresholdAdd = ({
             : offlineSvg;
 
   const [thresholdName, setThresholdName] = useState("");
+  const [repeat, setRepeat] = useState("daily");
+  const [period, setPeriod] = useState(1);
+
+
   const handleNameChange = () => {
     if (thresholdName) {
       console.log('dd', thresholdName)
@@ -233,23 +257,106 @@ const ThresholdAdd = ({
         </Box>
       </Box>
       <Box p={"20px"}>
-        <Box mt={"14px"}>
-          <Typography fontSize={"12px"} sx={{ color: "#222222" }}>
-            Set a rule with container that is {active}
-          </Typography>
-        </Box>
-        <Box mt={"21px"}>
-          <Typography
-            fontSize={"13px"}
-            fontWeight={500}
-            sx={{ color: "#181C32" }}
-          >
-            Set {active} Range (%)
-          </Typography>
-          <Box mt={"22px"}>
-            <CustomSlider />
-          </Box>
-        </Box>
+        {active === 'Pickup' ?
+          <>
+            <Box mt={"14px"}>
+              <Typography fontSize={"12px"} sx={{ color: "#222222" }}>
+                Set a rule with container that is Last Pickup
+              </Typography>
+            </Box>
+            <Box mb={"29px"} mt={"29px"} textAlign={'center'}>
+              <Typography5>{translate("Select Day, Week or Month")}</Typography5>
+            </Box>
+            <Box
+              display={"flex"}
+              flexDirection={"column"}
+              alignItems={"center"}
+              gap={"15px"}
+            >
+              <Box display={"flex"} gap={"5px"}>
+                <Chip
+                  onClick={() => {
+
+                  }}
+                  sx={{
+                    opacity: "1",
+                    border: "1px solid #181C32",
+                  }}
+                  variant="outlined"
+                  label={<Typography1> {translate("Day")}</Typography1>}
+                />
+                <Chip
+                  onClick={() => {
+
+                  }}
+                  sx={{
+                    opacity: "1",
+                    border: "1px solid #181C32",
+                  }}
+                  variant="outlined"
+                  label={<Typography1> {translate("Week")}</Typography1>}
+                />
+                <Chip
+                  onClick={() => {
+
+                  }}
+                  sx={{
+                    opacity: "1",
+                    border: "1px solid #181C32",
+                  }}
+                  variant="outlined"
+                  label={<Typography1> {translate("Month")}</Typography1>}
+                />
+              </Box>
+              <Box display={"flex"} alignItems={"center"} gap={"5px"}>
+                <Typography4> {translate("Repeat every")}</Typography4>
+                <Select
+                  value={period}
+                  label="Age"
+                  onChange={(e) => setPeriod(e.target.value)}
+                  disablePortal
+                  IconComponent={KeyboardArrowDown}
+                  style={{ height: "35px", zIndex: 1301 }}
+                >
+                  <MenuItem value={1}>1</MenuItem>
+                  <MenuItem value={2}>2</MenuItem>
+                  <MenuItem value={3}>3</MenuItem>
+                  <MenuItem value={4}>4</MenuItem>
+                  <MenuItem value={5}>5</MenuItem>
+                </Select>
+                <Typography4 variant={"caption"}>
+                  {repeat === "daily"
+                    ? translate("Days")
+                    : repeat === "weekly"
+                      ? translate("Weeks")
+                      : translate("Months")}
+                </Typography4>
+              </Box>
+            </Box>
+          </>
+
+          :
+          <>
+            <Box mt={"14px"}>
+              <Typography fontSize={"12px"} sx={{ color: "#222222" }}>
+                Set a rule with container that is {active}
+              </Typography>
+            </Box>
+            <Box mt={"21px"}>
+              <Typography
+                fontSize={"13px"}
+                fontWeight={500}
+                sx={{ color: "#181C32" }}
+              >
+                Set {active} Range (%)
+              </Typography>
+              <Box mt={"22px"}>
+                <CustomSlider />
+              </Box>
+            </Box></>
+
+        }
+
 
         <Box mt={"21px"}>
           <Divider />

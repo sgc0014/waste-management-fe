@@ -112,6 +112,7 @@ function Rule({
 export const SingleRule = ({ title }) => {
   const [deleteMode, setDeleteMode] = useState(false);
   const [isHover, setIsHover] = useState(false);
+  const [selected, setSelected] = useState(false);
   return (
     <Box
       onMouseOver={() => setIsHover(true)}
@@ -130,14 +131,15 @@ export const SingleRule = ({ title }) => {
           }}
           padding={"8px 17px 8px 20px"}
           bgcolor={"#fff"}
-          border={"1px solid #41C76D"}
+          border={selected ? "1px solid #41C76D" : '1px solid #181C32'}
           borderRadius={"40px"}
+          onClick={() => setSelected(prev => !prev)}
 
         >
-          <Typography color="#41C76D" sx={{ whiteSpace: "noWrap" }}>
+          <Typography color={selected ? "#41C76D" : '#181C32'} sx={{ whiteSpace: "noWrap" }}>
             {title}
           </Typography>
-          <img src={eyeGreenSvg} alt="eye" />
+          <img src={selected ? eyeGreenSvg : eyeBlackSvg} alt="eye" />
         </Box>
         :
         !deleteMode ?
@@ -158,7 +160,7 @@ export const SingleRule = ({ title }) => {
             borderRadius={"40px"}
           >
             <Typography color="#181C32" sx={{ whiteSpace: "noWrap" }}>
-              Rule 1{" "}
+              {title}
             </Typography>
 
 
@@ -193,7 +195,7 @@ export const SingleRule = ({ title }) => {
             borderRadius={"40px"}
           >
             <Typography color="#EF0C1A" sx={{ whiteSpace: "noWrap" }}>
-              Delete Rule 1{" "}
+              Delete  {title}
             </Typography>
 
             <Box

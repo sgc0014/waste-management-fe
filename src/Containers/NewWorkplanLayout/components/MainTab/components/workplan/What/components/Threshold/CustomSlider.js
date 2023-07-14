@@ -76,7 +76,6 @@ export default function CustomSlider({ hideMin = false, hideMax = false, width }
         <PrettoSlider
           value={value}
           onChange={handleChange}
-          valueLabelDisplay="auto"
           getAriaValueText={valuetext}
           min={0}
           max={100}
