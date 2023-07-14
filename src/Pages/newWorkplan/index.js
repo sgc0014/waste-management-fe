@@ -160,12 +160,23 @@ function Dashboard() {
     previewMode
   } = useSelector((state) => state.workplanReducer);
   console.log("editWorkplan", editWorkplan);
-  const [expanded, setExpanded] = React.useState("panel1");
+  const [expanded, setExpanded] = React.useState(["panel1"]);
 
   const handleChange = (panel) => (event, newExpanded) => {
     console.log("handleChange", panel, newExpanded);
     setExpanded(newExpanded ? panel : false);
   };
+
+  const setPanel = (newValue) => {
+    console.log('expanded', expanded, newValue)
+    if (expanded.includes(newValue)) {
+
+      setExpanded(prev => prev.filter(el => el !== newValue))
+    } else {
+
+      setExpanded(prev => [...prev, newValue])
+    }
+  }
   return (
     <div>
       <LayoutContainer>
@@ -243,15 +254,15 @@ function Dashboard() {
 
 
                     }}
-                    onClick={() => setExpanded("panel1")}
-                    selected={expanded === 'panel1' ? true : false}
+                    onClick={() => setPanel("panel1")}
+                    selected={expanded.includes('panel1') ? true : false}
                   >
                     Where
                   </StyledTypo>
-                  <StyledTypo sx={{}} onClick={() => setExpanded("panel2")} selected={expanded === 'panel2' ? true : false}>
+                  <StyledTypo sx={{}} onClick={() => setPanel("panel2")} selected={expanded.includes('panel2') ? true : false}>
                     When
                   </StyledTypo>
-                  <StyledTypo sx={{}} onClick={() => setExpanded("panel3")} selected={expanded === 'panel3' ? true : false}>
+                  <StyledTypo sx={{}} onClick={() => setPanel("panel3")} selected={expanded.includes('panel3') ? true : false}>
                     What
                   </StyledTypo>
                   <StyledTypo
@@ -259,8 +270,8 @@ function Dashboard() {
                       borderTopRightRadius: "30px 30px",
                       borderBottomRightRadius: "30px 30px",
                     }}
-                    onClick={() => setExpanded("panel4")}
-                    selected={expanded === 'panel4' ? true : false}
+                    onClick={() => setPanel("panel4")}
+                    selected={expanded.includes('panel4') ? true : false}
                   >
                     Whom
                   </StyledTypo>
@@ -269,7 +280,7 @@ function Dashboard() {
 
               <Box sx={{ marginTop: "27px" }}>
                 <Accordion
-                  expanded={expanded === "panel1"}
+                  expanded={expanded.includes("panel1")}
                   onChange={handleChange("panel1")}
                 >
                   <AccordionSummary
@@ -366,7 +377,7 @@ function Dashboard() {
                   </AccordionDetails>
                 </Accordion>
                 <Accordion
-                  expanded={expanded === "panel2"}
+                  expanded={expanded.includes("panel2")}
                   onChange={handleChange("panel2")}
                 >
                   <AccordionSummary
@@ -444,7 +455,7 @@ function Dashboard() {
                   </AccordionDetails>
                 </Accordion>
                 <Accordion
-                  expanded={expanded === "panel3"}
+                  expanded={expanded.includes("panel3")}
                   onChange={handleChange("panel3")}
                 >
                   <AccordionSummary
@@ -665,7 +676,7 @@ function Dashboard() {
                   </AccordionDetails>
                 </Accordion>
                 <Accordion
-                  expanded={expanded === "panel4"}
+                  expanded={expanded.includes("panel4")}
                   onChange={handleChange("panel4")}
                 >
                   <AccordionSummary
@@ -918,12 +929,12 @@ function Dashboard() {
                         onChange={(e) => setWorkplanName(e.target.value)}
                         sx={{ flex: "1" }}
                       ></StyledTextField>
-                      <button className="btn btn-success" autoFocus style={{ padding: "0 1.3rem",backgroundColor:'#41C76D', color:'white' }} >
+                      <button className="btn btn-success" autoFocus style={{ padding: "0 1.3rem", backgroundColor: '#41C76D', color: 'white' }} >
                         Add
                       </button>
                     </Box>
                   ) : (
-                    <button className="btn btn-success" autoFocus style={{backgroundColor:'#41C76D'}}>
+                    <button className="btn btn-success" autoFocus style={{ backgroundColor: '#41C76D' }}>
                       <img src={addTaskSvg} alt="add task" style={{ marginRight: '5px' }} /> Workplan 1 Added
                     </button>
                   )}

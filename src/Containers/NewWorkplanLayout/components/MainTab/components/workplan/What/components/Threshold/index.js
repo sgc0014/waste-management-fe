@@ -37,7 +37,7 @@ const ThresholdComponent = ({
   const [mode, setMode] = useState('list')
 
   return (
-    <Box >
+    <Box sx={{ overflowX: 'hidden' }} >
       {mode === 'list' ?
         <ThresholdList setMode={setMode} />
         :
