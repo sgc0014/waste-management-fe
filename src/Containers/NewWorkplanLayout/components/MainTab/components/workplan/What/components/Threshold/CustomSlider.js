@@ -1,14 +1,55 @@
-import * as React from 'react';
+import { KeyboardArrowDown, KeyboardArrowUp, Replay } from '@mui/icons-material';
+import { Typography, styled } from '@mui/material';
 import Box from '@mui/material/Box';
 import Slider from '@mui/material/Slider';
-import { Typography } from '@mui/material';
-import { KeyboardArrowDown, KeyboardArrowUp, Replay } from '@mui/icons-material';
+import * as React from 'react';
 
 function valuetext(value) {
   return `${value}°C`;
 }
 
-export default function CustomSlider({ hideMin = false, hideMax = false }) {
+const PrettoSlider = styled(Slider)({
+  color: '#222222',
+  height: '2px',
+  '& .MuiSlider-track': {
+    border: 'none',
+  },
+  '& .MuiSlider-thumb': {
+    height: 24,
+    width: 24,
+    backgroundColor: '#fff',
+    boxShadow: '0px 4px 4px 0px #00000040',
+    border: '1px solid #E9E9ED',
+    '&:focus, &:hover, &.Mui-active, &.Mui-focusVisible': {
+      boxShadow: '0px 4px 4px 0px #00000040',
+      border: '1px solid linear-gradient(180deg, #29ABE2 -19.39%, #2DA3E2 -7.78%, #3A8CE2 31.86%, #417FE2 69.48%, #447AE2 102.7%)',
+
+
+    },
+    '&:before': {
+      display: 'none',
+    },
+  },
+  '& .MuiSlider-valueLabel': {
+    lineHeight: 1.2,
+    fontSize: 12,
+    padding: 0,
+    width: 32,
+    height: 32,
+    borderRadius: '50% 50% 50% 0',
+    background: 'linear-gradient(180deg, #29ABE2 -19.39%, #2DA3E2 -7.78%, #3A8CE2 31.86%, #417FE2 69.48%, #447AE2 102.7%)',
+    transformOrigin: 'bottom left',
+    transform: 'translate(50%, -100%) rotate(-45deg) scale(0)',
+    '&:before': { display: 'none' },
+    '&.MuiSlider-valueLabelOpen': {
+      transform: 'translate(50%, -100%) rotate(-45deg) scale(1)',
+    },
+    '& > *': {
+      transform: 'rotate(45deg)',
+    },
+  },
+});
+export default function CustomSlider({ hideMin = false, hideMax = false, width }) {
   const [value, setValue] = React.useState([20, 37]);
 
   const handleChange = (event, newValue) => {
@@ -30,15 +71,13 @@ export default function CustomSlider({ hideMin = false, hideMax = false }) {
         </Box>
 
       </Box>}
-      <Box sx={{ width: 300 }}>
-        <Slider
-          getAriaLabel={() => 'Temperature range'}
+      <Box sx={{ width: width ? width : '320px' }}>
+
+        <PrettoSlider
           value={value}
           onChange={handleChange}
           valueLabelDisplay="auto"
           getAriaValueText={valuetext}
-          step={10}
-          marks
           min={0}
           max={100}
           size='small'

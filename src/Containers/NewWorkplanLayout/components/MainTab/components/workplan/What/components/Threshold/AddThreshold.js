@@ -1,156 +1,256 @@
-import { Button, Divider, Typography as MuiTypography, Typography, styled } from '@mui/material'
-import { Box } from '@mui/system'
-import { useState } from 'react'
-import fullSvg from '../../../../../../../../../assets/images/full.svg'
-import emptySvg from '../../../../../../../../../assets/images/empty.svg'
-import mustSvg from '../../../../../../../../../assets/images/must.svg'
-import offlineSvg from '../../../../../../../../../assets/images/offline.svg'
+import {
+  Button,
+  Divider,
+  Typography as MuiTypography,
+  TextField,
+  Typography,
+  styled,
+} from "@mui/material";
+import { Box } from "@mui/system";
+import { useState } from "react";
+import fullSvg from "../../../../../../../../../assets/images/full.svg";
+import emptySvg from "../../../../../../../../../assets/images/empty.svg";
+import mustSvg from "../../../../../../../../../assets/images/must.svg";
+import offlineSvg from "../../../../../../../../../assets/images/offline.svg";
 
-import { Edit } from '@mui/icons-material'
-import CustomSlider from './CustomSlider'
-import Rule from './Rule'
+import { Edit } from "@mui/icons-material";
+import successSvg from "../../../../../../../../../assets/images/success.svg";
+import greenSuccessSvg from "../../../../../../../../../assets/images/greenSuccess.svg";
+import errorSvg from "../../../../../../../../../assets/images/error.svg";
+import CustomSlider from "./CustomSlider";
+import Rule from "./Rule";
 const Typography1 = styled(MuiTypography, {
-  shouldForwardProp: prop => prop !== 'active'
+  shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
-  fontSize: '15px',
+  fontSize: "15px",
   fontWeight: 400,
-  lineHeight: '18px'
-}))
+  lineHeight: "18px",
+}));
 
 const Typography3 = styled(MuiTypography, {
-  shouldForwardProp: prop => prop !== 'active'
+  shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
-  fontSize: '16px',
+  fontSize: "16px",
   fontWeight: 500,
-  lineHeight: '18.72px',
-  color: active ? theme.palette.success.main : 'black'
-}))
+  lineHeight: "18.72px",
+  color: active ? theme.palette.success.main : "black",
+}));
+
+const StyledTextField = styled((props) => {
+  const { ...other } = props;
+  return <TextField {...other} />;
+})(({ theme }) => ({
+  size: "small",
+
+  maxWidth: "300px",
+  width: "max-content",
+  backgroundColor:"transparent",
+  border:'none',
+  outline:'none',
+
+
+  "& .css-1t8l2tu-MuiInputBase-input-MuiOutlinedInput-input": {
+    padding: "7px 10px",
+  },
+
+  "&:hover":{
+    border:'none',
+    outline:'none'
+  }
+}));
 const ThresholdAdd = ({
   handleReset,
   stateSelectedMeasure,
   setSelectedMeasure,
   selectedVechile,
   setSelectedVechile,
-  setMode
+  setMode,
 }) => {
-  const [active, setActive] = useState('Full')
+  const [active, setActive] = useState("Full");
+  const [nameMode, setNameMode] = useState("view");
 
+  const getColor =
+    active === "Full"
+      ? "#FC025F"
+      : active === "Empty"
+      ? "#FFBC51"
+      : active === "Must"
+      ? "#806CF8"
+      : active === "Offline"
+      ? "#7E8299"
+      : "#4784CC";
+  const getIcon =
+    active === "Full"
+      ? fullSvg
+      : active === "Empty"
+      ? emptySvg
+      : active === "Must"
+      ? mustSvg
+      : active === "Offline"
+      ? offlineSvg
+      : offlineSvg;
 
-  const getColor = active === 'Full' ? '#FC025F' : active === 'Empty' ? '#FFBC51' : active === 'Must' ? '#806CF8' : active === 'Offline' ? '#7E8299' : '#4784CC'
-  const getIcon = active === 'Full' ? fullSvg : active === 'Empty' ? emptySvg : active === 'Must' ? mustSvg : active === 'Offline' ? offlineSvg : offlineSvg
+  const [thresholdName, setThresholdName] = useState("");
+  const handleNameChange = ()=>{
+    if(thresholdName){
+      console.log('dd', thresholdName)
+    }
+  }
   return (
     <Box>
       <Box
-        display={'flex'}
-        alignItems={'center'}
-        justifyContent={'space-between'}
+        display={"flex"}
+        alignItems={"center"}
+        justifyContent={"space-between"}
       >
-        <Box display={'inline-flex'} alignItems={'center'} gap={'10px'}>
-          <Typography>{'<'}</Typography>
+        <Box display={"inline-flex"} alignItems={"center"} gap={"10px"}>
+          <Typography onClick={()=>setMode('list')} sx={{cursor:'pointer'}}>{"<"}</Typography>
 
-          <Box display={'inline-flex'} alignItems={'center'} gap={'5px'}>
-            <Typography fontSize={'15px'}>Set New Threshold</Typography>
-            <Edit fontSize='small' />
+          <Box display={"inline-flex"} alignItems={"center"} gap={"5px"}>
+            {nameMode === "view" ? (
+              <Typography fontSize={"15px"}>Set New Threshold</Typography>
+            ) : nameMode === "edit" ? (
+              <StyledTextField
+                placeholder="Set threshold name here"
+                value={thresholdName}
+                onChange={(e) => setThresholdName(e.target.value)}
+                sx={{
+                  "& fieldset": { border: 'none' },
+                }}
+                disableUnderline={false}
+  
+
+              />
+            ) : (
+              <Typography fontSize={"15px"} backgroundColor={"#E3E6E9"} padding={"5px 10px"} borderRadius={"7px"}>{thresholdName && thresholdName}</Typography>
+            )}
+
+            {nameMode === "view" || nameMode ==="saved" ? (
+              <Edit
+                fontSize="small"
+                onClick={() => setNameMode("edit")}
+                style={{ cursor: "pointer" }}
+              />
+            ) : (
+              <Box>
+                <img
+                  src={thresholdName ? greenSuccessSvg : successSvg}
+                  alt="success"
+                  style={{ cursor: "pointer" }}
+                  onClick={() => {
+                    setNameMode("saved") 
+                  handleNameChange()}}
+                />
+                <img src={errorSvg} alt="error" onClick={()=>setThresholdName('')} style={{ cursor: "pointer" }} />
+              </Box>
+            )}
           </Box>
         </Box>
         <Box>
-          <Typography fontSize={'12px'}>
+          <Typography fontSize={"12px"}>
             Last Updated : Monday 24 May 2023, 22:00
           </Typography>
         </Box>
       </Box>
 
-      <Box mt={'22px'}>
+      <Box mt={"22px"}>
         <Box
-          height={'58px'}
-          justifyContent={'center'}
-          display={'flex'}
-          alignItems={'center'}
+          height={"58px"}
+          justifyContent={"center"}
+          display={"flex"}
+          alignItems={"center"}
         >
           <Box>
             <TypeButton
               getColor={getColor}
               first={true}
-              onClick={() => setActive('Full')}
-              title={'Full'}
-              active={active === 'Full'}
+              onClick={() => setActive("Full")}
+              title={"Full"}
+              active={active === "Full"}
             />
           </Box>
 
           <Box>
             <TypeButton
               getColor={getColor}
-              onClick={() => setActive('Empty')}
-              title={'Empty'}
-              active={active === 'Empty'}
+              onClick={() => setActive("Empty")}
+              title={"Empty"}
+              active={active === "Empty"}
             />
           </Box>
           <Box>
             <TypeButton
               getColor={getColor}
-              onClick={() => setActive('Must')}
-              title={'Must'}
-              active={active === 'Must'}
+              onClick={() => setActive("Must")}
+              title={"Must"}
+              active={active === "Must"}
             />
           </Box>
           <Box>
             <TypeButton
               getColor={getColor}
-              onClick={() => setActive('Offline')}
-              title={'Offline'}
-              active={active === 'Offline'}
+              onClick={() => setActive("Offline")}
+              title={"Offline"}
+              active={active === "Offline"}
             />
           </Box>
           <Box>
             <TypeButton
               getColor={getColor}
               last={true}
-              onClick={() => setActive('Pickup')}
-              title={'Since Last Pickup'}
-              active={active === 'Pickup'}
+              onClick={() => setActive("Pickup")}
+              title={"Since Last Pickup"}
+              active={active === "Pickup"}
             />
           </Box>
-          {<Box ml={'25px'}>
-            <Box
-              display={'flex'}
-              alignItems={'center'}
-              justifyContent={'center'}
-              width={'58px'}
-              bgcolor={getColor}
-              height={'100%'}
-              padding={'15px 29px'}
-              borderRadius={'12px'}
-              opacity={active === 'Pickup' ? 0 : 1}
-
-            >
-              <img
-                style={{ objectFit: 'cover', width: '22px', height: '100%', opacity: active === 'Pickup' ? 0 : 1 }}
-                src={getIcon}
-                alt='full'
-              />
+          {
+            <Box ml={"25px"}>
+              <Box
+                display={"flex"}
+                alignItems={"center"}
+                justifyContent={"center"}
+                width={"58px"}
+                bgcolor={getColor}
+                height={"100%"}
+                padding={"15px 29px"}
+                borderRadius={"12px"}
+                opacity={active === "Pickup" ? 0 : 1}
+              >
+                <img
+                  style={{
+                    objectFit: "cover",
+                    width: "22px",
+                    height: "100%",
+                    opacity: active === "Pickup" ? 0 : 1,
+                  }}
+                  src={getIcon}
+                  alt="full"
+                />
+              </Box>
             </Box>
-          </Box>}
+          }
         </Box>
       </Box>
-      <Box p={'20px'}>
-        <Box mt={'14px'}>
-          <Typography fontSize={'12px'} sx={{ color: '#222222' }}>
+      <Box p={"20px"}>
+        <Box mt={"14px"}>
+          <Typography fontSize={"12px"} sx={{ color: "#222222" }}>
             Set a rule with container that is Full
           </Typography>
-
         </Box>
-        <Box mt={'21px'}>
-          <Typography fontSize={'13px'} fontWeight={500} sx={{ color: '#181C32' }}>
+        <Box mt={"21px"}>
+          <Typography
+            fontSize={"13px"}
+            fontWeight={500}
+            sx={{ color: "#181C32" }}
+          >
             Set Full Range (%)
           </Typography>
-          <Box mt={'22px'}>
-
+          <Box mt={"22px"}>
             <CustomSlider />
           </Box>
-
         </Box>
 
-        <Box mt={'21px'}>
+        <Box mt={"21px"}>
           <Divider />
           <Rule
             handleReset={handleReset}
@@ -159,22 +259,28 @@ const ThresholdAdd = ({
             selectedVechile={selectedVechile}
             setSelectedVechile={setSelectedVechile}
           />
-
-
         </Box>
       </Box>
-      <Box mt={'20px'} display={'flex'} alignItems={'center'} justifyContent={'space-between'}>
-        <Button onClick={() => setMode('list')}>
-          <Typography sx={{ color: '#000' }} fontWeight={500} fontSize={'15px'} >
-            {'<'} Back
+      <Box
+        mt={"20px"}
+        display={"flex"}
+        alignItems={"center"}
+        justifyContent={"space-between"}
+      >
+        <Button onClick={() => setMode("list")}>
+          <Typography sx={{ color: "#000" }} fontWeight={500} fontSize={"15px"}>
+            {"<"} Back
           </Typography>
-
         </Button>
-
+        <Button onClick={() => setMode("list")}>
+          <Typography sx={{ color: "#fff", backgroundColor:'#A1A5B7', padding:'8px 16px 8px 14px' , height:'40px', borderRadius:'40px'}}  fontSize={"15px"}>
+            Save Rule
+          </Typography>
+        </Button>
       </Box>
     </Box>
-  )
-}
+  );
+};
 
 export const TypeButton = ({
   active,
@@ -182,35 +288,35 @@ export const TypeButton = ({
   onClick,
   first = false,
   last = false,
-  getColor
+  getColor,
 }) => {
   return (
     <Box
       onClick={onClick}
-      border={active ? `1px solid ${getColor}` : '1px solid #00000024'}
-      boxShadow={active ? '0px 2px 8px 0px #00000080' : undefined}
+      border={active ? `1px solid ${getColor}` : "1px solid #00000024"}
+      boxShadow={active ? "0px 2px 8px 0px #00000080" : undefined}
       sx={{
         borderRadius: first
-          ? '12px 0px 0px 12px'
+          ? "12px 0px 0px 12px"
           : last
-            ? '0px 12px 12px 0px'
-            : undefined,
-        cursor: 'pointer'
+          ? "0px 12px 12px 0px"
+          : undefined,
+        cursor: "pointer",
       }}
-      padding={'19px 35px'}
+      padding={"19px 35px"}
       bgcolor={active ? getColor : undefined}
     >
       <Typography
         sx={{
-          color: active ? '#fff' : '#222222B2',
-          fontWeight: active ? '500' : '400',
-          fontSize: active ? '13px' : '14px'
+          color: active ? "#fff" : "#222222B2",
+          fontWeight: active ? "500" : "400",
+          fontSize: active ? "13px" : "14px",
         }}
       >
-        {title ?? 'Full'}
+        {title ?? "Full"}
       </Typography>
     </Box>
-  )
-}
+  );
+};
 
-export default ThresholdAdd
+export default ThresholdAdd;

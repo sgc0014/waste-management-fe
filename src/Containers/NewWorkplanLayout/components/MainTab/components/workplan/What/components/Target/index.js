@@ -5,8 +5,9 @@ import {
   Typography as MuiTypography,
   styled
 } from '@mui/material'
-import React from 'react'
+import React, { useState } from 'react'
 import CustomSlider from '../Threshold/CustomSlider'
+import SliderItem from '../SliderItem'
 
 const Typography3 = styled(MuiTypography, {
   shouldForwardProp: prop => prop !== 'active'
@@ -14,134 +15,40 @@ const Typography3 = styled(MuiTypography, {
   fontSize: '16px',
   fontWeight: 500,
   lineHeight: '18.72px',
-  color: active ? theme.palette.success.main : 'black'
+  color: active ? theme.palette.success.main : 'black',
+  whiteSpace: 'nowrap'
 }))
 function Target() {
+
+  const [activeTasks, setActiveTasks] = useState([])
+
+
+  const taskList = [
+    {
+      name: "Collected Containers (%)",
+      id: 'Containers',
+
+    },
+    {
+      name: "Collected Weight(Tn)",
+      id: 'Weight',
+
+    },
+    {
+      name: "Working Hours (Hr)",
+      id: 'Hours',
+
+    }
+  ]
   return (
     <Box pb={'30px'}>
-      <Box
-        width={'100%'}
-        display={'flex'}
-        alignItems={'center'}
-        justifyContent={'space-between'}
-        p={'16px 0'}
-        borderBottom={'1px solid #E2E2E2'}
-      >
-        <Box display={'flex'} alignItems={'center'} gap={'5px'}>
-          <Typography3>Collected Containers (%)</Typography3>
-          <Box
-            justifyContent={'space-between'}
-            width={'100%'}
-            display={'flex'}
-            gap={'4px'}
-            alignItems={'center'}
-          >
-            <IconButton
-              onClick={() => { }}
-              sx={{
-                border: '1px solid #5E5E5E',
-                width: '32px',
-                height: '32px'
-              }}
-            >
-              <Add />
-            </IconButton>
-            <IconButton
-              onClick={() => { }}
-              sx={{
-                border: '1px solid #5E5E5E',
-                width: '32px',
-                height: '32px'
-              }}
-            >
-              <Remove />
-            </IconButton>
-            <CustomSlider />
-          </Box>
-        </Box>
-      </Box>
-      <Box
-        width={'100%'}
-        display={'flex'}
-        alignItems={'center'}
-        justifyContent={'space-between'}
-        p={'16px 0'}
-        borderBottom={'1px solid #E2E2E2'}
-      >
-        <Box
-          display={'flex'}
-          width={'100%'}
-          justifyContent={'space-between'}
-          alignItems={'center'}
-          gap={'5px'}
-        >
-          <Typography3>Collected Weight(Tn)</Typography3>
-          <Box display={'flex'} gap={'4px'} alignItems={'center'}>
-            <IconButton
-              onClick={() => { }}
-              sx={{
-                border: '1px solid #5E5E5E',
-                width: '32px',
-                height: '32px'
-              }}
-            >
-              <Add />
-            </IconButton>
-            <IconButton
-              onClick={() => { }}
-              sx={{
-                border: '1px solid #5E5E5E',
-                width: '32px',
-                height: '32px'
-              }}
-            >
-              <Remove />
-            </IconButton>
-            <CustomSlider />
-          </Box>
-        </Box>
-      </Box>
-      <Box
-        width={'100%'}
-        display={'flex'}
-        alignItems={'center'}
-        justifyContent={'space-between'}
-        p={'16px 0'}
-        borderBottom={'1px solid #E2E2E2'}
-      >
-        <Box
-          width={'100%'}
-          display={'flex'}
-          justifyContent={'space-between'}
-          alignItems={'center'}
-          gap={'5px'}
-        >
-          <Typography3>Working Hours (Hr)</Typography3>
-          <Box display={'flex'} gap={'4px'} alignItems={'center'}>
-            <IconButton
-              onClick={() => { }}
-              sx={{
-                border: '1px solid #5E5E5E',
-                width: '32px',
-                height: '32px'
-              }}
-            >
-              <Add />
-            </IconButton>
-            <IconButton
-              onClick={() => { }}
-              sx={{
-                border: '1px solid #5E5E5E',
-                width: '32px',
-                height: '32px'
-              }}
-            >
-              <Remove />
-            </IconButton>
-            <CustomSlider />
-          </Box>
-        </Box>
-      </Box>
+      {taskList.map(data => (
+        <SliderItem key={data?.id} data={data} active={activeTasks.includes(data?.id)} handleAdd={(data) => setActiveTasks(prev => [...prev, data?.id])} handleRemove={(data) => setActiveTasks(prev => prev.filter(el => el !== data?.id))} />
+
+      ))}
+
+
+
     </Box>
   )
 }
