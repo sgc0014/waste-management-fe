@@ -37,6 +37,22 @@ const StyledBox = styled((props) => {
   gap: "10px",
   cursor: "pointer",
 }));
+const StyledTextField = styled((props) => {
+  const { ...other } = props;
+  return <TextField {...other} />;
+})(({ theme }) => ({
+  disableUnderline: false,
+  border: "1px solid grey",
+  borderRadius: "7px",
+  "& label": {
+    left: "unset",
+    top: ".7rem",
+    transformOrigin: "left",
+    fontSize: ".8rem",
+  },
+
+  "& fieldset": { border: "none", outline: "none" },
+}));
 
 const Typography3 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -408,14 +424,16 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
                 flexDirection: "column",
                 gap: "13px",
                 alignItems: "flex-start",
+                margin: "2rem 0",
               }}
             >
-              <Box sx={{ display: "flex", alignItems: "center", gap: "7px" }}>
+              <Box sx={{ display: "flex", alignItems: "center", gap: "18px" }}>
                 <Typography
                   sx={{
                     fontSize: "16px",
                     fontWeight: "medium",
                     fontFamily: "Roboto",
+                    whiteSpace: "noWrap",
                   }}
                 >
                   Start Point
@@ -423,8 +441,7 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
                 <Box
                   sx={{ display: "flex", alignItems: "center", gap: "10px" }}
                 >
-                  <TextField
-                    id="filled-required"
+                  <StyledTextField
                     label="Address"
                     defaultValue="Address Here"
                     InputProps={{
@@ -434,27 +451,87 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
                         </InputAdornment>
                       ),
                     }}
+                  />
+                  <Typography sx={{ whiteSpace: "noWrap" }}> -or- </Typography>
+                  <StyledTextField
+                    id="filled-required"
+                    label="Latitude"
+                    defaultValue="00.00000"
+                    InputProps={{}}
+               
+                  />
+                  <StyledTextField
+                    id="filled-required"
+                    label="Latitude"
+                    defaultValue="00.00000"
+                    InputProps={{}}
+                    disableUnderline={false}
                     sx={{
+                      border: "1px solid grey",
+                      borderRadius: "7px",
                       "& label": {
                         left: "unset",
-                        right: "1.75rem",
-                        transformOrigin: "right",
-                        fontSize: "0.8rem",
+                        top: ".7rem",
+                        transformOrigin: "left",
+                        fontSize: ".8rem",
                       },
+
+                      "& fieldset": { border: "none", outline: "none" },
                     }}
                   />
-                  -or-
-                  <TextField
-                    id="filled-required"
-                    label="Latitude"
-                    defaultValue="00.00000"
-                    InputProps={{}}
+                </Box>
+              </Box>
+              <Box sx={{ display: "flex", alignItems: "center", gap: "18px" }}>
+                <Typography
+                  sx={{
+                    fontSize: "16px",
+                    fontWeight: "medium",
+                    fontFamily: "Roboto",
+                    whiteSpace: "noWrap",
+                  }}
+                >
+                  Start Point
+                </Typography>
+                <Box
+                  sx={{ display: "flex", alignItems: "center", gap: "10px" }}
+                >
+                  <StyledTextField
+                    label="Address"
+                    defaultValue="Address Here"
+                    InputProps={{
+                      endAdornment: (
+                        <InputAdornment position="start">
+                          <img src={locationSvg} alt="location" />
+                        </InputAdornment>
+                      ),
+                    }}
                   />
-                  <TextField
+                  <Typography sx={{ whiteSpace: "noWrap" }}> -or- </Typography>
+                  <StyledTextField
                     id="filled-required"
                     label="Latitude"
                     defaultValue="00.00000"
                     InputProps={{}}
+               
+                  />
+                  <StyledTextField
+                    id="filled-required"
+                    label="Latitude"
+                    defaultValue="00.00000"
+                    InputProps={{}}
+                    disableUnderline={false}
+                    sx={{
+                      border: "1px solid grey",
+                      borderRadius: "7px",
+                      "& label": {
+                        left: "unset",
+                        top: ".7rem",
+                        transformOrigin: "left",
+                        fontSize: ".8rem",
+                      },
+
+                      "& fieldset": { border: "none", outline: "none" },
+                    }}
                   />
                 </Box>
               </Box>
