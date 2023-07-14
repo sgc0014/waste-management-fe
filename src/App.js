@@ -7,6 +7,7 @@ import { PersistGate } from "redux-persist/integration/react";
 import { persistStore } from "redux-persist";
 import { ThemeProvider } from "@mui/system";
 import { appTheme } from "./styles/theme";
+import CssBaseline from '@mui/material/CssBaseline';
 
 import useWebSocket from 'react-use-websocket';
 
@@ -30,6 +31,7 @@ function App() {
       <Provider store={store}>
         <PersistGate persistor={persistor} loading={<>Loading...</>}>
           <ThemeProvider theme={appTheme}>
+            <CssBaseline />
             <RoutesWrapper />
           </ThemeProvider>
         </PersistGate>

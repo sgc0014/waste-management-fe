@@ -133,8 +133,7 @@ function Where({
         )}
 
         <Wrapper
-          placement="bottom-end"
-          transformOrigin="left-bottom"
+          placement="bottom-start"
           expand={expand}
           activeTab={activeTab}
           anchorRef={anchorRef}

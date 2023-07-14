@@ -79,7 +79,7 @@ const ThresholdList = ({ handleReset, setMode }) => {
             justifyContent={"space-between"}
             p={"16px 0"}
             borderBottom={"1px solid #E2E2E2"}
-            // onClick={() => setMode("view")}
+          // onClick={() => setMode("view")}
           >
             <ClickAwayListener onClickAway={handleClose}>
               <Box display={"flex"} alignItems={"center"} gap={"5px"}>
@@ -96,7 +96,7 @@ const ThresholdList = ({ handleReset, setMode }) => {
             </ClickAwayListener>
             <Box display={"flex"} gap={"4px"}>
               <IconButton
-                onClick={() => {}}
+                onClick={() => { }}
                 sx={{
                   border: "1px solid #5E5E5E",
                   width: "32px",
@@ -106,7 +106,7 @@ const ThresholdList = ({ handleReset, setMode }) => {
                 <Add />
               </IconButton>
               <IconButton
-                onClick={() => {}}
+                onClick={() => { }}
                 sx={{
                   border: "1px solid #5E5E5E",
                   width: "32px",
@@ -124,55 +124,55 @@ const ThresholdList = ({ handleReset, setMode }) => {
       {/* Popper */}
 
       <Popper
-            id={id}
-            open={open}
-            anchorEl={anchorEl}
-            transition
-            placement="right"
-            style={{
-              zIndex: "1800",
-              marginLeft: "1rem",
-            }}
-          >
-            {({ TransitionProps }) => (
-              <Fade {...TransitionProps} timeout={350}>
-                <Box
-                  sx={{
-                    p: 3,
-                    bgcolor: "background.paper",
-                    boxShadow: "0px 0px 20px 10px rgba(0, 0, 0, 0.05)",
-                    borderRadius: "10px",
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "flex-start",
-                    gap: "1.3rem",
-                    width: "170px",
-                  }}
-                >
-                  <StyledBox>
-                    {" "}
-                    <img src={refreshSvg} alt="icon" />{" "}
-                    <Typography>Duplicate</Typography>
-                  </StyledBox>
-                  <StyledBox>
-                    {" "}
-                    <img src={eyeOutlineSvg} alt="icon" />{" "}
-                    <Typography>View</Typography>
-                  </StyledBox>
-                  <StyledBox>
-                    {" "}
-                    <img src={pencilSvg} alt="icon" />{" "}
-                    <Typography>Edit</Typography>
-                  </StyledBox>
-                  <StyledBox>
-                    {" "}
-                    <img src={deleteSvg} alt="icon" />{" "}
-                    <Typography>Delete</Typography>
-                  </StyledBox>
-                </Box>
-              </Fade>
-            )}
-          </Popper>
+        id={id}
+        open={open}
+        anchorEl={anchorEl}
+        transition
+        placement="right"
+        style={{
+          zIndex: "1800",
+          marginLeft: "1rem",
+        }}
+      >
+        {({ TransitionProps }) => (
+          <Fade {...TransitionProps} timeout={350}>
+            <Box
+              sx={{
+                p: 3,
+                bgcolor: "background.paper",
+                boxShadow: "0px 0px 20px 10px rgba(0, 0, 0, 0.05)",
+                borderRadius: "10px",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "flex-start",
+                gap: "1.3rem",
+                width: "170px",
+              }}
+            >
+              <StyledBox>
+                {" "}
+                <img src={refreshSvg} alt="icon" />{" "}
+                <Typography fontSize={'14px'}>Duplicate</Typography>
+              </StyledBox>
+              <StyledBox>
+                {" "}
+                <img src={eyeOutlineSvg} alt="icon" />{" "}
+                <Typography fontSize={'14px'}>View</Typography>
+              </StyledBox>
+              <StyledBox>
+                {" "}
+                <img src={pencilSvg} alt="icon" />{" "}
+                <Typography fontSize={'14px'}>Edit</Typography>
+              </StyledBox>
+              <StyledBox>
+                {" "}
+                <img src={deleteSvg} alt="icon" />{" "}
+                <Typography fontSize={'14px'}>Delete</Typography>
+              </StyledBox>
+            </Box>
+          </Fade>
+        )}
+      </Popper>
 
       {/* <ResetButton handleReset={handleReset} /> */}
     </Box>
