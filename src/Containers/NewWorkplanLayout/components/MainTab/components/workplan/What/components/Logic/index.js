@@ -7,6 +7,7 @@ import { Add, MoreVert, Remove } from '@mui/icons-material'
 import CustomSlider from '../Threshold/CustomSlider'
 import { ListItem } from '../ListItem'
 import { useDrop, useDrag } from 'react-dnd'
+import SliderItem from '../SliderItem'
 
 
 const Typography3 = styled(MuiTypography, {
@@ -35,6 +36,9 @@ const Logic = ({
 }) => {
   const [enableTab, setEnableTab] = useState(null);
 
+  const [activeTasks, setActiveTasks] = useState([])
+
+
 
   const handleSetTab = (value) => {
     setEnableTab(value);
@@ -48,6 +52,19 @@ const Logic = ({
 
   }
 
+  const taskList = [
+    {
+      name: "Time (Hr)",
+      id: 'Time',
+
+    },
+    {
+      name: "Truck Weight(Tn)",
+      id: 'Weight',
+
+    },
+
+  ]
 
   return (
 
@@ -78,96 +95,13 @@ const Logic = ({
           disableMainTab={true}
           customValue={true}
         >
-          <Box
-            width={'100%'}
-            display={'flex'}
-            alignItems={'center'}
-            justifyContent={'space-between'}
-            p={'16px 0'}
-            borderBottom={'1px solid #E2E2E2'}
-          >
-            <Box
-              display={'flex'} alignItems={'center'} gap={'5px'}>
-              <Typography3>Time (Hr)</Typography3>
-              <Box
-                justifyContent={'space-between'}
-                width={'100%'}
-                display={'flex'}
-                gap={'4px'}
-                alignItems={'center'}
-              >
-                <Box
-                  width={'100%'}
-                  display={'flex'}
-                  gap={'4px'}
-                  alignItems={'center'}
-                >
-                  <IconButton
-                    onClick={() => { }}
-                    sx={{
-                      border: '1px solid #5E5E5E',
-                      width: '32px',
-                      height: '32px'
-                    }}
-                  >
-                    <Add />
-                  </IconButton>
-                  <IconButton
-                    onClick={() => { }}
-                    sx={{
-                      border: '1px solid #5E5E5E',
-                      width: '32px',
-                      height: '32px'
-                    }}
-                  >
-                    <Remove />
-                  </IconButton>
-                </Box>
-                <CustomSlider hideMin />
-              </Box>
-            </Box>
-          </Box>
-          <Box
-            width={'100%'}
-            display={'flex'}
-            alignItems={'center'}
-            justifyContent={'space-between'}
-            p={'16px 0'}
-            borderBottom={'1px solid #E2E2E2'}
-          >
-            <Box display={'flex'} alignItems={'center'} gap={'5px'}>
-              <Typography3>Truck Weight(Tn)</Typography3>
-              <Box
-                justifyContent={'space-between'}
-                width={'100%'}
-                display={'flex'}
-                gap={'4px'}
-                alignItems={'center'}
-              >
-                <IconButton
-                  onClick={() => { }}
-                  sx={{
-                    border: '1px solid #5E5E5E',
-                    width: '32px',
-                    height: '32px'
-                  }}
-                >
-                  <Add />
-                </IconButton>
-                <IconButton
-                  onClick={() => { }}
-                  sx={{
-                    border: '1px solid #5E5E5E',
-                    width: '32px',
-                    height: '32px'
-                  }}
-                >
-                  <Remove />
-                </IconButton>
-                <CustomSlider hideMin />
-              </Box>
-            </Box>
-          </Box>
+
+          {taskList.map(data => (
+            <SliderItem key={data?.id} data={data} active={activeTasks.includes(data?.id)} handleAdd={(data) => setActiveTasks(prev => [...prev, data?.id])} handleRemove={(data) => setActiveTasks(prev => prev.filter(el => el !== data?.id))} />
+
+          ))}
+
+
         </CollapseList>
         <Priority enableTab={enableTab} handleSetTab={handleSetTab} />
         <ManagedRoute enableTab={enableTab} handleSetTab={handleSetTab} />
@@ -216,6 +150,23 @@ export const Priority = ({
     [dustbins],
   )
 
+  const [activeTasks, setActiveTasks] = useState([])
+
+
+  const taskList = [
+    {
+      name: "Above %",
+      id: 'above',
+
+    },
+    {
+      name: "Above KG/Ton",
+      id: 'kg',
+
+    },
+
+  ]
+
   return (
     <Box >
       <CollapseList
@@ -263,89 +214,11 @@ export const Priority = ({
           <Typography3>Container Fullness</Typography3>
         </Box>
         <Divider />
-        <Box
-          width={'100%'}
-          display={'flex'}
-          alignItems={'center'}
-          justifyContent={'space-between'}
-          p={'16px 0'}
-          borderBottom={'1px solid #E2E2E2'}
-        >
-          <Box display={'flex'} alignItems={'center'} gap={'5px'}>
-            <Typography3>Above %</Typography3>
-            <Box
-              justifyContent={'space-between'}
-              width={'100%'}
-              display={'flex'}
-              gap={'4px'}
-              alignItems={'center'}
-              ml={'100px'}
-            >
-              <IconButton
-                onClick={() => { }}
-                sx={{
-                  border: '1px solid #5E5E5E',
-                  width: '32px',
-                  height: '32px'
-                }}
-              >
-                <Add />
-              </IconButton>
-              <IconButton
-                onClick={() => { }}
-                sx={{
-                  border: '1px solid #5E5E5E',
-                  width: '32px',
-                  height: '32px'
-                }}
-              >
-                <Remove />
-              </IconButton>
-            </Box>
-          </Box>
-        </Box>
-        <Divider />
-        <Box
-          width={'100%'}
-          display={'flex'}
-          alignItems={'center'}
-          justifyContent={'space-between'}
-          p={'16px 0'}
-          borderBottom={'1px solid #E2E2E2'}
-        >
-          <Box display={'flex'} alignItems={'center'} gap={'5px'}>
-            <Typography3>Above KG/Ton</Typography3>
-            <Box
-              justifyContent={'space-between'}
-              width={'100%'}
-              display={'flex'}
-              gap={'4px'}
-              alignItems={'center'}
-              ml={'54px'}
-            >
-              <IconButton
-                onClick={() => { }}
-                sx={{
-                  border: '1px solid #5E5E5E',
-                  width: '32px',
-                  height: '32px'
-                }}
-              >
-                <Add />
-              </IconButton>
-              <IconButton
-                onClick={() => { }}
-                sx={{
-                  border: '1px solid #5E5E5E',
-                  width: '32px',
-                  height: '32px'
-                }}
-              >
-                <Remove />
-              </IconButton>
-            </Box>
-          </Box>
-        </Box>
+        {taskList.map(data => (
+          <SliderItem key={data?.id} data={data} active={activeTasks.includes(data?.id)} handleAdd={(data) => setActiveTasks(prev => [...prev, data?.id])} handleRemove={(data) => setActiveTasks(prev => prev.filter(el => el !== data?.id))} />
+
+        ))}
+
         <Divider />
 
       </CollapseList>

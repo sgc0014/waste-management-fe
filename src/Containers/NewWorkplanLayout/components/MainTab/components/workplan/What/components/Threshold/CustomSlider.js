@@ -49,7 +49,7 @@ const PrettoSlider = styled(Slider)({
     },
   },
 });
-export default function CustomSlider({ hideMin = false, hideMax = false }) {
+export default function CustomSlider({ hideMin = false, hideMax = false, width }) {
   const [value, setValue] = React.useState([20, 37]);
 
   const handleChange = (event, newValue) => {
@@ -71,7 +71,7 @@ export default function CustomSlider({ hideMin = false, hideMax = false }) {
         </Box>
 
       </Box>}
-      <Box sx={{ width: 320 }}>
+      <Box sx={{ width: width ? width : '320px' }}>
 
         <PrettoSlider
           value={value}
