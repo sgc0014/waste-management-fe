@@ -1,490 +1,605 @@
-import { Box } from '@mui/system'
-import { useCallback, useState } from 'react'
+import { Box } from "@mui/system";
+import { useCallback, useState } from "react";
+import React from "react";
 
-import { Divider, IconButton, Typography as MuiTypography, Typography, styled } from '@mui/material'
-import CollapseList from './CollapseList'
-import { Add, MoreVert, Remove } from '@mui/icons-material'
-import CustomSlider from '../Threshold/CustomSlider'
-import { ListItem } from '../ListItem'
-import { useDrop, useDrag } from 'react-dnd'
-import SliderItem from '../SliderItem'
+import {
+  ClickAwayListener,
+  Divider,
+  IconButton,
+  Typography as MuiTypography,
+  Typography,
+  styled,
+} from "@mui/material";
+import Popper from "@mui/material/Popper";
+import Fade from "@mui/material/Fade";
+import CollapseList from "./CollapseList";
+import { Add, MoreVert, Remove } from "@mui/icons-material";
+import CustomSlider from "../Threshold/CustomSlider";
+import { ListItem } from "../ListItem";
+import { useDrop, useDrag } from "react-dnd";
+import SliderItem from "../SliderItem";
+import dotsSvg from "../../../../../../../../../assets/images/dots-vertical.svg";
+import mapMarkerSvg from "../../../../../../../../../assets/images/map-marker-path.svg";
+import refreshSvg from "../../../../../../../../../assets/images/refresh.svg";
+import pencilSvg from "../../../../../../../../../assets/images/pencil-outline.svg";
+import deleteSvg from "../../../../../../../../../assets/images/delete-outline.svg";
+import eyeOutlineSvg from "../../../../../../../../../assets/images/eye-outline.svg";
 
+const StyledBox = styled((props) => {
+  const { ...other } = props;
+  return <Box {...other} />;
+})(({ theme }) => ({
+  display: "flex",
+  alignItems: "center",
+  gap: "10px",
+  cursor: "pointer",
+}));
 
 const Typography3 = styled(MuiTypography, {
-  shouldForwardProp: prop => prop !== 'active'
+  shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
-  fontSize: '16px',
+  fontSize: "16px",
   fontWeight: 500,
-  lineHeight: '18.72px',
-  color: active ? theme.palette.success.main : 'black',
-  whiteSpace: 'nowrap'
-}))
+  lineHeight: "18.72px",
+  color: active ? theme.palette.success.main : "black",
+  whiteSpace: "nowrap",
+}));
 const Typography4 = styled(MuiTypography, {
-  shouldForwardProp: prop => prop !== 'active'
+  shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
-  fontSize: '13px',
+  fontSize: "13px",
   fontWeight: 400,
-  lineHeight: '18.72px',
-  color: active ? theme.palette.success.main : 'black'
-}))
+  lineHeight: "18.72px",
+  color: active ? theme.palette.success.main : "black",
+}));
 const Logic = ({
   handleReset,
   value,
   handleToggle,
   stateGroupBy,
-  setStateGroupBy
+  setStateGroupBy,
 }) => {
   const [enableTab, setEnableTab] = useState(null);
 
-  const [activeTasks, setActiveTasks] = useState([])
-
-
+  const [activeTasks, setActiveTasks] = useState([]);
 
   const handleSetTab = (value) => {
     setEnableTab(value);
   };
 
-
-  const handleAdd = value => {
-
-  }
-  const handleRemove = value => {
-
-  }
+  const handleAdd = (value) => {};
+  const handleRemove = (value) => {};
 
   const taskList = [
     {
       name: "Time (Hr)",
-      id: 'Time',
-
+      id: "Time",
     },
     {
       name: "Truck Weight(Tn)",
-      id: 'Weight',
-
+      id: "Weight",
     },
-
-  ]
+  ];
 
   return (
-
-    <Box pr={'12px'}>
-      <Box display={'flex'} flexDirection={'column'}>
-        {enableTab === null && <ListItem handleAdd={handleAdd} handleRemove={handleRemove} label={'Fastest Route'} name={'Best Route'} value={true} />
-        }
+    <Box pr={"12px"}>
+      <Box display={"flex"} flexDirection={"column"}>
+        {enableTab === null && (
+          <ListItem
+            handleAdd={handleAdd}
+            handleRemove={handleRemove}
+            label={"Fastest Route"}
+            name={"Best Route"}
+            value={true}
+          />
+        )}
         <CollapseList
           displaySelectedValue
           selectedData={[]}
-          handleAddData={(data) => {
-
-          }
-          }
-          handleRemoveData={(data) => {
-
-          }
-          }
+          handleAddData={(data) => {}}
+          handleRemoveData={(data) => {}}
           enableTab={enableTab}
           handleReset={handleReset}
-          title={'Limitation'}
+          title={"Limitation"}
           handleSetTab={handleSetTab}
-          activeTab={'Limitation'}
-          handleAddParentData={() => { }}
-          handleRemoveParentData={() => { }}
+          activeTab={"Limitation"}
+          handleAddParentData={() => {}}
+          handleRemoveParentData={() => {}}
           parentSelected={true}
           showSelected={true}
           disableMainTab={true}
           customValue={true}
         >
-
-          {taskList.map(data => (
-            <SliderItem key={data?.id} data={data} active={activeTasks.includes(data?.id)} handleAdd={(data) => setActiveTasks(prev => [...prev, data?.id])} handleRemove={(data) => setActiveTasks(prev => prev.filter(el => el !== data?.id))} />
-
+          {taskList.map((data) => (
+            <SliderItem
+              key={data?.id}
+              data={data}
+              active={activeTasks.includes(data?.id)}
+              handleAdd={(data) =>
+                setActiveTasks((prev) => [...prev, data?.id])
+              }
+              handleRemove={(data) =>
+                setActiveTasks((prev) => prev.filter((el) => el !== data?.id))
+              }
+            />
           ))}
-
-
         </CollapseList>
         <Priority enableTab={enableTab} handleSetTab={handleSetTab} />
         <ManagedRoute enableTab={enableTab} handleSetTab={handleSetTab} />
       </Box>
     </Box>
-  )
-}
+  );
+};
 
-export const Priority = ({
-  enableTab,
-  handleReset,
-  handleSetTab,
-}) => {
-
+export const Priority = ({ enableTab, handleReset, handleSetTab }) => {
   const [dustbins, setDustbins] = useState([
-    { accepts: ['Box'], lastDroppedItem: null, name: 'High Priority', color: '#E25842' },
-    { accepts: ['Box'], lastDroppedItem: null, name: 'Medium Priority', color: '#F8AA40' },
-    { accepts: ['Box'], lastDroppedItem: null, name: 'Moderate Priority', color: '#EFD500' },
-    { accepts: ['Box'], lastDroppedItem: null, name: 'Low Priority', color: '#6CBD48' },
-
-  ])
+    {
+      accepts: ["Box"],
+      lastDroppedItem: null,
+      name: "High Priority",
+      color: "#E25842",
+    },
+    {
+      accepts: ["Box"],
+      lastDroppedItem: null,
+      name: "Medium Priority",
+      color: "#F8AA40",
+    },
+    {
+      accepts: ["Box"],
+      lastDroppedItem: null,
+      name: "Moderate Priority",
+      color: "#EFD500",
+    },
+    {
+      accepts: ["Box"],
+      lastDroppedItem: null,
+      name: "Low Priority",
+      color: "#6CBD48",
+    },
+  ]);
 
   const [boxes] = useState([
-    { name: 'Full', type: 'Box' },
-    { name: 'Must', type: 'Box' },
-    { name: 'Offline', type: 'Box' },
-    { name: 'Last', type: 'Box' },
-  ])
+    { name: "Full", type: "Box" },
+    { name: "Must", type: "Box" },
+    { name: "Offline", type: "Box" },
+    { name: "Last", type: "Box" },
+  ]);
 
   const handleDrop = useCallback(
     (parentName, item) => {
-      console.log(item, parentName)
+      console.log(item, parentName);
       setDustbins(
         dustbins.map((data, i) => {
           if (parentName === data?.name) {
-
-            return { ...data, lastDroppedItem: item }
+            return { ...data, lastDroppedItem: item };
           }
-          if (data?.lastDroppedItem && data?.lastDroppedItem?.name === item?.name) {
-            return { ...data, lastDroppedItem: null }
+          if (
+            data?.lastDroppedItem &&
+            data?.lastDroppedItem?.name === item?.name
+          ) {
+            return { ...data, lastDroppedItem: null };
           }
-          return { ...data }
+          return { ...data };
         })
-      )
+      );
     },
-    [dustbins],
-  )
+    [dustbins]
+  );
 
-  const [activeTasks, setActiveTasks] = useState([])
-
+  const [activeTasks, setActiveTasks] = useState([]);
 
   const taskList = [
     {
       name: "Above %",
-      id: 'above',
-
+      id: "above",
     },
     {
       name: "Above KG/Ton",
-      id: 'kg',
-
+      id: "kg",
     },
-
-  ]
+  ];
 
   return (
-    <Box >
+    <Box>
       <CollapseList
         displaySelectedValue
         selectedData={[]}
-        handleAddData={(data) => {
-
-        }
-        }
-        handleRemoveData={(data) => {
-
-        }
-        }
+        handleAddData={(data) => {}}
+        handleRemoveData={(data) => {}}
         enableTab={enableTab}
         handleReset={handleReset}
-        title={'Collection Reason'}
+        title={"Collection Reason"}
         handleSetTab={handleSetTab}
-        activeTab={'Collection Reason'}
-        handleAddParentData={() => { }}
-        handleRemoveParentData={() => { }}
+        activeTab={"Collection Reason"}
+        handleAddParentData={() => {}}
+        handleRemoveParentData={() => {}}
         parentSelected={true}
         showSelected={true}
         disableMainTab={true}
         customValue={true}
       >
-        <Box display={'flex'} gap={'11px'} alignItems={'center'} >
+        <Box display={"flex"} gap={"11px"} alignItems={"center"}>
           {dustbins.map((el, i) => (
-            <Droppable key={el?.name} lastDroppedItem={el?.lastDroppedItem} color={el?.color} name={el?.name} onDrop={(name) => {
-              handleDrop(el?.name, name)
-            }} />
+            <Droppable
+              key={el?.name}
+              lastDroppedItem={el?.lastDroppedItem}
+              color={el?.color}
+              name={el?.name}
+              onDrop={(name) => {
+                handleDrop(el?.name, name);
+              }}
+            />
           ))}
-
-
         </Box>
-        {console.log('dustbins.map(d => d.lastDroppedItem)', dustbins.map(d => d.lastDroppedItem))}
-        <Box mt={'20px'} display={'flex'} gap={'11px'} alignItems={'center'} >
-          {boxes.filter(el => !dustbins.map(d => d?.lastDroppedItem?.name).includes(el?.name)).map(el => (
-            <Draggable key={el?.name} name={el?.name} />
-          ))}
-
-
-
+        {console.log(
+          "dustbins.map(d => d.lastDroppedItem)",
+          dustbins.map((d) => d.lastDroppedItem)
+        )}
+        <Box mt={"20px"} display={"flex"} gap={"11px"} alignItems={"center"}>
+          {boxes
+            .filter(
+              (el) =>
+                !dustbins
+                  .map((d) => d?.lastDroppedItem?.name)
+                  .includes(el?.name)
+            )
+            .map((el) => (
+              <Draggable key={el?.name} name={el?.name} />
+            ))}
         </Box>
-        <Box pb={'11px'} mt={'30px'}>
+        <Box pb={"11px"} mt={"30px"}>
           <Typography3>Container Fullness</Typography3>
         </Box>
         <Divider />
-        {taskList.map(data => (
-          <SliderItem key={data?.id} data={data} active={activeTasks.includes(data?.id)} handleAdd={(data) => setActiveTasks(prev => [...prev, data?.id])} handleRemove={(data) => setActiveTasks(prev => prev.filter(el => el !== data?.id))} />
-
+        {taskList.map((data) => (
+          <SliderItem
+            key={data?.id}
+            data={data}
+            active={activeTasks.includes(data?.id)}
+            handleAdd={(data) => setActiveTasks((prev) => [...prev, data?.id])}
+            handleRemove={(data) =>
+              setActiveTasks((prev) => prev.filter((el) => el !== data?.id))
+            }
+          />
         ))}
 
         <Divider />
-
       </CollapseList>
-
-
     </Box>
-
-  )
-}
+  );
+};
 
 //if there is color that means it is already a dropped item in a feild
 export const Draggable = ({ name, key, color = null }) => {
   const [{ isDragging }, drag] = useDrag(() => ({
-    type: 'Box',
+    type: "Box",
     item: { name },
     end: (item, monitor) => {
-      const dropResult = monitor.getDropResult()
-
+      const dropResult = monitor.getDropResult();
     },
     collect: (monitor) => ({
       isDragging: monitor.isDragging(),
       handlerId: monitor.getHandlerId(),
     }),
-  }))
+  }));
   return (
-    <Box key={key} textAlign={'center'} display={'flex'} flexDirection={'column'}>
-
-      <Box ref={drag} bgcolor={color ? color : undefined} width={color ? '150px' : '160px'} height={color ? '43px' : '51px'} border={color ? `1px solid ${color}` : '1px solid #0F91D2B2'} borderRadius={'10px'}>
-        <Box display={'flex'} alignItems={'center'} height={'100%'} >
-          <MoreVert sx={{ fill: color ? '#fff' : '#0F91D2' }} />
-          <Typography fontSize={'10px'} sx={{ color: color ? '#fff' : '#0F91D2', flex: 1 }} >{name}</Typography>
+    <Box
+      key={key}
+      textAlign={"center"}
+      display={"flex"}
+      flexDirection={"column"}
+    >
+      <Box
+        ref={drag}
+        bgcolor={color ? color : undefined}
+        width={color ? "150px" : "160px"}
+        height={color ? "43px" : "51px"}
+        border={color ? `1px solid ${color}` : "1px solid #0F91D2B2"}
+        borderRadius={"10px"}
+      >
+        <Box display={"flex"} alignItems={"center"} height={"100%"}>
+          <MoreVert sx={{ fill: color ? "#fff" : "#0F91D2" }} />
+          <Typography
+            fontSize={"10px"}
+            sx={{ color: color ? "#fff" : "#0F91D2", flex: 1 }}
+          >
+            {name}
+          </Typography>
         </Box>
-
       </Box>
     </Box>
-  )
-}
+  );
+};
 
 export const Droppable = ({ name, onDrop, lastDroppedItem, color, key }) => {
   const [{ isOver, canDrop }, drop] = useDrop({
-    accept: 'Box',
+    accept: "Box",
     drop: onDrop,
     collect: (monitor) => ({
       isOver: monitor.isOver(),
       canDrop: monitor.canDrop(),
     }),
-  })
+  });
 
-
-
-  console.log("lastDroppedItem", lastDroppedItem)
+  console.log("lastDroppedItem", lastDroppedItem);
 
   return (
-    <Box key={key} ref={drop} textAlign={'center'} display={'flex'} flexDirection={'column'}>
-
-      <Box display={'flex'} justifyContent={'center'} alignItems={'center'} width={'160px'} height={'51px'} border={'1px dotted #CECCDBB2'} borderRadius={'10px'}>
-        {
-          lastDroppedItem ?
-            <Draggable key={lastDroppedItem?.name} name={lastDroppedItem?.name} color={color} />
-            :
-            ''
-        }
+    <Box
+      key={key}
+      ref={drop}
+      textAlign={"center"}
+      display={"flex"}
+      flexDirection={"column"}
+    >
+      <Box
+        display={"flex"}
+        justifyContent={"center"}
+        alignItems={"center"}
+        width={"160px"}
+        height={"51px"}
+        border={"1px dotted #CECCDBB2"}
+        borderRadius={"10px"}
+      >
+        {lastDroppedItem ? (
+          <Draggable
+            key={lastDroppedItem?.name}
+            name={lastDroppedItem?.name}
+            color={color}
+          />
+        ) : (
+          ""
+        )}
       </Box>
-      <Typography sx={{ color: '#CECCDBB2', }} >{name}</Typography>
-    </Box >
-  )
-}
-export const ManagedRoute = ({
-  enableTab,
-  handleReset,
-  handleSetTab,
-}) => {
+      <Typography sx={{ color: "#CECCDBB2" }}>{name}</Typography>
+    </Box>
+  );
+};
+export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
+  const [open, setOpen] = React.useState(false);
+  const [anchorEl, setAnchorEl] = React.useState(null);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+    setOpen((previousOpen) => !previousOpen);
+  };
+
+  const canBeOpen = open && Boolean(anchorEl);
+  const id = canBeOpen ? "transition-popper" : undefined;
+  const handleClose = () => {
+    setOpen(false);
+  };
   return (
-    <Box pb={'50px'}>
+    <Box pb={"50px"}>
       <CollapseList
         displaySelectedValue
         selectedData={[]}
-        handleAddData={(data) => {
-
-        }
-        }
-        handleRemoveData={(data) => {
-
-        }
-        }
+        handleAddData={(data) => {}}
+        handleRemoveData={(data) => {}}
         enableTab={enableTab}
         handleReset={handleReset}
-        title={'Managed Route'}
+        title={"Managed Route"}
         handleSetTab={handleSetTab}
-        activeTab={'Managed Route'}
-        handleAddParentData={() => { }}
-        handleRemoveParentData={() => { }}
+        activeTab={"Managed Route"}
+        handleAddParentData={() => {}}
+        handleRemoveParentData={() => {}}
         parentSelected={true}
         showSelected={true}
         disableMainTab={true}
         customValue={true}
       >
-        <Box display={'flex'} gap={'11px'} alignItems={'center'} >
-          <Box textAlign={'center'} display={'flex'} flexDirection={'column'}>
-
-            <Box width={'160px'} height={'51px'} border={'1px dotted #CECCDBB2'} borderRadius={'10px'}>
-
-            </Box>
-            <Typography sx={{ color: '#CECCDBB2', }} >High Priority</Typography>
-          </Box>
-          <Box textAlign={'center'} display={'flex'} flexDirection={'column'}>
-
-            <Box width={'160px'} height={'51px'} border={'1px dotted #CECCDBB2'} borderRadius={'10px'}>
-
-            </Box>
-            <Typography sx={{ color: '#CECCDBB2', }} >Medium Priority</Typography>
-          </Box>
-          <Box textAlign={'center'} display={'flex'} flexDirection={'column'}>
-
-            <Box width={'160px'} height={'51px'} border={'1px dotted #CECCDBB2'} borderRadius={'10px'}>
-
-            </Box>
-            <Typography sx={{ color: '#CECCDBB2', }} >Moderate Priority</Typography>
-          </Box>
-          <Box textAlign={'center'} display={'flex'} flexDirection={'column'}>
-
-            <Box width={'160px'} height={'51px'} border={'1px dotted #CECCDBB2'} borderRadius={'10px'}>
-
-            </Box>
-            <Typography sx={{ color: '#CECCDBB2', }} >Low Priority</Typography>
-          </Box>
-
-        </Box>
-        <Box mt={'20px'} display={'flex'} gap={'11px'} alignItems={'center'} >
-          <Box textAlign={'center'} display={'flex'} flexDirection={'column'}>
-
-            <Box width={'160px'} height={'51px'} border={'1px solid #0F91D2B2'} borderRadius={'10px'}>
-              <Box display={'flex'} alignItems={'center'} height={'100%'} >
-                <MoreVert sx={{ fill: '#0F91D2' }} />
-                <Typography fontSize={'10px'} sx={{ color: '#0F91D2', flex: 1 }} >Full</Typography>
-              </Box>
-
-            </Box>
-          </Box>
-          <Box textAlign={'center'} display={'flex'} flexDirection={'column'}>
-
-            <Box width={'160px'} height={'51px'} border={'1px solid #0F91D2B2'} borderRadius={'10px'}>
-              <Box display={'flex'} alignItems={'center'} height={'100%'} >
-                <MoreVert sx={{ fill: '#0F91D2' }} />
-                <Typography fontSize={'10px'} sx={{ color: '#0F91D2', flex: 1 }} >Must</Typography>
-              </Box>
-
-            </Box>
-          </Box>
-          <Box textAlign={'center'} display={'flex'} flexDirection={'column'}>
-
-            <Box width={'160px'} height={'51px'} border={'1px solid #0F91D2B2'} borderRadius={'10px'}>
-              <Box display={'flex'} alignItems={'center'} height={'100%'} >
-                <MoreVert sx={{ fill: '#0F91D2' }} />
-                <Typography fontSize={'10px'} sx={{ color: '#0F91D2', flex: 1 }} >Offline</Typography>
-              </Box>
-
-            </Box>
-          </Box>
-          <Box textAlign={'center'} display={'flex'} flexDirection={'column'}>
-
-            <Box width={'160px'} height={'51px'} border={'1px solid #0F91D2B2'} borderRadius={'10px'}>
-              <Box display={'flex'} alignItems={'center'} height={'100%'} >
-                <MoreVert sx={{ fill: '#0F91D2' }} />
-                <Typography fontSize={'10px'} sx={{ color: '#0F91D2', flex: 1 }} >Since Last Pickup</Typography>
-              </Box>
-
-            </Box>
-          </Box>
-
-
-        </Box>
-        <Box pb={'11px'} mt={'30px'}>
-          <Typography3>Container Fullness</Typography3>
-        </Box>
-        <Divider />
         <Box
-          width={'100%'}
-          display={'flex'}
-          alignItems={'center'}
-          justifyContent={'space-between'}
-          p={'16px 0'}
-          borderBottom={'1px solid #E2E2E2'}
+          width={"100%"}
+          display={"flex"}
+          flexDirection={"column"}
+          justifyContent={"center"}
+          p={"16px 0"}
         >
-          <Box display={'flex'} alignItems={'center'} gap={'5px'}>
-            <Typography3>Above %</Typography3>
-            <Box
-              justifyContent={'space-between'}
-              width={'100%'}
-              display={'flex'}
-              gap={'4px'}
-              alignItems={'center'}
-              ml={'100px'}
-            >
+          {/* popper */}
+
+          <Popper
+            id={id}
+            open={open}
+            anchorEl={anchorEl}
+            transition
+            placement="right"
+            style={{
+              zIndex: "1800",
+              marginLeft: "1rem",
+            }}
+          >
+            {({ TransitionProps }) => (
+              <Fade {...TransitionProps} timeout={350}>
+                <Box
+                  sx={{
+                    p: 3,
+                    bgcolor: "background.paper",
+                    boxShadow: "0px 0px 20px 10px rgba(0, 0, 0, 0.05)",
+                    borderRadius: "10px",
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "flex-start",
+                    gap: "1.3rem",
+                    width: "170px",
+                  }}
+                >
+                  <StyledBox>
+                    {" "}
+                    <img src={refreshSvg} alt="icon" />{" "}
+                    <Typography>Duplicate</Typography>
+                  </StyledBox>
+                  <StyledBox>
+                    {" "}
+                    <img src={eyeOutlineSvg} alt="icon" />{" "}
+                    <Typography>View</Typography>
+                  </StyledBox>
+                  <StyledBox>
+                    {" "}
+                    <img src={pencilSvg} alt="icon" />{" "}
+                    <Typography>Edit</Typography>
+                  </StyledBox>
+                  <StyledBox>
+                    {" "}
+                    <img src={deleteSvg} alt="icon" />{" "}
+                    <Typography>Delete</Typography>
+                  </StyledBox>
+                </Box>
+              </Fade>
+            )}
+          </Popper>
+
+          <Divider />
+          <Box
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={"space-between"}
+            width={"100%"}
+            gap={"5px"}
+            p={"16px 0"}
+          >
+            <ClickAwayListener onClickAway={handleClose}></ClickAwayListener>
+            <Box display={"flex"} alignItems={"center"} gap={"5px"}>
+              <Typography3>Managed Route 1</Typography3>
+              <img
+                src={dotsSvg}
+                alt="dots"
+                style={{ marginLeft: "10px" }}
+                aria-describedby={id}
+                type="button"
+                onClick={handleClick}
+              />
+            </Box>
+            <ClickAwayListener />
+            <Box sx={{ display: "flex", alignItems: "center" }}>
+              <img
+                src={mapMarkerSvg}
+                alt="dots"
+                style={{ marginLeft: "10px" }}
+              />
+              <Typography sx={{ color: "#B5B5C3", display: "flex" }}>
+                Start: Address 1 | End: Address 2
+              </Typography>
+            </Box>
+            <Box display={"flex"} gap={"4px"} alignItems={"center"}>
               <IconButton
-                onClick={() => { }}
+                onClick={() => {}}
                 sx={{
-                  border: '1px solid #5E5E5E',
-                  width: '32px',
-                  height: '32px'
+                  border: "1px solid #5E5E5E",
+                  width: "32px",
+                  height: "32px",
                 }}
               >
                 <Add />
               </IconButton>
               <IconButton
-                onClick={() => { }}
+                onClick={() => {}}
                 sx={{
-                  border: '1px solid #5E5E5E',
-                  width: '32px',
-                  height: '32px'
+                  border: "1px solid #5E5E5E",
+                  width: "32px",
+                  height: "32px",
                 }}
               >
                 <Remove />
               </IconButton>
             </Box>
           </Box>
-        </Box>
-        <Divider />
-        <Box
-          width={'100%'}
-          display={'flex'}
-          alignItems={'center'}
-          justifyContent={'space-between'}
-          p={'16px 0'}
-          borderBottom={'1px solid #E2E2E2'}
-        >
-          <Box display={'flex'} alignItems={'center'} gap={'5px'}>
-            <Typography3>Above KG/Ton</Typography3>
-            <Box
-              justifyContent={'space-between'}
-              width={'100%'}
-              display={'flex'}
-              gap={'4px'}
-              alignItems={'center'}
-              ml={'54px'}
-            >
+          <Divider />
+          <Box
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={"space-between"}
+            width={"100%"}
+            gap={"5px"}
+            p={"16px 0"}
+          >
+            <Box display={"flex"} alignItems={"center"} gap={"5px"}>
+              <Typography3>Managed Route 1</Typography3>
+              <img src={dotsSvg} alt="dots" style={{ marginLeft: "10px" }} />
+            </Box>
+            <Box sx={{ display: "flex", alignItems: "center" }}>
+              <img
+                src={mapMarkerSvg}
+                alt="dots"
+                style={{ marginLeft: "10px" }}
+              />
+              <Typography sx={{ color: "#B5B5C3", display: "flex" }}>
+                Start: Address 1 | End: Address 2
+              </Typography>
+            </Box>
+            <Box display={"flex"} gap={"4px"} alignItems={"center"}>
               <IconButton
-                onClick={() => { }}
+                onClick={() => {}}
                 sx={{
-                  border: '1px solid #5E5E5E',
-                  width: '32px',
-                  height: '32px'
+                  border: "1px solid #5E5E5E",
+                  width: "32px",
+                  height: "32px",
                 }}
               >
                 <Add />
               </IconButton>
               <IconButton
-                onClick={() => { }}
+                onClick={() => {}}
                 sx={{
-                  border: '1px solid #5E5E5E',
-                  width: '32px',
-                  height: '32px'
+                  border: "1px solid #5E5E5E",
+                  width: "32px",
+                  height: "32px",
                 }}
               >
                 <Remove />
               </IconButton>
             </Box>
           </Box>
+          <Divider />
+          <Box
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={"space-between"}
+            width={"100%"}
+            gap={"5px"}
+            p={"16px 0"}
+          >
+            <Box display={"flex"} alignItems={"center"} gap={"5px"}>
+              <Typography3>Managed Route 1</Typography3>
+              <img src={dotsSvg} alt="dots" style={{ marginLeft: "10px" }} />
+            </Box>
+            <Box sx={{ display: "flex", alignItems: "center" }}>
+              <img
+                src={mapMarkerSvg}
+                alt="dots"
+                style={{ marginLeft: "10px" }}
+              />
+              <Typography sx={{ color: "#B5B5C3", display: "flex" }}>
+                Start: Address 1 | End: Address 2
+              </Typography>
+            </Box>
+            <Box display={"flex"} gap={"4px"} alignItems={"center"}>
+              <IconButton
+                onClick={() => {}}
+                sx={{
+                  border: "1px solid #5E5E5E",
+                  width: "32px",
+                  height: "32px",
+                }}
+              >
+                <Add />
+              </IconButton>
+              <IconButton
+                onClick={() => {}}
+                sx={{
+                  border: "1px solid #5E5E5E",
+                  width: "32px",
+                  height: "32px",
+                }}
+              >
+                <Remove />
+              </IconButton>
+            </Box>
+          </Box>
+          <Divider />
         </Box>
-        <Divider />
-
       </CollapseList>
-
-
     </Box>
-  )
-}
+  );
+};
 
-export default Logic
+export default Logic;
