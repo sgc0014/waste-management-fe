@@ -1,36 +1,35 @@
-import AddIcon from '@mui/icons-material/Add'
-import RemoveIcon from '@mui/icons-material/Remove'
+import AddIcon from "@mui/icons-material/Add";
+import RemoveIcon from "@mui/icons-material/Remove";
 import {
   Button,
   IconButton,
   Typography as MuiTypography,
-  styled
-} from '@mui/material'
-import { Box } from '@mui/system'
-import { useState } from 'react'
+  styled,
+} from "@mui/material";
+import { Box } from "@mui/system";
+import { useState } from "react";
 
-import { translate } from '@/helpers/common'
-import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew'
-import ArrowForwardIos from '@mui/icons-material/ArrowForwardIos'
-import DoneIcon from '@mui/icons-material/Done'
-
+import { translate } from "@/helpers/common";
+import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
+import ArrowForwardIos from "@mui/icons-material/ArrowForwardIos";
+import DoneIcon from "@mui/icons-material/Done";
 
 const Typography1 = styled(MuiTypography, {
-  shouldForwardProp: prop => prop !== 'active'
+  shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
-  fontSize: '14px',
+  fontSize: "14px",
   fontWeight: 500,
-  lineHeight: '18px'
-}))
+  lineHeight: "18px",
+}));
 
 const Typography3 = styled(MuiTypography, {
-  shouldForwardProp: prop => prop !== 'active'
+  shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
-  fontSize: '16px',
+  fontSize: "16px",
   fontWeight: 500,
-  lineHeight: '18.72px',
-  color: active ? theme.palette.success.main : 'black'
-}))
+  lineHeight: "18.72px",
+  color: active ? theme.palette.success.main : "black",
+}));
 const CollapseList = ({
   enableTab,
   activeTab,
@@ -41,121 +40,141 @@ const CollapseList = ({
   handleAddParentData,
   handleRemoveParentData = null,
   parentSelected,
-  children
+  setAddRoute,
+  addRoute,
+  children,
 }) => {
-  const [search, setSearch] = useState('')
+  const [search, setSearch] = useState("");
   return (
     <Box>
       {enableTab === activeTab ? (
-        <Box display={'flex'} flexDirection={'column'}>
+        <Box display={"flex"} flexDirection={"column"}>
           <Box
-            width={'100%'}
-            display={'flex'}
-            alignItems={'center'}
-            p={'16px 0'}
-            gap={'10px'}
+            width={"100%"}
+            display={"flex"}
+            alignItems={"center"}
+            p={"16px 0"}
+            gap={"10px"}
           >
             <Button
-              color='inherit'
+              color="inherit"
               onClick={() => {
-                handleSetTab(null)
+                handleSetTab(null);
               }}
             >
-              <ArrowBackIosNewIcon sx={{ width: '10px', height: '10px' }} />
+              <ArrowBackIosNewIcon
+                sx={{ width: "10px", height: "10px", marginRight: "7px" }}
+              />
               <Typography3
-                sx={{ fontWeight: 400, textTransform: 'capitalize' }}
+                sx={{ fontWeight: 400, textTransform: "capitalize" }}
               >
-                {title ?? translate("Truck Disposals")}
+                {"Back"}
               </Typography3>
             </Button>
-            {/* <Button variant={'outlined'} sx={{ borderRadius: '40px' }}>
-              Apply
-            </Button> */}
+            {activeTab === "Managed Route" ? (
+              <Box
+                m={"10px 0"}
+                width={"266px"}
+                sx={{ cursor: "pointer" }}
+                padding={"8px 16px 8px 22px"}
+                bgcolor={"#FBFAFA"}
+                border={"1px solid #DDDDDD"}
+                borderRadius={"40px"}
+                onClick={() => setAddRoute(true)}
+              >
+                <MuiTypography>{"+"} Set New Managed Route</MuiTypography>
+              </Box>
+            ) : (
+              ""
+            )}
           </Box>
 
           <Box
-            display={'flex'}
-            flexDirection={'column'}
-            maxHeight={'250px'}
-            overflow={'auto'}
+            display={"flex"}
+            flexDirection={"column"}
+            maxHeight={"250px"}
+            overflow={"auto"}
           >
             {children}
           </Box>
         </Box>
       ) : enableTab === null ? (
-        <Box display={'flex'} flexDirection={'column'}>
+        <Box display={"flex"} flexDirection={"column"}>
           <Box
-            width={'100%'}
-            display={'flex'}
-            alignItems={'center'}
-            justifyContent={'space-between'}
-            p={'16px 0'}
-            borderBottom={'1px solid #E2E2E2'}
+            width={"100%"}
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={"space-between"}
+            p={"16px 0"}
+            borderBottom={"1px solid #E2E2E2"}
           >
             <Button>
               <Typography3
                 active={parentSelected}
                 onClick={() => {
-                  handleSetTab(activeTab)
-
+                  handleSetTab(activeTab);
                 }}
-                sx={{ textTransform: 'capitalize' }}
+                sx={{ textTransform: "capitalize" }}
               >
-                {title}{' '}
-
+                {title}{" "}
               </Typography3>
-              {<ArrowForwardIos
-                sx={{
-                  width: '12px',
-                  height: '12px',
-                  marginLeft: '5px',
-                  color: 'black'
-                }}
-              />}
+              {
+                <ArrowForwardIos
+                  sx={{
+                    width: "12px",
+                    height: "12px",
+                    marginLeft: "5px",
+                    color: "black",
+                  }}
+                />
+              }
 
-              {parentSelected && <DoneIcon
-                fontSize='small'
-                style={{ color: '#41C76D', marginLeft: '9px' }}
-              />}
+              {parentSelected && (
+                <DoneIcon
+                  fontSize="small"
+                  style={{ color: "#41C76D", marginLeft: "9px" }}
+                />
+              )}
             </Button>
 
-            <Box display={'flex'} gap={'4px'}>
+            <Box display={"flex"} gap={"4px"}>
               <IconButton
                 onClick={() => {
-                  handleAddParentData()
+                  handleAddParentData();
                 }}
                 disabled={parentSelected}
                 sx={{
-                  border: '1px solid #5E5E5E',
-                  width: '32px',
-                  height: '32px'
+                  border: "1px solid #5E5E5E",
+                  width: "32px",
+                  height: "32px",
                 }}
               >
                 <AddIcon />
               </IconButton>
-              {handleRemoveParentData && <IconButton
-                onClick={() => {
-                  handleRemoveParentData()
-                }}
-                disabled={!parentSelected}
-                sx={{
-                  border: '1px solid #5E5E5E',
-                  width: '32px',
-                  height: '32px'
-                }}
-              >
-                <RemoveIcon />
-              </IconButton>}
+              {handleRemoveParentData && (
+                <IconButton
+                  onClick={() => {
+                    handleRemoveParentData();
+                  }}
+                  disabled={!parentSelected}
+                  sx={{
+                    border: "1px solid #5E5E5E",
+                    width: "32px",
+                    height: "32px",
+                  }}
+                >
+                  <RemoveIcon />
+                </IconButton>
+              )}
             </Box>
           </Box>
         </Box>
-      )
-        :
+      ) : (
         <></>
-      }
+      )}
       {/* <ResetButton handleReset={handleReset} /> */}
     </Box>
-  )
-}
+  );
+};
 
-export default CollapseList
+export default CollapseList;
