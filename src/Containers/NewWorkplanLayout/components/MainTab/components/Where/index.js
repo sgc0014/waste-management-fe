@@ -1,23 +1,16 @@
-import SearchIcon from "@mui/icons-material/Search";
 import {
-  Button,
-  Grow,
-  InputAdornment,
   Typography as MuiTypography,
   Paper,
-  Popper,
-  TextField,
-  styled,
+  styled
 } from "@mui/material";
 import { Box } from "@mui/system";
 import clsx from "clsx";
-import React, { useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import styles from "../../../../layout.module.css";
+import React from "react";
 import { inWords } from "../../../../../../Helper";
-import DestinationFilter from "./components/DestinationFilter";
-import Wrapper from "../Wrapper";
 import { translate } from "../../../../../../helpers/common";
+import styles from "../../../../layout.module.css";
+import Wrapper from "../Wrapper";
+import DestinationFilter from "./components/DestinationFilter";
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "open",
@@ -133,11 +126,16 @@ function Where({
         )}
 
         <Wrapper
-          placement="bottom-start"
+          placement="bottom-end"
           expand={expand}
           activeTab={activeTab}
           anchorRef={anchorRef}
           activeValue={"where"}
+          style={{
+
+            transform: "translate(0px, 3px)",
+
+          }}
         >
           <Box
             component={Paper}

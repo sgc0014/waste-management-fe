@@ -10,17 +10,19 @@ function Wrapper({
   children,
   placement,
   transformOrigin,
+  style
 }) {
   return (
     <Popper
-      open={expand && activeTab === activeValue && anchorRef.current}
+      open={expand && activeTab === activeValue}
       anchorEl={anchorRef.current}
       role={undefined}
       transition
+      placement={placement ?? "bottom"}
+
       disablePortal={false}
       style={{
-        zIndex: 1200,
-        paddingTop: "25px",
+        zIndex: 1200, paddingTop: "20px",
       }}
       modifiers={{
         flip: {
@@ -29,18 +31,16 @@ function Wrapper({
         preventOverflow: {
           enabled: true,
           boundariesElement: "scrollParent",
-        },
+        }
       }}
+
+      disableEnforceFocus
     >
       {({ TransitionProps, placement }) => (
         <Grow
           {...TransitionProps}
-          style={{
-            transformOrigin:
-              transformOrigin ?? placement === "bottom"
-                ? "center top"
-                : "center bottom",
-          }}
+          style={style}
+
         >
           {children}
         </Grow>
