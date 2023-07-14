@@ -31,21 +31,21 @@ const SourceComponent = ({
 
 }) => {
   const dispatch = useDispatch()
-  const { selectedContainers, containers, type, vechiles, selectedVechile, containerGroup, containerGroupOptions, containergroupResponse } = useSelector(state => state.workplanReducer)
+  const { selectedContainers, containers, multiType, vechiles, selectedVechile, containerGroup, containerGroupOptions, containergroupResponse } = useSelector(state => state.workplanReducer)
 
   const [enableTab, setEnableTab] = useState(null)
   const [mainTab, setMainTab] = useState(null)
 
 
   const handleAddVechile = (vechile, type) => {
-    if (type === 'container') {
+    if (multiType.includes('container')) {
       dispatch(setWorkplanAllFilter({
         selectedContainers: [...selectedContainers, vechile],
         selectedVechile: [],
         containers_quote: [...selectedContainers, vechile].length
 
       }))
-    } else if (type === 'containerGroup') {
+    } else if (multiType.includes('containerGroup')) {
       let finalGroupId = [...containerGroup, vechile?.value]
 
       const selectedContainerGroup = containergroupResponse.filter(el => finalGroupId.includes(el?.id))
@@ -73,14 +73,14 @@ const SourceComponent = ({
 
   }
   const handleRemoveVechile = (vechile, type) => {
-    if (type === 'container') {
+    if (multiType.includes('container')) {
       dispatch(setWorkplanAllFilter({
         selectedContainers: selectedContainers.filter(el => el !== vechile),
         containers_quote: selectedContainers.filter(el => el !== vechile).length
 
       }))
     }
-    else if (type === 'containerGroup') {
+    else if (multiType.includes('containerGroup')) {
       let finalGroupId = containerGroup.filter(el => el !== vechile?.value)
 
       const selectedContainerGroup = containergroupResponse.filter(el => finalGroupId.includes(el?.id))
@@ -111,11 +111,11 @@ const SourceComponent = ({
 
   const handleAddParentData = (value) => {
     dispatch(setWorkplanAllFilter({
-      type: value
+      multiType: [...multiType,value]
     }))
   }
   const handleSelectAll = (type) => {
-    if (type === 'container' && selectedContainers.length !== containers.length) {
+    if (multiType.includes('container') && selectedContainers.length !== containers.length) {
       dispatch(setWorkplanAllFilter({
         selectedContainers: containers.map(el => el?.name ?? el),
         containers_quote: containers.length
@@ -140,7 +140,7 @@ const SourceComponent = ({
         handleSetTab={handleSetTab}
         data={containers}
         handleAddParentData={() => { handleAddParentData('container') }}
-        parentSelected={type === 'container'}
+        parentSelected={multiType.includes('container')}
         activeTab={'containers'}
         handleSelectAll={() => handleSelectAll('container')}
       />
@@ -154,7 +154,8 @@ const SourceComponent = ({
         handleSetTab={handleSetTab}
         data={containerGroupOptions}
         handleAddParentData={() => { handleAddParentData('containerGroup') }}
-        parentSelected={type === 'containerGroup'}
+        parentSelected={multiType.includes('containerGroup')}
+
         activeTab={'containerGroup'}
 
 
@@ -169,7 +170,8 @@ const SourceComponent = ({
         handleSetTab={handleSetTab}
         data={vechiles}
         handleAddParentData={() => { handleAddParentData('truck') }}
-        parentSelected={type === 'truck'}
+        parentSelected={multiType.includes('truck')}
+
         activeTab={'truck'}
 
       />

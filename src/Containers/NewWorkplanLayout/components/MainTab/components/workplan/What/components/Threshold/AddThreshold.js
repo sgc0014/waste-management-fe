@@ -44,18 +44,18 @@ const StyledTextField = styled((props) => {
 
   maxWidth: "300px",
   width: "max-content",
-  backgroundColor:"transparent",
-  border:'none',
-  outline:'none',
+  backgroundColor: "transparent",
+  border: 'none',
+  outline: 'none',
 
 
   "& .css-1t8l2tu-MuiInputBase-input-MuiOutlinedInput-input": {
     padding: "7px 10px",
   },
 
-  "&:hover":{
-    border:'none',
-    outline:'none'
+  "&:hover": {
+    border: 'none',
+    outline: 'none'
   }
 }));
 const ThresholdAdd = ({
@@ -73,26 +73,26 @@ const ThresholdAdd = ({
     active === "Full"
       ? "#FC025F"
       : active === "Empty"
-      ? "#FFBC51"
-      : active === "Must"
-      ? "#806CF8"
-      : active === "Offline"
-      ? "#7E8299"
-      : "#4784CC";
+        ? "#FFBC51"
+        : active === "Must"
+          ? "#806CF8"
+          : active === "Offline"
+            ? "#7E8299"
+            : "#4784CC";
   const getIcon =
     active === "Full"
       ? fullSvg
       : active === "Empty"
-      ? emptySvg
-      : active === "Must"
-      ? mustSvg
-      : active === "Offline"
-      ? offlineSvg
-      : offlineSvg;
+        ? emptySvg
+        : active === "Must"
+          ? mustSvg
+          : active === "Offline"
+            ? offlineSvg
+            : offlineSvg;
 
   const [thresholdName, setThresholdName] = useState("");
-  const handleNameChange = ()=>{
-    if(thresholdName){
+  const handleNameChange = () => {
+    if (thresholdName) {
       console.log('dd', thresholdName)
     }
   }
@@ -104,7 +104,7 @@ const ThresholdAdd = ({
         justifyContent={"space-between"}
       >
         <Box display={"inline-flex"} alignItems={"center"} gap={"10px"}>
-          <Typography onClick={()=>setMode('list')} sx={{cursor:'pointer'}}>{"<"}</Typography>
+          <Typography onClick={() => setMode('list')} sx={{ cursor: 'pointer' }}>{"<"}</Typography>
 
           <Box display={"inline-flex"} alignItems={"center"} gap={"5px"}>
             {nameMode === "view" ? (
@@ -118,14 +118,14 @@ const ThresholdAdd = ({
                   "& fieldset": { border: 'none' },
                 }}
                 disableUnderline={false}
-  
+
 
               />
             ) : (
               <Typography fontSize={"15px"} backgroundColor={"#E3E6E9"} padding={"5px 10px"} borderRadius={"7px"}>{thresholdName && thresholdName}</Typography>
             )}
 
-            {nameMode === "view" || nameMode ==="saved" ? (
+            {nameMode === "view" || nameMode === "saved" ? (
               <Edit
                 fontSize="small"
                 onClick={() => setNameMode("edit")}
@@ -138,10 +138,11 @@ const ThresholdAdd = ({
                   alt="success"
                   style={{ cursor: "pointer" }}
                   onClick={() => {
-                    setNameMode("saved") 
-                  handleNameChange()}}
+                    setNameMode("saved")
+                    handleNameChange()
+                  }}
                 />
-                <img src={errorSvg} alt="error" onClick={()=>setThresholdName('')} style={{ cursor: "pointer" }} />
+                <img src={errorSvg} alt="error" onClick={() => setThresholdName('')} style={{ cursor: "pointer" }} />
               </Box>
             )}
           </Box>
@@ -234,7 +235,7 @@ const ThresholdAdd = ({
       <Box p={"20px"}>
         <Box mt={"14px"}>
           <Typography fontSize={"12px"} sx={{ color: "#222222" }}>
-            Set a rule with container that is Full
+            Set a rule with container that is {active}
           </Typography>
         </Box>
         <Box mt={"21px"}>
@@ -243,7 +244,7 @@ const ThresholdAdd = ({
             fontWeight={500}
             sx={{ color: "#181C32" }}
           >
-            Set Full Range (%)
+            Set {active} Range (%)
           </Typography>
           <Box mt={"22px"}>
             <CustomSlider />
@@ -273,7 +274,7 @@ const ThresholdAdd = ({
           </Typography>
         </Button>
         <Button onClick={() => setMode("list")}>
-          <Typography sx={{ color: "#fff", backgroundColor:'#A1A5B7', padding:'8px 16px 8px 14px' , height:'40px', borderRadius:'40px'}}  fontSize={"15px"}>
+          <Typography sx={{ color: "#fff", backgroundColor: '#A1A5B7', padding: '8px 16px 8px 14px', height: '40px', borderRadius: '40px' }} fontSize={"15px"}>
             Save Rule
           </Typography>
         </Button>
@@ -299,8 +300,8 @@ export const TypeButton = ({
         borderRadius: first
           ? "12px 0px 0px 12px"
           : last
-          ? "0px 12px 12px 0px"
-          : undefined,
+            ? "0px 12px 12px 0px"
+            : undefined,
         cursor: "pointer",
       }}
       padding={"19px 35px"}
