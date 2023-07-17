@@ -178,7 +178,8 @@ const initialState = {
   containerGroupOptions: [],
   containergroupResponse: [],
   containerGroup: [],
-  previewMode:false
+  previewMode: false,
+  multiType: []
 };
 
 const workplanReducer = (state = initialState, action) => {

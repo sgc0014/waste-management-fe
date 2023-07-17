@@ -91,8 +91,7 @@ function When({
 
    
       <Wrapper
-        placement="bottom"
-        transformOrigin="left-bottom"
+        placement="bottom-end"
         expand={expand}
         activeTab={activeTab}
         anchorRef={anchorRef}

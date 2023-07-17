@@ -18,8 +18,10 @@ function Wrapper({
       role={undefined}
       transition
       placement={placement ?? "bottom"}
+
       disablePortal={false}
-      style={{ zIndex: 1200, paddingTop: "20px",  left: "30%",
+      style={{
+        zIndex: 1200, paddingTop: "20px",
       }}
       modifiers={{
         flip: {
@@ -36,14 +38,7 @@ function Wrapper({
       {({ TransitionProps, placement }) => (
         <Grow
           {...TransitionProps}
-          style={{
-     
-            transform: "translate(-190px, 3px)", 
-            transformOrigin:
-              transformOrigin ?? placement === "bottom"
-                ? "center top"
-                : "center bottom",
-          }}
+
         >
           {children}
         </Grow>

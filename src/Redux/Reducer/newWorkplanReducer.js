@@ -1,4 +1,4 @@
-const { CREATE_RULE } = require("../Action/types");
+const { CREATE_RULE, SET_NEW_WORKPLAN_ALL_FILTER } = require("../Action/types");
 
 const initialState = {
   ruleList: [
@@ -12,6 +12,7 @@ const initialState = {
       ],
     },
   ],
+  type: []
 };
 
 const newWorkplanReducer = (state = initialState, action) => {
@@ -23,6 +24,12 @@ const newWorkplanReducer = (state = initialState, action) => {
       };
     default:
       return state;
+
+    case SET_NEW_WORKPLAN_ALL_FILTER:
+      return {
+        ...state,
+        ...action.payload,
+      };
   }
 };
 

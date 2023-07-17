@@ -186,7 +186,7 @@ function Whom({
 
 
       <Wrapper
-        placement="bottom-start"
+        placement="bottom-end"
         expand={expand}
         activeTab={activeTab}
         anchorRef={anchorRef}

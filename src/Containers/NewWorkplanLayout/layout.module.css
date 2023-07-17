@@ -28,21 +28,21 @@
 .normalBox {
   padding: 10px 17px;
   cursor: pointer;
-  width: 327px;
+  width: 243px;
   text-align: start;
   transition: all 0.2s;
 }
 .normalBox1 {
   padding: 10px 17px;
   cursor: pointer;
-  width: 132px;
+  width: 168px;
   text-align: start;
   transition: all 0.2s;
 }
 .normalBox2 {
-  padding: 10px 17px;
+  padding: 12px 17px;
   cursor: pointer;
-  width: 216px;
+  width: 267px;
   text-align: start;
   transition: all 0.2s;
 }

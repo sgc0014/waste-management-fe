@@ -1,4 +1,4 @@
-import { Box, Divider, Typography } from "@mui/material";
+import { Box, Divider, IconButton, Typography } from "@mui/material";
 import React, { useState } from "react";
 import Source from "../../SourceRule";
 import eyeGreenSvg from "../../../../../../../../../../assets/images/eyeGreen.svg";
@@ -6,6 +6,7 @@ import eyeBlackSvg from "../../../../../../../../../../assets/images/eyeBlack.sv
 import dustbinRoundedSvg from "../../../../../../../../../../assets/images/dusbinRounded.svg";
 import closedSvg from "../../../../../../../../../../assets/images/closeRed.svg";
 import tickRoundedSvg from "../../../../../../../../../../assets/images/tickRed.svg";
+import { KeyboardArrowLeft, KeyboardArrowRight } from "@mui/icons-material";
 
 function Rule({
   handleReset,
@@ -15,6 +16,7 @@ function Rule({
   setSelectedVechile,
 }) {
   const [mode, setMode] = useState("");
+
   return (
     <div>
       <Box mt={"24px"}>
@@ -51,13 +53,15 @@ function Rule({
           </Box>
 
           <Box
+            position={'relative'}
             sx={{
               display: "flex",
               alignItems: "center",
               gap: "10px",
-              width: "550px",
+              width: "552px",
               overflowX: "auto",
               scrollbarWidth: "thin",
+              paddingRight: '76px',
               scrollbarColor: "gray lightgray",
               "&::-webkit-scrollbar": {
                 width: "20px",
@@ -72,91 +76,20 @@ function Rule({
               },
             }}
           >
-            {true && (
-              <Box
-                m={"10px 0"}
-                sx={{
-                  cursor: "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  flexWrap: "nowrap",
-                  gap: "2.5rem",
-                }}
-                padding={"8px 17px 8px 20px"}
-                bgcolor={"#fff"}
-                border={"1px solid #41C76D"}
-                borderRadius={"40px"}
-              >
-                <Typography color="#41C76D" sx={{ whiteSpace: "noWrap" }}>
-                  Rule 1{" "}
-                </Typography>
-                <img src={eyeGreenSvg} alt="eye" />
-              </Box>
-            )}
-            {true && (
-              <Box
-                m={"10px 0"}
-                sx={{
-                  cursor: "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  flexWrap: "nowrap",
-                  gap: "2.5rem",
-                }}
-                padding={"8px 17px 8px 20px"}
-                bgcolor={"#fff"}
-                border={"1px solid #181C32"}
-                borderRadius={"40px"}
-              >
-                <Typography color="#181C32" sx={{ whiteSpace: "noWrap" }}>
-                  Rule 1{" "}
-                </Typography>
+            <IconButton>
+              <KeyboardArrowLeft fontSize="small" />
+            </IconButton>
 
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "8px",
-                    flexWrap: "nowrap",
-                  }}
-                >
-                  <img src={dustbinRoundedSvg} alt="dustbin" />
-                  <img src={eyeBlackSvg} alt="eye" />
-                </Box>
-              </Box>
-            )}
-            {true && (
-              <Box
-                m={"10px 0"}
-                sx={{
-                  cursor: "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  flexWrap: "nowrap",
-                  gap: "2.5rem",
-                }}
-                padding={"8px 17px 8px 20px"}
-                bgcolor={"#fff"}
-                border={"1px solid #EF0C1A"}
-                borderRadius={"40px"}
-              >
-                <Typography color="#EF0C1A" sx={{ whiteSpace: "noWrap" }}>
-                  Delete Rule 1{" "}
-                </Typography>
+            <SingleRule title={'Rule 1'} />
+            <SingleRule title={'Rule 2'} />
+            <Box position={'absolute'} right={'-13px'}>
 
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "8px",
-                    flexWrap: "nowrap",
-                  }}
-                >
-                  <img src={tickRoundedSvg} alt="dustbin" />
-                  <img src={closedSvg} alt="eye" />
-                </Box>
-              </Box>
-            )}
+              <IconButton>
+                <KeyboardArrowRight fontSize="small" />
+              </IconButton>
+            </Box>
+
+
           </Box>
         </Box>
       </Box>
@@ -172,8 +105,117 @@ function Rule({
           />
         )}
       </Box>
-    </div>
+    </div >
   );
+}
+
+export const SingleRule = ({ title }) => {
+  const [deleteMode, setDeleteMode] = useState(false);
+  const [isHover, setIsHover] = useState(false);
+  const [selected, setSelected] = useState(false);
+  return (
+    <Box
+      onMouseOver={() => setIsHover(true)}
+      onMouseLeave={() => setIsHover(false)}
+    >
+      {!isHover ?
+        <Box
+          m={"10px 0"}
+          sx={{
+            cursor: "pointer",
+            display: "flex",
+            alignItems: "center",
+            flexWrap: "nowrap",
+            gap: "2.5rem",
+            transition: 'all .5s'
+          }}
+          padding={"8px 17px 8px 20px"}
+          bgcolor={"#fff"}
+          border={selected ? "1px solid #41C76D" : '1px solid #181C32'}
+          borderRadius={"40px"}
+          onClick={() => setSelected(prev => !prev)}
+
+        >
+          <Typography color={selected ? "#41C76D" : '#181C32'} sx={{ whiteSpace: "noWrap" }}>
+            {title}
+          </Typography>
+          <img src={selected ? eyeGreenSvg : eyeBlackSvg} alt="eye" />
+        </Box>
+        :
+        !deleteMode ?
+          <Box
+            m={"10px 0"}
+            sx={{
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              flexWrap: "nowrap",
+              gap: "2.5rem",
+              transition: 'all .5s'
+
+            }}
+            padding={"8px 17px 8px 20px"}
+            bgcolor={"#fff"}
+            border={"1px solid #181C32"}
+            borderRadius={"40px"}
+          >
+            <Typography color="#181C32" sx={{ whiteSpace: "noWrap" }}>
+              {title}
+            </Typography>
+
+
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                flexWrap: "nowrap",
+              }}
+            >
+
+              <img onClick={() => setDeleteMode(prev => !prev)} src={dustbinRoundedSvg} alt="dustbin" />
+              <img src={eyeBlackSvg} alt="eye" />
+            </Box>
+          </Box>
+          :
+          <Box
+            m={"10px 0"}
+            sx={{
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              flexWrap: "nowrap",
+              gap: "2.5rem",
+              transition: 'all .5s'
+
+            }}
+            padding={"8px 17px 8px 20px"}
+            bgcolor={"#fff"}
+            border={"1px solid #EF0C1A"}
+            borderRadius={"40px"}
+          >
+            <Typography color="#EF0C1A" sx={{ whiteSpace: "noWrap" }}>
+              Delete  {title}
+            </Typography>
+
+            <Box
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                flexWrap: "nowrap",
+              }}
+            >
+              <img onClick={() => setDeleteMode(prev => !prev)} src={tickRoundedSvg} alt="dustbin" />
+              <img onClick={() => setDeleteMode(prev => !prev)} src={closedSvg} alt="eye" />
+            </Box>
+          </Box>
+
+
+      }
+
+    </Box>
+  )
 }
 
 export default Rule;
