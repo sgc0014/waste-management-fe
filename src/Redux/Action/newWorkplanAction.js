@@ -1,4 +1,4 @@
-import { CREATE_RULE, SET_NEW_WORKPLAN_ALL_FILTER } from "./types";
+import { CREATE_RULE, SET_NEW_WORKPLAN_ALL_FILTER, SET_PREVIEW_EDIT_STATUS } from "./types";
 
 export const createNewRule = (payload) => {
     return {
@@ -16,3 +16,11 @@ export const setNewWorkplanAllFilter = (data) => {
 
     };
 };
+
+export const setPreviewEditStatus=(data)=>{
+   
+    return {
+        type: SET_PREVIEW_EDIT_STATUS,
+        payload:data
+    }
+}

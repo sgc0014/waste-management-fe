@@ -192,53 +192,7 @@ function Filter({
         favoriteMode={favoriteMode}
         setFavoriteMode={setFavoriteMode}
       />
-      {/*
-      <When
-        expand={expand}
-        toggleExpand={toggleExpand}
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        handleReset={handleReset}
-        stateSelectedDate={stateSelectedDate}
-        setStateSelectedDate={setStateSelectedDate}
-        stateSelectedRange={stateSelectedRange}
-        setStateSelectedRange={setStateSelectedRange}
-        stateIsFlexible={stateIsFlexible}
-        setStateIsFlexible={setStateIsFlexible}
-        setStateIsDynamicDate={setStateIsDynamicDate}
-        stateIsDynamicDate={stateIsDynamicDate}
-        newWorkplanMode={newWorkplanMode}
-        setNewWorkplanMode={setNewWorkplanMode}
-        favoriteMode={favoriteMode}
-        setFavoriteMode={setFavoriteMode}
-      />
-      <Divider className={styles.divider} />
-
-      <What
-        expand={expand}
-        toggleExpand={toggleExpand}
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        handleReset={handleReset}
-        stateSelectedDate={stateSelectedDate}
-        setStateSelectedDate={setStateSelectedDate}
-        stateSelectedRange={stateSelectedRange}
-        setStateSelectedRange={setStateSelectedRange}
-        selectedCity={stateSelectedCity}
-        selectedZone={stateSelectedZone}
-        selectedVechile={stateSelectedVechile}
-        setSelectedVechile={setSelectedVechile}
-        stateSelectedMeasure={stateSelectedMeasure}
-        setSelectedMeasure={setSelectedMeasure}
-        stateGroupBy={stateGroupBy}
-        setStateGroupBy={setStateGroupBy}
-        newWorkplanMode={newWorkplanMode}
-        setNewWorkplanMode={setNewWorkplanMode}
-        favoriteMode={favoriteMode}
-        setFavoriteMode={setFavoriteMode}
-        handleFilter={handleFilter}
-      />
-      <Divider className={styles.divider} /> */}
+    
     </Box>
   );
 }

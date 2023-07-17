@@ -9,6 +9,7 @@ import {
   Typography as MuiTypography,
   Typography,
   styled,
+  Button,
 } from "@mui/material";
 import { InputAdornment } from "@mui/material";
 import TextField from "@mui/material/TextField";
@@ -146,6 +147,49 @@ const Logic = ({
         <Priority enableTab={enableTab} handleSetTab={handleSetTab} />
         <ManagedRoute enableTab={enableTab} handleSetTab={handleSetTab} />
       </Box>
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+
+        }}
+      >
+        <Button
+          variant="text"
+          size="sm"
+          sx={{ color: "grey", marginRight: "auto" }}
+          aria-label="Explore Bahamas Islands"
+        >
+          {enableTab ? "Back" : "Reset"}
+        </Button>
+
+        {enableTab ? (
+          <Button
+            variant="text"
+            size="sm"
+            sx={{ color: "grey", marginLeft: "auto" }}
+            aria-label="Explore Bahamas Islands"
+          >
+            {"Reset"}
+          </Button>
+        ) : (
+          <Button
+            variant="contained"
+            size="sm"
+            color={"primary"}
+            aria-label="Explore Bahamas Islands"
+            sx={{
+              marginLeft: "auto",
+              fontWeight: 600,
+              color: "#fff",
+              backgroundColor: "#19AEFF",
+            }}
+          >
+            {"Assign Workplan"}
+          </Button>
+        )}
+      </Box>
     </Box>
   );
 };
@@ -228,9 +272,9 @@ export const Priority = ({ enableTab, handleReset, handleSetTab }) => {
         handleRemoveData={(data) => {}}
         enableTab={enableTab}
         handleReset={handleReset}
-        title={"Collection Reason"}
+        title={"Priority"}
         handleSetTab={handleSetTab}
-        activeTab={"Collection Reason"}
+        activeTab={"priority"}
         handleAddParentData={() => {}}
         handleRemoveParentData={() => {}}
         parentSelected={true}
@@ -377,7 +421,7 @@ export const Droppable = ({ name, onDrop, lastDroppedItem, color, key }) => {
 export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
-  const [addRoute, setAddRoute] = React.useState(false);
+  const [addRoute, setAddRoute] = React.useState("list");
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -410,7 +454,7 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
         setAddRoute={setAddRoute}
         addRoute={addRoute}
       >
-        {addRoute ? (
+        {addRoute === "add" ? (
           <Box
             width={"100%"}
             display={"flex"}
@@ -458,7 +502,6 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
                     label="Latitude"
                     defaultValue="00.00000"
                     InputProps={{}}
-               
                   />
                   <StyledTextField
                     id="filled-required"
@@ -512,7 +555,6 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
                     label="Latitude"
                     defaultValue="00.00000"
                     InputProps={{}}
-               
                   />
                   <StyledTextField
                     id="filled-required"

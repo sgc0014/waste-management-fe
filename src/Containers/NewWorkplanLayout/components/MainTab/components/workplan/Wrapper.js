@@ -18,10 +18,13 @@ function Wrapper({
       role={undefined}
       transition
       placement={placement ?? "bottom"}
-
       disablePortal={false}
       style={{
-        zIndex: 1200, paddingTop: "20px",
+        zIndex: 1200,
+        paddingTop: "20px",
+        maxWidth: "45%",
+        width: "100%",
+        margin: "0 auto",
       }}
       modifiers={{
         flip: {
@@ -30,18 +33,12 @@ function Wrapper({
         preventOverflow: {
           enabled: true,
           boundariesElement: "scrollParent",
-        }
+        },
       }}
-
       disableEnforceFocus
     >
       {({ TransitionProps, placement }) => (
-        <Grow
-          {...TransitionProps}
-
-        >
-          {children}
-        </Grow>
+        <Grow {...TransitionProps}>{children}</Grow>
       )}
     </Popper>
   );

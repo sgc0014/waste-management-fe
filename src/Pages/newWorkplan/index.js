@@ -3,7 +3,7 @@ import CompareMap from "./components/CompareMap";
 import PropTypes from "prop-types";
 import React from "react";
 import { Grid, Box, IconButton, Button, TextField } from "@mui/material";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import WorkplanDetails from "./components/WorkplanDetails";
 import WorkplanList from "./components/Workplanlist";
 import { PerformanceGraph } from "./components/PerformanceGraph";
@@ -30,6 +30,9 @@ import DialogTitle from "@mui/material/DialogTitle";
 import DialogContent from "@mui/material/DialogContent";
 import DialogActions from "@mui/material/DialogActions";
 import CloseIcon from "@mui/icons-material/Close";
+import { TabContext } from "../../Containers/NewWorkplanLayout";
+import { useContext } from "react";
+import { setPreviewEditStatus } from "@/Redux/Action/newWorkplanAction";
 const StyledTextField = styled((props) => {
   const { ...other } = props;
   return <TextField {...other} size={"small"} />;
@@ -38,7 +41,6 @@ const StyledTextField = styled((props) => {
 }));
 
 const BootstrapDialog = styled(Dialog)(({ theme }) => ({
-
   margin: "0 auto",
   "& .MuiDialogContent-root": {
     padding: theme.spacing(2),
@@ -52,7 +54,10 @@ function BootstrapDialogTitle(props) {
   const { children, onClose, ...other } = props;
 
   return (
-    <DialogTitle sx={{ m: 0, p: 2, fontSize: "22px", minWidth: "464px", }} {...other}>
+    <DialogTitle
+      sx={{ m: 0, p: 2, fontSize: "22px", minWidth: "464px" }}
+      {...other}
+    >
       {children}
       {onClose ? (
         <IconButton
@@ -86,8 +91,8 @@ const StyledTypo = styled((props) => {
   fontSize: "14px",
   cursor: "pointer",
   display: "flex",
-  color: selected ? 'white' : "black",
-  backgroundColor: selected ? '#5B2EBB' : "white",
+  color: selected ? "white" : "black",
+  backgroundColor: selected ? "#5B2EBB" : "white",
 
   alignItems: "center",
   justifyContent: "center",
@@ -142,7 +147,10 @@ const AccordionDetails = styled(MuiAccordionDetails)(({ theme }) => ({
 
 function Dashboard() {
   const [open, setOpen] = React.useState(false);
+  const [enable, setEnable] = React.useState(false);
+  const [expand, setExpand] = React.useState(null);
   const [workplanName, setWorkplanName] = React.useState("");
+  const dispatch = useDispatch();
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -157,7 +165,7 @@ function Dashboard() {
     previewWorkplan,
     selectedWorkplan,
     isCompareMode,
-    previewMode
+    previewMode,
   } = useSelector((state) => state.workplanReducer);
   console.log("editWorkplan", editWorkplan);
   const [expanded, setExpanded] = React.useState(["panel1"]);
@@ -168,19 +176,27 @@ function Dashboard() {
   };
 
   const setPanel = (newValue) => {
-    console.log('expanded', expanded, newValue)
+    console.log("expanded", expanded, newValue);
     if (expanded.includes(newValue)) {
-
-      setExpanded(prev => prev.filter(el => el !== newValue))
+      setExpanded((prev) => prev.filter((el) => el !== newValue));
     } else {
-
-      setExpanded(prev => [...prev, newValue])
+      setExpanded((prev) => [...prev, newValue]);
     }
-  }
+  };
+
+  const handleEdit = (value) => {
+    setEnable((prev) => !prev);
+    setExpand(value);
+  };
+
+  React.useEffect(() => {
+    dispatch(setPreviewEditStatus({ enable, expand }));
+  }, [expand, enable]);
+
   return (
     <div>
       <LayoutContainer>
-        {!previewMode ?
+        {!previewMode ? (
           <Grid container spacing={2}>
             <Grid sx={{ height: "560px", overflow: "scroll" }} xs={7} item>
               <WorkplanList />
@@ -195,7 +211,7 @@ function Dashboard() {
               <PerformanceGraph />
             </Grid>
           </Grid>
-          :
+        ) : (
           <>
             <Box
               sx={{
@@ -222,7 +238,10 @@ function Dashboard() {
                   alignItems={"flex-start"}
                 >
                   <IconButton disableRipple>
-                    <ArrowBackIosNewIcon sx={{ width: "16px" }} fontSize="small" />
+                    <ArrowBackIosNewIcon
+                      sx={{ width: "16px" }}
+                      fontSize="small"
+                    />
                   </IconButton>
                   <>
                     <Typography sx={{ fontSize: "24px" }}>
@@ -251,18 +270,24 @@ function Dashboard() {
                     sx={{
                       borderTopLeftRadius: "30px 30px",
                       borderBottomLeftRadius: "30px 30px",
-
-
                     }}
                     onClick={() => setPanel("panel1")}
-                    selected={expanded.includes('panel1') ? true : false}
+                    selected={expanded.includes("panel1") ? true : false}
                   >
                     Where
                   </StyledTypo>
-                  <StyledTypo sx={{}} onClick={() => setPanel("panel2")} selected={expanded.includes('panel2') ? true : false}>
+                  <StyledTypo
+                    sx={{}}
+                    onClick={() => setPanel("panel2")}
+                    selected={expanded.includes("panel2") ? true : false}
+                  >
                     When
                   </StyledTypo>
-                  <StyledTypo sx={{}} onClick={() => setPanel("panel3")} selected={expanded.includes('panel3') ? true : false}>
+                  <StyledTypo
+                    sx={{}}
+                    onClick={() => setPanel("panel3")}
+                    selected={expanded.includes("panel3") ? true : false}
+                  >
                     What
                   </StyledTypo>
                   <StyledTypo
@@ -271,7 +296,7 @@ function Dashboard() {
                       borderBottomRightRadius: "30px 30px",
                     }}
                     onClick={() => setPanel("panel4")}
-                    selected={expanded.includes('panel4') ? true : false}
+                    selected={expanded.includes("panel4") ? true : false}
                   >
                     Whom
                   </StyledTypo>
@@ -295,8 +320,8 @@ function Dashboard() {
                         fontSize: "15px",
                       }}
                     >
-                      <img src={calSvg} alt="calendar" /> Last Execution : Jan 23,
-                      2023
+                      <img src={calSvg} alt="calendar" /> Last Execution : Jan
+                      23, 2023
                     </Typography>
                   </AccordionSummary>
                   <AccordionDetails>
@@ -316,7 +341,9 @@ function Dashboard() {
                             sx={{ fontSize: "15px", marginBottom: "7px" }}
                           >
                             Cities{" "}
-                            <span style={{ fontSize: "11px" }}>(1 selected)</span>
+                            <span style={{ fontSize: "11px" }}>
+                              (1 selected)
+                            </span>
                           </Typography>
                           <Typography
                             sx={{
@@ -333,7 +360,9 @@ function Dashboard() {
                             sx={{ fontSize: "15px", marginBottom: "7px" }}
                           >
                             Zones{" "}
-                            <span style={{ fontSize: "11px" }}>(3 selected)</span>
+                            <span style={{ fontSize: "11px" }}>
+                              (3 selected)
+                            </span>
                           </Typography>
                           <Typography
                             sx={{
@@ -350,7 +379,9 @@ function Dashboard() {
                             sx={{ fontSize: "15px", marginBottom: "7px" }}
                           >
                             Location{" "}
-                            <span style={{ fontSize: "11px" }}>(3 selected)</span>
+                            <span style={{ fontSize: "11px" }}>
+                              (3 selected)
+                            </span>
                           </Typography>
                           <Typography
                             sx={{
@@ -369,6 +400,7 @@ function Dashboard() {
                             textDecoration: "underline",
                             cursor: "pointer",
                           }}
+                          onClick={() => handleEdit("where")}
                         >
                           Edit
                         </Typography>
@@ -447,6 +479,7 @@ function Dashboard() {
                             textDecoration: "underline",
                             cursor: "pointer",
                           }}
+                          onClick={() => handleEdit("when")}
                         >
                           Edit
                         </Typography>
@@ -496,7 +529,10 @@ function Dashboard() {
                                 <img
                                   src={arrowBigSvg}
                                   alt="clock"
-                                  style={{ marginRight: "7px", textAlign: "left" }}
+                                  style={{
+                                    marginRight: "7px",
+                                    textAlign: "left",
+                                  }}
                                 />{" "}
                                 Threshold1
                               </Typography>
@@ -526,7 +562,10 @@ function Dashboard() {
                                 <img
                                   src={arrowBigSvg}
                                   alt="clock"
-                                  style={{ marginRight: "7px", textAlign: "left" }}
+                                  style={{
+                                    marginRight: "7px",
+                                    textAlign: "left",
+                                  }}
                                 />{" "}
                                 Threshold2
                               </Typography>
@@ -553,6 +592,7 @@ function Dashboard() {
                               cursor: "pointer",
                               textAlign: "right",
                             }}
+                            onClick={() => handleEdit("what")}
                           >
                             Edit
                           </Typography>
@@ -592,7 +632,10 @@ function Dashboard() {
                                 <li>Fatest Route</li>
                                 <li>Managed Route 1</li>
                                 <ul
-                                  style={{ color: "lightgrey", listStyle: "none" }}
+                                  style={{
+                                    color: "lightgrey",
+                                    listStyle: "none",
+                                  }}
                                 >
                                   Start:Address 1 | End:Address2
                                 </ul>
@@ -605,7 +648,9 @@ function Dashboard() {
                                   <li>Low: SINCE LAST PICKUP</li>
                                 </ul>
 
-                                <li style={{ marginTop: "1rem" }}>Limitation</li>
+                                <li style={{ marginTop: "1rem" }}>
+                                  Limitation
+                                </li>
                                 <ul style={{}}>
                                   <li>Truck Weight: Max 30Tn</li>
                                   <li>Container Fullness: Above 30Tn</li>
@@ -619,6 +664,7 @@ function Dashboard() {
                                 textDecoration: "underline",
                                 cursor: "pointer",
                               }}
+                              onClick={() => handleEdit("what")}
                             >
                               Edit
                             </Typography>
@@ -655,7 +701,9 @@ function Dashboard() {
                             </li>
                             <li>
                               Collected Weight:{" "}
-                              <span style={{ color: "lightgrey" }}>Max 30Tn</span>
+                              <span style={{ color: "lightgrey" }}>
+                                Max 30Tn
+                              </span>
                             </li>
                           </Typography>
                         </Grid>
@@ -667,6 +715,7 @@ function Dashboard() {
                               cursor: "pointer",
                               textAlign: "right",
                             }}
+                            onClick={() => handleEdit("what")}
                           >
                             Edit
                           </Typography>
@@ -733,7 +782,12 @@ function Dashboard() {
                                 },
                               }}
                             >
-                              <ul style={{ listStyle: "none", color: "lightgrey" }}>
+                              <ul
+                                style={{
+                                  listStyle: "none",
+                                  color: "lightgrey",
+                                }}
+                              >
                                 <li>Driver A</li>
                                 <li>Driver B</li>
                                 <li>Driver C</li>
@@ -753,6 +807,7 @@ function Dashboard() {
                               cursor: "pointer",
                               textAlign: "right",
                             }}
+                            onClick={() => handleEdit("whom")}
                           >
                             Edit
                           </Typography>
@@ -804,7 +859,12 @@ function Dashboard() {
                                 },
                               }}
                             >
-                              <ul style={{ listStyle: "none", color: "lightgrey" }}>
+                              <ul
+                                style={{
+                                  listStyle: "none",
+                                  color: "lightgrey",
+                                }}
+                              >
                                 <li>Vehicle 1</li>
                                 <li>Vehicle 2</li>
                                 <li>Vehicle 3</li>
@@ -823,6 +883,7 @@ function Dashboard() {
                               cursor: "pointer",
                               textAlign: "right",
                             }}
+                            onClick={() => handleEdit("whom")}
                           >
                             Edit
                           </Typography>
@@ -861,7 +922,9 @@ function Dashboard() {
                     {true ? "Cancel" : "Back to List"}
                   </Typography>
                 </Box>
-                <Box sx={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                <Box
+                  sx={{ display: "flex", alignItems: "center", gap: "10px" }}
+                >
                   <Typography
                     sx={{
                       height: "40px",
@@ -929,23 +992,37 @@ function Dashboard() {
                         onChange={(e) => setWorkplanName(e.target.value)}
                         sx={{ flex: "1" }}
                       ></StyledTextField>
-                      <button className="btn btn-success" autoFocus style={{ padding: "0 1.3rem", backgroundColor: '#41C76D', color: 'white' }} >
+                      <button
+                        className="btn btn-success"
+                        autoFocus
+                        style={{
+                          padding: "0 1.3rem",
+                          backgroundColor: "#41C76D",
+                          color: "white",
+                        }}
+                      >
                         Add
                       </button>
                     </Box>
                   ) : (
-                    <button className="btn btn-success" autoFocus style={{ backgroundColor: '#41C76D' }}>
-                      <img src={addTaskSvg} alt="add task" style={{ marginRight: '5px' }} /> Workplan 1 Added
+                    <button
+                      className="btn btn-success"
+                      autoFocus
+                      style={{ backgroundColor: "#41C76D" }}
+                    >
+                      <img
+                        src={addTaskSvg}
+                        alt="add task"
+                        style={{ marginRight: "5px" }}
+                      />{" "}
+                      Workplan 1 Added
                     </button>
                   )}
                 </DialogContent>
               </BootstrapDialog>
             </div>
           </>
-        }
-
-
-
+        )}
       </LayoutContainer>
     </div>
   );

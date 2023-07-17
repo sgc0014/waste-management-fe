@@ -59,7 +59,7 @@ const CollapseList = ({
             <Button
               color="inherit"
               onClick={() => {
-                handleSetTab(null);
+                addRoute === "add" ? setAddRoute("list") : handleSetTab(null);
               }}
             >
               <ArrowBackIosNewIcon
@@ -68,7 +68,7 @@ const CollapseList = ({
               <Typography3
                 sx={{ fontWeight: 400, textTransform: "capitalize" }}
               >
-                {"Back"}
+                {activeTab === "priority" ? "Collection Reason" : "Back"}
               </Typography3>
             </Button>
             {activeTab === "Managed Route" ? (
@@ -80,7 +80,7 @@ const CollapseList = ({
                 bgcolor={"#FBFAFA"}
                 border={"1px solid #DDDDDD"}
                 borderRadius={"40px"}
-                onClick={() => setAddRoute(true)}
+                onClick={() => setAddRoute("add")}
               >
                 <MuiTypography>{"+"} Set New Managed Route</MuiTypography>
               </Box>

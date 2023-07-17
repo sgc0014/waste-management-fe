@@ -1,6 +1,14 @@
 import { StyledTab, StyledTabs } from "@/Components/CustomTabs";
 import { translate } from "@/helpers/common";
-import { Button, IconButton, InputAdornment, Typography as MuiTypography, Paper, TextField, styled } from "@mui/material";
+import {
+  Button,
+  IconButton,
+  InputAdornment,
+  Typography as MuiTypography,
+  Paper,
+  TextField,
+  styled,
+} from "@mui/material";
 import { Box } from "@mui/system";
 import clsx from "clsx";
 import React, { useEffect, useState } from "react";
@@ -11,7 +19,6 @@ import charger from "../../../../../../../assets/images/charger.svg";
 import { Add, Done, Remove, Search } from "@mui/icons-material";
 import { useLocation } from "react-router-dom";
 import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
-
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "open",
@@ -42,24 +49,15 @@ const Typography3 = styled(MuiTypography, {
   lineHeight: "18.72px",
   color: active ? theme.palette.success.main : "black",
 }));
-function Whom({
-  toggleExpand,
-  expand,
-  activeTab,
-  setActiveTab,
-  handleReset,
-
-}) {
+function Whom({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
   const anchorRef = React.useRef(null);
   const dispatch = useDispatch();
   const location = useLocation();
 
-
-
   const [value, setValue] = useState(0);
   const [search, setSearch] = useState("");
-  const data = []
-  const selectedData = []
+  const data = [];
+  const selectedData = [];
   const [filtered, setfiltered] = useState([]);
 
   const findSelectedName = (selected) => {
@@ -76,8 +74,6 @@ function Whom({
       .join(", ");
   };
 
-
-
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
@@ -85,18 +81,18 @@ function Whom({
   const handleShow = () => {
     dispatch(
       setWorkplanAllFilter({
-        previewMode: true
+        previewMode: true,
       })
-    )
+    );
     setActiveTab(null);
     toggleExpand();
   };
   const handleHide = () => {
     dispatch(
       setWorkplanAllFilter({
-        previewMode: false
+        previewMode: false,
       })
-    )
+    );
     handleReset();
     // toggleExpand()
     setActiveTab(null);
@@ -117,7 +113,6 @@ function Whom({
             position={"relative"}
             sx={{}}
             className={styles.whatBox}
-
           >
             <Box
               display={"flex"}
@@ -155,7 +150,6 @@ function Whom({
               alignItems={"center"}
             >
               <Box>
-
                 <Typography1 color="black">{translate("Assign")}</Typography1>
 
                 <Typography1 color="black">
@@ -184,7 +178,6 @@ function Whom({
         )}
       </Box>
 
-
       <Wrapper
         placement="bottom-end"
         expand={expand}
@@ -199,34 +192,32 @@ function Whom({
             borderRadius: "30px",
             width: "753px",
             margin: "2rem auto 0 auto",
-
-
           }}
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
-
         >
-          <StyledTabs whomSection={true} value={value} onChange={handleChange} >
+          <StyledTabs whomSection={true} value={value} onChange={handleChange}>
             <StyledTab label={translate("Driver")} />
 
             <StyledTab label={translate("Vehicle")} />
           </StyledTabs>
-          <Box pt={"10px"} height={'53vh'} overflow={'auto'}>
+          <Box pt={"10px"} height={"53vh"} overflow={"auto"}>
             {value === 0 ? (
-              <ListShow
-                driver={true}
-              />
-            ) :
-              (<ListShow
-                driver={false}
-
-              />)}
-            <Box mt={'20px'} display={'flex'} justifyContent={'right'}>
-              <Button sx={{ borderRadius: '40px' }} variant="contained" color="info" >{value === 0 ? 'Assign Drivers' : 'Assign Vehicle'}</Button>
+              <ListShow driver={true} />
+            ) : (
+              <ListShow driver={false} />
+            )}
+            <Box mt={"20px"} display={"flex"} justifyContent={"right"}>
+              <Button
+                sx={{ borderRadius: "40px" }}
+                variant="contained"
+                color="info"
+              >
+                {value === 0 ? "Assign Drivers" : "Assign Vehicle"}
+              </Button>
             </Box>
           </Box>
         </Box>
       </Wrapper>
-
     </div>
   );
 }
@@ -236,12 +227,10 @@ export const ListShow = ({ driver }) => {
   const dispatch = useDispatch();
   const location = useLocation();
 
-
-
   const [value, setValue] = useState(0);
   const [search, setSearch] = useState("");
-  const data = []
-  const selectedData = []
+  const data = [];
+  const selectedData = [];
   const [filtered, setfiltered] = useState([]);
 
   const findSelectedName = (selected) => {
@@ -258,19 +247,16 @@ export const ListShow = ({ driver }) => {
       .join(", ");
   };
 
-
-
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
 
-
-
   return (
     <Box display={"flex"} flexDirection={"column"}>
-
-      <Box p={'10px 0'}>
-        <Typography fontWeight={500}>{driver ? 'Assign Driver(s)' : 'Assign Vehicle(s)'}</Typography>
+      <Box p={"10px 0"}>
+        <Typography fontWeight={500}>
+          {driver ? "Assign Driver(s)" : "Assign Vehicle(s)"}
+        </Typography>
       </Box>
 
       <Box width={"100%"} pb={"10px"}>
@@ -287,7 +273,7 @@ export const ListShow = ({ driver }) => {
             style: {
               height: "33px",
               borderRadius: "40px",
-              backgroundColor: '#FBFAFA'
+              backgroundColor: "#FBFAFA",
             },
           }}
           placeholder={translate("Search")}
@@ -300,14 +286,20 @@ export const ListShow = ({ driver }) => {
         maxHeight={"270px"}
       >
         <Box
-          key={'123'}
+          key={"123"}
           width={"100%"}
           display={"flex"}
           alignItems={"center"}
           justifyContent={"space-between"}
           p={"16px 0"}
           borderBottom={"1px solid #E2E2E2"}
-          flexDirection={localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? 'row-reverse' : 'row'}
+          flexDirection={
+            localStorage.getItem("language") === "he" &&
+            (location.pathname.includes("dashboard") ||
+              location.pathname.includes("reports"))
+              ? "row-reverse"
+              : "row"
+          }
         >
           <Typography3 active={[]}>
             123
@@ -317,13 +309,11 @@ export const ListShow = ({ driver }) => {
                 style={{ color: "#41C76D", marginLeft: "9px" }}
               />
             )}
-
           </Typography3>
           <Box display={"flex"} gap={"4px"}>
             <IconButton
               disabled={false}
-              onClick={() => {
-              }}
+              onClick={() => {}}
               sx={{
                 border: "1px solid #5E5E5E",
                 width: "32px",
@@ -334,8 +324,7 @@ export const ListShow = ({ driver }) => {
             </IconButton>
             <IconButton
               disabled={true}
-              onClick={() => {
-              }}
+              onClick={() => {}}
               sx={{
                 border: "1px solid #5E5E5E",
                 width: "32px",
@@ -348,7 +337,7 @@ export const ListShow = ({ driver }) => {
         </Box>
       </Box>
     </Box>
-  )
-}
+  );
+};
 
 export default Whom;

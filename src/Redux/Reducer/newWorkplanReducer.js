@@ -1,4 +1,8 @@
-const { CREATE_RULE, SET_NEW_WORKPLAN_ALL_FILTER } = require("../Action/types");
+const {
+  CREATE_RULE,
+  SET_NEW_WORKPLAN_ALL_FILTER,
+  SET_PREVIEW_EDIT_STATUS,
+} = require("../Action/types");
 
 const initialState = {
   ruleList: [
@@ -12,7 +16,11 @@ const initialState = {
       ],
     },
   ],
-  type: []
+  type: [],
+  previewEditStatus: {
+    enableEdit: false,
+    activeTabEdit: null,
+  },
 };
 
 const newWorkplanReducer = (state = initialState, action) => {
@@ -29,6 +37,15 @@ const newWorkplanReducer = (state = initialState, action) => {
       return {
         ...state,
         ...action.payload,
+      };
+    case SET_PREVIEW_EDIT_STATUS:
+      console.log('sss', action.payload)
+      return {
+        ...state,
+        previewEditStatus: {
+          enableEdit: action.payload.enable,
+          activeTabEdit: action.payload.expand,
+        },
       };
   }
 };
