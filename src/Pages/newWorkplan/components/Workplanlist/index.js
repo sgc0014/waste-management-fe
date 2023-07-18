@@ -47,7 +47,9 @@ import { toast } from "react-toastify";
 import axios1, { API } from "../../../../axiosConfig1";
 import { Search } from "@mui/icons-material";
 import { translate } from "@/helpers/common";
-import FilterCalendar from "@/Pages/MapFilter/components/Mapbox1.1/FilterCalendar";
+import { fetchWorkplan } from "@/Redux/Action/newWorkplanAction";
+import { getWorkplanType } from "@/Helper";
+import FilterCalendar from "./FilterCalendar";
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -104,53 +106,19 @@ function WorkpanReportList({ setWorkplanMode }) {
   const dispatch = useDispatch();
   const {
     compareWorkplan: { compareWorkplanList, totalCount },
+
+
   } = useSelector((state) => state.workplanReducer);
-  const [loading, setLoading] = React.useState(false);
-  const [pendingTask, setPendingTask] = React.useState(null);
+  const {
+    workplanList
 
-  const generateDoc = async (data) => {
-    setLoading(true);
-    console.log("summary data", data);
-    const link = document.createElement("a");
-    link.target = "_blank";
-    link.download = "report_" + new Date().getTime();
+  } = useSelector((state) => state.newWorkplanReducer);
 
-    await axios1
-      .get(`api/work_plan/report/summery/${data?.WORK_PLAN_ID}/download`, {
-        params: {
-          occurence_from: data?.EXECUTION_DATE,
-          occurence_to: data?.EXECUTION_DATE,
-        },
-      })
-      .then((res) => {
-        setPendingTask(res.data);
+  useEffect(() => {
+    dispatch(fetchWorkplan())
+  }, [])
 
-        setLoading(false);
-      })
-      .catch((err) => {
-        console.log(err);
-        setLoading(false);
-      });
-  };
-  React.useEffect(() => {
-    if (pendingTask) {
-      toast.info("Please wait preparing your file.");
 
-      getLinkForPending();
-    }
-  }, [pendingTask]);
-
-  const getLinkForPending = async () => {
-    const status = await axios1.get(`/api/${pendingTask?.task_id}/status`);
-    if (status?.data?.state === "SUCCESS") {
-      setPendingTask(null);
-      window.open(API.slice(0, -1) + pendingTask?.path, "_blank");
-    } else {
-      setTimeout(() => {
-        getLinkForPending();
-      }, 5000);
-    }
-  };
   const [page, setPage] = React.useState(1);
   const handleChange = (event, value) => {
     setPage(value);
@@ -158,35 +126,9 @@ function WorkpanReportList({ setWorkplanMode }) {
     dispatch(compareWorkplan(value, 10));
   };
 
-  const handleClickWorkplan = (data) => {
-    dispatch(
-      setWorkplanAllFilter({
-        executedData: data,
-      })
-    );
-    dispatch(onGetSummaryWorkplan(1, 10, () => {}));
-    dispatch(
-      onGetDetailedWorkplan(1, 10, () => {
-        setWorkplanMode(false);
-      })
-    );
-  };
-
-  const getPercentage = (data) => {
-    if (data?.TOTAL_CONTAINER_COUNT && data?.COLLECTED_COUNT) {
-      if (data?.COLLECTED_COUNT > 0) {
-        return Math.ceil(
-          (data?.COLLECTED_COUNT / data?.TOTAL_CONTAINER_COUNT) * 100
-        );
-      }
-      return 0;
-    }
-    return 0;
-  };
-
   return (
     <Card sx={{ height: "100%" }}>
-      <Box p={"30px"}>
+      <Box p={"30px 10px"}>
         <Box
           sx={{
             display: "flex",
@@ -194,6 +136,7 @@ function WorkpanReportList({ setWorkplanMode }) {
             alignItems: "center",
             justifyContent: "space-between",
           }}
+          textAlign={'left'}
         >
           <Typography>Workplan List</Typography>
           <TextField
@@ -202,7 +145,7 @@ function WorkpanReportList({ setWorkplanMode }) {
               mr: "10px",
             }}
             value={""}
-            onChange={(e) => {}}
+            onChange={(e) => { }}
             variant="outlined"
             placeholder={"Search Workplans"}
             InputProps={{
@@ -293,13 +236,15 @@ function WorkpanReportList({ setWorkplanMode }) {
           </Box>
         </Box>
       </Box>
-      <Box>
-        <TableContainer>
+      <Box sx={{ width: '100%', overflow: 'hidden' }}>
+
+        <TableContainer sx={{ maxHeight: 350 }}>
           <Table
             sx={{ minWidth: 500 }}
             aria-labelledby="tableTitle"
             size={"medium"}
             key={10}
+            stickyHeader
           >
             <TableHead>
               <TableRow>
@@ -321,6 +266,42 @@ function WorkpanReportList({ setWorkplanMode }) {
               </TableRow>
             </TableHead>
             <TableBody>
+              {workplanList && workplanList.map(workplan => (
+                <TableRow hover role="checkbox" tabIndex={-1}>
+                  <TableCell>
+                    <StyledTypo1> {workplan?.name}</StyledTypo1>
+                  </TableCell>
+                  <TableCell>
+                    <StyledTypo1>Customer A</StyledTypo1>
+                  </TableCell>
+
+                  <TableCell>
+                    <StyledTypo1> {!!workplan?.city_list}</StyledTypo1>
+                  </TableCell>
+                  <TableCell>
+                    <StyledTypo1>
+                      {moment(workplan?.last_schedule_date).format('D MMM YYYY')}
+                    </StyledTypo1>
+                  </TableCell>
+                  <TableCell>
+                    <Box
+                      p={"10px"}
+                      borderRadius={"20px"}
+                      sx={{
+                        border: (theme) =>
+                          `1px solid ${theme.palette.success.main}`,
+                        borderRadius: "6px",
+                        color: "success.main",
+                        textAlign: "center",
+                      }}
+                    >
+                      {workplan?.status
+                        ? getWorkplanType[workplan?.status] ?? "open"
+                        : "-"}
+                    </Box>
+                  </TableCell>
+                </TableRow>
+              ))}
               <TableRow hover role="checkbox" tabIndex={-1}>
                 <TableCell>
                   <StyledTypo1> {"Workplan 1"}</StyledTypo1>
@@ -445,11 +426,11 @@ function WorkpanReportList({ setWorkplanMode }) {
           </Table>
         </TableContainer>
         <Box
-          pt={"50px"}
+          pt={"10px"}
           pb={"10px"}
           pr={"10px"}
           display={"flex"}
-          justifyContent={"space-between"}
+          justifyContent={"end"}
         >
           <Box>
             <Pagination
@@ -458,7 +439,7 @@ function WorkpanReportList({ setWorkplanMode }) {
                 <PaginationItem {...params} size="small" />
               )}
               color="primary"
-              count={Math.ceil(totalCount / 10)}
+              count={Math.ceil(2 / 10)}
             />
           </Box>
           {/* <Box display={'flex'} alignItems={'center'} gap={'10px'}>

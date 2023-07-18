@@ -1,4 +1,6 @@
-const { CREATE_RULE, SET_NEW_WORKPLAN_ALL_FILTER } = require("../Action/types");
+import moment from "moment";
+
+const { CREATE_RULE, SET_NEW_WORKPLAN_ALL_FILTER, FETCH_WORKPLAN_START, FETCH_WORKPLAN_SUCCESS } = require("../Action/types");
 
 const initialState = {
   ruleList: [
@@ -12,7 +14,14 @@ const initialState = {
       ],
     },
   ],
-  type: []
+  type: [],
+  selectedDate: {
+    name: "Exact Dates",
+    dateFrom: moment("2023-01-01").startOf("year").format("YYYY-MM-DD"),
+    dateTo: moment("2023-01-01").endOf("year").format("YYYY-MM-DD"),
+  },
+  workplanList:[]
+  
 };
 
 const newWorkplanReducer = (state = initialState, action) => {
@@ -30,6 +39,20 @@ const newWorkplanReducer = (state = initialState, action) => {
         ...state,
         ...action.payload,
       };
+
+    case FETCH_WORKPLAN_START:
+      return {
+        ...state,
+        loading: true,
+      };
+
+    case FETCH_WORKPLAN_SUCCESS:
+      return {
+        ...state,
+        loading: false,
+        workplanList: action.payload,
+      };
+
   }
 };
 

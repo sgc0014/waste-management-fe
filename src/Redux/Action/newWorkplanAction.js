@@ -1,4 +1,6 @@
-import { CREATE_RULE, SET_NEW_WORKPLAN_ALL_FILTER } from "./types";
+import { CREATE_RULE, FETCH_WORKPLAN_FAIL, FETCH_WORKPLAN_START, FETCH_WORKPLAN_SUCCESS, SET_NEW_WORKPLAN_ALL_FILTER } from "./types";
+import axios from "../../axiosConfig1";
+
 
 export const createNewRule = (payload) => {
     return {
@@ -14,5 +16,40 @@ export const setNewWorkplanAllFilter = (data) => {
             payload: data,
         });
 
+    };
+};
+
+export const fetchWorkplan = () => async (dispatch, getState) => {
+    try {
+        const authState = getState().authReducer;
+
+        dispatch(fetchWorkplanStart());
+
+        const { data } = await axios.get(
+            `/api/work_plan/list/${authState?.AuthData?.user_id}`
+        );
+        dispatch(fetchWorkplanSuccess(data));
+    } catch (error) {
+        dispatch(fetchWorkplanFail(error));
+    }
+};
+
+export const fetchWorkplanStart = (value) => {
+    return {
+        type: FETCH_WORKPLAN_START,
+    };
+};
+
+export const fetchWorkplanSuccess = (value) => {
+    return {
+        type: FETCH_WORKPLAN_SUCCESS,
+        payload: value,
+    };
+};
+
+export const fetchWorkplanFail = (value) => {
+    return {
+        type: FETCH_WORKPLAN_FAIL,
+        payload: value,
     };
 };
