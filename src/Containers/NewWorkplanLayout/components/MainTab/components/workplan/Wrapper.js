@@ -11,6 +11,11 @@ function Wrapper({
   placement,
   transformOrigin,
 }) {
+  if (expand) {
+    document.body.classList.add("disable-scroll");
+  } else {
+    document.body.classList.remove("disable-scroll");
+  }
   return (
     <Popper
       open={expand && activeTab === activeValue}
