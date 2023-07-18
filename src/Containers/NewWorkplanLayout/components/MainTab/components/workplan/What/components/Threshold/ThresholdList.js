@@ -79,7 +79,7 @@ const ThresholdList = ({ handleReset, setMode }) => {
             justifyContent={"space-between"}
             p={"16px 0"}
             borderBottom={"1px solid #E2E2E2"}
-          // onClick={() => setMode("view")}
+          onClick={() => setMode("view")}
           >
             <ClickAwayListener onClickAway={handleClose}>
               <Box display={"flex"} alignItems={"center"} gap={"5px"}>
