@@ -6,7 +6,7 @@ import {
   Toolbar,
 } from "@mui/material";
 import { styled } from "@mui/system";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, createContext } from "react";
 import { SideBar } from "../../Components";
 import MainTab from "./components/MainTab";
 
@@ -64,13 +64,13 @@ const AppBar = styled(MuiAppBar, {
   boxShadow: "none",
   ...(expand
     ? {
-      height: "186px",
-      transition: "all .4s",
-    }
+        height: "186px",
+        transition: "all .4s",
+      }
     : {
-      height: "80px",
-      transition: "all .4s",
-    }),
+        height: "80px",
+        transition: "all .4s",
+      }),
 }));
 
 const LayoutContainer = ({ children }) => {
@@ -86,6 +86,10 @@ const LayoutContainer = ({ children }) => {
     period,
   } = useSelector((state) => state.workplanReducer);
 
+  const {
+    previewEditStatus: { enableEdit, activeTabEdit },
+  } = useSelector((state) => state.newWorkplanReducer);
+  console.log("expandStatus", enableEdit, activeTabEdit);
   const [open, setOpen] = React.useState(false);
   const [openFavModal, setOpenFavModal] = React.useState(false);
 
@@ -126,10 +130,12 @@ const LayoutContainer = ({ children }) => {
       return;
     }
 
-    setActiveTab(null);
-    setTimeout(() => {
-      setExpand(false);
-    }, 200);
+    if (expand === true && activeTab !== null) {
+      setActiveTab(null);
+      setTimeout(() => {
+        setExpand(false);
+      }, 200);
+    }
   };
   const { loading: mapLoading, vssLoading } = useSelector(
     (state) => state.mapReducer
@@ -166,6 +172,12 @@ const LayoutContainer = ({ children }) => {
       dispatch(fetchGroupData());
     }
   }, [expand]);
+
+  console.log("finalTest", enableEdit, activeTabEdit);
+  useEffect(() => {
+    setExpand(enableEdit ?? true);
+    setActiveTab(activeTabEdit);
+  }, [enableEdit, activeTabEdit]);
 
   const [editName, setEditName] = useState(false);
 
@@ -263,19 +275,20 @@ const LayoutContainer = ({ children }) => {
           sx={{
             flexGrow: 1,
             p: "40px 0 0 0",
-        
+
             "&:after": {
-              content:expand &&  '""',
-              position:expand &&  "fixed",
+              content: expand && '""',
+              position: expand && "fixed",
               left: expand && "0",
-              top:expand &&  "0",
-              width:expand &&  "100%",
-              height:expand &&  "100vh",
+              top: expand && "0",
+              width: expand && "100%",
+              height: expand && "100vh",
               backgroundColor: expand && "rgba(0,0,0, .4) ",
             },
           }}
         >
           <Toolbar />
+
           {children}
         </Box>
       </Box>

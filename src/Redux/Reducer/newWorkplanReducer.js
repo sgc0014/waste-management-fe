@@ -1,6 +1,11 @@
 import moment from "moment";
 
-const { CREATE_RULE, SET_NEW_WORKPLAN_ALL_FILTER, FETCH_WORKPLAN_START, FETCH_WORKPLAN_SUCCESS } = require("../Action/types");
+const {
+  CREATE_RULE,
+  SET_NEW_WORKPLAN_ALL_FILTER,
+  SET_PREVIEW_EDIT_STATUS,
+  FETCH_WORKPLAN_START, FETCH_WORKPLAN_SUCCESS
+} = require("../Action/types");
 
 const initialState = {
   ruleList: [
@@ -20,8 +25,12 @@ const initialState = {
     dateFrom: moment("2023-01-01").startOf("year").format("YYYY-MM-DD"),
     dateTo: moment("2023-01-01").endOf("year").format("YYYY-MM-DD"),
   },
-  workplanList:[]
+  workplanList:[],
   
+  previewEditStatus: {
+    enableEdit: false,
+    activeTabEdit: null,
+  },
 };
 
 const newWorkplanReducer = (state = initialState, action) => {
@@ -53,6 +62,15 @@ const newWorkplanReducer = (state = initialState, action) => {
         workplanList: action.payload,
       };
 
+    case SET_PREVIEW_EDIT_STATUS:
+      console.log('sss', action.payload)
+      return {
+        ...state,
+        previewEditStatus: {
+          enableEdit: action.payload.enable,
+          activeTabEdit: action.payload.expand,
+        },
+      };
   }
 };
 

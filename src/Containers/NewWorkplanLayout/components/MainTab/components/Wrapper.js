@@ -10,8 +10,13 @@ function Wrapper({
   children,
   placement,
   transformOrigin,
-  style
+  style,
 }) {
+  if (expand) {
+    document.body.classList.add("disable-scroll");
+  } else {
+    document.body.classList.remove("disable-scroll");
+  }
   return (
     <Popper
       open={expand && activeTab === activeValue}
@@ -19,10 +24,10 @@ function Wrapper({
       role={undefined}
       transition
       placement={placement ?? "bottom"}
-
       disablePortal={false}
       style={{
-        zIndex: 1200, paddingTop: "20px",
+        zIndex: 1200,
+        paddingTop: "20px",
       }}
       modifiers={{
         flip: {
@@ -31,17 +36,12 @@ function Wrapper({
         preventOverflow: {
           enabled: true,
           boundariesElement: "scrollParent",
-        }
+        },
       }}
-
       disableEnforceFocus
     >
       {({ TransitionProps, placement }) => (
-        <Grow
-          {...TransitionProps}
-          style={style}
-
-        >
+        <Grow {...TransitionProps} style={style}>
           {children}
         </Grow>
       )}

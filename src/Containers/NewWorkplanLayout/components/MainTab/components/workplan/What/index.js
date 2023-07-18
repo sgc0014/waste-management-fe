@@ -1,8 +1,4 @@
-import {
-  Typography as MuiTypography,
-  Paper,
-  styled
-} from "@mui/material";
+import { Typography as MuiTypography, Paper, styled } from "@mui/material";
 import { Box } from "@mui/system";
 import clsx from "clsx";
 import React, { useState } from "react";
@@ -119,7 +115,6 @@ function What({
             position={"relative"}
             sx={{}}
             className={styles.box}
-
           >
             <Typography color="black"> {translate("What")}</Typography>
 
@@ -166,7 +161,9 @@ function What({
                     {translate("Measure")}
                   </Typography1>
                 ) : (
-                  <Typography2 color="black">{translate("Threshold")}</Typography2>
+                  <Typography2 color="black">
+                    {translate("Threshold")}
+                  </Typography2>
                 )}
               </Box>
               {/* <Box>
@@ -202,15 +199,15 @@ function What({
           style={{ borderRadius: "30px" }}
           width={"775px"}
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
+          margin={"2rem auto"}
         >
           <StyledTabs value={value} onChange={handleChange} whatSection={true}>
             <StyledTab whereSection={true} label={translate("Threshold")} />
 
             <StyledTab whereSection={true} label={translate("Target")} />
             <StyledTab whereSection={true} label={translate("Logic")} />
-
           </StyledTabs>
-          <Box pt={"30px"} height={'53vh'} overflow={'auto'}>
+          <Box pt={"30px"} height={"53vh"} overflow={"auto"}>
             {value === 0 ? (
               <ThresholdComponent
                 handleReset={handleReset}
@@ -225,14 +222,15 @@ function What({
                 stateSelectedMeasure={stateSelectedMeasure}
                 setSelectedMeasure={setSelectedMeasure}
               />
-            ) :
+            ) : (
               <Logic
                 handleReset={handleReset}
                 stateGroupBy={stateGroupBy}
                 setStateGroupBy={setStateGroupBy}
               />
-            }
+            )}
           </Box>
+          
         </Box>
       </Wrapper>
     </div>
