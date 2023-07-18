@@ -58,8 +58,10 @@ export default function CustomSlider({
   hideMax = false,
   width,
 }) {
-  const [minValue, setMinValue] = React.useState(20);
-  const [maxValue, setMaxValue] = React.useState(60);
+  const defaultMin = 20;
+  const defaultMax = 60;
+  const [minValue, setMinValue] = React.useState(defaultMin);
+  const [maxValue, setMaxValue] = React.useState(defaultMax);
   const [value, setValue] = React.useState([minValue, maxValue]);
 
   const handleChange = (event, newValue) => {
@@ -147,7 +149,7 @@ export default function CustomSlider({
           fontSize={"small"}
           sx={{ cursor: "pointer" }}
           onClick={() => {
-            setValue([minValue, maxValue]);
+            setValue([defaultMin, defaultMax]);
           }}
         />
       </Box>
