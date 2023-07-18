@@ -27,8 +27,6 @@ function Wrapper({
       style={{
         zIndex: 1200,
         paddingTop: "20px",
-        maxWidth: "45%",
-        width: "100%",
         margin: "0 auto",
       }}
       modifiers={{

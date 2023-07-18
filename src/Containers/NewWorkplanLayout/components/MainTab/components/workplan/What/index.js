@@ -56,15 +56,20 @@ function What({
 }) {
   const dispatch = useDispatch();
 
-  const { type, showWorkplanRoute, selectedWorkplan } = useSelector(
+  const { type, showWorkplanRoute, selectedWorkplan, thresholdTab:value } = useSelector(
     (state) => state.workplanReducer
   );
   const anchorRef = React.useRef(null);
 
-  const [value, setValue] = useState(0);
+  // const [value, setValue] = useState(0);
 
   const handleChange = (event, newValue) => {
-    setValue(newValue);
+    // setValue(newValue);
+    dispatch(
+      setWorkplanAllFilter({
+        thresholdTab: newValue,
+      })
+    );
   };
 
   const handleShow = () => {
@@ -192,6 +197,7 @@ function What({
         activeTab={activeTab}
         anchorRef={anchorRef}
         activeValue={"what"}
+        placement={'bottom'}
       >
         <Box
           component={Paper}
@@ -201,13 +207,21 @@ function What({
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
           margin={"2rem auto"}
         >
-          <StyledTabs value={value} onChange={handleChange} whatSection={true}>
-            <StyledTab whereSection={true} label={translate("Threshold")} />
+          <Box
+            p={'10px 0'}
+          >
 
-            <StyledTab whereSection={true} label={translate("Target")} />
-            <StyledTab whereSection={true} label={translate("Logic")} />
-          </StyledTabs>
-          <Box pt={"30px"} height={"53vh"} overflow={"auto"}>
+            <StyledTabs value={value} onChange={handleChange} whatSection={true}>
+              <StyledTab whereSection={true} label={translate("Threshold")} />
+
+              <StyledTab whereSection={true} label={translate("Target")} />
+              <StyledTab whereSection={true} label={translate("Logic")} />
+            </StyledTabs>
+          </Box>
+
+          <Box
+            pr={'15px'}
+            pt={"30px"} height={"53vh"} overflow={"auto"}>
             {value === 0 ? (
               <ThresholdComponent
                 handleReset={handleReset}
@@ -230,7 +244,7 @@ function What({
               />
             )}
           </Box>
-          
+
         </Box>
       </Wrapper>
     </div>

@@ -453,6 +453,7 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
         customValue={true}
         setAddRoute={setAddRoute}
         addRoute={addRoute}
+        noOverflow
       >
         {addRoute === "add" ? (
           <Box

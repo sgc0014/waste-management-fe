@@ -34,21 +34,25 @@ const ThresholdView = ({
   setMode
 }) => {
   const [active, setActive] = useState('Full')
+  const [modeRule, setModeRule] = useState("");
+
+
 
 
   const getColor = active === 'Full' ? '#FC025F' : active === 'Empty' ? '#FFBC51' : active === 'Must' ? '#806CF8' : active === 'Offline' ? '#7E8299' : '#4784CC'
   const getIcon = active === 'Full' ? fullSvg : active === 'Empty' ? emptySvg : active === 'Must' ? mustSvg : active === 'Offline' ? offlineSvg : offlineSvg
   return (
-    <Box>
+    <Box >
       <Box
         display={'flex'}
         alignItems={'center'}
         justifyContent={'space-between'}
+        pr={'15px'}
       >
         <Box >
 
         </Box>
-        <Box>
+        <Box >
           <Typography fontSize={'12px'}>
             Last Updated : Monday 24 May 2023, 22:00
           </Typography>
@@ -112,13 +116,22 @@ const ThresholdView = ({
             setSelectedMeasure={setSelectedMeasure}
             selectedVechile={selectedVechile}
             setSelectedVechile={setSelectedVechile}
+            mode={modeRule} setMode={setModeRule}
+
           />
 
 
         </Box>
       </Box>
       <Box mt={'20px'} display={'flex'} alignItems={'center'} justifyContent={'space-between'}>
-        <Button onClick={() => setMode('list')}>
+        <Button onClick={() => {
+          if (modeRule === "view" || modeRule === "add") {
+            setModeRule('list')
+          } else {
+
+            setMode('list')
+          }
+        }}>
           <Typography sx={{ color: '#000' }} fontWeight={500} fontSize={'15px'} >
             {'<'} Back
           </Typography>

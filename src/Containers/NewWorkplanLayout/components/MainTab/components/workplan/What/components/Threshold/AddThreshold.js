@@ -93,26 +93,29 @@ const ThresholdAdd = ({
     active === "Full"
       ? "#FC025F"
       : active === "Empty"
-      ? "#FFBC51"
-      : active === "Must"
-      ? "#806CF8"
-      : active === "Offline"
-      ? "#7E8299"
-      : "#4784CC";
+        ? "#FFBC51"
+        : active === "Must"
+          ? "#806CF8"
+          : active === "Offline"
+            ? "#7E8299"
+            : "#4784CC";
   const getIcon =
     active === "Full"
       ? fullSvg
       : active === "Empty"
-      ? emptySvg
-      : active === "Must"
-      ? mustSvg
-      : active === "Offline"
-      ? offlineSvg
-      : sinceLastPickupSvg;
+        ? emptySvg
+        : active === "Must"
+          ? mustSvg
+          : active === "Offline"
+            ? offlineSvg
+            : sinceLastPickupSvg;
 
   const [thresholdName, setThresholdName] = useState("");
   const [repeat, setRepeat] = useState("daily");
   const [period, setPeriod] = useState(1);
+
+  const [modeRule, setModeRule] = useState("");
+
 
   const handleNameChange = () => {
     if (thresholdName) {
@@ -185,7 +188,9 @@ const ThresholdAdd = ({
             )}
           </Box>
         </Box>
-        <Box>
+        <Box
+          pr={'15px'}
+        >
           <Typography fontSize={"12px"}>
             Last Updated : Monday 24 May 2023, 22:00
           </Typography>
@@ -290,7 +295,7 @@ const ThresholdAdd = ({
             >
               <Box display={"flex"} gap={"5px"}>
                 <Chip
-                  onClick={() => {}}
+                  onClick={() => { }}
                   sx={{
                     opacity: "1",
                     border: "1px solid #181C32",
@@ -299,7 +304,7 @@ const ThresholdAdd = ({
                   label={<Typography1> {translate("Day")}</Typography1>}
                 />
                 <Chip
-                  onClick={() => {}}
+                  onClick={() => { }}
                   sx={{
                     opacity: "1",
                     border: "1px solid #181C32",
@@ -308,7 +313,7 @@ const ThresholdAdd = ({
                   label={<Typography1> {translate("Week")}</Typography1>}
                 />
                 <Chip
-                  onClick={() => {}}
+                  onClick={() => { }}
                   sx={{
                     opacity: "1",
                     border: "1px solid #181C32",
@@ -337,8 +342,8 @@ const ThresholdAdd = ({
                   {repeat === "daily"
                     ? translate("Days")
                     : repeat === "weekly"
-                    ? translate("Weeks")
-                    : translate("Months")}
+                      ? translate("Weeks")
+                      : translate("Months")}
                 </Typography4>
               </Box>
             </Box>
@@ -373,6 +378,7 @@ const ThresholdAdd = ({
             setSelectedMeasure={setSelectedMeasure}
             selectedVechile={selectedVechile}
             setSelectedVechile={setSelectedVechile}
+            mode={modeRule} setMode={setModeRule}
           />
         </Box>
       </Box>
@@ -381,8 +387,16 @@ const ThresholdAdd = ({
         display={"flex"}
         alignItems={"center"}
         justifyContent={"space-between"}
+
       >
-        <Button onClick={() => setMode("list")}>
+        <Button onClick={() => {
+          if (modeRule === "view" || modeRule === "add") {
+            setModeRule('list')
+          } else {
+
+            setMode('list')
+          }
+        }}>
           <Typography sx={{ color: "#000" }} fontWeight={500} fontSize={"15px"}>
             {"<"} Back
           </Typography>
@@ -423,8 +437,8 @@ export const TypeButton = ({
         borderRadius: first
           ? "12px 0px 0px 12px"
           : last
-          ? "0px 12px 12px 0px"
-          : undefined,
+            ? "0px 12px 12px 0px"
+            : undefined,
         cursor: "pointer",
       }}
       padding={"19px 35px"}

@@ -94,12 +94,25 @@ export default function CustomSlider({
           </Box>
           <Box display={"flex"} alignItems={"center"} flexDirection={"column"}>
             <KeyboardArrowUp
-              onClick={() => setMinValue((prev) => prev + 10)}
+              onClick={() => {
+                if (minValue !== 100) {
+
+                  setMinValue((prev) => prev + 10)
+                }
+              }
+              }
               sx={{ cursor: "pointer" }}
             />
             <KeyboardArrowDown
               sx={{ cursor: "pointer" }}
-              onClick={() => setMinValue((prev) => prev - 10)}
+              onClick={() =>
+                {
+                  if (maxValue !== 0) {
+
+                    setMinValue((prev) => prev - 10)
+                  }
+                }
+                }
             />
           </Box>
           <Box></Box>
@@ -135,12 +148,24 @@ export default function CustomSlider({
           </Box>
           <Box display={"flex"} alignItems={"center"} flexDirection={"column"}>
             <KeyboardArrowUp
-              onClick={() => setMaxValue((prev) => prev + 10)}
+              onClick={() => {
+                if (maxValue !== 100) {
+
+                  setMaxValue((prev) => prev + 10)
+                }
+              }
+              }
               sx={{ cursor: "pointer" }}
             />
             <KeyboardArrowDown
               sx={{ cursor: "pointer" }}
-              onClick={() => setMaxValue((prev) => prev - 10)}
+              onClick={() => {
+                if (maxValue !== 0) {
+
+                  setMaxValue((prev) => prev - 10)
+                }
+              }
+              }
             />
           </Box>
           <Box></Box>

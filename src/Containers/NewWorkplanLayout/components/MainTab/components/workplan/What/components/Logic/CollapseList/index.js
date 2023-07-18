@@ -43,6 +43,7 @@ const CollapseList = ({
   setAddRoute,
   addRoute,
   children,
+  noOverflow = false
 }) => {
   const [search, setSearch] = useState("");
   return (
@@ -93,7 +94,7 @@ const CollapseList = ({
             display={"flex"}
             flexDirection={"column"}
             maxHeight={"250px"}
-            overflow={"auto"}
+            overflow={noOverflow ? "unset" : "auto"}
           >
             {children}
           </Box>

@@ -82,16 +82,16 @@ function When({
               </Typography1>
             ) : (
               <Typography2 color="black">
-               {translate("Daily")}, {translate("Week")}, {translate("Month")}
+                {translate("Daily")}, {translate("Week")}, {translate("Month")}
               </Typography2>
             )}
           </Box>
         )}
       </Box>
 
-   
+
       <Wrapper
-        placement="bottom-end"
+        placement="bottom"
         expand={expand}
         activeTab={activeTab}
         anchorRef={anchorRef}
@@ -104,11 +104,11 @@ function When({
             borderRadius: "30px",
             width: "753px",
             margin: "2rem auto 0 auto",
- 
-         
+
+
           }}
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
-     
+
         >
           <Calendar
             handleReset={handleReset}

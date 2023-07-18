@@ -107,7 +107,6 @@ function WorkpanReportList({ setWorkplanMode }) {
   const {
     compareWorkplan: { compareWorkplanList, totalCount },
 
-
   } = useSelector((state) => state.workplanReducer);
   const {
     workplanList

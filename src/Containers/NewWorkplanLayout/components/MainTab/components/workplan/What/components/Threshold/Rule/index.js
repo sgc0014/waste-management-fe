@@ -14,8 +14,8 @@ function Rule({
   setSelectedMeasure,
   selectedVechile,
   setSelectedVechile,
+  mode, setMode
 }) {
-  const [mode, setMode] = useState("");
 
   return (
     <div>

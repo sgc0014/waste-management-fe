@@ -33,6 +33,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import { TabContext } from "../../Containers/NewWorkplanLayout";
 import { useContext } from "react";
 import { setPreviewEditStatus } from "@/Redux/Action/newWorkplanAction";
+import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 const StyledTextField = styled((props) => {
   const { ...other } = props;
   return <TextField {...other} size={"small"} />;
@@ -166,6 +167,9 @@ function Dashboard() {
     selectedWorkplan,
     isCompareMode,
     previewMode,
+
+    thresholdTab
+
   } = useSelector((state) => state.workplanReducer);
   console.log("editWorkplan", editWorkplan);
   const [expanded, setExpanded] = React.useState(["panel1"]);
@@ -191,6 +195,7 @@ function Dashboard() {
 
   React.useEffect(() => {
     dispatch(setPreviewEditStatus({ enable, expand }));
+
   }, [expand, enable]);
 
   return (
@@ -592,7 +597,15 @@ function Dashboard() {
                               cursor: "pointer",
                               textAlign: "right",
                             }}
-                            onClick={() => handleEdit("what")}
+                            onClick={() => {
+                              handleEdit("what")
+                              dispatch(
+                                setWorkplanAllFilter({
+                                  thresholdTab: 0,
+                                })
+                              );
+
+                            }}
                           >
                             Edit
                           </Typography>
@@ -664,7 +677,14 @@ function Dashboard() {
                                 textDecoration: "underline",
                                 cursor: "pointer",
                               }}
-                              onClick={() => handleEdit("what")}
+                              onClick={() => {
+                                handleEdit("what")
+                                dispatch(
+                                  setWorkplanAllFilter({
+                                    thresholdTab: 2,
+                                  })
+                                );
+                              }}
                             >
                               Edit
                             </Typography>
@@ -715,7 +735,14 @@ function Dashboard() {
                               cursor: "pointer",
                               textAlign: "right",
                             }}
-                            onClick={() => handleEdit("what")}
+                            onClick={() => {
+                              handleEdit("what")
+                              dispatch(
+                                setWorkplanAllFilter({
+                                  thresholdTab: 1,
+                                })
+                              );
+                            }}
                           >
                             Edit
                           </Typography>
