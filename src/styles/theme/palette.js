@@ -19,6 +19,8 @@ const palette = {
   purple: primary,
   grey: {
     main: "#D6D6D6",
+    light: "#363636",
+    dark: "#7E8299",
   },
   grey1: {
     main: "#717171",
@@ -52,6 +54,9 @@ const palette = {
   },
   grey11: {
     main: "#CECCDB",
+  },
+  grey12: {
+    main: "#363636",
   },
 
   violet: {

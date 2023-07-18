@@ -12,65 +12,66 @@ import { useDispatch, useSelector } from 'react-redux';
 
 
 const CustomTextField = styled((props) => (
-  <TextField disableGutters elevation={0} square {...props} InputProps={{
-    endAdornment: <InsertInvitation />
-  }} />
+  <TextField
+    disableGutters
+    elevation={0}
+    square
+    {...props}
+    InputProps={{
+      endAdornment: <InsertInvitation />,
+    }}
+  />
 ))(({ theme }) => ({
-  fontSize: '13px',
-  borderRadius: '7px'
+  fontSize: "13px",
+  borderRadius: "7px",
 }));
 
 const CustomPickersDay = styled(PickersDay, {
   shouldForwardProp: (prop) =>
-    prop !== 'isExact' && prop !== 'isFirstDay' && prop !== 'isLastDay'
+    prop !== "isExact" && prop !== "isFirstDay" && prop !== "isLastDay",
 })(({ theme, dayIsBetween, isFirstDay, isLastDay, isExact }) => ({
-  '.Mui-selected': {
-    background: '#8260CA',
-    color: '#fff'
+  ".Mui-selected": {
+    background: "#8260CA",
+    color: "#fff",
   },
-  '&.Mui-selected:hover': {
-    background: '#8260CA',
-    color: '#fff'
+  "&.Mui-selected:hover": {
+    background: "#8260CA",
+    color: "#fff",
   },
-  '&.Mui-selected:focus': {
-    background: '#8260CA',
-    color: '#fff'
+  "&.Mui-selected:focus": {
+    background: "#8260CA",
+    color: "#fff",
   },
-  '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight':
-  {
-    background:
-      'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
-    color: '#fff',
-    '&>div>button': {
-      color: '#fff'
-    }
-  },
-  '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:hover':
-  {
-    background:
-      'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
-    color: '#fff',
-    '&>div>button': {
-      color: '#fff'
-    }
-  },
-  '&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:focus':
-  {
-    background:
-      'linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA',
-    color: '#fff',
-    '&>div>button': {
-      color: '#fff'
-    }
-  }
+  "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight":
+    {
+      background:
+        "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+      color: "#fff",
+      "&>div>button": {
+        color: "#fff",
+      },
+    },
+  "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:hover":
+    {
+      background:
+        "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+      color: "#fff",
+      "&>div>button": {
+        color: "#fff",
+      },
+    },
+  "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:focus":
+    {
+      background:
+        "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+      color: "#fff",
+      "&>div>button": {
+        color: "#fff",
+      },
+    },
 }));
 const renderWeekPickerDay = (day, DateRangeDayProps) => {
-  return (
-    <CustomPickersDay
-      {...DateRangeDayProps}
-      isExact={false}
-    />
-  );
+  return <CustomPickersDay {...DateRangeDayProps} isExact={false} />;
 };
 
 function FilterCalendar({
@@ -85,15 +86,11 @@ function FilterCalendar({
 
   const [open, setOpen] = React.useState(false);
 
-
-
   const handleOpen = () => {
-
     setOpen(true);
   };
 
   const handleClose = (event) => {
-
     if (
       anchorRef.current &&
       event &&
@@ -106,46 +103,44 @@ function FilterCalendar({
   };
 
   function formatCheckInOutDate(date) {
-    return moment(date).format('YYYY-MM-DD');
+    return moment(date).format("YYYY-MM-DD");
   }
   return (
-    <Box position={'relative'}>
+    <Box position={"relative"}>
       <SingleCalendarRangePicker
         dateFrom={dateFrom}
         dateTo={dateTo}
+    
         onChange={(newValue) => {
           if (newValue[0] && !newValue[1]) {
             dispatch(
               setWorkplanAllFilter({
                 selectedDate: {
-                  name: 'Exact dates',
+                  name: "Exact dates",
                   dateFrom: formatCheckInOutDate(newValue[0]),
-                  dateTo: formatCheckInOutDate(newValue[0])
-                }
+                  dateTo: formatCheckInOutDate(newValue[0]),
+                },
               })
-            )
+            );
           } else {
             dispatch(
               setWorkplanAllFilter({
                 selectedDate: {
-                  name: 'Exact dates',
+                  name: "Exact dates",
                   dateFrom: formatCheckInOutDate(newValue[0]),
-                  dateTo: formatCheckInOutDate(newValue[1])
-                }
+                  dateTo: formatCheckInOutDate(newValue[1]),
+                },
               })
-            )
-
-
+            );
           }
 
           if (setZoom) {
-            setZoom(6)
+            setZoom(6);
           }
         }}
       />
-
     </Box>
-  )
+  );
 }
 
-export default FilterCalendar
+export default FilterCalendar;

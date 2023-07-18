@@ -113,7 +113,7 @@ function SingleCalendarRangePicker({ dateFrom, dateTo, onChange, label }) {
     return moment(date).format("YYYY-MM-DD");
   }
   return (
-    <Box position={"relative"}>
+    <Box position={"relative"} sx={{ maxWidth: "220px" }}>
       <Box ref={anchorRef} display={"inline-flex"}>
         <Box display={"flex"} flexDirection={"column"} gap={"5px"}>
           {!location.pathname.includes("newWorkplan") && (
@@ -127,6 +127,11 @@ function SingleCalendarRangePicker({ dateFrom, dateTo, onChange, label }) {
               handleOpen();
             }}
             size={"small"}
+            sx={{
+              "& .css-19qh8xo-MuiInputBase-input-MuiOutlinedInput-input": {
+                color: "#B5B5C3",
+              },
+            }}
             value={
               Boolean(dateFrom) && !Boolean(dateTo)
                 ? String(moment(String(dateFrom)).format("DD/MM/YY"))
