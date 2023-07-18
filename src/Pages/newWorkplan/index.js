@@ -249,23 +249,28 @@ function Dashboard() {
                     />
                   </IconButton>
                   <>
+
                     <Typography sx={{ fontSize: "24px" }}>
                       Preview Workplan
-                      <Typography
-                        color="primary"
-                        sx={{ fontSize: "15px", textAlign: "left" }}
-                      >
-                        Workplan Name{" "}
-                        <img
-                          src={editProfileSvg}
-                          alt="edit profile"
-                          style={{
-                            marginlLeft: "30px",
-                            height: "13px",
-                            weight: "13px",
-                          }}
-                        />
-                      </Typography>
+                      <IconButton onClick={handleClickOpen}>
+
+                        <Typography
+                          color="primary"
+                          sx={{ fontSize: "15px", textAlign: "left" }}
+                        >
+                          Workplan Name{" "}
+                          <img
+                            src={editProfileSvg}
+                            alt="edit profile"
+                            style={{
+                              marginlLeft: "30px",
+                              height: "13px",
+                              weight: "13px",
+                            }}
+                          />
+                        </Typography>
+                      </IconButton>
+
                     </Typography>
                   </>
                 </Box>
