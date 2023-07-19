@@ -23,6 +23,7 @@ import {
 import { fetchGroupData } from "../../Redux/Action/workplanAction";
 import Loader from "../LayoutContainer/loader";
 import styles from "./layout.module.css";
+import { setExpandStatus } from "@/Redux/Action/newWorkplanAction";
 
 const drawerWidth = 100;
 
@@ -180,9 +181,12 @@ const LayoutContainer = ({ children }) => {
   }, [enableEdit, activeTabEdit]);
 
   const [editName, setEditName] = useState(false);
-
+  useEffect(() => {
+    dispatch(setExpandStatus(expand));
+  }, [expand]);
+  console.log("eee", enableEdit);
   return (
-    <Box>
+    <Box id="maintab">
       {(loading || mapLoading || vssLoading) && <Loader />}
 
       <ToastContainer />

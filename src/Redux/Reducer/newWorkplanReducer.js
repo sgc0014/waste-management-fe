@@ -4,7 +4,9 @@ const {
   CREATE_RULE,
   SET_NEW_WORKPLAN_ALL_FILTER,
   SET_PREVIEW_EDIT_STATUS,
-  FETCH_WORKPLAN_START, FETCH_WORKPLAN_SUCCESS
+  FETCH_WORKPLAN_START,
+  FETCH_WORKPLAN_SUCCESS,
+  EXPAND_STATUS,
 } = require("../Action/types");
 
 const initialState = {
@@ -25,12 +27,13 @@ const initialState = {
     dateFrom: moment("2023-01-01").startOf("year").format("YYYY-MM-DD"),
     dateTo: moment("2023-01-01").endOf("year").format("YYYY-MM-DD"),
   },
-  workplanList:[],
-  
+  workplanList: [],
+
   previewEditStatus: {
     enableEdit: false,
     activeTabEdit: null,
   },
+  expandStatus: false,
 };
 
 const newWorkplanReducer = (state = initialState, action) => {
@@ -61,9 +64,14 @@ const newWorkplanReducer = (state = initialState, action) => {
         loading: false,
         workplanList: action.payload,
       };
+    case EXPAND_STATUS:
+      return {
+        ...state,
+        expandStatus: action.payload,
+      };
 
     case SET_PREVIEW_EDIT_STATUS:
-      console.log('sss', action.payload)
+      console.log("sss", action.payload);
       return {
         ...state,
         previewEditStatus: {
