@@ -123,7 +123,7 @@ const ThresholdView = ({
 
         </Box>
       </Box>
-      <Box mt={'20px'} display={'flex'} alignItems={'center'} justifyContent={'space-between'}>
+      <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'}>
         <Button onClick={() => {
           if (modeRule === "view" || modeRule === "add") {
             setModeRule('list')

@@ -274,7 +274,7 @@ const ThresholdAdd = ({
           }
         </Box>
       </Box>
-      <Box p={"20px"}>
+      <Box p={"20px 0"}>
         {active === "Pickup" ? (
           <>
             <Box mt={"14px"}>
@@ -383,7 +383,6 @@ const ThresholdAdd = ({
         </Box>
       </Box>
       <Box
-        mt={"20px"}
         display={"flex"}
         alignItems={"center"}
         justifyContent={"space-between"}

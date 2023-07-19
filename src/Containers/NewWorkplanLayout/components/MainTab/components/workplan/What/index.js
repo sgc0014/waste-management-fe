@@ -56,7 +56,7 @@ function What({
 }) {
   const dispatch = useDispatch();
 
-  const { type, showWorkplanRoute, selectedWorkplan, thresholdTab:value } = useSelector(
+  const { type, showWorkplanRoute, selectedWorkplan, thresholdTab: value } = useSelector(
     (state) => state.workplanReducer
   );
   const anchorRef = React.useRef(null);
@@ -201,14 +201,14 @@ function What({
       >
         <Box
           component={Paper}
-          p={"20px"}
           style={{ borderRadius: "30px" }}
           width={"775px"}
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
           margin={"2rem auto"}
         >
           <Box
-            p={'10px 0'}
+            p={"20px"}
+
           >
 
             <StyledTabs value={value} onChange={handleChange} whatSection={true}>
@@ -220,29 +220,32 @@ function What({
           </Box>
 
           <Box
-            pr={'15px'}
             pt={"30px"} height={"53vh"} overflow={"auto"}>
-            {value === 0 ? (
-              <ThresholdComponent
-                handleReset={handleReset}
-                stateSelectedMeasure={stateSelectedMeasure}
-                setSelectedMeasure={setSelectedMeasure}
-                selectedVechile={selectedVechile}
-                setSelectedVechile={setSelectedVechile}
-              />
-            ) : value === 1 ? (
-              <Target
-                handleReset={handleReset}
-                stateSelectedMeasure={stateSelectedMeasure}
-                setSelectedMeasure={setSelectedMeasure}
-              />
-            ) : (
-              <Logic
-                handleReset={handleReset}
-                stateGroupBy={stateGroupBy}
-                setStateGroupBy={setStateGroupBy}
-              />
-            )}
+            <Box p={'0 20px'}>
+
+              {value === 0 ? (
+                <ThresholdComponent
+                  handleReset={handleReset}
+                  stateSelectedMeasure={stateSelectedMeasure}
+                  setSelectedMeasure={setSelectedMeasure}
+                  selectedVechile={selectedVechile}
+                  setSelectedVechile={setSelectedVechile}
+                />
+              ) : value === 1 ? (
+                <Target
+                  handleReset={handleReset}
+                  stateSelectedMeasure={stateSelectedMeasure}
+                  setSelectedMeasure={setSelectedMeasure}
+                />
+              ) : (
+                <Logic
+                  handleReset={handleReset}
+                  stateGroupBy={stateGroupBy}
+                  setStateGroupBy={setStateGroupBy}
+                />
+              )}
+            </Box>
+
           </Box>
 
         </Box>
