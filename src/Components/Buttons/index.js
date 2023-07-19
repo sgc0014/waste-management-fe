@@ -1,7 +1,7 @@
 import { Box, Typography } from "@mui/material";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
-export const NextButton = () => {
+export const ContainedButton = ({ children, showIcon = true, color, bgColor }) => {
   return (
     <Box
       sx={{
@@ -12,20 +12,19 @@ export const NextButton = () => {
     >
       <Typography
         sx={{
-          width: "132px",
           height: "40px",
           fontSize: "16px",
           lineHeight: "24px",
           borderRadius: "40px",
-          padding: "8px 13px 8px 20px",
-          color: "secondary.main",
-          backgroundColor: "blue.dark",
+          padding: "8px 13px",
+          color: color ?? "secondary.main",
+          backgroundColor: bgColor ?? "blue.dark",
           display: "flex",
           alignItems: "center",
           cursor: "pointer",
         }}
       >
-        Next Step <ChevronRightIcon />
+        {children} {showIcon ? <ChevronRightIcon /> : null}
       </Typography>
     </Box>
   );
@@ -45,7 +44,7 @@ export const BackButton = () => {
           fontSize: "16px",
           lineHeight: "24px",
           borderRadius: "40px",
-          padding: "8px 13px 8px 20px",
+          //   padding: "8px 13px 8px 20px",
           color: "black1.light",
           display: "flex",
           alignItems: "center",

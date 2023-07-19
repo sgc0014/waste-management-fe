@@ -45,7 +45,7 @@ import sucessBar from "../../../../../../../assets/images/sucessBar.svg";
 import { translate } from "../../../../../../../helpers/common";
 import { AccessTime } from "@mui/icons-material";
 import { toast } from "react-toastify";
-import { NextButton } from "@/Components/Buttons";
+import { ContainedButton } from "@/Components/Buttons";
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -263,7 +263,7 @@ function DestinationFilter({
           </Fragment>
         )}
       </Grid>
-      <NextButton />
+      <ContainedButton >Next Step</ContainedButton>
     </>
   );
 }
