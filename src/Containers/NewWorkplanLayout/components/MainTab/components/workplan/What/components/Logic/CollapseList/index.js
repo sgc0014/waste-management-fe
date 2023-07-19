@@ -54,7 +54,6 @@ const CollapseList = ({
             width={"100%"}
             display={"flex"}
             alignItems={"center"}
-            p={"16px 0"}
             gap={"10px"}
           >
             <Button

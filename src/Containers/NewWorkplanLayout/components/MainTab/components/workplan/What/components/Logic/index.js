@@ -130,19 +130,23 @@ const Logic = ({
           disableMainTab={true}
           customValue={true}
         >
-          {taskList.map((data) => (
-            <SliderItem
-              key={data?.id}
-              data={data}
-              active={activeTasks.includes(data?.id)}
-              handleAdd={(data) =>
-                setActiveTasks((prev) => [...prev, data?.id])
-              }
-              handleRemove={(data) =>
-                setActiveTasks((prev) => prev.filter((el) => el !== data?.id))
-              }
-            />
-          ))}
+          <Box pt={'18px'}>
+
+            {taskList.map((data) => (
+              <SliderItem
+                key={data?.id}
+                data={data}
+                active={activeTasks.includes(data?.id)}
+                handleAdd={(data) =>
+                  setActiveTasks((prev) => [...prev, data?.id])
+                }
+                handleRemove={(data) =>
+                  setActiveTasks((prev) => prev.filter((el) => el !== data?.id))
+                }
+              />
+            ))}
+          </Box>
+
         </CollapseList>
         <Priority enableTab={enableTab} handleSetTab={handleSetTab} />
         <ManagedRoute enableTab={enableTab} handleSetTab={handleSetTab} />
