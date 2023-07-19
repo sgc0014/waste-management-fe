@@ -205,7 +205,7 @@ function What({
         <Box
           component={Paper}
           style={{ borderRadius: "30px" }}
-          width={"711px"}
+          width={"775px"}
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
           margin={"2rem auto"}
         >
@@ -222,10 +222,11 @@ function What({
             </StyledTabs>
           </Box>
 
-          <Box
-            pt={"10px"} height={"53vh"} overflow={"auto"}>
-            <Box p={'0 20px'}>
-
+          <Box pt={"30px"} height="54vh" overflow={"auto"}>
+            <Box
+              p={"0 20px"}
+              sx={{ height: "100%" }}
+            >
               {value === 0 ? (
                 <ThresholdComponent
                   handleReset={handleReset}

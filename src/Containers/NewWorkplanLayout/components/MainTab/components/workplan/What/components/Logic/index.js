@@ -28,6 +28,7 @@ import pencilSvg from "../../../../../../../../../assets/images/pencil-outline.s
 import deleteSvg from "../../../../../../../../../assets/images/delete-outline.svg";
 import eyeOutlineSvg from "../../../../../../../../../assets/images/eye-outline.svg";
 import locationSvg from "../../../../../../../../../assets/images/location-outline.svg";
+import { BackButton, ContainedButton } from "@/Components/Buttons";
 
 const StyledBox = styled((props) => {
   const { ...other } = props;
@@ -87,8 +88,8 @@ const Logic = ({
     setEnableTab(value);
   };
 
-  const handleAdd = (value) => { };
-  const handleRemove = (value) => { };
+  const handleAdd = (value) => {};
+  const handleRemove = (value) => {};
 
   const taskList = [
     {
@@ -102,7 +103,15 @@ const Logic = ({
   ];
 
   return (
-    <Box pr={"12px"}>
+    <Box
+      pr={"12px"}
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "space-between",
+        height: "100%",
+      }}
+    >
       <Box display={"flex"} flexDirection={"column"}>
         {enableTab === null && (
           <ListItem
@@ -116,15 +125,15 @@ const Logic = ({
         <CollapseList
           displaySelectedValue
           selectedData={[]}
-          handleAddData={(data) => { }}
-          handleRemoveData={(data) => { }}
+          handleAddData={(data) => {}}
+          handleRemoveData={(data) => {}}
           enableTab={enableTab}
           handleReset={handleReset}
           title={"Limitation"}
           handleSetTab={handleSetTab}
           activeTab={"Limitation"}
-          handleAddParentData={() => { }}
-          handleRemoveParentData={() => { }}
+          handleAddParentData={() => {}}
+          handleRemoveParentData={() => {}}
           parentSelected={true}
           showSelected={true}
           disableMainTab={true}
@@ -147,49 +156,30 @@ const Logic = ({
         <Priority enableTab={enableTab} handleSetTab={handleSetTab} />
         <ManagedRoute enableTab={enableTab} handleSetTab={handleSetTab} />
       </Box>
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
 
-        }}
-      >
-        <Button
-          variant="text"
-          size="sm"
-          sx={{ color: "grey", marginRight: "auto" }}
-          aria-label="Explore Bahamas Islands"
+      {!enableTab && (
+        <Box
+          sx={{
+            marginTop: "auto",
+            marginBottom: "1rem",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            justifySelf: "flex-end",
+          }}
         >
-          {enableTab ? "Back" : "Reset"}
-        </Button>
-
-        {enableTab ? (
           <Button
             variant="text"
             size="sm"
-            sx={{ color: "grey", marginLeft: "auto" }}
+            sx={{ color: "grey", marginRight: "auto" }}
             aria-label="Explore Bahamas Islands"
           >
             {"Reset"}
           </Button>
-        ) : (
-          <Button
-            variant="contained"
-            size="sm"
-            color={"primary"}
-            aria-label="Explore Bahamas Islands"
-            sx={{
-              marginLeft: "auto",
-              fontWeight: 600,
-              color: "#fff",
-              backgroundColor: "#19AEFF",
-            }}
-          >
-            {"Assign Workplan"}
-          </Button>
-        )}
-      </Box>
+
+          <ContainedButton showIcon={false}>Assign Workplan</ContainedButton>
+        </Box>
+      )}
     </Box>
   );
 };
@@ -268,15 +258,15 @@ export const Priority = ({ enableTab, handleReset, handleSetTab }) => {
       <CollapseList
         displaySelectedValue
         selectedData={[]}
-        handleAddData={(data) => { }}
-        handleRemoveData={(data) => { }}
+        handleAddData={(data) => {}}
+        handleRemoveData={(data) => {}}
         enableTab={enableTab}
         handleReset={handleReset}
         title={"Priority"}
         handleSetTab={handleSetTab}
         activeTab={"priority"}
-        handleAddParentData={() => { }}
-        handleRemoveParentData={() => { }}
+        handleAddParentData={() => {}}
+        handleRemoveParentData={() => {}}
         parentSelected={true}
         showSelected={true}
         disableMainTab={true}
@@ -435,19 +425,19 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
     setOpen(false);
   };
   return (
-    <Box pb={"50px"}>
+    <Box>
       <CollapseList
         displaySelectedValue
         selectedData={[]}
-        handleAddData={(data) => { }}
-        handleRemoveData={(data) => { }}
+        handleAddData={(data) => {}}
+        handleRemoveData={(data) => {}}
         enableTab={enableTab}
         handleReset={handleReset}
         title={"Managed Route"}
         handleSetTab={handleSetTab}
         activeTab={"Managed Route"}
-        handleAddParentData={() => { }}
-        handleRemoveParentData={() => { }}
+        handleAddParentData={() => {}}
+        handleRemoveParentData={() => {}}
         parentSelected={true}
         showSelected={true}
         disableMainTab={true}
@@ -462,7 +452,7 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
             display={"flex"}
             flexDirection={"column"}
             justifyContent={"center"}
-            p={"16px 0"}
+            pt={"16px"}
           >
             <Box
               sx={{
@@ -584,7 +574,7 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
             <Divider />
             <Box
               sx={{
-                margin: "2rem 0",
+                margin: "2rem 0 3rem 0",
                 display: "flex",
                 flexDirection: "column",
                 gap: "13px",
@@ -636,6 +626,20 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
                 </Typography>
               </Box>
             </Box>
+
+            <Box
+              sx={{
+                marginTop: "auto",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+              }}
+            >
+              <BackButton />
+              <ContainedButton showIcon={false}>
+                Save Managed Route
+              </ContainedButton>
+            </Box>
           </Box>
         ) : (
           <ClickAwayListener onClickAway={handleClose}>
@@ -643,223 +647,244 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
               width={"100%"}
               display={"flex"}
               flexDirection={"column"}
-              justifyContent={"center"}
+              alignItems={"space-between"}
               p={"16px 0"}
             >
               {/* popper */}
+              <Box>
+                <Popper
+                  id={id}
+                  open={open}
+                  anchorEl={anchorEl}
+                  transition
+                  placement="right"
+                  style={{
+                    zIndex: "1800",
+                    marginLeft: "1rem",
+                  }}
+                >
+                  {({ TransitionProps }) => (
+                    <Fade {...TransitionProps} timeout={350}>
+                      <Box
+                        sx={{
+                          p: 3,
+                          bgcolor: "background.paper",
+                          boxShadow: "0px 0px 20px 10px rgba(0, 0, 0, 0.05)",
+                          borderRadius: "10px",
+                          display: "flex",
+                          flexDirection: "column",
+                          alignItems: "flex-start",
+                          gap: "1.3rem",
+                          width: "170px",
+                        }}
+                      >
+                        <StyledBox>
+                          {" "}
+                          <img src={refreshSvg} alt="icon" />{" "}
+                          <Typography>Duplicate</Typography>
+                        </StyledBox>
+                        <StyledBox>
+                          {" "}
+                          <img src={eyeOutlineSvg} alt="icon" />{" "}
+                          <Typography>View</Typography>
+                        </StyledBox>
+                        <StyledBox>
+                          {" "}
+                          <img src={pencilSvg} alt="icon" />{" "}
+                          <Typography>Edit</Typography>
+                        </StyledBox>
+                        <StyledBox>
+                          {" "}
+                          <img src={deleteSvg} alt="icon" />{" "}
+                          <Typography>Delete</Typography>
+                        </StyledBox>
+                      </Box>
+                    </Fade>
+                  )}
+                </Popper>
 
-              <Popper
-                id={id}
-                open={open}
-                anchorEl={anchorEl}
-                transition
-                placement="right"
-                style={{
-                  zIndex: "1800",
-                  marginLeft: "1rem",
-                }}
-              >
-                {({ TransitionProps }) => (
-                  <Fade {...TransitionProps} timeout={350}>
-                    <Box
+                <Divider />
+                <Box
+                  display={"flex"}
+                  alignItems={"center"}
+                  justifyContent={"space-between"}
+                  width={"100%"}
+                  gap={"5px"}
+                  p={"16px 0"}
+                >
+                  <Box display={"flex"} alignItems={"center"} gap={"5px"}>
+                    <Typography3>Managed Route 1</Typography3>
+                    <img
+                      src={dotsSvg}
+                      alt="dots"
+                      style={{ marginLeft: "10px" }}
+                      aria-describedby={id}
+                      type="button"
+                      onClick={handleClick}
+                    />
+                  </Box>
+
+                  <Box sx={{ display: "flex", alignItems: "center" }}>
+                    <img
+                      src={mapMarkerSvg}
+                      alt="dots"
+                      style={{ marginRight: "10px" }}
+                    />
+                    <Typography sx={{ color: "#B5B5C3", display: "flex" }}>
+                      Start: Address 1 | End: Address 2
+                    </Typography>
+                  </Box>
+                  <Box display={"flex"} gap={"4px"} alignItems={"center"}>
+                    <IconButton
+                      onClick={() => {}}
                       sx={{
-                        p: 3,
-                        bgcolor: "background.paper",
-                        boxShadow: "0px 0px 20px 10px rgba(0, 0, 0, 0.05)",
-                        borderRadius: "10px",
-                        display: "flex",
-                        flexDirection: "column",
-                        alignItems: "flex-start",
-                        gap: "1.3rem",
-                        width: "170px",
+                        border: "1px solid #5E5E5E",
+                        width: "32px",
+                        height: "32px",
                       }}
                     >
-                      <StyledBox>
-                        {" "}
-                        <img src={refreshSvg} alt="icon" />{" "}
-                        <Typography>Duplicate</Typography>
-                      </StyledBox>
-                      <StyledBox>
-                        {" "}
-                        <img src={eyeOutlineSvg} alt="icon" />{" "}
-                        <Typography>View</Typography>
-                      </StyledBox>
-                      <StyledBox>
-                        {" "}
-                        <img src={pencilSvg} alt="icon" />{" "}
-                        <Typography>Edit</Typography>
-                      </StyledBox>
-                      <StyledBox>
-                        {" "}
-                        <img src={deleteSvg} alt="icon" />{" "}
-                        <Typography>Delete</Typography>
-                      </StyledBox>
-                    </Box>
-                  </Fade>
-                )}
-              </Popper>
-
-              <Divider />
-              <Box
-                display={"flex"}
-                alignItems={"center"}
-                justifyContent={"space-between"}
-                width={"100%"}
-                gap={"5px"}
-                p={"16px 0"}
-              >
-                <Box display={"flex"} alignItems={"center"} gap={"5px"}>
-                  <Typography3>Managed Route 1</Typography3>
-                  <img
-                    src={dotsSvg}
-                    alt="dots"
-                    style={{ marginLeft: "10px" }}
-                    aria-describedby={id}
-                    type="button"
-                    onClick={handleClick}
-                  />
+                      <Add />
+                    </IconButton>
+                    <IconButton
+                      onClick={() => {}}
+                      sx={{
+                        border: "1px solid #5E5E5E",
+                        width: "32px",
+                        height: "32px",
+                      }}
+                    >
+                      <Remove />
+                    </IconButton>
+                  </Box>
                 </Box>
-
-                <Box sx={{ display: "flex", alignItems: "center" }}>
-                  <img
-                    src={mapMarkerSvg}
-                    alt="dots"
-                    style={{ marginRight: "10px" }}
-                  />
-                  <Typography sx={{ color: "#B5B5C3", display: "flex" }}>
-                    Start: Address 1 | End: Address 2
-                  </Typography>
+                <Divider />
+                <Box
+                  display={"flex"}
+                  alignItems={"center"}
+                  justifyContent={"space-between"}
+                  width={"100%"}
+                  gap={"5px"}
+                  p={"16px 0"}
+                >
+                  <Box display={"flex"} alignItems={"center"} gap={"5px"}>
+                    <Typography3>Managed Route 1</Typography3>
+                    <img
+                      src={dotsSvg}
+                      alt="dots"
+                      style={{ marginLeft: "10px" }}
+                      aria-describedby={id}
+                      type="button"
+                      onClick={handleClick}
+                    />
+                  </Box>
+                  <Box sx={{ display: "flex", alignItems: "center" }}>
+                    <img
+                      src={mapMarkerSvg}
+                      alt="dots"
+                      style={{ marginRight: "10px" }}
+                    />
+                    <Typography sx={{ color: "#B5B5C3", display: "flex" }}>
+                      Start: Address 1 | End: Address 2
+                    </Typography>
+                  </Box>
+                  <Box display={"flex"} gap={"4px"} alignItems={"center"}>
+                    <IconButton
+                      onClick={() => {}}
+                      sx={{
+                        border: "1px solid #5E5E5E",
+                        width: "32px",
+                        height: "32px",
+                      }}
+                    >
+                      <Add />
+                    </IconButton>
+                    <IconButton
+                      onClick={() => {}}
+                      sx={{
+                        border: "1px solid #5E5E5E",
+                        width: "32px",
+                        height: "32px",
+                      }}
+                    >
+                      <Remove />
+                    </IconButton>
+                  </Box>
                 </Box>
-                <Box display={"flex"} gap={"4px"} alignItems={"center"}>
-                  <IconButton
-                    onClick={() => { }}
-                    sx={{
-                      border: "1px solid #5E5E5E",
-                      width: "32px",
-                      height: "32px",
-                    }}
-                  >
-                    <Add />
-                  </IconButton>
-                  <IconButton
-                    onClick={() => { }}
-                    sx={{
-                      border: "1px solid #5E5E5E",
-                      width: "32px",
-                      height: "32px",
-                    }}
-                  >
-                    <Remove />
-                  </IconButton>
+                <Divider />
+                <Box
+                  display={"flex"}
+                  alignItems={"center"}
+                  justifyContent={"space-between"}
+                  width={"100%"}
+                  gap={"5px"}
+                  p={"16px 0"}
+                >
+                  <Box display={"flex"} alignItems={"center"} gap={"5px"}>
+                    <Typography3>Managed Route 1</Typography3>
+                    <img
+                      src={dotsSvg}
+                      alt="dots"
+                      style={{ marginLeft: "10px" }}
+                      aria-describedby={id}
+                      type="button"
+                      onClick={handleClick}
+                    />
+                  </Box>
+                  <Box sx={{ display: "flex", alignItems: "center" }}>
+                    <img
+                      src={mapMarkerSvg}
+                      alt="dots"
+                      style={{ marginRight: "10px" }}
+                    />
+                    <Typography sx={{ color: "#B5B5C3", display: "flex" }}>
+                      Start: Address 1 | End: Address 2
+                    </Typography>
+                  </Box>
+                  <Box display={"flex"} gap={"4px"} alignItems={"center"}>
+                    <IconButton
+                      onClick={() => {}}
+                      sx={{
+                        border: "1px solid #5E5E5E",
+                        width: "32px",
+                        height: "32px",
+                      }}
+                    >
+                      <Add />
+                    </IconButton>
+                    <IconButton
+                      onClick={() => {}}
+                      sx={{
+                        border: "1px solid #5E5E5E",
+                        width: "32px",
+                        height: "32px",
+                      }}
+                    >
+                      <Remove />
+                    </IconButton>
+                  </Box>
                 </Box>
+                <Divider />
               </Box>
-              <Divider />
               <Box
-                display={"flex"}
-                alignItems={"center"}
-                justifyContent={"space-between"}
-                width={"100%"}
-                gap={"5px"}
-                p={"16px 0"}
+                sx={{
+                  marginTop: "auto",
+                  display: "flex",
+                  alignItems: "center",
+                  position: "absolute",
+                  bottom: "3rem",
+                  width: "calc(100% - 2rem)",
+                  justifyContent: "space-between",
+                }}
               >
-                <Box display={"flex"} alignItems={"center"} gap={"5px"}>
-                  <Typography3>Managed Route 1</Typography3>
-                  <img
-                    src={dotsSvg}
-                    alt="dots"
-                    style={{ marginLeft: "10px" }}
-                    aria-describedby={id}
-                    type="button"
-                    onClick={handleClick}
-                  />
-                </Box>
-                <Box sx={{ display: "flex", alignItems: "center" }}>
-                  <img
-                    src={mapMarkerSvg}
-                    alt="dots"
-                    style={{ marginRight: "10px" }}
-                  />
-                  <Typography sx={{ color: "#B5B5C3", display: "flex" }}>
-                    Start: Address 1 | End: Address 2
-                  </Typography>
-                </Box>
-                <Box display={"flex"} gap={"4px"} alignItems={"center"}>
-                  <IconButton
-                    onClick={() => { }}
-                    sx={{
-                      border: "1px solid #5E5E5E",
-                      width: "32px",
-                      height: "32px",
-                    }}
-                  >
-                    <Add />
-                  </IconButton>
-                  <IconButton
-                    onClick={() => { }}
-                    sx={{
-                      border: "1px solid #5E5E5E",
-                      width: "32px",
-                      height: "32px",
-                    }}
-                  >
-                    <Remove />
-                  </IconButton>
-                </Box>
+                <BackButton />
+                <Button
+                  variant="text"
+                  size="sm"
+                  sx={{ color: "grey", marginLeft: "auto" }}
+                >
+                  Reset
+                </Button>
               </Box>
-              <Divider />
-              <Box
-                display={"flex"}
-                alignItems={"center"}
-                justifyContent={"space-between"}
-                width={"100%"}
-                gap={"5px"}
-                p={"16px 0"}
-              >
-                <Box display={"flex"} alignItems={"center"} gap={"5px"}>
-                  <Typography3>Managed Route 1</Typography3>
-                  <img
-                    src={dotsSvg}
-                    alt="dots"
-                    style={{ marginLeft: "10px" }}
-                    aria-describedby={id}
-                    type="button"
-                    onClick={handleClick}
-                  />
-                </Box>
-                <Box sx={{ display: "flex", alignItems: "center" }}>
-                  <img
-                    src={mapMarkerSvg}
-                    alt="dots"
-                    style={{ marginRight: "10px" }}
-                  />
-                  <Typography sx={{ color: "#B5B5C3", display: "flex" }}>
-                    Start: Address 1 | End: Address 2
-                  </Typography>
-                </Box>
-                <Box display={"flex"} gap={"4px"} alignItems={"center"}>
-                  <IconButton
-                    onClick={() => { }}
-                    sx={{
-                      border: "1px solid #5E5E5E",
-                      width: "32px",
-                      height: "32px",
-                    }}
-                  >
-                    <Add />
-                  </IconButton>
-                  <IconButton
-                    onClick={() => { }}
-                    sx={{
-                      border: "1px solid #5E5E5E",
-                      width: "32px",
-                      height: "32px",
-                    }}
-                  >
-                    <Remove />
-                  </IconButton>
-                </Box>
-              </Box>
-              <Divider />
             </Box>
           </ClickAwayListener>
         )}
