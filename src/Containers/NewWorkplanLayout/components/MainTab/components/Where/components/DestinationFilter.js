@@ -1,5 +1,6 @@
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import {
   default as Close,
   default as CloseIcon,
@@ -44,6 +45,7 @@ import sucessBar from "../../../../../../../assets/images/sucessBar.svg";
 import { translate } from "../../../../../../../helpers/common";
 import { AccessTime } from "@mui/icons-material";
 import { toast } from "react-toastify";
+import { NextButton } from "@/Components/Buttons";
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -107,7 +109,7 @@ function DestinationFilter({
   selectedLocation,
   setSelectedLocation,
 }) {
-  console.log('selectedCity', selectedCity)
+  console.log("selectedCity", selectedCity);
 
   const [searchCity, setSearchCity] = useState("");
   const [searchZone, setSearchZone] = useState("");
@@ -118,9 +120,14 @@ function DestinationFilter({
   );
 
   const handleSelectAll = (name, value) => {
-    console.log("hello", name, value, value?.filter((el) =>
-      el?.toLowerCase().includes(searchCity.toLowerCase())
-    ));
+    console.log(
+      "hello",
+      name,
+      value,
+      value?.filter((el) =>
+        el?.toLowerCase().includes(searchCity.toLowerCase())
+      )
+    );
 
     if (name.toLowerCase().includes("city")) {
       setSelectedCity(
@@ -152,126 +159,112 @@ function DestinationFilter({
   }, [favoriteList]);
 
   return (
-    <Grid
-      container
-      spacing={1}
-      sx={{
-        flexWrap: "nowrap",
-      }}
-    >
-      {localStorage.getItem("language") === "he" ? (
-        <Fragment>
-          <Grid item xs={4} sx={{ paddingRight: "15px" }}>
-            <VehicleSection
-              selectedVechile={selectedLocation}
-              vechiles={locations}
-              searchVechile={searchVechile}
-              setSelectedVechile={setSelectedLocation}
-              handleSelectAll={handleSelectAll}
-              setSearchVechile={setSearchVechile}
-            />
-            <Box pt={"26px"} textAlign={"end"}>
-              <Button
-                onClick={() => {
-                  setFavoriteMode(!favoriteMode);
-                }}
-                endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
-              >
-                <Typography5 sx={{ color: "#717171" }}>
-                  {translate("Favorite_list")}
-                </Typography5>
-              </Button>
+    <>
+      <Grid
+        container
+        spacing={1}
+        sx={{
+          flexWrap: "nowrap",
+        }}
+      >
+        {localStorage.getItem("language") === "he" ? (
+          <Fragment>
+            <Grid item xs={4} sx={{ paddingRight: "15px" }}>
+              <VehicleSection
+                selectedVechile={selectedLocation}
+                vechiles={locations}
+                searchVechile={searchVechile}
+                setSelectedVechile={setSelectedLocation}
+                handleSelectAll={handleSelectAll}
+                setSearchVechile={setSearchVechile}
+              />
+              <Box pt={"26px"} textAlign={"end"}>
+                <Button
+                  onClick={() => {
+                    setFavoriteMode(!favoriteMode);
+                  }}
+                  endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
+                >
+                  <Typography5 sx={{ color: "#717171" }}>
+                    {translate("Favorite_list")}
+                  </Typography5>
+                </Button>
+              </Box>
+            </Grid>
+            <Grid item xs={4}>
+              <ZoneSection
+                selectedZone={selectedZone}
+                zones={zones}
+                searchZone={searchZone}
+                setSelectedZone={setSelectedZone}
+                handleSelectAll={handleSelectAll}
+                setSearchZone={setSearchZone}
+              />
+            </Grid>
+            <Grid item xs={4}>
+              <CitySection
+                selectedCity={selectedCity}
+                destinations={destinations}
+                searchCity={searchCity}
+                setSearchCity={setSearchCity}
+                handleSelectAll={handleSelectAll}
+                setSelectedCity={setSelectedCity}
+              />
+            </Grid>
+          </Fragment>
+        ) : (
+          <Fragment>
+            <Box
+              item
+              sx={{
+                width: "360px",
+                paddingLeft: "15px",
+              }}
+            >
+              <CitySection
+                selectedCity={selectedCity}
+                destinations={destinations}
+                searchCity={searchCity}
+                setSearchCity={setSearchCity}
+                handleSelectAll={handleSelectAll}
+                setSelectedCity={setSelectedCity}
+              />
             </Box>
-          </Grid>
-          <Grid
-            item
-            xs={4}
-            sx={{
-              borderRight: "1px solid #EBEBEB",
-              paddingRight: "15px",
-            }}
-          >
-            <ZoneSection
-              selectedZone={selectedZone}
-              zones={zones}
-              searchZone={searchZone}
-              setSelectedZone={setSelectedZone}
-              handleSelectAll={handleSelectAll}
-              setSearchZone={setSearchZone}
-            />
-          </Grid>
-          <Grid
-            item
-            xs={4}
-            sx={{
-              borderRight: "1px solid #EBEBEB",
-              paddingRight: "15px",
-            }}
-          >
-            <CitySection
-              selectedCity={selectedCity}
-              destinations={destinations}
-              searchCity={searchCity}
-              setSearchCity={setSearchCity}
-              handleSelectAll={handleSelectAll}
-              setSelectedCity={setSelectedCity}
-            />
-          </Grid>
-        </Fragment>
-      ) : (
-        <Fragment>
-          <Box
-            item
-            sx={{
-              width: "360px",
-              borderRight: "1px solid #EBEBEB",
-              paddingLeft: "15px",
-              paddingRight: "10px",
-            }}
-          >
-            <CitySection
-              selectedCity={selectedCity}
-              destinations={destinations}
-              searchCity={searchCity}
-              setSearchCity={setSearchCity}
-              handleSelectAll={handleSelectAll}
-              setSelectedCity={setSelectedCity}
-            />
-          </Box>
-          <Box
-            item
-            sx={{
-              width: "303px",
-              borderRight: "1px solid #EBEBEB",
-              paddingLeft: "32px",
-              paddingRight: "10px",
-            }}
-          >
-            <ZoneSection
-              selectedZone={selectedZone}
-              zones={zones}
-              searchZone={searchZone}
-              setSelectedZone={setSelectedZone}
-              handleSelectAll={handleSelectAll}
-              setSearchZone={setSearchZone}
-            />
-          </Box>
-          <Box
-            item
-            sx={{ width: "328px", paddingLeft: "32px", paddingRight: "10px" }}
-          >
-            <VehicleSection
-              selectedVechile={selectedLocation}
-              vechiles={locations}
-              searchVechile={searchVechile}
-              setSelectedVechile={setSelectedLocation}
-              handleSelectAll={handleSelectAll}
-              setSearchVechile={setSearchVechile}
-            />
-          </Box>
-        </Fragment>
-      )}
-    </Grid>
+            <Box
+              item
+              sx={{
+                width: "303px",
+
+                paddingLeft: "32px",
+              }}
+            >
+              <ZoneSection
+                selectedZone={selectedZone}
+                zones={zones}
+                searchZone={searchZone}
+                setSelectedZone={setSelectedZone}
+                handleSelectAll={handleSelectAll}
+                setSearchZone={setSearchZone}
+              />
+            </Box>
+            <Box
+              item
+              sx={{ width: "328px", paddingLeft: "32px", paddingRight: "10px" }}
+            >
+              <VehicleSection
+                selectedVechile={selectedLocation}
+                vechiles={locations}
+                searchVechile={searchVechile}
+                setSelectedVechile={setSelectedLocation}
+                handleSelectAll={handleSelectAll}
+                setSearchVechile={setSearchVechile}
+              />
+            </Box>
+          </Fragment>
+        )}
+      </Grid>
+      <NextButton />
+    </>
   );
 }
 const FavoriteSection = () => {
@@ -313,7 +306,8 @@ const FavoriteSection = () => {
     return (
       favorite?.type === "filter" &&
       getValueFromQueryString(favorite.value, name) &&
-      `(${getValueFromQueryString(favorite.value, name).split(":").length
+      `(${
+        getValueFromQueryString(favorite.value, name).split(":").length
       }) ${name}`
     );
   };
@@ -457,8 +451,8 @@ const FavoriteList = ({
                   ? sucessBar
                   : successCharger
                 : favorite?.type === "dashboard"
-                  ? darkBar
-                  : darkCharger
+                ? darkBar
+                : darkCharger
             }
             sx={{
               color: checkIfSelected(favorite) ? "success.main" : "black",
@@ -502,21 +496,22 @@ const FavoriteList = ({
             color={"grey1.main"}
           >
             {favorite?.type === "filter" &&
-              getValueFromQueryString(favorite.value, "isDynamicDate") === "true"
+            getValueFromQueryString(favorite.value, "isDynamicDate") === "true"
               ? `${getValueFromQueryString(
-                favorite.value,
-                "selectedDateName"
-              )} `
+                  favorite.value,
+                  "selectedDateName"
+                )} `
               : `${formatMomentDate(
-                favorite.value,
-                "dateFrom",
-                "D MMM"
-              )}-${formatMomentDate(favorite.value, "dateTo", "D MMM")}. `}
+                  favorite.value,
+                  "dateFrom",
+                  "D MMM"
+                )}-${formatMomentDate(favorite.value, "dateTo", "D MMM")}. `}
             {favorite?.type === "filter" &&
               getValueFromQueryString(favorite.value, "selectedCity") &&
-              `(${getValueFromQueryString(favorite.value, "selectedCity").split(
-                ":"
-              ).length
+              `(${
+                getValueFromQueryString(favorite.value, "selectedCity").split(
+                  ":"
+                ).length
               }) city`}
             {returnLength(favorite, "selectedCity", "city")}
             {returnLength(favorite, "selectedVechile", "vehicle")}
@@ -615,7 +610,7 @@ const CitySection = ({
   handleSelectAll,
   setSelectedCity,
 }) => {
-  console.log('selectedCity', selectedCity)
+  console.log("selectedCity", selectedCity);
   return (
     <Fragment>
       <DestinationHeader
@@ -628,119 +623,124 @@ const CitySection = ({
         buttonText={translate("Select_All")}
         handleSelectAll={handleSelectAll}
       />
+      <Box sx={{ paddingRight: "12px", borderRight: "1px solid #EBEBEB" }}>
+        <Grid
+          sx={{
+            marginTop: "13px",
+            height: "240px",
+            overflow: "auto",
+            paddingRight: "12px",
 
-      <Grid
-        sx={{
-          marginTop: "13px",
-          height: "380px",
-          overflow: "auto",
-          paddingRight: "12px",
-          "&::-webkit-scrollbar": {
-            width: "4px",
-            height: "54px",
-          },
-          "&::-webkit-scrollbar-thumb": {
-            background: "#B5B5C3",
-            borderRadius: "5px",
-          },
-        }}
-        container
-        spacing={1}
-      >
-        {destinations
-          ?.filter((el) => el?.toLowerCase().includes(searchCity.toLowerCase()))
-          .map((item) => (
-            <Grid
-              key={item}
-              item
-              xs={4}
-              sx={{ cursor: "pointer" }}
-              style={{ paddingTop: "0" }}
-            >
-              <Box
-                display="flex"
-                justifyContent={"center"}
-                alignItems="center"
-                width="94px"
-                borderRadius={"8px"}
-                height="94px"
-                bgcolor="#F8F8F8"
-                position="relative"
-                margin={"0rem auto"}
-                sx={{
-                  border: selectedCity.includes(item) ? "1px solid" : "none",
-                  borderColor: selectedCity.includes(item)
-                    ? "success.main"
-                    : "none",
-                }}
-                onClick={() => {
-                  if (selectedCity.includes(item)) {
-                    setSelectedCity(
-                      selectedCity.filter((name) => name !== item)
-                    );
-                  } else {
-                    setSelectedCity([...selectedCity, item]);
-                  }
-                }}
+            "&::-webkit-scrollbar": {
+              width: "4px",
+              height: "54px",
+            },
+            "&::-webkit-scrollbar-thumb": {
+              background: "#B5B5C3",
+              borderRadius: "5px",
+            },
+          }}
+          container
+          spacing={1}
+        >
+          {destinations
+            ?.filter((el) =>
+              el?.toLowerCase().includes(searchCity.toLowerCase())
+            )
+            .map((item) => (
+              <Grid
+                key={item}
+                item
+                xs={4}
+                sx={{ cursor: "pointer" }}
+                style={{ paddingTop: "0" }}
               >
-                <Typography3
+                <Box
+                  display="flex"
+                  justifyContent={"center"}
+                  alignItems="center"
+                  width="94px"
+                  borderRadius={"8px"}
+                  height="94px"
+                  bgcolor="#F8F8F8"
+                  position="relative"
+                  margin={"0rem auto"}
+                  sx={{
+                    border: selectedCity.includes(item) ? "1px solid" : "none",
+                    borderColor: selectedCity.includes(item)
+                      ? "success.main"
+                      : "none",
+                  }}
+                  onClick={() => {
+                    if (selectedCity.includes(item)) {
+                      setSelectedCity(
+                        selectedCity.filter((name) => name !== item)
+                      );
+                    } else {
+                      setSelectedCity([...selectedCity, item]);
+                    }
+                  }}
+                >
+                  <Typography3
+                    color={
+                      selectedCity?.includes(item) ? "success.main" : "black"
+                    }
+                    variant="body1"
+                    sx={{ fontSize: "24px" }}
+                  >
+                    {item.slice(0, 2).toUpperCase()}
+                  </Typography3>
+                  {selectedCity?.includes(item) && (
+                    <CheckCircleIcon
+                      sx={{
+                        color: "success.main",
+                        position: "absolute",
+                        bottom: "6px",
+                        right: "4px",
+                      }}
+                    />
+                  )}
+                  {selectedCity?.includes(item) && (
+                    <IconButton
+                      sx={{
+                        position: "absolute",
+                        top: "2px",
+                        right: "2px",
+                        bgcolor: "#E6E6E6",
+                      }}
+                    >
+                      <CloseIcon
+                        sx={{
+                          color: "text.primary",
+                          fontSize: "12px",
+                        }}
+                      />
+                    </IconButton>
+                  )}
+                </Box>
+                <Typography
                   color={
                     selectedCity?.includes(item) ? "success.main" : "black"
                   }
-                  variant="body1"
-                  sx={{ fontSize: "24px" }}
+                  sx={{
+                    fontSize: "12px",
+                    maxWidth: "97px",
+                    paddingLeft: "10px",
+                    marginBottom: "14px",
+                  }}
                 >
-                  {item.slice(0, 2).toUpperCase()}
-                </Typography3>
-                {selectedCity?.includes(item) && (
-                  <CheckCircleIcon
-                    sx={{
-                      color: "success.main",
-                      position: "absolute",
-                      bottom: "6px",
-                      right: "4px",
-                    }}
-                  />
-                )}
-                {selectedCity?.includes(item) && (
-                  <IconButton
-                    sx={{
-                      position: "absolute",
-                      top: "2px",
-                      right: "2px",
-                      bgcolor: "#E6E6E6",
-                    }}
-                  >
-                    <CloseIcon
-                      sx={{
-                        color: "text.primary",
-                        fontSize: "12px",
-                      }}
-                    />
-                  </IconButton>
-                )}
-              </Box>
-              <Typography
-                color={selectedCity?.includes(item) ? "success.main" : "black"}
-                sx={{
-                  fontSize: "12px",
-                  maxWidth: "97px",
-                  paddingLeft: "10px",
-                  marginBottom: "14px",
-                }}
-              >
-                {item}
-              </Typography>
-            </Grid>
-          ))}
-      </Grid>
+                  {item}
+                </Typography>
+              </Grid>
+            ))}
+        </Grid>
+      </Box>
       <Box>
         <Typography5
           sx={{
             color: "#717171",
             fontSize: "14px",
-            position: "absolute",
-            bottom: "0",
+            margin: "1rem 0",
             padding: "15px 0 14px",
             fontFamily: "Poppins",
             fontStyle: "normal",
@@ -775,114 +775,121 @@ const ZoneSection = ({
         selected={selectedZone}
         options={zones}
       />
-      <Box
-        sx={{
-          marginTop: "12px",
-          height: "320px",
-          overflow: "auto",
-          "&::-webkit-scrollbar": {
-            width: "4px",
-            height: "54px",
-          },
-          "&::-webkit-scrollbar-thumb": {
-            background: "#B5B5C3",
-            borderRadius: "5px",
-          },
-        }}
-        display={"flex"}
-        flexDirection={"column"}
-        gap={"16px"}
-      >
-        {zones
-          ?.filter((el) => el?.toLowerCase().includes(searchZone.toLowerCase()))
-          .map((item) => (
-            <Box
-              sx={{ cursor: "pointer" }}
-              style={{ paddingTop: "0" }}
-              onClick={() => {
-                if (selectedZone.includes(item)) {
-                  setSelectedZone(selectedZone.filter((name) => name !== item));
-                } else {
-                  setSelectedZone([...selectedZone, item]);
-                }
-              }}
-            >
+      <Box sx={{ paddingRight: "12px", borderRight: "1px solid #EBEBEB" }}>
+        <Box
+          sx={{
+            marginTop: "12px",
+            height: "240px",
+            overflow: "auto",
+            "&::-webkit-scrollbar": {
+              width: "4px",
+              height: "54px",
+            },
+            "&::-webkit-scrollbar-thumb": {
+              background: "#B5B5C3",
+              borderRadius: "5px",
+            },
+          }}
+          display={"flex"}
+          flexDirection={"column"}
+          gap={"16px"}
+        >
+          {zones
+            ?.filter((el) =>
+              el?.toLowerCase().includes(searchZone.toLowerCase())
+            )
+            .map((item) => (
               <Box
-                display="flex"
-                alignItems={"center"}
-                justifyContent={
-                  localStorage.getItem("language") === "he" ? "end" : "start"
-                }
-                flexDirection={
-                  localStorage.getItem("language") === "he"
-                    ? "row-reverse"
-                    : "row"
-                }
-                gap={"12px"}
+                sx={{ cursor: "pointer" }}
+                style={{ paddingTop: "0" }}
+                onClick={() => {
+                  if (selectedZone.includes(item)) {
+                    setSelectedZone(
+                      selectedZone.filter((name) => name !== item)
+                    );
+                  } else {
+                    setSelectedZone([...selectedZone, item]);
+                  }
+                }}
               >
                 <Box
                   display="flex"
-                  justifyContent={"center"}
-                  alignItems="center"
-                  width="48px"
-                  borderRadius={"12px"}
-                  height="48px"
-                  bgcolor="#F8F8F8"
-                  sx={{
-                    border: selectedZone?.includes(item) ? "1px solid" : "none",
-                    borderColor: selectedZone?.includes(item)
-                      ? "success.main"
-                      : "none",
-                  }}
-                >
-                  <FmdGoodIcon
-                    sx={{
-                      color: selectedZone?.includes(item)
-                        ? "success.main"
-                        : "black",
-                      width: "18px",
-                      height: "18px",
-                    }}
-                  />
-                </Box>
-                <Typography4
-                  color={
-                    selectedZone?.includes(item)
-                      ? "success.main"
-                      : "text.primary.main"
+                  alignItems={"center"}
+                  justifyContent={
+                    localStorage.getItem("language") === "he" ? "end" : "start"
                   }
-                  sx={{ fontSize: "16px" }}
+                  flexDirection={
+                    localStorage.getItem("language") === "he"
+                      ? "row-reverse"
+                      : "row"
+                  }
+                  gap={"12px"}
                 >
-                  {item}
-                </Typography4>
-                {selectedZone?.includes(item) && (
-                  <IconButton>
-                    <DoneIcon sx={{ color: "success.main" }} />
-                  </IconButton>
-                )}
-                {selectedZone?.includes(item) && (
-                  <IconButton
+                  <Box
+                    display="flex"
+                    justifyContent={"center"}
+                    alignItems="center"
+                    width="48px"
+                    borderRadius={"12px"}
+                    height="48px"
+                    bgcolor="#F8F8F8"
                     sx={{
-                      margin:
-                        localStorage.getItem("language") === "he"
-                          ? "0"
-                          : "0 auto",
+                      border: selectedZone?.includes(item)
+                        ? "1px solid"
+                        : "none",
+                      borderColor: selectedZone?.includes(item)
+                        ? "success.main"
+                        : "none",
                     }}
                   >
-                    <CloseIcon sx={{ width: "12px", height: "12px" }} />
-                  </IconButton>
-                )}
+                    <FmdGoodIcon
+                      sx={{
+                        color: selectedZone?.includes(item)
+                          ? "success.main"
+                          : "black",
+                        width: "18px",
+                        height: "18px",
+                      }}
+                    />
+                  </Box>
+                  <Typography4
+                    color={
+                      selectedZone?.includes(item)
+                        ? "success.main"
+                        : "text.primary.main"
+                    }
+                    sx={{ fontSize: "16px" }}
+                  >
+                    {item}
+                  </Typography4>
+                  {selectedZone?.includes(item) && (
+                    <IconButton>
+                      <DoneIcon sx={{ color: "success.main" }} />
+                    </IconButton>
+                  )}
+                  {selectedZone?.includes(item) && (
+                    <IconButton
+                      sx={{
+                        margin:
+                          localStorage.getItem("language") === "he"
+                            ? "0"
+                            : "0 auto",
+                      }}
+                    >
+                      <CloseIcon sx={{ width: "12px", height: "12px" }} />
+                    </IconButton>
+                  )}
+                </Box>
               </Box>
-            </Box>
-          ))}
+            ))}
+        </Box>
       </Box>
       <Box>
         <Typography5
           sx={{
             color: "#717171",
             fontSize: "14px",
-            position: "absolute",
-            bottom: "0",
+            margin: "1rem 0",
             padding: "15px 0 14px",
             fontFamily: "Poppins",
             fontStyle: "normal",
@@ -922,7 +929,7 @@ const VehicleSection = ({
       <Box
         sx={{
           marginTop: "12px",
-          height: "320px",
+          height: "240px",
           overflow: "auto",
           "&::-webkit-scrollbar": {
             width: "4px",
@@ -1034,13 +1041,12 @@ const VehicleSection = ({
             </Box>
           ))}
       </Box>
-      <Box pt={"26px"}>
+      <Box>
         <Typography5
           sx={{
             color: "#717171",
             fontSize: "14px",
-            position: "absolute",
-            bottom: "0",
+            margin: "1rem 0",
             padding: "15px 0 14px",
             fontFamily: "Poppins",
             fontStyle: "normal",
@@ -1065,7 +1071,6 @@ const DestinationHeader = ({
   selected,
   options,
 }) => {
-
   return (
     <Box
       display={"flex"}
@@ -1075,7 +1080,6 @@ const DestinationHeader = ({
       flexDirection={
         localStorage.getItem("language") === "he" ? "row-reverse" : "row"
       }
-
     >
       <Box
         display={"flex"}
@@ -1085,7 +1089,9 @@ const DestinationHeader = ({
         textAlign="left"
         gap={"2px"}
       >
-        <Typography3 sx={{ paddingLeft: '3px' }}>{translate(header)}</Typography3>
+        <Typography3 sx={{ paddingLeft: "3px" }}>
+          {translate(header)}
+        </Typography3>
         <Button
           sx={{ padding: 0, marginTop: flexDirection ? "-10px" : "0" }}
           variant="text"
@@ -1097,7 +1103,6 @@ const DestinationHeader = ({
           }}
         >
           <Typography5 sx={{ padding: 0 }}>
-
             {selected?.length === options?.length
               ? translate("Deselect_All")
               : translate("Select_All")}

@@ -64,6 +64,7 @@ const palette = {
   blue: {
     main: "#009EF7",
     light: "#F1FAFF",
+    dark:"#3292EB"
   },
   blue1: {
     main: "#19AEFF",
@@ -76,6 +77,9 @@ const palette = {
   yellow: {
     main: "#FFBC51",
   },
+  black1:{
+    light:'#181C32'
+  }
 };
 
 export default palette;
