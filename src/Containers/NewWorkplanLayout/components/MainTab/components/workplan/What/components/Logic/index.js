@@ -225,12 +225,17 @@ const Logic = ({
 
         >
           {enableTab ?
-            <BackButton
 
-              onClick={() => setEnableTab(null)}
-            >
-              {"Back"}
-            </BackButton>
+            enableTab === 'Limitation' ?
+              <BackButton
+
+                onClick={() => setEnableTab(null)}
+              >
+                {"Back"}
+              </BackButton>
+
+              :
+              <></>
             :
 
             <Button
