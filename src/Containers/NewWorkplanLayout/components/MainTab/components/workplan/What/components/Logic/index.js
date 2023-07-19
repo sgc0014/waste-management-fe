@@ -224,15 +224,24 @@ const Logic = ({
           width={'100%'}
 
         >
-          <Button
-            variant="text"
-            size="sm"
-            sx={{ color: "grey", }}
-            aria-label="Explore Bahamas Islands"
-            onClick={() => setParentSelected([])}
-          >
-            {enableTab ? "Back" : "Reset"}
-          </Button>
+          {enableTab ?
+            <BackButton
+
+              onClick={() => setEnableTab(null)}
+            >
+              {"Back"}
+            </BackButton>
+            :
+
+            <Button
+              variant="text"
+              size="sm"
+              sx={{ color: "grey", }}
+              aria-label="Explore Bahamas Islands"
+              onClick={() => setParentSelected([])}
+            >
+              {"Reset"}
+            </Button>}
 
           {/* {enableTab ? (
           <Button
@@ -260,7 +269,7 @@ const Logic = ({
           </Button>
         )} */}
         </Box>}
-    </Box>
+    </Box >
   );
 };
 

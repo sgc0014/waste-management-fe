@@ -208,6 +208,7 @@ function What({
           width={"711px"}
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
           margin={"2rem auto"}
+          maxHeight={'716px'}
         >
           <Box p={"20px"}>
             <StyledTabs
