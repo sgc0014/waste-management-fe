@@ -53,6 +53,7 @@ function MainTab({
   setSelectedLocation,
   handleFilter,
   setExpand,
+  enableEdit
 }) {
   const [openFavModal, setOpenFavModal] = React.useState(false);
 
@@ -169,6 +170,7 @@ function MainTab({
             setNewWorkplanMode={setNewWorkplanMode}
             favoriteMode={favoriteMode}
             setFavoriteMode={setFavoriteMode}
+            enableEdit={enableEdit}
           />
         </Box>
       </div>

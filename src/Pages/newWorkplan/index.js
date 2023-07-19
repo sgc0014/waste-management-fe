@@ -2,7 +2,14 @@ import LayoutContainer from "../../Containers/NewWorkplanLayout";
 import CompareMap from "./components/CompareMap";
 import PropTypes from "prop-types";
 import React from "react";
-import { Grid, Box, IconButton, Button, TextField } from "@mui/material";
+import {
+  Grid,
+  Box,
+  IconButton,
+  Button,
+  TextField,
+  ClickAwayListener,
+} from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
 import WorkplanDetails from "./components/WorkplanDetails";
 import WorkplanList from "./components/Workplanlist";
@@ -168,8 +175,7 @@ function Dashboard() {
     isCompareMode,
     previewMode,
 
-    thresholdTab
-
+    thresholdTab,
   } = useSelector((state) => state.workplanReducer);
   console.log("editWorkplan", editWorkplan);
   const [expanded, setExpanded] = React.useState(["panel1"]);
@@ -192,10 +198,21 @@ function Dashboard() {
     setEnable((prev) => !prev);
     setExpand(value);
   };
+  const handleClickAway = (event) => {
+    if (event && event.target.localName === "body") {
+      return;
+    }
+
+    if (expand === true && expand !== null) {
+      setExpand(null);
+      setTimeout(() => {
+        setEnable(false);
+      }, 200);
+    }
+  };
 
   React.useEffect(() => {
     dispatch(setPreviewEditStatus({ enable, expand }));
-
   }, [expand, enable]);
 
   return (
@@ -218,381 +235,188 @@ function Dashboard() {
           </Grid>
         ) : (
           <>
-            <Box
-              sx={{
-                backgroundColor: "#ffffff",
-                borderRadius: "20px",
-                padding: "24px 32px",
-                width: "1143px",
-
-                margin: "3rem auto",
-              }}
-            >
+            <ClickAwayListener onClickAway={handleClickAway}>
               <Box
                 sx={{
-                  display: "flex",
-                  gap: "30px",
-                  alignItems: "baseline",
-                  justifyContent: "flex-start",
+                  backgroundColor: "#ffffff",
+                  borderRadius: "20px",
+                  padding: "24px 32px",
+                  width: "1143px",
+
+                  margin: "3rem auto",
                 }}
               >
                 <Box
-                  // mt={"48px"}
-                  cursor={"pointer"}
-                  display={"flex"}
-                  alignItems={"flex-start"}
+                  sx={{
+                    display: "flex",
+                    gap: "30px",
+                    alignItems: "baseline",
+                    justifyContent: "flex-start",
+                  }}
                 >
-                  <IconButton disableRipple>
-                    <ArrowBackIosNewIcon
-                      sx={{ width: "16px" }}
-                      fontSize="small"
-                    />
-                  </IconButton>
-                  <>
-
-                    <Typography sx={{ fontSize: "24px" }}>
-                      Preview Workplan
-                      <IconButton onClick={handleClickOpen}>
-
-                        <Typography
-                          color="primary"
-                          sx={{ fontSize: "15px", textAlign: "left" }}
-                        >
-                          Workplan Name{" "}
-                          <img
-                            src={editProfileSvg}
-                            alt="edit profile"
-                            style={{
-                              marginlLeft: "30px",
-                              height: "13px",
-                              weight: "13px",
-                            }}
-                          />
-                        </Typography>
-                      </IconButton>
-
-                    </Typography>
-                  </>
-                </Box>
-
-                <Box sx={{ display: "flex" }}>
-                  <StyledTypo
-                    sx={{
-                      borderTopLeftRadius: "30px 30px",
-                      borderBottomLeftRadius: "30px 30px",
-                    }}
-                    onClick={() => setPanel("panel1")}
-                    selected={expanded.includes("panel1") ? true : false}
+                  <Box
+                    // mt={"48px"}
+                    cursor={"pointer"}
+                    display={"flex"}
+                    alignItems={"flex-start"}
                   >
-                    Where
-                  </StyledTypo>
-                  <StyledTypo
-                    sx={{}}
-                    onClick={() => setPanel("panel2")}
-                    selected={expanded.includes("panel2") ? true : false}
-                  >
-                    When
-                  </StyledTypo>
-                  <StyledTypo
-                    sx={{}}
-                    onClick={() => setPanel("panel3")}
-                    selected={expanded.includes("panel3") ? true : false}
-                  >
-                    What
-                  </StyledTypo>
-                  <StyledTypo
-                    sx={{
-                      borderTopRightRadius: "30px 30px",
-                      borderBottomRightRadius: "30px 30px",
-                    }}
-                    onClick={() => setPanel("panel4")}
-                    selected={expanded.includes("panel4") ? true : false}
-                  >
-                    Whom
-                  </StyledTypo>
-                </Box>
-              </Box>
-
-              <Box sx={{ marginTop: "27px" }}>
-                <Accordion
-                  expanded={expanded.includes("panel1")}
-                  onChange={handleChange("panel1")}
-                >
-                  <AccordionSummary
-                    aria-controls="panel1d-content"
-                    id="panel1d-header"
-                  >
-                    <Typography>Where</Typography>
-                    <Typography
-                      sx={{
-                        marginLeft: "auto",
-
-                        fontSize: "15px",
-                      }}
-                    >
-                      <img src={calSvg} alt="calendar" /> Last Execution : Jan
-                      23, 2023
-                    </Typography>
-                  </AccordionSummary>
-                  <AccordionDetails>
-                    <Grid container sx={{ textAlign: "left" }}>
-                      <Grid
-                        item
-                        sx={{
-                          margin: "1rem ",
-                          gap: "1.3rem",
-                          display: "flex",
-                          flexDirection: "column",
-                        }}
-                        xs={5}
-                      >
-                        <Box>
+                    <IconButton disableRipple>
+                      <ArrowBackIosNewIcon
+                        sx={{ width: "16px" }}
+                        fontSize="small"
+                      />
+                    </IconButton>
+                    <>
+                      <Typography sx={{ fontSize: "24px" }}>
+                        Preview Workplan
+                        <IconButton onClick={handleClickOpen}>
                           <Typography
-                            sx={{ fontSize: "15px", marginBottom: "7px" }}
+                            color="primary"
+                            sx={{ fontSize: "15px", textAlign: "left" }}
                           >
-                            Cities{" "}
-                            <span style={{ fontSize: "11px" }}>
-                              (1 selected)
-                            </span>
-                          </Typography>
-                          <Typography
-                            sx={{
-                              fontSize: "14px",
-                              color: "lightgray",
-                              marignLeft: "7px",
-                            }}
-                          >
-                            City1
-                          </Typography>
-                        </Box>
-                        <Box>
-                          <Typography
-                            sx={{ fontSize: "15px", marginBottom: "7px" }}
-                          >
-                            Zones{" "}
-                            <span style={{ fontSize: "11px" }}>
-                              (3 selected)
-                            </span>
-                          </Typography>
-                          <Typography
-                            sx={{
-                              fontSize: "14px",
-                              color: "lightgray",
-                              marignLeft: "7px",
-                            }}
-                          >
-                            Zone1 Zone2 Zone3
-                          </Typography>
-                        </Box>
-                        <Box>
-                          <Typography
-                            sx={{ fontSize: "15px", marginBottom: "7px" }}
-                          >
-                            Location{" "}
-                            <span style={{ fontSize: "11px" }}>
-                              (3 selected)
-                            </span>
-                          </Typography>
-                          <Typography
-                            sx={{
-                              fontSize: "14px",
-                              color: "lightgray",
-                              marignLeft: "7px",
-                            }}
-                          >
-                            Locat1 Locat2 Locat3
-                          </Typography>
-                        </Box>
-                      </Grid>
-                      <Grid item margin={"1rem"} xs={5}>
-                        <Typography
-                          sx={{
-                            textDecoration: "underline",
-                            cursor: "pointer",
-                          }}
-                          onClick={() => handleEdit("where")}
-                        >
-                          Edit
-                        </Typography>
-                      </Grid>
-                    </Grid>
-                  </AccordionDetails>
-                </Accordion>
-                <Accordion
-                  expanded={expanded.includes("panel2")}
-                  onChange={handleChange("panel2")}
-                >
-                  <AccordionSummary
-                    aria-controls="panel2d-content"
-                    id="panel2d-header"
-                  >
-                    <Typography>When</Typography>
-                  </AccordionSummary>
-                  <AccordionDetails>
-                    <Grid container sx={{ textAlign: "left" }}>
-                      <Grid
-                        item
-                        sx={{
-                          margin: "1rem ",
-                          gap: "1.3rem",
-                          display: "flex",
-                          flexDirection: "column",
-                        }}
-                        xs={5}
-                      >
-                        <Box>
-                          <Typography
-                            sx={{ fontSize: "15px", marginBottom: "7px" }}
-                          >
+                            Workplan Name{" "}
                             <img
-                              src={clockSvg}
-                              alt="clock"
-                              style={{ marginRight: "7px" }}
-                            />{" "}
-                            Working Start Day{" "}
-                          </Typography>
-                          <Typography
-                            sx={{
-                              fontSize: "14px",
-                              color: "lightgray",
-                              marignLeft: "7px",
-                            }}
-                          >
-                            Monday, 02 Sept 2023, 10:29 AM
-                          </Typography>
-                        </Box>
-                        <Box>
-                          <Typography
-                            sx={{ fontSize: "15px", marginBottom: "7px" }}
-                          >
-                            <img
-                              src={clockSvg}
-                              alt="clock"
-                              style={{ marginRight: "7px" }}
+                              src={editProfileSvg}
+                              alt="edit profile"
+                              style={{
+                                marginlLeft: "30px",
+                                height: "13px",
+                                weight: "13px",
+                              }}
                             />
-                            Repeat Period
                           </Typography>
-                          <Typography
-                            sx={{
-                              fontSize: "14px",
-                              color: "lightgray",
-                              marignLeft: "7px",
-                            }}
-                          >
-                            Every 2 Weeks
-                          </Typography>
-                        </Box>
-                      </Grid>
-                      <Grid item margin={"1rem"} xs={5}>
-                        <Typography
-                          sx={{
-                            textDecoration: "underline",
-                            cursor: "pointer",
-                          }}
-                          onClick={() => handleEdit("when")}
-                        >
-                          Edit
-                        </Typography>
-                      </Grid>
-                    </Grid>
-                  </AccordionDetails>
-                </Accordion>
-                <Accordion
-                  expanded={expanded.includes("panel3")}
-                  onChange={handleChange("panel3")}
-                >
-                  <AccordionSummary
-                    aria-controls="panel3d-content"
-                    id="panel3d-header"
+                        </IconButton>
+                      </Typography>
+                    </>
+                  </Box>
+
+                  <Box sx={{ display: "flex" }}>
+                    <StyledTypo
+                      sx={{
+                        borderTopLeftRadius: "30px 30px",
+                        borderBottomLeftRadius: "30px 30px",
+                      }}
+                      onClick={() => setPanel("panel1")}
+                      selected={expanded.includes("panel1") ? true : false}
+                    >
+                      Where
+                    </StyledTypo>
+                    <StyledTypo
+                      sx={{}}
+                      onClick={() => setPanel("panel2")}
+                      selected={expanded.includes("panel2") ? true : false}
+                    >
+                      When
+                    </StyledTypo>
+                    <StyledTypo
+                      sx={{}}
+                      onClick={() => setPanel("panel3")}
+                      selected={expanded.includes("panel3") ? true : false}
+                    >
+                      What
+                    </StyledTypo>
+                    <StyledTypo
+                      sx={{
+                        borderTopRightRadius: "30px 30px",
+                        borderBottomRightRadius: "30px 30px",
+                      }}
+                      onClick={() => setPanel("panel4")}
+                      selected={expanded.includes("panel4") ? true : false}
+                    >
+                      Whom
+                    </StyledTypo>
+                  </Box>
+                </Box>
+
+                <Box sx={{ marginTop: "27px" }}>
+                  <Accordion
+                    expanded={expanded.includes("panel1")}
+                    onChange={handleChange("panel1")}
                   >
-                    <Typography>What</Typography>
-                  </AccordionSummary>
-                  <AccordionDetails>
-                    <Grid container>
-                      <Grid item container xs={6}>
+                    <AccordionSummary
+                      aria-controls="panel1d-content"
+                      id="panel1d-header"
+                    >
+                      <Typography>Where</Typography>
+                      <Typography
+                        sx={{
+                          marginLeft: "auto",
+
+                          fontSize: "15px",
+                        }}
+                      >
+                        <img src={calSvg} alt="calendar" /> Last Execution : Jan
+                        23, 2023
+                      </Typography>
+                    </AccordionSummary>
+                    <AccordionDetails>
+                      <Grid container sx={{ textAlign: "left" }}>
                         <Grid
                           item
-                          container
+                          sx={{
+                            margin: "1rem ",
+                            gap: "1.3rem",
+                            display: "flex",
+                            flexDirection: "column",
+                          }}
                           xs={5}
-                          flexDirection={"column"}
-                          sx={{ alignItems: "flex-start" }}
                         >
-                          <Typography>
-                            {" "}
-                            <img
-                              src={thresholdSvg}
-                              alt="clock"
-                              style={{ marginRight: "7px" }}
-                            />
-                            Threshold
-                          </Typography>
                           <Box>
-                            <Box
+                            <Typography
+                              sx={{ fontSize: "15px", marginBottom: "7px" }}
+                            >
+                              Cities{" "}
+                              <span style={{ fontSize: "11px" }}>
+                                (1 selected)
+                              </span>
+                            </Typography>
+                            <Typography
                               sx={{
-                                margin: "1.3rem !important",
-                                textAlign: "left",
+                                fontSize: "14px",
+                                color: "lightgray",
+                                marignLeft: "7px",
                               }}
                             >
-                              <Typography
-                                sx={{ fontSize: "15px", marginBottom: "7px" }}
-                              >
-                                <img
-                                  src={arrowBigSvg}
-                                  alt="clock"
-                                  style={{
-                                    marginRight: "7px",
-                                    textAlign: "left",
-                                  }}
-                                />{" "}
-                                Threshold1
-                              </Typography>
-
-                              <Typography
-                                sx={{
-                                  fontSize: "14px",
-                                  color: "lightgray",
-                                  marignLeft: "14px",
-                                  textAlign: "left",
-                                }}
-                              >
-                                <li>Full Container 80%</li>
-                                <li>Rule 1: Truck Group 1, Truck Group 2</li>
-                                <li>Rule 2: Truck A, Truck B Truck C</li>
-                              </Typography>
-                            </Box>
-                            <Box
+                              City1
+                            </Typography>
+                          </Box>
+                          <Box>
+                            <Typography
+                              sx={{ fontSize: "15px", marginBottom: "7px" }}
+                            >
+                              Zones{" "}
+                              <span style={{ fontSize: "11px" }}>
+                                (3 selected)
+                              </span>
+                            </Typography>
+                            <Typography
                               sx={{
-                                margin: "1.3rem !important",
-                                textAlign: "left",
+                                fontSize: "14px",
+                                color: "lightgray",
+                                marignLeft: "7px",
                               }}
                             >
-                              <Typography
-                                sx={{ fontSize: "15px", marginBottom: "7px" }}
-                              >
-                                <img
-                                  src={arrowBigSvg}
-                                  alt="clock"
-                                  style={{
-                                    marginRight: "7px",
-                                    textAlign: "left",
-                                  }}
-                                />{" "}
-                                Threshold2
-                              </Typography>
-
-                              <Typography
-                                sx={{
-                                  fontSize: "14px",
-                                  color: "lightgray",
-                                  marignLeft: "14px",
-                                  textAlign: "left",
-                                }}
-                              >
-                                <li>Full Container 80%</li>
-                                <li>Rule 1: Truck Group 1, Truck Group 2</li>
-                                <li>Rule 2: Truck A, Truck B Truck C</li>
-                              </Typography>
-                            </Box>
+                              Zone1 Zone2 Zone3
+                            </Typography>
+                          </Box>
+                          <Box>
+                            <Typography
+                              sx={{ fontSize: "15px", marginBottom: "7px" }}
+                            >
+                              Location{" "}
+                              <span style={{ fontSize: "11px" }}>
+                                (3 selected)
+                              </span>
+                            </Typography>
+                            <Typography
+                              sx={{
+                                fontSize: "14px",
+                                color: "lightgray",
+                                marignLeft: "7px",
+                              }}
+                            >
+                              Locat1 Locat2 Locat3
+                            </Typography>
                           </Box>
                         </Grid>
                         <Grid item margin={"1rem"} xs={5}>
@@ -600,25 +424,367 @@ function Dashboard() {
                             sx={{
                               textDecoration: "underline",
                               cursor: "pointer",
-                              textAlign: "right",
                             }}
-                            onClick={() => {
-                              handleEdit("what")
-                              dispatch(
-                                setWorkplanAllFilter({
-                                  thresholdTab: 0,
-                                })
-                              );
-
-                            }}
+                            onClick={() => handleEdit("where")}
                           >
                             Edit
                           </Typography>
                         </Grid>
                       </Grid>
+                    </AccordionDetails>
+                  </Accordion>
+                  <Accordion
+                    expanded={expanded.includes("panel2")}
+                    onChange={handleChange("panel2")}
+                  >
+                    <AccordionSummary
+                      aria-controls="panel2d-content"
+                      id="panel2d-header"
+                    >
+                      <Typography>When</Typography>
+                    </AccordionSummary>
+                    <AccordionDetails>
+                      <Grid container sx={{ textAlign: "left" }}>
+                        <Grid
+                          item
+                          sx={{
+                            margin: "1rem ",
+                            gap: "1.3rem",
+                            display: "flex",
+                            flexDirection: "column",
+                          }}
+                          xs={5}
+                        >
+                          <Box>
+                            <Typography
+                              sx={{ fontSize: "15px", marginBottom: "7px" }}
+                            >
+                              <img
+                                src={clockSvg}
+                                alt="clock"
+                                style={{ marginRight: "7px" }}
+                              />{" "}
+                              Working Start Day{" "}
+                            </Typography>
+                            <Typography
+                              sx={{
+                                fontSize: "14px",
+                                color: "lightgray",
+                                marignLeft: "7px",
+                              }}
+                            >
+                              Monday, 02 Sept 2023, 10:29 AM
+                            </Typography>
+                          </Box>
+                          <Box>
+                            <Typography
+                              sx={{ fontSize: "15px", marginBottom: "7px" }}
+                            >
+                              <img
+                                src={clockSvg}
+                                alt="clock"
+                                style={{ marginRight: "7px" }}
+                              />
+                              Repeat Period
+                            </Typography>
+                            <Typography
+                              sx={{
+                                fontSize: "14px",
+                                color: "lightgray",
+                                marignLeft: "7px",
+                              }}
+                            >
+                              Every 2 Weeks
+                            </Typography>
+                          </Box>
+                        </Grid>
+                        <Grid item margin={"1rem"} xs={5}>
+                          <Typography
+                            sx={{
+                              textDecoration: "underline",
+                              cursor: "pointer",
+                            }}
+                            onClick={() => handleEdit("when")}
+                          >
+                            Edit
+                          </Typography>
+                        </Grid>
+                      </Grid>
+                    </AccordionDetails>
+                  </Accordion>
+                  <Accordion
+                    expanded={expanded.includes("panel3")}
+                    onChange={handleChange("panel3")}
+                  >
+                    <AccordionSummary
+                      aria-controls="panel3d-content"
+                      id="panel3d-header"
+                    >
+                      <Typography>What</Typography>
+                    </AccordionSummary>
+                    <AccordionDetails>
+                      <Grid container>
+                        <Grid item container xs={6}>
+                          <Grid
+                            item
+                            container
+                            xs={5}
+                            flexDirection={"column"}
+                            sx={{ alignItems: "flex-start" }}
+                          >
+                            <Typography>
+                              {" "}
+                              <img
+                                src={thresholdSvg}
+                                alt="clock"
+                                style={{ marginRight: "7px" }}
+                              />
+                              Threshold
+                            </Typography>
+                            <Box>
+                              <Box
+                                sx={{
+                                  margin: "1.3rem !important",
+                                  textAlign: "left",
+                                }}
+                              >
+                                <Typography
+                                  sx={{ fontSize: "15px", marginBottom: "7px" }}
+                                >
+                                  <img
+                                    src={arrowBigSvg}
+                                    alt="clock"
+                                    style={{
+                                      marginRight: "7px",
+                                      textAlign: "left",
+                                    }}
+                                  />{" "}
+                                  Threshold1
+                                </Typography>
 
-                      <Grid item container xs={6}>
-                        <Grid container sx={{ textAlign: "left" }}>
+                                <Typography
+                                  sx={{
+                                    fontSize: "14px",
+                                    color: "lightgray",
+                                    marignLeft: "14px",
+                                    textAlign: "left",
+                                  }}
+                                >
+                                  <li>Full Container 80%</li>
+                                  <li>Rule 1: Truck Group 1, Truck Group 2</li>
+                                  <li>Rule 2: Truck A, Truck B Truck C</li>
+                                </Typography>
+                              </Box>
+                              <Box
+                                sx={{
+                                  margin: "1.3rem !important",
+                                  textAlign: "left",
+                                }}
+                              >
+                                <Typography
+                                  sx={{ fontSize: "15px", marginBottom: "7px" }}
+                                >
+                                  <img
+                                    src={arrowBigSvg}
+                                    alt="clock"
+                                    style={{
+                                      marginRight: "7px",
+                                      textAlign: "left",
+                                    }}
+                                  />{" "}
+                                  Threshold2
+                                </Typography>
+
+                                <Typography
+                                  sx={{
+                                    fontSize: "14px",
+                                    color: "lightgray",
+                                    marignLeft: "14px",
+                                    textAlign: "left",
+                                  }}
+                                >
+                                  <li>Full Container 80%</li>
+                                  <li>Rule 1: Truck Group 1, Truck Group 2</li>
+                                  <li>Rule 2: Truck A, Truck B Truck C</li>
+                                </Typography>
+                              </Box>
+                            </Box>
+                          </Grid>
+                          <Grid item margin={"1rem"} xs={5}>
+                            <Typography
+                              sx={{
+                                textDecoration: "underline",
+                                cursor: "pointer",
+                                textAlign: "right",
+                              }}
+                              onClick={() => {
+                                handleEdit("what");
+                                dispatch(
+                                  setWorkplanAllFilter({
+                                    thresholdTab: 0,
+                                  })
+                                );
+                              }}
+                            >
+                              Edit
+                            </Typography>
+                          </Grid>
+                        </Grid>
+
+                        <Grid item container xs={6}>
+                          <Grid container sx={{ textAlign: "left" }}>
+                            <Grid
+                              item
+                              sx={{
+                                margin: "1rem ",
+                                gap: "1.3rem",
+                                display: "flex",
+                                flexDirection: "column",
+                              }}
+                              xs={5}
+                            >
+                              <Box>
+                                <Typography
+                                  sx={{ fontSize: "15px", marginBottom: "7px" }}
+                                >
+                                  <img
+                                    src={logicSvg}
+                                    alt="clock"
+                                    style={{ marginRight: "7px" }}
+                                  />{" "}
+                                  Logic
+                                </Typography>
+                                <Typography
+                                  sx={{
+                                    fontSize: "14px",
+                                    color: "lightgray",
+                                    marignLeft: "7px",
+                                  }}
+                                >
+                                  <li>Fatest Route</li>
+                                  <li>Managed Route 1</li>
+                                  <ul
+                                    style={{
+                                      color: "lightgrey",
+                                      listStyle: "none",
+                                    }}
+                                  >
+                                    Start:Address 1 | End:Address2
+                                  </ul>
+
+                                  <li>Priority</li>
+                                  <ul style={{ listStyle: "none" }}>
+                                    <li>High: FULL</li>
+                                    <li>Medium: MUST</li>
+                                    <li>Moderate: OFFLINE</li>
+                                    <li>Low: SINCE LAST PICKUP</li>
+                                  </ul>
+
+                                  <li style={{ marginTop: "1rem" }}>
+                                    Limitation
+                                  </li>
+                                  <ul style={{}}>
+                                    <li>Truck Weight: Max 30Tn</li>
+                                    <li>Container Fullness: Above 30Tn</li>
+                                  </ul>
+                                </Typography>
+                              </Box>
+                            </Grid>
+                            <Grid item margin={"1rem"} xs={5}>
+                              <Typography
+                                sx={{
+                                  textDecoration: "underline",
+                                  cursor: "pointer",
+                                }}
+                                onClick={() => {
+                                  handleEdit("what");
+                                  dispatch(
+                                    setWorkplanAllFilter({
+                                      thresholdTab: 2,
+                                    })
+                                  );
+                                }}
+                              >
+                                Edit
+                              </Typography>
+                            </Grid>
+                          </Grid>
+                        </Grid>
+
+                        <Grid item container xs={6}>
+                          <Grid
+                            item
+                            container
+                            xs={5}
+                            sx={{ flexDirection: "column", textAlign: "left" }}
+                          >
+                            <Typography>
+                              {" "}
+                              <img
+                                src={logicSvg}
+                                alt="clock"
+                                style={{ marginRight: "7px" }}
+                              />
+                              Target
+                            </Typography>
+                            <Typography
+                              sx={{
+                                fontSize: "14px",
+                                color: "lightgray",
+                                margin: "1.3rem",
+                              }}
+                            >
+                              <li>
+                                Collected Containers:{" "}
+                                <span style={{ color: "lightgrey" }}>
+                                  0-80%
+                                </span>
+                              </li>
+                              <li>
+                                Collected Weight:{" "}
+                                <span style={{ color: "lightgrey" }}>
+                                  Max 30Tn
+                                </span>
+                              </li>
+                            </Typography>
+                          </Grid>
+
+                          <Grid item margin={"1rem"} xs={5}>
+                            <Typography
+                              sx={{
+                                textDecoration: "underline",
+                                cursor: "pointer",
+                                textAlign: "right",
+                              }}
+                              onClick={() => {
+                                handleEdit("what");
+                                dispatch(
+                                  setWorkplanAllFilter({
+                                    thresholdTab: 1,
+                                  })
+                                );
+                              }}
+                            >
+                              Edit
+                            </Typography>
+                          </Grid>
+                        </Grid>
+                      </Grid>
+                    </AccordionDetails>
+                  </Accordion>
+                  <Accordion
+                    expanded={expanded.includes("panel4")}
+                    onChange={handleChange("panel4")}
+                  >
+                    <AccordionSummary
+                      aria-controls="panel4d-content"
+                      id="panel4d-header"
+                    >
+                      <Typography>Whom</Typography>
+                    </AccordionSummary>
+                    <AccordionDetails>
+                      <Grid container sx={{ textAlign: "left" }} xs={12}>
+                        <Grid item container xs={6} sx={{ textAlign: "left" }}>
                           <Grid
                             item
                             sx={{
@@ -634,44 +800,50 @@ function Dashboard() {
                                 sx={{ fontSize: "15px", marginBottom: "7px" }}
                               >
                                 <img
-                                  src={logicSvg}
+                                  src={clockSvg}
                                   alt="clock"
                                   style={{ marginRight: "7px" }}
                                 />{" "}
-                                Logic
+                                Assign to Driver (8)
                               </Typography>
                               <Typography
                                 sx={{
                                   fontSize: "14px",
                                   color: "lightgray",
-                                  marignLeft: "7px",
+                                  margin: "1rem",
+                                  border: "1px solid lightgray",
+                                  borderRadius: "10px",
+                                  padding: ".7rem",
+                                  height: "100px",
+                                  width: "200px",
+                                  overflowY: "auto",
+                                  "&::-webkit-scrollbar": {
+                                    width: "4px",
+                                    height: "5px",
+                                  },
+                                  "&::-webkit-scrollbar-track": {
+                                    background: "transparent",
+                                  },
+                                  "&::-webkit-scrollbar-thumb": {
+                                    background: "lightgray",
+                                    borderRadius: "4px",
+                                  },
                                 }}
                               >
-                                <li>Fatest Route</li>
-                                <li>Managed Route 1</li>
                                 <ul
                                   style={{
-                                    color: "lightgrey",
                                     listStyle: "none",
+                                    color: "lightgrey",
                                   }}
                                 >
-                                  Start:Address 1 | End:Address2
-                                </ul>
-
-                                <li>Priority</li>
-                                <ul style={{ listStyle: "none" }}>
-                                  <li>High: FULL</li>
-                                  <li>Medium: MUST</li>
-                                  <li>Moderate: OFFLINE</li>
-                                  <li>Low: SINCE LAST PICKUP</li>
-                                </ul>
-
-                                <li style={{ marginTop: "1rem" }}>
-                                  Limitation
-                                </li>
-                                <ul style={{}}>
-                                  <li>Truck Weight: Max 30Tn</li>
-                                  <li>Container Fullness: Above 30Tn</li>
+                                  <li>Driver A</li>
+                                  <li>Driver B</li>
+                                  <li>Driver C</li>
+                                  <li>Driver D</li>
+                                  <li>Driver D</li>
+                                  <li>Driver D</li>
+                                  <li>Driver D</li>
+                                  <li>Driver D</li>
                                 </ul>
                               </Typography>
                             </Box>
@@ -681,322 +853,166 @@ function Dashboard() {
                               sx={{
                                 textDecoration: "underline",
                                 cursor: "pointer",
+                                textAlign: "right",
                               }}
-                              onClick={() => {
-                                handleEdit("what")
-                                dispatch(
-                                  setWorkplanAllFilter({
-                                    thresholdTab: 2,
-                                  })
-                                );
+                              onClick={() => handleEdit("whom")}
+                            >
+                              Edit
+                            </Typography>
+                          </Grid>
+                        </Grid>
+                        <Grid item container xs={6} sx={{ textAlign: "left" }}>
+                          <Grid
+                            item
+                            sx={{
+                              margin: "1rem ",
+                              gap: "1.3rem",
+                              display: "flex",
+                              flexDirection: "column",
+                            }}
+                            xs={5}
+                          >
+                            <Box>
+                              <Typography
+                                sx={{ fontSize: "15px", marginBottom: "7px" }}
+                              >
+                                <img
+                                  src={clockSvg}
+                                  alt="clock"
+                                  style={{ marginRight: "7px" }}
+                                />{" "}
+                                Assing to Vehicle (8){" "}
+                              </Typography>
+                              <Typography
+                                sx={{
+                                  fontSize: "14px",
+                                  color: "lightgray",
+                                  margin: "1rem",
+                                  border: "1px solid lightgray",
+                                  borderRadius: "10px",
+                                  height: "100px",
+                                  width: "200px",
+                                  padding: "15px 0 0",
+                                  overflowY: "auto",
+                                  "&::-webkit-scrollbar": {
+                                    width: "4px",
+                                    height: "5px",
+                                  },
+                                  "&::-webkit-scrollbar-track": {
+                                    background: "transparent",
+                                  },
+                                  "&::-webkit-scrollbar-thumb": {
+                                    background: "lightgray",
+                                    borderRadius: "4px",
+                                  },
+                                }}
+                              >
+                                <ul
+                                  style={{
+                                    listStyle: "none",
+                                    color: "lightgrey",
+                                  }}
+                                >
+                                  <li>Vehicle 1</li>
+                                  <li>Vehicle 2</li>
+                                  <li>Vehicle 3</li>
+                                  <li>Vehicle 4</li>
+                                  <li>Vehicle 4</li>
+                                  <li>Vehicle 4</li>
+                                  <li>Vehicle 4</li>
+                                </ul>
+                              </Typography>
+                            </Box>
+                          </Grid>
+                          <Grid item margin={"1rem"} xs={5}>
+                            <Typography
+                              sx={{
+                                textDecoration: "underline",
+                                cursor: "pointer",
+                                textAlign: "right",
                               }}
+                              onClick={() => handleEdit("whom")}
                             >
                               Edit
                             </Typography>
                           </Grid>
                         </Grid>
                       </Grid>
-
-                      <Grid item container xs={6}>
-                        <Grid
-                          item
-                          container
-                          xs={5}
-                          sx={{ flexDirection: "column", textAlign: "left" }}
-                        >
-                          <Typography>
-                            {" "}
-                            <img
-                              src={logicSvg}
-                              alt="clock"
-                              style={{ marginRight: "7px" }}
-                            />
-                            Target
-                          </Typography>
-                          <Typography
-                            sx={{
-                              fontSize: "14px",
-                              color: "lightgray",
-                              margin: "1.3rem",
-                            }}
-                          >
-                            <li>
-                              Collected Containers:{" "}
-                              <span style={{ color: "lightgrey" }}>0-80%</span>
-                            </li>
-                            <li>
-                              Collected Weight:{" "}
-                              <span style={{ color: "lightgrey" }}>
-                                Max 30Tn
-                              </span>
-                            </li>
-                          </Typography>
-                        </Grid>
-
-                        <Grid item margin={"1rem"} xs={5}>
-                          <Typography
-                            sx={{
-                              textDecoration: "underline",
-                              cursor: "pointer",
-                              textAlign: "right",
-                            }}
-                            onClick={() => {
-                              handleEdit("what")
-                              dispatch(
-                                setWorkplanAllFilter({
-                                  thresholdTab: 1,
-                                })
-                              );
-                            }}
-                          >
-                            Edit
-                          </Typography>
-                        </Grid>
-                      </Grid>
-                    </Grid>
-                  </AccordionDetails>
-                </Accordion>
-                <Accordion
-                  expanded={expanded.includes("panel4")}
-                  onChange={handleChange("panel4")}
-                >
-                  <AccordionSummary
-                    aria-controls="panel4d-content"
-                    id="panel4d-header"
-                  >
-                    <Typography>Whom</Typography>
-                  </AccordionSummary>
-                  <AccordionDetails>
-                    <Grid container sx={{ textAlign: "left" }} xs={12}>
-                      <Grid item container xs={6} sx={{ textAlign: "left" }}>
-                        <Grid
-                          item
-                          sx={{
-                            margin: "1rem ",
-                            gap: "1.3rem",
-                            display: "flex",
-                            flexDirection: "column",
-                          }}
-                          xs={5}
-                        >
-                          <Box>
-                            <Typography
-                              sx={{ fontSize: "15px", marginBottom: "7px" }}
-                            >
-                              <img
-                                src={clockSvg}
-                                alt="clock"
-                                style={{ marginRight: "7px" }}
-                              />{" "}
-                              Assign to Driver (8)
-                            </Typography>
-                            <Typography
-                              sx={{
-                                fontSize: "14px",
-                                color: "lightgray",
-                                margin: "1rem",
-                                border: "1px solid lightgray",
-                                borderRadius: "10px",
-                                padding: ".7rem",
-                                height: "100px",
-                                width: "200px",
-                                overflowY: "auto",
-                                "&::-webkit-scrollbar": {
-                                  width: "4px",
-                                  height: "5px",
-                                },
-                                "&::-webkit-scrollbar-track": {
-                                  background: "transparent",
-                                },
-                                "&::-webkit-scrollbar-thumb": {
-                                  background: "lightgray",
-                                  borderRadius: "4px",
-                                },
-                              }}
-                            >
-                              <ul
-                                style={{
-                                  listStyle: "none",
-                                  color: "lightgrey",
-                                }}
-                              >
-                                <li>Driver A</li>
-                                <li>Driver B</li>
-                                <li>Driver C</li>
-                                <li>Driver D</li>
-                                <li>Driver D</li>
-                                <li>Driver D</li>
-                                <li>Driver D</li>
-                                <li>Driver D</li>
-                              </ul>
-                            </Typography>
-                          </Box>
-                        </Grid>
-                        <Grid item margin={"1rem"} xs={5}>
-                          <Typography
-                            sx={{
-                              textDecoration: "underline",
-                              cursor: "pointer",
-                              textAlign: "right",
-                            }}
-                            onClick={() => handleEdit("whom")}
-                          >
-                            Edit
-                          </Typography>
-                        </Grid>
-                      </Grid>
-                      <Grid item container xs={6} sx={{ textAlign: "left" }}>
-                        <Grid
-                          item
-                          sx={{
-                            margin: "1rem ",
-                            gap: "1.3rem",
-                            display: "flex",
-                            flexDirection: "column",
-                          }}
-                          xs={5}
-                        >
-                          <Box>
-                            <Typography
-                              sx={{ fontSize: "15px", marginBottom: "7px" }}
-                            >
-                              <img
-                                src={clockSvg}
-                                alt="clock"
-                                style={{ marginRight: "7px" }}
-                              />{" "}
-                              Assing to Vehicle (8){" "}
-                            </Typography>
-                            <Typography
-                              sx={{
-                                fontSize: "14px",
-                                color: "lightgray",
-                                margin: "1rem",
-                                border: "1px solid lightgray",
-                                borderRadius: "10px",
-                                height: "100px",
-                                width: "200px",
-                                padding: "15px 0 0",
-                                overflowY: "auto",
-                                "&::-webkit-scrollbar": {
-                                  width: "4px",
-                                  height: "5px",
-                                },
-                                "&::-webkit-scrollbar-track": {
-                                  background: "transparent",
-                                },
-                                "&::-webkit-scrollbar-thumb": {
-                                  background: "lightgray",
-                                  borderRadius: "4px",
-                                },
-                              }}
-                            >
-                              <ul
-                                style={{
-                                  listStyle: "none",
-                                  color: "lightgrey",
-                                }}
-                              >
-                                <li>Vehicle 1</li>
-                                <li>Vehicle 2</li>
-                                <li>Vehicle 3</li>
-                                <li>Vehicle 4</li>
-                                <li>Vehicle 4</li>
-                                <li>Vehicle 4</li>
-                                <li>Vehicle 4</li>
-                              </ul>
-                            </Typography>
-                          </Box>
-                        </Grid>
-                        <Grid item margin={"1rem"} xs={5}>
-                          <Typography
-                            sx={{
-                              textDecoration: "underline",
-                              cursor: "pointer",
-                              textAlign: "right",
-                            }}
-                            onClick={() => handleEdit("whom")}
-                          >
-                            Edit
-                          </Typography>
-                        </Grid>
-                      </Grid>
-                    </Grid>
-                  </AccordionDetails>
-                </Accordion>
-              </Box>
-
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  margin: "4rem 0 0 0",
-                }}
-              >
-                <Box>
-                  <Typography
-                    sx={{
-                      height: "40px",
-                      borderRadius: "40px",
-                      padding: "8px 16px 8px 8px",
-                      backgroundColor: "#DDDDDD",
-                      cursor: "pointer",
-                      display: "flex",
-                      alignItems: "center",
-                    }}
-                  >
-                    {true && (
-                      <IconButton disableRipple>
-                        <ArrowBackIosNewIcon style={{ width: "12px" }} />
-                      </IconButton>
-                    )}
-                    {true ? "Cancel" : "Back to List"}
-                  </Typography>
+                    </AccordionDetails>
+                  </Accordion>
                 </Box>
+
                 <Box
-                  sx={{ display: "flex", alignItems: "center", gap: "10px" }}
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    margin: "4rem 0 0 0",
+                  }}
                 >
-                  <Typography
-                    sx={{
-                      height: "40px",
-                      borderRadius: "40px",
-                      padding: "8px 16px 8px 21px",
-                      backgroundColor: true ? "#41C76D" : "black",
-                      cursor: "pointer",
-                      color: "white",
-                    }}
-                    onClick={handleClickOpen}
+                  <Box>
+                    <Typography
+                      sx={{
+                        height: "40px",
+                        borderRadius: "40px",
+                        padding: "8px 16px 8px 8px",
+                        backgroundColor: "#DDDDDD",
+                        cursor: "pointer",
+                        display: "flex",
+                        alignItems: "center",
+                      }}
+                    >
+                      {true && (
+                        <IconButton disableRipple>
+                          <ArrowBackIosNewIcon style={{ width: "12px" }} />
+                        </IconButton>
+                      )}
+                      {true ? "Cancel" : "Back to List"}
+                    </Typography>
+                  </Box>
+                  <Box
+                    sx={{ display: "flex", alignItems: "center", gap: "10px" }}
                   >
-                    {" "}
-                    {true && (
-                      <img
-                        src={heartSvg}
-                        alt="heart"
-                        style={{ marginRight: "5px" }}
-                      />
-                    )}
-                    {true ? "Save to My List" : "Delete Workplan"}
-                  </Typography>
-                  <Typography
-                    sx={{
-                      height: "40px",
-                      borderRadius: "40px",
-                      padding: "8px 16px 8px 21px",
-                      backgroundColor: true ? "#F0EBFB" : "#7239EA",
+                    <Typography
+                      sx={{
+                        height: "40px",
+                        borderRadius: "40px",
+                        padding: "8px 16px 8px 21px",
+                        backgroundColor: true ? "#41C76D" : "black",
+                        cursor: "pointer",
+                        color: "white",
+                      }}
+                      onClick={handleClickOpen}
+                    >
+                      {" "}
+                      {true && (
+                        <img
+                          src={heartSvg}
+                          alt="heart"
+                          style={{ marginRight: "5px" }}
+                        />
+                      )}
+                      {true ? "Save to My List" : "Delete Workplan"}
+                    </Typography>
+                    <Typography
+                      sx={{
+                        height: "40px",
+                        borderRadius: "40px",
+                        padding: "8px 16px 8px 21px",
+                        backgroundColor: true ? "#F0EBFB" : "#7239EA",
 
-                      cursor: true ? "not-allowed" : "pointer",
-                      pointerEvents: true ? "none" : "auto",
-                      color: "white",
-                    }}
-                  >
-                    {" "}
-                    <img src={chargerSvg} alt="charger" /> Execute Now
-                  </Typography>
+                        cursor: true ? "not-allowed" : "pointer",
+                        pointerEvents: true ? "none" : "auto",
+                        color: "white",
+                      }}
+                    >
+                      {" "}
+                      <img src={chargerSvg} alt="charger" /> Execute Now
+                    </Typography>
+                  </Box>
                 </Box>
               </Box>
-            </Box>
-
+            </ClickAwayListener>
             {/* Modal */}
             <div>
               <BootstrapDialog

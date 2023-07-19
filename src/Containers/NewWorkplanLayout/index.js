@@ -64,13 +64,13 @@ const AppBar = styled(MuiAppBar, {
   boxShadow: "none",
   ...(expand
     ? {
-      height: "186px",
-      transition: "all .4s",
-    }
+        height: "186px",
+        transition: "all .4s",
+      }
     : {
-      height: "80px",
-      transition: "all .4s",
-    }),
+        height: "80px",
+        transition: "all .4s",
+      }),
 }));
 
 const LayoutContainer = ({ children }) => {
@@ -175,7 +175,7 @@ const LayoutContainer = ({ children }) => {
 
   console.log("finalTest", enableEdit, activeTabEdit);
   useEffect(() => {
-    setExpand(enableEdit ?? true);
+    setExpand(enableEdit);
     setActiveTab(activeTabEdit);
   }, [enableEdit, activeTabEdit]);
 
@@ -262,6 +262,7 @@ const LayoutContainer = ({ children }) => {
                   setStateGroupBy={setStateGroupBy}
                   handleFilter={handleFilter}
                   handleClickAway={handleClickAway}
+                  enableEdit={enableEdit}
                 />
               </Box>
             </Toolbar>
@@ -282,8 +283,7 @@ const LayoutContainer = ({ children }) => {
               width: expand && "100%",
               height: expand && "100vh",
               backgroundColor: expand && "rgba(0,0,0, .4) ",
-              zIndex: expand && 3
-
+              zIndex: expand && 3,
             },
           }}
         >

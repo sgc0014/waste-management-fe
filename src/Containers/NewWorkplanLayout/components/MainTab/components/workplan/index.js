@@ -45,6 +45,7 @@ function Filter({
   setNewWorkplanMode,
   favoriteMode,
   setFavoriteMode,
+  enableEdit,
 }) {
   const dispatch = useDispatch();
   const {
@@ -97,8 +98,7 @@ function Filter({
     toggleExpand();
   };
 
-  const [enableFilterMode, setEnableFilterMode] = useState(false)
-
+  const [enableFilterMode, setEnableFilterMode] = useState(false);
 
   const handleHide = () => {
     dispatch(
@@ -116,32 +116,39 @@ function Filter({
       border={"1px solid #EBEBEB"}
       borderRadius={"40px"}
       bgcolor="#EBEBEB"
+      position={"relative"}
       boxShadow={"0 0 0 1px rgb(0 0 0 / 4%), 0 8px 16px rgb(0 0 0 / 15%)"}
-      minHeight={'65px'}
-      minWidth={'433px'}
+      minHeight={"65px"}
+      minWidth={"433px"}
       onMouseEnter={() => setEnableFilterMode(true)}
       onMouseLeave={() => setEnableFilterMode(false)}
+      style={{ pointerEvents: enableEdit ? "none" : "auto" }}
+      sx={{
+        "&:after": {
+          content: '""',
+          position: "absolute",
+          width: "100%",
+          height: "100%",
+          backgroundColor: "white",
+          opacity: enableEdit ? 0.7 : 0, 
+          pointerEvents: "none", 
+        },
+      }}
     >
-      {enableFilterMode || activeTab !== null || expand ?
-
-        <Fade in={true} >
-
-
+      {enableFilterMode || activeTab !== null || expand ? (
+        <Fade in={true}>
           <Box
             p={"7px"}
-
             display={"flex"}
             alignItems={"center"}
-            justifyContent={'end'}
+            justifyContent={"end"}
             gridGap={"22px"}
             Destination
-            cursor={'pointer'}
-            width={'100%'}
-            height={'100%'}
-
-            sx={{ transition: 'all .5s' }}
+            cursor={"pointer"}
+            width={"100%"}
+            height={"100%"}
+            sx={{ transition: "all .5s" }}
           >
-
             <Where
               expand={expand}
               toggleExpand={toggleExpand}
@@ -160,6 +167,7 @@ function Filter({
               setNewWorkplanMode={setNewWorkplanMode}
               favoriteMode={favoriteMode}
               setFavoriteMode={setFavoriteMode}
+              enableEdit={enableEdit}
             />
             <Divider className={styles.divider} />
 
@@ -231,24 +239,24 @@ function Filter({
             />
           </Box>
         </Fade>
-        :
-        <Zoom in={true}  >
-
+      ) : (
+        <Zoom in={true}>
           <Box
             p={"7px"}
             display={"flex"}
             alignItems={"center"}
-            justifyContent={'end'}
+            justifyContent={"end"}
             gridGap={"22px"}
             Destination
-            cursor={'pointer'}
-            width={'100%'}
-            height={'65px'}
-            paddingRight={'15px'}
-            sx={{ transition: 'all .5s' }}
-
+            cursor={"pointer"}
+            width={"100%"}
+            height={"65px"}
+            paddingRight={"15px"}
+            sx={{ transition: "all .5s" }}
           >
-            <Typography fontSize={'16px'} sx={{ color: '#181C32', flex: 1 }}>+ Create New Workplan</Typography>
+            <Typography fontSize={"16px"} sx={{ color: "#181C32", flex: 1 }}>
+              + Create New Workplan
+            </Typography>
             <IconButton
               onClick={handleHide}
               sx={{
@@ -260,11 +268,8 @@ function Filter({
             </IconButton>
           </Box>
         </Zoom>
-      }
-
-
+      )}
     </Box>
-
   );
 }
 
