@@ -215,6 +215,8 @@ function Whom({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
                   sx={{ borderRadius: "40px" }}
                   variant="contained"
                   color="info"
+                  onClick={()=>{setValue(1)}}
+
                 >
                   Assign Vehicle
                 </Button>
