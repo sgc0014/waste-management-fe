@@ -129,8 +129,8 @@ const Logic = ({
         <CollapseList
           displaySelectedValue
           selectedData={[]}
-          handleAddData={(data) => {}}
-          handleRemoveData={(data) => {}}
+          handleAddData={(data) => { }}
+          handleRemoveData={(data) => { }}
           enableTab={enableTab}
           handleReset={handleReset}
           title={"Limitation"}
@@ -352,8 +352,8 @@ export const Priority = ({ setEnableTab, enableTab, handleReset, handleSetTab, s
       <CollapseList
         displaySelectedValue
         selectedData={[]}
-        handleAddData={(data) => {}}
-        handleRemoveData={(data) => {}}
+        handleAddData={(data) => { }}
+        handleRemoveData={(data) => { }}
         enableTab={enableTab}
         handleReset={handleReset}
         title={"Priority"}
@@ -537,8 +537,8 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab, setParentSe
       <CollapseList
         displaySelectedValue
         selectedData={[]}
-        handleAddData={(data) => {}}
-        handleRemoveData={(data) => {}}
+        handleAddData={(data) => { }}
+        handleRemoveData={(data) => { }}
         enableTab={enableTab}
         handleReset={handleReset}
         title={"Managed Route"}
@@ -740,6 +740,7 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab, setParentSe
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
+                paddingBottom:'13px'
               }}
             >
               <Button
@@ -849,7 +850,7 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab, setParentSe
                   </Box>
                   <Box display={"flex"} gap={"4px"} alignItems={"center"}>
                     <IconButton
-                      onClick={() => {}}
+                      onClick={() => { }}
                       sx={{
                         border: "1px solid #5E5E5E",
                         width: "32px",
@@ -859,7 +860,7 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab, setParentSe
                       <Add />
                     </IconButton>
                     <IconButton
-                      onClick={() => {}}
+                      onClick={() => { }}
                       sx={{
                         border: "1px solid #5E5E5E",
                         width: "32px",
@@ -902,7 +903,7 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab, setParentSe
                   </Box>
                   <Box display={"flex"} gap={"4px"} alignItems={"center"}>
                     <IconButton
-                      onClick={() => {}}
+                      onClick={() => { }}
                       sx={{
                         border: "1px solid #5E5E5E",
                         width: "32px",
@@ -912,7 +913,7 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab, setParentSe
                       <Add />
                     </IconButton>
                     <IconButton
-                      onClick={() => {}}
+                      onClick={() => { }}
                       sx={{
                         border: "1px solid #5E5E5E",
                         width: "32px",
@@ -955,7 +956,7 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab, setParentSe
                   </Box>
                   <Box display={"flex"} gap={"4px"} alignItems={"center"}>
                     <IconButton
-                      onClick={() => {}}
+                      onClick={() => { }}
                       sx={{
                         border: "1px solid #5E5E5E",
                         width: "32px",
@@ -965,7 +966,7 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab, setParentSe
                       <Add />
                     </IconButton>
                     <IconButton
-                      onClick={() => {}}
+                      onClick={() => { }}
                       sx={{
                         border: "1px solid #5E5E5E",
                         width: "32px",
@@ -978,26 +979,7 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab, setParentSe
                 </Box>
                 <Divider />
               </Box>
-              <Box
-                sx={{
-                  marginTop: "auto",
-                  display: "flex",
-                  alignItems: "center",
-                  position: "absolute",
-                  bottom: "3rem",
-                  width: "calc(100% - 2rem)",
-                  justifyContent: "space-between",
-                }}
-              >
-                <BackButton />
-                <Button
-                  variant="text"
-                  size="sm"
-                  sx={{ color: "grey", marginLeft: "auto" }}
-                >
-                  Reset
-                </Button>
-              </Box>
+
               <Divider />
               <Box
                 display={"flex"}
