@@ -166,6 +166,7 @@ function Whom({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
                   }}
                   variant="contained"
                   onClick={handleShow}
+                  disabled={activeTab !== "whom"}
                 >
                   <img src={charger} alt="charger" />
                   <Typography variant={"subtitle1"} sx={{ marginLeft: "6px" }}>
@@ -215,7 +216,7 @@ function Whom({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
                   sx={{ borderRadius: "40px" }}
                   variant="contained"
                   color="info"
-                  onClick={()=>{setValue(1)}}
+                  onClick={() => { setValue(1) }}
 
                 >
                   Assign Vehicle
