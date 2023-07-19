@@ -30,6 +30,7 @@ import {
 import { AdapterMoment } from "@/Components/DatePickers/AdapterMoment";
 import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 import CalendarTodayIcon from "@/assets/images/calendar.svg";
+import { BackButton, NextButton } from "@/Components/Buttons";
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "open",
 })(({ theme, open, expand }) => ({
@@ -411,7 +412,7 @@ function Calendar({
         />
       </StyledTabs>
       {value === 0 ? (
-        <Box p={"32px 18px"}>
+        <Box p={"32px 18px 0 18px"}>
           <Box
             display={"flex"}
             justifyContent={"center"}
@@ -429,7 +430,7 @@ function Calendar({
                   <ClickAwayListener onClickAway={handleClose}>
                     <DatePicker
                       ref={anchorRef}
-                      value={start_date } 
+                      value={start_date}
                       onChange={(newValue) => {
                         dispatch(
                           setWorkplanAllFilter({
@@ -531,6 +532,7 @@ function Calendar({
               flexDirection={"column"}
               alignItems={"center"}
               gap={"15px"}
+              width={"100%"}
             >
               <Box display={"flex"} gap={"5px"}>
                 <Chip
@@ -582,29 +584,41 @@ function Calendar({
                   label={<Typography1> {translate("Month")}</Typography1>}
                 />
               </Box>
-              <Box display={"flex"} alignItems={"center"} gap={"5px"}>
-                <Typography4> {translate("Repeat every")}</Typography4>
-                <Select
-                  value={period}
-                  label="Age"
-                  onChange={handleChangeDay}
-                  disablePortal
-                  IconComponent={KeyboardArrowDownIcon}
-                  style={{ height: "35px", zIndex: 1301 }}
-                >
-                  <MenuItem value={1}>1</MenuItem>
-                  <MenuItem value={2}>2</MenuItem>
-                  <MenuItem value={3}>3</MenuItem>
-                  <MenuItem value={4}>4</MenuItem>
-                  <MenuItem value={5}>5</MenuItem>
-                </Select>
-                <Typography4 variant={"caption"}>
-                  {repeat === "daily"
-                    ? translate("Days")
-                    : repeat === "weekly"
-                    ? translate("Weeks")
-                    : translate("Months")}
-                </Typography4>
+
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  width: "100%",
+                }}
+              >
+                <BackButton />
+                <Box display={"flex"} alignItems={"center"} gap={"5px"}>
+                  <Typography4> {translate("Repeat every")}</Typography4>
+                  <Select
+                    value={period}
+                    label="Age"
+                    onChange={handleChangeDay}
+                    disablePortal
+                    IconComponent={KeyboardArrowDownIcon}
+                    style={{ height: "35px", zIndex: 1301 }}
+                  >
+                    <MenuItem value={1}>1</MenuItem>
+                    <MenuItem value={2}>2</MenuItem>
+                    <MenuItem value={3}>3</MenuItem>
+                    <MenuItem value={4}>4</MenuItem>
+                    <MenuItem value={5}>5</MenuItem>
+                  </Select>
+                  <Typography4 variant={"caption"}>
+                    {repeat === "daily"
+                      ? translate("Days")
+                      : repeat === "weekly"
+                      ? translate("Weeks")
+                      : translate("Months")}
+                  </Typography4>
+                </Box>
+                <NextButton />
               </Box>
             </Box>
             {repeat === "monthly" ? (
