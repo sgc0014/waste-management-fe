@@ -155,6 +155,7 @@ function Where({
               setSelectedVechile={setSelectedVechile}
               selectedLocation={selectedLocation}
               setSelectedLocation={setSelectedLocation}
+              setActiveTab={setActiveTab}
             />
             {/* <Box textAlign={'end'}>
                   <Button endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}>

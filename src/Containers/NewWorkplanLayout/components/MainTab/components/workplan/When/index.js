@@ -120,6 +120,7 @@ function When({
             setStateIsFlexible={setStateIsFlexible}
             setStateIsDynamicDate={setStateIsDynamicDate}
             stateIsDynamicDate={stateIsDynamicDate}
+            setActiveTab={setActiveTab}
           />
         </Box>
       </Wrapper>

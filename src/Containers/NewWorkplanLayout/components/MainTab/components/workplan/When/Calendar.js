@@ -65,32 +65,32 @@ const CustomPickersDay = styled(PickersDay, {
       color: "#fff",
     },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight":
-      {
-        background:
-          "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+    {
+      background:
+        "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+      color: "#fff",
+      "&>div>button": {
         color: "#fff",
-        "&>div>button": {
-          color: "#fff",
-        },
       },
+    },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:hover":
-      {
-        background:
-          "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+    {
+      background:
+        "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+      color: "#fff",
+      "&>div>button": {
         color: "#fff",
-        "&>div>button": {
-          color: "#fff",
-        },
       },
+    },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:focus":
-      {
-        background:
-          "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+    {
+      background:
+        "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+      color: "#fff",
+      "&>div>button": {
         color: "#fff",
-        "&>div>button": {
-          color: "#fff",
-        },
       },
+    },
   }),
 
   ...(isExact && {
@@ -107,22 +107,22 @@ const CustomPickersDay = styled(PickersDay, {
       color: "#fff",
     },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight":
-      {
-        background: "#F1F1F1",
-        color: "#000",
-      },
+    {
+      background: "#F1F1F1",
+      color: "#000",
+    },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval":
-      {
-        color: "#000",
-      },
+    {
+      color: "#000",
+    },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval:hover":
-      {
-        color: "#000",
-      },
+    {
+      color: "#000",
+    },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval:focus":
-      {
-        color: "#000",
-      },
+    {
+      color: "#000",
+    },
   }),
 }));
 function Calendar({
@@ -134,6 +134,7 @@ function Calendar({
   setStateIsFlexible,
   stateIsDynamicDate,
   setStateIsDynamicDate,
+  setActiveTab
 }) {
   const dispatch = useDispatch();
   const {
@@ -387,9 +388,8 @@ function Calendar({
         />
         <StyledTab
           whereSection={true}
-          label={`${translate(repeat)}: ${start_time?.hours}:${
-            start_time?.minutes
-          }`}
+          label={`${translate(repeat)}: ${start_time?.hours}:${start_time?.minutes
+            }`}
         />
         <div
           style={{
@@ -402,13 +402,12 @@ function Calendar({
         ></div>
         <StyledTab
           whereSection={true}
-          label={`${translate("Every")} ${period} ${
-            repeat === "daily"
-              ? translate("Day")
-              : repeat === "weekly"
+          label={`${translate("Every")} ${period} ${repeat === "daily"
+            ? translate("Day")
+            : repeat === "weekly"
               ? translate("Week")
               : translate("Month")
-          }`}
+            }`}
         />
       </StyledTabs>
       {value === 0 ? (
@@ -614,11 +613,15 @@ function Calendar({
                     {repeat === "daily"
                       ? translate("Days")
                       : repeat === "weekly"
-                      ? translate("Weeks")
-                      : translate("Months")}
+                        ? translate("Weeks")
+                        : translate("Months")}
                   </Typography4>
                 </Box>
-                <NextButton />
+                <NextButton
+                  setActiveTab={() => setActiveTab('what')}
+
+                />
+
               </Box>
             </Box>
             {repeat === "monthly" ? (

@@ -1,7 +1,7 @@
 import { Box, Typography } from "@mui/material";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
-export const NextButton = () => {
+export const NextButton = ({ setActiveTab }) => {
   return (
     <Box
       sx={{
@@ -9,6 +9,7 @@ export const NextButton = () => {
         alignItems: "flex-end",
         justifyContent: "flex-end",
       }}
+      onClick={setActiveTab}
     >
       <Typography
         sx={{
