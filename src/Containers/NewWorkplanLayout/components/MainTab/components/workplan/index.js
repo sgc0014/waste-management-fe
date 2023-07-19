@@ -124,7 +124,7 @@ function Filter({
     >
       {enableFilterMode || activeTab !== null || expand ?
 
-        <Zoom in={true} >
+        <Fade in={true} >
 
 
           <Box
@@ -230,7 +230,7 @@ function Filter({
               setFavoriteMode={setFavoriteMode}
             />
           </Box>
-        </Zoom>
+        </Fade>
         :
         <Zoom in={true}  >
 

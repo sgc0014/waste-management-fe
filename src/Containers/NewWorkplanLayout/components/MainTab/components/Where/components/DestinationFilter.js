@@ -250,7 +250,7 @@ function DestinationFilter({
             </Box>
             <Box
               item
-              sx={{ width: "328px", paddingLeft: "32px", paddingRight: "10px" }}
+              sx={{ width: "328px", paddingLeft: "32px",  }}
             >
               <VehicleSection
                 selectedVechile={selectedLocation}
@@ -624,7 +624,7 @@ const CitySection = ({
         buttonText={translate("Select_All")}
         handleSelectAll={handleSelectAll}
       />
-      <Box sx={{ paddingRight: "12px", borderRight: "1px solid #EBEBEB" }}>
+      <Box sx={{ borderRight: "1px solid #EBEBEB" }}>
         <Grid
           sx={{
             marginTop: "13px",

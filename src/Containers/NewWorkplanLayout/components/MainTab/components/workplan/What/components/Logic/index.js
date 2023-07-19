@@ -87,8 +87,8 @@ const Logic = ({
     setEnableTab(value);
   };
 
-  const handleAdd = (value) => {};
-  const handleRemove = (value) => {};
+  const handleAdd = (value) => { };
+  const handleRemove = (value) => { };
 
   const taskList = [
     {
@@ -116,15 +116,15 @@ const Logic = ({
         <CollapseList
           displaySelectedValue
           selectedData={[]}
-          handleAddData={(data) => {}}
-          handleRemoveData={(data) => {}}
+          handleAddData={(data) => { }}
+          handleRemoveData={(data) => { }}
           enableTab={enableTab}
           handleReset={handleReset}
           title={"Limitation"}
           handleSetTab={handleSetTab}
           activeTab={"Limitation"}
-          handleAddParentData={() => {}}
-          handleRemoveParentData={() => {}}
+          handleAddParentData={() => { }}
+          handleRemoveParentData={() => { }}
           parentSelected={true}
           showSelected={true}
           disableMainTab={true}
@@ -268,19 +268,20 @@ export const Priority = ({ enableTab, handleReset, handleSetTab }) => {
       <CollapseList
         displaySelectedValue
         selectedData={[]}
-        handleAddData={(data) => {}}
-        handleRemoveData={(data) => {}}
+        handleAddData={(data) => { }}
+        handleRemoveData={(data) => { }}
         enableTab={enableTab}
         handleReset={handleReset}
         title={"Priority"}
         handleSetTab={handleSetTab}
         activeTab={"priority"}
-        handleAddParentData={() => {}}
-        handleRemoveParentData={() => {}}
+        handleAddParentData={() => { }}
+        handleRemoveParentData={() => { }}
         parentSelected={true}
         showSelected={true}
         disableMainTab={true}
         customValue={true}
+        noOverflow
       >
         <Box display={"flex"} gap={"11px"} alignItems={"center"}>
           {dustbins.map((el, i) => (
@@ -438,15 +439,15 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
       <CollapseList
         displaySelectedValue
         selectedData={[]}
-        handleAddData={(data) => {}}
-        handleRemoveData={(data) => {}}
+        handleAddData={(data) => { }}
+        handleRemoveData={(data) => { }}
         enableTab={enableTab}
         handleReset={handleReset}
         title={"Managed Route"}
         handleSetTab={handleSetTab}
         activeTab={"Managed Route"}
-        handleAddParentData={() => {}}
-        handleRemoveParentData={() => {}}
+        handleAddParentData={() => { }}
+        handleRemoveParentData={() => { }}
         parentSelected={true}
         showSelected={true}
         disableMainTab={true}
@@ -731,7 +732,7 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
                 </Box>
                 <Box display={"flex"} gap={"4px"} alignItems={"center"}>
                   <IconButton
-                    onClick={() => {}}
+                    onClick={() => { }}
                     sx={{
                       border: "1px solid #5E5E5E",
                       width: "32px",
@@ -741,7 +742,7 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
                     <Add />
                   </IconButton>
                   <IconButton
-                    onClick={() => {}}
+                    onClick={() => { }}
                     sx={{
                       border: "1px solid #5E5E5E",
                       width: "32px",
@@ -784,7 +785,7 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
                 </Box>
                 <Box display={"flex"} gap={"4px"} alignItems={"center"}>
                   <IconButton
-                    onClick={() => {}}
+                    onClick={() => { }}
                     sx={{
                       border: "1px solid #5E5E5E",
                       width: "32px",
@@ -794,7 +795,7 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
                     <Add />
                   </IconButton>
                   <IconButton
-                    onClick={() => {}}
+                    onClick={() => { }}
                     sx={{
                       border: "1px solid #5E5E5E",
                       width: "32px",
@@ -837,7 +838,7 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
                 </Box>
                 <Box display={"flex"} gap={"4px"} alignItems={"center"}>
                   <IconButton
-                    onClick={() => {}}
+                    onClick={() => { }}
                     sx={{
                       border: "1px solid #5E5E5E",
                       width: "32px",
@@ -847,7 +848,7 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
                     <Add />
                   </IconButton>
                   <IconButton
-                    onClick={() => {}}
+                    onClick={() => { }}
                     sx={{
                       border: "1px solid #5E5E5E",
                       width: "32px",
