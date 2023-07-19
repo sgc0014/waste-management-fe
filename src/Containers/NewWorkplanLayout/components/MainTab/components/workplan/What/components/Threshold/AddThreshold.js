@@ -24,6 +24,7 @@ import errorSvg from "../../../../../../../../../assets/images/error.svg";
 import CustomSlider from "./CustomSlider";
 import Rule from "./Rule";
 import { translate } from "@/helpers/common";
+import { BackButton, ContainedButton } from "@/Components/Buttons";
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
@@ -191,9 +192,7 @@ const ThresholdAdd = ({
             )}
           </Box>
         </Box>
-        <Box
-          pr={'15px'}
-        >
+        <Box pr={"15px"}>
           <Typography fontSize={"12px"}>
             Last Updated : Monday 24 May 2023, 22:00
           </Typography>
@@ -406,6 +405,7 @@ const ThresholdAdd = ({
             setSelectedVechile={setSelectedVechile}
             mode={modeRule} setMode={setModeRule}
             enableTab={enableTab} setEnableTab={setEnableTab}
+
           />
         </Box>
       </Box>
@@ -413,41 +413,38 @@ const ThresholdAdd = ({
         display={"flex"}
         alignItems={"center"}
         justifyContent={"space-between"}
-        paddingBottom={'15px'}
-
+        marginBottom={"1rem"}
       >
-        <Button onClick={() => {
-          if (modeRule === "view" || modeRule === "add") {
-            if (enableTab !== null) {
+        <BackButton
+          onClick={() => {
+            console.log('modeRule', modeRule, 'enableTab', enableTab)
+            if (modeRule === "view" || modeRule === "add") {
+              if (enableTab !== null) {
 
-              setEnableTab(null)
+                setEnableTab(null)
+              } else {
+                setMode('list')
+
+              }
             } else {
+
               setMode('list')
-
             }
-          } else {
-
-            setMode('list')
-          }
-        }}>
-          <Typography sx={{ color: "#000" }} fontWeight={500} fontSize={"15px"}>
-            {"<"} Back
-          </Typography>
-        </Button>
-        <Button onClick={() => setMode("list")}>
-          <Typography
-            sx={{
-              color: "#fff",
-              backgroundColor: "#A1A5B7",
-              padding: "8px 16px 8px 14px",
-              height: "40px",
-              borderRadius: "40px",
-            }}
-            fontSize={"15px"}
+          }}
+        />
+        {modeRule === "add" ? (
+          <ContainedButton
+            showIcon={false}
+            bgColor="#A1A5B7"
+            onClick={() => setMode("list")}
           >
-            Save Rule
-          </Typography>
-        </Button>
+            Save Rule{" "}
+          </ContainedButton>
+        ) : modeRule === "view" ? null : (
+          <ContainedButton showIcon={false} onClick={() => setMode("list")}>
+            Save Threshold{" "}
+          </ContainedButton>
+        )}
       </Box>
     </Box>
   );

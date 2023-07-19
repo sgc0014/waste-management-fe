@@ -10,6 +10,7 @@ import {
 import React, { useState } from "react";
 import CustomSlider from "../Threshold/CustomSlider";
 import SliderItem from "../SliderItem";
+import { ContainedButton } from "@/Components/Buttons";
 
 const Typography3 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -41,41 +42,52 @@ function Target() {
     },
   ];
   return (
-    <Box pb={"30px"}>
-      {taskList.map((data) => (
-        <SliderItem
-          key={data?.id}
-          data={data}
-          active={activeTasks.includes(data?.id)}
-          handleAdd={(data) => setActiveTasks((prev) => [...prev, data?.id])}
-          handleRemove={(data) =>
-            setActiveTasks((prev) => prev.filter((el) => el !== data?.id))
-          }
-        />
-      ))}
-
-      <Box sx={{ margin: "1rem 0" }}>
+    <Box
+      pb={"1rem"}
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        height: "100%",
+      }}
+    >
+      <Box>
         {taskList.map((data) => (
-          <Box sx={{ display: "flex", gap: "10px", alignItems: "center" }}>
-            <Typography
-              sx={{
-                color: "#B1B3C3",
-              }}
-            >
-              {data.name}
-            </Typography>
-            <Typography
-              sx={{
-                color: "#B3B3B3",
-              }}
-            >
-              {data.range}
-            </Typography>
-          </Box>
+          <SliderItem
+            key={data?.id}
+            data={data}
+            active={activeTasks.includes(data?.id)}
+            handleAdd={(data) => setActiveTasks((prev) => [...prev, data?.id])}
+            handleRemove={(data) =>
+              setActiveTasks((prev) => prev.filter((el) => el !== data?.id))
+            }
+          />
         ))}
+
+        <Box sx={{ margin: "1rem 0" }}>
+          {taskList.map((data) => (
+            <Box sx={{ display: "flex", gap: "10px", alignItems: "center" }}>
+              <Typography
+                sx={{
+                  color: "#B1B3C3",
+                }}
+              >
+                {data.name}
+              </Typography>
+              <Typography
+                sx={{
+                  color: "#B3B3B3",
+                }}
+              >
+                {data.range}
+              </Typography>
+            </Box>
+          ))}
+        </Box>
       </Box>
       <Box
         sx={{
+          justifySelf: "flex-end",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
@@ -89,20 +101,8 @@ function Target() {
         >
           Reset
         </Button>
-        <Button
-          variant="contained"
-          size="sm"
-          color="primary"
-          aria-label="Explore Bahamas Islands"
-          sx={{
-            marginLeft: "auto",
-            fontWeight: 600,
-            color: "#fff",
-            backgroundColor: "#19AEFF",
-          }}
-        >
-          Assign Workplan
-        </Button>
+
+        <ContainedButton showIcon={false}>Assign Workplan</ContainedButton>
       </Box>
     </Box>
   );

@@ -30,7 +30,7 @@ import {
 import { AdapterMoment } from "@/Components/DatePickers/AdapterMoment";
 import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 import CalendarTodayIcon from "@/assets/images/calendar.svg";
-import { BackButton, NextButton } from "@/Components/Buttons";
+import { BackButton, ContainedButton } from "@/Components/Buttons";
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "open",
 })(({ theme, open, expand }) => ({
@@ -411,7 +411,7 @@ function Calendar({
         />
       </StyledTabs>
       {value === 0 ? (
-        <Box p={"32px 18px 0 18px"}>
+        <Box pt={"32px "}>
           <Box
             display={"flex"}
             justifyContent={"center"}
@@ -617,11 +617,10 @@ function Calendar({
                         : translate("Months")}
                   </Typography4>
                 </Box>
-                <NextButton
+                <ContainedButton
                   setActiveTab={() => setActiveTab('what')}
 
-                />
-
+                >Next Step</ContainedButton>
               </Box>
             </Box>
             {repeat === "monthly" ? (

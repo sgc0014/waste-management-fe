@@ -56,9 +56,12 @@ function What({
 }) {
   const dispatch = useDispatch();
 
-  const { type, showWorkplanRoute, selectedWorkplan, thresholdTab: value } = useSelector(
-    (state) => state.workplanReducer
-  );
+  const {
+    type,
+    showWorkplanRoute,
+    selectedWorkplan,
+    thresholdTab: value,
+  } = useSelector((state) => state.workplanReducer);
   const anchorRef = React.useRef(null);
 
   // const [value, setValue] = useState(0);
@@ -197,7 +200,7 @@ function What({
         activeTab={activeTab}
         anchorRef={anchorRef}
         activeValue={"what"}
-        placement={'bottom'}
+        placement={"bottom"}
       >
         <Box
           component={Paper}
@@ -206,12 +209,12 @@ function What({
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
           margin={"2rem auto"}
         >
-          <Box
-            p={"20px"}
-
-          >
-
-            <StyledTabs value={value} onChange={handleChange} whatSection={true}>
+          <Box p={"20px"}>
+            <StyledTabs
+              value={value}
+              onChange={handleChange}
+              whatSection={true}
+            >
               <StyledTab whereSection={true} label={translate("Threshold")} />
 
               <StyledTab whereSection={true} label={translate("Target")} />
@@ -245,9 +248,7 @@ function What({
                 />
               )}
             </Box>
-
           </Box>
-
         </Box>
       </Wrapper>
     </div>
