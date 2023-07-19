@@ -35,6 +35,8 @@ const ThresholdView = ({
 }) => {
   const [active, setActive] = useState('Full')
   const [modeRule, setModeRule] = useState("");
+  const [enableTab, setEnableTab] = useState(null)
+
 
 
 
@@ -108,7 +110,7 @@ const ThresholdView = ({
       <Box p={'20px'}>
 
 
-        <Box mt={'21px'}>
+        <Box mt={"21px"}>
           <Divider />
           <Rule
             handleReset={handleReset}
@@ -117,27 +119,49 @@ const ThresholdView = ({
             selectedVechile={selectedVechile}
             setSelectedVechile={setSelectedVechile}
             mode={modeRule} setMode={setModeRule}
-
+            enableTab={enableTab} setEnableTab={setEnableTab}
           />
-
-
         </Box>
       </Box>
-      <Box display={'flex'} alignItems={'center'} justifyContent={'space-between'}>
+      <Box
+        display={"flex"}
+        alignItems={"center"}
+        justifyContent={"space-between"}
+        paddingBottom={'15px'}
+
+      >
         <Button onClick={() => {
           if (modeRule === "view" || modeRule === "add") {
-            setModeRule('list')
+            if (enableTab !== null) {
+
+              setEnableTab(null)
+            } else {
+              setMode('list')
+
+            }
           } else {
 
             setMode('list')
           }
         }}>
-          <Typography sx={{ color: '#000' }} fontWeight={500} fontSize={'15px'} >
-            {'<'} Back
+          <Typography sx={{ color: "#000" }} fontWeight={500} fontSize={"15px"}>
+            {"<"} Back
           </Typography>
-
         </Button>
-
+        <Button onClick={() => setMode("list")}>
+          <Typography
+            sx={{
+              color: "#fff",
+              backgroundColor: "#A1A5B7",
+              padding: "8px 16px 8px 14px",
+              height: "40px",
+              borderRadius: "40px",
+            }}
+            fontSize={"15px"}
+          >
+            Save Rule
+          </Typography>
+        </Button>
       </Box>
     </Box>
   )

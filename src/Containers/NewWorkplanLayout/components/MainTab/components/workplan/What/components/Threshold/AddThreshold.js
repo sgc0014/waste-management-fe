@@ -17,7 +17,7 @@ import mustSvg from "../../../../../../../../../assets/images/mustCollected.svg"
 import offlineSvg from "../../../../../../../../../assets/images/offlineAltSvg.svg";
 import sinceLastPickupSvg from "../../../../../../../../../assets/images/sinceLastPick.svg";
 
-import { Edit, KeyboardArrowDown } from "@mui/icons-material";
+import { Done, Edit, KeyboardArrowDown } from "@mui/icons-material";
 import successSvg from "../../../../../../../../../assets/images/success.svg";
 import greenSuccessSvg from "../../../../../../../../../assets/images/greenSuccess.svg";
 import errorSvg from "../../../../../../../../../assets/images/error.svg";
@@ -116,6 +116,9 @@ const ThresholdAdd = ({
 
   const [modeRule, setModeRule] = useState("");
 
+  const [enableTab, setEnableTab] = useState(null)
+
+
 
   const handleNameChange = () => {
     if (thresholdName) {
@@ -200,9 +203,10 @@ const ThresholdAdd = ({
       <Box mt={"22px"}>
         <Box
           height={"58px"}
-          justifyContent={"center"}
+          justifyContent={"start"}
           display={"flex"}
           alignItems={"center"}
+          pl={'10px'}
         >
           <Box>
             <TypeButton
@@ -226,7 +230,7 @@ const ThresholdAdd = ({
             <TypeButton
               getColor={getColor}
               onClick={() => setActive("Must")}
-              title={"Must"}
+              title={"Must Collected"}
               active={active === "Must"}
             />
           </Box>
@@ -274,7 +278,7 @@ const ThresholdAdd = ({
           }
         </Box>
       </Box>
-      <Box p={"20px 0"}>
+      <Box p={"20px 0 20px 15px"} >
         {active === "Pickup" ? (
           <>
             <Box mt={"14px"}>
@@ -348,27 +352,49 @@ const ThresholdAdd = ({
               </Box>
             </Box>
           </>
-        ) : (
-          <>
-            <Box mt={"14px"}>
-              <Typography fontSize={"12px"} sx={{ color: "#222222" }}>
-                Set a rule with container that is {active}
-              </Typography>
-            </Box>
-            <Box mt={"21px"}>
-              <Typography
-                fontSize={"13px"}
-                fontWeight={500}
-                sx={{ color: "#181C32" }}
-              >
-                Set {active} Range (%)
-              </Typography>
-              <Box mt={"22px"}>
-                <CustomSlider />
+        )
+          :
+          active === "Must" ? (
+            <>
+              <Box mt={"14px"}>
+                <Typography fontSize={"12px"} sx={{ color: "#222222" }}>
+                  Set a rule with container that is Must be Collected
+                </Typography>
               </Box>
-            </Box>
-          </>
-        )}
+              <Box mt={"21px"} display={'flex'} gap={'20px'} alignItems={'center'} >
+                <Done sx={{ fill: '#7239EA', width: '28px', height: '25px' }} />
+                <Typography
+                  fontSize={"13px"}
+                  fontWeight={500}
+                  sx={{ color: "#181C32" }}
+                >
+                  Must Collected <br /> Container
+                </Typography>
+
+              </Box>
+            </>
+          )
+            : (
+              <>
+                <Box mt={"14px"}>
+                  <Typography fontSize={"12px"} sx={{ color: "#222222" }}>
+                    Set a rule with container that is {active}
+                  </Typography>
+                </Box>
+                <Box mt={"21px"}>
+                  <Typography
+                    fontSize={"13px"}
+                    fontWeight={500}
+                    sx={{ color: "#181C32" }}
+                  >
+                    Set {active} Range (%)
+                  </Typography>
+                  <Box mt={"22px"}>
+                    <CustomSlider />
+                  </Box>
+                </Box>
+              </>
+            )}
 
         <Box mt={"21px"}>
           <Divider />
@@ -379,6 +405,7 @@ const ThresholdAdd = ({
             selectedVechile={selectedVechile}
             setSelectedVechile={setSelectedVechile}
             mode={modeRule} setMode={setModeRule}
+            enableTab={enableTab} setEnableTab={setEnableTab}
           />
         </Box>
       </Box>
@@ -386,11 +413,18 @@ const ThresholdAdd = ({
         display={"flex"}
         alignItems={"center"}
         justifyContent={"space-between"}
+        paddingBottom={'15px'}
 
       >
         <Button onClick={() => {
           if (modeRule === "view" || modeRule === "add") {
-            setModeRule('list')
+            if (enableTab !== null) {
+
+              setEnableTab(null)
+            } else {
+              setMode('list')
+
+            }
           } else {
 
             setMode('list')
@@ -440,13 +474,19 @@ export const TypeButton = ({
             : undefined,
         cursor: "pointer",
       }}
-      padding={"19px 35px"}
       bgcolor={active ? getColor : undefined}
+      width={'111px'}
+      height={'58px'}
+      display={'flex'}
+      justifyContent={'center'}
+      alignItems={'center'}
+      p={'11px'}
+      textAlign={'center'}
     >
       <Typography
         sx={{
           color: active ? "#fff" : "#222222B2",
-          fontWeight: active ? "500" : "400",
+          fontWeight: active ? "600" : "400",
           fontSize: active ? "13px" : "14px",
         }}
       >

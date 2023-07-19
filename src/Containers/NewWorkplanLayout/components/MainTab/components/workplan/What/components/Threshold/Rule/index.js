@@ -14,7 +14,9 @@ function Rule({
   setSelectedMeasure,
   selectedVechile,
   setSelectedVechile,
-  mode, setMode
+  mode, setMode,
+  enableTab, setEnableTab,
+
 }) {
 
   return (
@@ -114,6 +116,8 @@ function Rule({
             setSelectedMeasure={setSelectedMeasure}
             selectedVechile={selectedVechile}
             setSelectedVechile={setSelectedVechile}
+            enableTab={enableTab} setEnableTab={setEnableTab}
+
           />
         )}
       </Box>

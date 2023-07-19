@@ -27,13 +27,12 @@ const Typography3 = styled(MuiTypography, {
 }))
 const SourceComponent = ({
   handleReset,
-
+  enableTab, setEnableTab
 
 }) => {
   const dispatch = useDispatch()
   const { selectedContainers, containers, multiType, vechiles, selectedVechile, containerGroup, containerGroupOptions, containergroupResponse } = useSelector(state => state.workplanReducer)
 
-  const [enableTab, setEnableTab] = useState(null)
   const [mainTab, setMainTab] = useState(null)
 
 
