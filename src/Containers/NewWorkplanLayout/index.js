@@ -23,6 +23,7 @@ import {
 import { fetchGroupData } from "../../Redux/Action/workplanAction";
 import Loader from "../LayoutContainer/loader";
 import styles from "./layout.module.css";
+import { setExpandStatus } from "@/Redux/Action/newWorkplanAction";
 
 const drawerWidth = 100;
 
@@ -64,13 +65,13 @@ const AppBar = styled(MuiAppBar, {
   boxShadow: "none",
   ...(expand
     ? {
-      height: "186px",
-      transition: "all .4s",
-    }
+        height: "186px",
+        transition: "all .4s",
+      }
     : {
-      height: "80px",
-      transition: "all .4s",
-    }),
+        height: "80px",
+        transition: "all .4s",
+      }),
 }));
 
 const LayoutContainer = ({ children }) => {
@@ -175,14 +176,17 @@ const LayoutContainer = ({ children }) => {
 
   console.log("finalTest", enableEdit, activeTabEdit);
   useEffect(() => {
-    setExpand(enableEdit ?? true);
+    setExpand(enableEdit);
     setActiveTab(activeTabEdit);
   }, [enableEdit, activeTabEdit]);
 
   const [editName, setEditName] = useState(false);
-
+  useEffect(() => {
+    dispatch(setExpandStatus(expand));
+  }, [expand]);
+  console.log("eee", enableEdit);
   return (
-    <Box>
+    <Box id="maintab">
       {(loading || mapLoading || vssLoading) && <Loader />}
 
       <ToastContainer />
@@ -262,6 +266,7 @@ const LayoutContainer = ({ children }) => {
                   setStateGroupBy={setStateGroupBy}
                   handleFilter={handleFilter}
                   handleClickAway={handleClickAway}
+                  enableEdit={enableEdit}
                 />
               </Box>
             </Toolbar>
@@ -282,8 +287,7 @@ const LayoutContainer = ({ children }) => {
               width: expand && "100%",
               height: expand && "100vh",
               backgroundColor: expand && "rgba(0,0,0, .4) ",
-              zIndex: expand && 3
-
+              zIndex: expand && 3,
             },
           }}
         >

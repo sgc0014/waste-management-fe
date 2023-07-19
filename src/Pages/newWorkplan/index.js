@@ -2,7 +2,14 @@ import LayoutContainer from "../../Containers/NewWorkplanLayout";
 import CompareMap from "./components/CompareMap";
 import PropTypes from "prop-types";
 import React from "react";
-import { Grid, Box, IconButton, Button, TextField } from "@mui/material";
+import {
+  Grid,
+  Box,
+  IconButton,
+  Button,
+  TextField,
+  ClickAwayListener,
+} from "@mui/material";
 import { useDispatch, useSelector } from "react-redux";
 import WorkplanDetails from "./components/WorkplanDetails";
 import WorkplanList from "./components/Workplanlist";
@@ -168,9 +175,10 @@ function Dashboard() {
     isCompareMode,
     previewMode,
 
-    thresholdTab
-
+    thresholdTab,
   } = useSelector((state) => state.workplanReducer);
+
+  const { expandStatus } = useSelector((state) => state.newWorkplanReducer);
   console.log("editWorkplan", editWorkplan);
   const [expanded, setExpanded] = React.useState(["panel1"]);
 
@@ -192,11 +200,33 @@ function Dashboard() {
     setEnable((prev) => !prev);
     setExpand(value);
   };
+  // const handleClickAway = (event) => {
+  //   console.log("eee", event.target);
+  //   if (event && event.target.localName === "body") {
+  //     return;
+  //   }
+  //   if (event && event.target.id === "maintab") {
+  //     return;
+  //   }
+
+  //   console.log("eee");
+  //   if (expand !== null && enable === true) {
+  //     setExpand(null);
+  //     setTimeout(() => {
+  //       setEnable(false);
+  //     }, 200);
+  //   }
+  // };
 
   React.useEffect(() => {
     dispatch(setPreviewEditStatus({ enable, expand }));
-
   }, [expand, enable]);
+
+  React.useEffect(() => {
+    if (expandStatus === false) {
+      setEnable(false);
+    }
+  }, [expandStatus]);
 
   return (
     <div>
@@ -249,11 +279,9 @@ function Dashboard() {
                     />
                   </IconButton>
                   <>
-
                     <Typography sx={{ fontSize: "24px" }}>
                       Preview Workplan
                       <IconButton onClick={handleClickOpen}>
-
                         <Typography
                           color="primary"
                           sx={{ fontSize: "15px", textAlign: "left" }}
@@ -270,7 +298,6 @@ function Dashboard() {
                           />
                         </Typography>
                       </IconButton>
-
                     </Typography>
                   </>
                 </Box>
@@ -603,13 +630,12 @@ function Dashboard() {
                               textAlign: "right",
                             }}
                             onClick={() => {
-                              handleEdit("what")
+                              handleEdit("what");
                               dispatch(
                                 setWorkplanAllFilter({
                                   thresholdTab: 0,
                                 })
                               );
-
                             }}
                           >
                             Edit
@@ -683,7 +709,7 @@ function Dashboard() {
                                 cursor: "pointer",
                               }}
                               onClick={() => {
-                                handleEdit("what")
+                                handleEdit("what");
                                 dispatch(
                                   setWorkplanAllFilter({
                                     thresholdTab: 2,
@@ -741,7 +767,7 @@ function Dashboard() {
                               textAlign: "right",
                             }}
                             onClick={() => {
-                              handleEdit("what")
+                              handleEdit("what");
                               dispatch(
                                 setWorkplanAllFilter({
                                   thresholdTab: 1,

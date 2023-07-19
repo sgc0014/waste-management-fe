@@ -1,62 +1,73 @@
-import { CREATE_RULE, FETCH_WORKPLAN_FAIL, FETCH_WORKPLAN_START, FETCH_WORKPLAN_SUCCESS, SET_NEW_WORKPLAN_ALL_FILTER,SET_PREVIEW_EDIT_STATUS } from "./types";
+import {
+  CREATE_RULE,
+  FETCH_WORKPLAN_FAIL,
+  FETCH_WORKPLAN_START,
+  FETCH_WORKPLAN_SUCCESS,
+  SET_NEW_WORKPLAN_ALL_FILTER,
+  SET_PREVIEW_EDIT_STATUS,
+  EXPAND_STATUS,
+} from "./types";
 import axios from "../../axiosConfig1";
 
-
 export const createNewRule = (payload) => {
-    return {
-        type: CREATE_RULE,
-        payload: payload
-    }
-}
+  return {
+    type: CREATE_RULE,
+    payload: payload,
+  };
+};
+export const setExpandStatus = (payload) => {
+  return {
+    type: EXPAND_STATUS,
+    payload: payload,
+  };
+};
 
 export const setNewWorkplanAllFilter = (data) => {
-    return (dispatch, getState) => {
-        dispatch({
-            type: SET_NEW_WORKPLAN_ALL_FILTER,
-            payload: data,
-        });
-
-    };
+  return (dispatch, getState) => {
+    dispatch({
+      type: SET_NEW_WORKPLAN_ALL_FILTER,
+      payload: data,
+    });
+  };
 };
 
 export const fetchWorkplan = () => async (dispatch, getState) => {
-    try {
-        const authState = getState().authReducer;
+  try {
+    const authState = getState().authReducer;
 
-        dispatch(fetchWorkplanStart());
+    dispatch(fetchWorkplanStart());
 
-        const { data } = await axios.get(
-            `/api/work_plan/list/${authState?.AuthData?.user_id}`
-        );
-        dispatch(fetchWorkplanSuccess(data));
-    } catch (error) {
-        dispatch(fetchWorkplanFail(error));
-    }
+    const { data } = await axios.get(
+      `/api/work_plan/list/${authState?.AuthData?.user_id}`
+    );
+    dispatch(fetchWorkplanSuccess(data));
+  } catch (error) {
+    dispatch(fetchWorkplanFail(error));
+  }
 };
 
 export const fetchWorkplanStart = (value) => {
-    return {
-        type: FETCH_WORKPLAN_START,
-    };
+  return {
+    type: FETCH_WORKPLAN_START,
+  };
 };
 
 export const fetchWorkplanSuccess = (value) => {
-    return {
-        type: FETCH_WORKPLAN_SUCCESS,
-        payload: value,
-    };
+  return {
+    type: FETCH_WORKPLAN_SUCCESS,
+    payload: value,
+  };
 };
 
 export const fetchWorkplanFail = (value) => {
-    return {
-        type: FETCH_WORKPLAN_FAIL,
-        payload: value,
-    };
+  return {
+    type: FETCH_WORKPLAN_FAIL,
+    payload: value,
+  };
 };
-export const setPreviewEditStatus=(data)=>{
-   
-    return {
-        type: SET_PREVIEW_EDIT_STATUS,
-        payload:data
-    }
-}
+export const setPreviewEditStatus = (data) => {
+  return {
+    type: SET_PREVIEW_EDIT_STATUS,
+    payload: data,
+  };
+};

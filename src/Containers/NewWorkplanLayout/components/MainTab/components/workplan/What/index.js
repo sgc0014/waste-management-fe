@@ -205,7 +205,7 @@ function What({
         <Box
           component={Paper}
           style={{ borderRadius: "30px" }}
-          width={"711px"}
+          width={"775px"}
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
           margin={"2rem auto"}
           maxHeight={'716px'}
