@@ -16,7 +16,7 @@ import styles from "../../../../../layout.module.css";
 import Wrapper from "../Wrapper";
 import { useDispatch } from "react-redux";
 import charger from "../../../../../../../assets/images/charger.svg";
-import { Add, Done, Remove, Search } from "@mui/icons-material";
+import { Add, Done, Error, Remove, Search } from "@mui/icons-material";
 import { useLocation } from "react-router-dom";
 import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 
@@ -200,20 +200,35 @@ function Whom({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
 
             <StyledTab label={translate("Vehicle")} />
           </StyledTabs>
-          <Box pt={"10px"} height={"53vh"} overflow={"auto"}>
+          <Box display={'flex'} flexDirection={'column'} justifyContent={'space-between'} pt={"10px"} height={"53vh"} overflow={"auto"}>
             {value === 0 ? (
               <ListShow driver={true} />
             ) : (
               <ListShow driver={false} />
             )}
-            <Box mt={"20px"} display={"flex"} justifyContent={"right"}>
-              <Button
-                sx={{ borderRadius: "40px" }}
-                variant="contained"
-                color="info"
-              >
-                {value === 0 ? "Assign Drivers" : "Assign Vehicle"}
-              </Button>
+            <Box mt={"20px"} display={"flex"} alignItems={'center'} gap={'13px'} justifyContent={"right"}>
+              {value === 0 && <Typography sx={{ color: '#EF0C1A' }}>
+                <span><Error color="error" /></span>
+                Assign now vehicles {'>'}</Typography>}
+              {value === 0 ?
+                <Button
+                  sx={{ borderRadius: "40px" }}
+                  variant="contained"
+                  color="info"
+                >
+                  Assign Vehicle
+                </Button>
+                :
+                <Button
+                  sx={{ borderRadius: "40px" }}
+                  variant="contained"
+                  color="primary"
+                  onClick={handleShow}
+
+                >
+                  Complete
+                </Button>
+              }
             </Box>
           </Box>
         </Box>
@@ -295,8 +310,8 @@ export const ListShow = ({ driver }) => {
           borderBottom={"1px solid #E2E2E2"}
           flexDirection={
             localStorage.getItem("language") === "he" &&
-            (location.pathname.includes("dashboard") ||
-              location.pathname.includes("reports"))
+              (location.pathname.includes("dashboard") ||
+                location.pathname.includes("reports"))
               ? "row-reverse"
               : "row"
           }
@@ -313,7 +328,7 @@ export const ListShow = ({ driver }) => {
           <Box display={"flex"} gap={"4px"}>
             <IconButton
               disabled={false}
-              onClick={() => {}}
+              onClick={() => { }}
               sx={{
                 border: "1px solid #5E5E5E",
                 width: "32px",
@@ -324,7 +339,7 @@ export const ListShow = ({ driver }) => {
             </IconButton>
             <IconButton
               disabled={true}
-              onClick={() => {}}
+              onClick={() => { }}
               sx={{
                 border: "1px solid #5E5E5E",
                 width: "32px",

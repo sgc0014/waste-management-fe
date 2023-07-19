@@ -28,6 +28,7 @@ import pencilSvg from "../../../../../../../../../assets/images/pencil-outline.s
 import deleteSvg from "../../../../../../../../../assets/images/delete-outline.svg";
 import eyeOutlineSvg from "../../../../../../../../../assets/images/eye-outline.svg";
 import locationSvg from "../../../../../../../../../assets/images/location-outline.svg";
+import { BackButton, ContainedButton } from "@/Components/Buttons";
 
 const StyledBox = styled((props) => {
   const { ...other } = props;
@@ -78,17 +79,26 @@ const Logic = ({
   handleToggle,
   stateGroupBy,
   setStateGroupBy,
+  setActiveTab
+
 }) => {
   const [enableTab, setEnableTab] = useState(null);
 
   const [activeTasks, setActiveTasks] = useState([]);
+  const [parentSelected, setParentSelected] = useState([]);
 
   const handleSetTab = (value) => {
     setEnableTab(value);
   };
 
-  const handleAdd = (value) => { };
-  const handleRemove = (value) => { };
+  const handleAdd = (value) => {
+
+    setParentSelected([...parentSelected, "Fastest"])
+
+  };
+  const handleRemove = (value) => {
+    setParentSelected(prev => prev.filter(el => el !== "Fastest"))
+  };
 
   const taskList = [
     {
@@ -102,17 +112,20 @@ const Logic = ({
   ];
 
   return (
-    <Box pr={"12px"}>
-      <Box display={"flex"} flexDirection={"column"}>
+    <Box height={parentSelected.includes('Limitation') ? 'auto' : '100%'} pr={"12px"}>
+      <Box pb={"50px"} display={"flex"} flexDirection={"column"}>
         {enableTab === null && (
           <ListItem
             handleAdd={handleAdd}
             handleRemove={handleRemove}
             label={"Fastest Route"}
             name={"Best Route"}
-            value={true}
+            value={parentSelected.includes('Fastest')}
+
           />
         )}
+        <ManagedRoute setEnableTab={setEnableTab} setParentSelected={setParentSelected} parentSelected={parentSelected} enableTab={enableTab} handleSetTab={handleSetTab} />
+        <Priority setEnableTab={setEnableTab} setParentSelected={setParentSelected} parentSelected={parentSelected} enableTab={enableTab} handleSetTab={handleSetTab} />
         <CollapseList
           displaySelectedValue
           selectedData={[]}
@@ -123,12 +136,13 @@ const Logic = ({
           title={"Limitation"}
           handleSetTab={handleSetTab}
           activeTab={"Limitation"}
-          handleAddParentData={() => { }}
-          handleRemoveParentData={() => { }}
-          parentSelected={true}
+          handleAddParentData={() => { setParentSelected([...parentSelected, "Limitation"]) }}
+          handleRemoveParentData={() => { setParentSelected(prev => prev.filter(el => el !== "Limitation")) }}
+          parentSelected={parentSelected.includes('Limitation')}
           showSelected={true}
           disableMainTab={true}
           customValue={true}
+          noOverflow
         >
           <Box pt={'18px'}>
 
@@ -138,7 +152,7 @@ const Logic = ({
                 data={data}
                 active={activeTasks.includes(data?.id)}
                 handleAdd={(data) =>
-                  setActiveTasks((prev) => [...prev, data?.id])
+                  setActiveTasks([...activeTasks, data?.id])
                 }
                 handleRemove={(data) =>
                   setActiveTasks((prev) => prev.filter((el) => el !== data?.id))
@@ -146,29 +160,81 @@ const Logic = ({
               />
             ))}
           </Box>
+          <Box sx={{ margin: "1rem 0" }}>
+            {taskList.filter(data => activeTasks.includes(data?.id)).map((data) => (
+              <Box sx={{ display: "flex", gap: "10px", alignItems: "center" }}>
+                <Typography
+                  sx={{
+                    color: "#B1B3C3",
+                  }}
+                >
+                  {data.name}
+                </Typography>
+                <Typography
+                  sx={{
+                    color: "#B3B3B3",
+                  }}
+                >
+                  {data.range}
+                </Typography>
+              </Box>
+            ))}
+          </Box>
 
         </CollapseList>
-        <Priority enableTab={enableTab} handleSetTab={handleSetTab} />
-        <ManagedRoute enableTab={enableTab} handleSetTab={handleSetTab} />
+
+
       </Box>
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
+      {!enableTab &&
+        parentSelected.length !== 0 ?
+        <Box
+          sx={{
+            justifySelf: "flex-end",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+          pt={'50px'}
 
-        }}
-      >
-        <Button
-          variant="text"
-          size="sm"
-          sx={{ color: "grey", marginRight: "auto" }}
-          aria-label="Explore Bahamas Islands"
         >
-          {enableTab ? "Back" : "Reset"}
-        </Button>
+          <Button
+            variant="text"
+            size="sm"
+            sx={{ color: "grey", marginRight: "auto" }}
+            aria-label="Explore Bahamas Islands"
+            onClick={() => setParentSelected([])}
 
-        {enableTab ? (
+          >
+            Reset
+          </Button>
+
+          <ContainedButton
+            setActiveTab={() => setActiveTab('whom')}
+            showIcon={false}>Assign Workplan</ContainedButton>
+        </Box>
+        :
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "end",
+
+          }}
+          pt={'50px'}
+          width={'100%'}
+
+        >
+          <Button
+            variant="text"
+            size="sm"
+            sx={{ color: "grey", }}
+            aria-label="Explore Bahamas Islands"
+            onClick={() => setParentSelected([])}
+          >
+            {enableTab ? "Back" : "Reset"}
+          </Button>
+
+          {/* {enableTab ? (
           <Button
             variant="text"
             size="sm"
@@ -192,13 +258,13 @@ const Logic = ({
           >
             {"Assign Workplan"}
           </Button>
-        )}
-      </Box>
+        )} */}
+        </Box>}
     </Box>
   );
 };
 
-export const Priority = ({ enableTab, handleReset, handleSetTab }) => {
+export const Priority = ({ setEnableTab, enableTab, handleReset, handleSetTab, setParentSelected, parentSelected }) => {
   const [dustbins, setDustbins] = useState([
     {
       accepts: ["Box"],
@@ -279,9 +345,9 @@ export const Priority = ({ enableTab, handleReset, handleSetTab }) => {
         title={"Priority"}
         handleSetTab={handleSetTab}
         activeTab={"priority"}
-        handleAddParentData={() => { }}
-        handleRemoveParentData={() => { }}
-        parentSelected={true}
+        handleAddParentData={() => { setParentSelected([...parentSelected, "priority"]) }}
+        handleRemoveParentData={() => { setParentSelected(prev => prev.filter(el => el !== "priority")) }}
+        parentSelected={parentSelected.includes('priority')}
         showSelected={true}
         disableMainTab={true}
         customValue={true}
@@ -333,6 +399,20 @@ export const Priority = ({ enableTab, handleReset, handleSetTab }) => {
         ))}
 
         <Divider />
+        <Box
+          sx={{
+            justifySelf: "flex-end",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+          pt={'30px'}
+        >
+          <BackButton onClick={() => {
+            setEnableTab(null)
+          }} />
+
+        </Box>
       </CollapseList>
     </Box>
   );
@@ -367,10 +447,10 @@ export const Draggable = ({ name, key, color = null }) => {
         borderRadius={"10px"}
       >
         <Box display={"flex"} alignItems={"center"} height={"100%"}>
-          <MoreVert sx={{ fill: color ? "#fff" : "#0F91D2" }} />
+          <MoreVert size="small" sx={{ fill: color ? "#fff" : "#0F91D2" }} />
           <Typography
             fontSize={"10px"}
-            sx={{ color: color ? "#fff" : "#0F91D2", flex: 1 }}
+            sx={{ color: color ? "#fff" : "#0F91D2", flex: 1, paddingRight: '16px' }}
           >
             {name}
           </Typography>
@@ -423,7 +503,7 @@ export const Droppable = ({ name, onDrop, lastDroppedItem, color, key }) => {
     </Box>
   );
 };
-export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
+export const ManagedRoute = ({ enableTab, handleReset, handleSetTab, setParentSelected, parentSelected, setEnableTab }) => {
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [addRoute, setAddRoute] = React.useState("list");
@@ -439,7 +519,7 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
     setOpen(false);
   };
   return (
-    <Box pb={"50px"}>
+    <Box >
       <CollapseList
         displaySelectedValue
         selectedData={[]}
@@ -450,9 +530,9 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
         title={"Managed Route"}
         handleSetTab={handleSetTab}
         activeTab={"Managed Route"}
-        handleAddParentData={() => { }}
-        handleRemoveParentData={() => { }}
-        parentSelected={true}
+        handleAddParentData={() => { setParentSelected([...parentSelected, "Managed Route"]) }}
+        handleRemoveParentData={() => { setParentSelected(prev => prev.filter(el => el !== "Managed Route")) }}
+        parentSelected={parentSelected.includes('Managed Route')}
         showSelected={true}
         disableMainTab={true}
         customValue={true}
@@ -639,6 +719,25 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
                   Address or Lat/Lng
                 </Typography>
               </Box>
+            </Box>
+            <Box
+              sx={{
+                justifySelf: "flex-end",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+              }}
+            >
+              <Button
+                variant="text"
+                size="sm"
+                sx={{ color: "grey", marginRight: "auto" }}
+                aria-label="Explore Bahamas Islands"
+              >
+                Reset
+              </Button>
+
+              <ContainedButton showIcon={false}>Save Managed Route </ContainedButton>
             </Box>
           </Box>
         ) : (
@@ -864,10 +963,36 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab }) => {
                 </Box>
               </Box>
               <Divider />
+              <Box
+                sx={{
+                  justifySelf: "flex-end",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                }}
+                width={'100%'}
+                pt={'66px'}
+              >
+
+
+                <BackButton onClick={() => {
+                  setEnableTab(null)
+                }} />
+                <Button
+                  variant="text"
+                  size="sm"
+                  sx={{ color: "grey", }}
+                  aria-label="Explore Bahamas Islands"
+                >
+                  Reset
+                </Button>
+
+              </Box>
             </Box>
           </ClickAwayListener>
         )}
       </CollapseList>
+
     </Box>
   );
 };

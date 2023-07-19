@@ -30,7 +30,7 @@ export const ContainedButton = ({ children, showIcon = true, color, bgColor, set
     </Box>
   );
 };
-export const BackButton = () => {
+export const BackButton = ({ onClick }) => {
   return (
     <Box
       sx={{
@@ -38,6 +38,7 @@ export const BackButton = () => {
         alignItems: "flex-start",
         justifyContent: "flex-start",
       }}
+      onClick={onClick}
     >
       <Typography
         sx={{

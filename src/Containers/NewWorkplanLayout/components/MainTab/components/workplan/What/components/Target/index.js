@@ -21,7 +21,7 @@ const Typography3 = styled(MuiTypography, {
   color: active ? theme.palette.success.main : "black",
   whiteSpace: "nowrap",
 }));
-function Target() {
+function Target({ setActiveTab }) {
   const [activeTasks, setActiveTasks] = useState([]);
 
   const taskList = [
@@ -51,7 +51,7 @@ function Target() {
         height: "100%",
       }}
     >
-      <Box>
+      <Box mb={'30px'}>
         {taskList.map((data) => (
           <SliderItem
             key={data?.id}
@@ -65,7 +65,7 @@ function Target() {
         ))}
 
         <Box sx={{ margin: "1rem 0" }}>
-          {taskList.map((data) => (
+          {taskList.filter(data => activeTasks.includes(data?.id)).map((data) => (
             <Box sx={{ display: "flex", gap: "10px", alignItems: "center" }}>
               <Typography
                 sx={{
@@ -102,7 +102,10 @@ function Target() {
           Reset
         </Button>
 
-        <ContainedButton showIcon={false}>Assign Workplan</ContainedButton>
+        <ContainedButton
+          setActiveTab={() => setActiveTab('whom')}
+
+          showIcon={false}>Assign Workplan</ContainedButton>
       </Box>
     </Box>
   );

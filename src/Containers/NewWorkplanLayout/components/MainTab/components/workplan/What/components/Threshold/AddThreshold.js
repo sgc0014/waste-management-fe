@@ -298,27 +298,28 @@ const ThresholdAdd = ({
             >
               <Box display={"flex"} gap={"5px"}>
                 <Chip
-                  onClick={() => { }}
+                  onClick={() => { setRepeat('daily') }}
                   sx={{
-                    opacity: "1",
+                    opacity: repeat === "daily" ? "1" : "0.2",
                     border: "1px solid #181C32",
                   }}
                   variant="outlined"
                   label={<Typography1> {translate("Day")}</Typography1>}
                 />
                 <Chip
-                  onClick={() => { }}
+                  onClick={() => { setRepeat('weekly') }}
                   sx={{
-                    opacity: "1",
+                    opacity: repeat === "weekly" ? "1" : "0.2",
                     border: "1px solid #181C32",
                   }}
                   variant="outlined"
                   label={<Typography1> {translate("Week")}</Typography1>}
                 />
                 <Chip
-                  onClick={() => { }}
+                  onClick={() => { setRepeat('monthly') }}
+
                   sx={{
-                    opacity: "1",
+                    opacity: repeat === "monthly" ? "1" : "0.2",
                     border: "1px solid #181C32",
                   }}
                   variant="outlined"

@@ -592,7 +592,10 @@ function Calendar({
                   width: "100%",
                 }}
               >
-                <BackButton />
+                <BackButton
+                  onClick={() => setActiveTab('where')}
+
+                />
                 <Box display={"flex"} alignItems={"center"} gap={"5px"}>
                   <Typography4> {translate("Repeat every")}</Typography4>
                   <Select

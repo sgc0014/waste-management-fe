@@ -223,8 +223,8 @@ function What({
           </Box>
 
           <Box
-            pt={"10px"} height={"53vh"} overflow={"auto"}>
-            <Box p={'0 20px'}>
+            pt={"18px"} height={"53vh"} overflow={"auto"}>
+            <Box height={'100%'} p={'0 20px'}>
 
               {value === 0 ? (
                 <ThresholdComponent
@@ -233,18 +233,23 @@ function What({
                   setSelectedMeasure={setSelectedMeasure}
                   selectedVechile={selectedVechile}
                   setSelectedVechile={setSelectedVechile}
+                  setActiveTab={setActiveTab}
+
                 />
               ) : value === 1 ? (
                 <Target
                   handleReset={handleReset}
                   stateSelectedMeasure={stateSelectedMeasure}
                   setSelectedMeasure={setSelectedMeasure}
+                  setActiveTab={setActiveTab}
+
                 />
               ) : (
                 <Logic
                   handleReset={handleReset}
                   stateGroupBy={stateGroupBy}
                   setStateGroupBy={setStateGroupBy}
+                  setActiveTab={setActiveTab}
                 />
               )}
             </Box>
