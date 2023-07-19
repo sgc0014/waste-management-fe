@@ -68,7 +68,7 @@ const ThresholdView = ({
           display={'flex'}
           alignItems={'center'}
         >
-          <Box display={'flex'} alignItems={'center'} gap={'30px'} ml={'25px'}>
+          <Box display={'flex'} alignItems={'center'} gap={'10px'} ml={'25px'}>
             <Box
               display={'flex'}
               alignItems={'center'}

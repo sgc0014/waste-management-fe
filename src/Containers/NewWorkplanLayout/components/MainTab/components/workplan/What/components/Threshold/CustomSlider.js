@@ -12,8 +12,10 @@ function valuetext(value) {
   return `${value}°C`;
 }
 
-const PrettoSlider = styled(Slider)({
-  color: "#222222",
+const PrettoSlider = styled(Slider, {
+  shouldForwardProp: (prop) => prop !== "isMax",
+})(({ isMax }) => ({
+  color: isMax ? '#EF0C1A' : "#222222",
   height: "2px",
   "& .MuiSlider-track": {
     border: "none",
@@ -52,14 +54,19 @@ const PrettoSlider = styled(Slider)({
       transform: "rotate(45deg)",
     },
   },
-});
+}));
+
 export default function CustomSlider({
   hideMin = false,
   hideMax = false,
   width,
+  customMaxValue = null,
+  customMinValue = null
 }) {
   const defaultMin = 20;
   const defaultMax = 60;
+  const finalMin = customMinValue ? customMinValue : 0;
+  const finaltMax = customMaxValue ? customMaxValue : 100;
   const [minValue, setMinValue] = React.useState(defaultMin);
   const [maxValue, setMaxValue] = React.useState(defaultMax);
   const [value, setValue] = React.useState([minValue, maxValue]);
@@ -95,7 +102,7 @@ export default function CustomSlider({
           <Box display={"flex"} alignItems={"center"} flexDirection={"column"}>
             <KeyboardArrowUp
               onClick={() => {
-                if (minValue !== 100) {
+                if (minValue !== finaltMax) {
 
                   setMinValue((prev) => prev + 10)
                 }
@@ -105,14 +112,13 @@ export default function CustomSlider({
             />
             <KeyboardArrowDown
               sx={{ cursor: "pointer" }}
-              onClick={() =>
-                {
-                  if (maxValue !== 0) {
+              onClick={() => {
+                if (minValue !== finalMin) {
 
-                    setMinValue((prev) => prev - 10)
-                  }
+                  setMinValue((prev) => prev - 10)
                 }
-                }
+              }
+              }
             />
           </Box>
           <Box></Box>
@@ -127,6 +133,7 @@ export default function CustomSlider({
           min={0}
           max={100}
           size="small"
+          isMax={maxValue === finaltMax}
         />
       </Box>
       <Box display={"inline-flex"} alignItems={"center"}>
@@ -149,7 +156,7 @@ export default function CustomSlider({
           <Box display={"flex"} alignItems={"center"} flexDirection={"column"}>
             <KeyboardArrowUp
               onClick={() => {
-                if (maxValue !== 100) {
+                if (maxValue !== finaltMax) {
 
                   setMaxValue((prev) => prev + 10)
                 }
@@ -160,7 +167,7 @@ export default function CustomSlider({
             <KeyboardArrowDown
               sx={{ cursor: "pointer" }}
               onClick={() => {
-                if (maxValue !== 0) {
+                if (maxValue !== finalMin) {
 
                   setMaxValue((prev) => prev - 10)
                 }

@@ -220,7 +220,7 @@ function What({
           </Box>
 
           <Box
-            pt={"30px"} height={"53vh"} overflow={"auto"}>
+            pt={"10px"} height={"53vh"} overflow={"auto"}>
             <Box p={'0 20px'}>
 
               {value === 0 ? (
