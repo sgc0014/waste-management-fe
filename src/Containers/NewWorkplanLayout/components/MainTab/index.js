@@ -105,7 +105,7 @@ function MainTab({
 
   return (
     <Box display={"flex"} flexDirection={"column"} gridGap={"26px"}>
-      <Box display={"flex"} justifyContent={"center"} gridGap={"32px"}>
+      <Box display={"flex"} justifyContent={"start"} gridGap={"32px"} width={'100%'} color={'#000'} pl={'28px'}>
         <Tabs
           value={tabValue}
           onChange={(e, value) => {
@@ -114,9 +114,12 @@ function MainTab({
             setExpand(true);
             setActiveTab("where");
           }}
+          textColor="inherit"
+          indicatorColor="inherit"
+          TabIndicatorProps={{ style: { backgroundColor: "#000" } }}
         >
           <Tab
-            label={selectedWorkplan ? selectedWorkplan?.name : "Workplan"}
+            label={selectedWorkplan ? selectedWorkplan?.name : <Typography sx={{ fontWeight: '400' }} fontSize={'16px'}> CREATE WORKPLAN</Typography>}
             color="black"
           />
         </Tabs>
@@ -169,7 +172,7 @@ function MainTab({
           />
         </Box>
       </div>
-    </Box>
+    </Box >
   );
 }
 

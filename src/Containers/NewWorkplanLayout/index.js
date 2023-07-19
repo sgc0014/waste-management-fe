@@ -228,11 +228,9 @@ const LayoutContainer = ({ children }) => {
                     gap={"11px"}
                     alignItems={expand ? "initial" : "center"}
                   >
-                    <Typography color={"text.primary"}>
-                      {router.pathname.includes("interactivemap") && (
-                        <h5>Interactive Map Filter</h5>
-                      )}
-                    </Typography>
+                    {/* <Typography fontSize={'24px'} color={"text.primary"}>
+                      Workplan Power Filter
+                    </Typography> */}
                   </Box>
                 }
 
@@ -284,7 +282,7 @@ const LayoutContainer = ({ children }) => {
               width: expand && "100%",
               height: expand && "100vh",
               backgroundColor: expand && "rgba(0,0,0, .4) ",
-              zIndex:expand && 3
+              zIndex: expand && 3
 
             },
           }}

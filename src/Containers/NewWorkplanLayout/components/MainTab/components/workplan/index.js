@@ -1,4 +1,4 @@
-import { Divider } from "@mui/material";
+import { Divider, Fade, IconButton, Typography, Zoom } from "@mui/material";
 import { Box } from "@mui/system";
 import React, { useEffect, useState } from "react";
 import What from "./What";
@@ -10,6 +10,9 @@ import { resetWorkplanFilter } from "../../../../../../Redux/Action/workplanActi
 import { useLocation } from "react-router-dom";
 import moment from "moment";
 import Whom from "./Whom";
+
+import charger from "@/assets/images/charger.svg";
+import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 
 function Filter({
   expand,
@@ -93,107 +96,175 @@ function Filter({
     dispatch(resetWorkplanFilter(router));
     toggleExpand();
   };
+
+  const [enableFilterMode, setEnableFilterMode] = useState(false)
+
+
+  const handleHide = () => {
+    dispatch(
+      setWorkplanAllFilter({
+        previewMode: false,
+      })
+    );
+    handleReset();
+    // toggleExpand()
+    setActiveTab(null);
+  };
+
   return (
     <Box
       border={"1px solid #EBEBEB"}
       borderRadius={"40px"}
       bgcolor="#EBEBEB"
-      p={"7px"}
       boxShadow={"0 0 0 1px rgb(0 0 0 / 4%), 0 8px 16px rgb(0 0 0 / 15%)"}
-      display={"flex"}
-      alignItems={"center"}
-      gridGap={"22px"}
-      Destination
+      minHeight={'65px'}
+      minWidth={'433px'}
+      onMouseEnter={() => setEnableFilterMode(true)}
+      onMouseLeave={() => setEnableFilterMode(false)}
     >
-      <Where
-        expand={expand}
-        toggleExpand={toggleExpand}
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        handleReset={handleReset}
-        selectedCity={stateSelectedCity}
-        setSelectedCity={setSelectedCity}
-        selectedZone={stateSelectedZone}
-        setSelectedZone={setSelectedZone}
-        selectedVechile={stateSelectedVechile}
-        setSelectedVechile={setSelectedVechile}
-        selectedLocation={stateSelectedLocation}
-        setSelectedLocation={setSelectedLocation}
-        newWorkplanMode={newWorkplanMode}
-        setNewWorkplanMode={setNewWorkplanMode}
-        favoriteMode={favoriteMode}
-        setFavoriteMode={setFavoriteMode}
-      />
-      <Divider className={styles.divider} />
+      {enableFilterMode || activeTab !== null || expand ?
 
-      <When
-        expand={expand}
-        toggleExpand={toggleExpand}
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        handleReset={handleReset}
-        stateSelectedDate={stateSelectedDate}
-        setStateSelectedDate={setStateSelectedDate}
-        stateSelectedRange={stateSelectedRange}
-        setStateSelectedRange={setStateSelectedRange}
-        stateIsFlexible={stateIsFlexible}
-        setStateIsFlexible={setStateIsFlexible}
-        setStateIsDynamicDate={setStateIsDynamicDate}
-        stateIsDynamicDate={stateIsDynamicDate}
-        newWorkplanMode={newWorkplanMode}
-        setNewWorkplanMode={setNewWorkplanMode}
-        favoriteMode={favoriteMode}
-        setFavoriteMode={setFavoriteMode}
-      />
-      <Divider className={styles.divider} />
+        <Zoom in={true} >
 
-      <What
-        expand={expand}
-        toggleExpand={toggleExpand}
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        handleReset={handleReset}
-        stateSelectedDate={stateSelectedDate}
-        setStateSelectedDate={setStateSelectedDate}
-        stateSelectedRange={stateSelectedRange}
-        setStateSelectedRange={setStateSelectedRange}
-        selectedCity={stateSelectedCity}
-        selectedZone={stateSelectedZone}
-        selectedVechile={stateSelectedVechile}
-        setSelectedVechile={setSelectedVechile}
-        stateSelectedMeasure={stateSelectedMeasure}
-        setSelectedMeasure={setSelectedMeasure}
-        stateGroupBy={stateGroupBy}
-        setStateGroupBy={setStateGroupBy}
-        newWorkplanMode={newWorkplanMode}
-        setNewWorkplanMode={setNewWorkplanMode}
-        favoriteMode={favoriteMode}
-        setFavoriteMode={setFavoriteMode}
-        handleFilter={handleFilter}
-      />
-      <Divider className={styles.divider} />
 
-      <Whom
-        expand={expand}
-        toggleExpand={toggleExpand}
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        handleReset={handleReset}
-        stateSelectedDate={stateSelectedDate}
-        setStateSelectedDate={setStateSelectedDate}
-        stateSelectedRange={stateSelectedRange}
-        setStateSelectedRange={setStateSelectedRange}
-        stateIsFlexible={stateIsFlexible}
-        setStateIsFlexible={setStateIsFlexible}
-        setStateIsDynamicDate={setStateIsDynamicDate}
-        stateIsDynamicDate={stateIsDynamicDate}
-        newWorkplanMode={newWorkplanMode}
-        setNewWorkplanMode={setNewWorkplanMode}
-        favoriteMode={favoriteMode}
-        setFavoriteMode={setFavoriteMode}
-      />
-    
+          <Box
+            p={"7px"}
+
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={'end'}
+            gridGap={"22px"}
+            Destination
+            cursor={'pointer'}
+            width={'100%'}
+            height={'100%'}
+
+            sx={{ transition: 'all .5s' }}
+          >
+
+            <Where
+              expand={expand}
+              toggleExpand={toggleExpand}
+              activeTab={activeTab}
+              setActiveTab={setActiveTab}
+              handleReset={handleReset}
+              selectedCity={stateSelectedCity}
+              setSelectedCity={setSelectedCity}
+              selectedZone={stateSelectedZone}
+              setSelectedZone={setSelectedZone}
+              selectedVechile={stateSelectedVechile}
+              setSelectedVechile={setSelectedVechile}
+              selectedLocation={stateSelectedLocation}
+              setSelectedLocation={setSelectedLocation}
+              newWorkplanMode={newWorkplanMode}
+              setNewWorkplanMode={setNewWorkplanMode}
+              favoriteMode={favoriteMode}
+              setFavoriteMode={setFavoriteMode}
+            />
+            <Divider className={styles.divider} />
+
+            <When
+              expand={expand}
+              toggleExpand={toggleExpand}
+              activeTab={activeTab}
+              setActiveTab={setActiveTab}
+              handleReset={handleReset}
+              stateSelectedDate={stateSelectedDate}
+              setStateSelectedDate={setStateSelectedDate}
+              stateSelectedRange={stateSelectedRange}
+              setStateSelectedRange={setStateSelectedRange}
+              stateIsFlexible={stateIsFlexible}
+              setStateIsFlexible={setStateIsFlexible}
+              setStateIsDynamicDate={setStateIsDynamicDate}
+              stateIsDynamicDate={stateIsDynamicDate}
+              newWorkplanMode={newWorkplanMode}
+              setNewWorkplanMode={setNewWorkplanMode}
+              favoriteMode={favoriteMode}
+              setFavoriteMode={setFavoriteMode}
+            />
+            <Divider className={styles.divider} />
+
+            <What
+              expand={expand}
+              toggleExpand={toggleExpand}
+              activeTab={activeTab}
+              setActiveTab={setActiveTab}
+              handleReset={handleReset}
+              stateSelectedDate={stateSelectedDate}
+              setStateSelectedDate={setStateSelectedDate}
+              stateSelectedRange={stateSelectedRange}
+              setStateSelectedRange={setStateSelectedRange}
+              selectedCity={stateSelectedCity}
+              selectedZone={stateSelectedZone}
+              selectedVechile={stateSelectedVechile}
+              setSelectedVechile={setSelectedVechile}
+              stateSelectedMeasure={stateSelectedMeasure}
+              setSelectedMeasure={setSelectedMeasure}
+              stateGroupBy={stateGroupBy}
+              setStateGroupBy={setStateGroupBy}
+              newWorkplanMode={newWorkplanMode}
+              setNewWorkplanMode={setNewWorkplanMode}
+              favoriteMode={favoriteMode}
+              setFavoriteMode={setFavoriteMode}
+              handleFilter={handleFilter}
+            />
+            <Divider className={styles.divider} />
+
+            <Whom
+              expand={expand}
+              toggleExpand={toggleExpand}
+              activeTab={activeTab}
+              setActiveTab={setActiveTab}
+              handleReset={handleReset}
+              stateSelectedDate={stateSelectedDate}
+              setStateSelectedDate={setStateSelectedDate}
+              stateSelectedRange={stateSelectedRange}
+              setStateSelectedRange={setStateSelectedRange}
+              stateIsFlexible={stateIsFlexible}
+              setStateIsFlexible={setStateIsFlexible}
+              setStateIsDynamicDate={setStateIsDynamicDate}
+              stateIsDynamicDate={stateIsDynamicDate}
+              newWorkplanMode={newWorkplanMode}
+              setNewWorkplanMode={setNewWorkplanMode}
+              favoriteMode={favoriteMode}
+              setFavoriteMode={setFavoriteMode}
+            />
+          </Box>
+        </Zoom>
+        :
+        <Zoom in={true}  >
+
+          <Box
+            p={"7px"}
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={'end'}
+            gridGap={"22px"}
+            Destination
+            cursor={'pointer'}
+            width={'100%'}
+            height={'65px'}
+            paddingRight={'15px'}
+            sx={{ transition: 'all .5s' }}
+
+          >
+            <Typography fontSize={'16px'} sx={{ color: '#181C32', flex: 1 }}>+ Create New Workplan</Typography>
+            <IconButton
+              onClick={handleHide}
+              sx={{
+                background:
+                  "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+              }}
+            >
+              <img src={charger} alt={"charger"} />
+            </IconButton>
+          </Box>
+        </Zoom>
+      }
+
+
     </Box>
+
   );
 }
 
