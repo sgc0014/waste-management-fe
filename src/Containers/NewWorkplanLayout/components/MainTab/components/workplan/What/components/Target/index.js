@@ -92,6 +92,7 @@ function Target({ setActiveTab }) {
           alignItems: "center",
           justifyContent: "space-between",
         }}
+        paddingBottom={'16px'}
       >
         <Button
           variant="text"

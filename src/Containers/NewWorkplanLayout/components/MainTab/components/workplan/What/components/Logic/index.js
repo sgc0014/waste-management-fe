@@ -193,8 +193,10 @@ const Logic = ({
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
+            paddingBottom: '16px'
           }}
           pt={'50px'}
+
 
         >
           <Button
@@ -218,6 +220,7 @@ const Logic = ({
             display: "flex",
             alignItems: "center",
             justifyContent: "end",
+            paddingBottom: '16px'
 
           }}
           pt={'50px'}
@@ -740,8 +743,9 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab, setParentSe
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
-                paddingBottom:'13px'
+                paddingBottom: '16px'
               }}
+
             >
               <Button
                 variant="text"
@@ -762,7 +766,8 @@ export const ManagedRoute = ({ enableTab, handleReset, handleSetTab, setParentSe
               display={"flex"}
               flexDirection={"column"}
               alignItems={"space-between"}
-              p={"16px 0"}
+              p={"16px 0 "}
+
             >
               {/* popper */}
               <Box>

@@ -301,7 +301,7 @@ function Dashboard() {
                     </Typography>
                   </>
                 </Box>
-
+                {console.log('expanded', expanded)}
                 <Box sx={{ display: "flex" }}>
                   <StyledTypo
                     sx={{
