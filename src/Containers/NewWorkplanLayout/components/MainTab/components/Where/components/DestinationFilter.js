@@ -10,6 +10,7 @@ import FlagOutlinedIcon from "@mui/icons-material/FlagOutlined";
 import DoneIcon from "@mui/icons-material/Done";
 import FmdGoodIcon from "@mui/icons-material/FmdGood";
 import SearchIcon from "@mui/icons-material/Search";
+import { Tooltip } from "@mui/material";
 import {
   Button,
   Grid,
@@ -749,21 +750,24 @@ const CitySection = ({
         </Grid>
       </Box>
       <Box>
-        <Typography5
-          sx={{
-            color: "#717171",
-            fontSize: "14px",
-            margin: "1rem 0",
-            padding: "15px 0 14px",
-            fontFamily: "Poppins",
-            fontStyle: "normal",
-            fontWeight: "400",
-            lineHeight: "normal",
-          }}
-        >
-          {selectedCity?.length} {translate("City selected")} :{" "}
-          {selectedCity?.join(",")}
-        </Typography5>
+        <Tooltip title={selectedCity?.join(",")}>
+          <Typography5
+            sx={{
+              color: "#717171",
+              fontSize: "14px",
+              margin: "1rem 0",
+              padding: "15px 0 14px",
+              fontFamily: "Poppins",
+              fontStyle: "normal",
+              fontWeight: "400",
+              lineHeight: "normal",
+            }}
+          >
+            {selectedCity?.length} {translate("City selected")} :{" "}
+            {selectedCity?.slice(0, 2).join(",")}
+            {selectedCity?.length > 2 && "..."}
+          </Typography5>
+        </Tooltip>
       </Box>
     </Fragment>
   );
@@ -898,21 +902,24 @@ const ZoneSection = ({
         </Box>
       </Box>
       <Box>
-        <Typography5
-          sx={{
-            color: "#717171",
-            fontSize: "14px",
-            margin: "1rem 0",
-            padding: "15px 0 14px",
-            fontFamily: "Poppins",
-            fontStyle: "normal",
-            fontWeight: "400",
-            lineHeight: "normal",
-          }}
-        >
-          {selectedZone?.length} {translate("Zone selected")} :{" "}
-          {selectedZone?.join(",")}
-        </Typography5>
+        <Tooltip title={selectedZone?.join(",")}>
+          <Typography5
+            sx={{
+              color: "#717171",
+              fontSize: "14px",
+              margin: "1rem 0",
+              padding: "15px 0 14px",
+              fontFamily: "Poppins",
+              fontStyle: "normal",
+              fontWeight: "400",
+              lineHeight: "normal",
+            }}
+          >
+            {selectedZone?.length} {translate("Zone selected")} :{" "}
+            {selectedZone?.slice(0, 2).join(",")}
+            {selectedZone?.length > 2 && "..."}
+          </Typography5>
+        </Tooltip>
       </Box>
     </Fragment>
   );
@@ -1055,21 +1062,24 @@ const VehicleSection = ({
           ))}
       </Box>
       <Box>
-        <Typography5
-          sx={{
-            color: "#717171",
-            fontSize: "14px",
-            margin: "1rem 0",
-            padding: "15px 0 14px",
-            fontFamily: "Poppins",
-            fontStyle: "normal",
-            fontWeight: "400",
-            lineHeight: "normal",
-          }}
-        >
-          {selectedVechile.length} {translate("Location selected")} :{" "}
-          {selectedVechile?.join(",")}
-        </Typography5>
+        <Tooltip title={selectedVechile?.join(",")}>
+          <Typography5
+            sx={{
+              color: "#717171",
+              fontSize: "14px",
+              margin: "1rem 0",
+              padding: "15px 0 14px",
+              fontFamily: "Poppins",
+              fontStyle: "normal",
+              fontWeight: "400",
+              lineHeight: "normal",
+            }}
+          >
+            {selectedVechile?.length} {translate("Vechile selected")} :{" "}
+            {selectedVechile?.slice(0, 2).join(",")}
+            {selectedVechile?.length > 2 && "..."}
+          </Typography5>
+        </Tooltip>
       </Box>
     </Fragment>
   );
