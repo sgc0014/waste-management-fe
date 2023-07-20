@@ -272,7 +272,16 @@ function Dashboard() {
                   display={"flex"}
                   alignItems={"flex-start"}
                 >
-                  <IconButton disableRipple>
+                  <IconButton
+                    disableRipple
+                    onClick={() => {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          previewMode: false,
+                        })
+                      );
+                    }}
+                  >
                     <ArrowBackIosNewIcon
                       sx={{ width: "16px" }}
                       fontSize="small"
@@ -301,7 +310,7 @@ function Dashboard() {
                     </Typography>
                   </>
                 </Box>
-                {console.log('expanded', expanded)}
+                {console.log("expanded", expanded)}
                 <Box sx={{ display: "flex" }}>
                   <StyledTypo
                     sx={{

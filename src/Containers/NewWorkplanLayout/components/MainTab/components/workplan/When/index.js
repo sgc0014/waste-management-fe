@@ -6,6 +6,7 @@ import styles from "../../../../../layout.module.css";
 import Wrapper from "../Wrapper";
 import Calendar from "./Calendar";
 import { translate } from "@/helpers/common";
+import { useSelector } from "react-redux";
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "open",
@@ -45,6 +46,9 @@ function When({
   setStateIsDynamicDate,
 }) {
   const anchorRef = React.useRef(null);
+  const { selectedCity, selectedZone, selectedLocation } = useSelector(
+    (state) => state.workplanReducer
+  );
 
   return (
     <div ref={anchorRef}>
@@ -55,7 +59,11 @@ function When({
               toggleExpand();
 
               setTimeout(() => {
-                setActiveTab("when");
+                (selectedCity && selectedCity.length > 0) ||
+                (selectedLocation && selectedLocation.length > 0) ||
+                (selectedZone && selectedZone.length > 0)
+                  ? setActiveTab("when")
+                  : setActiveTab("where");
               }, 200);
             }}
             position={"relative"}
@@ -67,15 +75,19 @@ function When({
         ) : (
           <Box
             onClick={() => {
-              setActiveTab("when");
+              (selectedCity && selectedCity.length > 0) ||
+              (selectedLocation && selectedLocation.length > 0) ||
+              (selectedZone && selectedZone.length > 0)
+                ? setActiveTab("when")
+                : setActiveTab("where");
             }}
             position={"relative"}
             className={clsx(styles.normalBox1, {
               [styles.active]: activeTab === "when",
             })}
           >
+            {console.log( "eeee", "when clicked", selectedCity )}
             <Typography1 color="black">{translate("When")}</Typography1>
-
             {activeTab === "when" ? (
               <Typography1 color="black">
                 {translate("Daily")}, {translate("Week")}, {translate("Month")}
@@ -88,7 +100,6 @@ function When({
           </Box>
         )}
       </Box>
-
 
       <Wrapper
         placement="bottom"
@@ -104,11 +115,8 @@ function When({
             borderRadius: "30px",
             width: "753px",
             margin: "2rem auto 0 auto",
-
-
           }}
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
-
         >
           <Calendar
             handleReset={handleReset}
@@ -124,7 +132,6 @@ function When({
           />
         </Box>
       </Wrapper>
-
     </div>
   );
 }

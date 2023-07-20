@@ -108,7 +108,7 @@ function DestinationFilter({
   setSelectedVechile,
   selectedLocation,
   setSelectedLocation,
-  setActiveTab
+  setActiveTab,
 }) {
   console.log("selectedCity", selectedCity);
 
@@ -248,10 +248,7 @@ function DestinationFilter({
                 setSearchZone={setSearchZone}
               />
             </Box>
-            <Box
-              item
-              sx={{ width: "328px", paddingLeft: "32px",  }}
-            >
+            <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
               <VehicleSection
                 selectedVechile={selectedLocation}
                 vechiles={locations}
@@ -264,9 +261,19 @@ function DestinationFilter({
           </Fragment>
         )}
       </Grid>
+
       <ContainedButton
-        setActiveTab={() => setActiveTab('when')}
-      >Next Step</ContainedButton>
+        disabled={
+          (selectedCity && selectedCity.length > 0) ||
+          (selectedLocation && selectedLocation.length > 0) ||
+          (selectedZone && selectedZone.length > 0)
+            ? false
+            : true
+        }
+        setActiveTab={() => setActiveTab("when")}
+      >
+        Next Step
+      </ContainedButton>
     </>
   );
 }
@@ -309,7 +316,8 @@ const FavoriteSection = () => {
     return (
       favorite?.type === "filter" &&
       getValueFromQueryString(favorite.value, name) &&
-      `(${getValueFromQueryString(favorite.value, name).split(":").length
+      `(${
+        getValueFromQueryString(favorite.value, name).split(":").length
       }) ${name}`
     );
   };
@@ -453,8 +461,8 @@ const FavoriteList = ({
                   ? sucessBar
                   : successCharger
                 : favorite?.type === "dashboard"
-                  ? darkBar
-                  : darkCharger
+                ? darkBar
+                : darkCharger
             }
             sx={{
               color: checkIfSelected(favorite) ? "success.main" : "black",
@@ -498,21 +506,22 @@ const FavoriteList = ({
             color={"grey1.main"}
           >
             {favorite?.type === "filter" &&
-              getValueFromQueryString(favorite.value, "isDynamicDate") === "true"
+            getValueFromQueryString(favorite.value, "isDynamicDate") === "true"
               ? `${getValueFromQueryString(
-                favorite.value,
-                "selectedDateName"
-              )} `
+                  favorite.value,
+                  "selectedDateName"
+                )} `
               : `${formatMomentDate(
-                favorite.value,
-                "dateFrom",
-                "D MMM"
-              )}-${formatMomentDate(favorite.value, "dateTo", "D MMM")}. `}
+                  favorite.value,
+                  "dateFrom",
+                  "D MMM"
+                )}-${formatMomentDate(favorite.value, "dateTo", "D MMM")}. `}
             {favorite?.type === "filter" &&
               getValueFromQueryString(favorite.value, "selectedCity") &&
-              `(${getValueFromQueryString(favorite.value, "selectedCity").split(
-                ":"
-              ).length
+              `(${
+                getValueFromQueryString(favorite.value, "selectedCity").split(
+                  ":"
+                ).length
               }) city`}
             {returnLength(favorite, "selectedCity", "city")}
             {returnLength(favorite, "selectedVechile", "vehicle")}
