@@ -8,6 +8,7 @@ export const ContainedButton = ({
   bgColor,
   setActiveTab,
   disabled = false,
+  onClick,
 }) => {
   return (
     <Box
@@ -17,7 +18,7 @@ export const ContainedButton = ({
         justifyContent: "flex-end",
         position: "relative",
       }}
-      onClick={setActiveTab}
+      onClick={onClick ?? setActiveTab}
       style={{ pointerEvents: disabled ? "none" : "auto" }}
     >
       <Typography

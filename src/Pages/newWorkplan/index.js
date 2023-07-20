@@ -227,6 +227,9 @@ function Dashboard() {
       setEnable(false);
     }
   }, [expandStatus]);
+  const { selectedZone, selectedCity, selectedLocation } = useSelector(
+    (state) => state.newWorkplanReducer
+  );
 
   return (
     <div>
@@ -388,7 +391,8 @@ function Dashboard() {
                           >
                             Cities{" "}
                             <span style={{ fontSize: "11px" }}>
-                              (1 selected)
+                              {selectedCity &&
+                                selectedCity?.length + "  selected"}
                             </span>
                           </Typography>
                           <Typography
@@ -983,13 +987,15 @@ function Dashboard() {
                   margin: "4rem 0 0 0",
                 }}
               >
-                <Box onClick={() => {
-                  dispatch(
-                    setWorkplanAllFilter({
-                      previewMode: false,
-                    })
-                  );
-                }}>
+                <Box
+                  onClick={() => {
+                    dispatch(
+                      setWorkplanAllFilter({
+                        previewMode: false,
+                      })
+                    );
+                  }}
+                >
                   <Typography
                     sx={{
                       height: "40px",

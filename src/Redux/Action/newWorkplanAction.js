@@ -6,8 +6,18 @@ import {
   SET_NEW_WORKPLAN_ALL_FILTER,
   SET_PREVIEW_EDIT_STATUS,
   EXPAND_STATUS,
+  SET_WHERE,
 } from "./types";
 import axios from "../../axiosConfig1";
+
+
+
+export const setWhere = (payload)=>{
+  return {
+    type:SET_WHERE,
+    payload:payload
+  }
+}
 
 export const createNewRule = (payload) => {
   return {

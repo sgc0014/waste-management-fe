@@ -19,6 +19,7 @@ function Filter({
   toggleExpand,
   activeTab,
   setActiveTab,
+  setExpand,
   stateSelectedCity,
   setSelectedCity,
   stateSelectedZone,
@@ -157,6 +158,7 @@ function Filter({
               expand={expand}
               toggleExpand={toggleExpand}
               activeTab={activeTab}
+              setExpand={setExpand}
               setActiveTab={setActiveTab}
               handleReset={handleReset}
               selectedCity={stateSelectedCity}

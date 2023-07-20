@@ -7,6 +7,7 @@ const {
   FETCH_WORKPLAN_START,
   FETCH_WORKPLAN_SUCCESS,
   EXPAND_STATUS,
+  SET_WHERE,
 } = require("../Action/types");
 
 const initialState = {
@@ -34,6 +35,9 @@ const initialState = {
     activeTabEdit: null,
   },
   expandStatus: false,
+  selectedCity: [],
+  selectedLocation: [],
+  selectedZone: [],
 };
 
 const newWorkplanReducer = (state = initialState, action) => {

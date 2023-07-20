@@ -15,7 +15,7 @@ function valuetext(value) {
 const PrettoSlider = styled(Slider, {
   shouldForwardProp: (prop) => prop !== "isMax",
 })(({ isMax }) => ({
-  color: isMax ? '#EF0C1A' : "#222222",
+  color: isMax ? "#EF0C1A" : "#222222",
   height: "2px",
   "& .MuiSlider-track": {
     border: "none",
@@ -61,14 +61,12 @@ export default function CustomSlider({
   hideMax = false,
   width,
   customMaxValue = null,
-  customMinValue = null
+  customMinValue = null,
 }) {
-  const defaultMin = 20;
-  const defaultMax = 60;
   const finalMin = customMinValue ? customMinValue : 0;
   const finaltMax = customMaxValue ? customMaxValue : 100;
-  const [minValue, setMinValue] = React.useState(defaultMin);
-  const [maxValue, setMaxValue] = React.useState(defaultMax);
+  const [minValue, setMinValue] = React.useState(finalMin);
+  const [maxValue, setMaxValue] = React.useState(finaltMax);
   const [value, setValue] = React.useState([minValue, maxValue]);
 
   const handleChange = (event, newValue) => {
@@ -103,22 +101,18 @@ export default function CustomSlider({
             <KeyboardArrowUp
               onClick={() => {
                 if (minValue !== finaltMax) {
-
-                  setMinValue((prev) => prev + 10)
+                  setMinValue((prev) => prev + 10);
                 }
-              }
-              }
+              }}
               sx={{ cursor: "pointer" }}
             />
             <KeyboardArrowDown
               sx={{ cursor: "pointer" }}
               onClick={() => {
                 if (minValue !== finalMin) {
-
-                  setMinValue((prev) => prev - 10)
+                  setMinValue((prev) => prev - 10);
                 }
-              }
-              }
+              }}
             />
           </Box>
           <Box></Box>
@@ -157,22 +151,18 @@ export default function CustomSlider({
             <KeyboardArrowUp
               onClick={() => {
                 if (maxValue !== finaltMax) {
-
-                  setMaxValue((prev) => prev + 10)
+                  setMaxValue((prev) => prev + 10);
                 }
-              }
-              }
+              }}
               sx={{ cursor: "pointer" }}
             />
             <KeyboardArrowDown
               sx={{ cursor: "pointer" }}
               onClick={() => {
                 if (maxValue !== finalMin) {
-
-                  setMaxValue((prev) => prev - 10)
+                  setMaxValue((prev) => prev - 10);
                 }
-              }
-              }
+              }}
             />
           </Box>
           <Box></Box>
@@ -181,7 +171,7 @@ export default function CustomSlider({
           fontSize={"small"}
           sx={{ cursor: "pointer" }}
           onClick={() => {
-            setValue([defaultMin, defaultMax]);
+            setValue([0, 0]);
           }}
         />
       </Box>

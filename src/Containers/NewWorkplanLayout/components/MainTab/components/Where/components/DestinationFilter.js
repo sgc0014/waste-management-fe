@@ -47,6 +47,10 @@ import { translate } from "../../../../../../../helpers/common";
 import { AccessTime } from "@mui/icons-material";
 import { toast } from "react-toastify";
 import { ContainedButton } from "@/Components/Buttons";
+import {
+  setNewWorkplanAllFilter,
+  setWhere,
+} from "@/Redux/Action/newWorkplanAction";
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -110,15 +114,29 @@ function DestinationFilter({
   selectedLocation,
   setSelectedLocation,
   setActiveTab,
+  setExpand,
   enableEdit,
 }) {
   console.log("selectedCity", selectedCity);
-
+  const dispatch = useDispatch();
   const [searchCity, setSearchCity] = useState("");
   const [searchZone, setSearchZone] = useState("");
   const [searchVechile, setSearchVechile] = useState("");
   const { previewMode } = useSelector((state) => state.workplanReducer);
 
+  const [prevSelectedCity, setPrevSelectedCity] = useState(selectedCity || []);
+  const [prevSelectedLocation, setPrevSelectedLocation] = useState(
+    selectedLocation || []
+  );
+  const [prevSelectedZone, setPrevSelectedZone] = useState(selectedZone || []);
+
+  const hasChange = () => {
+    return (
+      selectedCity.join(",") !== prevSelectedCity.join(",") ||
+      selectedLocation.join(",") !== prevSelectedLocation.join(",") ||
+      selectedZone.join(",") !== prevSelectedZone.join(",")
+    );
+  };
   const { destinations, zones, locations, favoriteList } = useSelector(
     (state) => state.filterReducer
   );
@@ -161,6 +179,7 @@ function DestinationFilter({
       setFavoriteMode(true);
     }
   }, [favoriteList]);
+  console.log("has", hasChange());
 
   return (
     <>
@@ -264,20 +283,36 @@ function DestinationFilter({
           </Fragment>
         )}
       </Grid>
-      {!previewMode && (
-        <ContainedButton
-          disabled={
-            (selectedCity && selectedCity.length > 0) ||
-            (selectedLocation && selectedLocation.length > 0) ||
-            (selectedZone && selectedZone.length > 0)
+
+      <ContainedButton
+        disabled={
+          previewMode
+            ? hasChange()
               ? false
               : true
+            : (selectedCity && selectedCity.length > 0) ||
+              (selectedLocation && selectedLocation.length > 0) ||
+              (selectedZone && selectedZone.length > 0)
+            ? false
+            : true
+        }
+        onClick={() => {
+          if (previewMode) {
+            dispatch(
+              setNewWorkplanAllFilter({
+                selectedCity: selectedCity,
+                selectedZone: selectedZone,
+                selectedLocation: selectedLocation,
+              })
+            );
+            setExpand(false);
+          } else {
+            setActiveTab("when");
           }
-          setActiveTab={() => setActiveTab("when")}
-        >
-          Next Step
-        </ContainedButton>
-      )}
+        }}
+      >
+        {previewMode ? "Save Edits" : "Next Step"}
+      </ContainedButton>
     </>
   );
 }

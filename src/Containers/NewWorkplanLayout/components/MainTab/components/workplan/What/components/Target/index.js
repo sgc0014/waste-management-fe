@@ -29,19 +29,32 @@ function Target({ setActiveTab }) {
 
   const taskList = [
     {
+      name: "Collected Containers (number)",
+      range: "0-80",
+      id: "Containers",
+      customMinValue: 0,
+      customMaxValue: 80,
+    },
+    {
       name: "Collected Containers (%)",
       range: "0-80",
       id: "Containers",
+      customMinValue: 0,
+      customMaxValue: 80,
     },
     {
       name: "Collected Weight(Tn)",
       range: "0-30",
       id: "Weight",
+      customMinValue: 0,
+      customMaxValue: 30,
     },
     {
       name: "Working Hours (Hr)",
       range: "0-18",
       id: "Hours",
+      customMinValue: 0,
+      customMaxValue: 18,
     },
   ];
   return (
@@ -59,6 +72,8 @@ function Target({ setActiveTab }) {
           <SliderItem
             key={data?.id}
             data={data}
+            customMaxValue={data?.customMaxValue}
+            customMinValue={data?.customMinValue}
             active={activeTasks.includes(data?.id)}
             handleAdd={(data) => setActiveTasks((prev) => [...prev, data?.id])}
             handleRemove={(data) =>
