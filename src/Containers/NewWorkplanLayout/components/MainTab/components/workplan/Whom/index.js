@@ -110,7 +110,9 @@ function Whom({
     // toggleExpand()
     setActiveTab(null);
   };
-
+  const { selectedCity, selectedZone, selectedLocation } = useSelector(
+    (state) => state.workplanReducer
+  );
   return (
     <div ref={anchorRef}>
       <Box>
@@ -120,7 +122,11 @@ function Whom({
               toggleExpand();
 
               setTimeout(() => {
-                setActiveTab("whom");
+                (selectedCity && selectedCity.length > 0) ||
+                (selectedLocation && selectedLocation.length > 0) ||
+                (selectedZone && selectedZone.length > 0)
+                  ? setActiveTab("whom")
+                  : setActiveTab("where");
               }, 200);
             }}
             position={"relative"}
@@ -149,7 +155,11 @@ function Whom({
         ) : (
           <Box
             onClick={() => {
-              setActiveTab("whom");
+              (selectedCity && selectedCity.length > 0) ||
+              (selectedLocation && selectedLocation.length > 0) ||
+              (selectedZone && selectedZone.length > 0)
+                ? setActiveTab("whom")
+                : setActiveTab("where");
             }}
             position={"relative"}
             className={clsx(styles.normalBox2, {

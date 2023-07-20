@@ -110,6 +110,9 @@ function What({
     // toggleExpand()
     setActiveTab(null);
   };
+  const { selectedCity, selectedZone, selectedLocation } = useSelector(
+    (state) => state.workplanReducer
+  );
   return (
     <div ref={anchorRef}>
       <Box>
@@ -118,7 +121,11 @@ function What({
             onClick={() => {
               toggleExpand();
               setTimeout(() => {
-                setActiveTab("what");
+                (selectedCity && selectedCity.length > 0) ||
+                (selectedLocation && selectedLocation.length > 0) ||
+                (selectedZone && selectedZone.length > 0)
+                  ? setActiveTab("what")
+                  : setActiveTab("where");
               }, 200);
             }}
             position={"relative"}
@@ -149,7 +156,11 @@ function What({
         ) : (
           <Box
             onClick={() => {
-              setActiveTab("what");
+              (selectedCity && selectedCity.length > 0) ||
+              (selectedLocation && selectedLocation.length > 0) ||
+              (selectedZone && selectedZone.length > 0)
+                ? setActiveTab("what")
+                : setActiveTab("where");
             }}
             position={"relative"}
             className={clsx(styles.normalBox1, {
@@ -209,7 +220,7 @@ function What({
           width={"775px"}
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
           margin={"2rem auto"}
-          maxHeight={'716px'}
+          maxHeight={"716px"}
         >
           <Box p={"20px"}>
             {enableEdit ? (
@@ -259,10 +270,8 @@ function What({
             )}
           </Box>
 
-          <Box
-            pt={"18px"} height={"53vh"} overflow={"auto"}>
-            <Box height={'100%'} p={'0 20px'}>
-
+          <Box pt={"18px"} height={"53vh"} overflow={"auto"}>
+            <Box height={"100%"} p={"0 20px"}>
               {value === 0 ? (
                 <ThresholdComponent
                   handleReset={handleReset}
@@ -271,7 +280,6 @@ function What({
                   selectedVechile={selectedVechile}
                   setSelectedVechile={setSelectedVechile}
                   setActiveTab={setActiveTab}
-
                 />
               ) : value === 1 ? (
                 <Target
@@ -279,7 +287,6 @@ function What({
                   stateSelectedMeasure={stateSelectedMeasure}
                   setSelectedMeasure={setSelectedMeasure}
                   setActiveTab={setActiveTab}
-
                 />
               ) : (
                 <Logic

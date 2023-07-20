@@ -1,15 +1,24 @@
 import { Box, Typography } from "@mui/material";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
-export const ContainedButton = ({ children, showIcon = true, color, bgColor, setActiveTab }) => {
+export const ContainedButton = ({
+  children,
+  showIcon = true,
+  color,
+  bgColor,
+  setActiveTab,
+  disabled = false,
+}) => {
   return (
     <Box
       sx={{
         display: "flex",
         alignItems: "flex-end",
         justifyContent: "flex-end",
+        position: "relative",
       }}
       onClick={setActiveTab}
+      style={{ pointerEvents: disabled ? "none" : "auto" }}
     >
       <Typography
         sx={{
@@ -22,7 +31,20 @@ export const ContainedButton = ({ children, showIcon = true, color, bgColor, set
           backgroundColor: bgColor ?? "blue.dark",
           display: "flex",
           alignItems: "center",
-          cursor: "pointer",
+          cursor: disabled ? "not-allowed" : "pointer",
+
+          "&:after": {
+            content: '""',
+            position: "absolute",
+            left: "0",
+            top: "0",
+            width: "100%",
+            height: "100%",
+            backgroundColor: "white",
+            opacity: disabled ? 0.7 : 0,
+            pointerEvents: "none",
+            borderRadius: "40px",
+          },
         }}
       >
         {children} {showIcon ? <ChevronRightIcon /> : null}

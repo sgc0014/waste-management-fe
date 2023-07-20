@@ -1,8 +1,4 @@
-import {
-  Typography as MuiTypography,
-  Paper,
-  styled
-} from "@mui/material";
+import { Typography as MuiTypography, Paper, styled } from "@mui/material";
 import { Box } from "@mui/system";
 import clsx from "clsx";
 import React from "react";
@@ -132,9 +128,7 @@ function Where({
           anchorRef={anchorRef}
           activeValue={"where"}
           style={{
-
             transform: "translate(0px, 3px)",
-
           }}
         >
           <Box
@@ -143,7 +137,7 @@ function Where({
             sx={{ borderRadius: "30px" }}
             boxShadow={"0px 4px 6px rgba(0, 0, 0, 0.08)"}
             width={"1011px"}
-            height={"447px"}
+            height={"460px"}
             marginTop={"2rem"}
           >
             <DestinationFilter
