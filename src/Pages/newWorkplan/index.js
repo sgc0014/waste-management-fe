@@ -308,7 +308,7 @@ function Dashboard() {
                       borderTopLeftRadius: "30px 30px",
                       borderBottomLeftRadius: "30px 30px",
                     }}
-                    onClick={() => setPanel("panel1")}
+                    onClick={() => setPanel(["panel1"])}
                     selected={expanded.includes("panel1") ? true : false}
                   >
                     Where
@@ -343,7 +343,7 @@ function Dashboard() {
               <Box sx={{ marginTop: "27px" }}>
                 <Accordion
                   expanded={expanded.includes("panel1")}
-                  onChange={handleChange("panel1")}
+                  onChange={() => setPanel("panel1")}
                 >
                   <AccordionSummary
                     aria-controls="panel1d-content"
@@ -447,7 +447,7 @@ function Dashboard() {
                 </Accordion>
                 <Accordion
                   expanded={expanded.includes("panel2")}
-                  onChange={handleChange("panel2")}
+                  onChange={() => setPanel("panel2")}
                 >
                   <AccordionSummary
                     aria-controls="panel2d-content"
@@ -526,7 +526,7 @@ function Dashboard() {
                 </Accordion>
                 <Accordion
                   expanded={expanded.includes("panel3")}
-                  onChange={handleChange("panel3")}
+                  onChange={() => setPanel("panel3")}
                 >
                   <AccordionSummary
                     aria-controls="panel3d-content"
@@ -960,7 +960,13 @@ function Dashboard() {
                   margin: "4rem 0 0 0",
                 }}
               >
-                <Box>
+                <Box onClick={() => {
+                  dispatch(
+                    setWorkplanAllFilter({
+                      previewMode: false,
+                    })
+                  );
+                }}>
                   <Typography
                     sx={{
                       height: "40px",
