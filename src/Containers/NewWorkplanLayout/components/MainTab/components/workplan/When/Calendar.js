@@ -65,32 +65,32 @@ const CustomPickersDay = styled(PickersDay, {
       color: "#fff",
     },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight":
-    {
-      background:
-        "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
-      color: "#fff",
-      "&>div>button": {
+      {
+        background:
+          "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
         color: "#fff",
+        "&>div>button": {
+          color: "#fff",
+        },
       },
-    },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:hover":
-    {
-      background:
-        "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
-      color: "#fff",
-      "&>div>button": {
+      {
+        background:
+          "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
         color: "#fff",
+        "&>div>button": {
+          color: "#fff",
+        },
       },
-    },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:focus":
-    {
-      background:
-        "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
-      color: "#fff",
-      "&>div>button": {
+      {
+        background:
+          "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
         color: "#fff",
+        "&>div>button": {
+          color: "#fff",
+        },
       },
-    },
   }),
 
   ...(isExact && {
@@ -107,22 +107,22 @@ const CustomPickersDay = styled(PickersDay, {
       color: "#fff",
     },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight":
-    {
-      background: "#F1F1F1",
-      color: "#000",
-    },
+      {
+        background: "#F1F1F1",
+        color: "#000",
+      },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval":
-    {
-      color: "#000",
-    },
+      {
+        color: "#000",
+      },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval:hover":
-    {
-      color: "#000",
-    },
+      {
+        color: "#000",
+      },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval:focus":
-    {
-      color: "#000",
-    },
+      {
+        color: "#000",
+      },
   }),
 }));
 function Calendar({
@@ -134,7 +134,8 @@ function Calendar({
   setStateIsFlexible,
   stateIsDynamicDate,
   setStateIsDynamicDate,
-  setActiveTab
+  setActiveTab,
+  enableEdit,
 }) {
   const dispatch = useDispatch();
   const {
@@ -145,6 +146,7 @@ function Calendar({
     repeat,
     period,
     day_week_month,
+    previewMode,
   } = useSelector((state) => state.workplanReducer);
 
   const [value, setValue] = useState(0);
@@ -388,8 +390,9 @@ function Calendar({
         />
         <StyledTab
           whereSection={true}
-          label={`${translate(repeat)}: ${start_time?.hours}:${start_time?.minutes
-            }`}
+          label={`${translate(repeat)}: ${start_time?.hours}:${
+            start_time?.minutes
+          }`}
         />
         <div
           style={{
@@ -402,12 +405,13 @@ function Calendar({
         ></div>
         <StyledTab
           whereSection={true}
-          label={`${translate("Every")} ${period} ${repeat === "daily"
-            ? translate("Day")
-            : repeat === "weekly"
+          label={`${translate("Every")} ${period} ${
+            repeat === "daily"
+              ? translate("Day")
+              : repeat === "weekly"
               ? translate("Week")
               : translate("Month")
-            }`}
+          }`}
         />
       </StyledTabs>
       {value === 0 ? (
@@ -592,10 +596,10 @@ function Calendar({
                   width: "100%",
                 }}
               >
-                <BackButton
-                  onClick={() => setActiveTab('where')}
+                {!previewMode && (
+                  <BackButton onClick={() => setActiveTab("where")} />
+                )}
 
-                />
                 <Box display={"flex"} alignItems={"center"} gap={"5px"}>
                   <Typography4> {translate("Repeat every")}</Typography4>
                   <Select
@@ -616,14 +620,15 @@ function Calendar({
                     {repeat === "daily"
                       ? translate("Days")
                       : repeat === "weekly"
-                        ? translate("Weeks")
-                        : translate("Months")}
+                      ? translate("Weeks")
+                      : translate("Months")}
                   </Typography4>
                 </Box>
-                <ContainedButton
-                  setActiveTab={() => setActiveTab('what')}
-
-                >Next Step</ContainedButton>
+                {!previewMode && (
+                  <ContainedButton setActiveTab={() => setActiveTab("what")}>
+                    Next Step
+                  </ContainedButton>
+                )}
               </Box>
             </Box>
             {repeat === "monthly" ? (

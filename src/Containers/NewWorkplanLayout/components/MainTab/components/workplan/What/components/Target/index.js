@@ -11,6 +11,7 @@ import React, { useState } from "react";
 import CustomSlider from "../Threshold/CustomSlider";
 import SliderItem from "../SliderItem";
 import { ContainedButton } from "@/Components/Buttons";
+import { useSelector } from "react-redux";
 
 const Typography3 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -23,6 +24,8 @@ const Typography3 = styled(MuiTypography, {
 }));
 function Target({ setActiveTab }) {
   const [activeTasks, setActiveTasks] = useState([]);
+
+  const { previewMode } = useSelector((state) => state.workplanReducer);
 
   const taskList = [
     {
@@ -51,7 +54,7 @@ function Target({ setActiveTab }) {
         height: "100%",
       }}
     >
-      <Box mb={'30px'}>
+      <Box mb={"30px"}>
         {taskList.map((data) => (
           <SliderItem
             key={data?.id}
@@ -65,24 +68,26 @@ function Target({ setActiveTab }) {
         ))}
 
         <Box sx={{ margin: "1rem 0" }}>
-          {taskList.filter(data => activeTasks.includes(data?.id)).map((data) => (
-            <Box sx={{ display: "flex", gap: "10px", alignItems: "center" }}>
-              <Typography
-                sx={{
-                  color: "#B1B3C3",
-                }}
-              >
-                {data.name}
-              </Typography>
-              <Typography
-                sx={{
-                  color: "#B3B3B3",
-                }}
-              >
-                {data.range}
-              </Typography>
-            </Box>
-          ))}
+          {taskList
+            .filter((data) => activeTasks.includes(data?.id))
+            .map((data) => (
+              <Box sx={{ display: "flex", gap: "10px", alignItems: "center" }}>
+                <Typography
+                  sx={{
+                    color: "#B1B3C3",
+                  }}
+                >
+                  {data.name}
+                </Typography>
+                <Typography
+                  sx={{
+                    color: "#B3B3B3",
+                  }}
+                >
+                  {data.range}
+                </Typography>
+              </Box>
+            ))}
         </Box>
       </Box>
       <Box
@@ -92,7 +97,7 @@ function Target({ setActiveTab }) {
           alignItems: "center",
           justifyContent: "space-between",
         }}
-        paddingBottom={'16px'}
+        paddingBottom={"16px"}
       >
         <Button
           variant="text"
@@ -102,11 +107,14 @@ function Target({ setActiveTab }) {
         >
           Reset
         </Button>
-
-        <ContainedButton
-          setActiveTab={() => setActiveTab('whom')}
-
-          showIcon={false}>Assign Workplan</ContainedButton>
+        {!previewMode && (
+          <ContainedButton
+            setActiveTab={() => setActiveTab("whom")}
+            showIcon={false}
+          >
+            Assign Workplan
+          </ContainedButton>
+        )}
       </Box>
     </Box>
   );

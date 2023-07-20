@@ -110,9 +110,8 @@ function Whom({
     // toggleExpand()
     setActiveTab(null);
   };
-  const { selectedCity, selectedZone, selectedLocation } = useSelector(
-    (state) => state.workplanReducer
-  );
+  const { selectedCity, selectedZone, selectedLocation, previewMode } =
+    useSelector((state) => state.workplanReducer);
   return (
     <div ref={anchorRef}>
       <Box>
@@ -263,6 +262,7 @@ function Whom({
             ) : (
               <ListShow driver={false} />
             )}
+
             <Box
               mt={"20px"}
               display={"flex"}
@@ -270,7 +270,7 @@ function Whom({
               gap={"13px"}
               justifyContent={"right"}
             >
-              {value === 0 && (
+              {value === 0 && !previewMode && (
                 <Typography sx={{ color: "#EF0C1A" }}>
                   <span>
                     <Error color="error" />
@@ -278,27 +278,29 @@ function Whom({
                   Assign now vehicles {">"}
                 </Typography>
               )}
-              {value === 0 ? (
-                <Button
-                  sx={{ borderRadius: "40px" }}
-                  variant="contained"
-                  color="info"
-                  onClick={() => {
-                    setValue(1);
-                  }}
-                >
-                  Assign Vehicle
-                </Button>
-              ) : (
-                <Button
-                  sx={{ borderRadius: "40px" }}
-                  variant="contained"
-                  color="primary"
-                  onClick={handleShow}
-                >
-                  Complete
-                </Button>
-              )}
+              {!previewMode ? (
+                value === 0 ? (
+                  <Button
+                    sx={{ borderRadius: "40px" }}
+                    variant="contained"
+                    color="info"
+                    onClick={() => {
+                      setValue(1);
+                    }}
+                  >
+                    Assign Driver
+                  </Button>
+                ) : (
+                  <Button
+                    sx={{ borderRadius: "40px" }}
+                    variant="contained"
+                    color="primary"
+                    onClick={handleShow}
+                  >
+                    Assign Vehicles
+                  </Button>
+                )
+              ) : null}
             </Box>
           </Box>
         </Box>
