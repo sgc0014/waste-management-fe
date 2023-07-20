@@ -109,12 +109,14 @@ function DestinationFilter({
   selectedLocation,
   setSelectedLocation,
   setActiveTab,
+  enableEdit,
 }) {
   console.log("selectedCity", selectedCity);
 
   const [searchCity, setSearchCity] = useState("");
   const [searchZone, setSearchZone] = useState("");
   const [searchVechile, setSearchVechile] = useState("");
+  const { previewMode } = useSelector((state) => state.workplanReducer);
 
   const { destinations, zones, locations, favoriteList } = useSelector(
     (state) => state.filterReducer
@@ -261,19 +263,20 @@ function DestinationFilter({
           </Fragment>
         )}
       </Grid>
-
-      <ContainedButton
-        disabled={
-          (selectedCity && selectedCity.length > 0) ||
-          (selectedLocation && selectedLocation.length > 0) ||
-          (selectedZone && selectedZone.length > 0)
-            ? false
-            : true
-        }
-        setActiveTab={() => setActiveTab("when")}
-      >
-        Next Step
-      </ContainedButton>
+      {!previewMode && (
+        <ContainedButton
+          disabled={
+            (selectedCity && selectedCity.length > 0) ||
+            (selectedLocation && selectedLocation.length > 0) ||
+            (selectedZone && selectedZone.length > 0)
+              ? false
+              : true
+          }
+          setActiveTab={() => setActiveTab("when")}
+        >
+          Next Step
+        </ContainedButton>
+      )}
     </>
   );
 }

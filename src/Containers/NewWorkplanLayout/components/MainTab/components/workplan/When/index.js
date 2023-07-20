@@ -44,6 +44,7 @@ function When({
   setStateIsFlexible,
   stateIsDynamicDate,
   setStateIsDynamicDate,
+  enableEdit
 }) {
   const anchorRef = React.useRef(null);
   const { selectedCity, selectedZone, selectedLocation } = useSelector(
@@ -129,6 +130,7 @@ function When({
             setStateIsDynamicDate={setStateIsDynamicDate}
             stateIsDynamicDate={stateIsDynamicDate}
             setActiveTab={setActiveTab}
+            enableEdit= {enableEdit}
           />
         </Box>
       </Wrapper>

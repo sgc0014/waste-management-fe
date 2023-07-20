@@ -193,6 +193,7 @@ function Filter({
               setNewWorkplanMode={setNewWorkplanMode}
               favoriteMode={favoriteMode}
               setFavoriteMode={setFavoriteMode}
+              enableEdit={enableEdit}
             />
             <Divider className={styles.divider} />
 
