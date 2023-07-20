@@ -158,9 +158,8 @@ function SimpleDialog(props) {
               <Box mt={"15px"} display={"flex"} flexDirection={"column"}>
                 <StyledTypo1>Last updated</StyledTypo1>
                 <StyledTypo2>
-                  {moment(selectedTruckWeight?.TRUCK_UPDATE_TIME)
-                    .tz("Israel")
-                    .format("LT ddd, MMM DD") ?? "-"}
+                  {moment.utc(selectedTruckWeight?.TRUCK_UPDATE_TIME, "YYYY/MM/DD HH:mm:ss").tz("Israel").format("YYYY/MM/DD HH:mm:ss")
+                    ?? "-"}
                 </StyledTypo2>
               </Box>
 
