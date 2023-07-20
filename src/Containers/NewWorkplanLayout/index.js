@@ -88,7 +88,6 @@ const LayoutContainer = ({ children }) => {
     previewMode,
   } = useSelector((state) => state.workplanReducer);
 
-
   const {
     previewEditStatus: { enableEdit, activeTabEdit },
   } = useSelector((state) => state.newWorkplanReducer);
@@ -185,7 +184,13 @@ const LayoutContainer = ({ children }) => {
   const [editName, setEditName] = useState(false);
   useEffect(() => {
     dispatch(setExpandStatus(expand));
+    if (expand) {
+      document.body.classList.add("disable-scroll");
+    } else {
+      document.body.classList.remove("disable-scroll");
+    }
   }, [expand]);
+
   console.log("eee", enableEdit);
   return (
     <Box id="maintab">
