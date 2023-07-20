@@ -107,10 +107,10 @@ function Where({
             <Typography1 color="black">{translate("Where")}</Typography1>
             {activeTab === "where" ? (
               <Typography2 color="black">
-                {inWords(selectedCity.length)} ({selectedCity.length}){" "}
-                {translate("City")}, {inWords(selectedZone.length)} (
+                ({selectedCity.length}){" "}
+                {translate("City")}, (
                 {selectedZone.length}) {translate("Zone")},{" "}
-                {inWords(selectedLocation.length)} ({selectedLocation.length})
+                ({selectedLocation.length})
                 {translate("Location")}
               </Typography2>
             ) : (
