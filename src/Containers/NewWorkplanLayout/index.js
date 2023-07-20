@@ -85,7 +85,9 @@ const LayoutContainer = ({ children }) => {
     start_date,
     repeat,
     period,
+    previewMode,
   } = useSelector((state) => state.workplanReducer);
+
 
   const {
     previewEditStatus: { enableEdit, activeTabEdit },
@@ -267,6 +269,7 @@ const LayoutContainer = ({ children }) => {
                   handleFilter={handleFilter}
                   handleClickAway={handleClickAway}
                   enableEdit={enableEdit}
+                  previewMode={previewMode}
                 />
               </Box>
             </Toolbar>

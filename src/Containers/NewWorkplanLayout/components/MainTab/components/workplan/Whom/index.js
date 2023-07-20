@@ -14,7 +14,7 @@ import clsx from "clsx";
 import React, { useEffect, useState } from "react";
 import styles from "../../../../../layout.module.css";
 import Wrapper from "../Wrapper";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import charger from "../../../../../../../assets/images/charger.svg";
 import { Add, Done, Error, Remove, Search } from "@mui/icons-material";
 import { useLocation } from "react-router-dom";
@@ -49,7 +49,15 @@ const Typography3 = styled(MuiTypography, {
   lineHeight: "18.72px",
   color: active ? theme.palette.success.main : "black",
 }));
-function Whom({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
+function Whom({
+  toggleExpand,
+  expand,
+  activeTab,
+  setActiveTab,
+  handleReset,
+  enableEdit,
+}) {
+  const { thresholdTab } = useSelector((state) => state.workplanReducer);
   const anchorRef = React.useRef(null);
   const dispatch = useDispatch();
   const location = useLocation();
@@ -59,6 +67,11 @@ function Whom({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
   const data = [];
   const selectedData = [];
   const [filtered, setfiltered] = useState([]);
+  React.useEffect(() => {
+    if (enableEdit) {
+      setValue(thresholdTab);
+    }
+  }, [enableEdit]);
 
   const findSelectedName = (selected) => {
     return selected
@@ -196,42 +209,86 @@ function Whom({ toggleExpand, expand, activeTab, setActiveTab, handleReset }) {
           }}
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
         >
-          <StyledTabs whomSection={true} value={value} onChange={handleChange}>
-            <StyledTab label={translate("Driver")} />
+          {enableEdit ? (
+            <StyledTabs
+              whomSection={true}
+              value={value}
+              onChange={handleChange}
+            >
+              {value === 0 ? (
+                <StyledTab label={translate("Driver")} />
+              ) : (
+                <StyledTab
+                  label={translate("Vehicle")}
+                  style={{ pointerEvents: "none" }}
+                  sx={{
+                    color: "text.primary",
+                    background: "#fff",
+                  }}
+                />
+              )}
+            </StyledTabs>
+          ) : (
+            <StyledTabs
+              whomSection={true}
+              value={value}
+              onChange={handleChange}
+            >
+              <StyledTab label={translate("Driver")} />
 
-            <StyledTab label={translate("Vehicle")} />
-          </StyledTabs>
-          <Box display={'flex'} flexDirection={'column'} justifyContent={'space-between'} pt={"10px"} height={"53vh"} overflow={"auto"}>
+              <StyledTab label={translate("Vehicle")} />
+            </StyledTabs>
+          )}
+
+          <Box
+            display={"flex"}
+            flexDirection={"column"}
+            justifyContent={"space-between"}
+            pt={"10px"}
+            height={"53vh"}
+            overflow={"auto"}
+          >
             {value === 0 ? (
               <ListShow driver={true} />
             ) : (
               <ListShow driver={false} />
             )}
-            <Box mt={"20px"} display={"flex"} alignItems={'center'} gap={'13px'} justifyContent={"right"}>
-              {value === 0 && <Typography sx={{ color: '#EF0C1A' }}>
-                <span><Error color="error" /></span>
-                Assign now vehicles {'>'}</Typography>}
-              {value === 0 ?
+            <Box
+              mt={"20px"}
+              display={"flex"}
+              alignItems={"center"}
+              gap={"13px"}
+              justifyContent={"right"}
+            >
+              {value === 0 && (
+                <Typography sx={{ color: "#EF0C1A" }}>
+                  <span>
+                    <Error color="error" />
+                  </span>
+                  Assign now vehicles {">"}
+                </Typography>
+              )}
+              {value === 0 ? (
                 <Button
                   sx={{ borderRadius: "40px" }}
                   variant="contained"
                   color="info"
-                  onClick={() => { setValue(1) }}
-
+                  onClick={() => {
+                    setValue(1);
+                  }}
                 >
                   Assign Vehicle
                 </Button>
-                :
+              ) : (
                 <Button
                   sx={{ borderRadius: "40px" }}
                   variant="contained"
                   color="primary"
                   onClick={handleShow}
-
                 >
                   Complete
                 </Button>
-              }
+              )}
             </Box>
           </Box>
         </Box>
@@ -313,8 +370,8 @@ export const ListShow = ({ driver }) => {
           borderBottom={"1px solid #E2E2E2"}
           flexDirection={
             localStorage.getItem("language") === "he" &&
-              (location.pathname.includes("dashboard") ||
-                location.pathname.includes("reports"))
+            (location.pathname.includes("dashboard") ||
+              location.pathname.includes("reports"))
               ? "row-reverse"
               : "row"
           }
@@ -331,7 +388,7 @@ export const ListShow = ({ driver }) => {
           <Box display={"flex"} gap={"4px"}>
             <IconButton
               disabled={false}
-              onClick={() => { }}
+              onClick={() => {}}
               sx={{
                 border: "1px solid #5E5E5E",
                 width: "32px",
@@ -342,7 +399,7 @@ export const ListShow = ({ driver }) => {
             </IconButton>
             <IconButton
               disabled={true}
-              onClick={() => { }}
+              onClick={() => {}}
               sx={{
                 border: "1px solid #5E5E5E",
                 width: "32px",

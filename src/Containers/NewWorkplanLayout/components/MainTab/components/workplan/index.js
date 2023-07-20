@@ -46,6 +46,7 @@ function Filter({
   favoriteMode,
   setFavoriteMode,
   enableEdit,
+  previewMode,
 }) {
   const dispatch = useDispatch();
   const {
@@ -122,7 +123,7 @@ function Filter({
       minWidth={"433px"}
       onMouseEnter={() => setEnableFilterMode(true)}
       onMouseLeave={() => setEnableFilterMode(false)}
-      style={{ pointerEvents: enableEdit ? "none" : "auto" }}
+      style={{ pointerEvents: enableEdit || previewMode ? "none" : "auto" }}
       sx={{
         "&:after": {
           content: '""',
@@ -132,7 +133,7 @@ function Filter({
           width: "100%",
           height: "100%",
           backgroundColor: "white",
-          opacity: enableEdit ? 0.7 : 0,
+          opacity: enableEdit || previewMode ? 0.7 : 0,
           pointerEvents: "none",
           borderRadius: "40px",
         },
@@ -218,6 +219,7 @@ function Filter({
               favoriteMode={favoriteMode}
               setFavoriteMode={setFavoriteMode}
               handleFilter={handleFilter}
+              enableEdit={enableEdit}
             />
             <Divider className={styles.divider} />
 
@@ -239,6 +241,7 @@ function Filter({
               setNewWorkplanMode={setNewWorkplanMode}
               favoriteMode={favoriteMode}
               setFavoriteMode={setFavoriteMode}
+              enableEdit={enableEdit}
             />
           </Box>
         </Fade>

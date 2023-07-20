@@ -53,6 +53,7 @@ function What({
   newWorkplanMode,
   selectedVechile,
   setSelectedVechile,
+  enableEdit,
 }) {
   const dispatch = useDispatch();
 
@@ -211,16 +212,51 @@ function What({
           maxHeight={'716px'}
         >
           <Box p={"20px"}>
-            <StyledTabs
-              value={value}
-              onChange={handleChange}
-              whatSection={true}
-            >
-              <StyledTab whereSection={true} label={translate("Threshold")} />
+            {enableEdit ? (
+              <StyledTabs
+                value={value}
+                onChange={handleChange}
+                whatSection={true}
+              >
+                {value === 0 ? (
+                  <StyledTab
+                    whereSection={true}
+                    label={translate("Threshold")}
+                  />
+                ) : value === 1 ? (
+                  <StyledTab
+                    whereSection={true}
+                    label={translate("Target")}
+                    sx={{
+                      color: "text.primary",
+                      background: "#fff",
+                    }}
+                    style={{ pointerEvents: "none" }}
+                  />
+                ) : (
+                  <StyledTab
+                    whereSection={true}
+                    label={translate("Logic")}
+                    style={{ pointerEvents: "none" }}
+                    sx={{
+                      color: "text.primary",
+                      background: "#fff",
+                    }}
+                  />
+                )}
+              </StyledTabs>
+            ) : (
+              <StyledTabs
+                value={value}
+                onChange={handleChange}
+                whatSection={true}
+              >
+                <StyledTab whereSection={true} label={translate("Threshold")} />
 
-              <StyledTab whereSection={true} label={translate("Target")} />
-              <StyledTab whereSection={true} label={translate("Logic")} />
-            </StyledTabs>
+                <StyledTab whereSection={true} label={translate("Target")} />
+                <StyledTab whereSection={true} label={translate("Logic")} />
+              </StyledTabs>
+            )}
           </Box>
 
           <Box
