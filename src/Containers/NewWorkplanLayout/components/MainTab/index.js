@@ -53,7 +53,8 @@ function MainTab({
   setSelectedLocation,
   handleFilter,
   setExpand,
-  enableEdit
+  enableEdit,
+  previewMode
 }) {
   const [openFavModal, setOpenFavModal] = React.useState(false);
 
@@ -171,6 +172,8 @@ function MainTab({
             favoriteMode={favoriteMode}
             setFavoriteMode={setFavoriteMode}
             enableEdit={enableEdit}
+            previewMode={previewMode}
+
           />
         </Box>
       </div>

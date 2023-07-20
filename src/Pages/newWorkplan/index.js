@@ -865,7 +865,14 @@ function Dashboard() {
                               cursor: "pointer",
                               textAlign: "right",
                             }}
-                            onClick={() => handleEdit("whom")}
+                            onClick={() => {
+                              handleEdit("whom");
+                              dispatch(
+                                setWorkplanAllFilter({
+                                  thresholdTab: 0,
+                                })
+                              );
+                            }}
                           >
                             Edit
                           </Typography>
@@ -941,7 +948,14 @@ function Dashboard() {
                               cursor: "pointer",
                               textAlign: "right",
                             }}
-                            onClick={() => handleEdit("whom")}
+                            onClick={() => {
+                              handleEdit("whom");
+                              dispatch(
+                                setWorkplanAllFilter({
+                                  thresholdTab: 1,
+                                })
+                              );
+                            }}
                           >
                             Edit
                           </Typography>
