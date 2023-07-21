@@ -457,11 +457,13 @@ function WorkplanDetails() {
               <Divider />
               <StyledBox1>
                 <StyledTypo1>Total number of Containers</StyledTypo1>{" "}
-                <StyledTypo2>23</StyledTypo2>
+                <StyledTypo2>{(selectedWorkplan?.container_id && selectedWorkplan?.container_id.split(',').length) ?? '-'}</StyledTypo2>
+
               </StyledBox1>
               <StyledBox1>
                 <StyledTypo1>Total Number</StyledTypo1>{" "}
-                <StyledTypo2>23</StyledTypo2>
+                <StyledTypo2>{selectedWorkplan?.containers_quote ?? '-'}</StyledTypo2>
+
               </StyledBox1>
               <Divider />
               <Box>
