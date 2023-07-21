@@ -123,10 +123,15 @@ export const PerformanceGraph = () => {
     dispatch(fetchWorkplanPerformance())
   }
 
-  const { performanceGroupBy, performanceData, performanceContainerCollection, driverList, selectedDriverGraph, selectedVehicleGraph, vehicles, vehicleData } = useSelector(
+  const { performanceGroupBy, performanceData, performanceContainerCollection, driverList, selectedDriverGraph, selectedVehicleGraph, vehicleData } = useSelector(
     (state) => state.workplanReducer
   );
-  console.log('vehicles', vehicles)
+
+  //To do vehicle addd to workplan reducer
+  const { vechiles } = useSelector(
+    (state) => state.filterReducer
+  );
+  console.log('vechiles', vechiles)
   const handleChange = (event) => {
     dispatch(setWorkplanAllFilter({
       performanceContainerCollection: event.target.checked
@@ -204,7 +209,7 @@ export const PerformanceGraph = () => {
                       cursor: "pointer",
                     }}
                   >
-                    Vehicle (5)
+                    Vehicle ({vechiles?.length ?? 0})
                   </Typography>
                   <Typography
                     onClick={() => setPerformanceBy("driver")}
@@ -213,7 +218,7 @@ export const PerformanceGraph = () => {
                       cursor: "pointer",
                     }}
                   >
-                    Drivers (14)
+                    Drivers ({driverList?.length ?? 0})
                   </Typography>
                 </Box>
                 {/* options list  for vehicle and driver */}
@@ -227,19 +232,19 @@ export const PerformanceGraph = () => {
                       overflow: 'auto'
                     }}
                   >
-                    {vehicles && vehicles.map(driver => (
+                    {vechiles && vechiles.map(driver => (
                       <FormControlLabel
                         control={
                           <Checkbox
-                            checked={selectedVehicleGraph.includes(driver?.licence_plate) === 'vehicle'}
+                            checked={selectedVehicleGraph.includes(driver)}
                             onChange={(e, checked) => {
                               if (checked) {
                                 dispatch(
-                                  setWorkplanAllFilter({ selectedVehicleGraph: [...selectedVehicleGraph, driver?.licence_plate] })
+                                  setWorkplanAllFilter({ selectedVehicleGraph: [...selectedVehicleGraph, driver] })
                                 );
                               } else {
                                 dispatch(
-                                  setWorkplanAllFilter({ selectedVehicleGraph: selectedVehicleGraph.filter(el => el?.licence_plate !== driver?.licence_plate) })
+                                  setWorkplanAllFilter({ selectedVehicleGraph: selectedVehicleGraph.filter(el => el !== driver) })
                                 );
                               }
                             }}
@@ -247,7 +252,7 @@ export const PerformanceGraph = () => {
                         }
                         label={
                           <Typography sx={{ fontSize: "12px" }}>
-                            {driver?.first_name}
+                            {driver ?? ''}
                           </Typography>
                         }
                       />
@@ -269,7 +274,7 @@ export const PerformanceGraph = () => {
                       <FormControlLabel
                         control={
                           <Checkbox
-                            checked={selectedDriverGraph.includes(driver?.id) === 'vehicle'}
+                            checked={selectedDriverGraph.includes(driver?.id)}
                             onChange={(e, checked) => {
                               if (checked) {
                                 dispatch(
