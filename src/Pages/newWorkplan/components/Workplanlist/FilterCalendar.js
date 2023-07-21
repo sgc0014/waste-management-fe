@@ -2,6 +2,7 @@ import { PickersDay } from '@/Components/DatePickers';
 import SingleCalendarRangePicker from '@/Components/SingleCalendarRangePicker';
 import { setAllFilter } from '@/Redux/Action/mapAction';
 import { setNewWorkplanAllFilter } from '@/Redux/Action/newWorkplanAction';
+import { setWorkplanAllFilter } from '@/Redux/Action/workplanAction';
 import { InsertInvitation } from '@mui/icons-material';
 import { Box, TextField, styled } from '@mui/material';
 import moment from 'moment';
@@ -80,7 +81,7 @@ function FilterCalendar({
   const { selectedDate: {
     dateFrom,
     dateTo
-  } } = useSelector((state) => state.mapReducer);
+  } } = useSelector((state) => state.workplanReducer);
 
   const [open, setOpen] = React.useState(false);
 
@@ -115,7 +116,7 @@ function FilterCalendar({
         onChange={(newValue) => {
           if (newValue[0] && !newValue[1]) {
             dispatch(
-              setNewWorkplanAllFilter({
+              setWorkplanAllFilter({
                 selectedDate: {
                   name: 'Exact dates',
                   dateFrom: formatCheckInOutDate(newValue[0]),
@@ -125,7 +126,7 @@ function FilterCalendar({
             )
           } else {
             dispatch(
-              setNewWorkplanAllFilter({
+              setWorkplanAllFilter({
                 selectedDate: {
                   name: 'Exact dates',
                   dateFrom: formatCheckInOutDate(newValue[0]),

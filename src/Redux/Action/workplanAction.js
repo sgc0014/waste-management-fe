@@ -43,6 +43,7 @@ import {
   FETCH_WORKPLAN_PERFORMANCE_SUCCESS,
   FETCH_WORKPLAN_START,
   FETCH_WORKPLAN_SUCCESS,
+  FETCH_WORKPLAN_VEHICLE_DATA_SUCCESS,
   FILTER_MAP_FAIL,
   FILTER_MAP_START,
   GET_DETAILED_WORKPLAN_FAIL,
@@ -1293,7 +1294,7 @@ export const onSaveNoteSuccess = (data) => ({
 export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
   try {
     const authState = getState().authReducer;
-    const { workplanList } = getState().workplanReducer;
+    const { workplanList, performanceGroupBy, performanceContainerCollection, selectedDriverGraph, selectedVehicleGraph, selectedDate } = getState().workplanReducer;
 
     dispatch(fetchWorkplanPerformanceStart());
 
@@ -1301,17 +1302,50 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
       ? workplanList.map(el => (el?.id)).reduce((f, s) => `${f}','${s}`)
       : undefined;
 
+    const final_driver_ids = !!selectedDriverGraph.length
+      ? selectedDriverGraph.map(el => (el?.id)).reduce((f, s) => `${f}','${s}`)
+      : undefined;
 
-    const { data } = await axios.get(
-      `/api/work_plan/graph/get_work_plan_performance`, {
-      params: {
-        work_plan_ids: finalWorkplan ? "'" + finalWorkplan + "'" : undefined,
-        group_by: 'week',
-        container_collection: true
+
+    const final_license_plate_ids = !!selectedVehicleGraph.length
+      ? selectedVehicleGraph.map(el => (el?.id)).reduce((f, s) => `${f}','${s}`)
+      : undefined;
+
+    try {
+      const { data } = await axios.get(
+        `/api/work_plan/graph/get_work_plan_performance`, {
+        params: {
+          work_plan_ids: finalWorkplan ? "'" + finalWorkplan + "'" : undefined,
+          driver_ids: final_license_plate_ids ? "'" + final_license_plate_ids + "'" : undefined,
+          group_by: performanceGroupBy,
+          container_collection: performanceContainerCollection
+        }
       }
+      );
+      dispatch(fetchWorkplanPerformanceSuccess(data));
+    } catch (error) {
+      dispatch(fetchWorkplanPerformanceFail(error));
+
     }
-    );
-    dispatch(fetchWorkplanPerformanceSuccess(data));
+
+    try {
+      const { data: vehicledata } = await axios.get(
+        `/api/work_plan/graph/get_work_plan_vehicle`, {
+        params: {
+          work_plan_ids: finalWorkplan ? "'" + finalWorkplan + "'" : undefined,
+          group_by: performanceGroupBy,
+          container_collection: performanceContainerCollection,
+          occurence_from: selectedDate?.dateFrom,
+          occurence_to: selectedDate?.dateTo
+        }
+      }
+      );
+      dispatch(fetchWorkplanVehicleSuccess(vehicledata));
+    } catch (error) {
+      dispatch(fetchWorkplanPerformanceFail(error));
+
+    }
+
   } catch (error) {
     dispatch(fetchWorkplanPerformanceFail(error));
   }
@@ -1326,6 +1360,12 @@ export const fetchWorkplanPerformanceStart = (value) => {
 export const fetchWorkplanPerformanceSuccess = (value) => {
   return {
     type: FETCH_WORKPLAN_PERFORMANCE_SUCCESS,
+    payload: value
+  };
+};
+export const fetchWorkplanVehicleSuccess = (value) => {
+  return {
+    type: FETCH_WORKPLAN_VEHICLE_DATA_SUCCESS,
     payload: value
   };
 };
