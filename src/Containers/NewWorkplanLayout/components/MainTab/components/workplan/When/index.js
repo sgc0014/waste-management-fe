@@ -45,7 +45,7 @@ function When({
   stateIsDynamicDate,
   setStateIsDynamicDate,
   enableEdit,
-  visited
+  visited,
 }) {
   const anchorRef = React.useRef(null);
   const { selectedCity, selectedZone, selectedLocation } = useSelector(
@@ -64,7 +64,9 @@ function When({
                 (selectedCity && selectedCity.length > 0) ||
                 (selectedLocation && selectedLocation.length > 0) ||
                 (selectedZone && selectedZone.length > 0)
-                  ? setActiveTab("when")
+                  ? visited
+                    ? setActiveTab("when")
+                    : setActiveTab("where")
                   : setActiveTab("where");
               }, 200);
             }}
@@ -80,7 +82,9 @@ function When({
               (selectedCity && selectedCity.length > 0) ||
               (selectedLocation && selectedLocation.length > 0) ||
               (selectedZone && selectedZone.length > 0)
-                ? setActiveTab("when")
+                ? visited
+                  ? setActiveTab("when")
+                  : setActiveTab("where")
                 : setActiveTab("where");
             }}
             position={"relative"}
@@ -88,7 +92,7 @@ function When({
               [styles.active]: activeTab === "when",
             })}
           >
-            {console.log( "eeee", "when clicked", selectedCity )}
+            {console.log("eeee", "when clicked", selectedCity)}
             <Typography1 color="black">{translate("When")}</Typography1>
             {activeTab === "when" ? (
               <Typography1 color="black">
@@ -131,7 +135,7 @@ function When({
             setStateIsDynamicDate={setStateIsDynamicDate}
             stateIsDynamicDate={stateIsDynamicDate}
             setActiveTab={setActiveTab}
-            enableEdit= {enableEdit}
+            enableEdit={enableEdit}
           />
         </Box>
       </Wrapper>

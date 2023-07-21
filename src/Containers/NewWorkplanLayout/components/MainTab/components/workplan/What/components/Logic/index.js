@@ -9,6 +9,7 @@ import {
   Typography as MuiTypography,
   Typography,
   styled,
+  Grid,
   Button,
 } from "@mui/material";
 import { InputAdornment } from "@mui/material";
@@ -22,6 +23,7 @@ import { ListItem } from "../ListItem";
 import { useDrop, useDrag } from "react-dnd";
 import SliderItem from "../SliderItem";
 import dotsSvg from "../../../../../../../../../assets/images/dots-vertical.svg";
+import checkmarkSvg from "../../../../../../../../../assets/images/checkmark.svg";
 import mapMarkerSvg from "../../../../../../../../../assets/images/map-marker-path.svg";
 import refreshSvg from "../../../../../../../../../assets/images/refresh.svg";
 import pencilSvg from "../../../../../../../../../assets/images/pencil-outline.svg";
@@ -576,7 +578,7 @@ export const ManagedRoute = ({
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [addRoute, setAddRoute] = React.useState("list");
-
+  const [addRouteStatus, setAddRouteStatus] = React.useState("choose");
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
     setOpen((previousOpen) => !previousOpen);
@@ -616,208 +618,418 @@ export const ManagedRoute = ({
         noOverflow
       >
         {addRoute === "add" ? (
-          <Box
-            width={"100%"}
-            display={"flex"}
-            flexDirection={"column"}
-            justifyContent={"center"}
-            pt={"16px"}
-          >
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                gap: "13px",
-                alignItems: "flex-start",
-                margin: "2rem 0",
-              }}
-            >
-              <Box sx={{ display: "flex", alignItems: "center", gap: "18px" }}>
-                <Typography
-                  sx={{
-                    fontSize: "16px",
-                    fontWeight: "medium",
-                    fontFamily: "Roboto",
-                    whiteSpace: "noWrap",
-                  }}
-                >
-                  Start Point
-                </Typography>
-                <Box
-                  sx={{ display: "flex", alignItems: "center", gap: "10px" }}
-                >
-                  <StyledTextField
-                    label="Address"
-                    defaultValue="Address Here"
-                    InputProps={{
-                      endAdornment: (
-                        <InputAdornment position="start">
-                          <img src={locationSvg} alt="location" />
-                        </InputAdornment>
-                      ),
-                    }}
-                  />
-                  <Typography sx={{ whiteSpace: "noWrap" }}> -or- </Typography>
-                  <StyledTextField
-                    id="filled-required"
-                    label="Latitude"
-                    defaultValue="00.00000"
-                    InputProps={{}}
-                  />
-                  <StyledTextField
-                    id="filled-required"
-                    label="Latitude"
-                    defaultValue="00.00000"
-                    InputProps={{}}
-                    disableUnderline={false}
+          addRouteStatus === "choose" ? (
+            <Box style={{ height: "100%" }}>
+              <Grid
+                container
+                sx={{
+                  margin: "1rem 0",
+                  alignItems: "flex-end",
+                  justifyContent: "space-between",
+                }}
+              >
+                <Grid item xs={5}>
+                  <Typography
                     sx={{
-                      border: "1px solid grey",
-                      borderRadius: "7px",
-                      "& label": {
-                        left: "unset",
-                        top: ".7rem",
-                        transformOrigin: "left",
-                        fontSize: ".8rem",
-                      },
-
-                      "& fieldset": { border: "none", outline: "none" },
+                      color: "#7E8299",
+                      fontSize: "15px",
+                      fontWeight: 400,
+                      lineHeight: "23.4px",
+                      margin: "1rem 0",
                     }}
-                  />
-                </Box>
-              </Box>
-              <Box sx={{ display: "flex", alignItems: "center", gap: "18px" }}>
-                <Typography
-                  sx={{
-                    fontSize: "16px",
-                    fontWeight: "medium",
-                    fontFamily: "Roboto",
-                    whiteSpace: "noWrap",
-                  }}
-                >
-                  Start Point
-                </Typography>
-                <Box
-                  sx={{ display: "flex", alignItems: "center", gap: "10px" }}
-                >
-                  <StyledTextField
-                    label="Address"
-                    defaultValue="Address Here"
-                    InputProps={{
-                      endAdornment: (
-                        <InputAdornment position="start">
-                          <img src={locationSvg} alt="location" />
-                        </InputAdornment>
-                      ),
-                    }}
-                  />
-                  <Typography sx={{ whiteSpace: "noWrap" }}> -or- </Typography>
-                  <StyledTextField
-                    id="filled-required"
-                    label="Latitude"
-                    defaultValue="00.00000"
-                    InputProps={{}}
-                  />
-                  <StyledTextField
-                    id="filled-required"
-                    label="Latitude"
-                    defaultValue="00.00000"
-                    InputProps={{}}
-                    disableUnderline={false}
+                  >
+                    Drag n Drop the address you want to move to the Route List
+                    on the right.
+                  </Typography>
+                  <Typography
                     sx={{
-                      border: "1px solid grey",
-                      borderRadius: "7px",
-                      "& label": {
-                        left: "unset",
-                        top: ".7rem",
-                        transformOrigin: "left",
-                        fontSize: ".8rem",
-                      },
-
-                      "& fieldset": { border: "none", outline: "none" },
+                      color: "#7239EA",
+                      textDecoration: "underline",
+                      fontSize: "13px",
+                      lineHeight: "18px",
+                      width: "max-content",
+                      margin: "1rem 0 5px 0",
+                      whiteSpace: "nowWrap",
+                      cursor: "pointer",
                     }}
-                  />
-                </Box>
+                    onClick={() => setAddRouteStatus("create")}
+                  >
+                    {"+ Add New"}
+                  </Typography>
+                  <Box
+                    sx={{
+                      border: "1px solid #E1E3EA",
+                      borderRadius: "6px",
+                      height: "178px",
+                      width: "200px",
+                      overflow: "auto",
+                      padding: "12px",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "10px",
+                      alignItems: "flex-start",
+                      "&::-webkit-scrollbar": {
+                        width: "4px",
+                        height: "10px",
+                      },
+                      "&::-webkit-scrollbar-thumb": {
+                        background: "#B5B5C3",
+                        borderRadius: "5px",
+                      },
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        fontSize: "13px",
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        backgroundColor: "#D1EFFF",
+                        padding: "7px",
+                        height: "27px",
+                        width: "100%",
+                        borderRadius: "6px",
+                      }}
+                    >
+                      <Typography sx={{ color: "#19AEFF" }}>
+                        Address 1
+                      </Typography>{" "}
+                      <img src={checkmarkSvg} alt="checkmark" />
+                    </Box>
+                    <Box
+                      sx={{
+                        fontSize: "13px",
+                        display: "flex",
+                        justifyContent: "start",
+                        alignItems: "center",
+                        padding: "7px",
+                        height: "27px",
+                        width: "100%",
+                        borderRadius: "6px",
+                      }}
+                    >
+                      <Typography sx={{ color: "19AEFF" }}>
+                        Address 1
+                      </Typography>{" "}
+                    </Box>
+                    <Box
+                      sx={{
+                        fontSize: "13px",
+                        display: "flex",
+                        justifyContent: "start",
+                        alignItems: "center",
+                        padding: "7px",
+                        height: "27px",
+                        width: "100%",
+                        borderRadius: "6px",
+                      }}
+                    >
+                      <Typography sx={{ color: "19AEFF" }}>
+                        Address 1
+                      </Typography>{" "}
+                    </Box>
+                    <Box
+                      sx={{
+                        fontSize: "13px",
+                        display: "flex",
+                        justifyContent: "start",
+                        alignItems: "center",
+                        padding: "7px",
+                        height: "27px",
+                        width: "100%",
+                      }}
+                    >
+                      <Typography sx={{ color: "19AEFF" }}>
+                        Address 1
+                      </Typography>{" "}
+                    </Box>
+                  </Box>
+                </Grid>
+                <Grid item xs={7}>
+                  <Typography>Route List</Typography>
+                  <Box
+                    sx={{
+                      border: "1px solid #E1E3EA",
+                      borderRadius: "6px",
+                      height: "215px",
+                      width: "100%",
+                      overflow: "auto",
+                      padding: "15px",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "10px",
+                      alignItems: "flex-start",
+                      "&::-webkit-scrollbar": {
+                        width: "4px",
+                        height: "10px",
+                      },
+                      "&::-webkit-scrollbar-thumb": {
+                        background: "#B5B5C3",
+                        borderRadius: "5px",
+                      },
+                    }}
+                  >
+                    <Box
+                      sx={{
+                        fontSize: "13px",
+                        display: "flex",
+                        justifyContent: "end",
+                        alignItems: "center",
+                        backgroundColor: "#E9E9ED",
+                        padding: "7px 1rem 7px 7px",
+                        height: "27px",
+                        width: "100%",
+                        borderRadius: "6px",
+                      }}
+                    >
+                      <Typography sx={{}}>Address 1</Typography>{" "}
+                    </Box>
+                    <Box
+                      sx={{
+                        fontSize: "13px",
+                        display: "flex",
+                        justifyContent: "end",
+                        alignItems: "center",
+                        backgroundColor: "#DED5F1",
+                        padding: "7px 1rem 7px 7px",
+                        height: "27px",
+                        width: "100%",
+                        borderRadius: "6px",
+                      }}
+                    >
+                      <Typography sx={{}}>Address 1</Typography>{" "}
+                    </Box>
+                  </Box>
+                </Grid>
+              </Grid>
+              <Divider />
+              <Box
+                sx={{
+                  justifySelf: "flex-end",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  marginTop: "5rem",
+                }}
+              >
+                <Button
+                  variant="text"
+                  size="sm"
+                  sx={{ color: "grey", marginRight: "auto" }}
+                  aria-label="Explore Bahamas Islands"
+                >
+                  Reset
+                </Button>
+
+                <ContainedButton showIcon={false}>
+                  Save Managed Route{" "}
+                </ContainedButton>
               </Box>
             </Box>
-
-            <Divider />
+          ) : (
             <Box
-              sx={{
-                margin: "2rem 0 3rem 0",
-                display: "flex",
-                flexDirection: "column",
-                gap: "13px",
-                alignItems: "flex-start",
-              }}
+              width={"100%"}
+              display={"flex"}
+              flexDirection={"column"}
+              justifyContent={"center"}
+              pt={"16px"}
             >
               <Box
                 sx={{
                   display: "flex",
-                  gap: "10px",
-                  alignItems: "center",
+                  flexDirection: "column",
+                  gap: "13px",
+                  alignItems: "flex-start",
+                  margin: "2rem 0",
                 }}
               >
-                <Typography
+                <Box
                   sx={{
-                    color: "#7D82A3",
+                    borderRadius: "10px",
+                    backgroundColor: "#E9E9ED",
+                    padding: "1rem",
                   }}
                 >
-                  Start Point
-                </Typography>
-                <Typography
+                  <Box>
+                    <Typography
+                      sx={{
+                        fontSize: "16px",
+                        fontWeight: 400,
+                        lineHeight: "24px",
+                      }}
+                    >
+                      Add New
+                    </Typography>
+                    <Typography
+                      sx={{
+                        fontSize: "16px",
+                        fontWeight: 600,
+                        lineHeight: "24px",
+                      }}
+                    >
+                      Route Point
+                    </Typography>
+                  </Box>
+                  <Box
+                    sx={{ display: "flex", alignItems: "center", gap: "10px" }}
+                  >
+                    <StyledTextField
+                      label="Address"
+                      defaultValue="Address Here"
+                      InputProps={{
+                        endAdornment: (
+                          <InputAdornment position="start">
+                            <img src={locationSvg} alt="location" />
+                          </InputAdornment>
+                        ),
+                      }}
+                    />
+                    <Typography sx={{ whiteSpace: "noWrap" }}>
+                      {" "}
+                      -or-{" "}
+                    </Typography>
+                    <StyledTextField
+                      id="filled-required"
+                      label="Latitude"
+                      defaultValue="00.00000"
+                      InputProps={{}}
+                    />
+                    <StyledTextField
+                      id="filled-required"
+                      label="Latitude"
+                      defaultValue="00.00000"
+                      InputProps={{}}
+                      disableUnderline={false}
+                      sx={{
+                        border: "1px solid grey",
+                        borderRadius: "7px",
+                        "& label": {
+                          left: "unset",
+                          top: ".7rem",
+                          transformOrigin: "left",
+                          fontSize: ".8rem",
+                        },
+
+                        "& fieldset": { border: "none", outline: "none" },
+                      }}
+                    />
+                  </Box>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      justifyContent: "flex-end",
+                      alignItems: "center",
+                    }}
+                  >
+                    <Typography
+                      sx={{
+                        textDecoration: "underline",
+                        fontWeight: "500",
+                        color: "#181C32",
+                        lineHeight: "23.4px",
+                      }}
+                    >
+                      Cancel
+                    </Typography>
+                    <Typography
+                      sx={{
+                        textDecoration: "underline",
+                        fontWeight: "500",
+                        color: "#fff",
+                        lineHeight: "23.4px",
+                        backgroundColor: "#A1A5B7",
+                        padding: "8px 16px 8px 22px",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        borderRadius: "40px",
+                      }}
+                    >
+                      Save
+                    </Typography>
+                  </Box>
+                </Box>
+              </Box>
+
+              <Divider />
+              <Box
+                sx={{
+                  margin: "2rem 0 3rem 0",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "13px",
+                  alignItems: "flex-start",
+                }}
+              >
+                <Box
                   sx={{
-                    color: "#181C32",
+                    display: "flex",
+                    gap: "10px",
+                    alignItems: "center",
                   }}
                 >
-                  Address or Lat/Lng
-                </Typography>
+                  <Typography
+                    sx={{
+                      color: "#7D82A3",
+                    }}
+                  >
+                    Start Point
+                  </Typography>
+                  <Typography
+                    sx={{
+                      color: "#181C32",
+                    }}
+                  >
+                    Address or Lat/Lng
+                  </Typography>
+                </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    gap: "10px",
+                    alignItems: "center",
+                  }}
+                >
+                  <Typography
+                    sx={{
+                      color: "#7D82A3",
+                    }}
+                  >
+                    Start Point
+                  </Typography>
+                  <Typography
+                    sx={{
+                      color: "#181C32",
+                    }}
+                  >
+                    Address or Lat/Lng
+                  </Typography>
+                </Box>
               </Box>
               <Box
                 sx={{
+                  justifySelf: "flex-end",
                   display: "flex",
-                  gap: "10px",
                   alignItems: "center",
+                  justifyContent: "space-between",
+                  paddingBottom: "16px",
                 }}
               >
-                <Typography
-                  sx={{
-                    color: "#7D82A3",
-                  }}
+                <Button
+                  variant="text"
+                  size="sm"
+                  sx={{ color: "grey", marginRight: "auto" }}
+                  aria-label="Explore Bahamas Islands"
                 >
-                  Start Point
-                </Typography>
-                <Typography
-                  sx={{
-                    color: "#181C32",
-                  }}
-                >
-                  Address or Lat/Lng
-                </Typography>
+                  Reset
+                </Button>
+
+                <ContainedButton showIcon={false}>
+                  Save Managed Route{" "}
+                </ContainedButton>
               </Box>
             </Box>
-            <Box
-              sx={{
-                justifySelf: "flex-end",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                paddingBottom: "16px",
-              }}
-            >
-              <Button
-                variant="text"
-                size="sm"
-                sx={{ color: "grey", marginRight: "auto" }}
-                aria-label="Explore Bahamas Islands"
-              >
-                Reset
-              </Button>
-
-              <ContainedButton showIcon={false}>
-                Save Managed Route{" "}
-              </ContainedButton>
-            </Box>
-          </Box>
+          )
         ) : (
           <ClickAwayListener onClickAway={handleClose}>
             <Box

@@ -55,6 +55,7 @@ function What({
   selectedVechile,
   setSelectedVechile,
   enableEdit,
+  visited
 }) {
   const dispatch = useDispatch();
 
@@ -161,7 +162,9 @@ function What({
               (selectedCity && selectedCity.length > 0) ||
               (selectedLocation && selectedLocation.length > 0) ||
               (selectedZone && selectedZone.length > 0)
-                ? setActiveTab("what")
+                ? visited
+                  ? setActiveTab("what")
+                  : setActiveTab("where")
                 : setActiveTab("where");
             }}
             position={"relative"}
@@ -300,8 +303,6 @@ function What({
               )}
             </Box>
           </Box>
-
-    
         </Box>
       </Wrapper>
     </div>

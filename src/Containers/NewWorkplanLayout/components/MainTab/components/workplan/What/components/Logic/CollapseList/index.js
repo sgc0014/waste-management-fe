@@ -2,6 +2,7 @@ import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import {
   Button,
+  Divider,
   IconButton,
   Typography as MuiTypography,
   styled,
@@ -43,7 +44,7 @@ const CollapseList = ({
   setAddRoute,
   addRoute,
   children,
-  noOverflow = false
+  noOverflow = false,
 }) => {
   const [search, setSearch] = useState("");
   return (
@@ -88,7 +89,7 @@ const CollapseList = ({
               ""
             )}
           </Box>
-
+          <Divider />
           <Box
             display={"flex"}
             flexDirection={"column"}
