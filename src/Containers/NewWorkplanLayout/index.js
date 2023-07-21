@@ -105,6 +105,7 @@ const LayoutContainer = ({ children }) => {
   const [stateSelectedMeasure, setSelectedMeasure] = useState([]);
   const [stateIsFlexible, setStateIsFlexible] = useState(true);
   const [stateIsDynamicDate, setStateIsDynamicDate] = useState(true);
+  const [visited, setVisited] = useState([]);
   const [stateGroupBy, setStateGroupBy] = useState({
     name: "Vehicle",
     value: "plate",
@@ -191,6 +192,23 @@ const LayoutContainer = ({ children }) => {
     }
   }, [expand]);
 
+  useEffect(() => {
+    if (activeTab === "where") {
+      setVisited(["where"]);
+    } else if (activeTab === "when" && visited.includes("where")) {
+      setVisited(["where", "when"]);
+    } else if (activeTab === "what" && visited.includes("where", "when")) {
+      setVisited(["where", "when", "what"]);
+    } else if (
+      activeTab === "whom" &&
+      visited.includes("where", "when", "what", "whom")
+    ) {
+      setVisited(["where", "when", "what", "whom"]);
+    } else {
+      setVisited([]); 
+    }
+  }, [activeTab]);
+
   console.log("eee", enableEdit);
   return (
     <Box id="maintab">
@@ -275,6 +293,7 @@ const LayoutContainer = ({ children }) => {
                   handleClickAway={handleClickAway}
                   enableEdit={enableEdit}
                   previewMode={previewMode}
+                  visited={visited}
                 />
               </Box>
             </Toolbar>

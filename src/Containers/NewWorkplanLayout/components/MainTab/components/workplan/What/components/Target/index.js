@@ -29,9 +29,9 @@ function Target({ setActiveTab }) {
 
   const taskList = [
     {
-      name: "Collected Containers (number)",
+      name: "Collected Containers (num)",
       range: "0-80",
-      id: "Containers",
+      id: "Containers-number",
       customMinValue: 0,
       customMaxValue: 80,
     },

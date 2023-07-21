@@ -87,7 +87,26 @@ function SliderItem({
               </IconButton>
             </Box>
           </Grid>
-          <Grid item xs={6}>
+          <Grid
+            item
+            xs={6}
+            sx={{
+              cursor: active ? "pointer" : "not-allowed",
+              pointerEvents: active ? "auto" : "none",
+              position: "relative",
+
+              "&:after": {
+                content: '""',
+                width: active ? "0" : "100%",
+                height: "100%",
+                left: "0",
+                top: "0",
+                backgroundColor: "#FFFFFF",
+                opacity: active ? 0 : 0.7,
+                position: "absolute",
+              },
+            }}
+          >
             <CustomSlider
               width={"280px"}
               customMinValue={customMinValue}

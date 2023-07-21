@@ -1,115 +1,133 @@
-import { Button, Divider, Typography as MuiTypography, Typography, styled } from '@mui/material'
-import { Box } from '@mui/system'
-import { useState } from 'react'
-import fullSvg from '../../../../../../../../../assets/images/full.svg'
-import emptySvg from '../../../../../../../../../assets/images/empty.svg'
-import mustSvg from '../../../../../../../../../assets/images/must.svg'
-import offlineSvg from '../../../../../../../../../assets/images/offline.svg'
+import {
+  Button,
+  Divider,
+  Typography as MuiTypography,
+  Typography,
+  styled,
+} from "@mui/material";
+import { Box } from "@mui/system";
+import { useState } from "react";
+import fullSvg from "../../../../../../../../../assets/images/full.svg";
+import emptySvg from "../../../../../../../../../assets/images/empty.svg";
+import mustSvg from "../../../../../../../../../assets/images/must.svg";
+import offlineSvg from "../../../../../../../../../assets/images/offline.svg";
 
-import { Edit } from '@mui/icons-material'
-import CustomSlider from './CustomSlider'
-import Rule from './Rule'
+import { Edit } from "@mui/icons-material";
+import CustomSlider from "./CustomSlider";
+import Rule from "./Rule";
 const Typography1 = styled(MuiTypography, {
-  shouldForwardProp: prop => prop !== 'active'
+  shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
-  fontSize: '15px',
+  fontSize: "15px",
   fontWeight: 400,
-  lineHeight: '18px'
-}))
+  lineHeight: "18px",
+}));
 
 const Typography3 = styled(MuiTypography, {
-  shouldForwardProp: prop => prop !== 'active'
+  shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
-  fontSize: '16px',
+  fontSize: "16px",
   fontWeight: 500,
-  lineHeight: '18.72px',
-  color: active ? theme.palette.success.main : 'black'
-}))
+  lineHeight: "18.72px",
+  color: active ? theme.palette.success.main : "black",
+}));
 const ThresholdView = ({
   handleReset,
   stateSelectedMeasure,
   setSelectedMeasure,
   selectedVechile,
   setSelectedVechile,
-  setMode
+  setMode,
 }) => {
-  const [active, setActive] = useState('Full')
+  const [active, setActive] = useState("Full");
   const [modeRule, setModeRule] = useState("");
-  const [enableTab, setEnableTab] = useState(null)
+  const [enableTab, setEnableTab] = useState(null);
 
-
-
-
-
-  const getColor = active === 'Full' ? '#FC025F' : active === 'Empty' ? '#FFBC51' : active === 'Must' ? '#806CF8' : active === 'Offline' ? '#7E8299' : '#4784CC'
-  const getIcon = active === 'Full' ? fullSvg : active === 'Empty' ? emptySvg : active === 'Must' ? mustSvg : active === 'Offline' ? offlineSvg : offlineSvg
+  const getColor =
+    active === "Full"
+      ? "#FC025F"
+      : active === "Empty"
+      ? "#FFBC51"
+      : active === "Must"
+      ? "#806CF8"
+      : active === "Offline"
+      ? "#7E8299"
+      : "#4784CC";
+  const getIcon =
+    active === "Full"
+      ? fullSvg
+      : active === "Empty"
+      ? emptySvg
+      : active === "Must"
+      ? mustSvg
+      : active === "Offline"
+      ? offlineSvg
+      : offlineSvg;
   return (
-    <Box >
+    <Box>
       <Box
-        display={'flex'}
-        alignItems={'center'}
-        justifyContent={'space-between'}
-        pr={'15px'}
+        display={"flex"}
+        alignItems={"center"}
+        justifyContent={"space-between"}
+        pr={"15px"}
       >
-        <Box >
-
-        </Box>
-        <Box >
-          <Typography fontSize={'12px'}>
+        <Box></Box>
+        <Box>
+          <Typography fontSize={"12px"}>
             Last Updated : Monday 24 May 2023, 22:00
           </Typography>
         </Box>
       </Box>
 
-      <Box mt={'22px'}>
+      <Box mt={"22px"}>
         <Box
-          height={'58px'}
-          justifyContent={'center'}
-          display={'flex'}
-          alignItems={'center'}
+          height={"58px"}
+          justifyContent={"center"}
+          display={"flex"}
+          alignItems={"center"}
         >
-          <Box display={'flex'} alignItems={'center'} gap={'10px'} ml={'25px'}>
+          <Box display={"flex"} alignItems={"center"} gap={"10px"} ml={"25px"}>
             <Box
-              display={'flex'}
-              alignItems={'center'}
-              justifyContent={'center'}
-              width={'158px'}
+              display={"flex"}
+              alignItems={"center"}
+              justifyContent={"center"}
+              width={"158px"}
               bgcolor={getColor}
-              height={'100%'}
-              padding={'15px 29px'}
-              borderRadius={'12px'}
-              opacity={active === 'Pickup' ? 0 : 1}
-
+              height={"100%"}
+              padding={"15px 29px"}
+              borderRadius={"12px"}
+              opacity={active === "Pickup" ? 0 : 1}
             >
-              <Box
-                width={'111px'}>
+              <Box width={"111px"}>
                 <Typography
                   sx={{
-                    color: '#fff',
-                    fontWeight: '500',
-                    fontSize: '13px'
+                    color: "#fff",
+                    fontWeight: "500",
+                    fontSize: "13px",
                   }}
                 >
-                  {'Full'}
+                  {"Full"}
                 </Typography>
               </Box>
 
               <img
-                style={{ objectFit: 'cover', width: '22px', height: '100%', opacity: active === 'Pickup' ? 0 : 1 }}
+                style={{
+                  objectFit: "cover",
+                  width: "22px",
+                  height: "100%",
+                  opacity: active === "Pickup" ? 0 : 1,
+                }}
                 src={getIcon}
-                alt='full'
+                alt="full"
               />
             </Box>
-            <Box >
-
-              <CustomSlider />
+            <Box>
+              <CustomSlider customMaxValue={20} customMinValue={0} />
             </Box>
           </Box>
         </Box>
       </Box>
-      <Box p={'20px'}>
-
-
+      <Box p={"20px"}>
         <Box mt={"21px"}>
           <Divider />
           <Rule
@@ -118,8 +136,10 @@ const ThresholdView = ({
             setSelectedMeasure={setSelectedMeasure}
             selectedVechile={selectedVechile}
             setSelectedVechile={setSelectedVechile}
-            mode={modeRule} setMode={setModeRule}
-            enableTab={enableTab} setEnableTab={setEnableTab}
+            mode={modeRule}
+            setMode={setModeRule}
+            enableTab={enableTab}
+            setEnableTab={setEnableTab}
           />
         </Box>
       </Box>
@@ -127,23 +147,21 @@ const ThresholdView = ({
         display={"flex"}
         alignItems={"center"}
         justifyContent={"space-between"}
-        paddingBottom={'15px'}
-
+        paddingBottom={"15px"}
       >
-        <Button onClick={() => {
-          if (modeRule === "view" || modeRule === "add") {
-            if (enableTab !== null) {
-
-              setEnableTab(null)
+        <Button
+          onClick={() => {
+            if (modeRule === "view" || modeRule === "add") {
+              if (enableTab !== null) {
+                setEnableTab(null);
+              } else {
+                setMode("list");
+              }
             } else {
-              setMode('list')
-
+              setMode("list");
             }
-          } else {
-
-            setMode('list')
-          }
-        }}>
+          }}
+        >
           <Typography sx={{ color: "#000" }} fontWeight={500} fontSize={"15px"}>
             {"<"} Back
           </Typography>
@@ -164,8 +182,8 @@ const ThresholdView = ({
         </Button>
       </Box>
     </Box>
-  )
-}
+  );
+};
 
 export const TypeButton = ({
   active,
@@ -173,35 +191,35 @@ export const TypeButton = ({
   onClick,
   first = false,
   last = false,
-  getColor
+  getColor,
 }) => {
   return (
     <Box
       onClick={onClick}
-      border={active ? `1px solid ${getColor}` : '1px solid #00000024'}
-      boxShadow={active ? '0px 2px 8px 0px #00000080' : undefined}
+      border={active ? `1px solid ${getColor}` : "1px solid #00000024"}
+      boxShadow={active ? "0px 2px 8px 0px #00000080" : undefined}
       sx={{
         borderRadius: first
-          ? '12px 0px 0px 12px'
+          ? "12px 0px 0px 12px"
           : last
-            ? '0px 12px 12px 0px'
-            : undefined,
-        cursor: 'pointer'
+          ? "0px 12px 12px 0px"
+          : undefined,
+        cursor: "pointer",
       }}
-      padding={'19px 35px'}
+      padding={"19px 35px"}
       bgcolor={active ? getColor : undefined}
     >
       <Typography
         sx={{
-          color: active ? '#fff' : '#222222B2',
-          fontWeight: active ? '500' : '400',
-          fontSize: active ? '13px' : '14px'
+          color: active ? "#fff" : "#222222B2",
+          fontWeight: active ? "500" : "400",
+          fontSize: active ? "13px" : "14px",
         }}
       >
-        {title ?? 'Full'}
+        {title ?? "Full"}
       </Typography>
     </Box>
-  )
-}
+  );
+};
 
-export default ThresholdView
+export default ThresholdView;
