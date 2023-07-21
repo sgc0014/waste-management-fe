@@ -44,7 +44,8 @@ function When({
   setStateIsFlexible,
   stateIsDynamicDate,
   setStateIsDynamicDate,
-  enableEdit
+  enableEdit,
+  visited
 }) {
   const anchorRef = React.useRef(null);
   const { selectedCity, selectedZone, selectedLocation } = useSelector(

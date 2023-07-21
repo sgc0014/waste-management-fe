@@ -48,6 +48,7 @@ function Filter({
   setFavoriteMode,
   enableEdit,
   previewMode,
+  visited,
 }) {
   const dispatch = useDispatch();
   const {
@@ -174,6 +175,7 @@ function Filter({
               favoriteMode={favoriteMode}
               setFavoriteMode={setFavoriteMode}
               enableEdit={enableEdit}
+              visited={visited}
             />
             <Divider className={styles.divider} />
 
@@ -196,6 +198,7 @@ function Filter({
               favoriteMode={favoriteMode}
               setFavoriteMode={setFavoriteMode}
               enableEdit={enableEdit}
+              visited={visited}
             />
             <Divider className={styles.divider} />
 
@@ -223,6 +226,7 @@ function Filter({
               setFavoriteMode={setFavoriteMode}
               handleFilter={handleFilter}
               enableEdit={enableEdit}
+              visited={visited}
             />
             <Divider className={styles.divider} />
 
@@ -245,6 +249,7 @@ function Filter({
               favoriteMode={favoriteMode}
               setFavoriteMode={setFavoriteMode}
               enableEdit={enableEdit}
+              visited={visited}
             />
           </Box>
         </Fade>

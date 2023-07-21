@@ -76,6 +76,7 @@ function Where({
   selectedLocation,
   setSelectedLocation,
   enableEdit,
+  visited,
 }) {
   const anchorRef = React.useRef(null);
 
@@ -152,6 +153,7 @@ function Where({
               setActiveTab={setActiveTab}
               enableEdit={enableEdit}
               setExpand={setExpand}
+             
             />
             {/* <Box textAlign={'end'}>
                   <Button endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}>
