@@ -810,7 +810,7 @@ export const ManagedRoute = ({
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
-                  marginTop: "5rem",
+                  marginTop: "2rem",
                 }}
               >
                 <Button
