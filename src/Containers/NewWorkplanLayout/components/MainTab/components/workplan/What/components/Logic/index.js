@@ -23,6 +23,7 @@ import { ListItem } from "../ListItem";
 import { useDrop, useDrag } from "react-dnd";
 import SliderItem from "../SliderItem";
 import dotsSvg from "../../../../../../../../../assets/images/dots-vertical.svg";
+import closeSvg from "../../../../../../../../../assets/images/closeSvg.svg";
 import checkmarkSvg from "../../../../../../../../../assets/images/checkmark.svg";
 import mapMarkerSvg from "../../../../../../../../../assets/images/map-marker-path.svg";
 import refreshSvg from "../../../../../../../../../assets/images/refresh.svg";
@@ -846,11 +847,11 @@ export const ManagedRoute = ({
                 <Box
                   sx={{
                     borderRadius: "10px",
-                    backgroundColor: "#E9E9ED",
+                    backgroundColor: "#EFEAF8",
                     padding: "1rem",
                   }}
                 >
-                  <Box>
+                  <Box sx={{ marginBottom: "1rem", position: "relative" }}>
                     <Typography
                       sx={{
                         fontSize: "16px",
@@ -869,6 +870,16 @@ export const ManagedRoute = ({
                     >
                       Route Point
                     </Typography>
+                    <img
+                      src={closeSvg}
+                      alt="close"
+                      style={{
+                        position: "absolute",
+                        top: "1rem",
+                        right: "1rem",
+                        cursor: "pointer",
+                      }}
+                    />
                   </Box>
                   <Box
                     sx={{ display: "flex", alignItems: "center", gap: "10px" }}
@@ -919,6 +930,7 @@ export const ManagedRoute = ({
                       display: "flex",
                       justifyContent: "flex-end",
                       alignItems: "center",
+                      marginTop: "1.5rem",
                     }}
                   >
                     <Typography
@@ -927,22 +939,28 @@ export const ManagedRoute = ({
                         fontWeight: "500",
                         color: "#181C32",
                         lineHeight: "23.4px",
+                        margin: "0 1.2rem",
+                        fontSize: "15px",
+                        cursor: "pointer",
                       }}
                     >
                       Cancel
                     </Typography>
                     <Typography
                       sx={{
-                        textDecoration: "underline",
-                        fontWeight: "500",
+                        fontWeight: "400",
                         color: "#fff",
-                        lineHeight: "23.4px",
+                        lineHeight: "22.4px",
+                        fontSize: "15px",
                         backgroundColor: "#A1A5B7",
                         padding: "8px 16px 8px 22px",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
                         borderRadius: "40px",
+                        width: "95px",
+                        height: "31px",
+                        cursor: "pointer",
                       }}
                     >
                       Save
