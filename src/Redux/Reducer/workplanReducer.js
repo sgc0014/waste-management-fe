@@ -509,8 +509,7 @@ const workplanReducer = (state = initialState, action) => {
     case FETCH_WORKPLAN_PERFORMANCE_FAIL:
       return {
         ...state,
-        performanceData: [],
-        performanceContainerCount: 0
+        vehicleData:[]
       }
     case FETCH_WORKPLAN_VEHICLE_DATA_SUCCESS:
       return {
