@@ -77,6 +77,7 @@ export default function CustomSlider({
 
   React.useEffect(() => {
     setValue([minValue, maxValue]);
+
   }, [minValue, maxValue]);
   return (
     <Box display={"flex"} gap={"15px"} alignItems={"center"}>
@@ -127,7 +128,7 @@ export default function CustomSlider({
           min={0}
           max={100}
           size="small"
-          isMax={maxValue === finaltMax}
+          isMax={value === finaltMax}
         />
       </Box>
       <Box display={"inline-flex"} alignItems={"center"}>
@@ -172,6 +173,8 @@ export default function CustomSlider({
           sx={{ cursor: "pointer" }}
           onClick={() => {
             setValue([0, 0]);
+            setMinValue(0);
+            setMaxValue(0);
           }}
         />
       </Box>
