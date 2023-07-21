@@ -54,13 +54,15 @@ function MainTab({
   handleFilter,
   setExpand,
   enableEdit,
-  previewMode
+  previewMode,
 }) {
+
   const [openFavModal, setOpenFavModal] = React.useState(false);
 
   const dispatch = useDispatch();
   const router = useLocation();
   const { selectedWorkplan } = useSelector((state) => state.workplanReducer);
+
 
   const handleFavorite = () => {
     setOpenFavModal(true);
@@ -107,7 +109,14 @@ function MainTab({
 
   return (
     <Box display={"flex"} flexDirection={"column"} gridGap={"26px"}>
-      <Box display={"flex"} justifyContent={"start"} gridGap={"32px"} width={'100%'} color={'#000'} pl={'28px'}>
+      <Box
+        display={"flex"}
+        justifyContent={"start"}
+        gridGap={"32px"}
+        width={"100%"}
+        color={"#000"}
+        pl={"28px"}
+      >
         <Tabs
           value={tabValue}
           onChange={(e, value) => {
@@ -121,7 +130,16 @@ function MainTab({
           TabIndicatorProps={{ style: { backgroundColor: "#000" } }}
         >
           <Tab
-            label={selectedWorkplan ? selectedWorkplan?.name : <Typography sx={{ fontWeight: '400' }} fontSize={'16px'}> CREATE WORKPLAN</Typography>}
+            label={
+              selectedWorkplan ? (
+                selectedWorkplan?.name
+              ) : (
+                <Typography sx={{ fontWeight: "400" }} fontSize={"16px"}>
+                  {" "}
+                  CREATE WORKPLAN
+                </Typography>
+              )
+            }
             color="black"
           />
         </Tabs>
@@ -146,6 +164,7 @@ function MainTab({
             setActiveTab={setActiveTab}
             handleFilter={handleFilter}
             expand={expand}
+            setExpand={setExpand}
             toggleExpand={toggleExpand}
             stateSelectedCity={stateSelectedCity}
             setSelectedCity={setSelectedCity}
@@ -173,11 +192,10 @@ function MainTab({
             setFavoriteMode={setFavoriteMode}
             enableEdit={enableEdit}
             previewMode={previewMode}
-
           />
         </Box>
       </div>
-    </Box >
+    </Box>
   );
 }
 

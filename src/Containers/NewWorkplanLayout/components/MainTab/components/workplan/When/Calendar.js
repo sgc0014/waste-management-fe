@@ -592,8 +592,9 @@ function Calendar({
                 sx={{
                   display: "flex",
                   alignItems: "center",
-                  justifyContent: "space-between",
+                  justifyContent:previewMode ? "center" : "space-between",
                   width: "100%",
+            
                 }}
               >
                 {!previewMode && (

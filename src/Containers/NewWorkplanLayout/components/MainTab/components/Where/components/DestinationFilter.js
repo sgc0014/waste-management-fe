@@ -10,6 +10,7 @@ import FlagOutlinedIcon from "@mui/icons-material/FlagOutlined";
 import DoneIcon from "@mui/icons-material/Done";
 import FmdGoodIcon from "@mui/icons-material/FmdGood";
 import SearchIcon from "@mui/icons-material/Search";
+import { Tooltip } from "@mui/material";
 import {
   Button,
   Grid,
@@ -46,6 +47,10 @@ import { translate } from "../../../../../../../helpers/common";
 import { AccessTime } from "@mui/icons-material";
 import { toast } from "react-toastify";
 import { ContainedButton } from "@/Components/Buttons";
+import {
+  setNewWorkplanAllFilter,
+  setWhere,
+} from "@/Redux/Action/newWorkplanAction";
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -109,15 +114,29 @@ function DestinationFilter({
   selectedLocation,
   setSelectedLocation,
   setActiveTab,
+  setExpand,
   enableEdit,
 }) {
   console.log("selectedCity", selectedCity);
-
+  const dispatch = useDispatch();
   const [searchCity, setSearchCity] = useState("");
   const [searchZone, setSearchZone] = useState("");
   const [searchVechile, setSearchVechile] = useState("");
   const { previewMode } = useSelector((state) => state.workplanReducer);
 
+  const [prevSelectedCity, setPrevSelectedCity] = useState(selectedCity || []);
+  const [prevSelectedLocation, setPrevSelectedLocation] = useState(
+    selectedLocation || []
+  );
+  const [prevSelectedZone, setPrevSelectedZone] = useState(selectedZone || []);
+
+  const hasChange = () => {
+    return (
+      selectedCity.join(",") !== prevSelectedCity.join(",") ||
+      selectedLocation.join(",") !== prevSelectedLocation.join(",") ||
+      selectedZone.join(",") !== prevSelectedZone.join(",")
+    );
+  };
   const { destinations, zones, locations, favoriteList } = useSelector(
     (state) => state.filterReducer
   );
@@ -160,6 +179,7 @@ function DestinationFilter({
       setFavoriteMode(true);
     }
   }, [favoriteList]);
+  console.log("has", hasChange());
 
   return (
     <>
@@ -263,20 +283,36 @@ function DestinationFilter({
           </Fragment>
         )}
       </Grid>
-      {!previewMode && (
-        <ContainedButton
-          disabled={
-            (selectedCity && selectedCity.length > 0) ||
-            (selectedLocation && selectedLocation.length > 0) ||
-            (selectedZone && selectedZone.length > 0)
+
+      <ContainedButton
+        disabled={
+          previewMode
+            ? hasChange()
               ? false
               : true
+            : (selectedCity && selectedCity.length > 0) ||
+              (selectedLocation && selectedLocation.length > 0) ||
+              (selectedZone && selectedZone.length > 0)
+            ? false
+            : true
+        }
+        onClick={() => {
+          if (previewMode) {
+            dispatch(
+              setNewWorkplanAllFilter({
+                selectedCity: selectedCity,
+                selectedZone: selectedZone,
+                selectedLocation: selectedLocation,
+              })
+            );
+            setExpand(false);
+          } else {
+            setActiveTab("when");
           }
-          setActiveTab={() => setActiveTab("when")}
-        >
-          Next Step
-        </ContainedButton>
-      )}
+        }}
+      >
+        {previewMode ? "Save Edits" : "Next Step"}
+      </ContainedButton>
     </>
   );
 }
@@ -749,21 +785,24 @@ const CitySection = ({
         </Grid>
       </Box>
       <Box>
-        <Typography5
-          sx={{
-            color: "#717171",
-            fontSize: "14px",
-            margin: "1rem 0",
-            padding: "15px 0 14px",
-            fontFamily: "Poppins",
-            fontStyle: "normal",
-            fontWeight: "400",
-            lineHeight: "normal",
-          }}
-        >
-          {selectedCity?.length} {translate("City selected")} :{" "}
-          {selectedCity?.join(",")}
-        </Typography5>
+        <Tooltip title={selectedCity?.join(",")}>
+          <Typography5
+            sx={{
+              color: "#717171",
+              fontSize: "14px",
+              margin: "1rem 0",
+              padding: "15px 0 14px",
+              fontFamily: "Poppins",
+              fontStyle: "normal",
+              fontWeight: "400",
+              lineHeight: "normal",
+            }}
+          >
+            {selectedCity?.length} {translate("City selected")} :{" "}
+            {selectedCity?.slice(0, 2).join(",")}
+            {selectedCity?.length > 2 && "..."}
+          </Typography5>
+        </Tooltip>
       </Box>
     </Fragment>
   );
@@ -898,21 +937,24 @@ const ZoneSection = ({
         </Box>
       </Box>
       <Box>
-        <Typography5
-          sx={{
-            color: "#717171",
-            fontSize: "14px",
-            margin: "1rem 0",
-            padding: "15px 0 14px",
-            fontFamily: "Poppins",
-            fontStyle: "normal",
-            fontWeight: "400",
-            lineHeight: "normal",
-          }}
-        >
-          {selectedZone?.length} {translate("Zone selected")} :{" "}
-          {selectedZone?.join(",")}
-        </Typography5>
+        <Tooltip title={selectedZone?.join(",")}>
+          <Typography5
+            sx={{
+              color: "#717171",
+              fontSize: "14px",
+              margin: "1rem 0",
+              padding: "15px 0 14px",
+              fontFamily: "Poppins",
+              fontStyle: "normal",
+              fontWeight: "400",
+              lineHeight: "normal",
+            }}
+          >
+            {selectedZone?.length} {translate("Zone selected")} :{" "}
+            {selectedZone?.slice(0, 2).join(",")}
+            {selectedZone?.length > 2 && "..."}
+          </Typography5>
+        </Tooltip>
       </Box>
     </Fragment>
   );
@@ -1055,21 +1097,24 @@ const VehicleSection = ({
           ))}
       </Box>
       <Box>
-        <Typography5
-          sx={{
-            color: "#717171",
-            fontSize: "14px",
-            margin: "1rem 0",
-            padding: "15px 0 14px",
-            fontFamily: "Poppins",
-            fontStyle: "normal",
-            fontWeight: "400",
-            lineHeight: "normal",
-          }}
-        >
-          {selectedVechile.length} {translate("Location selected")} :{" "}
-          {selectedVechile?.join(",")}
-        </Typography5>
+        <Tooltip title={selectedVechile?.join(",")}>
+          <Typography5
+            sx={{
+              color: "#717171",
+              fontSize: "14px",
+              margin: "1rem 0",
+              padding: "15px 0 14px",
+              fontFamily: "Poppins",
+              fontStyle: "normal",
+              fontWeight: "400",
+              lineHeight: "normal",
+            }}
+          >
+            {selectedVechile?.length} {translate("Vechile selected")} :{" "}
+            {selectedVechile?.slice(0, 2).join(",")}
+            {selectedVechile?.length > 2 && "..."}
+          </Typography5>
+        </Tooltip>
       </Box>
     </Fragment>
   );

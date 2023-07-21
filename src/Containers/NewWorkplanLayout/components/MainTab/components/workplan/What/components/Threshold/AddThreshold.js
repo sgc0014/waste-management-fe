@@ -94,22 +94,22 @@ const ThresholdAdd = ({
     active === "Full"
       ? "#FC025F"
       : active === "Empty"
-        ? "#FFBC51"
-        : active === "Must"
-          ? "#806CF8"
-          : active === "Offline"
-            ? "#7E8299"
-            : "#4784CC";
+      ? "#FFBC51"
+      : active === "Must"
+      ? "#806CF8"
+      : active === "Offline"
+      ? "#7E8299"
+      : "#4784CC";
   const getIcon =
     active === "Full"
       ? fullSvg
       : active === "Empty"
-        ? emptySvg
-        : active === "Must"
-          ? mustSvg
-          : active === "Offline"
-            ? offlineSvg
-            : sinceLastPickupSvg;
+      ? emptySvg
+      : active === "Must"
+      ? mustSvg
+      : active === "Offline"
+      ? offlineSvg
+      : sinceLastPickupSvg;
 
   const [thresholdName, setThresholdName] = useState("");
   const [repeat, setRepeat] = useState("daily");
@@ -117,9 +117,7 @@ const ThresholdAdd = ({
 
   const [modeRule, setModeRule] = useState("");
 
-  const [enableTab, setEnableTab] = useState(null)
-
-
+  const [enableTab, setEnableTab] = useState(null);
 
   const handleNameChange = () => {
     if (thresholdName) {
@@ -205,7 +203,7 @@ const ThresholdAdd = ({
           justifyContent={"start"}
           display={"flex"}
           alignItems={"center"}
-          pl={'10px'}
+          pl={"10px"}
         >
           <Box>
             <TypeButton
@@ -277,7 +275,7 @@ const ThresholdAdd = ({
           }
         </Box>
       </Box>
-      <Box p={"20px 0 20px 15px"} >
+      <Box p={"20px 0 20px 15px"}>
         {active === "Pickup" ? (
           <>
             <Box mt={"14px"}>
@@ -298,7 +296,9 @@ const ThresholdAdd = ({
             >
               <Box display={"flex"} gap={"5px"}>
                 <Chip
-                  onClick={() => { setRepeat('daily') }}
+                  onClick={() => {
+                    setRepeat("daily");
+                  }}
                   sx={{
                     opacity: repeat === "daily" ? "1" : "0.2",
                     border: "1px solid #181C32",
@@ -307,7 +307,9 @@ const ThresholdAdd = ({
                   label={<Typography1> {translate("Day")}</Typography1>}
                 />
                 <Chip
-                  onClick={() => { setRepeat('weekly') }}
+                  onClick={() => {
+                    setRepeat("weekly");
+                  }}
                   sx={{
                     opacity: repeat === "weekly" ? "1" : "0.2",
                     border: "1px solid #181C32",
@@ -316,8 +318,9 @@ const ThresholdAdd = ({
                   label={<Typography1> {translate("Week")}</Typography1>}
                 />
                 <Chip
-                  onClick={() => { setRepeat('monthly') }}
-
+                  onClick={() => {
+                    setRepeat("monthly");
+                  }}
                   sx={{
                     opacity: repeat === "monthly" ? "1" : "0.2",
                     border: "1px solid #181C32",
@@ -346,55 +349,56 @@ const ThresholdAdd = ({
                   {repeat === "daily"
                     ? translate("Days")
                     : repeat === "weekly"
-                      ? translate("Weeks")
-                      : translate("Months")}
+                    ? translate("Weeks")
+                    : translate("Months")}
                 </Typography4>
               </Box>
             </Box>
           </>
-        )
-          :
-          active === "Must" ? (
-            <>
-              <Box mt={"14px"}>
-                <Typography fontSize={"12px"} sx={{ color: "#222222" }}>
-                  Set a rule with container that is Must be Collected
-                </Typography>
+        ) : active === "Must" ? (
+          <>
+            <Box mt={"14px"}>
+              <Typography fontSize={"12px"} sx={{ color: "#222222" }}>
+                Set a rule with container that is Must be Collected
+              </Typography>
+            </Box>
+            <Box
+              mt={"21px"}
+              display={"flex"}
+              gap={"20px"}
+              alignItems={"center"}
+            >
+              <Done sx={{ fill: "#7239EA", width: "28px", height: "25px" }} />
+              <Typography
+                fontSize={"13px"}
+                fontWeight={500}
+                sx={{ color: "#181C32" }}
+              >
+                Must Collected <br /> Container
+              </Typography>
+            </Box>
+          </>
+        ) : (
+          <>
+            <Box mt={"14px"}>
+              <Typography fontSize={"12px"} sx={{ color: "#222222" }}>
+                Set a rule with container that is {active}
+              </Typography>
+            </Box>
+            <Box mt={"21px"}>
+              <Typography
+                fontSize={"13px"}
+                fontWeight={500}
+                sx={{ color: "#181C32" }}
+              >
+                Set {active} Range (%)
+              </Typography>
+              <Box mt={"22px"}>
+                <CustomSlider customMinValue={0} customMaxValue={20} />
               </Box>
-              <Box mt={"21px"} display={'flex'} gap={'20px'} alignItems={'center'} >
-                <Done sx={{ fill: '#7239EA', width: '28px', height: '25px' }} />
-                <Typography
-                  fontSize={"13px"}
-                  fontWeight={500}
-                  sx={{ color: "#181C32" }}
-                >
-                  Must Collected <br /> Container
-                </Typography>
-
-              </Box>
-            </>
-          )
-            : (
-              <>
-                <Box mt={"14px"}>
-                  <Typography fontSize={"12px"} sx={{ color: "#222222" }}>
-                    Set a rule with container that is {active}
-                  </Typography>
-                </Box>
-                <Box mt={"21px"}>
-                  <Typography
-                    fontSize={"13px"}
-                    fontWeight={500}
-                    sx={{ color: "#181C32" }}
-                  >
-                    Set {active} Range (%)
-                  </Typography>
-                  <Box mt={"22px"}>
-                    <CustomSlider />
-                  </Box>
-                </Box>
-              </>
-            )}
+            </Box>
+          </>
+        )}
 
         <Box mt={"21px"}>
           <Divider />
@@ -404,9 +408,10 @@ const ThresholdAdd = ({
             setSelectedMeasure={setSelectedMeasure}
             selectedVechile={selectedVechile}
             setSelectedVechile={setSelectedVechile}
-            mode={modeRule} setMode={setModeRule}
-            enableTab={enableTab} setEnableTab={setEnableTab}
-
+            mode={modeRule}
+            setMode={setModeRule}
+            enableTab={enableTab}
+            setEnableTab={setEnableTab}
           />
         </Box>
       </Box>
@@ -418,18 +423,15 @@ const ThresholdAdd = ({
       >
         <BackButton
           onClick={() => {
-            console.log('modeRule', modeRule, 'enableTab', enableTab)
+            console.log("modeRule", modeRule, "enableTab", enableTab);
             if (modeRule === "view" || modeRule === "add") {
               if (enableTab !== null) {
-
-                setEnableTab(null)
+                setEnableTab(null);
               } else {
-                setMode('list')
-
+                setMode("list");
               }
             } else {
-
-              setMode('list')
+              setMode("list");
             }
           }}
         />
@@ -468,18 +470,18 @@ export const TypeButton = ({
         borderRadius: first
           ? "12px 0px 0px 12px"
           : last
-            ? "0px 12px 12px 0px"
-            : undefined,
+          ? "0px 12px 12px 0px"
+          : undefined,
         cursor: "pointer",
       }}
       bgcolor={active ? getColor : undefined}
-      width={'111px'}
-      height={'58px'}
-      display={'flex'}
-      justifyContent={'center'}
-      alignItems={'center'}
-      p={'11px'}
-      textAlign={'center'}
+      width={"111px"}
+      height={"58px"}
+      display={"flex"}
+      justifyContent={"center"}
+      alignItems={"center"}
+      p={"11px"}
+      textAlign={"center"}
     >
       <Typography
         sx={{

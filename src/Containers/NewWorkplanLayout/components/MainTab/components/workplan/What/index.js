@@ -9,6 +9,7 @@ import {
   StyledTab,
   StyledTabs,
 } from "../../../../../../../Components/CustomTabs";
+import { BackButton } from "@/Components/Buttons";
 import { setAllFilter } from "../../../../../../../Redux/Action/mapAction";
 import { setWorkplanAllFilter } from "../../../../../../../Redux/Action/workplanAction";
 import styles from "../../../../../layout.module.css";
@@ -62,6 +63,7 @@ function What({
     showWorkplanRoute,
     selectedWorkplan,
     thresholdTab: value,
+    previewMode,
   } = useSelector((state) => state.workplanReducer);
   const anchorRef = React.useRef(null);
 
@@ -297,6 +299,12 @@ function What({
                 />
               )}
             </Box>
+          </Box>
+
+          <Box sx={{ margin: "1rem 1rem 2rem 1rem " }}>
+            {!previewMode && (
+              <BackButton onClick={() => setActiveTab("when")} />
+            )}
           </Box>
         </Box>
       </Wrapper>
