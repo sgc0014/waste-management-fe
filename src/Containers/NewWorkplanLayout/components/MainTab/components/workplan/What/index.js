@@ -301,11 +301,7 @@ function What({
             </Box>
           </Box>
 
-          <Box sx={{ margin: "1rem 1rem 2rem 1rem " }}>
-            {!previewMode && (
-              <BackButton onClick={() => setActiveTab("when")} />
-            )}
-          </Box>
+    
         </Box>
       </Wrapper>
     </div>

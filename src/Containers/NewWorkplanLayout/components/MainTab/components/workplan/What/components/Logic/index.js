@@ -113,10 +113,7 @@ const Logic = ({
   ];
 
   return (
-    <Box
-      height={parentSelected.includes("Limitation") ? "auto" : "100%"}
-      pr={"12px"}
-    >
+    <Box height={"100%"} pr={"12px"} sx={{ position: "relative" }}>
       <Box pb={"50px"} display={"flex"} flexDirection={"column"}>
         {enableTab === null && (
           <ListItem
@@ -209,11 +206,14 @@ const Logic = ({
       {!enableTab && parentSelected.length !== 0 ? (
         <Box
           sx={{
+            position: "absolute",
+            bottom: "2.3rem",
+
             justifySelf: "flex-end",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            paddingBottom: "16px",
+            width: "calc(100% - 1rem)",
           }}
           pt={"50px"}
         >
@@ -239,15 +239,23 @@ const Logic = ({
           sx={{
             display: "flex",
             alignItems: "center",
-            justifyContent: "end",
-            paddingBottom: "16px",
+            justifyContent: "flex-start",
+
+            position: "absolute",
+            bottom: "2.3rem",
+
+            justifySelf: "flex-start",
+
+            width: "calc(100% - 1rem)",
           }}
           pt={"50px"}
-          width={"100%"}
         >
           {enableTab ? (
             enableTab === "Limitation" ? (
-              <BackButton onClick={() => setEnableTab(null)}>
+              <BackButton
+                onClick={() => setEnableTab(null)}
+                sx={{ marginRight: "auto" }}
+              >
                 {"Back"}
               </BackButton>
             ) : (
@@ -365,14 +373,14 @@ export const Priority = ({
     {
       name: "Above %",
       id: "above",
-      customMinValue:0,
-      customMaxValue:70
+      customMinValue: 0,
+      customMaxValue: 70,
     },
     {
       name: "Above KG/Ton",
       id: "kg",
-      customMinValue:0,
-      customMaxValue:600
+      customMinValue: 0,
+      customMaxValue: 600,
     },
   ];
 

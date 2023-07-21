@@ -40,7 +40,7 @@ function Target({ setActiveTab }) {
       range: "0-80",
       id: "Containers",
       customMinValue: 0,
-      customMaxValue: 80,
+      customMaxValue: 100,
     },
     {
       name: "Collected Weight(Tn)",

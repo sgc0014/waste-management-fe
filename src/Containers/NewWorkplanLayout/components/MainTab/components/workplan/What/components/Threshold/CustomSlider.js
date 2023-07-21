@@ -66,7 +66,7 @@ export default function CustomSlider({
   const finalMin = customMinValue ? customMinValue : 0;
   const finaltMax = customMaxValue ? customMaxValue : 100;
   const [minValue, setMinValue] = React.useState(finalMin);
-  const [maxValue, setMaxValue] = React.useState(finaltMax);
+  const [maxValue, setMaxValue] = React.useState(finaltMax - 10);
   const [value, setValue] = React.useState([minValue, maxValue]);
 
   const handleChange = (event, newValue) => {
@@ -77,7 +77,6 @@ export default function CustomSlider({
 
   React.useEffect(() => {
     setValue([minValue, maxValue]);
-
   }, [minValue, maxValue]);
   return (
     <Box display={"flex"} gap={"15px"} alignItems={"center"}>
@@ -125,8 +124,8 @@ export default function CustomSlider({
           onChange={handleChange}
           valueLabelDisplay="auto"
           getAriaValueText={valuetext}
-          min={0}
-          max={100}
+          min={finalMin}
+          max={finaltMax}
           size="small"
           isMax={value === finaltMax}
         />

@@ -592,15 +592,10 @@ function Calendar({
                 sx={{
                   display: "flex",
                   alignItems: "center",
-                  justifyContent:previewMode ? "center" : "space-between",
+                  justifyContent: "center",
                   width: "100%",
-            
                 }}
               >
-                {!previewMode && (
-                  <BackButton onClick={() => setActiveTab("where")} />
-                )}
-
                 <Box display={"flex"} alignItems={"center"} gap={"5px"}>
                   <Typography4> {translate("Repeat every")}</Typography4>
                   <Select
@@ -625,11 +620,6 @@ function Calendar({
                       : translate("Months")}
                   </Typography4>
                 </Box>
-                {!previewMode && (
-                  <ContainedButton setActiveTab={() => setActiveTab("what")}>
-                    Next Step
-                  </ContainedButton>
-                )}
               </Box>
             </Box>
             {repeat === "monthly" ? (
@@ -865,6 +855,21 @@ function Calendar({
       ) : (
         <Box></Box>
       )}
+
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        {!previewMode && <BackButton onClick={() => setActiveTab("where")} />}{" "}
+        {!previewMode && (
+          <ContainedButton setActiveTab={() => setActiveTab("what")}>
+            Next Step
+          </ContainedButton>
+        )}
+      </Box>
     </Box>
   );
 }

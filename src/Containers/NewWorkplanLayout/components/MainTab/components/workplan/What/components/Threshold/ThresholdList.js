@@ -1,5 +1,3 @@
-
-
 import {
   ClickAwayListener,
   Divider,
@@ -14,12 +12,13 @@ import Fade from "@mui/material/Fade";
 import ResetButton from "../../../../ResetButton";
 import { Add, Remove } from "@mui/icons-material";
 import dotsSvg from "../../../../../../../../../assets/images/dots-vertical.svg";
-import React from 'react'
+import React from "react";
 import refreshSvg from "../../../../../../../../../assets/images/refresh.svg";
 import pencilSvg from "../../../../../../../../../assets/images/pencil-outline.svg";
 import deleteSvg from "../../../../../../../../../assets/images/delete-outline.svg";
 import eyeOutlineSvg from "../../../../../../../../../assets/images/eye-outline.svg";
-
+import { BackButton } from "@/Components/Buttons";
+import { useSelector } from "react-redux";
 const StyledBox = styled((props) => {
   const { ...other } = props;
   return <Box {...other} />;
@@ -38,9 +37,10 @@ const Typography3 = styled(MuiTypography, {
   lineHeight: "18.72px",
   color: active ? theme.palette.success.main : "black",
 }));
-const ThresholdList = ({ handleReset, setMode }) => {
+const ThresholdList = ({ handleReset, setMode, setActiveTab }) => {
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const { previewMode } = useSelector((state) => state.workplanReducer);
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -53,7 +53,7 @@ const ThresholdList = ({ handleReset, setMode }) => {
     setOpen(false);
   };
   return (
-    <Box className={"test"}>
+    <Box className={"test"} sx={{ position: "relative", height: "100%" }}>
       <Box mt={"20px"}>
         <Divider />
         <Box
@@ -79,7 +79,7 @@ const ThresholdList = ({ handleReset, setMode }) => {
             justifyContent={"space-between"}
             p={"16px 0"}
             borderBottom={"1px solid #E2E2E2"}
-          onClick={() => setMode("view")}
+            onClick={() => setMode("view")}
           >
             <ClickAwayListener onClickAway={handleClose}>
               <Box display={"flex"} alignItems={"center"} gap={"5px"}>
@@ -96,7 +96,7 @@ const ThresholdList = ({ handleReset, setMode }) => {
             </ClickAwayListener>
             <Box display={"flex"} gap={"4px"}>
               <IconButton
-                onClick={() => { }}
+                onClick={() => {}}
                 sx={{
                   border: "1px solid #5E5E5E",
                   width: "32px",
@@ -106,7 +106,7 @@ const ThresholdList = ({ handleReset, setMode }) => {
                 <Add />
               </IconButton>
               <IconButton
-                onClick={() => { }}
+                onClick={() => {}}
                 sx={{
                   border: "1px solid #5E5E5E",
                   width: "32px",
@@ -152,29 +152,31 @@ const ThresholdList = ({ handleReset, setMode }) => {
               <StyledBox>
                 {" "}
                 <img src={refreshSvg} alt="icon" />{" "}
-                <Typography fontSize={'14px'}>Duplicate</Typography>
+                <Typography fontSize={"14px"}>Duplicate</Typography>
               </StyledBox>
               <StyledBox>
                 {" "}
                 <img src={eyeOutlineSvg} alt="icon" />{" "}
-                <Typography fontSize={'14px'}>View</Typography>
+                <Typography fontSize={"14px"}>View</Typography>
               </StyledBox>
               <StyledBox>
                 {" "}
                 <img src={pencilSvg} alt="icon" />{" "}
-                <Typography fontSize={'14px'}>Edit</Typography>
+                <Typography fontSize={"14px"}>Edit</Typography>
               </StyledBox>
               <StyledBox>
                 {" "}
                 <img src={deleteSvg} alt="icon" />{" "}
-                <Typography fontSize={'14px'}>Delete</Typography>
+                <Typography fontSize={"14px"}>Delete</Typography>
               </StyledBox>
             </Box>
           </Fade>
         )}
       </Popper>
 
-      {/* <ResetButton handleReset={handleReset} /> */}
+      <Box sx={{ position: "absolute", bottom: "2.6rem", left: "1rem" }}>
+        {!previewMode && <BackButton onClick={() => setActiveTab("when")} />}
+      </Box>
     </Box>
   );
 };
