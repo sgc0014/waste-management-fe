@@ -29,6 +29,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { AdapterMoment } from "@/Components/DatePickers/AdapterMoment";
 import {
   compareWorkplan,
+  fetchWorkplanDetails,
   onGetDetailedWorkplan,
   onGetSummaryWorkplan,
   onSaveNote,
@@ -266,7 +267,21 @@ function WorkpanReportList({ setWorkplanMode }) {
             </TableHead>
             <TableBody>
               {workplanList && workplanList.map(workplan => (
-                <TableRow hover role="checkbox" tabIndex={-1}>
+                <TableRow hover
+                  onClick={() => {
+                    dispatch(
+                      setWorkplanAllFilter(
+                        {
+                          selectedWorkplan: workplan,
+                        },
+                        []
+                      )
+                    );
+                    dispatch(
+                      fetchWorkplanDetails()
+                    )
+                  }}
+                  role="checkbox" tabIndex={-1}>
                   <TableCell>
                     <StyledTypo1> {workplan?.name}</StyledTypo1>
                   </TableCell>
