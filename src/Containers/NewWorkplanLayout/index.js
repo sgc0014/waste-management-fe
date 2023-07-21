@@ -194,22 +194,19 @@ const LayoutContainer = ({ children }) => {
 
   useEffect(() => {
     if (activeTab === "where") {
-      setVisited(["where"]);
+      setVisited([...new Set([...visited, "where"])]);
     } else if (activeTab === "when" && visited.includes("where")) {
-      setVisited(["where", "when"]);
-    } else if (activeTab === "what" && visited.includes("where", "when")) {
-      setVisited(["where", "when", "what"]);
-    } else if (
-      activeTab === "whom" &&
-      visited.includes("where", "when", "what", "whom")
-    ) {
-      setVisited(["where", "when", "what", "whom"]);
+      setVisited([...new Set([...visited, "when"])]);
+    } else if (activeTab === "what" && visited.includes("where") && visited.includes("when")) {
+      setVisited([...new Set([...visited, "what"])]);
+    } else if (activeTab === "whom" && visited.includes("where") && visited.includes("when") && visited.includes("what")) {
+      setVisited([...new Set([...visited, "whom"])]);
     } else {
-      setVisited([]); 
+      setVisited([]);
     }
   }, [activeTab]);
 
-  console.log("eee", enableEdit);
+  console.log("eee", visited);
   return (
     <Box id="maintab">
       {(loading || mapLoading || vssLoading) && <Loader />}

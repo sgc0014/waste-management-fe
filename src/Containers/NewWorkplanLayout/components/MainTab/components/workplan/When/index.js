@@ -52,6 +52,7 @@ function When({
     (state) => state.workplanReducer
   );
 
+  console.log("ss", selectedCity, selectedZone, selectedLocation);
   return (
     <div ref={anchorRef}>
       <Box>
@@ -61,12 +62,8 @@ function When({
               toggleExpand();
 
               setTimeout(() => {
-                (selectedCity && selectedCity.length > 0) ||
-                (selectedLocation && selectedLocation.length > 0) ||
-                (selectedZone && selectedZone.length > 0)
-                  ? visited
-                    ? setActiveTab("when")
-                    : setActiveTab("where")
+                visited && visited.length > 0 && visited?.includes("when")
+                  ? setActiveTab("when")
                   : setActiveTab("where");
               }, 200);
             }}
@@ -79,12 +76,8 @@ function When({
         ) : (
           <Box
             onClick={() => {
-              (selectedCity && selectedCity.length > 0) ||
-              (selectedLocation && selectedLocation.length > 0) ||
-              (selectedZone && selectedZone.length > 0)
-                ? visited
-                  ? setActiveTab("when")
-                  : setActiveTab("where")
+              visited && visited.length > 0 && visited?.includes("when")
+                ? setActiveTab("when")
                 : setActiveTab("where");
             }}
             position={"relative"}

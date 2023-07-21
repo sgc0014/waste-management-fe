@@ -56,6 +56,7 @@ function Whom({
   setActiveTab,
   handleReset,
   enableEdit,
+  visited,
 }) {
   const { thresholdTab } = useSelector((state) => state.workplanReducer);
   const anchorRef = React.useRef(null);
@@ -121,9 +122,7 @@ function Whom({
               toggleExpand();
 
               setTimeout(() => {
-                (selectedCity && selectedCity.length > 0) ||
-                (selectedLocation && selectedLocation.length > 0) ||
-                (selectedZone && selectedZone.length > 0)
+                visited && visited?.length > 0 && visited?.includes("whom")
                   ? setActiveTab("whom")
                   : setActiveTab("where");
               }, 200);
@@ -154,11 +153,9 @@ function Whom({
         ) : (
           <Box
             onClick={() => {
-              (selectedCity && selectedCity.length > 0) ||
-              (selectedLocation && selectedLocation.length > 0) ||
-              (selectedZone && selectedZone.length > 0)
-                ? setActiveTab("whom")
-                : setActiveTab("where");
+              visited && visited?.length > 0 && visited?.includes("whom")
+              ? setActiveTab("whom")
+              : setActiveTab("where");
             }}
             position={"relative"}
             className={clsx(styles.normalBox2, {
