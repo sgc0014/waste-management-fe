@@ -2,6 +2,7 @@ import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import {
   Button,
+  Divider,
   IconButton,
   Typography as MuiTypography,
   styled,
@@ -43,7 +44,8 @@ const CollapseList = ({
   setAddRoute,
   addRoute,
   children,
-  noOverflow = false
+  noOverflow = false,
+  setAddRouteStatus,
 }) => {
   const [search, setSearch] = useState("");
   return (
@@ -80,7 +82,10 @@ const CollapseList = ({
                 bgcolor={"#FBFAFA"}
                 border={"1px solid #DDDDDD"}
                 borderRadius={"40px"}
-                onClick={() => setAddRoute("add")}
+                onClick={() => {
+                  setAddRoute("add");
+                  setAddRouteStatus("choose");
+                }}
               >
                 <MuiTypography>{"+"} Set New Managed Route</MuiTypography>
               </Box>
@@ -88,7 +93,7 @@ const CollapseList = ({
               ""
             )}
           </Box>
-
+          <Divider />
           <Box
             display={"flex"}
             flexDirection={"column"}

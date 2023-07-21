@@ -45,13 +45,14 @@ function When({
   stateIsDynamicDate,
   setStateIsDynamicDate,
   enableEdit,
-  visited
+  visited,
 }) {
   const anchorRef = React.useRef(null);
   const { selectedCity, selectedZone, selectedLocation } = useSelector(
     (state) => state.workplanReducer
   );
 
+  console.log("ss", selectedCity, selectedZone, selectedLocation);
   return (
     <div ref={anchorRef}>
       <Box>
@@ -61,9 +62,7 @@ function When({
               toggleExpand();
 
               setTimeout(() => {
-                (selectedCity && selectedCity.length > 0) ||
-                (selectedLocation && selectedLocation.length > 0) ||
-                (selectedZone && selectedZone.length > 0)
+                visited && visited.length > 0 && visited?.includes("when")
                   ? setActiveTab("when")
                   : setActiveTab("where");
               }, 200);
@@ -77,9 +76,7 @@ function When({
         ) : (
           <Box
             onClick={() => {
-              (selectedCity && selectedCity.length > 0) ||
-              (selectedLocation && selectedLocation.length > 0) ||
-              (selectedZone && selectedZone.length > 0)
+              visited && visited.length > 0 && visited?.includes("when")
                 ? setActiveTab("when")
                 : setActiveTab("where");
             }}
@@ -88,7 +85,7 @@ function When({
               [styles.active]: activeTab === "when",
             })}
           >
-            {console.log( "eeee", "when clicked", selectedCity )}
+            {console.log("eeee", "when clicked", selectedCity)}
             <Typography1 color="black">{translate("When")}</Typography1>
             {activeTab === "when" ? (
               <Typography1 color="black">
@@ -131,7 +128,7 @@ function When({
             setStateIsDynamicDate={setStateIsDynamicDate}
             stateIsDynamicDate={stateIsDynamicDate}
             setActiveTab={setActiveTab}
-            enableEdit= {enableEdit}
+            enableEdit={enableEdit}
           />
         </Box>
       </Wrapper>

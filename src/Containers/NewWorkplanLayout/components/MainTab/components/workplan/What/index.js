@@ -55,6 +55,7 @@ function What({
   selectedVechile,
   setSelectedVechile,
   enableEdit,
+  visited,
 }) {
   const dispatch = useDispatch();
 
@@ -123,9 +124,7 @@ function What({
             onClick={() => {
               toggleExpand();
               setTimeout(() => {
-                (selectedCity && selectedCity.length > 0) ||
-                (selectedLocation && selectedLocation.length > 0) ||
-                (selectedZone && selectedZone.length > 0)
+                visited && visited?.length > 0 && visited.includes("what")
                   ? setActiveTab("what")
                   : setActiveTab("where");
               }, 200);
@@ -158,9 +157,7 @@ function What({
         ) : (
           <Box
             onClick={() => {
-              (selectedCity && selectedCity.length > 0) ||
-              (selectedLocation && selectedLocation.length > 0) ||
-              (selectedZone && selectedZone.length > 0)
+              visited && visited?.length > 0 && visited.includes("what")
                 ? setActiveTab("what")
                 : setActiveTab("where");
             }}
@@ -300,8 +297,6 @@ function What({
               )}
             </Box>
           </Box>
-
-    
         </Box>
       </Wrapper>
     </div>
