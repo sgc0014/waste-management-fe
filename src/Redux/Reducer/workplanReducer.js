@@ -26,6 +26,7 @@ import {
   FETCH_WORKPLAN_DEFAULT_DATA_START,
   FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS,
   FETCH_WORKPLAN_FAIL,
+  FETCH_WORKPLAN_PERFORMANCE_FAIL,
   FETCH_WORKPLAN_PERFORMANCE_SUCCESS,
   FETCH_WORKPLAN_START,
   FETCH_WORKPLAN_SUCCESS,
@@ -184,11 +185,12 @@ const initialState = {
   multiType: [],
   thresholdTab: 0,
   performanceGroupBy: 'week',
-  performanceData:[],
-  performanceContainerCollection:false,
-  selectedDriverGraph:[],
-  selectedVehicleGraph:[],
-  vehicleData:[],
+  performanceData: [],
+  performanceContainerCollection: false,
+  selectedDriverGraph: [],
+  selectedVehicleGraph: [],
+  vehicleData: [],
+  performanceContainerCount: 0
 
 };
 
@@ -501,7 +503,14 @@ const workplanReducer = (state = initialState, action) => {
     case FETCH_WORKPLAN_PERFORMANCE_SUCCESS:
       return {
         ...state,
-        performanceData: action.payload
+        performanceData: action.payload?.graph,
+        performanceContainerCount: action.payload?.TOTAL_WORKPLAN_CONTAINERS
+      }
+    case FETCH_WORKPLAN_PERFORMANCE_FAIL:
+      return {
+        ...state,
+        performanceData: [],
+        performanceContainerCount: 0
       }
     case FETCH_WORKPLAN_VEHICLE_DATA_SUCCESS:
       return {

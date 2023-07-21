@@ -123,7 +123,7 @@ export const PerformanceGraph = () => {
     dispatch(fetchWorkplanPerformance())
   }
 
-  const { performanceGroupBy, performanceData, performanceContainerCollection, driverList, selectedDriverGraph, selectedVehicleGraph, vehicleData } = useSelector(
+  const { performanceGroupBy, performanceData, performanceContainerCollection, driverList, selectedDriverGraph, selectedVehicleGraph, vehicleData, performanceContainerCount } = useSelector(
     (state) => state.workplanReducer
   );
 
@@ -316,6 +316,10 @@ export const PerformanceGraph = () => {
                       backgroundColor: "#28a0e4",
                     },
                   }}
+                  onClick={() => {
+                    dispatch(fetchWorkplanPerformance())
+
+                  }}
                 >
                   Show
                 </Button>
@@ -495,7 +499,7 @@ export const PerformanceGraph = () => {
           >
             <Typography sx={{ fontSize: "12px" }}>
               <span style={{ color: "#CECCDB" }}>Total :</span>{" "}
-              <span>{(vehicleData[0]?.TOTAL_WORKPLAN_CONTAINERS) ?? '-'} Containers</span>
+              <span>{(performanceContainerCount) ?? '-'} Containers</span>
             </Typography>
           </Box>
           <Box style={{ width: "100%", height: "270px" }}>

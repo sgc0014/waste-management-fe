@@ -1308,7 +1308,7 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
 
 
     const final_license_plate_ids = !!selectedVehicleGraph.length
-      ? selectedVehicleGraph.map(el => (el?.id)).reduce((f, s) => `${f}','${s}`)
+      ? selectedVehicleGraph.map(el => (el)).reduce((f, s) => `${f}','${s}`)
       : undefined;
 
     try {
@@ -1316,7 +1316,8 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
         `/api/work_plan/graph/get_work_plan_performance`, {
         params: {
           work_plan_ids: finalWorkplan ? "'" + finalWorkplan + "'" : undefined,
-          driver_ids: final_license_plate_ids ? "'" + final_license_plate_ids + "'" : undefined,
+          license_plate_ids: final_license_plate_ids ? "'" + final_license_plate_ids + "'" : undefined,
+          driver_ids: final_driver_ids ? "'" + final_driver_ids + "'" : undefined,
           group_by: performanceGroupBy,
           container_collection: performanceContainerCollection
         }
