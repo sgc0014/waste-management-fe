@@ -616,6 +616,7 @@ export const ManagedRoute = ({
         customValue={true}
         setAddRoute={setAddRoute}
         addRoute={addRoute}
+        setAddRouteStatus={setAddRouteStatus}
         noOverflow
       >
         {addRoute === "add" ? (

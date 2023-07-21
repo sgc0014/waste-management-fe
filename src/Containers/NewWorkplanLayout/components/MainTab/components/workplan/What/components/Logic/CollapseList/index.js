@@ -45,6 +45,7 @@ const CollapseList = ({
   addRoute,
   children,
   noOverflow = false,
+  setAddRouteStatus,
 }) => {
   const [search, setSearch] = useState("");
   return (
@@ -81,7 +82,10 @@ const CollapseList = ({
                 bgcolor={"#FBFAFA"}
                 border={"1px solid #DDDDDD"}
                 borderRadius={"40px"}
-                onClick={() => setAddRoute("add")}
+                onClick={() => {
+                  setAddRoute("add");
+                  setAddRouteStatus("choose");
+                }}
               >
                 <MuiTypography>{"+"} Set New Managed Route</MuiTypography>
               </Box>
