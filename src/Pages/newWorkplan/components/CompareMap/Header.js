@@ -5,15 +5,15 @@ import {
   Radio,
   Tab,
   Tooltip,
-  Typography
-} from '@mui/material';
-import moment from 'moment';
+  Typography,
+} from "@mui/material";
+import moment from "moment";
 
 // import Test from '../../../../assets/images/Marker.png';
-import { styled } from '@mui/system';
-import { useState } from 'react';
-import { useSelector } from 'react-redux';
-import { translate } from '@/helpers/common';
+import { styled } from "@mui/system";
+import { useState } from "react";
+import { useSelector } from "react-redux";
+import { translate } from "@/helpers/common";
 
 function Header({
   selectedCity,
@@ -22,108 +22,130 @@ function Header({
   selectedVechile,
   selectedMeasures,
   selectedWorkplan,
-
 }) {
-  const { driverList, vechileList } = useSelector(state => state.workplanReducer)
-  const [selectedValue, setSelectedValue] = useState('Planned');
+  const { driverList, vechileList } = useSelector(
+    (state) => state.workplanReducer
+  );
+  const [selectedValue, setSelectedValue] = useState("Planned");
 
   const handleChange = (event) => {
     setSelectedValue(event.target.value);
   };
 
   return (
-    <Grid
-      container
-      spacing={2}
+    <Box
       sx={{
-        padding: '0.5rem 0'
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        margin: "1rem",
       }}
     >
-      <Grid container item xs={1} sx={{ mt: '10px' }}>
-        <Typography level="h2" fontSize="md" sx={{ mb: '0', pl: '8px' }}>
+      <Box>
+        <Typography level="h2" fontSize="md" sx={{ mb: "0", pl: "8px" }}>
           {translate("Showing")}:
         </Typography>
-      </Grid>
-      <Grid container item xs={6} sx={{ mt: '14px' }}>
-        <Grid item xs={3} alignItems={'center'}>
-          <Typography variant="body2" color="grey.main">
-            {translate('Workplan')}:
-            <Typography variant="body2" color={'grey3.main'} component={'span'}>
-              {' '}
-              {selectedWorkplan?.name ?? ''} {'|'}
-            </Typography>
-          </Typography>
-        </Grid>
-        <Grid item xs={3} alignItems={'center'}>
-          <Typography variant="body2" color="grey.main">
-            {translate('Assigned to')}:
-            <Typography variant="body2" color={'grey3.main'} component={'span'}>
-              {' '}
+      </Box>
 
-              {selectedWorkplan?.driver?.first_name ?? '-'}
-              {'|'}
-            </Typography>
+      <Box sx={{ display: "flex", alignItems: "center", gap: "15px" }}>
+        <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
+          <Typography sx={{ fontSize: "13px", color: "#717171" }}>
+            City
           </Typography>
-        </Grid>
-        <Grid item xs={3}>
-          <Typography variant="body2" color="grey.main">
-            {translate('Last Execution')}
-            <Typography variant="body2" color={'grey3.main'} component={'span'}>
-              {' '}
-              {moment(selectedWorkplan?.last_schedule_date).format('D MMM YYYY')} {'|'}
-            </Typography>
+          :
+          <Typography sx={{ fontSize: "13px", color: "#B5B5C3" }}>
+            London
           </Typography>
-        </Grid>
-
-      </Grid>
-      <Grid container item xs={4}
-      >
-        <Grid item xs={4}>
-          <FormControlLabel
-            value="Planned"
-            checked={selectedValue === 'Planned'}
-            onChange={handleChange}
-            control={<Radio />}
-            label={<Typography fontSize={'small'}>
-              {translate('Planned Route')}
-            </Typography>}
-          />
-        </Grid>
-        <Grid item xs={4}>
-          <FormControlLabel
-            value="Actual"
-            checked={selectedValue === 'Actual'}
-            onChange={handleChange}
-
-            control={<Radio />}
-            label={<Typography fontSize={'small'}>
-              {translate('Actual Route')}
-            </Typography>}
-          />
-        </Grid>
-        <Grid item xs={4}>
-          <FormControlLabel
-            checked={selectedValue === 'Both'}
-            onChange={handleChange}
-            value="Both"
-            control={<Radio />}
-            label={<Typography fontSize={'small'}>{translate("Both")}</Typography>}
-          />
-        </Grid>
-      </Grid>
-    </Grid>
+        </Box>
+        {"|"}
+        <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
+          <Typography sx={{ fontSize: "13px", color: "#717171" }}>
+            Zones
+          </Typography>
+          :
+          <Typography sx={{ fontSize: "13px", color: "#B5B5C3" }}>
+            Zone A
+          </Typography>
+        </Box>
+        {"|"}
+        <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
+          <Typography sx={{ fontSize: "13px", color: "#717171" }}>
+            When
+          </Typography>
+          :
+          <Typography sx={{ fontSize: "13px", color: "#B5B5C3" }}>
+            {moment().format("YYYY-MM-DD")}
+          </Typography>
+        </Box>
+        {"|"}
+        <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
+          <Typography sx={{ fontSize: "13px", color: "#717171" }}>
+            Truck ID
+          </Typography>
+          :
+          <Typography sx={{ fontSize: "13px", color: "#B5B5C3" }}>
+            {""}
+          </Typography>
+        </Box>
+      </Box>
+      <Box sx={{display:'flex', gap:'1.5rem'}}>
+        <FormControlLabel
+          value="Planned"
+          checked={selectedValue === "Planned"}
+          onChange={handleChange}
+          control={<Radio />}
+          label={
+            <Typography fontSize={"small"}>
+              {translate("Planned Route")}
+            </Typography>
+          }
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+          }}
+        />
+        <FormControlLabel
+          value="Actual"
+          checked={selectedValue === "Actual"}
+          onChange={handleChange}
+          control={<Radio />}
+          label={
+            <Typography fontSize={"small"}>
+              {translate("Actual Route")}
+            </Typography>
+          }
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+          }}
+        />
+        <FormControlLabel
+          checked={selectedValue === "Both"}
+          onChange={handleChange}
+          value="Both"
+          control={<Radio />}
+          label={
+            <Typography fontSize={"small"}>{translate("Both")}</Typography>
+          }
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+          }}
+        />
+      </Box>
+    </Box>
   );
 }
 
 export default Header;
 const StyledTab = styled(Tab, {
-  shouldForwardProp: (prop) => prop !== 'isFavorite'
+  shouldForwardProp: (prop) => prop !== "isFavorite",
 })(({ theme }) => ({
-  color: '#181c3270',
-  padding: '12px 8px',
-  '&.Mui-selected': {
-    color: theme.palette.text.primary
-  }
+  color: "#181c3270",
+  padding: "12px 8px",
+  "&.Mui-selected": {
+    color: theme.palette.text.primary,
+  },
 }));
 
 const autocompleteService = { current: null };
