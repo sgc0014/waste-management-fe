@@ -81,28 +81,28 @@ function SummaryCityReport({
       visible: true,
       sortKey: 'ZONE'
     },
-    {
-      id: 'CONTAINER_ADDRESS',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('CONTAINER_ADDRESS'),
-      visible: true,
-      sortKey: 'CONTAINER_ADDRESS'
+    // {
+    //   id: 'CONTAINER_ADDRESS',
+    //   numeric: false,
+    //   disablePadding: true,
+    //   sortable: true,
+    //   label: translate('CONTAINER_ADDRESS'),
+    //   visible: true,
+    //   sortKey: 'CONTAINER_ADDRESS'
 
 
-    },
-    {
-      id: 'CONTAINER_NAME',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('CONTAINER_NAME'),
-      visible: true,
-      sortKey: 'CONTAINER_NAME'
+    // },
+    // {
+    //   id: 'CONTAINER_NAME',
+    //   numeric: false,
+    //   disablePadding: true,
+    //   sortable: true,
+    //   label: translate('CONTAINER_NAME'),
+    //   visible: true,
+    //   sortKey: 'CONTAINER_NAME'
 
 
-    },
+    // },
 
     {
       id: 'TOTAL_WORKPLAN_CONTAINERS',
