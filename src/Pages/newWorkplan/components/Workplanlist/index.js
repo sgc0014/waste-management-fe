@@ -29,10 +29,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { AdapterMoment } from "@/Components/DatePickers/AdapterMoment";
 import {
   compareWorkplan,
+  fetchWorkplanActualRoute,
   fetchWorkplanDetails,
   onGetDetailedWorkplan,
   onGetSummaryWorkplan,
   onSaveNote,
+  onSelectCurrentWorkplan,
   setWorkplanAllFilter,
 } from "../../../../Redux/Action/workplanAction";
 
@@ -131,6 +133,13 @@ function WorkpanReportList({ setWorkplanMode }) {
   const handlePeriod = (event) => {
     setPeriod(event.target.value);
   };
+
+  const handleSelectWorkplan = (workplan) => {
+    dispatch(
+      onSelectCurrentWorkplan(workplan)
+    );
+   
+  }
   return (
     <Card sx={{ height: "100%" }}>
       <Box p={"30px 10px"}>
@@ -162,7 +171,7 @@ function WorkpanReportList({ setWorkplanMode }) {
                 },
               }}
               value={""}
-              onChange={(e) => {}}
+              onChange={(e) => { }}
               variant="outlined"
               placeholder={"Search Workplans"}
               InputProps={{
@@ -280,17 +289,7 @@ function WorkpanReportList({ setWorkplanMode }) {
               {workplanList && workplanList.map(workplan => (
                 <TableRow hover
                   onClick={() => {
-                    dispatch(
-                      setWorkplanAllFilter(
-                        {
-                          selectedWorkplan: workplan,
-                        },
-                        []
-                      )
-                    );
-                    dispatch(
-                      fetchWorkplanDetails()
-                    )
+                    handleSelectWorkplan(workplan)
                   }}
                   role="checkbox" tabIndex={-1}>
                   <TableCell>
@@ -300,35 +299,35 @@ function WorkpanReportList({ setWorkplanMode }) {
                     <StyledTypo1>Customer A</StyledTypo1>
                   </TableCell>
 
-                    <TableCell>
-                      <StyledTypo1> {!!workplan?.city_list}</StyledTypo1>
-                    </TableCell>
-                    <TableCell>
-                      <StyledTypo1>
-                        {moment(workplan?.last_schedule_date).format(
-                          "D MMM YYYY"
-                        )}
-                      </StyledTypo1>
-                    </TableCell>
-                    <TableCell>
-                      <Box
-                        p={"10px"}
-                        borderRadius={"20px"}
-                        sx={{
-                          border: (theme) =>
-                            `1px solid ${theme.palette.success.main}`,
-                          borderRadius: "6px",
-                          color: "success.main",
-                          textAlign: "center",
-                        }}
-                      >
-                        {workplan?.status
-                          ? getWorkplanType[workplan?.status] ?? "open"
-                          : "-"}
-                      </Box>
-                    </TableCell>
-                  </TableRow>
-                ))}
+                  <TableCell>
+                    <StyledTypo1> {!!workplan?.city_list}</StyledTypo1>
+                  </TableCell>
+                  <TableCell>
+                    <StyledTypo1>
+                      {moment(workplan?.last_schedule_date).format(
+                        "D MMM YYYY"
+                      )}
+                    </StyledTypo1>
+                  </TableCell>
+                  <TableCell>
+                    <Box
+                      p={"10px"}
+                      borderRadius={"20px"}
+                      sx={{
+                        border: (theme) =>
+                          `1px solid ${theme.palette.success.main}`,
+                        borderRadius: "6px",
+                        color: "success.main",
+                        textAlign: "center",
+                      }}
+                    >
+                      {workplan?.status
+                        ? getWorkplanType[workplan?.status] ?? "open"
+                        : "-"}
+                    </Box>
+                  </TableCell>
+                </TableRow>
+              ))}
               <TableRow hover role="checkbox" tabIndex={-1}>
                 <TableCell>
                   <StyledTypo1> {"Workplan 1"}</StyledTypo1>

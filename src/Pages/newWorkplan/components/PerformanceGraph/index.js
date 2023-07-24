@@ -147,7 +147,7 @@ export const PerformanceGraph = () => {
     return { name: key, value: Math.ceil(value) };
   });
 
-  console.log("convertedArray", convertedArray)
+  console.log("convertedArray", convertedArray, vehicleData)
 
   return (
     <Grid container spacing={4}>
