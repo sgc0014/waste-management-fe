@@ -409,6 +409,7 @@ export const Priority = ({
         showSelected={true}
         disableMainTab={true}
         customValue={true}
+        activeTasks={activeTasks}
         noOverflow
       >
         <Box display={"flex"} gap={"11px"} alignItems={"center"}>
@@ -1121,7 +1122,8 @@ export const ManagedRoute = ({
                   p={"16px 0"}
                 >
                   <Box display={"flex"} alignItems={"center"} gap={"5px"}>
-                    <Typography3>Managed Route 1</Typography3>
+                    <Typography3>Managed Route 1</Typography3>￼
+
                     <img
                       src={dotsSvg}
                       alt="dots"

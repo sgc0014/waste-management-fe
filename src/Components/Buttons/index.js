@@ -82,3 +82,69 @@ export const BackButton = ({ onClick }) => {
     </Box>
   );
 };
+
+export const FillButton = ({
+  customBg = "#238ECA",
+  customColor = "#fff",
+  radius = "6px",
+  size = "14px",
+  children,
+}) => {
+  return (
+    <Box
+      sx={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        backgroundColor: customBg,
+        borderRadius: radius,
+        cursor: "pointer",
+        height: "44px",
+        padding: "11px 8px 11px 7px",
+      }}
+    >
+      <Typography
+        sx={{
+          color: customColor,
+          fontSize: size,
+          textAlign: "center",
+        }}
+      >
+        {children}
+      </Typography>
+    </Box>
+  );
+};
+export const OutlinedButton = ({
+  borderColor = "#238ECA",
+  customColor = "#238ECA",
+  radius = "6px",
+  size = "14px",
+  children,
+}) => {
+  return (
+    <Box
+      sx={{
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        backgroundColor: "transparent",
+        border: `1px solid ${borderColor}`,
+        borderRadius: radius,
+        cursor: "pointer",
+        height: "44px",
+        padding: "11px 8px 11px 7px",
+      }}
+    >
+      <Typography
+        sx={{
+          color: customColor,
+          fontSize: size,
+          textAlign: "center",
+        }}
+      >
+        {children}
+      </Typography>
+    </Box>
+  );
+};

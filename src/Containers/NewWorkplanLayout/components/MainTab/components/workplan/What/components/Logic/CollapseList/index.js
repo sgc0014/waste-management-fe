@@ -46,6 +46,7 @@ const CollapseList = ({
   children,
   noOverflow = false,
   setAddRouteStatus,
+  activeTasks
 }) => {
   const [search, setSearch] = useState("");
   return (
@@ -140,12 +141,14 @@ const CollapseList = ({
                   style={{ color: "#41C76D", marginLeft: "9px" }}
                 />
               )}
+      
             </Button>
 
             <Box display={"flex"} gap={"4px"}>
               <IconButton
                 onClick={() => {
-                  handleAddParentData();
+                  // handleAddParentData();
+                  handleSetTab(activeTab);
                 }}
                 disabled={parentSelected}
                 sx={{
@@ -159,7 +162,8 @@ const CollapseList = ({
               {handleRemoveParentData && (
                 <IconButton
                   onClick={() => {
-                    handleRemoveParentData();
+                    // handleRemoveParentData();
+                    handleSetTab(activeTab);
                   }}
                   disabled={!parentSelected}
                   sx={{
