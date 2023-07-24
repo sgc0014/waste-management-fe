@@ -171,7 +171,7 @@ export const PerformanceGraph = () => {
       return { name: key, value: Math.ceil(value) };
     });
 
-  console.log("convertedArray", convertedArray);
+  console.log("convertedArray", convertedArray, vehicleData);
 
   const [selectedType, setSelectedType] = React.useState(null);
 

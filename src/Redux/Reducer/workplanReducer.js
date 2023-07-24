@@ -23,6 +23,9 @@ import {
   FETCH_DRIVER_LIST_START,
   FETCH_DRIVER_LIST_SUCCESS,
   FETCH_FAVORITE_DASHBOARD_START,
+  FETCH_WORKPLAN_ACTUAL_ROUTE_FAIL,
+  FETCH_WORKPLAN_ACTUAL_ROUTE_START,
+  FETCH_WORKPLAN_ACTUAL_ROUTE_SUCCESS,
   FETCH_WORKPLAN_DEFAULT_DATA_START,
   FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS,
   FETCH_WORKPLAN_FAIL,
@@ -190,7 +193,9 @@ const initialState = {
   selectedDriverGraph: [],
   selectedVehicleGraph: [],
   vehicleData: [],
-  performanceContainerCount: 0
+  performanceContainerCount: 0,
+  routeLoading: false,
+  actualRoute: []
 
 };
 
@@ -509,12 +514,33 @@ const workplanReducer = (state = initialState, action) => {
     case FETCH_WORKPLAN_PERFORMANCE_FAIL:
       return {
         ...state,
-        vehicleData:[]
+        vehicleData: []
       }
     case FETCH_WORKPLAN_VEHICLE_DATA_SUCCESS:
       return {
         ...state,
         vehicleData: action.payload
+      }
+
+    case FETCH_WORKPLAN_ACTUAL_ROUTE_START:
+      return {
+        ...state,
+        routeLoading: true
+      }
+    case FETCH_WORKPLAN_ACTUAL_ROUTE_SUCCESS:
+      return {
+        ...state,
+        routeLoading: false,
+        actualRoute: action.payload
+
+
+      }
+    case FETCH_WORKPLAN_ACTUAL_ROUTE_FAIL:
+      return {
+        ...state,
+        routeLoading: false,
+        actualRoute: []
+
       }
     default:
       return state;
