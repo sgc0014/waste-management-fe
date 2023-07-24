@@ -38,6 +38,13 @@ const initialState = {
   selectedCity: [],
   selectedLocation: [],
   selectedZone: [],
+  searchCity: [],
+  page: 1,
+  search: '',
+  searchType: '',
+  dateFrom: moment("2023-01-01").startOf("year").format("YYYY-MM-DD"),
+  dateTo: moment("2023-01-01").endOf("year").format("YYYY-MM-DD"),
+
 };
 
 const newWorkplanReducer = (state = initialState, action) => {

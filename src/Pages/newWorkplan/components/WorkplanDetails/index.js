@@ -168,18 +168,18 @@ function WorkplanDetails() {
     if (workplan?.is_active === "driver") {
       return workplan && workplan.drivers
         ? workplan.drivers
-            .map((el) => {
-              return `${el?.first_name} ${el?.last_name}`;
-            })
-            .join(", ")
+          .map((el) => {
+            return `${el?.first_name} ${el?.last_name}`;
+          })
+          .join(", ")
         : translate("Not Assigned currently");
     }
     return workplan && workplan.vehicles
       ? workplan.vehicles
-          .map((el) => {
-            return `${el?.licence_plate}`;
-          })
-          .join(", ")
+        .map((el) => {
+          return `${el?.licence_plate}`;
+        })
+        .join(", ")
       : translate("Not Assigned currently");
   };
   const [exportEl, setExportEl] = React.useState(null);
@@ -196,10 +196,10 @@ function WorkplanDetails() {
 
   return (
     <div>
-      <Card>
+      <Card sx={{ height: '100%' }}>
         <Box p={2}>
           {selectedWorkplan &&
-          getWorkplanType[selectedWorkplan?.status] === "FINISHED" ? (
+            getWorkplanType[selectedWorkplan?.status] === "FINISHED" ? (
             <Box textAlign={"left"}>
               <Typography fontSize={"18px"}>Details</Typography>
               <Box
@@ -437,7 +437,7 @@ function WorkplanDetails() {
                           },
                         }}
                         value={""}
-                        onChange={(e) => {}}
+                        onChange={(e) => { }}
                         variant="outlined"
                         placeholder={"Email Here"}
                         InputProps={{
@@ -534,8 +534,8 @@ function WorkplanDetails() {
                 <StyledTypo2>
                   {selectedWorkplan
                     ? momentTz(selectedWorkplan?.start_date)
-                        .tz("Israel")
-                        .format("LLLL")
+                      .tz("Israel")
+                      .format("LLLL")
                     : "-"}
                 </StyledTypo2>
               </StyledBox1>
@@ -602,8 +602,8 @@ function WorkplanDetails() {
                       {" "}
                       {selectedWorkplan
                         ? momentTz(selectedWorkplan?.last_schedule_date)
-                            .tz("Israel")
-                            .format("LLLL")
+                          .tz("Israel")
+                          .format("LLLL")
                         : "-"}
                     </Link>
                   </Typography>
@@ -630,8 +630,8 @@ function WorkplanDetails() {
                     <Link to="#">
                       {selectedWorkplan
                         ? momentTz(selectedWorkplan?.last_schedule_date)
-                            .tz("Israel")
-                            .format("LLLL")
+                          .tz("Israel")
+                          .format("LLLL")
                         : "-"}
                     </Link>
                   </Typography>
@@ -691,8 +691,8 @@ const InfoRow1 = ({ type = "success" }) => {
             type === "success"
               ? successStatus
               : type === "warn"
-              ? warnStatus
-              : errorStatus
+                ? warnStatus
+                : errorStatus
           }
           alt={"success"}
         />
@@ -723,8 +723,8 @@ const InfoRow1 = ({ type = "success" }) => {
             type === "success"
               ? successCircle
               : type === "warn"
-              ? warningCircle
-              : errorCircle
+                ? warningCircle
+                : errorCircle
           }
           alt={"success"}
         />
@@ -763,10 +763,10 @@ const InfoRow = ({ type = "success" }) => {
           {type === "success"
             ? "collected containers"
             : type === "warn"
-            ? "missed containers"
-            : type === "unplanned"
-            ? "UNPLANNED COLLECTED"
-            : "Skipped containers"}
+              ? "missed containers"
+              : type === "unplanned"
+                ? "UNPLANNED COLLECTED"
+                : "Skipped containers"}
         </StyledTypo>
       </Box>
       <Box
@@ -780,8 +780,8 @@ const InfoRow = ({ type = "success" }) => {
             type === "success"
               ? successStatus
               : type === "warn"
-              ? warnStatus
-              : errorStatus
+                ? warnStatus
+                : errorStatus
           }
           alt={"success"}
         />
@@ -790,8 +790,8 @@ const InfoRow = ({ type = "success" }) => {
             {type === "success"
               ? "Planned"
               : type === "warn"
-              ? "Missed"
-              : "Skipped"}
+                ? "Missed"
+                : "Skipped"}
           </Typography>
           <Typography fontWeight={"600"} fontSize={"14px"}>
             100
@@ -816,8 +816,8 @@ const InfoRow = ({ type = "success" }) => {
             type === "success"
               ? successCircle
               : type === "warn"
-              ? warningCircle
-              : errorCircle
+                ? warningCircle
+                : errorCircle
           }
           alt={"success"}
         />
