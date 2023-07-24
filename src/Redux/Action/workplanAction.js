@@ -31,6 +31,9 @@ import {
   FETCH_MAP_ZONE_POLYGON,
   FETCH_VSS_DATA_START,
   FETCH_VSS_DATA_SUCCESS,
+  FETCH_WORKPLAN_ACTUAL_ROUTE_FAIL,
+  FETCH_WORKPLAN_ACTUAL_ROUTE_START,
+  FETCH_WORKPLAN_ACTUAL_ROUTE_SUCCESS,
   FETCH_WORKPLAN_DEFAULT_DATA_FAIL,
   FETCH_WORKPLAN_DEFAULT_DATA_START,
   FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS,
@@ -1068,6 +1071,45 @@ export const onSelectWorkplan =
     }
   };
 
+export const onSelectCurrentWorkplan =
+  (workplan) => async (dispatch, getState) => {
+    try {
+      const { data } = await axios.get(
+        `/api/container/get_filtered_containers/${workplan?.id}`
+      );
+
+      dispatch(
+        setWorkplanAllFilter({
+          selectedWorkplan: {
+            ...workplan,
+            filteredContainerList: data ?? [],
+          }
+        })
+      );
+      dispatch(
+        fetchWorkplanDetails()
+      )
+      dispatch(
+        fetchWorkplanActualRoute()
+      )
+    } catch (error) {
+      console.log(error)
+      dispatch(
+        setWorkplanAllFilter({
+          selectedWorkplan: {
+            ...workplan,
+          }
+        })
+      );
+      dispatch(
+        fetchWorkplanDetails()
+      )
+      dispatch(
+        fetchWorkplanActualRoute()
+      )
+    }
+  };
+
 export const selectWorkplan = (id, data) => {
   return {
     type: SELECT_WORKPLAN,
@@ -1465,6 +1507,75 @@ export const fetchWorkplanDetailsSuccess = (value) => {
 export const fetchWorkplanDetailsFail = (value) => {
   return {
     type: FETCH_WORKPLAN_DETAILS_FAIL,
+    payload: value
+  };
+};
+
+
+export const fetchWorkplanActualRoute = () => async (dispatch, getState) => {
+  try {
+    const authState = getState().authReducer;
+    const { selectedWorkplan } = getState().workplanReducer;
+
+    dispatch(fetchWorkplanActualRouteStart());
+
+    const { data: containerData } = await axios.get(
+      `/api/work_plan/actual_route/${selectedWorkplan?.id}`, {
+      params: {
+        occurence_from: selectedWorkplan?.last_schedule_date ? moment(selectedWorkplan?.last_schedule_date).format('YYYY-MM-DD') : undefined,
+        occurence_to: selectedWorkplan?.last_schedule_date ? moment(selectedWorkplan?.last_schedule_date).format('YYYY-MM-DD') : undefined,
+      }
+    })
+
+
+    let containerSensorData = []
+    try {
+      const finalContainer =
+        containerData.map(elem => elem?.CONTAINER_ID).reduce((f, s) => `${f}','${s}`)
+
+      const [containerSensorResponse,] = await Promise.all([
+        axios.post(`/api/container/latest_container_details`, {
+          imei: finalContainer ? "'" + finalContainer + "'" : undefined
+        })
+
+      ])
+      containerSensorData = containerSensorResponse?.data ?? []
+    }
+    catch {
+      dispatch(fetchWorkplanActualRouteSuccess(containerData));
+
+    }
+
+
+    dispatch(fetchWorkplanActualRouteSuccess(containerData.map((elem) => {
+      const selected = containerSensorData.find(
+        (el) => el?.CONTAINER_ID === elem?.CONTAINER_ID
+      );
+      return { ...elem, ...selected };
+    })));
+  } catch (error) {
+    console.log(error)
+
+    dispatch(fetchWorkplanActualRouteFail(error));
+  }
+};
+
+export const fetchWorkplanActualRouteStart = (value) => {
+  return {
+    type: FETCH_WORKPLAN_ACTUAL_ROUTE_START
+  };
+};
+
+export const fetchWorkplanActualRouteSuccess = (value) => {
+  return {
+    type: FETCH_WORKPLAN_ACTUAL_ROUTE_SUCCESS,
+    payload: value
+  };
+};
+
+export const fetchWorkplanActualRouteFail = (value) => {
+  return {
+    type: FETCH_WORKPLAN_ACTUAL_ROUTE_FAIL,
     payload: value
   };
 };
