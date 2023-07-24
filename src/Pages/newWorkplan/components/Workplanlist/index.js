@@ -18,7 +18,9 @@ import {
   Typography,
   styled,
   Button,
+  ClickAwayListener,
 } from "@mui/material";
+import CalendarTodayIcon from "@/assets/images/calendar.svg";
 import { setAllFilter } from "@/Redux/Action/mapAction";
 import { filterStart } from "@/Redux/Action/mapAction";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
@@ -56,6 +58,7 @@ import MenuItem from "@mui/material/MenuItem";
 import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
 import { handleChangeSidebar } from "@/Redux/Action/uiAction";
+import { FillButton } from "@/Components/Buttons";
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -114,7 +117,7 @@ function WorkpanReportList({ setWorkplanMode }) {
     compareWorkplan: { compareWorkplanList, totalCount },
   } = useSelector((state) => state.workplanReducer);
   const { workplanList } = useSelector((state) => state.newWorkplanReducer);
-
+  const { start_date } = useSelector((state) => state.workplanReducer);
   useEffect(() => {
     dispatch(fetchWorkplan());
   }, []);
@@ -127,6 +130,21 @@ function WorkpanReportList({ setWorkplanMode }) {
   };
 
   const [period, setPeriod] = React.useState("Today");
+  const [isOpen, setIsOpen] = useState(false);
+  const handleClose = (event) => {
+    console.log("a");
+    // if (
+    //   anchorRef.current &&
+    //   event &&
+    //   anchorRef.current.contains(event.target)
+    // ) {
+    //   return;
+    // }
+
+    setIsOpen(false);
+  };
+
+  const anchorRef = React.useRef < HTMLDivElement > null;
 
   const handlePeriod = (event) => {
     setPeriod(event.target.value);
@@ -202,8 +220,8 @@ function WorkpanReportList({ setWorkplanMode }) {
                   boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
                   borderRadius: "6px",
                   marginTop: "6px",
-                  padding: "24px 2px 2px 19px",
-                  width: "209px",
+                  padding: "10px 2px 2px 19px",
+                  width: "263px",
                 },
               }}
             >
@@ -212,9 +230,155 @@ function WorkpanReportList({ setWorkplanMode }) {
                   display={"flex"}
                   gap={"10px"}
                   alignItems={"center"}
-                  p={"5px 19px 10px 5px"}
+                  p={"0px 19px 10px 5px"}
                 ></Box>
-                Filter options
+                <Typography>Advanced Search</Typography>
+                <Box sx={{ margin: "1.5rem 0 1rem 0" }}>
+                  <TextField
+                    sx={{
+                      maxWidth: "250px",
+                      mr: "1rem",
+                      backgroundColor: "#F5F8FA",
+                      height: "44px",
+                      outline: "none",
+                      borderRadius: "6px",
+                      fontSize: "13px",
+                      border: "none !important",
+                      textAlign: "left",
+
+                      "& fieldset": {
+                        borderWidth: 0,
+                      },
+                    }}
+                    value={""}
+                    onChange={(e) => {}}
+                    variant="outlined"
+                    placeholder={"Search Workplans"}
+                    InputProps={{
+                      startAdornment: (
+                        <InputAdornment
+                          position="start"
+                          size={"14"}
+                          color={"#B5B5C3"}
+                        >
+                          <Search />
+                        </InputAdornment>
+                      ),
+                      style: { height: "100%" },
+                    }}
+                  />
+                </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    marginRight: "1rem",
+                    flexDirection: "column",
+                    gap: ".7rem",
+                  }}
+                >
+                  <FormControl sx={{ minWidth: "100%" }} size="small">
+                    {/* <InputLabel id="demo-select-small-label">Age</InputLabel> */}
+                    <Select
+                      labelId="demo-select-small-label"
+                      id="demo-select-small"
+                      value={period}
+                      placeholder="Customer"
+                      onChange={handlePeriod}
+                      sx={{ color: "#B5B5C3" }}
+                    >
+                      <MenuItem value={"Today"}>Today</MenuItem>
+                      <MenuItem value={"This Week"}>This Week</MenuItem>
+                      <MenuItem value={"This Month"}>This Month</MenuItem>
+                      <MenuItem value={"This Year"}>This Year</MenuItem>
+                    </Select>
+                  </FormControl>
+                  <FormControl sx={{ width: "100%" }} size="small">
+                    {/* <InputLabel id="demo-select-small-label">Age</InputLabel> */}
+                    <Select
+                      labelId="demo-select-small-label"
+                      id="demo-select-small"
+                      value={period}
+                      placeholder="City/Area"
+                      onChange={handlePeriod}
+                      sx={{ color: "#B5B5C3" }}
+                    >
+                      <MenuItem value={"Today"}>Today</MenuItem>
+                      <MenuItem value={"This Week"}>This Week</MenuItem>
+                      <MenuItem value={"This Month"}>This Month</MenuItem>
+                      <MenuItem value={"This Year"}>This Year</MenuItem>
+                    </Select>
+                  </FormControl>
+                  <FormControl sx={{ width: "100%" }} size="small">
+                    {/* <InputLabel id="demo-select-small-label">Age</InputLabel> */}
+                    <Select
+                      labelId="demo-select-small-label"
+                      id="demo-select-small"
+                      value={period}
+                      placeholder="Status"
+                      onChange={handlePeriod}
+                      sx={{ color: "#B5B5C3" }}
+                    >
+                      <MenuItem value={"Today"}>Today</MenuItem>
+                      <MenuItem value={"This Week"}>This Week</MenuItem>
+                      <MenuItem value={"This Month"}>This Month</MenuItem>
+                      <MenuItem value={"This Year"}>This Year</MenuItem>
+                    </Select>
+                  </FormControl>
+                </Box>
+                <Box sx={{ marginRight: "1rem" }}>
+                  <Box>
+                    <LocalizationProvider dateAdapter={AdapterMoment}>
+                      <Typography fontWeight={400} sx={{ margin: ".5rem 0" }}>
+                        {translate("Last Executed")}
+                      </Typography>
+                      <ClickAwayListener onClickAway={handleClose}>
+                        <DatePicker
+                          ref={anchorRef}
+                          value={start_date}
+                          onChange={(newValue) => {
+                            dispatch(
+                              setWorkplanAllFilter({
+                                start_date:
+                                  moment(newValue).format("YYYY-MM-DD"),
+                              })
+                            );
+                            setIsOpen(false);
+                          }}
+                          InputProps={{
+                            style: {
+                              flexDirection: "row-reverse",
+                            },
+                          }}
+                          components={{
+                            OpenPickerIcon: CalendarTodayIcon,
+                          }}
+                          PopoverProps={{
+                            onClose: () => {
+                              setIsOpen(false);
+                            },
+                          }}
+                          onClose={() => {
+                            setIsOpen(true);
+                          }}
+                          open={isOpen}
+                          renderInput={(params) => (
+                            <TextField
+                              onClick={() => {
+                                setIsOpen(true);
+                              }}
+                              {...params}
+                              size="small"
+                            />
+                          )}
+                        />
+                      </ClickAwayListener>
+                    </LocalizationProvider>
+                  </Box>
+                  <Box sx={{ margin: "1rem 0" }}>
+                    <FillButton>Apply</FillButton>
+                  </Box>
+                </Box>
               </Box>
             </Popover>
           </Box>
@@ -277,28 +441,30 @@ function WorkpanReportList({ setWorkplanMode }) {
               </TableRow>
             </TableHead>
             <TableBody>
-              {workplanList && workplanList.map(workplan => (
-                <TableRow hover
-                  onClick={() => {
-                    dispatch(
-                      setWorkplanAllFilter(
-                        {
-                          selectedWorkplan: workplan,
-                        },
-                        []
-                      )
-                    );
-                    dispatch(
-                      fetchWorkplanDetails()
-                    )
-                  }}
-                  role="checkbox" tabIndex={-1}>
-                  <TableCell>
-                    <StyledTypo1> {workplan?.name}</StyledTypo1>
-                  </TableCell>
-                  <TableCell>
-                    <StyledTypo1>Customer A</StyledTypo1>
-                  </TableCell>
+              {workplanList &&
+                workplanList.map((workplan) => (
+                  <TableRow
+                    hover
+                    onClick={() => {
+                      dispatch(
+                        setWorkplanAllFilter(
+                          {
+                            selectedWorkplan: workplan,
+                          },
+                          []
+                        )
+                      );
+                      dispatch(fetchWorkplanDetails());
+                    }}
+                    role="checkbox"
+                    tabIndex={-1}
+                  >
+                    <TableCell>
+                      <StyledTypo1> {workplan?.name}</StyledTypo1>
+                    </TableCell>
+                    <TableCell>
+                      <StyledTypo1>Customer A</StyledTypo1>
+                    </TableCell>
 
                     <TableCell>
                       <StyledTypo1> {!!workplan?.city_list}</StyledTypo1>
