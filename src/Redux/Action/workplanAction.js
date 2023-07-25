@@ -948,18 +948,46 @@ export const executeWorkplanFail = (value) => {
   };
 };
 
-export const fetchWorkplan = () => async (dispatch, getState) => {
+export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
   try {
     const authState = getState().authReducer;
+    const { searchCity, searchStatus, searchCustomer, searchWord, page, searchDateFrom, searchDateTo } = getState().workplanReducer;
 
-    dispatch(fetchWorkplanStart());
+    const finalCity =
+      searchCity && searchCity.length
+        ? searchCity?.map((elem) => elem).reduce((f, s) => `${f}','${s}`)
+        : undefined;
+    //hide loading overlay for certain scenarios like on type search
+    if (!noLoading) {
+
+      dispatch(fetchWorkplanStart());
+    }
 
     const { data } = await axios.get(
-      `/api/work_plan/list/${authState?.AuthData?.user_id}`
+      `api/work_plan/work_plan_with_filter_v2`,
+      {
+        params: {
+          city_list: finalCity
+            ? "'" + finalCity + "'"
+            : undefined,
+          page: page ?? 1,
+          max: 10 ?? 0,
+          cid: authState?.AuthData?.user_id,
+          name: !!searchWord.length ? searchWord : undefined,
+          status: searchStatus && !!searchStatus.length && searchStatus !== "All" ? searchStatus : undefined,
+          occurence_from: searchDateFrom,
+          occurence_to: searchDateTo,
+        },
+      }
+
     );
     dispatch(fetchWorkplanSuccess(data));
-    dispatch(fetchWorkplanPerformance());
+    if (data.count !== 0) {
+
+      dispatch(fetchWorkplanPerformance());
+    }
   } catch (error) {
+    console.log("workplan error", error)
     dispatch(fetchWorkplanFail(error));
   }
 };
@@ -1336,7 +1364,7 @@ export const onSaveNoteSuccess = (data) => ({
 export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
   try {
     const authState = getState().authReducer;
-    const { workplanList, performanceGroupBy, performanceContainerCollection, selectedDriverGraph, selectedVehicleGraph, selectedDate } = getState().workplanReducer;
+    const { searchWorkplanList: workplanList, performanceGroupBy, performanceContainerCollection, selectedDriverGraph, selectedVehicleGraph, selectedDate } = getState().workplanReducer;
 
     dispatch(fetchWorkplanPerformanceStart());
 

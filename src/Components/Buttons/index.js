@@ -89,6 +89,7 @@ export const FillButton = ({
   radius = "6px",
   size = "14px",
   children,
+  onClick
 }) => {
   return (
     <Box
@@ -102,6 +103,7 @@ export const FillButton = ({
         height: "44px",
         padding: "11px 8px 11px 7px",
       }}
+      onClick={onClick}
     >
       <Typography
         sx={{
