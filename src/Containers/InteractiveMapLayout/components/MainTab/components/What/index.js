@@ -152,10 +152,10 @@ function What({
                     handleFilter();
 
                     dispatch(onFetchContainerStartInteractive());
-                    
-                    
 
-                    
+
+
+
                   }}
                 >
                   <img src={charger} alt="charger" />
@@ -182,11 +182,11 @@ function What({
           width={"775px"}
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
         >
-          <StyledTabs value={value} onChange={handleChange} whatSection={true}>
-            <StyledTab whatSection={true} label={translate("Source")} />
+          <StyledTabs value={value} onChange={handleChange} whereSection={true}>
+            <StyledTab whereSection={true} label={translate("Source")} />
 
-            <StyledTab whatSection={true} label={translate("Classes")} />
-            <StyledTab whatSection={true} label={translate("Measures")} />
+            <StyledTab whereSection={true} label={translate("Classes")} />
+            <StyledTab whereSection={true} label={translate("Measures")} />
           </StyledTabs>
 
           <Box pt={"30px"}>
