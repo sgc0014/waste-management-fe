@@ -161,6 +161,8 @@ const CollapseList = ({
             overflow={"auto"}
             key={filtered.length}
             maxHeight={"270px"}
+            pr={'15px'}
+
           >
             {console.log("filtered===>", filtered, selectedData)}
             {filtered.map((vechile) => {

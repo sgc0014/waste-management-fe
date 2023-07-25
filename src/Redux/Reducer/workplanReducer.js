@@ -23,11 +23,17 @@ import {
   FETCH_DRIVER_LIST_START,
   FETCH_DRIVER_LIST_SUCCESS,
   FETCH_FAVORITE_DASHBOARD_START,
+  FETCH_WORKPLAN_ACTUAL_ROUTE_FAIL,
+  FETCH_WORKPLAN_ACTUAL_ROUTE_START,
+  FETCH_WORKPLAN_ACTUAL_ROUTE_SUCCESS,
   FETCH_WORKPLAN_DEFAULT_DATA_START,
   FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS,
   FETCH_WORKPLAN_FAIL,
+  FETCH_WORKPLAN_PERFORMANCE_FAIL,
+  FETCH_WORKPLAN_PERFORMANCE_SUCCESS,
   FETCH_WORKPLAN_START,
   FETCH_WORKPLAN_SUCCESS,
+  FETCH_WORKPLAN_VEHICLE_DATA_SUCCESS,
   GET_DETAILED_WORKPLAN_FAIL,
   GET_DETAILED_WORKPLAN_START,
   GET_DETAILED_WORKPLAN_SUCCESS,
@@ -177,7 +183,55 @@ const initialState = {
   executedData: null,
   containerGroupOptions: [],
   containergroupResponse: [],
-  containerGroup: []
+  containerGroup: [],
+  previewMode: false,
+  multiType: [],
+  thresholdTab: 0,
+  performanceGroupBy: 'week',
+  performanceData: [],
+  performanceContainerCollection: false,
+  selectedDriverGraph: [],
+  selectedVehicleGraph: [],
+  vehicleData: [],
+  performanceContainerCount: 0,
+  routeLoading: false,
+  actualRoute: [],
+
+
+  searchWord: '',
+  searchCity: [],
+  searchStatus: [],
+  searchCustomer: [],
+  page: 1,
+  searchDateFrom: moment("2023-01-01").startOf("year").format("YYYY-MM-DD"),
+  searchDateTo: moment("2023-01-01").endOf("year").format("YYYY-MM-DD"),
+  searchWorkplanList: [],
+  searchExecutedDate: null,
+  totalPage: 0,
+  workplanType: [
+    { id: 'open', value: 'open', name: translate('ACTIVE'), color: '#41C76D' }, //workplan executed
+    {
+      id: 'active',
+      value: 'active',
+      name: translate('IN PROGRESS'),
+      color: '#3292EB'
+    }, //workplan currently in_progress
+    {
+      id: 'completed',
+      value: 'completed',
+      name: translate('INACTIVE'),
+      color: '#EF0C1A'
+    }, //workplan ended
+    {
+      id: 'in_active',
+      value: 'in_active',
+      name: translate('FINISHED'),
+      color: '#7239EA'
+    } //workplan not scheduled for today or not executed
+  ]
+  ,
+  searchPeriod: null
+
 };
 
 const workplanReducer = (state = initialState, action) => {
@@ -356,7 +410,8 @@ const workplanReducer = (state = initialState, action) => {
       return {
         ...state,
         loading: false,
-        workplanList: action.payload,
+        searchWorkplanList: action.payload.data,
+        totalPage: Math.ceil(action.payload.count / 10),
       };
 
     case SAVE_WORKPLAN_SUCCESS:
@@ -485,6 +540,44 @@ const workplanReducer = (state = initialState, action) => {
         ...state,
         noteLoading: false,
       };
+
+    case FETCH_WORKPLAN_PERFORMANCE_SUCCESS:
+      return {
+        ...state,
+        performanceData: action.payload?.graph,
+        performanceContainerCount: action.payload?.TOTAL_WORKPLAN_CONTAINERS
+      }
+    case FETCH_WORKPLAN_PERFORMANCE_FAIL:
+      return {
+        ...state,
+        vehicleData: []
+      }
+    case FETCH_WORKPLAN_VEHICLE_DATA_SUCCESS:
+      return {
+        ...state,
+        vehicleData: action.payload
+      }
+
+    case FETCH_WORKPLAN_ACTUAL_ROUTE_START:
+      return {
+        ...state,
+        routeLoading: true
+      }
+    case FETCH_WORKPLAN_ACTUAL_ROUTE_SUCCESS:
+      return {
+        ...state,
+        routeLoading: false,
+        actualRoute: action.payload
+
+
+      }
+    case FETCH_WORKPLAN_ACTUAL_ROUTE_FAIL:
+      return {
+        ...state,
+        routeLoading: false,
+        actualRoute: []
+
+      }
     default:
       return state;
   }

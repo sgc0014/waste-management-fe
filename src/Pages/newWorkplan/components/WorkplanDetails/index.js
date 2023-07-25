@@ -9,6 +9,7 @@ import {
   Popover,
   Typography,
   styled,
+  TextField,
 } from "@mui/material";
 import React from "react";
 import warnStatus from "../../../../assets/images/warnStatus.svg";
@@ -17,9 +18,32 @@ import errorStatus from "../../../../assets/images/errorStatus.svg";
 import warningCircle from "../../../../assets/images/warningCircle.svg";
 import successCircle from "../../../../assets/images/successCircle.svg";
 import errorCircle from "../../../../assets/images/errorCircle.svg";
+import downloadSvg from "../../../../assets/images/download.svg";
+import arrow1Svg from "../../../../assets/images/arrow1.svg";
+import calendar1Svg from "../../../../assets/images/calendar1.svg";
+import calendar2Svg from "../../../../assets/images/calendar2.svg";
+import clock1Svg from "../../../../assets/images/clock1.svg";
+import clock2Svg from "../../../../assets/images/clock2.svg";
+import clock3Svg from "../../../../assets/images/clock3.svg";
+import flag1Svg from "../../../../assets/images/flag1.svg";
+import location1Svg from "../../../../assets/images/location1.svg";
+import person1Svg from "../../../../assets/images/person1.svg";
+import emailLightSvg from "../../../../assets/images/emailLight.svg";
+import emailFilledSvg from "../../../../assets/images/email-filled.svg";
+import printDarkSvg from "../../../../assets/images/printDark.svg";
+import printLightSvg from "../../../../assets/images/printer.svg";
+import excelDarkSvg from "../../../../assets/images/excelDark.svg";
+import excelLightSvg from "../../../../assets/images/file-excel.svg";
+
 import { FilterAlt } from "@mui/icons-material";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import { translate } from "@/helpers/common";
+import { Link } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { getWorkplanType } from "@/Helper";
+import moment from "moment";
+import momentTz from "moment-timezone";
+import { OutlinedButton } from "@/Components/Buttons";
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -49,6 +73,45 @@ const Typography5 = styled(Typography, {
   fontWeight: 400,
   lineHeight: "21.45px",
   color: "#B5B5C3",
+}));
+
+const StyledBox = styled((props) => {
+  const { color, ...other } = props;
+  return <Box {...other} />;
+})(({ color, theme }) => ({
+  padding: "10px",
+  fontSize: "12px",
+  borderRadius: "6px",
+
+  height: "29px",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+}));
+
+const StyledBox1 = styled((props) => {
+  const { ...other } = props;
+  return <Box {...other} />;
+})(({ theme }) => ({
+  display: "flex",
+  gap: "14px",
+  margin: ".4rem 0",
+  cursor: "pointer",
+}));
+
+const StyledTypo1 = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  color: theme.palette.grey4.main,
+  fontSize: "12px",
+}));
+const StyledTypo2 = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  fontSize: "12px",
+  color: theme.palette.grey12.main,
 }));
 function WorkplanDetails() {
   const [selectOption, setSelectOption] = React.useState([
@@ -93,11 +156,49 @@ function WorkplanDetails() {
     }
   };
 
+  const { selectedWorkplan } = useSelector((state) => state.workplanReducer);
+
+  const StyledImg = (url) => {
+    return <img src={url} alt="alt text" style={{ marginRight: "7px" }} />;
+  };
+
   console.log("selected", selectedOption);
+
+  const getAssignedTo = (workplan) => {
+    if (workplan?.is_active === "driver") {
+      return workplan && workplan.drivers
+        ? workplan.drivers
+          .map((el) => {
+            return `${el?.first_name} ${el?.last_name}`;
+          })
+          .join(", ")
+        : translate("Not Assigned currently");
+    }
+    return workplan && workplan.vehicles
+      ? workplan.vehicles
+        .map((el) => {
+          return `${el?.licence_plate}`;
+        })
+        .join(", ")
+      : translate("Not Assigned currently");
+  };
+  const [exportEl, setExportEl] = React.useState(null);
+  const exportOpen = Boolean(exportEl);
+
+  const handleExportClick = (e) => {
+    setExportEl(e.currentTarget);
+  };
+  const handleExportClose = () => {
+    setExportEl(null);
+  };
+
+  const [exportType, setExportType] = React.useState("email");
+
   return (
-    <div>
-      <Card>
-        <Box p={2}>
+    <Card sx={{ height: '100%' }}>
+      <Box p={2}>
+        {selectedWorkplan &&
+          getWorkplanType[selectedWorkplan?.status] === "FINISHED" ? (
           <Box textAlign={"left"}>
             <Typography fontSize={"18px"}>Details</Typography>
             <Box
@@ -120,20 +221,24 @@ function WorkplanDetails() {
                 alignItems={"center"}
                 p={"10px 0"}
               >
-                <Box
-                  p={"10px"}
-                  borderRadius={"20px"}
+                <StyledBox
                   sx={{
                     border: (theme) =>
                       `1px solid ${theme.palette.success.main}`,
-                    borderRadius: "6px",
                     color: "success.main",
                   }}
                 >
                   Completed
-                </Box>
+                </StyledBox>
+                <IconButton>
+                  <img src={downloadSvg} alt="download" />
+                </IconButton>
                 <IconButton
-                  sx={{ background: (theme) => theme.palette.grey2.main }}
+                  sx={{
+                    background: (theme) => theme.palette.grey2.main,
+                    width: "34px",
+                    height: "34px",
+                  }}
                   onClick={handleClick}
                 >
                   <FilterAlt />
@@ -188,7 +293,9 @@ function WorkplanDetails() {
                             <StyledCheckbox
                               isActive={true}
                               checked={
-                                selectedOption?.includes(option) ? true : false
+                                selectedOption?.includes(option)
+                                  ? true
+                                  : false
                               }
                               onClick={handleSelect}
                               value={option}
@@ -217,9 +324,347 @@ function WorkplanDetails() {
 
             <Box></Box>
           </Box>
-        </Box>
-      </Card>
-    </div>
+        ) : (
+          <Box textAlign={"left"}>
+            <Typography fontSize={"18px"}>Details</Typography>
+            <Box
+              width={"100%"}
+              display={"flex"}
+              justifyContent={"space-between"}
+              alignItems={"center"}
+              p={"10px 0"}
+            >
+              <Typography fontSize={"14px"} color={"grey4.main"}>
+                Workplan{" "}
+                <Typography color="blue1.main" component="span">
+                  {selectedWorkplan?.name ?? "-"}
+                </Typography>{" "}
+              </Typography>
+              <Box
+                display={"flex"}
+                gap={"10px"}
+                justifyContent={"space-between"}
+                alignItems={"center"}
+                p={"10px 0"}
+              >
+                <StyledBox
+                  sx={{
+                    border: (theme) =>
+                      `1px solid ${theme.palette.blue1.main}`,
+                    color: "blue1.main",
+                  }}
+                >
+                  Active
+                </StyledBox>
+                <IconButton onClick={handleExportClick}>
+                  <img src={downloadSvg} alt="download" />
+                </IconButton>
+
+                <Popover
+                  id={"1"}
+                  open={exportOpen}
+                  anchorEl={exportEl}
+                  onClose={handleExportClose}
+                  anchorOrigin={{
+                    vertical: "bottom",
+                    horizontal: "left",
+                  }}
+                  disableScrollLock={false}
+                  PaperProps={{
+                    sx: {
+                      boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+                      borderRadius: "6px",
+                      marginTop: "6px",
+                      padding: "1rem",
+                      width: "150px",
+                    },
+                  }}
+                >
+                  <Box display={"flex"} flexDirection={"column"}>
+                    <StyledBox1 onClick={() => setExportType("excel")}>
+                      <img
+                        src={
+                          exportType === "excel"
+                            ? excelLightSvg
+                            : excelDarkSvg
+                        }
+                        alt="excel"
+                      />
+                      <Typography sx={{ fontSize: "9px" }}>
+                        {" "}
+                        Export as .xls
+                      </Typography>
+                    </StyledBox1>
+                    <StyledBox1 onClick={() => setExportType("print")}>
+                      <img
+                        src={
+                          exportType === "print"
+                            ? printLightSvg
+                            : printDarkSvg
+                        }
+                        alt="printer"
+                      />
+                      <Typography sx={{ fontSize: "9px" }}> Print</Typography>
+                    </StyledBox1>
+                    <StyledBox1 onClick={() => setExportType("email")}>
+                      <img
+                        src={
+                          exportType === "email"
+                            ? emailLightSvg
+                            : emailFilledSvg
+                        }
+                        alt="excel"
+                      />
+                      <Typography sx={{ fontSize: "9px" }}> Email</Typography>
+                    </StyledBox1>
+
+                    <TextField
+                      sx={{
+                        maxWidth: "250px",
+                        mr: "10px",
+                        backgroundColor: "#F5F8FA",
+                        height: "44px",
+                        outline: "none",
+                        borderRadius: "6px",
+                        fontSize: "9px",
+                        border: "none !important",
+                        textAlign: "left",
+                        margin: ".4rem 0",
+
+                        "& fieldset": {
+                          borderWidth: 0,
+                        },
+                      }}
+                      value={""}
+                      onChange={(e) => { }}
+                      variant="outlined"
+                      placeholder={"Email Here"}
+                      InputProps={{
+                        style: { height: "100%", fontSize: "9px" },
+                      }}
+                    />
+
+                    <OutlinedButton>Send</OutlinedButton>
+                  </Box>
+                </Popover>
+                <IconButton
+                  sx={{
+                    background: (theme) => theme.palette.grey2.main,
+                    width: "34px",
+                    height: "34px",
+                  }}
+                  onClick={handleClick}
+                >
+                  <FilterAlt />
+                </IconButton>
+                <Popover
+                  id={"1"}
+                  open={open}
+                  anchorEl={anchorEl}
+                  onClose={handleClose}
+                  anchorOrigin={{
+                    vertical: "bottom",
+                    horizontal: "left",
+                  }}
+                  disableScrollLock={true}
+                  PaperProps={{
+                    sx: {
+                      boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+                      borderRadius: "6px",
+                      marginTop: "6px",
+                      padding: "24px 2px 2px 19px",
+                      width: "209px",
+                    },
+                  }}
+                >
+                  <Box display={"flex"} flexDirection={"column"}>
+                    <Box
+                      display={"flex"}
+                      gap={"10px"}
+                      alignItems={"center"}
+                      p={"5px 19px 10px 0"}
+                    >
+                      <Button onClick={handleSelectAll} fullWidth>
+                        <Typography5>
+                          {isAllSelected
+                            ? translate("Select")
+                            : translate("Deselect")}{" "}
+                          {translate("all")}
+                        </Typography5>
+                      </Button>
+                    </Box>
+
+                    {selectOption?.map((option, index) => {
+                      return (
+                        <FormControlLabel
+                          sx={{
+                            flexDirection: "row-reverse",
+                            marginRight: 0,
+                            marginLeft: "0",
+                            justifyContent: "space-between",
+                          }}
+                          control={
+                            <StyledCheckbox
+                              isActive={true}
+                              checked={
+                                selectedOption?.includes(option)
+                                  ? true
+                                  : false
+                              }
+                              onClick={handleSelect}
+                              value={option}
+                            />
+                          }
+                          label={<CheckboxLabel>{option}</CheckboxLabel>}
+                        />
+                      );
+                    })}
+                  </Box>
+                </Popover>
+              </Box>
+            </Box>
+            <Divider />
+
+            <StyledBox1>
+              <StyledTypo1>
+                {StyledImg(clock3Svg)}
+                Start Date
+              </StyledTypo1>{" "}
+              <StyledTypo2>
+                {selectedWorkplan
+                  ? momentTz(selectedWorkplan?.start_date)
+                    .tz("Israel")
+                    .format("LLLL")
+                  : "-"}
+              </StyledTypo2>
+            </StyledBox1>
+            <StyledBox1>
+              <StyledTypo1>
+                {StyledImg(person1Svg)}
+                Assigned to
+              </StyledTypo1>{" "}
+              <StyledTypo2>
+                {selectedWorkplan ? getAssignedTo(selectedWorkplan) : "-"}
+              </StyledTypo2>
+            </StyledBox1>
+            <StyledBox1>
+              <StyledTypo1>
+                {StyledImg(location1Svg)}
+                Location
+              </StyledTypo1>{" "}
+              <StyledTypo2>{selectedWorkplan?.city_list ?? "-"}</StyledTypo2>
+            </StyledBox1>
+            <StyledBox1>
+              <StyledTypo1>
+                {StyledImg(flag1Svg)}
+                Location
+              </StyledTypo1>{" "}
+              <StyledTypo2>
+                Location 1, Location 2, Location 3 ...
+              </StyledTypo2>
+            </StyledBox1>
+
+            <Divider />
+            <StyledBox1>
+              <StyledTypo1>Total number of Containers</StyledTypo1>{" "}
+              <StyledTypo2>
+                {(selectedWorkplan?.container_id &&
+                  selectedWorkplan?.container_id.split(",").length) ??
+                  "-"}
+              </StyledTypo2>
+            </StyledBox1>
+            <StyledBox1>
+              <StyledTypo1>Total Number</StyledTypo1>{" "}
+              <StyledTypo2>
+                {selectedWorkplan?.containers_quote ?? "-"}
+              </StyledTypo2>
+            </StyledBox1>
+            <Divider />
+            <Box>
+              <StyledBox1
+                sx={{
+                  alignItems: "center",
+                }}
+              >
+                <StyledTypo1>
+                  {StyledImg(clock2Svg)}
+                  Last Execution Date
+                </StyledTypo1>{" "}
+                <Typography
+                  sx={{
+                    fontSize: "12px",
+                    color: "primary",
+                    textDecoration: "underline",
+                  }}
+                >
+                  <Link to="#">
+                    {" "}
+                    {selectedWorkplan
+                      ? momentTz(selectedWorkplan?.last_schedule_date)
+                        .tz("Israel")
+                        .format("LLLL")
+                      : "-"}
+                  </Link>
+                </Typography>
+                <IconButton>
+                  <img src={arrow1Svg} alt="calendar" />
+                </IconButton>
+              </StyledBox1>
+              <StyledBox1
+                sx={{
+                  alignItems: "center",
+                }}
+              >
+                <StyledTypo1>
+                  {StyledImg(clock1Svg)}
+                  Previously Completed
+                </StyledTypo1>{" "}
+                <Typography
+                  sx={{
+                    fontSize: "12px",
+                    color: "primary",
+                    textDecoration: "underline",
+                  }}
+                >
+                  <Link to="#">
+                    {selectedWorkplan
+                      ? momentTz(selectedWorkplan?.last_schedule_date)
+                        .tz("Israel")
+                        .format("LLLL")
+                      : "-"}
+                  </Link>
+                </Typography>
+                <IconButton>
+                  <img src={arrow1Svg} alt="calendar" />
+                </IconButton>
+              </StyledBox1>
+              <StyledBox1
+                sx={{
+                  alignItems: "center",
+                }}
+              >
+                <StyledTypo1>
+                  {StyledImg(calendar2Svg)}
+                  Past Executions
+                </StyledTypo1>{" "}
+                <Typography
+                  sx={{
+                    fontSize: "12px",
+                    color: "primary",
+                    textDecoration: "underline",
+                  }}
+                >
+                  <Link to="#"> Select Date</Link>
+                </Typography>
+                <IconButton>
+                  <img src={calendar1Svg} alt="calendar" />
+                </IconButton>
+              </StyledBox1>
+            </Box>
+          </Box>
+        )}
+      </Box>
+    </Card>
   );
 }
 
@@ -244,8 +689,8 @@ const InfoRow1 = ({ type = "success" }) => {
             type === "success"
               ? successStatus
               : type === "warn"
-              ? warnStatus
-              : errorStatus
+                ? warnStatus
+                : errorStatus
           }
           alt={"success"}
         />
@@ -276,8 +721,8 @@ const InfoRow1 = ({ type = "success" }) => {
             type === "success"
               ? successCircle
               : type === "warn"
-              ? warningCircle
-              : errorCircle
+                ? warningCircle
+                : errorCircle
           }
           alt={"success"}
         />
@@ -316,10 +761,10 @@ const InfoRow = ({ type = "success" }) => {
           {type === "success"
             ? "collected containers"
             : type === "warn"
-            ? "missed containers"
-            : type === "unplanned"
-            ? "UNPLANNED COLLECTED"
-            : "Skipped containers"}
+              ? "missed containers"
+              : type === "unplanned"
+                ? "UNPLANNED COLLECTED"
+                : "Skipped containers"}
         </StyledTypo>
       </Box>
       <Box
@@ -333,8 +778,8 @@ const InfoRow = ({ type = "success" }) => {
             type === "success"
               ? successStatus
               : type === "warn"
-              ? warnStatus
-              : errorStatus
+                ? warnStatus
+                : errorStatus
           }
           alt={"success"}
         />
@@ -343,8 +788,8 @@ const InfoRow = ({ type = "success" }) => {
             {type === "success"
               ? "Planned"
               : type === "warn"
-              ? "Missed"
-              : "Skipped"}
+                ? "Missed"
+                : "Skipped"}
           </Typography>
           <Typography fontWeight={"600"} fontSize={"14px"}>
             100
@@ -369,8 +814,8 @@ const InfoRow = ({ type = "success" }) => {
             type === "success"
               ? successCircle
               : type === "warn"
-              ? warningCircle
-              : errorCircle
+                ? warningCircle
+                : errorCircle
           }
           alt={"success"}
         />

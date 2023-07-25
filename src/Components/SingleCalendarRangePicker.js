@@ -55,38 +55,38 @@ const CustomPickersDay = styled(PickersDay, {
     color: "#fff",
   },
   "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight":
-    {
-      background:
-        "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+  {
+    background:
+      "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+    color: "#fff",
+    "&>div>button": {
       color: "#fff",
-      "&>div>button": {
-        color: "#fff",
-      },
     },
+  },
   "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:hover":
-    {
-      background:
-        "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+  {
+    background:
+      "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+    color: "#fff",
+    "&>div>button": {
       color: "#fff",
-      "&>div>button": {
-        color: "#fff",
-      },
     },
+  },
   "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:focus":
-    {
-      background:
-        "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+  {
+    background:
+      "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+    color: "#fff",
+    "&>div>button": {
       color: "#fff",
-      "&>div>button": {
-        color: "#fff",
-      },
     },
+  },
 }));
 const renderWeekPickerDay = (day, DateRangeDayProps) => {
   return <CustomPickersDay {...DateRangeDayProps} isExact={false} />;
 };
 
-function SingleCalendarRangePicker({ dateFrom, dateTo, onChange, label }) {
+function SingleCalendarRangePicker({ dateFrom, dateTo, onChange, label,placeholder=null }) {
   const dispatch = useDispatch();
   const anchorRef = React.useRef(null);
 
@@ -113,7 +113,7 @@ function SingleCalendarRangePicker({ dateFrom, dateTo, onChange, label }) {
     return moment(date).format("YYYY-MM-DD");
   }
   return (
-    <Box position={"relative"}>
+    <Box position={"relative"} sx={{ maxWidth: "220px" }}>
       <Box ref={anchorRef} display={"inline-flex"}>
         <Box display={"flex"} flexDirection={"column"} gap={"5px"}>
           {!location.pathname.includes("newWorkplan") && (
@@ -127,16 +127,25 @@ function SingleCalendarRangePicker({ dateFrom, dateTo, onChange, label }) {
               handleOpen();
             }}
             size={"small"}
+            sx={{
+              "& .css-19qh8xo-MuiInputBase-input-MuiOutlinedInput-input": {
+                color: "#B5B5C3",
+              },
+            }}
+            inputProps={{
+              placeholder:placeholder
+            }}
             value={
               Boolean(dateFrom) && !Boolean(dateTo)
                 ? String(moment(String(dateFrom)).format("DD/MM/YY"))
                 : Boolean(dateTo)
-                ? `${moment(String(dateFrom)).format("DD/MM/YY")} - ${moment(
+                  ? `${moment(String(dateFrom)).format("DD/MM/YY")} - ${moment(
                     String(dateTo)
                   ).format("DD/MM/YY")}`
-                : ""
+                  : ""
             }
           />
+
         </Box>
         <LocalizationProvider dateAdapter={AdapterMoment}>
           <ClickAwayListener onClickAway={handleClose}>

@@ -82,24 +82,24 @@ function SummaryCityReport({
       sortKey: 'ZONE'
     },
     {
-      id: 'CONTAINER_ADDRESS',
+      id: 'CREATED_AT_DATE',
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('CONTAINER_ADDRESS'),
+      label: translate('CREATED_AT_DATE'),
       visible: true,
-      sortKey: 'CONTAINER_ADDRESS'
+      sortKey: 'CREATED_AT_DATE'
 
 
     },
     {
-      id: 'CONTAINER_NAME',
+      id: 'WORK_PLAN_NAME',
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('CONTAINER_NAME'),
+      label: translate('WORK_PLAN_NAME'),
       visible: true,
-      sortKey: 'CONTAINER_NAME'
+      sortKey: 'WORK_PLAN_NAME'
 
 
     },
@@ -134,6 +134,28 @@ function SummaryCityReport({
       label: translate('NOT_COLLECTED'),
       visible: true,
       sortKey: 'NOT_COLLECTED'
+
+
+    },
+    {
+      id: 'UNPLANNED_COLLECTED',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('UNPLANNED_COLLECTED'),
+      visible: true,
+      sortKey: 'UNPLANNED_COLLECTED'
+
+
+    },
+    {
+      id: 'TOTAL_OVERALL_COLLECTED',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('TOTAL_OVERALL_COLLECTED'),
+      visible: true,
+      sortKey: 'TOTAL_OVERALL_COLLECTED'
 
 
     },

@@ -19,12 +19,12 @@ function useOutsideAlerter(ref, setState) {
     }, [ref]);
 }
 
-const CustomMultiSelect = ({ dontShowSelected = false, onlyShowSelected = false, options = [], selectedValues = [], onSelect = () => { }, onRemove = () => { }, placeholder, displayValue, label, disabled, singleSelect = false, hideSelect = false }) => {
+const CustomMultiSelect = ({ dontShowSelected = false, onlyShowSelected = false, options = [], selectedValues = [], onSelect = () => { }, onRemove = () => { }, placeholder, displayValue, label, disabled, singleSelect = false, hideSelect = false, mode = null }) => {
     const [openSelectMenu, setOpenSelectMenu] = useState(false)
     const [searchString, setSearchString] = useState("")
     const menuRef = useRef(null)
-    useOutsideAlerter(menuRef, setOpenSelectMenu)
-
+    useOutsideAlerter(menuRef, setOpenSelectMenu, openSelectMenu)
+    console.log("singleSelect", singleSelect)
     const hanldeSelect = (option) => {
         let newSelectedValues = [...selectedValues]
         if (singleSelect) {
@@ -62,7 +62,8 @@ const CustomMultiSelect = ({ dontShowSelected = false, onlyShowSelected = false,
                 </div>}
             {(onlyShowSelected === false && hideSelect === false) && <Form.Control
                 className={styles.custom_select_input}
-                style={dontShowSelected ? { background: '#fff', border: '1px solid #E9E9ED' } : {}}
+                style={dontShowSelected ? { background: '#fff', border: '1px solid #E9E9ED' } :
+                    mode === 'light' ? {} : { border: '1px solid #E9E9ED', height: '44px', color: '#B5B5C3' }}
                 type="text"
                 placeholder={placeholder || translate("Select")}
                 value={searchString}

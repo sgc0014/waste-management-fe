@@ -108,6 +108,7 @@ const ContainerList = () => {
   const [selectedContainer, setSelectedContainer] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalLengthContainer, setTotalLengthContainer] = useState(0);
+
   const {
     allContainers,
     allContainerType,
@@ -162,10 +163,12 @@ const ContainerList = () => {
       siteIds.join(",")
     )
       .then((response) => {
+        console.log("testContainer", response);
         setInitial(true);
         getContainerDetails(response?.data?.results)
           .then((containerDetails) => {
             console.log("all container --> ", containerDetails);
+            console.log("totalPage", response?.data);
             const newContainerData = response?.data?.results.map((el) => {
               const detailedContainerInfo = containerDetails?.data?.find(
                 (data) => data?.CONTAINER_ID === el?.container_id
@@ -180,6 +183,7 @@ const ContainerList = () => {
             });
             console.log("all containers normal====>", response?.data?.results);
             console.log("all containers all normal====>", newContainerData);
+
             dispatch({
               type: GET_ALL_CONTAINER_SUCCESS,
               payload: isArray(newContainerData)
@@ -202,6 +206,8 @@ const ContainerList = () => {
               payload: 0,
             });
           });
+
+        setTotalLengthContainer(response?.data?.total);
       })
       .catch((error) => {
         toast.error("Something went wrong. Please try again!!");
@@ -462,7 +468,7 @@ const ContainerList = () => {
     )
       .then((response) => {
         console.log("all containers====>", response?.data?.results);
-
+        setTotalLengthContainer(response?.data?.total);
         getContainerDetails(response?.data?.results)
           .then((containerDetails) => {
             console.log("all container --> ", containerDetails);
@@ -491,7 +497,7 @@ const ContainerList = () => {
               payload: response?.data?.total,
             });
             setFilterContainerDialogShow(false);
-            setTotalLengthContainer(response?.data?.total);
+            // setTotalLengthContainer(response?.data?.total);
             setCurrentPage(1);
           })
           .catch((error) => {

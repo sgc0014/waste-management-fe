@@ -51,10 +51,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       disablePadding: false,
       sortable: true,
       label: translate("CONTAINER_SERIAL"),
-      visible:
-        dashboardType === "input3"
-          ? true : false
-      ,
+      visible: dashboardType === "input3" ? true : false,
       sortKey: "SERIAL",
     },
     {
@@ -84,7 +81,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       sortKey: "ZONE",
     },
     {
-      id: "LICENSE_PLATE_ID",
+      id: "PLATE_ID",
       numeric: true,
       disablePadding: false,
       sortable: true,
@@ -192,10 +189,10 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       label: translate("BEGIN_URL"),
       visible:
         dashboardType === "input3"
-          ? false :
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("BEGIN_URL")
-            : true) ?? true,
+          ? false
+          : (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("BEGIN_URL")
+              : true) ?? true,
 
       sortKey: "BEGIN_URL",
     },
@@ -207,10 +204,10 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       label: translate("MIDDLE_URL"),
       visible:
         dashboardType === "input3"
-          ? false :
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("MIDDLE_URL")
-            : true) ?? true,
+          ? false
+          : (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("MIDDLE_URL")
+              : true) ?? true,
 
       sortKey: "MIDDLE_URL",
     },
@@ -222,10 +219,10 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       label: translate("END_URL"),
       visible:
         dashboardType === "input3"
-          ? false :
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("END_URL")
-            : true) ?? true,
+          ? false
+          : (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("END_URL")
+              : true) ?? true,
 
       sortKey: "END_URL",
     },
@@ -327,10 +324,10 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       label: translate("BIN_COLOR_0"),
       visible:
         dashboardType === "input3"
-          ? false :
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("BIN_COLOR_0")
-            : true) ?? true,
+          ? false
+          : (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("BIN_COLOR_0")
+              : true) ?? true,
 
       sortKey: "BIN_COLOR_0",
     },
@@ -355,10 +352,10 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       label: translate("BIN_COLOR_2"),
       visible:
         dashboardType === "input3"
-          ? false :
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("BIN_COLOR_2")
-            : true) ?? true,
+          ? false
+          : (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("BIN_COLOR_2")
+              : true) ?? true,
 
       sortKey: "BIN_COLOR_2",
     },
@@ -370,10 +367,10 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       label: translate("BIN_COLOR_3"),
       visible:
         dashboardType === "input3"
-          ? false :
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("BIN_COLOR_3")
-            : true) ?? true,
+          ? false
+          : (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("BIN_COLOR_3")
+              : true) ?? true,
 
       sortKey: "BIN_COLOR_3",
     },
@@ -385,10 +382,10 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       label: translate("BIN_COLOR_4"),
       visible:
         dashboardType === "input3"
-          ? false :
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("BIN_COLOR_4")
-            : true) ?? true,
+          ? false
+          : (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("BIN_COLOR_4")
+              : true) ?? true,
 
       sortKey: "BIN_COLOR_4",
     },
@@ -400,10 +397,10 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       label: translate("BIN_COLOR_5"),
       visible:
         dashboardType === "input3"
-          ? false :
-          (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("BIN_COLOR_5")
-            : true) ?? true,
+          ? false
+          : (rows && !!rows.length
+              ? Object.keys(rows[0]).includes("BIN_COLOR_5")
+              : true) ?? true,
 
       sortKey: "BIN_COLOR_5",
     },

@@ -3,8 +3,6 @@ import {
   Card,
   FormControlLabel,
   IconButton,
-  InputAdornment,
-  LinearProgress,
   Pagination,
   PaginationItem,
   Popover,
@@ -16,290 +14,142 @@ import {
   TableRow,
   TextField,
   Typography,
-  styled,
-  Button,
-} from "@mui/material";
-import { setAllFilter } from "@/Redux/Action/mapAction";
-import { filterStart } from "@/Redux/Action/mapAction";
-import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
-import { FilterAlt } from "@mui/icons-material";
-import moment from "moment";
-import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { AdapterMoment } from "@/Components/DatePickers/AdapterMoment";
+  styled
+} from '@mui/material'
+import moment from 'moment'
+import React, { useEffect, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import {
-  compareWorkplan,
-  onGetDetailedWorkplan,
-  onGetSummaryWorkplan,
   onSaveNote,
-  setWorkplanAllFilter,
-} from "../../../../Redux/Action/workplanAction";
+  onSelectCurrentWorkplan,
+  setWorkplanAllFilter
+} from '../../../../Redux/Action/workplanAction'
 
-import DownloadIcon from "@mui/icons-material/Download";
-import VisibilityIcon from "@mui/icons-material/Visibility";
 
-import EditIcon from "@mui/icons-material/Edit";
+import EditIcon from '@mui/icons-material/Edit'
 
-import CloseIcon from "@mui/icons-material/Close";
-import SaveIcon from "@mui/icons-material/Save";
+import CloseIcon from '@mui/icons-material/Close'
+import SaveIcon from '@mui/icons-material/Save'
 
-import { toast } from "react-toastify";
-import axios1, { API } from "../../../../axiosConfig1";
-import { Search } from "@mui/icons-material";
-import { translate } from "@/helpers/common";
-import FilterCalendar from "@/Pages/MapFilter/components/Mapbox1.1/FilterCalendar";
+import { getWorkplanType } from '@/Helper'
+import { fetchWorkplan } from '@/Redux/Action/newWorkplanAction'
+import WorkpanListHeader from './WorkplanListHeader'
+import { debounce } from 'lodash'
 
-const StyledTypo = styled((props) => {
-  const { ...other } = props;
-  return <Typography {...other} />;
+const StyledTypo = styled(props => {
+  const { ...other } = props
+  return <Typography {...other} />
 })(({ theme }) => ({
   color: theme.palette.grey3.main,
-  textTransform: "uppercase",
-  fontSize: "12px",
-  fontWeight: 600,
-}));
-const StyledBox = styled((props) => {
-  const { ...other } = props;
-  return <Typography {...other} />;
+  textTransform: 'uppercase',
+  fontSize: '12px',
+  fontWeight: 600
+}))
+const StyledBox = styled(props => {
+  const { ...other } = props
+  return <Typography {...other} />
 })(({ theme }) => ({
-  borderRadius: "50%",
-  width: "40px",
-  height: "40px",
-  border: "1px solid #BFC0CC",
-  cursor: "pointer",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-}));
-const StyledTypo1 = styled((props) => {
-  const { ...other } = props;
-  return <Typography {...other} />;
+  borderRadius: '50%',
+  width: '40px',
+  height: '40px',
+  border: '1px solid #BFC0CC',
+  cursor: 'pointer',
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'center'
+}))
+const StyledTypo1 = styled(props => {
+  const { ...other } = props
+  return <Typography {...other} />
 })(({ theme }) => ({
   color: theme.palette.grey4.main,
-  fontSize: "14px",
-}));
-const StyledFormControlLabel = styled((props) => {
-  const { ...other } = props;
-  return <FormControlLabel {...other} />;
+  fontSize: '14px'
+}))
+const StyledFormControlLabel = styled(props => {
+  const { ...other } = props
+  return <FormControlLabel {...other} />
 })(({ theme }) => ({
-  display: "flex",
-  justifyContent: "space-between",
-}));
+  display: 'flex',
+  justifyContent: 'space-between'
+}))
 
 function WorkpanReportList({ setWorkplanMode }) {
-  const {
-    selectedVechile,
-    vechiles,
-    selectedDate: { dateFrom },
-  } = useSelector((state) => state.mapReducer);
-  const [showFilterModal, setShowFilterModal] = useState(false);
-  const [filterAnchor, setFilterAnchor] = React.useState(null);
-  const filterOpen = Boolean(filterAnchor);
-  const handleFilterClick = (event) => {
-    setFilterAnchor(event.currentTarget);
-  };
-  const handleFilterClose = () => {
-    setFilterAnchor(null);
-  };
-  const dispatch = useDispatch();
-  const {
-    compareWorkplan: { compareWorkplanList, totalCount },
-  } = useSelector((state) => state.workplanReducer);
-  const [loading, setLoading] = React.useState(false);
-  const [pendingTask, setPendingTask] = React.useState(null);
 
-  const generateDoc = async (data) => {
-    setLoading(true);
-    console.log("summary data", data);
-    const link = document.createElement("a");
-    link.target = "_blank";
-    link.download = "report_" + new Date().getTime();
 
-    await axios1
-      .get(`api/work_plan/report/summery/${data?.WORK_PLAN_ID}/download`, {
-        params: {
-          occurence_from: data?.EXECUTION_DATE,
-          occurence_to: data?.EXECUTION_DATE,
-        },
-      })
-      .then((res) => {
-        setPendingTask(res.data);
+  const { cityData } = useSelector(state => state.workplanReducer)
+  const [showFilterModal, setShowFilterModal] = useState(false)
+  const [filterAnchor, setFilterAnchor] = React.useState(null)
+  const [search, setSearch] = useState('')
 
-        setLoading(false);
-      })
-      .catch((err) => {
-        console.log(err);
-        setLoading(false);
-      });
-  };
-  React.useEffect(() => {
-    if (pendingTask) {
-      toast.info("Please wait preparing your file.");
+  const [CustomersOptions, setCustomersOptions] = useState([])
+  const [selectedCity, setSelectedCity] = useState([])
+  const [selectedStatus, setSelectedStatus] = useState([])
+  console.log('location', cityData)
 
-      getLinkForPending();
-    }
-  }, [pendingTask]);
+  const dispatch = useDispatch()
 
-  const getLinkForPending = async () => {
-    const status = await axios1.get(`/api/${pendingTask?.task_id}/status`);
-    if (status?.data?.state === "SUCCESS") {
-      setPendingTask(null);
-      window.open(API.slice(0, -1) + pendingTask?.path, "_blank");
-    } else {
-      setTimeout(() => {
-        getLinkForPending();
-      }, 5000);
-    }
-  };
-  const [page, setPage] = React.useState(1);
+  const { searchWorkplanList: workplanList, totalPage, page } = useSelector(state => state.workplanReducer)
+
+  useEffect(() => {
+    dispatch(fetchWorkplan())
+  }, [])
+
+
   const handleChange = (event, value) => {
-    setPage(value);
 
-    dispatch(compareWorkplan(value, 10));
-  };
+    dispatch(setWorkplanAllFilter({
+      page: value
+    }))
+  
+    dispatch(fetchWorkplan())
 
-  const handleClickWorkplan = (data) => {
-    dispatch(
-      setWorkplanAllFilter({
-        executedData: data,
-      })
-    );
-    dispatch(onGetSummaryWorkplan(1, 10, () => {}));
-    dispatch(
-      onGetDetailedWorkplan(1, 10, () => {
-        setWorkplanMode(false);
-      })
-    );
-  };
 
-  const getPercentage = (data) => {
-    if (data?.TOTAL_CONTAINER_COUNT && data?.COLLECTED_COUNT) {
-      if (data?.COLLECTED_COUNT > 0) {
-        return Math.ceil(
-          (data?.COLLECTED_COUNT / data?.TOTAL_CONTAINER_COUNT) * 100
-        );
-      }
-      return 0;
-    }
-    return 0;
-  };
+  }
+
+
+  const [period, setPeriod] = React.useState('Today')
+  const [isOpen, setIsOpen] = useState(false)
+  const handleClose = event => {
+    setIsOpen(false)
+  }
+
+  const anchorRef = React.useRef < HTMLDivElement > null
+
+  const handlePeriod = event => {
+    setPeriod(event.target.value)
+  }
+
+  const handleSelectWorkplan = workplan => {
+    dispatch(onSelectCurrentWorkplan(workplan))
+  }
+
+  React.useEffect(() => {
+    console.log('dispatch data', search)
+  }, [search])
+
+
+  console.log('location')
 
   return (
-    <Card sx={{ height: "100%" }}>
-      <Box p={"30px"}>
-        <Box
-          sx={{
-            display: "flex",
-            gap: "5px",
-            alignItems: "center",
-            justifyContent: "space-between",
-          }}
-        >
-          <Typography>Workplan List</Typography>
-          <TextField
-            sx={{
-              maxWidth: "190px",
-              mr: "10px",
-            }}
-            value={""}
-            onChange={(e) => {}}
-            variant="outlined"
-            placeholder={"Search Workplans"}
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <Search />
-                </InputAdornment>
-              ),
-              style: {
-                height: "35px",
-                borderRadius: "7px",
-                fontSize: "14px",
-              },
-            }}
-          />
+    <Card sx={{ height: '100%' }}>
+      <WorkpanListHeader
+        selectedCity={selectedCity}
+        search={search}
+        setSearch={setSearch}
+        setSelectedCity={setSelectedCity}
+        cityData={cityData}
+        selectedStatus={selectedStatus}
+        setSelectedStatus={setSelectedStatus}
+      />
 
-          <Button
-            variant=""
-            className="btn btn-filter"
-            onClick={handleFilterClick}
-          >
-            <FilterAlt style={{ marginRight: "6px" }} /> Filter
-          </Button>
-
-          <Popover
-            id={"1"}
-            open={filterOpen}
-            anchorEl={filterAnchor}
-            onClose={handleFilterClose}
-            anchorOrigin={{
-              vertical: "bottom",
-              horizontal: "left",
-            }}
-            disableScrollLock={true}
-            PaperProps={{
-              sx: {
-                boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
-                borderRadius: "6px",
-                marginTop: "6px",
-                padding: "24px 2px 2px 19px",
-                width: "209px",
-              },
-            }}
-          >
-            <Box display={"flex"} flexDirection={"column"}>
-              <Box
-                display={"flex"}
-                gap={"10px"}
-                alignItems={"center"}
-                p={"5px 19px 10px 5px"}
-              ></Box>
-              Filter options
-            </Box>
-          </Popover>
-          <Box
-            p={"18px 0"}
-            display={"flex"}
-            alignItems={"center"}
-            justifyContent={"flex-start"}
-          >
-            <Box sx={{ marginRight: "5px", maxWidth: "250px" }}>
-              <FilterCalendar />
-            </Box>
-            <Box style={{ maxWidth: "200px" }}>
-              <LocalizationProvider dateAdapter={AdapterMoment}>
-                <DatePicker
-                  // label={translate("Select date")}
-                  value={dateFrom}
-                  onChange={(newValue) => {
-                    dispatch(
-                      setAllFilter({
-                        selectedDate: {
-                          name: "2023",
-                          dateFrom: moment(newValue).format("YYYY-MM-DD"),
-                          dateTo: moment(newValue).format("YYYY-MM-DD"),
-                        },
-                      })
-                    );
-                    dispatch(filterStart());
-                  }}
-                  renderInput={(params) => (
-                    <TextField {...params} size="small" />
-                  )}
-                  disableFuture
-                />
-              </LocalizationProvider>
-            </Box>
-          </Box>
-        </Box>
-      </Box>
-      <Box>
-        <TableContainer>
+      <Box sx={{ width: '100%', overflow: 'hidden' }}>
+        <TableContainer sx={{ maxHeight: 350 }}>
           <Table
             sx={{ minWidth: 500 }}
-            aria-labelledby="tableTitle"
-            size={"medium"}
+            aria-labelledby='tableTitle'
+            size={'medium'}
             key={10}
+            stickyHeader
           >
             <TableHead>
               <TableRow>
@@ -307,7 +157,7 @@ function WorkpanReportList({ setWorkplanMode }) {
                   <StyledTypo> Workplan Name</StyledTypo>
                 </TableCell>
                 <TableCell>
-                  <StyledTypo> Customer</StyledTypo>
+                  <StyledTypo>Customer</StyledTypo>
                 </TableCell>
                 <TableCell>
                   <StyledTypo>City / Area</StyledTypo>
@@ -321,9 +171,61 @@ function WorkpanReportList({ setWorkplanMode }) {
               </TableRow>
             </TableHead>
             <TableBody>
-              <TableRow hover role="checkbox" tabIndex={-1}>
+              {workplanList &&
+                workplanList.map(workplan => (
+                  <TableRow
+                    hover
+                    onClick={() => {
+                      handleSelectWorkplan(workplan)
+                    }}
+                    role='checkbox'
+                    tabIndex={-1}
+                  >
+                    <TableCell>
+                      <StyledTypo1> {workplan?.name}</StyledTypo1>
+                    </TableCell>
+                    <TableCell>
+                      <StyledTypo1>Customer A</StyledTypo1>
+                    </TableCell>
+
+                    <TableCell>
+                      <StyledTypo1> {!!workplan?.city_list}</StyledTypo1>
+                    </TableCell>
+                    <TableCell>
+                      <StyledTypo1>
+                        {moment(workplan?.last_schedule_date).format(
+                          'D MMM YYYY'
+                        )}
+                      </StyledTypo1>
+                    </TableCell>
+                    <TableCell>
+                      <Box
+                        p={'10px'}
+                        borderRadius={'20px'}
+                        sx={{
+                          border: theme =>
+                            `1px solid ${theme.palette.success.main}`,
+                          borderRadius: '6px',
+                          color: 'success.main',
+                          textAlign: 'center'
+                        }}
+                      >
+                        {workplan?.status
+                          ? getWorkplanType[workplan?.status] ?? 'open'
+                          : '-'}
+                      </Box>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              <TableRow hover role='checkbox' tabIndex={-1}>
                 <TableCell>
-                  <StyledTypo1> {"Workplan 1"}</StyledTypo1>
+                  <StyledTypo1> {'Workplan 1'}</StyledTypo1>
+                  <Typography
+                    sx={{ fontSize: '11px', color: "rgba('#7E8299',0.6)" }}
+                  >
+                    Created by{' '}
+                    <span style={{ color: '#7E8299' }}>Jonathan</span>
+                  </Typography>
                 </TableCell>
                 <TableCell>
                   <StyledTypo1>Customer A</StyledTypo1>
@@ -333,27 +235,27 @@ function WorkpanReportList({ setWorkplanMode }) {
                   <StyledTypo1>City Name</StyledTypo1>
                 </TableCell>
                 <TableCell>
-                  <StyledTypo1>{moment().format("YYYY-MM-DD")}</StyledTypo1>
+                  <StyledTypo1>{moment().format('YYYY-MM-DD')}</StyledTypo1>
                 </TableCell>
                 <TableCell>
                   <Box
-                    p={"10px"}
-                    borderRadius={"20px"}
+                    p={'10px'}
+                    borderRadius={'20px'}
                     sx={{
-                      border: (theme) =>
+                      border: theme =>
                         `1px solid ${theme.palette.success.main}`,
-                      borderRadius: "6px",
-                      color: "success.main",
-                      textAlign: "center",
+                      borderRadius: '6px',
+                      color: 'success.main',
+                      textAlign: 'center'
                     }}
                   >
                     Completed
                   </Box>
                 </TableCell>
               </TableRow>
-              <TableRow hover role="checkbox" tabIndex={-1}>
+              <TableRow hover role='checkbox' tabIndex={-1}>
                 <TableCell>
-                  <StyledTypo1> {"Workplan 1"}</StyledTypo1>
+                  <StyledTypo1> {'Workplan 1'}</StyledTypo1>
                 </TableCell>
                 <TableCell>
                   <StyledTypo1>Customer A</StyledTypo1>
@@ -363,27 +265,26 @@ function WorkpanReportList({ setWorkplanMode }) {
                   <StyledTypo1>City Name</StyledTypo1>
                 </TableCell>
                 <TableCell>
-                  <StyledTypo1>{moment().format("YYYY-MM-DD")}</StyledTypo1>
+                  <StyledTypo1>{moment().format('YYYY-MM-DD')}</StyledTypo1>
                 </TableCell>
                 <TableCell>
                   <Box
-                    p={"10px"}
-                    borderRadius={"20px"}
+                    p={'10px'}
+                    borderRadius={'20px'}
                     sx={{
-                      border: (theme) =>
-                        `1px solid ${theme.palette.yellow.main}`,
-                      borderRadius: "6px",
-                      color: "yellow.main",
-                      textAlign: "center",
+                      border: theme => `1px solid ${theme.palette.yellow.main}`,
+                      borderRadius: '6px',
+                      color: 'yellow.main',
+                      textAlign: 'center'
                     }}
                   >
                     Inactive
                   </Box>
                 </TableCell>
               </TableRow>
-              <TableRow hover role="checkbox" tabIndex={-1}>
+              <TableRow hover role='checkbox' tabIndex={-1}>
                 <TableCell>
-                  <StyledTypo1> {"Workplan 1"}</StyledTypo1>
+                  <StyledTypo1> {'Workplan 1'}</StyledTypo1>
                 </TableCell>
                 <TableCell>
                   <StyledTypo1>Customer A</StyledTypo1>
@@ -393,27 +294,27 @@ function WorkpanReportList({ setWorkplanMode }) {
                   <StyledTypo1>City Name</StyledTypo1>
                 </TableCell>
                 <TableCell>
-                  <StyledTypo1>{moment().format("YYYY-MM-DD")}</StyledTypo1>
+                  <StyledTypo1>{moment().format('YYYY-MM-DD')}</StyledTypo1>
                 </TableCell>
                 <TableCell>
                   <Box
-                    p={"10px"}
-                    borderRadius={"20px"}
+                    p={'10px'}
+                    borderRadius={'20px'}
                     sx={{
-                      border: (theme) =>
+                      border: theme =>
                         `1px solid ${theme.palette.violet1.main}`,
-                      borderRadius: "6px",
-                      color: "violet1.main",
-                      textAlign: "center",
+                      borderRadius: '6px',
+                      color: 'violet1.main',
+                      textAlign: 'center'
                     }}
                   >
                     In Progress
                   </Box>
                 </TableCell>
               </TableRow>
-              <TableRow hover role="checkbox" tabIndex={-1}>
+              <TableRow hover role='checkbox' tabIndex={-1}>
                 <TableCell>
-                  <StyledTypo1> {"Workplan 1"}</StyledTypo1>
+                  <StyledTypo1> {'Workplan 1'}</StyledTypo1>
                 </TableCell>
                 <TableCell>
                   <StyledTypo1>Customer A</StyledTypo1>
@@ -423,18 +324,17 @@ function WorkpanReportList({ setWorkplanMode }) {
                   <StyledTypo1>City Name</StyledTypo1>
                 </TableCell>
                 <TableCell>
-                  <StyledTypo1>{moment().format("YYYY-MM-DD")}</StyledTypo1>
+                  <StyledTypo1>{moment().format('YYYY-MM-DD')}</StyledTypo1>
                 </TableCell>
                 <TableCell>
                   <Box
-                    p={"10px"}
-                    borderRadius={"20px"}
+                    p={'10px'}
+                    borderRadius={'20px'}
                     sx={{
-                      border: (theme) =>
-                        `1px solid ${theme.palette.blue1.main}`,
-                      borderRadius: "6px",
-                      color: "blue1.main",
-                      textAlign: "center",
+                      border: theme => `1px solid ${theme.palette.blue1.main}`,
+                      borderRadius: '6px',
+                      color: 'blue1.main',
+                      textAlign: 'center'
                     }}
                   >
                     Active
@@ -445,20 +345,19 @@ function WorkpanReportList({ setWorkplanMode }) {
           </Table>
         </TableContainer>
         <Box
-          pt={"50px"}
-          pb={"10px"}
-          pr={"10px"}
-          display={"flex"}
-          justifyContent={"space-between"}
+          pt={'10px'}
+          pb={'10px'}
+          pr={'10px'}
+          display={'flex'}
+          justifyContent={'end'}
         >
           <Box>
             <Pagination
               onChange={handleChange}
-              renderItem={(params) => (
-                <PaginationItem {...params} size="small" />
-              )}
-              color="primary"
-              count={Math.ceil(totalCount / 10)}
+              renderItem={params => <PaginationItem {...params} size='small' />}
+              color='primary'
+              count={totalPage}
+
             />
           </Box>
           {/* <Box display={'flex'} alignItems={'center'} gap={'10px'}>
@@ -468,69 +367,69 @@ function WorkpanReportList({ setWorkplanMode }) {
         </Box>
       </Box>
     </Card>
-  );
+  )
 }
 
 const AddNote = ({ data }) => {
-  const dispatch = useDispatch();
-  const [note, setNote] = useState("");
+  const dispatch = useDispatch()
+  const [note, setNote] = useState('')
 
-  const [anchorEl, setAnchorEl] = React.useState(null);
+  const [anchorEl, setAnchorEl] = React.useState(null)
 
-  const handleClick = (event) => {
-    setAnchorEl(anchorEl ? null : event.currentTarget);
-  };
+  const handleClick = event => {
+    setAnchorEl(anchorEl ? null : event.currentTarget)
+  }
 
-  const open = Boolean(anchorEl);
-  const id = open ? "simple-popper" : undefined;
+  const open = Boolean(anchorEl)
+  const id = open ? 'simple-popper' : undefined
 
   useEffect(() => {
     if (data?.NOTES && !!data?.NOTES.length) {
-      setNote(data?.NOTES);
+      setNote(data?.NOTES)
     } else {
-      setNote("");
+      setNote('')
     }
-  }, [data]);
+  }, [data])
 
-  const handleAway = (e) => {
-    setAnchorEl(null);
-  };
+  const handleAway = e => {
+    setAnchorEl(null)
+  }
 
   const handleSave = () => {
-    dispatch(onSaveNote({ executedData: data, note }));
-  };
+    dispatch(onSaveNote({ executedData: data, note }))
+  }
   return (
     <Box
-      sx={{ color: (theme) => theme.palette.success.main }}
+      sx={{ color: theme => theme.palette.success.main }}
       key={data?.WORK_PLAN_SCHEDULE_ID}
     >
       <button
-        type="button"
-        id="note"
+        type='button'
+        id='note'
         onClick={handleClick}
         style={{
-          padding: ".7rem 1rem",
-          outline: "none",
-          border: "none",
-          backgroundColor: "#BFC0CC",
-          color: "#fff",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "1rem",
-          borderRadius: "10px",
+          padding: '.7rem 1rem',
+          outline: 'none',
+          border: 'none',
+          backgroundColor: '#BFC0CC',
+          color: '#fff',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '1rem',
+          borderRadius: '10px'
         }}
       >
         <>
           {console.log(
-            "executedData",
+            'executedData',
             data,
             data?.NOTES && !!data?.NOTES.length
           )}
           <span>
-            {data?.NOTES && !!data?.NOTES.length ? "See Note" : "Add Note"}
-          </span>{" "}
-          <EditIcon sx={{ fontSize: "18px" }} />
+            {data?.NOTES && !!data?.NOTES.length ? 'See Note' : 'Add Note'}
+          </span>{' '}
+          <EditIcon sx={{ fontSize: '18px' }} />
         </>
 
         {/* MAKE IT FUNCTIONAL WHEN BE READ */}
@@ -547,33 +446,33 @@ const AddNote = ({ data }) => {
         transition
       >
         <Box>
-          <Card style={{ boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)" }}>
-            <Box p={"10px 15px"}>
+          <Card style={{ boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)' }}>
+            <Box p={'10px 15px'}>
               <TextField
                 value={note}
-                onChange={(e) => setNote(e.target.value)}
+                onChange={e => setNote(e.target.value)}
                 autoFocus
                 multiline
-                placeholder={"Write your note here and then press save."}
+                placeholder={'Write your note here and then press save.'}
                 sx={{
-                  border: "none",
-                  "& fieldset": { border: "none" },
-                  fontSize: "12px",
+                  border: 'none',
+                  '& fieldset': { border: 'none' },
+                  fontSize: '12px'
                 }}
                 minRows={5}
                 InputProps={{
-                  disableUnderline: true, // <== added this
+                  disableUnderline: true // <== added this
                 }}
               />
 
               <Box
                 sx={{
-                  textAlign: "end",
-                  margin: "5px",
+                  textAlign: 'end',
+                  margin: '5px'
                 }}
               >
                 <IconButton onClick={handleSave}>
-                  <SaveIcon sx={{ marginRight: "5px", cursor: "pointer" }} />
+                  <SaveIcon sx={{ marginRight: '5px', cursor: 'pointer' }} />
                 </IconButton>
                 <IconButton>
                   <CloseIcon onClick={() => setAnchorEl(false)} />
@@ -584,7 +483,7 @@ const AddNote = ({ data }) => {
         </Box>
       </Popover>
     </Box>
-  );
-};
+  )
+}
 
-export default WorkpanReportList;
+export default WorkpanReportList
