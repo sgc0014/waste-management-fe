@@ -252,7 +252,10 @@ export default function Share({
           : undefined,
       offset: allEvents
         ? allowAll && type === "csv"
-          ? undefined
+          ?
+          dashboardType === 'container' ?
+            9999999999 :
+            undefined
           : 500
         : rows.length >= 500
           ? 500
