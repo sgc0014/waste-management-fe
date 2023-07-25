@@ -195,7 +195,42 @@ const initialState = {
   vehicleData: [],
   performanceContainerCount: 0,
   routeLoading: false,
-  actualRoute: []
+  actualRoute: [],
+
+
+  searchWord: '',
+  searchCity: [],
+  searchStatus: [],
+  searchCustomer: [],
+  page: 1,
+  searchDateFrom: moment("2023-01-01").startOf("year").format("YYYY-MM-DD"),
+  searchDateTo: moment("2023-01-01").endOf("year").format("YYYY-MM-DD"),
+  searchWorkplanList: [],
+  searchExecutedDate: null,
+  totalPage: 0,
+  workplanType: [
+    { id: 'open', value: 'open', name: translate('ACTIVE'), color: '#41C76D' }, //workplan executed
+    {
+      id: 'active',
+      value: 'active',
+      name: translate('IN PROGRESS'),
+      color: '#3292EB'
+    }, //workplan currently in_progress
+    {
+      id: 'completed',
+      value: 'completed',
+      name: translate('INACTIVE'),
+      color: '#EF0C1A'
+    }, //workplan ended
+    {
+      id: 'in_active',
+      value: 'in_active',
+      name: translate('FINISHED'),
+      color: '#7239EA'
+    } //workplan not scheduled for today or not executed
+  ]
+  ,
+  searchPeriod: null
 
 };
 
@@ -375,7 +410,8 @@ const workplanReducer = (state = initialState, action) => {
       return {
         ...state,
         loading: false,
-        workplanList: action.payload,
+        searchWorkplanList: action.payload.data,
+        totalPage: Math.ceil(action.payload.count / 10),
       };
 
     case SAVE_WORKPLAN_SUCCESS:

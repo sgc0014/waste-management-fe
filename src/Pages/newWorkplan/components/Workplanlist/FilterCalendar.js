@@ -2,7 +2,7 @@ import { PickersDay } from '@/Components/DatePickers';
 import SingleCalendarRangePicker from '@/Components/SingleCalendarRangePicker';
 import { setAllFilter } from '@/Redux/Action/mapAction';
 import { setNewWorkplanAllFilter } from '@/Redux/Action/newWorkplanAction';
-import { setWorkplanAllFilter } from '@/Redux/Action/workplanAction';
+import { fetchWorkplan, setWorkplanAllFilter } from '@/Redux/Action/workplanAction';
 import { InsertInvitation } from '@mui/icons-material';
 import { Box, TextField, styled } from '@mui/material';
 import moment from 'moment';
@@ -43,32 +43,32 @@ const CustomPickersDay = styled(PickersDay, {
     color: "#fff",
   },
   "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight":
-    {
-      background:
-        "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+  {
+    background:
+      "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+    color: "#fff",
+    "&>div>button": {
       color: "#fff",
-      "&>div>button": {
-        color: "#fff",
-      },
     },
+  },
   "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:hover":
-    {
-      background:
-        "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+  {
+    background:
+      "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+    color: "#fff",
+    "&>div>button": {
       color: "#fff",
-      "&>div>button": {
-        color: "#fff",
-      },
     },
+  },
   "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:focus":
-    {
-      background:
-        "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+  {
+    background:
+      "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+    color: "#fff",
+    "&>div>button": {
       color: "#fff",
-      "&>div>button": {
-        color: "#fff",
-      },
     },
+  },
 }));
 const renderWeekPickerDay = (day, DateRangeDayProps) => {
   return <CustomPickersDay {...DateRangeDayProps} isExact={false} />;
@@ -79,10 +79,18 @@ function FilterCalendar({
 }) {
   const dispatch = useDispatch()
   const anchorRef = React.useRef(null)
-  const { selectedDate: {
-    dateFrom,
-    dateTo
-  } } = useSelector((state) => state.workplanReducer);
+  const {
+    searchWord,
+    searchCity,
+    searchStatus,
+    searchCustomer,
+    page,
+    searchDateFrom,
+    searchDateTo,
+    searchWorkplanList,
+    searchExecutedDate,
+    workplanType
+  } = useSelector(state => state.workplanReducer)
 
   const [open, setOpen] = React.useState(false);
 
@@ -108,35 +116,39 @@ function FilterCalendar({
   return (
     <Box position={"relative"}>
       <SingleCalendarRangePicker
-        dateFrom={dateFrom}
-        dateTo={dateTo}
-    
+        dateFrom={searchDateFrom}
+        dateTo={searchDateTo}
+        placeholder="Choose Interval"
         onChange={(newValue) => {
           if (newValue[0] && !newValue[1]) {
             dispatch(
               setWorkplanAllFilter({
-                selectedDate: {
-                  name: "Exact dates",
-                  dateFrom: formatCheckInOutDate(newValue[0]),
-                  dateTo: formatCheckInOutDate(newValue[0]),
-                },
+                searchDateFrom: formatCheckInOutDate(newValue[0]),
+                searchDateTo: formatCheckInOutDate(newValue[0]),
+
               })
             );
+
+
           } else {
             dispatch(
               setWorkplanAllFilter({
-                selectedDate: {
-                  name: "Exact dates",
-                  dateFrom: formatCheckInOutDate(newValue[0]),
-                  dateTo: formatCheckInOutDate(newValue[1]),
-                },
+                searchDateFrom: formatCheckInOutDate(newValue[0]),
+                searchDateTo: formatCheckInOutDate(newValue[1]),
               })
             );
+            dispatch(fetchWorkplan())
+
           }
+          dispatch(setWorkplanAllFilter({
+            searchPeriod: null
+          }))
 
           if (setZoom) {
             setZoom(6);
           }
+
+
         }}
       />
     </Box>
