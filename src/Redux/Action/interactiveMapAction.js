@@ -444,15 +444,10 @@ export const onFetchContainerStartInteractive =
               ? containers?.map((elem) => elem).reduce((f, s) => `${f}','${s}`)
               : undefined;
 
-<<<<<<< HEAD
-=======
-
->>>>>>> pre-qa
           const finalCity = !!selectedCity.length
             ? selectedCity.reduce((f, s) => `${f}','${s}`)
             : undefined;
 
-<<<<<<< HEAD
           console.log("final city", finalCity);
           // console.log('searchType', searchType, searchType === 'All' || !pageData, pageData, finalContainerIds, containers)
 
@@ -490,43 +485,6 @@ export const onFetchContainerStartInteractive =
                 authState?.AuthData?.is_customer_administrator_user,
               is_customer: authState?.AuthData?.is_customer,
               user_id: authState?.AuthData?.user_id ?? undefined,
-=======
-          console.log('final city', finalCity);
-          // console.log('searchType', searchType, searchType === 'All' || !pageData, pageData, finalContainerIds, containers)
-
-          const { data } = await axios1.get(
-            `/api/container/list_all_containers`,
-            {
-              params: {
-                city_list: finalCity ? "'" + finalCity + "'" : undefined,
-                container_offline: selectedStatusOptions.includes("Offline")
-                  ? "1"
-                  : undefined,
-                container_online: selectedStatusOptions.includes("Online")
-                  ? "1"
-                  : undefined,
-                container_collected: group_by?.value.includes("total_collected")
-                  ? "1"
-                  : undefined,
-                container_not_collected: group_by?.value.includes(
-                  "total_not_collected"
-                )
-                  ? "1"
-                  : undefined,
-                page: page,
-                limit: 999999,
-                containers_ids: finalContainerIds
-                  ? "'" + finalContainerIds + "'"
-                  : undefined,
-                occurence_from: dateFrom,
-                occurence_to: dateTo,
-                is_customer_admin: authState?.AuthData?.is_customer_admin,
-                is_customer_user_administrator:
-                  authState?.AuthData?.is_customer_administrator_user,
-                is_customer: authState?.AuthData?.is_customer,
-                user_id: authState?.AuthData?.user_id ?? undefined,
-              },
->>>>>>> pre-qa
             }
           );
 
