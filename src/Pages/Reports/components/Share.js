@@ -247,7 +247,7 @@ export default function Share({
     const finalQuery = {
       ...filterQueryParams,
       event_ids:
-        reportType !== "summary" && finalEventId && !allEvents
+        dashboardType !== 'container' && reportType !== "summary" && finalEventId && !allEvents
           ? "'" + finalEventId + "'"
           : undefined,
       offset: allEvents
@@ -308,7 +308,8 @@ export default function Share({
           handleClose();
         });
 
-    } else {
+    }
+    else if (dashboardType === "truck") {
       axios1
         .post(
           reportType === "detailed"
@@ -320,6 +321,43 @@ export default function Share({
                 ? "/api/mass/summary_report"
                 : "/api/export_summary_report"
               : "/api/export_docs_v2",
+          {
+            ...finalQuery,
+          }
+        )
+        .then((res) => {
+          if (
+            (reportType === "detailed" || reportType === "summary") &&
+            allEvents &&
+            allowAll &&
+            type === "csv"
+          ) {
+            toast.success(
+              "File being generated. You will receive an email soon."
+            );
+          } else {
+            toast.success("Email sent successfully");
+          }
+
+          handleClose();
+        });
+    }
+    else {
+      axios1
+        .post(
+          reportType === "detailed"
+            ? allEvents && allowAll && type === "csv"
+              ? "/api/container/details_report/download"
+              : "/api/container/details_report/download"
+            : reportType === "summaryCity"
+              ? allEvents && allowAll && type === "csv"
+                ? "/api/container/summary_city_vehicle_report/download"
+                : "/api/container/summary_city_vehicle_report/download"
+              : reportType === "summaryWorkplan"
+                ? allEvents && allowAll && type === "csv"
+                  ? "/api/container/summary_workplan_report/download"
+                  : "/api/container/summary_workplan_report/download"
+                : "/api/container/main_report/download",
           {
             ...finalQuery,
           }
