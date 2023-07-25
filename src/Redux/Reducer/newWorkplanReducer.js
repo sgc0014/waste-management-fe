@@ -54,8 +54,7 @@ const newWorkplanReducer = (state = initialState, action) => {
         ...state,
         ruleList: action.payload,
       };
-    default:
-      return state;
+   
 
     case SET_NEW_WORKPLAN_ALL_FILTER:
       return {
@@ -82,7 +81,7 @@ const newWorkplanReducer = (state = initialState, action) => {
       };
 
     case SET_PREVIEW_EDIT_STATUS:
-      console.log("sss", action.payload);
+
       return {
         ...state,
         previewEditStatus: {
@@ -90,6 +89,9 @@ const newWorkplanReducer = (state = initialState, action) => {
           activeTabEdit: action.payload.expand,
         },
       };
+
+      default:
+        return state;
   }
 };
 

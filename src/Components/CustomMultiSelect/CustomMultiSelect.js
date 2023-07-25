@@ -23,8 +23,8 @@ const CustomMultiSelect = ({ dontShowSelected = false, onlyShowSelected = false,
     const [openSelectMenu, setOpenSelectMenu] = useState(false)
     const [searchString, setSearchString] = useState("")
     const menuRef = useRef(null)
-    useOutsideAlerter(menuRef, setOpenSelectMenu)
-
+    useOutsideAlerter(menuRef, setOpenSelectMenu, openSelectMenu)
+    console.log("singleSelect", singleSelect)
     const hanldeSelect = (option) => {
         let newSelectedValues = [...selectedValues]
         if (singleSelect) {

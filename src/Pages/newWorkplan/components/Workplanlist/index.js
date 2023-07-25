@@ -61,6 +61,7 @@ import FormControl from "@mui/material/FormControl";
 import Select from "@mui/material/Select";
 import { handleChangeSidebar } from "@/Redux/Action/uiAction";
 import { FillButton } from "@/Components/Buttons";
+import CustomMultiSelect from "@/Components/CustomMultiSelect/CustomMultiSelect";
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -105,8 +106,19 @@ function WorkpanReportList({ setWorkplanMode }) {
     vechiles,
     selectedDate: { dateFrom },
   } = useSelector((state) => state.mapReducer);
+
+  const { cityData } = useSelector((state) => state.workplanReducer);
   const [showFilterModal, setShowFilterModal] = useState(false);
   const [filterAnchor, setFilterAnchor] = React.useState(null);
+  const [search, setSearch] = useState("");
+
+  const [CustomersOptions, setCustomersOptions] = useState([]);
+  const [selectedCity, setSelectedCity] = useState([]);
+  const [selectedStatus, setSelectedStatus] = useState([]);
+  console.log("location", cityData);
+
+
+
   const filterOpen = Boolean(filterAnchor);
   const handleFilterClick = (event) => {
     setFilterAnchor(event.currentTarget);
@@ -118,8 +130,10 @@ function WorkpanReportList({ setWorkplanMode }) {
   const {
     compareWorkplan: { compareWorkplanList, totalCount },
   } = useSelector((state) => state.workplanReducer);
+
   const { workplanList } = useSelector((state) => state.newWorkplanReducer);
   const { start_date } = useSelector((state) => state.workplanReducer);
+
   useEffect(() => {
     dispatch(fetchWorkplan());
   }, []);
@@ -134,15 +148,6 @@ function WorkpanReportList({ setWorkplanMode }) {
   const [period, setPeriod] = React.useState("Today");
   const [isOpen, setIsOpen] = useState(false);
   const handleClose = (event) => {
-    console.log("a");
-    // if (
-    //   anchorRef.current &&
-    //   event &&
-    //   anchorRef.current.contains(event.target)
-    // ) {
-    //   return;
-    // }
-
     setIsOpen(false);
   };
 
@@ -153,11 +158,21 @@ function WorkpanReportList({ setWorkplanMode }) {
   };
 
   const handleSelectWorkplan = (workplan) => {
-    dispatch(
-      onSelectCurrentWorkplan(workplan)
-    );
-   
-  }
+    dispatch(onSelectCurrentWorkplan(workplan));
+  };
+
+  React.useEffect(() => {
+    console.log("dispatch data", search);
+  }, [search]);
+
+  const workplanType = [
+    { value: "open", name: translate("ACTIVE"), color: "#41C76D" }, //workplan executed
+    { value: "active", name: translate("IN PROGRESS"), color: "#3292EB" }, //workplan currently in_progress
+    { value: "completed", name: translate("INACTIVE"), color: "#EF0C1A" }, //workplan ended
+    { value: "in_active", name: translate("FINISHED"), color: "#7239EA" }, //workplan not scheduled for today or not executed
+  ];
+  console.log("location");
+
   return (
     <Card sx={{ height: "100%" }}>
       <Box p={"30px 10px"}>
@@ -188,8 +203,10 @@ function WorkpanReportList({ setWorkplanMode }) {
                   borderWidth: 0,
                 },
               }}
-              value={""}
-              onChange={(e) => { }}
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+              }}
               variant="outlined"
               placeholder={"Search Workplans"}
               InputProps={{
@@ -259,8 +276,10 @@ function WorkpanReportList({ setWorkplanMode }) {
                         borderWidth: 0,
                       },
                     }}
-                    value={""}
-                    onChange={(e) => {}}
+                    value={search}
+                    onChange={(e) => {
+                      setSearch(e.target.value);
+                    }}
                     variant="outlined"
                     placeholder={"Search Workplans"}
                     InputProps={{
@@ -302,6 +321,24 @@ function WorkpanReportList({ setWorkplanMode }) {
                       <MenuItem value={"This Year"}>This Year</MenuItem>
                     </Select>
                   </FormControl>
+
+                  <CustomMultiSelect
+                    options={(cityData)}
+                    displayValue="name"
+                    placeholder="City / area"
+                    selectedValues={selectedCity}
+                    onSelect={(data) => setSelectedCity(data)}
+                    onRemove={(data) => setSelectedCity(data)}
+                  />
+                  {console.log("selectedStatus", selectedStatus, workplanType)}
+                  <CustomMultiSelect
+                    options={(workplanType)}
+                    displayValue="name"
+                    placeholder="Status"
+                    selectedValues={selectedStatus}
+                    onSelect={(data) => setSelectedStatus(data)}
+                    onRemove={(data) => setSelectedStatus(data)}
+                  />
                   <FormControl sx={{ width: "100%" }} size="small">
                     {/* <InputLabel id="demo-select-small-label">Age</InputLabel> */}
                     <Select
@@ -436,7 +473,7 @@ function WorkpanReportList({ setWorkplanMode }) {
                   <StyledTypo> Workplan Name</StyledTypo>
                 </TableCell>
                 <TableCell>
-                  <StyledTypo> Customer</StyledTypo>
+                  <StyledTypo>Customer</StyledTypo>
                 </TableCell>
                 <TableCell>
                   <StyledTypo>City / Area</StyledTypo>
@@ -450,48 +487,52 @@ function WorkpanReportList({ setWorkplanMode }) {
               </TableRow>
             </TableHead>
             <TableBody>
-              {workplanList && workplanList.map(workplan => (
-                <TableRow hover
-                  onClick={() => {
-                    handleSelectWorkplan(workplan)
-                  }}
-                  role="checkbox" tabIndex={-1}>
-                  <TableCell>
-                    <StyledTypo1> {workplan?.name}</StyledTypo1>
-                  </TableCell>
-                  <TableCell>
-                    <StyledTypo1>Customer A</StyledTypo1>
-                  </TableCell>
+              {workplanList &&
+                workplanList.map((workplan) => (
+                  <TableRow
+                    hover
+                    onClick={() => {
+                      handleSelectWorkplan(workplan);
+                    }}
+                    role="checkbox"
+                    tabIndex={-1}
+                  >
+                    <TableCell>
+                      <StyledTypo1> {workplan?.name}</StyledTypo1>
+                    </TableCell>
+                    <TableCell>
+                      <StyledTypo1>Customer A</StyledTypo1>
+                    </TableCell>
 
-                  <TableCell>
-                    <StyledTypo1> {!!workplan?.city_list}</StyledTypo1>
-                  </TableCell>
-                  <TableCell>
-                    <StyledTypo1>
-                      {moment(workplan?.last_schedule_date).format(
-                        "D MMM YYYY"
-                      )}
-                    </StyledTypo1>
-                  </TableCell>
-                  <TableCell>
-                    <Box
-                      p={"10px"}
-                      borderRadius={"20px"}
-                      sx={{
-                        border: (theme) =>
-                          `1px solid ${theme.palette.success.main}`,
-                        borderRadius: "6px",
-                        color: "success.main",
-                        textAlign: "center",
-                      }}
-                    >
-                      {workplan?.status
-                        ? getWorkplanType[workplan?.status] ?? "open"
-                        : "-"}
-                    </Box>
-                  </TableCell>
-                </TableRow>
-              ))}
+                    <TableCell>
+                      <StyledTypo1> {!!workplan?.city_list}</StyledTypo1>
+                    </TableCell>
+                    <TableCell>
+                      <StyledTypo1>
+                        {moment(workplan?.last_schedule_date).format(
+                          "D MMM YYYY"
+                        )}
+                      </StyledTypo1>
+                    </TableCell>
+                    <TableCell>
+                      <Box
+                        p={"10px"}
+                        borderRadius={"20px"}
+                        sx={{
+                          border: (theme) =>
+                            `1px solid ${theme.palette.success.main}`,
+                          borderRadius: "6px",
+                          color: "success.main",
+                          textAlign: "center",
+                        }}
+                      >
+                        {workplan?.status
+                          ? getWorkplanType[workplan?.status] ?? "open"
+                          : "-"}
+                      </Box>
+                    </TableCell>
+                  </TableRow>
+                ))}
               <TableRow hover role="checkbox" tabIndex={-1}>
                 <TableCell>
                   <StyledTypo1> {"Workplan 1"}</StyledTypo1>
