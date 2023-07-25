@@ -12,10 +12,10 @@ import axios from "../../axiosConfig1";
 
 
 
-export const setWhere = (payload)=>{
+export const setWhere = (payload) => {
   return {
-    type:SET_WHERE,
-    payload:payload
+    type: SET_WHERE,
+    payload: payload
   }
 }
 
@@ -44,12 +44,28 @@ export const setNewWorkplanAllFilter = (data) => {
 export const fetchWorkplan = () => async (dispatch, getState) => {
   try {
     const authState = getState().authReducer;
+    const { city, page, search, type, dateFrom, dateTo } = getState().workplanReducer;
+
 
     dispatch(fetchWorkplanStart());
 
+
     const { data } = await axios.get(
-      `/api/work_plan/list/${authState?.AuthData?.user_id}`
+      `api/work_plan/work_plan_with_filter_v2`,
+      {
+        params: {
+          city_list: city,
+          page: page ?? 1,
+          max: 10 ?? 0,
+          cid: authState?.AuthData?.user_id,
+          name: !!search.length ? search : undefined,
+          status: type && !!type.length && type !== "All" ? type : undefined,
+          occurence_from: dateFrom,
+          occurence_to: dateTo,
+        },
+      }
     );
+
     dispatch(fetchWorkplanSuccess(data));
   } catch (error) {
     dispatch(fetchWorkplanFail(error));

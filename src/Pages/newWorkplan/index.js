@@ -236,10 +236,10 @@ function Dashboard() {
       <LayoutContainer>
         {!previewMode ? (
           <Grid container spacing={2}>
-            <Grid sx={{ height: "560px", overflow: "scroll" }} xs={7} item>
+            <Grid xs={7} item>
               <WorkplanList />
             </Grid>
-            <Grid sx={{ height: "560px", overflow: "scroll" }} xs={5} item>
+            <Grid xs={5} item>
               <WorkplanDetails />
             </Grid>
             <Grid sx={{}} xs={7} item>

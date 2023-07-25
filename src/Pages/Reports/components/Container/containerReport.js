@@ -43,6 +43,7 @@ import MainReport from './containerMainReport';
 import DetailedReport from './containerDetailed';
 import SummaryCityReport from './ContainerSummaryCityReport';
 import SummaryWorkplanReport from './ContainerSummaryWorkplanReport';
+import Share from '../Share';
 
 
 
@@ -482,6 +483,7 @@ export function EnhancedTableToolbar(props) {
   const [allEvents1, setAllEvents1] = React.useState(false);
   const [allEvents2, setAllEvents2] = React.useState(false);
   const [allEvents3, setAllEvents3] = React.useState(false);
+  const [allEvents4, setAllEvents4] = React.useState(false);
   const [detailedReports, setDetailedReports] = React.useState(true);
 
   const { group_by } = useSelector(state => state.filterReducer)
@@ -489,7 +491,7 @@ export function EnhancedTableToolbar(props) {
   let allEvents = tabValue === 0 ?
     allEvents1 :
     tabValue === 1 ? allEvents2
-      : allEvents3
+      : allEvents3 ? allEvents3 : allEvents4
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [loading, setLoading] = React.useState(false);
@@ -668,6 +670,9 @@ export function EnhancedTableToolbar(props) {
                 setAllEvents2(!allEvents2)
                 :
                 setAllEvents3(!allEvents3)
+                  ?
+                  setAllEvents3(!allEvents3)
+                  : setAllEvents4(!allEvents4)
 
           }} inputProps={{ 'aria-label': 'ant design' }} />
           <Typography fontSize={'small'}> {translate("All events")}</Typography>
@@ -675,6 +680,23 @@ export function EnhancedTableToolbar(props) {
 
         </Stack>
       </FormGroup>}
+
+      <Share allEvents={
+        tabValue === 0 ?
+          allEvents1 :
+          tabValue === 1 ? allEvents2
+            : allEvents3} filterParamsData={props.filterParamsData} selected={selected} headCells={headCells}
+        rows={rows}
+        page={page}
+        order={order}
+        sort={orderBy}
+        rowsPerPage={rowsPerPage}
+        detailedReports={detailedReports}
+        type={tabValue === 0 ? 'summaryCity' : tabValue === 1 ? 'summaryWorkplan' : tabValue === 2 ? 'main' : 'detailed'}
+        altEvent={altEvent}
+        headers={headers}
+        allowAll={true}
+      />
 
 
     </Toolbar >
