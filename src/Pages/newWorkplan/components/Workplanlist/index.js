@@ -107,16 +107,17 @@ function WorkpanReportList({ setWorkplanMode }) {
     selectedDate: { dateFrom },
   } = useSelector((state) => state.mapReducer);
 
-  const { destinations } = useSelector((state) => state.filterReducer);
+  const { cityData } = useSelector((state) => state.workplanReducer);
   const [showFilterModal, setShowFilterModal] = useState(false);
   const [filterAnchor, setFilterAnchor] = React.useState(null);
   const [search, setSearch] = useState("");
 
   const [CustomersOptions, setCustomersOptions] = useState([]);
-  const [customer, setCustomer] = useState([]);
-  console.log("location", destinations);
+  const [selectedCity, setSelectedCity] = useState([]);
+  const [selectedStatus, setSelectedStatus] = useState([]);
+  console.log("location", cityData);
 
- 
+
 
   const filterOpen = Boolean(filterAnchor);
   const handleFilterClick = (event) => {
@@ -164,13 +165,13 @@ function WorkpanReportList({ setWorkplanMode }) {
     console.log("dispatch data", search);
   }, [search]);
 
-  const keyValues = (Arr) => {
-    return Arr?.map((each) => {
-      return { name: each, value: each };
-    });
-  };
-
-  console.log("location", keyValues(destinations));
+  const workplanType = [
+    { value: "open", name: translate("ACTIVE"), color: "#41C76D" }, //workplan executed
+    { value: "active", name: translate("IN PROGRESS"), color: "#3292EB" }, //workplan currently in_progress
+    { value: "completed", name: translate("INACTIVE"), color: "#EF0C1A" }, //workplan ended
+    { value: "in_active", name: translate("FINISHED"), color: "#7239EA" }, //workplan not scheduled for today or not executed
+  ];
+  console.log("location");
 
   return (
     <Card sx={{ height: "100%" }}>
@@ -322,11 +323,21 @@ function WorkpanReportList({ setWorkplanMode }) {
                   </FormControl>
 
                   <CustomMultiSelect
-                    options={keyValues(destinations)}
+                    options={(cityData)}
                     displayValue="name"
-                    selectedValues={customer}
-                    onSelect={(data) => setCustomer(data)}
-                    onRemove={(data) => setCustomer(data)}
+                    placeholder="City / area"
+                    selectedValues={selectedCity}
+                    onSelect={(data) => setSelectedCity(data)}
+                    onRemove={(data) => setSelectedCity(data)}
+                  />
+                  {console.log("selectedStatus", selectedStatus, workplanType)}
+                  <CustomMultiSelect
+                    options={(workplanType)}
+                    displayValue="name"
+                    placeholder="Status"
+                    selectedValues={selectedStatus}
+                    onSelect={(data) => setSelectedStatus(data)}
+                    onRemove={(data) => setSelectedStatus(data)}
                   />
                   <FormControl sx={{ width: "100%" }} size="small">
                     {/* <InputLabel id="demo-select-small-label">Age</InputLabel> */}
@@ -462,7 +473,7 @@ function WorkpanReportList({ setWorkplanMode }) {
                   <StyledTypo> Workplan Name</StyledTypo>
                 </TableCell>
                 <TableCell>
-                  <StyledTypo> Customer</StyledTypo>
+                  <StyledTypo>Customer</StyledTypo>
                 </TableCell>
                 <TableCell>
                   <StyledTypo>City / Area</StyledTypo>
