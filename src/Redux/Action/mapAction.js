@@ -189,6 +189,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       axios3.get(`fleet/allVehicles/`, {
         params: {
           page: 0,
+<<<<<<< HEAD
           page_size: 999999,
         },
       }),
@@ -201,6 +202,30 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       const finalContainer = userFilterData?.data?.containers
         .map((elem) => elem?.container_id)
         .reduce((f, s) => `${f}','${s}`);
+=======
+          page_size: 999999
+        }
+      }
+      )
+
+
+
+    ])
+    let containerSensorData = []
+    if (userFilterData?.data?.containers && !!userFilterData?.data?.containers.length) {
+
+      const finalContainer =
+        userFilterData?.data?.containers.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`)
+
+      const [containerSensorResponse,] = await Promise.all([
+        axios.post(`/api/container/latest_container_details`, {
+          imei: finalContainer ? "'" + finalContainer + "'" : undefined
+        })
+
+      ])
+      containerSensorData = containerSensorResponse?.data ?? []
+
+>>>>>>> pre-qa
 
       const [containerSensorResponse] = await Promise.all([
         axios.post(`/api/container/latest_container_details`, {
@@ -794,6 +819,7 @@ export const onFetchContainerStart =
             containers
           );
 
+<<<<<<< HEAD
           const { data } = await axios1.post(
             `/api/container/list_all_containers`,
             {
@@ -831,6 +857,48 @@ export const onFetchContainerStart =
               user_id: authState?.AuthData?.user_id ?? undefined,
             }
           );
+=======
+    if (!!containers.length) {
+
+      dispatch(fetchContainerStart(city = undefined, page, page_size, searchType, search = ''))
+
+      const finalContainerIds =
+        (containers && containers.length) ? containers?.map(elem => elem).reduce((f, s) => `${f}','${s}`) : undefined
+      console.log('searchType', searchType, searchType === 'All' || !pageData, pageData, finalContainerIds, containers)
+
+
+      const { data } = await axios1.get(`/api/container/list_all_containers`, {
+        
+        params: {
+          city_list: searchMode === 'city' ? "'" + searchValue + "'" : undefined,
+          container_offline: searchType && searchType.toLowerCase() === 'offline' ? '1' : undefined,
+          container_online: searchType && searchType.toLowerCase() === 'online' ? '1' : undefined,
+          container_collected: searchType && searchType.toLowerCase() === 'collected' ? '1' : undefined,
+          container_not_collected: searchType && searchType === 'notCollected' ? '1' : undefined,
+          page: page,
+          limit: (searchType === 'All' || !pageData) ? 999999 : 10,
+          containers_ids: finalContainerIds ? "'" + finalContainerIds + "'" : undefined,
+          occurence_from: dateFrom,
+          occurence_to: dateTo,
+          is_customer_admin: authState?.AuthData?.is_customer_admin,
+          is_customer_user_administrator: authState?.AuthData?.is_customer_administrator_user,
+          is_customer: authState?.AuthData?.is_customer,
+          user_id: authState?.AuthData?.user_id ?? undefined,
+
+
+        }
+      })
+
+      const finalContainer =
+        (data?.data && data?.data.length) ? data?.data?.map(elem => elem?.container_id).reduce((f, s) => `${f}','${s}`) : undefined
+
+      let containerSensorData = []
+      if (finalContainer) {
+        const [containerSensorResponse,] = await Promise.all([
+          axios.post(`/api/container/latest_container_details`, {
+            imei: finalContainer ? "'" + finalContainer + "'" : undefined
+          })
+>>>>>>> pre-qa
 
           const finalContainer =
             data?.data && data?.data.length
