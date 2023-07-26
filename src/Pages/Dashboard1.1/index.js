@@ -1051,7 +1051,7 @@ function Dashboard() {
           ) : (
             <Grid
               container
-              spacing={5}
+              spacing={2}
               sx={{
                 padding: "2rem 0",
               }}
