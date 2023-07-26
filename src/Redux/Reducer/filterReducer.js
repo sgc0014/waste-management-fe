@@ -179,6 +179,10 @@ const initialState = {
   selectContainerWeightOptions: [],
   selectContainerTypeOptions: [],
   selectContainerStatusOptions: [],
+  vehicleOptions: [],
+  driverOptions: [],
+  selectedVehicleClass: [],
+  selectedDriverClass: [],
   capacityOptions: [
     {
       name: 'capacity_0',
