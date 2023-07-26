@@ -92,6 +92,7 @@ export default function CardOverview({
   handleClickGroup,
   selectedCategory,
   selectedGroup,
+  type = null
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -181,11 +182,9 @@ export default function CardOverview({
   return (
     <Card
       sx={{ maxWidth: 345, position: "relative", minHeight: "413px" }}
-      key={`${total} ${
-        group_by?.name
-      } ${specialDateMode} ${categoryMode} ${dataMode} ${containerGroupMode} ${selectedCategory} ${selectedGroup} ${dashboardType} ${
-        !!data.length ? data[0]?.label : "null"
-      }`}
+      key={`${total} ${group_by?.name
+        } ${specialDateMode} ${categoryMode} ${dataMode} ${containerGroupMode} ${selectedCategory} ${selectedGroup} ${dashboardType} ${!!data.length ? data[0]?.label : "null"
+        }`}
     >
       <CardContent>
         <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
@@ -262,46 +261,373 @@ export default function CardOverview({
         }}
         disableScrollLock={true}
       >
-        <Box sx={{ p: 1 }}>
-          <MuiTypography sx={{ p: 2 }}>
+        <Box sx={{ p: 1, }}>
+          <MuiTypography sx={{ p: 2, }}>
             {translate("Filter Option")}
           </MuiTypography>
+          {
+            type === 'collected' ?
+              <Box display="flex" sx={{ p: 1, maxHeight: '340px', overflow: 'auto' }} flexDirection={'column'}>
+                <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+                  <FormLabel>
+                    {translate("Select City")}
+                  </FormLabel>
+                  <Select
+                    multiple
+                    displayEmpty
+                    value={personName}
+                    onChange={handleChange}
+                    input={<OutlinedInput />}
+                    renderValue={(selected) => {
+                      if (selected.length === 0) {
+                        return <em>{translate("Placeholder")}</em>;
+                      }
 
-          <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-            <FormLabel>
-              {translate(filterTitle) ?? translate("Select Graph")}
-            </FormLabel>
-            <Select
-              multiple
-              displayEmpty
-              value={personName}
-              onChange={handleChange}
-              input={<OutlinedInput />}
-              renderValue={(selected) => {
-                if (selected.length === 0) {
-                  return <em>{translate("Placeholder")}</em>;
-                }
-
-                return selected.join(", ");
-              }}
-              MenuProps={MenuProps}
-              inputProps={{ "aria-label": "Without label" }}
-            >
-              <MenuItem disabled value="">
-                <em>{translate("Placeholder")}</em>
-              </MenuItem>
-              {options &&
-                options.map((item) => (
-                  <MenuItem
-                    key={item?.name}
-                    value={item?.name}
-                    style={getStyles(item?.name, personName, theme)}
+                      return selected.join(", ");
+                    }}
+                    MenuProps={MenuProps}
+                    inputProps={{ "aria-label": "Without label" }}
                   >
-                    {translate(item?.name)}
-                  </MenuItem>
-                ))}
-            </Select>
-          </FormControl>
+                    <MenuItem disabled value="">
+                      <em>{translate("Placeholder")}</em>
+                    </MenuItem>
+                    {options &&
+                      options.map((item) => (
+                        <MenuItem
+                          key={item?.name}
+                          value={item?.name}
+                          style={getStyles(item?.name, personName, theme)}
+                        >
+                          {translate(item?.name)}
+                        </MenuItem>
+                      ))}
+                  </Select>
+                </FormControl>
+                <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+                  <FormLabel>
+                    {translate("Select Zone")}
+                  </FormLabel>
+                  <Select
+                    multiple
+                    displayEmpty
+                    value={personName}
+                    onChange={handleChange}
+                    input={<OutlinedInput />}
+                    renderValue={(selected) => {
+                      if (selected.length === 0) {
+                        return <em>{translate("Placeholder")}</em>;
+                      }
+
+                      return selected.join(", ");
+                    }}
+                    MenuProps={MenuProps}
+                    inputProps={{ "aria-label": "Without label" }}
+                  >
+                    <MenuItem disabled value="">
+                      <em>{translate("Placeholder")}</em>
+                    </MenuItem>
+                    {options &&
+                      options.map((item) => (
+                        <MenuItem
+                          key={item?.name}
+                          value={item?.name}
+                          style={getStyles(item?.name, personName, theme)}
+                        >
+                          {translate(item?.name)}
+                        </MenuItem>
+                      ))}
+                  </Select>
+                </FormControl>
+                <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+                  <FormLabel>
+                    {translate("Select Site")}
+                  </FormLabel>
+                  <Select
+                    multiple
+                    displayEmpty
+                    value={personName}
+                    onChange={handleChange}
+                    input={<OutlinedInput />}
+                    renderValue={(selected) => {
+                      if (selected.length === 0) {
+                        return <em>{translate("Placeholder")}</em>;
+                      }
+
+                      return selected.join(", ");
+                    }}
+                    MenuProps={MenuProps}
+                    inputProps={{ "aria-label": "Without label" }}
+                  >
+                    <MenuItem disabled value="">
+                      <em>{translate("Placeholder")}</em>
+                    </MenuItem>
+                    {options &&
+                      options.map((item) => (
+                        <MenuItem
+                          key={item?.name}
+                          value={item?.name}
+                          style={getStyles(item?.name, personName, theme)}
+                        >
+                          {translate(item?.name)}
+                        </MenuItem>
+                      ))}
+                  </Select>
+                </FormControl>
+                <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+                  <FormLabel>
+                    {translate(filterTitle) ?? translate("Driver Filter")}
+                  </FormLabel>
+                  <Select
+                    multiple
+                    displayEmpty
+                    value={personName}
+                    onChange={handleChange}
+                    input={<OutlinedInput />}
+                    renderValue={(selected) => {
+                      if (selected.length === 0) {
+                        return <em>{translate("Placeholder")}</em>;
+                      }
+
+                      return selected.join(", ");
+                    }}
+                    MenuProps={MenuProps}
+                    inputProps={{ "aria-label": "Without label" }}
+                  >
+                    <MenuItem disabled value="">
+                      <em>{translate("Placeholder")}</em>
+                    </MenuItem>
+                    {options &&
+                      options.map((item) => (
+                        <MenuItem
+                          key={item?.name}
+                          value={item?.name}
+                          style={getStyles(item?.name, personName, theme)}
+                        >
+                          {translate(item?.name)}
+                        </MenuItem>
+                      ))}
+                  </Select>
+                </FormControl>
+                <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+                  <FormLabel>
+                    {translate("Vehicle Filter")}
+                  </FormLabel>
+                  <Select
+                    multiple
+                    displayEmpty
+                    value={personName}
+                    onChange={handleChange}
+                    input={<OutlinedInput />}
+                    renderValue={(selected) => {
+                      if (selected.length === 0) {
+                        return <em>{translate("Placeholder")}</em>;
+                      }
+
+                      return selected.join(", ");
+                    }}
+                    MenuProps={MenuProps}
+                    inputProps={{ "aria-label": "Without label" }}
+                  >
+                    <MenuItem disabled value="">
+                      <em>{translate("Placeholder")}</em>
+                    </MenuItem>
+                    {options &&
+                      options.map((item) => (
+                        <MenuItem
+                          key={item?.name}
+                          value={item?.name}
+                          style={getStyles(item?.name, personName, theme)}
+                        >
+                          {translate(item?.name)}
+                        </MenuItem>
+                      ))}
+                  </Select>
+                </FormControl>
+                <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+                  <FormLabel>
+                    {translate("Type Filter")}
+                  </FormLabel>
+                  <Select
+                    multiple
+                    displayEmpty
+                    value={personName}
+                    onChange={handleChange}
+                    input={<OutlinedInput />}
+                    renderValue={(selected) => {
+                      if (selected.length === 0) {
+                        return <em>{translate("Placeholder")}</em>;
+                      }
+
+                      return selected.join(", ");
+                    }}
+                    MenuProps={MenuProps}
+                    inputProps={{ "aria-label": "Without label" }}
+                  >
+                    <MenuItem disabled value="">
+                      <em>{translate("Placeholder")}</em>
+                    </MenuItem>
+                    {options &&
+                      options.map((item) => (
+                        <MenuItem
+                          key={item?.name}
+                          value={item?.name}
+                          style={getStyles(item?.name, personName, theme)}
+                        >
+                          {translate(item?.name)}
+                        </MenuItem>
+                      ))}
+                  </Select>
+                </FormControl>
+              </Box>
+              :
+              type === 'unplanned' ?
+                <Box display="flex" sx={{ p: 1, maxHeight: '340px', overflow: 'auto' }} flexDirection={'column'}>
+
+                  <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+                    <FormLabel>
+                      {translate("Driver Filter")}
+                    </FormLabel>
+                    <Select
+                      multiple
+                      displayEmpty
+                      value={personName}
+                      onChange={handleChange}
+                      input={<OutlinedInput />}
+                      renderValue={(selected) => {
+                        if (selected.length === 0) {
+                          return <em>{translate("Placeholder")}</em>;
+                        }
+
+                        return selected.join(", ");
+                      }}
+                      MenuProps={MenuProps}
+                      inputProps={{ "aria-label": "Without label" }}
+                    >
+                      <MenuItem disabled value="">
+                        <em>{translate("Placeholder")}</em>
+                      </MenuItem>
+                      {options &&
+                        options.map((item) => (
+                          <MenuItem
+                            key={item?.name}
+                            value={item?.name}
+                            style={getStyles(item?.name, personName, theme)}
+                          >
+                            {translate(item?.name)}
+                          </MenuItem>
+                        ))}
+                    </Select>
+                  </FormControl>
+                  <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+                    <FormLabel>
+                      {translate("Vehicle Filter")}
+                    </FormLabel>
+                    <Select
+                      multiple
+                      displayEmpty
+                      value={personName}
+                      onChange={handleChange}
+                      input={<OutlinedInput />}
+                      renderValue={(selected) => {
+                        if (selected.length === 0) {
+                          return <em>{translate("Placeholder")}</em>;
+                        }
+
+                        return selected.join(", ");
+                      }}
+                      MenuProps={MenuProps}
+                      inputProps={{ "aria-label": "Without label" }}
+                    >
+                      <MenuItem disabled value="">
+                        <em>{translate("Placeholder")}</em>
+                      </MenuItem>
+                      {options &&
+                        options.map((item) => (
+                          <MenuItem
+                            key={item?.name}
+                            value={item?.name}
+                            style={getStyles(item?.name, personName, theme)}
+                          >
+                            {translate(item?.name)}
+                          </MenuItem>
+                        ))}
+                    </Select>
+                  </FormControl>
+                  <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+                    <FormLabel>
+                      {translate("Type Filter")}
+                    </FormLabel>
+                    <Select
+                      multiple
+                      displayEmpty
+                      value={personName}
+                      onChange={handleChange}
+                      input={<OutlinedInput />}
+                      renderValue={(selected) => {
+                        if (selected.length === 0) {
+                          return <em>{translate("Placeholder")}</em>;
+                        }
+
+                        return selected.join(", ");
+                      }}
+                      MenuProps={MenuProps}
+                      inputProps={{ "aria-label": "Without label" }}
+                    >
+                      <MenuItem disabled value="">
+                        <em>{translate("Placeholder")}</em>
+                      </MenuItem>
+                      {options &&
+                        options.map((item) => (
+                          <MenuItem
+                            key={item?.name}
+                            value={item?.name}
+                            style={getStyles(item?.name, personName, theme)}
+                          >
+                            {translate(item?.name)}
+                          </MenuItem>
+                        ))}
+                    </Select>
+                  </FormControl>
+                </Box>
+                :
+                <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+                  <FormLabel>
+                    {translate(filterTitle) ?? translate("Select Graph")}
+                  </FormLabel>
+                  <Select
+                    multiple
+                    displayEmpty
+                    value={personName}
+                    onChange={handleChange}
+                    input={<OutlinedInput />}
+                    renderValue={(selected) => {
+                      if (selected.length === 0) {
+                        return <em>{translate("Placeholder")}</em>;
+                      }
+
+                      return selected.join(", ");
+                    }}
+                    MenuProps={MenuProps}
+                    inputProps={{ "aria-label": "Without label" }}
+                  >
+                    <MenuItem disabled value="">
+                      <em>{translate("Placeholder")}</em>
+                    </MenuItem>
+                    {options &&
+                      options.map((item) => (
+                        <MenuItem
+                          key={item?.name}
+                          value={item?.name}
+                          style={getStyles(item?.name, personName, theme)}
+                        >
+                          {translate(item?.name)}
+                        </MenuItem>
+                      ))}
+                  </Select>
+                </FormControl>
+
+          }
+
 
           <Box sx={{ display: "flex", alignItems: "flex-end" }}>
             <Box sx={{ flexGrow: 1 }} />

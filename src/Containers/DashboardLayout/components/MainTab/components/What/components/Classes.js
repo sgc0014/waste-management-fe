@@ -67,10 +67,8 @@ const ClassesComponent = ({
     containerStatus,
     containerCollectedOptions,
     serialsList,
-    vehicleOptions,
-    driverOptions,
-    selectedVehicleClass,
-    selectedDriverClass,
+    containerFullness,
+    containerFullnessOptions
   } = filterState;
 
   const location = useLocation();
@@ -198,24 +196,17 @@ const ClassesComponent = ({
   });
 
   const newOptions1 = containerMeasureOptions?.map((el) => {
-    if (el?.name?.toLowerCase().includes("capacity")) {
+
+    if (el?.name?.toLowerCase().includes("fullness")) {
       return {
         ...el,
-        options: containerCapacityOptions,
-        filterName: "containerCapacity",
-        filterValue: containerCapacity,
-        showOnlyName: "selectedContainerCapacityOptions",
+        options: containerFullnessOptions,
+        filterName: "containerFullness",
+        filterValue: containerFullness,
+        showOnlyName: "selectedContainerFullnessOptions",
       };
     }
-    if (el?.name?.toLowerCase().includes("weight")) {
-      return {
-        ...el,
-        options: containerWeightOptions,
-        filterName: "containerWeight",
-        filterValue: containerWeight,
-        showOnlyName: "selectContainerWeightOptions",
-      };
-    }
+
     if (el?.name?.toLowerCase().includes("type")) {
       return {
         ...el,
@@ -225,16 +216,7 @@ const ClassesComponent = ({
         showOnlyName: "selectContainerTypeOptions",
       };
     }
-    if (el?.name?.toLowerCase().includes("status")) {
-      return {
-        ...el,
-        options: containerStatusOptions,
-        filterName: "containerStatus",
-        filterValue: containerStatus,
-        showOnlyName: "selectContainerStatusOptions",
-        singleSelect: true,
-      };
-    }
+
     return el;
   });
 
@@ -483,48 +465,7 @@ const ClassesComponent = ({
         </Box>
       ) : (
         <Box display={"flex"} flexDirection={"column"}>
-          <CollapseList
-            displaySelectedValue
-            selectedData={selectedDriverClass}
-            handleAddData={(data) =>
-              handleAddVechile(data, 'selectedDriverClass')
-            }
-            handleRemoveData={(data) =>
-              handleRemoveVechile(data, 'selectedDriverClass')
-            }
-            enableTab={enableTab}
-            handleReset={handleReset}
-            title={'Driver'}
-            handleSetTab={handleSetTab}
-            data={driverOptions}
-            activeTab={'Driver'}
-            handleAddParentData={() => { setEnableTab('Driver') }}
-            handleRemoveParentData={() => { }}
-            parentSelected={!!selectedDriverClass.length}
-            showSelected={true}
-            customValue={true}
-          />
-          <CollapseList
-            displaySelectedValue
-            selectedData={selectedVehicleClass}
-            handleAddData={(data) =>
-              handleAddVechile(data, 'selectedVehicleClass')
-            }
-            handleRemoveData={(data) =>
-              handleRemoveVechile(data, 'selectedVehicleClass')
-            }
-            enableTab={enableTab}
-            handleReset={handleReset}
-            title={'Vehicle'}
-            handleSetTab={handleSetTab}
-            data={vehicleOptions}
-            activeTab={'Vehicle'}
-            handleAddParentData={() => { setEnableTab('Vehicle') }}
-            handleRemoveParentData={() => { }}
-            parentSelected={!!selectedVehicleClass.length}
-            showSelected={true}
-            customValue={true}
-          />
+
           {newOptions1.map((option, index) => (
             <CollapseList
               key={index}
