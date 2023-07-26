@@ -67,6 +67,10 @@ const ClassesComponent = ({
     containerStatus,
     containerCollectedOptions,
     serialsList,
+    vehicleOptions,
+    driverOptions,
+    selectedVehicleClass,
+    selectedDriverClass,
   } = filterState;
 
   const location = useLocation();
@@ -129,9 +133,9 @@ const ClassesComponent = ({
     stateDashboardType === "truck"
       ? setSelectedMeasure([...stateSelectedMeasure, option?.value])
       : setStateSelectedContainerMeasures([
-          ...stateSelectedContainerMeasures,
-          option?.value,
-        ]);
+        ...stateSelectedContainerMeasures,
+        option?.value,
+      ]);
   };
 
   const handleRemoveParentData = (option) => {
@@ -143,13 +147,13 @@ const ClassesComponent = ({
     );
     stateDashboardType === "truck"
       ? setSelectedMeasure(
-          stateSelectedMeasure?.filter((value) => value !== option?.value)
-        )
+        stateSelectedMeasure?.filter((value) => value !== option?.value)
+      )
       : setStateSelectedContainerMeasures(
-          stateSelectedContainerMeasures?.filter(
-            (value) => value !== option?.value
-          )
-        );
+        stateSelectedContainerMeasures?.filter(
+          (value) => value !== option?.value
+        )
+      );
   };
 
   console.log("MEASURE OPTIONS", measureOptions);
@@ -354,8 +358,8 @@ const ClassesComponent = ({
             handleSetTab={handleSetTab}
             data={liftStatusOptions}
             activeTab={"Lift Status"}
-            handleAddParentData={() => {}}
-            handleRemoveParentData={() => {}}
+            handleAddParentData={() => { }}
+            handleRemoveParentData={() => { }}
             parentSelected={true}
             showSelected={true}
             disableMainTab={true}
@@ -375,8 +379,8 @@ const ClassesComponent = ({
             handleSetTab={handleSetTab}
             data={liftTypeOptions}
             activeTab={"Lift Type"}
-            handleAddParentData={() => {}}
-            handleRemoveParentData={() => {}}
+            handleAddParentData={() => { }}
+            handleRemoveParentData={() => { }}
             parentSelected={true}
             showSelected={true}
             disableMainTab={true}
@@ -428,8 +432,8 @@ const ClassesComponent = ({
             handleSetTab={handleSetTab}
             data={containerCollectedOptions}
             activeTab={"Lift Status"}
-            handleAddParentData={() => {}}
-            handleRemoveParentData={() => {}}
+            handleAddParentData={() => { }}
+            handleRemoveParentData={() => { }}
             parentSelected={true}
             showSelected={true}
             disableMainTab={true}
@@ -449,8 +453,8 @@ const ClassesComponent = ({
             handleSetTab={handleSetTab}
             data={liftTypeOptions}
             activeTab={"Lift Type"}
-            handleAddParentData={() => {}}
-            handleRemoveParentData={() => {}}
+            handleAddParentData={() => { }}
+            handleRemoveParentData={() => { }}
             parentSelected={true}
             showSelected={true}
             disableMainTab={true}
@@ -469,8 +473,8 @@ const ClassesComponent = ({
             handleSetTab={handleSetTab}
             data={serialsList}
             activeTab={"Serial"}
-            handleAddParentData={() => {}}
-            handleRemoveParentData={() => {}}
+            handleAddParentData={() => { }}
+            handleRemoveParentData={() => { }}
             parentSelected={true}
             showSelected={true}
             disableMainTab={true}
@@ -479,6 +483,48 @@ const ClassesComponent = ({
         </Box>
       ) : (
         <Box display={"flex"} flexDirection={"column"}>
+          <CollapseList
+            displaySelectedValue
+            selectedData={selectedDriverClass}
+            handleAddData={(data) =>
+              handleAddVechile(data, 'selectedDriverClass')
+            }
+            handleRemoveData={(data) =>
+              handleRemoveVechile(data, 'selectedDriverClass')
+            }
+            enableTab={enableTab}
+            handleReset={handleReset}
+            title={'Driver'}
+            handleSetTab={handleSetTab}
+            data={driverOptions}
+            activeTab={'Driver'}
+            handleAddParentData={() => { setEnableTab('Driver') }}
+            handleRemoveParentData={() => { }}
+            parentSelected={!!selectedDriverClass.length}
+            showSelected={true}
+            customValue={true}
+          />
+          <CollapseList
+            displaySelectedValue
+            selectedData={selectedVehicleClass}
+            handleAddData={(data) =>
+              handleAddVechile(data, 'selectedVehicleClass')
+            }
+            handleRemoveData={(data) =>
+              handleRemoveVechile(data, 'selectedVehicleClass')
+            }
+            enableTab={enableTab}
+            handleReset={handleReset}
+            title={'Vehicle'}
+            handleSetTab={handleSetTab}
+            data={vehicleOptions}
+            activeTab={'Vehicle'}
+            handleAddParentData={() => { setEnableTab('Vehicle') }}
+            handleRemoveParentData={() => { }}
+            parentSelected={!!selectedVehicleClass.length}
+            showSelected={true}
+            customValue={true}
+          />
           {newOptions1.map((option, index) => (
             <CollapseList
               key={index}
