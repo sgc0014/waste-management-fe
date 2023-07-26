@@ -357,6 +357,7 @@ function Dashboard() {
       binColor,
       binCapacity,
       totalSerial,
+      driverPerformance
     },
     binAverageFilter,
     liftAverageFilter,
@@ -1110,6 +1111,7 @@ function Dashboard() {
                   currentFilterStateData={selectedVechile}
                   average={collectedSource?.average}
                   current={collectedSource?.current}
+                  type={'collected'}
                 />
               </Grid>
               <Grid item xs={6} md={2}>
@@ -1171,6 +1173,29 @@ function Dashboard() {
                 <Grid item xs={6} md={2}>
                   <ContainerChartOverview
                     title={translate("Collected UnPlanned")}
+                    total={null}
+                    filter={null}
+                    chartConfig={pickupReasonSource.chart}
+                    data={pickupReasonSource?.data}
+                    options={pickupOptions?.map((el) => ({
+                      //GET value instead of name as its value is different from others
+                      name: el["value"].toUpperCase(),
+                    }))}
+                    name={"show_only_pickup_reason"}
+                    handleFilter={handleFilter}
+                    filterTitle={translate("Select Vehicle")}
+                    currentFilterStateData={selectedVechile}
+                    average={null}
+                    current={null}
+                    type={'unplanned'}
+
+                  />
+                </Grid>
+              )}
+              {pickupReasonChart && pickupReason && (
+                <Grid item xs={6} md={2}>
+                  <ContainerChartOverview
+                    title={translate("Total Weight")}
                     total={null}
                     filter={null}
                     chartConfig={pickupReasonSource.chart}
@@ -1273,7 +1298,7 @@ function Dashboard() {
               }}
             >
 
-              {average && (
+              {driverPerformance && (
                 <Grid item xs={6} md={4}>
                   <AverageDriverChart
                     averageBin={averageBin}

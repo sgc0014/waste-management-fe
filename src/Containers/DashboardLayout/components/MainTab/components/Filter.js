@@ -138,7 +138,7 @@ function Filter({ expand, toggleExpand,
         stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
         stateIsFlexible={stateIsFlexible} setStateIsFlexible={setStateIsFlexible}
         setStateIsDynamicDate={setStateIsDynamicDate} stateIsDynamicDate={stateIsDynamicDate}
-
+        stateDashboardType={stateDashboardType}
 
       />
       <Divider className={styles.divider} />

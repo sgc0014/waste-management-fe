@@ -47,7 +47,7 @@ function When({
   stateSelectedRange, setStateSelectedRange,
   stateIsFlexible, setStateIsFlexible,
   stateIsDynamicDate, setStateIsDynamicDate,
-
+  stateDashboardType
 }) {
   const anchorRef = React.useRef(null);
 
@@ -108,7 +108,7 @@ function When({
             stateSelectedRange={stateSelectedRange} setStateSelectedRange={setStateSelectedRange}
             stateIsFlexible={stateIsFlexible} setStateIsFlexible={setStateIsFlexible}
             setStateIsDynamicDate={setStateIsDynamicDate} stateIsDynamicDate={stateIsDynamicDate}
-
+            stateDashboardType={stateDashboardType}
           />
 
         </Box>
