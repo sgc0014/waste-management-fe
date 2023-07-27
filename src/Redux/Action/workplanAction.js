@@ -1100,20 +1100,31 @@ export const onSelectWorkplan =
   };
 
 export const onSelectCurrentWorkplan =
-  (workplan) => async (dispatch, getState) => {
+  (workplan, edit = false) => async (dispatch, getState) => {
     try {
       const { data } = await axios.get(
         `/api/container/get_filtered_containers/${workplan?.id}`
       );
+      if (edit) {
+        dispatch(
+          setWorkplanAllFilter({
+            selectedWorkplan: {
+              ...workplan,
+              filteredContainerList: data ?? [],
+            },
+          })
+        );
+      } else {
+        dispatch(
+          setWorkplanAllFilter({
+            editWorkplan: {
+              ...workplan,
+              filteredContainerList: data ?? [],
+            },
+          })
+        );
+      }
 
-      dispatch(
-        setWorkplanAllFilter({
-          selectedWorkplan: {
-            ...workplan,
-            filteredContainerList: data ?? [],
-          }
-        })
-      );
       dispatch(
         fetchWorkplanDetails()
       )

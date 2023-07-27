@@ -1,5 +1,5 @@
 import { Box } from "@mui/system";
-import React from "react";
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import ResetButton from "../../ResetButton";
@@ -10,6 +10,7 @@ import {
   setAllFilter,
 } from "../../../../../../../Redux/Action/filterAction";
 import { useLocation } from "react-router-dom";
+import CollapseList from "./CollapseList";
 
 const MeasuresComponent = ({
   value,
@@ -18,6 +19,9 @@ const MeasuresComponent = ({
   setStateGroupBy,
   stateDashboardType,
 }) => {
+
+  const filterState = useSelector((state) => state.filterReducer);
+
   const {
     filterControl: {
       totalLifts,
@@ -31,6 +35,10 @@ const MeasuresComponent = ({
     group_by,
     containerFilterBy,
     input3FilterBy,
+    vehicleOptions,
+    driverOptions,
+    selectedVehicleClass,
+    selectedDriverClass,
   } = useSelector((state) => state.filterReducer);
 
   const dispatch = useDispatch();
@@ -44,7 +52,7 @@ const MeasuresComponent = ({
     {
       name: "totalBins",
       value: totalBins,
-      label:stateDashboardType === 'truck'? "Total Bins" : "Total Containers",
+      label: stateDashboardType === 'truck' ? "Total Bins" : "Total Containers",
     },
   ];
 
@@ -67,11 +75,86 @@ const MeasuresComponent = ({
       : stateDashboardType === "input3"
         ? input3FilterBy
         : containerFilterBy;
+
+  const handleAddVechile = (option, showOnlyName, single = false) => {
+    if (!single) {
+      dispatch(
+        setFilter({
+          name: showOnlyName,
+          value: [...filterState[showOnlyName], option],
+        })
+      );
+    } else {
+      dispatch(
+        setFilter({
+          name: showOnlyName,
+          value: [option],
+        })
+      );
+    }
+  };
+  const handleRemoveVechile = (option, showOnlyName) => {
+    dispatch(
+      setFilter({
+        name: showOnlyName,
+        value: filterState[showOnlyName].filter((el) => el !== option),
+      })
+    );
+  };
+
+  const [enableTab, setEnableTab] = useState(null);
+
+  const handleSetTab = (value) => {
+    console.log("enableTab", value);
+
+    setEnableTab(value);
+  };
   return (
     <Box maxHeight={"320px"} overflow={"auto"} pr={"12px"}>
       <Box>
-
-        {filterByList?.map((filter) => (
+        <CollapseList
+          displaySelectedValue
+          selectedData={selectedDriverClass}
+          handleAddData={(data) =>
+            handleAddVechile(data, 'selectedDriverClass')
+          }
+          handleRemoveData={(data) =>
+            handleRemoveVechile(data, 'selectedDriverClass')
+          }
+          enableTab={enableTab}
+          handleReset={handleReset}
+          title={'Driver'}
+          handleSetTab={handleSetTab}
+          data={driverOptions}
+          activeTab={'Driver'}
+          handleAddParentData={() => { setEnableTab('Driver') }}
+          handleRemoveParentData={() => { }}
+          parentSelected={!!selectedDriverClass.length}
+          showSelected={true}
+          customValue={true}
+        />
+        <CollapseList
+          displaySelectedValue
+          selectedData={selectedVehicleClass}
+          handleAddData={(data) =>
+            handleAddVechile(data, 'selectedVehicleClass')
+          }
+          handleRemoveData={(data) =>
+            handleRemoveVechile(data, 'selectedVehicleClass')
+          }
+          enableTab={enableTab}
+          handleReset={handleReset}
+          title={'Vehicle'}
+          handleSetTab={handleSetTab}
+          data={vehicleOptions}
+          activeTab={'Vehicle'}
+          handleAddParentData={() => { setEnableTab('Vehicle') }}
+          handleRemoveParentData={() => { }}
+          parentSelected={!!selectedVehicleClass.length}
+          showSelected={true}
+          customValue={true}
+        />
+        {!enableTab && filterByList?.map((filter) => (
           <AltListItem
             selected={stateGroupBy}
             value={filter}
@@ -81,10 +164,10 @@ const MeasuresComponent = ({
         )}
       </Box>
 
-      {(stateDashboardType === 'truck' || stateDashboardType === 'input3') &&
+      {!enableTab && (stateDashboardType === 'truck' || stateDashboardType === 'input3') &&
         <Box display={'flex'}
-        
-        flexDirection={'column'}>
+
+          flexDirection={'column'}>
           {measureOptions.map(option => (
             <ListItem {...option} />
           ))}

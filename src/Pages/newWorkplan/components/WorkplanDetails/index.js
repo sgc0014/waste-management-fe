@@ -35,7 +35,7 @@ import printLightSvg from "../../../../assets/images/printer.svg";
 import excelDarkSvg from "../../../../assets/images/excelDark.svg";
 import excelLightSvg from "../../../../assets/images/file-excel.svg";
 
-import { FilterAlt } from "@mui/icons-material";
+import { ChevronLeft, ChevronRight, FilterAlt } from "@mui/icons-material";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import { translate } from "@/helpers/common";
 import { Link } from "react-router-dom";
@@ -131,6 +131,8 @@ function WorkplanDetails() {
   const [isAllSelected, setIsAllSelected] = React.useState(true);
 
   const [anchorEl, setAnchorEl] = React.useState(null);
+  const [dateAnchorEl, setStartDateEl] = React.useState(null);
+  const openDate = Boolean(dateAnchorEl);
   const open = Boolean(anchorEl);
 
   const handleClick = (event) => {
@@ -138,6 +140,13 @@ function WorkplanDetails() {
   };
   const handleClose = () => {
     setAnchorEl(null);
+  };
+
+  const handleDateOpen = (event) => {
+    setStartDateEl(event.currentTarget);
+  };
+  const handleDateClose = () => {
+    setStartDateEl(null);
   };
   const handleSelect = (e) => {
     if (e.target.checked) {
@@ -168,18 +177,18 @@ function WorkplanDetails() {
     if (workplan?.is_active === "driver") {
       return workplan && workplan.drivers
         ? workplan.drivers
-          .map((el) => {
-            return `${el?.first_name} ${el?.last_name}`;
-          })
-          .join(", ")
+            .map((el) => {
+              return `${el?.first_name} ${el?.last_name}`;
+            })
+            .join(", ")
         : translate("Not Assigned currently");
     }
     return workplan && workplan.vehicles
       ? workplan.vehicles
-        .map((el) => {
-          return `${el?.licence_plate}`;
-        })
-        .join(", ")
+          .map((el) => {
+            return `${el?.licence_plate}`;
+          })
+          .join(", ")
       : translate("Not Assigned currently");
   };
   const [exportEl, setExportEl] = React.useState(null);
@@ -195,10 +204,10 @@ function WorkplanDetails() {
   const [exportType, setExportType] = React.useState("email");
 
   return (
-    <Card sx={{ height: '100%' }}>
+    <Card sx={{ height: "100%" }}>
       <Box p={2}>
         {selectedWorkplan &&
-          getWorkplanType[selectedWorkplan?.status] === "FINISHED" ? (
+        getWorkplanType[selectedWorkplan?.status] === "FINISHED" ? (
           <Box textAlign={"left"}>
             <Typography fontSize={"18px"}>Details</Typography>
             <Box
@@ -293,9 +302,7 @@ function WorkplanDetails() {
                             <StyledCheckbox
                               isActive={true}
                               checked={
-                                selectedOption?.includes(option)
-                                  ? true
-                                  : false
+                                selectedOption?.includes(option) ? true : false
                               }
                               onClick={handleSelect}
                               value={option}
@@ -349,8 +356,7 @@ function WorkplanDetails() {
               >
                 <StyledBox
                   sx={{
-                    border: (theme) =>
-                      `1px solid ${theme.palette.blue1.main}`,
+                    border: (theme) => `1px solid ${theme.palette.blue1.main}`,
                     color: "blue1.main",
                   }}
                 >
@@ -384,9 +390,7 @@ function WorkplanDetails() {
                     <StyledBox1 onClick={() => setExportType("excel")}>
                       <img
                         src={
-                          exportType === "excel"
-                            ? excelLightSvg
-                            : excelDarkSvg
+                          exportType === "excel" ? excelLightSvg : excelDarkSvg
                         }
                         alt="excel"
                       />
@@ -398,9 +402,7 @@ function WorkplanDetails() {
                     <StyledBox1 onClick={() => setExportType("print")}>
                       <img
                         src={
-                          exportType === "print"
-                            ? printLightSvg
-                            : printDarkSvg
+                          exportType === "print" ? printLightSvg : printDarkSvg
                         }
                         alt="printer"
                       />
@@ -436,7 +438,7 @@ function WorkplanDetails() {
                         },
                       }}
                       value={""}
-                      onChange={(e) => { }}
+                      onChange={(e) => {}}
                       variant="outlined"
                       placeholder={"Email Here"}
                       InputProps={{
@@ -507,9 +509,7 @@ function WorkplanDetails() {
                             <StyledCheckbox
                               isActive={true}
                               checked={
-                                selectedOption?.includes(option)
-                                  ? true
-                                  : false
+                                selectedOption?.includes(option) ? true : false
                               }
                               onClick={handleSelect}
                               value={option}
@@ -533,8 +533,8 @@ function WorkplanDetails() {
               <StyledTypo2>
                 {selectedWorkplan
                   ? momentTz(selectedWorkplan?.start_date)
-                    .tz("Israel")
-                    .format("LLLL")
+                      .tz("Israel")
+                      .format("LLLL")
                   : "-"}
               </StyledTypo2>
             </StyledBox1>
@@ -559,9 +559,7 @@ function WorkplanDetails() {
                 {StyledImg(flag1Svg)}
                 Location
               </StyledTypo1>{" "}
-              <StyledTypo2>
-                Location 1, Location 2, Location 3 ...
-              </StyledTypo2>
+              <StyledTypo2>Location 1, Location 2, Location 3 ...</StyledTypo2>
             </StyledBox1>
 
             <Divider />
@@ -601,8 +599,8 @@ function WorkplanDetails() {
                     {" "}
                     {selectedWorkplan
                       ? momentTz(selectedWorkplan?.last_schedule_date)
-                        .tz("Israel")
-                        .format("LLLL")
+                          .tz("Israel")
+                          .format("LLLL")
                       : "-"}
                   </Link>
                 </Typography>
@@ -629,8 +627,8 @@ function WorkplanDetails() {
                   <Link to="#">
                     {selectedWorkplan
                       ? momentTz(selectedWorkplan?.last_schedule_date)
-                        .tz("Israel")
-                        .format("LLLL")
+                          .tz("Israel")
+                          .format("LLLL")
                       : "-"}
                   </Link>
                 </Typography>
@@ -654,12 +652,94 @@ function WorkplanDetails() {
                     textDecoration: "underline",
                   }}
                 >
-                  <Link to="#"> Select Date</Link>
+                  <Link to="#" onClick={handleDateOpen}>
+                    {" "}
+                    Select Date
+                  </Link>
                 </Typography>
                 <IconButton>
                   <img src={calendar1Svg} alt="calendar" />
                 </IconButton>
               </StyledBox1>
+
+              <Popover
+                id={"1"}
+                open={openDate}
+                anchorEl={dateAnchorEl}
+                onClose={handleDateClose}
+                anchorOrigin={{
+                  vertical: "bottom",
+                  horizontal: "left",
+                }}
+                disableScrollLock={true}
+                PaperProps={{
+                  sx: {
+                    boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+                    borderRadius: "6px",
+                    marginTop: "6px",
+                    marginRight: "3rem",
+
+                    padding: "24px 2px 2px 19px",
+                  },
+                }}
+              >
+                <Box sx={{ paddingRight: "2rem" }}>
+                  <Typography
+                    sx={{
+                      fontSize: "22px",
+                      lineHeight: "27px",
+                      textAlign: "left",
+                    }}
+                  >
+                    Select Workplan
+                  </Typography>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "1rem",
+                      margin: "2rem 0",
+                    }}
+                  >
+                    <WorkplanType bgcolor="#E7F6FD" color="#0EA5E9">
+                      Active (3)
+                    </WorkplanType>
+                    <WorkplanType bgcolor="#E9F8E6" color="#1CB000">
+                      Completed (3)
+                    </WorkplanType>
+                    <WorkplanType bgcolor="#F5EBFA" color="#9B35CB">
+                      In Progress (3)
+                    </WorkplanType>
+                    <WorkplanType bgcolor="#FFF9EE" color="#FFBC51">
+                      Inactive (3)
+                    </WorkplanType>
+                  </Box>
+                  <Box sx={{ padding: "0rem 2rem 2rem 2rem" }}>
+                    <Box
+                      sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                      }}
+                    >
+                      <Typography
+                        sx={{
+                          fontSize: "24px",
+                          fontWeight: "900",
+                          lineHeight: "29px",
+                        }}
+                      >
+                        June 2023
+                      </Typography>
+
+                      <Box>
+                        <ChevronLeft />
+                        <ChevronRight />
+                      </Box>
+                    </Box>
+                  </Box>
+                </Box>
+              </Popover>
             </Box>
           </Box>
         )}
@@ -689,8 +769,8 @@ const InfoRow1 = ({ type = "success" }) => {
             type === "success"
               ? successStatus
               : type === "warn"
-                ? warnStatus
-                : errorStatus
+              ? warnStatus
+              : errorStatus
           }
           alt={"success"}
         />
@@ -721,8 +801,8 @@ const InfoRow1 = ({ type = "success" }) => {
             type === "success"
               ? successCircle
               : type === "warn"
-                ? warningCircle
-                : errorCircle
+              ? warningCircle
+              : errorCircle
           }
           alt={"success"}
         />
@@ -761,10 +841,10 @@ const InfoRow = ({ type = "success" }) => {
           {type === "success"
             ? "collected containers"
             : type === "warn"
-              ? "missed containers"
-              : type === "unplanned"
-                ? "UNPLANNED COLLECTED"
-                : "Skipped containers"}
+            ? "missed containers"
+            : type === "unplanned"
+            ? "UNPLANNED COLLECTED"
+            : "Skipped containers"}
         </StyledTypo>
       </Box>
       <Box
@@ -778,8 +858,8 @@ const InfoRow = ({ type = "success" }) => {
             type === "success"
               ? successStatus
               : type === "warn"
-                ? warnStatus
-                : errorStatus
+              ? warnStatus
+              : errorStatus
           }
           alt={"success"}
         />
@@ -788,8 +868,8 @@ const InfoRow = ({ type = "success" }) => {
             {type === "success"
               ? "Planned"
               : type === "warn"
-                ? "Missed"
-                : "Skipped"}
+              ? "Missed"
+              : "Skipped"}
           </Typography>
           <Typography fontWeight={"600"} fontSize={"14px"}>
             100
@@ -814,8 +894,8 @@ const InfoRow = ({ type = "success" }) => {
             type === "success"
               ? successCircle
               : type === "warn"
-                ? warningCircle
-                : errorCircle
+              ? warningCircle
+              : errorCircle
           }
           alt={"success"}
         />
@@ -852,3 +932,29 @@ const InfoRow = ({ type = "success" }) => {
 };
 
 export default WorkplanDetails;
+
+export const WorkplanType = ({
+  color = "#0EA5E9",
+  bgcolor = "#E7F6FD",
+  children,
+}) => {
+  return (
+    <Box
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        height: "29px",
+        padding: "9px 13px",
+        borderLeft: `2px solid ${color}`,
+        backgroundColor: bgcolor,
+        color: color,
+        borderRadius: "10px",
+        fontSize: "12px",
+        whiteSpace: "nowrap",
+      }}
+    >
+      {children}
+    </Box>
+  );
+};

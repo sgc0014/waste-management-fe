@@ -108,22 +108,17 @@ const initialState = {
   ],
   containerMeasureOptions: [
 
+
     {
-      name: 'Capacity',
-      value: 'containerCapacity'
+      name: 'Fullness',
+      value: 'containerFullness'
     },
-    {
-      name: 'Weight',
-      value: 'containerWeight'
-    },
+
     {
       name: 'Type',
       value: 'containerType'
     },
-    {
-      name: 'Status',
-      value: 'containerStatus'
-    }
+
   ],
 
   positionData: [
@@ -179,6 +174,10 @@ const initialState = {
   selectContainerWeightOptions: [],
   selectContainerTypeOptions: [],
   selectContainerStatusOptions: [],
+  vehicleOptions: [],
+  driverOptions: [],
+  selectedVehicleClass: [],
+  selectedDriverClass: [],
   capacityOptions: [
     {
       name: 'capacity_0',
@@ -309,6 +308,7 @@ const initialState = {
     average: true,
     totalVechile: true,
     vechilePerformance: true,
+    driverPerformance: true,
     totalSerial: true,
   },
   favorite: null,
@@ -333,6 +333,7 @@ const initialState = {
   containerStatus: true,
   containerType: true,
   selectedContainerCapacityOptions: [],
+  selectedContainerFullnessOptions: [],
   selectBinWeightOptions: [],
   selectPickup: [],
   pickupReasonChart: true,
@@ -373,6 +374,22 @@ const initialState = {
       value: 'capacity_full'
     }
   ],
+  containerFullnessOptions: [
+    {
+      name: 'empty',
+      value: 'empty'
+    },
+    {
+      name: 'partial',
+      value: 'partial'
+    },
+    {
+      name: 'full',
+      value: 'full'
+    },
+
+  ],
+  containerFullness: [],
   containerWeightOptions: [
 
     {

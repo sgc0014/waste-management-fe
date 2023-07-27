@@ -234,7 +234,7 @@ function Dashboard() {
   return (
     <div>
       <LayoutContainer>
-        {!previewMode ? (
+        {(!previewMode && !editWorkplan) ? (
           <Grid container spacing={2}>
             <Grid xs={7} item>
               <WorkplanList />
@@ -281,6 +281,7 @@ function Dashboard() {
                       dispatch(
                         setWorkplanAllFilter({
                           previewMode: false,
+                          editWorkplan: null
                         })
                       );
                     }}
@@ -402,7 +403,7 @@ function Dashboard() {
                               marignLeft: "7px",
                             }}
                           >
-                            City1
+                            {selectedCity && selectedCity.length && selectedCity.join(', ')}
                           </Typography>
                         </Box>
                         <Box>
@@ -411,7 +412,8 @@ function Dashboard() {
                           >
                             Zones{" "}
                             <span style={{ fontSize: "11px" }}>
-                              (3 selected)
+                              ({selectedZone &&
+                                selectedZone?.length + "  selected"})
                             </span>
                           </Typography>
                           <Typography
@@ -421,7 +423,8 @@ function Dashboard() {
                               marignLeft: "7px",
                             }}
                           >
-                            Zone1 Zone2 Zone3
+                            {selectedZone && selectedZone.length && selectedZone.join(', ')}
+
                           </Typography>
                         </Box>
                         <Box>
@@ -430,7 +433,9 @@ function Dashboard() {
                           >
                             Location{" "}
                             <span style={{ fontSize: "11px" }}>
-                              (3 selected)
+                              ({selectedLocation &&
+                                selectedLocation?.length + "  selected"})
+
                             </span>
                           </Typography>
                           <Typography
@@ -440,7 +445,8 @@ function Dashboard() {
                               marignLeft: "7px",
                             }}
                           >
-                            Locat1 Locat2 Locat3
+                            {selectedLocation && selectedLocation.length && selectedLocation.join(', ')}
+
                           </Typography>
                         </Box>
                       </Grid>
@@ -992,6 +998,7 @@ function Dashboard() {
                     dispatch(
                       setWorkplanAllFilter({
                         previewMode: false,
+                        editWorkplan: null
                       })
                     );
                   }}

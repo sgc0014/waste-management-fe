@@ -47,6 +47,7 @@ export const StaticDateRangePicker = React.forwardRef(
       onChange,
       components,
       componentsProps,
+      increaseWidth=false,
       ...other
     } = props;
 

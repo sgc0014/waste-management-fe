@@ -60,32 +60,32 @@ const CustomPickersDay = styled(PickersDay, {
       color: "#fff",
     },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight":
-      {
-        background:
-          "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+    {
+      background:
+        "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+      color: "#fff",
+      "&>div>button": {
         color: "#fff",
-        "&>div>button": {
-          color: "#fff",
-        },
       },
+    },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:hover":
-      {
-        background:
-          "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+    {
+      background:
+        "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+      color: "#fff",
+      "&>div>button": {
         color: "#fff",
-        "&>div>button": {
-          color: "#fff",
-        },
       },
+    },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:focus":
-      {
-        background:
-          "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+    {
+      background:
+        "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+      color: "#fff",
+      "&>div>button": {
         color: "#fff",
-        "&>div>button": {
-          color: "#fff",
-        },
       },
+    },
   }),
 
   ...(isExact && {
@@ -102,22 +102,22 @@ const CustomPickersDay = styled(PickersDay, {
       color: "#fff",
     },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight":
-      {
-        background: "#F1F1F1",
-        color: "#000",
-      },
+    {
+      background: "#F1F1F1",
+      color: "#000",
+    },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval":
-      {
-        color: "#000",
-      },
+    {
+      color: "#000",
+    },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval:hover":
-      {
-        color: "#000",
-      },
+    {
+      color: "#000",
+    },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval:focus":
-      {
-        color: "#000",
-      },
+    {
+      color: "#000",
+    },
   }),
 }));
 function Calendar({
@@ -129,6 +129,7 @@ function Calendar({
   setStateIsFlexible,
   stateIsDynamicDate,
   setStateIsDynamicDate,
+  stateDashboardType
 }) {
   const dispatch = useDispatch();
   const {
@@ -136,6 +137,7 @@ function Calendar({
     isFlexible,
     defaultDateFrom,
     defaultDateTo,
+    dashboardType
   } = useSelector((state) => state.filterReducer);
 
   const [value, setValue] = useState(0);
@@ -271,11 +273,11 @@ function Calendar({
   };
   return (
     <Box>
-      <StyledTabs value={value} onChange={handleChange}>
+      {stateDashboardType !== 'container' && <StyledTabs value={value} onChange={handleChange}>
         <StyledTab label={translate("Choose Start End Date")} />
         <StyledTab label={translate("Compare")} />
-      </StyledTabs>
-      {value === 0 ? (
+      </StyledTabs>}
+      {stateDashboardType === 'container' || value === 0 ? (
         <Box>
           <LocalizationProvider dateAdapter={AdapterMoment}>
             <Box display={"flex"} justifyContent={"center"} pt={"22px"}>
@@ -614,10 +616,10 @@ const FlexibleDate = ({
       const selected = stateSelectedRange?.name?.includes("Week")
         ? weeks()
         : stateSelectedRange?.name?.includes("Month")
-        ? month()
-        : stateSelectedRange?.name?.includes("Quarter")
-        ? Quarters()
-        : Years();
+          ? month()
+          : stateSelectedRange?.name?.includes("Quarter")
+            ? Quarters()
+            : Years();
       setOrderedType(selected);
       const index = selected.findIndex(
         (el) => defaultDateFrom === el?.defaultDateFrom
@@ -639,7 +641,7 @@ const FlexibleDate = ({
       flexDirection={"column"}
       alignItems={"center"}
     >
-      {}
+      { }
       <Box p={"21px 0"}>
         <Typography>{translate("Choose dates to compare with")}</Typography>
       </Box>

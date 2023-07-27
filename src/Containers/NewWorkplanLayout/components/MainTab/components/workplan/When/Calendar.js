@@ -26,6 +26,7 @@ import {
   DatePicker,
   LocalizationProvider,
   DateRangePickerDay as PickersDay,
+  StaticDateRangePicker,
 } from "@/Components/DatePickers";
 import { AdapterMoment } from "@/Components/DatePickers/AdapterMoment";
 import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
@@ -65,32 +66,32 @@ const CustomPickersDay = styled(PickersDay, {
       color: "#fff",
     },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight":
-      {
-        background:
-          "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+    {
+      background:
+        "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+      color: "#fff",
+      "&>div>button": {
         color: "#fff",
-        "&>div>button": {
-          color: "#fff",
-        },
       },
+    },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:hover":
-      {
-        background:
-          "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+    {
+      background:
+        "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+      color: "#fff",
+      "&>div>button": {
         color: "#fff",
-        "&>div>button": {
-          color: "#fff",
-        },
       },
+    },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight:focus":
-      {
-        background:
-          "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+    {
+      background:
+        "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
+      color: "#fff",
+      "&>div>button": {
         color: "#fff",
-        "&>div>button": {
-          color: "#fff",
-        },
       },
+    },
   }),
 
   ...(isExact && {
@@ -107,22 +108,22 @@ const CustomPickersDay = styled(PickersDay, {
       color: "#fff",
     },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight":
-      {
-        background: "#F1F1F1",
-        color: "#000",
-      },
+    {
+      background: "#F1F1F1",
+      color: "#000",
+    },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval":
-      {
-        color: "#000",
-      },
+    {
+      color: "#000",
+    },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval:hover":
-      {
-        color: "#000",
-      },
+    {
+      color: "#000",
+    },
     "&.MuiDateRangePickerDay-root.MuiDateRangePickerDay-rangeIntervalDayHighlight> div > .MuiDateRangePickerDay-dayInsideRangeInterval:focus":
-      {
-        color: "#000",
-      },
+    {
+      color: "#000",
+    },
   }),
 }));
 function Calendar({
@@ -381,41 +382,51 @@ function Calendar({
     setIsOpen(false);
   };
 
+
+  const renderWeekPickerDay = (day, DateRangeDayProps) => {
+    return (
+      <CustomPickersDay
+        isExact={selectedCalendarChip?.name?.includes("Exact")}
+        {...DateRangeDayProps}
+      />
+    );
+  };
+
   return (
-    <Box>
-      <StyledTabs value={value} onChange={handleChange}>
-        <StyledTab
-          whereSection={true}
-          label={translate("Set Workplan Period")}
-        />
-        <StyledTab
-          whereSection={true}
-          label={`${translate(repeat)}: ${start_time?.hours}:${
-            start_time?.minutes
-          }`}
-        />
-        <div
-          style={{
-            height: "15px",
-            width: "10px",
-            border: "1.5px solid #000",
-            borderRadius: "10px",
-            marginTop: "1.2rem",
-          }}
-        ></div>
-        <StyledTab
-          whereSection={true}
-          label={`${translate("Every")} ${period} ${
-            repeat === "daily"
+    <Box p={'20px 0'}>
+      <Box p={'0 20px'}>
+        <StyledTabs customWidth={'679px'} value={value} onChange={handleChange}>
+          <StyledTab
+            whereSection={true}
+            label={translate("Set Workplan Period")}
+          />
+          <StyledTab
+            whereSection={true}
+            label={`${translate(repeat)}: ${start_time?.hours}:${start_time?.minutes
+              }`}
+          />
+          <div
+            style={{
+              height: "15px",
+              width: "10px",
+              border: "1.5px solid #000",
+              borderRadius: "10px",
+              marginTop: "1.2rem",
+            }}
+          ></div>
+          <StyledTab
+            whereSection={true}
+            label={`${translate("Every")} ${period} ${repeat === "daily"
               ? translate("Day")
               : repeat === "weekly"
-              ? translate("Week")
-              : translate("Month")
-          }`}
-        />
-      </StyledTabs>
+                ? translate("Week")
+                : translate("Month")
+              }`}
+          />
+        </StyledTabs>
+      </Box>
       {value === 0 ? (
-        <Box pt={"32px "}>
+        <Box pt={"32px "} maxHeight={'500px'} overflow={'auto'} >
           <Box
             display={"flex"}
             justifyContent={"center"}
@@ -616,79 +627,56 @@ function Calendar({
                     {repeat === "daily"
                       ? translate("Days")
                       : repeat === "weekly"
-                      ? translate("Weeks")
-                      : translate("Months")}
+                        ? translate("Weeks")
+                        : translate("Months")}
                   </Typography4>
                 </Box>
               </Box>
             </Box>
             {repeat === "monthly" ? (
               <Box position={"relative"} width={"100%"} p={"10px 42px 10px"}>
-                <Slider {...settings}>
-                  {month().map((data) => (
-                    <div>
-                      <Box
-                        sx={{ cursor: "pointer" }}
-                        height={"124px"}
-                        borderRadius={"12px"}
-                        border={"1px solid #EBEBEB"}
-                        width={"124px"}
-                        display={"flex"}
-                        justifyContent={"center"}
-                        flexDirection={"column"}
-                        alignItems={"center"}
-                        bgcolor={"transparent"}
-                        onClick={() => {
-                          handleSetSelectedDate(data?.name);
-                        }}
-                      >
-                        <Box
-                          display={"flex"}
-                          justifyContent={"space-between"}
-                          alignItems={"center"}
-                          flexDirection={"row"}
-                          width={"100%"}
-                          padding={"1px 6px"}
-                          height={"22px"}
-                        >
-                          {day_week_month.includes(data?.name) && (
-                            <Fragment>
-                              <IconButton
-                                sx={{
-                                  width: "15px",
-                                  height: "15px",
-                                  background: "#E6E6E6",
-                                }}
-                              >
-                                <CloseIcon
-                                  sx={{ width: "7px ", height: "7px" }}
-                                />
-                              </IconButton>
-                              <IconButton
-                                sx={{
-                                  width: "15px",
-                                  height: "15px",
-                                  bgcolor: "success.main",
-                                }}
-                              >
-                                <DoneIcon
-                                  sx={{
-                                    width: "7px ",
-                                    height: "7px",
-                                    color: "#fff",
-                                  }}
-                                />
-                              </IconButton>
-                            </Fragment>
-                          )}
-                        </Box>
-                        <CalendarTodayIcon />
-                        <MonthTypo>{translate(data?.name)}</MonthTypo>
-                        {/* <MonthTypo>{data?.year}</MonthTypo> */}
-                      </Box>
-                    </div>
-                  ))}
-                </Slider>
+                <LocalizationProvider dateAdapter={AdapterMoment}>
+                  <Box display={"flex"} justifyContent={"center"} pt={"22px"}>
+                    <StaticDateRangePicker
+                      increaseWidth={true}
+                      sx={{
+
+                      }}
+                      disableFuture
+                      displayStaticWrapperAs="desktop"
+                      value={date}
+                      calendars={1}
+                      renderDay={renderWeekPickerDay}
+                      onChange={(newValue) => {
+                        if (newValue[0] && !newValue[1]) {
+                          setDate([newValue[0], newValue[0]]);
+                          setSelectedCalendarChip({ name: "Exact Dates" });
+
+                          handleSetSelectedDate({
+                            name: "Exact Dates",
+                            dateFrom: newValue[0].format("YYYY-MM-DD"),
+                            dateTo: newValue[0].format("YYYY-MM-DD"),
+                          });
+                        } else {
+                          setDate(newValue);
+                          setSelectedCalendarChip({ name: "Exact Dates" });
+                          handleSetSelectedDate({
+                            name: "Exact Dates",
+                            dateFrom: newValue[0].format("YYYY-MM-DD"),
+                            dateTo: newValue[1].format("YYYY-MM-DD"),
+                          });
+                        }
+                      }}
+                      renderInput={(startProps, endProps) => (
+                        <React.Fragment>
+                          <TextField {...startProps} />
+                          <Box sx={{ mx: 2 }}> to </Box>
+                          <TextField {...endProps} />
+                        </React.Fragment>
+                      )}
+                    />
+                  </Box>
+                </LocalizationProvider>
               </Box>
             ) : repeat === "weekly" ? (
               <Box>
@@ -862,6 +850,7 @@ function Calendar({
           alignItems: "center",
           justifyContent: "space-between",
         }}
+        p={'0 20px'}
       >
         {!previewMode && <BackButton onClick={() => setActiveTab("where")} />}{" "}
         {!previewMode && (
