@@ -54,6 +54,11 @@ import WorkplanList from "./WorkplanList";
 import TruckWeightList from "./TruckWeightList";
 import { translate } from "@/helpers/common";
 
+import filterSvg from "./../../../../assets/images/filter.svg";
+import containerSvg from "./../../../../assets/images/containerSvg.svg";
+import workplanSvg from "./../../../../assets/images/workplanSvg.svg";
+import truckSvg from "./../../../../assets/images/truck.svg";
+
 function Header({
   selectedCity,
   selectedZone,
@@ -221,14 +226,19 @@ function Header({
             </Tooltip>
           </Grid>
           <Grid item xs={3}>
-            <Tooltip title={!!vechilesList.length ? vechilesList.map(el => el?.PLATE_ID).join(', ') : []}>
-              <Typography variant='body2' color='grey.main'>
+            <Tooltip
+              title={
+                !!vechilesList.length
+                  ? vechilesList.map((el) => el?.PLATE_ID).join(", ")
+                  : []
+              }
+            >
+              <Typography variant="body2" color="grey.main">
                 {translate("Vehicles")}
-                <Typography color={'grey3.main'} component={'span'}>
-                  {' '}
-                  {!!vechilesList.length ? vechilesList.length : ''}
-
-                  {'|'}
+                <Typography color={"grey3.main"} component={"span"}>
+                  {" "}
+                  {!!vechilesList.length ? vechilesList.length : ""}
+                  {"|"}
                 </Typography>
               </Typography>
             </Tooltip>
@@ -236,18 +246,21 @@ function Header({
         </Grid>
         <Grid item xs={4}>
           {selectedDate?.dateFrom && (
-            <Typography variant='body2' color='text.secondary'>
-              {translate("Date")}: {' '}
-              {selectedDate?.dateFrom && selectedDate?.dateTo ? `${moment(selectedDate?.dateFrom).format('D MMM YYYY')}` + "-" +
-                `${moment(selectedDate?.dateTo).format('D MMM YYYY')}`
-                :
-                selectedDate?.dateFrom ? `${moment(selectedDate?.dateFrom).format('D MMM YYYY')}` : ''}
+            <Typography variant="body2" color="text.secondary">
+              {translate("Date")}:{" "}
+              {selectedDate?.dateFrom && selectedDate?.dateTo
+                ? `${moment(selectedDate?.dateFrom).format("D MMM YYYY")}` +
+                  "-" +
+                  `${moment(selectedDate?.dateTo).format("D MMM YYYY")}`
+                : selectedDate?.dateFrom
+                ? `${moment(selectedDate?.dateFrom).format("D MMM YYYY")}`
+                : ""}
             </Typography>
           )}
         </Grid>
       </Grid>
-    </Grid >
-  )
+    </Grid>
+  );
 }
 
 export default Header;
@@ -402,7 +415,7 @@ export const MapFilter = ({
         mapSearchType === "All"
           ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
           : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
-          el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+            el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
       );
       console.log("allList", data, mapSearchType, allList);
 
@@ -501,25 +514,30 @@ export const MapFilter = ({
   return (
     <ClickAwayListener onClickAway={handleCloseFilter}>
       <Box
-        sx={{
-          border: (theme) =>
-            open ? `1px solid ${theme.palette.success.main}` : "none",
-        }}
+        
         width={"34px"}
         height={"34px"}
       >
         <Box display={"flex"} gap={"5px"} alignItems={"center"}>
-          <Box bgcolor={"grey2.main"} borderRadius={"6.14px"}>
-            <IconButton disableRipple onClick={handleClick}>
-              <img src={mapFilterSvg} alt={"map"} />
-            </IconButton>
+          <Box
+            bgcolor={"grey2.main"}
+            borderRadius={"6.14px"}
+            onClick={handleClick}
+          >
+            {activeMapTab === "mapFilter" ? (
+              <img src={filterSvg} alt={"map"} />
+            ) : (
+              <IconButton disableRipple>
+                <img src={mapFilterSvg} alt={"map"} />
+              </IconButton>
+            )}
           </Box>
 
           <Typography
             onClick={handleClick}
             whiteSpace={"pre"}
             variant="body2"
-            color="grey.main"
+            color={activeMapTab === "mapFilter" ? "primary" : "grey.main"}
           >
             {translate("Filter Map")}
           </Typography>
@@ -948,7 +966,7 @@ export const ContainerFilter = ({
         mapSearchType === "All"
           ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
           : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
-          el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+            el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
       );
 
       var debounce_fun = _.debounce(function () {
@@ -1051,17 +1069,25 @@ export const ContainerFilter = ({
         }}
       >
         <Box display={"flex"} gap={"5px"} alignItems={"center"}>
-          <Box bgcolor={"grey2.main"} borderRadius={"6.14px"}>
-            <IconButton disableRipple onClick={handleClick}>
-              <img src={containerFilter} alt={"map"} />
-            </IconButton>
+          <Box
+            bgcolor={"grey2.main"}
+            borderRadius={"6.14px"}
+            onClick={handleClick}
+          >
+            {activeMapTab === "container" ? (
+              <img src={containerSvg} alt={"map"} />
+            ) : (
+              <IconButton disableRipple>
+                <img src={containerFilter} alt={"map"} />
+              </IconButton>
+            )}
           </Box>
 
           <Typography
             onClick={handleClick}
             whiteSpace={"pre"}
             variant="body2"
-            color="grey.main"
+            color={activeMapTab === "container" ? "primary" : "grey.main"}
           >
             {translate("Containers")}
           </Typography>
@@ -1164,6 +1190,7 @@ export const WorkplanFilter = ({
   }, [selectedCity]);
 
   const handleClick = (event) => {
+    setActiveMapTab(!open ? "workplan" : null);
     setOpen((prev) => !prev);
   };
 
@@ -1213,7 +1240,7 @@ export const WorkplanFilter = ({
         mapSearchType === "All"
           ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
           : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
-          el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+            el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
       );
 
       var debounce_fun = _.debounce(function () {
@@ -1305,17 +1332,25 @@ export const WorkplanFilter = ({
         }}
       >
         <Box display={"flex"} gap={"5px"} alignItems={"center"}>
-          <Box bgcolor={"grey2.main"} borderRadius={"6.14px"}>
-            <IconButton disableRipple onClick={handleClick}>
-              <img src={workplanFilter} alt={"map"} />
-            </IconButton>
+          <Box
+            bgcolor={"grey2.main"}
+            borderRadius={"6.14px"}
+            onClick={handleClick}
+          >
+            {activeMapTab === "workplan" ? (
+              <img src={workplanSvg} alt={"map"} />
+            ) : (
+              <IconButton disableRipple>
+                <img src={workplanFilter} alt={"map"} />
+              </IconButton>
+            )}
           </Box>
 
           <Typography
             onClick={handleClick}
             whiteSpace={"pre"}
             variant="body2"
-            color="grey.main"
+            color={activeMapTab === "workplan" ? "primary" : "grey.main"}
           >
             {translate("Workplan")}
           </Typography>
@@ -1465,7 +1500,7 @@ export const TruckWeight = ({
         mapSearchType === "All"
           ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
           : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
-          el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+            el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
       );
 
       var debounce_fun = _.debounce(function () {
@@ -1561,17 +1596,25 @@ export const TruckWeight = ({
         }}
       >
         <Box display={"flex"} gap={"5px"} alignItems={"center"}>
-          <Box bgcolor={"grey2.main"} borderRadius={"6.14px"}>
-            <IconButton disableRipple onClick={handleClick}>
-              <img src={dumpTruck} alt={"map"} />
-            </IconButton>
+          <Box
+            bgcolor={"grey2.main"}
+            borderRadius={"6.14px"}
+            onClick={handleClick}
+          >
+            {activeMapTab === "truck" ? (
+              <img src={truckSvg} alt={"map"} />
+            ) : (
+              <IconButton disableRipple>
+                <img src={dumpTruck} alt={"map"} />
+              </IconButton>
+            )}
           </Box>
 
           <Typography
             onClick={handleClick}
             whiteSpace={"pre"}
             variant="body2"
-            color="grey.main"
+            color={activeMapTab === "truck" ? "primary" : "grey.main"}
           >
             {translate("Truck Weight")}
           </Typography>
