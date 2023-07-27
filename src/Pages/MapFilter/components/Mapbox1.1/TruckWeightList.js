@@ -172,8 +172,6 @@ const TruckWeightListTable = ({
       />
       <Box
         display={"flex"}
-        alignItems={"center"}
-        justifyContent={"space-around"}
         pt={"30px"}
       >
         <TextField

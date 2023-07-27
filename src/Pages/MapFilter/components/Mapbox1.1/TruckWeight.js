@@ -1,41 +1,41 @@
+import { translate } from "@/helpers/common";
 import {
   Box,
-  Checkbox,
   Divider,
-  FormControlLabel,
-  FormGroup,
-  Grid,
   Table,
   TableBody,
   TableCell,
   TableHead,
   TableRow,
-  TextField,
-  Typography,
+  Typography
 } from "@mui/material";
-import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
-import moment from "moment";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { useDispatch, useSelector } from "react-redux";
-import pin from "../../../../assets/images/pin.svg";
-import route from "../../../../assets/images/route.svg";
-import pinDrop from "../../../../assets/images/pin.svg";
-import { AdapterMoment } from "../../../../Components/DatePickers/AdapterMoment";
-import { filterStart, setAllFilter } from "../../../../Redux/Action/mapAction";
-import onlineDump from "../../../../assets/images/onlineDump.svg";
 import offlineDump from "../../../../assets/images/offlineDump.svg";
+import onlineDump from "../../../../assets/images/onlineDump.svg";
+import FilterCalendar from "./FilterCalendar";
 import FilterHeader from "./FilterHeader";
-import Detail from "@/Components/TruckWeightDialog";
-import { translate } from "@/helpers/common";
+import TruckDetail from "@/Components/TruckDetail";
+import { onFetchTruckWeighDetailtList, setAllFilter } from "@/Redux/Action/mapAction";
+
 
 function VehicleRoute({ setTruckWeightList, truckWeightList, setZoom }) {
   const dispatch = useDispatch();
   const [openDialog, setOpenDialog] = React.useState(false);
+  const { selectedTruckWeight } = useSelector((state) => state.mapReducer);
+
 
   const isOnline = (data) => !!data?.latitude;
 
   const handleClickWorkplan = (data) => {
-    setOpenDialog(data);
+    setOpenDialog(selectedTruckWeight);
+
+    dispatch(
+      setAllFilter({
+        selectedTruckWeight: data,
+      })
+    );
+    dispatch(onFetchTruckWeighDetailtList());
   };
 
   const {
@@ -47,7 +47,7 @@ function VehicleRoute({ setTruckWeightList, truckWeightList, setZoom }) {
   return (
     <Box>
       <Box p={"15px"}>
-        <Detail
+        <TruckDetail
           openDialog={openDialog}
           setOpenDialog={setOpenDialog}
           noBtn={true}
@@ -63,26 +63,15 @@ function VehicleRoute({ setTruckWeightList, truckWeightList, setZoom }) {
           alignItems={"center"}
           justifyContent={"flex-start"}
         >
-          <LocalizationProvider dateAdapter={AdapterMoment}>
-            <DatePicker
-              label={translate("Select date")}
-              value={dateFrom}
-              onChange={(newValue) => {
-                dispatch(
-                  setAllFilter({
-                    selectedDate: {
-                      name: "2023",
-                      dateFrom: moment(newValue).format("YYYY-MM-DD"),
-                      dateTo: moment(newValue).format("YYYY-MM-DD"),
-                    },
-                  })
-                );
-                dispatch(filterStart());
-              }}
-              renderInput={(params) => <TextField {...params} />}
-              disableFuture
-            />
-          </LocalizationProvider>
+          <Box
+            p={"18px 0"}
+            display={"flex"}
+            alignItems={"center"}
+            justifyContent={"flex-start"}
+          >
+            <FilterCalendar setZoom={setZoom} />
+
+          </Box>
           {/* <FormGroup>
             <FormControlLabel sx={{ flexDirection: 'row-reverse' }} control={<Checkbox color={'success'} checked={checked2}
               onChange={() => setchecked2(!checked2)}

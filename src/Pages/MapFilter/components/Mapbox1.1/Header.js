@@ -691,7 +691,7 @@ export const MapFilter = ({
                       </Typography>
                     }
                   />
-                  {/* <StyledTab
+                  <StyledTab
                     label={
                       <Typography
                         textTransform={"capitalize"}
@@ -700,7 +700,7 @@ export const MapFilter = ({
                         {translate("Truck Weight")}
                       </Typography>
                     }
-                  /> */}
+                  />
                 </Tabs>
                 <Divider />
 
