@@ -28,7 +28,7 @@ import { useState } from 'react'
 import del from '@/assets/images/del.svg'
 import exec from '@/assets/images/exec.svg'
 import view from '@/assets/images/view.svg'
-import { executeWorkplanSave, onSelectCurrentWorkplan, workplanDashboardDelete } from '@/Redux/Action/workplanAction'
+import { executeWorkplanSave, onSelectCurrentWorkplan, setWorkplanAllFilter, workplanDashboardDelete } from '@/Redux/Action/workplanAction'
 
 
 const StyledTypo = styled(props => {
@@ -402,8 +402,103 @@ export const Status = ({ workplan, dispatch }) => {
           >
             <Box
               onClick={() => {
-                dispatch(onSelectCurrentWorkplan(workplan))
-
+                dispatch(onSelectCurrentWorkplan(workplan, true))
+                dispatch(
+                  setWorkplanAllFilter({
+                    selectedCity:
+                      (workplan?.city_list
+                        ? workplan?.city_list.split(",")
+                        : []) ?? [],
+                    selectedZone:
+                      (workplan?.zone_list
+                        ? workplan?.zone_list.split(",")
+                        : []) ?? [],
+                    containerGroup:
+                      (workplan?.container_group_id
+                        ? workplan?.container_group_id
+                          .split(",")
+                          .map((el) => Number(el))
+                        : []) ?? [],
+                    selectedLocation:
+                      (workplan?.location_list
+                        ? workplan?.location_list.split(",")
+                        : []) ?? [],
+                    selectedContainers:
+                      (workplan?.container_id
+                        ? workplan?.container_id.split(",")
+                        : []) ?? [],
+                    selectedVehicle:
+                      (workplan?.selectedVehicle
+                        ? workplan?.selectedVehicle.split(",")
+                        : []) ?? [],
+                    start_date:
+                      workplan?.start_date.split("T")[0] ??
+                      moment().format("YYYY-MM-DD"),
+                    start_time: {
+                      hours:
+                        workplan.start_time?.split("T")[1]?.split(":")[0] ?? "12",
+                      minutes:
+                        workplan.start_time?.split("T")[1]?.split(":")[1] ?? "00",
+                      type: workplan.start_time_type ?? "am",
+                    },
+                    repeat: workplan?.repeat ?? "daily",
+                    period: workplan?.period ?? 3,
+                    day_week_month: workplan?.day_week_month &&
+                      !!workplan?.day_week_month.length
+                      ? workplan?.day_week_month.map((el) => {
+                        // "'Sunday'" => 'Sunday'
+                        return el;
+                      })
+                      : [] ?? ["Sunday"],
+                    containers_quote:
+                      (workplan?.containers_quote
+                        ? Number(workplan?.containers_quote)
+                        : 0) ?? 0,
+                    name: workplan?.name,
+                    type: workplan?.type ?? "container",
+                    lifts_quote:
+                      (workplan?.lifts_quote
+                        ? Number(workplan?.lifts_quote)
+                        : 0) ?? 0,
+                    bins_quote:
+                      (workplan?.bins_quote
+                        ? Number(workplan?.bins_quote)
+                        : 0) ?? 0,
+                    disposal_city:
+                      (workplan?.disposal_city
+                        ? workplan?.disposal_city.split(",")
+                        : []) ?? [],
+                    disposal_vehicle:
+                      (workplan?.disposal_vehicle
+                        ? workplan?.disposal_vehicle.split(",")
+                        : []) ?? [],
+                    disposal_zone:
+                      (workplan?.disposal_zone
+                        ? workplan?.disposal_zone.split(",")
+                        : []) ?? [],
+                    driver: workplan?.driver_id ?? null,
+                    activeDriver: workplan?.driver ?? null,
+                    drivers: workplan?.drivers ?? null,
+                    vehicles:
+                      (workplan?.vehicles &&
+                        workplan?.vehicles.map((el) => el?.licence_plate)) ??
+                      null,
+                    assignedVechile: workplan?.vehicles ?? null,
+                    driversData: workplan?.drivers,
+                    custom_full_alarm:
+                      workplan?.custom_full_alarm &&
+                        workplan?.custom_full_alarm
+                        ? Number(workplan?.custom_full_alarm)
+                        : null,
+                    container_alarm:
+                      (workplan?.container_alarm
+                        ? workplan?.container_alarm.split(",").map((el) => {
+                          //" 'test' " ==> 'test'
+                          return el.replace(/^'|'$/g, "");
+                        })
+                        : ["FULL_ALARM"]) ?? "Offline",
+                  })
+                );
               }}
 
               display="flex" width={'100%'} gap={'5px'} cursor='pointer' alignItems={'center'}>
