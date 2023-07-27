@@ -18,17 +18,17 @@ import {
   Typography,
   styled,
   Button,
-  ClickAwayListener
-} from '@mui/material'
-import CalendarTodayIcon from '@/assets/images/calendar.svg'
-import { setAllFilter } from '@/Redux/Action/mapAction'
-import { filterStart } from '@/Redux/Action/mapAction'
-import { DatePicker, LocalizationProvider } from '@mui/x-date-pickers'
-import { FilterAlt } from '@mui/icons-material'
-import moment from 'moment'
-import React, { useEffect, useState } from 'react'
-import { useDispatch, useSelector } from 'react-redux'
-import { AdapterMoment } from '@/Components/DatePickers/AdapterMoment'
+  ClickAwayListener,
+} from "@mui/material";
+import CalendarTodayIcon from "@/assets/images/calendar.svg";
+import { setAllFilter } from "@/Redux/Action/mapAction";
+import { filterStart } from "@/Redux/Action/mapAction";
+import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
+import { FilterAlt } from "@mui/icons-material";
+import moment from "moment";
+import React, { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { AdapterMoment } from "@/Components/DatePickers/AdapterMoment";
 import {
   compareWorkplan,
   fetchWorkplan,
@@ -38,67 +38,67 @@ import {
   onGetSummaryWorkplan,
   onSaveNote,
   onSelectCurrentWorkplan,
-  setWorkplanAllFilter
-} from '../../../../Redux/Action/workplanAction'
+  setWorkplanAllFilter,
+} from "../../../../Redux/Action/workplanAction";
 
-import DownloadIcon from '@mui/icons-material/Download'
-import VisibilityIcon from '@mui/icons-material/Visibility'
+import DownloadIcon from "@mui/icons-material/Download";
+import VisibilityIcon from "@mui/icons-material/Visibility";
 
-import EditIcon from '@mui/icons-material/Edit'
+import EditIcon from "@mui/icons-material/Edit";
 
-import CloseIcon from '@mui/icons-material/Close'
-import SaveIcon from '@mui/icons-material/Save'
+import CloseIcon from "@mui/icons-material/Close";
+import SaveIcon from "@mui/icons-material/Save";
 
-import { toast } from 'react-toastify'
-import axios1, { API } from '../../../../axiosConfig1'
-import { Search } from '@mui/icons-material'
-import { translate } from '@/helpers/common'
-import { getWorkplanType } from '@/Helper'
-import FilterCalendar from './FilterCalendar'
-import InputLabel from '@mui/material/InputLabel'
-import MenuItem from '@mui/material/MenuItem'
-import FormControl from '@mui/material/FormControl'
-import Select from '@mui/material/Select'
-import { handleChangeSidebar } from '@/Redux/Action/uiAction'
-import { FillButton } from '@/Components/Buttons'
-import CustomMultiSelect from '@/Components/CustomMultiSelect/CustomMultiSelect'
+import { toast } from "react-toastify";
+import axios1, { API } from "../../../../axiosConfig1";
+import { Search } from "@mui/icons-material";
+import { translate } from "@/helpers/common";
+import { getWorkplanType } from "@/Helper";
+import FilterCalendar from "./FilterCalendar";
+import InputLabel from "@mui/material/InputLabel";
+import MenuItem from "@mui/material/MenuItem";
+import FormControl from "@mui/material/FormControl";
+import Select from "@mui/material/Select";
+import { handleChangeSidebar } from "@/Redux/Action/uiAction";
+import { FillButton } from "@/Components/Buttons";
+import CustomMultiSelect from "@/Components/CustomMultiSelect/CustomMultiSelect";
 
-const StyledTypo = styled(props => {
-  const { ...other } = props
-  return <Typography {...other} />
+const StyledTypo = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
 })(({ theme }) => ({
   color: theme.palette.grey3.main,
-  textTransform: 'uppercase',
-  fontSize: '12px',
-  fontWeight: 600
-}))
-const StyledBox = styled(props => {
-  const { ...other } = props
-  return <Typography {...other} />
+  textTransform: "uppercase",
+  fontSize: "12px",
+  fontWeight: 600,
+}));
+const StyledBox = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
 })(({ theme }) => ({
-  borderRadius: '50%',
-  width: '40px',
-  height: '40px',
-  border: '1px solid #BFC0CC',
-  cursor: 'pointer',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center'
-}))
-const StyledTypo1 = styled(props => {
-  const { ...other } = props
-  return <Typography {...other} />
+  borderRadius: "50%",
+  width: "40px",
+  height: "40px",
+  border: "1px solid #BFC0CC",
+  cursor: "pointer",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+}));
+const StyledTypo1 = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
 })(({ theme }) => ({
   color: theme.palette.grey4.main,
-  fontSize: '14px'
-}))
-const StyledFormControlLabel = styled(props => {
-  const { ...other } = props
-  return <FormControlLabel {...other} />
+  fontSize: "14px",
+}));
+const StyledFormControlLabel = styled((props) => {
+  const { ...other } = props;
+  return <FormControlLabel {...other} />;
 })(({ theme }) => ({
-  display: 'flex',
-  justifyContent: 'space-between'
-}))
+  display: "flex",
+  justifyContent: "space-between",
+}));
 
 function WorkpanListHeader({
   selectedCity,
@@ -107,26 +107,26 @@ function WorkpanListHeader({
   setSelectedCity,
   cityData,
   selectedStatus,
-  setSelectedStatus
+  setSelectedStatus,
 }) {
   const {
     selectedVechile,
     vechiles,
-    selectedDate: { dateFrom }
-  } = useSelector(state => state.mapReducer)
-  const [showFilterModal, setShowFilterModal] = useState(false)
-  const [filterAnchor, setFilterAnchor] = React.useState(null)
-  const filterOpen = Boolean(filterAnchor)
-  const handleFilterClick = event => {
-    setFilterAnchor(event.currentTarget)
-  }
+    selectedDate: { dateFrom },
+  } = useSelector((state) => state.mapReducer);
+  const [showFilterModal, setShowFilterModal] = useState(false);
+  const [filterAnchor, setFilterAnchor] = React.useState(null);
+  const filterOpen = Boolean(filterAnchor);
+  const handleFilterClick = (event) => {
+    setFilterAnchor(event.currentTarget);
+  };
   const handleFilterClose = () => {
-    setFilterAnchor(null)
-  }
-  const dispatch = useDispatch()
+    setFilterAnchor(null);
+  };
+  const dispatch = useDispatch();
   const {
-    compareWorkplan: { compareWorkplanList, totalCount }
-  } = useSelector(state => state.workplanReducer)
+    compareWorkplan: { compareWorkplanList, totalCount },
+  } = useSelector((state) => state.workplanReducer);
   const {
     searchWord,
     searchCity,
@@ -138,20 +138,17 @@ function WorkpanListHeader({
     searchWorkplanList,
     searchExecutedDate,
     workplanType,
-    searchPeriod
-  } = useSelector(state => state.workplanReducer)
-
+    searchPeriod,
+  } = useSelector((state) => state.workplanReducer);
 
   useEffect(() => {
-    dispatch(fetchWorkplan())
-  }, [])
+    dispatch(fetchWorkplan());
+  }, []);
 
-
-
-  const [period, setPeriod] = React.useState('Today')
-  const [isOpen, setIsOpen] = useState(false)
-  const handleClose = event => {
-    console.log('a')
+  const [period, setPeriod] = React.useState("Today");
+  const [isOpen, setIsOpen] = useState(false);
+  const handleClose = (event) => {
+    console.log("a");
     // if (
     //   anchorRef.current &&
     //   event &&
@@ -160,336 +157,347 @@ function WorkpanListHeader({
     //   return;
     // }
 
-    setIsOpen(false)
-  }
+    setIsOpen(false);
+  };
 
-  const anchorRef = React.useRef < HTMLDivElement > null
+  const anchorRef = React.useRef < HTMLDivElement > null;
 
   function formatCheckInOutDate(date) {
     return moment(date).format("YYYY-MM-DD");
   }
 
-  const handlePeriod = event => {
-    const value = event.target.value
-    if (value === 'today') {
+  const handlePeriod = (event) => {
+    const value = event.target.value;
+    if (value === "today") {
       dispatch(
         setWorkplanAllFilter({
           searchDateFrom: moment().format("YYYY-MM-DD"),
           searchDateTo: moment().format("YYYY-MM-DD"),
-
         })
       );
-      dispatch(fetchWorkplan(true))
-    }
-    else if (value === 'week') {
-      dispatch(setWorkplanAllFilter({
-        searchDateFrom: moment().startOf('week').format("YYYY-MM-DD"),
-        searchDateTo: moment().endOf('week').format("YYYY-MM-DD"),
-      }))
-      dispatch(fetchWorkplan(true))
-    }
-    else if (value === 'month') {
-      dispatch(setWorkplanAllFilter({
-        searchDateFrom: moment().startOf('month').format("YYYY-MM-DD"),
-        searchDateTo: moment().endOf('month').format("YYYY-MM-DD"),
-      }))
-      dispatch(fetchWorkplan(true))
+      dispatch(fetchWorkplan(true));
+    } else if (value === "week") {
+      dispatch(
+        setWorkplanAllFilter({
+          searchDateFrom: moment().startOf("week").format("YYYY-MM-DD"),
+          searchDateTo: moment().endOf("week").format("YYYY-MM-DD"),
+        })
+      );
+      dispatch(fetchWorkplan(true));
+    } else if (value === "month") {
+      dispatch(
+        setWorkplanAllFilter({
+          searchDateFrom: moment().startOf("month").format("YYYY-MM-DD"),
+          searchDateTo: moment().endOf("month").format("YYYY-MM-DD"),
+        })
+      );
+      dispatch(fetchWorkplan(true));
     } else {
-      dispatch(setWorkplanAllFilter({
-        searchDateFrom: moment().startOf('year').format("YYYY-MM-DD"),
-        searchDateTo: moment().endOf('year').format("YYYY-MM-DD"),
-      }))
-
+      dispatch(
+        setWorkplanAllFilter({
+          searchDateFrom: moment().startOf("year").format("YYYY-MM-DD"),
+          searchDateTo: moment().endOf("year").format("YYYY-MM-DD"),
+        })
+      );
     }
-    dispatch(setWorkplanAllFilter({
-      searchPeriod: value
-    }))
+    dispatch(
+      setWorkplanAllFilter({
+        searchPeriod: value,
+      })
+    );
 
-    dispatch(fetchWorkplan(true))
-  }
+    dispatch(fetchWorkplan(true));
+  };
 
-  const handleSelectWorkplan = workplan => {
-    dispatch(onSelectCurrentWorkplan(workplan))
-  }
+  const handleSelectWorkplan = (workplan) => {
+    dispatch(onSelectCurrentWorkplan(workplan));
+  };
 
   const handleApply = () => {
-    dispatch(fetchWorkplan())
-  }
+    dispatch(fetchWorkplan());
+  };
 
   const handleSearch = (value) => {
-    dispatch(setWorkplanAllFilter({
-      searchWord: value
-    }))
-    dispatch(fetchWorkplan(true))
-
-  }
-
-
+    dispatch(
+      setWorkplanAllFilter({
+        searchWord: value,
+      })
+    );
+    dispatch(fetchWorkplan(true));
+  };
 
   return (
-    <Box p={'30px 10px'}>
+    <Box p={"30px 10px 0px 10px"}>
       <Box
         sx={{
-          display: 'flex',
-          gap: '5px',
-          alignItems: 'center',
-          justifyContent: 'space-between'
+          display: "flex",
+          gap: "5px",
+          alignItems: "center",
+          justifyContent: "space-between",
         }}
-        textAlign={'left'}
+        textAlign={"left"}
       >
         <Typography>Workplan List</Typography>
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+        <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
           <TextField
             sx={{
-              maxWidth: '250px',
-              mr: '10px',
-              backgroundColor: '#F5F8FA',
-              height: '44px',
-              outline: 'none',
-              borderRadius: '6px',
-              fontSize: '13px',
-              border: 'none !important',
-              textAlign: 'left',
+              maxWidth: "250px",
+              mr: "10px",
+              backgroundColor: "#F5F8FA",
+              height: "44px",
+              outline: "none",
+              borderRadius: "6px",
+              fontSize: "13px",
+              border: "none !important",
+              textAlign: "left",
 
-              '& fieldset': {
-                borderWidth: 0
-              }
+              "& fieldset": {
+                borderWidth: 0,
+              },
             }}
             value={searchWord}
-            onChange={e => {
-              handleSearch(e.target.value)
+            onChange={(e) => {
+              handleSearch(e.target.value);
             }}
-            variant='outlined'
-            placeholder={'Search Workplans'}
+            variant="outlined"
+            placeholder={"Search Workplans"}
             InputProps={{
               startAdornment: (
-                <InputAdornment position='start' size={'14'} color={'#B5B5C3'}>
+                <InputAdornment position="start" size={"14"} color={"#B5B5C3"}>
                   <Search />
                 </InputAdornment>
               ),
-              style: { height: '100%' }
+              style: { height: "100%" },
             }}
           />
 
           <Button
-            variant=''
-            className='btn btn-filter'
+            variant=""
+            className="btn btn-filter"
             onClick={handleFilterClick}
           >
-            <FilterAlt style={{ marginRight: '6px' }} /> Filter
+            <FilterAlt style={{ marginRight: "6px" }} /> Filter
           </Button>
 
           <Popover
-            id={'1'}
+            id={"1"}
             open={filterOpen}
             anchorEl={filterAnchor}
             onClose={handleFilterClose}
             anchorOrigin={{
-              vertical: 'bottom',
-              horizontal: 'left'
+              vertical: "bottom",
+              horizontal: "left",
             }}
             disableScrollLock={true}
             PaperProps={{
               sx: {
-                boxShadow: '0px 0px 50px rgba(82, 63, 105, 0.15)',
-                borderRadius: '6px',
-                marginTop: '6px',
-                padding: '10px 2px 2px 19px',
-                width: '263px'
-              }
+                boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+                borderRadius: "6px",
+                marginTop: "6px",
+                padding: "10px 2px 2px 19px",
+                width: "263px",
+              },
             }}
           >
-            <Box display={'flex'} flexDirection={'column'}>
+            <Box display={"flex"} flexDirection={"column"}>
               <Box
-                display={'flex'}
-                gap={'10px'}
-                alignItems={'center'}
-                p={'0px 19px 10px 5px'}
+                display={"flex"}
+                gap={"10px"}
+                alignItems={"center"}
+                p={"0px 19px 10px 5px"}
               ></Box>
               <Typography>Advanced Search</Typography>
-              <Box sx={{ margin: '1.5rem 0 1rem 0' }}>
+              <Box sx={{ margin: "1.5rem 0 1rem 0" }}>
                 <TextField
                   sx={{
-                    maxWidth: '250px',
-                    mr: '1rem',
-                    backgroundColor: '#F5F8FA',
-                    height: '44px',
-                    outline: 'none',
-                    borderRadius: '6px',
-                    fontSize: '13px',
-                    border: 'none !important',
-                    textAlign: 'left',
+                    maxWidth: "250px",
+                    mr: "1rem",
+                    backgroundColor: "#F5F8FA",
+                    height: "44px",
+                    outline: "none",
+                    borderRadius: "6px",
+                    fontSize: "13px",
+                    border: "none !important",
+                    textAlign: "left",
 
-                    '& fieldset': {
-                      borderWidth: 0
-                    }
+                    "& fieldset": {
+                      borderWidth: 0,
+                    },
                   }}
                   value={search}
-                  onChange={e => {
-                    setSearch(e.target.value)
+                  onChange={(e) => {
+                    setSearch(e.target.value);
                   }}
-                  variant='outlined'
-                  placeholder={'Search Workplans'}
+                  variant="outlined"
+                  placeholder={"Search Workplans"}
                   InputProps={{
                     startAdornment: (
                       <InputAdornment
-                        position='start'
-                        size={'14'}
-                        color={'#B5B5C3'}
+                        position="start"
+                        size={"14"}
+                        color={"#B5B5C3"}
                       >
                         <Search />
                       </InputAdornment>
                     ),
-                    style: { height: '100%' }
+                    style: { height: "100%" },
                   }}
                 />
               </Box>
               <Box
                 sx={{
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  marginRight: '1rem',
-                  flexDirection: 'column',
-                  gap: '1rem'
+                  display: "flex",
+                  alignItems: "flex-start",
+                  marginRight: "1rem",
+                  flexDirection: "column",
+                  gap: "1rem",
                 }}
               >
                 <CustomMultiSelect
                   options={cityData}
-                  displayValue='name'
-                  placeholder='Customer'
+                  displayValue="name"
+                  placeholder="Customer"
                   selectedValues={searchCity}
-                  onSelect={data => {
-                    dispatch(setWorkplanAllFilter({
-                      searchCity: searchCity
-                    }))
+                  onSelect={(data) => {
+                    dispatch(
+                      setWorkplanAllFilter({
+                        searchCity: searchCity,
+                      })
+                    );
                   }}
-                  onRemove={data => {
-                    dispatch(setWorkplanAllFilter({
-                      searchCity: searchCity
-                    }))
+                  onRemove={(data) => {
+                    dispatch(
+                      setWorkplanAllFilter({
+                        searchCity: searchCity,
+                      })
+                    );
                   }}
                   mode="light"
                 />
 
                 <CustomMultiSelect
                   options={cityData}
-                  displayValue='name'
-                  placeholder='City / area'
+                  displayValue="name"
+                  placeholder="City / area"
                   selectedValues={searchCity}
-                  onSelect={data => {
-                    dispatch(setWorkplanAllFilter({
-                      searchCity: searchCity
-                    }))
+                  onSelect={(data) => {
+                    dispatch(
+                      setWorkplanAllFilter({
+                        searchCity: searchCity,
+                      })
+                    );
                   }}
-                  onRemove={data => {
-                    dispatch(setWorkplanAllFilter({
-                      searchCity: searchCity
-                    }))
+                  onRemove={(data) => {
+                    dispatch(
+                      setWorkplanAllFilter({
+                        searchCity: searchCity,
+                      })
+                    );
                   }}
                   mode="light"
                 />
                 <CustomMultiSelect
                   options={workplanType}
-                  displayValue='name'
-                  placeholder='Status'
+                  displayValue="name"
+                  placeholder="Status"
                   selectedValues={searchStatus}
-                  onSelect={data => {
-                    dispatch(setWorkplanAllFilter({
-                      searchStatus: data
-                    }))
+                  onSelect={(data) => {
+                    dispatch(
+                      setWorkplanAllFilter({
+                        searchStatus: data,
+                      })
+                    );
                   }}
-                  onRemove={data => {
-                    dispatch(setWorkplanAllFilter({
-                      searchStatus: data
-                    }))
+                  onRemove={(data) => {
+                    dispatch(
+                      setWorkplanAllFilter({
+                        searchStatus: data,
+                      })
+                    );
                   }}
                   mode="light"
-
                 />
                 <Box>
                   <Box>
                     <LocalizationProvider dateAdapter={AdapterMoment}>
-                      <Typography fontWeight={400} sx={{ margin: '.5rem 0' }}>
-                        {translate('Last Executed')}
+                      <Typography fontWeight={400} sx={{ margin: ".5rem 0" }}>
+                        {translate("Last Executed")}
                       </Typography>
                       <ClickAwayListener onClickAway={handleClose}>
                         <DatePicker
                           ref={anchorRef}
                           value={searchExecutedDate}
-                          onChange={newValue => {
-                            dispatch(setWorkplanAllFilter({
-                              searchExecutedDate: newValue
-                            }))
-                            setIsOpen(false)
+                          onChange={(newValue) => {
+                            dispatch(
+                              setWorkplanAllFilter({
+                                searchExecutedDate: newValue,
+                              })
+                            );
+                            setIsOpen(false);
                           }}
-
-
                           PopoverProps={{
                             onClose: () => {
-                              setIsOpen(false)
-                            }
+                              setIsOpen(false);
+                            },
                           }}
                           onClose={() => {
-                            setIsOpen(true)
+                            setIsOpen(true);
                           }}
                           open={isOpen}
-                          renderInput={params => (
+                          renderInput={(params) => (
                             <TextField
                               onClick={() => {
-                                setIsOpen(true)
+                                setIsOpen(true);
                               }}
                               {...params}
-                              size='small'
+                              size="small"
                               fullWidth
-                              placeholder='Select Date'
-
+                              placeholder="Select Date"
                             />
                           )}
                         />
                       </ClickAwayListener>
                     </LocalizationProvider>
                   </Box>
-                  <Box sx={{ margin: '1rem 0' }}>
+                  <Box sx={{ margin: "1rem 0" }}>
                     <FillButton onClick={handleApply}>Apply</FillButton>
                   </Box>
                 </Box>
               </Box>
-
             </Box>
           </Popover>
         </Box>
         <Box
-          p={'18px 0'}
-          display={'flex'}
-          alignItems={'center'}
-          justifyContent={'flex-start'}
+          p={"18px 0"}
+          display={"flex"}
+          alignItems={"center"}
+          justifyContent={"flex-start"}
         >
-          <Box sx={{ marginRight: '5px', maxWidth: '250px' }}>
+          <Box sx={{ marginRight: "5px", maxWidth: "250px" }}>
             <FilterCalendar />
           </Box>
-          <Box style={{ maxWidth: '200px' }}>
-            <FormControl sx={{ m: 1, minWidth: 120 }} size='small'>
+          <Box style={{ maxWidth: "200px" }}>
+            <FormControl sx={{ m: 1, minWidth: 120 }} size="small">
               {/* <InputLabel id="demo-select-small-label">Age</InputLabel> */}
               <Select
-                labelId='demo-select-small-label'
-                id='demo-select-small'
+                labelId="demo-select-small-label"
+                id="demo-select-small"
                 value={searchPeriod}
-                placeholder='Select'
+                placeholder="Select"
                 onChange={handlePeriod}
-                sx={{ color: '#B5B5C3' }}
-
+                sx={{ color: "#B5B5C3" }}
               >
-                <MenuItem value={'today'}>Today</MenuItem>
-                <MenuItem value={'week'}>This Week</MenuItem>
-                <MenuItem value={'month'}>This Month</MenuItem>
-                <MenuItem value={'year'}>This Year</MenuItem>
+                <MenuItem value={"today"}>Today</MenuItem>
+                <MenuItem value={"week"}>This Week</MenuItem>
+                <MenuItem value={"month"}>This Month</MenuItem>
+                <MenuItem value={"year"}>This Year</MenuItem>
               </Select>
             </FormControl>
           </Box>
         </Box>
       </Box>
     </Box>
-  )
+  );
 }
 
-export default WorkpanListHeader
+export default WorkpanListHeader;

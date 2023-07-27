@@ -76,6 +76,7 @@ export default function VehicleList({ setZoom }) {
         justifyContent={"flex-start"}
       >
         <FilterCalendar setZoom={setZoom} />
+    
       </Box>
 
       <VehicleCollapse
