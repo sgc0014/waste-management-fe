@@ -250,11 +250,11 @@ function Header({
               {translate("Date")}:{" "}
               {selectedDate?.dateFrom && selectedDate?.dateTo
                 ? `${moment(selectedDate?.dateFrom).format("D MMM YYYY")}` +
-                  "-" +
-                  `${moment(selectedDate?.dateTo).format("D MMM YYYY")}`
+                "-" +
+                `${moment(selectedDate?.dateTo).format("D MMM YYYY")}`
                 : selectedDate?.dateFrom
-                ? `${moment(selectedDate?.dateFrom).format("D MMM YYYY")}`
-                : ""}
+                  ? `${moment(selectedDate?.dateFrom).format("D MMM YYYY")}`
+                  : ""}
             </Typography>
           )}
         </Grid>
@@ -415,7 +415,7 @@ export const MapFilter = ({
         mapSearchType === "All"
           ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
           : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
-            el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+          el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
       );
       console.log("allList", data, mapSearchType, allList);
 
@@ -514,7 +514,7 @@ export const MapFilter = ({
   return (
     <ClickAwayListener onClickAway={handleCloseFilter}>
       <Box
-        
+
         width={"34px"}
         height={"34px"}
       >
@@ -966,7 +966,7 @@ export const ContainerFilter = ({
         mapSearchType === "All"
           ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
           : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
-            el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+          el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
       );
 
       var debounce_fun = _.debounce(function () {
@@ -1089,7 +1089,7 @@ export const ContainerFilter = ({
             variant="body2"
             color={activeMapTab === "container" ? "primary" : "grey.main"}
           >
-            {translate("Containers")}
+            {translate("Container")}
           </Typography>
         </Box>
 
@@ -1240,7 +1240,7 @@ export const WorkplanFilter = ({
         mapSearchType === "All"
           ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
           : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
-            el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+          el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
       );
 
       var debounce_fun = _.debounce(function () {
@@ -1500,7 +1500,7 @@ export const TruckWeight = ({
         mapSearchType === "All"
           ? el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
           : mapSearchType.toLowerCase() === el?.type?.toLowerCase() &&
-            el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
+          el?.name?.toLowerCase().includes(mapSearch?.toLowerCase())
       );
 
       var debounce_fun = _.debounce(function () {
