@@ -719,7 +719,7 @@ const VehicleSection = ({
         value={searchVechile}
         setValue={setSearchVechile}
         flexDirection={'column'}
-        header={'Select Location'}
+        header={'Select Site'}
         buttonText={'Select All'}
         handleSelectAll={handleSelectAll}
         selected={selectedVechile}
@@ -806,7 +806,7 @@ const VehicleSection = ({
       </Box>
       <Box pt={'26px'}>
         <Typography5 sx={{ color: '#717171' }}>
-          {selectedVechile.length} {translate("Location selected")} :{' '}
+          {selectedVechile.length} {translate("Site selected")} :{' '}
           {selectedVechile?.join(',')}
         </Typography5>
       </Box>
