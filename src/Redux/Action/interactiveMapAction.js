@@ -307,6 +307,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         axios3.get(`user/user_live_data/`),
         axios3.get(`container/allContainerTypeLimitedDashboard/`),
         axios3.get(`user/getContainerAndVehicleGroups/`),
+      
       ]);
     try {
       serialResponse = await axios.get(`api/input3/serial_list`);
@@ -314,6 +315,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       console.log("error", error);
     }
     console.log("groupResponse", groupResponse);
+
     let city_list = [],
       zone_list = [],
       vechiles = [],
@@ -322,6 +324,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       containerWeightOptions = [],
       containerTypeOptions = [],
       containerTypeData = [],
+     
       containerGroupOptions = [],
       vehicleGroupOptions = [];
 

@@ -118,6 +118,8 @@ const LayoutContainer = ({ children }) => {
   const [stateSelectedContainer, setSelectedContainer] = useState([]);
   const [stateSelectedPickup, setSelectedPickup] = useState([]);
   const [stateContainerGroup, setStateContainerGroup] = useState([]);
+  const [stateContainerMonitoring, setStateContainerMonitoring] = useState([]);
+  const [stateContainerSite, setStateContainerSite] = useState([]);
   const [stateVehicleGroup, setStateVehicleGroup] = useState([]);
 
   console.log("stateSelectedContainerMeasures", stateSelectedContainerMeasures);
@@ -174,6 +176,8 @@ const LayoutContainer = ({ children }) => {
         selectedContainerMeasures: stateSelectedContainerMeasures,
         selectPickup: stateSelectedPickup,
         selectedContainerGroup: stateContainerGroup,
+        selectedContainerMonitoring: stateContainerMonitoring,
+        selectedContainerSite: stateContainerSite,
         selectedVehicleGroup: stateVehicleGroup,
       })
     );
@@ -278,6 +282,10 @@ const LayoutContainer = ({ children }) => {
                   setStateVehicleGroup={setStateVehicleGroup}
                   stateContainerGroup={stateContainerGroup}
                   setStateContainerGroup={setStateContainerGroup}
+                  stateContainerMonitoring={stateContainerMonitoring}
+                  setStateContainerMonitoring={setStateContainerMonitoring}
+                  stateContainerSite={stateContainerSite}
+                  setStateContainerSite={setStateContainerSite}
                 />
               </Box>
             </Toolbar>

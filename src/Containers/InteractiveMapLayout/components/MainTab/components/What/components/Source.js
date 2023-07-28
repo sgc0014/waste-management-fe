@@ -35,10 +35,27 @@ const SourceComponent = ({
   setStateVehicleGroup,
   stateContainerGroup,
   setStateContainerGroup,
+  stateContainerSite,
+  setStateContainerSite,
+  stateContainerMonitoring,
+  setStateContainerMonitoring,
 }) => {
   const dispatch = useDispatch();
-  const { vechiles, containers, containerGroupOptions, containerMonitoringOptions, containerSiteOptions } = useSelector(
-    (state) => state.interactiveMapReducer
+  const {
+    vechiles,
+    containers,
+    containerGroupOptions,
+
+    containerMonitoringOptions,
+    containerSiteOptions,
+  } = useSelector((state) => state.mapReducer);
+
+  console.log(
+    "ccc",
+    containerGroupOptions,
+
+    containerMonitoringOptions,
+    containerSiteOptions
   );
 
   const [enableTab, setEnableTab] = useState(null);
@@ -48,6 +65,10 @@ const SourceComponent = ({
       setSelectedVechile([...selectedVechile, vechile]);
     } else if (type === "container") {
       setSelectedContainer([...stateSelectedContainer, vechile]);
+    } else if (type === "containerMonitoring") {
+      setStateContainerMonitoring([...stateContainerMonitoring, vechile]);
+    } else if (type === "containerSite") {
+      setStateContainerSite([...stateContainerSite, vechile]);
     } else {
       setStateContainerGroup([...stateContainerGroup, vechile]);
     }
@@ -59,6 +80,10 @@ const SourceComponent = ({
       setSelectedContainer(
         stateSelectedContainer.filter((el) => el !== vechile)
       );
+    }else if(type==="containerMonitoring"){
+      setStateContainerMonitoring(stateContainerMonitoring.filter((el)=>el !==vechile))
+    } else if (type ==="containerSite"){
+      setStateContainerSite(stateContainerSite.filter(el=>el !==vechile))
     } else {
       setStateContainerGroup(
         stateContainerGroup.filter((el) => el !== vechile)
@@ -95,9 +120,11 @@ const SourceComponent = ({
   return (
     <Box>
       <CollapseList
-        selectedData={stateContainerGroup}
+        selectedData={stateContainerMonitoring}
         handleAddData={(data) => handleAddVechile(data, "containerMonitoring")}
-        handleRemoveData={(data) => handleRemoveVechile(data, "containerMonioring")}
+        handleRemoveData={(data) =>
+          handleRemoveVechile(data, "containerMonitoring")
+        }
         enableTab={enableTab}
         handleReset={handleReset}
         title={translate("Containers Monitoring")}
@@ -125,7 +152,7 @@ const SourceComponent = ({
         activeTab={"containerGroup"}
       />
       <CollapseList
-        selectedData={stateContainerGroup}
+        selectedData={stateContainerSite}
         handleAddData={(data) => handleAddVechile(data, "containerSite")}
         handleRemoveData={(data) => handleRemoveVechile(data, "containerSite")}
         enableTab={enableTab}
