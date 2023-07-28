@@ -48,6 +48,10 @@ function Filter({
   setStateVehicleGroup,
   stateContainerGroup,
   setStateContainerGroup,
+  stateContainerMonitoring,
+  setStateContainerMonitoring,
+  stateContainerSite,
+  setStateContainerSite,
 }) {
   const dispatch = useDispatch();
   const {
@@ -117,6 +121,14 @@ function Filter({
   useEffect(() => {
     setStateContainerGroup(stateContainerGroup);
   }, [stateContainerGroup]);
+
+  useEffect(() => {
+    setStateContainerMonitoring(stateContainerMonitoring);
+  }, [stateContainerMonitoring]);
+
+  useEffect(() => {
+    setStateContainerSite(stateContainerSite);
+  }, [stateContainerSite]);
 
   console.log("stateDashboardType", stateDashboardType);
 
@@ -203,6 +215,10 @@ function Filter({
         setStateVehicleGroup={setStateVehicleGroup}
         stateContainerGroup={stateContainerGroup}
         setStateContainerGroup={setStateContainerGroup}
+        stateContainerMonitoring={stateContainerMonitoring}
+        setStateContainerMonitoring={setStateContainerMonitoring}
+        stateContainerSite={stateContainerSite}
+        setStateContainerSite={setStateContainerSite}
       />
       <Divider className={styles.divider} />
     </Box>

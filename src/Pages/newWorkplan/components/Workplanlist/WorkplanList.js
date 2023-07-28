@@ -16,101 +16,272 @@ import {
   TableHead,
   TableRow,
   Typography,
-  styled
-} from '@mui/material'
+  styled,
+  Button,
+} from "@mui/material";
 
-import moment from 'moment'
-import { useDispatch, useSelector } from 'react-redux'
+import moment from "moment";
+import { useDispatch, useSelector } from "react-redux";
 
-import { getWorkplanType } from '@/Helper'
-import { Check, Favorite, FavoriteBorder, MoreVert } from '@mui/icons-material'
-import { useState } from 'react'
-import del from '@/assets/images/del.svg'
-import exec from '@/assets/images/exec.svg'
-import view from '@/assets/images/view.svg'
-import { executeWorkplanSave, onSelectCurrentWorkplan, setWorkplanAllFilter, workplanDashboardDelete } from '@/Redux/Action/workplanAction'
+import { getWorkplanType } from "@/Helper";
+import { Check, Favorite, FavoriteBorder, MoreVert } from "@mui/icons-material";
+import { useState } from "react";
+import del from "@/assets/images/del.svg";
+import exec from "@/assets/images/exec.svg";
+import view from "@/assets/images/view.svg";
+import {
+  executeWorkplanSave,
+  onSelectCurrentWorkplan,
+  setWorkplanAllFilter,
+  workplanDashboardDelete,
+} from "@/Redux/Action/workplanAction";
+import FilterAlt from "@mui/icons-material/FilterAlt";
+import { translate } from "@/helpers/common";
+import { StyledCheckbox } from "@/Components/StyledCheckbox";
+import CustomDialog from "@/Components/CustomDialog";
 
-
-const StyledTypo = styled(props => {
-  const { ...other } = props
-  return <Typography {...other} />
+const StyledTypo = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
 })(({ theme }) => ({
   color: theme.palette.grey3.main,
-  textTransform: 'uppercase',
-  fontSize: '12px',
-  fontWeight: 600
-}))
-const StyledBox = styled(props => {
-  const { ...other } = props
-  return <Typography {...other} />
+  textTransform: "uppercase",
+  fontSize: "12px",
+  fontWeight: 600,
+}));
+const StyledBox = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
 })(({ theme }) => ({
-  borderRadius: '50%',
-  width: '40px',
-  height: '40px',
-  border: '1px solid #BFC0CC',
-  cursor: 'pointer',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center'
-}))
-const StyledTypo1 = styled(props => {
-  const { active, ...other } = props
-  return <Typography {...other} />
+  borderRadius: "50%",
+  width: "40px",
+  height: "40px",
+  border: "1px solid #BFC0CC",
+  cursor: "pointer",
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "center",
+}));
+const StyledTypo1 = styled((props) => {
+  const { active, ...other } = props;
+  return <Typography {...other} />;
 })(({ theme, active }) => ({
-  fontSize: '14px',
-  textDecoration: 'underline'
-}))
-const StyledTypo2 = styled(props => {
-  const { ...other } = props
-  return <Typography {...other} />
+  fontSize: "14px",
+  textDecoration: "underline",
+}));
+const StyledTypo2 = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
 })(({ theme }) => ({
-  fontSize: '14px'
-}))
-const StyledFormControlLabel = styled(props => {
-  const { ...other } = props
-  return <FormControlLabel {...other} />
+  fontSize: "14px",
+}));
+const StyledFormControlLabel = styled((props) => {
+  const { ...other } = props;
+  return <FormControlLabel {...other} />;
 })(({ theme }) => ({
-  display: 'flex',
-  justifyContent: 'space-between'
-}))
+  display: "flex",
+  justifyContent: "space-between",
+}));
+
+const Typography5 = styled(Typography, {
+  shouldForwardProp: (prop) => prop !== "active",
+})(({ theme, active }) => ({
+  fontSize: "12px",
+  fontWeight: 400,
+  lineHeight: "21.45px",
+  color: "#B5B5C3",
+}));
+const CheckboxLabel = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  fontWeight: 400,
+  fontSize: "14px",
+  lineHeight: "19px",
+  color: "#7E8299",
+  textTransform: "uppercase",
+}));
 
 function WorkplanList({ handleSelectWorkplan, handleChange }) {
   const {
     searchWorkplanList: workplanList,
     totalPage,
     page,
-    selectedWorkplan
-  } = useSelector(state => state.workplanReducer)
-  const dispatch = useDispatch()
+    selectedWorkplan,
+  } = useSelector((state) => state.workplanReducer);
+  const dispatch = useDispatch();
+  const [anchorEl, setAnchorEl] = useState(null);
 
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
 
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const open = Boolean(anchorEl);
+
+  const [headCells, setHeadCells] = useState([
+    {
+      id: "workplan_name",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("Workplan Name"),
+      visible: true,
+      sortKey: "workplan_name",
+    },
+
+    {
+      id: "customer",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("Customer"),
+      visible: true,
+      sortKey: "customer",
+    },
+
+    {
+      id: "city_area",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("City/Area"),
+      visible: true,
+      sortKey: "city_area",
+    },
+    {
+      id: "last_executed",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("Last Executed"),
+      visible: true,
+      sortKey: "last_executed",
+    },
+    {
+      id: "status",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("Status"),
+      visible: true,
+      sortKey: "status",
+    },
+  ]);
+
+  const handleSelect = () => {
+    setHeadCells(
+      headCells.map((head) => {
+        return {
+          ...head,
+          visible: !isAllSelected ? false : true,
+        };
+      })
+    );
+  };
+
+  const isAllSelected = headCells?.find((el) => !el?.visible);
+  const hideHeader = (selected) => {
+    setHeadCells(
+      headCells.map((head) => {
+        return {
+          ...head,
+          visible:
+            head?.id === selected?.id ? !selected?.visible : head?.visible,
+        };
+      })
+    );
+  };
   return (
-    <Box sx={{ width: '100%', overflow: 'hidden' }}>
+    <Box sx={{ width: "100%", overflow: "hidden" }}>
+      <div
+        className="filter-box"
+        style={{ display: "flex", marginRight: "1rem", marginTop: "0rem" }}
+      >
+        <Button
+          type="button"
+          className="btn btn-filter"
+          onClick={handleClick}
+          style={{ width: "64px", marginLeft: "auto" }}
+        >
+          <FilterAlt />
+        </Button>
+      </div>
+      <Popover
+        open={open}
+        anchorEl={anchorEl}
+        onClose={handleClose}
+        anchorOrigin={{
+          vertical: "bottom",
+          horizontal: "left",
+        }}
+        disableScrollLock={true}
+        PaperProps={{
+          sx: {
+            boxShadow: "0px 0px 50px rgba(82, 63, 105, 0.15)",
+            borderRadius: "6px",
+            marginTop: "6px",
+            padding: "24px 2px 2px 19px",
+            width: "209px",
+          },
+        }}
+      >
+        <Box display={"flex"} flexDirection={"column"}>
+          <Box
+            display={"flex"}
+            gap={"10px"}
+            alignItems={"center"}
+            p={"5px 19px 10px 0"}
+          >
+            <Button onClick={handleSelect} fullWidth>
+              <Typography5>
+                {isAllSelected ? translate("Select") : translate("Deselect")}{" "}
+                {translate("all")}
+              </Typography5>
+            </Button>
+          </Box>
+
+          {headCells.map((head) => (
+            <FormControlLabel
+              sx={{
+                flexDirection: "row-reverse",
+                marginRight: 0,
+                marginLeft: "0",
+                justifyContent: "space-between",
+              }}
+              control={
+                <StyledCheckbox
+                  isActive={head?.visible}
+                  checked={head?.visible}
+                  onClick={() => hideHeader(head)}
+                />
+              }
+              label={<CheckboxLabel>{head?.label}</CheckboxLabel>}
+            />
+          ))}
+        </Box>
+      </Popover>
+
       <TableContainer sx={{ maxHeight: 350 }}>
         <Table
           sx={{ minWidth: 500 }}
-          aria-labelledby='tableTitle'
-          size={'medium'}
+          aria-labelledby="tableTitle"
+          size={"medium"}
           key={10}
           stickyHeader
         >
           <TableHead>
             <TableRow>
-              <TableCell>
-                <StyledTypo> Workplan Name</StyledTypo>
-              </TableCell>
-              <TableCell>
-                <StyledTypo>Customer</StyledTypo>
-              </TableCell>
-              <TableCell>
-                <StyledTypo>City / Area</StyledTypo>
-              </TableCell>
-              <TableCell>
-                <StyledTypo>Last Executed</StyledTypo>
-              </TableCell>
-              <TableCell>
-                <StyledTypo>Status</StyledTypo>
-              </TableCell>
+              {headCells
+                ?.filter((el) => el.visible)
+                .map((head) => (
+                  <TableCell sortDirection={"asc"}>
+                    <StyledTypo> {head?.label}</StyledTypo>
+                  </TableCell>
+                ))}
             </TableRow>
           </TableHead>
           <TableBody>
@@ -118,83 +289,96 @@ function WorkplanList({ handleSelectWorkplan, handleChange }) {
               workplanList.map((workplan, i) => (
                 <TableRow
                   hover
-
-                  role='checkbox'
+                  role="checkbox"
                   tabIndex={-1}
                   key={workplan?.id}
                 >
-                  <TableCell>
-                    <Box
-                      display='inline-flex'
-                      alignItems={'center'}
-                      gap={'5px'}
-                    >
-                      <StyledTypo1
-                        color={
-                          selectedWorkplan?.id === workplan?.id
-                            ? 'success.main'
-                            : 'primary'
-                        }
-                      >
-                        {' '}
-                        {workplan?.name}
-                      </StyledTypo1>
-                      {i % 2 === 0 ? (
-                        <FavoriteBorder
-                          color={
-                            selectedWorkplan?.id !== workplan?.id
-                              ? 'primary'
-                              : 'success'
-                          }
-                          sx={{ width: '13px', height: '12px' }}
-                        />
+                  {headCells
+                    ?.filter((el) => !el?.visible)
+                    .map((head) =>
+                      head?.id === "workplan_name" ? (
+                        <TableCell>
+                          <Box
+                            display="inline-flex"
+                            alignItems={"center"}
+                            gap={"5px"}
+                          >
+                            <StyledTypo1
+                              color={
+                                selectedWorkplan?.id === workplan?.id
+                                  ? "success.main"
+                                  : "primary"
+                              }
+                            >
+                              {" "}
+                              {workplan?.name}
+                            </StyledTypo1>
+                            {i % 2 === 0 ? (
+                              <FavoriteBorder
+                                color={
+                                  selectedWorkplan?.id !== workplan?.id
+                                    ? "primary"
+                                    : "success"
+                                }
+                                sx={{ width: "13px", height: "12px" }}
+                              />
+                            ) : (
+                              <Favorite
+                                color={
+                                  selectedWorkplan?.id !== workplan?.id
+                                    ? "primary"
+                                    : "success"
+                                }
+                                sx={{ width: "13px", height: "12px" }}
+                              />
+                            )}
+                            {selectedWorkplan?.id === workplan?.id && (
+                              <Check color="success" size="small" />
+                            )}
+                          </Box>
+                          <Typography
+                            sx={{
+                              fontSize: "11px",
+                              color: "rgba('#7E8299',0.6)",
+                            }}
+                          >
+                            Created by{" "}
+                            <span style={{ color: "#7E8299" }}>Jonathan</span>
+                          </Typography>
+                        </TableCell>
+                      ) : head?.id === "customer" ? (
+                        <TableCell>
+                          <StyledTypo2>Customer A</StyledTypo2>
+                        </TableCell>
+                      ) : head?.id === "city_area" ? (
+                        <TableCell>
+                          <StyledTypo2> {!!workplan?.city_list}</StyledTypo2>
+                        </TableCell>
+                      ) : head?.id === "last_executed" ? (
+                        <TableCell>
+                          <StyledTypo2>
+                            {moment(workplan?.last_schedule_date).format(
+                              "D MMM YYYY"
+                            )}
+                          </StyledTypo2>
+                        </TableCell>
+                      ) : head?.id === "status" ? (
+                        <TableCell>
+                          <Status workplan={workplan} dispatch={dispatch} />
+                        </TableCell>
                       ) : (
-                        <Favorite
-                          color={
-                            selectedWorkplan?.id !== workplan?.id
-                              ? 'primary'
-                              : 'success'
-                          }
-                          sx={{ width: '13px', height: '12px' }}
-                        />
-                      )}
-                      {selectedWorkplan?.id === workplan?.id && (
-                        <Check color='success' size="small" />
-                      )}
-                    </Box>
-                    <Typography
-                      sx={{ fontSize: '11px', color: "rgba('#7E8299',0.6)" }}
-                    >
-                      Created by{' '}
-                      <span style={{ color: '#7E8299' }}>Jonathan</span>
-                    </Typography>
-                  </TableCell>
-                  <TableCell>
-                    <StyledTypo2>Customer A</StyledTypo2>
-                  </TableCell>
-
-                  <TableCell>
-                    <StyledTypo2> {!!workplan?.city_list}</StyledTypo2>
-                  </TableCell>
-                  <TableCell>
-                    <StyledTypo2>
-                      {moment(workplan?.last_schedule_date).format(
-                        'D MMM YYYY'
-                      )}
-                    </StyledTypo2>
-                  </TableCell>
-                  <TableCell>
-                    <Status workplan={workplan} dispatch={dispatch} />
-                  </TableCell>
+                        ""
+                      )
+                    )}
                 </TableRow>
               ))}
-            <TableRow hover role='checkbox' tabIndex={-1}>
+            <TableRow hover role="checkbox" tabIndex={-1}>
               <TableCell>
-                <StyledTypo1> {'Workplan 1'}</StyledTypo1>
+                <StyledTypo1> {"Workplan 1"}</StyledTypo1>
                 <Typography
-                  sx={{ fontSize: '11px', color: "rgba('#7E8299',0.6)" }}
+                  sx={{ fontSize: "11px", color: "rgba('#7E8299',0.6)" }}
                 >
-                  Created by <span style={{ color: '#7E8299' }}>Jonathan</span>
+                  Created by <span style={{ color: "#7E8299" }}>Jonathan</span>
                 </Typography>
               </TableCell>
               <TableCell>
@@ -205,26 +389,27 @@ function WorkplanList({ handleSelectWorkplan, handleChange }) {
                 <StyledTypo2>City Name</StyledTypo2>
               </TableCell>
               <TableCell>
-                <StyledTypo2>{moment().format('YYYY-MM-DD')}</StyledTypo2>
+                <StyledTypo2>{moment().format("YYYY-MM-DD")}</StyledTypo2>
               </TableCell>
               <TableCell>
                 <Box
-                  p={'10px'}
-                  borderRadius={'20px'}
+                  p={"10px"}
+                  borderRadius={"20px"}
                   sx={{
-                    border: theme => `1px solid ${theme.palette.success.main}`,
-                    borderRadius: '6px',
-                    color: 'success.main',
-                    textAlign: 'center'
+                    border: (theme) =>
+                      `1px solid ${theme.palette.success.main}`,
+                    borderRadius: "6px",
+                    color: "success.main",
+                    textAlign: "center",
                   }}
                 >
                   Completed
                 </Box>
               </TableCell>
             </TableRow>
-            <TableRow hover role='checkbox' tabIndex={-1}>
+            <TableRow hover role="checkbox" tabIndex={-1}>
               <TableCell>
-                <StyledTypo1> {'Workplan 1'}</StyledTypo1>
+                <StyledTypo1> {"Workplan 1"}</StyledTypo1>
               </TableCell>
               <TableCell>
                 <StyledTypo1>Customer A</StyledTypo1>
@@ -234,26 +419,26 @@ function WorkplanList({ handleSelectWorkplan, handleChange }) {
                 <StyledTypo1>City Name</StyledTypo1>
               </TableCell>
               <TableCell>
-                <StyledTypo1>{moment().format('YYYY-MM-DD')}</StyledTypo1>
+                <StyledTypo1>{moment().format("YYYY-MM-DD")}</StyledTypo1>
               </TableCell>
               <TableCell>
                 <Box
-                  p={'10px'}
-                  borderRadius={'20px'}
+                  p={"10px"}
+                  borderRadius={"20px"}
                   sx={{
-                    border: theme => `1px solid ${theme.palette.yellow.main}`,
-                    borderRadius: '6px',
-                    color: 'yellow.main',
-                    textAlign: 'center'
+                    border: (theme) => `1px solid ${theme.palette.yellow.main}`,
+                    borderRadius: "6px",
+                    color: "yellow.main",
+                    textAlign: "center",
                   }}
                 >
                   Inactive
                 </Box>
               </TableCell>
             </TableRow>
-            <TableRow hover role='checkbox' tabIndex={-1}>
+            <TableRow hover role="checkbox" tabIndex={-1}>
               <TableCell>
-                <StyledTypo1> {'Workplan 1'}</StyledTypo1>
+                <StyledTypo1> {"Workplan 1"}</StyledTypo1>
               </TableCell>
               <TableCell>
                 <StyledTypo1>Customer A</StyledTypo1>
@@ -263,26 +448,27 @@ function WorkplanList({ handleSelectWorkplan, handleChange }) {
                 <StyledTypo1>City Name</StyledTypo1>
               </TableCell>
               <TableCell>
-                <StyledTypo1>{moment().format('YYYY-MM-DD')}</StyledTypo1>
+                <StyledTypo1>{moment().format("YYYY-MM-DD")}</StyledTypo1>
               </TableCell>
               <TableCell>
                 <Box
-                  p={'10px'}
-                  borderRadius={'20px'}
+                  p={"10px"}
+                  borderRadius={"20px"}
                   sx={{
-                    border: theme => `1px solid ${theme.palette.violet1.main}`,
-                    borderRadius: '6px',
-                    color: 'violet1.main',
-                    textAlign: 'center'
+                    border: (theme) =>
+                      `1px solid ${theme.palette.violet1.main}`,
+                    borderRadius: "6px",
+                    color: "violet1.main",
+                    textAlign: "center",
                   }}
                 >
                   In Progress
                 </Box>
               </TableCell>
             </TableRow>
-            <TableRow hover role='checkbox' tabIndex={-1}>
+            <TableRow hover role="checkbox" tabIndex={-1}>
               <TableCell>
-                <StyledTypo1> {'Workplan 1'}</StyledTypo1>
+                <StyledTypo1> {"Workplan 1"}</StyledTypo1>
               </TableCell>
               <TableCell>
                 <StyledTypo1>Customer A</StyledTypo1>
@@ -292,38 +478,36 @@ function WorkplanList({ handleSelectWorkplan, handleChange }) {
                 <StyledTypo1>City Name</StyledTypo1>
               </TableCell>
               <TableCell>
-                <StyledTypo1>{moment().format('YYYY-MM-DD')}</StyledTypo1>
+                <StyledTypo1>{moment().format("YYYY-MM-DD")}</StyledTypo1>
               </TableCell>
               <TableCell>
                 <Box
-                  p={'10px'}
-                  borderRadius={'20px'}
+                  p={"10px"}
+                  borderRadius={"20px"}
                   sx={{
-                    border: theme => `1px solid ${theme.palette.blue1.main}`,
-                    borderRadius: '6px',
-                    color: 'blue1.main',
-                    textAlign: 'center'
+                    border: (theme) => `1px solid ${theme.palette.blue1.main}`,
+                    borderRadius: "6px",
+                    color: "blue1.main",
+                    textAlign: "center",
                   }}
-                >
-                </Box>
-
+                ></Box>
               </TableCell>
             </TableRow>
           </TableBody>
         </Table>
       </TableContainer>
       <Box
-        pt={'10px'}
-        pb={'10px'}
-        pr={'10px'}
-        display={'flex'}
-        justifyContent={'end'}
+        pt={"10px"}
+        pb={"10px"}
+        pr={"10px"}
+        display={"flex"}
+        justifyContent={"end"}
       >
         <Box>
           <Pagination
             onChange={handleChange}
-            renderItem={params => <PaginationItem {...params} size='small' />}
-            color='primary'
+            renderItem={(params) => <PaginationItem {...params} size="small" />}
+            color="primary"
             count={totalPage}
           />
         </Box>
@@ -332,8 +516,8 @@ function WorkplanList({ handleSelectWorkplan, handleChange }) {
       <Button variant={'contained'} color="success" endIcon={<ShareIcon />} >Share</Button>
     </Box> */}
       </Box>
-    </Box >
-  )
+    </Box>
+  );
 }
 
 export const Status = ({ workplan, dispatch }) => {
@@ -346,9 +530,57 @@ export const Status = ({ workplan, dispatch }) => {
     setAnchorpieGrEl(null);
   };
 
+  const [openExecute, setOpenExecute] = useState(false);
+
+  const handleClickOpenExecute = (id) => {
+    setOpenDelete(id);
+  };
+
+  const handleCloseExecuteModal = (value) => {
+    setOpenExecute(false);
+  };
+
+  const handleConfirmExecute = () => {
+    dispatch(
+      executeWorkplanSave(workplan?.id)
+    )
+
+    handleCloseExecuteModal();
+  };
+
+  const [openDelete, setOpenDelete] = useState(false);
+
+  const handleClickOpenDelete = (id) => {
+    setOpenDelete(id);
+  };
+
+  const handleCloseDeleteModal = (value) => {
+    setOpenDelete(false);
+  };
+
+  const handleConfirmDelete = () => {
+    dispatch(
+      workplanDashboardDelete(workplan?.id)
+    )
+    handleCloseExecuteModal();
+  };
+
+
   return (
     <>
       <Box display={'inline-flex'} gap="5px">
+        <CustomDialog
+          onClose={handleCloseExecuteModal}
+          open={openExecute}
+          onConfirm={handleConfirmExecute}
+          title={"Are you sure you want to execute the workplan?"}
+        />
+        <CustomDialog
+          onClose={handleCloseDeleteModal}
+          open={openDelete}
+          onConfirm={handleConfirmDelete}
+          title={"Are you sure you want to delete the workplan?"}
+        />
         <Box
           p={'10px'}
           borderRadius={'20px'}
@@ -507,9 +739,7 @@ export const Status = ({ workplan, dispatch }) => {
             </Box>
             <Box
               onClick={() => {
-                dispatch(
-                  executeWorkplanSave(workplan?.id)
-                )
+                handleClickOpenExecute()
               }}
               display="flex" width={'100%'} gap={'5px'} cursor='pointer' alignItems={'center'}>
               <img style={{ width: '18px', height: '12px' }} src={exec} alt="view" />
@@ -517,9 +747,8 @@ export const Status = ({ workplan, dispatch }) => {
             </Box>
             <Box
               onClick={() => {
-                dispatch(
-                  workplanDashboardDelete(workplan?.id)
-                )
+                handleClickOpenDelete()
+
               }}
               display="flex" width={'100%'} gap={'5px'} cursor='pointer' alignItems={'center'}>
               <img style={{ width: '18px', height: '12px' }} src={del} alt="view" />
@@ -532,4 +761,4 @@ export const Status = ({ workplan, dispatch }) => {
   )
 }
 
-export default WorkplanList
+export default WorkplanList;

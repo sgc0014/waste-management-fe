@@ -69,6 +69,10 @@ function What({
   setStateVehicleGroup,
   stateContainerGroup,
   setStateContainerGroup,
+  stateContainerSite,
+  setStateContainerSite,
+  stateContainerMonitoring,
+  setStateContainerMonitoring,
 }) {
   const anchorRef = React.useRef(null);
 
@@ -205,6 +209,10 @@ function What({
                 setStateVehicleGroup={setStateVehicleGroup}
                 stateContainerGroup={stateContainerGroup}
                 setStateContainerGroup={setStateContainerGroup}
+                stateContainerMonitoring={stateContainerMonitoring}
+                setStateContainerMonitoring={setStateContainerMonitoring}
+                stateContainerSite={stateContainerSite}
+                setStateContainerSite={setStateContainerSite}
               />
             ) : value === 1 ? (
               <ClassesComponent
