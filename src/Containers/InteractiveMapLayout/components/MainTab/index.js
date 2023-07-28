@@ -85,11 +85,12 @@ function MainTab({
   setStateVehicleGroup,
   stateContainerGroup,
   setStateContainerGroup,
-
-
+  stateContainerMonitoring,
+  setStateContainerMonitoring,
+  stateContainerSite,
+  setStateContainerSite,
 }) {
-
-  console.log('stateSelectedMeasure', stateSelectedMeasure)
+  console.log("stateSelectedMeasure", stateSelectedMeasure);
   const [openFavModal, setOpenFavModal] = React.useState(false);
 
   const dispatch = useDispatch();
@@ -179,8 +180,12 @@ function MainTab({
             setStateVehicleGroup={setStateVehicleGroup}
             stateContainerGroup={stateContainerGroup}
             setStateContainerGroup={setStateContainerGroup}
+            stateContainerMonitoring={stateContainerMonitoring}
+            setStateContainerMonitoring={setStateContainerMonitoring}
+            stateContainerSite={stateContainerSite}
+            setStateContainerSite={setStateContainerSite}
           />
-       
+
           {/* <Form.Select
             onChange={(e) => {
               localStorage.setItem("language", e?.target?.value);
