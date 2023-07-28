@@ -151,6 +151,9 @@ const initialState = {
   selectedMapZone: [],
   selectedMapVechile: [],
   selectedMapLocation: [],
+  selectedSite:[],
+  selectedType:[],
+  containerSiteOptions:[],
   selectedRange: {
     name: 'Last Year'
   },

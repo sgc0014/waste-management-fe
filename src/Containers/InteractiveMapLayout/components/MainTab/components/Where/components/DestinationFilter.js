@@ -1,11 +1,14 @@
-import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
-import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import { default as Close, default as CloseIcon } from '@mui/icons-material/Close';
-import DirectionsCarFilledIcon from '@mui/icons-material/DirectionsCarFilled';
-import FlagOutlinedIcon from '@mui/icons-material/FlagOutlined';
-import DoneIcon from '@mui/icons-material/Done';
-import FmdGoodIcon from '@mui/icons-material/FmdGood';
-import SearchIcon from '@mui/icons-material/Search';
+import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import {
+  default as Close,
+  default as CloseIcon,
+} from "@mui/icons-material/Close";
+import DirectionsCarFilledIcon from "@mui/icons-material/DirectionsCarFilled";
+import FlagOutlinedIcon from "@mui/icons-material/FlagOutlined";
+import DoneIcon from "@mui/icons-material/Done";
+import FmdGoodIcon from "@mui/icons-material/FmdGood";
+import SearchIcon from "@mui/icons-material/Search";
 import {
   Button,
   Grid,
@@ -19,22 +22,28 @@ import {
   OutlinedInput,
   Checkbox,
   ListItemText,
-  MenuItem
-} from '@mui/material';
-import { Box } from '@mui/system';
-import { isEmpty } from 'lodash';
-import moment from 'moment';
-import React, { Fragment, useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { useLocation } from 'react-router-dom';
-import { favoriteDashboard, favoriteDashboardDelete, onSelectFavorite, resetFilterAndFilter, setFilterTabValue } from '../../../../../../../Redux/Action/interactiveMapAction';
-import darkBar from '../../../../../../../assets/images/darkBar.svg';
-import darkCharger from '../../../../../../../assets/images/darkCharger.svg';
-import successCharger from '../../../../../../../assets/images/successCharger.svg';
-import sucessBar from '../../../../../../../assets/images/sucessBar.svg';
-import { translate } from '../../../../../../../helpers/common';
-import { AccessTime } from '@mui/icons-material';
-import { toast } from 'react-toastify';
+  MenuItem,
+} from "@mui/material";
+import { Box } from "@mui/system";
+import { isEmpty } from "lodash";
+import moment from "moment";
+import React, { Fragment, useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { useLocation } from "react-router-dom";
+import {
+  favoriteDashboard,
+  favoriteDashboardDelete,
+  onSelectFavorite,
+  resetFilterAndFilter,
+  setFilterTabValue,
+} from "../../../../../../../Redux/Action/interactiveMapAction";
+import darkBar from "../../../../../../../assets/images/darkBar.svg";
+import darkCharger from "../../../../../../../assets/images/darkCharger.svg";
+import successCharger from "../../../../../../../assets/images/successCharger.svg";
+import sucessBar from "../../../../../../../assets/images/sucessBar.svg";
+import { translate } from "../../../../../../../helpers/common";
+import { AccessTime } from "@mui/icons-material";
+import { toast } from "react-toastify";
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -42,51 +51,51 @@ const MenuProps = {
   PaperProps: {
     style: {
       maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
-      width: 250
-    }
-  }
+      width: 250,
+    },
+  },
 };
 
 const StyledCheckbox = styled((props) => {
   const { isActive, ...other } = props;
   return <Checkbox {...other} />;
 })(({ theme, isActive }) => ({
-  borderRadius: '4px',
-  '&>svg': {
+  borderRadius: "4px",
+  "&>svg": {
     color: isActive ? theme.palette.success.main : theme.palette.grey.main,
-  }
+  },
 }));
 
 const Typography = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== 'open'
+  shouldForwardProp: (prop) => prop !== "open",
 })(({ theme, open, expand }) => ({
-  fontSize: '15px',
+  fontSize: "15px",
   fontWeight: 400,
-  lineHeight: '22.5px'
+  lineHeight: "22.5px",
 }));
 
 const Typography3 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== 'active'
+  shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
-  fontSize: '14px',
+  fontSize: "14px",
   fontWeight: 600,
-  lineHeight: '36px'
+  lineHeight: "36px",
 }));
 const Typography5 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== 'active'
+  shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
-  fontSize: '11px',
+  fontSize: "11px",
   fontWeight: 400,
-  lineHeight: '21.45px',
-  color: active ? theme.palette.success.main : '#B5B5C3'
+  lineHeight: "21.45px",
+  color: active ? theme.palette.success.main : "#B5B5C3",
 }));
 
 const Typography4 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== 'active'
+  shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
-  fontSize: '16px',
+  fontSize: "16px",
   fontWeight: 400,
-  lineHeight: '18.75px'
+  lineHeight: "18.75px",
 }));
 function DestinationFilter({
   selectedCity,
@@ -96,34 +105,38 @@ function DestinationFilter({
   setSelectedZone,
   setSelectedVechile,
   selectedLocation,
-  setSelectedLocation
+  setSelectedLocation,
+  stateContainerSite,
+  setStateContainerSite,
 }) {
-  const [searchCity, setSearchCity] = useState('');
-  const [searchZone, setSearchZone] = useState('');
-  const [searchVechile, setSearchVechile] = useState('');
+  const [searchCity, setSearchCity] = useState("");
+  const [searchZone, setSearchZone] = useState("");
+  const [searchVechile, setSearchVechile] = useState("");
 
   const { destinations, zones, locations, favoriteList } = useSelector(
     (state) => state.interactiveMapReducer
   );
 
-  const handleSelectAll = (name, value) => {
-    console.log("hello", name, value)
+  const { containerSiteOptions } = useSelector((state) => state.mapReducer);
+  console.log("containerSiteOptions", containerSiteOptions, locations);
 
-    if (name.toLowerCase().includes('city')) {
+  const handleSelectAll = (name, value) => {
+    console.log("hello", name, value);
+
+    if (name.toLowerCase().includes("city")) {
       setSelectedCity(
         value?.filter((el) =>
           el?.toLowerCase().includes(searchCity.toLowerCase())
         )
       );
-    } else if (name.toLowerCase().includes('zone')) {
+    } else if (name.toLowerCase().includes("zone")) {
       setSelectedZone(
         value?.filter((el) =>
           el?.toLowerCase().includes(searchZone.toLowerCase())
         )
       );
     } else {
-
-      setSelectedLocation(
+      setStateContainerSite(
         value?.filter((el) =>
           el?.toLowerCase().includes(searchVechile.toLowerCase())
         )
@@ -135,9 +148,9 @@ function DestinationFilter({
 
   useEffect(() => {
     if (!isEmpty(favoriteList)) {
-      setFavoriteMode(true)
+      setFavoriteMode(true);
     }
-  }, [favoriteList])
+  }, [favoriteList]);
 
 
   return (
@@ -148,8 +161,8 @@ function DestinationFilter({
             item
             xs={6}
             sx={{
-              borderRight: '1px solid #EBEBEB',
-              paddingRight: '15px'
+              borderRight: "1px solid #EBEBEB",
+              paddingRight: "15px",
             }}
           >
             <FavoriteSection />
@@ -158,8 +171,8 @@ function DestinationFilter({
             item
             xs={6}
             sx={{
-              borderRight: '1px solid #EBEBEB',
-              paddingRight: '15px'
+              borderRight: "1px solid #EBEBEB",
+              paddingRight: "15px",
             }}
           >
             <CitySection
@@ -170,15 +183,15 @@ function DestinationFilter({
               handleSelectAll={handleSelectAll}
               setSelectedCity={setSelectedCity}
             />
-            <Box pt={'26px'} textAlign={'end'}>
+            <Box pt={"26px"} textAlign={"end"}>
               <Button
                 onClick={() => {
                   setFavoriteMode(!favoriteMode);
                 }}
-                endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}
+                endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
               >
-                <Typography5 sx={{ color: '#717171' }}>
-                  {translate('Select City, Zone, Location')}
+                <Typography5 sx={{ color: "#717171" }}>
+                  {translate("Select City, Zone, Location")}
                 </Typography5>
               </Button>
             </Box>
@@ -190,8 +203,8 @@ function DestinationFilter({
             item
             xs={4}
             sx={{
-              borderRight: '1px solid #EBEBEB',
-              paddingRight: '15px'
+              borderRight: "1px solid #EBEBEB",
+              paddingRight: "15px",
             }}
           >
             <CitySection
@@ -207,8 +220,8 @@ function DestinationFilter({
             item
             xs={4}
             sx={{
-              borderRight: '1px solid #EBEBEB',
-              paddingRight: '15px'
+              borderRight: "1px solid #EBEBEB",
+              paddingRight: "15px",
             }}
           >
             <ZoneSection
@@ -220,24 +233,24 @@ function DestinationFilter({
               setSearchZone={setSearchZone}
             />
           </Grid>
-          <Grid item xs={4} sx={{ paddingRight: '15px' }}>
+          <Grid item xs={4} sx={{ paddingRight: "15px" }}>
             <VehicleSection
-              selectedVechile={selectedLocation}
-              vechiles={locations}
+              selectedVechile={stateContainerSite}
+              vechiles={containerSiteOptions?.map((el) => el.name)}
               searchVechile={searchVechile}
-              setSelectedVechile={setSelectedLocation}
+              setSelectedVechile={setStateContainerSite}
               handleSelectAll={handleSelectAll}
               setSearchVechile={setSearchVechile}
             />
-            <Box pt={'26px'} textAlign={'end'}>
+            <Box pt={"26px"} textAlign={"end"}>
               <Button
                 onClick={() => {
                   setFavoriteMode(!favoriteMode);
                 }}
-                endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}
+                endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
               >
-                <Typography5 sx={{ color: '#717171' }}>
-                  {translate('Favorite_list')}
+                <Typography5 sx={{ color: "#717171" }}>
+                  {translate("Favorite_list")}
                 </Typography5>
               </Button>
             </Box>
@@ -248,248 +261,337 @@ function DestinationFilter({
   );
 }
 const FavoriteSection = () => {
-  const dispatch = useDispatch()
-  const router = useLocation()
-  const { favoriteList, favorite: selectedFavorite } = useSelector((state) => state.interactiveMapReducer)
+  const dispatch = useDispatch();
+  const router = useLocation();
+  const { favoriteList, favorite: selectedFavorite } = useSelector(
+    (state) => state.interactiveMapReducer
+  );
 
-
-
-  const filteredFavoriteList = favoriteList
+  const filteredFavoriteList = favoriteList;
 
   const getValueFromQueryString = (query, value) => {
     const urlParams = new URLSearchParams(query);
     const myParam = urlParams.get(value);
 
-    return myParam ?? ''
-  }
+    return myParam ?? "";
+  };
   const formatMomentDate = (query, searchValue, format) => {
     const urlParams = new URLSearchParams(query);
     const myParam = urlParams.get(searchValue);
-    const date = getValueFromQueryString(query, searchValue)
-    return date ? moment(date).format(format ?? 'YYYY MM DD') : ''
-  }
+    const date = getValueFromQueryString(query, searchValue);
+    return date ? moment(date).format(format ?? "YYYY MM DD") : "";
+  };
   const handleDelete = (favorite) => {
-    dispatch(favoriteDashboardDelete(favorite?.id))
-  }
+    dispatch(favoriteDashboardDelete(favorite?.id));
+  };
   const selectFavorite = (favorite) => {
     if (selectedFavorite && selectedFavorite?.id === favorite?.id) {
-      dispatch(resetFilterAndFilter())
-      dispatch(setFilterTabValue(0))
-
+      dispatch(resetFilterAndFilter());
+      dispatch(setFilterTabValue(0));
     } else {
-      dispatch(onSelectFavorite(favorite?.id, router))
+      dispatch(onSelectFavorite(favorite?.id, router));
     }
-  }
+  };
   const checkIfSelected = (favorite) => {
-    return favorite?.id === selectedFavorite?.id
-  }
+    return favorite?.id === selectedFavorite?.id;
+  };
   const returnLength = (favorite, fieldName, name) => {
-    return favorite?.type === "filter" && getValueFromQueryString(favorite.value, name) && (`(${getValueFromQueryString(favorite.value, name).split(':').length}) ${name}`)
-
-  }
+    return (
+      favorite?.type === "filter" &&
+      getValueFromQueryString(favorite.value, name) &&
+      `(${
+        getValueFromQueryString(favorite.value, name).split(":").length
+      }) ${name}`
+    );
+  };
 
   const names = [
-    { value: 'daily', name: 'Emaily every day' },
-    { value: 'weekly', name: 'Emaily every week' },
-    { value: 'monthly', name: 'Emaily every month' },
-  ]
+    { value: "daily", name: "Emaily every day" },
+    { value: "weekly", name: "Emaily every week" },
+    { value: "monthly", name: "Emaily every month" },
+  ];
   return (
     <Fragment>
       <FavoriteHeader favoriteList={filteredFavoriteList} />
       <Box
         display="flex"
-        flexDirection={'column'}
-        gap={'24px'}
+        flexDirection={"column"}
+        gap={"24px"}
         sx={{
-          height: '348px',
-          overflow: 'auto'
+          height: "348px",
+          overflow: "auto",
         }}
       >
-        {filteredFavoriteList && filteredFavoriteList.map(favorite => (
-          <FavoriteList
-            dispatch={dispatch} favorite={favorite} checkIfSelected={checkIfSelected} selectFavorite={selectFavorite} handleDelete={handleDelete} getValueFromQueryString={getValueFromQueryString} formatMomentDate={formatMomentDate} returnLength={returnLength} names={names}
-          />
-        ))}
-
+        {filteredFavoriteList &&
+          filteredFavoriteList.map((favorite) => (
+            <FavoriteList
+              dispatch={dispatch}
+              favorite={favorite}
+              checkIfSelected={checkIfSelected}
+              selectFavorite={selectFavorite}
+              handleDelete={handleDelete}
+              getValueFromQueryString={getValueFromQueryString}
+              formatMomentDate={formatMomentDate}
+              returnLength={returnLength}
+              names={names}
+            />
+          ))}
       </Box>
-    </Fragment >
+    </Fragment>
   );
 };
 
-const FavoriteList = ({ dispatch, favorite, checkIfSelected, selectFavorite, handleDelete, getValueFromQueryString, formatMomentDate, returnLength, names }) => {
-  const [schedule, setSchedule] = React.useState('Schedule to email');
+const FavoriteList = ({
+  dispatch,
+  favorite,
+  checkIfSelected,
+  selectFavorite,
+  handleDelete,
+  getValueFromQueryString,
+  formatMomentDate,
+  returnLength,
+  names,
+}) => {
+  const [schedule, setSchedule] = React.useState("Schedule to email");
   useEffect(() => {
     if (favorite?.schedule_time) {
-      const selected = names.find(el => el?.value === favorite?.schedule_time)
-      setSchedule(selected ? selected?.name : 'Schedule to email')
+      const selected = names.find(
+        (el) => el?.value === favorite?.schedule_time
+      );
+      setSchedule(selected ? selected?.name : "Schedule to email");
     } else {
-      setSchedule('Schedule to email')
+      setSchedule("Schedule to email");
     }
-  }, [favorite?.schedule_time])
+  }, [favorite?.schedule_time]);
 
   const handleChange = (event, favorite) => {
     const {
-      target: { value }
+      target: { value },
     } = event;
     if (schedule === value) {
-      setSchedule('Schedule to email');
-      dispatch(favoriteDashboard({
-        name: favorite?.name,
-        type: 'filter',
-        schedule_time: 'none',
-        update: true,
-        id: favorite?.id,
-        is_enable: false
-
-      }, successMessage))
+      setSchedule("Schedule to email");
+      dispatch(
+        favoriteDashboard(
+          {
+            name: favorite?.name,
+            type: "filter",
+            schedule_time: "none",
+            update: true,
+            id: favorite?.id,
+            is_enable: false,
+          },
+          successMessage
+        )
+      );
     } else {
-      setSchedule(value)
+      setSchedule(value);
       console.log(favorite, {
         name: favorite?.name,
-        type: 'filter',
+        type: "filter",
         schedule_time: value,
         update: true,
-        id: favorite?.id
-
-      })
-      const selected = names.find(el => el?.name === value)
-      console.log('selected', selected)
-      dispatch(favoriteDashboard({
-        name: favorite?.name,
-        type: 'filter',
-        schedule_time: selected?.value,
-        update: true,
         id: favorite?.id,
-        is_enable: true
-
-
-      }, successMessage))
+      });
+      const selected = names.find((el) => el?.name === value);
+      console.log("selected", selected);
+      dispatch(
+        favoriteDashboard(
+          {
+            name: favorite?.name,
+            type: "filter",
+            schedule_time: selected?.value,
+            update: true,
+            id: favorite?.id,
+            is_enable: true,
+          },
+          successMessage
+        )
+      );
     }
-
   };
   const successMessage = () => {
-    toast.success('Filter scheduled successfully');
-  }
+    toast.success("Filter scheduled successfully");
+  };
   return (
     <Box
       display="flex"
-      alignItems={'center'}
-      justifyContent={'space-between'}
+      alignItems={"center"}
+      justifyContent={"space-between"}
       key={favorite?.id}
     >
-      <Box display="flex" alignItems={'center'} gap={'12px'}>
+      <Box display="flex" alignItems={"center"} gap={"12px"}>
         <Box
           display="flex"
-          justifyContent={'center'}
+          justifyContent={"center"}
           alignItems="center"
           width="48px"
-          borderRadius={'12px'}
+          borderRadius={"12px"}
           height="48px"
           bgcolor="#F8F8F8"
           sx={{
-            border: '1px solid',
-            borderColor: checkIfSelected(favorite) ? 'success.main' : 'grey.main',
-            cursor: 'pointer'
+            border: "1px solid",
+            borderColor: checkIfSelected(favorite)
+              ? "success.main"
+              : "grey.main",
+            cursor: "pointer",
           }}
           onClick={() => selectFavorite(favorite)}
         >
           <img
-            src={checkIfSelected(favorite) ? (favorite?.type === 'dashboard' ? sucessBar : successCharger) : (favorite?.type === 'dashboard' ? darkBar : darkCharger)}
+            src={
+              checkIfSelected(favorite)
+                ? favorite?.type === "dashboard"
+                  ? sucessBar
+                  : successCharger
+                : favorite?.type === "dashboard"
+                ? darkBar
+                : darkCharger
+            }
             sx={{
-              color: checkIfSelected(favorite) ? 'success.main' : 'black',
-              width: '90px',
-              height: '40px'
+              color: checkIfSelected(favorite) ? "success.main" : "black",
+              width: "90px",
+              height: "40px",
             }}
             alt="favImg"
           />
         </Box>
-        <Box display={'flex'} flexDirection={'column'}>
-          <Box display={'flex'} alignItems={'center'} gap='4px'>
+        <Box display={"flex"} flexDirection={"column"}>
+          <Box display={"flex"} alignItems={"center"} gap="4px">
             <Box
               onClick={() => selectFavorite(favorite)}
-              sx={{ cursor: 'pointer' }}
+              sx={{ cursor: "pointer" }}
             >
-
-              <Typography4 color={checkIfSelected(favorite) ? 'success.main' : 'black'}>{favorite?.name} </Typography4>
+              <Typography4
+                color={checkIfSelected(favorite) ? "success.main" : "black"}
+              >
+                {favorite?.name}{" "}
+              </Typography4>
             </Box>
-            <IconButton disableRipple sx={{ padding: 0 }} onClick={() => handleDelete(favorite)}>
-              <Close fontSize='small' sx={{ fill: 'black', width: '14px', height: '14px', position: 'relative', bottom: '4px' }} />
+            <IconButton
+              disableRipple
+              sx={{ padding: 0 }}
+              onClick={() => handleDelete(favorite)}
+            >
+              <Close
+                fontSize="small"
+                sx={{
+                  fill: "black",
+                  width: "14px",
+                  height: "14px",
+                  position: "relative",
+                  bottom: "4px",
+                }}
+              />
             </IconButton>
           </Box>
           <Typography4
-            sx={{ fontSize: '12px', fontWeight: '500' }}
-            color={'grey1.main'}
+            sx={{ fontSize: "12px", fontWeight: "500" }}
+            color={"grey1.main"}
           >
             {favorite?.type === "filter" &&
-
-              getValueFromQueryString(favorite.value, 'isDynamicDate') === 'true' ?
-              `${getValueFromQueryString(favorite.value, 'selectedDateName')} `
-              :
-              (`${formatMomentDate(favorite.value, 'dateFrom', 'D MMM')}-${formatMomentDate(favorite.value, 'dateTo', 'D MMM')}. `)}
-            {favorite?.type === "filter" && getValueFromQueryString(favorite.value, 'selectedCity') && (`(${getValueFromQueryString(favorite.value, 'selectedCity').split(':').length}) city`)}
-            {returnLength(favorite, 'selectedCity', 'city')}
-            {returnLength(favorite, 'selectedVechile', 'vehicle')}
+            getValueFromQueryString(favorite.value, "isDynamicDate") === "true"
+              ? `${getValueFromQueryString(
+                  favorite.value,
+                  "selectedDateName"
+                )} `
+              : `${formatMomentDate(
+                  favorite.value,
+                  "dateFrom",
+                  "D MMM"
+                )}-${formatMomentDate(favorite.value, "dateTo", "D MMM")}. `}
+            {favorite?.type === "filter" &&
+              getValueFromQueryString(favorite.value, "selectedCity") &&
+              `(${
+                getValueFromQueryString(favorite.value, "selectedCity").split(
+                  ":"
+                ).length
+              }) city`}
+            {returnLength(favorite, "selectedCity", "city")}
+            {returnLength(favorite, "selectedVechile", "vehicle")}
             {favorite?.type === "dashboard" && favorite?.name}
           </Typography4>
         </Box>
       </Box>
       <FormControl sx={{ m: 1, width: 200 }}>
         <Select
-
           labelId="demo-multiple-checkbox-label"
           id="demo-multiple-checkbox"
-          value={schedule ?? 'Schedule to email'}
+          value={schedule ?? "Schedule to email"}
           onChange={(e) => handleChange(e, favorite)}
-          input={<OutlinedInput
-            style={{ color: schedule === 'Schedule to email' ? '#B5B5C3' : 'black', fontSize: '12px' }}
-            startAdornment={<InputAdornment position="start"><AccessTime fontSize='small' /></InputAdornment>}
-          />}
+          input={
+            <OutlinedInput
+              style={{
+                color: schedule === "Schedule to email" ? "#B5B5C3" : "black",
+                fontSize: "12px",
+              }}
+              startAdornment={
+                <InputAdornment position="start">
+                  <AccessTime fontSize="small" />
+                </InputAdornment>
+              }
+            />
+          }
           renderValue={(selected) => {
-
-            return selected
+            return selected;
           }}
           MenuProps={MenuProps}
-
-
         >
           {names.map((name) => (
-            <MenuItem onClick={() => {
-              if (schedule === name?.name) {
-                setSchedule('Schedule to email')
-                dispatch(favoriteDashboard({
-                  name: favorite?.name,
-                  type: 'filter',
-                  schedule_time: 'none',
-                  update: true,
-                  id: favorite?.id,
-                  is_enable: false
-
-                }, successMessage))
-              }
-            }} key={name?.name} value={name?.name}>
-              <ListItemText primary={<Typography fontSize={'14px'}>{name?.name}</Typography>} />
-              <StyledCheckbox disabled={false} isActive={name?.value} checked={schedule === name?.name} />
+            <MenuItem
+              onClick={() => {
+                if (schedule === name?.name) {
+                  setSchedule("Schedule to email");
+                  dispatch(
+                    favoriteDashboard(
+                      {
+                        name: favorite?.name,
+                        type: "filter",
+                        schedule_time: "none",
+                        update: true,
+                        id: favorite?.id,
+                        is_enable: false,
+                      },
+                      successMessage
+                    )
+                  );
+                }
+              }}
+              key={name?.name}
+              value={name?.name}
+            >
+              <ListItemText
+                primary={
+                  <Typography fontSize={"14px"}>{name?.name}</Typography>
+                }
+              />
+              <StyledCheckbox
+                disabled={false}
+                isActive={name?.value}
+                checked={schedule === name?.name}
+              />
             </MenuItem>
           ))}
         </Select>
       </FormControl>
-    </Box >
-  )
-}
+    </Box>
+  );
+};
 
 const FavoriteHeader = ({ favoriteList }) => {
-
-
   return (
     <Box
-      display={'flex'}
+      display={"flex"}
       alignItems="center"
-      width={'100%'}
-      pb={'20px'}
-      gap={'21px'}
+      width={"100%"}
+      pb={"20px"}
+      gap={"21px"}
     >
-      <Typography3>{translate("Your Favorites")} {favoriteList && !!favoriteList.length ? `(${favoriteList.length})` : ''}</Typography3>
-
+      <Typography3>
+        {translate("Your Favorites")}{" "}
+        {favoriteList && !!favoriteList.length
+          ? `(${favoriteList.length})`
+          : ""}
+      </Typography3>
     </Box>
   );
 };
@@ -499,7 +601,7 @@ const CitySection = ({
   searchCity,
   setSearchCity,
   handleSelectAll,
-  setSelectedCity
+  setSelectedCity,
 }) => {
   return (
     <Fragment>
@@ -508,15 +610,15 @@ const CitySection = ({
         options={destinations}
         value={searchCity}
         setValue={setSearchCity}
-        header={'Select city'}
-        buttonText={translate('Select_All')}
+        header={"Select city"}
+        buttonText={translate("Select_All")}
         handleSelectAll={handleSelectAll}
       />
       <Grid
         sx={{
-          paddingTop: '20px',
-          height: '348px',
-          overflow: 'auto'
+          paddingTop: "20px",
+          height: "348px",
+          overflow: "auto",
         }}
         container
         spacing={1}
@@ -524,22 +626,22 @@ const CitySection = ({
         {destinations
           ?.filter((el) => el?.toLowerCase().includes(searchCity.toLowerCase()))
           .map((item) => (
-            <Grid key={item} item xs={4} sx={{ cursor: 'pointer' }}>
+            <Grid key={item} item xs={4} sx={{ cursor: "pointer" }}>
               <Box
                 display="flex"
-                justifyContent={'center'}
+                justifyContent={"center"}
                 alignItems="center"
                 width="104px"
-                borderRadius={'12px'}
+                borderRadius={"12px"}
                 height="104px"
                 bgcolor="#F8F8F8"
                 position="relative"
-                margin={'0 auto'}
+                margin={"0 auto"}
                 sx={{
-                  border: selectedCity.includes(item) ? '1px solid ' : 'none',
+                  border: selectedCity.includes(item) ? "1px solid " : "none",
                   borderColor: selectedCity.includes(item)
-                    ? 'success.main'
-                    : 'none'
+                    ? "success.main"
+                    : "none",
                 }}
                 onClick={() => {
                   if (selectedCity.includes(item)) {
@@ -553,7 +655,7 @@ const CitySection = ({
               >
                 <Typography3
                   color={
-                    selectedCity?.includes(item) ? 'success.main' : 'black'
+                    selectedCity?.includes(item) ? "success.main" : "black"
                   }
                   variant="body1"
                 >
@@ -562,43 +664,44 @@ const CitySection = ({
                 {selectedCity?.includes(item) && (
                   <CheckCircleIcon
                     sx={{
-                      color: 'success.main',
-                      position: 'absolute',
-                      bottom: '6px',
-                      right: '4px'
+                      color: "success.main",
+                      position: "absolute",
+                      bottom: "6px",
+                      right: "4px",
                     }}
                   />
                 )}
                 {selectedCity?.includes(item) && (
                   <IconButton
                     sx={{
-                      position: 'absolute',
-                      top: '2px',
-                      right: '2px',
-                      bgcolor: '#E6E6E6'
+                      position: "absolute",
+                      top: "2px",
+                      right: "2px",
+                      bgcolor: "#E6E6E6",
                     }}
                   >
                     <CloseIcon
                       sx={{
-                        color: 'text.primary',
-                        fontSize: '12px'
+                        color: "text.primary",
+                        fontSize: "12px",
                       }}
                     />
                   </IconButton>
                 )}
               </Box>
               <Typography
-                color={selectedCity?.includes(item) ? 'success.main' : 'black'}
-                sx={{ fontSize: '12px', maxWidth: '97px', margin: '0 auto' }}
+                color={selectedCity?.includes(item) ? "success.main" : "black"}
+                sx={{ fontSize: "12px", maxWidth: "97px", margin: "0 auto" }}
               >
                 {item}
               </Typography>
             </Grid>
           ))}
       </Grid>
-      <Box pt={'26px'}>
-        <Typography5 sx={{ color: '#717171' }}>
-          {selectedCity.length} {translate("City selected")} : {selectedCity?.join(',')}
+      <Box pt={"26px"}>
+        <Typography5 sx={{ color: "#717171" }}>
+          {selectedCity.length} {translate("City selected")} :{" "}
+          {selectedCity?.join(",")}
         </Typography5>
       </Box>
     </Fragment>
@@ -610,35 +713,35 @@ const ZoneSection = ({
   searchZone,
   setSelectedZone,
   handleSelectAll,
-  setSearchZone
+  setSearchZone,
 }) => {
   return (
     <Fragment>
       <DestinationHeader
         value={searchZone}
         setValue={setSearchZone}
-        flexDirection={'column'}
-        header={'Select Zone'}
-        buttonText={'Select_All'}
+        flexDirection={"column"}
+        header={"Select Zone"}
+        buttonText={"Select_All"}
         handleSelectAll={handleSelectAll}
         selected={selectedZone}
         options={zones}
       />
       <Box
         sx={{
-          paddingTop: '12px',
-          height: '348px',
-          overflow: 'auto'
+          paddingTop: "12px",
+          height: "348px",
+          overflow: "auto",
         }}
-        display={'flex'}
-        flexDirection={'column'}
-        gap={'16px'}
+        display={"flex"}
+        flexDirection={"column"}
+        gap={"16px"}
       >
         {zones
           ?.filter((el) => el?.toLowerCase().includes(searchZone.toLowerCase()))
           .map((item) => (
             <Box
-              sx={{ cursor: 'pointer' }}
+              sx={{ cursor: "pointer" }}
               onClick={() => {
                 if (selectedZone.includes(item)) {
                   setSelectedZone(selectedZone.filter((name) => name !== item));
@@ -647,58 +750,59 @@ const ZoneSection = ({
                 }
               }}
             >
-              <Box display="flex" alignItems={'center'} gap={'12px'}>
+              <Box display="flex" alignItems={"center"} gap={"12px"}>
                 <Box
                   display="flex"
-                  justifyContent={'center'}
+                  justifyContent={"center"}
                   alignItems="center"
                   width="48px"
-                  borderRadius={'12px'}
+                  borderRadius={"12px"}
                   height="48px"
                   bgcolor="#F8F8F8"
                   sx={{
-                    border: selectedZone?.includes(item) ? '1px solid' : 'none',
+                    border: selectedZone?.includes(item) ? "1px solid" : "none",
                     borderColor: selectedZone?.includes(item)
-                      ? 'success.main'
-                      : 'none'
+                      ? "success.main"
+                      : "none",
                   }}
                 >
                   <FmdGoodIcon
                     sx={{
                       color: selectedZone?.includes(item)
-                        ? 'success.main'
-                        : 'black',
-                      width: '12px',
-                      height: '15px'
+                        ? "success.main"
+                        : "black",
+                      width: "12px",
+                      height: "15px",
                     }}
                   />
                 </Box>
                 <Typography4
                   color={
                     selectedZone?.includes(item)
-                      ? 'success.main'
-                      : 'text.primary.main'
+                      ? "success.main"
+                      : "text.primary.main"
                   }
                 >
                   {item}
                 </Typography4>
                 {selectedZone?.includes(item) && (
                   <IconButton>
-                    <DoneIcon sx={{ color: 'success.main' }} />
+                    <DoneIcon sx={{ color: "success.main" }} />
                   </IconButton>
                 )}
                 {selectedZone?.includes(item) && (
-                  <IconButton sx={{ margin: '0 auto' }}>
-                    <CloseIcon sx={{ width: '12px', height: '12px' }} />
+                  <IconButton sx={{ margin: "0 auto" }}>
+                    <CloseIcon sx={{ width: "12px", height: "12px" }} />
                   </IconButton>
                 )}
               </Box>
             </Box>
           ))}
       </Box>
-      <Box pt={'26px'}>
-        <Typography5 sx={{ color: '#717171' }}>
-          {selectedZone.length} {translate("Zone selected")} : {selectedZone?.join(',')}
+      <Box pt={"26px"}>
+        <Typography5 sx={{ color: "#717171" }}>
+          {selectedZone.length} {translate("Zone selected")} :{" "}
+          {selectedZone?.join(",")}
         </Typography5>
       </Box>
     </Fragment>
@@ -711,16 +815,16 @@ const VehicleSection = ({
   searchVechile,
   setSelectedVechile,
   handleSelectAll,
-  setSearchVechile
+  setSearchVechile,
 }) => {
   return (
     <Fragment>
       <DestinationHeader
         value={searchVechile}
         setValue={setSearchVechile}
-        flexDirection={'column'}
-        header={'Select Site'}
-        buttonText={'Select All'}
+        flexDirection={"column"}
+        header={"Select Site"}
+        buttonText={"Select All"}
         handleSelectAll={handleSelectAll}
         selected={selectedVechile}
         options={vechiles}
@@ -728,13 +832,13 @@ const VehicleSection = ({
 
       <Box
         sx={{
-          paddingTop: '12px',
-          height: '348px',
-          overflow: 'auto'
+          paddingTop: "12px",
+          height: "348px",
+          overflow: "auto",
         }}
-        display={'flex'}
-        flexDirection={'column'}
-        gap={'16px'}
+        display={"flex"}
+        flexDirection={"column"}
+        gap={"16px"}
       >
         {vechiles
           ?.filter((el) =>
@@ -742,7 +846,7 @@ const VehicleSection = ({
           )
           .map((item) => (
             <Box
-              sx={{ cursor: 'pointer' }}
+              sx={{ cursor: "pointer" }}
               onClick={() => {
                 if (selectedVechile.includes(item)) {
                   setSelectedVechile(
@@ -753,61 +857,61 @@ const VehicleSection = ({
                 }
               }}
             >
-              <Box display="flex" alignItems={'center'} gap={'12px'}>
+              <Box display="flex" alignItems={"center"} gap={"12px"}>
                 <Box
                   display="flex"
-                  justifyContent={'center'}
+                  justifyContent={"center"}
                   alignItems="center"
                   width="48px"
-                  borderRadius={'12px'}
+                  borderRadius={"12px"}
                   height="48px"
                   bgcolor="#F8F8F8"
                   sx={{
                     border: selectedVechile.includes(item)
-                      ? '1px solid'
-                      : 'none',
+                      ? "1px solid"
+                      : "none",
                     borderColor: selectedVechile.includes(item)
-                      ? 'success.main'
-                      : 'none'
+                      ? "success.main"
+                      : "none",
                   }}
                 >
                   <FlagOutlinedIcon
                     sx={{
                       color: selectedVechile.includes(item)
-                        ? 'success.main'
-                        : 'black',
-                      width: '12px',
-                      height: '15px'
+                        ? "success.main"
+                        : "black",
+                      width: "12px",
+                      height: "15px",
                     }}
                   />
                 </Box>
                 <Typography4
                   color={
                     selectedVechile.includes(item)
-                      ? 'success.main'
-                      : 'text.primary.main'
+                      ? "success.main"
+                      : "text.primary.main"
                   }
                 >
                   {item}
                 </Typography4>
                 {selectedVechile.includes(item) && (
                   <IconButton>
-                    <DoneIcon sx={{ color: 'success.main' }} />
+                    <DoneIcon sx={{ color: "success.main" }} />
                   </IconButton>
                 )}
                 {selectedVechile.includes(item) && (
-                  <IconButton sx={{ margin: '0 auto' }}>
-                    <CloseIcon sx={{ width: '12px', height: '12px' }} />
+                  <IconButton sx={{ margin: "0 auto" }}>
+                    <CloseIcon sx={{ width: "12px", height: "12px" }} />
                   </IconButton>
                 )}
               </Box>
             </Box>
           ))}
       </Box>
-      <Box pt={'26px'}>
-        <Typography5 sx={{ color: '#717171' }}>
-          {selectedVechile.length} {translate("Site selected")} :{' '}
-          {selectedVechile?.join(',')}
+      <Box pt={"26px"}>
+        <Typography5 sx={{ color: "#717171" }}>
+          {selectedVechile.length} {translate("Site selected")} :{" "}
+          {selectedVechile?.join(",")}
         </Typography5>
       </Box>
     </Fragment>
@@ -821,7 +925,7 @@ const DestinationHeader = ({
   setValue,
   handleSelectAll,
   selected,
-  options
+  options,
 }) => {
   return (
     <Box
@@ -846,9 +950,8 @@ const DestinationHeader = ({
             handleSelectAll(
               header,
               selected.length === options.length ? [] : options
-            )
-          }
-          }
+            );
+          }}
         >
           <Typography5 sx={{ padding: 0 }}>
             {selected.length === options.length
