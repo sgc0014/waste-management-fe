@@ -38,6 +38,7 @@ import {
 import FilterAlt from "@mui/icons-material/FilterAlt";
 import { translate } from "@/helpers/common";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
+import CustomDialog from "@/Components/CustomDialog";
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -520,6 +521,7 @@ function WorkplanList({ handleSelectWorkplan, handleChange }) {
 }
 
 export const Status = ({ workplan, dispatch }) => {
+
   const [pieGrEl, setAnchorpieGrEl] = useState(null);
 
   const pieOpen = Boolean(pieGrEl);
@@ -528,26 +530,79 @@ export const Status = ({ workplan, dispatch }) => {
     setAnchorpieGrEl(null);
   };
 
+  const [openExecute, setOpenExecute] = useState(false);
+
+  const handleClickOpenExecute = (id) => {
+    setOpenDelete(id);
+  };
+
+  const handleCloseExecuteModal = (value) => {
+    setOpenExecute(false);
+  };
+
+  const handleConfirmExecute = () => {
+    dispatch(
+      executeWorkplanSave(workplan?.id)
+    )
+
+    handleCloseExecuteModal();
+  };
+
+  const [openDelete, setOpenDelete] = useState(false);
+
+  const handleClickOpenDelete = (id) => {
+    setOpenDelete(id);
+  };
+
+  const handleCloseDeleteModal = (value) => {
+    setOpenDelete(false);
+  };
+
+  const handleConfirmDelete = () => {
+    dispatch(
+      workplanDashboardDelete(workplan?.id)
+    )
+    handleCloseExecuteModal();
+  };
+
+
   return (
     <>
-      <Box display={"inline-flex"} gap="5px">
+      <Box display={'inline-flex'} gap="5px">
+        <CustomDialog
+          onClose={handleCloseExecuteModal}
+          open={openExecute}
+          onConfirm={handleConfirmExecute}
+          title={"Are you sure you want to execute the workplan?"}
+        />
+        <CustomDialog
+          onClose={handleCloseDeleteModal}
+          open={openDelete}
+          onConfirm={handleConfirmDelete}
+          title={"Are you sure you want to delete the workplan?"}
+        />
         <Box
-          p={"10px"}
-          borderRadius={"20px"}
+          p={'10px'}
+          borderRadius={'20px'}
           sx={{
-            border: (theme) => `1px solid ${theme.palette.success.main}`,
-            borderRadius: "6px",
-            color: "success.main",
-            textAlign: "center",
+            border: theme =>
+              `1px solid ${theme.palette.success.main}`,
+            borderRadius: '6px',
+            color: 'success.main',
+            textAlign: 'center'
           }}
-          width={"95px"}
+          width={'95px'}
         >
-          {workplan?.status ? getWorkplanType[workplan?.status] ?? "open" : "-"}
+          {workplan?.status
+            ? getWorkplanType[workplan?.status] ?? 'open'
+            : '-'}
         </Box>
-        <IconButton onClick={(event) => setAnchorpieGrEl(event.currentTarget)}>
+        <IconButton onClick={(event) => setAnchorpieGrEl(event.currentTarget)
+        }>
           <MoreVert size="small" />
         </IconButton>
       </Box>
+
 
       <Popover
         open={pieOpen}
@@ -560,23 +615,26 @@ export const Status = ({ workplan, dispatch }) => {
         disableScrollLock={true}
         PaperProps={{
           style: {
-            boxShadow: "0px 3px 6px 0px #00000029",
-            borderRadius: "5px",
-            width: "130px",
-          },
+            boxShadow: '0px 3px 6px 0px #00000029',
+            borderRadius: '5px',
+            width: '130px'
+
+          }
         }}
       >
+
         <Box display={"flex"} flexDirection={"column"}>
+
           <Box
             display={"flex"}
-            flexDirection={"column"}
+            flexDirection={'column'}
             gap={"10px"}
             alignItems={"center"}
-            p={"5px 10px"}
+            p={'5px 10px'}
           >
             <Box
               onClick={() => {
-                dispatch(onSelectCurrentWorkplan(workplan, true));
+                dispatch(onSelectCurrentWorkplan(workplan, true))
                 dispatch(
                   setWorkplanAllFilter({
                     selectedCity:
@@ -590,8 +648,8 @@ export const Status = ({ workplan, dispatch }) => {
                     containerGroup:
                       (workplan?.container_group_id
                         ? workplan?.container_group_id
-                            .split(",")
-                            .map((el) => Number(el))
+                          .split(",")
+                          .map((el) => Number(el))
                         : []) ?? [],
                     selectedLocation:
                       (workplan?.location_list
@@ -610,23 +668,20 @@ export const Status = ({ workplan, dispatch }) => {
                       moment().format("YYYY-MM-DD"),
                     start_time: {
                       hours:
-                        workplan.start_time?.split("T")[1]?.split(":")[0] ??
-                        "12",
+                        workplan.start_time?.split("T")[1]?.split(":")[0] ?? "12",
                       minutes:
-                        workplan.start_time?.split("T")[1]?.split(":")[1] ??
-                        "00",
+                        workplan.start_time?.split("T")[1]?.split(":")[1] ?? "00",
                       type: workplan.start_time_type ?? "am",
                     },
                     repeat: workplan?.repeat ?? "daily",
                     period: workplan?.period ?? 3,
-                    day_week_month:
-                      workplan?.day_week_month &&
+                    day_week_month: workplan?.day_week_month &&
                       !!workplan?.day_week_month.length
-                        ? workplan?.day_week_month.map((el) => {
-                            // "'Sunday'" => 'Sunday'
-                            return el;
-                          })
-                        : [] ?? ["Sunday"],
+                      ? workplan?.day_week_month.map((el) => {
+                        // "'Sunday'" => 'Sunday'
+                        return el;
+                      })
+                      : [] ?? ["Sunday"],
                     containers_quote:
                       (workplan?.containers_quote
                         ? Number(workplan?.containers_quote)
@@ -663,77 +718,47 @@ export const Status = ({ workplan, dispatch }) => {
                     assignedVechile: workplan?.vehicles ?? null,
                     driversData: workplan?.drivers,
                     custom_full_alarm:
-                      workplan?.custom_full_alarm && workplan?.custom_full_alarm
+                      workplan?.custom_full_alarm &&
+                        workplan?.custom_full_alarm
                         ? Number(workplan?.custom_full_alarm)
                         : null,
                     container_alarm:
                       (workplan?.container_alarm
                         ? workplan?.container_alarm.split(",").map((el) => {
-                            //" 'test' " ==> 'test'
-                            return el.replace(/^'|'$/g, "");
-                          })
+                          //" 'test' " ==> 'test'
+                          return el.replace(/^'|'$/g, "");
+                        })
                         : ["FULL_ALARM"]) ?? "Offline",
                   })
                 );
               }}
-              display="flex"
-              width={"100%"}
-              gap={"5px"}
-              cursor="pointer"
-              alignItems={"center"}
-            >
-              <img
-                style={{ width: "18px", height: "12px" }}
-                src={view}
-                alt="view"
-              />
-              <Typography style={{ color: "#707070" }} fontSize="12px">
-                View
-              </Typography>
+
+              display="flex" width={'100%'} gap={'5px'} cursor='pointer' alignItems={'center'}>
+              <img style={{ width: '18px', height: '12px' }} src={view} alt="view" />
+              <Typography style={{ color: '#707070' }} fontSize="12px">View</Typography>
             </Box>
             <Box
               onClick={() => {
-                dispatch(executeWorkplanSave(workplan?.id));
+                handleClickOpenExecute()
               }}
-              display="flex"
-              width={"100%"}
-              gap={"5px"}
-              cursor="pointer"
-              alignItems={"center"}
-            >
-              <img
-                style={{ width: "18px", height: "12px" }}
-                src={exec}
-                alt="view"
-              />
-              <Typography style={{ color: "#707070" }} fontSize="12px">
-                Execute
-              </Typography>
+              display="flex" width={'100%'} gap={'5px'} cursor='pointer' alignItems={'center'}>
+              <img style={{ width: '18px', height: '12px' }} src={exec} alt="view" />
+              <Typography style={{ color: '#707070' }} fontSize="12px">Execute</Typography>
             </Box>
             <Box
               onClick={() => {
-                dispatch(workplanDashboardDelete(workplan?.id));
+                handleClickOpenDelete()
+
               }}
-              display="flex"
-              width={"100%"}
-              gap={"5px"}
-              cursor="pointer"
-              alignItems={"center"}
-            >
-              <img
-                style={{ width: "18px", height: "12px" }}
-                src={del}
-                alt="view"
-              />
-              <Typography style={{ color: "#707070" }} fontSize="12px">
-                Delete
-              </Typography>
+              display="flex" width={'100%'} gap={'5px'} cursor='pointer' alignItems={'center'}>
+              <img style={{ width: '18px', height: '12px' }} src={del} alt="view" />
+              <Typography style={{ color: '#707070' }} fontSize="12px">Delete</Typography>
             </Box>
-          </Box>
-        </Box>
-      </Popover>
-    </>
-  );
-};
+          </Box >
+
+        </Box >
+      </Popover ></>
+  )
+}
 
 export default WorkplanList;
