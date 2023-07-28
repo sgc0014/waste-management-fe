@@ -85,6 +85,11 @@ export default function useSetFilterFromQuery() {
             false,
             true
           ),
+          driverPerformance: getDataFromQuery(
+            "driverPerformance",
+            false,
+            true
+          ),
           totalLifts: getDataFromQuery("totalLifts", false, true),
           totalBins: getDataFromQuery("totalBins", false, true),
           average: getDataFromQuery("average", false, true),

@@ -696,6 +696,7 @@ export const containerFilterQueryParams = (
       average,
       totalVechile,
       vechilePerformance,
+      driverPerformance,
       totalSerial,
     },
     favorite,
@@ -760,6 +761,7 @@ export const containerFilterQueryParams = (
     average,
     totalVechile,
     vechilePerformance,
+    driverPerformance,
     totalSerial,
     isFlexible: isFlexible,
     isDynamicDate,
@@ -1311,114 +1313,105 @@ export const filterStart = () => async (dispatch, getState) => {
       );
     } else {
       console.log("filterState", filterState);
-      if (
-        filterState?.selectedDate?.dateFrom ===
-        filterState?.selectedDate?.dateTo
-      ) {
-        const containerQuery = containerFilterQueryParams(
-          authState,
-          filterState
-        );
-        const [
-          totalResponse,
-          statusResponse,
-          capacityResponse,
-          collectedResponse,
-          pickupReason,
-          containerMapResponse,
-          containerWeightResponse,
-        ] = await Promise.all([
-          axios.get(`api/container/total_containers_count`, {
-            params: {
-              ...containerQuery,
-              cid: authState?.AuthData?.user_id ?? undefined,
-              bin_type: undefined,
-            },
-          }),
-          axios.get(`api/container/container_status`, {
-            params: {
-              ...containerQuery,
-              cid: authState?.AuthData?.user_id ?? undefined,
-              bin_type: undefined,
-            },
-          }),
-          axios.get(`api/container/container_capacity`, {
-            params: {
-              ...containerQuery,
 
-              cid: authState?.AuthData?.user_id ?? undefined,
-              bin_type: undefined,
-            },
-          }),
-          axios.get(`/api/container/collected_not_collected`, {
-            params: {
-              ...containerQuery,
+      const containerQuery = containerFilterQueryParams(
+        authState,
+        filterState
+      );
+      const [
+        totalResponse,
+        statusResponse,
+        capacityResponse,
+        collectedResponse,
+        pickupReason,
+        containerMapResponse,
+        containerWeightResponse,
+      ] = await Promise.all([
+        axios.get(`api/container/total_containers_count`, {
+          params: {
+            ...containerQuery,
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined,
+          },
+        }),
+        axios.get(`api/container/container_status`, {
+          params: {
+            ...containerQuery,
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined,
+          },
+        }),
+        axios.get(`api/container/container_capacity`, {
+          params: {
+            ...containerQuery,
 
-              cid: authState?.AuthData?.user_id ?? undefined,
-              bin_type: undefined,
-            },
-          }),
-          axios.get(`/api/container/pickup_reason`, {
-            params: {
-              ...containerQuery,
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined,
+          },
+        }),
+        axios.get(`/api/container/collected_not_collected`, {
+          params: {
+            ...containerQuery,
 
-              cid: authState?.AuthData?.user_id ?? undefined,
-              bin_type: undefined,
-            },
-          }),
-          axios.get(`/api/container/container_lat_lng`, {
-            params: {
-              ...containerQuery,
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined,
+          },
+        }),
+        axios.get(`/api/container/pickup_reason`, {
+          params: {
+            ...containerQuery,
 
-              cid: authState?.AuthData?.user_id ?? undefined,
-              bin_type: undefined,
-            },
-          }),
-          axios.get(`/api/container/container_weight`, {
-            params: {
-              ...containerQuery,
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined,
+          },
+        }),
+        axios.get(`/api/container/container_lat_lng`, {
+          params: {
+            ...containerQuery,
 
-              cid: authState?.AuthData?.user_id ?? undefined,
-              bin_type: undefined,
-            },
-          }),
-        ]);
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined,
+          },
+        }),
+        axios.get(`/api/container/container_weight`, {
+          params: {
+            ...containerQuery,
 
-        console.log("pickupReason", pickupReason);
-        // filterState?.destinations
-        const filteredCity =
-          !!filterState?.selectedCity.length && filterState?.cityData.length
-            ? _.filter(filterState?.cityData, (el) =>
-              filterState?.selectedCity.includes(el?.name)
-            )
-            : [];
-        const cityPolygon = !!filteredCity.length
-          ? filteredCity.map((data) => data?.city_coordinates)
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined,
+          },
+        }),
+      ]);
+
+      console.log("pickupReason", pickupReason);
+      // filterState?.destinations
+      const filteredCity =
+        !!filterState?.selectedCity.length && filterState?.cityData.length
+          ? _.filter(filterState?.cityData, (el) =>
+            filterState?.selectedCity.includes(el?.name)
+          )
           : [];
+      const cityPolygon = !!filteredCity.length
+        ? filteredCity.map((data) => data?.city_coordinates)
+        : [];
 
-        dispatch(fetchCity(cityPolygon));
-        const finalData = santizeMapData(containerMapResponse?.data);
+      dispatch(fetchCity(cityPolygon));
+      const finalData = santizeMapData(containerMapResponse?.data);
 
-        dispatch(fetchMapCluster(finalData));
+      dispatch(fetchMapCluster(finalData));
 
-        dispatch(
-          fetchBinDataCountSuccess({
-            totalResponse: totalResponse?.data,
-            statusResponse: statusResponse?.data,
-            capacityResponse: capacityResponse?.data,
-            collectedResponse: collectedResponse?.data,
-            pickupReason: pickupReason?.data,
-            containerMapResponse: containerMapResponse?.data,
-            containerWeightResponse: containerWeightResponse?.data,
-          })
-        );
-      } else {
-        dispatch(
-          fetchBinDataCountSuccess({
-            dateMode: true,
-          })
-        );
-      }
+      dispatch(
+        fetchBinDataCountSuccess({
+          totalResponse: totalResponse?.data,
+          statusResponse: statusResponse?.data,
+          capacityResponse: capacityResponse?.data,
+          collectedResponse: collectedResponse?.data,
+          pickupReason: pickupReason?.data,
+          containerMapResponse: containerMapResponse?.data,
+          containerWeightResponse: containerWeightResponse?.data,
+        })
+      );
+
     }
   } catch (error) {
     console.log("error", error);

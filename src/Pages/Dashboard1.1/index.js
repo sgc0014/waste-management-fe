@@ -1298,7 +1298,7 @@ function Dashboard() {
               }}
             >
 
-              {driverPerformance && (
+              {average && (
                 <Grid item xs={6} md={4}>
                   <AverageDriverChart
                     averageBin={averageBin}
@@ -1308,7 +1308,7 @@ function Dashboard() {
                 </Grid>
               )}
               {/* Total Vehicle */}
-              {totalVechile && (
+              {driverPerformance && (
                 <Grid item xs={6} md={4}>
                   <DriverChart
                     vechileBin={vechileBin}
