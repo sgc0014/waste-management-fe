@@ -621,6 +621,7 @@ export default function Index() {
   } = useSelector((state) => state.workplanReducer);
 
   const [mapLoading, setMapLoading] = React.useState(false);
+  const [routeMode, setRouteMode] = React.useState('planned');
   const [route, setRoute] = React.useState([]);
   const [routePolygon, setRoutePolygon] = React.useState([]);
 
@@ -862,6 +863,8 @@ export default function Index() {
         selectedZone={selectedZone}
         selectedWorkplan={selectedWorkplan}
         isLoaded={isLoaded}
+        routeMode={routeMode}
+        setRouteMode={setRouteMode}
       />
 
       {isLoaded ? (
@@ -889,7 +892,7 @@ export default function Index() {
             </Box>
           )}
 
-          {routePolygon.map((marker, i) => (
+          {(routeMode === 'Planned' || routeMode === 'Both') && routePolygon.map((marker, i) => (
             <CustomMarker
               lat={Number(marker.latitude)}
               lng={Number(marker.longitude)}
@@ -900,7 +903,7 @@ export default function Index() {
               setSelectedPoint={setSelectedPoint}
             />
           ))}
-          {actualRoute.length > 0 && (
+          {(routeMode === 'Actual' || routeMode === 'Both') && actualRoute.length > 0 && (
             <Polyline
               path={actualRoute}
               geodesic={false}
@@ -911,7 +914,7 @@ export default function Index() {
               }}
             />
           )}
-          {route.length > 0 && (
+          {(routeMode === 'Planned' || routeMode === 'Both') && route.length > 0 && (
             <Polyline
               path={route}
               geodesic={false}
@@ -924,7 +927,7 @@ export default function Index() {
           )}
           {console.log("actualRoute", actualRoute, route)}
 
-          {actualRoutePolygon.map((marker, i) => (
+          {(routeMode === 'Actual' || routeMode === 'Both') && actualRoutePolygon.map((marker, i) => (
             <CustomMarker1
               lat={Number(marker.latitude)}
               lng={Number(marker.longitude)}
