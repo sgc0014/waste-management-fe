@@ -1,24 +1,60 @@
 import { Box, Divider, IconButton, Typography } from "@mui/material";
 import React, { useState } from "react";
-import Source from "../../SourceRule";
+import Source from "./SourceRule";
 import eyeGreenSvg from "../../../../../../../../../../assets/images/eyeGreen.svg";
 import eyeBlackSvg from "../../../../../../../../../../assets/images/eyeBlack.svg";
 import dustbinRoundedSvg from "../../../../../../../../../../assets/images/dusbinRounded.svg";
 import closedSvg from "../../../../../../../../../../assets/images/closeRed.svg";
 import tickRoundedSvg from "../../../../../../../../../../assets/images/tickRed.svg";
 import { KeyboardArrowLeft, KeyboardArrowRight } from "@mui/icons-material";
+import { useDispatch, useSelector } from "react-redux";
+import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 
 function Rule({
   handleReset,
-  stateSelectedMeasure,
-  setSelectedMeasure,
-  selectedVechile,
-  setSelectedVechile,
   mode, setMode,
   enableTab, setEnableTab,
 
 }) {
+  const dispatch = useDispatch()
+  const { newRule, ruleList, selectedRuleList } = useSelector(state => state.workplanReducer)
+  const handleAddRule = () => {
+    dispatch(setWorkplanAllFilter({
+      newRule: {
+        type: 'new',
+        "containers": [],
+        "name": "Rule " + ruleList.length + 1,
+        "fleet_vehicles": [],
+        "containers_groups": [],
+      }
+    }))
+    setMode("add")
+  }
 
+  const handleViewRule = (rule) => {
+    dispatch(setWorkplanAllFilter({
+      newRule: {
+        ...rule,
+      }
+    }))
+    setMode("add")
+  }
+
+  const handleSelectDeselectRule = (rule) => {
+    if (selectedRuleList.includes(rule?.id)) {
+      dispatch(setWorkplanAllFilter({
+        selectedRuleList: selectedRuleList.filter(el => el?.id !== rule?.id)
+      }))
+    } else {
+      dispatch(setWorkplanAllFilter({
+        selectedRuleList: [...selectedRuleList, rule]
+      }))
+    }
+
+  }
+
+
+  const newMode = newRule && newRule?.type === 'new'
   return (
     <div>
       <Box mt={"24px"}>
@@ -31,7 +67,7 @@ function Rule({
           alignItems={"center"}
           width={"100%"}
         >
-          {mode === "add" && (
+          {newMode && (
             <Box
               m={"10px 0"}
               width={"86px"}
@@ -45,9 +81,9 @@ function Rule({
             </Box>
           )}
           <Box
-            disabled={mode === "add"}
-            opacity={mode === "add" ? 0.4 : 1}
-            onClick={() => setMode("add")}
+            disabled={newMode}
+            opacity={newMode ? 0.4 : 1}
+            onClick={() => handleAddRule()}
             m={"10px 0"}
             width={"128px"}
             sx={{ cursor: "pointer" }}
@@ -97,8 +133,8 @@ function Rule({
                 },
               }}
             >
-              <SingleRule title={"Rule 1"} />
-              <SingleRule title={"Rule 2"} />
+              <SingleRule handleViewRule={handleViewRule} handleSelectDeselectRule={handleSelectDeselectRule} selectedRuleList={selectedRuleList} title={"Rule 1"} />
+              <SingleRule handleViewRule={handleViewRule} handleSelectDeselectRule={handleSelectDeselectRule} selectedRuleList={selectedRuleList} title={"Rule 2"} />
             </Box>
 
             <IconButton>
@@ -109,13 +145,9 @@ function Rule({
       </Box>
       <Divider />
       <Box>
-        {(mode === "view" || mode === "add") && (
+        {(mode === "view" || newMode) && (
           <Source
             handleReset={handleReset}
-            stateSelectedMeasure={stateSelectedMeasure}
-            setSelectedMeasure={setSelectedMeasure}
-            selectedVechile={selectedVechile}
-            setSelectedVechile={setSelectedVechile}
             enableTab={enableTab} setEnableTab={setEnableTab}
 
           />
@@ -125,7 +157,7 @@ function Rule({
   );
 }
 
-export const SingleRule = ({ title }) => {
+export const SingleRule = ({ title, handleViewRule, selectedRuleList, handleSelectDeselectRule }) => {
   const [deleteMode, setDeleteMode] = useState(false);
   const [isHover, setIsHover] = useState(false);
   const [selected, setSelected] = useState(false);
@@ -149,7 +181,10 @@ export const SingleRule = ({ title }) => {
           bgcolor={"#fff"}
           border={selected ? "1px solid #41C76D" : "1px solid #181C32"}
           borderRadius={"40px"}
-          onClick={() => setSelected((prev) => !prev)}
+          onClick={() => {
+            // handleViewRule()
+            setSelected((prev) => !prev)
+          }}
         >
           <Typography
             color={selected ? "#41C76D" : "#181C32"}

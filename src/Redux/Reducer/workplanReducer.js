@@ -31,8 +31,14 @@ import {
   FETCH_WORKPLAN_FAIL,
   FETCH_WORKPLAN_PERFORMANCE_FAIL,
   FETCH_WORKPLAN_PERFORMANCE_SUCCESS,
+  FETCH_WORKPLAN_RULE_FAIL,
+  FETCH_WORKPLAN_RULE_START,
+  FETCH_WORKPLAN_RULE_SUCCESS,
   FETCH_WORKPLAN_START,
   FETCH_WORKPLAN_SUCCESS,
+  FETCH_WORKPLAN_THRESHOLD_FAIL,
+  FETCH_WORKPLAN_THRESHOLD_START,
+  FETCH_WORKPLAN_THRESHOLD_SUCCESS,
   FETCH_WORKPLAN_VEHICLE_DATA_SUCCESS,
   GET_DETAILED_WORKPLAN_FAIL,
   GET_DETAILED_WORKPLAN_START,
@@ -44,8 +50,14 @@ import {
   REMOVE_WORKPLAN_FILTER_DATA,
   RESET_WORKPLAN_FILTER,
   SAVE_WORKPLAN_FAIL,
+  SAVE_WORKPLAN_RULE_FAIL,
+  SAVE_WORKPLAN_RULE_START,
+  SAVE_WORKPLAN_RULE_SUCCESS,
   SAVE_WORKPLAN_START,
   SAVE_WORKPLAN_SUCCESS,
+  SAVE_WORKPLAN_THRESHOLD_FAIL,
+  SAVE_WORKPLAN_THRESHOLD_START,
+  SAVE_WORKPLAN_THRESHOLD_SUCCESS,
   SELECT_WORKPLAN,
   SET_FILTER_TAB_VALUE,
   SET_WORKPLAN_ALL_FILTER,
@@ -230,7 +242,30 @@ const initialState = {
     } //workplan not scheduled for today or not executed
   ]
   ,
-  searchPeriod: null
+  searchPeriod: null,
+  threshold: {
+    "name": "", // required
+    "threshold_type": "Full", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
+    "min_threshold_value": 12,
+    "max_threshold_value": 21,
+    "since_last_pickup_repeat_type": "DAY", // "WEEK"/"MONTH"
+    "since_last_pickup_repeat": 1,
+    "rules": [1, 2]
+  },
+  thresholdList: [],
+  ruleList: [
+
+  ],
+  ruleLoading: false,
+  thresholdLoading: false,
+  newRule: {
+    "containers": [],
+    "name": "",
+    "fleet_vehicles": [],
+    "containers_groups": [],
+    type: 'new'
+  },
+  selectedRuleList: []
 
 };
 
@@ -576,6 +611,97 @@ const workplanReducer = (state = initialState, action) => {
         ...state,
         routeLoading: false,
         actualRoute: []
+
+      }
+    case FETCH_WORKPLAN_THRESHOLD_START:
+      return {
+        ...state,
+        thresholdLoading: true
+      }
+    case FETCH_WORKPLAN_THRESHOLD_SUCCESS:
+      return {
+        ...state,
+        thresholdLoading: false,
+        thresholdList: action.payload
+
+
+      }
+    case FETCH_WORKPLAN_THRESHOLD_FAIL:
+      return {
+        ...state,
+        thresholdLoading: false,
+
+      }
+
+
+    case SAVE_WORKPLAN_THRESHOLD_START:
+      return {
+        ...state,
+        thresholdLoading: true
+      }
+    case SAVE_WORKPLAN_THRESHOLD_SUCCESS:
+      return {
+        ...state,
+        thresholdLoading: false,
+        thresholdList: [...state.thresholdList, action.payload.items],
+        threshold: {
+          "name": "", // required
+          "threshold_type": "Full", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
+          "min_threshold_value": 0,
+          "max_threshold_value": 20,
+          "since_last_pickup_repeat_type": "DAY", // "WEEK"/"MONTH"
+          "since_last_pickup_repeat": 1,
+        },
+      }
+    case SAVE_WORKPLAN_THRESHOLD_FAIL:
+      return {
+        ...state,
+        thresholdLoading: false,
+
+      }
+    case FETCH_WORKPLAN_RULE_START:
+      return {
+        ...state,
+        ruleLoading: true
+      }
+    case FETCH_WORKPLAN_RULE_SUCCESS:
+      return {
+        ...state,
+        ruleLoading: false,
+        thresholdList: action.payload
+
+
+      }
+    case FETCH_WORKPLAN_RULE_FAIL:
+      return {
+        ...state,
+        ruleLoading: false,
+
+      }
+
+
+    case SAVE_WORKPLAN_RULE_START:
+      return {
+        ...state,
+        ruleLoading: true
+      }
+    case SAVE_WORKPLAN_RULE_SUCCESS:
+      return {
+        ...state,
+        ruleLoading: false,
+        ruleList: [...state.ruleList, action.payload],
+        newRule: {
+          "containers": [],
+          "name": "",
+          "fleet_vehicles": [],
+          "containers_groups": [],
+          type: 'new'
+        },
+      }
+    case SAVE_WORKPLAN_RULE_FAIL:
+      return {
+        ...state,
+        ruleLoading: false,
 
       }
     default:
