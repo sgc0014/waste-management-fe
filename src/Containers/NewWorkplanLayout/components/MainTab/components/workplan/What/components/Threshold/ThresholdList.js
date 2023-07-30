@@ -19,7 +19,7 @@ import deleteSvg from '../../../../../../../../../assets/images/delete-outline.s
 import eyeOutlineSvg from '../../../../../../../../../assets/images/eye-outline.svg';
 import { BackButton } from '@/Components/Buttons';
 import { useDispatch, useSelector } from 'react-redux';
-import { setWorkplanAllFilter } from '@/Redux/Action/workplanAction';
+import { deleteWorkplanThresholdDelete, setWorkplanAllFilter } from '@/Redux/Action/workplanAction';
 const StyledBox = styled((props) => {
   const { ...other } = props;
   return <Box {...other} />;
@@ -57,6 +57,11 @@ const ThresholdList = ({ handleReset, setMode, setActiveTab }) => {
       setMode('view');
     }
   };
+
+  const handleDeleteThreshold = (threshold) => {
+    dispatch(deleteWorkplanThresholdDelete(threshold))
+
+  }
   return (
     <Box className={'test'} sx={{ position: 'relative', height: '100%' }}>
       <Box mt={'20px'}>
@@ -84,6 +89,7 @@ const ThresholdList = ({ handleReset, setMode, setActiveTab }) => {
                 threshold={threshold}
                 handleSelectThreshold={handleSelectThreshold}
                 selectedThresholdList={selectedThresholdList}
+                handleDeleteThreshold={handleDeleteThreshold}
               />
             ))}
 
@@ -104,7 +110,8 @@ export const SingleThreshold = ({
   threshold,
   handleSelectThreshold,
   selectedThresholdList,
-  key
+  key,
+  handleDeleteThreshold
 }) => {
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -224,7 +231,10 @@ export const SingleThreshold = ({
                 <img src={pencilSvg} alt="icon" />{' '}
                 <Typography fontSize={'14px'}>Edit</Typography>
               </StyledBox>
-              <StyledBox>
+              <StyledBox
+                onClick={() => handleDeleteThreshold(threshold)}
+
+              >
                 {' '}
                 <img src={deleteSvg} alt="icon" />{' '}
                 <Typography fontSize={'14px'}>Delete</Typography>
