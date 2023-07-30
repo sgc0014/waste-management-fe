@@ -18,7 +18,8 @@ import pencilSvg from "../../../../../../../../../assets/images/pencil-outline.s
 import deleteSvg from "../../../../../../../../../assets/images/delete-outline.svg";
 import eyeOutlineSvg from "../../../../../../../../../assets/images/eye-outline.svg";
 import { BackButton } from "@/Components/Buttons";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 const StyledBox = styled((props) => {
   const { ...other } = props;
   return <Box {...other} />;
@@ -38,9 +39,10 @@ const Typography3 = styled(MuiTypography, {
   color: active ? theme.palette.success.main : "black",
 }));
 const ThresholdList = ({ handleReset, setMode, setActiveTab }) => {
+  const dispatch = useDispatch()
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
-  const { previewMode } = useSelector((state) => state.workplanReducer);
+  const { previewMode, thresholdList, selectedThresholdList } = useSelector((state) => state.workplanReducer);
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
@@ -52,6 +54,26 @@ const ThresholdList = ({ handleReset, setMode, setActiveTab }) => {
   const handleClose = () => {
     setOpen(false);
   };
+
+  const checkifSelected = (threshold) => selectedThresholdList.find(el => el?.id === threshold?.id)
+
+  const handleSelectThreshold = () => {
+    dispatch(
+      setWorkplanAllFilter({
+        threshold: {
+          "name": "threshold_7", // required
+          "threshold_type": "MUST_COLLECTED", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
+          "min_threshold_value": 12,
+          "max_threshold_value": 21,
+          // "since_last_pickup_repeat_type": "DAY", // "WEEK"/"MONTH"
+          // "since_last_pickup_repeat": 1,
+          "rules": [1, 2]
+        }
+      })
+    )
+    setMode("view")
+
+  }
   return (
     <Box className={"test"} sx={{ position: "relative", height: "100%" }}>
       <Box mt={"20px"}>
@@ -72,51 +94,64 @@ const ThresholdList = ({ handleReset, setMode, setActiveTab }) => {
         <Divider />
 
         <Box pt={"10px"} pl={"20px"}>
-          <Box
-            width={"100%"}
-            display={"flex"}
-            alignItems={"center"}
-            justifyContent={"space-between"}
-            p={"16px 0"}
-            borderBottom={"1px solid #E2E2E2"}
-            onClick={() => setMode("view")}
-          >
-            <ClickAwayListener onClickAway={handleClose}>
-              <Box display={"flex"} alignItems={"center"} gap={"5px"}>
-                <Typography3>Threshold 1</Typography3>
-                <img
-                  src={dotsSvg}
-                  alt="dots"
-                  style={{ marginLeft: "10px" }}
-                  aria-describedby={id}
-                  type="button"
-                  onClick={handleClick}
-                />
+          {thresholdList && thresholdList.map(threshold => (
+            <Box
+              width={"100%"}
+              display={"flex"}
+              alignItems={"center"}
+              justifyContent={"space-between"}
+              p={"16px 0"}
+              borderBottom={"1px solid #E2E2E2"}
+              key={threshold?.id}
+              onClick={(e) => {
+                e.stopPropagation()
+                handleSelectThreshold()
+              }}
+
+            >
+              <ClickAwayListener onClickAway={handleClose}>
+                <Box display={"flex"} alignItems={"center"} gap={"5px"}>
+                  <Typography3 active={checkifSelected(threshold)}>{threshold?.name}</Typography3>
+                  <img
+                    src={dotsSvg}
+                    alt="dots"
+                    style={{ marginLeft: "10px" }}
+                    aria-describedby={id}
+                    type="button"
+                    onClick={handleClick}
+                  />
+                </Box>
+              </ClickAwayListener>
+              <Box display={"flex"} gap={"4px"}>
+                <IconButton
+                  sx={{
+                    border: "1px solid #5E5E5E",
+                    width: "32px",
+                    height: "32px",
+                  }}
+                  onClick={() => {
+                  }}
+                  disabled={checkifSelected(threshold)}
+
+                >
+                  <Add />
+                </IconButton>
+                <IconButton
+                  onClick={() => { }}
+                  sx={{
+                    border: "1px solid #5E5E5E",
+                    width: "32px",
+                    height: "32px",
+                  }}
+                  disabled={!checkifSelected(threshold)}
+
+                >
+                  <Remove />
+                </IconButton>
               </Box>
-            </ClickAwayListener>
-            <Box display={"flex"} gap={"4px"}>
-              <IconButton
-                onClick={() => {}}
-                sx={{
-                  border: "1px solid #5E5E5E",
-                  width: "32px",
-                  height: "32px",
-                }}
-              >
-                <Add />
-              </IconButton>
-              <IconButton
-                onClick={() => {}}
-                sx={{
-                  border: "1px solid #5E5E5E",
-                  width: "32px",
-                  height: "32px",
-                }}
-              >
-                <Remove />
-              </IconButton>
             </Box>
-          </Box>
+          ))}
+
           {/* <MuiTypography fontSize={'12px'}>Description of what <br /> is the functionality of threshold </MuiTypography> */}
         </Box>
       </Box>

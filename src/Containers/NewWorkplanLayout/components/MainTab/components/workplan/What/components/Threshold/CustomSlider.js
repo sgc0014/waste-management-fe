@@ -62,22 +62,32 @@ export default function CustomSlider({
   width,
   customMaxValue = null,
   customMinValue = null,
+  currentValue = null,
+  onValueChange
 }) {
   const finalMin = customMinValue ? customMinValue : 0;
   const finaltMax = customMaxValue ? customMaxValue : 100;
-  const [minValue, setMinValue] = React.useState(finalMin);
-  const [maxValue, setMaxValue] = React.useState(finaltMax - 10);
-  const [value, setValue] = React.useState([minValue, maxValue]);
+  const [value, setValue] = React.useState([finalMin, finaltMax]);
+
+  // React.useEffect(() => {
+  //   if (currentValue !== null) {
+  //     setValue(currentValue)
+  //   } else {
+  //     setValue([finalMin, finaltMax])
+  //   }
+  // }, [currentValue])
+
+  React.useEffect(() => {
+    onValueChange && onValueChange(value)
+  }, [value])
+
+
 
   const handleChange = (event, newValue) => {
-    setMinValue(newValue[0]);
-    setMaxValue(newValue[1]);
     setValue(newValue);
   };
 
-  React.useEffect(() => {
-    setValue([minValue, maxValue]);
-  }, [minValue, maxValue]);
+
   return (
     <Box display={"flex"} gap={"15px"} alignItems={"center"}>
       {!hideMin && (
@@ -94,14 +104,14 @@ export default function CustomSlider({
               Min
             </Typography>
             <Typography fontSize={"14px"} sx={{ color: "#222222" }}>
-              {minValue}
+              {value[0]}
             </Typography>
           </Box>
           <Box display={"flex"} alignItems={"center"} flexDirection={"column"}>
             <KeyboardArrowUp
               onClick={() => {
-                if (minValue !== finaltMax) {
-                  setMinValue((prev) => prev + 10);
+                if (value[0] !== finaltMax) {
+                  setValue((prev) => [prev[0] + 10, prev[1]]);
                 }
               }}
               sx={{ cursor: "pointer" }}
@@ -109,8 +119,9 @@ export default function CustomSlider({
             <KeyboardArrowDown
               sx={{ cursor: "pointer" }}
               onClick={() => {
-                if (minValue !== finalMin) {
-                  setMinValue((prev) => prev - 10);
+                if (value[1] !== finalMin) {
+                  setValue((prev) => [prev, prev[1] - 10]);
+
                 }
               }}
             />
@@ -144,14 +155,14 @@ export default function CustomSlider({
               Max
             </Typography>
             <Typography fontSize={"14px"} sx={{ color: "#222222" }}>
-              {maxValue}
+              {value[1]}
             </Typography>
           </Box>
           <Box display={"flex"} alignItems={"center"} flexDirection={"column"}>
             <KeyboardArrowUp
               onClick={() => {
-                if (maxValue !== finaltMax) {
-                  setMaxValue((prev) => prev + 10);
+                if (value[0] !== finaltMax) {
+                  setValue((prev) => [prev[0] + 10, prev[1]]);
                 }
               }}
               sx={{ cursor: "pointer" }}
@@ -159,8 +170,9 @@ export default function CustomSlider({
             <KeyboardArrowDown
               sx={{ cursor: "pointer" }}
               onClick={() => {
-                if (maxValue !== finalMin) {
-                  setMaxValue((prev) => prev - 10);
+                if (value[1] !== finalMin) {
+                  setValue((prev) => [prev, prev[1] - 10]);
+
                 }
               }}
             />
@@ -172,8 +184,7 @@ export default function CustomSlider({
           sx={{ cursor: "pointer" }}
           onClick={() => {
             setValue([0, 0]);
-            setMinValue(0);
-            setMaxValue(0);
+
           }}
         />
       </Box>

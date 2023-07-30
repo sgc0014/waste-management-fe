@@ -44,8 +44,14 @@ import {
   FETCH_WORKPLAN_PERFORMANCE_FAIL,
   FETCH_WORKPLAN_PERFORMANCE_START,
   FETCH_WORKPLAN_PERFORMANCE_SUCCESS,
+  FETCH_WORKPLAN_RULE_FAIL,
+  FETCH_WORKPLAN_RULE_START,
+  FETCH_WORKPLAN_RULE_SUCCESS,
   FETCH_WORKPLAN_START,
   FETCH_WORKPLAN_SUCCESS,
+  FETCH_WORKPLAN_THRESHOLD_FAIL,
+  FETCH_WORKPLAN_THRESHOLD_START,
+  FETCH_WORKPLAN_THRESHOLD_SUCCESS,
   FETCH_WORKPLAN_VEHICLE_DATA_SUCCESS,
   FILTER_MAP_FAIL,
   FILTER_MAP_START,
@@ -59,8 +65,14 @@ import {
   RESET_MAP_FILTER,
   RESET_WORKPLAN_FILTER,
   SAVE_WORKPLAN_FAIL,
+  SAVE_WORKPLAN_RULE_FAIL,
+  SAVE_WORKPLAN_RULE_START,
+  SAVE_WORKPLAN_RULE_SUCCESS,
   SAVE_WORKPLAN_START,
   SAVE_WORKPLAN_SUCCESS,
+  SAVE_WORKPLAN_THRESHOLD_FAIL,
+  SAVE_WORKPLAN_THRESHOLD_START,
+  SAVE_WORKPLAN_THRESHOLD_SUCCESS,
   SELECT_WORKPLAN,
   SET_MAP_ALL_FILTER,
   SET_MAP_FILTER,
@@ -1616,5 +1628,212 @@ export const fetchWorkplanActualRouteFail = (value) => {
   return {
     type: FETCH_WORKPLAN_ACTUAL_ROUTE_FAIL,
     payload: value
+  };
+};
+
+
+export const fetchWorkplanThreshold =
+  (cb) => async (dispatch, getState) => {
+    try {
+      dispatch(fetchWorkplanThresholdStart());
+
+
+      const authState = getState().authReducer;
+      const { data } = await axios.get(`/api/workplan/threshold`);
+      dispatch(fetchWorkplanThresholdSuccess(data));
+
+    } catch (error) {
+      console.log("workplan save error", error);
+      dispatch(fetchWorkplanThresholdFail(error));
+    }
+  };
+
+export const fetchWorkplanThresholdStart = (value) => {
+  return {
+    type: FETCH_WORKPLAN_THRESHOLD_START,
+  };
+};
+
+export const fetchWorkplanThresholdSuccess = (value) => {
+  return {
+    type: FETCH_WORKPLAN_THRESHOLD_SUCCESS,
+    payload: value,
+  };
+};
+
+export const fetchWorkplanThresholdFail = (value) => {
+  return {
+    type: FETCH_WORKPLAN_THRESHOLD_FAIL,
+    payload: value,
+  };
+};
+export const saveWorkplanThresholdSave =
+  (cb) => async (dispatch, getState) => {
+    try {
+      dispatch(saveWorkplanThresholdStart());
+
+      const { threshold: {
+        id,
+        name,
+        threshold_type,
+        min_threshold_value,
+        max_threshold_value,
+        since_last_pickup_repeat_type,
+        since_last_pickup_repeat,
+        selectedRuleList
+      } } = getState().workplanReducer;
+      const authState = getState().authReducer;
+      if (id) {
+        const { data } = await axios.post(`/api/workplan/threshold/${id}`, {
+          name,
+          threshold_type: threshold_type && !!threshold_type.length ? threshold_type?.toUpperCase() : '',
+          min_threshold_value,
+          max_threshold_value,
+          since_last_pickup_repeat_type,
+          since_last_pickup_repeat,
+          rules: selectedRuleList && !!selectedRuleList.length ? selectedRuleList.map(el => el?.id) : []
+        });
+        dispatch(saveWorkplanThresholdSuccess(data));
+
+      } else {
+        const { data } = await axios.post(`/api/workplan/threshold`, {
+          name,
+          threshold_type: threshold_type && !!threshold_type.length ? threshold_type?.toUpperCase() : '',
+          min_threshold_value,
+          max_threshold_value,
+          since_last_pickup_repeat_type,
+          since_last_pickup_repeat,
+          rules: selectedRuleList && !!selectedRuleList.length ? selectedRuleList.map(el => el?.id) : []
+        });
+        dispatch(saveWorkplanThresholdSuccess(data));
+
+      }
+
+
+
+    } catch (error) {
+      console.log("workplan save error", error);
+      dispatch(saveWorkplanThresholdFail(error));
+    }
+  };
+
+export const saveWorkplanThresholdStart = (value) => {
+  return {
+    type: SAVE_WORKPLAN_THRESHOLD_START,
+  };
+};
+
+export const saveWorkplanThresholdSuccess = (value) => {
+  return {
+    type: SAVE_WORKPLAN_THRESHOLD_SUCCESS,
+    payload: value,
+  };
+};
+
+export const saveWorkplanThresholdFail = (value) => {
+  return {
+    type: SAVE_WORKPLAN_THRESHOLD_FAIL,
+    payload: value,
+  };
+};
+
+
+export const fetchWorkplanRule =
+  (cb) => async (dispatch, getState) => {
+    try {
+      dispatch(fetchWorkplanRuleStart());
+
+
+      const authState = getState().authReducer;
+      const { data } = await axios.get(`/api/workplan/rules`);
+      dispatch(fetchWorkplanRuleSuccess(data));
+
+    } catch (error) {
+      console.log("workplan save error", error);
+      dispatch(fetchWorkplanRuleFail(error));
+    }
+  };
+
+export const fetchWorkplanRuleStart = (value) => {
+  return {
+    type: FETCH_WORKPLAN_RULE_START,
+  };
+};
+
+export const fetchWorkplanRuleSuccess = (value) => {
+  return {
+    type: FETCH_WORKPLAN_RULE_SUCCESS,
+    payload: value,
+  };
+};
+
+export const fetchWorkplanRuleFail = (value) => {
+  return {
+    type: FETCH_WORKPLAN_RULE_FAIL,
+    payload: value,
+  };
+};
+
+export const saveWorkplanRuleSave =
+  (cb) => async (dispatch, getState) => {
+    try {
+      dispatch(saveWorkplanRuleStart());
+
+      const { newRule: {
+        id,
+        containers,
+        name,
+        fleet_vehicles,
+        containers_groups,
+        type
+      } } = getState().workplanReducer;
+      const authState = getState().authReducer;
+      if (!type && id) {
+        const { data } = await axios.post(`/api/workplan/rules/${id}`, {
+          "name": name, // required
+          "fleet_vehicles": fleet_vehicles && !!fleet_vehicles.length ? fleet_vehicles : [], // id
+          "containers": containers && !!containers.length ? containers : [], // container_id
+          "containers_groups": containers_groups && !!containers_groups.length ? containers_groups : [] // id
+        });
+        dispatch(saveWorkplanRuleSuccess(data));
+
+      } else {
+        const { data } = await axios.post(`/api/workplan/rules`, {
+          "name": name, // required
+          "fleet_vehicles": fleet_vehicles && !!fleet_vehicles.length ? fleet_vehicles : [], // id
+          "containers": containers && !!containers.length ? containers : [], // container_id
+          "containers_groups": containers_groups && !!containers_groups.length ? containers_groups : [] // id
+        });
+        dispatch(saveWorkplanRuleSuccess(data));
+
+      }
+
+      if (cb) {
+        cb()
+      }
+
+    } catch (error) {
+      console.log("workplan save error", error);
+      dispatch(saveWorkplanRuleFail(error));
+    }
+  };
+
+export const saveWorkplanRuleStart = (value) => {
+  return {
+    type: SAVE_WORKPLAN_RULE_START,
+  };
+};
+
+export const saveWorkplanRuleSuccess = (value) => {
+  return {
+    type: SAVE_WORKPLAN_RULE_SUCCESS,
+    payload: value,
+  };
+};
+
+export const saveWorkplanRuleFail = (value) => {
+  return {
+    type: SAVE_WORKPLAN_RULE_FAIL,
+    payload: value,
   };
 };

@@ -22,6 +22,8 @@ function Header({
   selectedVechile,
   selectedMeasures,
   selectedWorkplan,
+  routeMode,
+  setRouteMode,
 }) {
   const { driverList, vechileList } = useSelector(
     (state) => state.workplanReducer
@@ -30,6 +32,7 @@ function Header({
 
   const handleChange = (event) => {
     setSelectedValue(event.target.value);
+    setRouteMode(event.target.value)
   };
 
   return (
@@ -88,7 +91,7 @@ function Header({
           </Typography>
         </Box>
       </Box>
-      <Box sx={{display:'flex', gap:'1.5rem'}}>
+      <Box sx={{ display: 'flex', gap: '1.5rem' }}>
         <FormControlLabel
           value="Planned"
           checked={selectedValue === "Planned"}
