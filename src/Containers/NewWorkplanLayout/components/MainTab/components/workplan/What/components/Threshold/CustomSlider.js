@@ -111,7 +111,7 @@ export default function CustomSlider({
             <KeyboardArrowUp
               onClick={() => {
                 if (value[0] !== finaltMax) {
-                  setValue((prev) => [prev[0] + 10, prev[1]]);
+                  setValue((prev) => [Number(prev[0]) + 10, Number(prev[1])]);
                 }
               }}
               sx={{ cursor: "pointer" }}
@@ -120,7 +120,7 @@ export default function CustomSlider({
               sx={{ cursor: "pointer" }}
               onClick={() => {
                 if (value[1] !== finalMin) {
-                  setValue((prev) => [prev, prev[1] - 10]);
+                  setValue((prev) => [Number(prev), Number(prev[1]) - 10]);
 
                 }
               }}
@@ -162,7 +162,7 @@ export default function CustomSlider({
             <KeyboardArrowUp
               onClick={() => {
                 if (value[0] !== finaltMax) {
-                  setValue((prev) => [prev[0] + 10, prev[1]]);
+                  setValue((prev) => [Number(prev[0]) + 10, Number(prev[1])]);
                 }
               }}
               sx={{ cursor: "pointer" }}
@@ -171,7 +171,7 @@ export default function CustomSlider({
               sx={{ cursor: "pointer" }}
               onClick={() => {
                 if (value[1] !== finalMin) {
-                  setValue((prev) => [prev, prev[1] - 10]);
+                  setValue((prev) => [Number(prev), Number(prev[1]) - 10]);
 
                 }
               }}

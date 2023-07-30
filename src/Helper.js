@@ -6,6 +6,19 @@ const workplanType = [
   { value: "completed", label: "IN ACTIVE", color: "#EF0C1A" }, //workplan ended
   { value: "in_active", label: "FINISHED", color: "#7239EA" }, //workplan not scheduled for today or not executed
 ];
+export const thresholdType = [
+  { label: 'Full', value: 'Full' },
+  { label: 'Empty', value: 'Empty' },
+  { label: 'Must', value: 'Must' },
+  { label: 'Offline', value: 'Offline' },
+  { label: 'Pickup', value: 'Pickup' }
+];
+
+export const pickUpRepeat = [
+  { label: 'Day', value: 'DAY' },
+  { label: 'Week', value: 'WEEK' },
+  { label: 'Month', value: 'MONTH' }
+];
 
 export const getWorkplanType = {
   open: translate("Active"),

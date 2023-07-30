@@ -1680,8 +1680,7 @@ export const saveWorkplanThresholdSave =
         max_threshold_value,
         since_last_pickup_repeat_type,
         since_last_pickup_repeat,
-        selectedRuleList
-      } } = getState().workplanReducer;
+      }, selectedRuleList } = getState().workplanReducer;
       const authState = getState().authReducer;
       if (id) {
         const { data } = await axios.post(`/api/workplan/threshold/${id}`, {
@@ -1696,7 +1695,7 @@ export const saveWorkplanThresholdSave =
         dispatch(saveWorkplanThresholdSuccess(data));
 
       } else {
-        const { data } = await axios.post(`/api/workplan/threshold`, {
+        const { data } = await axios.post(`/api/workplan/threshold/`, {
           name,
           threshold_type: threshold_type && !!threshold_type.length ? threshold_type?.toUpperCase() : '',
           min_threshold_value,

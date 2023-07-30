@@ -67,8 +67,28 @@ const ThresholdList = ({ handleReset, setMode, setActiveTab }) => {
           "max_threshold_value": 21,
           // "since_last_pickup_repeat_type": "DAY", // "WEEK"/"MONTH"
           // "since_last_pickup_repeat": 1,
-          "rules": [1, 2]
-        }
+
+        },
+        selectedRuleList: [{
+          "id": 1,
+          "created_at": "2023-07-27 07:17:40",
+          "updated_at": "2023-07-27 07:17:40",
+          "containers": [],
+          "name": "admin",
+          "created_by": null,
+          "fleet_vehicles": [],
+          "containers_groups": []
+        },
+        {
+          "id": 2,
+          "created_at": "2023-07-27 15:29:29",
+          "updated_at": "2023-07-27 15:29:29",
+          "containers": [],
+          "name": "rule_01",
+          "created_by": 1,
+          "fleet_vehicles": [],
+          "containers_groups": []
+        },]
       })
     )
     setMode("view")

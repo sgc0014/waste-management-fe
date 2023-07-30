@@ -11,10 +11,14 @@ import fullSvg from "../../../../../../../../../assets/images/full.svg";
 import emptySvg from "../../../../../../../../../assets/images/empty.svg";
 import mustSvg from "../../../../../../../../../assets/images/must.svg";
 import offlineSvg from "../../../../../../../../../assets/images/offline.svg";
+import sinceLastPickupSvg from '../../../../../../../../../assets/images/sinceLastPick.svg';
+
 
 import { Edit } from "@mui/icons-material";
 import CustomSlider from "./CustomSlider";
 import Rule from "./Rule";
+import { useSelector } from "react-redux";
+import { thresholdType } from "@/Helper";
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
@@ -43,26 +47,41 @@ const ThresholdView = ({
   const [modeRule, setModeRule] = useState("");
   const [enableTab, setEnableTab] = useState(null);
 
+  const {
+    threshold,
+    newRule
+  } = useSelector((state) => state.workplanReducer);
+  const {
+    name,
+    threshold_type,
+    min_threshold_value,
+    max_threshold_value,
+    since_last_pickup_repeat_type,
+    since_last_pickup_repeat,
+    rules
+  } = threshold
+
   const getColor =
-    active === "Full"
-      ? "#FC025F"
-      : active === "Empty"
-      ? "#FFBC51"
-      : active === "Must"
-      ? "#806CF8"
-      : active === "Offline"
-      ? "#7E8299"
-      : "#4784CC";
+    threshold_type.includes('Full')
+      ? '#FC025F'
+      : threshold_type.includes('Empty')
+        ? '#FFBC51'
+        : threshold_type.includes('Must')
+          ? '#806CF8'
+          : threshold_type.includes('Offline')
+            ? '#7E8299'
+            : '#4784CC';
+
   const getIcon =
-    active === "Full"
+    threshold_type.includes('Full')
       ? fullSvg
-      : active === "Empty"
-      ? emptySvg
-      : active === "Must"
-      ? mustSvg
-      : active === "Offline"
-      ? offlineSvg
-      : offlineSvg;
+      : threshold_type.includes('Empty')
+        ? emptySvg
+        : threshold_type.includes('Must')
+          ? mustSvg
+          : threshold_type.includes('Offline')
+            ? offlineSvg
+            : sinceLastPickupSvg;
   return (
     <Box>
       <Box
@@ -91,11 +110,11 @@ const ThresholdView = ({
               display={"flex"}
               alignItems={"center"}
               justifyContent={"center"}
-              width={"158px"}
               bgcolor={getColor}
               height={"100%"}
               padding={"15px 29px"}
               borderRadius={"12px"}
+              gap={'10px'}
               opacity={active === "Pickup" ? 0 : 1}
             >
               <Box width={"111px"}>
@@ -106,7 +125,7 @@ const ThresholdView = ({
                     fontSize: "13px",
                   }}
                 >
-                  {"Full"}
+                  {threshold_type}
                 </Typography>
               </Box>
 
@@ -202,8 +221,8 @@ export const TypeButton = ({
         borderRadius: first
           ? "12px 0px 0px 12px"
           : last
-          ? "0px 12px 12px 0px"
-          : undefined,
+            ? "0px 12px 12px 0px"
+            : undefined,
         cursor: "pointer",
       }}
       padding={"19px 35px"}

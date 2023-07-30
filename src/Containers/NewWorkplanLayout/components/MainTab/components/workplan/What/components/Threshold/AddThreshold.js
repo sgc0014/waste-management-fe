@@ -27,6 +27,7 @@ import { translate } from '@/helpers/common';
 import { BackButton, ContainedButton } from '@/Components/Buttons';
 import { useDispatch, useSelector } from 'react-redux';
 import { saveWorkplanRuleSave, saveWorkplanThresholdSave, setWorkplanAllFilter } from '@/Redux/Action/workplanAction';
+import { pickUpRepeat, thresholdType } from '@/Helper';
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'active'
 })(({ theme, active }) => ({
@@ -108,24 +109,24 @@ const ThresholdAdd = ({
   const [nameMode, setNameMode] = useState('view');
 
   const getColor =
-    threshold_type === 'Full'
+    threshold_type.includes('Full')
       ? '#FC025F'
-      : threshold_type === 'Empty'
+      : threshold_type.includes('Empty')
         ? '#FFBC51'
-        : threshold_type === 'Must'
+        : threshold_type.includes('Must')
           ? '#806CF8'
-          : threshold_type === 'Offline'
+          : threshold_type.includes('Offline')
             ? '#7E8299'
             : '#4784CC';
 
   const getIcon =
-    threshold_type === 'Full'
+    threshold_type.includes('Full')
       ? fullSvg
-      : threshold_type === 'Empty'
+      : threshold_type.includes('Empty')
         ? emptySvg
-        : threshold_type === 'Must'
+        : threshold_type.includes('Must')
           ? mustSvg
-          : threshold_type === 'Offline'
+          : threshold_type.includes('Offline')
             ? offlineSvg
             : sinceLastPickupSvg;
 
@@ -154,19 +155,7 @@ const ThresholdAdd = ({
     );
   };
 
-  const thresholdType = [
-    { label: 'Full', value: 'Full' },
-    { label: 'Empty', value: 'Empty' },
-    { label: 'Must', value: 'Must' },
-    { label: 'Offline', value: 'Offline' },
-    { label: 'Pickup', value: 'Pickup' }
-  ];
 
-  const pickUpRepeat = [
-    { label: 'Day', value: 'DAY' },
-    { label: 'Week', value: 'WEEK' },
-    { label: 'Month', value: 'MONTH' }
-  ];
   const handleSaveThreshold = () => {
     dispatch(saveWorkplanThresholdSave())
 
@@ -309,7 +298,8 @@ const ThresholdAdd = ({
         </Box>
       </Box>
       <Box p={'20px 0 20px 15px'}>
-        {threshold_type === 'Pickup' ? (
+        {console.log('threshold_type', threshold_type.includes('Must'), threshold_type)}
+        {threshold_type.includes('Pickup') ? (
           <>
             <Box mt={'14px'}>
               <Typography fontSize={'12px'} sx={{ color: '#222222' }}>
@@ -380,7 +370,7 @@ const ThresholdAdd = ({
               </Box>
             </Box>
           </>
-        ) : threshold_type === 'Must' ? (
+        ) : threshold_type.includes('Must') ? (
           <>
             <Box mt={'14px'}>
               <Typography fontSize={'12px'} sx={{ color: '#222222' }}>
