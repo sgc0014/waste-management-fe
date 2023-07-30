@@ -141,7 +141,14 @@ const ThresholdView = ({
               />
             </Box>
             <Box>
-              <CustomSlider customMaxValue={20} customMinValue={0} />
+              <CustomSlider
+                currentValue={[min_threshold_value, max_threshold_value]}
+                onValueChange={(value) => {
+
+                }}
+                customMinValue={0}
+                customMaxValue={20}
+              />
             </Box>
           </Box>
         </Box>

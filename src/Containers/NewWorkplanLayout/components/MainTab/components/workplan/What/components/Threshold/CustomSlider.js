@@ -69,22 +69,21 @@ export default function CustomSlider({
   const finaltMax = customMaxValue ? customMaxValue : 100;
   const [value, setValue] = React.useState([finalMin, finaltMax]);
 
-  // React.useEffect(() => {
-  //   if (currentValue !== null) {
-  //     setValue(currentValue)
-  //   } else {
-  //     setValue([finalMin, finaltMax])
-  //   }
-  // }, [currentValue])
-
   React.useEffect(() => {
-    onValueChange && onValueChange(value)
-  }, [value])
+    if (currentValue !== null) {
+      setValue(currentValue)
+    } else {
+      setValue([finalMin, finaltMax])
+    }
+  }, [currentValue])
+
+
 
 
 
   const handleChange = (event, newValue) => {
-    setValue(newValue);
+    // setValue(newValue);
+    onValueChange(newValue)
   };
 
 

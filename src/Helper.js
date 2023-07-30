@@ -7,11 +7,11 @@ const workplanType = [
   { value: "in_active", label: "FINISHED", color: "#7239EA" }, //workplan not scheduled for today or not executed
 ];
 export const thresholdType = [
-  { label: 'Full', value: 'Full' },
-  { label: 'Empty', value: 'Empty' },
-  { label: 'Must', value: 'Must' },
-  { label: 'Offline', value: 'Offline' },
-  { label: 'Pickup', value: 'Pickup' }
+  { label: 'Full', value: 'FULL' },
+  { label: 'Empty', value: 'EMPTY' },
+  { label: 'Must', value: 'MUST_COLLECTED' },
+  { label: 'Offline', value: 'OFFLINE' },
+  { label: 'Pickup', value: 'SINCE_LAST_PICKUP' }
 ];
 
 export const pickUpRepeat = [
@@ -131,12 +131,12 @@ export function inWords(num) {
   str +=
     n[5] != 0
       ? (str != "" ? "and " : "") +
-        ((a[Number(n[5])] && translate(a[Number(n[5])])) ||
+      ((a[Number(n[5])] && translate(a[Number(n[5])])) ||
         (b[n[5][0]] && translate(b[n[5][0]])) + " " + a[n[5][1]]
-          ? translate(a[n[5][1]])
-          : "") +
-        " " +
-        translate("only")
+        ? translate(a[n[5][1]])
+        : "") +
+      " " +
+      translate("only")
       : "";
   return str;
 }

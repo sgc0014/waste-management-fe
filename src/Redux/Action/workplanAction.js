@@ -1655,7 +1655,7 @@ export const fetchWorkplanThreshold = (cb) => async (dispatch, getState) => {
     dispatch(fetchWorkplanThresholdStart());
 
     const authState = getState().authReducer;
-    const { data } = await axios.get(`/api/workplan/threshold`);
+    const { data } = await axios3.get(`/workplan/threshold/`);
     dispatch(fetchWorkplanThresholdSuccess(data));
   } catch (error) {
     console.log("workplan save error", error);
@@ -1700,7 +1700,7 @@ export const saveWorkplanThresholdSave = (cb) => async (dispatch, getState) => {
     } = getState().workplanReducer;
     const authState = getState().authReducer;
     if (id) {
-      const { data } = await axios3.post(`/api/workplan/threshold/${id}`, {
+      const { data } = await axios3.patch(`/workplan/threshold/${id}/`, {
         name,
         threshold_type:
           threshold_type && !!threshold_type.length
@@ -1716,8 +1716,11 @@ export const saveWorkplanThresholdSave = (cb) => async (dispatch, getState) => {
             : [],
       });
       dispatch(saveWorkplanThresholdSuccess(data));
+      if (cb) {
+        cb()
+      }
     } else {
-      const { data } = await axios3.post(`/api/workplan/threshold/`, {
+      const { data } = await axios3.post(`/workplan/threshold/`, {
         name,
         threshold_type:
           threshold_type && !!threshold_type.length
@@ -1733,6 +1736,9 @@ export const saveWorkplanThresholdSave = (cb) => async (dispatch, getState) => {
             : [],
       });
       dispatch(saveWorkplanThresholdSuccess(data));
+      if (cb) {
+        cb()
+      }
     }
   } catch (error) {
     console.log("workplan save error", error);
