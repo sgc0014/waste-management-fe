@@ -27,6 +27,7 @@ import { translate } from '@/helpers/common';
 import { BackButton, ContainedButton } from '@/Components/Buttons';
 import { useDispatch, useSelector } from 'react-redux';
 import { saveWorkplanRuleSave, saveWorkplanThresholdSave, setWorkplanAllFilter } from '@/Redux/Action/workplanAction';
+import { pickUpRepeat, thresholdType } from '@/Helper';
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'active'
 })(({ theme, active }) => ({
@@ -92,7 +93,9 @@ const ThresholdAdd = ({
   const dispatch = useDispatch();
   const {
     threshold,
-    newRule
+    newRule,
+    ruleLoading,
+    thresholdLoading,
   } = useSelector((state) => state.workplanReducer);
   const {
     name,
@@ -108,24 +111,24 @@ const ThresholdAdd = ({
   const [nameMode, setNameMode] = useState('view');
 
   const getColor =
-    threshold_type === 'Full'
+    threshold_type.includes('FULL')
       ? '#FC025F'
-      : threshold_type === 'Empty'
+      : threshold_type.includes('EMPTY')
         ? '#FFBC51'
-        : threshold_type === 'Must'
+        : threshold_type.includes('MUST')
           ? '#806CF8'
-          : threshold_type === 'Offline'
+          : threshold_type.includes('OFFLINE')
             ? '#7E8299'
             : '#4784CC';
 
   const getIcon =
-    threshold_type === 'Full'
+    threshold_type.includes('FULL')
       ? fullSvg
-      : threshold_type === 'Empty'
+      : threshold_type.includes('EMPTY')
         ? emptySvg
-        : threshold_type === 'Must'
+        : threshold_type.includes('MUST')
           ? mustSvg
-          : threshold_type === 'Offline'
+          : threshold_type.includes('OFFLINE')
             ? offlineSvg
             : sinceLastPickupSvg;
 
@@ -154,23 +157,13 @@ const ThresholdAdd = ({
     );
   };
 
-  const thresholdType = [
-    { label: 'Full', value: 'Full' },
-    { label: 'Empty', value: 'Empty' },
-    { label: 'Must', value: 'Must' },
-    { label: 'Offline', value: 'Offline' },
-    { label: 'Pickup', value: 'Pickup' }
-  ];
 
-  const pickUpRepeat = [
-    { label: 'Day', value: 'DAY' },
-    { label: 'Week', value: 'WEEK' },
-    { label: 'Month', value: 'MONTH' }
-  ];
   const handleSaveThreshold = () => {
-    dispatch(saveWorkplanThresholdSave())
+    dispatch(saveWorkplanThresholdSave(() => {
+      setMode('list')
 
-    setMode('list')
+    }))
+
   }
 
   const handleSaveRule = () => {
@@ -276,7 +269,7 @@ const ThresholdAdd = ({
                   handleThresholdChange(type?.value, 'threshold_type')
                 }
                 title={type?.label}
-                active={threshold_type === type?.value}
+                active={threshold_type.includes(type?.value)}
               />
             </Box>
           ))}
@@ -309,7 +302,8 @@ const ThresholdAdd = ({
         </Box>
       </Box>
       <Box p={'20px 0 20px 15px'}>
-        {threshold_type === 'Pickup' ? (
+        {console.log('threshold_type', threshold_type.includes('Must'), threshold_type)}
+        {threshold_type.includes('PICKUP') ? (
           <>
             <Box mt={'14px'}>
               <Typography fontSize={'12px'} sx={{ color: '#222222' }}>
@@ -380,7 +374,7 @@ const ThresholdAdd = ({
               </Box>
             </Box>
           </>
-        ) : threshold_type === 'Must' ? (
+        ) : threshold_type.includes('MUST') ? (
           <>
             <Box mt={'14px'}>
               <Typography fontSize={'12px'} sx={{ color: '#222222' }}>
@@ -419,6 +413,7 @@ const ThresholdAdd = ({
                 Set {threshold_type} Range (%)
               </Typography>
               <Box mt={'22px'}>
+                {console.log('min_threshold_value', [min_threshold_value, max_threshold_value])}
                 <CustomSlider
                   currentValue={[min_threshold_value, max_threshold_value]}
                   onValueChange={(value) => {
@@ -474,6 +469,7 @@ const ThresholdAdd = ({
         />
         {newRule ? (
           <ContainedButton
+            disabled={ruleLoading}
             showIcon={false}
             bgColor="#A1A5B7"
             onClick={() => handleSaveRule()}
@@ -481,7 +477,7 @@ const ThresholdAdd = ({
             Save Rule{' '}
           </ContainedButton>
         ) : (
-          <ContainedButton showIcon={false} onClick={handleSaveThreshold}>
+          <ContainedButton disabled={thresholdLoading} showIcon={false} onClick={handleSaveThreshold}>
             Save Threshold{' '}
           </ContainedButton>
         )}

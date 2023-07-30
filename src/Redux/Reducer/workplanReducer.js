@@ -12,6 +12,9 @@ import {
   DELETE_WORKPLAN_RULE_FAIL,
   DELETE_WORKPLAN_RULE_START,
   DELETE_WORKPLAN_RULE_SUCCESS,
+  DELETE_WORKPLAN_THRESHOLD_FAIL,
+  DELETE_WORKPLAN_THRESHOLD_START,
+  DELETE_WORKPLAN_THRESHOLD_SUCCESS,
   EXECUTE_WORKPLAN_FAIL,
   EXECUTE_WORKPLAN_START,
   EXECUTE_WORKPLAN_SUCCESS,
@@ -420,17 +423,17 @@ const workplanReducer = (state = initialState, action) => {
         workplanList: updatedWorkplan,
         selectedWorkplan:
           state.selectedWorkplan &&
-          state.selectedWorkplan.id === action?.payload.id
+            state.selectedWorkplan.id === action?.payload.id
             ? {
-                ...state.selectedWorkplan,
-                drivers: action?.payload.drivers ?? [],
-                driver: action?.payload.driver ?? null,
-                driver_id: action?.payload.driver_id ?? null,
-                vehicle: action?.payload?.vehicle ?? null,
-                vehicle_id: action?.payload?.vehicle_id ?? null,
-                vehicles: action?.payload?.vehicles ?? [],
-                is_active: action?.payload?.is_active,
-              }
+              ...state.selectedWorkplan,
+              drivers: action?.payload.drivers ?? [],
+              driver: action?.payload.driver ?? null,
+              driver_id: action?.payload.driver_id ?? null,
+              vehicle: action?.payload?.vehicle ?? null,
+              vehicle_id: action?.payload?.vehicle_id ?? null,
+              vehicles: action?.payload?.vehicles ?? [],
+              is_active: action?.payload?.is_active,
+            }
             : null,
       };
 
@@ -453,13 +456,13 @@ const workplanReducer = (state = initialState, action) => {
         workplanList: updatedWorkplan1,
         selectedWorkplan:
           state.selectedWorkplan &&
-          state.selectedWorkplan.id === action?.payload.id
+            state.selectedWorkplan.id === action?.payload.id
             ? {
-                ...state.selectedWorkplan,
-                last_schedule_date: action?.payload.last_schedule_date,
-                next_schedule_date: action?.payload.next_schedule_date,
-                status: action?.payload?.status,
-              }
+              ...state.selectedWorkplan,
+              last_schedule_date: action?.payload.last_schedule_date,
+              next_schedule_date: action?.payload.next_schedule_date,
+              status: action?.payload?.status,
+            }
             : null,
       };
     case FETCH_WORKPLAN_DEFAULT_DATA_SUCCESS:
@@ -508,7 +511,7 @@ const workplanReducer = (state = initialState, action) => {
         workplanList: finalWorkplan,
         selectedWorkplan:
           state.selectedWorkplan &&
-          state.selectedWorkplan.id === action?.payload.id
+            state.selectedWorkplan.id === action?.payload.id
             ? action?.payload
             : null,
       };
@@ -677,7 +680,7 @@ const workplanReducer = (state = initialState, action) => {
       return {
         ...state,
         thresholdLoading: false,
-        thresholdList: [...state.thresholdList, action.payload.items],
+        thresholdList: [...state.thresholdList, action.payload],
         threshold: {
           name: "", // required
           threshold_type: "Full", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
@@ -701,7 +704,7 @@ const workplanReducer = (state = initialState, action) => {
       return {
         ...state,
         ruleLoading: false,
-        thresholdList: action.payload,
+        ruleList: action.payload,
       };
     case FETCH_WORKPLAN_RULE_FAIL:
       return {
@@ -754,6 +757,31 @@ const workplanReducer = (state = initialState, action) => {
       return {
         ...state,
         ruleLoading: false,
+      };
+    case DELETE_WORKPLAN_THRESHOLD_SUCCESS:
+      return {
+        ...state,
+        thresholdLoading: false,
+        thresholdList: action.payload,
+        threshold: {
+          name: "", // required
+          threshold_type: "Full", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
+          min_threshold_value: 12,
+          max_threshold_value: 21,
+          since_last_pickup_repeat_type: "DAY", // "WEEK"/"MONTH"
+          since_last_pickup_repeat: 1,
+          rules: [1, 2],
+        },
+      };
+    case DELETE_WORKPLAN_THRESHOLD_START:
+      return {
+        ...state,
+        thresholdLoading: true,
+      };
+    case DELETE_WORKPLAN_THRESHOLD_FAIL:
+      return {
+        ...state,
+        thresholdLoading: false,
       };
     default:
       return state;

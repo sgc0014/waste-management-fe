@@ -93,7 +93,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
               border={"1px solid #181C32"}
               borderRadius={"40px"}
             >
-              <Typography sx={{ whiteSpace: "noWrap" }}>Rule 1 </Typography>
+              <Typography sx={{ whiteSpace: "noWrap" }}>{newRule?.name ?? 'rule'} </Typography>
             </Box>
           )}
           <Box
@@ -149,6 +149,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
                 },
               }}
             >
+              {console.log('selectedRuleList', selectedRuleList)}
               {ruleList &&
                 ruleList.map((rule) => (
                   <SingleRule
