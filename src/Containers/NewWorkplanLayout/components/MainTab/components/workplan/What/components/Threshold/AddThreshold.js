@@ -26,7 +26,7 @@ import Rule from './Rule';
 import { translate } from '@/helpers/common';
 import { BackButton, ContainedButton } from '@/Components/Buttons';
 import { useDispatch, useSelector } from 'react-redux';
-import { setWorkplanAllFilter } from '@/Redux/Action/workplanAction';
+import { saveWorkplanRuleSave, saveWorkplanThresholdSave, setWorkplanAllFilter } from '@/Redux/Action/workplanAction';
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'active'
 })(({ theme, active }) => ({
@@ -91,7 +91,8 @@ const ThresholdAdd = ({
 }) => {
   const dispatch = useDispatch();
   const {
-    threshold
+    threshold,
+    newRule
   } = useSelector((state) => state.workplanReducer);
   const {
     name,
@@ -102,7 +103,7 @@ const ThresholdAdd = ({
     since_last_pickup_repeat,
     rules
   } = threshold
-  
+
   const [active, setActive] = useState('Full');
   const [nameMode, setNameMode] = useState('view');
 
@@ -166,6 +167,22 @@ const ThresholdAdd = ({
     { label: 'Week', value: 'WEEK' },
     { label: 'Month', value: 'MONTH' }
   ];
+  const handleSaveThreshold = () => {
+    dispatch(saveWorkplanThresholdSave())
+
+    setMode('list')
+  }
+
+  const handleSaveRule = () => {
+    dispatch(saveWorkplanRuleSave(() => {
+      dispatch(
+        setWorkplanAllFilter({
+          newRule: null
+        })
+      );
+    }))
+
+  }
   return (
     <Box>
       <Box
@@ -440,27 +457,31 @@ const ThresholdAdd = ({
         <BackButton
           onClick={() => {
             console.log('modeRule', modeRule, 'enableTab', enableTab);
-            if (modeRule === 'view' || modeRule === 'add') {
+            if (newRule) {
               if (enableTab !== null) {
                 setEnableTab(null);
               } else {
-                setMode('list');
+                dispatch(
+                  setWorkplanAllFilter({
+                    newRule: null
+                  })
+                );
               }
             } else {
               setMode('list');
             }
           }}
         />
-        {modeRule === 'add' ? (
+        {newRule ? (
           <ContainedButton
             showIcon={false}
             bgColor="#A1A5B7"
-            onClick={() => setMode('list')}
+            onClick={() => handleSaveRule()}
           >
             Save Rule{' '}
           </ContainedButton>
-        ) : modeRule === 'view' ? null : (
-          <ContainedButton showIcon={false} onClick={() => setMode('list')}>
+        ) : (
+          <ContainedButton showIcon={false} onClick={handleSaveThreshold}>
             Save Threshold{' '}
           </ContainedButton>
         )}

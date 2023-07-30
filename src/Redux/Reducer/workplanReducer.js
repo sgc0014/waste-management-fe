@@ -252,19 +252,60 @@ const initialState = {
     "since_last_pickup_repeat": 1,
     "rules": [1, 2]
   },
-  thresholdList: [],
+  thresholdList: [
+    {
+      "name": "threshold_7", // required
+      "threshold_type": "MUST_COLLECTED", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
+      "min_threshold_value": 12,
+      "max_threshold_value": 21,
+      // "since_last_pickup_repeat_type": "DAY", // "WEEK"/"MONTH"
+      // "since_last_pickup_repeat": 1,
+      "rules": [1, 2]
+    }
+  ],
+  selectedThresholdList: [],
   ruleList: [
-
+    {
+      "id": 1,
+      "created_at": "2023-07-27 07:17:40",
+      "updated_at": "2023-07-27 07:17:40",
+      "containers": [865385060111878],
+      "name": "admin",
+      "created_by": null,
+      "fleet_vehicles": [],
+      "containers_groups": []
+    },
+    {
+      "id": 2,
+      "created_at": "2023-07-27 15:29:29",
+      "updated_at": "2023-07-27 15:29:29",
+      "containers": [],
+      "name": "rule_01",
+      "created_by": 1,
+      "fleet_vehicles": [],
+      "containers_groups": []
+    },
+    {
+      "id": 3,
+      "created_at": "2023-07-27 16:29:58",
+      "updated_at": "2023-07-27 16:29:58",
+      "containers": [],
+      "name": "rule_02",
+      "created_by": 1,
+      "fleet_vehicles": [],
+      "containers_groups": []
+    }
   ],
   ruleLoading: false,
   thresholdLoading: false,
-  newRule: {
-    "containers": [],
-    "name": "",
-    "fleet_vehicles": [],
-    "containers_groups": [],
-    type: 'new'
-  },
+  newRule: null,
+  // newRule: {
+  //   "containers": [],
+  //   "name": "",
+  //   "fleet_vehicles": [],
+  //   "containers_groups": [],
+  //   type: 'new'
+  // },
   selectedRuleList: []
 
 };

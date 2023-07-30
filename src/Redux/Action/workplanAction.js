@@ -1791,24 +1791,26 @@ export const saveWorkplanRuleSave =
       if (!type && id) {
         const { data } = await axios.post(`/api/workplan/rules/${id}`, {
           "name": name, // required
-          "fleet_vehicles": [495], // id
-          "containers": ["865385060065157"], // container_id
-          "containers_groups": [60] // id
+          "fleet_vehicles": fleet_vehicles && !!fleet_vehicles.length ? fleet_vehicles : [], // id
+          "containers": containers && !!containers.length ? containers : [], // container_id
+          "containers_groups": containers_groups && !!containers_groups.length ? containers_groups : [] // id
         });
         dispatch(saveWorkplanRuleSuccess(data));
 
       } else {
         const { data } = await axios.post(`/api/workplan/rules`, {
           "name": name, // required
-          "fleet_vehicles": [495], // id
-          "containers": ["865385060065157"], // container_id
-          "containers_groups": [60] // id
+          "fleet_vehicles": fleet_vehicles && !!fleet_vehicles.length ? fleet_vehicles : [], // id
+          "containers": containers && !!containers.length ? containers : [], // container_id
+          "containers_groups": containers_groups && !!containers_groups.length ? containers_groups : [] // id
         });
         dispatch(saveWorkplanRuleSuccess(data));
 
       }
 
-
+      if (cb) {
+        cb()
+      }
 
     } catch (error) {
       console.log("workplan save error", error);
