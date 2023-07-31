@@ -28,6 +28,7 @@ import { BackButton, ContainedButton } from '@/Components/Buttons';
 import { useDispatch, useSelector } from 'react-redux';
 import { saveWorkplanRuleSave, saveWorkplanThresholdSave, setWorkplanAllFilter } from '@/Redux/Action/workplanAction';
 import { pickUpRepeat, thresholdType } from '@/Helper';
+import { toast } from 'react-toastify';
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== 'active'
 })(({ theme, active }) => ({
@@ -159,10 +160,15 @@ const ThresholdAdd = ({
 
 
   const handleSaveThreshold = () => {
-    dispatch(saveWorkplanThresholdSave(() => {
-      setMode('list')
+    if (!!name.length) {
+      dispatch(saveWorkplanThresholdSave(() => {
+        setMode('list')
 
-    }))
+      }))
+    }else{
+      toast.error("Please provide threshold name.")
+    }
+
 
   }
 

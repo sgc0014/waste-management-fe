@@ -102,7 +102,7 @@ const CheckboxLabel = styled((props) => {
   textTransform: "uppercase",
 }));
 
-function WorkplanList({  handleChange }) {
+function WorkplanList({ handleChange }) {
   const {
     searchWorkplanList: workplanList,
     totalPage,
@@ -345,12 +345,12 @@ function WorkplanList({  handleChange }) {
                               }}
                             >
                               Created by{" "}
-                              <span style={{ color: "#7E8299" }}>Jonathan</span>
+                              <span style={{ color: "#7E8299" }}>{workplan?.created_by?.name ?? '-'}</span>
                             </Typography>
                           </TableCell>
                         ) : head?.id === "customer" ? (
                           <TableCell>
-                            <StyledTypo2>Customer A</StyledTypo2>
+                            <StyledTypo2>{(workplan?.customer && !!workplan?.customer.length) ? workplan?.customer.map(el => el?.customer_name).join(', ') : '-'}</StyledTypo2>
                           </TableCell>
                         ) : head?.id === "city" ? (
                           <TableCell>
@@ -633,9 +633,9 @@ export const Status = ({ workplan, dispatch }) => {
             gap={"10px"}
             alignItems={"center"}
             p={'5px 10px'}
-            cursor={'pointer'}
           >
             <Box
+              sx={{ cursor: 'pointer' }}
               onClick={() => {
                 dispatch(onSelectCurrentWorkplan(workplan, true))
                 dispatch(
@@ -699,7 +699,7 @@ export const Status = ({ workplan, dispatch }) => {
                       (workplan?.bins_quote
                         ? Number(workplan?.bins_quote)
                         : 0) ?? 0,
-                   
+
                     driver: workplan?.driver_id ?? null,
                     activeDriver: workplan?.driver ?? null,
                     drivers: workplan?.drivers ?? null,
@@ -709,7 +709,7 @@ export const Status = ({ workplan, dispatch }) => {
                       null,
                     assignedVechile: workplan?.vehicles ?? null,
                     driversData: workplan?.drivers,
-                  
+
                   })
                 );
               }}
@@ -719,10 +719,13 @@ export const Status = ({ workplan, dispatch }) => {
               <Typography style={{ color: '#707070' }} fontSize="12px">View</Typography>
             </Box>
             <Box
+              sx={{ cursor: 'pointer' }}
+
               onClick={() => {
                 dispatch(onSelectCurrentWorkplan(workplan))
                 dispatch(
                   setWorkplanAllFilter({
+                    previewMode: true,
                     selectedCity:
                       (workplan?.city
                         ? workplan?.city
@@ -782,7 +785,7 @@ export const Status = ({ workplan, dispatch }) => {
                       (workplan?.bins_quote
                         ? Number(workplan?.bins_quote)
                         : 0) ?? 0,
-                   
+
                     driver: workplan?.driver_id ?? null,
                     activeDriver: workplan?.driver ?? null,
                     drivers: workplan?.drivers ?? null,
@@ -792,7 +795,7 @@ export const Status = ({ workplan, dispatch }) => {
                       null,
                     assignedVechile: workplan?.vehicles ?? null,
                     driversData: workplan?.drivers,
-                  
+
                   })
                 );
               }}
