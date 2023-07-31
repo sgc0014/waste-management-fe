@@ -220,9 +220,9 @@ function Calendar({
     let final = [];
     if (day_week_month.find((el) => el === name)) {
       final = day_week_month.filter((el) => el !== name);
-      if (repeat === "weekly") {
+      if (repeat === "WEEK") {
         final = final.sort((a, b) => weekOrder[a] - weekOrder[b]);
-      } else if (repeat === "monthly") {
+      } else if (repeat === "MONTH") {
         final = final.sort((a, b) => monthOrder[a] - monthOrder[b]);
       }
 
@@ -233,9 +233,9 @@ function Calendar({
       );
     } else {
       final = [...day_week_month, name];
-      if (repeat === "weekly") {
+      if (repeat === "WEEK") {
         final = final.sort((a, b) => weekOrder[a] - weekOrder[b]);
-      } else if (repeat === "monthly") {
+      } else if (repeat === "MONTH") {
         final = final.sort((a, b) => monthOrder[a] - monthOrder[b]);
       }
 
@@ -553,13 +553,13 @@ function Calendar({
                   onClick={() => {
                     dispatch(
                       setWorkplanAllFilter({
-                        repeat: "daily",
+                        repeat: "DAY",
                         day_week_month: [],
                       })
                     );
                   }}
                   sx={{
-                    opacity: repeat === "daily" ? "1" : "0.2",
+                    opacity: repeat === "DAY" ? "1" : "0.2",
                     border: "1px solid #181C32",
                   }}
                   variant="outlined"
@@ -569,13 +569,13 @@ function Calendar({
                   onClick={() => {
                     dispatch(
                       setWorkplanAllFilter({
-                        repeat: "weekly",
+                        repeat: "WEEK",
                         day_week_month: ["Sunday"],
                       })
                     );
                   }}
                   sx={{
-                    opacity: repeat === "weekly" ? "1" : "0.2",
+                    opacity: repeat === "WEEK" ? "1" : "0.2",
                     border: "1px solid #181C32",
                   }}
                   variant="outlined"
@@ -585,13 +585,13 @@ function Calendar({
                   onClick={() => {
                     dispatch(
                       setWorkplanAllFilter({
-                        repeat: "monthly",
+                        repeat: "MONTH",
                         day_week_month: ["January"],
                       })
                     );
                   }}
                   sx={{
-                    opacity: repeat === "monthly" ? "1" : "0.2",
+                    opacity: repeat === "MONTH" ? "1" : "0.2",
                     border: "1px solid #181C32",
                   }}
                   variant="outlined"
@@ -624,16 +624,16 @@ function Calendar({
                     <MenuItem value={5}>5</MenuItem>
                   </Select>
                   <Typography4 variant={"caption"}>
-                    {repeat === "daily"
+                    {repeat === "DAY"
                       ? translate("Days")
-                      : repeat === "weekly"
+                      : repeat === "WEEK"
                         ? translate("Weeks")
                         : translate("Months")}
                   </Typography4>
                 </Box>
               </Box>
             </Box>
-            {repeat === "monthly" ? (
+            {repeat === "MONTH" ? (
               <Box position={"relative"} width={"100%"} p={"10px 42px 10px"}>
                 <LocalizationProvider dateAdapter={AdapterMoment}>
                   <Box display={"flex"} justifyContent={"center"} pt={"22px"}>
@@ -678,7 +678,7 @@ function Calendar({
                   </Box>
                 </LocalizationProvider>
               </Box>
-            ) : repeat === "weekly" ? (
+            ) : repeat === "WEEK" ? (
               <Box>
                 <Box
                   display={"flex"}

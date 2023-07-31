@@ -82,7 +82,9 @@ export default function CustomSlider({
 
 
   const handleChange = (event, newValue) => {
-    // setValue(newValue);
+    setValue(newValue);
+  };
+  const handleChangeCommit = (event, newValue) => {
     onValueChange(newValue)
   };
 
@@ -131,6 +133,7 @@ export default function CustomSlider({
       <Box sx={{ width: width ? width : "320px" }}>
         <PrettoSlider
           value={value}
+          onChangeCommitted={handleChangeCommit}
           onChange={handleChange}
           valueLabelDisplay="auto"
           getAriaValueText={valuetext}
