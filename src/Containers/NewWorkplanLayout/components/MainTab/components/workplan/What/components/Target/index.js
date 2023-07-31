@@ -24,8 +24,10 @@ const Typography3 = styled(MuiTypography, {
   whiteSpace: "nowrap",
 }));
 function Target({ setActiveTab }) {
-  const [activeTasks, setActiveTasks] = useState([]);
   const dispatch = useDispatch();
+
+
+
 
   const { previewMode, target } = useSelector((state) => state.workplanReducer);
   const {
@@ -33,6 +35,7 @@ function Target({ setActiveTab }) {
     collectedContainerPercentage,
     collectedWeight,
     workingHours,
+    stateActiveTasks,
   } = target;
 
   console.log("ut", collectedContainerNumber, collectedContainerPercentage);
@@ -78,6 +81,7 @@ function Target({ setActiveTab }) {
     );
     console.log("valuee", value, field);
   };
+
   return (
     <Box
       pb={"1rem"}
@@ -96,21 +100,39 @@ function Target({ setActiveTab }) {
             name={data?.id}
             customMaxValue={data?.customMaxValue}
             customMinValue={data?.customMinValue}
-            active={activeTasks.includes(data?.id)}
+            active={stateActiveTasks.includes(data?.id)}
             onValueChange={(value) => {
               handleValueChange(value, data?.id);
             }}
             currentValue={data?.range}
-            handleAdd={(data) => setActiveTasks((prev) => [...prev, data?.id])}
+            handleAdd={(data) => {
+              dispatch(
+                setWorkplanAllFilter({
+                  target: {
+                    ...target,
+                    stateActiveTasks: [...stateActiveTasks, data?.id],
+                  },
+                })
+              );
+            }}
             handleRemove={(data) =>
-              setActiveTasks((prev) => prev.filter((el) => el !== data?.id))
+              dispatch(
+                setWorkplanAllFilter({
+                  target: {
+                    ...target,
+                    stateActiveTasks: stateActiveTasks.filter(
+                      (el) => el !== data?.id
+                    ),
+                  },
+                })
+              )
             }
           />
         ))}
 
         <Box sx={{ margin: "1rem 0" }}>
           {taskList
-            .filter((data) => activeTasks.includes(data?.id))
+            .filter((data) => stateActiveTasks.includes(data?.id))
             .map((data) => (
               <Box sx={{ display: "flex", gap: "10px", alignItems: "center" }}>
                 <Typography

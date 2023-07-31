@@ -103,19 +103,19 @@ const Logic = ({
   };
   const { limitation } = useSelector((state) => state.workplanReducer);
 
-  const { time, weight } = limitation;
+  const { time, weight, stateActiveTasks } = limitation;
   const taskList = [
     {
       name: "Time (Hr)",
       id: "time",
-      range:time,
+      range: time,
       customMinValue: 0,
       customMaxValue: 24,
     },
     {
       name: "Truck Weight(Tn)",
       id: "weight",
-      range:weight,
+      range: weight,
       customMinValue: 0,
       customMaxValue: 30,
     },
@@ -189,21 +189,39 @@ const Logic = ({
                 data={data}
                 customMinValue={data?.customMinValue}
                 customMaxValue={data?.customMaxValue}
-                active={activeTasks.includes(data?.id)}
+                active={stateActiveTasks.includes(data?.id)}
                 onValueChange={(value) => {
                   handleValueChange(value, data?.id);
                 }}
                 currentValue={data?.range}
-                handleAdd={(data) => setActiveTasks([...activeTasks, data?.id])}
-                handleRemove={(data) =>
-                  setActiveTasks((prev) => prev.filter((el) => el !== data?.id))
-                }
+                handleAdd={(data) => {
+                  dispatch(
+                    setWorkplanAllFilter({
+                      limitation: {
+                        ...limitation,
+                        stateActiveTasks: [...stateActiveTasks, data?.id],
+                      },
+                    })
+                  );
+                }}
+                handleRemove={(data) => {
+                  dispatch(
+                    setWorkplanAllFilter({
+                      limitation: {
+                        ...limitation,
+                        stateActiveTasks: stateActiveTasks?.filter(
+                          (el) => el !== data?.id
+                        ),
+                      },
+                    })
+                  );
+                }}
               />
             ))}
           </Box>
           <Box sx={{ margin: "1rem 0" }}>
             {taskList
-              .filter((data) => activeTasks.includes(data?.id))
+              .filter((data) => stateActiveTasks.includes(data?.id))
               .map((data) => (
                 <Box
                   sx={{ display: "flex", gap: "10px", alignItems: "center" }}
@@ -391,11 +409,9 @@ export const Priority = ({
     [dustbins]
   );
 
-  const [activeTasks, setActiveTasks] = useState([]);
-
   const { priority } = useSelector((state) => state.workplanReducer);
 
-  const { abovePercentage, aboveTon } = priority;
+  const { abovePercentage, aboveTon, stateActiveTasks } = priority;
 
   const taskList = [
     {
@@ -445,7 +461,7 @@ export const Priority = ({
         showSelected={true}
         disableMainTab={true}
         customValue={true}
-        activeTasks={activeTasks}
+        activeTasks={stateActiveTasks}
         noOverflow
       >
         <Box display={"flex"} gap={"11px"} alignItems={"center"}>
@@ -487,15 +503,33 @@ export const Priority = ({
             data={data}
             customMaxValue={data?.customMaxValue}
             customMinValue={data?.customMinValue}
-            active={activeTasks.includes(data?.id)}
+            active={stateActiveTasks.includes(data?.id)}
             onValueChange={(value) => {
               handleValueChange(value, data?.id);
             }}
             currentValue={data?.range}
-            handleAdd={(data) => setActiveTasks((prev) => [...prev, data?.id])}
-            handleRemove={(data) =>
-              setActiveTasks((prev) => prev.filter((el) => el !== data?.id))
-            }
+            handleAdd={(data) => {
+              dispatch(
+                setWorkplanAllFilter({
+                  priority: {
+                    ...priority,
+                    stateActiveTasks: [...stateActiveTasks, data?.id],
+                  },
+                })
+              );
+            }}
+            handleRemove={(data) => {
+              dispatch(
+                setWorkplanAllFilter({
+                  priority: {
+                    ...priority,
+                    stateActiveTasks: stateActiveTasks?.filter(
+                      (el) => el !== data?.id
+                    ),
+                  },
+                })
+              );
+            }}
           />
         ))}
 
