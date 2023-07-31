@@ -32,6 +32,8 @@ import deleteSvg from "../../../../../../../../../assets/images/delete-outline.s
 import eyeOutlineSvg from "../../../../../../../../../assets/images/eye-outline.svg";
 import locationSvg from "../../../../../../../../../assets/images/location-outline.svg";
 import { BackButton, ContainedButton } from "@/Components/Buttons";
+import { useDispatch, useSelector } from "react-redux";
+import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 
 const StyledBox = styled((props) => {
   const { ...other } = props;
@@ -99,21 +101,34 @@ const Logic = ({
   const handleRemove = (value) => {
     setParentSelected((prev) => prev.filter((el) => el !== "Fastest"));
   };
+  const { limitation } = useSelector((state) => state.workplanReducer);
 
+  const { time, weight } = limitation;
   const taskList = [
     {
       name: "Time (Hr)",
-      id: "Time",
-      customMinValue: 0,
-      customMaxValue: 24,
+      id: "time",
+      customMinValue: time[0],
+      customMaxValue: time[1],
     },
     {
       name: "Truck Weight(Tn)",
-      id: "Weight",
-      customMinValue: 0,
-      customMaxValue: 30,
+      id: "weight",
+      customMinValue: weight[0],
+      customMaxValue: weight[1],
     },
   ];
+  const dispatch = useDispatch();
+  const handleValueChange = (value, field) => {
+    dispatch(
+      setWorkplanAllFilter({
+        limitation: {
+          ...limitation,
+          [`${field}`]: value,
+        },
+      })
+    );
+  };
 
   return (
     <Box height={"100%"} pr={"12px"} sx={{ position: "relative" }}>
@@ -173,6 +188,9 @@ const Logic = ({
                 customMinValue={data?.customMinValue}
                 customMaxValue={data?.customMaxValue}
                 active={activeTasks.includes(data?.id)}
+                onValueChange={(value) => {
+                  handleValueChange(value, data?.id);
+                }}
                 handleAdd={(data) => setActiveTasks([...activeTasks, data?.id])}
                 handleRemove={(data) =>
                   setActiveTasks((prev) => prev.filter((el) => el !== data?.id))
@@ -372,20 +390,33 @@ export const Priority = ({
 
   const [activeTasks, setActiveTasks] = useState([]);
 
+  const { priority } = useSelector((state) => state.workplanReducer);
+
+  const { abovePercentage, aboveTon } = priority;
+
   const taskList = [
     {
       name: "Above %",
-      id: "above",
-      customMinValue: 0,
-      customMaxValue: 70,
+      id: "abovePercentage",
+      customMinValue: abovePercentage[0],
+      customMaxValue: abovePercentage[1],
     },
     {
       name: "Above KG/Ton",
-      id: "kg",
-      customMinValue: 0,
-      customMaxValue: 600,
+      id: "aboveTon",
+      customMinValue: aboveTon[0],
+      customMaxValue: aboveTon[1],
     },
   ];
+
+  const dispatch = useDispatch();
+  const handleValueChange = (value, field) => {
+    dispatch(
+      setWorkplanAllFilter({
+        [`${field}`]: value,
+      })
+    );
+  };
 
   return (
     <Box>
@@ -452,6 +483,9 @@ export const Priority = ({
             customMaxValue={data?.customMaxValue}
             customMinValue={data?.customMinValue}
             active={activeTasks.includes(data?.id)}
+            onValueChange={(value) => {
+              handleValueChange(value, data?.id);
+            }}
             handleAdd={(data) => setActiveTasks((prev) => [...prev, data?.id])}
             handleRemove={(data) =>
               setActiveTasks((prev) => prev.filter((el) => el !== data?.id))
@@ -1123,7 +1157,6 @@ export const ManagedRoute = ({
                 >
                   <Box display={"flex"} alignItems={"center"} gap={"5px"}>
                     <Typography3>Managed Route 1</Typography3>￼
-
                     <img
                       src={dotsSvg}
                       alt="dots"
