@@ -637,7 +637,7 @@ export const Status = ({ workplan, dispatch }) => {
             <Box
               sx={{ cursor: 'pointer' }}
               onClick={() => {
-                dispatch(onSelectCurrentWorkplan(workplan, true))
+                dispatch(onSelectCurrentWorkplan(workplan))
                 dispatch(
                   setWorkplanAllFilter({
                     selectedCity:
@@ -712,6 +712,7 @@ export const Status = ({ workplan, dispatch }) => {
 
                   })
                 );
+                handlePieClose()
               }}
 
               display="flex" width={'100%'} gap={'5px'} cursor='pointer' alignItems={'center'}>
