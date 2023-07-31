@@ -40,8 +40,12 @@ import CloseIcon from "@mui/icons-material/Close";
 import { TabContext } from "../../Containers/NewWorkplanLayout";
 import { useContext } from "react";
 import { setPreviewEditStatus } from "@/Redux/Action/newWorkplanAction";
-import { saveWorkplanSave, setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
+import {
+  saveWorkplanSave,
+  setWorkplanAllFilter,
+} from "@/Redux/Action/workplanAction";
 import { toast } from "react-toastify";
+import moment from "moment";
 const StyledTextField = styled((props) => {
   const { ...other } = props;
   return <TextField {...other} size={"small"} />;
@@ -226,24 +230,42 @@ function Dashboard() {
     (state) => state.newWorkplanReducer
   );
 
-  const saveWorkplanStart = () => {
-    dispatch(saveWorkplanSave(() => {
-      dispatch(
-        setWorkplanAllFilter({
-          previewMode: false,
-        })
-      );
-      toast.success(
-        'Workplan created successfully'
-      )
-    }))
+  const {
+    start_date,
+    start_time,
+    repeat,
+    period,
+    day_week_month,
+    thresholdList,
+    target,
+    selectedDriver,
+    selectedVechile,
+  } = useSelector((state) => state.workplanReducer);
 
-  }
+  const saveWorkplanStart = () => {
+    dispatch(
+      saveWorkplanSave(() => {
+        dispatch(
+          setWorkplanAllFilter({
+            previewMode: false,
+          })
+        );
+        toast.success("Workplan created successfully");
+      })
+    );
+  };
+
+  const { stateActiveTasks } = target;
+
+  console.log(
+    "mill",
+    Object.entries(target)?.filter((el) => stateActiveTasks?.includes(el[0]))
+  );
 
   return (
     <div>
       <LayoutContainer>
-        {(!previewMode && !editWorkplan) ? (
+        {!previewMode && !editWorkplan ? (
           <Grid container spacing={2}>
             <Grid xs={7} item>
               <WorkplanList />
@@ -290,7 +312,7 @@ function Dashboard() {
                       dispatch(
                         setWorkplanAllFilter({
                           previewMode: false,
-                          editWorkplan: null
+                          editWorkplan: null,
                         })
                       );
                     }}
@@ -412,7 +434,9 @@ function Dashboard() {
                               marignLeft: "7px",
                             }}
                           >
-                            {selectedCity && selectedCity.length && selectedCity.join(', ')}
+                            {selectedCity &&
+                              selectedCity.length &&
+                              selectedCity.join(", ")}
                           </Typography>
                         </Box>
                         <Box>
@@ -421,8 +445,10 @@ function Dashboard() {
                           >
                             Zones{" "}
                             <span style={{ fontSize: "11px" }}>
-                              ({selectedZone &&
-                                selectedZone?.length + "  selected"})
+                              (
+                              {selectedZone &&
+                                selectedZone?.length + "  selected"}
+                              )
                             </span>
                           </Typography>
                           <Typography
@@ -432,8 +458,9 @@ function Dashboard() {
                               marignLeft: "7px",
                             }}
                           >
-                            {selectedZone && selectedZone.length && selectedZone.join(', ')}
-
+                            {selectedZone &&
+                              selectedZone.length &&
+                              selectedZone.join(", ")}
                           </Typography>
                         </Box>
                         <Box>
@@ -442,9 +469,10 @@ function Dashboard() {
                           >
                             Location{" "}
                             <span style={{ fontSize: "11px" }}>
-                              ({selectedLocation &&
-                                selectedLocation?.length + "  selected"})
-
+                              (
+                              {selectedLocation &&
+                                selectedLocation?.length + "  selected"}
+                              )
                             </span>
                           </Typography>
                           <Typography
@@ -454,8 +482,9 @@ function Dashboard() {
                               marignLeft: "7px",
                             }}
                           >
-                            {selectedLocation && selectedLocation.length && selectedLocation.join(', ')}
-
+                            {selectedLocation &&
+                              selectedLocation.length &&
+                              selectedLocation.join(", ")}
                           </Typography>
                         </Box>
                       </Grid>
@@ -513,7 +542,12 @@ function Dashboard() {
                               marignLeft: "7px",
                             }}
                           >
-                            Monday, 02 Sept 2023, 10:29 AM
+                            {start_date &&
+                              moment(start_date).format(
+                                "dddd, DD MMM YYYY"
+                              )}{" "}
+                            {start_time &&
+                              `${start_time?.hours}:${start_time?.minutes} ${start_time?.type}`}
                           </Typography>
                         </Box>
                         <Box>
@@ -534,7 +568,7 @@ function Dashboard() {
                               marignLeft: "7px",
                             }}
                           >
-                            Every 2 Weeks
+                            Every {period && period} {repeat && repeat}
                           </Typography>
                         </Box>
                       </Grid>
@@ -582,72 +616,64 @@ function Dashboard() {
                             Threshold
                           </Typography>
                           <Box>
-                            <Box
-                              sx={{
-                                margin: "1.3rem !important",
-                                textAlign: "left",
-                              }}
-                            >
-                              <Typography
-                                sx={{ fontSize: "15px", marginBottom: "7px" }}
-                              >
-                                <img
-                                  src={arrowBigSvg}
-                                  alt="clock"
-                                  style={{
-                                    marginRight: "7px",
+                            {thresholdList &&
+                              thresholdList?.map((threshold) => (
+                                <Box
+                                  sx={{
+                                    margin: "1.3rem !important",
                                     textAlign: "left",
                                   }}
-                                />{" "}
-                                Threshold1
-                              </Typography>
+                                >
+                                  <Typography
+                                    sx={{
+                                      fontSize: "15px",
+                                      marginBottom: "7px",
+                                    }}
+                                  >
+                                    <img
+                                      src={arrowBigSvg}
+                                      alt="clock"
+                                      style={{
+                                        marginRight: "7px",
+                                        textAlign: "left",
+                                      }}
+                                    />{" "}
+                                    {threshold?.name}
+                                  </Typography>
 
-                              <Typography
-                                sx={{
-                                  fontSize: "14px",
-                                  color: "lightgray",
-                                  marignLeft: "14px",
-                                  textAlign: "left",
-                                }}
-                              >
-                                <li>Full Container 80%</li>
-                                <li>Rule 1: Truck Group 1, Truck Group 2</li>
-                                <li>Rule 2: Truck A, Truck B Truck C</li>
-                              </Typography>
-                            </Box>
-                            <Box
-                              sx={{
-                                margin: "1.3rem !important",
-                                textAlign: "left",
-                              }}
-                            >
-                              <Typography
-                                sx={{ fontSize: "15px", marginBottom: "7px" }}
-                              >
-                                <img
-                                  src={arrowBigSvg}
-                                  alt="clock"
-                                  style={{
-                                    marginRight: "7px",
-                                    textAlign: "left",
-                                  }}
-                                />{" "}
-                                Threshold2
-                              </Typography>
+                                  <Typography
+                                    sx={{
+                                      fontSize: "14px",
+                                      color: "lightgray",
+                                      marignLeft: "14px",
+                                      textAlign: "left",
+                                    }}
+                                  >
+                                    <li>
+                                      {threshold?.threshold_type} Container{" "}
+                                      {`${threshold?.min_threshold_value},${threshold?.max_threshold_value}`}
+                                    </li>
 
-                              <Typography
-                                sx={{
-                                  fontSize: "14px",
-                                  color: "lightgray",
-                                  marignLeft: "14px",
-                                  textAlign: "left",
-                                }}
-                              >
-                                <li>Full Container 80%</li>
-                                <li>Rule 1: Truck Group 1, Truck Group 2</li>
-                                <li>Rule 2: Truck A, Truck B Truck C</li>
-                              </Typography>
-                            </Box>
+                                    {threshold?.rules?.map((rule) => (
+                                      <li
+                                        style={{
+                                          display: "flex",
+                                          flexWrap: "wrap",
+                                          listStyle: "disc",
+                                        }}
+                                      >{`${rule?.name} : ${rule?.containers
+                                        ?.slice(0, 2)
+                                        .join(
+                                          ","
+                                        )}, ${rule?.fleet_vehicles?.join(
+                                        ","
+                                      )},${rule?.containers_groups?.join(
+                                        ","
+                                      )}, `}</li>
+                                    ))}
+                                  </Typography>
+                                </Box>
+                              ))}
                           </Box>
                         </Grid>
                         <Grid item margin={"1rem"} xs={5}>
@@ -774,16 +800,18 @@ function Dashboard() {
                               margin: "1.3rem",
                             }}
                           >
-                            <li>
-                              Collected Containers:{" "}
-                              <span style={{ color: "lightgrey" }}>0-80%</span>
-                            </li>
-                            <li>
-                              Collected Weight:{" "}
-                              <span style={{ color: "lightgrey" }}>
-                                Max 30Tn
-                              </span>
-                            </li>
+                            {Object.entries(target)
+                              ?.filter((el) =>
+                                stateActiveTasks?.includes(el[0])
+                              )
+                              ?.map((el) => (
+                                <li>
+                                  {el[0]}:
+                                  <span style={{ color: "lightgrey" }}>
+                                    {el[1].join(",")}
+                                  </span>
+                                </li>
+                              ))}
                           </Typography>
                         </Grid>
 
@@ -874,14 +902,9 @@ function Dashboard() {
                                   color: "lightgrey",
                                 }}
                               >
-                                <li>Driver A</li>
-                                <li>Driver B</li>
-                                <li>Driver C</li>
-                                <li>Driver D</li>
-                                <li>Driver D</li>
-                                <li>Driver D</li>
-                                <li>Driver D</li>
-                                <li>Driver D</li>
+                                {selectedDriver?.map((el) => (
+                                  <li>{el}</li>
+                                ))}
                               </ul>
                             </Typography>
                           </Box>
@@ -958,13 +981,9 @@ function Dashboard() {
                                   color: "lightgrey",
                                 }}
                               >
-                                <li>Vehicle 1</li>
-                                <li>Vehicle 2</li>
-                                <li>Vehicle 3</li>
-                                <li>Vehicle 4</li>
-                                <li>Vehicle 4</li>
-                                <li>Vehicle 4</li>
-                                <li>Vehicle 4</li>
+                                {selectedVechile?.map((el) => (
+                                  <li>{el}</li>
+                                ))}
                               </ul>
                             </Typography>
                           </Box>
@@ -1007,7 +1026,7 @@ function Dashboard() {
                     dispatch(
                       setWorkplanAllFilter({
                         previewMode: false,
-                        editWorkplan: null
+                        editWorkplan: null,
                       })
                     );
                   }}
@@ -1099,9 +1118,11 @@ function Dashboard() {
                         placeholder="Workplan"
                         value={workplanName}
                         onChange={(e) => {
-                          dispatch(setWorkplanAllFilter({
-                            workplanName: e.target.value
-                          }))
+                          dispatch(
+                            setWorkplanAllFilter({
+                              workplanName: e.target.value,
+                            })
+                          );
                         }}
                         sx={{ flex: "1" }}
                       ></StyledTextField>
