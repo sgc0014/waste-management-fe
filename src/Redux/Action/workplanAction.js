@@ -1232,7 +1232,6 @@ export const onSelectCurrentWorkplan =
                 ...workplan,
                 filteredContainerList: data ?? [],
               },
-              previewMode: true
             })
           );
         }
@@ -1256,7 +1255,6 @@ export const onSelectCurrentWorkplan =
               editWorkplan: {
                 ...workplan,
               },
-              previewMode: true
 
             })
           );
