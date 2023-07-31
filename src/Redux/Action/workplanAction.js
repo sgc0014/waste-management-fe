@@ -1211,11 +1211,12 @@ export const onSelectCurrentWorkplan =
   (workplan, edit = false) =>
     async (dispatch, getState) => {
       try {
-        const { data } = await axios.get(
-          `/api/workplan/work_plan/${workplan?.id}/`
+        const { data } = await axios3.get(
+          `/workplan/work_plan/${workplan?.id}/`
 
         );
-        if (edit) {
+        console.log()
+        if (!edit) {
           dispatch(
             setWorkplanAllFilter({
               selectedWorkplan: {
@@ -1231,6 +1232,7 @@ export const onSelectCurrentWorkplan =
                 ...workplan,
                 filteredContainerList: data ?? [],
               },
+              previewMode: true
             })
           );
         }
@@ -1239,13 +1241,27 @@ export const onSelectCurrentWorkplan =
         dispatch(fetchWorkplanActualRoute());
       } catch (error) {
         console.log(error);
-        dispatch(
-          setWorkplanAllFilter({
-            selectedWorkplan: {
-              ...workplan,
-            },
-          })
-        );
+
+        if (!edit) {
+          dispatch(
+            setWorkplanAllFilter({
+              selectedWorkplan: {
+                ...workplan,
+              },
+            })
+          );
+        } else {
+          dispatch(
+            setWorkplanAllFilter({
+              editWorkplan: {
+                ...workplan,
+              },
+              previewMode: true
+
+            })
+          );
+        }
+
         dispatch(fetchWorkplanDetails());
         dispatch(fetchWorkplanActualRoute());
       }
@@ -1588,48 +1604,52 @@ export const fetchWorkplanDetails = () => async (dispatch, getState) => {
       : undefined;
 
     let res;
-    if (getWorkplanType[selectedWorkplan?.status] === "FINISHED") {
-      try {
-        const { data } = await axios.get(
-          `/api/work_plan/completed_status_details/${selectedWorkplan?.id}`,
-          {
-            params: {},
-          }
-        );
-        res = data;
-      } catch (error) {
-        console.log(error);
-        dispatch(fetchWorkplanDetailsFail(error));
-      }
-    } else if (getWorkplanType[selectedWorkplan?.status] === "IN PROGRESS") {
-      try {
-        const { data } = await axios.get(
-          `/api/work_plan/inprogress_status_details/${selectedWorkplan?.id}`,
-          {
-            params: {},
-          }
-        );
-        res = data;
-      } catch (error) {
-        console.log(error);
+    if (selectedWorkplan) {
 
-        dispatch(fetchWorkplanDetailsFail(error));
-      }
-    } else {
-      try {
-        const { data } = await axios.get(
-          `/api/work_plan/active_status_detail/${selectedWorkplan?.id}`,
-          {
-            params: {},
-          }
-        );
-        res = data;
-      } catch (error) {
-        console.log(error);
+      if (getWorkplanType[selectedWorkplan?.status] === "FINISHED") {
+        try {
+          const { data } = await axios.get(
+            `/api/work_plan/completed_status_details/${selectedWorkplan?.id}`,
+            {
+              params: {},
+            }
+          );
+          res = data;
+        } catch (error) {
+          console.log(error);
+          dispatch(fetchWorkplanDetailsFail(error));
+        }
+      } else if (getWorkplanType[selectedWorkplan?.status] === "IN PROGRESS") {
+        try {
+          const { data } = await axios.get(
+            `/api/work_plan/inprogress_status_details/${selectedWorkplan?.id}`,
+            {
+              params: {},
+            }
+          );
+          res = data;
+        } catch (error) {
+          console.log(error);
 
-        dispatch(fetchWorkplanDetailsFail(error));
+          dispatch(fetchWorkplanDetailsFail(error));
+        }
+      } else {
+        try {
+          const { data } = await axios.get(
+            `/api/work_plan/active_status_detail/${selectedWorkplan?.id}`,
+            {
+              params: {},
+            }
+          );
+          res = data;
+        } catch (error) {
+          console.log(error);
+
+          dispatch(fetchWorkplanDetailsFail(error));
+        }
       }
     }
+
 
     dispatch(fetchWorkplanDetailsSuccess(res));
   } catch (error) {

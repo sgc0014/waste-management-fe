@@ -58,9 +58,6 @@ function WorkpanReportList({ setWorkplanMode }) {
 
 
 
-  const handleSelectWorkplan = workplan => {
-    dispatch(onSelectCurrentWorkplan(workplan))
-  }
 
 
   return (
@@ -75,7 +72,6 @@ function WorkpanReportList({ setWorkplanMode }) {
         setSelectedStatus={setSelectedStatus}
       />
       <WorkplanList
-        handleSelectWorkplan={handleSelectWorkplan}
         handleChange={handleChange}
       />
 

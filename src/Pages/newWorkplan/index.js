@@ -168,14 +168,9 @@ function Dashboard() {
   };
 
   const {
-    showWorkplanRoute,
     editWorkplan,
-    previewWorkplan,
-    selectedWorkplan,
-    isCompareMode,
     previewMode,
-    workplanName,
-    thresholdTab,
+    workplanName
   } = useSelector((state) => state.workplanReducer);
 
   const { expandStatus } = useSelector((state) => state.newWorkplanReducer);
