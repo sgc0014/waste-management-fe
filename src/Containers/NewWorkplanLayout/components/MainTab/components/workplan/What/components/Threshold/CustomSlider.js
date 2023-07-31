@@ -82,7 +82,7 @@ export default function CustomSlider({
 
 
   const handleChange = (event, newValue) => {
-    // setValue(newValue);
+    setValue(newValue);
     onValueChange(newValue)
   };
 
