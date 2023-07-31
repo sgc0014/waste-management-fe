@@ -109,6 +109,7 @@ function WorkplanList({ handleSelectWorkplan, handleChange }) {
     page,
     selectedWorkplan,
   } = useSelector((state) => state.workplanReducer);
+  console.log("searchWorkplanList", workplanList)
   const dispatch = useDispatch();
   const [anchorEl, setAnchorEl] = useState(null);
 
@@ -124,7 +125,7 @@ function WorkplanList({ handleSelectWorkplan, handleChange }) {
 
   const [headCells, setHeadCells] = useState([
     {
-      id: "workplan_name",
+      id: "name",
       numeric: false,
       disablePadding: true,
       sortable: true,
@@ -144,7 +145,7 @@ function WorkplanList({ handleSelectWorkplan, handleChange }) {
     },
 
     {
-      id: "city_area",
+      id: "city",
       numeric: false,
       disablePadding: true,
       sortable: true,
@@ -286,92 +287,93 @@ function WorkplanList({ handleSelectWorkplan, handleChange }) {
           </TableHead>
           <TableBody>
             {workplanList &&
-              workplanList.map((workplan, i) => (
-                <TableRow
-                  hover
-                  role="checkbox"
-                  tabIndex={-1}
-                  key={workplan?.id}
-                >
-                  {headCells
-                    ?.filter((el) => !el?.visible)
-                    .map((head) =>
-                      head?.id === "workplan_name" ? (
-                        <TableCell>
-                          <Box
-                            display="inline-flex"
-                            alignItems={"center"}
-                            gap={"5px"}
-                          >
-                            <StyledTypo1
-                              color={
-                                selectedWorkplan?.id === workplan?.id
-                                  ? "success.main"
-                                  : "primary"
-                              }
+              workplanList
+                .map((workplan, i) => (
+                  <TableRow
+                    hover
+                    role="checkbox"
+                    tabIndex={-1}
+                    key={workplan?.id}
+                  >
+                    {headCells
+                      ?.filter((el) => el.visible)
+                      .map((head) =>
+                        head?.id === "name" ? (
+                          <TableCell>
+                            <Box
+                              display="inline-flex"
+                              alignItems={"center"}
+                              gap={"5px"}
                             >
-                              {" "}
-                              {workplan?.name}
-                            </StyledTypo1>
-                            {i % 2 === 0 ? (
-                              <FavoriteBorder
+                              <StyledTypo1
                                 color={
-                                  selectedWorkplan?.id !== workplan?.id
-                                    ? "primary"
-                                    : "success"
+                                  selectedWorkplan?.id === workplan?.id
+                                    ? "success.main"
+                                    : "primary"
                                 }
-                                sx={{ width: "13px", height: "12px" }}
-                              />
-                            ) : (
-                              <Favorite
-                                color={
-                                  selectedWorkplan?.id !== workplan?.id
-                                    ? "primary"
-                                    : "success"
-                                }
-                                sx={{ width: "13px", height: "12px" }}
-                              />
-                            )}
-                            {selectedWorkplan?.id === workplan?.id && (
-                              <Check color="success" size="small" />
-                            )}
-                          </Box>
-                          <Typography
-                            sx={{
-                              fontSize: "11px",
-                              color: "rgba('#7E8299',0.6)",
-                            }}
-                          >
-                            Created by{" "}
-                            <span style={{ color: "#7E8299" }}>Jonathan</span>
-                          </Typography>
-                        </TableCell>
-                      ) : head?.id === "customer" ? (
-                        <TableCell>
-                          <StyledTypo2>Customer A</StyledTypo2>
-                        </TableCell>
-                      ) : head?.id === "city_area" ? (
-                        <TableCell>
-                          <StyledTypo2> {!!workplan?.city_list}</StyledTypo2>
-                        </TableCell>
-                      ) : head?.id === "last_executed" ? (
-                        <TableCell>
-                          <StyledTypo2>
-                            {moment(workplan?.last_schedule_date).format(
-                              "D MMM YYYY"
-                            )}
-                          </StyledTypo2>
-                        </TableCell>
-                      ) : head?.id === "status" ? (
-                        <TableCell>
-                          <Status workplan={workplan} dispatch={dispatch} />
-                        </TableCell>
-                      ) : (
-                        ""
-                      )
-                    )}
-                </TableRow>
-              ))}
+                              >
+                                {" "}
+                                {workplan?.name}
+                              </StyledTypo1>
+                              {i % 2 === 0 ? (
+                                <FavoriteBorder
+                                  color={
+                                    selectedWorkplan?.id !== workplan?.id
+                                      ? "primary"
+                                      : "success"
+                                  }
+                                  sx={{ width: "13px", height: "12px" }}
+                                />
+                              ) : (
+                                <Favorite
+                                  color={
+                                    selectedWorkplan?.id !== workplan?.id
+                                      ? "primary"
+                                      : "success"
+                                  }
+                                  sx={{ width: "13px", height: "12px" }}
+                                />
+                              )}
+                              {selectedWorkplan?.id === workplan?.id && (
+                                <Check color="success" size="small" />
+                              )}
+                            </Box>
+                            <Typography
+                              sx={{
+                                fontSize: "11px",
+                                color: "rgba('#7E8299',0.6)",
+                              }}
+                            >
+                              Created by{" "}
+                              <span style={{ color: "#7E8299" }}>Jonathan</span>
+                            </Typography>
+                          </TableCell>
+                        ) : head?.id === "customer" ? (
+                          <TableCell>
+                            <StyledTypo2>Customer A</StyledTypo2>
+                          </TableCell>
+                        ) : head?.id === "city" ? (
+                          <TableCell>
+                            <StyledTypo2> {workplan?.city && workplan?.city.join(', ')}</StyledTypo2>
+                          </TableCell>
+                        ) : head?.id === "last_executed" ? (
+                          <TableCell>
+                            <StyledTypo2>
+                              {workplan?.last_schedule_date ? moment(workplan?.last_schedule_date).format(
+                                "D MMM YYYY"
+                              ) : '-'}
+                            </StyledTypo2>
+                          </TableCell>
+                        ) : head?.id === "status" ? (
+                          <TableCell>
+                            <Status workplan={workplan} dispatch={dispatch} />
+                          </TableCell>
+                        ) : (
+                          ""
+                        )
+                      )}
+                  </TableRow>
+                ))}
             <TableRow hover role="checkbox" tabIndex={-1}>
               <TableCell>
                 <StyledTypo1> {"Workplan 1"}</StyledTypo1>
@@ -638,39 +640,39 @@ export const Status = ({ workplan, dispatch }) => {
                 dispatch(
                   setWorkplanAllFilter({
                     selectedCity:
-                      (workplan?.city_list
-                        ? workplan?.city_list.split(",")
+                      (workplan?.city
+                        ? workplan?.city
                         : []) ?? [],
                     selectedZone:
-                      (workplan?.zone_list
-                        ? workplan?.zone_list.split(",")
+                      (workplan?.zone
+                        ? workplan?.zone
                         : []) ?? [],
                     containerGroup:
                       (workplan?.container_group_id
                         ? workplan?.container_group_id
-                          .split(",")
+
                           .map((el) => Number(el))
                         : []) ?? [],
                     selectedLocation:
-                      (workplan?.location_list
-                        ? workplan?.location_list.split(",")
+                      (workplan?.location
+                        ? workplan?.location
                         : []) ?? [],
                     selectedContainers:
                       (workplan?.container_id
-                        ? workplan?.container_id.split(",")
+                        ? workplan?.container_id
                         : []) ?? [],
                     selectedVehicle:
                       (workplan?.selectedVehicle
-                        ? workplan?.selectedVehicle.split(",")
+                        ? workplan?.selectedVehicle
                         : []) ?? [],
                     start_date:
-                      workplan?.start_date.split("T")[0] ??
+                      (workplan?.start_date ? workplan?.start_date.split("T")[0] : moment().format("YYYY-MM-DD")) ??
                       moment().format("YYYY-MM-DD"),
                     start_time: {
                       hours:
-                        workplan.start_time?.split("T")[1]?.split(":")[0] ?? "12",
+                        (workplan.start_time ? workplan.start_time?.split("T")[1]?.split(":")[0] : '12') ?? "12",
                       minutes:
-                        workplan.start_time?.split("T")[1]?.split(":")[1] ?? "00",
+                        (workplan.start_time ? workplan.start_time?.split("T")[1]?.split(":")[1] : '00') ?? "00",
                       type: workplan.start_time_type ?? "am",
                     },
                     repeat: workplan?.repeat ?? "daily",
@@ -696,18 +698,7 @@ export const Status = ({ workplan, dispatch }) => {
                       (workplan?.bins_quote
                         ? Number(workplan?.bins_quote)
                         : 0) ?? 0,
-                    disposal_city:
-                      (workplan?.disposal_city
-                        ? workplan?.disposal_city.split(",")
-                        : []) ?? [],
-                    disposal_vehicle:
-                      (workplan?.disposal_vehicle
-                        ? workplan?.disposal_vehicle.split(",")
-                        : []) ?? [],
-                    disposal_zone:
-                      (workplan?.disposal_zone
-                        ? workplan?.disposal_zone.split(",")
-                        : []) ?? [],
+                   
                     driver: workplan?.driver_id ?? null,
                     activeDriver: workplan?.driver ?? null,
                     drivers: workplan?.drivers ?? null,
@@ -717,18 +708,7 @@ export const Status = ({ workplan, dispatch }) => {
                       null,
                     assignedVechile: workplan?.vehicles ?? null,
                     driversData: workplan?.drivers,
-                    custom_full_alarm:
-                      workplan?.custom_full_alarm &&
-                        workplan?.custom_full_alarm
-                        ? Number(workplan?.custom_full_alarm)
-                        : null,
-                    container_alarm:
-                      (workplan?.container_alarm
-                        ? workplan?.container_alarm.split(",").map((el) => {
-                          //" 'test' " ==> 'test'
-                          return el.replace(/^'|'$/g, "");
-                        })
-                        : ["FULL_ALARM"]) ?? "Offline",
+                  
                   })
                 );
               }}

@@ -506,8 +506,8 @@ const workplanReducer = (state = initialState, action) => {
       return {
         ...state,
         loading: false,
-        searchWorkplanList: action.payload.data,
-        totalPage: Math.ceil(action.payload.count / 10),
+        searchWorkplanList: action.payload.results,
+        totalPage: Math.ceil(action.payload.total / 10),
       };
 
     case SAVE_WORKPLAN_SUCCESS:
