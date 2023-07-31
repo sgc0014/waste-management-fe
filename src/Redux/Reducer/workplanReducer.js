@@ -247,6 +247,20 @@ const initialState = {
     }, //workplan not scheduled for today or not executed
   ],
   searchPeriod: null,
+  target: {
+    collectedContainerNumber: [0, 80],
+    collectedContainerPercentage: [0, 100],
+    collectedWeight: [0, 30],
+    workingHours: [0, 18],
+  },
+  limitation: {
+    time: [0, 24],
+    weight: [0, 30],
+  },
+  priority: {
+    abovePercentage: [0, 70],
+    aboveTon: [0, 600],
+  },
   threshold: {
     name: "", // required
     threshold_type: "Full", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP

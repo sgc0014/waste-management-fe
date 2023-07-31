@@ -11,7 +11,8 @@ import React, { useState } from "react";
 import CustomSlider from "../Threshold/CustomSlider";
 import SliderItem from "../SliderItem";
 import { ContainedButton } from "@/Components/Buttons";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 
 const Typography3 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -24,39 +25,59 @@ const Typography3 = styled(MuiTypography, {
 }));
 function Target({ setActiveTab }) {
   const [activeTasks, setActiveTasks] = useState([]);
+  const dispatch = useDispatch();
 
-  const { previewMode } = useSelector((state) => state.workplanReducer);
+  const { previewMode, target } = useSelector((state) => state.workplanReducer);
+  const {
+    collectedContainerNumber,
+    collectedContainerPercentage,
+    collectedWeight,
+    workingHours,
+  } = target;
 
+  console.log("ut", collectedContainerNumber, collectedContainerPercentage);
   const taskList = [
     {
       name: "Collected Containers (num)",
-      range: "0-80",
+      range: collectedContainerNumber,
       id: "Containers-number",
       customMinValue: 0,
       customMaxValue: 80,
     },
     {
       name: "Collected Containers (%)",
-      range: "0-80",
+      range: collectedContainerPercentage,
       id: "Containers",
       customMinValue: 0,
       customMaxValue: 100,
     },
     {
       name: "Collected Weight(Tn)",
-      range: "0-30",
+      range: collectedWeight,
       id: "Weight",
       customMinValue: 0,
       customMaxValue: 30,
     },
     {
       name: "Working Hours (Hr)",
-      range: "0-18",
+      range: workingHours,
       id: "Hours",
       customMinValue: 0,
       customMaxValue: 18,
     },
   ];
+
+  const handleValueChange = (value, field) => {
+    dispatch(
+      setWorkplanAllFilter({
+        target: {
+          ...target,
+          [`${field}`]: value,
+        },
+      })
+    );
+    console.log("valuee", value, field);
+  };
   return (
     <Box
       pb={"1rem"}
@@ -72,9 +93,13 @@ function Target({ setActiveTab }) {
           <SliderItem
             key={data?.id}
             data={data}
+            name={data?.id}
             customMaxValue={data?.customMaxValue}
             customMinValue={data?.customMinValue}
             active={activeTasks.includes(data?.id)}
+            onValueChange={(value) => {
+              handleValueChange(value, data?.id);
+            }}
             handleAdd={(data) => setActiveTasks((prev) => [...prev, data?.id])}
             handleRemove={(data) =>
               setActiveTasks((prev) => prev.filter((el) => el !== data?.id))
