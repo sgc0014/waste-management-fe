@@ -27,10 +27,10 @@ function SliderItem({
   handleAdd,
   handleRemove,
   hideMin = false,
-  hideMax = false,onValueChange
-  
+  hideMax = false,
+  onValueChange,
+  currentValue = null,
 }) {
-
   return (
     <div>
       <Box
@@ -111,7 +111,7 @@ function SliderItem({
             }}
           >
             <CustomSlider
-              currentValue={["min_target_value", "max_target_value"]}
+              currentValue={currentValue}
               width={"280px"}
               customMinValue={customMinValue}
               customMaxValue={customMaxValue}

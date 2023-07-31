@@ -40,28 +40,28 @@ function Target({ setActiveTab }) {
     {
       name: "Collected Containers (num)",
       range: collectedContainerNumber,
-      id: "Containers-number",
+      id: "collectedContainerNumber",
       customMinValue: 0,
       customMaxValue: 80,
     },
     {
       name: "Collected Containers (%)",
       range: collectedContainerPercentage,
-      id: "Containers",
+      id: "collectedContainerPercentage",
       customMinValue: 0,
       customMaxValue: 100,
     },
     {
       name: "Collected Weight(Tn)",
       range: collectedWeight,
-      id: "Weight",
+      id: "collectedWeight",
       customMinValue: 0,
       customMaxValue: 30,
     },
     {
       name: "Working Hours (Hr)",
       range: workingHours,
-      id: "Hours",
+      id: "workingHours",
       customMinValue: 0,
       customMaxValue: 18,
     },
@@ -100,6 +100,7 @@ function Target({ setActiveTab }) {
             onValueChange={(value) => {
               handleValueChange(value, data?.id);
             }}
+            currentValue={data?.range}
             handleAdd={(data) => setActiveTasks((prev) => [...prev, data?.id])}
             handleRemove={(data) =>
               setActiveTasks((prev) => prev.filter((el) => el !== data?.id))

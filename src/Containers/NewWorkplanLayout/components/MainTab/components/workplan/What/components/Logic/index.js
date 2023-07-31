@@ -108,14 +108,16 @@ const Logic = ({
     {
       name: "Time (Hr)",
       id: "time",
-      customMinValue: time[0],
-      customMaxValue: time[1],
+      range:time,
+      customMinValue: 0,
+      customMaxValue: 24,
     },
     {
       name: "Truck Weight(Tn)",
       id: "weight",
-      customMinValue: weight[0],
-      customMaxValue: weight[1],
+      range:weight,
+      customMinValue: 0,
+      customMaxValue: 30,
     },
   ];
   const dispatch = useDispatch();
@@ -191,6 +193,7 @@ const Logic = ({
                 onValueChange={(value) => {
                   handleValueChange(value, data?.id);
                 }}
+                currentValue={data?.range}
                 handleAdd={(data) => setActiveTasks([...activeTasks, data?.id])}
                 handleRemove={(data) =>
                   setActiveTasks((prev) => prev.filter((el) => el !== data?.id))
@@ -398,14 +401,16 @@ export const Priority = ({
     {
       name: "Above %",
       id: "abovePercentage",
-      customMinValue: abovePercentage[0],
-      customMaxValue: abovePercentage[1],
+      range: abovePercentage,
+      customMinValue: 0,
+      customMaxValue: 70,
     },
     {
       name: "Above KG/Ton",
       id: "aboveTon",
-      customMinValue: aboveTon[0],
-      customMaxValue: aboveTon[1],
+      range: aboveTon,
+      customMinValue: 0,
+      customMaxValue: 600,
     },
   ];
 
@@ -486,6 +491,7 @@ export const Priority = ({
             onValueChange={(value) => {
               handleValueChange(value, data?.id);
             }}
+            currentValue={data?.range}
             handleAdd={(data) => setActiveTasks((prev) => [...prev, data?.id])}
             handleRemove={(data) =>
               setActiveTasks((prev) => prev.filter((el) => el !== data?.id))
