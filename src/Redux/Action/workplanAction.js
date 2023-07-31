@@ -233,7 +233,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         axios3.get(`user/user_live_data/`),
         axios3.get(`user/getContainerAndVehicleGroups/`),
         axios3.get(`/workplan/rules/`),
-        djangoAxios.get(`/fleet/allVehicles/?&page=0&page_size=999999`),
+        axios3.get(`/fleet/allVehicles/?&page=0&page_size=999999`),
       ]
     );
     console.log("defaulttesting");
@@ -1054,14 +1054,22 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
     const authState = getState().authReducer;
     const {
       searchCity,
+      searchCustomer,
       page,
       searchDateFrom,
       searchDateTo,
+      searchExecutedDate,
+      searchWord,
+      searchStatus
     } = getState().workplanReducer;
 
     const finalCity =
       searchCity && searchCity.length
-        ? searchCity?.map((elem) => elem).reduce((f, s) => `${f},${s}`)
+        ? searchCity?.map((elem) => elem?.id)
+        : undefined;
+    const finalCustomer =
+      searchCustomer && searchCustomer.length
+        ? searchCustomer?.map((elem) => elem?.id)
         : undefined;
     //hide loading overlay for certain scenarios like on type search
     if (!noLoading) {
@@ -1072,7 +1080,13 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
       params: {
         page_size: 10 ?? 0,
         page: page ?? 1,
-        city: finalCity
+        city: finalCity,
+        customer: finalCustomer,
+        occurence_from: searchDateFrom,
+        occurence_to: searchDateTo,
+        last_executed_date: searchExecutedDate,
+        workplan_name: !!searchWord.length ? searchWord : undefined,
+        status: !!searchStatus.length ? searchStatus : undefined
 
       },
     });
@@ -1197,11 +1211,12 @@ export const onSelectCurrentWorkplan =
   (workplan, edit = false) =>
     async (dispatch, getState) => {
       try {
-        const { data } = await axios.get(
-          `/api/workplan/work_plan/${workplan?.id}/`
+        const { data } = await axios3.get(
+          `/workplan/work_plan/${workplan?.id}/`
 
         );
-        if (edit) {
+        console.log()
+        if (!edit) {
           dispatch(
             setWorkplanAllFilter({
               selectedWorkplan: {
@@ -1217,6 +1232,7 @@ export const onSelectCurrentWorkplan =
                 ...workplan,
                 filteredContainerList: data ?? [],
               },
+              previewMode: true
             })
           );
         }
@@ -1225,13 +1241,27 @@ export const onSelectCurrentWorkplan =
         dispatch(fetchWorkplanActualRoute());
       } catch (error) {
         console.log(error);
-        dispatch(
-          setWorkplanAllFilter({
-            selectedWorkplan: {
-              ...workplan,
-            },
-          })
-        );
+
+        if (!edit) {
+          dispatch(
+            setWorkplanAllFilter({
+              selectedWorkplan: {
+                ...workplan,
+              },
+            })
+          );
+        } else {
+          dispatch(
+            setWorkplanAllFilter({
+              editWorkplan: {
+                ...workplan,
+              },
+              previewMode: true
+
+            })
+          );
+        }
+
         dispatch(fetchWorkplanDetails());
         dispatch(fetchWorkplanActualRoute());
       }
@@ -1470,64 +1500,67 @@ export const fetchWorkplanPerformance = () => async (dispatch, getState) => {
       selectedVehicleGraph,
       selectedDate,
     } = getState().workplanReducer;
+    if (!!workplanList.length) {
 
-    dispatch(fetchWorkplanPerformanceStart());
+      dispatch(fetchWorkplanPerformanceStart());
 
-    const finalWorkplan = !!workplanList.length
-      ? workplanList.map((el) => el?.id).reduce((f, s) => `${f}','${s}`)
-      : undefined;
+      const finalWorkplan = !!workplanList.length
+        ? workplanList.map((el) => el?.id).reduce((f, s) => `${f}','${s}`)
+        : undefined;
 
-    const final_driver_ids = !!selectedDriverGraph.length
-      ? selectedDriverGraph.map((el) => el?.id).reduce((f, s) => `${f}','${s}`)
-      : undefined;
+      const final_driver_ids = !!selectedDriverGraph.length
+        ? selectedDriverGraph.map((el) => el?.id).reduce((f, s) => `${f}','${s}`)
+        : undefined;
 
-    const final_license_plate_ids = !!selectedVehicleGraph.length
-      ? selectedVehicleGraph.map((el) => el).reduce((f, s) => `${f}','${s}`)
-      : undefined;
+      const final_license_plate_ids = !!selectedVehicleGraph.length
+        ? selectedVehicleGraph.map((el) => el).reduce((f, s) => `${f}','${s}`)
+        : undefined;
 
-    try {
-      const { data } = await axios.get(
-        `/api/work_plan/graph/get_work_plan_performance`,
-        {
-          params: {
-            work_plan_ids: finalWorkplan
-              ? "'" + finalWorkplan + "'"
-              : undefined,
-            license_plate_ids: final_license_plate_ids
-              ? "'" + final_license_plate_ids + "'"
-              : undefined,
-            driver_ids: final_driver_ids
-              ? "'" + final_driver_ids + "'"
-              : undefined,
-            group_by: performanceGroupBy,
-            container_collection: performanceContainerCollection,
-          },
-        }
-      );
-      dispatch(fetchWorkplanPerformanceSuccess(data));
-    } catch (error) {
-      dispatch(fetchWorkplanPerformanceFail(error));
+      try {
+        const { data } = await axios.get(
+          `/api/work_plan/graph/get_work_plan_performance`,
+          {
+            params: {
+              work_plan_ids: finalWorkplan
+                ? "'" + finalWorkplan + "'"
+                : undefined,
+              license_plate_ids: final_license_plate_ids
+                ? "'" + final_license_plate_ids + "'"
+                : undefined,
+              driver_ids: final_driver_ids
+                ? "'" + final_driver_ids + "'"
+                : undefined,
+              group_by: performanceGroupBy,
+              container_collection: performanceContainerCollection,
+            },
+          }
+        );
+        dispatch(fetchWorkplanPerformanceSuccess(data));
+      } catch (error) {
+        dispatch(fetchWorkplanPerformanceFail(error));
+      }
+
+      try {
+        const { data: vehicledata } = await axios.get(
+          `/api/work_plan/graph/get_work_plan_vehicle`,
+          {
+            params: {
+              work_plan_ids: finalWorkplan
+                ? "'" + finalWorkplan + "'"
+                : undefined,
+              group_by: performanceGroupBy,
+              container_collection: performanceContainerCollection,
+              occurence_from: selectedDate?.dateFrom,
+              occurence_to: selectedDate?.dateTo,
+            },
+          }
+        );
+        dispatch(fetchWorkplanVehicleSuccess(vehicledata));
+      } catch (error) {
+        dispatch(fetchWorkplanPerformanceFail(error));
+      }
     }
 
-    try {
-      const { data: vehicledata } = await axios.get(
-        `/api/work_plan/graph/get_work_plan_vehicle`,
-        {
-          params: {
-            work_plan_ids: finalWorkplan
-              ? "'" + finalWorkplan + "'"
-              : undefined,
-            group_by: performanceGroupBy,
-            container_collection: performanceContainerCollection,
-            occurence_from: selectedDate?.dateFrom,
-            occurence_to: selectedDate?.dateTo,
-          },
-        }
-      );
-      dispatch(fetchWorkplanVehicleSuccess(vehicledata));
-    } catch (error) {
-      dispatch(fetchWorkplanPerformanceFail(error));
-    }
   } catch (error) {
     dispatch(fetchWorkplanPerformanceFail(error));
   }
@@ -1571,48 +1604,52 @@ export const fetchWorkplanDetails = () => async (dispatch, getState) => {
       : undefined;
 
     let res;
-    if (getWorkplanType[selectedWorkplan?.status] === "FINISHED") {
-      try {
-        const { data } = await axios.get(
-          `/api/work_plan/completed_status_details/${selectedWorkplan?.id}`,
-          {
-            params: {},
-          }
-        );
-        res = data;
-      } catch (error) {
-        console.log(error);
-        dispatch(fetchWorkplanDetailsFail(error));
-      }
-    } else if (getWorkplanType[selectedWorkplan?.status] === "IN PROGRESS") {
-      try {
-        const { data } = await axios.get(
-          `/api/work_plan/inprogress_status_details/${selectedWorkplan?.id}`,
-          {
-            params: {},
-          }
-        );
-        res = data;
-      } catch (error) {
-        console.log(error);
+    if (selectedWorkplan) {
 
-        dispatch(fetchWorkplanDetailsFail(error));
-      }
-    } else {
-      try {
-        const { data } = await axios.get(
-          `/api/work_plan/active_status_detail/${selectedWorkplan?.id}`,
-          {
-            params: {},
-          }
-        );
-        res = data;
-      } catch (error) {
-        console.log(error);
+      if (getWorkplanType[selectedWorkplan?.status] === "FINISHED") {
+        try {
+          const { data } = await axios.get(
+            `/api/work_plan/completed_status_details/${selectedWorkplan?.id}`,
+            {
+              params: {},
+            }
+          );
+          res = data;
+        } catch (error) {
+          console.log(error);
+          dispatch(fetchWorkplanDetailsFail(error));
+        }
+      } else if (getWorkplanType[selectedWorkplan?.status] === "IN PROGRESS") {
+        try {
+          const { data } = await axios.get(
+            `/api/work_plan/inprogress_status_details/${selectedWorkplan?.id}`,
+            {
+              params: {},
+            }
+          );
+          res = data;
+        } catch (error) {
+          console.log(error);
 
-        dispatch(fetchWorkplanDetailsFail(error));
+          dispatch(fetchWorkplanDetailsFail(error));
+        }
+      } else {
+        try {
+          const { data } = await axios.get(
+            `/api/work_plan/active_status_detail/${selectedWorkplan?.id}`,
+            {
+              params: {},
+            }
+          );
+          res = data;
+        } catch (error) {
+          console.log(error);
+
+          dispatch(fetchWorkplanDetailsFail(error));
+        }
       }
     }
+
 
     dispatch(fetchWorkplanDetailsSuccess(res));
   } catch (error) {

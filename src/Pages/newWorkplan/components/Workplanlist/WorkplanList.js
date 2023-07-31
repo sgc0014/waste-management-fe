@@ -102,7 +102,7 @@ const CheckboxLabel = styled((props) => {
   textTransform: "uppercase",
 }));
 
-function WorkplanList({ handleSelectWorkplan, handleChange }) {
+function WorkplanList({  handleChange }) {
   const {
     searchWorkplanList: workplanList,
     totalPage,
@@ -633,6 +633,7 @@ export const Status = ({ workplan, dispatch }) => {
             gap={"10px"}
             alignItems={"center"}
             p={'5px 10px'}
+            cursor={'pointer'}
           >
             <Box
               onClick={() => {
@@ -716,6 +717,89 @@ export const Status = ({ workplan, dispatch }) => {
               display="flex" width={'100%'} gap={'5px'} cursor='pointer' alignItems={'center'}>
               <img style={{ width: '18px', height: '12px' }} src={view} alt="view" />
               <Typography style={{ color: '#707070' }} fontSize="12px">View</Typography>
+            </Box>
+            <Box
+              onClick={() => {
+                dispatch(onSelectCurrentWorkplan(workplan))
+                dispatch(
+                  setWorkplanAllFilter({
+                    selectedCity:
+                      (workplan?.city
+                        ? workplan?.city
+                        : []) ?? [],
+                    selectedZone:
+                      (workplan?.zone
+                        ? workplan?.zone
+                        : []) ?? [],
+                    containerGroup:
+                      (workplan?.container_group_id
+                        ? workplan?.container_group_id
+
+                          .map((el) => Number(el))
+                        : []) ?? [],
+                    selectedLocation:
+                      (workplan?.location
+                        ? workplan?.location
+                        : []) ?? [],
+                    selectedContainers:
+                      (workplan?.container_id
+                        ? workplan?.container_id
+                        : []) ?? [],
+                    selectedVehicle:
+                      (workplan?.selectedVehicle
+                        ? workplan?.selectedVehicle
+                        : []) ?? [],
+                    start_date:
+                      (workplan?.start_date ? workplan?.start_date.split("T")[0] : moment().format("YYYY-MM-DD")) ??
+                      moment().format("YYYY-MM-DD"),
+                    start_time: {
+                      hours:
+                        (workplan.start_time ? workplan.start_time?.split("T")[1]?.split(":")[0] : '12') ?? "12",
+                      minutes:
+                        (workplan.start_time ? workplan.start_time?.split("T")[1]?.split(":")[1] : '00') ?? "00",
+                      type: workplan.start_time_type ?? "am",
+                    },
+                    repeat: workplan?.repeat ?? "daily",
+                    period: workplan?.period ?? 3,
+                    day_week_month: workplan?.day_week_month &&
+                      !!workplan?.day_week_month.length
+                      ? workplan?.day_week_month.map((el) => {
+                        // "'Sunday'" => 'Sunday'
+                        return el;
+                      })
+                      : [] ?? ["Sunday"],
+                    containers_quote:
+                      (workplan?.containers_quote
+                        ? Number(workplan?.containers_quote)
+                        : 0) ?? 0,
+                    name: workplan?.name,
+                    type: workplan?.type ?? "container",
+                    lifts_quote:
+                      (workplan?.lifts_quote
+                        ? Number(workplan?.lifts_quote)
+                        : 0) ?? 0,
+                    bins_quote:
+                      (workplan?.bins_quote
+                        ? Number(workplan?.bins_quote)
+                        : 0) ?? 0,
+                   
+                    driver: workplan?.driver_id ?? null,
+                    activeDriver: workplan?.driver ?? null,
+                    drivers: workplan?.drivers ?? null,
+                    vehicles:
+                      (workplan?.vehicles &&
+                        workplan?.vehicles.map((el) => el?.licence_plate)) ??
+                      null,
+                    assignedVechile: workplan?.vehicles ?? null,
+                    driversData: workplan?.drivers,
+                  
+                  })
+                );
+              }}
+
+              display="flex" width={'100%'} gap={'5px'} cursor='pointer' alignItems={'center'}>
+              <img style={{ width: '18px', height: '12px' }} src={view} alt="view" />
+              <Typography style={{ color: '#707070' }} fontSize="12px">Edit</Typography>
             </Box>
             <Box
               onClick={() => {
