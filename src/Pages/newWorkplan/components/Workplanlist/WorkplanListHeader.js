@@ -26,7 +26,7 @@ import { filterStart } from "@/Redux/Action/mapAction";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { FilterAlt } from "@mui/icons-material";
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { AdapterMoment } from "@/Components/DatePickers/AdapterMoment";
 import {
@@ -62,6 +62,7 @@ import Select from "@mui/material/Select";
 import { handleChangeSidebar } from "@/Redux/Action/uiAction";
 import { FillButton } from "@/Components/Buttons";
 import CustomMultiSelect from "@/Components/CustomMultiSelect/CustomMultiSelect";
+import { debounce } from "lodash";
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -217,14 +218,26 @@ function WorkpanListHeader({
     dispatch(fetchWorkplan());
   };
 
+  const debouncedFunction = React.useCallback(debounce(() => {
+
+    dispatch(fetchWorkplan(true));
+  }, 1000), []);
+
   const handleSearch = (value) => {
     dispatch(
       setWorkplanAllFilter({
         searchWord: value,
       })
     );
-    dispatch(fetchWorkplan(true));
+
+    debouncedFunction()
+
+
+
   };
+
+
+  const { AllCustomer } = useSelector((state) => state.userReducer);
 
   return (
     <Box p={"30px 10px 0px 10px"}>
@@ -308,7 +321,7 @@ function WorkpanListHeader({
               ></Box>
               <Typography>Advanced Search</Typography>
               <Box sx={{ margin: "1.5rem 0 1rem 0" }}>
-                <TextField
+                {/* <TextField
                   sx={{
                     maxWidth: "250px",
                     mr: "1rem",
@@ -342,7 +355,7 @@ function WorkpanListHeader({
                     ),
                     style: { height: "100%" },
                   }}
-                />
+                /> */}
               </Box>
               <Box
                 sx={{
@@ -354,21 +367,21 @@ function WorkpanListHeader({
                 }}
               >
                 <CustomMultiSelect
-                  options={cityData}
-                  displayValue="name"
+                  options={AllCustomer?.results}
+                  displayValue="customer_name"
                   placeholder="Customer"
-                  selectedValues={searchCity}
+                  selectedValues={searchCustomer}
                   onSelect={(data) => {
                     dispatch(
                       setWorkplanAllFilter({
-                        searchCity: searchCity,
+                        searchCustomer: data,
                       })
                     );
                   }}
                   onRemove={(data) => {
                     dispatch(
                       setWorkplanAllFilter({
-                        searchCity: searchCity,
+                        searchCustomer: data,
                       })
                     );
                   }}
@@ -383,14 +396,14 @@ function WorkpanListHeader({
                   onSelect={(data) => {
                     dispatch(
                       setWorkplanAllFilter({
-                        searchCity: searchCity,
+                        searchCity: data,
                       })
                     );
                   }}
                   onRemove={(data) => {
                     dispatch(
                       setWorkplanAllFilter({
-                        searchCity: searchCity,
+                        searchCity: data,
                       })
                     );
                   }}
