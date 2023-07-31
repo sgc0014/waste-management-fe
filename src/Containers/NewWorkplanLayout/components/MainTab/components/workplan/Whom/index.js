@@ -260,8 +260,7 @@ function Whom({
             flexDirection={'column'}
             justifyContent={'space-between'}
             pt={'10px'}
-            height={'53vh'}
-            overflow={'auto'}
+            height={'54vh'}
           >
             {value === 0 ? (
               <ListShow
@@ -287,7 +286,7 @@ function Whom({
               gap={'13px'}
               justifyContent={'right'}
             >
-              {value === 0 && !previewMode && (
+              {!(!!selectedVechile.length) && !previewMode && (
                 <Typography sx={{ color: '#EF0C1A' }}>
                   <span>
                     <Error color='error' />
@@ -305,7 +304,7 @@ function Whom({
                       setValue(1)
                     }}
                   >
-                    Assign Driver
+                    Assign Vehicles
                   </Button>
                 ) : (
                   <Button
@@ -313,8 +312,9 @@ function Whom({
                     variant='contained'
                     color='primary'
                     onClick={handleShow}
+                    disabled={!(!!selectedVechile.length)}
                   >
-                    Assign Vehicles
+                    Show
                   </Button>
                 )
               ) : null}
@@ -372,7 +372,7 @@ export const ListShow = ({
         display={'flex'}
         flexDirection={'column'}
         overflow={'auto'}
-        maxHeight={'270px'}
+        maxHeight={'252px'}
       >
         {data &&
           data

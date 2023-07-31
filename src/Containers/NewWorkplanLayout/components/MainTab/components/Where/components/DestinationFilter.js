@@ -293,8 +293,8 @@ function DestinationFilter({
             : (selectedCity && selectedCity.length > 0) ||
               (selectedLocation && selectedLocation.length > 0) ||
               (selectedZone && selectedZone.length > 0)
-            ? false
-            : true
+              ? false
+              : true
         }
         onClick={() => {
           if (previewMode) {
@@ -307,6 +307,13 @@ function DestinationFilter({
             );
             setExpand(false);
           } else {
+            dispatch(
+              setNewWorkplanAllFilter({
+                selectedCity: selectedCity,
+                selectedZone: selectedZone,
+                selectedLocation: selectedLocation,
+              })
+            );
             setActiveTab("when");
           }
         }}
@@ -355,8 +362,7 @@ const FavoriteSection = () => {
     return (
       favorite?.type === "filter" &&
       getValueFromQueryString(favorite.value, name) &&
-      `(${
-        getValueFromQueryString(favorite.value, name).split(":").length
+      `(${getValueFromQueryString(favorite.value, name).split(":").length
       }) ${name}`
     );
   };
@@ -500,8 +506,8 @@ const FavoriteList = ({
                   ? sucessBar
                   : successCharger
                 : favorite?.type === "dashboard"
-                ? darkBar
-                : darkCharger
+                  ? darkBar
+                  : darkCharger
             }
             sx={{
               color: checkIfSelected(favorite) ? "success.main" : "black",
@@ -545,22 +551,21 @@ const FavoriteList = ({
             color={"grey1.main"}
           >
             {favorite?.type === "filter" &&
-            getValueFromQueryString(favorite.value, "isDynamicDate") === "true"
+              getValueFromQueryString(favorite.value, "isDynamicDate") === "true"
               ? `${getValueFromQueryString(
-                  favorite.value,
-                  "selectedDateName"
-                )} `
+                favorite.value,
+                "selectedDateName"
+              )} `
               : `${formatMomentDate(
-                  favorite.value,
-                  "dateFrom",
-                  "D MMM"
-                )}-${formatMomentDate(favorite.value, "dateTo", "D MMM")}. `}
+                favorite.value,
+                "dateFrom",
+                "D MMM"
+              )}-${formatMomentDate(favorite.value, "dateTo", "D MMM")}. `}
             {favorite?.type === "filter" &&
               getValueFromQueryString(favorite.value, "selectedCity") &&
-              `(${
-                getValueFromQueryString(favorite.value, "selectedCity").split(
-                  ":"
-                ).length
+              `(${getValueFromQueryString(favorite.value, "selectedCity").split(
+                ":"
+              ).length
               }) city`}
             {returnLength(favorite, "selectedCity", "city")}
             {returnLength(favorite, "selectedVechile", "vehicle")}

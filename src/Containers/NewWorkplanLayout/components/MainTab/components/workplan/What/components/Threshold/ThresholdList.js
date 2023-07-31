@@ -62,6 +62,20 @@ const ThresholdList = ({ handleReset, setMode, setActiveTab }) => {
     dispatch(deleteWorkplanThresholdDelete(threshold))
 
   }
+
+
+
+  const handleAddThresholdToWorkplan = (data) => {
+    dispatch(setWorkplanAllFilter({
+      selectedThresholdList: [...selectedThresholdList, data?.id]
+    }))
+  }
+  const handleRemoveThresholdToWorkplan = (data) => {
+    dispatch(setWorkplanAllFilter({
+      selectedThresholdList: selectedThresholdList.filter(el => el !== data?.id)
+
+    }))
+  }
   return (
     <Box className={'test'} sx={{ position: 'relative', height: '100%' }}>
       <Box mt={'20px'}>
@@ -90,6 +104,8 @@ const ThresholdList = ({ handleReset, setMode, setActiveTab }) => {
                 handleSelectThreshold={handleSelectThreshold}
                 selectedThresholdList={selectedThresholdList}
                 handleDeleteThreshold={handleDeleteThreshold}
+                handleAddThresholdToWorkplan={handleAddThresholdToWorkplan}
+                handleRemoveThresholdToWorkplan={handleRemoveThresholdToWorkplan}
               />
             ))}
 
@@ -111,7 +127,9 @@ export const SingleThreshold = ({
   handleSelectThreshold,
   selectedThresholdList,
   key,
-  handleDeleteThreshold
+  handleDeleteThreshold,
+  handleAddThresholdToWorkplan,
+  handleRemoveThresholdToWorkplan
 }) => {
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -130,7 +148,9 @@ export const SingleThreshold = ({
   };
 
   const checkifSelected = (threshold) =>
-    selectedThresholdList.find((el) => el?.id === threshold?.id);
+    selectedThresholdList.find((el) => el === threshold?.id);
+
+
   return (
     <div key={key}>
       <Box
@@ -141,10 +161,10 @@ export const SingleThreshold = ({
         p={'16px 0'}
         borderBottom={'1px solid #E2E2E2'}
         key={threshold?.id}
-        onClick={(e) => {
-          e.stopPropagation();
-          handleSelectThreshold(threshold);
-        }}
+      // onClick={(e) => {
+      //   e.stopPropagation();
+      //   handleSelectThreshold(threshold);
+      // }}
       >
         <ClickAwayListener onClickAway={handleClose}>
           <Box display={'flex'} alignItems={'center'} gap={'5px'}>
@@ -168,13 +188,14 @@ export const SingleThreshold = ({
               width: '32px',
               height: '32px'
             }}
-            onClick={() => { }}
+            onClick={() => { handleAddThresholdToWorkplan(threshold) }}
             disabled={checkifSelected(threshold)}
           >
             <Add />
           </IconButton>
           <IconButton
-            onClick={() => { }}
+            onClick={() => { handleRemoveThresholdToWorkplan(threshold) }}
+
             sx={{
               border: '1px solid #5E5E5E',
               width: '32px',

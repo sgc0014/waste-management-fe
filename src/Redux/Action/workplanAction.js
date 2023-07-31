@@ -916,12 +916,12 @@ export const saveWorkplanSave =
 
       const workplanState = getState().workplanReducer;
       const authState = getState().authReducer;
-      const { data } = await axios3.post(`/work_plan/create`,
+      const { data } = await axios3.post(`/workplan/work_plan/`,
         {
           "name": workplanState?.workplanName,
           "city": [501],
           "dumping_city": [502],
-          "work_plan_threshold": [17],
+          "work_plan_threshold": workplanState?.selectedThresholdList,
           "managed_route": [1],
           "driver": workplanState?.selectedDriver,
           "vehicle": workplanState?.selectedVehicle,

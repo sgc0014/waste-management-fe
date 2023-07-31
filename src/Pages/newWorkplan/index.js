@@ -41,6 +41,7 @@ import { TabContext } from "../../Containers/NewWorkplanLayout";
 import { useContext } from "react";
 import { setPreviewEditStatus } from "@/Redux/Action/newWorkplanAction";
 import { saveWorkplanSave, setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
+import { toast } from "react-toastify";
 const StyledTextField = styled((props) => {
   const { ...other } = props;
   return <TextField {...other} size={"small"} />;
@@ -230,8 +231,18 @@ function Dashboard() {
     (state) => state.newWorkplanReducer
   );
 
-  const saveWorkplanStart = ()=>{
-    dispatch(saveWorkplanSave())
+  const saveWorkplanStart = () => {
+    dispatch(saveWorkplanSave(() => {
+      dispatch(
+        setWorkplanAllFilter({
+          previewMode: false,
+        })
+      );
+      toast.success(
+        'Workplan created successfully'
+      )
+    }))
+
   }
 
   return (
@@ -1107,7 +1118,7 @@ function Dashboard() {
                           backgroundColor: "#41C76D",
                           color: "white",
                         }}
-                        onClick={()=>saveWorkplanStart()}
+                        onClick={() => saveWorkplanStart()}
                       >
                         Add
                       </button>
