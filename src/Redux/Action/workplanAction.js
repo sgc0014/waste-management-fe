@@ -1063,19 +1063,11 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
       dispatch(fetchWorkplanStart());
     }
 
-    const { data } = await axios.get(`api/work_plan/work_plan_with_filter_v2`, {
+    const { data } = await axios3.get(`/workplan/work_plan/`, {
       params: {
-        city_list: finalCity ? "'" + finalCity + "'" : undefined,
-        page: page ?? 1,
-        max: 10 ?? 0,
-        cid: authState?.AuthData?.user_id,
-        name: !!searchWord.length ? searchWord : undefined,
-        status:
-          searchStatus && !!searchStatus.length && searchStatus !== "All"
-            ? searchStatus
-            : undefined,
-        occurence_from: searchDateFrom,
-        occurence_to: searchDateTo,
+        page_size: 10 ?? 0,
+        page: 1
+
       },
     });
     dispatch(fetchWorkplanSuccess(data));
