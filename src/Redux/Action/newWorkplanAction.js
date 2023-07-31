@@ -68,6 +68,7 @@ export const fetchWorkplan = () => async (dispatch, getState) => {
 
     dispatch(fetchWorkplanSuccess(data));
   } catch (error) {
+    console.log('workplan err', error)
     dispatch(fetchWorkplanFail(error));
   }
 };

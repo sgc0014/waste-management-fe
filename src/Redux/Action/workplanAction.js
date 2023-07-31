@@ -916,13 +916,19 @@ export const saveWorkplanSave =
 
       const workplanState = getState().workplanReducer;
       const authState = getState().authReducer;
+
+      const finalCityIds = workplanState?.cityData ? workplanState?.cityData.filter(el => workplanState?.selectedCity.includes(el?.name)).map(data => data?.id) : []
+      const finalZoneIds = workplanState?.zonesData ? workplanState?.zonesData.filter(el => workplanState?.selectedZone.includes(el?.name)).map(data => data?.id) : []
+      const finalLocationIds = workplanState?.locationsData ? workplanState?.locationsData.filter(el => workplanState?.selectedZone.includes(el?.name)).map(data => data?.id) : []
       const { data } = await axios3.post(`/workplan/work_plan/`,
         {
           "name": workplanState?.workplanName,
-          "city": [501],
-          "dumping_city": [502],
+          "city": finalCityIds,
+          "zone": finalZoneIds,
+          "location": finalLocationIds,
+          // "dumping_city": [502],
           "work_plan_threshold": workplanState?.selectedThresholdList,
-          "managed_route": [1],
+          // "managed_route": [1],
           "driver": workplanState?.selectedDriver,
           "vehicle": workplanState?.selectedVehicle,
           "day_week_month": [workplanState?.repeat],  // WEEK/ MONTH
@@ -999,8 +1005,8 @@ export const executeWorkplanSave =
         );
         dispatch(executeWorkplanSuccess(data));
         if (autoSelect) {
-          const { data: containerData } = await axios.get(
-            `/api/container/get_filtered_containers/${id}`
+          const { data: containerData } = await axios3.get(
+            `/api/workplan/work_plan/${id}/`
           );
 
           dispatch(selectWorkplan(id, containerData ?? []));
@@ -1048,9 +1054,6 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
     const authState = getState().authReducer;
     const {
       searchCity,
-      searchStatus,
-      searchCustomer,
-      searchWord,
       page,
       searchDateFrom,
       searchDateTo,
@@ -1058,7 +1061,7 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
 
     const finalCity =
       searchCity && searchCity.length
-        ? searchCity?.map((elem) => elem).reduce((f, s) => `${f}','${s}`)
+        ? searchCity?.map((elem) => elem).reduce((f, s) => `${f},${s}`)
         : undefined;
     //hide loading overlay for certain scenarios like on type search
     if (!noLoading) {
@@ -1068,7 +1071,8 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
     const { data } = await axios3.get(`/workplan/work_plan/`, {
       params: {
         page_size: 10 ?? 0,
-        page: 1
+        page: page ?? 1,
+        city: finalCity
 
       },
     });
@@ -1143,7 +1147,7 @@ export const onSelectWorkplan =
         const favorite = workplanList.find((el) => el?.id === id);
         if (favorite) {
           const { data } = await axios.get(
-            `/api/container/get_filtered_containers/${id}`
+            `/api/workplan/work_plan/${id}/`
           );
 
           dispatch(selectWorkplan(id, data ?? []));
@@ -1194,7 +1198,8 @@ export const onSelectCurrentWorkplan =
     async (dispatch, getState) => {
       try {
         const { data } = await axios.get(
-          `/api/container/get_filtered_containers/${workplan?.id}`
+          `/api/workplan/work_plan/${workplan?.id}/`
+
         );
         if (edit) {
           dispatch(

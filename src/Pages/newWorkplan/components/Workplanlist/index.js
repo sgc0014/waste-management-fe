@@ -4,6 +4,7 @@ import {
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import {
+  fetchWorkplan,
   onSelectCurrentWorkplan,
   setWorkplanAllFilter
 } from '../../../../Redux/Action/workplanAction'
@@ -11,7 +12,6 @@ import {
 
 
 
-import { fetchWorkplan } from '@/Redux/Action/newWorkplanAction'
 import WorkplanList from './WorkplanList'
 import WorkpanListHeader from './WorkplanListHeader'
 

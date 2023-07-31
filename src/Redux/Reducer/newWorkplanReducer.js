@@ -54,7 +54,7 @@ const newWorkplanReducer = (state = initialState, action) => {
         ...state,
         ruleList: action.payload,
       };
-   
+
 
     case SET_NEW_WORKPLAN_ALL_FILTER:
       return {
@@ -72,7 +72,7 @@ const newWorkplanReducer = (state = initialState, action) => {
       return {
         ...state,
         loading: false,
-        workplanList: action.payload,
+        workplanList: action.payload.results,
       };
     case EXPAND_STATUS:
       return {
@@ -90,8 +90,8 @@ const newWorkplanReducer = (state = initialState, action) => {
         },
       };
 
-      default:
-        return state;
+    default:
+      return state;
   }
 };
 
