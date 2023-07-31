@@ -248,16 +248,19 @@ const initialState = {
   ],
   searchPeriod: null,
   target: {
+    stateActiveTasks:[],
     collectedContainerNumber: [0, 80],
     collectedContainerPercentage: [0, 100],
     collectedWeight: [0, 30],
     workingHours: [0, 18],
   },
   limitation: {
+    stateActiveTasks:[],
     time: [0, 24],
     weight: [0, 30],
   },
   priority: {
+    stateActiveTasks:[],
     abovePercentage: [0, 70],
     aboveTon: [0, 600],
   },
