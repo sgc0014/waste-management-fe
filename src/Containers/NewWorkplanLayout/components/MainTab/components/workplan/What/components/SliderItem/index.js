@@ -8,6 +8,7 @@ import {
 } from "@mui/material";
 import React from "react";
 import CustomSlider from "../Threshold/CustomSlider";
+import { useSelector } from "react-redux";
 
 const Typography3 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -26,8 +27,10 @@ function SliderItem({
   handleAdd,
   handleRemove,
   hideMin = false,
-  hideMax = false,
+  hideMax = false,onValueChange
+  
 }) {
+
   return (
     <div>
       <Box
@@ -108,11 +111,13 @@ function SliderItem({
             }}
           >
             <CustomSlider
+              currentValue={["min_target_value", "max_target_value"]}
               width={"280px"}
               customMinValue={customMinValue}
               customMaxValue={customMaxValue}
               hideMin={hideMin}
               hideMax={hideMax}
+              onValueChange={onValueChange}
             />
           </Grid>
         </Grid>
