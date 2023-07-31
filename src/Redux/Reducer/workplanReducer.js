@@ -139,7 +139,7 @@ const initialState = {
     minutes: "00",
     type: "am",
   },
-  repeat: "daily",
+  repeat: "DAY",
   period: 3,
   day_week_month: ["Sunday"],
   containers_quote: 0,
@@ -311,6 +311,9 @@ const initialState = {
   //   type: 'new'
   // },
   selectedRuleList: [],
+  selectedDriver: [],
+  vehicleListing: [],
+  workplanName: ''
 };
 
 const workplanReducer = (state = initialState, action) => {

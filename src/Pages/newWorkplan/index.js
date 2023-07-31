@@ -40,7 +40,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import { TabContext } from "../../Containers/NewWorkplanLayout";
 import { useContext } from "react";
 import { setPreviewEditStatus } from "@/Redux/Action/newWorkplanAction";
-import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
+import { saveWorkplanSave, setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 const StyledTextField = styled((props) => {
   const { ...other } = props;
   return <TextField {...other} size={"small"} />;
@@ -157,7 +157,6 @@ function Dashboard() {
   const [open, setOpen] = React.useState(false);
   const [enable, setEnable] = React.useState(false);
   const [expand, setExpand] = React.useState(null);
-  const [workplanName, setWorkplanName] = React.useState("");
   const dispatch = useDispatch();
 
   const handleClickOpen = () => {
@@ -174,7 +173,7 @@ function Dashboard() {
     selectedWorkplan,
     isCompareMode,
     previewMode,
-
+    workplanName,
     thresholdTab,
   } = useSelector((state) => state.workplanReducer);
 
@@ -230,6 +229,10 @@ function Dashboard() {
   const { selectedZone, selectedCity, selectedLocation } = useSelector(
     (state) => state.newWorkplanReducer
   );
+
+  const saveWorkplanStart = ()=>{
+    dispatch(saveWorkplanSave())
+  }
 
   return (
     <div>
@@ -1089,7 +1092,11 @@ function Dashboard() {
                       <StyledTextField
                         placeholder="Workplan"
                         value={workplanName}
-                        onChange={(e) => setWorkplanName(e.target.value)}
+                        onChange={(e) => {
+                          dispatch(setWorkplanAllFilter({
+                            workplanName: e.target.value
+                          }))
+                        }}
                         sx={{ flex: "1" }}
                       ></StyledTextField>
                       <button
@@ -1100,6 +1107,7 @@ function Dashboard() {
                           backgroundColor: "#41C76D",
                           color: "white",
                         }}
+                        onClick={()=>saveWorkplanStart()}
                       >
                         Add
                       </button>

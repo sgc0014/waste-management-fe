@@ -90,6 +90,7 @@ import {
 } from "./types";
 
 import axios from "../../axiosConfig1";
+import djangoAxios from "../../axiosConfig";
 import axios3 from "../../axiosConfig3";
 import { toast } from "react-toastify";
 import moment from "moment";
@@ -227,11 +228,12 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   console.log("defaulttesting");
 
   try {
-    const [userFilterData, groupResponse, ruleListResponse] = await Promise.all(
+    const [userFilterData, groupResponse, ruleListResponse, vehicleListResponse] = await Promise.all(
       [
         axios3.get(`user/user_live_data/`),
         axios3.get(`user/getContainerAndVehicleGroups/`),
         axios3.get(`/workplan/rules/`),
+        djangoAxios.get(`/fleet/allVehicles/?&page=0&page_size=999999`),
       ]
     );
     console.log("defaulttesting");
@@ -257,17 +259,22 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       containers = [],
       dumpingStations = [],
       containerGroupOptions = [],
-      ruleList = [];
+      ruleList = [],
+      vehicleListing = [];
 
     if (groupResponse?.data) {
       containerGroupOptions = groupResponse?.data?.container_groups.map(
         (elem) => ({ name: elem?.name, value: elem?.id })
       );
     }
-    console.log("testing");
+    console.log("vehicleListResponse", vehicleListResponse);
 
     if (ruleListResponse?.data) {
       ruleList = ruleListResponse?.data;
+    }
+
+    if (vehicleListResponse?.data?.results) {
+      vehicleListing = vehicleListResponse?.data?.results
     }
 
     console.log("rrulelist", ruleList);
@@ -315,6 +322,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         destinations: _.uniq(city_list),
         zones: zone_list,
         vechiles: vechiles,
+        vehicleListing: vehicleListing,
         ruleList,
         cityData: userFilterData?.data?.city_output,
         locations,
@@ -678,223 +686,279 @@ export const assignWorkplanFail = (value) => {
     type: ASSIGN_WORKPLAN_FAIL,
   };
 };
+// export const saveWorkplanSave =
+//   (preSelectedWorkplan, cb) => async (dispatch, getState) => {
+//     try {
+//       dispatch(saveWorkplanStart());
+
+//       const workplanState = getState().workplanReducer;
+//       const authState = getState().authReducer;
+
+//       const getUniqIdFromContainer = (array = []) => {
+//         return workplanState?.containersData
+//           .filter((el) => array.includes(el?.container_id))
+//           .map((data) => {
+//             return data?.id;
+//           });
+//       };
+//       const finalWorkplan = !!workplanState?.selectedContainers.length
+//         ? workplanState?.selectedContainers.reduce((f, s) => `${f},${s}`)
+//         : undefined;
+
+//       const finalSensorId = !!workplanState?.selectedContainers.length
+//         ? getUniqIdFromContainer(workplanState?.selectedContainers).reduce(
+//           (f, s) => `${f},${s}`
+//         )
+//         : undefined;
+
+//       const finalZone = !!workplanState?.selectedZone.length
+//         ? workplanState?.selectedZone.reduce((f, s) => `${f},${s}`)
+//         : undefined;
+
+//       const finalContainerGroup = !!workplanState?.containerGroup.length
+//         ? workplanState?.containerGroup.reduce((f, s) => `${f},${s}`)
+//         : undefined;
+
+//       const finalCity = !!workplanState?.selectedCity.length
+//         ? workplanState?.selectedCity.reduce((f, s) => `${f},${s}`)
+//         : undefined;
+//       const finalDumping = !!workplanState?.selectedDumpingStation.length
+//         ? workplanState?.selectedDumpingStation.reduce((f, s) => `${f},${s}`)
+//         : undefined;
+//       const finalLocation = !!workplanState?.selectedLocation.length
+//         ? workplanState?.selectedLocation.reduce((f, s) => `${f},${s}`)
+//         : undefined;
+//       const finalVehicle = !!workplanState?.selectedVechile.length
+//         ? workplanState?.selectedVechile.reduce((f, s) => `${f},${s}`)
+//         : undefined;
+
+//       const finalAlarm = !!workplanState?.container_alarm.length
+//         ? workplanState?.container_alarm.reduce((f, s) => `${f}','${s}`)
+//         : undefined;
+//       console.log(
+//         "workplanState?.day_week_month",
+//         workplanState?.day_week_month
+//       );
+//       const finalDay =
+//         workplanState?.day_week_month &&
+//           !isEmpty(workplanState?.day_week_month) &&
+//           !!workplanState?.day_week_month.length
+//           ? workplanState?.day_week_month
+//           : undefined;
+
+//       if (workplanState?.selectedContainers.length === 0) {
+//         toast.error("Atleast one container must be selected.");
+//         dispatch(saveWorkplanFail("Atleast one container must be selected."));
+
+//         return;
+//       }
+//       if (workplanState?.container_alarm.length === 0) {
+//         toast.error("Atleast one collection cause must be selected.");
+//         dispatch(
+//           saveWorkplanFail("Atleast one collection cause must be selected.")
+//         );
+
+//         return;
+//       }
+//       const selected = !isEmpty(preSelectedWorkplan)
+//         ? preSelectedWorkplan
+//         : !isEmpty(workplanState?.selectedWorkplan)
+//           ? workplanState?.selectedWorkplan
+//           : null;
+//       console.log(
+//         "time ===>",
+//         moment.utc(
+//           `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`
+//         ),
+//         moment().format("YYYY")
+//       );
+//       if (isEmpty(selected)) {
+//         const { data } = await axios.post(`/api/work_plan/create`, {
+//           is_customer_admin: authState?.AuthData?.is_customer_admin,
+//           is_customer_user_administrator:
+//             authState?.AuthData?.is_customer_administrator_user,
+//           is_customer: authState?.AuthData?.is_customer,
+//           user_id: authState?.AuthData?.user_id ?? undefined,
+//           container_id: finalWorkplan ? finalWorkplan : undefined,
+//           container_unique_id: finalSensorId ? finalSensorId : undefined,
+//           zone_list: finalZone ? finalZone : "",
+//           city_list: finalCity ? finalCity : "",
+//           dumping_list: finalDumping ? finalDumping : "",
+//           vehicle_list: finalVehicle ? finalVehicle : "",
+//           location_list: finalLocation ? finalLocation : "",
+//           start_date:
+//             workplanState?.start_date +
+//             " " +
+//             `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+//           start_time:
+//             workplanState?.start_date +
+//             " " +
+//             `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+//           start_time_type: `${workplanState?.start_time?.type}`,
+//           repeat: workplanState?.repeat,
+//           period: workplanState?.period,
+//           day_week_month: finalDay ? finalDay : null,
+//           containers_quote: workplanState?.containers_quote,
+//           name:
+//             workplanState?.name ??
+//             "Workplan " + workplanState?.workplanList.length,
+//           type: workplanState?.type ?? "truck",
+//           container_alarm: finalAlarm.length
+//             ? "'" + finalAlarm + "'"
+//             : "'FULL_ALARM",
+//           bestRoute: workplanState.bestRoute ?? false,
+//           custom_full_alarm:
+//             (workplanState.container_alarm.includes("FULL_ALARM") &&
+//               workplanState?.custom_full_alarm) > 0
+//               ? String(workplanState?.custom_full_alarm)
+//               : "",
+//           is_container_group:
+//             workplanState?.type === "containerGroup" ? true : false,
+//           container_group_id:
+//             workplanState?.type === "containerGroup" ? finalContainerGroup : "",
+//         });
+//         dispatch(saveWorkplanSuccess(data));
+//         dispatch(onSelectWorkplan(data?.id, "save"));
+
+//         dispatch(
+//           setWorkplanAllFilter({
+//             showWorkplanRoute: true,
+//           })
+//         );
+//         if (cb) {
+//           cb({
+//             ...data,
+//             finalDrivers: workplanState?.drivers,
+//             finalVehicle: workplanState?.assignedVechile,
+//           });
+//         }
+//       } else {
+//         const final_disposal_city = !!workplanState?.disposal_city.length
+//           ? workplanState?.disposal_city.reduce((f, s) => `${f},${s}`)
+//           : undefined;
+//         const final_disposal_zone = !!workplanState?.disposal_zone.length
+//           ? workplanState?.disposal_zone.reduce((f, s) => `${f},${s}`)
+//           : undefined;
+//         const final_disposal_vehicle = !!workplanState?.disposal_vehicle.length
+//           ? workplanState?.disposal_vehicle.reduce((f, s) => `${f},${s}`)
+//           : undefined;
+//         const { data } = await axios.put(`/api/work_plan/${selected?.id}`, {
+//           user_id: authState?.AuthData?.user_id ?? undefined,
+//           container_id: finalWorkplan ? finalWorkplan : undefined,
+//           sensor_id: finalSensorId ? finalSensorId : undefined,
+//           vehicle_list: finalVehicle ? finalVehicle : "",
+//           zone_list: finalZone ? finalZone : "all",
+//           city_list: finalCity ? finalCity : "all",
+//           dumping_list: finalDumping ? finalDumping : "",
+//           location_list: finalLocation ? finalLocation : "",
+//           start_date:
+//             workplanState?.start_date +
+//             " " +
+//             `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+//           start_time:
+//             workplanState?.start_date +
+//             " " +
+//             `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+//           start_time_type: `${workplanState?.start_time?.type}`,
+//           repeat: workplanState?.repeat,
+//           period: workplanState?.period,
+//           day_week_month: finalDay ? finalDay : null,
+
+//           containers_quote: workplanState?.containers_quote,
+//           name:
+//             workplanState?.name ??
+//             "Workplan " + workplanState?.workplanList.length,
+//           type: workplanState?.type ?? "truck",
+//           lifts_quote: workplanState?.lifts_quote ?? 20,
+//           bins_quote: workplanState?.bins_quote ?? 25,
+//           disposal_city: final_disposal_city ? final_disposal_city : undefined,
+//           disposal_vehicle: final_disposal_vehicle
+//             ? final_disposal_vehicle
+//             : undefined,
+//           disposal_zone: final_disposal_zone ? final_disposal_zone : undefined,
+//           driver: Number(workplanState?.driver) ?? "driver_001",
+//           container_alarm: finalAlarm.length
+//             ? "'" + finalAlarm + "'"
+//             : "'FULL_ALARM",
+//           bestRoute: workplanState.bestRoute ?? false,
+//           custom_full_alarm:
+//             (workplanState.container_alarm.includes("FULL_ALARM") &&
+//               workplanState?.custom_full_alarm) > 0
+//               ? String(workplanState?.custom_full_alarm)
+//               : "",
+//           container_group_id:
+//             workplanState?.type === "containerGroup" ? finalContainerGroup : "",
+//           is_container_group:
+//             workplanState?.type === "containerGroup" ? true : false,
+//         });
+//         dispatch(saveWorkplanSuccess({ ...data, edit: true }));
+//         console.log("preSelectedWorkplan", preSelectedWorkplan);
+//         //update workplan list in mapReducer
+//         if (preSelectedWorkplan) {
+//           dispatch(updateWorkplanListStart({ ...data, edit: true }));
+//         }
+//         if (!preSelectedWorkplan) {
+//           dispatch(onSelectWorkplan(data?.id, "edit", data));
+//         }
+//         if (cb) {
+//           cb(data);
+//         }
+//       }
+//     } catch (error) {
+//       console.log("workplan save error", error);
+//       dispatch(saveWorkplanFail(error));
+//     }
+//   };
 export const saveWorkplanSave =
-  (preSelectedWorkplan, cb) => async (dispatch, getState) => {
+  (cb) => async (dispatch, getState) => {
     try {
       dispatch(saveWorkplanStart());
 
       const workplanState = getState().workplanReducer;
       const authState = getState().authReducer;
-
-      const getUniqIdFromContainer = (array = []) => {
-        return workplanState?.containersData
-          .filter((el) => array.includes(el?.container_id))
-          .map((data) => {
-            return data?.id;
-          });
-      };
-      const finalWorkplan = !!workplanState?.selectedContainers.length
-        ? workplanState?.selectedContainers.reduce((f, s) => `${f},${s}`)
-        : undefined;
-
-      const finalSensorId = !!workplanState?.selectedContainers.length
-        ? getUniqIdFromContainer(workplanState?.selectedContainers).reduce(
-          (f, s) => `${f},${s}`
-        )
-        : undefined;
-
-      const finalZone = !!workplanState?.selectedZone.length
-        ? workplanState?.selectedZone.reduce((f, s) => `${f},${s}`)
-        : undefined;
-
-      const finalContainerGroup = !!workplanState?.containerGroup.length
-        ? workplanState?.containerGroup.reduce((f, s) => `${f},${s}`)
-        : undefined;
-
-      const finalCity = !!workplanState?.selectedCity.length
-        ? workplanState?.selectedCity.reduce((f, s) => `${f},${s}`)
-        : undefined;
-      const finalDumping = !!workplanState?.selectedDumpingStation.length
-        ? workplanState?.selectedDumpingStation.reduce((f, s) => `${f},${s}`)
-        : undefined;
-      const finalLocation = !!workplanState?.selectedLocation.length
-        ? workplanState?.selectedLocation.reduce((f, s) => `${f},${s}`)
-        : undefined;
-      const finalVehicle = !!workplanState?.selectedVechile.length
-        ? workplanState?.selectedVechile.reduce((f, s) => `${f},${s}`)
-        : undefined;
-
-      const finalAlarm = !!workplanState?.container_alarm.length
-        ? workplanState?.container_alarm.reduce((f, s) => `${f}','${s}`)
-        : undefined;
-      console.log(
-        "workplanState?.day_week_month",
-        workplanState?.day_week_month
-      );
-      const finalDay =
-        workplanState?.day_week_month &&
-          !isEmpty(workplanState?.day_week_month) &&
-          !!workplanState?.day_week_month.length
-          ? workplanState?.day_week_month
-          : undefined;
-
-      if (workplanState?.selectedContainers.length === 0) {
-        toast.error("Atleast one container must be selected.");
-        dispatch(saveWorkplanFail("Atleast one container must be selected."));
-
-        return;
-      }
-      if (workplanState?.container_alarm.length === 0) {
-        toast.error("Atleast one collection cause must be selected.");
-        dispatch(
-          saveWorkplanFail("Atleast one collection cause must be selected.")
-        );
-
-        return;
-      }
-      const selected = !isEmpty(preSelectedWorkplan)
-        ? preSelectedWorkplan
-        : !isEmpty(workplanState?.selectedWorkplan)
-          ? workplanState?.selectedWorkplan
-          : null;
-      console.log(
-        "time ===>",
-        moment.utc(
-          `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`
-        ),
-        moment().format("YYYY")
-      );
-      if (isEmpty(selected)) {
-        const { data } = await axios.post(`/api/work_plan/create`, {
-          is_customer_admin: authState?.AuthData?.is_customer_admin,
-          is_customer_user_administrator:
-            authState?.AuthData?.is_customer_administrator_user,
-          is_customer: authState?.AuthData?.is_customer,
-          user_id: authState?.AuthData?.user_id ?? undefined,
-          container_id: finalWorkplan ? finalWorkplan : undefined,
-          container_unique_id: finalSensorId ? finalSensorId : undefined,
-          zone_list: finalZone ? finalZone : "",
-          city_list: finalCity ? finalCity : "",
-          dumping_list: finalDumping ? finalDumping : "",
-          vehicle_list: finalVehicle ? finalVehicle : "",
-          location_list: finalLocation ? finalLocation : "",
-          start_date:
-            workplanState?.start_date +
+      const { data } = await axios3.post(`/work_plan/create`,
+        {
+          "name": workplanState?.workplanName,
+          "city": [501],
+          "dumping_city": [502],
+          "work_plan_threshold": [17],
+          "managed_route": [1],
+          "driver": workplanState?.selectedDriver,
+          "vehicle": workplanState?.selectedVehicle,
+          "day_week_month": [workplanState?.repeat],  // WEEK/ MONTH
+          "repeat": workplanState?.period,
+          "schedule_time": workplanState?.start_date +
             " " +
             `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
-          start_time:
-            workplanState?.start_date +
-            " " +
-            `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
-          start_time_type: `${workplanState?.start_time?.type}`,
-          repeat: workplanState?.repeat,
-          period: workplanState?.period,
-          day_week_month: finalDay ? finalDay : null,
-          containers_quote: workplanState?.containers_quote,
-          name:
-            workplanState?.name ??
-            "Workplan " + workplanState?.workplanList.length,
-          type: workplanState?.type ?? "truck",
-          container_alarm: finalAlarm.length
-            ? "'" + finalAlarm + "'"
-            : "'FULL_ALARM",
-          bestRoute: workplanState.bestRoute ?? false,
-          custom_full_alarm:
-            (workplanState.container_alarm.includes("FULL_ALARM") &&
-              workplanState?.custom_full_alarm) > 0
-              ? String(workplanState?.custom_full_alarm)
-              : "",
-          is_container_group:
-            workplanState?.type === "containerGroup" ? true : false,
-          container_group_id:
-            workplanState?.type === "containerGroup" ? finalContainerGroup : "",
+          "min_collected_container": 12,
+          "max_collected_container": 21,
+          "min_collected_container_weight": 12,
+          "max_collected_container_weight": 21,
+          "min_working_hour": 2,
+          "max_working_hour": 5,
+          "fastest_route": workplanState?.bestRoute, //false
+          "limitation": {  // if selected
+            "min_time": "2:00",
+            "max_time": "3:00",
+            "min_truck_weight": "200",
+            "max_truck_weight": "500"
+          },
+          "priority": { // if selected 
+            "full_priority": "HIGH_PRIORITY", //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
+            "must_priority": "MODERATE_PRIORITY", //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
+            "offline_priority": "LOW_PRIORITY", //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
+            "last_priority": "MEDIUM_PRIORITY", //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
+            "min_container_fullness": 20,
+            "max_container_fullness": 50,
+            "min_container_weight": 20,
+            "max_container_weight": 30,
+            "weight_unit": "kg"
+          }
+
         });
-        dispatch(saveWorkplanSuccess(data));
-        dispatch(onSelectWorkplan(data?.id, "save"));
-
-        dispatch(
-          setWorkplanAllFilter({
-            showWorkplanRoute: true,
-          })
-        );
-        if (cb) {
-          cb({
-            ...data,
-            finalDrivers: workplanState?.drivers,
-            finalVehicle: workplanState?.assignedVechile,
-          });
-        }
-      } else {
-        const final_disposal_city = !!workplanState?.disposal_city.length
-          ? workplanState?.disposal_city.reduce((f, s) => `${f},${s}`)
-          : undefined;
-        const final_disposal_zone = !!workplanState?.disposal_zone.length
-          ? workplanState?.disposal_zone.reduce((f, s) => `${f},${s}`)
-          : undefined;
-        const final_disposal_vehicle = !!workplanState?.disposal_vehicle.length
-          ? workplanState?.disposal_vehicle.reduce((f, s) => `${f},${s}`)
-          : undefined;
-        const { data } = await axios.put(`/api/work_plan/${selected?.id}`, {
-          user_id: authState?.AuthData?.user_id ?? undefined,
-          container_id: finalWorkplan ? finalWorkplan : undefined,
-          sensor_id: finalSensorId ? finalSensorId : undefined,
-          vehicle_list: finalVehicle ? finalVehicle : "",
-          zone_list: finalZone ? finalZone : "all",
-          city_list: finalCity ? finalCity : "all",
-          dumping_list: finalDumping ? finalDumping : "",
-          location_list: finalLocation ? finalLocation : "",
-          start_date:
-            workplanState?.start_date +
-            " " +
-            `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
-          start_time:
-            workplanState?.start_date +
-            " " +
-            `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
-          start_time_type: `${workplanState?.start_time?.type}`,
-          repeat: workplanState?.repeat,
-          period: workplanState?.period,
-          day_week_month: finalDay ? finalDay : null,
-
-          containers_quote: workplanState?.containers_quote,
-          name:
-            workplanState?.name ??
-            "Workplan " + workplanState?.workplanList.length,
-          type: workplanState?.type ?? "truck",
-          lifts_quote: workplanState?.lifts_quote ?? 20,
-          bins_quote: workplanState?.bins_quote ?? 25,
-          disposal_city: final_disposal_city ? final_disposal_city : undefined,
-          disposal_vehicle: final_disposal_vehicle
-            ? final_disposal_vehicle
-            : undefined,
-          disposal_zone: final_disposal_zone ? final_disposal_zone : undefined,
-          driver: Number(workplanState?.driver) ?? "driver_001",
-          container_alarm: finalAlarm.length
-            ? "'" + finalAlarm + "'"
-            : "'FULL_ALARM",
-          bestRoute: workplanState.bestRoute ?? false,
-          custom_full_alarm:
-            (workplanState.container_alarm.includes("FULL_ALARM") &&
-              workplanState?.custom_full_alarm) > 0
-              ? String(workplanState?.custom_full_alarm)
-              : "",
-          container_group_id:
-            workplanState?.type === "containerGroup" ? finalContainerGroup : "",
-          is_container_group:
-            workplanState?.type === "containerGroup" ? true : false,
-        });
-        dispatch(saveWorkplanSuccess({ ...data, edit: true }));
-        console.log("preSelectedWorkplan", preSelectedWorkplan);
-        //update workplan list in mapreducer
-        if (preSelectedWorkplan) {
-          dispatch(updateWorkplanListStart({ ...data, edit: true }));
-        }
-        if (!preSelectedWorkplan) {
-          dispatch(onSelectWorkplan(data?.id, "edit", data));
-        }
-        if (cb) {
-          cb(data);
-        }
+      dispatch(saveWorkplanSuccess(data));
+      if (cb) {
+        cb()
       }
     } catch (error) {
       console.log("workplan save error", error);
