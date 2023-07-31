@@ -1065,11 +1065,11 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
 
     const finalCity =
       searchCity && searchCity.length
-        ? searchCity?.map((elem) => elem?.id)
+        ? searchCity?.map((elem) => elem?.id).join(',')
         : undefined;
     const finalCustomer =
       searchCustomer && searchCustomer.length
-        ? searchCustomer?.map((elem) => elem?.id)
+        ? searchCustomer?.map((elem) => elem?.id).join(',')
         : undefined;
     //hide loading overlay for certain scenarios like on type search
     if (!noLoading) {
