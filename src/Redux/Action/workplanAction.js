@@ -930,12 +930,14 @@ export const saveWorkplanSave =
           "schedule_time": workplanState?.start_date +
             " " +
             `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
-          "min_collected_container": 12,
-          "max_collected_container": 21,
-          "min_collected_container_weight": 12,
-          "max_collected_container_weight": 21,
-          "min_working_hour": 2,
-          "max_working_hour": 5,
+          "min_collected_container": workplanState?.target?.collectedContainerNumber[0],
+          "max_collected_container": workplanState?.target?.collectedContainerNumber[1],
+          "min_collected_container_percentage": workplanState?.target?.collectedContainerPercentage[0],
+          "max_collected_container_percentage": workplanState?.target?.collectedContainerPercentage[1],
+          "min_collected_container_weight": workplanState?.target?.collectedWeight[0],
+          "max_collected_container_weight": workplanState?.target?.collectedWeight[1],
+          "min_working_hour": workplanState?.target?.workingHours[0],
+          "max_working_hour": workplanState?.target?.workingHours[1],
           "fastest_route": workplanState?.bestRoute, //false
           "limitation": {  // if selected
             "min_time": "2:00",
