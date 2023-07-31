@@ -1917,3 +1917,39 @@ export const deleteWorkplanRuleFailure = (value) => {
 };
 
 
+export const deleteWorkplanThresholdDelete =
+  (rule, cb) => async (dispatch, getState) => {
+    const { thresholdList } = getState().workplanReducer;
+    try {
+      dispatch(deleteWorkplanThresholdStart());
+      const response = await axios3.delete(`workplan/threshold/${rule?.id}/`);
+      if (response && response.status === 204) {
+        const filteredRules = thresholdList?.filter((each) => each?.id !== rule?.id);
+
+        dispatch(deleteWorkplanThresholdSuccess(filteredRules));
+      }
+    } catch (error) {
+      console.log(error);
+      dispatch(deleteWorkplanThresholdFailure());
+    }
+  };
+
+export const deleteWorkplanThresholdStart = (value) => {
+  return {
+    type: DELETE_WORKPLAN_THRESHOLD_START,
+    payload: value,
+  };
+};
+export const deleteWorkplanThresholdSuccess = (value) => {
+  return {
+    type: DELETE_WORKPLAN_THRESHOLD_SUCCESS,
+    payload: value,
+  };
+};
+
+export const deleteWorkplanThresholdFailure = (value) => {
+  return {
+    type: DELETE_WORKPLAN_THRESHOLD_FAIL,
+    payload: value,
+  };
+};
