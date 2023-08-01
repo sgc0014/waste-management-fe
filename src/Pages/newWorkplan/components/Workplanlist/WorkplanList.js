@@ -534,8 +534,8 @@ export const Status = ({ workplan, dispatch }) => {
 
   const [openExecute, setOpenExecute] = useState(false);
 
-  const handleClickOpenExecute = (id) => {
-    setOpenDelete(id);
+  const handleClickOpenExecute = (workplan) => {
+    setOpenExecute(workplan);
   };
 
   const handleCloseExecuteModal = (value) => {
@@ -552,8 +552,8 @@ export const Status = ({ workplan, dispatch }) => {
 
   const [openDelete, setOpenDelete] = useState(false);
 
-  const handleClickOpenDelete = (id) => {
-    setOpenDelete(id);
+  const handleClickOpenDelete = (workplan) => {
+    setOpenDelete(workplan);
   };
 
   const handleCloseDeleteModal = (value) => {
@@ -577,6 +577,7 @@ export const Status = ({ workplan, dispatch }) => {
           onConfirm={handleConfirmExecute}
           title={"Are you sure you want to execute the workplan?"}
         />
+        {console.log('openDelete', openDelete)}
         <CustomDialog
           onClose={handleCloseDeleteModal}
           open={openDelete}
@@ -640,6 +641,7 @@ export const Status = ({ workplan, dispatch }) => {
                 dispatch(onSelectCurrentWorkplan(workplan))
                 dispatch(
                   setWorkplanAllFilter({
+                    workplanName: workplan?.name,
                     selectedCity:
                       (workplan?.city
                         ? workplan?.city
@@ -723,9 +725,10 @@ export const Status = ({ workplan, dispatch }) => {
               sx={{ cursor: 'pointer' }}
 
               onClick={() => {
-                dispatch(onSelectCurrentWorkplan(workplan))
+                dispatch(onSelectCurrentWorkplan(workplan, true))
                 dispatch(
                   setWorkplanAllFilter({
+                    workplanName: workplan?.name,
                     previewMode: true,
                     selectedCity:
                       (workplan?.city
@@ -806,16 +809,21 @@ export const Status = ({ workplan, dispatch }) => {
               <Typography style={{ color: '#707070' }} fontSize="12px">Edit</Typography>
             </Box>
             <Box
+              sx={{ cursor: 'pointer' }}
+
               onClick={() => {
-                handleClickOpenExecute()
+                handleClickOpenExecute(workplan)
               }}
               display="flex" width={'100%'} gap={'5px'} cursor='pointer' alignItems={'center'}>
               <img style={{ width: '18px', height: '12px' }} src={exec} alt="view" />
               <Typography style={{ color: '#707070' }} fontSize="12px">Execute</Typography>
             </Box>
             <Box
+              sx={{ cursor: 'pointer' }}
+
               onClick={() => {
-                handleClickOpenDelete()
+                console.log('12134')
+                handleClickOpenDelete(workplan)
 
               }}
               display="flex" width={'100%'} gap={'5px'} cursor='pointer' alignItems={'center'}>
