@@ -1249,6 +1249,8 @@ function Dashboard() {
                   currentFilterStateData={selectedVechile}
                   average={unPlannedSource?.average}
                   current={unPlannedSource?.current}
+                  filterType={'unplanned'}
+
                 />
               </Grid>
               <Grid item xs={6} md={2}>
