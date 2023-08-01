@@ -611,28 +611,28 @@ export function EnhancedTableToolbar(props) {
           <Tab label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 0} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Summary City")}</Typography>
+              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Summary collection")}</Typography>
             </Box>
 
           } />
           <Tab label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 1} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Summary Workplan")}</Typography>
+              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Detailed Collection")}</Typography>
             </Box>
 
           } />
           <Tab label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 2} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Main Reports")}</Typography>
+              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Containers Summary Status")}</Typography>
             </Box>
 
           } />
           <Tab label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 3} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Detailed Reports")}</Typography>
+              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Containers Detailed Status")}</Typography>
             </Box>
           } />
         </Tabs>

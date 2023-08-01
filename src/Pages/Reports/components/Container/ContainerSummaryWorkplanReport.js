@@ -44,129 +44,153 @@ function SummaryWorkplanReport({
 
   const [headCells, setHeadCells] = React.useState([
     {
-      id: 'LICENCE_PLATE',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('LICENCE_PLATE'),
-      visible: true,
-      sortKey: 'LICENCE_PLATE'
-    },
-    {
-      id: 'DRIVER_NAME',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('DRIVER_NAME'),
-      visible: true,
-      sortKey: 'DRIVER_NAME'
-    },
-    {
-      id: 'DRIVER_ID',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('DRIVER_ID'),
-      visible: true,
-      sortKey: 'DRIVER_ID'
-    },
-    {
-      id: 'CITY',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('CITY'),
-      visible: true,
-      sortKey: 'CITY'
+    id: 'CITY',
+    numeric: true,
+    disablePadding: false,
+    sortable: true,
+    label: translate('CITY'),
+    visible: true,
+    sortKey: 'CITY'
 
-    },
-    {
-      id: 'ZONE',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('ZONE'),
-      visible: true,
-      sortKey: 'ZONE'
-    },
-    {
-      id: 'CREATED_AT_DATE',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('CREATED_AT_DATE'),
-      visible: true,
-      sortKey: 'CREATED_AT_DATE'
+  },
+  {
+    id: 'ZONE',
+    numeric: true,
+    disablePadding: false,
+    sortable: true,
+    label: translate('ZONE'),
+    visible: true,
+    sortKey: 'ZONE'
+  },
+  {
+    id: 'LICENCE_PLATE',
+    numeric: false,
+    disablePadding: true,
+    sortable: true,
+    label: translate('VECHILE'),
+    visible: true,
+    sortKey: 'LICENCE_PLATE'
+  },
+  {
+    id: 'DRIVER_NAME',
+    numeric: true,
+    disablePadding: false,
+    sortable: true,
+    label: translate('DRIVER_NAME'),
+    visible: true,
+    sortKey: 'DRIVER_NAME'
+  },
+  {
+    id: 'WORKPLAN_NAME',
+    numeric: true,
+    disablePadding: false,
+    sortable: true,
+    label: translate('WORKPLAN_NAME'),
+    visible: true,
+    sortKey: 'WORKPLAN_NAME'
+  },
+ 
 
-
-    },
-    {
-      id: 'DAY',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('DAY'),
-      visible: true,
-      sortKey: 'DAY'
+  {
+    id: 'CREATED_AT_DATE',
+    numeric: false,
+    disablePadding: true,
+    sortable: true,
+    label: translate('DATE'),
+    visible: true,
+    sortKey: 'CREATED_AT_DATE'
 
 
-    },
-
-    {
-      id: 'TOTAL_CONTAINER_IN_A_ROUTE',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('TOTAL_CONTAINER_IN_A_ROUTE'),
-      visible: true,
-      sortKey: 'TOTAL_CONTAINER_IN_A_ROUTE'
-
-
-    },
-    {
-      id: 'TOTAL_NOT_COLLECTED',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('TOTAL_NOT_COLLECTED'),
-      visible: true,
-      sortKey: 'TOTAL_NOT_COLLECTED'
+  },
+  {
+    id: 'DAY',
+    numeric: false,
+    disablePadding: true,
+    sortable: true,
+    label: translate('DAY'),
+    visible: true,
+    sortKey: 'DAY'
 
 
-    },
-    {
-      id: 'TOTAL_COLLECTED',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('TOTAL_COLLECTED'),
-      visible: true,
-      sortKey: 'TOTAL_COLLECTED'
+  },
+
+  {
+    id: 'TOTAL_WORKPLAN_CONTAINERS',
+    numeric: true,
+    disablePadding: false,
+    sortable: true,
+    label: translate('TOTAL_WORKPLAN_CONTAINERS'),
+    visible: true,
+    sortKey: 'TOTAL_WORKPLAN_CONTAINERS'
 
 
-    },
-    {
-      id: 'TOTAL_UNPLANNED_COLLECTED',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('TOTAL_UNPLANNED_COLLECTED'),
-      visible: true,
-      sortKey: 'TOTAL_UNPLANNED_COLLECTED'
+  },
+  {
+    id: 'IMEI',
+    numeric: true,
+    disablePadding: false,
+    sortable: true,
+    label: translate('CONTAINER_ID'),
+    visible: true,
+    sortKey: 'IMEI'
 
 
-    },
-    {
-      id: 'TOTAL_OVERALL_COLLECTED',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('TOTAL_OVERALL_COLLECTED'),
-      visible: true,
-      sortKey: 'TOTAL_OVERALL_COLLECTED'
+  },
+  {
+    id: 'CONTAINER_NAME',
+    numeric: true,
+    disablePadding: false,
+    sortable: true,
+    label: translate('CONTAINER_NAME'),
+    visible: true,
+    sortKey: 'CONTAINER_NAME'
 
 
-    },
+  },
+  {
+    id: 'CONTAINER_ADDRESS',
+    numeric: true,
+    disablePadding: false,
+    sortable: false,
+    label: translate('CONTAINER_ADDRESS'),
+    visible: true,
+    sortKey: 'CONTAINER_ADDRESS'
+
+
+  },
+  {
+    id: 'COLLECTED/NOT_COLLECTED',
+    numeric: true,
+    disablePadding: false,
+    sortable: false,
+    label: translate('COLLECTED/NOT_COLLECTED'),
+    visible: true,
+    sortKey: 'COLLECTED/NOT_COLLECTED'
+
+
+  },
+  {
+    id: 'COLLECTION_REASON',
+    numeric: true,
+    disablePadding: false,
+    sortable: false,
+    label: translate('COLLECTION_REASON'),
+    visible: true,
+    sortKey: 'COLLECTION_REASON'
+
+
+  },
+  {
+    id: 'CAPACITY_DURING_COLLECTION',
+    numeric: true,
+    disablePadding: false,
+    sortable: false,
+    label: translate('CAPACITY_DURING_COLLECTION'),
+    visible: true,
+    sortKey: 'CAPACITY_DURING_COLLECTION'
+
+
+  },
 
   ]
   )
