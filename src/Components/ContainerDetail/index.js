@@ -282,7 +282,7 @@ function SimpleDialog(props) {
                   sx={{ color: `${period === "year" && "#7D5AF9"}` }}
                 >
 
-                  {translate('Month')}
+                  {translate('Year')}
 
                 </StyledTypo4>
               </Box>
