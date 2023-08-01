@@ -1132,7 +1132,7 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
     const { data } = await axios3.get(`/workplan/work_plan/`, {
       params: {
         page_size: 10 ?? 0,
-        page: page ?? 1,
+        page: page ?? 0,
         city: finalCity,
         customer: finalCustomer,
         occurence_from: searchDateFrom,
@@ -1275,7 +1275,7 @@ export const onSelectCurrentWorkplan =
             setWorkplanAllFilter({
               selectedWorkplan: {
                 ...workplan,
-                filteredContainerList: data ?? [],
+                filteredContainerList: data?.actual_containers_list ?? [],
               },
             })
           );
@@ -1284,7 +1284,7 @@ export const onSelectCurrentWorkplan =
             setWorkplanAllFilter({
               editWorkplan: {
                 ...workplan,
-                filteredContainerList: data ?? [],
+                filteredContainerList: data?.actual_containers_list ?? [],
               },
             })
           );

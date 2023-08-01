@@ -354,7 +354,7 @@ function WorkplanList({ handleChange }) {
                           </TableCell>
                         ) : head?.id === "city" ? (
                           <TableCell>
-                            <StyledTypo2> {workplan?.city && workplan?.city.join(', ')}</StyledTypo2>
+                            <StyledTypo2> {workplan?.city ? workplan?.city.map(el => el?.name).join(', ') : '-'}</StyledTypo2>
                           </TableCell>
                         ) : head?.id === "last_executed" ? (
                           <TableCell>
@@ -641,14 +641,15 @@ export const Status = ({ workplan, dispatch }) => {
                 dispatch(onSelectCurrentWorkplan(workplan))
                 dispatch(
                   setWorkplanAllFilter({
+                    previewMode: false,
                     workplanName: workplan?.name,
                     selectedCity:
                       (workplan?.city
-                        ? workplan?.city
+                        ? workplan?.city.map(el => el?.name)
                         : []) ?? [],
                     selectedZone:
                       (workplan?.zone
-                        ? workplan?.zone
+                        ? workplan?.zoney.map(el => el?.name)
                         : []) ?? [],
                     containerGroup:
                       (workplan?.container_group_id
@@ -658,7 +659,7 @@ export const Status = ({ workplan, dispatch }) => {
                         : []) ?? [],
                     selectedLocation:
                       (workplan?.location
-                        ? workplan?.location
+                        ? workplan?.location.map(el => el?.name)
                         : []) ?? [],
                     selectedContainers:
                       (workplan?.container_id
@@ -732,11 +733,11 @@ export const Status = ({ workplan, dispatch }) => {
                     previewMode: true,
                     selectedCity:
                       (workplan?.city
-                        ? workplan?.city
+                        ? workplan?.city.map(el => el?.name)
                         : []) ?? [],
                     selectedZone:
                       (workplan?.zone
-                        ? workplan?.zone
+                        ? workplan?.zone.map(el => el?.name)
                         : []) ?? [],
                     containerGroup:
                       (workplan?.container_group_id
@@ -746,7 +747,7 @@ export const Status = ({ workplan, dispatch }) => {
                         : []) ?? [],
                     selectedLocation:
                       (workplan?.location
-                        ? workplan?.location
+                        ? workplan?.location.map(el => el?.name)
                         : []) ?? [],
                     selectedContainers:
                       (workplan?.container_id

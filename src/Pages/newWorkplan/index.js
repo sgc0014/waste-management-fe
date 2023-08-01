@@ -227,7 +227,7 @@ function Dashboard() {
     }
   }, [expandStatus]);
   const { selectedZone, selectedCity, selectedLocation } = useSelector(
-    (state) => state.newWorkplanReducer
+    (state) => state.workplanReducer
   );
 
   const {
@@ -250,7 +250,7 @@ function Dashboard() {
             previewMode: false,
           })
         );
-
+        handleClose()
         toast.success(editWorkplan ? "Workplan edited successfully" : "Workplan created successfully");
       })
     );
