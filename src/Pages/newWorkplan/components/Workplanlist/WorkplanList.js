@@ -610,29 +610,10 @@ export const Status = ({ workplan, dispatch }) => {
               (workplan.start_time ? workplan.start_time?.split("T")[1]?.split(":")[1] : '00') ?? "00",
             type: workplan.start_time_type ?? "am",
           },
-          repeat: workplan?.repeat ?? "daily",
+          repeat: workplan?.repeat ? workplan?.repeat[0] : 'DAY' ?? "DAY",
           period: workplan?.period ?? 3,
-          day_week_month: workplan?.day_week_month &&
-            !!workplan?.day_week_month.length
-            ? workplan?.day_week_month.map((el) => {
-              // "'Sunday'" => 'Sunday'
-              return el;
-            })
-            : [] ?? ["Sunday"],
-          containers_quote:
-            (workplan?.containers_quote
-              ? Number(workplan?.containers_quote)
-              : 0) ?? 0,
-          name: workplan?.name,
+
           type: workplan?.type ?? "container",
-          lifts_quote:
-            (workplan?.lifts_quote
-              ? Number(workplan?.lifts_quote)
-              : 0) ?? 0,
-          bins_quote:
-            (workplan?.bins_quote
-              ? Number(workplan?.bins_quote)
-              : 0) ?? 0,
 
           driver: workplan?.driver_id ?? null,
           activeDriver: workplan?.driver ?? null,
@@ -643,6 +624,8 @@ export const Status = ({ workplan, dispatch }) => {
             null,
           assignedVechile: workplan?.vehicles ?? null,
           driversData: workplan?.drivers,
+          selectedDriver: workplan?.driver ? workplan?.driver.map(el => el?.id) : [],
+          selectedVechile: workplan?.vehicle ? workplan?.vehicle.map(el => el?.id) : [],
 
         })
       );
