@@ -567,6 +567,89 @@ export const Status = ({ workplan, dispatch }) => {
     handleCloseExecuteModal();
   };
 
+  const handleViewSelectWorkplan = (workplan, preview) => {
+    dispatch(onSelectCurrentWorkplan(workplan, preview))
+    if (preview) {
+      dispatch(
+        setWorkplanAllFilter({
+          previewMode: preview,
+          workplanName: workplan?.name,
+          selectedCity:
+            (workplan?.city
+              ? workplan?.city.map(el => el?.name)
+              : []) ?? [],
+          selectedZone:
+            (workplan?.zone
+              ? workplan?.zoney.map(el => el?.name)
+              : []) ?? [],
+          containerGroup:
+            (workplan?.container_group_id
+              ? workplan?.container_group_id
+
+                .map((el) => Number(el))
+              : []) ?? [],
+          selectedLocation:
+            (workplan?.location
+              ? workplan?.location.map(el => el?.name)
+              : []) ?? [],
+          selectedContainers:
+            (workplan?.container_id
+              ? workplan?.container_id
+              : []) ?? [],
+          selectedVehicle:
+            (workplan?.selectedVehicle
+              ? workplan?.selectedVehicle
+              : []) ?? [],
+          start_date:
+            (workplan?.start_date ? workplan?.start_date.split("T")[0] : moment().format("YYYY-MM-DD")) ??
+            moment().format("YYYY-MM-DD"),
+          start_time: {
+            hours:
+              (workplan.start_time ? workplan.start_time?.split("T")[1]?.split(":")[0] : '12') ?? "12",
+            minutes:
+              (workplan.start_time ? workplan.start_time?.split("T")[1]?.split(":")[1] : '00') ?? "00",
+            type: workplan.start_time_type ?? "am",
+          },
+          repeat: workplan?.repeat ?? "daily",
+          period: workplan?.period ?? 3,
+          day_week_month: workplan?.day_week_month &&
+            !!workplan?.day_week_month.length
+            ? workplan?.day_week_month.map((el) => {
+              // "'Sunday'" => 'Sunday'
+              return el;
+            })
+            : [] ?? ["Sunday"],
+          containers_quote:
+            (workplan?.containers_quote
+              ? Number(workplan?.containers_quote)
+              : 0) ?? 0,
+          name: workplan?.name,
+          type: workplan?.type ?? "container",
+          lifts_quote:
+            (workplan?.lifts_quote
+              ? Number(workplan?.lifts_quote)
+              : 0) ?? 0,
+          bins_quote:
+            (workplan?.bins_quote
+              ? Number(workplan?.bins_quote)
+              : 0) ?? 0,
+
+          driver: workplan?.driver_id ?? null,
+          activeDriver: workplan?.driver ?? null,
+          drivers: workplan?.drivers ?? null,
+          vehicles:
+            (workplan?.vehicles &&
+              workplan?.vehicles.map((el) => el?.licence_plate)) ??
+            null,
+          assignedVechile: workplan?.vehicles ?? null,
+          driversData: workplan?.drivers,
+
+        })
+      );
+    }
+
+    handlePieClose()
+  }
 
   return (
     <>
@@ -638,83 +721,8 @@ export const Status = ({ workplan, dispatch }) => {
             <Box
               sx={{ cursor: 'pointer' }}
               onClick={() => {
-                dispatch(onSelectCurrentWorkplan(workplan))
-                dispatch(
-                  setWorkplanAllFilter({
-                    previewMode: false,
-                    workplanName: workplan?.name,
-                    selectedCity:
-                      (workplan?.city
-                        ? workplan?.city.map(el => el?.name)
-                        : []) ?? [],
-                    selectedZone:
-                      (workplan?.zone
-                        ? workplan?.zoney.map(el => el?.name)
-                        : []) ?? [],
-                    containerGroup:
-                      (workplan?.container_group_id
-                        ? workplan?.container_group_id
 
-                          .map((el) => Number(el))
-                        : []) ?? [],
-                    selectedLocation:
-                      (workplan?.location
-                        ? workplan?.location.map(el => el?.name)
-                        : []) ?? [],
-                    selectedContainers:
-                      (workplan?.container_id
-                        ? workplan?.container_id
-                        : []) ?? [],
-                    selectedVehicle:
-                      (workplan?.selectedVehicle
-                        ? workplan?.selectedVehicle
-                        : []) ?? [],
-                    start_date:
-                      (workplan?.start_date ? workplan?.start_date.split("T")[0] : moment().format("YYYY-MM-DD")) ??
-                      moment().format("YYYY-MM-DD"),
-                    start_time: {
-                      hours:
-                        (workplan.start_time ? workplan.start_time?.split("T")[1]?.split(":")[0] : '12') ?? "12",
-                      minutes:
-                        (workplan.start_time ? workplan.start_time?.split("T")[1]?.split(":")[1] : '00') ?? "00",
-                      type: workplan.start_time_type ?? "am",
-                    },
-                    repeat: workplan?.repeat ?? "daily",
-                    period: workplan?.period ?? 3,
-                    day_week_month: workplan?.day_week_month &&
-                      !!workplan?.day_week_month.length
-                      ? workplan?.day_week_month.map((el) => {
-                        // "'Sunday'" => 'Sunday'
-                        return el;
-                      })
-                      : [] ?? ["Sunday"],
-                    containers_quote:
-                      (workplan?.containers_quote
-                        ? Number(workplan?.containers_quote)
-                        : 0) ?? 0,
-                    name: workplan?.name,
-                    type: workplan?.type ?? "container",
-                    lifts_quote:
-                      (workplan?.lifts_quote
-                        ? Number(workplan?.lifts_quote)
-                        : 0) ?? 0,
-                    bins_quote:
-                      (workplan?.bins_quote
-                        ? Number(workplan?.bins_quote)
-                        : 0) ?? 0,
-
-                    driver: workplan?.driver_id ?? null,
-                    activeDriver: workplan?.driver ?? null,
-                    drivers: workplan?.drivers ?? null,
-                    vehicles:
-                      (workplan?.vehicles &&
-                        workplan?.vehicles.map((el) => el?.licence_plate)) ??
-                      null,
-                    assignedVechile: workplan?.vehicles ?? null,
-                    driversData: workplan?.drivers,
-
-                  })
-                );
+                handleViewSelectWorkplan(workplan, false)
                 handlePieClose()
               }}
 
@@ -726,83 +734,8 @@ export const Status = ({ workplan, dispatch }) => {
               sx={{ cursor: 'pointer' }}
 
               onClick={() => {
-                dispatch(onSelectCurrentWorkplan(workplan, true))
-                dispatch(
-                  setWorkplanAllFilter({
-                    workplanName: workplan?.name,
-                    previewMode: true,
-                    selectedCity:
-                      (workplan?.city
-                        ? workplan?.city.map(el => el?.name)
-                        : []) ?? [],
-                    selectedZone:
-                      (workplan?.zone
-                        ? workplan?.zone.map(el => el?.name)
-                        : []) ?? [],
-                    containerGroup:
-                      (workplan?.container_group_id
-                        ? workplan?.container_group_id
+                handleViewSelectWorkplan(workplan, true)
 
-                          .map((el) => Number(el))
-                        : []) ?? [],
-                    selectedLocation:
-                      (workplan?.location
-                        ? workplan?.location.map(el => el?.name)
-                        : []) ?? [],
-                    selectedContainers:
-                      (workplan?.container_id
-                        ? workplan?.container_id
-                        : []) ?? [],
-                    selectedVehicle:
-                      (workplan?.selectedVehicle
-                        ? workplan?.selectedVehicle
-                        : []) ?? [],
-                    start_date:
-                      (workplan?.start_date ? workplan?.start_date.split("T")[0] : moment().format("YYYY-MM-DD")) ??
-                      moment().format("YYYY-MM-DD"),
-                    start_time: {
-                      hours:
-                        (workplan.start_time ? workplan.start_time?.split("T")[1]?.split(":")[0] : '12') ?? "12",
-                      minutes:
-                        (workplan.start_time ? workplan.start_time?.split("T")[1]?.split(":")[1] : '00') ?? "00",
-                      type: workplan.start_time_type ?? "am",
-                    },
-                    repeat: workplan?.repeat ?? "daily",
-                    period: workplan?.period ?? 3,
-                    day_week_month: workplan?.day_week_month &&
-                      !!workplan?.day_week_month.length
-                      ? workplan?.day_week_month.map((el) => {
-                        // "'Sunday'" => 'Sunday'
-                        return el;
-                      })
-                      : [] ?? ["Sunday"],
-                    containers_quote:
-                      (workplan?.containers_quote
-                        ? Number(workplan?.containers_quote)
-                        : 0) ?? 0,
-                    name: workplan?.name,
-                    type: workplan?.type ?? "container",
-                    lifts_quote:
-                      (workplan?.lifts_quote
-                        ? Number(workplan?.lifts_quote)
-                        : 0) ?? 0,
-                    bins_quote:
-                      (workplan?.bins_quote
-                        ? Number(workplan?.bins_quote)
-                        : 0) ?? 0,
-
-                    driver: workplan?.driver_id ?? null,
-                    activeDriver: workplan?.driver ?? null,
-                    drivers: workplan?.drivers ?? null,
-                    vehicles:
-                      (workplan?.vehicles &&
-                        workplan?.vehicles.map((el) => el?.licence_plate)) ??
-                      null,
-                    assignedVechile: workplan?.vehicles ?? null,
-                    driversData: workplan?.drivers,
-
-                  })
-                );
               }}
 
               display="flex" width={'100%'} gap={'5px'} cursor='pointer' alignItems={'center'}>
