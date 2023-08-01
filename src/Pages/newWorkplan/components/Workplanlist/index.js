@@ -48,7 +48,7 @@ function WorkpanReportList({ setWorkplanMode }) {
   const handleChange = (event, value) => {
 
     dispatch(setWorkplanAllFilter({
-      page: value
+      page: value - 1
     }))
 
     dispatch(fetchWorkplan())

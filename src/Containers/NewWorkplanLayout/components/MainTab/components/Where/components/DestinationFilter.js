@@ -47,10 +47,8 @@ import { translate } from "../../../../../../../helpers/common";
 import { AccessTime } from "@mui/icons-material";
 import { toast } from "react-toastify";
 import { ContainedButton } from "@/Components/Buttons";
-import {
-  setNewWorkplanAllFilter,
-  setWhere,
-} from "@/Redux/Action/newWorkplanAction";
+import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
+
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -299,7 +297,7 @@ function DestinationFilter({
         onClick={() => {
           if (previewMode) {
             dispatch(
-              setNewWorkplanAllFilter({
+              setWorkplanAllFilter({
                 selectedCity: selectedCity,
                 selectedZone: selectedZone,
                 selectedLocation: selectedLocation,
@@ -308,7 +306,7 @@ function DestinationFilter({
             setExpand(false);
           } else {
             dispatch(
-              setNewWorkplanAllFilter({
+              setWorkplanAllFilter({
                 selectedCity: selectedCity,
                 selectedZone: selectedZone,
                 selectedLocation: selectedLocation,

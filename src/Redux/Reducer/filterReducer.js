@@ -151,9 +151,9 @@ const initialState = {
   selectedMapZone: [],
   selectedMapVechile: [],
   selectedMapLocation: [],
-  selectedSite:[],
-  selectedType:[],
-  containerSiteOptions:[],
+  selectedSite: [],
+  selectedType: [],
+  containerSiteOptions: [],
   selectedRange: {
     name: 'Last Year'
   },
@@ -441,6 +441,8 @@ const initialState = {
   statusResponse: [],
   capacityResponse: [],
   pickupReason: [],
+  collectedResponse: [],
+  notCollectedResponse: [],
   containerMapResponse: [],
   containerWeightResponse: [],
   containerReport: {

@@ -354,7 +354,7 @@ function WorkplanList({ handleChange }) {
                           </TableCell>
                         ) : head?.id === "city" ? (
                           <TableCell>
-                            <StyledTypo2> {workplan?.city && workplan?.city.join(', ')}</StyledTypo2>
+                            <StyledTypo2> {workplan?.city ? workplan?.city.map(el => el?.name).join(', ') : '-'}</StyledTypo2>
                           </TableCell>
                         ) : head?.id === "last_executed" ? (
                           <TableCell>
@@ -534,8 +534,8 @@ export const Status = ({ workplan, dispatch }) => {
 
   const [openExecute, setOpenExecute] = useState(false);
 
-  const handleClickOpenExecute = (id) => {
-    setOpenDelete(id);
+  const handleClickOpenExecute = (workplan) => {
+    setOpenExecute(workplan);
   };
 
   const handleCloseExecuteModal = (value) => {
@@ -552,8 +552,8 @@ export const Status = ({ workplan, dispatch }) => {
 
   const [openDelete, setOpenDelete] = useState(false);
 
-  const handleClickOpenDelete = (id) => {
-    setOpenDelete(id);
+  const handleClickOpenDelete = (workplan) => {
+    setOpenDelete(workplan);
   };
 
   const handleCloseDeleteModal = (value) => {
@@ -567,6 +567,72 @@ export const Status = ({ workplan, dispatch }) => {
     handleCloseExecuteModal();
   };
 
+  const handleViewSelectWorkplan = (workplan, preview) => {
+    dispatch(onSelectCurrentWorkplan(workplan, preview))
+    if (preview) {
+      dispatch(
+        setWorkplanAllFilter({
+          previewMode: preview,
+          workplanName: workplan?.name,
+          selectedCity:
+            (workplan?.city
+              ? workplan?.city.map(el => el?.name)
+              : []) ?? [],
+          selectedZone:
+            (workplan?.zone
+              ? workplan?.zoney.map(el => el?.name)
+              : []) ?? [],
+          containerGroup:
+            (workplan?.container_group_id
+              ? workplan?.container_group_id
+
+                .map((el) => Number(el))
+              : []) ?? [],
+          selectedLocation:
+            (workplan?.location
+              ? workplan?.location.map(el => el?.name)
+              : []) ?? [],
+          selectedContainers:
+            (workplan?.container_id
+              ? workplan?.container_id
+              : []) ?? [],
+          selectedVehicle:
+            (workplan?.selectedVehicle
+              ? workplan?.selectedVehicle
+              : []) ?? [],
+          start_date:
+            (workplan?.start_date ? workplan?.start_date.split("T")[0] : moment().format("YYYY-MM-DD")) ??
+            moment().format("YYYY-MM-DD"),
+          start_time: {
+            hours:
+              (workplan.start_time ? workplan.start_time?.split("T")[1]?.split(":")[0] : '12') ?? "12",
+            minutes:
+              (workplan.start_time ? workplan.start_time?.split("T")[1]?.split(":")[1] : '00') ?? "00",
+            type: workplan.start_time_type ?? "am",
+          },
+          repeat: workplan?.repeat ? workplan?.repeat[0] : 'DAY' ?? "DAY",
+          period: workplan?.period ?? 3,
+
+          type: workplan?.type ?? "container",
+
+          driver: workplan?.driver_id ?? null,
+          activeDriver: workplan?.driver ?? null,
+          drivers: workplan?.drivers ?? null,
+          vehicles:
+            (workplan?.vehicles &&
+              workplan?.vehicles.map((el) => el?.licence_plate)) ??
+            null,
+          assignedVechile: workplan?.vehicles ?? null,
+          driversData: workplan?.drivers,
+          selectedDriver: workplan?.driver ? workplan?.driver.map(el => el?.id) : [],
+          selectedVechile: workplan?.vehicle ? workplan?.vehicle.map(el => el?.id) : [],
+
+        })
+      );
+    }
+
+    handlePieClose()
+  }
 
   return (
     <>
@@ -577,6 +643,7 @@ export const Status = ({ workplan, dispatch }) => {
           onConfirm={handleConfirmExecute}
           title={"Are you sure you want to execute the workplan?"}
         />
+        {console.log('openDelete', openDelete)}
         <CustomDialog
           onClose={handleCloseDeleteModal}
           open={openDelete}
@@ -637,81 +704,8 @@ export const Status = ({ workplan, dispatch }) => {
             <Box
               sx={{ cursor: 'pointer' }}
               onClick={() => {
-                dispatch(onSelectCurrentWorkplan(workplan))
-                dispatch(
-                  setWorkplanAllFilter({
-                    selectedCity:
-                      (workplan?.city
-                        ? workplan?.city
-                        : []) ?? [],
-                    selectedZone:
-                      (workplan?.zone
-                        ? workplan?.zone
-                        : []) ?? [],
-                    containerGroup:
-                      (workplan?.container_group_id
-                        ? workplan?.container_group_id
 
-                          .map((el) => Number(el))
-                        : []) ?? [],
-                    selectedLocation:
-                      (workplan?.location
-                        ? workplan?.location
-                        : []) ?? [],
-                    selectedContainers:
-                      (workplan?.container_id
-                        ? workplan?.container_id
-                        : []) ?? [],
-                    selectedVehicle:
-                      (workplan?.selectedVehicle
-                        ? workplan?.selectedVehicle
-                        : []) ?? [],
-                    start_date:
-                      (workplan?.start_date ? workplan?.start_date.split("T")[0] : moment().format("YYYY-MM-DD")) ??
-                      moment().format("YYYY-MM-DD"),
-                    start_time: {
-                      hours:
-                        (workplan.start_time ? workplan.start_time?.split("T")[1]?.split(":")[0] : '12') ?? "12",
-                      minutes:
-                        (workplan.start_time ? workplan.start_time?.split("T")[1]?.split(":")[1] : '00') ?? "00",
-                      type: workplan.start_time_type ?? "am",
-                    },
-                    repeat: workplan?.repeat ?? "daily",
-                    period: workplan?.period ?? 3,
-                    day_week_month: workplan?.day_week_month &&
-                      !!workplan?.day_week_month.length
-                      ? workplan?.day_week_month.map((el) => {
-                        // "'Sunday'" => 'Sunday'
-                        return el;
-                      })
-                      : [] ?? ["Sunday"],
-                    containers_quote:
-                      (workplan?.containers_quote
-                        ? Number(workplan?.containers_quote)
-                        : 0) ?? 0,
-                    name: workplan?.name,
-                    type: workplan?.type ?? "container",
-                    lifts_quote:
-                      (workplan?.lifts_quote
-                        ? Number(workplan?.lifts_quote)
-                        : 0) ?? 0,
-                    bins_quote:
-                      (workplan?.bins_quote
-                        ? Number(workplan?.bins_quote)
-                        : 0) ?? 0,
-
-                    driver: workplan?.driver_id ?? null,
-                    activeDriver: workplan?.driver ?? null,
-                    drivers: workplan?.drivers ?? null,
-                    vehicles:
-                      (workplan?.vehicles &&
-                        workplan?.vehicles.map((el) => el?.licence_plate)) ??
-                      null,
-                    assignedVechile: workplan?.vehicles ?? null,
-                    driversData: workplan?.drivers,
-
-                  })
-                );
+                handleViewSelectWorkplan(workplan, false)
                 handlePieClose()
               }}
 
@@ -723,82 +717,8 @@ export const Status = ({ workplan, dispatch }) => {
               sx={{ cursor: 'pointer' }}
 
               onClick={() => {
-                dispatch(onSelectCurrentWorkplan(workplan))
-                dispatch(
-                  setWorkplanAllFilter({
-                    previewMode: true,
-                    selectedCity:
-                      (workplan?.city
-                        ? workplan?.city
-                        : []) ?? [],
-                    selectedZone:
-                      (workplan?.zone
-                        ? workplan?.zone
-                        : []) ?? [],
-                    containerGroup:
-                      (workplan?.container_group_id
-                        ? workplan?.container_group_id
+                handleViewSelectWorkplan(workplan, true)
 
-                          .map((el) => Number(el))
-                        : []) ?? [],
-                    selectedLocation:
-                      (workplan?.location
-                        ? workplan?.location
-                        : []) ?? [],
-                    selectedContainers:
-                      (workplan?.container_id
-                        ? workplan?.container_id
-                        : []) ?? [],
-                    selectedVehicle:
-                      (workplan?.selectedVehicle
-                        ? workplan?.selectedVehicle
-                        : []) ?? [],
-                    start_date:
-                      (workplan?.start_date ? workplan?.start_date.split("T")[0] : moment().format("YYYY-MM-DD")) ??
-                      moment().format("YYYY-MM-DD"),
-                    start_time: {
-                      hours:
-                        (workplan.start_time ? workplan.start_time?.split("T")[1]?.split(":")[0] : '12') ?? "12",
-                      minutes:
-                        (workplan.start_time ? workplan.start_time?.split("T")[1]?.split(":")[1] : '00') ?? "00",
-                      type: workplan.start_time_type ?? "am",
-                    },
-                    repeat: workplan?.repeat ?? "daily",
-                    period: workplan?.period ?? 3,
-                    day_week_month: workplan?.day_week_month &&
-                      !!workplan?.day_week_month.length
-                      ? workplan?.day_week_month.map((el) => {
-                        // "'Sunday'" => 'Sunday'
-                        return el;
-                      })
-                      : [] ?? ["Sunday"],
-                    containers_quote:
-                      (workplan?.containers_quote
-                        ? Number(workplan?.containers_quote)
-                        : 0) ?? 0,
-                    name: workplan?.name,
-                    type: workplan?.type ?? "container",
-                    lifts_quote:
-                      (workplan?.lifts_quote
-                        ? Number(workplan?.lifts_quote)
-                        : 0) ?? 0,
-                    bins_quote:
-                      (workplan?.bins_quote
-                        ? Number(workplan?.bins_quote)
-                        : 0) ?? 0,
-
-                    driver: workplan?.driver_id ?? null,
-                    activeDriver: workplan?.driver ?? null,
-                    drivers: workplan?.drivers ?? null,
-                    vehicles:
-                      (workplan?.vehicles &&
-                        workplan?.vehicles.map((el) => el?.licence_plate)) ??
-                      null,
-                    assignedVechile: workplan?.vehicles ?? null,
-                    driversData: workplan?.drivers,
-
-                  })
-                );
               }}
 
               display="flex" width={'100%'} gap={'5px'} cursor='pointer' alignItems={'center'}>
@@ -806,16 +726,21 @@ export const Status = ({ workplan, dispatch }) => {
               <Typography style={{ color: '#707070' }} fontSize="12px">Edit</Typography>
             </Box>
             <Box
+              sx={{ cursor: 'pointer' }}
+
               onClick={() => {
-                handleClickOpenExecute()
+                handleClickOpenExecute(workplan)
               }}
               display="flex" width={'100%'} gap={'5px'} cursor='pointer' alignItems={'center'}>
               <img style={{ width: '18px', height: '12px' }} src={exec} alt="view" />
               <Typography style={{ color: '#707070' }} fontSize="12px">Execute</Typography>
             </Box>
             <Box
+              sx={{ cursor: 'pointer' }}
+
               onClick={() => {
-                handleClickOpenDelete()
+                console.log('12134')
+                handleClickOpenDelete(workplan)
 
               }}
               display="flex" width={'100%'} gap={'5px'} cursor='pointer' alignItems={'center'}>
