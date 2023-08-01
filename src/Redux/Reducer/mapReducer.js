@@ -248,8 +248,8 @@ const mapReducer = (state = initialState, action) => {
         ...state,
         workplanLoading: false,
         workplan: {
-          workplanlist: action.payload.data,
-          total: action.payload.count,
+          workplanlist: action.payload.results,
+          total: action.payload.total,
         },
       };
     case UPDATE_WORKPLAN_LIST_SUCCESS:
