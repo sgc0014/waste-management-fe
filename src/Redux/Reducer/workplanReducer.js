@@ -330,6 +330,7 @@ const initialState = {
   selectedDriver: [],
   vehicleListing: [],
   workplanName: "",
+ 
 };
 
 const workplanReducer = (state = initialState, action) => {

@@ -27,7 +27,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
         newRule: {
           type: "new",
           containers: [],
-          name: "Rule " + ruleList.length + 1,
+          name: "Rule " + new Date().getTime().toString(),
           fleet_vehicles: [],
           containers_groups: [],
         },
@@ -72,13 +72,13 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
   };
   const handleScrollLeft = () => {
     if (ruleRef.current) {
-      ruleRef.current.scrollLeft += 900;
+      ruleRef.current.scrollLeft -= 900;
     }
   };
 
   const handleScrollRight = () => {
     if (ruleRef.current) {
-      ruleRef.current.scrollLeft -= 900;
+      ruleRef.current.scrollLeft += 900;
     }
   };
 
@@ -98,7 +98,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           {newMode && (
             <Box
               m={"10px 0"}
-              width={"86px"}
+              // width={"86px"}
               sx={{ cursor: "pointer" }}
               padding={"8px 17px 8px 20px"}
               bgcolor={"#fff"}

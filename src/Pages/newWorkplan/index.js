@@ -236,6 +236,7 @@ function Dashboard() {
     day_week_month,
     thresholdList,
     target,
+    selectedThresholdList,
     selectedDriver,
     selectedVechile,
     loading,
@@ -249,8 +250,12 @@ function Dashboard() {
             previewMode: false,
           })
         );
-        handleClose()
-        toast.success(editWorkplan ? "Workplan edited successfully" : "Workplan created successfully");
+        handleClose();
+        toast.success(
+          editWorkplan
+            ? "Workplan edited successfully"
+            : "Workplan created successfully"
+        );
       })
     );
   };
@@ -616,64 +621,68 @@ function Dashboard() {
                             Threshold
                           </Typography>
                           <Box>
-                            {thresholdList &&
-                              thresholdList?.map((threshold) => (
-                                <Box
-                                  sx={{
-                                    margin: "1.3rem !important",
-                                    textAlign: "left",
-                                  }}
-                                >
-                                  <Typography
+                            {selectedThresholdList &&
+                              thresholdList
+                                ?.filter((el) =>
+                                  selectedThresholdList?.includes(el?.id)
+                                )
+                                ?.map((threshold) => (
+                                  <Box
                                     sx={{
-                                      fontSize: "15px",
-                                      marginBottom: "7px",
-                                    }}
-                                  >
-                                    <img
-                                      src={arrowBigSvg}
-                                      alt="clock"
-                                      style={{
-                                        marginRight: "7px",
-                                        textAlign: "left",
-                                      }}
-                                    />{" "}
-                                    {threshold?.name}
-                                  </Typography>
-
-                                  <Typography
-                                    sx={{
-                                      fontSize: "14px",
-                                      color: "lightgray",
-                                      marignLeft: "14px",
+                                      margin: "1.3rem !important",
                                       textAlign: "left",
                                     }}
                                   >
-                                    <li>
-                                      {threshold?.threshold_type} Container{" "}
-                                      {`${threshold?.min_threshold_value},${threshold?.max_threshold_value}`}
-                                    </li>
-
-                                    {threshold?.rules?.map((rule) => (
-                                      <li
+                                    <Typography
+                                      sx={{
+                                        fontSize: "15px",
+                                        marginBottom: "7px",
+                                      }}
+                                    >
+                                      <img
+                                        src={arrowBigSvg}
+                                        alt="clock"
                                         style={{
-                                          display: "flex",
-                                          flexWrap: "wrap",
-                                          listStyle: "disc",
+                                          marginRight: "7px",
+                                          textAlign: "left",
                                         }}
-                                      >{`${rule?.name} : ${rule?.containers
-                                        ?.slice(0, 2)
-                                        .join(
-                                          ","
-                                        )}, ${rule?.fleet_vehicles?.join(
+                                      />{" "}
+                                      {threshold?.name}
+                                    </Typography>
+
+                                    <Typography
+                                      sx={{
+                                        fontSize: "14px",
+                                        color: "lightgray",
+                                        marignLeft: "14px",
+                                        textAlign: "left",
+                                      }}
+                                    >
+                                      <li>
+                                        {threshold?.threshold_type} Container{" "}
+                                        {`${threshold?.min_threshold_value},${threshold?.max_threshold_value}`}
+                                      </li>
+
+                                      {threshold?.rules?.map((rule) => (
+                                        <li
+                                          style={{
+                                            display: "flex",
+                                            flexWrap: "wrap",
+                                            listStyle: "disc",
+                                          }}
+                                        >{`${rule?.name} : ${rule?.containers
+                                          ?.slice(0, 2)
+                                          .join(
+                                            ","
+                                          )}, ${rule?.fleet_vehicles?.join(
                                           ","
                                         )},${rule?.containers_groups?.join(
                                           ","
                                         )}, `}</li>
-                                    ))}
-                                  </Typography>
-                                </Box>
-                              ))}
+                                      ))}
+                                    </Typography>
+                                  </Box>
+                                ))}
                           </Box>
                         </Grid>
                         <Grid item margin={"1rem"} xs={5}>
@@ -1104,7 +1113,7 @@ function Dashboard() {
                   id="customized-dialog-title"
                   onClose={handleClose}
                 >
-                  {editWorkplan ? 'Edit Workplan' : 'Add Workplan to list'}
+                  {editWorkplan ? "Edit Workplan" : "Add Workplan to list"}
                 </BootstrapDialogTitle>
                 <DialogContent dividers>
                   <Typography sx={{ fontSize: "14px", margin: "1rem 0" }}>
@@ -1138,7 +1147,7 @@ function Dashboard() {
                         }}
                         onClick={() => saveWorkplanStart()}
                       >
-                        {editWorkplan ? 'Edit' : 'Add'}
+                        {editWorkplan ? "Edit" : "Add"}
                       </button>
                     </Box>
                   ) : (
