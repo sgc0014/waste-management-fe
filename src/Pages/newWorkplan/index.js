@@ -227,7 +227,7 @@ function Dashboard() {
     }
   }, [expandStatus]);
   const { selectedZone, selectedCity, selectedLocation } = useSelector(
-    (state) => state.newWorkplanReducer
+    (state) => state.workplanReducer
   );
 
   const {
@@ -250,7 +250,8 @@ function Dashboard() {
             previewMode: false,
           })
         );
-        toast.success("Workplan created successfully");
+        handleClose()
+        toast.success(editWorkplan ? "Workplan edited successfully" : "Workplan created successfully");
       })
     );
   };
@@ -666,10 +667,10 @@ function Dashboard() {
                                         .join(
                                           ","
                                         )}, ${rule?.fleet_vehicles?.join(
-                                        ","
-                                      )},${rule?.containers_groups?.join(
-                                        ","
-                                      )}, `}</li>
+                                          ","
+                                        )},${rule?.containers_groups?.join(
+                                          ","
+                                        )}, `}</li>
                                     ))}
                                   </Typography>
                                 </Box>
@@ -1104,7 +1105,7 @@ function Dashboard() {
                   id="customized-dialog-title"
                   onClose={handleClose}
                 >
-                  Add Workplan to list
+                  {editWorkplan ? 'Edit Workplan' : 'Add Workplan to list'}
                 </BootstrapDialogTitle>
                 <DialogContent dividers>
                   <Typography sx={{ fontSize: "14px", margin: "1rem 0" }}>
@@ -1136,7 +1137,7 @@ function Dashboard() {
                         }}
                         onClick={() => saveWorkplanStart()}
                       >
-                        Add
+                        {editWorkplan ? 'Edit' : 'Add'}
                       </button>
                     </Box>
                   ) : (
