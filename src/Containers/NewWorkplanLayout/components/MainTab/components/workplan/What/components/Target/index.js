@@ -1,4 +1,4 @@
-import { Add, Remove } from "@mui/icons-material";
+import { Add, CurrencyExchange, Remove } from "@mui/icons-material";
 import {
   Box,
   IconButton,
@@ -12,7 +12,11 @@ import CustomSlider from "../Threshold/CustomSlider";
 import SliderItem from "../SliderItem";
 import { ContainedButton } from "@/Components/Buttons";
 import { useDispatch, useSelector } from "react-redux";
-import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
+import {
+  setWorkplanAllFilter,
+  setWorkplanFilter,
+} from "@/Redux/Action/workplanAction";
+import { max } from "lodash";
 
 const Typography3 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -26,10 +30,9 @@ const Typography3 = styled(MuiTypography, {
 function Target({ setActiveTab }) {
   const dispatch = useDispatch();
 
-
-
-
-  const { previewMode, target } = useSelector((state) => state.workplanReducer);
+  const { previewMode, target, selectedRuleList } = useSelector(
+    (state) => state.workplanReducer
+  );
   const {
     collectedContainerNumber,
     collectedContainerPercentage,
@@ -39,13 +42,17 @@ function Target({ setActiveTab }) {
   } = target;
 
   console.log("ut", collectedContainerNumber, collectedContainerPercentage);
+
   const taskList = [
     {
       name: "Collected Containers (num)",
       range: collectedContainerNumber,
       id: "collectedContainerNumber",
       customMinValue: 0,
-      customMaxValue: 80,
+      customMaxValue: selectedRuleList?.reduce((acc, cur) => {
+        acc += cur?.containers && cur?.containers?.length;
+        return acc;
+      }, 0),
     },
     {
       name: "Collected Containers (%)",
