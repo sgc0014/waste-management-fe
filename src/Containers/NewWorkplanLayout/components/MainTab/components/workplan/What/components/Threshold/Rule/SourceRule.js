@@ -55,7 +55,7 @@ const SourceComponent = ({ handleReset, enableTab, setEnableTab }) => {
           newRule: {
             ...newRule,
             containers: [...newRuleContainers, vechile],
-            fleet_vehicles: [],
+            // fleet_vehicles: [],
           }
 
         })
@@ -94,7 +94,7 @@ const SourceComponent = ({ handleReset, enableTab, setEnableTab }) => {
           newRule: {
             ...newRule,
             fleet_vehicles: [...fleet_vehicles, vechile],
-            containers: [],
+            // containers: [],
           }
         })
       )
@@ -107,7 +107,7 @@ const SourceComponent = ({ handleReset, enableTab, setEnableTab }) => {
           newRule: {
             ...newRule,
             containers: newRuleContainers.filter(el => el !== vechile),
-            fleet_vehicles: [],
+            // fleet_vehicles: [],
           }
 
         })
@@ -144,7 +144,7 @@ const SourceComponent = ({ handleReset, enableTab, setEnableTab }) => {
           newRule: {
             ...newRule,
             fleet_vehicles: selectedVechile.filter(el => el !== vechile),
-            containers: [],
+            // containers: [],
           }
         })
       )

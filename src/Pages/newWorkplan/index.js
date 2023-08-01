@@ -171,11 +171,9 @@ function Dashboard() {
     setOpen(false);
   };
 
-  const {
-    editWorkplan,
-    previewMode,
-    workplanName
-  } = useSelector((state) => state.workplanReducer);
+  const { editWorkplan, previewMode, workplanName } = useSelector(
+    (state) => state.workplanReducer
+  );
 
   const { expandStatus } = useSelector((state) => state.newWorkplanReducer);
   console.log("editWorkplan", editWorkplan);
@@ -240,6 +238,7 @@ function Dashboard() {
     target,
     selectedDriver,
     selectedVechile,
+    loading,
   } = useSelector((state) => state.workplanReducer);
 
   const saveWorkplanStart = () => {
@@ -1130,6 +1129,8 @@ function Dashboard() {
                       <button
                         className="btn btn-success"
                         autoFocus
+                        disabled={loading}
+                        cursor={loading ? "not-allowed" : "pointer"}
                         style={{
                           padding: "0 1.3rem",
                           backgroundColor: "#41C76D",

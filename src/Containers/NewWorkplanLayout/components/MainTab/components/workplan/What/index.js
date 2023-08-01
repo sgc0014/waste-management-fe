@@ -270,7 +270,7 @@ function What({
           </Box>
 
           <Box pt={"18px"} height={"53vh"} overflow={"auto"}>
-            <Box height={"100%"} p={"0 20px"}>
+            <Box  p={"0 20px"} height={"433px"}>
               {value === 0 ? (
                 <ThresholdComponent
                   handleReset={handleReset}
