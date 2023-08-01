@@ -608,31 +608,31 @@ export function EnhancedTableToolbar(props) {
       </Popover>
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs value={tabValue} onChange={handleChange} aria-label="basic tabs example">
-          <Tab label={
+          <Tab sx={{padding:'12px 4px'}} label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 0} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Summary collection")}</Typography>
+              <Typography textTransform={'capitalize'} fontSize={'small'}> {translate("Summary collection")}</Typography>
             </Box>
 
           } />
-          <Tab label={
+          <Tab sx={{padding:'12px 4px'}} label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 1} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Detailed Collection")}</Typography>
+              <Typography textTransform={'capitalize'} fontSize={'small'}> {translate("Detailed Collection")}</Typography>
             </Box>
 
           } />
-          <Tab label={
+          <Tab sx={{padding:'12px 4px'}} label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 2} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Containers Summary Status")}</Typography>
+              <Typography textTransform={'capitalize'} fontSize={'small'}> {translate("Containers Summary")}</Typography>
             </Box>
 
           } />
-          <Tab label={
+          <Tab sx={{padding:'12px 4px'}} label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 3} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Containers Detailed Status")}</Typography>
+              <Typography textTransform={'capitalize'} fontSize={'small'}> {translate("Containers Detailed")}</Typography>
             </Box>
           } />
         </Tabs>
