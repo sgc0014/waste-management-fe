@@ -11,6 +11,7 @@ import { translate } from "../../helpers/common";
 import { setFilter } from "../../Redux/Action/filterAction";
 import BarChart from "./components/BarChart";
 import MapBox from "./components/Mapbox";
+import ContainerChart from "@/Components/ContainerChart";
 
 function AverageChart(props) {
   const { averageBin, averageLift, name } = props;
@@ -373,6 +374,7 @@ function Dashboard() {
     capacityCurrPerDay,
     dashboardType,
     totalResponse,
+    notCollectedResponse,
     statusResponse,
     capacityResponse,
     collectedResponse,
@@ -384,6 +386,8 @@ function Dashboard() {
     pickupOptions,
     containerWeightResponse,
     containerWeightOptions,
+    plannedResponse,
+    unPlannedResponse,
   } = useSelector((state) => state.filterReducer);
   const colors = [
     "rgba(248, 189, 25, 0.6)",
@@ -628,6 +632,44 @@ function Dashboard() {
     average: null,
     current: null,
   };
+  const plannedSource = {
+    chart: {
+      showLabels: "0",
+      showLegend: "0",
+      showPercentValues: "1",
+      aligncaptionwithcanvas: "0",
+      captionpadding: "0",
+      decimals: "1",
+      theme: "fusion",
+    },
+    data:
+      plannedResponse &&
+      plannedResponse.map((el) => {
+        return { ...el, color: "#49ccff" };
+      }),
+
+    average: null,
+    current: null,
+  };
+  const unPlannedSource = {
+    chart: {
+      showLabels: "0",
+      showLegend: "0",
+      showPercentValues: "1",
+      aligncaptionwithcanvas: "0",
+      captionpadding: "0",
+      decimals: "1",
+      theme: "fusion",
+    },
+    data:
+      unPlannedResponse &&
+      unPlannedResponse.map((el) => {
+        return { ...el, color: "#49ccff" };
+      }),
+
+    average: null,
+    current: null,
+  };
   const collectedSource = {
     chart: {
       showLabels: "0",
@@ -638,19 +680,30 @@ function Dashboard() {
       decimals: "1",
       theme: "fusion",
     },
-    data: collectedResponse
-      ? collectedResponse.map((elem, index) => {
-        console.log("elem", elem);
-        return {
-          ...elem,
-          showLabel: "1",
-          color: colors[index] ?? "#DDDDDD",
-          category: elem?.CATEGORY?.map((el) => {
-            return { ...el, color: colors[index] ?? "#DDDDDD" };
-          }),
-        };
-      })
-      : [],
+    data:
+      collectedResponse &&
+      collectedResponse.map((el) => {
+        return { ...el, color: "#49ccff" };
+      }),
+
+    average: null,
+    current: null,
+  };
+  const notCollectedSource = {
+    chart: {
+      showLabels: "0",
+      showLegend: "0",
+      showPercentValues: "1",
+      aligncaptionwithcanvas: "0",
+      captionpadding: "0",
+      decimals: "1",
+      theme: "fusion",
+    },
+    data:
+      notCollectedResponse &&
+      notCollectedResponse.map((el) => {
+        return { ...el, color: "#49ccff" };
+      }),
 
     average: null,
     current: null,
@@ -1060,7 +1113,7 @@ function Dashboard() {
               {/* Total Lifts */}
               {totalResponse && (
                 <Grid item xs={6} md={2}>
-                  <ContainerChartOverview
+                  <CardOverview
                     title={translate("Total Container")}
                     total={
                       _.chain(totalResponse)
@@ -1082,17 +1135,19 @@ function Dashboard() {
                     average={totalSource?.average}
                     current={totalSource?.current}
                   />
+
                 </Grid>
               )}
               <Grid item xs={6} md={2}>
-                <ContainerChartOverview
+
+                <CardOverview
                   title={translate("Total Collected")}
                   total={
-                    _.chain(totalResponse)
+                    _.chain(collectedResponse)
                       .filter(
                         (item) =>
                           !_.isNil(
-                            item["VALUE"] && item["LABEL"] === "COLLECTED"
+                            item["VALUE"]
                           )
                       )
                       .map((item) => item["VALUE"])
@@ -1102,23 +1157,21 @@ function Dashboard() {
                   filter={null}
                   chartConfig={collectedSource.chart}
                   data={collectedSource.data}
-                  options={containerCollectedOptions?.map((el) => ({
-                    name: el["name"].toUpperCase(),
-                  }))}
-                  name={"show_only_collected_not_collected"}
+                  options={[]}
+                  name={name}
                   handleFilter={handleFilter}
                   filterTitle={translate("Select Type")}
                   currentFilterStateData={selectedVechile}
                   average={collectedSource?.average}
                   current={collectedSource?.current}
-                  type={'collected'}
+                  filterType={'collected'}
                 />
               </Grid>
               <Grid item xs={6} md={2}>
-                <ContainerChartOverview
+                <CardOverview
                   title={translate("Total Not Collected")}
                   total={
-                    _.chain(totalResponse)
+                    _.chain(notCollectedResponse)
                       .filter(
                         (item) =>
                           !_.isNil(
@@ -1130,89 +1183,92 @@ function Dashboard() {
                       .value() ?? 0
                   }
                   filter={null}
-                  chartConfig={collectedSource.chart}
-                  data={collectedSource.data}
-                  options={containerCollectedOptions?.map((el) => ({
-                    name: el["name"].toUpperCase(),
-                  }))}
-                  name={"show_only_collected_not_collected"}
+                  chartConfig={notCollectedSource.chart}
+                  data={notCollectedSource.data}
+                  options={[]}
+                  name={name}
                   handleFilter={handleFilter}
                   filterTitle={translate("Select Type")}
                   currentFilterStateData={selectedVechile}
-                  average={collectedSource?.average}
-                  current={collectedSource?.current}
+                  average={notCollectedSource?.average}
+                  current={notCollectedSource?.current}
+                />
+              </Grid>
+              <Grid item xs={6} md={2}>
+
+                <CardOverview
+                  title={translate("Collected planned")}
+                  total={
+                    _.chain(plannedResponse)
+                      .filter(
+                        (item) =>
+                          !_.isNil(
+                            item["VALUE"]
+                          )
+                      )
+                      .map((item) => item["VALUE"])
+                      .sum()
+                      .value() ?? 0
+                  }
+                  filter={null}
+                  chartConfig={plannedSource.chart}
+                  data={plannedSource.data}
+                  options={[]}
+                  name={name}
+                  handleFilter={handleFilter}
+                  filterTitle={translate("Select Type")}
+                  currentFilterStateData={selectedVechile}
+                  average={plannedSource?.average}
+                  current={plannedSource?.current}
+                  filterType={'planned'}
+
+                />
+              </Grid>
+              <Grid item xs={6} md={2}>
+                <CardOverview
+                  title={translate("Collected Unplanned")}
+                  total={
+                    _.chain(unPlannedResponse)
+                      .filter(
+                        (item) =>
+                          !_.isNil(
+                            item["VALUE"] && item["LABEL"] === "COLLECTED"
+                          )
+                      )
+                      .map((item) => item["VALUE"])
+                      .sum()
+                      .value() ?? 0
+                  }
+                  filter={null}
+                  chartConfig={unPlannedSource.chart}
+                  data={unPlannedSource.data}
+                  options={[]}
+                  name={name}
+                  handleFilter={handleFilter}
+                  filterTitle={translate("Select Type")}
+                  currentFilterStateData={selectedVechile}
+                  average={unPlannedSource?.average}
+                  current={unPlannedSource?.current}
+                />
+              </Grid>
+              <Grid item xs={6} md={2}>
+
+                <CardOverview
+                  title={translate("Weight Collected")}
+                  total={0}
+                  filter={null}
+                  chartConfig={unPlannedSource.chart}
+                  data={unPlannedSource.data}
+                  options={[]}
+                  name={name}
+                  handleFilter={handleFilter}
+                  filterTitle={translate("Select Type")}
+                  currentFilterStateData={selectedVechile}
+                  average={unPlannedSource?.average}
+                  current={unPlannedSource?.current}
                 />
               </Grid>
 
-
-
-              {/* Bin Position */}
-
-              {pickupReasonChart && pickupReason && (
-                <Grid item xs={6} md={2}>
-                  <ContainerChartOverview
-                    title={translate("Collected Planned")}
-                    total={null}
-                    filter={null}
-                    chartConfig={pickupReasonSource.chart}
-                    data={pickupReasonSource?.data}
-                    options={pickupOptions?.map((el) => ({
-                      //GET value instead of name as its value is different from others
-                      name: el["value"].toUpperCase(),
-                    }))}
-                    name={"show_only_pickup_reason"}
-                    handleFilter={handleFilter}
-                    filterTitle={translate("Select Vehicle")}
-                    currentFilterStateData={selectedVechile}
-                    average={null}
-                    current={null}
-                  />
-                </Grid>
-              )}
-              {pickupReasonChart && pickupReason && (
-                <Grid item xs={6} md={2}>
-                  <ContainerChartOverview
-                    title={translate("Collected UnPlanned")}
-                    total={null}
-                    filter={null}
-                    chartConfig={pickupReasonSource.chart}
-                    data={pickupReasonSource?.data}
-                    options={pickupOptions?.map((el) => ({
-                      //GET value instead of name as its value is different from others
-                      name: el["value"].toUpperCase(),
-                    }))}
-                    name={"show_only_pickup_reason"}
-                    handleFilter={handleFilter}
-                    filterTitle={translate("Select Vehicle")}
-                    currentFilterStateData={selectedVechile}
-                    average={null}
-                    current={null}
-                    type={'unplanned'}
-
-                  />
-                </Grid>
-              )}
-              {pickupReasonChart && pickupReason && (
-                <Grid item xs={6} md={2}>
-                  <ContainerChartOverview
-                    title={translate("Total Weight")}
-                    total={null}
-                    filter={null}
-                    chartConfig={pickupReasonSource.chart}
-                    data={pickupReasonSource?.data}
-                    options={pickupOptions?.map((el) => ({
-                      //GET value instead of name as its value is different from others
-                      name: el["value"].toUpperCase(),
-                    }))}
-                    name={"show_only_pickup_reason"}
-                    handleFilter={handleFilter}
-                    filterTitle={translate("Select Vehicle")}
-                    currentFilterStateData={selectedVechile}
-                    average={null}
-                    current={null}
-                  />
-                </Grid>
-              )}
             </Grid>
           )}
           {dashboardType === "truck" ? (
@@ -1335,7 +1391,7 @@ function Dashboard() {
           )}
         </Box>
       </LayoutContainer>
-    </div>
+    </div >
   );
 }
 

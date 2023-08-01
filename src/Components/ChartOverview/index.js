@@ -42,23 +42,11 @@ export default function CardOverview(props) {
     return arr;
   };
   const dateRange = dateMode && getDateRange();
-  return dashboardType === "truck" || "input3" ? (
+  return (
     type === "doughnut" ? (
       <DoughnutChart {...props} />
     ) : (
       <MultilevelPieChart {...props} />
     )
-  ) : dateMode && dateFrom !== dateTo ? (
-    <DoughnutChart
-      {...props}
-      total={""}
-      data={dateRange}
-      specialDateMode={true}
-      name={"dateFrom"}
-    />
-  ) : type === "doughnut" ? (
-    <DoughnutChart {...props} />
-  ) : (
-    <MultilevelPieChart {...props} />
-  );
+  )
 }

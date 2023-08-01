@@ -443,6 +443,8 @@ const initialState = {
   pickupReason: [],
   collectedResponse: [],
   notCollectedResponse: [],
+  plannedResponse: [],
+  unPlannedResponse: [],
   containerMapResponse: [],
   containerWeightResponse: [],
   containerReport: {
