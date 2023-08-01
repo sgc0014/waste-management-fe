@@ -92,7 +92,7 @@ export default function CardOverview({
   handleClickGroup,
   selectedCategory,
   selectedGroup,
-  type = null,
+  filterType = null,
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
@@ -324,7 +324,7 @@ export default function CardOverview({
           <MuiTypography sx={{ p: 2 }}>
             {translate("Filter Option")}
           </MuiTypography>
-          {type === "collected" ? (
+          {filterType === "collected" ? (
             <Box
               display="flex"
               sx={{ p: 1, maxHeight: "340px", overflow: "auto" }}
@@ -501,7 +501,7 @@ export default function CardOverview({
                 </Select>
               </FormControl>
             </Box>
-          ) : type === "unplanned" ? (
+          ) : filterType === "unplanned" ? (
             <Box
               display="flex"
               sx={{ p: 1, maxHeight: "340px", overflow: "auto" }}
