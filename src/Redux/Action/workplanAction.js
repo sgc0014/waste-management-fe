@@ -924,6 +924,8 @@ export const saveWorkplanSave =
       if (workplanState?.editWorkplan) {
         const { data } = await axios3.patch(`/workplan/work_plan/${workplanState?.editWorkplan?.id}/`,
           {
+            customer_id: authState?.userDetails?.customer_id,
+            contract_id: authState?.userDetails?.contract_id,
             "name": workplanState?.workplanName,
             "city": finalCityIds,
             "zone": finalZoneIds,
@@ -932,9 +934,9 @@ export const saveWorkplanSave =
             "work_plan_threshold": workplanState?.selectedThresholdList,
             // "managed_route": [1],
             "driver": workplanState?.selectedDriver,
-            "vehicle": workplanState?.selectedVehicle,
+            "selectedVehicle": workplanState?.selectedVechile,
             "day_week_month": [workplanState?.repeat],  // WEEK/ MONTH
-            "repeat": workplanState?.period,
+            "period": workplanState?.period,
             "schedule_time": workplanState?.start_date +
               " " +
               `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
@@ -973,6 +975,8 @@ export const saveWorkplanSave =
       } else {
         const { data } = await axios3.post(`/workplan/work_plan/`,
           {
+            customer_id: authState?.userDetails?.customer_id,
+            contract_id: authState?.userDetails?.contract_id,
             "name": workplanState?.workplanName,
             "city": finalCityIds,
             "zone": finalZoneIds,
@@ -983,7 +987,7 @@ export const saveWorkplanSave =
             "driver": workplanState?.selectedDriver,
             "vehicle": workplanState?.selectedVehicle,
             "day_week_month": [workplanState?.repeat],  // WEEK/ MONTH
-            "repeat": workplanState?.period,
+            "period": workplanState?.period,
             "schedule_time": workplanState?.start_date +
               " " +
               `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
@@ -1277,6 +1281,7 @@ export const onSelectCurrentWorkplan =
                 ...workplan,
                 filteredContainerList: data?.actual_containers_list ?? [],
               },
+              editWorkplan: null
             })
           );
         } else {
@@ -1286,6 +1291,7 @@ export const onSelectCurrentWorkplan =
                 ...workplan,
                 filteredContainerList: data?.actual_containers_list ?? [],
               },
+              selectedWorkplan: null
             })
           );
         }

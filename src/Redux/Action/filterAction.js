@@ -911,7 +911,7 @@ export const containerFilterQueryParams = (
       ? "'" + finalContainerType + "'"
       : undefined,
     status: finalStatus ? "'" + finalStatus + "'" : undefined,
-    group_by: group_by ? `'${group_by?.value}'` : undefined,
+    group_by: group_by ? `'${group_by?.value === 'plate' ? 'license_plate' : group_by?.value}'` : undefined,
     finalPickup: finalPickup ? "'" + finalPickup + "'" : undefined,
     show_only_pickup_reason: finalShowPickup
       ? "'" + finalShowPickup + "'"
@@ -1364,7 +1364,6 @@ export const filterStart = () => async (dispatch, getState) => {
         axios.get(`/api/container/collected_not_collected`, {
           params: {
             ...containerQuery,
-
             cid: authState?.AuthData?.user_id ?? undefined,
             bin_type: undefined,
             collect_not_collect: `'collected'`
@@ -1373,7 +1372,6 @@ export const filterStart = () => async (dispatch, getState) => {
         axios.get(`/api/container/collected_not_collected`, {
           params: {
             ...containerQuery,
-
             cid: authState?.AuthData?.user_id ?? undefined,
             bin_type: undefined,
             collect_not_collect: `'not_collected'`
