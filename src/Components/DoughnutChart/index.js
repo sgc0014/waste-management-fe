@@ -171,7 +171,7 @@ export default function CardOverview({
         selectedCity,
         selectedZone,
         selectedSite,
-        selectedType,
+        selectContainerTypeOptions: selectedType,
         selectedVechile,
       })
     );
@@ -239,11 +239,9 @@ export default function CardOverview({
   return (
     <Card
       sx={{ maxWidth: 345, position: "relative", minHeight: "413px" }}
-      key={`${total} ${
-        group_by?.name
-      } ${specialDateMode} ${categoryMode} ${dataMode} ${containerGroupMode} ${selectedCategory} ${selectedGroup} ${dashboardType} ${
-        !!data.length ? data[0]?.label : "null"
-      }`}
+      key={`${total} ${group_by?.name
+        } ${specialDateMode} ${categoryMode} ${dataMode} ${containerGroupMode} ${selectedCategory} ${selectedGroup} ${dashboardType} ${!!data.length ? data[0]?.label : "null"
+        }`}
     >
       <CardContent>
         <MuiTypography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
@@ -545,7 +543,8 @@ export default function CardOverview({
                 <Select
                   multiple
                   displayEmpty
-                  value={personName}
+                  name="selectVechile"
+                  value={selectedVechile}
                   onChange={handleChange}
                   input={<OutlinedInput />}
                   renderValue={(selected) => {
@@ -561,24 +560,25 @@ export default function CardOverview({
                   <MenuItem disabled value="">
                     <em>{translate("Placeholder")}</em>
                   </MenuItem>
-                  {options &&
-                    options.map((item) => (
+                  {vechiles &&
+                    vechiles?.map((item) => (
                       <MenuItem
-                        key={item?.name}
-                        value={item?.name}
-                        style={getStyles(item?.name, personName, theme)}
+                        key={item}
+                        value={item}
+                        style={getStyles(item, personName, theme)}
                       >
-                        {translate(item?.name)}
+                        {item}
                       </MenuItem>
                     ))}
                 </Select>
               </FormControl>
               <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>{translate("Type Filter")}</FormLabel>
+                <FormLabel>{translate("Select Type")}</FormLabel>
                 <Select
                   multiple
                   displayEmpty
-                  value={personName}
+                  name="selectType"
+                  value={selectedType}
                   onChange={handleChange}
                   input={<OutlinedInput />}
                   renderValue={(selected) => {
@@ -594,14 +594,14 @@ export default function CardOverview({
                   <MenuItem disabled value="">
                     <em>{translate("Placeholder")}</em>
                   </MenuItem>
-                  {options &&
-                    options.map((item) => (
+                  {containerTypeOptions &&
+                    containerTypeOptions?.map((item) => (
                       <MenuItem
-                        key={item?.name}
-                        value={item?.name}
-                        style={getStyles(item?.name, personName, theme)}
+                        key={item.name}
+                        value={item.name}
+                        style={getStyles(item.name, personName, theme)}
                       >
-                        {translate(item?.name)}
+                        {item.name}
                       </MenuItem>
                     ))}
                 </Select>
