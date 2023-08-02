@@ -244,8 +244,8 @@ export const AddAndEditUserModal = ({
           {ActionType === "invite"
             ? translate("Invite New User")
             : ActionType === "edit"
-            ? translate("Edit User")
-            : translate("Add New User")}
+              ? translate("Edit User")
+              : translate("Add New User")}
         </Modal.Title>
       </Modal.Header>
       <Modal.Body>
@@ -395,8 +395,10 @@ export const AddAndEditUserModal = ({
                             </div>
                             {Role === data.roles__priority && (
                               <Row style={{ alignItems: "center" }}>
-                                <Col sm={6}>
+                                <Col sm={6} className="my-3">
                                   <Form.Group className=" ">
+                                    <Form.Label></Form.Label>
+
                                     <Form.Select
                                       aria-label="Default select example"
                                       value={linkType}
@@ -422,15 +424,15 @@ export const AddAndEditUserModal = ({
                                       options={
                                         linkType === "City"
                                           ? cityData?.map((el) => ({
-                                              id: el?.id,
-                                              name: el?.name,
-                                            }))
+                                            id: el?.id,
+                                            name: el?.name,
+                                          }))
                                           : linkType === "Zone"
-                                          ? zones?.map((el) => ({
+                                            ? zones?.map((el) => ({
                                               id: el,
                                               name: el,
                                             }))
-                                          : Cities
+                                            : Cities
                                       }
                                       displayValue="name"
                                       selectedValues={city}
@@ -512,8 +514,8 @@ export const AddAndEditUserModal = ({
             {ActionType === "invite"
               ? translate("Invite")
               : ActionType === "edit"
-              ? translate("Update")
-              : translate("Create")}
+                ? translate("Update")
+                : translate("Create")}
           </button>
         </div>
       </Modal.Footer>
