@@ -823,7 +823,7 @@ export const containerFilterQueryParams = (
     ? selectedType.reduce((f, s) => `${f}','${s}`)
     : `'all'`;
 
-  const finalVechile = !!selectedVechile.length
+  const finalVechile = (!!selectedVechile.length && !selectedVechile.includes('all'))
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const finalDriverClass = !!selectedDriverClass.length
