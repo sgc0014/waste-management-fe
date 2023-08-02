@@ -568,6 +568,7 @@ export const Status = ({ workplan, dispatch }) => {
   };
 
   const handleViewSelectWorkplan = (workplan, preview) => {
+    console.log('preview', preview)
     dispatch(onSelectCurrentWorkplan(workplan, preview))
     if (preview) {
       dispatch(

@@ -37,7 +37,7 @@ const MeasuresComponent = ({
     input3FilterBy,
     vehicleOptions,
     driverOptions,
-    selectedVehicleClass,
+    selectedVechile,
     selectedDriverClass,
   } = useSelector((state) => state.filterReducer);
 
@@ -114,12 +114,12 @@ const MeasuresComponent = ({
       <Box>
         <CollapseList
           displaySelectedValue
-          selectedData={selectedDriverClass}
-          handleAddData={(data) =>
-            handleAddVechile(data, 'selectedDriverClass')
+          selectedData={selectedDriverClass ? driverOptions.filter(el => selectedDriverClass?.includes(el?.id)).map(el => el?.name) : []}
+          handleAddData={(data, wholeData) =>
+            handleAddVechile(wholeData?.id, 'selectedDriverClass')
           }
-          handleRemoveData={(data) =>
-            handleRemoveVechile(data, 'selectedDriverClass')
+          handleRemoveData={(data, wholeData) =>
+            handleRemoveVechile(wholeData?.id, 'selectedDriverClass')
           }
           enableTab={enableTab}
           handleReset={handleReset}
@@ -135,12 +135,12 @@ const MeasuresComponent = ({
         />
         <CollapseList
           displaySelectedValue
-          selectedData={selectedVehicleClass}
+          selectedData={selectedVechile}
           handleAddData={(data) =>
-            handleAddVechile(data, 'selectedVehicleClass')
+            handleAddVechile(data, 'selectedVechile')
           }
           handleRemoveData={(data) =>
-            handleRemoveVechile(data, 'selectedVehicleClass')
+            handleRemoveVechile(data, 'selectedVechile')
           }
           enableTab={enableTab}
           handleReset={handleReset}
@@ -150,7 +150,7 @@ const MeasuresComponent = ({
           activeTab={'Vehicle'}
           handleAddParentData={() => { setEnableTab('Vehicle') }}
           handleRemoveParentData={() => { }}
-          parentSelected={!!selectedVehicleClass.length}
+          parentSelected={!!selectedVechile.length}
           showSelected={true}
           customValue={true}
         />
