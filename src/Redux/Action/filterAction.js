@@ -455,8 +455,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
 
         inputVechiles: inputVechiles,
         driverOptions:
-          driverData?.results &&
-          driverData?.results.map((el) => ({
+          driverData &&
+          driverData.map((el) => ({
             ...el,
             name: el?.first_name + ' ' + el?.last_name,
             value: el?.first_name + ' ' + el?.last_name
@@ -584,9 +584,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
   console.log('selectSerial===>', selectSerial);
   const finalCity = !!selectedCity.length
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
-    : !!destinations.length
-      ? destinations.reduce((f, s) => `${f}','${s}`)
-      : 'all';
+    : `'all'`;
   const finalSerial = !!selectSerial.length
     ? selectSerial.reduce((f, s) => `${f}','${s}`)
     : !!serialsList.length
@@ -594,9 +592,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
       : undefined;
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
-    : !!vechiles.length
-      ? vechiles.reduce((f, s) => `${f}','${s}`)
-      : 'all';
+    : `'all'`;
   const finalMeasure = !!selectedMeasures.length
     ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -626,9 +622,9 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
   const params = {
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
     // zone_list: finalZone ? "'" + finalZone + "'" : "all",
-    city_list: finalCity ? "'" + finalCity + "'" : 'all',
+    city_list: finalCity ? "'" + finalCity + "'" : `'all'`,
     serial: finalSerial ? "'" + finalSerial + "'" : undefined,
-    plate_id_list: finalVechile ? "'" + finalVechile + "'" : 'all',
+    plate_id_list: finalVechile ? "'" + finalVechile + "'" : `'all'`,
     occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
     occurence_to: selectedDate?.dateTo ?? '2022-01-01',
     blue_count: selectBinColorOptions?.includes('color_blue') ? 1 : undefined,
@@ -689,6 +685,7 @@ export const containerFilterQueryParams = (
     selectedDate,
     selectedCity,
     selectedZone,
+    selectedDriverClass,
     selectedType,
     selectedVechile,
     selectBinPositionOptions,
@@ -738,7 +735,8 @@ export const containerFilterQueryParams = (
     show_only_capacity,
     show_only_status,
     selectedContainerGroup,
-    containergroupResponse
+    containergroupResponse,
+    selectedContainerFullnessOptions
   } = filterState;
 
   let queryParams = {
@@ -746,11 +744,15 @@ export const containerFilterQueryParams = (
     selectedZone: !!selectedZone.length ? selectedZone.join(':') : 'all',
     selectedCity: !!selectedCity.length ? selectedCity.join(':') : 'all',
     selectedType: !!selectedType.length ? selectedType.join(':') : 'all',
+    selectedDriverClass: !!selectedDriverClass.length ? selectedDriverClass.join(':') : undefined,
     selectedVechile: !!selectedVechile.length
       ? selectedVechile.join(':')
-      : 'all',
+      : undefined,
     selectBinPositionOptions: !!selectBinPositionOptions.length
       ? selectBinPositionOptions.join(':')
+      : undefined,
+    selectedContainerFullnessOptions: !!selectedContainerFullnessOptions.length
+      ? selectedContainerFullnessOptions.join(':')
       : undefined,
     selectBinColorOptions: !!selectBinColorOptions.length
       ? selectBinColorOptions.join(':')
@@ -791,7 +793,8 @@ export const containerFilterQueryParams = (
 
     defaultDateTo,
     defaultDateFrom,
-    dashboardType: dashboardType ? dashboardType : 'truck'
+    dashboardType: dashboardType ? dashboardType : 'truck',
+
   };
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)
@@ -811,18 +814,21 @@ export const containerFilterQueryParams = (
 
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
-    : 'all';
+    : `'all'`;
 
   const finalCity = !!selectedCity.length
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
-    : 'all';
+    : `'all'`;
   const finalType = !!selectedType.length
     ? selectedType.reduce((f, s) => `${f}','${s}`)
-    : 'all';
+    : `'all'`;
 
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
-    : 'all';
+    : undefined;
+  const finalDriverClass = !!selectedDriverClass.length
+    ? selectedDriverClass.reduce((f, s) => `${f}','${s}`)
+    : undefined;
 
   const getSensorId = (array = []) => {
     return containersData
@@ -864,6 +870,9 @@ export const containerFilterQueryParams = (
 
   const finalVolume = !!selectContainerWeightOptions.length
     ? selectContainerWeightOptions.reduce((f, s) => `${f}','${s}`)
+    : undefined;
+  const finalContainerFullness = !!selectedContainerFullnessOptions.length
+    ? selectedContainerFullnessOptions.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const finalStatus = !!selectContainerStatusOptions.length
     ? selectContainerStatusOptions.reduce((f, s) => `${f}','${s}`)
@@ -907,10 +916,12 @@ export const containerFilterQueryParams = (
   const params = {
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
     // zone_list: finalZone ? "'" + finalZone + "'" : "all",
-    city_list: finalCity ? "'" + finalCity + "'" : 'all',
+    city_list: finalCity ? "'" + finalCity + "'" : `'all'`,
     // city_list: finalType ? "'" + finalType + "'" : "all",
-    imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-    plate_id_list: finalVechile ? "'" + finalVechile + "'" : 'all',
+    imei: finalContainer ? "'" + finalContainer + "'" : `'all'`,
+
+    driver_list: finalDriverClass ? "'" + finalDriverClass + "'" : undefined,
+    plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
     occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
     occurence_to: selectedDate?.dateTo ?? '2022-01-01',
     total_volume: finalVolume ? "'" + finalVolume + "'" : undefined,
@@ -920,6 +931,7 @@ export const containerFilterQueryParams = (
       ? "'" + finalContainerType + "'"
       : undefined,
     status: finalStatus ? "'" + finalStatus + "'" : undefined,
+    finalContainerFullness: finalContainerFullness ? "'" + finalContainerFullness + "'" : undefined,
     group_by: group_by
       ? `${group_by?.value === 'plate' ? 'truck_license_plate' : group_by?.value
       }`
