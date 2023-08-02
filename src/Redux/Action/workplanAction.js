@@ -974,10 +974,10 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           fastest_route: workplanState?.bestRoute, //false
           limitation: {
             // if selected
-            min_time: "2:00",
-            max_time: "3:00",
-            min_truck_weight: "200",
-            max_truck_weight: "500",
+            min_time: `${[workplanState?.limitation?.time[0]]}:00`,
+            max_time: `${[workplanState?.limitation?.time[1]]}:00`,
+            min_truck_weight: workplanState?.limitation?.weight[0],
+            max_truck_weight: workplanState?.limitation?.weight[1],
           },
           priority: {
             // if selected
@@ -1034,10 +1034,10 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         fastest_route: workplanState?.bestRoute, //false
         limitation: {
           // if selected
-          min_time: "2:00",
-          max_time: "3:00",
-          min_truck_weight: "200",
-          max_truck_weight: "500",
+          min_time: `${[workplanState?.limitation?.time[0]]}:00`,
+          max_time: `${[workplanState?.limitation?.time[1]]}:00`,
+          min_truck_weight: workplanState?.limitation?.weight[0],
+          max_truck_weight: workplanState?.limitation?.weight[1],
         },
         priority: {
           // if selected
