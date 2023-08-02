@@ -80,8 +80,8 @@ const initialState = {
 
 
   ],
-  group_by: { name: 'Vehicle', value: 'plate' }
-  ,
+  group_by: { name: 'City', value: 'city' },
+
 
   liftData: [],
   binData: [

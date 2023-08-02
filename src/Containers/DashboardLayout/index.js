@@ -109,10 +109,7 @@ const LayoutContainer = ({ children }) => {
     useState([]);
   const [stateIsFlexible, setStateIsFlexible] = useState(false);
   const [stateIsDynamicDate, setStateIsDynamicDate] = useState(true);
-  const [stateGroupBy, setStateGroupBy] = useState({
-    name: "Vehicle",
-    value: "plate",
-  });
+  const [stateGroupBy, setStateGroupBy] = useState({ name: 'City', value: 'city' });
   const [stateDashboardType, setStateDashboardType] = useState("truck");
   const [stateSelectedContainer, setSelectedContainer] = useState([]);
   const [stateSelectedPickup, setSelectedPickup] = useState([]);
