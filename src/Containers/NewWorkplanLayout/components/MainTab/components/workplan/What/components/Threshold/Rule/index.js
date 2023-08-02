@@ -1,5 +1,5 @@
 import { Box, Divider, IconButton, Typography } from "@mui/material";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Source from "./SourceRule";
 import eyeGreenSvg from "../../../../../../../../../../assets/images/eyeGreen.svg";
 import eyeBlackSvg from "../../../../../../../../../../assets/images/eyeBlack.svg";
@@ -15,6 +15,7 @@ import {
 
 function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
   const dispatch = useDispatch();
+  const ruleRef = useRef(null);
   const { newRule, ruleList, selectedRuleList } = useSelector(
     (state) => state.workplanReducer
   );
@@ -26,7 +27,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
         newRule: {
           type: "new",
           containers: [],
-          name: "Rule " + ruleList.length + 1,
+          name: "Rule " + new Date().getTime().toString(),
           fleet_vehicles: [],
           containers_groups: [],
         },
@@ -66,8 +67,19 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
   };
 
   const handleDeleteRule = (rule) => {
-    console.log('delete rule', rule);
+    console.log("delete rule", rule);
     dispatch(deleteWorkplanRuleDelete(rule));
+  };
+  const handleScrollLeft = () => {
+    if (ruleRef.current) {
+      ruleRef.current.scrollLeft -= 900;
+    }
+  };
+
+  const handleScrollRight = () => {
+    if (ruleRef.current) {
+      ruleRef.current.scrollLeft += 900;
+    }
   };
 
   const newMode = newRule && newRule?.type === "new";
@@ -86,14 +98,16 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           {newMode && (
             <Box
               m={"10px 0"}
-              width={"86px"}
+              // width={"86px"}
               sx={{ cursor: "pointer" }}
               padding={"8px 17px 8px 20px"}
               bgcolor={"#fff"}
               border={"1px solid #181C32"}
               borderRadius={"40px"}
             >
-              <Typography sx={{ whiteSpace: "noWrap" }}>{newRule?.name ?? 'rule'} </Typography>
+              <Typography sx={{ whiteSpace: "noWrap" }}>
+                {newRule?.name ?? "rule"}{" "}
+              </Typography>
             </Box>
           )}
           <Box
@@ -123,10 +137,11 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
               flex: "1 1 auto",
             }}
           >
-            <IconButton>
+            <IconButton onClick={handleScrollLeft}>
               <KeyboardArrowLeft fontSize="small" />
             </IconButton>
             <Box
+              ref={ruleRef}
               sx={{
                 display: "flex",
                 alignItems: "center",
@@ -149,7 +164,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
                 },
               }}
             >
-              {console.log('selectedRuleList', selectedRuleList)}
+              {console.log("selectedRuleList", selectedRuleList)}
               {ruleList &&
                 ruleList.map((rule) => (
                   <SingleRule
@@ -164,7 +179,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
                 ))}
             </Box>
 
-            <IconButton>
+            <IconButton onClick={handleScrollRight}>
               <KeyboardArrowRight fontSize="small" />
             </IconButton>
           </Box>

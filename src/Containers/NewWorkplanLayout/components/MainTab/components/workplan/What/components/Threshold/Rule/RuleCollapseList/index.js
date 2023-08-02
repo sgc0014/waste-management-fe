@@ -58,7 +58,6 @@ const CollapseList = ({
 }) => {
   const dispatch = useDispatch();
   const { custom_full_alarm } = useSelector((state) => state.workplanReducer);
-  
 
   const [search, setSearch] = useState("");
   const [filtered, setfiltered] = useState([]);
@@ -82,9 +81,9 @@ const CollapseList = ({
     if (data) {
       setfiltered(
         data.filter((el) =>
-          el?.name
+          el?.hasOwnProperty("name")
             ? el?.name.toLowerCase().includes(search.toLowerCase())
-            : el?.toLowerCase().includes(search.toLowerCase())
+            : String(el)?.toLowerCase().includes(search.toLowerCase())
         )
       );
     } else {
@@ -93,7 +92,6 @@ const CollapseList = ({
   }, [search, data, enableTab, activeTab]);
 
   const location = useLocation();
-
 
   return (
     <Box>
@@ -161,8 +159,7 @@ const CollapseList = ({
             overflow={"auto"}
             key={filtered.length}
             maxHeight={"270px"}
-            pr={'15px'}
-
+            pr={"15px"}
           >
             {console.log("filtered===>", filtered, selectedData)}
             {filtered.map((vechile) => {
@@ -184,7 +181,13 @@ const CollapseList = ({
                   justifyContent={"space-between"}
                   p={"16px 0"}
                   borderBottom={"1px solid #E2E2E2"}
-                  flexDirection={localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? 'row-reverse' : 'row'}
+                  flexDirection={
+                    localStorage.getItem("language") === "he" &&
+                    (location.pathname.includes("dashboard") ||
+                      location.pathname.includes("reports"))
+                      ? "row-reverse"
+                      : "row"
+                  }
                 >
                   <Typography3 active={selected}>
                     {vechile?.name ?? vechile?.value ?? vechile}
@@ -269,7 +272,13 @@ const CollapseList = ({
             justifyContent={"space-between"}
             p={"16px 0"}
             borderBottom={"1px solid #E2E2E2"}
-            flexDirection={localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? 'row-reverse' : 'row'}
+            flexDirection={
+              localStorage.getItem("language") === "he" &&
+              (location.pathname.includes("dashboard") ||
+                location.pathname.includes("reports"))
+                ? "row-reverse"
+                : "row"
+            }
           >
             <Button
               onClick={() => {
@@ -289,12 +298,13 @@ const CollapseList = ({
                   color={parentSelected ? "success.main" : "grey1.main"}
                 >
                   {selectedData.length > 0
-                    ? `(${showSelected
-                      ? selectedData &&
-                      showSelected &&
-                      findSelectedName(selectedData)
-                      : selectedData.length
-                    })`
+                    ? `(${
+                        showSelected
+                          ? selectedData &&
+                            showSelected &&
+                            findSelectedName(selectedData)
+                          : selectedData.length
+                      })`
                     : ""}
                 </Typography1>
               </Typography3>

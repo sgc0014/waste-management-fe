@@ -39,6 +39,18 @@ export const AddAndEditUserModal = ({
   const [customerOptionList, setCustomerOptionList] = useState([]);
   const { allContracts } = useSelector((state) => state.contractReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
+  const { cityData, zones } = useSelector((state) => state.filterReducer);
+
+  const [linkType, setLinkType] = useState([]);
+  const linkTypeData = [
+    { id: "City", name: "City" },
+    { id: "Zone", name: "Zone" },
+    { id: "Region", name: "Region" },
+    { id: "Site", name: "Site" },
+    { id: "Customer", name: "Customer" },
+  ];
+
+  console.log("linktype", linkType);
 
   useEffect(() => {
     if (localStorage.getItem("is_admin") === "true") {
@@ -381,23 +393,56 @@ export const AddAndEditUserModal = ({
                                 </Form.Group>
                               </div>
                             </div>
-                            {Role === 3 && data.roles__priority === 3 && (
-                              <Row>
-                                <Col sm={1} className="my-3"></Col>
-                                <Col sm={11} className="my-3">
-                                  <Form.Label>Link City</Form.Label>
-                                  <CustomMultiSelect
-                                    options={Cities}
-                                    displayValue="name"
-                                    selectedValues={city}
-                                    onSelect={(data) => {
-                                      setCity(data);
-                                    }}
-                                    onRemove={(data) => {
-                                      setCity(data);
-                                    }}
-                                  />
+                            {Role === data.roles__priority && (
+                              <Row style={{ alignItems: "center" }}>
+                                <Col sm={6}>
+                                  <Form.Group className=" ">
+                                    <Form.Select
+                                      aria-label="Default select example"
+                                      value={linkType}
+                                      onChange={(e) =>
+                                        setLinkType(e.target.value)
+                                      }
+                                    >
+                                      <option>link type</option>
+                                      {linkTypeData.map((data, index) => {
+                                        return (
+                                          <option key={index} value={data.id}>
+                                            {data.name}
+                                          </option>
+                                        );
+                                      })}
+                                    </Form.Select>
+                                  </Form.Group>
                                 </Col>
+                                {linkType && linkType?.length > 0 && (
+                                  <Col sm={6} className="my-3">
+                                    <Form.Label>Link {linkType}</Form.Label>
+                                    <CustomMultiSelect
+                                      options={
+                                        linkType === "City"
+                                          ? cityData?.map((el) => ({
+                                              id: el?.id,
+                                              name: el?.name,
+                                            }))
+                                          : linkType === "Zone"
+                                          ? zones?.map((el) => ({
+                                              id: el,
+                                              name: el,
+                                            }))
+                                          : Cities
+                                      }
+                                      displayValue="name"
+                                      selectedValues={city}
+                                      onSelect={(data) => {
+                                        setCity(data);
+                                      }}
+                                      onRemove={(data) => {
+                                        setCity(data);
+                                      }}
+                                    />
+                                  </Col>
+                                )}
                               </Row>
                             )}
                           </>

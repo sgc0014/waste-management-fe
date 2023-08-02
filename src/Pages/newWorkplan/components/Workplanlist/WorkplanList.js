@@ -581,7 +581,7 @@ export const Status = ({ workplan, dispatch }) => {
               : []) ?? [],
           selectedZone:
             (workplan?.zone
-              ? workplan?.zoney.map(el => el?.name)
+              ? workplan?.zone.map(el => el?.name)
               : []) ?? [],
           containerGroup:
             (workplan?.container_group_id
