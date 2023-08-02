@@ -918,6 +918,23 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
 
     const workplanState = getState().workplanReducer;
     const authState = getState().authReducer;
+    const findPriority = (type) => {
+      const typeIndex = workplanState?.priority?.dustbins?.findIndex(
+        (el) => el?.name === type
+      );
+      switch (typeIndex) {
+        case 0:
+          return "HIGH_PRIORITY";
+        case 1:
+          return "MEDIUM_PRIORITY";
+        case 2:
+          return "MODERATE_PRIORITY";
+        case 3:
+          return "LOW_PRIORITY";
+        default:
+          return "";
+      }
+    };
 
     const finalCityIds = workplanState?.cityData
       ? workplanState?.cityData
@@ -975,16 +992,20 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           limitation: {
             // if selected
             min_time: `${[workplanState?.limitation?.time[0]]}:00`,
-            max_time: `${[workplanState?.limitation?.time[1]]}:00`,
+            max_time: `${[
+              workplanState?.limitation?.time[1] === 24
+                ? 23
+                : workplanState?.limitation?.time[1],
+            ]}:00`,
             min_truck_weight: workplanState?.limitation?.weight[0],
             max_truck_weight: workplanState?.limitation?.weight[1],
           },
           priority: {
             // if selected
-            full_priority: "HIGH_PRIORITY", //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
-            must_priority: "MODERATE_PRIORITY", //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
-            offline_priority: "LOW_PRIORITY", //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
-            last_priority: "MEDIUM_PRIORITY", //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
+            full_priority: findPriority("FULL"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
+            must_priority: findPriority("MUST"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
+            offline_priority: findPriority("OFFLINE"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
+            last_priority: findPriority("LAST"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY',
             min_container_fullness: 20,
             max_container_fullness: 50,
             min_container_weight: 20,
@@ -1035,16 +1056,21 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         limitation: {
           // if selected
           min_time: `${[workplanState?.limitation?.time[0]]}:00`,
-          max_time: `${[workplanState?.limitation?.time[1]]}:00`,
+          max_time: `${[
+            workplanState?.limitation?.time[1] === 24
+              ? 23
+              : workplanState?.limitation?.time[1],
+          ]}:00`,
           min_truck_weight: workplanState?.limitation?.weight[0],
           max_truck_weight: workplanState?.limitation?.weight[1],
         },
         priority: {
           // if selected
-          full_priority: "HIGH_PRIORITY", //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
-          must_priority: "MODERATE_PRIORITY", //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
-          offline_priority: "LOW_PRIORITY", //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
-          last_priority: "MEDIUM_PRIORITY", //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
+          full_priority: findPriority("FULL"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
+          must_priority: findPriority("MUST"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
+          offline_priority: findPriority("OFFLINE"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
+          last_priority: findPriority("LAST"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY',
+
           min_container_fullness: 20,
           max_container_fullness: 50,
           min_container_weight: 20,

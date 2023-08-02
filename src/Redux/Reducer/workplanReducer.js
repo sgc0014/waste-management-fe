@@ -263,6 +263,7 @@ const initialState = {
     stateActiveTasks: [],
     abovePercentage: [0, 70],
     aboveTon: [0, 600],
+    dustbins: [],
   },
   threshold: {
     name: "", // required
@@ -330,7 +331,6 @@ const initialState = {
   selectedDriver: [],
   vehicleListing: [],
   workplanName: "",
- 
 };
 
 const workplanReducer = (state = initialState, action) => {

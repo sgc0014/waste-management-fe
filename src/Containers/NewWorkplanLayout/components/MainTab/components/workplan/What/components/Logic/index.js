@@ -17,7 +17,12 @@ import TextField from "@mui/material/TextField";
 import Popper from "@mui/material/Popper";
 import Fade from "@mui/material/Fade";
 import CollapseList from "./CollapseList";
-import { Add, MoreVert, Remove } from "@mui/icons-material";
+import {
+  Add,
+  ContactlessOutlined,
+  MoreVert,
+  Remove,
+} from "@mui/icons-material";
 import CustomSlider from "../Threshold/CustomSlider";
 import { ListItem } from "../ListItem";
 import { useDrop, useDrag } from "react-dnd";
@@ -371,6 +376,9 @@ export const Priority = ({
   setParentSelected,
   parentSelected,
 }) => {
+  const { selectedThresholdList, thresholdList } = useSelector(
+    (state) => state.workplanReducer
+  );
   const [dustbins, setDustbins] = useState([
     {
       accepts: ["Box"],
@@ -398,12 +406,44 @@ export const Priority = ({
     },
   ]);
 
-  const [boxes] = useState([
+  const [boxes, setBoxes] = useState([
     { name: "Full", type: "Box" },
     { name: "Must", type: "Box" },
     { name: "Offline", type: "Box" },
     { name: "Last", type: "Box" },
   ]);
+
+  // generate  unique thresholdtype to have only max of 4 types
+  React.useEffect(() => {
+    const thresholdType = thresholdList
+      .filter((el) => selectedThresholdList?.includes(el?.id))
+      .map((el) => ({ name: el?.threshold_type, type: "Box" }));
+
+    const uniqueThresholdType = thresholdType?.filter(
+      (el, index, thresholdType) => {
+        return (
+          thresholdType?.findIndex(
+            (obj) => JSON.stringify(obj) === JSON.stringify(el)
+          ) === index
+        );
+      }
+    );
+
+    setBoxes(uniqueThresholdType);
+  }, [selectedThresholdList]);
+
+
+
+  React.useEffect(() => {
+    dispatch(
+      setWorkplanAllFilter({
+        priority: {
+          ...priority,
+          dustbins: dustbins?.map((d) => d.lastDroppedItem),
+        },
+      })
+    );
+  }, [dustbins]);
 
   const handleDrop = useCallback(
     (parentName, item) => {
