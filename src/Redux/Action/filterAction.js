@@ -933,7 +933,7 @@ export const containerFilterQueryParams = (
     status: finalStatus ? "'" + finalStatus + "'" : undefined,
     finalContainerFullness: finalContainerFullness ? "'" + finalContainerFullness + "'" : undefined,
     group_by: group_by
-      ? `${group_by?.value === 'plate' ? 'imei' : 'imei'
+      ? `${group_by?.value === 'plate' ? 'license_plate' : group_by?.value
       }`
       : undefined,
     finalPickup: finalPickup ? "'" + finalPickup + "'" : undefined,
