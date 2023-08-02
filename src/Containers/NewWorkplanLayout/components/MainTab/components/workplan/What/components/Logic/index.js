@@ -86,10 +86,11 @@ const Logic = ({
   setStateGroupBy,
   setActiveTab,
 }) => {
+  const { logic } = useSelector((state) => state.workplanReducer);
   const [enableTab, setEnableTab] = useState(null);
 
   const [activeTasks, setActiveTasks] = useState([]);
-  const [parentSelected, setParentSelected] = useState([]);
+  const [parentSelected, setParentSelected] = useState(["Fastest"]);
 
   const handleSetTab = (value) => {
     setEnableTab(value);
@@ -101,6 +102,22 @@ const Logic = ({
   const handleRemove = (value) => {
     setParentSelected((prev) => prev.filter((el) => el !== "Fastest"));
   };
+
+  React.useEffect(() => {
+    if (parentSelected?.includes("Fastest")) {
+      dispatch(
+        setWorkplanAllFilter({
+          bestRoute: true,
+        })
+      );
+    } else {
+      dispatch(
+        setWorkplanAllFilter({
+          bestRoute: false,
+        })
+      );
+    }
+  }, [parentSelected]);
   const { limitation } = useSelector((state) => state.workplanReducer);
 
   const { time, weight, stateActiveTasks } = limitation;
