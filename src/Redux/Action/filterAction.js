@@ -1414,10 +1414,10 @@ export const filterStart = () => async (dispatch, getState) => {
       dispatch(
         fetchBinDataCountSuccess({
           totalResponse: totalResponse?.data,
-          plannedResponse: plannedResponse?.data && plannedResponse?.data.map(el => ({ LABEL: el?.label, VALUE: el?.PLANNED_COLLECTED })),
-          unPlannedResponse: plannedResponse?.data && plannedResponse?.data.map(el => ({ LABEL: el?.label, VALUE: el?.UNPLANNED_COLLECTED })),
-          collectedResponse: collectedResponse?.data && collectedResponse?.data.map(el => ({ LABEL: el?.label, VALUE: el?.COLLECTED })),
-          notCollectedResponse: collectedResponse?.data && collectedResponse?.data.map(el => ({ LABEL: el?.label, VALUE: el?.NOT_COLLECTED })),
+          plannedResponse: plannedResponse?.data && plannedResponse?.data.map(el => ({ LABEL: el?.LABEL, VALUE: el?.PLANNED_COLLECTED })),
+          unPlannedResponse: plannedResponse?.data && plannedResponse?.data.map(el => ({ LABEL: el?.LABEL, VALUE: el?.UNPLANNED_COLLECTED })),
+          collectedResponse: collectedResponse?.data && collectedResponse?.data.map(el => ({ LABEL: el?.LABEL, VALUE: el?.COLLECTED })),
+          notCollectedResponse: collectedResponse?.data && collectedResponse?.data.map(el => ({ LABEL: el?.LABEL, VALUE: el?.NOT_COLLECTED })),
 
           containerMapResponse: containerMapResponse?.data
         })
