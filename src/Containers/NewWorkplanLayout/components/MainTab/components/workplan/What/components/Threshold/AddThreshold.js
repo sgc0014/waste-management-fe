@@ -9,6 +9,9 @@ import {
   Typography,
   styled,
 } from "@mui/material";
+import React from "react";
+import Popper from "@mui/material/Popper";
+import Fade from "@mui/material/Fade";
 import { Box } from "@mui/system";
 import { useState } from "react";
 import fullSvg from "../../../../../../../../../assets/images/fullSvg.svg";
@@ -33,6 +36,7 @@ import {
 } from "@/Redux/Action/workplanAction";
 import { pickUpRepeat, thresholdType } from "@/Helper";
 import { toast } from "react-toastify";
+import { SingleWasteCategory } from "../WasteCategory/WasteCategoryList";
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
@@ -199,6 +203,24 @@ const ThresholdAdd = ({
       })
     );
   };
+
+  const [open, setOpen] = React.useState(false);
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const [mouseOver, setMouseOver] = React.useState(false);
+
+  const handleClick = (event) => {
+    event.stopPropagation();
+
+    setAnchorEl(event.currentTarget);
+    setOpen((previousOpen) => !previousOpen);
+  };
+
+  const canBeOpen = open && Boolean(anchorEl);
+  const id = canBeOpen ? "transition-popper" : undefined;
+  const handleClose = () => {
+    setOpen(false);
+  };
+
   return (
     <Box>
       <Box
@@ -324,7 +346,7 @@ const ThresholdAdd = ({
           }
         </Box>
       </Box>
-      <Box p={"20px 0 20px 15px"}>
+      <Box p={"20px 0 20px 15px"} sx={{ height: "290px" }}>
         {console.log(
           "threshold_type",
           threshold_type.includes("Must"),
@@ -453,22 +475,89 @@ const ThresholdAdd = ({
           </>
         )}
 
+        <Divider />
         <Box mt={"21px"}>
-          <Divider />
-          <Rule
-            handleReset={handleReset}
-            stateSelectedMeasure={stateSelectedMeasure}
-            setSelectedMeasure={setSelectedMeasure}
-            selectedVechile={selectedVechile}
-            setSelectedVechile={setSelectedVechile}
-            mode={modeRule}
-            setMode={setModeRule}
-            enableTab={enableTab}
-            setEnableTab={setEnableTab}
+          <SingleWasteCategory
+            edit={false}
+            key={threshold?.id}
+            threshold={threshold}
+            handleSelectThreshold={() => {}}
+            selectedThresholdList={[]}
+            handleDeleteThreshold={() => {}}
+            handleAddThresholdToWorkplan={() => {}}
+            handleRemoveThresholdToWorkplan={() => {}}
+          />
+          <SingleWasteCategory
+            edit={false}
+            key={threshold?.id}
+            threshold={threshold}
+            handleSelectThreshold={() => {}}
+            selectedThresholdList={[]}
+            handleDeleteThreshold={() => {}}
+            handleAddThresholdToWorkplan={() => {}}
+            handleRemoveThresholdToWorkplan={() => {}}
           />
         </Box>
+        <Box
+          m={"10px 0"}
+          width={"max-content"}
+          sx={{ cursor: "pointer" }}
+          padding={"8px 16px 8px 22px"}
+          bgcolor={"#FBFAFA"}
+          border={"1px solid #DDDDDD"}
+          borderRadius={"40px"}
+          onClick={handleClick}
+        >
+          <Typography sx={{ whiteSpace: "noWrap" }}>
+            + Add Waste Category
+          </Typography>
+          {/* Popper */}
+
+          <Popper
+            id={id}
+            open={open}
+            anchorEl={anchorEl}
+            transition
+            placement="bottom"
+            style={{
+              zIndex: "1800",
+              marginLeft: "1rem",
+            }}
+          >
+            {({ TransitionProps }) => (
+              <Fade {...TransitionProps} timeout={350}>
+                <Box
+                  sx={{
+                    p: 3,
+                    bgcolor: "background.paper",
+                    boxShadow: "0px 0px 20px 10px rgba(0, 0, 0, 0.05)",
+                    borderRadius: "10px",
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "flex-start",
+                    gap: "1.3rem",
+                    height: "230px",
+                    width: "300px",
+                    overflowY: "auto",
+
+                    "&::-webkit-scrollbar": {
+                      width: "4px",
+                      height: "54px",
+                    },
+                    "&::-webkit-scrollbar-thumb": {
+                      background: "#B5B5C3",
+                      borderRadius: "5px",
+                    },
+                  }}
+                >
+                  Created waste list here
+                </Box>
+              </Fade>
+            )}
+          </Popper>
+        </Box>
       </Box>
-      <Box
+      {/* <Box
         display={"flex"}
         alignItems={"center"}
         justifyContent={"space-between"}
@@ -510,7 +599,7 @@ const ThresholdAdd = ({
             Save Threshold{" "}
           </ContainedButton>
         )}
-      </Box>
+      </Box> */}
     </Box>
   );
 };

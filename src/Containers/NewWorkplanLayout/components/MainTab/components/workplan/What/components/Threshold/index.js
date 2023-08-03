@@ -39,9 +39,9 @@ const ThresholdComponent = ({ handleReset, setActiveTab }) => {
   );
   return (
     <Box sx={{ overflowX: "hidden" }}>
-      {mode === "list" ? (
+      {mode === "listt" ? (
         <ThresholdList setMode={setMode} setActiveTab={setActiveTab} />
-      ) : mode === "view" ? (
+      ) : mode === "vieww" ? (
         <ThresholdView setMode={setMode} />
       ) : (
         <ThresholdAdd setMode={setMode} />

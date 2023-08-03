@@ -422,7 +422,7 @@ export const AddAndEditUserModal = ({
                                     <Col
                                       sm={4}
                                       className=""
-                                      style={{ marginTop: "-18px" }}
+                                      style={{ marginTop: "-18px", borderLeft:'1px solid #F5F8FA' }}
                                     >
                                       <Form.Label>Link {linkType}</Form.Label>
                                       <CustomMultiSelect
