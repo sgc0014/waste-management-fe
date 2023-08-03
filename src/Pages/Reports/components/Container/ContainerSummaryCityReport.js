@@ -164,13 +164,13 @@ function SummaryCityReport({
 
     },
     {
-      id: 'TOTAL_UNPLANNED',
+      id: 'TOTAL_UNPLANNED_COLLECTED',
       numeric: true,
       disablePadding: false,
       sortable: false,
       label: translate('UNPLANNED_COLLECTED'),
       visible: true,
-      sortKey: 'TOTAL_UNPLANNED'
+      sortKey: 'TOTAL_UNPLANNED_COLLECTED'
 
 
     },
