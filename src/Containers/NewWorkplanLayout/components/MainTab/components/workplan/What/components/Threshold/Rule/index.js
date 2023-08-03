@@ -1,24 +1,88 @@
 import { Box, Divider, IconButton, Typography } from "@mui/material";
-import React, { useState } from "react";
-import Source from "../../SourceRule";
+import React, { useRef, useState } from "react";
+import Source from "./SourceRule";
 import eyeGreenSvg from "../../../../../../../../../../assets/images/eyeGreen.svg";
 import eyeBlackSvg from "../../../../../../../../../../assets/images/eyeBlack.svg";
 import dustbinRoundedSvg from "../../../../../../../../../../assets/images/dusbinRounded.svg";
 import closedSvg from "../../../../../../../../../../assets/images/closeRed.svg";
 import tickRoundedSvg from "../../../../../../../../../../assets/images/tickRed.svg";
 import { KeyboardArrowLeft, KeyboardArrowRight } from "@mui/icons-material";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  deleteWorkplanRuleDelete,
+  setWorkplanAllFilter,
+} from "@/Redux/Action/workplanAction";
 
-function Rule({
-  handleReset,
-  stateSelectedMeasure,
-  setSelectedMeasure,
-  selectedVechile,
-  setSelectedVechile,
-  mode, setMode,
-  enableTab, setEnableTab,
+function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
+  const dispatch = useDispatch();
+  const ruleRef = useRef(null);
+  const { newRule, ruleList, selectedRuleList } = useSelector(
+    (state) => state.workplanReducer
+  );
 
-}) {
+  console.log("rrrr", ruleList);
+  const handleAddRule = () => {
+    dispatch(
+      setWorkplanAllFilter({
+        newRule: {
+          type: "new",
+          containers: [],
+          name: "Rule " + new Date().getTime().toString(),
+          fleet_vehicles: [],
+          containers_groups: [],
+        },
+      })
+    );
+    setMode("add");
+  };
 
+  const handleViewRule = (rule) => {
+    dispatch(
+      setWorkplanAllFilter({
+        newRule: {
+          ...rule,
+        },
+      })
+    );
+  };
+
+  const handleSelectDeselectRule = (rule) => {
+    console.log("rule9", rule);
+
+    if (selectedRuleList.find((el) => el?.id === rule?.id)) {
+      dispatch(
+        setWorkplanAllFilter({
+          selectedRuleList: selectedRuleList.filter(
+            (el) => el?.id !== rule?.id
+          ),
+        })
+      );
+    } else {
+      dispatch(
+        setWorkplanAllFilter({
+          selectedRuleList: [...selectedRuleList, rule],
+        })
+      );
+    }
+  };
+
+  const handleDeleteRule = (rule) => {
+    console.log("delete rule", rule);
+    dispatch(deleteWorkplanRuleDelete(rule));
+  };
+  const handleScrollLeft = () => {
+    if (ruleRef.current) {
+      ruleRef.current.scrollLeft -= 900;
+    }
+  };
+
+  const handleScrollRight = () => {
+    if (ruleRef.current) {
+      ruleRef.current.scrollLeft += 900;
+    }
+  };
+
+  const newMode = newRule && newRule?.type === "new";
   return (
     <div>
       <Box mt={"24px"}>
@@ -31,23 +95,25 @@ function Rule({
           alignItems={"center"}
           width={"100%"}
         >
-          {mode === "add" && (
+          {newMode && (
             <Box
               m={"10px 0"}
-              width={"86px"}
+              // width={"86px"}
               sx={{ cursor: "pointer" }}
               padding={"8px 17px 8px 20px"}
               bgcolor={"#fff"}
               border={"1px solid #181C32"}
               borderRadius={"40px"}
             >
-              <Typography sx={{ whiteSpace: "noWrap" }}>Rule 1 </Typography>
+              <Typography sx={{ whiteSpace: "noWrap" }}>
+                {newRule?.name ?? "rule"}{" "}
+              </Typography>
             </Box>
           )}
           <Box
-            disabled={mode === "add"}
-            opacity={mode === "add" ? 0.4 : 1}
-            onClick={() => setMode("add")}
+            disabled={newMode}
+            opacity={newMode ? 0.4 : 1}
+            onClick={() => handleAddRule()}
             m={"10px 0"}
             width={"128px"}
             sx={{ cursor: "pointer" }}
@@ -71,10 +137,11 @@ function Rule({
               flex: "1 1 auto",
             }}
           >
-            <IconButton>
+            <IconButton onClick={handleScrollLeft}>
               <KeyboardArrowLeft fontSize="small" />
             </IconButton>
             <Box
+              ref={ruleRef}
               sx={{
                 display: "flex",
                 alignItems: "center",
@@ -97,11 +164,22 @@ function Rule({
                 },
               }}
             >
-              <SingleRule title={"Rule 1"} />
-              <SingleRule title={"Rule 2"} />
+              {console.log("selectedRuleList", selectedRuleList)}
+              {ruleList &&
+                ruleList.map((rule) => (
+                  <SingleRule
+                    key={rule?.id}
+                    rule={rule}
+                    handleViewRule={handleViewRule}
+                    handleSelectDeselectRule={handleSelectDeselectRule}
+                    selectedRuleList={selectedRuleList}
+                    title={rule?.name ?? "Rule"}
+                    oneDeleteRule={handleDeleteRule}
+                  />
+                ))}
             </Box>
 
-            <IconButton>
+            <IconButton onClick={handleScrollRight}>
               <KeyboardArrowRight fontSize="small" />
             </IconButton>
           </Box>
@@ -109,15 +187,11 @@ function Rule({
       </Box>
       <Divider />
       <Box>
-        {(mode === "view" || mode === "add") && (
+        {newRule && (
           <Source
             handleReset={handleReset}
-            stateSelectedMeasure={stateSelectedMeasure}
-            setSelectedMeasure={setSelectedMeasure}
-            selectedVechile={selectedVechile}
-            setSelectedVechile={setSelectedVechile}
-            enableTab={enableTab} setEnableTab={setEnableTab}
-
+            enableTab={enableTab}
+            setEnableTab={setEnableTab}
           />
         )}
       </Box>
@@ -125,12 +199,26 @@ function Rule({
   );
 }
 
-export const SingleRule = ({ title }) => {
+export const SingleRule = ({
+  key,
+  rule,
+  title,
+  handleViewRule,
+  selectedRuleList,
+  oneDeleteRule,
+  handleSelectDeselectRule,
+}) => {
   const [deleteMode, setDeleteMode] = useState(false);
   const [isHover, setIsHover] = useState(false);
-  const [selected, setSelected] = useState(false);
+
+  const selected = selectedRuleList.find((el) => el?.id === rule?.id);
+
+  const handleDeleteRule = () => {
+    setDeleteMode((prev) => !prev);
+  };
   return (
     <Box
+      key={key}
       onMouseOver={() => setIsHover(true)}
       onMouseLeave={() => setIsHover(false)}
     >
@@ -149,7 +237,13 @@ export const SingleRule = ({ title }) => {
           bgcolor={"#fff"}
           border={selected ? "1px solid #41C76D" : "1px solid #181C32"}
           borderRadius={"40px"}
-          onClick={() => setSelected((prev) => !prev)}
+          onClick={(e) => {
+            // handleViewRule()
+            e.stopPropagation();
+
+            console.log("rule", rule);
+            handleSelectDeselectRule(rule);
+          }}
         >
           <Typography
             color={selected ? "#41C76D" : "#181C32"}
@@ -172,10 +266,20 @@ export const SingleRule = ({ title }) => {
           }}
           padding={"8px 17px 8px 20px"}
           bgcolor={"#fff"}
-          border={"1px solid #181C32"}
           borderRadius={"40px"}
+          border={selected ? "1px solid #41C76D" : "1px solid #181C32"}
+          onClick={(e) => {
+            // handleViewRule()
+            e.stopPropagation();
+
+            console.log("rule", rule);
+            handleSelectDeselectRule(rule);
+          }}
         >
-          <Typography color="#181C32" sx={{ whiteSpace: "noWrap" }}>
+          <Typography
+            color={selected ? "#41C76D" : "#181C32"}
+            sx={{ whiteSpace: "noWrap" }}
+          >
             {title}
           </Typography>
 
@@ -188,11 +292,20 @@ export const SingleRule = ({ title }) => {
             }}
           >
             <img
-              onClick={() => setDeleteMode((prev) => !prev)}
+              onClick={handleDeleteRule}
               src={dustbinRoundedSvg}
               alt="dustbin"
             />
-            <img src={eyeBlackSvg} alt="eye" />
+            <img
+              onClick={(e) => {
+                // handleViewRule()
+                e.stopPropagation();
+                console.log("rule", rule);
+                handleViewRule(rule);
+              }}
+              src={selected ? eyeGreenSvg : eyeBlackSvg}
+              alt="eye"
+            />
           </Box>
         </Box>
       ) : (
@@ -224,7 +337,10 @@ export const SingleRule = ({ title }) => {
             }}
           >
             <img
-              onClick={() => setDeleteMode((prev) => !prev)}
+              onClick={() => {
+                oneDeleteRule(rule);
+                setDeleteMode((prev) => !prev);
+              }}
               src={tickRoundedSvg}
               alt="dustbin"
             />

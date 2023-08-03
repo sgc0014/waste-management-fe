@@ -11,7 +11,7 @@ function SummaryWorkplanReport({
   tabValue,
   setTabValue, }) {
   const [order, setOrder] = React.useState('desc');
-  const [orderBy, setOrderBy] = React.useState('EVENT_START');
+  const [orderBy, setOrderBy] = React.useState('CREATED_AT_DATE');
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
@@ -44,33 +44,6 @@ function SummaryWorkplanReport({
 
   const [headCells, setHeadCells] = React.useState([
     {
-      id: 'LICENCE_PLATE',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('LICENCE_PLATE'),
-      visible: true,
-      sortKey: 'LICENCE_PLATE'
-    },
-    {
-      id: 'DRIVER_NAME',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('DRIVER_NAME'),
-      visible: true,
-      sortKey: 'DRIVER_NAME'
-    },
-    {
-      id: 'DRIVER_ID',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('DRIVER_ID'),
-      visible: true,
-      sortKey: 'DRIVER_ID'
-    },
-    {
       id: 'CITY',
       numeric: true,
       disablePadding: false,
@@ -90,11 +63,40 @@ function SummaryWorkplanReport({
       sortKey: 'ZONE'
     },
     {
+      id: 'LICENSE_PLATE',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate('VECHILE'),
+      visible: true,
+      sortKey: 'LICENSE_PLATE'
+    },
+    // {
+    //   id: 'DRIVER_NAME',
+    //   numeric: true,
+    //   disablePadding: false,
+    //   sortable: true,
+    //   label: translate('DRIVER_NAME'),
+    //   visible: true,
+    //   sortKey: 'DRIVER_NAME'
+    // },
+    {
+      id: 'WORKPLAN_NAME',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('WORKPLAN_NAME'),
+      visible: true,
+      sortKey: 'WORKPLAN_NAME'
+    },
+
+
+    {
       id: 'CREATED_AT_DATE',
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('CREATED_AT_DATE'),
+      label: translate('DATE'),
       visible: true,
       sortKey: 'CREATED_AT_DATE'
 
@@ -113,57 +115,79 @@ function SummaryWorkplanReport({
     },
 
     {
-      id: 'TOTAL_CONTAINER_IN_A_ROUTE',
+      id: 'TOTAL_WORKPLAN_CONTAINERS',
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('TOTAL_CONTAINER_IN_A_ROUTE'),
+      label: translate('TOTAL_WORKPLAN_CONTAINERS'),
       visible: true,
-      sortKey: 'TOTAL_CONTAINER_IN_A_ROUTE'
+      sortKey: 'TOTAL_WORKPLAN_CONTAINERS'
 
 
     },
     {
-      id: 'TOTAL_NOT_COLLECTED',
+      id: 'IMEI',
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('TOTAL_NOT_COLLECTED'),
+      label: translate('CONTAINER_ID'),
       visible: true,
-      sortKey: 'TOTAL_NOT_COLLECTED'
+      sortKey: 'IMEI'
 
 
     },
     {
-      id: 'TOTAL_COLLECTED',
+      id: 'CONTAINER_NAME',
       numeric: true,
       disablePadding: false,
-      sortable: false,
-      label: translate('TOTAL_COLLECTED'),
+      sortable: true,
+      label: translate('CONTAINER_NAME'),
       visible: true,
-      sortKey: 'TOTAL_COLLECTED'
+      sortKey: 'CONTAINER_NAME'
 
 
     },
     {
-      id: 'TOTAL_UNPLANNED_COLLECTED',
+      id: 'CONTAINER_ADDRESS',
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('TOTAL_UNPLANNED_COLLECTED'),
+      label: translate('CONTAINER_ADDRESS'),
       visible: true,
-      sortKey: 'TOTAL_UNPLANNED_COLLECTED'
+      sortKey: 'CONTAINER_ADDRESS'
 
 
     },
     {
-      id: 'TOTAL_OVERALL_COLLECTED',
+      id: 'COLLECTED_NOT_COLLECTED',
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('TOTAL_OVERALL_COLLECTED'),
+      label: translate('COLLECTED/NOT_COLLECTED'),
       visible: true,
-      sortKey: 'TOTAL_OVERALL_COLLECTED'
+      sortKey: 'COLLECTED_NOT_COLLECTED'
+
+
+    },
+    {
+      id: 'COLLECTION_REASON',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('COLLECTION_REASON'),
+      visible: true,
+      sortKey: 'COLLECTION_REASON'
+
+
+    },
+    {
+      id: 'CAPACITY_DURING_COLLECTION',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('CAPACITY_DURING_COLLECTION'),
+      visible: true,
+      sortKey: 'CAPACITY_DURING_COLLECTION'
 
 
     },

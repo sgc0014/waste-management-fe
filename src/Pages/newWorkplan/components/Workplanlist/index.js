@@ -4,6 +4,7 @@ import {
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import {
+  fetchWorkplan,
   onSelectCurrentWorkplan,
   setWorkplanAllFilter
 } from '../../../../Redux/Action/workplanAction'
@@ -11,9 +12,9 @@ import {
 
 
 
-import { fetchWorkplan } from '@/Redux/Action/newWorkplanAction'
 import WorkplanList from './WorkplanList'
 import WorkpanListHeader from './WorkplanListHeader'
+import { allCustomersList } from '@/Redux/Action/userAction'
 
 
 
@@ -21,6 +22,8 @@ function WorkpanReportList({ setWorkplanMode }) {
 
 
   const { cityData } = useSelector(state => state.workplanReducer)
+  const { AllCustomer } = useSelector((state) => state.userReducer);
+
   const [search, setSearch] = useState('')
 
   const [selectedCity, setSelectedCity] = useState([])
@@ -34,11 +37,18 @@ function WorkpanReportList({ setWorkplanMode }) {
     dispatch(fetchWorkplan())
   }, [])
 
+  useEffect(() => {
+    !Object.keys(AllCustomer)?.includes("results") &&
+      dispatch(allCustomersList());
+  }, [])
+
+
+
 
   const handleChange = (event, value) => {
 
     dispatch(setWorkplanAllFilter({
-      page: value
+      page: value - 1
     }))
 
     dispatch(fetchWorkplan())
@@ -48,9 +58,6 @@ function WorkpanReportList({ setWorkplanMode }) {
 
 
 
-  const handleSelectWorkplan = workplan => {
-    dispatch(onSelectCurrentWorkplan(workplan))
-  }
 
 
   return (
@@ -65,7 +72,6 @@ function WorkpanReportList({ setWorkplanMode }) {
         setSelectedStatus={setSelectedStatus}
       />
       <WorkplanList
-        handleSelectWorkplan={handleSelectWorkplan}
         handleChange={handleChange}
       />
 

@@ -18,7 +18,7 @@ export const ContainedButton = ({
         justifyContent: "flex-end",
         position: "relative",
       }}
-      onClick={onClick ?? setActiveTab}
+      onClick={!disabled ? (onClick ?? setActiveTab) : () => { }}
       style={{ pointerEvents: disabled ? "none" : "auto" }}
     >
       <Typography

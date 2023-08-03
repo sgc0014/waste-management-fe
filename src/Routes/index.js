@@ -110,7 +110,11 @@ export default function RoutesWrapper() {
   } = useSelector((state) => state.mapReducer);
 
   useEffect(() => {
-    if (router.pathname.includes("/workplan") || router.pathname.includes("/interactivemap")) {
+    if (
+      router.pathname.includes("/workplan") ||
+      router.pathname.includes("/interactivemap") ||
+      router.pathname.includes("/newWorkplan")
+    ) {
       if (
         isEmpty(mapDestinations) &&
         isEmpty(mapVechiles) &&
@@ -120,29 +124,23 @@ export default function RoutesWrapper() {
         console.log("router.pathname", router.pathname.includes("/workplan"));
         dispatch(fetchMapDefaultData());
         dispatch(fetchWorkplanDefaultData());
+        console.log('testing')
       }
     } else if (router.pathname.includes("/driver-dashboard")) {
       dispatch(onFetchDriverContainer());
     }
-    {
-      if (
-        isEmpty(destinations) &&
-        isEmpty(vechiles) &&
-        !loading &&
-        isLoggedIn
-      ) {
-        dispatch(fetchFavoriteDashboard());
-        console.log("router.pathname1", router.pathname.includes("/workplan"));
-        dispatch(fetchDefaultData());
-      }
+
+    if (isEmpty(destinations) && isEmpty(vechiles) && !loading && isLoggedIn) {
+      dispatch(fetchFavoriteDashboard());
+      console.log("router.pathname1", router.pathname.includes("/workplan"));
+      dispatch(fetchDefaultData());
     }
   }, [router.pathname]);
 
-
-  const language = localStorage.getItem('language') ?? 'en'
+  const language = localStorage.getItem("language") ?? "en";
 
   return (
-    <div className="App" dir={language.includes('he') ? 'rtl' : 'ltl'} >
+    <div className="App" dir={language.includes("he") ? "rtl" : "ltl"}>
       <Routes>
         <Route element={<PrivateRoute isLoggedIn={isLoggedIn} />}>
           <Route path="/roles" element={<Roles />} />

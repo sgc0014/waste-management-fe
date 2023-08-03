@@ -18,6 +18,7 @@ import MeasuresComponent from "./components/Measures";
 import Target from "./components/Target";
 import ThresholdComponent from "./components/Threshold";
 import Logic from "./components/Logic";
+import WasteCategory from "./components/WasteCategory";
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "open",
@@ -71,6 +72,7 @@ function What({
   // const [value, setValue] = useState(0);
 
   const handleChange = (event, newValue) => {
+    console.log("currentTab", newValue);
     // setValue(newValue);
     dispatch(
       setWorkplanAllFilter({
@@ -261,18 +263,19 @@ function What({
                 onChange={handleChange}
                 whatSection={true}
               >
-                <StyledTab whereSection={true} label={translate("Threshold")} />
+                <StyledTab whatSection={true} label="Waste Category" />
+                <StyledTab whatSection={true} label={translate("Threshold")} />
 
-                <StyledTab whereSection={true} label={translate("Target")} />
-                <StyledTab whereSection={true} label={translate("Logic")} />
+                <StyledTab whatSection={true} label={translate("Logic")} />
+                <StyledTab whatSection={true} label={translate("Target")} />
               </StyledTabs>
             )}
           </Box>
 
           <Box pt={"18px"} height={"53vh"} overflow={"auto"}>
-            <Box height={"100%"} p={"0 20px"}>
+            <Box p={"0 20px"} height={"433px"}>
               {value === 0 ? (
-                <ThresholdComponent
+                <WasteCategory
                   handleReset={handleReset}
                   stateSelectedMeasure={stateSelectedMeasure}
                   setSelectedMeasure={setSelectedMeasure}
@@ -281,17 +284,26 @@ function What({
                   setActiveTab={setActiveTab}
                 />
               ) : value === 1 ? (
-                <Target
+                <ThresholdComponent
                   handleReset={handleReset}
                   stateSelectedMeasure={stateSelectedMeasure}
                   setSelectedMeasure={setSelectedMeasure}
+                  selectedVechile={selectedVechile}
+                  setSelectedVechile={setSelectedVechile}
                   setActiveTab={setActiveTab}
                 />
-              ) : (
+              ) : value === 2 ? (
                 <Logic
                   handleReset={handleReset}
                   stateGroupBy={stateGroupBy}
                   setStateGroupBy={setStateGroupBy}
+                  setActiveTab={setActiveTab}
+                />
+              ) : (
+                <Target
+                  handleReset={handleReset}
+                  stateSelectedMeasure={stateSelectedMeasure}
+                  setSelectedMeasure={setSelectedMeasure}
                   setActiveTab={setActiveTab}
                 />
               )}

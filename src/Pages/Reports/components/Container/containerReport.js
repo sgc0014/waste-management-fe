@@ -96,7 +96,7 @@ function TabPanel(props) {
 }
 export default function ContainerReport() {
   const [order, setOrder] = React.useState('desc');
-  const [orderBy, setOrderBy] = React.useState('EVENT_START');
+  const [orderBy, setOrderBy] = React.useState('CREATED_AT_DATE');
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
@@ -608,31 +608,31 @@ export function EnhancedTableToolbar(props) {
       </Popover>
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs value={tabValue} onChange={handleChange} aria-label="basic tabs example">
-          <Tab label={
+          <Tab sx={{padding:'12px 4px'}} label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 0} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Summary City")}</Typography>
+              <Typography textTransform={'capitalize'} fontSize={'small'}> {translate("Summary collection")}</Typography>
             </Box>
 
           } />
-          <Tab label={
+          <Tab sx={{padding:'12px 4px'}} label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 1} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Summary Workplan")}</Typography>
+              <Typography textTransform={'capitalize'} fontSize={'small'}> {translate("Detailed Collection")}</Typography>
             </Box>
 
           } />
-          <Tab label={
+          <Tab sx={{padding:'12px 4px'}} label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 2} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Main Reports")}</Typography>
+              <Typography textTransform={'capitalize'} fontSize={'small'}> {translate("Containers Summary")}</Typography>
             </Box>
 
           } />
-          <Tab label={
+          <Tab sx={{padding:'12px 4px'}} label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 3} />
-              <Typography textTransform={'capitalize'} fontSize={'medium'}> {translate("Detailed Reports")}</Typography>
+              <Typography textTransform={'capitalize'} fontSize={'small'}> {translate("Containers Detailed")}</Typography>
             </Box>
           } />
         </Tabs>

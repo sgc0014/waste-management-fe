@@ -4,11 +4,17 @@ import {
   Divider,
   MenuItem,
   Typography as MuiTypography,
+  FormControlLabel,
   Select,
   TextField,
   Typography,
   styled,
+  ClickAwayListener,
 } from "@mui/material";
+import { StyledCheckbox } from "@/Components/StyledCheckbox";
+import React from "react";
+import Popper from "@mui/material/Popper";
+import Fade from "@mui/material/Fade";
 import { Box } from "@mui/system";
 import { useState } from "react";
 import fullSvg from "../../../../../../../../../assets/images/fullSvg.svg";
@@ -25,6 +31,15 @@ import CustomSlider from "./CustomSlider";
 import Rule from "./Rule";
 import { translate } from "@/helpers/common";
 import { BackButton, ContainedButton } from "@/Components/Buttons";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  saveWorkplanRuleSave,
+  saveWorkplanThresholdSave,
+  setWorkplanAllFilter,
+} from "@/Redux/Action/workplanAction";
+import { pickUpRepeat, thresholdType } from "@/Helper";
+import { toast } from "react-toastify";
+import { SingleWasteCategory } from "../WasteCategory/WasteCategoryList";
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
@@ -79,6 +94,17 @@ const StyledTextField = styled((props) => {
     outline: "none",
   },
 }));
+
+const CheckboxLabel = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  fontWeight: 400,
+  fontSize: "14px",
+  lineHeight: "19px",
+  color: "#7E8299",
+  textTransform: "uppercase",
+}));
 const ThresholdAdd = ({
   handleReset,
   stateSelectedMeasure,
@@ -87,31 +113,49 @@ const ThresholdAdd = ({
   setSelectedVechile,
   setMode,
 }) => {
+  const dispatch = useDispatch();
+  const {
+    threshold,
+    newRule,
+    ruleLoading,
+    thresholdLoading,
+    selectedRuleList,
+    target,
+  } = useSelector((state) => state.workplanReducer);
+  const {
+    name,
+    threshold_type,
+    thresholdValue,
+    since_last_pickup_repeat_type,
+    since_last_pickup_repeat,
+    rules,
+  } = threshold;
+
   const [active, setActive] = useState("Full");
   const [nameMode, setNameMode] = useState("view");
 
-  const getColor =
-    active === "Full"
-      ? "#FC025F"
-      : active === "Empty"
-      ? "#FFBC51"
-      : active === "Must"
-      ? "#806CF8"
-      : active === "Offline"
-      ? "#7E8299"
-      : "#4784CC";
-  const getIcon =
-    active === "Full"
-      ? fullSvg
-      : active === "Empty"
-      ? emptySvg
-      : active === "Must"
-      ? mustSvg
-      : active === "Offline"
-      ? offlineSvg
-      : sinceLastPickupSvg;
+  const getColor = threshold_type.includes("FULL")
+    ? "#FC025F"
+    : threshold_type.includes("EMPTY")
+    ? "#FFBC51"
+    : threshold_type.includes("MUST")
+    ? "#806CF8"
+    : threshold_type.includes("OFFLINE")
+    ? "#7E8299"
+    : "#4784CC";
+
+  const getIcon = threshold_type.includes("FULL")
+    ? fullSvg
+    : threshold_type.includes("EMPTY")
+    ? emptySvg
+    : threshold_type.includes("MUST")
+    ? mustSvg
+    : threshold_type.includes("OFFLINE")
+    ? offlineSvg
+    : sinceLastPickupSvg;
 
   const [thresholdName, setThresholdName] = useState("");
+
   const [repeat, setRepeat] = useState("daily");
   const [period, setPeriod] = useState(1);
 
@@ -124,6 +168,73 @@ const ThresholdAdd = ({
       console.log("dd", thresholdName);
     }
   };
+  const handleThresholdChange = (value, field) => {
+    dispatch(
+      setWorkplanAllFilter({
+        threshold: {
+          ...threshold,
+          [`${field}`]: value,
+        },
+      })
+    );
+  };
+
+  const handleSaveThreshold = () => {
+    if (selectedRuleList && selectedRuleList.length > 0) {
+      const maxContainer = selectedRuleList?.reduce((acc, cur) => {
+        acc += cur?.containers && cur?.containers?.length;
+        return acc;
+      }, 0);
+      dispatch(
+        setWorkplanAllFilter({
+          target: {
+            ...target,
+            collectedContainerNumber: [0, maxContainer],
+          },
+        })
+      );
+    }
+
+    if (!!name.length) {
+      dispatch(
+        saveWorkplanThresholdSave(() => {
+          setMode("list");
+        })
+      );
+    } else {
+      toast.error("Please provide threshold name.");
+    }
+  };
+
+  const handleSaveRule = () => {
+    dispatch(
+      saveWorkplanRuleSave(() => {
+        dispatch(
+          setWorkplanAllFilter({
+            newRule: null,
+          })
+        );
+      })
+    );
+  };
+
+  const [open, setOpen] = React.useState(false);
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const [mouseOver, setMouseOver] = React.useState(false);
+
+  const handleClick = (event) => {
+    event.stopPropagation();
+
+    setAnchorEl(event.currentTarget);
+    setOpen((previousOpen) => !previousOpen);
+  };
+
+  const canBeOpen = open && Boolean(anchorEl);
+  const id = canBeOpen ? "transition-popper" : undefined;
+  const handleClose = () => {
+    setOpen(false);
+  };
+
   return (
     <Box>
       <Box
@@ -145,8 +256,8 @@ const ThresholdAdd = ({
             ) : nameMode === "edit" ? (
               <StyledTextField
                 placeholder="Set threshold name here"
-                value={thresholdName}
-                onChange={(e) => setThresholdName(e.target.value)}
+                value={name}
+                onChange={(e) => handleThresholdChange(e.target.value, "name")}
                 sx={{
                   "& fieldset": { border: "none" },
                 }}
@@ -159,7 +270,7 @@ const ThresholdAdd = ({
                 padding={"5px 10px"}
                 borderRadius={"7px"}
               >
-                {thresholdName && thresholdName}
+                {name && name}
               </Typography>
             )}
 
@@ -172,7 +283,7 @@ const ThresholdAdd = ({
             ) : (
               <Box>
                 <img
-                  src={thresholdName ? greenSuccessSvg : successSvg}
+                  src={name ? greenSuccessSvg : successSvg}
                   alt="success"
                   style={{ cursor: "pointer" }}
                   onClick={() => {
@@ -183,7 +294,7 @@ const ThresholdAdd = ({
                 <img
                   src={errorSvg}
                   alt="error"
-                  onClick={() => setThresholdName("")}
+                  onChange={(e) => handleThresholdChange("", "name")}
                   style={{ cursor: "pointer" }}
                 />
               </Box>
@@ -205,49 +316,23 @@ const ThresholdAdd = ({
           alignItems={"center"}
           pl={"10px"}
         >
-          <Box>
-            <TypeButton
-              getColor={getColor}
-              first={true}
-              onClick={() => setActive("Full")}
-              title={"Full"}
-              active={active === "Full"}
-            />
-          </Box>
+          {thresholdType.map((type, index) => (
+            <Box>
+              {console.log("threshold_type==>", threshold_type, type)}
 
-          <Box>
-            <TypeButton
-              getColor={getColor}
-              onClick={() => setActive("Empty")}
-              title={"Empty"}
-              active={active === "Empty"}
-            />
-          </Box>
-          <Box>
-            <TypeButton
-              getColor={getColor}
-              onClick={() => setActive("Must")}
-              title={"Must Collected"}
-              active={active === "Must"}
-            />
-          </Box>
-          <Box>
-            <TypeButton
-              getColor={getColor}
-              onClick={() => setActive("Offline")}
-              title={"Offline"}
-              active={active === "Offline"}
-            />
-          </Box>
-          <Box>
-            <TypeButton
-              getColor={getColor}
-              last={true}
-              onClick={() => setActive("Pickup")}
-              title={"Since Last Pickup"}
-              active={active === "Pickup"}
-            />
-          </Box>
+              <TypeButton
+                getColor={getColor}
+                first={index === 0}
+                last={thresholdType.length === index + 1}
+                onClick={(e) =>
+                  handleThresholdChange(type?.value, "threshold_type")
+                }
+                title={type?.label}
+                active={threshold_type.includes(type?.value)}
+              />
+            </Box>
+          ))}
+
           {
             <Box ml={"25px"}>
               <Box
@@ -275,8 +360,13 @@ const ThresholdAdd = ({
           }
         </Box>
       </Box>
-      <Box p={"20px 0 20px 15px"}>
-        {active === "Pickup" ? (
+      <Box p={"20px 0 20px 15px"} sx={{ height: "290px" }}>
+        {console.log(
+          "threshold_type",
+          threshold_type.includes("Must"),
+          threshold_type
+        )}
+        {threshold_type.includes("PICKUP") ? (
           <>
             <Box mt={"14px"}>
               <Typography fontSize={"12px"} sx={{ color: "#222222" }}>
@@ -295,46 +385,38 @@ const ThresholdAdd = ({
               gap={"15px"}
             >
               <Box display={"flex"} gap={"5px"}>
-                <Chip
-                  onClick={() => {
-                    setRepeat("daily");
-                  }}
-                  sx={{
-                    opacity: repeat === "daily" ? "1" : "0.2",
-                    border: "1px solid #181C32",
-                  }}
-                  variant="outlined"
-                  label={<Typography1> {translate("Day")}</Typography1>}
-                />
-                <Chip
-                  onClick={() => {
-                    setRepeat("weekly");
-                  }}
-                  sx={{
-                    opacity: repeat === "weekly" ? "1" : "0.2",
-                    border: "1px solid #181C32",
-                  }}
-                  variant="outlined"
-                  label={<Typography1> {translate("Week")}</Typography1>}
-                />
-                <Chip
-                  onClick={() => {
-                    setRepeat("monthly");
-                  }}
-                  sx={{
-                    opacity: repeat === "monthly" ? "1" : "0.2",
-                    border: "1px solid #181C32",
-                  }}
-                  variant="outlined"
-                  label={<Typography1> {translate("Month")}</Typography1>}
-                />
+                {pickUpRepeat &&
+                  pickUpRepeat.map((repeat) => (
+                    <Chip
+                      onClick={() => {
+                        handleThresholdChange(
+                          repeat?.value,
+                          "since_last_pickup_repeat_type"
+                        );
+                      }}
+                      sx={{
+                        opacity:
+                          since_last_pickup_repeat_type === repeat?.value
+                            ? "1"
+                            : "0.2",
+                        border: "1px solid #181C32",
+                      }}
+                      variant="outlined"
+                      label={<Typography1> {repeat?.label}</Typography1>}
+                    />
+                  ))}
               </Box>
               <Box display={"flex"} alignItems={"center"} gap={"5px"}>
                 <Typography4> {translate("Repeat every")}</Typography4>
                 <Select
-                  value={period}
+                  value={since_last_pickup_repeat}
                   label="Age"
-                  onChange={(e) => setPeriod(e.target.value)}
+                  onChange={(e) =>
+                    handleThresholdChange(
+                      e.target.value,
+                      "since_last_pickup_repeat"
+                    )
+                  }
                   disablePortal
                   IconComponent={KeyboardArrowDown}
                   style={{ height: "35px", zIndex: 1301 }}
@@ -346,16 +428,16 @@ const ThresholdAdd = ({
                   <MenuItem value={5}>5</MenuItem>
                 </Select>
                 <Typography4 variant={"caption"}>
-                  {repeat === "daily"
+                  {since_last_pickup_repeat_type === "daily"
                     ? translate("Days")
-                    : repeat === "weekly"
+                    : since_last_pickup_repeat_type === "weekly"
                     ? translate("Weeks")
                     : translate("Months")}
                 </Typography4>
               </Box>
             </Box>
           </>
-        ) : active === "Must" ? (
+        ) : threshold_type.includes("MUST") ? (
           <>
             <Box mt={"14px"}>
               <Typography fontSize={"12px"} sx={{ color: "#222222" }}>
@@ -382,7 +464,7 @@ const ThresholdAdd = ({
           <>
             <Box mt={"14px"}>
               <Typography fontSize={"12px"} sx={{ color: "#222222" }}>
-                Set a rule with container that is {active}
+                Set a rule with container that is {threshold_type}
               </Typography>
             </Box>
             <Box mt={"21px"}>
@@ -391,31 +473,144 @@ const ThresholdAdd = ({
                 fontWeight={500}
                 sx={{ color: "#181C32" }}
               >
-                Set {active} Range (%)
+                Set {threshold_type} Range (%)
               </Typography>
               <Box mt={"22px"}>
-                <CustomSlider customMinValue={0} customMaxValue={20} />
+                <CustomSlider
+                  currentValue={thresholdValue}
+                  onValueChange={(value) =>
+                    handleThresholdChange(value, "thresholdValue")
+                  }
+                  customMinValue={0}
+                  customMaxValue={20}
+                />
               </Box>
             </Box>
           </>
         )}
 
+        <Divider />
         <Box mt={"21px"}>
-          <Divider />
-          <Rule
-            handleReset={handleReset}
-            stateSelectedMeasure={stateSelectedMeasure}
-            setSelectedMeasure={setSelectedMeasure}
-            selectedVechile={selectedVechile}
-            setSelectedVechile={setSelectedVechile}
-            mode={modeRule}
-            setMode={setModeRule}
-            enableTab={enableTab}
-            setEnableTab={setEnableTab}
+          <SingleWasteCategory
+            edit={false}
+            key={threshold?.id}
+            threshold={threshold}
+            handleSelectThreshold={() => {}}
+            selectedThresholdList={[]}
+            handleDeleteThreshold={() => {}}
+            handleAddThresholdToWorkplan={() => {}}
+            handleRemoveThresholdToWorkplan={() => {}}
+          />
+          <SingleWasteCategory
+            edit={false}
+            key={threshold?.id}
+            threshold={threshold}
+            handleSelectThreshold={() => {}}
+            selectedThresholdList={[]}
+            handleDeleteThreshold={() => {}}
+            handleAddThresholdToWorkplan={() => {}}
+            handleRemoveThresholdToWorkplan={() => {}}
           />
         </Box>
+        <Box
+          m={"10px 0"}
+          width={"max-content"}
+          sx={{ cursor: "pointer" }}
+          padding={"8px 16px 8px 22px"}
+          bgcolor={"#FBFAFA"}
+          border={"1px solid #DDDDDD"}
+          borderRadius={"40px"}
+          onClick={handleClick}
+        >
+          <Typography sx={{ whiteSpace: "noWrap" }}>
+            + Add Waste Category
+          </Typography>
+          {/* Popper */}
+
+          <ClickAwayListener onClickAway={handleClose}>
+            <Popper
+              id={id}
+              open={open}
+              anchorEl={anchorEl}
+              transition
+              placement="bottom"
+              style={{
+                zIndex: "1800",
+                marginLeft: "1rem",
+              }}
+            >
+              {({ TransitionProps }) => (
+                <Fade {...TransitionProps} timeout={350}>
+                  <Box
+                    sx={{
+                      p: 3,
+                      bgcolor: "background.paper",
+                      boxShadow: "0px 0px 20px 10px rgba(0, 0, 0, 0.05)",
+                      borderRadius: "10px",
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "flex-start",
+                      gap: "1.3rem",
+                      height: "230px",
+                      // width: "300px",
+                      overflowY: "auto",
+
+                      "&::-webkit-scrollbar": {
+                        width: "4px",
+                        height: "54px",
+                      },
+                      "&::-webkit-scrollbar-thumb": {
+                        background: "#B5B5C3",
+                        borderRadius: "5px",
+                      },
+                    }}
+                  >
+                    <Box display={"flex"} flexDirection={"column"}>
+                      {[1, 3, 4, 5]?.map((el) => (
+                        <FormControlLabel
+                          sx={{
+                            flexDirection: "row-reverse",
+                            marginRight: 0,
+                            marginLeft: "0",
+                            justifyContent: "space-between",
+                          }}
+                          control={
+                            <StyledCheckbox
+                              isActive={true}
+                              checked={true}
+                              onClick={() => {}}
+                              value={"Waste Category"}
+                            />
+                          }
+                          label={
+                            <CheckboxLabel>{"Waste Category"}</CheckboxLabel>
+                          }
+                        />
+                      ))}
+                      {/* <Box
+                      display={"flex"}
+                      gap={"10px"}
+                      alignItems={"center"}
+                      p={"5px 19px 10px 0"}
+                    >
+                      <Button onClick={handleSelectAll} fullWidth>
+                        <Typography5>
+                          {isAllSelected
+                            ? translate("Select")
+                            : translate("Deselect")}{" "}
+                          {translate("all")}
+                        </Typography5>
+                      </Button>
+                    </Box> */}
+                    </Box>
+                  </Box>
+                </Fade>
+              )}
+            </Popper>
+          </ClickAwayListener>
+        </Box>
       </Box>
-      <Box
+      {/* <Box
         display={"flex"}
         alignItems={"center"}
         justifyContent={"space-between"}
@@ -424,31 +619,40 @@ const ThresholdAdd = ({
         <BackButton
           onClick={() => {
             console.log("modeRule", modeRule, "enableTab", enableTab);
-            if (modeRule === "view" || modeRule === "add") {
+            if (newRule) {
               if (enableTab !== null) {
                 setEnableTab(null);
               } else {
-                setMode("list");
+                dispatch(
+                  setWorkplanAllFilter({
+                    newRule: null,
+                  })
+                );
               }
             } else {
               setMode("list");
             }
           }}
         />
-        {modeRule === "add" ? (
+        {newRule ? (
           <ContainedButton
+            disabled={ruleLoading}
             showIcon={false}
             bgColor="#A1A5B7"
-            onClick={() => setMode("list")}
+            onClick={() => handleSaveRule()}
           >
             Save Rule{" "}
           </ContainedButton>
-        ) : modeRule === "view" ? null : (
-          <ContainedButton showIcon={false} onClick={() => setMode("list")}>
+        ) : (
+          <ContainedButton
+            disabled={thresholdLoading}
+            showIcon={false}
+            onClick={handleSaveThreshold}
+          >
             Save Threshold{" "}
           </ContainedButton>
         )}
-      </Box>
+      </Box> */}
     </Box>
   );
 };

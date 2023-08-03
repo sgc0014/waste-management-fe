@@ -926,7 +926,7 @@ const ContainerList = () => {
                                 el?.id === "location" ? (
                                   <td>{item?.location?.name}</td>
                                 ) : el?.id === "customer" ? (
-                                  <td>{item?.customer?.customer_name}</td>
+                                  <td>{item?.customer ? item?.customer?.map(el => el?.customer_name).join(', ') : '-'}</td>
                                 ) : el?.id === "UPDATED_AT" ? (
                                   <td>
                                     {moment
@@ -942,11 +942,11 @@ const ContainerList = () => {
                                           sensorError(item)
                                             ? ""
                                             : item?.FULL_ALARM === 1
-                                            ? "bg-danger"
-                                            : item?.ACTUAL_VOLUME <=
-                                              item?.EMPTY_ALARM_THRESHOLD
-                                            ? "bg-success"
-                                            : "bg-warning"
+                                              ? "bg-danger"
+                                              : item?.ACTUAL_VOLUME <=
+                                                item?.EMPTY_ALARM_THRESHOLD
+                                                ? "bg-success"
+                                                : "bg-warning"
                                         }
                                         style={{
                                           width: `${item?.ACTUAL_VOLUME ?? 0}%`,
@@ -1059,7 +1059,7 @@ const ContainerList = () => {
                                     ""
                                   )}
                                   {item?.disable_action === false &&
-                                  CheckIsItAccessible("change", "container") ? (
+                                    CheckIsItAccessible("change", "container") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() =>
@@ -1072,7 +1072,7 @@ const ContainerList = () => {
                                     ""
                                   )}
                                   {item?.disable_action === false &&
-                                  CheckIsItAccessible("delete", "container") ? (
+                                    CheckIsItAccessible("delete", "container") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {

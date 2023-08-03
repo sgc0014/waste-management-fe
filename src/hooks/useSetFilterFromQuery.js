@@ -41,10 +41,12 @@ export default function useSetFilterFromQuery() {
       const queryParams = {
         isDynamicDate: getDataFromQuery("isDynamicDate", false, true),
         isFlexible: searchParams.get("isFlexible") === "true" ? true : false,
-        selectedZone: getDataFromQuery("selectedZone"),
-        selectedCity: getDataFromQuery("selectedCity"),
-        selectSerial: getDataFromQuery("selectSerial"),
-        selectedVechile: getDataFromQuery("selectedVechile"),
+        selectedZone:
+          getDataFromQuery("selectedZone") ? !getDataFromQuery("selectedZone")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedZone") : null : null,
+        selectedCity: getDataFromQuery("selectedCity") ? !getDataFromQuery("selectedCity")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedCity") : null : null,
+        selectSerial: getDataFromQuery("selectSerial") ? !getDataFromQuery("selectSerial")?.find(el => el?.includes('all')) ? getDataFromQuery("selectSerial") : null : null,
+        selectedVechile: getDataFromQuery("selectedVechile") ? !getDataFromQuery("selectedVechile")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedVechile") : null : null,
+
         selectedMeasures: getDataFromQuery("selectedMeasures"),
         selectBinPositionOptions: getDataFromQuery("selectBinPositionOptions"),
         selectBinColorOptions: getDataFromQuery("selectBinColorOptions"),

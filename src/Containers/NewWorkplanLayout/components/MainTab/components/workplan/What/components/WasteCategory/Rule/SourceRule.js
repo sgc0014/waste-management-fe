@@ -3,9 +3,9 @@ import { Box } from "@mui/system";
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-import { setWorkplanAllFilter } from "../../../../../../../../Redux/Action/workplanAction";
-import CollapseList from "../../../../../../../DashboardLayout/components/MainTab/components/What/components/CollapseList";
-import ResetButton from "../../../ResetButton";
+import { setWorkplanAllFilter } from "../../../../../../../../../../Redux/Action/workplanAction";
+import CollapseList from "./RuleCollapseList";
+import ResetButton from "../../../../../ResetButton";
 import { translate } from "@/helpers/common";
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -27,30 +27,38 @@ const SourceComponent = ({ handleReset, enableTab, setEnableTab }) => {
   const dispatch = useDispatch();
   const {
     selectedContainers,
-    containers,
     multiType,
     vechiles,
+    vehicleListing,
     selectedVechile,
     containerGroup,
     containerGroupOptions,
     containergroupResponse,
+    newRule,
+    ruleList,
   } = useSelector((state) => state.workplanReducer);
+  const {
+    containers: newRuleContainers,
+    fleet_vehicles,
+    containers_groups,
+  } = newRule;
 
-  const { containersData } = useSelector((state) => state.mapReducer);
-  
+  const { containers } = useSelector((state) => state.filterReducer);
 
   const [mainTab, setMainTab] = useState(null);
 
   const handleAddVechile = (vechile, type) => {
-    if (multiType.includes("container")) {
+    if (type === "container") {
       dispatch(
         setWorkplanAllFilter({
-          selectedContainers: [...selectedContainers, vechile],
-          selectedVechile: [],
-          containers_quote: [...selectedContainers, vechile].length,
+          newRule: {
+            ...newRule,
+            containers: [...newRuleContainers, vechile],
+            // fleet_vehicles: [],
+          },
         })
       );
-    } else if (multiType.includes("containerGroup")) {
+    } else if (type === "containerGroup") {
       let finalGroupId = [...containerGroup, vechile?.value];
 
       const selectedContainerGroup = containergroupResponse.filter((el) =>
@@ -60,39 +68,46 @@ const SourceComponent = ({ handleReset, enableTab, setEnableTab }) => {
       let selectedContainers = [];
 
       selectedContainerGroup.forEach((data) => {
-        selectedContainers = [...selectedContainers, ...data?.containers];
+        const groupContainers = data?.containers ?? [];
+
+        selectedContainers = [...selectedContainers, ...groupContainers];
       });
 
       dispatch(
         setWorkplanAllFilter({
-          containerGroup: finalGroupId,
-          selectedContainers: selectedContainers.map(
-            (data) => data?.container_id
-          ),
-          containers_quote: selectedContainers.map((data) => data?.container_id)
-            .length,
+          newRule: {
+            ...newRule,
+            containers_groups: finalGroupId,
+            // containers: selectedContainers.map(
+            //   data => data?.container_id
+            // ),
+          },
         })
       );
     } else {
       dispatch(
         setWorkplanAllFilter({
-          selectedVechile: [...selectedVechile, vechile],
-          selectedContainers: [],
-          bins_quote: selectedContainers.length,
+          newRule: {
+            ...newRule,
+            fleet_vehicles: [...fleet_vehicles, vechile],
+            // containers: [],
+          },
         })
       );
     }
   };
   const handleRemoveVechile = (vechile, type) => {
-    if (multiType.includes("container")) {
+    if (type === "container") {
       dispatch(
         setWorkplanAllFilter({
-          selectedContainers: selectedContainers.filter((el) => el !== vechile),
-          containers_quote: selectedContainers.filter((el) => el !== vechile)
-            .length,
+          newRule: {
+            ...newRule,
+            containers: newRuleContainers?.filter((el) => el !== vechile),
+            // fleet_vehicles: [],
+          },
         })
       );
-    } else if (multiType.includes("containerGroup")) {
+    } else if (type === "containerGroup") {
       let finalGroupId = containerGroup.filter((el) => el !== vechile?.value);
 
       const selectedContainerGroup = containergroupResponse.filter((el) =>
@@ -104,22 +119,25 @@ const SourceComponent = ({ handleReset, enableTab, setEnableTab }) => {
       selectedContainerGroup.forEach((data) => {
         selectedContainers = [...selectedContainers, ...data?.containers];
       });
-
       dispatch(
         setWorkplanAllFilter({
-          containerGroup: finalGroupId,
-          selectedContainers: selectedContainers.map(
-            (data) => data?.container_id
-          ),
-          containers_quote: selectedContainers.map((data) => data?.container_id)
-            .length,
+          newRule: {
+            ...newRule,
+            containers_groups: finalGroupId,
+            // containers: selectedContainers.map(
+            //   data => data?.container_id
+            // ),
+          },
         })
       );
     } else {
       dispatch(
         setWorkplanAllFilter({
-          selectedVechile: selectedVechile.filter((el) => el !== vechile),
-          bins_quote: selectedContainers.length,
+          newRule: {
+            ...newRule,
+            fleet_vehicles: selectedVechile.filter((el) => el !== vechile),
+            // containers: [],
+          },
         })
       );
     }
@@ -135,46 +153,48 @@ const SourceComponent = ({ handleReset, enableTab, setEnableTab }) => {
       })
     );
   };
-  const handleSelectAll = (type) => {
-    if (
-      multiType.includes("container") &&
-      selectedContainers.length !== containers.length
-    ) {
-      dispatch(
-        setWorkplanAllFilter({
-          selectedContainers: containers.map((el) => el?.name ?? el),
-          containers_quote: containers.length,
-        })
-      );
-    } else {
-      dispatch(
-        setWorkplanAllFilter({
-          selectedContainers: [],
-          containers_quote: 0,
-        })
-      );
-    }
-  };
+  const handleSelectAll = (type) => {};
+
   return (
     <Box className={"test"}>
       <CollapseList
-        selectedData={selectedContainers}
-        handleAddData={(el) => handleAddVechile(el, "container")}
-        handleRemoveData={(el) => handleRemoveVechile(el, "container")}
+        selectedData={fleet_vehicles}
+        handleAddData={(el) => handleAddVechile(el, "truck")}
+        handleRemoveData={(el) => handleRemoveVechile(el, "truck")}
+        enableTab={enableTab}
+        handleReset={handleReset}
+        title={"Truck Disposal"}
+        handleSetTab={handleSetTab}
+        data={vehicleListing?.map((el) => el?.id)}
+        handleAddParentData={() => {
+          handleSetTab("truck");
+        }}
+        parentSelected={fleet_vehicles.length !== 0}
+        activeTab={"truck"}
+      />
+
+      <CollapseList
+        selectedData={newRuleContainers}
+        handleAddData={(el) => {
+          handleAddVechile(el, "container");
+        }}
+        handleRemoveData={(el) => {
+          handleRemoveVechile(el, "container");
+        }}
         enableTab={enableTab}
         handleReset={handleReset}
         title={"Containers"}
         handleSetTab={handleSetTab}
         data={containers}
         handleAddParentData={() => {
-          handleAddParentData("container");
+          handleSetTab("containers");
         }}
-        parentSelected={multiType.includes("container")}
+        parentSelected={newRuleContainers?.length !== 0}
         activeTab={"containers"}
         handleSelectAll={() => handleSelectAll("container")}
       />
       <CollapseList
-        selectedData={containerGroup}
+        selectedData={containers_groups}
         handleAddData={(label, data) =>
           handleAddVechile(data, "containerGroup")
         }
@@ -187,25 +207,29 @@ const SourceComponent = ({ handleReset, enableTab, setEnableTab }) => {
         handleSetTab={handleSetTab}
         data={containerGroupOptions}
         handleAddParentData={() => {
-          handleAddParentData("containerGroup");
+          handleSetTab("containerGroup");
         }}
-        parentSelected={multiType.includes("containerGroup")}
+        parentSelected={containers_groups.length !== 0}
         activeTab={"containerGroup"}
       />
       <CollapseList
-        selectedData={selectedVechile}
-        handleAddData={(el) => handleAddVechile(el, "truck")}
-        handleRemoveData={(el) => handleRemoveVechile(el, "truck")}
+        selectedData={containers_groups}
+        handleAddData={(label, data) =>
+          handleAddVechile(data, "containerGroup")
+        }
+        handleRemoveData={(label, data) =>
+          handleRemoveVechile(data, "containerGroup")
+        }
         enableTab={enableTab}
         handleReset={handleReset}
-        title={"Truck Disposal"}
+        title={"Container Site"}
         handleSetTab={handleSetTab}
-        data={vechiles}
+        data={containerGroupOptions}
         handleAddParentData={() => {
-          handleAddParentData("truck");
+          handleSetTab("containerGroup");
         }}
-        parentSelected={multiType.includes("truck")}
-        activeTab={"truck"}
+        parentSelected={containers_groups.length !== 0}
+        activeTab={"containerGroup"}
       />
     </Box>
   );

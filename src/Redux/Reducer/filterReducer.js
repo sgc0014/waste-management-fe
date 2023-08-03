@@ -70,8 +70,7 @@ const initialState = {
   containerFilterBy: [
     { name: ('City'), value: 'city' },
     { name: ('Vehicle'), value: 'plate' },
-    { name: ('Collected'), value: 'collected' },
-    { name: ('Not Collected'), value: 'not_collected' },
+
 
   ],
   input3FilterBy: [
@@ -80,8 +79,8 @@ const initialState = {
 
 
   ],
-  group_by: { name: 'Vehicle', value: 'plate' }
-  ,
+  group_by: { name: 'City', value: 'city' },
+
 
   liftData: [],
   binData: [
@@ -151,6 +150,9 @@ const initialState = {
   selectedMapZone: [],
   selectedMapVechile: [],
   selectedMapLocation: [],
+  selectedSite: [],
+  selectedType: [],
+  containerSiteOptions: [],
   selectedRange: {
     name: 'Last Year'
   },
@@ -438,6 +440,10 @@ const initialState = {
   statusResponse: [],
   capacityResponse: [],
   pickupReason: [],
+  collectedResponse: [],
+  notCollectedResponse: [],
+  plannedResponse: [],
+  unPlannedResponse: [],
   containerMapResponse: [],
   containerWeightResponse: [],
   containerReport: {

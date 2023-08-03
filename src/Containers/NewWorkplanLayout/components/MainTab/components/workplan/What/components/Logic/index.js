@@ -17,7 +17,12 @@ import TextField from "@mui/material/TextField";
 import Popper from "@mui/material/Popper";
 import Fade from "@mui/material/Fade";
 import CollapseList from "./CollapseList";
-import { Add, MoreVert, Remove } from "@mui/icons-material";
+import {
+  Add,
+  ContactlessOutlined,
+  MoreVert,
+  Remove,
+} from "@mui/icons-material";
 import CustomSlider from "../Threshold/CustomSlider";
 import { ListItem } from "../ListItem";
 import { useDrop, useDrag } from "react-dnd";
@@ -32,6 +37,8 @@ import deleteSvg from "../../../../../../../../../assets/images/delete-outline.s
 import eyeOutlineSvg from "../../../../../../../../../assets/images/eye-outline.svg";
 import locationSvg from "../../../../../../../../../assets/images/location-outline.svg";
 import { BackButton, ContainedButton } from "@/Components/Buttons";
+import { useDispatch, useSelector } from "react-redux";
+import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
 
 const StyledBox = styled((props) => {
   const { ...other } = props;
@@ -84,10 +91,11 @@ const Logic = ({
   setStateGroupBy,
   setActiveTab,
 }) => {
+  const { logic } = useSelector((state) => state.workplanReducer);
   const [enableTab, setEnableTab] = useState(null);
 
   const [activeTasks, setActiveTasks] = useState([]);
-  const [parentSelected, setParentSelected] = useState([]);
+  const [parentSelected, setParentSelected] = useState(["Fastest"]);
 
   const handleSetTab = (value) => {
     setEnableTab(value);
@@ -100,20 +108,51 @@ const Logic = ({
     setParentSelected((prev) => prev.filter((el) => el !== "Fastest"));
   };
 
+  React.useEffect(() => {
+    if (parentSelected?.includes("Fastest")) {
+      dispatch(
+        setWorkplanAllFilter({
+          bestRoute: true,
+        })
+      );
+    } else {
+      dispatch(
+        setWorkplanAllFilter({
+          bestRoute: false,
+        })
+      );
+    }
+  }, [parentSelected]);
+  const { limitation } = useSelector((state) => state.workplanReducer);
+
+  const { time, weight, stateActiveTasks } = limitation;
   const taskList = [
     {
       name: "Time (Hr)",
-      id: "Time",
+      id: "time",
+      range: time,
       customMinValue: 0,
       customMaxValue: 24,
     },
     {
       name: "Truck Weight(Tn)",
-      id: "Weight",
+      id: "weight",
+      range: weight,
       customMinValue: 0,
       customMaxValue: 30,
     },
   ];
+  const dispatch = useDispatch();
+  const handleValueChange = (value, field) => {
+    dispatch(
+      setWorkplanAllFilter({
+        limitation: {
+          ...limitation,
+          [`${field}`]: value,
+        },
+      })
+    );
+  };
 
   return (
     <Box height={"100%"} pr={"12px"} sx={{ position: "relative" }}>
@@ -172,17 +211,39 @@ const Logic = ({
                 data={data}
                 customMinValue={data?.customMinValue}
                 customMaxValue={data?.customMaxValue}
-                active={activeTasks.includes(data?.id)}
-                handleAdd={(data) => setActiveTasks([...activeTasks, data?.id])}
-                handleRemove={(data) =>
-                  setActiveTasks((prev) => prev.filter((el) => el !== data?.id))
-                }
+                active={stateActiveTasks.includes(data?.id)}
+                onValueChange={(value) => {
+                  handleValueChange(value, data?.id);
+                }}
+                currentValue={data?.range}
+                handleAdd={(data) => {
+                  dispatch(
+                    setWorkplanAllFilter({
+                      limitation: {
+                        ...limitation,
+                        stateActiveTasks: [...stateActiveTasks, data?.id],
+                      },
+                    })
+                  );
+                }}
+                handleRemove={(data) => {
+                  dispatch(
+                    setWorkplanAllFilter({
+                      limitation: {
+                        ...limitation,
+                        stateActiveTasks: stateActiveTasks?.filter(
+                          (el) => el !== data?.id
+                        ),
+                      },
+                    })
+                  );
+                }}
               />
             ))}
           </Box>
           <Box sx={{ margin: "1rem 0" }}>
             {taskList
-              .filter((data) => activeTasks.includes(data?.id))
+              .filter((data) => stateActiveTasks.includes(data?.id))
               .map((data) => (
                 <Box
                   sx={{ display: "flex", gap: "10px", alignItems: "center" }}
@@ -315,6 +376,9 @@ export const Priority = ({
   setParentSelected,
   parentSelected,
 }) => {
+  const { selectedThresholdList, thresholdList } = useSelector(
+    (state) => state.workplanReducer
+  );
   const [dustbins, setDustbins] = useState([
     {
       accepts: ["Box"],
@@ -342,12 +406,44 @@ export const Priority = ({
     },
   ]);
 
-  const [boxes] = useState([
+  const [boxes, setBoxes] = useState([
     { name: "Full", type: "Box" },
     { name: "Must", type: "Box" },
     { name: "Offline", type: "Box" },
     { name: "Last", type: "Box" },
   ]);
+
+  // generate  unique thresholdtype to have only max of 4 types
+  React.useEffect(() => {
+    const thresholdType = thresholdList
+      .filter((el) => selectedThresholdList?.includes(el?.id))
+      .map((el) => ({ name: el?.threshold_type, type: "Box" }));
+
+    const uniqueThresholdType = thresholdType?.filter(
+      (el, index, thresholdType) => {
+        return (
+          thresholdType?.findIndex(
+            (obj) => JSON.stringify(obj) === JSON.stringify(el)
+          ) === index
+        );
+      }
+    );
+
+    setBoxes(uniqueThresholdType);
+  }, [selectedThresholdList]);
+
+
+
+  React.useEffect(() => {
+    dispatch(
+      setWorkplanAllFilter({
+        priority: {
+          ...priority,
+          dustbins: dustbins?.map((d) => d.lastDroppedItem),
+        },
+      })
+    );
+  }, [dustbins]);
 
   const handleDrop = useCallback(
     (parentName, item) => {
@@ -370,22 +466,35 @@ export const Priority = ({
     [dustbins]
   );
 
-  const [activeTasks, setActiveTasks] = useState([]);
+  const { priority } = useSelector((state) => state.workplanReducer);
+
+  const { abovePercentage, aboveTon, stateActiveTasks } = priority;
 
   const taskList = [
     {
       name: "Above %",
-      id: "above",
+      id: "abovePercentage",
+      range: abovePercentage,
       customMinValue: 0,
       customMaxValue: 70,
     },
     {
       name: "Above KG/Ton",
-      id: "kg",
+      id: "aboveTon",
+      range: aboveTon,
       customMinValue: 0,
       customMaxValue: 600,
     },
   ];
+
+  const dispatch = useDispatch();
+  const handleValueChange = (value, field) => {
+    dispatch(
+      setWorkplanAllFilter({
+        [`${field}`]: value,
+      })
+    );
+  };
 
   return (
     <Box>
@@ -409,7 +518,7 @@ export const Priority = ({
         showSelected={true}
         disableMainTab={true}
         customValue={true}
-        activeTasks={activeTasks}
+        activeTasks={stateActiveTasks}
         noOverflow
       >
         <Box display={"flex"} gap={"11px"} alignItems={"center"}>
@@ -451,11 +560,33 @@ export const Priority = ({
             data={data}
             customMaxValue={data?.customMaxValue}
             customMinValue={data?.customMinValue}
-            active={activeTasks.includes(data?.id)}
-            handleAdd={(data) => setActiveTasks((prev) => [...prev, data?.id])}
-            handleRemove={(data) =>
-              setActiveTasks((prev) => prev.filter((el) => el !== data?.id))
-            }
+            active={stateActiveTasks.includes(data?.id)}
+            onValueChange={(value) => {
+              handleValueChange(value, data?.id);
+            }}
+            currentValue={data?.range}
+            handleAdd={(data) => {
+              dispatch(
+                setWorkplanAllFilter({
+                  priority: {
+                    ...priority,
+                    stateActiveTasks: [...stateActiveTasks, data?.id],
+                  },
+                })
+              );
+            }}
+            handleRemove={(data) => {
+              dispatch(
+                setWorkplanAllFilter({
+                  priority: {
+                    ...priority,
+                    stateActiveTasks: stateActiveTasks?.filter(
+                      (el) => el !== data?.id
+                    ),
+                  },
+                })
+              );
+            }}
           />
         ))}
 
@@ -1123,7 +1254,6 @@ export const ManagedRoute = ({
                 >
                   <Box display={"flex"} alignItems={"center"} gap={"5px"}>
                     <Typography3>Managed Route 1</Typography3>￼
-
                     <img
                       src={dotsSvg}
                       alt="dots"

@@ -47,10 +47,8 @@ import { translate } from "../../../../../../../helpers/common";
 import { AccessTime } from "@mui/icons-material";
 import { toast } from "react-toastify";
 import { ContainedButton } from "@/Components/Buttons";
-import {
-  setNewWorkplanAllFilter,
-  setWhere,
-} from "@/Redux/Action/newWorkplanAction";
+import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
+
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -293,13 +291,13 @@ function DestinationFilter({
             : (selectedCity && selectedCity.length > 0) ||
               (selectedLocation && selectedLocation.length > 0) ||
               (selectedZone && selectedZone.length > 0)
-            ? false
-            : true
+              ? false
+              : true
         }
         onClick={() => {
           if (previewMode) {
             dispatch(
-              setNewWorkplanAllFilter({
+              setWorkplanAllFilter({
                 selectedCity: selectedCity,
                 selectedZone: selectedZone,
                 selectedLocation: selectedLocation,
@@ -307,6 +305,13 @@ function DestinationFilter({
             );
             setExpand(false);
           } else {
+            dispatch(
+              setWorkplanAllFilter({
+                selectedCity: selectedCity,
+                selectedZone: selectedZone,
+                selectedLocation: selectedLocation,
+              })
+            );
             setActiveTab("when");
           }
         }}
@@ -355,8 +360,7 @@ const FavoriteSection = () => {
     return (
       favorite?.type === "filter" &&
       getValueFromQueryString(favorite.value, name) &&
-      `(${
-        getValueFromQueryString(favorite.value, name).split(":").length
+      `(${getValueFromQueryString(favorite.value, name).split(":").length
       }) ${name}`
     );
   };
@@ -500,8 +504,8 @@ const FavoriteList = ({
                   ? sucessBar
                   : successCharger
                 : favorite?.type === "dashboard"
-                ? darkBar
-                : darkCharger
+                  ? darkBar
+                  : darkCharger
             }
             sx={{
               color: checkIfSelected(favorite) ? "success.main" : "black",
@@ -545,22 +549,21 @@ const FavoriteList = ({
             color={"grey1.main"}
           >
             {favorite?.type === "filter" &&
-            getValueFromQueryString(favorite.value, "isDynamicDate") === "true"
+              getValueFromQueryString(favorite.value, "isDynamicDate") === "true"
               ? `${getValueFromQueryString(
-                  favorite.value,
-                  "selectedDateName"
-                )} `
+                favorite.value,
+                "selectedDateName"
+              )} `
               : `${formatMomentDate(
-                  favorite.value,
-                  "dateFrom",
-                  "D MMM"
-                )}-${formatMomentDate(favorite.value, "dateTo", "D MMM")}. `}
+                favorite.value,
+                "dateFrom",
+                "D MMM"
+              )}-${formatMomentDate(favorite.value, "dateTo", "D MMM")}. `}
             {favorite?.type === "filter" &&
               getValueFromQueryString(favorite.value, "selectedCity") &&
-              `(${
-                getValueFromQueryString(favorite.value, "selectedCity").split(
-                  ":"
-                ).length
+              `(${getValueFromQueryString(favorite.value, "selectedCity").split(
+                ":"
+              ).length
               }) city`}
             {returnLength(favorite, "selectedCity", "city")}
             {returnLength(favorite, "selectedVechile", "vehicle")}

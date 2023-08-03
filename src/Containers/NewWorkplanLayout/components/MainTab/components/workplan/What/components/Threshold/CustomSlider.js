@@ -62,22 +62,33 @@ export default function CustomSlider({
   width,
   customMaxValue = null,
   customMinValue = null,
+  currentValue = null,
+  onValueChange
 }) {
   const finalMin = customMinValue ? customMinValue : 0;
   const finaltMax = customMaxValue ? customMaxValue : 100;
-  const [minValue, setMinValue] = React.useState(finalMin);
-  const [maxValue, setMaxValue] = React.useState(finaltMax - 10);
-  const [value, setValue] = React.useState([minValue, maxValue]);
-
-  const handleChange = (event, newValue) => {
-    setMinValue(newValue[0]);
-    setMaxValue(newValue[1]);
-    setValue(newValue);
-  };
+  const [value, setValue] = React.useState([finalMin, finaltMax]);
 
   React.useEffect(() => {
-    setValue([minValue, maxValue]);
-  }, [minValue, maxValue]);
+    if (currentValue !== null) {
+      setValue(currentValue)
+    } else {
+      setValue([finalMin, finaltMax])
+    }
+  }, [currentValue])
+
+
+
+
+
+  const handleChange = (event, newValue) => {
+    setValue(newValue);
+  };
+  const handleChangeCommit = (event, newValue) => {
+    onValueChange(newValue)
+  };
+
+
   return (
     <Box display={"flex"} gap={"15px"} alignItems={"center"}>
       {!hideMin && (
@@ -94,14 +105,14 @@ export default function CustomSlider({
               Min
             </Typography>
             <Typography fontSize={"14px"} sx={{ color: "#222222" }}>
-              {minValue}
+              {value[0]}
             </Typography>
           </Box>
           <Box display={"flex"} alignItems={"center"} flexDirection={"column"}>
             <KeyboardArrowUp
               onClick={() => {
-                if (minValue !== finaltMax) {
-                  setMinValue((prev) => prev + 10);
+                if (value[0] !== finaltMax) {
+                  setValue((prev) => [Number(prev[0]) + 10, Number(prev[1])]);
                 }
               }}
               sx={{ cursor: "pointer" }}
@@ -109,8 +120,9 @@ export default function CustomSlider({
             <KeyboardArrowDown
               sx={{ cursor: "pointer" }}
               onClick={() => {
-                if (minValue !== finalMin) {
-                  setMinValue((prev) => prev - 10);
+                if (value[1] !== finalMin) {
+                  setValue((prev) => [Number(prev), Number(prev[1]) - 10]);
+
                 }
               }}
             />
@@ -121,6 +133,7 @@ export default function CustomSlider({
       <Box sx={{ width: width ? width : "320px" }}>
         <PrettoSlider
           value={value}
+          onChangeCommitted={handleChangeCommit}
           onChange={handleChange}
           valueLabelDisplay="auto"
           getAriaValueText={valuetext}
@@ -144,14 +157,14 @@ export default function CustomSlider({
               Max
             </Typography>
             <Typography fontSize={"14px"} sx={{ color: "#222222" }}>
-              {maxValue}
+              {value[1]}
             </Typography>
           </Box>
           <Box display={"flex"} alignItems={"center"} flexDirection={"column"}>
             <KeyboardArrowUp
               onClick={() => {
-                if (maxValue !== finaltMax) {
-                  setMaxValue((prev) => prev + 10);
+                if (value[0] !== finaltMax) {
+                  setValue((prev) => [Number(prev[0]) + 10, Number(prev[1])]);
                 }
               }}
               sx={{ cursor: "pointer" }}
@@ -159,8 +172,9 @@ export default function CustomSlider({
             <KeyboardArrowDown
               sx={{ cursor: "pointer" }}
               onClick={() => {
-                if (maxValue !== finalMin) {
-                  setMaxValue((prev) => prev - 10);
+                if (value[1] !== finalMin) {
+                  setValue((prev) => [Number(prev), Number(prev[1]) - 10]);
+
                 }
               }}
             />
@@ -172,8 +186,7 @@ export default function CustomSlider({
           sx={{ cursor: "pointer" }}
           onClick={() => {
             setValue([0, 0]);
-            setMinValue(0);
-            setMaxValue(0);
+
           }}
         />
       </Box>

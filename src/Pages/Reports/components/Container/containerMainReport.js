@@ -11,7 +11,7 @@ function MainReport({
   tabValue,
   setTabValue, }) {
   const [order, setOrder] = React.useState('desc');
-  const [orderBy, setOrderBy] = React.useState('EVENT_START');
+  const [orderBy, setOrderBy] = React.useState('CREATED_AT_DATE');
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
@@ -48,37 +48,9 @@ function MainReport({
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('CREATED_AT_DATE'),
+      label: translate('DATE'),
       visible: true,
       sortKey: 'CREATED_AT_DATE'
-    },
-    {
-      id: 'DAY',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('DAY'),
-      visible: true,
-      sortKey: 'DAY'
-    },
-    {
-      id: 'LICENCE_PLATE',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('LICENCE_PLATE'),
-      visible: true,
-      sortKey: 'LICENCE_PLATE'
-
-    },
-    {
-      id: 'DRIVER_NAME',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('DRIVER_NAME'),
-      visible: true,
-      sortKey: 'DRIVER_NAME'
     },
     {
       id: 'CITY',
@@ -102,59 +74,60 @@ function MainReport({
 
 
     },
+    {
+      id: 'SITE_ID',
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate('SITE'),
+      visible: true,
+      sortKey: 'SITE_ID'
+
+
+    },
+
 
     {
-      id: 'TOTAL_WORKPLAN_CONTAINERS',
+      id: 'TOTAL_CONTAINERS',
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('TOTAL_WORKPLAN_CONTAINERS'),
+      label: translate('TOTAL_CONTAINERS'),
       visible: true,
-      sortKey: 'TOTAL_WORKPLAN_CONTAINERS'
+      sortKey: 'TOTAL_CONTAINERS'
 
 
     },
     {
-      id: 'COLLECTED',
+      id: 'TOTAL_STATUS_EMPTY',
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('COLLECTED'),
+      label: translate('TOTAL_STATUS_EMPTY'),
       visible: true,
-      sortKey: 'COLLECTED'
+      sortKey: 'TOTAL_STATUS_EMPTY'
 
 
     },
     {
-      id: 'NOT_COLLECTED',
+      id: 'TOTAL_STATUS_PARTIAL',
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('NOT_COLLECTED'),
+      label: translate('TOTAL_STATUS_PARTIAL'),
       visible: true,
-      sortKey: 'NOT_COLLECTED'
+      sortKey: 'TOTAL_STATUS_PARTIAL'
 
 
     },
     {
-      id: 'UNPLANNED_COLLECTED',
+      id: 'TOTAL_STATUS_FULL',
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('UNPLANNED_COLLECTED'),
+      label: translate('TOTAL_STATUS_FULL'),
       visible: true,
-      sortKey: 'UNPLANNED_COLLECTED'
-
-
-    },
-    {
-      id: 'AVG_VOLUME_COLLECTION',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('AVG_VOLUME_COLLECTION'),
-      visible: true,
-      sortKey: 'AVG_VOLUME_COLLECTION'
+      sortKey: 'TOTAL_STATUS_FULL'
 
 
     },
@@ -345,7 +318,7 @@ function MainReport({
             {rows.map((row, index) => {
               return (
                 <TreeTable
-                noCheckbox
+                  noCheckbox
                   key={row['LIFT_ID']}
                   row={row}
                   onClick={handleClick}

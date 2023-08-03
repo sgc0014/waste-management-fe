@@ -92,7 +92,7 @@ const WorkplanListTable = ({
   workplanType,
 }) => {
   const dispatch = useDispatch();
-
+  console.log('data', data)
   const [openDialog, setOpenDialog] = React.useState(false);
 
   const isOnline = (data) => !!data?.latitude;
@@ -102,7 +102,7 @@ const WorkplanListTable = ({
     data.filter((el) =>
       !!search.length
         ? el?.deviceName?.toLowerCase()?.includes(search?.toLowerCase()) ||
-          el?.name?.toLowerCase()?.includes(search?.toLowerCase())
+        el?.name?.toLowerCase()?.includes(search?.toLowerCase())
         : true
     );
   const handleClickWorkplan = (data) => {
@@ -134,10 +134,10 @@ const WorkplanListTable = ({
     if (selectedWorkplan?.is_active === "driver") {
       return selectedWorkplan && selectedWorkplan.drivers
         ? selectedWorkplan.drivers
-            .map((el) => {
-              return `${el?.first_name} ${el?.last_name}`;
-            })
-            .join(", ")
+          .map((el) => {
+            return `${el?.first_name} ${el?.last_name}`;
+          })
+          .join(", ")
         : "-";
     }
     return "-";
@@ -146,10 +146,10 @@ const WorkplanListTable = ({
     if (selectedWorkplan?.is_active !== "driver") {
       return selectedWorkplan && selectedWorkplan.vehicles
         ? selectedWorkplan.vehicles
-            .map((el) => {
-              return `${el?.licence_plate}`;
-            })
-            .join(", ")
+          .map((el) => {
+            return `${el?.licence_plate}`;
+          })
+          .join(", ")
         : "-";
     }
     return "-";
@@ -201,7 +201,7 @@ const WorkplanListTable = ({
             }
             label={
               <Typography sx={{ opacity: true ? 1 : "0.4", fontSize: "12px" }}>
-              {translate("ALL")}
+                {translate("ALL")}
               </Typography>
             }
           />

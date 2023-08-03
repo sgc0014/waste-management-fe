@@ -1,4 +1,4 @@
-import { Add, Remove } from "@mui/icons-material";
+import { Add, CurrencyExchange, Remove } from "@mui/icons-material";
 import {
   Box,
   IconButton,
@@ -11,7 +11,12 @@ import React, { useState } from "react";
 import CustomSlider from "../Threshold/CustomSlider";
 import SliderItem from "../SliderItem";
 import { ContainedButton } from "@/Components/Buttons";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  setWorkplanAllFilter,
+  setWorkplanFilter,
+} from "@/Redux/Action/workplanAction";
+import { max } from "lodash";
 
 const Typography3 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -23,40 +28,67 @@ const Typography3 = styled(MuiTypography, {
   whiteSpace: "nowrap",
 }));
 function Target({ setActiveTab }) {
-  const [activeTasks, setActiveTasks] = useState([]);
+  const dispatch = useDispatch();
 
-  const { previewMode } = useSelector((state) => state.workplanReducer);
+  const { previewMode, target, selectedRuleList } = useSelector(
+    (state) => state.workplanReducer
+  );
+  const {
+    collectedContainerNumber,
+    collectedContainerPercentage,
+    collectedWeight,
+    workingHours,
+    stateActiveTasks,
+  } = target;
+
+  console.log("ut", collectedContainerNumber, collectedContainerPercentage);
 
   const taskList = [
     {
       name: "Collected Containers (num)",
-      range: "0-80",
-      id: "Containers-number",
+      range: collectedContainerNumber,
+      id: "collectedContainerNumber",
       customMinValue: 0,
-      customMaxValue: 80,
+      customMaxValue: selectedRuleList?.reduce((acc, cur) => {
+        acc += cur?.containers && cur?.containers?.length;
+        return acc;
+      }, 0),
     },
     {
       name: "Collected Containers (%)",
-      range: "0-80",
-      id: "Containers",
+      range: collectedContainerPercentage,
+      id: "collectedContainerPercentage",
       customMinValue: 0,
       customMaxValue: 100,
     },
     {
       name: "Collected Weight(Tn)",
-      range: "0-30",
-      id: "Weight",
+      range: collectedWeight,
+      id: "collectedWeight",
       customMinValue: 0,
       customMaxValue: 30,
     },
     {
       name: "Working Hours (Hr)",
-      range: "0-18",
-      id: "Hours",
+      range: workingHours,
+      id: "workingHours",
       customMinValue: 0,
       customMaxValue: 18,
     },
   ];
+
+  const handleValueChange = (value, field) => {
+    dispatch(
+      setWorkplanAllFilter({
+        target: {
+          ...target,
+          [`${field}`]: value,
+        },
+      })
+    );
+    console.log("valuee", value, field);
+  };
+
   return (
     <Box
       pb={"1rem"}
@@ -72,19 +104,42 @@ function Target({ setActiveTab }) {
           <SliderItem
             key={data?.id}
             data={data}
+            name={data?.id}
             customMaxValue={data?.customMaxValue}
             customMinValue={data?.customMinValue}
-            active={activeTasks.includes(data?.id)}
-            handleAdd={(data) => setActiveTasks((prev) => [...prev, data?.id])}
+            active={stateActiveTasks.includes(data?.id)}
+            onValueChange={(value) => {
+              handleValueChange(value, data?.id);
+            }}
+            currentValue={data?.range}
+            handleAdd={(data) => {
+              dispatch(
+                setWorkplanAllFilter({
+                  target: {
+                    ...target,
+                    stateActiveTasks: [...stateActiveTasks, data?.id],
+                  },
+                })
+              );
+            }}
             handleRemove={(data) =>
-              setActiveTasks((prev) => prev.filter((el) => el !== data?.id))
+              dispatch(
+                setWorkplanAllFilter({
+                  target: {
+                    ...target,
+                    stateActiveTasks: stateActiveTasks.filter(
+                      (el) => el !== data?.id
+                    ),
+                  },
+                })
+              )
             }
           />
         ))}
 
         <Box sx={{ margin: "1rem 0" }}>
           {taskList
-            .filter((data) => activeTasks.includes(data?.id))
+            .filter((data) => stateActiveTasks.includes(data?.id))
             .map((data) => (
               <Box sx={{ display: "flex", gap: "10px", alignItems: "center" }}>
                 <Typography

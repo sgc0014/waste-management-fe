@@ -18,7 +18,11 @@ import pencilSvg from "../../../../../../../../../assets/images/pencil-outline.s
 import deleteSvg from "../../../../../../../../../assets/images/delete-outline.svg";
 import eyeOutlineSvg from "../../../../../../../../../assets/images/eye-outline.svg";
 import { BackButton } from "@/Components/Buttons";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import {
+  deleteWorkplanThresholdDelete,
+  setWorkplanAllFilter,
+} from "@/Redux/Action/workplanAction";
 const StyledBox = styled((props) => {
   const { ...other } = props;
   return <Box {...other} />;
@@ -38,22 +42,47 @@ const Typography3 = styled(MuiTypography, {
   color: active ? theme.palette.success.main : "black",
 }));
 const ThresholdList = ({ handleReset, setMode, setActiveTab }) => {
-  const [open, setOpen] = React.useState(false);
-  const [anchorEl, setAnchorEl] = React.useState(null);
-  const { previewMode } = useSelector((state) => state.workplanReducer);
+  const dispatch = useDispatch();
+  const { previewMode, thresholdList, selectedThresholdList } = useSelector(
+    (state) => state.workplanReducer
+  );
 
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-    setOpen((previousOpen) => !previousOpen);
+  const handleSelectThreshold = (threshold, type = null) => {
+    dispatch(
+      setWorkplanAllFilter({
+        threshold: threshold,
+        selectedRuleList: threshold?.rules,
+      })
+    );
+    if (type) {
+      setMode("add");
+    } else {
+      setMode("view");
+    }
   };
 
-  const canBeOpen = open && Boolean(anchorEl);
-  const id = canBeOpen ? "transition-popper" : undefined;
-  const handleClose = () => {
-    setOpen(false);
+  const handleDeleteThreshold = (threshold) => {
+    dispatch(deleteWorkplanThresholdDelete(threshold));
+  };
+
+  const handleAddThresholdToWorkplan = (data) => {
+    dispatch(
+      setWorkplanAllFilter({
+        selectedThresholdList: [...selectedThresholdList, data?.id],
+      })
+    );
+  };
+  const handleRemoveThresholdToWorkplan = (data) => {
+    dispatch(
+      setWorkplanAllFilter({
+        selectedThresholdList: selectedThresholdList.filter(
+          (el) => el !== data?.id
+        ),
+      })
+    );
   };
   return (
-    <Box className={"test"} sx={{ position: "relative", height: "100%" }}>
+    <Box className={"test"} sx={{ position: "relative" }}>
       <Box mt={"20px"}>
         <Divider />
         <Box
@@ -64,63 +93,134 @@ const ThresholdList = ({ handleReset, setMode, setActiveTab }) => {
           bgcolor={"#FBFAFA"}
           border={"1px solid #DDDDDD"}
           borderRadius={"40px"}
-          onClick={() => setMode("Add")}
+          onClick={() => {
+            setMode("Add");
+            dispatch(
+              setWorkplanAllFilter({
+                selectedRuleList: [],
+              })
+            );
+          }}
         >
           <MuiTypography>Create your first Threshold {">"} </MuiTypography>
         </Box>
 
         <Divider />
 
-        <Box pt={"10px"} pl={"20px"}>
-          <Box
-            width={"100%"}
-            display={"flex"}
-            alignItems={"center"}
-            justifyContent={"space-between"}
-            p={"16px 0"}
-            borderBottom={"1px solid #E2E2E2"}
-            onClick={() => setMode("view")}
-          >
-            <ClickAwayListener onClickAway={handleClose}>
-              <Box display={"flex"} alignItems={"center"} gap={"5px"}>
-                <Typography3>Threshold 1</Typography3>
-                <img
-                  src={dotsSvg}
-                  alt="dots"
-                  style={{ marginLeft: "10px" }}
-                  aria-describedby={id}
-                  type="button"
-                  onClick={handleClick}
-                />
-              </Box>
-            </ClickAwayListener>
-            <Box display={"flex"} gap={"4px"}>
-              <IconButton
-                onClick={() => {}}
-                sx={{
-                  border: "1px solid #5E5E5E",
-                  width: "32px",
-                  height: "32px",
-                }}
-              >
-                <Add />
-              </IconButton>
-              <IconButton
-                onClick={() => {}}
-                sx={{
-                  border: "1px solid #5E5E5E",
-                  width: "32px",
-                  height: "32px",
-                }}
-              >
-                <Remove />
-              </IconButton>
-            </Box>
-          </Box>
+        <Box pt={"10px"} pl={"20px"} maxHeight={"285px"} overflow={"auto"}>
+          {thresholdList &&
+            thresholdList.map((threshold) => (
+              <SingleThreshold
+                key={threshold?.id}
+                threshold={threshold}
+                handleSelectThreshold={handleSelectThreshold}
+                selectedThresholdList={selectedThresholdList}
+                handleDeleteThreshold={handleDeleteThreshold}
+                handleAddThresholdToWorkplan={handleAddThresholdToWorkplan}
+                handleRemoveThresholdToWorkplan={
+                  handleRemoveThresholdToWorkplan
+                }
+              />
+            ))}
+
           {/* <MuiTypography fontSize={'12px'}>Description of what <br /> is the functionality of threshold </MuiTypography> */}
         </Box>
       </Box>
 
+      {/* <Box sx={{ position: 'absolute', bottom: '2.6rem', left: '1rem' }}>
+        {!previewMode && <BackButton onClick={() => setActiveTab('when')} />}
+      </Box> */}
+    </Box>
+  );
+};
+
+export const SingleThreshold = ({
+  threshold,
+  handleSelectThreshold,
+  selectedThresholdList,
+  key,
+  handleDeleteThreshold,
+  handleAddThresholdToWorkplan,
+  handleRemoveThresholdToWorkplan,
+}) => {
+  const [open, setOpen] = React.useState(false);
+  const [anchorEl, setAnchorEl] = React.useState(null);
+
+  const handleClick = (event) => {
+    event.stopPropagation();
+
+    setAnchorEl(event.currentTarget);
+    setOpen((previousOpen) => !previousOpen);
+  };
+
+  const canBeOpen = open && Boolean(anchorEl);
+  const id = canBeOpen ? "transition-popper" : undefined;
+  const handleClose = () => {
+    setOpen(false);
+  };
+
+  const checkifSelected = (threshold) =>
+    selectedThresholdList.find((el) => el === threshold?.id);
+
+  return (
+    <div key={key}>
+      <Box
+        width={"100%"}
+        display={"flex"}
+        alignItems={"center"}
+        justifyContent={"space-between"}
+        p={"16px 0"}
+        borderBottom={"1px solid #E2E2E2"}
+        key={threshold?.id}
+        // onClick={(e) => {
+        //   e.stopPropagation();
+        //   handleSelectThreshold(threshold);
+        // }}
+      >
+        <ClickAwayListener onClickAway={handleClose}>
+          <Box display={"flex"} alignItems={"center"} gap={"5px"}>
+            <Typography3 active={checkifSelected(threshold)}>
+              {threshold?.name}
+            </Typography3>
+            <img
+              src={dotsSvg}
+              alt="dots"
+              style={{ marginLeft: "10px" }}
+              aria-describedby={id}
+              type="button"
+              onClick={handleClick}
+            />
+          </Box>
+        </ClickAwayListener>
+        <Box display={"flex"} gap={"4px"}>
+          <IconButton
+            sx={{
+              border: "1px solid #5E5E5E",
+              width: "32px",
+              height: "32px",
+            }}
+            onClick={() => {
+              handleAddThresholdToWorkplan(threshold);
+            }}
+            disabled={checkifSelected(threshold)}
+          >
+            <Add />
+          </IconButton>
+          <IconButton
+            onClick={() => {
+              handleRemoveThresholdToWorkplan(threshold);
+            }}
+            sx={{
+              border: "1px solid #5E5E5E",
+              width: "32px",
+              height: "32px",
+            }}
+            disabled={!checkifSelected(threshold)}
+          >
+            <Remove />
+          </IconButton>
+        </Box>
+      </Box>
       {/* Popper */}
 
       <Popper
@@ -159,12 +259,14 @@ const ThresholdList = ({ handleReset, setMode, setActiveTab }) => {
                 <img src={eyeOutlineSvg} alt="icon" />{" "}
                 <Typography fontSize={"14px"}>View</Typography>
               </StyledBox>
-              <StyledBox>
+              <StyledBox
+                onClick={() => handleSelectThreshold(threshold, "edit")}
+              >
                 {" "}
                 <img src={pencilSvg} alt="icon" />{" "}
                 <Typography fontSize={"14px"}>Edit</Typography>
               </StyledBox>
-              <StyledBox>
+              <StyledBox onClick={() => handleDeleteThreshold(threshold)}>
                 {" "}
                 <img src={deleteSvg} alt="icon" />{" "}
                 <Typography fontSize={"14px"}>Delete</Typography>
@@ -173,11 +275,7 @@ const ThresholdList = ({ handleReset, setMode, setActiveTab }) => {
           </Fade>
         )}
       </Popper>
-
-      <Box sx={{ position: "absolute", bottom: "2.6rem", left: "1rem" }}>
-        {!previewMode && <BackButton onClick={() => setActiveTab("when")} />}
-      </Box>
-    </Box>
+    </div>
   );
 };
 

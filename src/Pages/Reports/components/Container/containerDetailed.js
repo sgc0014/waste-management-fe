@@ -11,7 +11,7 @@ function DetailedReport({
   tabValue,
   setTabValue, }) {
   const [order, setOrder] = React.useState('desc');
-  const [orderBy, setOrderBy] = React.useState('EVENT_START');
+  const [orderBy, setOrderBy] = React.useState('CREATED_AT_DATE');
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
@@ -44,24 +44,6 @@ function DetailedReport({
 
   const [headCells, setHeadCells] = React.useState([
     {
-      id: 'LICENCE_PLATE',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('LICENCE_PLATE'),
-      visible: true,
-      sortKey: 'LICENCE_PLATE'
-    },
-    {
-      id: 'DRIVER_NAME',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('DRIVER_NAME'),
-      visible: true,
-      sortKey: 'DRIVER_NAME'
-    },
-    {
       id: 'CITY',
       numeric: true,
       disablePadding: false,
@@ -81,16 +63,16 @@ function DetailedReport({
       sortKey: 'ZONE'
     },
     {
-      id: 'CONTAINER_ADDRESS',
-      numeric: false,
-      disablePadding: true,
+      id: 'SITE',
+      numeric: true,
+      disablePadding: false,
       sortable: true,
-      label: translate('CONTAINER_ADDRESS'),
+      label: translate('SITE'),
       visible: true,
-      sortKey: 'CONTAINER_ADDRESS'
-
-
+      sortKey: 'SITE'
     },
+
+
     {
       id: 'CONTAINER_NAME',
       numeric: false,
@@ -115,6 +97,29 @@ function DetailedReport({
 
     },
     {
+      id: 'SENSOR_ID',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('SENSOR_ID'),
+      visible: true,
+      sortKey: 'SENSOR_ID'
+
+
+    },
+
+    {
+      id: 'ADDRESS',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('ADDRESS'),
+      visible: true,
+      sortKey: 'ADDRESS'
+    },
+
+
+    {
       id: 'CONTAINER_TYPE',
       numeric: true,
       disablePadding: false,
@@ -126,51 +131,29 @@ function DetailedReport({
 
     },
     {
-      id: 'WORK_PLAN_NAME',
+      id: 'SITE_ID',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('SITE_ID'),
+      visible: true,
+      sortKey: 'SITE_ID'
+    },
+
+    {
+      id: 'LAST_UPDATE',
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('WORK_PLAN_NAME'),
+      label: translate('LAST_UPDATE'),
       visible: true,
-      sortKey: 'WORK_PLAN_NAME'
+      sortKey: 'LAST_UPDATE'
 
 
     },
+
     {
-      id: 'STATUS',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('STATUS'),
-      visible: true,
-      sortKey: 'STATUS'
-
-
-    },
-    {
-      id: 'CREATED_AT',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('CREATED_AT'),
-      visible: true,
-      sortKey: 'CREATED_AT'
-
-
-    },
-    {
-      id: 'PICKUP_REASON',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('PICKUP_REASON'),
-      visible: true,
-      sortKey: 'PICKUP_REASON'
-
-
-    },
-    {
-      id: 'ACTUAL_VOLUME',
+      id: 'FULLNESS',
       numeric: true,
       disablePadding: false,
       sortable: false,
@@ -180,17 +163,7 @@ function DetailedReport({
 
 
     },
-    {
-      id: 'VOLUME_AFTER_PICKUP',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('VOLUME_AFTER_PICKUP'),
-      visible: true,
-      sortKey: 'VOLUME_AFTER_PICKUP'
 
-
-    },
     {
       id: 'ACTUAL_WEIGHT',
       numeric: true,
@@ -202,17 +175,19 @@ function DetailedReport({
 
 
     },
+
     {
-      id: 'GOOGLE_MAP_LINK',
+      id: 'TEMPERATURE',
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('GOOGLE_MAP_LINK'),
+      label: translate('TEMPERATURE'),
       visible: true,
-      sortKey: 'GOOGLE_MAP_LINK'
+      sortKey: 'TEMPERATURE'
 
 
     },
+
     // {
     //   id: 'actions',
     //   numeric: true,

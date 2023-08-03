@@ -15,6 +15,7 @@ import { translate } from "@/helpers/common";
 import ThresholdList from "./ThresholdList";
 import ThresholdAdd from "./AddThreshold";
 import ThresholdView from "./ViewThreshold";
+import { BackButton, ContainedButton } from "@/Components/Buttons";
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
@@ -33,15 +34,42 @@ const Typography3 = styled(MuiTypography, {
 }));
 const ThresholdComponent = ({ handleReset, setActiveTab }) => {
   const [mode, setMode] = useState("list");
-
+  const { previewMode, selectedThresholdList } = useSelector(
+    (state) => state.workplanReducer
+  );
   return (
-    <Box sx={{ overflowX: "hidden", height: "100%" }}>
-      {mode === "list" ? (
+    <Box sx={{ overflowX: "hidden" }}>
+      {mode === "listt" ? (
         <ThresholdList setMode={setMode} setActiveTab={setActiveTab} />
-      ) : mode === "view" ? (
+      ) : mode === "vieww" ? (
         <ThresholdView setMode={setMode} />
       ) : (
         <ThresholdAdd setMode={setMode} />
+      )}
+
+      {mode === "list" && !previewMode && (
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            position: "absolute",
+            bottom: "2.8rem",
+            left: "1rem",
+            width: "94%",
+          }}
+        >
+          <BackButton onClick={() => setActiveTab("when")} />
+          {selectedThresholdList && selectedThresholdList?.length > 0 && (
+            <ContainedButton
+              setActiveTab={() => setActiveTab("whom")}
+              showIcon={false}
+              sx={{ marginLeft: "auto" }}
+            >
+              Assign Workplan
+            </ContainedButton>
+          )}
+        </Box>
       )}
     </Box>
   );

@@ -11,7 +11,7 @@ function SummaryCityReport({
   tabValue,
   setTabValue, }) {
   const [order, setOrder] = React.useState('desc');
-  const [orderBy, setOrderBy] = React.useState('EVENT_START');
+  const [orderBy, setOrderBy] = React.useState('CREATED_AT_DATE');
   const [selected, setSelected] = React.useState([]);
   const [page, setPage] = React.useState(1);
   const [totalPage, setTotalPage] = React.useState(1);
@@ -44,24 +44,16 @@ function SummaryCityReport({
 
   const [headCells, setHeadCells] = React.useState([
     {
-      id: 'LICENCE_PLATE',
+      id: 'CREATED_AT_DATE',
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('LICENCE_PLATE'),
+      label: translate('DATE'),
       visible: true,
-      sortKey: 'LICENCE_PLATE'
-    },
-    {
-      id: 'DRIVER_NAME',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('DRIVER_NAME'),
-      visible: true,
-      sortKey: 'DRIVER_NAME'
-    },
+      sortKey: 'CREATED_AT_DATE'
 
+
+    },
     {
       id: 'CITY',
       numeric: true,
@@ -82,83 +74,107 @@ function SummaryCityReport({
       sortKey: 'ZONE'
     },
     {
-      id: 'CREATED_AT_DATE',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('CREATED_AT_DATE'),
-      visible: true,
-      sortKey: 'CREATED_AT_DATE'
-
-
-    },
-    {
-      id: 'WORK_PLAN_NAME',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('WORK_PLAN_NAME'),
-      visible: true,
-      sortKey: 'WORK_PLAN_NAME'
-
-
-    },
-
-    {
-      id: 'TOTAL_WORKPLAN_CONTAINERS',
+      id: 'SITE_ID',
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('TOTAL_WORKPLAN_CONTAINERS'),
+      label: translate('SITE'),
       visible: true,
-      sortKey: 'TOTAL_WORKPLAN_CONTAINERS'
-
-
+      sortKey: 'SITE_ID'
     },
-    {
-      id: 'COLLECTED',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('COLLECTED'),
-      visible: true,
-      sortKey: 'COLLECTED'
 
 
-    },
-    {
-      id: 'NOT_COLLECTED',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('NOT_COLLECTED'),
-      visible: true,
-      sortKey: 'NOT_COLLECTED'
 
-
-    },
-    {
-      id: 'UNPLANNED_COLLECTED',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('UNPLANNED_COLLECTED'),
-      visible: true,
-      sortKey: 'UNPLANNED_COLLECTED'
-
-
-    },
     {
       id: 'TOTAL_OVERALL_COLLECTED',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('TOTAL_OVERALL_COLLECTED'),
       visible: true,
       sortKey: 'TOTAL_OVERALL_COLLECTED'
 
 
     },
+   
+    {
+      id: 'TOTAL_NOT_COLLECTED',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('NOT_COLLECTED'),
+      visible: true,
+      sortKey: 'TOTAL_NOT_COLLECTED'
+
+
+    },
+    // {
+    //   id: 'FULL_ALARM',
+    //   numeric: true,
+    //   disablePadding: false,
+    //   sortable: false,
+    //   label: translate('FULL_ALARM'),
+    //   visible: true,
+    //   sortKey: 'FULL_ALARM'
+
+
+    // },
+    // {
+    //   id: 'EMPTY_ALARM',
+    //   numeric: true,
+    //   disablePadding: false,
+    //   sortable: false,
+    //   label: translate('EMPTY_ALARM'),
+    //   visible: true,
+    //   sortKey: 'EMPTY_ALARM'
+
+
+    // },
+    // {
+    //   id: 'MUST_COLLECT',
+    //   numeric: true,
+    //   disablePadding: false,
+    //   sortable: false,
+    //   label: translate('MUST_COLLECT'),
+    //   visible: true,
+    //   sortKey: 'MUST_COLLECT'
+
+
+    // },
+    // {
+    //   id: 'OFFLINE',
+    //   numeric: true,
+    //   disablePadding: false,
+    //   sortable: false,
+    //   label: translate('OFFLINE'),
+    //   visible: true,
+    //   sortKey: 'OFFLINE'
+
+
+    // },
+    // {
+    //   id: 'SINCE_LAST_PICKUP',
+    //   numeric: true,
+    //   disablePadding: false,
+    //   sortable: false,
+    //   label: translate('SINCE_LAST_PICKUP'),
+    //   visible: true,
+    //   sortKey: 'SINCE_LAST_PICKUP'
+
+
+    // },
+    {
+      id: 'TOTAL_UNPLANNED_COLLECTED',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('UNPLANNED_COLLECTED'),
+      visible: true,
+      sortKey: 'TOTAL_UNPLANNED_COLLECTED'
+
+
+    },
+   
 
   ]
   )
