@@ -44,13 +44,13 @@ function MainReport({
 
   const [headCells, setHeadCells] = React.useState([
     {
-      id: 'DATE',
+      id: 'CREATED_AT_DATE',
       numeric: false,
       disablePadding: true,
       sortable: true,
       label: translate('DATE'),
       visible: true,
-      sortKey: 'DATE'
+      sortKey: 'CREATED_AT_DATE'
     },
     {
       id: 'CITY',
@@ -88,13 +88,13 @@ function MainReport({
 
 
     {
-      id: 'TOTAL_CONTAINER',
+      id: 'TOTAL_CONTAINERS',
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('TOTAL_CONTAINER'),
+      label: translate('TOTAL_CONTAINERS'),
       visible: true,
-      sortKey: 'TOTAL_CONTAINER'
+      sortKey: 'TOTAL_CONTAINERS'
 
 
     },

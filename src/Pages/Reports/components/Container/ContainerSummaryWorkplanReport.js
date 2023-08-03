@@ -63,23 +63,23 @@ function SummaryWorkplanReport({
       sortKey: 'ZONE'
     },
     {
-      id: 'VEHICLE',
+      id: 'LICENSE_PLATE',
       numeric: false,
       disablePadding: true,
       sortable: true,
       label: translate('VECHILE'),
       visible: true,
-      sortKey: 'VEHICLE'
+      sortKey: 'LICENSE_PLATE'
     },
-    {
-      id: 'DRIVER_NAME',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('DRIVER_NAME'),
-      visible: true,
-      sortKey: 'DRIVER_NAME'
-    },
+    // {
+    //   id: 'DRIVER_NAME',
+    //   numeric: true,
+    //   disablePadding: false,
+    //   sortable: true,
+    //   label: translate('DRIVER_NAME'),
+    //   visible: true,
+    //   sortKey: 'DRIVER_NAME'
+    // },
     {
       id: 'WORKPLAN_NAME',
       numeric: true,
