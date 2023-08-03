@@ -369,84 +369,92 @@ export const AddAndEditUserModal = ({
                       ?.map((data) => {
                         return (
                           <>
-                            <div className="new-user-role-list">
-                              <div className="new-user-role-check">
-                                <Form.Check
-                                  inline
-                                  type="checkbox"
-                                  id="accountAdmin"
-                                  checked={Role === data?.roles__priority}
-                                  onChange={() =>
-                                    setRole(data?.roles__priority)
-                                  }
-                                />
-                              </div>
-                              <div className="new-user-role-title">
-                                <Form.Group>
-                                  <Form.Label htmlFor="accountAdmin">
-                                    {data?.roles__name}
-                                  </Form.Label>
-                                  <p>
-                                    Best for business owners and company
-                                    administrators
-                                  </p>
-                                </Form.Group>
-                              </div>
-                            </div>
-                            {Role === data.roles__priority && (
-                              <Row style={{ alignItems: "center" }}>
-                                <Col sm={6} className="my-3">
-                                  <Form.Group className=" ">
-                                    <Form.Label></Form.Label>
-
-                                    <Form.Select
-                                      aria-label="Default select example"
-                                      value={linkType}
-                                      onChange={(e) =>
-                                        setLinkType(e.target.value)
+                            <Row style={{ alignItems: "center" }}>
+                              <Col sm={5}>
+                                <div className="new-user-role-list">
+                                  <div className="new-user-role-check">
+                                    <Form.Check
+                                      inline
+                                      type="checkbox"
+                                      id="accountAdmin"
+                                      checked={Role === data?.roles__priority}
+                                      onChange={() =>
+                                        setRole(data?.roles__priority)
                                       }
-                                    >
-                                      <option>link type</option>
-                                      {linkTypeData.map((data, index) => {
-                                        return (
-                                          <option key={index} value={data.id}>
-                                            {data.name}
-                                          </option>
-                                        );
-                                      })}
-                                    </Form.Select>
-                                  </Form.Group>
-                                </Col>
-                                {linkType && linkType?.length > 0 && (
-                                  <Col sm={6} className="my-3">
-                                    <Form.Label>Link {linkType}</Form.Label>
-                                    <CustomMultiSelect
-                                      options={
-                                        linkType === "City"
-                                          ? cityData?.map((el) => ({
-                                            id: el?.id,
-                                            name: el?.name,
-                                          }))
-                                          : linkType === "Zone"
-                                            ? zones?.map((el) => ({
-                                              id: el,
-                                              name: el,
-                                            }))
-                                            : Cities
-                                      }
-                                      displayValue="name"
-                                      selectedValues={city}
-                                      onSelect={(data) => {
-                                        setCity(data);
-                                      }}
-                                      onRemove={(data) => {
-                                        setCity(data);
-                                      }}
                                     />
+                                  </div>
+                                  <div className="new-user-role-title">
+                                    <Form.Group>
+                                      <Form.Label htmlFor="accountAdmin">
+                                        {data?.roles__name}
+                                      </Form.Label>
+                                      <p>
+                                        Best for business owners and company
+                                        administrators
+                                      </p>
+                                    </Form.Group>
+                                  </div>
+                                </div>
+                              </Col>
+                              {Role === data.roles__priority && (
+                                <>
+                                  <Col sm={3}>
+                                    <Form.Group className=" ">
+                                      <Form.Select
+                                        aria-label="Default select example"
+                                        value={linkType}
+                                        onChange={(e) =>
+                                          setLinkType(e.target.value)
+                                        }
+                                      >
+                                        <option>link type</option>
+                                        {linkTypeData.map((data, index) => {
+                                          return (
+                                            <option key={index} value={data.id}>
+                                              {data.name}
+                                            </option>
+                                          );
+                                        })}
+                                      </Form.Select>
+                                    </Form.Group>
                                   </Col>
-                                )}
-                              </Row>
-                            )}
+                                  {linkType && linkType?.length > 0 ? (
+                                    <Col
+                                      sm={4}
+                                      className=""
+                                      style={{ marginTop: "-18px", borderLeft:'1px solid #F5F8FA' }}
+                                    >
+                                      <Form.Label>Link {linkType}</Form.Label>
+                                      <CustomMultiSelect
+                                        options={
+                                          linkType === "City"
+                                            ? cityData?.map((el) => ({
+                                                id: el?.id,
+                                                name: el?.name,
+                                              }))
+                                            : linkType === "Zone"
+                                            ? zones?.map((el) => ({
+                                                id: el,
+                                                name: el,
+                                              }))
+                                            : Cities
+                                        }
+                                        displayValue="name"
+                                        selectedValues={city}
+                                        onSelect={(data) => {
+                                          setCity(data);
+                                        }}
+                                        onRemove={(data) => {
+                                          setCity(data);
+                                        }}
+                                      />
+                                    </Col>
+                                  ) : (
+                                    <Col sm={4}></Col>
+                                  )}
+                                </>
+                              )}
+                            </Row>
                           </>
                         );
                       })}

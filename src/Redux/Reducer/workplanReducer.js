@@ -319,14 +319,14 @@ const initialState = {
   ],
   ruleLoading: false,
   thresholdLoading: false,
-  newRule: null,
-  // newRule: {
-  //   "containers": [],
-  //   "name": "",
-  //   "fleet_vehicles": [],
-  //   "containers_groups": [],
-  //   type: 'new'
-  // },
+  // newRule: null,
+  newRule: {
+    containers: [],
+    name: "",
+    fleet_vehicles: [],
+    containers_groups: [],
+    type: "new",
+  },
   selectedRuleList: [],
   selectedDriver: [],
   vehicleListing: [],
