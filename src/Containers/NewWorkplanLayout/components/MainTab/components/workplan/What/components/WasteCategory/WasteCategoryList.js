@@ -278,90 +278,91 @@ export const SingleWasteCategory = ({
         </Box>
       </Box>
       {/* Popper */}
+      <ClickAwayListener onClickAway={handleClose}>
+        <Popper
+          id={id}
+          open={open}
+          anchorEl={anchorEl}
+          transition
+          placement="bottom"
+          style={{
+            zIndex: "1800",
+            marginLeft: "1rem",
+          }}
+        >
+          {({ TransitionProps }) => (
+            <Fade {...TransitionProps} timeout={350}>
+              <Box
+                sx={{
+                  p: 3,
+                  bgcolor: "background.paper",
+                  boxShadow: "0px 0px 20px 10px rgba(0, 0, 0, 0.05)",
+                  borderRadius: "10px",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "flex-start",
+                  gap: "1.3rem",
+                  height: "230px",
+                  overflowY: "auto",
 
-      <Popper
-        id={id}
-        open={open}
-        anchorEl={anchorEl}
-        transition
-        placement="bottom"
-        style={{
-          zIndex: "1800",
-          marginLeft: "1rem",
-        }}
-      >
-        {({ TransitionProps }) => (
-          <Fade {...TransitionProps} timeout={350}>
-            <Box
-              sx={{
-                p: 3,
-                bgcolor: "background.paper",
-                boxShadow: "0px 0px 20px 10px rgba(0, 0, 0, 0.05)",
-                borderRadius: "10px",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "flex-start",
-                gap: "1.3rem",
-                height: "230px",
-                overflowY: "auto",
-
-                "&::-webkit-scrollbar": {
-                  width: "4px",
-                  height: "54px",
-                },
-                "&::-webkit-scrollbar-thumb": {
-                  background: "#B5B5C3",
-                  borderRadius: "5px",
-                },
-              }}
-            >
-              <Typography sx={{ fontSize: "13px" }}>
-                View Waste Category 1
-              </Typography>
-              <Typography>
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                  }}
-                >
-                  {" "}
-                  <ChevronLeft />
-                  <Typography sx={{ display: "flex", whiteSpace: "noWrap" }}>
-                    2 Trucks
+                  "&::-webkit-scrollbar": {
+                    width: "4px",
+                    height: "54px",
+                  },
+                  "&::-webkit-scrollbar-thumb": {
+                    background: "#B5B5C3",
+                    borderRadius: "5px",
+                  },
+                }}
+              >
+                <Typography sx={{ fontSize: "13px" }}>
+                  View Waste Category 1
+                </Typography>
+                <Typography>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                    }}
+                  >
+                    {" "}
+                    <ChevronLeft />
+                    <Typography sx={{ display: "flex", whiteSpace: "noWrap" }}>
+                      2 Trucks
+                    </Typography>
+                    <ChevronRight />
+                  </Box>
+                  <Typography sx={{ color: "#A1A5B7", marginLeft: "1rem" }}>
+                    Truck a
                   </Typography>
-                  <ChevronRight />
-                </Box>
-                <Typography sx={{ color: "#A1A5B7", marginLeft: "1rem" }}>
-                  Truck a
+                  <Typography sx={{ color: "#A1A5B7", marginLeft: "1rem" }}>
+                    Truck b
+                  </Typography>
                 </Typography>
-                <Typography sx={{ color: "#A1A5B7", marginLeft: "1rem" }}>
-                  Truck b
+                <Typography>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      alignItems: "center",
+                    }}
+                  >
+                    {" "}
+                    <ChevronLeft />
+                    <Typography>2 Trucks</Typography>
+                    <ChevronRight />
+                  </Box>
+                  <Typography sx={{ color: "#A1A5B7", marginLeft: "1rem" }}>
+                    Truck a
+                  </Typography>
+                  <Typography sx={{ color: "#A1A5B7", marginLeft: "1rem" }}>
+                    Truck b
+                  </Typography>
                 </Typography>
-              </Typography>
-              <Typography>
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                  }}
-                >
-                  {" "}
-                  <ChevronLeft />
-                  <Typography>2 Trucks</Typography>
-                  <ChevronRight />
-                </Box>
-                <Typography sx={{ color: "#A1A5B7", marginLeft: "1rem" }}>
-                  Truck a
-                </Typography>
-                <Typography sx={{ color: "#A1A5B7", marginLeft: "1rem" }}>
-                  Truck b
-                </Typography>
-              </Typography>
-            </Box>
-          </Fade>
-        )}
-      </Popper>
+              </Box>
+            </Fade>
+          )}
+        </Popper>
+      </ClickAwayListener>
     </div>
   );
 };
