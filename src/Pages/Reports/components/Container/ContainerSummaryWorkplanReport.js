@@ -159,13 +159,13 @@ function SummaryWorkplanReport({
 
   },
   {
-    id: 'COLLECTED/NOT_COLLECTED',
+    id: 'COLLECTED_NOT_COLLECTED',
     numeric: true,
     disablePadding: false,
     sortable: false,
     label: translate('COLLECTED/NOT_COLLECTED'),
     visible: true,
-    sortKey: 'COLLECTED/NOT_COLLECTED'
+    sortKey: 'COLLECTED_NOT_COLLECTED'
 
 
   },
