@@ -70,8 +70,7 @@ const initialState = {
   containerFilterBy: [
     { name: ('City'), value: 'city' },
     { name: ('Vehicle'), value: 'plate' },
-    { name: ('Collected'), value: 'collected' },
-    { name: ('Not Collected'), value: 'not_collected' },
+
 
   ],
   input3FilterBy: [
