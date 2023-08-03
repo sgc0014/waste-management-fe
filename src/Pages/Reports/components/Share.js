@@ -181,7 +181,7 @@ export default function Share({
         : undefined;
 
     let finalHeaders = headers;
-
+    console.log("dashboardType", dashboardType)
     if (reportType === "detailed") {
       // headers = [
       //   "LIFT_ID",
@@ -214,31 +214,37 @@ export default function Share({
       //   "CAPACITY_50",
       //   "CAPACITY_100",
       // ]
+      if (dashboardType !== 'container') {
 
-      if (group_by?.name?.toLowerCase()?.includes("vehicle")) {
-        finalHeaders = ["PLATE_ID", "CITY", ...headers];
-      } else {
-        finalHeaders = ["CITY", "PLATE_ID", ...headers];
+        if (group_by?.name?.toLowerCase()?.includes("vehicle")) {
+          finalHeaders = ["PLATE_ID", "CITY", ...headers];
+        } else {
+          finalHeaders = ["CITY", "PLATE_ID", ...headers];
+        }
       }
+
     } else {
       console.log("headers", headers);
       finalHeaders = [
         ...headers.map((el) => {
-          if (el?.includes("EVENT_ID")) {
-            return "LIFT_ID";
-          }
-          if (el?.includes("PLATE_ID")) {
-            if (dashboardType === "input3") {
-              return "PLATE_ID";
+          if (dashboardType !== 'container') {
 
+            if (el?.includes("EVENT_ID")) {
+              return "LIFT_ID";
             }
-            return "LICENSE_PLATE_ID";
-          }
-          if (el?.includes("START_TIME")) {
-            return "EVENT_START";
-          }
-          if (el?.includes("END_TIME")) {
-            return "EVENT_END";
+            if (el?.includes("PLATE_ID")) {
+              if (dashboardType === "input3") {
+                return "PLATE_ID";
+
+              }
+              return "LICENSE_PLATE_ID";
+            }
+            if (el?.includes("START_TIME")) {
+              return "EVENT_START";
+            }
+            if (el?.includes("END_TIME")) {
+              return "EVENT_END";
+            }
           }
           return el;
         }),
