@@ -1871,7 +1871,7 @@ export const filterReport =
               };
               let detailedResponse = {};
               detailedResponse = await axios.post(
-                `/api/container/details_report`,
+                `/api/container/container_detail_status_report`,
                 {
                   ...containerQuery,
                   page: page ?? reportsData.page,
@@ -1911,7 +1911,7 @@ export const filterReport =
                 limit: 10
               };
               let mainResponse = {};
-              mainResponse = await axios.post(`/api/container/summary_container_report`, {
+              mainResponse = await axios.post(`/api/container/container_summary_status_report`, {
                 ...containerQuery,
                 page: page ?? reportsData.page,
                 offset: offset ?? reportsData.limit,
@@ -1950,7 +1950,7 @@ export const filterReport =
               };
               let summaryCityResponse = {};
               summaryCityResponse = await axios.post(
-                `/api/container/summary_city_vehicle_report`,
+                `/api/container/summary_collection_report`,
                 {
                   ...containerQuery,
                   page: page ?? reportsData.page,
@@ -1991,7 +1991,7 @@ export const filterReport =
               };
               let summaryWorkplanResponse = {};
               summaryWorkplanResponse = await axios.post(
-                `/api/container/summary_workplan_report`,
+                `/api/container/detail_collection_report`,
                 {
                   ...containerQuery,
                   page: page ?? reportsData.page,

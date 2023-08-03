@@ -114,48 +114,52 @@ const MeasuresComponent = ({
   return (
     <Box maxHeight={"320px"} overflow={"auto"} pr={"12px"}>
       <Box>
-        <CollapseList
-          displaySelectedValue
-          selectedData={selectedDriverClass ? driverOptions.filter(el => selectedDriverClass?.includes(el?.id)).map(el => el?.name) : []}
-          handleAddData={(data, wholeData) =>
-            handleAddVechile(wholeData?.id, 'selectedDriverClass')
-          }
-          handleRemoveData={(data, wholeData) =>
-            handleRemoveVechile(wholeData?.id, 'selectedDriverClass')
-          }
-          enableTab={enableTab}
-          handleReset={handleReset}
-          title={'Driver'}
-          handleSetTab={handleSetTab}
-          data={driverOptions}
-          activeTab={'Driver'}
-          handleAddParentData={() => { setEnableTab('Driver') }}
-          handleRemoveParentData={() => { }}
-          parentSelected={!!selectedDriverClass.length}
-          showSelected={true}
-          customValue={true}
-        />
-        <CollapseList
-          displaySelectedValue
-          selectedData={selectedVechile}
-          handleAddData={(data) =>
-            handleAddVechile(data, 'selectedVechile')
-          }
-          handleRemoveData={(data) =>
-            handleRemoveVechile(data, 'selectedVechile')
-          }
-          enableTab={enableTab}
-          handleReset={handleReset}
-          title={'Vehicle'}
-          handleSetTab={handleSetTab}
-          data={vehicleOptions}
-          activeTab={'Vehicle'}
-          handleAddParentData={() => { setEnableTab('Vehicle') }}
-          handleRemoveParentData={() => { }}
-          parentSelected={!!selectedVechile.length}
-          showSelected={true}
-          customValue={true}
-        />
+        {stateDashboardType === 'container' &&
+          <>
+            <CollapseList
+              displaySelectedValue
+              selectedData={selectedDriverClass ? driverOptions.filter(el => selectedDriverClass?.includes(el?.id)).map(el => el?.name) : []}
+              handleAddData={(data, wholeData) =>
+                handleAddVechile(wholeData?.id, 'selectedDriverClass')
+              }
+              handleRemoveData={(data, wholeData) =>
+                handleRemoveVechile(wholeData?.id, 'selectedDriverClass')
+              }
+              enableTab={enableTab}
+              handleReset={handleReset}
+              title={'Driver'}
+              handleSetTab={handleSetTab}
+              data={driverOptions}
+              activeTab={'Driver'}
+              handleAddParentData={() => { setEnableTab('Driver') }}
+              handleRemoveParentData={() => { }}
+              parentSelected={!!selectedDriverClass.length}
+              showSelected={true}
+              customValue={true}
+            />
+            <CollapseList
+              displaySelectedValue
+              selectedData={selectedVechile}
+              handleAddData={(data) =>
+                handleAddVechile(data, 'selectedVechile')
+              }
+              handleRemoveData={(data) =>
+                handleRemoveVechile(data, 'selectedVechile')
+              }
+              enableTab={enableTab}
+              handleReset={handleReset}
+              title={'Vehicle'}
+              handleSetTab={handleSetTab}
+              data={vehicleOptions}
+              activeTab={'Vehicle'}
+              handleAddParentData={() => { setEnableTab('Vehicle') }}
+              handleRemoveParentData={() => { }}
+              parentSelected={!!selectedVechile.length}
+              showSelected={true}
+              customValue={true}
+            />
+          </>
+        }
         {!enableTab && filterByList?.map((filter) => (
           <AltListItem
             selected={stateGroupBy}
