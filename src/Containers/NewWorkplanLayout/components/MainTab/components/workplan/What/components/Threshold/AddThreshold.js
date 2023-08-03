@@ -4,11 +4,14 @@ import {
   Divider,
   MenuItem,
   Typography as MuiTypography,
+  FormControlLabel,
   Select,
   TextField,
   Typography,
   styled,
+  ClickAwayListener,
 } from "@mui/material";
+import { StyledCheckbox } from "@/Components/StyledCheckbox";
 import React from "react";
 import Popper from "@mui/material/Popper";
 import Fade from "@mui/material/Fade";
@@ -90,6 +93,17 @@ const StyledTextField = styled((props) => {
     border: "none",
     outline: "none",
   },
+}));
+
+const CheckboxLabel = styled((props) => {
+  const { ...other } = props;
+  return <Typography {...other} />;
+})(({ theme }) => ({
+  fontWeight: 400,
+  fontSize: "14px",
+  lineHeight: "19px",
+  color: "#7E8299",
+  textTransform: "uppercase",
 }));
 const ThresholdAdd = ({
   handleReset,
@@ -513,48 +527,87 @@ const ThresholdAdd = ({
           </Typography>
           {/* Popper */}
 
-          <Popper
-            id={id}
-            open={open}
-            anchorEl={anchorEl}
-            transition
-            placement="bottom"
-            style={{
-              zIndex: "1800",
-              marginLeft: "1rem",
-            }}
-          >
-            {({ TransitionProps }) => (
-              <Fade {...TransitionProps} timeout={350}>
-                <Box
-                  sx={{
-                    p: 3,
-                    bgcolor: "background.paper",
-                    boxShadow: "0px 0px 20px 10px rgba(0, 0, 0, 0.05)",
-                    borderRadius: "10px",
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "flex-start",
-                    gap: "1.3rem",
-                    height: "230px",
-                    width: "300px",
-                    overflowY: "auto",
+          <ClickAwayListener onClickAway={handleClose}>
+            <Popper
+              id={id}
+              open={open}
+              anchorEl={anchorEl}
+              transition
+              placement="bottom"
+              style={{
+                zIndex: "1800",
+                marginLeft: "1rem",
+              }}
+            >
+              {({ TransitionProps }) => (
+                <Fade {...TransitionProps} timeout={350}>
+                  <Box
+                    sx={{
+                      p: 3,
+                      bgcolor: "background.paper",
+                      boxShadow: "0px 0px 20px 10px rgba(0, 0, 0, 0.05)",
+                      borderRadius: "10px",
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "flex-start",
+                      gap: "1.3rem",
+                      height: "230px",
+                      // width: "300px",
+                      overflowY: "auto",
 
-                    "&::-webkit-scrollbar": {
-                      width: "4px",
-                      height: "54px",
-                    },
-                    "&::-webkit-scrollbar-thumb": {
-                      background: "#B5B5C3",
-                      borderRadius: "5px",
-                    },
-                  }}
-                >
-                  Created waste list here
-                </Box>
-              </Fade>
-            )}
-          </Popper>
+                      "&::-webkit-scrollbar": {
+                        width: "4px",
+                        height: "54px",
+                      },
+                      "&::-webkit-scrollbar-thumb": {
+                        background: "#B5B5C3",
+                        borderRadius: "5px",
+                      },
+                    }}
+                  >
+                    <Box display={"flex"} flexDirection={"column"}>
+                      {[1, 3, 4, 5]?.map((el) => (
+                        <FormControlLabel
+                          sx={{
+                            flexDirection: "row-reverse",
+                            marginRight: 0,
+                            marginLeft: "0",
+                            justifyContent: "space-between",
+                          }}
+                          control={
+                            <StyledCheckbox
+                              isActive={true}
+                              checked={true}
+                              onClick={() => {}}
+                              value={"Waste Category"}
+                            />
+                          }
+                          label={
+                            <CheckboxLabel>{"Waste Category"}</CheckboxLabel>
+                          }
+                        />
+                      ))}
+                      {/* <Box
+                      display={"flex"}
+                      gap={"10px"}
+                      alignItems={"center"}
+                      p={"5px 19px 10px 0"}
+                    >
+                      <Button onClick={handleSelectAll} fullWidth>
+                        <Typography5>
+                          {isAllSelected
+                            ? translate("Select")
+                            : translate("Deselect")}{" "}
+                          {translate("all")}
+                        </Typography5>
+                      </Button>
+                    </Box> */}
+                    </Box>
+                  </Box>
+                </Fade>
+              )}
+            </Popper>
+          </ClickAwayListener>
         </Box>
       </Box>
       {/* <Box
