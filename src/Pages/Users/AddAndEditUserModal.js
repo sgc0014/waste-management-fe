@@ -244,8 +244,8 @@ export const AddAndEditUserModal = ({
           {ActionType === "invite"
             ? translate("Invite New User")
             : ActionType === "edit"
-            ? translate("Edit User")
-            : translate("Add New User")}
+              ? translate("Edit User")
+              : translate("Add New User")}
         </Modal.Title>
       </Modal.Header>
       <Modal.Body>
@@ -522,8 +522,8 @@ export const AddAndEditUserModal = ({
             {ActionType === "invite"
               ? translate("Invite")
               : ActionType === "edit"
-              ? translate("Update")
-              : translate("Create")}
+                ? translate("Update")
+                : translate("Create")}
           </button>
         </div>
       </Modal.Footer>

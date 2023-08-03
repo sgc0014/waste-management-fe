@@ -741,9 +741,9 @@ export const containerFilterQueryParams = (
 
   let queryParams = {
     id: favorite ? favorite?.id : undefined,
-    selectedZone: !!selectedZone.length ? selectedZone.join(':') : 'all',
-    selectedCity: !!selectedCity.length ? selectedCity.join(':') : 'all',
-    selectedType: !!selectedType.length ? selectedType.join(':') : 'all',
+    selectedZone: !!selectedZone.length ? selectedZone.join(':') : `'all'`,
+    selectedCity: !!selectedCity.length ? selectedCity.join(':') : `'all'`,
+    selectedType: !!selectedType.length ? selectedType.join(':') : `'all'`,
     selectedDriverClass: !!selectedDriverClass.length ? selectedDriverClass.join(':') : undefined,
     selectedVechile: !!selectedVechile.length
       ? selectedVechile.join(':')
@@ -816,14 +816,14 @@ export const containerFilterQueryParams = (
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
     : `'all'`;
 
-  const finalCity = !!selectedCity.length
+  const finalCity = (!!selectedCity.length && !selectedCity.includes('all'))
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
-    : `'all'`;
+    : undefined;
   const finalType = !!selectedType.length
     ? selectedType.reduce((f, s) => `${f}','${s}`)
     : `'all'`;
 
-  const finalVechile = !!selectedVechile.length
+  const finalVechile = (!!selectedVechile.length && !selectedVechile.includes('all'))
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const finalDriverClass = !!selectedDriverClass.length
@@ -933,7 +933,7 @@ export const containerFilterQueryParams = (
     status: finalStatus ? "'" + finalStatus + "'" : undefined,
     finalContainerFullness: finalContainerFullness ? "'" + finalContainerFullness + "'" : undefined,
     group_by: group_by
-      ? `${group_by?.value === 'plate' ? 'truck_license_plate' : group_by?.value
+      ? `${group_by?.value === 'plate' ? 'license_plate' : group_by?.value
       }`
       : undefined,
     finalPickup: finalPickup ? "'" + finalPickup + "'" : undefined,
@@ -1356,9 +1356,7 @@ export const filterStart = () => async (dispatch, getState) => {
       const [
         totalResponse,
         collectedResponse,
-        notCollectedResponse,
         plannedResponse,
-        unPlannedResponse,
         containerMapResponse
       ] = await Promise.all([
         axios.get(`api/container/total_containers_count`, {
@@ -1377,14 +1375,7 @@ export const filterStart = () => async (dispatch, getState) => {
             collect_not_collect: `collected`
           }
         }),
-        axios.get(`/api/container/collected_not_collected`, {
-          params: {
-            ...containerQuery,
-            cid: authState?.AuthData?.user_id ?? undefined,
-            bin_type: undefined,
-            collect_not_collect: `not_collected`
-          }
-        }),
+
         axios.get(`/api/container/planned_unplanned`, {
           params: {
             ...containerQuery,
@@ -1393,14 +1384,7 @@ export const filterStart = () => async (dispatch, getState) => {
             planned_unplanned: 'planned'
           }
         }),
-        axios.get(`/api/container/planned_unplanned`, {
-          params: {
-            ...containerQuery,
-            cid: authState?.AuthData?.user_id ?? undefined,
-            bin_type: undefined,
-            planned_unplanned: 'unplanned'
-          }
-        }),
+
         axios.get(`/api/container/container_lat_lng`, {
           params: {
             ...containerQuery,
@@ -1430,10 +1414,11 @@ export const filterStart = () => async (dispatch, getState) => {
       dispatch(
         fetchBinDataCountSuccess({
           totalResponse: totalResponse?.data,
-          plannedResponse: plannedResponse?.data,
-          unPlannedResponse: unPlannedResponse?.data,
-          collectedResponse: collectedResponse?.data,
-          notCollectedResponse: notCollectedResponse?.data,
+          plannedResponse: plannedResponse?.data && plannedResponse?.data.map(el => ({ LABEL: el?.LABEL, VALUE: el?.PLANNED_COLLECTED })),
+          unPlannedResponse: plannedResponse?.data && plannedResponse?.data.map(el => ({ LABEL: el?.LABEL, VALUE: el?.UNPLANNED_COLLECTED })),
+          collectedResponse: collectedResponse?.data && collectedResponse?.data.map(el => ({ LABEL: el?.LABEL, VALUE: el?.COLLECTED })),
+          notCollectedResponse: collectedResponse?.data && collectedResponse?.data.map(el => ({ LABEL: el?.LABEL, VALUE: el?.NOT_COLLECTED })),
+
           containerMapResponse: containerMapResponse?.data
         })
       );
@@ -1874,6 +1859,8 @@ export const filterReport =
             );
           }
         } else {
+          const containerQuery = containerFilterQueryParams(authState, filterState);
+
           if (type === 'All' || type === 'detailed') {
             try {
               let detailed = {
@@ -1886,12 +1873,14 @@ export const filterReport =
               detailedResponse = await axios.post(
                 `/api/container/details_report`,
                 {
+                  ...containerQuery,
                   page: page ?? reportsData.page,
                   offset: offset ?? reportsData.limit,
                   order: order.toUpperCase(),
                   sort: 'CREATED_AT',
                   occurence_from: queryParams?.occurence_from ?? '2022-01-01',
-                  occurence_to: queryParams?.occurence_to ?? '2022-01-01'
+                  occurence_to: queryParams?.occurence_to ?? '2022-01-01',
+                  bin_type: undefined
                 }
               );
               detailed = {
@@ -1922,13 +1911,16 @@ export const filterReport =
                 limit: 10
               };
               let mainResponse = {};
-              mainResponse = await axios.post(`/api/container/main_report`, {
+              mainResponse = await axios.post(`/api/container/summary_container_report`, {
+                ...containerQuery,
                 page: page ?? reportsData.page,
                 offset: offset ?? reportsData.limit,
                 order: order.toUpperCase(),
                 sort: 'CREATED_AT_DATE',
                 occurence_from: queryParams?.occurence_from ?? '2022-01-01',
-                occurence_to: queryParams?.occurence_to ?? '2022-01-01'
+                occurence_to: queryParams?.occurence_to ?? '2022-01-01',
+                bin_type: undefined
+
               });
               main = {
                 count: mainResponse.data.total_count,
@@ -1960,12 +1952,15 @@ export const filterReport =
               summaryCityResponse = await axios.post(
                 `/api/container/summary_city_vehicle_report`,
                 {
+                  ...containerQuery,
                   page: page ?? reportsData.page,
                   offset: offset ?? reportsData.limit,
                   order: order.toUpperCase(),
                   sort: 'CREATED_AT_DATE',
                   occurence_from: queryParams?.occurence_from ?? '2022-01-01',
-                  occurence_to: queryParams?.occurence_to ?? '2022-01-01'
+                  occurence_to: queryParams?.occurence_to ?? '2022-01-01',
+                  bin_type: undefined
+
                 }
               );
               summaryCity = {
@@ -1998,12 +1993,15 @@ export const filterReport =
               summaryWorkplanResponse = await axios.post(
                 `/api/container/summary_workplan_report`,
                 {
+                  ...containerQuery,
                   page: page ?? reportsData.page,
                   offset: offset ?? reportsData.limit,
                   order: order.toUpperCase(),
                   sort: 'CREATED_AT_DATE',
                   occurence_from: queryParams?.occurence_from ?? '2022-01-01',
-                  occurence_to: queryParams?.occurence_to ?? '2022-01-01'
+                  occurence_to: queryParams?.occurence_to ?? '2022-01-01',
+                  bin_type: undefined
+
                 }
               );
               summaryWorkplan = {
@@ -2022,6 +2020,8 @@ export const filterReport =
               );
             } catch (error) {
               console.log(error);
+              dispatch(filterReportFail());
+
             }
           }
         }

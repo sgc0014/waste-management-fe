@@ -60,7 +60,9 @@ const MeasuresComponent = ({
     setStateGroupBy(value);
   };
   const handleReset = () => {
-    setStateGroupBy({ name: "Vehicle", value: "plate" });
+    setStateGroupBy(
+      { name: 'City', value: 'city' },
+    );
     dispatch(
       setFilterControl({
         totalLifts: true,
