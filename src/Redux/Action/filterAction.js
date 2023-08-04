@@ -369,6 +369,13 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       )
     }
 
+    if (vehicleResponse && vehicleResponse?.data && vehicleResponse?.data.length) {
+      inputVechiles = vehicleResponse?.data.map(
+        (elem) => elem?.PLATE_ID
+
+      )
+    }
+
     let tempSerials = [];
     if (
       serialResponse &&
