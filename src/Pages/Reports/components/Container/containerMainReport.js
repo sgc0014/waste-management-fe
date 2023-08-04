@@ -182,14 +182,14 @@ function MainReport({
   const handleChangePage = (event, newPage) => {
     newPage = newPage + 1;
     setPage(newPage);
-    dispatch(filterReport(newPage, rowsPerPage, order, orderBy, 'detailed'));
+    dispatch(filterReport(newPage, rowsPerPage, order, orderBy, 'main'));
   };
 
   const handleChangeRowsPerPage = (event) => {
     const newRowsPerPage = parseInt(event.target.value, 10);
     setRowsPerPage(newRowsPerPage);
     setPage(1);
-    dispatch(filterReport(1, newRowsPerPage, order, orderBy, 'detailed'));
+    dispatch(filterReport(1, newRowsPerPage, order, orderBy, 'main'));
   };
 
   const isSelected = (name) => selected.indexOf(name) !== -1;
