@@ -388,6 +388,7 @@ function Dashboard() {
     containerWeightOptions,
     plannedResponse,
     unPlannedResponse,
+    weightResponse
   } = useSelector((state) => state.filterReducer);
   const colors = [
     "rgba(248, 189, 25, 0.6)",
@@ -670,6 +671,25 @@ function Dashboard() {
     average: null,
     current: null,
   };
+  const weightSource = {
+    chart: {
+      showLabels: "0",
+      showLegend: "0",
+      showPercentValues: "1",
+      aligncaptionwithcanvas: "0",
+      captionpadding: "0",
+      decimals: "1",
+      theme: "fusion",
+    },
+    data:
+      weightResponse &&
+      weightResponse.map((el) => {
+        return { ...el, color: "#49ccff" };
+      }),
+
+    average: null,
+    current: null,
+  };
   const collectedSource = {
     chart: {
       showLabels: "0",
@@ -794,7 +814,7 @@ function Dashboard() {
       ? selectedRange?.name?.includes("Exact")
         ? ""
         : selectedRange?.name
-        
+
       : ""
     : selectedDate?.name
       ? selectedDate?.name
@@ -1039,7 +1059,7 @@ function Dashboard() {
                     options={liftData?.map((el) => ({
                       name: el["LABEL"],
                     }))}
-                    name={name}
+                    name={'selectedCity'}
                     handleFilter={handleFilter}
                     filterTitle={translate("Select Vehicle")}
                     currentFilterStateData={selectedVechile}
@@ -1129,7 +1149,7 @@ function Dashboard() {
                     options={totalResponse?.map((el) => ({
                       name: el["LABEL"],
                     }))}
-                    name={name}
+                    name={''}
                     handleFilter={handleFilter}
                     filterTitle={translate("Select Vehicle")}
                     currentFilterStateData={selectedVechile}
@@ -1260,15 +1280,17 @@ function Dashboard() {
                   title={translate("Weight Collected")}
                   total={0}
                   filter={null}
-                  chartConfig={unPlannedSource.chart}
-                  data={unPlannedSource.data}
+                  chartConfig={weightSource.chart}
+                  data={weightSource.data}
                   options={[]}
                   name={name}
                   handleFilter={handleFilter}
                   filterTitle={translate("Select Type")}
                   currentFilterStateData={selectedVechile}
-                  average={unPlannedSource?.average}
-                  current={unPlannedSource?.current}
+                  average={weightSource?.average}
+                  current={weightSource?.current}
+                  filterType={'unplanned'}
+
                 />
               </Grid>
 
