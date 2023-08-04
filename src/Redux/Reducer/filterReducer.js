@@ -69,7 +69,8 @@ const initialState = {
   ],
   containerFilterBy: [
     { name: ('City'), value: 'city' },
-    { name: ('Vehicle'), value: 'plate' },
+    { name: ('Vehicle'), value: 'SENSOR_OR_WORK_PLAN_LICENCE_PLATE' },
+    { name: ('Driver'), value: 'SENSOR_OR_WORK_PLAN_DRIVER_NAME' },
 
 
   ],
@@ -445,6 +446,7 @@ const initialState = {
   plannedResponse: [],
   unPlannedResponse: [],
   containerMapResponse: [],
+  weightResponse: [],
   containerWeightResponse: [],
   containerReport: {
     detailed: {

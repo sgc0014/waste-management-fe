@@ -927,7 +927,7 @@ export const containerFilterQueryParams = (
     // city_list: finalType ? "'" + finalType + "'" : "all",
     imei: finalContainer ? "'" + finalContainer + "'" : `'all'`,
 
-    driver_list: finalDriverClass ? "'" + finalDriverClass + "'" : undefined,
+    sensor_or_work_plan_driver_id: finalDriverClass ? "'" + finalDriverClass + "'" : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
     occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
     occurence_to: selectedDate?.dateTo ?? '2022-01-01',
@@ -1364,7 +1364,8 @@ export const filterStart = () => async (dispatch, getState) => {
         totalResponse,
         collectedResponse,
         plannedResponse,
-        containerMapResponse
+        containerMapResponse,
+        weightResponse,
       ] = await Promise.all([
         axios.get(`api/container/total_containers_count`, {
           params: {
@@ -1399,6 +1400,14 @@ export const filterStart = () => async (dispatch, getState) => {
             cid: authState?.AuthData?.user_id ?? undefined,
             bin_type: undefined
           }
+        }),
+        axios.get(`/api/container/total_weight_collected`, {
+          params: {
+            ...containerQuery,
+
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined
+          }
         })
       ]);
 
@@ -1426,7 +1435,8 @@ export const filterStart = () => async (dispatch, getState) => {
           collectedResponse: collectedResponse?.data && collectedResponse?.data.map(el => ({ LABEL: el?.LABEL, VALUE: el?.COLLECTED })),
           notCollectedResponse: collectedResponse?.data && collectedResponse?.data.map(el => ({ LABEL: el?.LABEL, VALUE: el?.NOT_COLLECTED })),
 
-          containerMapResponse: containerMapResponse?.data
+          containerMapResponse: containerMapResponse?.data,
+          weightResponse: weightResponse?.data
         })
       );
     }
