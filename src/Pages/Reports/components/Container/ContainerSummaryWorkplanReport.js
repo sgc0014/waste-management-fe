@@ -81,13 +81,13 @@ function SummaryWorkplanReport({
     //   sortKey: 'DRIVER_NAME'
     // },
     {
-      id: 'WORKPLAN_NAME',
+      id: 'WORK_PLAN_NAME',
       numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('WORKPLAN_NAME'),
       visible: true,
-      sortKey: 'WORKPLAN_NAME'
+      sortKey: 'WORK_PLAN_NAME'
     },
 
 
