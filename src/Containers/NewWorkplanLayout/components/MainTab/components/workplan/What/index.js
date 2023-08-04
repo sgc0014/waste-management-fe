@@ -263,16 +263,44 @@ function What({
                 onChange={handleChange}
                 whatSection={true}
               >
-                <StyledTab whatSection={true} label="Waste Category" />
-                <StyledTab whatSection={true} label={translate("Threshold")} />
+                <StyledTab
+                  whatSection={true}
+                  label={
+                    <Typography sx={{ textAlign: "center" }}>
+                      Waste <br /> Category
+                    </Typography>
+                  }
+                />
+                <StyledTab
+                  whatSection={true}
+                  label={
+                    <Typography sx={{ textAlign: "center" }}>
+                      Collection <br /> Reason
+                    </Typography>
+                  }
+                />
 
-                <StyledTab whatSection={true} label={translate("Logic")} />
-                <StyledTab whatSection={true} label={translate("Target")} />
+                <StyledTab
+                  whatSection={true}
+                  label={
+                    <Typography sx={{ textAlign: "center" }}>
+                      Collection <br /> Logic
+                    </Typography>
+                  }
+                />
+                <StyledTab
+                  whatSection={true}
+                  label={
+                    <Typography sx={{ textAlign: "center" }}>
+                      Collection <br /> Target
+                    </Typography>
+                  }
+                />
               </StyledTabs>
             )}
           </Box>
 
-          <Box pt={"18px"} height={"53vh"} overflow={"auto"}>
+          <Box height={"53vh"} overflow={"auto"}>
             <Box p={"0 20px"} height={"433px"}>
               {value === 0 ? (
                 <WasteCategory

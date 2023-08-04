@@ -37,7 +37,7 @@ const WasteCategory = ({ handleReset, setActiveTab }) => {
     (state) => state.workplanReducer
   );
   return (
-    <Box sx={{ overflowX: "hidden" }}>
+    <Box sx={{ overflowX: "hidden", height: "462px" }}>
       {mode === "list" ? (
         <WasteCategoryList setMode={setMode} setActiveTab={setActiveTab} />
       ) : (

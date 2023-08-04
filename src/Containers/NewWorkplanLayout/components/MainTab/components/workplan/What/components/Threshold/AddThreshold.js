@@ -30,7 +30,7 @@ import errorSvg from "../../../../../../../../../assets/images/error.svg";
 import CustomSlider from "./CustomSlider";
 import Rule from "./Rule";
 import { translate } from "@/helpers/common";
-import { BackButton, ContainedButton } from "@/Components/Buttons";
+import { BackButton, ContainedButton, FillButton } from "@/Components/Buttons";
 import { useDispatch, useSelector } from "react-redux";
 import {
   saveWorkplanRuleSave,
@@ -551,7 +551,7 @@ const ThresholdAdd = ({
                       flexDirection: "column",
                       alignItems: "flex-start",
                       gap: "1.3rem",
-                      height: "230px",
+                      maxHeight: "400px",
                       // width: "300px",
                       overflowY: "auto",
 
@@ -587,6 +587,8 @@ const ThresholdAdd = ({
                           }
                         />
                       ))}
+
+                      <FillButton>Apply</FillButton>
                       {/* <Box
                       display={"flex"}
                       gap={"10px"}
