@@ -175,6 +175,16 @@ const LayoutContainer = ({ children }) => {
 
 
 
+
+  useEffect(() => {
+    if (expand) {
+      dispatch(fetchGroupData())
+    }
+
+  }, [expand])
+
+
+
   const [editName, setEditName] = useState(false);
 
   return (

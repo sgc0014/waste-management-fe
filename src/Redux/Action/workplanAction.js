@@ -208,14 +208,16 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         .map((elem) => elem?.container_id)
         .reduce((f, s) => `${f}','${s}`);
 
-      const [containerSensorResponse] = await Promise.all([
-        axios.get(`/api/container/latest_container_details`, {
-          params: {
-            imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-          },
-        }),
-      ]);
-      containerSensorData = containerSensorResponse?.data ?? [];
+    
+      const [containerSensorResponse,] = await Promise.all([
+        axios.post(`/api/container/latest_container_details`, {
+          imei: finalContainer ? "'" + finalContainer + "'" : undefined
+        })
+
+      ])
+      containerSensorData = containerSensorResponse?.data ?? []
+
+
     }
 
     let city_list = [],
@@ -301,27 +303,43 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     dispatch(fetchDefaultFail());
   }
 };
-export const fetchGroupData = () => async (dispatch, getState) => {
-  try {
-    const [groupResponse] = await Promise.all([
-      axios3.get(`user/getContainerAndVehicleGroups/`),
-    ]);
 
-    let containerGroupOptions = [];
+export const fetchGroupData = () => async (dispatch, getState) => {
+
+
+
+  try {
+
+    const [groupResponse] = await Promise.all([
+
+      axios3.get(
+        `user/getContainerAndVehicleGroups/`
+      ),
+    ])
+
+
+
+
+    let containerGroupOptions = []
+      ;
+
     if (groupResponse?.data) {
       containerGroupOptions = groupResponse?.data?.container_groups.map(
         (elem) => ({ name: elem?.name, value: elem?.id })
       );
+
     }
+
 
     dispatch(
       fetchDefaultSuccess({
         containerGroupOptions,
         containergroupResponse: groupResponse?.data?.container_groups,
+
       })
     );
   } catch (error) {
-    console.log("error", error);
+    console.log('error', error);
     dispatch(fetchDefaultFail());
   }
 };

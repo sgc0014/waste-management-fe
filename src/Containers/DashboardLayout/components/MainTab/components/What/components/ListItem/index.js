@@ -37,12 +37,18 @@ export const AltListItem = ({ value, handleAddFilterType, selected }) => {
       borderBottom={'1px solid #E2E2E2'}
       flexDirection={localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? 'row-reverse' : 'row'}
     >
-      <Typography3>
+      <Typography3
+        sx={{
+          display: 'flex',
+          flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row',
+          gap: '9px'
+        }}
+      >
         {translate(value?.name)}
         {selected?.name === value?.name && (
           <DoneIcon
             fontSize='small'
-            style={{ color: '#41C76D', marginLeft: '9px' }}
+            style={{ color: '#41C76D', marginLeft: '' }}
           />
         )}
       </Typography3>
@@ -75,12 +81,17 @@ export const ListItem = ({ name, value, handleToggle, label }) => {
       borderBottom={'1px solid #E2E2E2'}
       flexDirection={localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? 'row-reverse' : 'row'}
     >
-      <Typography3>
+      <Typography3 sx={{
+        display: 'flex',
+        flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row',
+        gap: '9px'
+
+      }}>
         {translate(label)}
         {value && (
           <DoneIcon
             fontSize='small'
-            style={{ color: '#41C76D', marginLeft: '9px' }}
+            style={{ color: '#41C76D', marginLeft: '' }}
           />
         )}
       </Typography3>

@@ -139,6 +139,7 @@ export default function RoutesWrapper() {
 
   const language = localStorage.getItem("language") ?? "en";
 
+
   return (
     <div className="App" dir={language.includes("he") ? "rtl" : "ltl"}>
       <Routes>
