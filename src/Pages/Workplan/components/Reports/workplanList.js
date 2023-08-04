@@ -187,6 +187,7 @@ function WorkpanReportList({ setWorkplanMode }) {
   };
 
   const getActive = (item) => {
+    console.log("item", item)
     if (item?.IS_ACTIVE === "driver") {
       return item?.DRIVER && item?.DRIVER?.first_name
         ? `${item?.DRIVER?.first_name} ${item?.DRIVER?.last_name}`

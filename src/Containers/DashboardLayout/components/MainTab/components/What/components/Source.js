@@ -123,7 +123,7 @@ const SourceComponent = ({
         parentSelected={stateDashboardType === "input3"}
         activeTab={"input3"}
       />
-      {/* <CollapseList
+      <CollapseList
         selectedData={stateSelectedContainer}
         handleAddData={(data) => handleAddVechile(data, "container")}
         handleRemoveData={(data) => handleRemoveVechile(data, "container")}
@@ -132,14 +132,14 @@ const SourceComponent = ({
         title={"Containers"}
         handleSetTab={handleSetTab}
         data={containers}
-        handleAddParentData={() => { handleAddParentData('container') }}
-        parentSelected={stateDashboardType === 'container'}
-        activeTab={'container'}
-
-        handleSelectAll={() => handleSelectAll('container')}
-
-      /> */}
-      {/* <CollapseList
+        handleAddParentData={() => {
+          handleAddParentData("container");
+        }}
+        parentSelected={stateDashboardType === "container"}
+        activeTab={"container"}
+        handleSelectAll={() => handleSelectAll("container")}
+      />{" "}
+      <CollapseList
         selectedData={stateContainerGroup}
         handleAddData={(data) => handleAddVechile(data, "containerGroup")}
         handleRemoveData={(data) => handleRemoveVechile(data, "containerGroup")}
@@ -148,13 +148,13 @@ const SourceComponent = ({
         title={"Containers Group"}
         handleSetTab={handleSetTab}
         data={containerGroupOptions}
-        handleAddParentData={() => { handleAddParentData('containerGroup') }}
-        parentSelected={stateDashboardType === 'containerGroup'}
-        activeTab={'containerGroup'}
-
-
-      /> */}
-      {/* <CollapseList
+        handleAddParentData={() => {
+          handleAddParentData("containerGroup");
+        }}
+        parentSelected={stateDashboardType === "containerGroup"}
+        activeTab={"containerGroup"}
+      />{" "}
+      <CollapseList
         selectedData={selectedVechile}
         handleAddData={handleAddVechile}
         handleRemoveData={handleRemoveVechile}
@@ -182,7 +182,6 @@ const SourceComponent = ({
         parentSelected={false}
         activeTab={"cleaners"}
       />
- */}
       <ResetButton handleReset={handleReset} />
     </Box>
   );

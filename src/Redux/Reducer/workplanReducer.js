@@ -123,7 +123,7 @@ const initialState = {
   selectedWorkplan: null,
   name: "Workplan 0",
   type: "container",
-  typeOptions: ["container", "truck","containerGroup"],
+  typeOptions: ["container", "truck", 'containerGroup'],
   lifts_quote: 0,
   bins_quote: 0,
   disposal_city: [],

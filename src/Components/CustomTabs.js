@@ -7,11 +7,13 @@ export const StyledTabs = styled((props) => (
     TabIndicatorProps={{ children: <span className="MuiTabs-indicatorSpan" /> }}
   />
 ))
-  (({ theme, whatSection }) => ({
+  (({ theme, whatSection, whomSection, customWidth = false }) => ({
     background: '#EBEBEB',
     borderRadius: '29px',
     padding: '4px 6px',
-    width: whatSection ? '100%' : '708px',
+    display: 'flex',
+
+    width: customWidth ? customWidth : whomSection ? '390px' : whatSection ? '100%' : '708px',
     margin: '0 auto',
     '& .MuiTabs-indicator': {
       display: 'flex',
@@ -23,7 +25,7 @@ export const StyledTabs = styled((props) => (
       maxWidth: 0,
       width: '100%',
     },
-    
+    alignItems: 'center',
     flexDirection: localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'
   }));
 

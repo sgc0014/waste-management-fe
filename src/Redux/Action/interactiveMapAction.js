@@ -238,7 +238,7 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
             page: 1,
             offset: 9999999,
             cid: authState?.AuthData?.user_id ?? undefined,
-            city_list: "'" + cityData?.CITY + "'",
+            city_list: cityData?.CITY ? "'" + cityData?.CITY + "'" : "all",
           },
         }
       );
@@ -307,6 +307,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         axios3.get(`user/user_live_data/`),
         axios3.get(`container/allContainerTypeLimitedDashboard/`),
         axios3.get(`user/getContainerAndVehicleGroups/`),
+      
       ]);
     try {
       serialResponse = await axios.get(`api/input3/serial_list`);
@@ -322,6 +323,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       containerWeightOptions = [],
       containerTypeOptions = [],
       containerTypeData = [],
+     
       containerGroupOptions = [],
       vehicleGroupOptions = [];
 
@@ -444,18 +446,21 @@ export const onFetchContainerStartInteractive =
               ? containers?.map((elem) => elem).reduce((f, s) => `${f}','${s}`)
               : undefined;
 
-
           const finalCity = !!selectedCity.length
             ? selectedCity.reduce((f, s) => `${f}','${s}`)
             : undefined;
 
-          console.log('final city', finalCity);
+          console.log("final city", finalCity);
           // console.log('searchType', searchType, searchType === 'All' || !pageData, pageData, finalContainerIds, containers)
 
           const { data } = await axios1.post(
             `/api/container/list_all_containers`,
             {
-              city_list: finalCity ? "'" + finalCity + "'" : undefined,
+              city_list: finalCity
+                ? finalCity === null
+                  ? "all"
+                  : "'" + finalCity + "'"
+                : "all",
               container_offline: selectedStatusOptions.includes("Offline")
                 ? "1"
                 : undefined,
@@ -553,8 +558,8 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
 
   let queryParams = {
     id: favorite ? favorite?.id : undefined,
-    selectedZone: !!selectedZone.length ? selectedZone.join(":") : undefined,
-    selectedCity: !!selectedCity.length ? selectedCity.join(":") : undefined,
+    selectedZone: !!selectedZone.length ? selectedZone.join(":") : "all",
+    selectedCity: !!selectedCity.length ? selectedCity.join(":") : "all",
     selectSerial: !!selectSerial.length ? selectSerial.join(":") : undefined,
     selectedVechile: !!selectedVechile.length
       ? selectedVechile.join(":")
@@ -664,10 +669,10 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     : undefined;
   const params = {
     bin_type: !noQuery ? "Waste_Bin_Lift" : undefined,
-    zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-    city_list: finalCity ? "'" + finalCity + "'" : undefined,
+    zone_list: finalZone ? "'" + finalZone + "'" : "all",
+    city_list: finalCity ? "'" + finalCity + "'" : "all",
     serial: finalSerial ? "'" + finalSerial + "'" : undefined,
-    plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
+    plate_id_list: finalVechile ? "'" + finalVechile + "'" : "all",
     occurence_from: selectedDate?.dateFrom ?? "2022-01-01",
     occurence_to: selectedDate?.dateTo ?? "2022-01-01",
     blue_count: selectBinColorOptions?.includes("color_blue") ? 1 : undefined,
@@ -935,10 +940,10 @@ export const containerFilterQueryParams = (
 
   const params = {
     bin_type: !noQuery ? "Waste_Bin_Lift" : undefined,
-    zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-    city_list: finalCity ? "'" + finalCity + "'" : undefined,
+    zone_list: finalZone ? "'" + finalZone + "'" : "all",
+    city_list: finalCity ? "'" + finalCity + "'" : "all",
     imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-    plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
+    plate_id_list: finalVechile ? "'" + finalVechile + "'" : "all",
     occurence_from: selectedDate?.dateFrom ?? "2022-01-01",
     occurence_to: selectedDate?.dateTo ?? "2022-01-01",
     total_volume: finalVolume ? "'" + finalVolume + "'" : undefined,

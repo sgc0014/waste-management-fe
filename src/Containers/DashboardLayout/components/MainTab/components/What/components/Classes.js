@@ -13,6 +13,7 @@ import {
   setFilterControl,
   setAllFilter,
 } from "../../../../../../../Redux/Action/filterAction";
+import { useLocation } from "react-router-dom";
 
 const Typography3 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -32,14 +33,29 @@ const ClassesComponent = ({
 }) => {
   const filterState = useSelector((state) => state.filterReducer);
   const {
-    filterControl: { binPosition, binSize, binColor, binCapacity },
+    filterControl: {
+      binPosition,
+      binSize,
+      binColor,
+      binCapacity,
+      fullness,
+      status,
+      size,
+      type,
+    },
     measureOptions,
+    interactiveClassOptions,
     containerMeasureOptions,
     capacityOptions,
     binColorOptions,
     binSizeOptions,
     binPositionOptions,
     liftStatusOptions,
+    fullnessOptions,
+    statusOptions,
+    typeOptions,
+    sizeOptions,
+
     liftTypeOptions,
     containerWeightOptions,
     containerCapacityOptions,
@@ -51,16 +67,26 @@ const ClassesComponent = ({
     containerStatus,
     containerCollectedOptions,
     serialsList,
+    containerFullness,
+    containerFullnessOptions
   } = filterState;
 
+  const location = useLocation();
   console.log("SERIALS==========>", serialsList, liftTypeOptions);
   console.log("listoptions=======>", liftStatusOptions);
 
   const dispatch = useDispatch();
-  const checkifAlreadyExists = (value) =>
-    stateDashboardType === "truck"
+  const checkifAlreadyExists = (value) => {
+    console.log(
+      "tempcheck",
+      value,
+      stateSelectedMeasure,
+      stateSelectedContainerMeasures
+    );
+    return stateDashboardType === "truck"
       ? stateSelectedMeasure.includes(value)
       : stateSelectedContainerMeasures.includes(value);
+  };
 
   const [enableTab, setEnableTab] = useState(null);
   console.log("enableTab", enableTab);
@@ -105,12 +131,13 @@ const ClassesComponent = ({
     stateDashboardType === "truck"
       ? setSelectedMeasure([...stateSelectedMeasure, option?.value])
       : setStateSelectedContainerMeasures([
-          ...stateSelectedContainerMeasures,
-          option?.value,
-        ]);
+        ...stateSelectedContainerMeasures,
+        option?.value,
+      ]);
   };
 
   const handleRemoveParentData = (option) => {
+    console.log("optionss=>", option);
     dispatch(
       setFilterControl({
         [option?.filterName]: false,
@@ -118,15 +145,16 @@ const ClassesComponent = ({
     );
     stateDashboardType === "truck"
       ? setSelectedMeasure(
-          stateSelectedMeasure?.filter((value) => value !== option?.value)
-        )
+        stateSelectedMeasure?.filter((value) => value !== option?.value)
+      )
       : setStateSelectedContainerMeasures(
-          stateSelectedContainerMeasures?.filter(
-            (value) => value !== option?.value
-          )
-        );
+        stateSelectedContainerMeasures?.filter(
+          (value) => value !== option?.value
+        )
+      );
   };
 
+  console.log("MEASURE OPTIONS", measureOptions);
   const newOptions = measureOptions?.map((el) => {
     if (el?.name?.toLowerCase().includes("capacity")) {
       return {
@@ -168,24 +196,17 @@ const ClassesComponent = ({
   });
 
   const newOptions1 = containerMeasureOptions?.map((el) => {
-    if (el?.name?.toLowerCase().includes("capacity")) {
+
+    if (el?.name?.toLowerCase().includes("fullness")) {
       return {
         ...el,
-        options: containerCapacityOptions,
-        filterName: "containerCapacity",
-        filterValue: containerCapacity,
-        showOnlyName: "selectedContainerCapacityOptions",
+        options: containerFullnessOptions,
+        filterName: "containerFullness",
+        filterValue: containerFullness,
+        showOnlyName: "selectedContainerFullnessOptions",
       };
     }
-    if (el?.name?.toLowerCase().includes("weight")) {
-      return {
-        ...el,
-        options: containerWeightOptions,
-        filterName: "containerWeight",
-        filterValue: containerWeight,
-        showOnlyName: "selectContainerWeightOptions",
-      };
-    }
+
     if (el?.name?.toLowerCase().includes("type")) {
       return {
         ...el,
@@ -195,19 +216,49 @@ const ClassesComponent = ({
         showOnlyName: "selectContainerTypeOptions",
       };
     }
-    if (el?.name?.toLowerCase().includes("status")) {
+
+    return el;
+  });
+
+  const newOptions2 = interactiveClassOptions?.map((el) => {
+    if (el?.name.toLowerCase().includes("fullness")) {
       return {
         ...el,
-        options: containerStatusOptions,
-        filterName: "containerStatus",
-        filterValue: containerStatus,
-        showOnlyName: "selectContainerStatusOptions",
-        singleSelect: true,
+        options: fullnessOptions,
+        filterName: "Fullness",
+        filterValue: fullness,
+        showOnlyName: "selectFullnessOptions",
+      };
+    }
+    if (el?.name.toLowerCase().includes("status")) {
+      return {
+        ...el,
+        options: statusOptions,
+        filterName: "Status",
+        filterValue: status,
+        showOnlyName: "selectStatusOptions",
+      };
+    }
+    if (el?.name.toLowerCase().includes("size")) {
+      return {
+        ...el,
+        options: sizeOptions,
+        filterName: "Size",
+        filterValue: size,
+        showOnlyName: "selectSizeOptions",
+      };
+    }
+    if (el?.name.toLowerCase().includes("type")) {
+      return {
+        ...el,
+        options: typeOptions,
+        filterName: "Type",
+        filterValue: type,
+        showOnlyName: "selectTypeOptions",
       };
     }
     return el;
   });
-
   const handleReset = () => {
     let finalFilterControl = {};
     let filterFinalControl = {};
@@ -289,8 +340,8 @@ const ClassesComponent = ({
             handleSetTab={handleSetTab}
             data={liftStatusOptions}
             activeTab={"Lift Status"}
-            handleAddParentData={() => {}}
-            handleRemoveParentData={() => {}}
+            handleAddParentData={() => { }}
+            handleRemoveParentData={() => { }}
             parentSelected={true}
             showSelected={true}
             disableMainTab={true}
@@ -310,8 +361,8 @@ const ClassesComponent = ({
             handleSetTab={handleSetTab}
             data={liftTypeOptions}
             activeTab={"Lift Type"}
-            handleAddParentData={() => {}}
-            handleRemoveParentData={() => {}}
+            handleAddParentData={() => { }}
+            handleRemoveParentData={() => { }}
             parentSelected={true}
             showSelected={true}
             disableMainTab={true}
@@ -363,8 +414,8 @@ const ClassesComponent = ({
             handleSetTab={handleSetTab}
             data={containerCollectedOptions}
             activeTab={"Lift Status"}
-            handleAddParentData={() => {}}
-            handleRemoveParentData={() => {}}
+            handleAddParentData={() => { }}
+            handleRemoveParentData={() => { }}
             parentSelected={true}
             showSelected={true}
             disableMainTab={true}
@@ -384,8 +435,8 @@ const ClassesComponent = ({
             handleSetTab={handleSetTab}
             data={liftTypeOptions}
             activeTab={"Lift Type"}
-            handleAddParentData={() => {}}
-            handleRemoveParentData={() => {}}
+            handleAddParentData={() => { }}
+            handleRemoveParentData={() => { }}
             parentSelected={true}
             showSelected={true}
             disableMainTab={true}
@@ -394,9 +445,7 @@ const ClassesComponent = ({
           <CollapseList
             displaySelectedValue
             selectedData={filterState["selectSerial"]}
-            handleAddData={(data) =>
-              handleAddVechile(data, "selectSerial")
-            }
+            handleAddData={(data) => handleAddVechile(data, "selectSerial")}
             handleRemoveData={(data) =>
               handleRemoveVechile(data, "selectSerial")
             }
@@ -406,8 +455,8 @@ const ClassesComponent = ({
             handleSetTab={handleSetTab}
             data={serialsList}
             activeTab={"Serial"}
-            handleAddParentData={() => {}}
-            handleRemoveParentData={() => {}}
+            handleAddParentData={() => { }}
+            handleRemoveParentData={() => { }}
             parentSelected={true}
             showSelected={true}
             disableMainTab={true}
@@ -416,6 +465,7 @@ const ClassesComponent = ({
         </Box>
       ) : (
         <Box display={"flex"} flexDirection={"column"}>
+
           {newOptions1.map((option, index) => (
             <CollapseList
               key={index}

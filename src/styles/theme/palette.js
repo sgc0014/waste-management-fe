@@ -12,7 +12,6 @@ const palette = {
   },
   success: {
     main: "#41C76D",
-    
   },
   error: {
     main: "#EF0C1A",
@@ -20,6 +19,8 @@ const palette = {
   purple: primary,
   grey: {
     main: "#D6D6D6",
+    light: "#363636",
+    dark: "#7E8299",
   },
   grey1: {
     main: "#717171",
@@ -51,19 +52,38 @@ const palette = {
   grey10: {
     main: "#E9E9E9",
   },
+  grey11: {
+    main: "#CECCDB",
+  },
+  grey12: {
+    main: "#363636",
+  },
 
   violet: {
     main: "#7239EA",
     light: "#F9F4FF",
   },
+  violet1: {
+    main: "#9B35CB",
+  },
   blue: {
     main: "#009EF7",
     light: "#F1FAFF",
+    dark:"#3292EB"
+  },
+  blue1: {
+    main: "#19AEFF",
   },
 
-  fade:{
-    main:'#7E8299',
-    light:'#F1F1F1'
+  fade: {
+    main: "#7E8299",
+    light: "#F1F1F1",
+  },
+  yellow: {
+    main: "#FFBC51",
+  },
+  black1:{
+    light:'#181C32'
   }
 };
 

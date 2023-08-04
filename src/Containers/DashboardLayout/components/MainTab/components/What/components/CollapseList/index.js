@@ -161,6 +161,8 @@ const CollapseList = ({
             overflow={"auto"}
             key={filtered.length}
             maxHeight={"270px"}
+            pr={'15px'}
+
           >
             {console.log("filtered===>", filtered, selectedData)}
             {filtered.map((vechile) => {
@@ -182,7 +184,7 @@ const CollapseList = ({
                   justifyContent={"space-between"}
                   p={"16px 0"}
                   borderBottom={"1px solid #E2E2E2"}
-                  flexDirection={localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'}
+                  flexDirection={localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? 'row-reverse' : 'row'}
                 >
                   <Typography3 active={selected}>
                     {vechile?.name ?? vechile?.value ?? vechile}
@@ -267,7 +269,7 @@ const CollapseList = ({
             justifyContent={"space-between"}
             p={"16px 0"}
             borderBottom={"1px solid #E2E2E2"}
-            flexDirection={localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'}
+            flexDirection={localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? 'row-reverse' : 'row'}
           >
             <Button
               onClick={() => {

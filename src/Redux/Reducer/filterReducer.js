@@ -69,9 +69,9 @@ const initialState = {
   ],
   containerFilterBy: [
     { name: ('City'), value: 'city' },
-    { name: ('Vehicle'), value: 'plate' },
-    { name: ('Collected'), value: 'collected' },
-    { name: ('Not Collected'), value: 'not_collected' },
+    { name: ('Vehicle'), value: 'SENSOR_OR_WORK_PLAN_LICENCE_PLATE' },
+    { name: ('Driver'), value: 'SENSOR_OR_WORK_PLAN_DRIVER_NAME' },
+
 
   ],
   input3FilterBy: [
@@ -80,8 +80,8 @@ const initialState = {
 
 
   ],
-  group_by: { name: 'Vehicle', value: 'plate' }
-  ,
+  group_by: { name: 'City', value: 'city' },
+
 
   liftData: [],
   binData: [
@@ -108,22 +108,17 @@ const initialState = {
   ],
   containerMeasureOptions: [
 
+
     {
-      name: 'Capacity',
-      value: 'containerCapacity'
+      name: 'Fullness',
+      value: 'containerFullness'
     },
-    {
-      name: 'Weight',
-      value: 'containerWeight'
-    },
+
     {
       name: 'Type',
       value: 'containerType'
     },
-    {
-      name: 'Status',
-      value: 'containerStatus'
-    }
+
   ],
 
   positionData: [
@@ -136,10 +131,10 @@ const initialState = {
   sizeData: [],
 
   selectedMeasures: [
-    'Home_Waste_Bin_Position',
-    'Home_Waste_Bin_Capacity',
-    'Home_Waste_Bin_Color',
-    'Home_Waste_Bin_Size'
+    // 'Home_Waste_Bin_Position',
+    // 'Home_Waste_Bin_Capacity',
+    // 'Home_Waste_Bin_Color',
+    // 'Home_Waste_Bin_Size'
   ],
   selectedContainerMeasures: [
     'containerCapacity',
@@ -156,6 +151,9 @@ const initialState = {
   selectedMapZone: [],
   selectedMapVechile: [],
   selectedMapLocation: [],
+  selectedSite: [],
+  selectedType: [],
+  containerSiteOptions: [],
   selectedRange: {
     name: 'Last Year'
   },
@@ -179,6 +177,10 @@ const initialState = {
   selectContainerWeightOptions: [],
   selectContainerTypeOptions: [],
   selectContainerStatusOptions: [],
+  vehicleOptions: [],
+  driverOptions: [],
+  selectedVehicleClass: [],
+  selectedDriverClass: [],
   capacityOptions: [
     {
       name: 'capacity_0',
@@ -309,6 +311,7 @@ const initialState = {
     average: true,
     totalVechile: true,
     vechilePerformance: true,
+    driverPerformance: true,
     totalSerial: true,
   },
   favorite: null,
@@ -333,6 +336,7 @@ const initialState = {
   containerStatus: true,
   containerType: true,
   selectedContainerCapacityOptions: [],
+  selectedContainerFullnessOptions: [],
   selectBinWeightOptions: [],
   selectPickup: [],
   pickupReasonChart: true,
@@ -373,6 +377,22 @@ const initialState = {
       value: 'capacity_full'
     }
   ],
+  containerFullnessOptions: [
+    {
+      name: 'EMPTY',
+      value: 'EMPTY'
+    },
+    {
+      name: 'PARTIAL',
+      value: 'PARTIAL'
+    },
+    {
+      name: 'FULL',
+      value: 'FULL'
+    },
+
+  ],
+  containerFullness: [],
   containerWeightOptions: [
 
     {
@@ -421,7 +441,12 @@ const initialState = {
   statusResponse: [],
   capacityResponse: [],
   pickupReason: [],
+  collectedResponse: [],
+  notCollectedResponse: [],
+  plannedResponse: [],
+  unPlannedResponse: [],
   containerMapResponse: [],
+  weightResponse: [],
   containerWeightResponse: [],
   containerReport: {
     detailed: {

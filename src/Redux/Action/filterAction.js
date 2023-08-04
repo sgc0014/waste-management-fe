@@ -1,4 +1,4 @@
-import _, { uniqBy } from "lodash";
+import _, { uniqBy } from 'lodash';
 
 import {
   FAVORITE_DASHBOARD_DELETE_FAIL,
@@ -40,28 +40,28 @@ import {
   SET_ALL_FILTER,
   SET_FILTER,
   SET_FILTER_CONTROL,
-  SET_FILTER_TAB_VALUE,
-} from "./types";
+  SET_FILTER_TAB_VALUE
+} from './types';
 
-import moment from "moment";
-import axios from "../../axiosConfig1";
-import axios3 from "../../axiosConfig3";
-import { logout } from "./authAction";
+import moment from 'moment';
+import axios from '../../axiosConfig1';
+import axios3 from '../../axiosConfig3';
+import { logout } from './authAction';
 
 const getDataFromQuery = (favValue, name, multiple = true, boolean = false) => {
   const getValueFromQueryString = (value) => {
     const urlParams = new URLSearchParams(favValue);
     const myParam = urlParams.get(value);
 
-    return myParam ?? "";
+    return myParam ?? '';
   };
   const data = getValueFromQueryString(name);
   if (data || boolean) {
     if (multiple) {
-      return data.split(":");
+      return data.split(':');
     }
     if (boolean) {
-      return data === "false" ? false : true;
+      return data === 'false' ? false : true;
     }
 
     return data;
@@ -90,7 +90,7 @@ export const onClickChart =
                     name: name,
                     value: getDataFromQuery(filterState?.favorite?.value, name)
                       ? getDataFromQuery(filterState?.favorite?.value, name)
-                      : [],
+                      : []
                   })
                 );
               } else {
@@ -111,7 +111,7 @@ export const setFilter = (data) => {
   return (dispatch, getState) => {
     dispatch({
       type: SET_FILTER,
-      payload: data,
+      payload: data
     });
     const authState = getState().authReducer;
     const filterState = getState().filterReducer;
@@ -124,7 +124,7 @@ export const setAllFilter = (data) => {
   return (dispatch, getState) => {
     dispatch({
       type: SET_ALL_FILTER,
-      payload: data,
+      payload: data
     });
     const authState = getState().authReducer;
     const filterState = getState().filterReducer;
@@ -137,7 +137,7 @@ export const setFilterControl = (data) => {
   return (dispatch, getState) => {
     dispatch({
       type: SET_FILTER_CONTROL,
-      payload: data,
+      payload: data
     });
     const authState = getState().authReducer;
     const filterState = getState().filterReducer;
@@ -147,15 +147,15 @@ export const setFilterControl = (data) => {
 };
 export const reset = () => ({
   type: RESET_FILTER,
-  payload: {},
+  payload: {}
 });
 export const removeFilterData = () => ({
   type: REMOVE_FILTER_DATA,
-  payload: {},
+  payload: {}
 });
 export const resetFilterAndFilter = (router) => async (dispatch, getState) => {
   dispatch(reset());
-  if (router && router.pathname.includes("reports")) {
+  if (router && router.pathname.includes('reports')) {
     dispatch(filterReport());
   } else {
     dispatch(filterStart());
@@ -168,63 +168,61 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
   try {
     dispatch(fetchMarkerStart());
     const queryParams = filterQueryParams(authState, filterState);
-    if (filterState.dashboardType === "truck") {
+    if (filterState.dashboardType === 'truck') {
       const { data } = await axios.get(`api/map_list`, {
         params: {
           ...queryParams,
           page: 1,
           offset: 9999999,
           cid: authState?.AuthData?.user_id ?? undefined,
-          city_list: cityData?.CITY,
-        },
+          city_list: cityData?.CITY
+        }
       });
 
       const uniqData = uniqBy(
         data
           .filter(
             (el) =>
-              el?.GPSLAT !== 0 && el?.GPSLAT !== "0" && el?.GPSLAT !== null
+              el?.GPSLAT !== 0 && el?.GPSLAT !== '0' && el?.GPSLAT !== null
           )
           .map((el) => {
             return { ...el, lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) };
           }),
-        "EVENT_ID"
+        'EVENT_ID'
       );
       if (cb) {
         cb(uniqData, cityData);
       }
 
       dispatch(fetchMarkerSuccess(uniqData));
-    }
-    else if (filterState.dashboardType === 'input3') {
+    } else if (filterState.dashboardType === 'input3') {
       const { data } = await axios.get(`api/input3/map_list_input3`, {
         params: {
           ...queryParams,
           page: 1,
           offset: 9999999,
           cid: authState?.AuthData?.user_id ?? undefined,
-          city_list: cityData?.CITY,
-        },
+          city_list: cityData?.CITY
+        }
       });
 
       const uniqData = uniqBy(
         data
           .filter(
             (el) =>
-              el?.GPSLAT !== 0 && el?.GPSLAT !== "0" && el?.GPSLAT !== null
+              el?.GPSLAT !== 0 && el?.GPSLAT !== '0' && el?.GPSLAT !== null
           )
           .map((el) => {
             return { ...el, lat: Number(el?.GPSLAT), lng: Number(el?.GPSLNG) };
           }),
-        "EVENT_ID"
+        'EVENT_ID'
       );
       if (cb) {
         cb(uniqData, cityData);
       }
 
       dispatch(fetchMarkerSuccess(uniqData));
-    }
-    else {
+    } else {
       const { data } = await axios.get(
         `api/container/container_over_partition`,
         {
@@ -233,8 +231,8 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
             page: 1,
             offset: 9999999,
             cid: authState?.AuthData?.user_id ?? undefined,
-            city_list: "'" + cityData?.CITY + "'",
-          },
+            city_list: cityData?.CITY ? "'" + cityData?.CITY + "'" : 'all'
+          }
         }
       );
 
@@ -243,17 +241,17 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
           .filter(
             (el) =>
               el?.CONTAINER_LAT !== 0 &&
-              el?.CONTAINER_LAT !== "0" &&
+              el?.CONTAINER_LAT !== '0' &&
               el?.CONTAINER_LAT !== null
           )
           .map((el) => {
             return {
               ...el,
               lat: Number(el?.CONTAINER_LAT),
-              lng: Number(el?.CONTAINER_LNG),
+              lng: Number(el?.CONTAINER_LNG)
             };
           }),
-        "ID"
+        'ID'
       );
       if (cb) {
         cb(uniqData, cityData);
@@ -266,27 +264,27 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
   }
 };
 export const fetchMarkerStart = (data) => ({
-  type: FETCH_MARKER_START,
+  type: FETCH_MARKER_START
 });
 export const fetchMarkerFail = (data) => ({
   type: FETCH_MARKER_FAIL,
-  payload: data,
+  payload: data
 });
 export const fetchMarkerSuccess = (data) => ({
   type: FETCH_MARKER,
-  payload: data,
+  payload: data
 });
 export const fetchMapCluster = (data) => ({
   type: FETCH_MARKER_CLUSTER,
-  payload: data,
+  payload: data
 });
 export const fetchZone = (data) => ({
   type: FETCH_ZONE_POLYGON,
-  payload: data,
+  payload: data
 });
 export const fetchCity = (data) => ({
   type: FETCH_CITY_POLYGON,
-  payload: data,
+  payload: data
 });
 export const fetchDefaultData = () => async (dispatch, getState) => {
   const authState = getState().authReducer;
@@ -298,41 +296,51 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     // );
     let serialResponse = null;
     let vehicleResponse = null;
-    const userDetails = authState?.AuthData?.userDetails
+    const userDetails = authState?.AuthData?.userDetails;
 
-    const [userFilterData, containerTypeResponse, groupResponse] =
+    const [userFilterData, containerTypeResponse, groupResponse, siteResponse] =
       await Promise.all([
         axios3.get(`user/user_live_data/`),
         axios3.get(`container/allContainerTypeLimitedDashboard/`),
         axios3.get(`user/getContainerAndVehicleGroups/`),
-
+        axios3.get(`container/allSiteId/`)
       ]);
     try {
       serialResponse = await axios.get(`api/input3/serial_list`, {
         params: {
-          customer_id: userDetails?.customer_id ? userDetails?.customer_id : undefined,
-          created_by_id: userDetails?.created_by_id ? userDetails?.created_by_id : undefined,
-
-
+          customer_id: userDetails?.customer_id
+            ? userDetails?.customer_id
+            : undefined,
+          created_by_id: userDetails?.created_by_id
+            ? userDetails?.created_by_id
+            : undefined
         }
       });
-
     } catch (error) {
-      console.log("error", error)
+      console.log('error', error);
     }
     try {
       vehicleResponse = await axios.get(`api/input3/vehicle_list`, {
         params: {
-          customer_id: userDetails?.customer_id ? userDetails?.customer_id : undefined,
-          created_by_id: userDetails?.created_by_id ? userDetails?.created_by_id : undefined,
-
+          customer_id: userDetails?.customer_id
+            ? userDetails?.customer_id
+            : undefined,
+          created_by_id: userDetails?.created_by_id
+            ? userDetails?.created_by_id
+            : undefined
         }
       });
-
     } catch (error) {
-      console.log("error", error)
+      console.log('error', error);
     }
-    console.log("groupResponse", groupResponse);
+    let driverData = [];
+    try {
+      const { data } = await axios3.get(`fleet/driversNameListing/`);
+      driverData = data?.results;
+    } catch (error) {
+      console.log('error', error);
+    }
+    console.log('groupResponse', groupResponse);
     let city_list = [],
       zone_list = [],
       vechiles = [],
@@ -343,7 +351,23 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       containerTypeOptions = [],
       containerTypeData = [],
       containerGroupOptions = [],
-      vehicleGroupOptions = [];
+      vehicleGroupOptions = [],
+      containerSiteOptions = [];
+
+    if (
+      vehicleResponse &&
+      vehicleResponse?.data &&
+      vehicleResponse?.data.length
+    ) {
+      inputVechiles = vehicleResponse?.data.map((elem) => elem?.PLATE_ID);
+    }
+
+    if (vehicleResponse && vehicleResponse?.data && vehicleResponse?.data.length) {
+      inputVechiles = vehicleResponse?.data.map(
+        (elem) => elem?.PLATE_ID
+
+      )
+    }
 
     if (vehicleResponse && vehicleResponse?.data && vehicleResponse?.data.length) {
       inputVechiles = vehicleResponse?.data.map(
@@ -353,12 +377,19 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     }
 
     let tempSerials = [];
-    if (serialResponse && serialResponse?.data && serialResponse?.data?.length) {
+    if (
+      serialResponse &&
+      serialResponse?.data &&
+      serialResponse?.data?.length
+    ) {
       tempSerials = serialResponse?.data.map((el) => {
-        return el.SERIAL
+        return el.SERIAL;
       });
     }
 
+    if (siteResponse?.data) {
+      containerSiteOptions = siteResponse?.data?.results?.map((el) => el?.id);
+    }
     if (containerTypeResponse?.data?.results) {
       containerTypeOptions = containerTypeResponse?.data?.results.map(
         (elem) => ({ name: elem?.name, value: elem?.name })
@@ -366,7 +397,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       containerWeightOptions = containerTypeResponse?.data?.results.map(
         (elem) => ({
           name: `${elem?.container_weight}`,
-          value: `${elem?.container_weight}`,
+          value: `${elem?.container_weight}`
         })
       );
       containerTypeData = containerTypeResponse?.data;
@@ -377,7 +408,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       );
       vehicleGroupOptions = groupResponse?.data?.vehicle_groups.map((elem) => ({
         name: elem?.vehicle_group_name,
-        value: elem?.vehicle_group_name,
+        value: elem?.vehicle_group_name
       }));
     }
 
@@ -390,7 +421,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     if (userFilterData?.data?.liscense_plate) {
       vechiles = userFilterData?.data?.liscense_plate;
       if (inputVechiles && !!inputVechiles.length) {
-        vechiles = vechiles.filter(el => !inputVechiles.includes(el))
+        vechiles = vechiles.filter((el) => !inputVechiles.includes(el));
       }
     }
 
@@ -431,15 +462,23 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         containerTypeData,
         containerGroupOptions,
         vehicleGroupOptions,
+        containerSiteOptions,
         containergroupResponse: groupResponse?.data?.container_groups,
         vehiclegroupResponse: groupResponse?.data?.vehicle_groups,
         serialsList: tempSerials,
-        inputVechiles: inputVechiles
-
+        inputVechiles: inputVechiles,
+        driverOptions:
+          driverData &&
+          driverData.map((el) => ({
+            ...el,
+            name: el?.first_name + ' ' + el?.last_name,
+            value: el?.first_name + ' ' + el?.last_name
+          })),
+        vehicleOptions: vechiles.map((el) => ({ ...el, name: el, value: el }))
       })
     );
   } catch (error) {
-    console.log("error==>", error);
+    console.log('error==>', error);
     dispatch(fetchDefaultFail());
     dispatch(logout());
   }
@@ -475,7 +514,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
       average,
       totalVechile,
       vechilePerformance,
-      totalSerial,
+      totalSerial
     },
     favorite,
     isFlexible,
@@ -489,20 +528,20 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
 
   let queryParams = {
     id: favorite ? favorite?.id : undefined,
-    selectedZone: !!selectedZone.length ? selectedZone.join(":") : undefined,
-    selectedCity: !!selectedCity.length ? selectedCity.join(":") : undefined,
-    selectSerial: !!selectSerial.length ? selectSerial.join(":") : undefined,
+    selectedZone: !!selectedZone.length ? selectedZone.join(':') : 'all',
+    selectedCity: !!selectedCity.length ? selectedCity.join(':') : 'all',
+    selectSerial: !!selectSerial.length ? selectSerial.join(':') : undefined,
     selectedVechile: !!selectedVechile.length
-      ? selectedVechile.join(":")
-      : undefined,
+      ? selectedVechile.join(':')
+      : 'all',
     selectBinPositionOptions: !!selectBinPositionOptions.length
-      ? selectBinPositionOptions.join(":")
+      ? selectBinPositionOptions.join(':')
       : undefined,
     selectBinColorOptions: !!selectBinColorOptions.length
-      ? selectBinColorOptions.join(":")
+      ? selectBinColorOptions.join(':')
       : undefined,
     selectedCapacityOptions: !!selectedCapacityOptions.length
-      ? selectedCapacityOptions.join(":")
+      ? selectedCapacityOptions.join(':')
       : undefined,
     dateFrom: selectedDate?.dateFrom ?? undefined,
     dateTo: selectedDate?.dateTo ?? undefined,
@@ -512,7 +551,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     groupByName: group_by?.name ?? undefined,
     groupByValue: group_by?.value ?? undefined,
     selectedMeasures: !!selectedMeasures.length
-      ? selectedMeasures.join(":")
+      ? selectedMeasures.join(':')
       : undefined,
     totalLifts,
     totalSerial,
@@ -527,41 +566,39 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     isFlexible: isFlexible,
     isDynamicDate,
     selectLiftStatusOptions: !!selectLiftStatusOptions.length
-      ? selectLiftStatusOptions.join(":")
+      ? selectLiftStatusOptions.join(':')
       : undefined,
     selectLiftTypeOptions: !!selectLiftTypeOptions.length
-      ? selectLiftTypeOptions.join(":")
+      ? selectLiftTypeOptions.join(':')
       : undefined,
 
     defaultDateTo,
     defaultDateFrom,
-    dashboardType: dashboardType ? dashboardType : "truck",
+    dashboardType: dashboardType ? dashboardType : 'truck'
   };
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)
-    .map((key) => key + "=" + queryParams[key])
-    .join("&");
+    .map((key) => key + '=' + queryParams[key])
+    .join('&');
   let currentURL =
     window &&
     window.location.protocol +
-    "//" +
+    '//' +
     window.location.host +
     window.location.pathname +
     `?${queryString}`;
   if (!noQuery) {
     //update query
-    window.history.pushState({ path: currentURL }, "", currentURL);
+    window.history.pushState({ path: currentURL }, '', currentURL);
   }
 
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
     : undefined;
-  console.log("selectSerial===>", selectSerial)
+  console.log('selectSerial===>', selectSerial);
   const finalCity = !!selectedCity.length
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
-    : !!destinations.length
-      ? destinations.reduce((f, s) => `${f}','${s}`)
-      : undefined;
+    : `'all'`;
   const finalSerial = !!selectSerial.length
     ? selectSerial.reduce((f, s) => `${f}','${s}`)
     : !!serialsList.length
@@ -569,16 +606,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
       : undefined;
   const finalVechile = !!selectedVechile.length
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
-    :
-    dashboardType === 'truck'
-      ?
-      (!!vechiles.length
-        ? vechiles.reduce((f, s) => `${f}','${s}`)
-        : undefined)
-      :
-      (!!inputVechiles.length
-        ? inputVechiles.reduce((f, s) => `${f}','${s}`)
-        : undefined);
+    : `'all'`;
   const finalMeasure = !!selectedMeasures.length
     ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
     : undefined;
@@ -606,38 +634,38 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     )
     : undefined;
   const params = {
-    bin_type: !noQuery ? "Waste_Bin_Lift" : undefined,
-    zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-    city_list: finalCity ? "'" + finalCity + "'" : undefined,
+    bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
+    // zone_list: finalZone ? "'" + finalZone + "'" : "all",
+    city_list: finalCity ? "'" + finalCity + "'" : `'all'`,
     serial: finalSerial ? "'" + finalSerial + "'" : undefined,
-    plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
-    occurence_from: selectedDate?.dateFrom ?? "2022-01-01",
-    occurence_to: selectedDate?.dateTo ?? "2022-01-01",
-    blue_count: selectBinColorOptions?.includes("color_blue") ? 1 : undefined,
-    green_count: selectBinColorOptions?.includes("color_green") ? 1 : undefined,
-    orange_count: selectBinColorOptions?.includes("color_orange")
+    plate_id_list: finalVechile ? "'" + finalVechile + "'" : `'all'`,
+    occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
+    occurence_to: selectedDate?.dateTo ?? '2022-01-01',
+    blue_count: selectBinColorOptions?.includes('color_blue') ? 1 : undefined,
+    green_count: selectBinColorOptions?.includes('color_green') ? 1 : undefined,
+    orange_count: selectBinColorOptions?.includes('color_orange')
       ? 1
       : undefined,
-    unknown_count: selectBinColorOptions?.includes("color_unknown")
+    unknown_count: selectBinColorOptions?.includes('color_unknown')
       ? 1
       : undefined,
-    position_open: selectBinPositionOptions?.includes("position_open")
+    position_open: selectBinPositionOptions?.includes('position_open')
       ? 1
       : undefined,
-    position_close: selectBinPositionOptions?.includes("position_close")
+    position_close: selectBinPositionOptions?.includes('position_close')
       ? 1
       : undefined,
-    size_240_360: selectBinSizeOptions?.includes("size_240_360")
+    size_240_360: selectBinSizeOptions?.includes('size_240_360')
       ? 1
       : undefined,
-    size_770_1100: selectBinSizeOptions?.includes("size_770_1100")
+    size_770_1100: selectBinSizeOptions?.includes('size_770_1100')
       ? 1
       : undefined,
-    capacity_0: selectedCapacityOptions?.includes("capacity_0") ? 1 : undefined,
-    capacity_50: selectedCapacityOptions?.includes("capacity_50")
+    capacity_0: selectedCapacityOptions?.includes('capacity_0') ? 1 : undefined,
+    capacity_50: selectedCapacityOptions?.includes('capacity_50')
       ? 1
       : undefined,
-    capacity_100: selectedCapacityOptions?.includes("capacity_100")
+    capacity_100: selectedCapacityOptions?.includes('capacity_100')
       ? 1
       : undefined,
     measures: finalMeasure ? "'" + finalMeasure + "'" : undefined,
@@ -654,7 +682,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
 
     group_by: group_by ? group_by?.value : undefined,
     lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined,
-    lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined,
+    lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined
   };
 
   return params;
@@ -671,6 +699,8 @@ export const containerFilterQueryParams = (
     selectedDate,
     selectedCity,
     selectedZone,
+    selectedDriverClass,
+    selectedType,
     selectedVechile,
     selectBinPositionOptions,
     selectBinColorOptions,
@@ -692,7 +722,8 @@ export const containerFilterQueryParams = (
       average,
       totalVechile,
       vechilePerformance,
-      totalSerial,
+      driverPerformance,
+      totalSerial
     },
     favorite,
     isFlexible,
@@ -719,23 +750,29 @@ export const containerFilterQueryParams = (
     show_only_status,
     selectedContainerGroup,
     containergroupResponse,
+    selectedContainerFullnessOptions
   } = filterState;
 
   let queryParams = {
     id: favorite ? favorite?.id : undefined,
-    selectedZone: !!selectedZone.length ? selectedZone.join(":") : undefined,
-    selectedCity: !!selectedCity.length ? selectedCity.join(":") : undefined,
+    selectedZone: !!selectedZone.length ? selectedZone.join(':') : `'all'`,
+    selectedCity: !!selectedCity.length ? selectedCity.join(':') : `'all'`,
+    selectedType: !!selectedType.length ? selectedType.join(':') : `'all'`,
+    selectedDriverClass: !!selectedDriverClass.length ? selectedDriverClass.join(':') : undefined,
     selectedVechile: !!selectedVechile.length
-      ? selectedVechile.join(":")
+      ? selectedVechile.join(':')
       : undefined,
     selectBinPositionOptions: !!selectBinPositionOptions.length
-      ? selectBinPositionOptions.join(":")
+      ? selectBinPositionOptions.join(':')
+      : undefined,
+    selectedContainerFullnessOptions: !!selectedContainerFullnessOptions.length
+      ? selectedContainerFullnessOptions.join(':')
       : undefined,
     selectBinColorOptions: !!selectBinColorOptions.length
-      ? selectBinColorOptions.join(":")
+      ? selectBinColorOptions.join(':')
       : undefined,
     selectedCapacityOptions: !!selectedCapacityOptions.length
-      ? selectedCapacityOptions.join(":")
+      ? selectedCapacityOptions.join(':')
       : undefined,
     dateFrom: selectedDate?.dateFrom ?? undefined,
     dateTo: selectedDate?.dateTo ?? undefined,
@@ -745,7 +782,7 @@ export const containerFilterQueryParams = (
     groupByName: group_by?.name ?? undefined,
     groupByValue: group_by?.value ?? undefined,
     selectedMeasures: !!selectedMeasures.length
-      ? selectedMeasures.join(":")
+      ? selectedMeasures.join(':')
       : undefined,
     totalLifts,
     totalBins,
@@ -756,47 +793,55 @@ export const containerFilterQueryParams = (
     average,
     totalVechile,
     vechilePerformance,
+    driverPerformance,
     totalSerial,
     isFlexible: isFlexible,
     isDynamicDate,
     selectLiftStatusOptions: !!selectLiftStatusOptions.length
-      ? selectLiftStatusOptions.join(":")
+      ? selectLiftStatusOptions.join(':')
       : undefined,
     selectLiftTypeOptions: !!selectLiftTypeOptions.length
-      ? selectLiftTypeOptions.join(":")
+      ? selectLiftTypeOptions.join(':')
       : undefined,
-    selectPickup: !!selectPickup.length ? selectPickup.join(":") : undefined,
+    selectPickup: !!selectPickup.length ? selectPickup.join(':') : undefined,
 
     defaultDateTo,
     defaultDateFrom,
-    dashboardType: dashboardType ? dashboardType : "truck",
+    dashboardType: dashboardType ? dashboardType : 'truck',
+
   };
   const queryString = Object.keys(queryParams)
     .filter((key) => queryParams[key] !== undefined)
-    .map((key) => key + "=" + queryParams[key])
-    .join("&");
+    .map((key) => key + '=' + queryParams[key])
+    .join('&');
   let currentURL =
     window &&
     window.location.protocol +
-    "//" +
+    '//' +
     window.location.host +
     window.location.pathname +
     `?${queryString}`;
   if (!noQuery) {
     //update query
-    window.history.pushState({ path: currentURL }, "", currentURL);
+    window.history.pushState({ path: currentURL }, '', currentURL);
   }
 
   const finalZone = !!selectedZone.length
     ? selectedZone.reduce((f, s) => `${f}','${s}`)
-    : undefined;
+    : `'all'`;
 
-  const finalCity = !!selectedCity.length
+  const finalCity = (!!selectedCity.length && !selectedCity.includes('all'))
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
     : undefined;
+  const finalType = !!selectedType.length
+    ? selectedType.reduce((f, s) => `${f}','${s}`)
+    : `'all'`;
 
-  const finalVechile = !!selectedVechile.length
+  const finalVechile = (!!selectedVechile.length && !selectedVechile.includes('all'))
     ? selectedVechile.reduce((f, s) => `${f}','${s}`)
+    : undefined;
+  const finalDriverClass = !!selectedDriverClass.length
+    ? selectedDriverClass.reduce((f, s) => `${f}','${s}`)
     : undefined;
 
   const getSensorId = (array = []) => {
@@ -815,19 +860,22 @@ export const containerFilterQueryParams = (
     selectedGroup.map((el) => {
       allContainerIdFromContainerGroup = [
         ...allContainerIdFromContainerGroup,
-        ...el?.containers.map((el) => el?.sensor_id),
+        ...el?.containers.map((el) => el?.sensor_id)
       ];
       return el;
     });
   }
 
   console.log(
-    "allContainerIdFromContainerGroup",
-    allContainerIdFromContainerGroup
+    'allContainerIdFromContainerGroup',
+    allContainerIdFromContainerGroup,
+    selectedContainers,
+    containersData,
+    containersData.filter((el) => selectedContainers.includes(el?.container_id))
   );
 
   const finalContainer =
-    dashboardType === "containerGroup" &&
+    dashboardType === 'containerGroup' &&
       !!allContainerIdFromContainerGroup.length
       ? allContainerIdFromContainerGroup.reduce((f, s) => `${f}','${s}`)
       : !!selectedContainers.length
@@ -836,6 +884,9 @@ export const containerFilterQueryParams = (
 
   const finalVolume = !!selectContainerWeightOptions.length
     ? selectContainerWeightOptions.reduce((f, s) => `${f}','${s}`)
+    : undefined;
+  const finalContainerFullness = !!selectedContainerFullnessOptions.length
+    ? selectedContainerFullnessOptions.reduce((f, s) => `${f}','${s}`)
     : undefined;
   const finalStatus = !!selectContainerStatusOptions.length
     ? selectContainerStatusOptions.reduce((f, s) => `${f}','${s}`)
@@ -877,13 +928,16 @@ export const containerFilterQueryParams = (
       : undefined;
 
   const params = {
-    bin_type: !noQuery ? "Waste_Bin_Lift" : undefined,
-    zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-    city_list: finalCity ? "'" + finalCity + "'" : undefined,
-    imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+    bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
+    // zone_list: finalZone ? "'" + finalZone + "'" : "all",
+    city_list: finalCity ? "'" + finalCity + "'" : `'all'`,
+    // city_list: finalType ? "'" + finalType + "'" : "all",
+    imei: finalContainer ? "'" + finalContainer + "'" : `'all'`,
+
+    sensor_or_work_plan_driver_id: finalDriverClass ? "'" + finalDriverClass + "'" : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
-    occurence_from: selectedDate?.dateFrom ?? "2022-01-01",
-    occurence_to: selectedDate?.dateTo ?? "2022-01-01",
+    occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
+    occurence_to: selectedDate?.dateTo ?? '2022-01-01',
     total_volume: finalVolume ? "'" + finalVolume + "'" : undefined,
     capacity: finalCapacity ? "'" + finalCapacity + "'" : undefined,
     // collect_not_collect: finalContainerType ? "'" + finalContainerType + "'" : undefined,
@@ -891,7 +945,11 @@ export const containerFilterQueryParams = (
       ? "'" + finalContainerType + "'"
       : undefined,
     status: finalStatus ? "'" + finalStatus + "'" : undefined,
-    // group_by: group_by ? group_by?.value : undefined,
+    fullness: finalContainerFullness ? "'" + finalContainerFullness + "'" : undefined,
+    group_by: group_by
+      ? `${group_by?.value === 'plate' ? 'license_plate' : group_by?.value
+      }`
+      : undefined,
     finalPickup: finalPickup ? "'" + finalPickup + "'" : undefined,
     show_only_pickup_reason: finalShowPickup
       ? "'" + finalShowPickup + "'"
@@ -902,7 +960,7 @@ export const containerFilterQueryParams = (
     show_only_capacity: finalShowcapacity
       ? "'" + finalShowcapacity + "'"
       : undefined,
-    show_only_status: finalShowStatus ? "'" + finalShowStatus + "'" : undefined,
+    show_only_status: finalShowStatus ? "'" + finalShowStatus + "'" : undefined
   };
 
   return params;
@@ -910,10 +968,10 @@ export const containerFilterQueryParams = (
 
 const santizeMapData = (arrayToSanitize) => {
   const array = [
-    { lat: "31.729939350000002", lng: "35.06660631082383" },
-    { lat: "31.8768863", lng: "34.7382974" },
-    { lat: "29.5569348", lng: "34.9497949" },
-    { lat: "31.9085744", lng: "35.0069297" },
+    { lat: '31.729939350000002', lng: '35.06660631082383' },
+    { lat: '31.8768863', lng: '34.7382974' },
+    { lat: '29.5569348', lng: '34.9497949' },
+    { lat: '31.9085744', lng: '35.0069297' }
   ];
 
   const randomNumber = Math.floor(
@@ -927,7 +985,7 @@ const santizeMapData = (arrayToSanitize) => {
         return {
           ...el,
           lat: Number(el?.GPSLAT_POLYGON),
-          lng: Number(el?.GPSLNG_POLYGON),
+          lng: Number(el?.GPSLNG_POLYGON)
         };
       }
 
@@ -938,7 +996,7 @@ const santizeMapData = (arrayToSanitize) => {
         lat: Number(latLngData?.lat),
         lng: Number(latLngData?.lng),
         GPSLAT_POLYGON: Number(latLngData?.lat),
-        GPSLNG_POLYGON: Number(latLngData?.lng),
+        GPSLNG_POLYGON: Number(latLngData?.lng)
       };
     });
 };
@@ -952,26 +1010,26 @@ export const filterStart = () => async (dispatch, getState) => {
     const queryParams = filterQueryParams(authState, filterState);
 
     const { selectedRange, isFlexible, dashboardType } = filterState;
-    if (dashboardType === "truck") {
+    if (dashboardType === 'truck') {
       const [
         liftResponse,
         binResponse,
         mapResponse,
         filterResponse,
         averageResponse,
-        vechilePerformanceResponse,
+        vechilePerformanceResponse
       ] = await Promise.all([
         axios.get(`api/lift_count`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined,
-          },
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
         }),
         axios.get(`api/bin_count`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined,
-          },
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
         }),
         axios.get(`api/bin_count_with_city`, {
           params: {
@@ -979,27 +1037,27 @@ export const filterStart = () => async (dispatch, getState) => {
             page: 1,
             offset: 100,
             cid: authState?.AuthData?.user_id ?? undefined,
-            bin_type: undefined,
-          },
+            bin_type: undefined
+          }
         }),
         axios.get(`api/filter`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined,
-          },
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
         }),
         axios.get(`api/avg_bin_lift`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined,
-          },
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
         }),
         axios.get(`api/vehicle_performance`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined,
-          },
-        }),
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
+        })
       ]);
       if (isFlexible) {
         dispatch(fetchAverageFilterData());
@@ -1011,7 +1069,7 @@ export const filterStart = () => async (dispatch, getState) => {
             positionAverageFilter: null,
             sizeAverageFilter: null,
             colorAverageFilter: null,
-            capacityAverageFilter: null,
+            capacityAverageFilter: null
           })
         );
       }
@@ -1026,19 +1084,19 @@ export const filterStart = () => async (dispatch, getState) => {
         vechilePerformanceResponse?.data?.forEach((data) => {
           vechileBin.push({
             label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
-            value: data?.BINS,
+            value: data?.BINS
           });
           vechileLift.push({
             label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
-            value: data?.LIFTS,
+            value: data?.LIFTS
           });
           vechileWorkingDays.push({
             label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
-            value: data?.WORKING_DAYS,
+            value: data?.WORKING_DAYS
           });
           vechileWorkingHours.push({
             label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
-            value: data?.WORKING_HOURS,
+            value: data?.WORKING_HOURS
           });
         });
       }
@@ -1051,11 +1109,11 @@ export const filterStart = () => async (dispatch, getState) => {
         averageResponse?.data?.forEach((data) => {
           averageBin.push({
             label: data?.LABEL,
-            value: data?.AVERAGE_BINS,
+            value: data?.AVERAGE_BINS
           });
           averageLift.push({
             label: data?.LABEL,
-            value: data?.AVERAGE_LIFTS,
+            value: data?.AVERAGE_LIFTS
           });
         });
       }
@@ -1066,17 +1124,19 @@ export const filterStart = () => async (dispatch, getState) => {
       let sizeData = filterResponse?.data?.Size ?? [];
 
       const array = [
-        { lat: "31.729939350000002", lng: "35.06660631082383" },
-        { lat: "31.8768863", lng: "34.7382974" },
-        { lat: "29.5569348", lng: "34.9497949" },
-        { lat: "31.9085744", lng: "35.0069297" },
+        { lat: '31.729939350000002', lng: '35.06660631082383' },
+        { lat: '31.8768863', lng: '34.7382974' },
+        { lat: '29.5569348', lng: '34.9497949' },
+        { lat: '31.9085744', lng: '35.0069297' }
       ];
       const randomNumber = Math.floor(
         Math.random() * (array.length - 1 - 0 + 1) + 0
       );
       const finalData = santizeMapData(mapResponse?.data);
 
-      dispatch(fetchMapCluster(finalData.filter(el => el?.CITY !== 'unknown')));
+      dispatch(
+        fetchMapCluster(finalData.filter((el) => el?.CITY !== 'unknown'))
+      );
 
       // filterState?.destinations
       const filteredCity =
@@ -1098,7 +1158,7 @@ export const filterStart = () => async (dispatch, getState) => {
           binFilterData: filterResponse?.data,
           averageData: {
             averageBin,
-            averageLift,
+            averageLift
           },
           positionData,
           colorData,
@@ -1108,11 +1168,11 @@ export const filterStart = () => async (dispatch, getState) => {
             vechileBin,
             vechileLift,
             vechileWorkingDays,
-            vechileWorkingHours,
-          },
+            vechileWorkingHours
+          }
         })
       );
-    } else if (dashboardType === "input3") {
+    } else if (dashboardType === 'input3') {
       const [
         liftResponse,
         binResponse,
@@ -1120,19 +1180,19 @@ export const filterStart = () => async (dispatch, getState) => {
         filterResponse,
         averageResponse,
         vechilePerformanceResponse,
-        serialResponse,
+        serialResponse
       ] = await Promise.all([
         axios.get(`api/input3/lift_count`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined,
-          },
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
         }),
         axios.get(`api/input3/input3_count`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined,
-          },
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
         }),
         axios.get(`api/input3/input3_count_with_city`, {
           params: {
@@ -1140,33 +1200,33 @@ export const filterStart = () => async (dispatch, getState) => {
             page: 1,
             offset: 100,
             cid: authState?.AuthData?.user_id ?? undefined,
-            bin_type: undefined,
-          },
+            bin_type: undefined
+          }
         }),
         axios.get(`api/input3/filter`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined,
-          },
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
         }),
         axios.get(`api/input3/avg_input3_lift`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined,
-          },
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
         }),
         axios.get(`api/input3/vehicle_performance`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined,
-          },
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
         }),
         axios.get(`api/input3/serial_count`, {
           params: {
             ...queryParams,
-            cid: authState?.AuthData?.user_id ?? undefined,
-          },
-        }),
+            cid: authState?.AuthData?.user_id ?? undefined
+          }
+        })
       ]);
       if (isFlexible) {
         dispatch(fetchAverageFilterData());
@@ -1178,13 +1238,13 @@ export const filterStart = () => async (dispatch, getState) => {
             positionAverageFilter: null,
             sizeAverageFilter: null,
             colorAverageFilter: null,
-            capacityAverageFilter: null,
+            capacityAverageFilter: null
           })
         );
       }
 
       console.log(
-        "RESPONSES=========>",
+        'RESPONSES=========>',
         liftResponse,
         binResponse,
         mapResponse,
@@ -1203,19 +1263,19 @@ export const filterStart = () => async (dispatch, getState) => {
         vechilePerformanceResponse?.data?.forEach((data) => {
           vechileBin.push({
             label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
-            value: data?.BINS,
+            value: data?.BINS
           });
           vechileLift.push({
             label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
-            value: data?.LIFTS,
+            value: data?.LIFTS
           });
           vechileWorkingDays.push({
             label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
-            value: data?.WORKING_DAYS,
+            value: data?.WORKING_DAYS
           });
           vechileWorkingHours.push({
             label: data?.PLATE_ID ?? data?.ZONE ?? data?.CITY,
-            value: data?.WORKING_HOURS,
+            value: data?.WORKING_HOURS
           });
         });
       }
@@ -1228,11 +1288,11 @@ export const filterStart = () => async (dispatch, getState) => {
         averageResponse?.data?.forEach((data) => {
           averageBin.push({
             label: data?.LABEL,
-            value: data?.AVERAGE_BINS,
+            value: data?.AVERAGE_BINS
           });
           averageLift.push({
             label: data?.LABEL,
-            value: data?.AVERAGE_LIFTS,
+            value: data?.AVERAGE_LIFTS
           });
         });
       }
@@ -1243,17 +1303,19 @@ export const filterStart = () => async (dispatch, getState) => {
       let sizeData = filterResponse?.data?.Size ?? [];
 
       const array = [
-        { lat: "31.729939350000002", lng: "35.06660631082383" },
-        { lat: "31.8768863", lng: "34.7382974" },
-        { lat: "29.5569348", lng: "34.9497949" },
-        { lat: "31.9085744", lng: "35.0069297" },
+        { lat: '31.729939350000002', lng: '35.06660631082383' },
+        { lat: '31.8768863', lng: '34.7382974' },
+        { lat: '29.5569348', lng: '34.9497949' },
+        { lat: '31.9085744', lng: '35.0069297' }
       ];
       const randomNumber = Math.floor(
         Math.random() * (array.length - 1 - 0 + 1) + 0
       );
       const finalData = santizeMapData(mapResponse?.data);
-      console.log('finalData', finalData)
-      dispatch(fetchMapCluster(finalData.filter(el => el?.CITY !== 'unknown')));
+      console.log('finalData', finalData);
+      dispatch(
+        fetchMapCluster(finalData.filter((el) => el?.CITY !== 'unknown'))
+      );
 
       // filterState?.destinations
       const filteredCity =
@@ -1276,7 +1338,7 @@ export const filterStart = () => async (dispatch, getState) => {
         });
       }
 
-      console.log("tempSerialss=======>", tempSerials);
+      console.log('tempSerialss=======>', tempSerials);
 
       dispatch(
         fetchBinDataCountSuccess({
@@ -1287,7 +1349,7 @@ export const filterStart = () => async (dispatch, getState) => {
           binFilterData: filterResponse?.data,
           averageData: {
             averageBin,
-            averageLift,
+            averageLift
           },
           positionData,
           colorData,
@@ -1297,123 +1359,96 @@ export const filterStart = () => async (dispatch, getState) => {
             vechileBin,
             vechileLift,
             vechileWorkingDays,
-            vechileWorkingHours,
-          },
+            vechileWorkingHours
+          }
         })
       );
     } else {
-      console.log("filterState", filterState);
-      if (
-        filterState?.selectedDate?.dateFrom ===
-        filterState?.selectedDate?.dateTo
-      ) {
-        const containerQuery = containerFilterQueryParams(
-          authState,
-          filterState
-        );
-        const [
-          totalResponse,
-          statusResponse,
-          capacityResponse,
-          collectedResponse,
-          pickupReason,
-          containerMapResponse,
-          containerWeightResponse,
-        ] = await Promise.all([
-          axios.get(`api/container/total_containers_count`, {
-            params: {
-              ...containerQuery,
-              cid: authState?.AuthData?.user_id ?? undefined,
-              bin_type: undefined,
-            },
-          }),
-          axios.get(`api/container/container_status`, {
-            params: {
-              ...containerQuery,
-              cid: authState?.AuthData?.user_id ?? undefined,
-              bin_type: undefined,
-            },
-          }),
-          axios.get(`api/container/container_capacity`, {
-            params: {
-              ...containerQuery,
+      console.log('filterState', filterState);
 
-              cid: authState?.AuthData?.user_id ?? undefined,
-              bin_type: undefined,
-            },
-          }),
-          axios.get(`/api/container/collected_not_collected`, {
-            params: {
-              ...containerQuery,
+      const containerQuery = containerFilterQueryParams(authState, filterState);
+      const [
+        totalResponse,
+        collectedResponse,
+        plannedResponse,
+        containerMapResponse,
+        weightResponse,
+      ] = await Promise.all([
+        axios.get(`api/container/total_containers_count`, {
+          params: {
+            ...containerQuery,
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined
+          }
+        }),
 
-              cid: authState?.AuthData?.user_id ?? undefined,
-              bin_type: undefined,
-            },
-          }),
-          axios.get(`/api/container/pickup_reason`, {
-            params: {
-              ...containerQuery,
+        axios.get(`/api/container/collected_not_collected`, {
+          params: {
+            ...containerQuery,
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined,
+            collect_not_collect: `collected`
+          }
+        }),
 
-              cid: authState?.AuthData?.user_id ?? undefined,
-              bin_type: undefined,
-            },
-          }),
-          axios.get(`/api/container/container_lat_lng`, {
-            params: {
-              ...containerQuery,
+        axios.get(`/api/container/planned_unplanned`, {
+          params: {
+            ...containerQuery,
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined,
+            planned_unplanned: 'planned'
+          }
+        }),
 
-              cid: authState?.AuthData?.user_id ?? undefined,
-              bin_type: undefined,
-            },
-          }),
-          axios.get(`/api/container/container_weight`, {
-            params: {
-              ...containerQuery,
+        axios.get(`/api/container/container_lat_lng`, {
+          params: {
+            ...containerQuery,
 
-              cid: authState?.AuthData?.user_id ?? undefined,
-              bin_type: undefined,
-            },
-          }),
-        ]);
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined
+          }
+        }),
+        axios.get(`/api/container/total_weight_collected`, {
+          params: {
+            ...containerQuery,
 
-        console.log("pickupReason", pickupReason);
-        // filterState?.destinations
-        const filteredCity =
-          !!filterState?.selectedCity.length && filterState?.cityData.length
-            ? _.filter(filterState?.cityData, (el) =>
-              filterState?.selectedCity.includes(el?.name)
-            )
-            : [];
-        const cityPolygon = !!filteredCity.length
-          ? filteredCity.map((data) => data?.city_coordinates)
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined
+          }
+        })
+      ]);
+
+      // filterState?.destinations
+      const filteredCity =
+        !!filterState?.selectedCity.length && filterState?.cityData.length
+          ? _.filter(filterState?.cityData, (el) =>
+            filterState?.selectedCity.includes(el?.name)
+          )
           : [];
+      const cityPolygon = !!filteredCity.length
+        ? filteredCity.map((data) => data?.city_coordinates)
+        : [];
 
-        dispatch(fetchCity(cityPolygon));
-        const finalData = santizeMapData(containerMapResponse?.data);
+      dispatch(fetchCity(cityPolygon));
+      const finalData = santizeMapData(containerMapResponse?.data);
 
-        dispatch(fetchMapCluster(finalData));
+      dispatch(fetchMapCluster(finalData));
 
-        dispatch(
-          fetchBinDataCountSuccess({
-            totalResponse: totalResponse?.data,
-            statusResponse: statusResponse?.data,
-            capacityResponse: capacityResponse?.data,
-            collectedResponse: collectedResponse?.data,
-            pickupReason: pickupReason?.data,
-            containerMapResponse: containerMapResponse?.data,
-            containerWeightResponse: containerWeightResponse?.data,
-          })
-        );
-      } else {
-        dispatch(
-          fetchBinDataCountSuccess({
-            dateMode: true,
-          })
-        );
-      }
+      dispatch(
+        fetchBinDataCountSuccess({
+          totalResponse: totalResponse?.data,
+          plannedResponse: plannedResponse?.data && plannedResponse?.data.map(el => ({ LABEL: el?.LABEL, VALUE: el?.PLANNED_COLLECTED })),
+          unPlannedResponse: plannedResponse?.data && plannedResponse?.data.map(el => ({ LABEL: el?.LABEL, VALUE: el?.UNPLANNED_COLLECTED })),
+          collectedResponse: collectedResponse?.data && collectedResponse?.data.map(el => ({ LABEL: el?.LABEL, VALUE: el?.COLLECTED })),
+          notCollectedResponse: collectedResponse?.data && collectedResponse?.data.map(el => ({ LABEL: el?.LABEL, VALUE: el?.NOT_COLLECTED })),
+
+          containerMapResponse: containerMapResponse?.data,
+          weightResponse: weightResponse?.data
+        })
+      );
     }
   } catch (error) {
-    console.log("error", error);
+    console.log('error', error);
     dispatch(filterFail());
   }
 };
@@ -1426,36 +1461,36 @@ export const fetchAverageFilterData = () => async (dispatch, getState) => {
     const { selectedRange, isFlexible, defaultDateFrom, defaultDateTo } =
       filterState;
 
-    const dFrom = selectedRange?.name?.toLowerCase()?.includes("year")
+    const dFrom = selectedRange?.name?.toLowerCase()?.includes('year')
       ? moment(filterState?.selectedDate?.dateFrom)
-        .startOf("year")
-        .format("YYYY-MM-DD")
-      : selectedRange?.name?.toLowerCase()?.includes("month")
+        .startOf('year')
+        .format('YYYY-MM-DD')
+      : selectedRange?.name?.toLowerCase()?.includes('month')
         ? moment(filterState?.selectedDate?.dateFrom)
-          .startOf("month")
-          .format("YYYY-MM-DD")
-        : selectedRange?.name?.toLowerCase()?.includes("week")
+          .startOf('month')
+          .format('YYYY-MM-DD')
+        : selectedRange?.name?.toLowerCase()?.includes('week')
           ? moment(filterState?.selectedDate?.dateFrom)
-            .startOf("week")
-            .format("YYYY-MM-DD")
+            .startOf('week')
+            .format('YYYY-MM-DD')
           : moment(filterState?.selectedDate?.dateFrom)
-            .startOf("quarter")
-            .format("YYYY-MM-DD");
-    const dTo = selectedRange?.name?.toLowerCase()?.includes("year")
+            .startOf('quarter')
+            .format('YYYY-MM-DD');
+    const dTo = selectedRange?.name?.toLowerCase()?.includes('year')
       ? moment(filterState?.selectedDate?.dateFrom)
-        .endOf("year")
-        .format("YYYY-MM-DD")
-      : selectedRange?.name?.toLowerCase()?.includes("month")
+        .endOf('year')
+        .format('YYYY-MM-DD')
+      : selectedRange?.name?.toLowerCase()?.includes('month')
         ? moment(filterState?.selectedDate?.dateFrom)
-          .endOf("month")
-          .format("YYYY-MM-DD")
-        : selectedRange?.name?.toLowerCase()?.includes("week")
+          .endOf('month')
+          .format('YYYY-MM-DD')
+        : selectedRange?.name?.toLowerCase()?.includes('week')
           ? moment(filterState?.selectedDate?.dateFrom)
-            .endOf("week")
-            .format("YYYY-MM-DD")
+            .endOf('week')
+            .format('YYYY-MM-DD')
           : moment(filterState?.selectedDate?.dateFrom)
-            .endOf("quarter")
-            .format("YYYY-MM-DD");
+            .endOf('quarter')
+            .format('YYYY-MM-DD');
     const queryParams1 = filterQueryParams(authState, filterState, true);
 
     const [averageResponse] = await Promise.all([
@@ -1468,10 +1503,10 @@ export const fetchAverageFilterData = () => async (dispatch, getState) => {
           occurence_to_curr: dTo,
           occurence_from_curr: dFrom,
           prev_days:
-            moment(defaultDateTo).diff(moment(defaultDateFrom), "days") + 1,
-          curr_days: moment(dTo).diff(moment(dFrom), "days") + 1,
-        },
-      }),
+            moment(defaultDateTo).diff(moment(defaultDateFrom), 'days') + 1,
+          curr_days: moment(dTo).diff(moment(dFrom), 'days') + 1
+        }
+      })
     ]);
     const getPercentage = (curr, prev) => {
       const finalValue = (
@@ -1542,7 +1577,7 @@ export const fetchAverageFilterData = () => async (dispatch, getState) => {
         positionCurrPerDay,
         sizeCurrPerDay,
         colorCurrPerDay,
-        capacityCurrPerDay,
+        capacityCurrPerDay
       })
     );
   } catch (error) {
@@ -1559,7 +1594,7 @@ export const fetchAverageFilterData = () => async (dispatch, getState) => {
         positionCurrPerDay: null,
         sizeCurrPerDay: null,
         colorCurrPerDay: null,
-        capacityCurrPerDay: null,
+        capacityCurrPerDay: null
       })
     );
   }
@@ -1574,7 +1609,7 @@ export const fetchAverageFilterDataSuccess = (updatedDriver) => {
 };
 
 export const filterReport =
-  (page = 1, offset = 10, order = "desc", sort = "EVENT_START", type = "All") =>
+  (page = 1, offset = 10, order = 'desc', sort = 'EVENT_START', type = 'All') =>
     async (dispatch, getState) => {
       const authState = getState().authReducer;
       const filterState = getState().filterReducer;
@@ -1585,7 +1620,7 @@ export const filterReport =
 
       try {
         const queryParams = filterQueryParams(authState, filterState);
-        if (dashboardType === "truck") {
+        if (dashboardType === 'truck') {
           let detailedResponse = {},
             summaryResponse = {},
             mainResponse = {};
@@ -1593,21 +1628,21 @@ export const filterReport =
             count: 0,
             data: [],
             page: 1,
-            limit: 10,
+            limit: 10
           };
           let summary = {
             count: 0,
             data: [],
             page: 1,
-            limit: 10,
+            limit: 10
           };
           let main = {
             count: 0,
             data: [],
             page: 1,
-            limit: 10,
+            limit: 10
           };
-          if (type === "All" || type === "detailed") {
+          if (type === 'All' || type === 'detailed') {
             detailedResponse = await axios.post(`api/details_report`, {
               ...queryParams,
               page: page ?? reportsData.page,
@@ -1616,19 +1651,19 @@ export const filterReport =
               sort,
               cid: authState?.AuthData?.user_id ?? undefined,
               columns_headers: [
-                "LIFT_ID",
-                "CITY",
-                "ZONE",
-                "LICENSE_PLATE_ID",
-                "EVENT_START",
-                "EVENT_END",
-                "ADDRESS",
-                "GPS_LOCATION",
-                "TOTAL_BINS",
-                "BEGIN_URL",
-                "MIDDLE_URL",
-                "END_URL",
-              ],
+                'LIFT_ID',
+                'CITY',
+                'ZONE',
+                'LICENSE_PLATE_ID',
+                'EVENT_START',
+                'EVENT_END',
+                'ADDRESS',
+                'GPS_LOCATION',
+                'TOTAL_BINS',
+                'BEGIN_URL',
+                'MIDDLE_URL',
+                'END_URL'
+              ]
             });
             detailed = {
               count: detailedResponse.data.count,
@@ -1637,16 +1672,16 @@ export const filterReport =
               limit: offset ?? reportsData.limit,
               order,
               sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid: authState?.AuthData?.user_id ?? undefined
             };
             dispatch(
               filterReportSuccess({
-                detailed,
+                detailed
               })
             );
           }
 
-          if (type === "All" || type === "summary") {
+          if (type === 'All' || type === 'summary') {
             summaryResponse = await axios.post(`api/summary_report`, {
               ...queryParams,
               page: page ?? reportsData.page,
@@ -1655,23 +1690,23 @@ export const filterReport =
               sort,
               cid: authState?.AuthData?.user_id ?? undefined,
               columns_headers: [
-                "CITY",
-                "PLATE_ID",
-                "EVENT_START",
-                "TOTAL_LIFTS",
-                "TOTAL_BINS",
-                "POSITION_OPEN",
-                "POSITION_CLOSE",
-                "SIZE_240_360",
-                "SIZE_770_1100",
-                "COLOR_GREEN",
-                "COLOR_BLUE",
-                "COLOR_ORANGE",
-                "COLOR_UNKNOWN",
-                "CAPACITY_0",
-                "CAPACITY_50",
-                "CAPACITY_100",
-              ],
+                'CITY',
+                'PLATE_ID',
+                'EVENT_START',
+                'TOTAL_LIFTS',
+                'TOTAL_BINS',
+                'POSITION_OPEN',
+                'POSITION_CLOSE',
+                'SIZE_240_360',
+                'SIZE_770_1100',
+                'COLOR_GREEN',
+                'COLOR_BLUE',
+                'COLOR_ORANGE',
+                'COLOR_UNKNOWN',
+                'CAPACITY_0',
+                'CAPACITY_50',
+                'CAPACITY_100'
+              ]
             });
             summary = {
               count: summaryResponse.data.count,
@@ -1680,15 +1715,15 @@ export const filterReport =
               limit: offset ?? reportsData.limit,
               order,
               sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid: authState?.AuthData?.user_id ?? undefined
             };
             dispatch(
               filterReportSuccess({
-                summary,
+                summary
               })
             );
           }
-          if (type === "All" || type === "main") {
+          if (type === 'All' || type === 'main') {
             mainResponse = await axios.get(`api/event_raw_list`, {
               params: {
                 ...queryParams,
@@ -1696,9 +1731,8 @@ export const filterReport =
                 offset: offset ?? reportsData.limit,
                 order,
                 sort,
-                cid: authState?.AuthData?.user_id ?? undefined,
-
-              },
+                cid: authState?.AuthData?.user_id ?? undefined
+              }
             });
             main = {
               count: mainResponse.data.count,
@@ -1707,17 +1741,15 @@ export const filterReport =
               limit: offset ?? reportsData.limit,
               order,
               sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid: authState?.AuthData?.user_id ?? undefined
             };
             dispatch(
               filterReportSuccess({
-                main,
+                main
               })
             );
           }
-        }
-
-        else if (dashboardType === "input3") {
+        } else if (dashboardType === 'input3') {
           let detailedResponse = {},
             summaryResponse = {},
             mainResponse = {};
@@ -1725,21 +1757,21 @@ export const filterReport =
             count: 0,
             data: [],
             page: 1,
-            limit: 10,
+            limit: 10
           };
           let summary = {
             count: 0,
             data: [],
             page: 1,
-            limit: 10,
+            limit: 10
           };
           let main = {
             count: 0,
             data: [],
             page: 1,
-            limit: 10,
+            limit: 10
           };
-          if (type === "All" || type === "detailed") {
+          if (type === 'All' || type === 'detailed') {
             detailedResponse = await axios.post(`api/input3/details_report`, {
               ...queryParams,
               page: page ?? reportsData.page,
@@ -1748,19 +1780,18 @@ export const filterReport =
               sort,
               cid: authState?.AuthData?.user_id ?? undefined,
               columns_headers: [
-                "LIFT_ID",
-                "CITY",
-                "ZONE",
-                "LICENSE_PLATE_ID",
-                "EVENT_START",
-                "EVENT_END",
-                "ADDRESS",
-                "GPS_LOCATION",
-                "TOTAL_BINS",
-                "SERIAL_URL",
-                "SERIAL",
-
-              ],
+                'LIFT_ID',
+                'CITY',
+                'ZONE',
+                'LICENSE_PLATE_ID',
+                'EVENT_START',
+                'EVENT_END',
+                'ADDRESS',
+                'GPS_LOCATION',
+                'TOTAL_BINS',
+                'SERIAL_URL',
+                'SERIAL'
+              ]
             });
 
             detailed = {
@@ -1770,17 +1801,17 @@ export const filterReport =
               limit: offset ?? reportsData.limit,
               order,
               sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid: authState?.AuthData?.user_id ?? undefined
             };
 
             dispatch(
               filterReportSuccess({
-                detailed,
+                detailed
               })
             );
           }
 
-          if (type === "All" || type === "summary") {
+          if (type === 'All' || type === 'summary') {
             summaryResponse = await axios.post(`api/input3/summary_report`, {
               ...queryParams,
               page: page ?? reportsData.page,
@@ -1789,15 +1820,13 @@ export const filterReport =
               sort,
               cid: authState?.AuthData?.user_id ?? undefined,
               columns_headers: [
-                "CITY",
-                "PLATE_ID",
-                "EVENT_START",
-                "SERIAL",
-                "TOTAL_LIFTS",
-                "TOTAL_BINS",
-
-
-              ],
+                'CITY',
+                'PLATE_ID',
+                'EVENT_START',
+                'SERIAL',
+                'TOTAL_LIFTS',
+                'TOTAL_BINS'
+              ]
             });
             summary = {
               count: summaryResponse.data.count,
@@ -1806,15 +1835,15 @@ export const filterReport =
               limit: offset ?? reportsData.limit,
               order,
               sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid: authState?.AuthData?.user_id ?? undefined
             };
             dispatch(
               filterReportSuccess({
-                summary,
+                summary
               })
             );
           }
-          if (type === "All" || type === "main") {
+          if (type === 'All' || type === 'main') {
             try {
               mainResponse = await axios.post(`api/input3/main_report`, {
                 ...queryParams,
@@ -1823,11 +1852,19 @@ export const filterReport =
                 order,
                 sort,
                 cid: authState?.AuthData?.user_id ?? undefined,
-                columns_headers: ["LIFT_ID", "PLATE_ID", "EVENT_START", "SERIAL", "EVENT_END", "CITY", "ZONE", "TOTAL_BINS"
+                columns_headers: [
+                  'LIFT_ID',
+                  'PLATE_ID',
+                  'EVENT_START',
+                  'SERIAL',
+                  'EVENT_END',
+                  'CITY',
+                  'ZONE',
+                  'TOTAL_BINS'
                 ]
               });
             } catch (error) {
-              console.log('error==>', error)
+              console.log('error==>', error);
             }
 
             main = {
@@ -1837,140 +1874,183 @@ export const filterReport =
               limit: offset ?? reportsData.limit,
               order,
               sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
+              cid: authState?.AuthData?.user_id ?? undefined
             };
             dispatch(
               filterReportSuccess({
-                main,
+                main
               })
             );
           }
         } else {
-          if (type === "All" || type === "detailed") {
-            let detailed = {
-              count: 0,
-              data: [],
-              page: 1,
-              limit: 10,
-            };
-            let detailedResponse = {};
-            detailedResponse = await axios.post(`/api/container/details_report`, {
-              page: page ?? reportsData.page,
-              offset: offset ?? reportsData.limit,
-              order,
-              sort: "CREATED_AT",
-            });
-            detailed = {
-              count: detailedResponse.data.total_count,
-              data: detailedResponse.data.data,
-              page: page ?? reportsData.page,
-              limit: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
-            };
-            dispatch(
-              filterContainerReportSuccess({
-                detailed,
-              })
-            );
+          const containerQuery = containerFilterQueryParams(authState, filterState);
+
+          if (type === 'All' || type === 'detailed') {
+            try {
+              let detailed = {
+                count: 0,
+                data: [],
+                page: 1,
+                limit: 10
+              };
+              let detailedResponse = {};
+              detailedResponse = await axios.post(
+                `/api/container/container_detail_status_report`,
+                {
+                  ...containerQuery,
+                  page: page ?? reportsData.page,
+                  offset: offset ?? reportsData.limit,
+                  order: order.toUpperCase(),
+                  sort: 'CREATED_AT_DATE',
+                  occurence_from: queryParams?.occurence_from ?? '2022-01-01',
+                  occurence_to: queryParams?.occurence_to ?? '2022-01-01',
+                  bin_type: undefined
+                }
+              );
+              detailed = {
+                count: detailedResponse.data.total_count,
+                data: detailedResponse.data.data,
+                page: page ?? reportsData.page,
+                limit: offset ?? reportsData.limit,
+                order: order.toUpperCase(),
+                sort,
+                cid: authState?.AuthData?.user_id ?? undefined
+              };
+              dispatch(
+                filterContainerReportSuccess({
+                  detailed
+                })
+              );
+            } catch (error) {
+              console.log(error);
+            }
           }
-          if (type === "All" || type === "main") {
-            let main = {
-              count: 0,
-              data: [],
-              page: 1,
-              limit: 10,
-            };
-            let mainResponse = {};
-            mainResponse = await axios.post(`/api/container/main_report`, {
-              page: page ?? reportsData.page,
-              offset: offset ?? reportsData.limit,
-              order,
-              sort: "CREATED_AT",
-            });
-            main = {
-              count: mainResponse.data.total_count,
-              data: mainResponse.data.data,
-              page: page ?? reportsData.page,
-              limit: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
-            };
-            dispatch(
-              filterContainerReportSuccess({
-                main,
-              })
-            );
-          }
-          if (type === "All" || type === "summaryCity") {
-            let summaryCity = {
-              count: 0,
-              data: [],
-              page: 1,
-              limit: 10,
-            };
-            let summaryCityResponse = {};
-            summaryCityResponse = await axios.post(
-              `/api/container/summary_city_vehicle_report`,
-              {
+
+          if (type === 'All' || type === 'main') {
+            try {
+              let main = {
+                count: 0,
+                data: [],
+                page: 1,
+                limit: 10
+              };
+              let mainResponse = {};
+              mainResponse = await axios.post(`/api/container/container_summary_status_report`, {
+                ...containerQuery,
                 page: page ?? reportsData.page,
                 offset: offset ?? reportsData.limit,
-                order,
-                sort: "CREATED_AT",
-              }
-            );
-            summaryCity = {
-              count: summaryCityResponse.data.total_count,
-              data: summaryCityResponse.data.data,
-              page: page ?? reportsData.page,
-              limit: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
-            };
-            dispatch(
-              filterContainerReportSuccess({
-                summaryCity,
-              })
-            );
-          }
-          if (type === "All" || type === "summaryWorkplan") {
-            let summaryWorkplan = {
-              count: 0,
-              data: [],
-              page: 1,
-              limit: 10,
-            };
-            let summaryWorkplanResponse = {};
-            summaryWorkplanResponse = await axios.post(
-              `/api/container/summary_workplan_report`,
-              {
+                order: order.toUpperCase(),
+                sort: 'CREATED_AT_DATE',
+                occurence_from: queryParams?.occurence_from ?? '2022-01-01',
+                occurence_to: queryParams?.occurence_to ?? '2022-01-01',
+                bin_type: undefined
+
+              });
+              main = {
+                count: mainResponse.data.total_count,
+                data: mainResponse.data.data,
                 page: page ?? reportsData.page,
-                offset: offset ?? reportsData.limit,
+                limit: offset ?? reportsData.limit,
+                order: order.toUpperCase(),
+                sort,
+                cid: authState?.AuthData?.user_id ?? undefined
+              };
+              dispatch(
+                filterContainerReportSuccess({
+                  main
+                })
+              );
+            } catch (error) {
+              console.log(error);
+            }
+          }
+          if (type === 'All' || type === 'summaryCity') {
+            try {
+              let summaryCity = {
+                count: 0,
+                data: [],
+                page: 1,
+                limit: 10
+              };
+              let summaryCityResponse = {};
+              summaryCityResponse = await axios.post(
+                `/api/container/summary_collection_report`,
+                {
+                  ...containerQuery,
+                  page: page ?? reportsData.page,
+                  offset: offset ?? reportsData.limit,
+                  order: order.toUpperCase(),
+                  sort: 'CREATED_AT_DATE',
+                  occurence_from: queryParams?.occurence_from ?? '2022-01-01',
+                  occurence_to: queryParams?.occurence_to ?? '2022-01-01',
+                  bin_type: undefined
+
+                }
+              );
+              summaryCity = {
+                count: summaryCityResponse.data.total_count,
+                data: summaryCityResponse.data.data,
+                page: page ?? reportsData.page,
+                limit: offset ?? reportsData.limit,
                 order,
-                sort: "CREATED_AT",
-              }
-            );
-            summaryWorkplan = {
-              count: summaryWorkplanResponse.data.total_count,
-              data: summaryWorkplanResponse.data.data,
-              page: page ?? reportsData.page,
-              limit: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
-            };
-            dispatch(
-              filterContainerReportSuccess({
-                summaryWorkplan,
-              })
-            );
+                sort,
+                cid: authState?.AuthData?.user_id ?? undefined
+              };
+              dispatch(
+                filterContainerReportSuccess({
+                  summaryCity
+                })
+              );
+            } catch (error) {
+              console.log(error);
+            }
+          }
+          if (type === 'All' || type === 'summaryWorkplan') {
+            try {
+              let summaryWorkplan = {
+                count: 0,
+                data: [],
+                page: 1,
+                limit: 10
+              };
+              let summaryWorkplanResponse = {};
+              summaryWorkplanResponse = await axios.post(
+                `/api/container/detail_collection_report`,
+                {
+                  ...containerQuery,
+                  page: page ?? reportsData.page,
+                  offset: offset ?? reportsData.limit,
+                  order: order.toUpperCase(),
+                  sort: 'CREATED_AT_DATE',
+                  occurence_from: queryParams?.occurence_from ?? '2022-01-01',
+                  occurence_to: queryParams?.occurence_to ?? '2022-01-01',
+                  bin_type: undefined
+
+                }
+              );
+              summaryWorkplan = {
+                count: summaryWorkplanResponse.data.total_count,
+                data: summaryWorkplanResponse.data.data,
+                page: page ?? reportsData.page,
+                limit: offset ?? reportsData.limit,
+                order,
+                sort,
+                cid: authState?.AuthData?.user_id ?? undefined
+              };
+              dispatch(
+                filterContainerReportSuccess({
+                  summaryWorkplan
+                })
+              );
+            } catch (error) {
+              console.log(error);
+              dispatch(filterReportFail());
+
+            }
           }
         }
       } catch (error) {
-        console.log("error", error);
+        console.log('error', error);
         dispatch(filterReportFail());
       }
     };
@@ -1997,35 +2077,35 @@ export const filterReportFail = (updatedDriver) => {
 export const filterBegin = (updatedDriver) => {
   return {
     type: FILTER_START,
-    payload: {},
+    payload: {}
   };
 };
 
 export const filterFail = (updatedDriver) => {
   return {
     type: FILTER_FAIL,
-    payload: {},
+    payload: {}
   };
 };
 
 export const fetchBinDataCountStart = () => {
   return {
     type: FETCH_BIN_DATA_COUNT_START,
-    payload: {},
+    payload: {}
   };
 };
 
 export const fetchBinDataCountFail = () => {
   return {
     type: FETCH_BIN_DATA_COUNT_FAIL,
-    payload: {},
+    payload: {}
   };
 };
 
 export const fetchDefaultStart = () => {
   return {
     type: FETCH_DEFAULT_DATA_START,
-    payload: {},
+    payload: {}
   };
 };
 
@@ -2036,7 +2116,7 @@ export const fetchDefaultSuccess = (updatedDriver) => {
 export const fetchDefaultFail = () => {
   return {
     type: FETCH_DEFAULT_DATA_FAIL,
-    payload: {},
+    payload: {}
   };
 };
 
@@ -2044,9 +2124,9 @@ const serialize = function (obj) {
   var str = [];
   for (var p in obj)
     if (obj.hasOwnProperty(p)) {
-      str.push(encodeURIComponent(p) + "=" + encodeURIComponent(obj[p]));
+      str.push(encodeURIComponent(p) + '=' + encodeURIComponent(obj[p]));
     }
-  return str.join("&");
+  return str.join('&');
 };
 export const favoriteDashboard =
   (favData, cb) => async (dispatch, getState) => {
@@ -2062,31 +2142,31 @@ export const favoriteDashboard =
 
       let body = {};
       let edit = false;
-      body["user_id"] = authState?.AuthData?.user_id ?? undefined;
-      body["email"] = authState?.AuthData?.email;
+      body['user_id'] = authState?.AuthData?.user_id ?? undefined;
+      body['email'] = authState?.AuthData?.email;
       if (filterState?.selectedDate) {
-        if (filterState?.selectedDate?.name?.includes("7")) {
-          body["schedule_type"] = "LAST_7_DAY";
-        } else if (filterState?.selectedDate?.name?.includes("14")) {
-          body["schedule_type"] = "LAST_14_DAY";
-        } else if (filterState?.selectedDate?.name?.includes("30")) {
-          body["schedule_type"] = "LAST_30_DAY";
-        } else if (filterState?.selectedDate?.name?.includes("Exact")) {
-          body["schedule_type"] = "EXACT_DAY";
-        } else if (filterState?.selectedDate?.name?.includes("Last Day")) {
-          body["schedule_type"] = "LAST_DAY";
+        if (filterState?.selectedDate?.name?.includes('7')) {
+          body['schedule_type'] = 'LAST_7_DAY';
+        } else if (filterState?.selectedDate?.name?.includes('14')) {
+          body['schedule_type'] = 'LAST_14_DAY';
+        } else if (filterState?.selectedDate?.name?.includes('30')) {
+          body['schedule_type'] = 'LAST_30_DAY';
+        } else if (filterState?.selectedDate?.name?.includes('Exact')) {
+          body['schedule_type'] = 'EXACT_DAY';
+        } else if (filterState?.selectedDate?.name?.includes('Last Day')) {
+          body['schedule_type'] = 'LAST_DAY';
         } else {
-          body["schedule_type"] = "LAST_MONTHS";
+          body['schedule_type'] = 'LAST_MONTHS';
         }
       }
-      if (favData?.type === "filter") {
-        body["power_filter_name"] =
+      if (favData?.type === 'filter') {
+        body['power_filter_name'] =
           favData?.name ??
           `Favorite Power Filter ${!!favoriteList.length
-            ? favoriteList?.filter((el) => el.type === "filter").length + 1
+            ? favoriteList?.filter((el) => el.type === 'filter').length + 1
             : 1
           }`;
-        body["power_filter_value"] = power_filter_value;
+        body['power_filter_value'] = power_filter_value;
       }
       console.log(favData);
       //if favorite is selected and type is same update it or else create
@@ -2096,7 +2176,8 @@ export const favoriteDashboard =
           {
             ...body,
             ...queryParams,
-            favorite_type: filterState?.dashboardType === 'truck' ? 'container' : 'input3'
+            favorite_type:
+              filterState?.dashboardType === 'truck' ? 'container' : 'input3'
           }
         );
 
@@ -2117,8 +2198,8 @@ export const favoriteDashboard =
             is_enable: favData?.is_enable,
             schedule_type: body?.schedule_type,
             ...queryParams,
-            favorite_type: filterState?.dashboardType === 'truck' ? 'container' : 'input3'
-
+            favorite_type:
+              filterState?.dashboardType === 'truck' ? 'container' : 'input3'
           }
         );
 
@@ -2128,7 +2209,7 @@ export const favoriteDashboard =
         }
       }
     } catch (error) {
-      console.log("error", error);
+      console.log('error', error);
       dispatch(favoriteDashboardFail());
     }
   };
@@ -2136,7 +2217,7 @@ export const favoriteDashboard =
 export const favoriteDashboardStart = () => {
   return {
     type: FAVORITE_DASHBOARD_START,
-    payload: {},
+    payload: {}
   };
 };
 
@@ -2147,7 +2228,7 @@ export const favoriteDashboardSuccess = (updatedDriver) => {
 export const favoriteDashboardFail = () => {
   return {
     type: FAVORITE_DASHBOARD_FAIL,
-    payload: {},
+    payload: {}
   };
 };
 
@@ -2164,7 +2245,7 @@ export const fetchFavoriteDashboard = () => async (dispatch, getState) => {
 
     dispatch(fetchFavoriteDashboardSuccess(data));
   } catch (error) {
-    console.log("error", error);
+    console.log('error', error);
     dispatch(fetchFavoriteDashboardFail(error));
   }
 };
@@ -2172,7 +2253,7 @@ export const fetchFavoriteDashboard = () => async (dispatch, getState) => {
 export const fetchFavoriteDashboardStart = () => {
   return {
     type: FETCH_FAVORITE_DASHBOARD_START,
-    payload: {},
+    payload: {}
   };
 };
 
@@ -2183,7 +2264,7 @@ export const fetchFavoriteDashboardSuccess = (updatedDriver) => {
 export const fetchFavoriteDashboardFail = () => {
   return {
     type: FETCH_FAVORITE_DASHBOARD_FAIL,
-    payload: {},
+    payload: {}
   };
 };
 
@@ -2195,7 +2276,7 @@ export const favoriteDashboardDelete = (id) => async (dispatch, getState) => {
 
     dispatch(favoriteDashboardDeleteSuccess(id));
   } catch (error) {
-    console.log("error", error);
+    console.log('error', error);
     dispatch(favoriteDashboardDeleteFail(error));
   }
 };
@@ -2203,7 +2284,7 @@ export const favoriteDashboardDelete = (id) => async (dispatch, getState) => {
 export const favoriteDashboardDeleteStart = () => {
   return {
     type: FAVORITE_DASHBOARD_DELETE_START,
-    payload: {},
+    payload: {}
   };
 };
 
@@ -2214,12 +2295,12 @@ export const favoriteDashboardDeleteSuccess = (updatedDriver) => {
 export const favoriteDashboardDeleteFail = () => {
   return {
     type: FAVORITE_DASHBOARD_DELETE_FAIL,
-    payload: {},
+    payload: {}
   };
 };
 export const selectFavoriteStart = () => {
   return {
-    type: SELECT_FAVORITE_START,
+    type: SELECT_FAVORITE_START
   };
 };
 export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
@@ -2237,15 +2318,15 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
       const urlParams = new URLSearchParams(favorite?.value);
       const myParam = urlParams.get(value);
 
-      return myParam ?? "";
+      return myParam ?? '';
     };
     const data = getValueFromQueryString(name);
     if (data || boolean) {
       if (multiple) {
-        return data.split(":");
+        return data.split(':');
       }
       if (boolean) {
-        return data === "false" ? false : true;
+        return data === 'false' ? false : true;
       }
 
       return data;
@@ -2253,87 +2334,86 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
     return null;
   };
   const queryParams = {
-    isDynamicDate: getDataFromQuery("isDynamicDate", false, true),
-    isFlexible: getDataFromQuery("isFlexible") === "true" ? true : false,
+    isDynamicDate: getDataFromQuery('isDynamicDate', false, true),
+    isFlexible: getDataFromQuery('isFlexible') === 'true' ? true : false,
     id: favorite?.id,
-    selectedZone: getDataFromQuery("selectedZone")
-      ? getDataFromQuery("selectedZone")
+    selectedZone: getDataFromQuery('selectedZone')
+      ? getDataFromQuery('selectedZone')
       : [],
-    selectedCity: getDataFromQuery("selectedCity")
-      ? getDataFromQuery("selectedCity")
+    selectedCity: getDataFromQuery('selectedCity')
+      ? getDataFromQuery('selectedCity')
       : [],
-    selectedVechile: getDataFromQuery("selectedVechile")
-      ? getDataFromQuery("selectedVechile")
+    selectedVechile: getDataFromQuery('selectedVechile')
+      ? getDataFromQuery('selectedVechile')
       : [],
-    selectedMeasures: getDataFromQuery("selectedMeasures")
-      ? getDataFromQuery("selectedMeasures")
+    selectedMeasures: getDataFromQuery('selectedMeasures')
+      ? getDataFromQuery('selectedMeasures')
       : [],
-    selectSerial: getDataFromQuery("selectSerial")
-      ? getDataFromQuery("selectSerial")
+    selectSerial: getDataFromQuery('selectSerial')
+      ? getDataFromQuery('selectSerial')
       : [],
-    selectBinPositionOptions: getDataFromQuery("selectBinPositionOptions"),
-    selectBinColorOptions: getDataFromQuery("selectBinColorOptions"),
-    selectedCapacityOptions: getDataFromQuery("selectedCapacityOptions"),
+    selectBinPositionOptions: getDataFromQuery('selectBinPositionOptions'),
+    selectBinColorOptions: getDataFromQuery('selectBinColorOptions'),
+    selectedCapacityOptions: getDataFromQuery('selectedCapacityOptions'),
     group_by:
-      getDataFromQuery("groupByName", false) &&
-        getDataFromQuery("groupByValue", false)
+      getDataFromQuery('groupByName', false) &&
+        getDataFromQuery('groupByValue', false)
         ? {
-          name: getDataFromQuery("groupByName", false),
-          value: getDataFromQuery("groupByValue", false),
+          name: getDataFromQuery('groupByName', false),
+          value: getDataFromQuery('groupByValue', false)
         }
         : null,
-    selectedRange: getDataFromQuery("selectedRangeName", false)
+    selectedRange: getDataFromQuery('selectedRangeName', false)
       ? {
-        name: getDataFromQuery("selectedRangeName", false),
+        name: getDataFromQuery('selectedRangeName', false)
       }
       : null,
     selectedDate:
-      getDataFromQuery("selectedDateName", false) &&
-        getDataFromQuery("dateFrom", false) &&
-        getDataFromQuery("dateTo", false)
+      getDataFromQuery('selectedDateName', false) &&
+        getDataFromQuery('dateFrom', false) &&
+        getDataFromQuery('dateTo', false)
         ? {
-          name: getDataFromQuery("selectedDateName", false),
-          dateFrom: getDataFromQuery("dateFrom", false),
-          dateTo: getDataFromQuery("dateTo", false),
+          name: getDataFromQuery('selectedDateName', false),
+          dateFrom: getDataFromQuery('dateFrom', false),
+          dateTo: getDataFromQuery('dateTo', false)
         }
         : null,
     filterControl: {
-      binPosition: getDataFromQuery("binPosition", false, true),
-      binSize: getDataFromQuery("binSize", false, true),
-      binCapacity: getDataFromQuery("binCapacity", false, true),
-      binColor: getDataFromQuery("binColor", false, true),
-      totalVechile: getDataFromQuery("totalVechile", false, true),
-      vechilePerformance: getDataFromQuery("vechilePerformance", false, true),
-      totalLifts: getDataFromQuery("totalLifts", false, true),
-      totalBins: getDataFromQuery("totalBins", false, true),
-      average: getDataFromQuery("average", false, true),
-      totalSerial: getDataFromQuery("totalSerial", false, true),
+      binPosition: getDataFromQuery('binPosition', false, true),
+      binSize: getDataFromQuery('binSize', false, true),
+      binCapacity: getDataFromQuery('binCapacity', false, true),
+      binColor: getDataFromQuery('binColor', false, true),
+      totalVechile: getDataFromQuery('totalVechile', false, true),
+      vechilePerformance: getDataFromQuery('vechilePerformance', false, true),
+      totalLifts: getDataFromQuery('totalLifts', false, true),
+      totalBins: getDataFromQuery('totalBins', false, true),
+      average: getDataFromQuery('average', false, true),
+      totalSerial: getDataFromQuery('totalSerial', false, true)
     },
-    dashboardType: getDataFromQuery("dashboardType", false),
-
+    dashboardType: getDataFromQuery('dashboardType', false)
   };
   if (
     queryParams?.isDynamicDate &&
     !queryParams?.isFlexible &&
     queryParams?.selectedDate &&
-    !queryParams?.selectedDate?.name?.includes("Exact")
+    !queryParams?.selectedDate?.name?.includes('Exact')
   ) {
     //set dynamic date for last day , last 7 day last 14 days...
     let date0 = queryParams?.selectedDate?.dateFrom;
     let date1 = queryParams?.selectedDate?.dateTo;
-    if (queryParams?.selectedDate?.name?.includes("7")) {
-      console.log("7");
-      date0 = moment().subtract(7, "days").format("YYYY-MM-DD");
-      date1 = moment().format("YYYY-MM-DD");
-    } else if (queryParams?.selectedDate?.name?.includes("14")) {
-      date0 = moment().subtract(14, "days").format("YYYY-MM-DD");
-      date1 = moment().format("YYYY-MM-DD");
-    } else if (queryParams?.selectedDate?.name?.includes("30")) {
-      date0 = moment().subtract(30, "days").format("YYYY-MM-DD");
-      date1 = moment().format("YYYY-MM-DD");
+    if (queryParams?.selectedDate?.name?.includes('7')) {
+      console.log('7');
+      date0 = moment().subtract(7, 'days').format('YYYY-MM-DD');
+      date1 = moment().format('YYYY-MM-DD');
+    } else if (queryParams?.selectedDate?.name?.includes('14')) {
+      date0 = moment().subtract(14, 'days').format('YYYY-MM-DD');
+      date1 = moment().format('YYYY-MM-DD');
+    } else if (queryParams?.selectedDate?.name?.includes('30')) {
+      date0 = moment().subtract(30, 'days').format('YYYY-MM-DD');
+      date1 = moment().format('YYYY-MM-DD');
     } else {
-      date0 = moment().subtract(1, "days").format("YYYY-MM-DD");
-      date1 = moment().format("YYYY-MM-DD");
+      date0 = moment().subtract(1, 'days').format('YYYY-MM-DD');
+      date1 = moment().format('YYYY-MM-DD');
     }
     queryParams.selectedDate.dateFrom = date0;
     queryParams.selectedDate.dateTo = date1;
@@ -2342,14 +2422,14 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
   let filteredNullValues = Object.fromEntries(
     Object.entries(queryParams).filter(([_, v]) => v != null)
   );
-  console.log('filteredNullValues', filteredNullValues)
+  console.log('filteredNullValues', filteredNullValues);
   dispatch(setAllFilter(filteredNullValues));
 
   dispatch(setFavorite(favorite?.id));
   if (router) {
-    if (router.pathname.includes("dashboard")) {
+    if (router.pathname.includes('dashboard')) {
       dispatch(filterStart());
-    } else if (router.pathname.includes("reports")) {
+    } else if (router.pathname.includes('reports')) {
       dispatch(filterReport());
     }
   }
@@ -2358,21 +2438,21 @@ export const onSelectFavorite = (id, router) => async (dispatch, getState) => {
 export const setFavorite = (id) => {
   return {
     type: SELECT_FAVORITE,
-    payload: id,
+    payload: id
   };
 };
 
 export const setFilterTabValue = (value) => {
   return {
     type: SET_FILTER_TAB_VALUE,
-    payload: value,
+    payload: value
   };
 };
 
 export const fetchWasteBinMoreSuccess = (value) => {
   return {
     type: FETCH_MORE_WASTE_BIN,
-    payload: value,
+    payload: value
   };
 };
 
@@ -2388,12 +2468,12 @@ export const fetchWasteBinMore = () => async (dispatch, getState) => {
         ...queryParams,
         page: 1,
         offset: 100,
-        cid: authState?.AuthData?.user_id ?? undefined,
-      },
+        cid: authState?.AuthData?.user_id ?? undefined
+      }
     });
     dispatch(fetchWasteBinMoreSuccess(data));
   } catch (error) {
-    console.log("error", error);
+    console.log('error', error);
     dispatch(fetchFavoriteDashboardFail(error));
   }
 };

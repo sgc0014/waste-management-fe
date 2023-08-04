@@ -2,6 +2,7 @@ pipeline {
     agent none
 
     environment {
+        APP_DEV = 'fe-dev'
         APP_PRE_QA = 'fe-pre-qa'
         APP_QA = 'fe-qa-prod'
         APP_PROD = 'fe-prod'
@@ -50,7 +51,53 @@ pipeline {
                 }
             }
         }
-
+        stage ('Deploy to DEV') {
+            when {
+                branch 'DEV'
+            }
+            agent {
+                kubernetes {
+                    yaml '''
+                    apiVersion: v1
+                    kind: Pod
+                    metadata:
+                        labels: {}
+                    spec:
+                        imagePullSecrets:
+                        - name: regcred
+                        containers:
+                        - name: argo
+                          image: projaixdev/argocd-cli:v2.7.5-ubuntu
+                          tty: true
+                          command:
+                          - sleep
+                          - 99999
+                          env:
+                          - name: USER
+                            value: root
+                    '''
+                }
+            }
+            steps {
+                container('argo') {
+                    withCredentials([usernamePassword(credentialsId: 'argocd-credentials', usernameVariable: 'ARGO_USERNAME', passwordVariable: 'ARGO_PASSWORD')]) {
+                      retry(5) {
+                          sh label: "Setting image tag", script: '''
+                          argocd login  --plaintext argocd-server.argocd.svc --username $ARGO_USERNAME --password $ARGO_PASSWORD
+                          argocd --plaintext app set ${APP_DEV} -p base-chart-aix.image.tag=${GIT_COMMIT}
+                          '''
+                      }
+                      retry(2) {
+                          timeout(time: 25, unit: 'MINUTES') {
+                            sh label: "Wait for sync to finish", script: '''
+                            argocd --plaintext app wait ${APP_DEV} --health --timeout 30
+                            '''
+                          }
+                      }
+                    }
+                }
+            }
+        }
         stage ('Deploy to PRE-QA') {
             when {
                 branch 'PRE-QA'

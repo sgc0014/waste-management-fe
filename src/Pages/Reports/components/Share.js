@@ -151,6 +151,9 @@ export default function Share({
   headers = [],
   allowAll = false,
 }) {
+
+  console.log("share modal", page)
+
   const { dashboardType } = useSelector((state) => state.filterReducer);
   const { group_by } = useSelector((state) => state.filterReducer);
 
@@ -181,7 +184,7 @@ export default function Share({
         : undefined;
 
     let finalHeaders = headers;
-
+    console.log("dashboardType", dashboardType)
     if (reportType === "detailed") {
       // headers = [
       //   "LIFT_ID",
@@ -214,31 +217,37 @@ export default function Share({
       //   "CAPACITY_50",
       //   "CAPACITY_100",
       // ]
+      if (dashboardType !== 'container') {
 
-      if (group_by?.name?.toLowerCase()?.includes("vehicle")) {
-        finalHeaders = ["PLATE_ID", "CITY", ...headers];
-      } else {
-        finalHeaders = ["CITY", "PLATE_ID", ...headers];
+        if (group_by?.name?.toLowerCase()?.includes("vehicle")) {
+          finalHeaders = ["PLATE_ID", "CITY", ...headers];
+        } else {
+          finalHeaders = ["CITY", "PLATE_ID", ...headers];
+        }
       }
+
     } else {
       console.log("headers", headers);
       finalHeaders = [
         ...headers.map((el) => {
-          if (el?.includes("EVENT_ID")) {
-            return "LIFT_ID";
-          }
-          if (el?.includes("PLATE_ID")) {
-            if (dashboardType === "input3") {
-              return "PLATE_ID";
+          if (dashboardType !== 'container') {
 
+            if (el?.includes("EVENT_ID")) {
+              return "LIFT_ID";
             }
-            return "LICENSE_PLATE_ID";
-          }
-          if (el?.includes("START_TIME")) {
-            return "EVENT_START";
-          }
-          if (el?.includes("END_TIME")) {
-            return "EVENT_END";
+            if (el?.includes("PLATE_ID")) {
+              if (dashboardType === "input3") {
+                return "PLATE_ID";
+
+              }
+              return "LICENSE_PLATE_ID";
+            }
+            if (el?.includes("START_TIME")) {
+              return "EVENT_START";
+            }
+            if (el?.includes("END_TIME")) {
+              return "EVENT_END";
+            }
           }
           return el;
         }),
@@ -247,12 +256,15 @@ export default function Share({
     const finalQuery = {
       ...filterQueryParams,
       event_ids:
-        reportType !== "summary" && finalEventId && !allEvents
+        dashboardType !== 'container' && reportType !== "summary" && finalEventId && !allEvents
           ? "'" + finalEventId + "'"
           : undefined,
       offset: allEvents
         ? allowAll && type === "csv"
-          ? undefined
+          ?
+          dashboardType === 'container' ?
+            9999999999 :
+            undefined
           : 500
         : rows.length >= 500
           ? 500
@@ -260,8 +272,8 @@ export default function Share({
       type: "email",
       file_format: type,
       email,
-      page: (reportType === "summary" && !allEvents) ? page : 1,
-      order,
+      page: dashboardType === 'container' ? page : (reportType === "summary" && !allEvents) ? page : 1,
+      order: dashboardType === 'container' ? order.toUpperCase() : order,
       sort,
       columns_headers: uniq(finalHeaders),
       isHebrew: localStorage.getItem("language")
@@ -270,7 +282,7 @@ export default function Share({
           : false
         : false,
     };
-    console.log('dashboardType', dashboardType, 'reportType', reportType, allEvents, allowAll)
+    console.log('dashboardType', dashboardType, 'reportType', reportType, allEvents, allowAll, 'finalQuery', finalQuery)
     if (dashboardType === "input3") {
       axios1
         .post(
@@ -308,7 +320,8 @@ export default function Share({
           handleClose();
         });
 
-    } else {
+    }
+    else if (dashboardType === "truck") {
       axios1
         .post(
           reportType === "detailed"
@@ -320,6 +333,43 @@ export default function Share({
                 ? "/api/mass/summary_report"
                 : "/api/export_summary_report"
               : "/api/export_docs_v2",
+          {
+            ...finalQuery,
+          }
+        )
+        .then((res) => {
+          if (
+            (reportType === "detailed" || reportType === "summary") &&
+            allEvents &&
+            allowAll &&
+            type === "csv"
+          ) {
+            toast.success(
+              "File being generated. You will receive an email soon."
+            );
+          } else {
+            toast.success("Email sent successfully");
+          }
+
+          handleClose();
+        });
+    }
+    else {
+      axios1
+        .post(
+          reportType === "detailed"
+            ? allEvents && allowAll && type === "csv"
+              ? "/api/container/container_detail_status_report/download"
+              : "/api/container/container_detail_status_report/download"
+            : reportType === "summaryCity"
+              ? allEvents && allowAll && type === "csv"
+                ? "/api/container/summary_collection_report/download"
+                : "/api/container/summary_collection_report/download"
+              : reportType === "summaryWorkplan"
+                ? allEvents && allowAll && type === "csv"
+                  ? "/api/container/detail_collection_report/download"
+                  : "/api/container/detail_collection_report/download"
+                : "/api/container/container_summary_status_report/download",
           {
             ...finalQuery,
           }
