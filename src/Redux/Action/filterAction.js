@@ -931,7 +931,7 @@ export const containerFilterQueryParams = (
       ? "'" + finalContainerType + "'"
       : undefined,
     status: finalStatus ? "'" + finalStatus + "'" : undefined,
-    finalContainerFullness: finalContainerFullness ? "'" + finalContainerFullness + "'" : undefined,
+    fullness: finalContainerFullness ? "'" + finalContainerFullness + "'" : undefined,
     group_by: group_by
       ? `${group_by?.value === 'plate' ? 'license_plate' : group_by?.value
       }`
