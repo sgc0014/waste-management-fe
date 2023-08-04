@@ -248,9 +248,30 @@ export default function ContainerReport() {
     selectBinPositionOptions,
     group_by,
     selectLiftTypeOptions,
-    selectLiftStatusOptions
+    selectLiftStatusOptions,
+    dashboardType,
+    selectedType,
+    selectedDriverClass,
+    selectedRange,
+    selectedContainers,
+    selectContainerStatusOptions,
+    selectedContainerCapacityOptions,
+    selectBinWeightOptions,
+    selectContainerTypeOptions,
+    selectContainerWeightOptions,
+    containers,
+    containersData,
+    selectPickup,
+    containerTypeOptions,
+    show_only_pickup_reason,
+    show_only_collected_not_collected,
+    show_only_capacity,
+    show_only_status,
+    selectedContainerGroup,
+    containergroupResponse,
+    selectedContainerFullnessOptions
   } = useSelector((state) => state.filterReducer);
-
+  console.log("selectedDate", selectedDate)
 
   const authState = useSelector((state) => state.authReducer);
 
@@ -261,90 +282,134 @@ export default function ContainerReport() {
   const filterParamsData = () => {
     const finalZone = !!selectedZone.length
       ? selectedZone.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const finalCity = !!selectedCity.length
+      : `'all'`;
+
+    const finalCity = (!!selectedCity.length && !selectedCity.includes('all'))
       ? selectedCity.reduce((f, s) => `${f}','${s}`)
-      : !!destinations.length
-        ? destinations.reduce((f, s) => `${f}','${s}`)
-        : undefined;
-    const finalVechile = !!selectedVechile.length
+      : undefined;
+    const finalType = !!selectedType.length
+      ? selectedType.reduce((f, s) => `${f}','${s}`)
+      : `'all'`;
+
+    const finalVechile = (!!selectedVechile.length && !selectedVechile.includes('all'))
       ? selectedVechile.reduce((f, s) => `${f}','${s}`)
-      : !!vechiles.length
-        ? vechiles.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+    const finalDriverClass = !!selectedDriverClass.length
+      ? selectedDriverClass.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+
+    const getSensorId = (array = []) => {
+      return containersData
+        .filter((el) => array.includes(el?.container_id))
+        .map((data) => {
+          return data?.sensor_id;
+        });
+    };
+
+    let allContainerIdFromContainerGroup = [];
+    if (!!selectedContainerGroup.length) {
+      const selectedGroup = containergroupResponse.filter((el) =>
+        selectedContainerGroup.includes(el?.name)
+      );
+      selectedGroup.map((el) => {
+        allContainerIdFromContainerGroup = [
+          ...allContainerIdFromContainerGroup,
+          ...el?.containers.map((el) => el?.sensor_id)
+        ];
+        return el;
+      });
+    }
+
+
+    const finalContainer =
+      dashboardType === 'containerGroup' &&
+        !!allContainerIdFromContainerGroup.length
+        ? allContainerIdFromContainerGroup.reduce((f, s) => `${f}','${s}`)
+        : !!selectedContainers.length
+          ? getSensorId(selectedContainers).reduce((f, s) => `${f}','${s}`)
+          : undefined;
+
+    const finalVolume = !!selectContainerWeightOptions.length
+      ? selectContainerWeightOptions.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+    const finalContainerFullness = !!selectedContainerFullnessOptions.length
+      ? selectedContainerFullnessOptions.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+    const finalStatus = !!selectContainerStatusOptions.length
+      ? selectContainerStatusOptions.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+    const finalCapacity = !!selectedContainerCapacityOptions.length
+      ? selectedContainerCapacityOptions.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+    const finalContainerType = !!selectContainerTypeOptions.length
+      ? selectContainerTypeOptions.reduce((f, s) => `${f}','${s}`)
+      : undefined;
+
+    const finalPickup = !!selectPickup.length
+      ? selectPickup.reduce((f, s) => `${f.toLowerCase()}','${s.toLowerCase()}`)
+      : undefined;
+    const finalShowPickup =
+      show_only_pickup_reason && show_only_pickup_reason.length
+        ? show_only_pickup_reason.reduce(
+          (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
+        )
         : undefined;
-    const finalMeasure = !!selectedMeasures.length
-      ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-
-
-    const finalShowColor = !!selectBinColorOptions.length
-      ? selectBinColorOptions.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const finalShowSize = !!selectBinSizeOptions.length
-      ? selectBinSizeOptions.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const finalShowCapacity = !!selectedCapacityOptions.length
-      ? selectedCapacityOptions.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const finalShowPosition = !!selectBinPositionOptions.length
-      ? selectBinPositionOptions.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const finalLiftStatus = !!selectLiftStatusOptions.length
-      ? selectLiftStatusOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
-      : undefined;
-    const finalLiftType = !!selectLiftTypeOptions.length
-      ? selectLiftTypeOptions.reduce((f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`)
-      : undefined;
+    const finalShowCollected =
+      show_only_collected_not_collected &&
+        show_only_collected_not_collected.length
+        ? show_only_collected_not_collected.reduce(
+          (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
+        )
+        : undefined;
+    const finalShowcapacity =
+      show_only_capacity && show_only_capacity.length
+        ? show_only_capacity.reduce(
+          (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
+        )
+        : undefined;
+    const finalShowStatus =
+      show_only_status && show_only_status.length
+        ? show_only_status.reduce(
+          (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
+        )
+        : undefined;
     const params = {
-      bin_type: 'Waste_Bin_Lift',
-      zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-      city_list: finalCity ? "'" + finalCity + "'" : undefined,
+      bin_type: undefined,
+      // zone_list: finalZone ? "'" + finalZone + "'" : "all",
+      city_list: finalCity ? "'" + finalCity + "'" : `'all'`,
+      // city_list: finalType ? "'" + finalType + "'" : "all",
+      imei: finalContainer ? "'" + finalContainer + "'" : `'all'`,
+
+      driver_list: finalDriverClass ? "'" + finalDriverClass + "'" : undefined,
       plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
       occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
       occurence_to: selectedDate?.dateTo ?? '2022-01-01',
-      blue_count: selectBinColorOptions?.includes('color_blue') ? 1 : undefined,
-      green_count: selectBinColorOptions?.includes('color_green') ? 1 : undefined,
-      orange_count: selectBinColorOptions?.includes('color_orange')
-        ? 1
+      total_volume: finalVolume ? "'" + finalVolume + "'" : undefined,
+      capacity: finalCapacity ? "'" + finalCapacity + "'" : undefined,
+      // collect_not_collect: finalContainerType ? "'" + finalContainerType + "'" : undefined,
+      container_type: finalContainerType
+        ? "'" + finalContainerType + "'"
         : undefined,
-      unknown_count: selectBinColorOptions?.includes('color_unknown')
-        ? 1
+      status: finalStatus ? "'" + finalStatus + "'" : undefined,
+      finalContainerFullness: finalContainerFullness ? "'" + finalContainerFullness + "'" : undefined,
+      group_by: group_by
+        ? `${group_by?.value === 'plate' ? 'license_plate' : group_by?.value
+        }`
         : undefined,
-      position_open: selectBinPositionOptions?.includes('position_open')
-        ? 1
+      finalPickup: finalPickup ? "'" + finalPickup + "'" : undefined,
+      show_only_pickup_reason: finalShowPickup
+        ? "'" + finalShowPickup + "'"
         : undefined,
-      position_close: selectBinPositionOptions?.includes('position_close')
-        ? 1
+      show_only_collected_not_collected: finalShowCollected
+        ? "'" + finalShowCollected + "'"
         : undefined,
-      size_240_360: selectBinSizeOptions?.includes('size_240_360')
-        ? 1
+      show_only_capacity: finalShowcapacity
+        ? "'" + finalShowcapacity + "'"
         : undefined,
-      size_770_1100: selectBinSizeOptions?.includes('size_770_1100')
-        ? 1
-        : undefined,
-      capacity_0: selectedCapacityOptions?.includes('capacity_0') ? 1 : undefined,
-      capacity_50: selectedCapacityOptions?.includes('capacity_50')
-        ? 1
-        : undefined,
-      capacity_100: selectedCapacityOptions?.includes('capacity_100')
-        ? 1
-        : undefined,
-      measures: finalMeasure ? "'" + finalMeasure + "'" : undefined,
-      show_only_color: finalShowColor ? "'" + finalShowColor + "'" : undefined,
-      show_only_position: finalShowPosition ? "'" + finalShowPosition + "'" : undefined,
-
-      show_only_capacity: finalShowCapacity ? "'" + finalShowCapacity + "'" : undefined,
-
-      show_only_size: finalShowSize ? "'" + finalShowSize + "'" : undefined,
-
-      group_by: group_by ? group_by?.value : undefined,
-      selectLiftStatusOptions:
-        !!selectLiftStatusOptions.length ? selectLiftStatusOptions.join(':') : undefined,
-      selectLiftTypeOptions:
-        !!selectLiftTypeOptions.length ? selectLiftTypeOptions.join(':') : undefined,
-      lift_status: finalLiftStatus ? "'" + finalLiftStatus + "'" : undefined,
-      lift_type: finalLiftType ? "'" + finalLiftType + "'" : undefined
+      show_only_status: finalShowStatus ? "'" + finalShowStatus + "'" : undefined
     };
+
+
 
     return params;
 
@@ -608,28 +673,28 @@ export function EnhancedTableToolbar(props) {
       </Popover>
       <Box sx={{ borderBottom: 1, borderColor: 'divider' }}>
         <Tabs value={tabValue} onChange={handleChange} aria-label="basic tabs example">
-          <Tab sx={{padding:'12px 4px'}} label={
+          <Tab sx={{ padding: '12px 4px' }} label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 0} />
               <Typography textTransform={'capitalize'} fontSize={'small'}> {translate("Summary collection")}</Typography>
             </Box>
 
           } />
-          <Tab sx={{padding:'12px 4px'}} label={
+          <Tab sx={{ padding: '12px 4px' }} label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 1} />
               <Typography textTransform={'capitalize'} fontSize={'small'}> {translate("Detailed Collection")}</Typography>
             </Box>
 
           } />
-          <Tab sx={{padding:'12px 4px'}} label={
+          <Tab sx={{ padding: '12px 4px' }} label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 2} />
               <Typography textTransform={'capitalize'} fontSize={'small'}> {translate("Containers Summary")}</Typography>
             </Box>
 
           } />
-          <Tab sx={{padding:'12px 4px'}} label={
+          <Tab sx={{ padding: '12px 4px' }} label={
             <Box display={'flex'} alignItems={'center'} >
               <StyledCheckbox isActive={true} checked={tabValue === 3} />
               <Typography textTransform={'capitalize'} fontSize={'small'}> {translate("Containers Detailed")}</Typography>
