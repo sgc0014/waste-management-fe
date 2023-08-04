@@ -1443,7 +1443,7 @@ export const filterStart = () => async (dispatch, getState) => {
           notCollectedResponse: collectedResponse?.data && collectedResponse?.data.map(el => ({ LABEL: el?.LABEL, VALUE: el?.NOT_COLLECTED })),
 
           containerMapResponse: containerMapResponse?.data,
-          weightResponse: weightResponse?.data
+          weightResponse: weightResponse?.data && weightResponse?.data.map(el => ({ LABEL: el?.LABEL, VALUE: el?.TOTAL_WEIGHT_COLLECTED }))
         })
       );
     }
