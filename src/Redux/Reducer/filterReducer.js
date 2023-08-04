@@ -378,16 +378,16 @@ const initialState = {
   ],
   containerFullnessOptions: [
     {
-      name: 'empty',
-      value: 'empty'
+      name: 'EMPTY',
+      value: 'EMPTY'
     },
     {
-      name: 'partial',
-      value: 'partial'
+      name: 'PARTIAL',
+      value: 'PARTIAL'
     },
     {
-      name: 'full',
-      value: 'full'
+      name: 'FULL',
+      value: 'FULL'
     },
 
   ],
