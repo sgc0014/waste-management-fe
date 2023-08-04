@@ -1128,7 +1128,7 @@ function Dashboard() {
                     options={totalResponse?.map((el) => ({
                       name: el["LABEL"],
                     }))}
-                    name={"selectedContainers"}
+                    name={name}
                     handleFilter={handleFilter}
                     filterTitle={translate("Select Vehicle")}
                     currentFilterStateData={selectedVechile}

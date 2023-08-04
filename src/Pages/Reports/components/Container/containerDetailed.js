@@ -63,13 +63,13 @@ function DetailedReport({
       sortKey: 'ZONE'
     },
     {
-      id: 'SITE',
+      id: 'SITE_ID',
       numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('SITE'),
       visible: true,
-      sortKey: 'SITE'
+      sortKey: 'SITE_ID'
     },
 
 
@@ -86,13 +86,13 @@ function DetailedReport({
     },
 
     {
-      id: 'CONTAINER_ID',
+      id: 'IMEI',
       numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('CONTAINER_ID'),
       visible: true,
-      sortKey: 'CONTAINER_ID'
+      sortKey: 'IMEI'
 
 
     },
@@ -109,13 +109,13 @@ function DetailedReport({
     },
 
     {
-      id: 'ADDRESS',
+      id: 'CONTAINER_ADDRESS',
       numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('ADDRESS'),
       visible: true,
-      sortKey: 'ADDRESS'
+      sortKey: 'CONTAINER_ADDRESS'
     },
 
 
@@ -141,19 +141,19 @@ function DetailedReport({
     },
 
     {
-      id: 'LAST_UPDATE',
+      id: 'CREATED_AT_DATE',
       numeric: true,
       disablePadding: false,
       sortable: false,
       label: translate('LAST_UPDATE'),
       visible: true,
-      sortKey: 'LAST_UPDATE'
+      sortKey: 'CREATED_AT_DATE'
 
 
     },
 
     {
-      id: 'FULLNESS',
+      id: 'ACTUAL_VOLUME',
       numeric: true,
       disablePadding: false,
       sortable: false,
