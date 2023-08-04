@@ -545,10 +545,11 @@ export function EnhancedTableToolbar(props) {
     headers = [],
     hidePageEvents = false
   } = props;
-  const [allEvents1, setAllEvents1] = React.useState(false);
-  const [allEvents2, setAllEvents2] = React.useState(false);
-  const [allEvents3, setAllEvents3] = React.useState(false);
-  const [allEvents4, setAllEvents4] = React.useState(false);
+  console.log("share", page)
+  const [allEvents1, setAllEvents1] = React.useState(true);
+  const [allEvents2, setAllEvents2] = React.useState(true);
+  const [allEvents3, setAllEvents3] = React.useState(true);
+  const [allEvents4, setAllEvents4] = React.useState(true);
   const [detailedReports, setDetailedReports] = React.useState(true);
 
   const { group_by } = useSelector(state => state.filterReducer)

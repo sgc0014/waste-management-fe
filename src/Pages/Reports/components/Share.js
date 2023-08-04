@@ -151,6 +151,9 @@ export default function Share({
   headers = [],
   allowAll = false,
 }) {
+
+  console.log("share modal", page)
+
   const { dashboardType } = useSelector((state) => state.filterReducer);
   const { group_by } = useSelector((state) => state.filterReducer);
 
@@ -269,7 +272,7 @@ export default function Share({
       type: "email",
       file_format: type,
       email,
-      page: (reportType === "summary" && !allEvents) ? page : 1,
+      page: dashboardType === 'container' ? page : (reportType === "summary" && !allEvents) ? page : 1,
       order: dashboardType === 'container' ? order.toUpperCase() : order,
       sort,
       columns_headers: uniq(finalHeaders),
@@ -279,7 +282,7 @@ export default function Share({
           : false
         : false,
     };
-    console.log('dashboardType', dashboardType, 'reportType', reportType, allEvents, allowAll,'finalQuery',finalQuery)
+    console.log('dashboardType', dashboardType, 'reportType', reportType, allEvents, allowAll, 'finalQuery', finalQuery)
     if (dashboardType === "input3") {
       axios1
         .post(
