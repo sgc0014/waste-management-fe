@@ -1278,7 +1278,18 @@ function Dashboard() {
 
                 <CardOverview
                   title={translate("Weight Collected")}
-                  total={0}
+                  total={
+                    _.chain(weightResponse)
+                      .filter(
+                        (item) =>
+                          !_.isNil(
+                            item["VALUE"] 
+                          )
+                      )
+                      .map((item) => item["VALUE"])
+                      .sum()
+                      .value() ?? 0
+                  }
                   filter={null}
                   chartConfig={weightSource.chart}
                   data={weightSource.data}
