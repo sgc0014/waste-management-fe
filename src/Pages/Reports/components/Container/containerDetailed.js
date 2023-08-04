@@ -198,39 +198,7 @@ function DetailedReport({
 
 
     },
-    // {
-    //   id: 'MAX_WASTE_HEIGHT',
-    //   numeric: true,
-    //   disablePadding: false,
-    //   sortable: false,
-    //   label: translate('Max Height (M)'),
-    //   visible: true,
-    //   sortKey: 'MAX_WASTE_HEIGHT'
-
-
-    // },
-    // {
-    //   id: 'MAX_WASTE_WEIGHT',
-    //   numeric: true,
-    //   disablePadding: false,
-    //   sortable: false,
-    //   label: translate('Max Weight(KG)'),
-    //   visible: true,
-    //   sortKey: 'MAX_WASTE_WEIGHT'
-
-
-    // },
-    // {
-    //   id: 'FULL_ALARM',
-    //   numeric: true,
-    //   disablePadding: false,
-    //   sortable: false,
-    //   label: translate('FULL_ALARM'),
-    //   visible: true,
-    //   sortKey: 'FULL_ALARM'
-
-
-    // },
+   
 
     // {
     //   id: 'actions',

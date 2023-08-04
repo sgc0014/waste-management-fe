@@ -9,7 +9,7 @@ import { filterReport } from '../../../../Redux/Action/filterAction';
 
 function SummaryWorkplanReport({
   tabValue,
-  setTabValue,filterParamsData }) {
+  setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState('desc');
   const [orderBy, setOrderBy] = React.useState('CREATED_AT_DATE');
   const [selected, setSelected] = React.useState([]);
@@ -188,6 +188,39 @@ function SummaryWorkplanReport({
       label: translate('CAPACITY_DURING_COLLECTION'),
       visible: true,
       sortKey: 'CAPACITY_DURING_COLLECTION'
+
+
+    },
+    {
+      id: 'MAX_WASTE_HEIGHT',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('Max Height (M)'),
+      visible: true,
+      sortKey: 'MAX_WASTE_HEIGHT'
+
+
+    },
+    {
+      id: 'MAX_WASTE_WEIGHT',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('Max Weight(KG)'),
+      visible: true,
+      sortKey: 'MAX_WASTE_WEIGHT'
+
+
+    },
+    {
+      id: 'FULL_ALARM',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('FULL_ALARM'),
+      visible: true,
+      sortKey: 'FULL_ALARM'
 
 
     },
