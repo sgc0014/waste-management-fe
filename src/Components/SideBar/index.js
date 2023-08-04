@@ -1772,7 +1772,7 @@ const SideBar = () => {
             )}
           </div>
         </div>
-      </Container>
+      </Container >
     </>
   );
 };
