@@ -67,7 +67,7 @@ function SummaryWorkplanReport({
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate('VECHILE'),
+      label: translate('VEHICLE'),
       visible: true,
       sortKey: 'LICENSE_PLATE'
     },
