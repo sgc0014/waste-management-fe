@@ -35,7 +35,7 @@ export const AltListItem = ({ value, handleAddFilterType, selected }) => {
       justifyContent={'space-between'}
       p={'16px 0'}
       borderBottom={'1px solid #E2E2E2'}
-      flexDirection={localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? 'row-reverse' : 'row'}
+      flexDirection={localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'}
     >
       <Typography3
         sx={{
@@ -79,7 +79,7 @@ export const ListItem = ({ name, value, handleToggle, label }) => {
       justifyContent={'space-between'}
       p={'16px 0'}
       borderBottom={'1px solid #E2E2E2'}
-      flexDirection={localStorage.getItem('language') === 'he' && (location.pathname.includes('dashboard') || location.pathname.includes('reports')) ? 'row-reverse' : 'row'}
+      flexDirection={localStorage.getItem('language') === 'he' ? 'row-reverse' : 'row'}
     >
       <Typography3 sx={{
         display: 'flex',
