@@ -9,7 +9,7 @@ import { filterReport } from '../../../../Redux/Action/filterAction';
 
 function SummaryWorkplanReport({
   tabValue,
-  setTabValue, }) {
+  setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState('desc');
   const [orderBy, setOrderBy] = React.useState('CREATED_AT_DATE');
   const [selected, setSelected] = React.useState([]);
@@ -191,6 +191,39 @@ function SummaryWorkplanReport({
 
 
     },
+    {
+      id: 'MAX_WASTE_HEIGHT',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('Max Height (M)'),
+      visible: true,
+      sortKey: 'MAX_WASTE_HEIGHT'
+
+
+    },
+    {
+      id: 'MAX_WASTE_WEIGHT',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('Max Weight(KG)'),
+      visible: true,
+      sortKey: 'MAX_WASTE_WEIGHT'
+
+
+    },
+    {
+      id: 'FULL_ALARM',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('FULL_ALARM'),
+      visible: true,
+      sortKey: 'FULL_ALARM'
+
+
+    },
 
   ]
   )
@@ -199,85 +232,6 @@ function SummaryWorkplanReport({
 
 
 
-  const filterParamsData = () => {
-    const finalZone = !!selectedZone.length
-      ? selectedZone.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const finalCity = !!selectedCity.length
-      ? selectedCity.reduce((f, s) => `${f}','${s}`)
-      : !!destinations.length
-        ? destinations.reduce((f, s) => `${f}','${s}`)
-        : undefined;
-    const finalVechile = !!selectedVechile.length
-      ? selectedVechile.reduce((f, s) => `${f}','${s}`)
-      : !!vechiles.length
-        ? vechiles.reduce((f, s) => `${f}','${s}`)
-        : undefined;
-    const finalMeasure = !!selectedMeasures.length
-      ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-
-
-    const finalShowColor = !!selectBinColorOptions.length
-      ? selectBinColorOptions.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const finalShowSize = !!selectBinSizeOptions.length
-      ? selectBinSizeOptions.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const finalShowCapacity = !!selectedCapacityOptions.length
-      ? selectedCapacityOptions.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const finalShowPosition = !!selectBinPositionOptions.length
-      ? selectBinPositionOptions.reduce((f, s) => `${f}','${s}`)
-      : undefined;
-    const params = {
-      bin_type: 'Waste_Bin_Lift',
-      zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-      city_list: finalCity ? "'" + finalCity + "'" : undefined,
-      plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
-      occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
-      occurence_to: selectedDate?.dateTo ?? '2022-01-01',
-      blue_count: selectBinColorOptions?.includes('color_blue') ? 1 : undefined,
-      green_count: selectBinColorOptions?.includes('color_green') ? 1 : undefined,
-      orange_count: selectBinColorOptions?.includes('color_orange')
-        ? 1
-        : undefined,
-      unknown_count: selectBinColorOptions?.includes('color_unknown')
-        ? 1
-        : undefined,
-      position_open: selectBinPositionOptions?.includes('position_open')
-        ? 1
-        : undefined,
-      position_close: selectBinPositionOptions?.includes('position_close')
-        ? 1
-        : undefined,
-      size_240_360: selectBinSizeOptions?.includes('size_240_360')
-        ? 1
-        : undefined,
-      size_770_1100: selectBinSizeOptions?.includes('size_770_1100')
-        ? 1
-        : undefined,
-      capacity_0: selectedCapacityOptions?.includes('capacity_0') ? 1 : undefined,
-      capacity_50: selectedCapacityOptions?.includes('capacity_50')
-        ? 1
-        : undefined,
-      capacity_100: selectedCapacityOptions?.includes('capacity_100')
-        ? 1
-        : undefined,
-      measures: finalMeasure ? "'" + finalMeasure + "'" : undefined,
-      show_only_color: finalShowColor ? "'" + finalShowColor + "'" : undefined,
-      show_only_position: finalShowPosition ? "'" + finalShowPosition + "'" : undefined,
-
-      show_only_capacity: finalShowCapacity ? "'" + finalShowCapacity + "'" : undefined,
-
-      show_only_size: finalShowSize ? "'" + finalShowSize + "'" : undefined,
-
-      group_by: group_by ? group_by?.value : undefined
-    };
-
-    return {};
-
-  };
 
   const handleRequestSort = async (event, property) => {
     const isAsc = orderBy === property && order === 'asc';

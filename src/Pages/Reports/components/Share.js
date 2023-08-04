@@ -270,7 +270,7 @@ export default function Share({
       file_format: type,
       email,
       page: (reportType === "summary" && !allEvents) ? page : 1,
-      order,
+      order: dashboardType === 'container' ? order.toUpperCase() : order,
       sort,
       columns_headers: uniq(finalHeaders),
       isHebrew: localStorage.getItem("language")
@@ -279,7 +279,7 @@ export default function Share({
           : false
         : false,
     };
-    console.log('dashboardType', dashboardType, 'reportType', reportType, allEvents, allowAll)
+    console.log('dashboardType', dashboardType, 'reportType', reportType, allEvents, allowAll,'finalQuery',finalQuery)
     if (dashboardType === "input3") {
       axios1
         .post(
