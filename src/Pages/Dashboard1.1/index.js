@@ -1275,20 +1275,29 @@ function Dashboard() {
                 />
               </Grid>
               <Grid item xs={6} md={2}>
-
+                {console.log('summm', _.chain(weightResponse)
+                  .filter(
+                    (item) =>
+                      !_.isNil(
+                        item["VALUE"]
+                      )
+                  )
+                  .map((item) => item["VALUE"])
+                  .sum()
+                  .value())}
                 <CardOverview
-                  title={translate("Weight Collected")}
+                  title={translate("Weight Collected") + " (KG)"}
                   total={
-                    _.chain(weightResponse)
+                    Math.ceil(_.chain(weightResponse)
                       .filter(
                         (item) =>
                           !_.isNil(
-                            item["VALUE"] 
+                            item["VALUE"]
                           )
                       )
                       .map((item) => item["VALUE"])
                       .sum()
-                      .value() ?? 0
+                      .value()) ?? 0
                   }
                   filter={null}
                   chartConfig={weightSource.chart}
