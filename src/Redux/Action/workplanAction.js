@@ -1927,9 +1927,7 @@ export const saveWorkplanThresholdSave = (cb) => async (dispatch, getState) => {
         since_last_pickup_repeat_type,
         since_last_pickup_repeat,
         rules:
-          selectedRuleList && !!selectedRuleList.length
-            ? selectedRuleList.map((el) => el?.id)
-            : [],
+          selectedRuleList && !!selectedRuleList.length ? selectedRuleList : [],
       });
       dispatch(saveWorkplanThresholdSuccess(data));
       if (cb) {
@@ -1947,9 +1945,7 @@ export const saveWorkplanThresholdSave = (cb) => async (dispatch, getState) => {
         since_last_pickup_repeat_type,
         since_last_pickup_repeat,
         rules:
-          selectedRuleList && !!selectedRuleList.length
-            ? selectedRuleList.map((el) => el?.id)
-            : [],
+          selectedRuleList && !!selectedRuleList.length ? selectedRuleList : [],
       });
       dispatch(saveWorkplanThresholdSuccess(data));
       if (cb) {

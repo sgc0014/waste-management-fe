@@ -54,6 +54,7 @@ const WasteCategoryCreate = ({
   selectedVechile,
   setSelectedVechile,
   setMode,
+  nameMode, setNameMode
 }) => {
   const dispatch = useDispatch();
   const {
@@ -63,7 +64,7 @@ const WasteCategoryCreate = ({
   } = useSelector((state) => state.workplanReducer);
 
   const { name } = newRule;
-  const [nameMode, setNameMode] = useState("view");
+  
 
   const [modeRule, setModeRule] = useState("");
 
@@ -121,10 +122,12 @@ const WasteCategoryCreate = ({
             {"<"}
           </Typography>
 
+          {console.log("namemode", nameMode)}
+
           <Box display={"inline-flex"} alignItems={"center"} gap={"5px"}>
             {nameMode === "view" ? (
               <Typography fontSize={"15px"} fontWeight={500}>
-                {name ?? "Select Waste Category"}
+                {"Select Waste Category"}
               </Typography>
             ) : nameMode === "edit" ? (
               <StyledTextField
@@ -143,7 +146,7 @@ const WasteCategoryCreate = ({
                 padding={"5px 10px"}
                 borderRadius={"7px"}
               >
-                {name && name}
+                {name }
               </Typography>
             )}
 

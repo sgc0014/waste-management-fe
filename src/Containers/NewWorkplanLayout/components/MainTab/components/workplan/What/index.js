@@ -233,28 +233,40 @@ function What({
                 {value === 0 ? (
                   <StyledTab
                     whereSection={true}
-                    label={translate("Threshold")}
+                    label={translate("Waste Category")}
                   />
                 ) : value === 1 ? (
                   <StyledTab
                     whereSection={true}
-                    label={translate("Target")}
+                    label={translate("Collection Reason")}
                     sx={{
                       color: "text.primary",
                       background: "#fff",
                     }}
                     style={{ pointerEvents: "none" }}
                   />
-                ) : (
+                ) : value === 2 ? (
                   <StyledTab
                     whereSection={true}
-                    label={translate("Logic")}
+                    label={translate("Collection Logic")}
                     style={{ pointerEvents: "none" }}
                     sx={{
                       color: "text.primary",
                       background: "#fff",
                     }}
                   />
+                ) : value === 3 ? (
+                  <StyledTab
+                    whereSection={true}
+                    label={translate("Collection Target")}
+                    style={{ pointerEvents: "none" }}
+                    sx={{
+                      color: "text.primary",
+                      background: "#fff",
+                    }}
+                  />
+                ) : (
+                  " "
                 )}
               </StyledTabs>
             ) : (

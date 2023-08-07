@@ -23,6 +23,10 @@ import whiteDustbinsSvg from "../../../../../../../../../assets/images/white-dus
 import whiteClipboardSvg from "../../../../../../../../../assets/images/white-clipboard.svg";
 import whitePencilSvg from "../../../../../../../../../assets/images/white-pencil.svg";
 import greenEyeSvg from "../../../../../../../../../assets/images/green-eye.svg";
+import whiteEyeSvg from "../../../../../../../../../assets/images/light-eye.svg";
+import greenDustbinSvg from "../../../../../../../../../assets/images/green-dustbin.svg";
+import greenClipboardSvg from "../../../../../../../../../assets/images/green-clipboard.svg";
+import greenEditSvg from "../../../../../../../../../assets/images/green-edit.svg";
 
 import { BackButton } from "@/Components/Buttons";
 import { useDispatch, useSelector } from "react-redux";
@@ -56,7 +60,12 @@ const Typography3 = styled(
     : `1px solid black`,
   color: active ? theme.palette.success.main : "black",
 }));
-const WasteCategoryList = ({ handleReset, setMode, setActiveTab }) => {
+const WasteCategoryList = ({
+  handleReset,
+  setMode,
+  setActiveTab,
+  setNameMode,
+}) => {
   const dispatch = useDispatch();
   const { selectedRuleList, ruleList } = useSelector(
     (state) => state.workplanReducer
@@ -133,6 +142,7 @@ const WasteCategoryList = ({ handleReset, setMode, setActiveTab }) => {
                 selectedRuleList={selectedRuleList}
                 handleAddRule={handleAddRule}
                 handleRemoveRule={handleRemoveRule}
+                setNameMode={setNameMode}
               />
             ))}
 
@@ -157,6 +167,7 @@ export const SingleWasteCategory = ({
 
   handleAddRule,
   handleRemoveRule,
+  setNameMode,
 }) => {
   const dispatch = useDispatch();
   const [open, setOpen] = React.useState(false);
@@ -187,6 +198,8 @@ export const SingleWasteCategory = ({
     },
     { label: "trucks", value: rule?.fleet_vehicles },
   ];
+
+  const [hover, setHover] = React.useState("");
   return (
     <div key={key}>
       <Box
@@ -230,9 +243,15 @@ export const SingleWasteCategory = ({
               gap: "7px",
             }}
           >
-            <img src={greenEyeSvg} alt="eye" onClick={handleClick} />
             <img
-              src={whitePencilSvg}
+              src={hover === "eye" ? greenEyeSvg : whiteEyeSvg}
+              alt="eye"
+              onClick={handleClick}
+              onMouseOver={() => setHover("eye")}
+              onMouseLeave={() => setHover("")}
+            />
+            <img
+              src={hover === "edit" ? greenEditSvg : whitePencilSvg}
               alt="eye"
               onClick={() => {
                 dispatch(
@@ -241,15 +260,27 @@ export const SingleWasteCategory = ({
                   })
                 );
                 setMode("create");
+                setNameMode("saved");
               }}
+              onMouseOver={() => setHover("edit")}
+              onMouseLeave={() => setHover("")}
             />
-            <img src={whiteClipboardSvg} alt="eye" />
             <img
-              src={whiteDustbinsSvg}
+              src={
+                hover === "clipboard" ? greenClipboardSvg : whiteClipboardSvg
+              }
+              alt="eye"
+              onMouseOver={() => setHover("clipboard")}
+              onMouseLeave={() => setHover("")}
+            />
+            <img
+              src={hover === "delete" ? greenDustbinSvg : whiteDustbinsSvg}
               alt="dustbin"
               onClick={() => {
                 dispatch(deleteWorkplanRuleDelete(rule));
               }}
+              onMouseOver={() => setHover("delete")}
+              onMouseLeave={() => setHover("")}
             />
           </Box>
         </Box>
