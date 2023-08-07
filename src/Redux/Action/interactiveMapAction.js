@@ -315,7 +315,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       console.log("error", error);
     }
     console.log("groupResponse", groupResponse);
-
     let city_list = [],
       zone_list = [],
       vechiles = [],
