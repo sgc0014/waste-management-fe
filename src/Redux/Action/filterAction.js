@@ -921,7 +921,7 @@ export const containerFilterQueryParams = (
     imei: finalContainer ? "'" + finalContainer + "'" : `'all'`,
 
     sensor_or_work_plan_driver_id: finalDriverClass ? "'" + finalDriverClass + "'" : undefined,
-    plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
+    sensor_or_work_plan_licence_plate: finalVechile ? "'" + finalVechile + "'" : undefined,
     occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
     occurence_to: selectedDate?.dateTo ?? '2022-01-01',
     total_volume: finalVolume ? "'" + finalVolume + "'" : undefined,
@@ -933,7 +933,7 @@ export const containerFilterQueryParams = (
     status: finalStatus ? "'" + finalStatus + "'" : undefined,
     fullness: finalContainerFullness ? "'" + finalContainerFullness + "'" : undefined,
     group_by: group_by
-      ? `${group_by?.value === 'plate' ? 'license_plate' : group_by?.value
+      ? `${group_by?.value === 'plate' ? 'SENSOR_OR_WORK_PLAN_LICENCE_PLATE' : group_by?.value
       }`
       : undefined,
     finalPickup: finalPickup ? "'" + finalPickup + "'" : undefined,
