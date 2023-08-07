@@ -495,7 +495,7 @@ const SideBar = () => {
                               />
                             </Nav.Link>
                           </OverlayTrigger>
-                          <OverlayTrigger
+                          {/* <OverlayTrigger
                             placement="right"
                             delay={{ show: 250, hide: 400 }}
                             overlay={WorkplanTooltip}
@@ -517,8 +517,8 @@ const SideBar = () => {
                                 alt=""
                               />
                             </Nav.Link>
-                          </OverlayTrigger>
-                          <OverlayTrigger
+                          </OverlayTrigger> */}
+                          {/* <OverlayTrigger
                             placement="right"
                             delay={{ show: 250, hide: 400 }}
                             overlay={InteractiveMapTooltip}
@@ -540,7 +540,7 @@ const SideBar = () => {
                                 alt=""
                               />
                             </Nav.Link>
-                          </OverlayTrigger>
+                          </OverlayTrigger> */}
                           {/* <OverlayTrigger
                             placement="right"
                             delay={{ show: 250, hide: 400 }}
