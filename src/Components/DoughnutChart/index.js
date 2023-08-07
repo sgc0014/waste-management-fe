@@ -179,7 +179,7 @@ export default function CardOverview({
     dispatch(filterStart());
   };
   const chartClickEvent = (eventObj, dataObj) => {
-    console.log(eventObj, dataObj);
+    console.log('click detected', eventObj, dataObj);
 
     if (dataObj && dataObj?.categoryLabel) {
       let label = dataObj?.categoryLabel;
@@ -213,6 +213,8 @@ export default function CardOverview({
       } else if (dataMode) {
         handleDataModeClick();
       } else {
+        console.log('click detected after', label, name);
+
         dispatch(onClickChart(label, name, false, true));
       }
     }

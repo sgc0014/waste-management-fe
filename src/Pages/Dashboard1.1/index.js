@@ -1059,7 +1059,7 @@ function Dashboard() {
                     options={liftData?.map((el) => ({
                       name: el["LABEL"],
                     }))}
-                    name={'selectedCity'}
+                    name={name}
                     handleFilter={handleFilter}
                     filterTitle={translate("Select Vehicle")}
                     currentFilterStateData={selectedVechile}
@@ -1149,7 +1149,7 @@ function Dashboard() {
                     options={totalResponse?.map((el) => ({
                       name: el["LABEL"],
                     }))}
-                    name={''}
+                    name={'selectedCity'}
                     handleFilter={handleFilter}
                     filterTitle={translate("Select Vehicle")}
                     currentFilterStateData={selectedVechile}
