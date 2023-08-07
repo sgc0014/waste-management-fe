@@ -82,6 +82,15 @@ function SummaryCityReport({
       visible: true,
       sortKey: 'SITE_ID'
     },
+    {
+      id: 'SENSOR_OR_WORK_PLAN_LICENCE_PLATE',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('VEHICLE'),
+      visible: true,
+      sortKey: 'SENSOR_OR_WORK_PLAN_LICENCE_PLATE'
+    },
 
 
 
