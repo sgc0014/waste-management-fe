@@ -63,6 +63,24 @@ function SummaryWorkplanReport({
       sortKey: 'ZONE'
     },
     {
+      id: 'REGION',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('REGION'),
+      visible: true,
+      sortKey: 'REGION'
+    },
+    {
+      id: 'SITE_ID',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('SITE_ID'),
+      visible: true,
+      sortKey: 'SITE_ID'
+    },
+    {
       id: 'LICENSE_PLATE',
       numeric: false,
       disablePadding: true,
@@ -71,71 +89,42 @@ function SummaryWorkplanReport({
       visible: true,
       sortKey: 'LICENSE_PLATE'
     },
+
+
     // {
-    //   id: 'DRIVER_NAME',
+    //   id: 'CREATED_AT_DATE',
+    //   numeric: false,
+    //   disablePadding: true,
+    //   sortable: true,
+    //   label: translate('DATE'),
+    //   visible: true,
+    //   sortKey: 'CREATED_AT_DATE'
+
+
+    // },
+    // {
+    //   id: 'DAY',
+    //   numeric: false,
+    //   disablePadding: true,
+    //   sortable: true,
+    //   label: translate('DAY'),
+    //   visible: true,
+    //   sortKey: 'DAY'
+
+
+    // },
+
+    // {
+    //   id: 'TOTAL_WORKPLAN_CONTAINERS',
     //   numeric: true,
     //   disablePadding: false,
     //   sortable: true,
-    //   label: translate('DRIVER_NAME'),
+    //   label: translate('TOTAL_WORKPLAN_CONTAINERS'),
     //   visible: true,
-    //   sortKey: 'DRIVER_NAME'
+    //   sortKey: 'TOTAL_WORKPLAN_CONTAINERS'
+
+
     // },
-    {
-      id: 'WORK_PLAN_NAME',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('WORKPLAN_NAME'),
-      visible: true,
-      sortKey: 'WORK_PLAN_NAME'
-    },
-
-
-    {
-      id: 'CREATED_AT_DATE',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('DATE'),
-      visible: true,
-      sortKey: 'CREATED_AT_DATE'
-
-
-    },
-    {
-      id: 'DAY',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('DAY'),
-      visible: true,
-      sortKey: 'DAY'
-
-
-    },
-
-    {
-      id: 'TOTAL_WORKPLAN_CONTAINERS',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('TOTAL_WORKPLAN_CONTAINERS'),
-      visible: true,
-      sortKey: 'TOTAL_WORKPLAN_CONTAINERS'
-
-
-    },
-    {
-      id: 'IMEI',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('CONTAINER_ID'),
-      visible: true,
-      sortKey: 'IMEI'
-
-
-    },
     {
       id: 'CONTAINER_NAME',
       numeric: true,
@@ -159,35 +148,71 @@ function SummaryWorkplanReport({
 
     },
     {
-      id: 'COLLECTED_NOT_COLLECTED',
+      id: 'IMEI',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('CONTAINER_ID'),
+      visible: true,
+      sortKey: 'IMEI'
+
+
+    },
+
+    {
+      id: 'COLLECTED',
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('COLLECTED/NOT_COLLECTED'),
+      label: translate('COLLECTED'),
       visible: true,
-      sortKey: 'COLLECTED_NOT_COLLECTED'
+      sortKey: 'COLLECTED'
 
 
     },
     {
-      id: 'COLLECTION_REASON',
+      id: 'NOT_COLLECTED',
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('COLLECTION_REASON'),
+      label: translate('NOT_COLLECTED'),
       visible: true,
-      sortKey: 'COLLECTION_REASON'
+      sortKey: 'NOT_COLLECTED'
+
+
+    },
+
+   
+    {
+      id: 'BEFORE_COLLECTED_CAPACITY',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('CAPACITY_BEFORE_COLLECT'),
+      visible: true,
+      sortKey: 'BEFORE_COLLECTED_CAPACITY'
 
 
     },
     {
-      id: 'CAPACITY_DURING_COLLECTION',
+      id: 'AFTER_COLLECTED_CAPACITY',
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('CAPACITY_DURING_COLLECTION'),
+      label: translate('CAPACITY_AFTER_COLLECT'),
       visible: true,
-      sortKey: 'CAPACITY_DURING_COLLECTION'
+      sortKey: 'AFTER_COLLECTED_CAPACITY'
+
+
+    },
+    {
+      id: 'CONTAINER_TYPE',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('CONTAINER_TYPE'),
+      visible: true,
+      sortKey: 'CONTAINER_TYPE'
 
 
     },
@@ -223,6 +248,35 @@ function SummaryWorkplanReport({
       sortKey: 'FULL_ALARM'
 
 
+    },
+    {
+      id: 'COLLECTION_REASON',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('COLLECTION_REASON'),
+      visible: true,
+      sortKey: 'COLLECTION_REASON'
+
+
+    },
+    {
+      id: 'WORK_PLAN_NAME',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('WORKPLAN_NAME'),
+      visible: true,
+      sortKey: 'WORK_PLAN_NAME'
+    },
+    {
+      id: 'DRIVER_NAME',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('DRIVER_NAME'),
+      visible: true,
+      sortKey: 'DRIVER_NAME'
     },
 
   ]
