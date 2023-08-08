@@ -30,7 +30,7 @@ const initialState = {
   SuccessDeleteSite: {},
   singleSite: {},
   SuccessUpdateSites: {},
-  SuccessDeleteSelectedZoneType: {},
+  SuccessDeleteSelectedSiteType: {},
   SuccessDeleteSelectedZoneGroup: {},
   SuccessAddSiteGroup: {},
   singleSiteGroup: {},
@@ -120,43 +120,43 @@ const zoneReducer = (state = initialState, action) => {
     case GET_ALL_CREATEDBY_OF_SITETYPE_START:
       return {
         ...state,
-        createdByZoneTypeLoading: true,
+        createdBySiteTypeLoading: true,
       };
 
     case GET_ALL_CREATEDBY_OF_SITETYPE_ERROR:
       return {
         ...state,
-        createdByZoneTypeLoading: true,
+        createdBySiteTypeLoading: true,
         allCreatedByOfGroupTypeError: action.allCreatedByOfGroupTypeError,
       };
 
     case GET_ALL_CREATEDBY_OF_SITETYPE_SUCCESS:
       return {
         ...state,
-        createdByZoneTypeLoading: true,
+        createdBySiteTypeLoading: true,
         allCreatedByOfGroupTypeError: null,
-        createdByOfZoneTypeList: action.createdByOfZoneTypeList,
+        createdByOfSiteTypeList: action.createdByOfSiteTypeList,
       };
 
     case GET_ALL_CREATEDBY_OF_SITE_START:
       return {
         ...state,
-        createdByOfZoneLoading: true,
+        createdByOfSiteLoading: true,
       };
 
     case GET_ALL_CREATEDBY_OF_SITE_ERROR:
       return {
         ...state,
-        createdByOfZoneLoading: true,
-        allCreatedByOfZoneError: action.allCreatedByOfZoneError,
+        createdByOfSiteLoading: true,
+        allCreatedByOfSiteError: action.allCreatedByOfSiteError,
       };
 
     case GET_ALL_CREATEDBY_OF_SITE_SUCCESS:
       return {
         ...state,
-        createdByOfZoneLoading: true,
-        allCreatedByOfZoneError: null,
-        createdByOfZoneList: action.createdByOfZoneList,
+        createdByOfSiteLoading: true,
+        allCreatedByOfSiteError: null,
+        createdByOfSiteList: action.createdByOfSiteList,
       };
 
 

@@ -13,7 +13,7 @@ function DeleteLocationModel(props) {
           <Modal.Title>{translate("Delete_Location")}</Modal.Title>{" "}
         </Modal.Header>
         <Modal.Body>
-          <h6>{translate("Are_you_sure_you_want_to_delete_this_Location?")}</h6>{" "}
+          <h6>{translate("Are_you_sure_you_want_to_delete_this_Site?")}</h6>{" "}
         </Modal.Body>
         <Modal.Footer>
           <Button variant="" className="btn-null" onClick={props.onCancel}>

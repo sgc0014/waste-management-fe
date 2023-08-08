@@ -1,7 +1,7 @@
 import { CheckIsItAccessible } from "@/Helper.js";
 import { getAllCitiesByCustomer } from "@/Redux/Action/cityAction.js";
-import { getSiteTypesListByCustomer } from "@/Redux/Action/siteAction.js";
-import { SUCCESS_ADD_SITE } from "@/Redux/Action/types.js";
+import { getSiteTypesList, getSiteTypesListByCustomer, saveSite } from "@/Redux/Action/siteAction.js";
+import { SUCCESS_ADD_REGION, SUCCESS_ADD_SITE } from "@/Redux/Action/types.js";
 import { allZoneByCustomer } from "@/Redux/Action/zoneAction.js";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useEffect, useState } from "react";
@@ -17,15 +17,17 @@ import {
 } from "@/Redux/Action/locationAction.js";
 import { validateLocationDetails } from "@/helpers/Validation.js";
 import { translate } from "@/helpers/common.js";
+import { getRegionTypesList, saveRegion } from "@/Redux/Action/regionAction";
 
 function AddLocation(props) {
   const dispatch = useDispatch();
 
-  const { allSiteType, SuccessAddSite } = useSelector((state) => state.siteReducer);
+  const { allRegionType, SuccessAddRegion } = useSelector((state) => state.regionReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { Zones, allZone } = useSelector((state) => state.zoneReducer);
   const { Cities, allCity } = useSelector((state) => state.cityReducer);
-
+  console.log('Cities, allCity', Cities, allCity)
+  console.log('Zones, allZone', Zones, allZone)
 
   const [name, setName] = useState("");
   const [locationType, setLocationType] = useState("");
@@ -43,14 +45,14 @@ function AddLocation(props) {
   };
 
   useEffect(() => {
-    if (SuccessAddSite.status === 201) {
+    if (SuccessAddRegion.status === 201) {
       resetForm();
-      dispatch({ type: SUCCESS_ADD_SITE, payload: {} })
+      dispatch({ type: SUCCESS_ADD_REGION, payload: {} })
     }
-  }, [SuccessAddSite]);
+  }, [SuccessAddRegion]);
 
   useEffect(() => {
-    dispatch(getLocationTypesList());
+    dispatch(getRegionTypesList());
   }, [])
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
@@ -106,8 +108,11 @@ function AddLocation(props) {
         description,
         locationType,
         customerIds,
+        cities: cities.map(el => el?.id),
+        zones: zones.map(el => el?.id),
+
       });
-      dispatch(saveLocation(locationDetailsJson));
+      dispatch(saveRegion(locationDetailsJson));
     }
   }
 
@@ -118,7 +123,7 @@ function AddLocation(props) {
       onHide={props.onHide}
     >
       <Modal.Header closeButton>
-        <Modal.Title>{translate("Add_Regions")}</Modal.Title>
+        <Modal.Title>{translate("Add_Region")}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <Form>
@@ -152,9 +157,10 @@ function AddLocation(props) {
             )}
             <Col lg={12} className="my-3">
               <Form.Label>{translate("Link City")}</Form.Label>
+              {console.log("customerGroups", customerGroups, Cities, allCity)}
               <CustomMultiSelect
                 singleSelect
-                options={customerGroups.length === 0 ? Cities : allCity}
+                options={customerGroups.length === 0 ? Cities : allCity?.results}
                 displayValue={"name"}
                 selectedValues={cities}
                 onSelect={(data) => handleAssignCities(data)}
@@ -165,7 +171,7 @@ function AddLocation(props) {
               <Form.Label>{translate("Link Zone")}</Form.Label>
               <CustomMultiSelect
                 singleSelect
-                options={customerGroups.length === 0 ? Zones : allZone}
+                options={customerGroups.length === 0 ? Zones : allZone?.results}
                 displayValue={"name"}
                 selectedValues={zones}
                 onSelect={(data) => handleAssignZones(data)}
@@ -186,7 +192,7 @@ function AddLocation(props) {
                   onChange={(e) => setLocationType(e.target.value)}
                 >
                   <option>{translate("Select_Type")}</option>
-                  {allSiteType?.results?.map((data, index) => {
+                  {allRegionType?.results?.map((data, index) => {
                     return (
                       <option key={index} value={data.id}>
                         {data.name}

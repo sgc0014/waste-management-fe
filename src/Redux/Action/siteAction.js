@@ -22,7 +22,7 @@ import {
   UPDATE_SINGLE_SITE_DETAIL_REQUEST
 } from "./types.js";
 
-export const getSiteTypesListByCustomer = (customerIds = []) => {
+export const getSiteTypesListByCustomer = (customerIds = []) => () => {
   axios
     .get(`/site_area/allSiteByCustomer/${customerIds.join(",")}`)
     .then((response) => {
@@ -148,7 +148,7 @@ export const updateSingleSite = (id, data) => (dispatch) => {
         let updatedData = data;
         updatedData["id"] = id;
         dispatch({ type: UPDATE_ALL_ZONES, payload: updatedData });
-        dispatch(getUpdateSingleSiteResponse(response.status));
+        dispatch(getUpdateSingleSiteResponse(response));
       } else {
         dispatch(updateSingleSiteError(response));
       }
@@ -188,7 +188,7 @@ const getAllCreatedByOfSiteSuccess = (response) => ({
 export const getAllCreatedBySite = () => (dispatch) => {
   dispatch(getAllCreatedByOfSiteStart());
   axios
-    .get(`site_area/site_area/`)
+    .get(`site_area/allSites/`)
     .then((response) => {
       if (response.status === 200) {
         dispatch(getAllCreatedByOfSiteSuccess(response?.data));
