@@ -46,6 +46,8 @@ import Vehicles from "../Pages/Vehicles";
 import ZoneGroups from "../Pages/ZoneGroups";
 import ZoneTypes from "../Pages/ZoneTypes";
 import Zones from "../Pages/Zones";
+import Sites from "../Pages/Sites";
+import SitesTypes from "../Pages/SitesTypes";
 import Workplan from "../Pages/Workplan";
 import NewWorkplan from "../Pages/newWorkplan";
 import InteractiveMap from "../Pages/InteractiveMap";
@@ -149,6 +151,8 @@ export default function RoutesWrapper() {
           <Route path="/location" element={<Location />} />
           <Route path="/locationtypes" element={<LocationTypes />} />
           <Route path="/locationtypegroup" element={<LocationTypeGroup />} />
+          <Route path="/sites" element={<Sites />} />
+          <Route path="/sitestypes" element={<SitesTypes />} />
           <Route path="/zonetypes" element={<ZoneTypes />} />
           <Route path="/zonegroups" element={<ZoneGroups />} />
           <Route path="/zones" element={<Zones />} />

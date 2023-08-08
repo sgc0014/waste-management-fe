@@ -11,6 +11,7 @@ import driverReducer from "./driverReducer";
 import contractReducer from "./contractReducer";
 import filterReducer from "./filterReducer";
 import mapReducer from "./mapReducer";
+import siteReducer from "./siteReducer";
 import workplanReducer from "./workplanReducer";
 import workplanDriverReducer from "./workplanDriverReducer";
 import containerReducer from "./ContainerReducer.js";
@@ -44,6 +45,7 @@ const reducers = combineReducers({
   workplanDriverReducer,
   interactiveMapReducer,
   newWorkplanReducer,
+  siteReducer,
 });
 
 const rootReducer = (state, action) => {
