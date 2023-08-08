@@ -1,55 +1,64 @@
-import 'bootstrap/dist/css/bootstrap.min.css';
-import moment from 'moment';
-import { useEffect, useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
-  Button,
   Col,
-  Container,
-  Dropdown,
-  Form,
-  Nav,
   Row,
-  Table
+  Form,
+  Container,
+  Button,
+  Nav,
+  Table,
+  Dropdown
 } from 'react-bootstrap';
+import moment from 'moment';
+import { CheckIsItAccessible, convertFileToBase64 } from '../../Helper.js';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import { AddLocation, CustomizedButton } from '../../Components';
+import { AddGroup, AddType } from '../../Components';
+import Header from '../../Components/Header';
 import { BiSearch } from 'react-icons/bi';
 import { HiFilter } from 'react-icons/hi';
-import { useDispatch, useSelector } from 'react-redux';
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-import { AddGroup, AddLocation, CustomizedButton } from '../../Components';
-import { Arrow } from '../../Components/Arrow.js';
-import { CSVModule } from '../../Components/CSV/CSVModule.js';
-import Header from '../../Components/Header';
-import useDebounce from '../../Components/useDebounce/useDebounce';
-import LayoutContainer from '../../Containers/LayoutContainer';
-import '../../Css/LocationTable.css';
-import CustomPagination from '../../CustomPagination';
-import { CheckIsItAccessible } from '../../Helper.js';
-import {
-  deleteLocationByModelId,
-  deleteSelectedLocations,
-  getAllCreatedByLocation,
-  getLocationDetail,
-  getLocationGroupsList,
-  getLocationTypesList,
-  saveLocationToGroup,
-  setInitialVal
-} from '../../Redux/Action/locationAction';
-import {
-  EDIT_LOCATION_FAILED
-} from '../../Redux/Action/types.js';
-import { getAllCustomerNamesList } from '../../Redux/Action/userAction';
 import addIconColor from '../../assets/images/add-iconColor.svg';
 import csvUpload from '../../assets/images/csv-upload.svg';
-import { validateLocationDetails } from '../../helpers/Validation';
-import { translate } from '../../helpers/common.js';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import '../../Css/LocationTable.css';
+import CustomPagination from '../../CustomPagination';
+import { useDispatch, useSelector } from 'react-redux';
+import {
+  getLocationTypesList,
+  getLocationDetail,
+  getLocationGroupsList,
+  saveLocationToGroup,
+  setInitialVal,
+  deleteLocationByModelId,
+  deleteSelectedLocations,
+  getAllCreatedByLocation
+} from '../../Redux/Action/locationAction';
+import { getAllCustomerNamesList } from '../../Redux/Action/userAction';
+import LayoutContainer from '../../Containers/LayoutContainer';
+import useDebounce from '../../Components/useDebounce/useDebounce';
 import { updateLocationDetail } from './../../Redux/Action/locationAction';
-import AddLocationTypeModal from './../LocationTypes/AddLocationTypeModal';
+import { validateLocationDetails } from '../../helpers/Validation';
+import AddLocationModal from './AddLocationModal';
 import DeleteAllLocationModal from './DeleteAllLocationModal';
 import DeleteLocationModal from './DeleteLocationModal';
 import EditLocationModal from './EditLocationModal';
 import FilterLocationModal from './FilterLocationModal';
 import ViewLocationModal from './ViewLocationModal';
+import {
+  EDIT_LOCATION_FAILED,
+  EDIT_LOCATION_SUCCESS
+} from '../../Redux/Action/types.js';
+import AddLocationTypeModal from './../LocationTypes/AddLocationTypeModal';
+import UploadCSV from '../../Components/CSV/UploadCSV.js';
+import { ImportCSV } from '../../Components/CSV/ImportCSV.js';
+import axios from 'axios';
+import axios1 from '../../axiosConfig.js';
+import { SuccessCSV } from '../../Components/CSV/SuccessCSV.js';
+import { ErrorCSV } from '../../Components/CSV/ErrorCSV.js';
+import { CSVModule } from '../../Components/CSV/CSVModule.js';
+import { translate } from '../../helpers/common.js';
+import { Arrow } from '../../Components/Arrow.js';
 let PageSize = 10;
 
 function Location() {
@@ -625,8 +634,30 @@ function Location() {
                       </div>
                     ) : (
                       <>
+                        {!isExpired && (
+                          <CustomizedButton
+                            variant=""
+                            className="btn btn-opacity"
+                            onClick={() => {
+                              setUploadCsvVisible(true);
+                            }}
+                            icon={csvUpload}
+                            name={translate('Import_from_CSV')}
+                          />
+                        )}
                         {!isExpired &&
-                          CheckIsItAccessible('add', 'sitetype') && (
+                          CheckIsItAccessible('add', 'locationgroup') && (
+                            <CustomizedButton
+                              onClick={() => {
+                                openLocationGroupModal();
+                                setFilterModal(false);
+                              }}
+                              icon={addIconColor}
+                              name={translate('Add_Location_Group')}
+                            />
+                          )}
+                        {!isExpired &&
+                          CheckIsItAccessible('add', 'locationtype') && (
                             <CustomizedButton
                               variant=""
                               className="btn btn-opacity"
@@ -636,12 +667,12 @@ function Location() {
                                 setFilterModal(false);
                               }}
                               icon={addIconColor}
-                              name={translate('Add_Site_Type')}
+                              name={translate('Add_Location_Type')}
                             // onClick={setshowDeleteModalLT}
                             />
                           )}
                         {!isExpired &&
-                          CheckIsItAccessible('add', 'site') && (
+                          CheckIsItAccessible('add', 'location') && (
                             <>
                               <CustomizedButton
                                 variant=""
@@ -656,6 +687,7 @@ function Location() {
                                   ) {
                                     dispatch(getLocationTypesList());
                                   }
+                                  dispatch(getLocationGroupsList());
                                   CheckIsItAccessible(
                                     'assignCustomer',
                                     'customer'
@@ -664,7 +696,7 @@ function Location() {
                                   setTypeModalStatus(false);
                                 }}
                                 icon={addIconColor}
-                                name={translate('Add_Site')}
+                                name={translate('Add_Location')}
                               />
                             </>
                           )}
@@ -683,7 +715,7 @@ function Location() {
                             onChange={(e) => handleAllChange(e)}
                           />
                         </th>
-                        <th>{translate('site_name')}</th>
+                        <th>{translate('location_name')}</th>
                         <th>{translate('TYPE')}</th>
                         <th>{translate('ADDRESS')}</th>
                         {CheckIsItAccessible('menu', 'customer') && (
@@ -788,7 +820,7 @@ function Location() {
                                     {translate('Action')}
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                    {CheckIsItAccessible('view', 'site') ? (
+                                    {CheckIsItAccessible('view', 'location') ? (
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() => {
@@ -805,7 +837,7 @@ function Location() {
                                     )}
                                     {CheckIsItAccessible(
                                       'change',
-                                      'site'
+                                      'location'
                                     ) ? (
                                       <Dropdown.Item
                                         href="#"
@@ -824,14 +856,14 @@ function Location() {
                                     {(roles.indexOf(AuthData?.role) !== -1 &&
                                       CheckIsItAccessible(
                                         'delete',
-                                        'site'
+                                        'location'
                                       )) ||
                                       (AuthData?.role === 'customer' &&
                                         AuthData?.user_id ===
                                         data?.created_by?.id &&
                                         CheckIsItAccessible(
                                           'delete',
-                                          'site'
+                                          'location'
                                         )) ? (
                                       <Dropdown.Item
                                         onClick={() => {

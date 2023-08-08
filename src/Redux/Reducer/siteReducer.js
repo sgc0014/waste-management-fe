@@ -28,12 +28,12 @@ const initialState = {
   Sites: [],
   SuccessAddSite: {},
   SuccessDeleteSite: {},
-  singleZone: {},
+  singleSite: {},
   SuccessUpdateSites: {},
   SuccessDeleteSelectedZoneType: {},
   SuccessDeleteSelectedZoneGroup: {},
   SuccessAddSiteGroup: {},
-  SingleZoneGroup: {},
+  singleSiteGroup: {},
   SuccessUpdateSitesGroup: {},
   SuccessDeleteSiteGroup: {},
 
@@ -81,7 +81,7 @@ const zoneReducer = (state = initialState, action) => {
     case GET_SINGLE_SITE_DETAIL:
       return {
         ...state,
-        singleZone: action.payload,
+        singleSite: action.payload,
         currentAction: action.type,
       };
 

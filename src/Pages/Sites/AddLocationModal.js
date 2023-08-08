@@ -65,6 +65,7 @@ function AddLocationModel(props) {
     setCustomerGroups(selectedCustomerList);
 
     const customerIds = selectedCustomerList.map((selectedCustomerDetails) => selectedCustomerDetails.id);
+    console.log('customerIds', customerIds, selectedCustomerList)
     if (customerIds.length > 0 && CheckIsItAccessible("assignCustomer", "customer")) {
       dispatch(getSiteTypesListByCustomer(customerIds.join(",")));
       setLocationTypeData(allLocationType?.results);
@@ -203,10 +204,6 @@ function AddLocationModel(props) {
                 </Form.Text>
               )}
             </Col>
-
-
-
-
             <Col lg={12}>
               <Form.Group className="mb-3">
                 <Form.Label>{translate("Description")} </Form.Label>
@@ -221,6 +218,18 @@ function AddLocationModel(props) {
                 </FloatingLabel>
               </Form.Group>
             </Col>
+            {CheckIsItAccessible("assignCustomer", "customer") && (
+              <Col lg={12} className="my-3">
+                <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
+                <CustomMultiSelect
+                  options={allCustomerNamesList}
+                  displayValue={"customer_name"}
+                  selectedValues={customerGroups}
+                  onSelect={(data) => handleAssignCustomer(data)}
+                  onRemove={(data) => handleAssignCustomer(data)}
+                />
+              </Col>
+            )}
             <Col lg={12} className="my-3">
               <Form.Label>{translate("City")}</Form.Label>
               <CustomMultiSelect
@@ -243,18 +252,7 @@ function AddLocationModel(props) {
                 onRemove={(data) => handleAssignZones(data)}
               />
             </Col>
-            {CheckIsItAccessible("assignCustomer", "customer") && (
-              <Col lg={12} className="my-3">
-                <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
-                <CustomMultiSelect
-                  options={allCustomerNamesList}
-                  displayValue={"customer_name"}
-                  selectedValues={customerGroups}
-                  onSelect={(data) => handleAssignCustomer(data)}
-                  onRemove={(data) => handleAssignCustomer(data)}
-                />
-              </Col>
-            )}
+
           </Row>
         </Form>
       </Modal.Body>

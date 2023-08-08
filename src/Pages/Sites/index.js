@@ -1,79 +1,69 @@
-import React, { useState, useEffect } from 'react';
-import {
-  Col,
-  Row,
-  Form,
-  Container,
-  Button,
-  Nav,
-  Table,
-  Dropdown
-} from 'react-bootstrap';
-import moment from 'moment';
-import { CheckIsItAccessible, convertFileToBase64 } from '../../Helper.js';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import { AddLocation, CustomizedButton } from '../../Components/index.js';
-import { AddGroup, AddType } from '../../Components/index.js';
-import Header from '../../Components/Header/index.js';
+import moment from 'moment';
+import { useEffect, useState } from 'react';
+import {
+  Button,
+  Col,
+  Container,
+  Dropdown,
+  Form,
+  Nav,
+  Row,
+  Table
+} from 'react-bootstrap';
 import { BiSearch } from 'react-icons/bi';
 import { HiFilter } from 'react-icons/hi';
-import addIconColor from '../../assets/images/add-iconColor.svg';
-import csvUpload from '../../assets/images/csv-upload.svg';
+import { useDispatch, useSelector } from 'react-redux';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { Arrow } from '../../Components/Arrow.js';
+import { CSVModule } from '../../Components/CSV/CSVModule.js';
+import Header from '../../Components/Header/index.js';
+import { AddGroup, CustomizedButton } from '../../Components/index.js';
+import useDebounce from '../../Components/useDebounce/useDebounce.js';
+import LayoutContainer from '../../Containers/LayoutContainer/index.js';
 import '../../Css/LocationTable.css';
 import CustomPagination from '../../CustomPagination.js';
-import { useDispatch, useSelector } from 'react-redux';
+import { CheckIsItAccessible } from '../../Helper.js';
 import {
-  getLocationTypesList,
-  getLocationDetail,
-  getLocationGroupsList,
-  saveLocationToGroup,
-  setInitialVal,
   deleteLocationByModelId,
   deleteSelectedLocations,
-  getAllCreatedByLocation
+  getAllCreatedByLocation,
+  getLocationDetail,
+  getLocationGroupsList,
+  getLocationTypesList,
+  saveLocationToGroup,
+  setInitialVal,
+  updateLocationDetail
 } from '../../Redux/Action/locationAction.js';
+import {
+  EDIT_LOCATION_FAILED
+} from '../../Redux/Action/types.js';
 import { getAllCustomerNamesList } from '../../Redux/Action/userAction.js';
-import LayoutContainer from '../../Containers/LayoutContainer/index.js';
-import useDebounce from '../../Components/useDebounce/useDebounce.js';
-import { updateLocationDetail } from '../../Redux/Action/locationAction.js';
+import addIconColor from '../../assets/images/add-iconColor.svg';
+import csvUpload from '../../assets/images/csv-upload.svg';
 import { validateLocationDetails } from '../../helpers/Validation.js';
-import AddLocationModal from './AddLocationModal.js';
+import { translate } from '../../helpers/common.js';
+import AddLocation from './AddLocation.js';
+import AddLocationTypeModal from './AddLocationModal.js';
 import DeleteAllLocationModal from './DeleteAllLocationModal.js';
 import DeleteLocationModal from './DeleteLocationModal.js';
 import EditLocationModal from './EditLocationModal.js';
 import FilterLocationModal from './FilterLocationModal.js';
 import ViewLocationModal from './ViewLocationModal.js';
-import {
-  EDIT_LOCATION_FAILED,
-  EDIT_LOCATION_SUCCESS
-} from '../../Redux/Action/types.js';
-import AddLocationTypeModal from './AddLocationModal.js';
-import UploadCSV from '../../Components/CSV/UploadCSV.js';
-import { ImportCSV } from '../../Components/CSV/ImportCSV.js';
-import axios from 'axios';
-import axios1 from '../../axiosConfig.js';
-import { SuccessCSV } from '../../Components/CSV/SuccessCSV.js';
-import { ErrorCSV } from '../../Components/CSV/ErrorCSV.js';
-import { CSVModule } from '../../Components/CSV/CSVModule.js';
-import { translate } from '../../helpers/common.js';
-import { Arrow } from '../../Components/Arrow.js';
 let PageSize = 10;
 
 function Location() {
   const dispatch = useDispatch();
 
   const {
-    allLocation,
-    successAddLocationToGroup,
     allLocationType,
     deleteLocationById,
-    successSelectedDeleteLocation,
-    successAddLocation,
-    createdByLocationList,
-    allLocationGroup
+
   } = useSelector((state) => state.locationReducer);
+  const { allSite, SuccessAddSite, allSiteType, SuccessDeleteSite,
+  } = useSelector((state) => state.siteReducer);
+
 
   const [typeModalStatus, setTypeModalStatus] = useState(false);
   const [orderByAsc, setOrderByAsc] = useState(false);
@@ -99,7 +89,7 @@ function Location() {
   const [visibilityAddLocationTypeModel, setVisibilityAddLocationTypeModel] =
     useState(false);
 
-  const { total = 0, page = 1 } = allLocation;
+  const { total = 0, page = 1 } = allSite;
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { AuthData, userProfile } = useSelector((state) => state.authReducer);
 
@@ -214,15 +204,15 @@ function Location() {
 
     if (
       LocationTypeAndCreatedByFilter.length === 0 &&
-      Object.keys(allLocation).length !== 0
+      Object.keys(allSite).length !== 0
     ) {
-      setLocationTypeAndCreatedByFilter(allLocation);
+      setLocationTypeAndCreatedByFilter(allSite);
     }
 
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
 
-    allLocation?.results?.forEach((data) => {
+    allSite?.results?.forEach((data) => {
       if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
         repeatedTempCreatedBy.push(data?.created_by?.username);
         tempCreatedBy.push({
@@ -236,7 +226,7 @@ function Location() {
       setLocationCreatedByFilter(tempCreatedBy);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [allLocation]);
+  }, [allSite]);
 
   const resetFilter = () => {
     setCreatedByFilter('');
@@ -256,13 +246,13 @@ function Location() {
   }, [successUpdateLocation]);
 
   useEffect(() => {
-    if (successAddLocationToGroup?.id) {
+    if (SuccessDeleteSite?.id) {
       toast.success(translate('Location_added_to_group_Successfully.'));
       setLocationGroup('');
       setshowGroupModal(false);
       // dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [successAddLocationToGroup]);
+  }, [SuccessDeleteSite]);
 
   useEffect(() => {
     getLocation();
@@ -320,7 +310,7 @@ function Location() {
   };
 
   useEffect(() => {
-    if (successAddLocation.status === 201) {
+    if (SuccessAddSite.status === 201) {
       toast.success(translate('Location_Added_Sucessfully.'));
       setCurrentPage(1);
       if (!(AddLocationBtnType === 'save&add')) {
@@ -334,17 +324,17 @@ function Location() {
         dispatch(getAllCustomerNamesList());
       dispatch(getLocationDetail(1, PageSize, '', ''));
     } else if (
-      successAddLocation.status === 409 ||
-      successAddLocation.status === 404 ||
-      successAddLocation.status === 400 ||
-      successAddLocation.status === 500
+      SuccessAddSite.status === 409 ||
+      SuccessAddSite.status === 404 ||
+      SuccessAddSite.status === 400 ||
+      SuccessAddSite.status === 500
     ) {
       toast.error(
-        successAddLocation.data.detail || translate('Something_went_wrong!')
+        SuccessAddSite.data.detail || translate('Something_went_wrong!')
       );
       // dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [successAddLocation]);
+  }, [SuccessAddSite]);
   // End Add Location function
 
   // Start Handle Location Edit
@@ -413,7 +403,7 @@ function Location() {
   /* start checkbox */
   const handleAllChange = (e) => {
     let newDatas = [];
-    allLocation?.results?.forEach((data) => {
+    allSite?.results?.forEach((data) => {
       if (data.disable_action === false) {
         if (CheckboxList.length > 0) {
           newDatas = CheckboxList?.forEach((Checkbox) => {
@@ -470,14 +460,14 @@ function Location() {
   };
 
   useEffect(() => {
-    if (successSelectedDeleteLocation === 204) {
+    if (SuccessDeleteSite === 204) {
       toast.success(translate('Location_deleted_successfully'));
       dispatch(getLocationDetail(1, PageSize, '', '', orderByAsc));
       handleMultipleDeleteModalClose();
       clearAllCheckbox();
       dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [successSelectedDeleteLocation]);
+  }, [SuccessDeleteSite]);
 
   const handlePageChange = (page) => {
     if (page !== currentPage) {
@@ -562,7 +552,7 @@ function Location() {
                   setshowGroupModal={setshowGroupModal}
                   locationDetails={locationDetailsForView}
                   setLocationGroup={setLocationGroup}
-                  allLocationGroup={allLocationGroup}
+                  allLocationGroup={[]}
                   handleGroupModalClose={handleGroupModalClose}
                   handleSaveLocationGroup={handleSaveLocationGroup}
                 />
@@ -605,10 +595,10 @@ function Location() {
                           setCustomersFilter={setCustomersFilter}
                           LocationTypeFilter={LocationTypeFilter}
                           setLocationTypeFilter={setLocationTypeFilter}
-                          allLocationType={allLocationType}
+                          allLocationType={allSiteType}
                           CreatedByFilter={CreatedByFilter}
                           setCreatedByFilter={setCreatedByFilter}
-                          createdByLocationList={createdByLocationList}
+                          createdByLocationList={allSite}
                           resetFilter={resetFilter}
                           applyFilter={applyFilter}
                         />
@@ -634,45 +624,9 @@ function Location() {
                       </div>
                     ) : (
                       <>
-                        {!isExpired && (
-                          <CustomizedButton
-                            variant=""
-                            className="btn btn-opacity"
-                            onClick={() => {
-                              setUploadCsvVisible(true);
-                            }}
-                            icon={csvUpload}
-                            name={translate('Import_from_CSV')}
-                          />
-                        )}
+
                         {!isExpired &&
-                          CheckIsItAccessible('add', 'locationgroup') && (
-                            <CustomizedButton
-                              onClick={() => {
-                                openLocationGroupModal();
-                                setFilterModal(false);
-                              }}
-                              icon={addIconColor}
-                              name={translate('Add_Location_Group')}
-                            />
-                          )}
-                        {!isExpired &&
-                          CheckIsItAccessible('add', 'locationtype') && (
-                            <CustomizedButton
-                              variant=""
-                              className="btn btn-opacity"
-                              onClick={() => {
-                                cancelButtonLT('addtype');
-                                setTypeModalStatus(true);
-                                setFilterModal(false);
-                              }}
-                              icon={addIconColor}
-                              name={translate('Add_Location_Type')}
-                            // onClick={setshowDeleteModalLT}
-                            />
-                          )}
-                        {!isExpired &&
-                          CheckIsItAccessible('add', 'location') && (
+                          CheckIsItAccessible('add', 'site') && (
                             <>
                               <CustomizedButton
                                 variant=""
@@ -696,7 +650,7 @@ function Location() {
                                   setTypeModalStatus(false);
                                 }}
                                 icon={addIconColor}
-                                name={translate('Add_Location')}
+                                name={translate('Add_Site')}
                               />
                             </>
                           )}
@@ -736,8 +690,8 @@ function Location() {
                       </tr>
                     </thead>
                     <tbody>
-                      {allLocation?.results?.length > 0 ? (
-                        allLocation?.results?.map((data, index) => {
+                      {allSite?.results?.length > 0 ? (
+                        allSite?.results?.map((data, index) => {
                           return (
                             <tr key={index}>
                               <td>

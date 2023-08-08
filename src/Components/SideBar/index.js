@@ -1194,10 +1194,10 @@ const SideBar = () => {
                                         ) ? (
                                           <Nav.Link
                                             onClick={() =>
-                                              navigate("/regions")
+                                              navigate("/region")
                                             }
                                             className={
-                                              path === "/regions"
+                                              path === "/region"
                                                 ? "active"
                                                 : ""
                                             }
@@ -1206,6 +1206,29 @@ const SideBar = () => {
                                               style={{ listStyleType: "disc" }}
                                             >
                                               {translate("Region")}
+                                            </li>
+                                          </Nav.Link>
+                                        ) : (
+                                          ""
+                                        )}
+                                        {CheckIsItAccessible(
+                                          "view",
+                                          "region"
+                                        ) ? (
+                                          <Nav.Link
+                                            onClick={() =>
+                                              navigate("/regiontypes")
+                                            }
+                                            className={
+                                              path === "/regiontypes"
+                                                ? "active"
+                                                : ""
+                                            }
+                                          >
+                                            <li
+                                              style={{ listStyleType: "disc" }}
+                                            >
+                                              {translate("Region Types")}
                                             </li>
                                           </Nav.Link>
                                         ) : (
