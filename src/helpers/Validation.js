@@ -120,6 +120,20 @@ export const validateLocationDetails = (locationDetailsProps = {}) => {
   }
   return true;
 };
+export const validateSiteDetails = (locationDetailsProps = {}) => {
+  const { name, locationType } = locationDetailsProps;
+
+  if (name === "") {
+    toast.error("Please enter name");
+    return false;
+  }
+  if (locationType === "") {
+    toast.error("Please select site type");
+    return false;
+  }
+
+  return true;
+};
 
 export const validateLocationTypeDetails = (locationTypeDetailsProps = {}) => {
   const { locationTypeName, locationTypeAttribute } = locationTypeDetailsProps;

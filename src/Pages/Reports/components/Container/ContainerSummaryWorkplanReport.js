@@ -148,13 +148,13 @@ function SummaryWorkplanReport({
 
     },
     {
-      id: 'CONTAINER_ID',
+      id: 'IMEI',
       numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('CONTAINER_ID'),
       visible: true,
-      sortKey: 'CONTAINER_ID'
+      sortKey: 'IMEI'
 
 
     },
@@ -182,7 +182,7 @@ function SummaryWorkplanReport({
 
     },
 
-
+   
     {
       id: 'BEFORE_COLLECTED_CAPACITY',
       numeric: true,
@@ -195,13 +195,24 @@ function SummaryWorkplanReport({
 
     },
     {
-      id: 'CAPACITY_DURING_COLLECTION',
+      id: 'AFTER_COLLECTED_CAPACITY',
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('CAPACITY_DURING_COLLECT'),
+      label: translate('CAPACITY_AFTER_COLLECT'),
       visible: true,
-      sortKey: 'CAPACITY_DURING_COLLECTION'
+      sortKey: 'AFTER_COLLECTED_CAPACITY'
+
+
+    },
+    {
+      id: 'CONTAINER_TYPE',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('CONTAINER_TYPE'),
+      visible: true,
+      sortKey: 'CONTAINER_TYPE'
 
 
     },

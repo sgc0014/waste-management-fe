@@ -193,7 +193,7 @@ function WorkpanReportList({ setWorkplanMode }) {
         ? `${item?.DRIVER?.first_name} ${item?.DRIVER?.last_name}`
         : translate("No active driver/vehicle");
     }
-    return item?.VEHICLE && !!item?.VEHICLE.length
+    return item?.VEHICLE && item?.VEHICLE?.licence_plate
       ? `${item?.VEHICLE?.licence_plate}`
       : translate("No active driver/vehicle");
   };
