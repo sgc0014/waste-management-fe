@@ -180,7 +180,7 @@ export const getAllCitiesByCustomer =
         .get(baseurl)
         .then((response) => {
           console.log("response", response)
-          return ({ type: GET_ALL_CITIES, payload: response.data })
+          return dispatch({ type: GET_ALL_CITIES, payload: response.data })
         })
         .catch((error) => ({
           type: GET_ALL_CITY_REQUEST_FAIL,

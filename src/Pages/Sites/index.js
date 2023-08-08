@@ -48,9 +48,12 @@ import AddLocation from './AddLocation.js';
 import AddLocationTypeModal from './AddLocationModal.js';
 import DeleteAllLocationModal from './DeleteAllLocationModal.js';
 import DeleteLocationModal from './DeleteLocationModal.js';
-import EditLocationModal from './EditLocationModal.js';
+import EditLocationModal from './EditLocation.js';
 import FilterLocationModal from './FilterLocationModal.js';
 import ViewLocationModal from './ViewLocationModal.js';
+import { getAllCitiesWithLimitedData } from '@/Redux/Action/cityAction.js';
+import { getAllZonesWithLimitedData } from '@/Redux/Action/zoneAction.js';
+import { deleteSelectedSite, deleteSingleSite, getAllCreatedBySite, getAllSites, getSiteList, getSiteTypesList } from '@/Redux/Action/siteAction.js';
 let PageSize = 10;
 
 function Location() {
@@ -61,8 +64,10 @@ function Location() {
     deleteLocationById,
 
   } = useSelector((state) => state.locationReducer);
-  const { allSite, SuccessAddSite, allSiteType, SuccessDeleteSite,
+  const { allSite, SuccessAddSite, allSiteType, SuccessDeleteSite, SuccessUpdateSites
   } = useSelector((state) => state.siteReducer);
+  const { Zones } = useSelector((state) => state.zoneReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
 
 
   const [typeModalStatus, setTypeModalStatus] = useState(false);
@@ -89,7 +94,6 @@ function Location() {
   const [visibilityAddLocationTypeModel, setVisibilityAddLocationTypeModel] =
     useState(false);
 
-  const { total = 0, page = 1 } = allSite;
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { AuthData, userProfile } = useSelector((state) => state.authReducer);
 
@@ -160,7 +164,7 @@ function Location() {
   };
 
   const onDeleteLocationModalDelete = () => {
-    dispatch(deleteLocationByModelId(locationDetailsForDelete?.id));
+    dispatch(deleteSingleSite(locationDetailsForDelete?.id));
     setVisibilityDeleteLocationModel(false);
   };
 
@@ -186,7 +190,7 @@ function Location() {
     let queryString = generateQueryString(queryObject);
 
     setQueryString(queryString);
-    dispatch(getLocationDetail(1, PageSize, queryString, debouncedSearch));
+    dispatch(getSiteList(1, PageSize, queryString, debouncedSearch));
     setFilterModal(false);
   };
 
@@ -196,51 +200,24 @@ function Location() {
   };
 
   useEffect(() => {
-    dispatch(getLocationDetail(1, PageSize, queryString, debouncedSearch));
+    dispatch(getSiteList(1, PageSize, queryString, debouncedSearch));
     setPaginationMode('search');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch]);
 
-  useEffect(() => {
-    // setCurrentPage(page);
 
-    if (
-      LocationTypeAndCreatedByFilter.length === 0 &&
-      Object.keys(allSite).length !== 0
-    ) {
-      setLocationTypeAndCreatedByFilter(allSite);
-    }
-
-    let repeatedTempCreatedBy = [];
-    let tempCreatedBy = [];
-
-    allSite?.results?.forEach((data) => {
-      if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
-        repeatedTempCreatedBy.push(data?.created_by?.username);
-        tempCreatedBy.push({
-          id: data?.created_by?.id,
-          name: data?.created_by?.username
-        });
-      }
-    });
-
-    if (LocationCreatedByFilter.length === 0) {
-      setLocationCreatedByFilter(tempCreatedBy);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [allSite]);
 
   const resetFilter = () => {
     setCreatedByFilter('');
     setLocationTypeFilter('');
     setFilterModal(false);
-    dispatch(getLocationDetail(1, PageSize, '', ''));
+    dispatch(getSiteList(1, PageSize, '', ''));
   };
 
   useEffect(() => {
     if (successUpdateLocation) {
       toast.success(translate('Location_Updated_Sucessfully.'));
-      dispatch(getLocationDetail(1, PageSize, '', ''));
+      dispatch(getSiteList(1, PageSize, '', ''));
       setVisibilityEditLocationModel(false);
       // it's for reseting object.
       dispatch({ type: EDIT_LOCATION_FAILED, payload: {} });
@@ -257,35 +234,13 @@ function Location() {
   }, [SuccessDeleteSite]);
 
   useEffect(() => {
-    getLocation();
     CheckIsItAccessible('assignCustomer', 'customer') &&
       dispatch(getAllCustomerNamesList());
-    dispatch(getLocationTypesList());
-    dispatch(getAllCreatedByLocation());
+    dispatch(getSiteTypesList());
+    dispatch(getSiteList());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  useEffect(() => {
-    if (CheckboxList) {
-      let checkeduserList = 0;
-      let selectedLocation = [];
-      Object.keys(CheckboxList).forEach((key, i) => {
-        if (CheckboxList[key]) {
-          selectedLocation.push(key);
-          checkeduserList++;
-        }
-      });
-      if (checkeduserList > 0) {
-        setCheckboxListCount(checkeduserList);
-        setSelectedLocation(selectedLocation);
-        setbuttonVisible(true);
-      } else {
-        setbuttonVisible(false);
-      }
-    } else {
-      setbuttonVisible(false);
-    }
-  }, [CheckboxList]);
 
   const generateLocationDetailsJson = (locationDetailsProps = {}) => {
     const {
@@ -320,11 +275,11 @@ function Location() {
       }
       // dispatch(setInitialVal());
       if (!CheckIsItAccessible('assignCustomer', 'customer')) {
-        dispatch(getLocationTypesList());
+        dispatch(getSiteTypesList());
       }
       CheckIsItAccessible('assignCustomer', 'customer') &&
         dispatch(getAllCustomerNamesList());
-      dispatch(getLocationDetail(1, PageSize, '', ''));
+      dispatch(getSiteList(1, PageSize, '', ''));
     } else if (
       SuccessAddSite.status === 409 ||
       SuccessAddSite.status === 404 ||
@@ -337,6 +292,30 @@ function Location() {
       // dispatch(setInitialVal());
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [SuccessAddSite]);
+  useEffect(() => {
+    if (SuccessUpdateSites.status === 200) {
+      toast.success(translate('Site_Updated_Sucessfully.'));
+      setCurrentPage(1);
+      setVisibilityEditLocationModel(false);
+      // dispatch(setInitialVal());
+      if (!CheckIsItAccessible('assignCustomer', 'customer')) {
+        dispatch(getSiteTypesList());
+      }
+      CheckIsItAccessible('assignCustomer', 'customer') &&
+        dispatch(getAllCustomerNamesList());
+      dispatch(getSiteList(1, PageSize, '', ''));
+    } else if (
+      SuccessUpdateSites.status === 409 ||
+      SuccessUpdateSites.status === 404 ||
+      SuccessUpdateSites.status === 400 ||
+      SuccessUpdateSites.status === 500
+    ) {
+      toast.error(
+        SuccessUpdateSites.data.detail || translate('Something_went_wrong!')
+      );
+      // dispatch(setInitialVal());
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [SuccessUpdateSites]);
   // End Add Location function
 
   // Start Handle Location Edit
@@ -360,7 +339,7 @@ function Location() {
       // if (successUpdateLocation) {
       //   toast.success("Location_Updated_Sucessfully.");
       //   setVisibilityEditLocationModel(false);
-      //   dispatch(getLocationDetail(1, PageSize, "", ""));
+      //   dispatch(getSiteList(1, PageSize, "", ""));
 
       // }
     }
@@ -395,10 +374,10 @@ function Location() {
 
   useEffect(() => {
     if (deleteLocationById === 204) {
-      dispatch(getLocationDetail(1, PageSize, '', ''));
+      dispatch(getSiteList(1, PageSize, '', ''));
       // dispatch(setInitialVal());
       clearAllCheckbox();
-      toast.success(translate('Location Successfully Deleted'));
+      toast.success(translate('Site Successfully Deleted'));
     } // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [deleteLocationById]);
 
@@ -457,14 +436,14 @@ function Location() {
 
   const handleMultipleLocationDelete = () => {
     const Ids = SelectedLocation.join(',');
-    dispatch(deleteSelectedLocations(Ids));
+    dispatch(deleteSelectedSite(Ids));
     setSelectedLocation([]);
   };
 
   useEffect(() => {
     if (SuccessDeleteSite === 204) {
-      toast.success(translate('Location_deleted_successfully'));
-      dispatch(getLocationDetail(1, PageSize, '', '', orderByAsc));
+      toast.success(translate('Site_deleted_successfully'));
+      dispatch(getSiteList(1, PageSize, '', '', orderByAsc));
       handleMultipleDeleteModalClose();
       clearAllCheckbox();
       dispatch(setInitialVal());
@@ -475,7 +454,7 @@ function Location() {
     if (page !== currentPage) {
       setCurrentPage(page);
       dispatch(
-        getLocationDetail(page, PageSize, queryString, searchString, orderByAsc)
+        getSiteList(page, PageSize, queryString, searchString, orderByAsc)
       );
     }
   };
@@ -491,13 +470,18 @@ function Location() {
   const onSortByClick = () => {
     setOrderByAsc(!orderByAsc);
     dispatch(
-      getLocationDetail(1, PageSize, queryString, debouncedSearch, !orderByAsc)
+      getSiteList(1, PageSize, queryString, debouncedSearch, !orderByAsc)
     );
   };
 
   const roles = ['admin', 'serviceProvider', 'serviceProviderAdmin'];
 
-  
+  useEffect(() => {
+    if (initial) {
+      Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
+      Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
+    }
+  }, [initial]);
 
   return (
     <LayoutContainer>
@@ -532,7 +516,7 @@ function Location() {
                     setVisibilityEditLocationModel(false);
                     setDeleteLocationTypeModelBase('EDIT');
                   }}
-                  locationDetails={locationDetailsForEdit}
+                  siteDetails={locationDetailsForEdit}
                 />
               )}
               {visibilityViewLocationModel && (
@@ -857,8 +841,8 @@ function Location() {
                     <Col lg={12}>
                       <CustomPagination
                         className="pagination-bar"
-                        currentPage={currentPage}
-                        totalCount={total}
+                        currentPage={allSite?.currentPage ?? 1}
+                        totalCount={allSite?.total ?? 0}
                         pageSize={PageSize}
                         onPageChange={(page) => handlePageChange(page)}
                       />
