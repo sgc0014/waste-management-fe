@@ -48,7 +48,6 @@ export const AddContainerGroupDialog = (props) => {
   const handleAssignContainer = (selectedContainerList = []) => {
     setContainerGroups(selectedContainerList);
 
-    console.log("containerGr", containerGroups);
     const containerIds = selectedContainerList?.map((item) => item.id);
     setForm({ ...form, ["containers"]: containerIds });
   };
@@ -271,173 +270,7 @@ export const AddContainerGroupDialog = (props) => {
                     </div>
                   </div>
                 </div>
-
-                <div
-                  className="row mt-3"
-                  style={{
-                    border: "1px solid #E9E9ED",
-                    borderRadius: "6px",
-                    padding: "1rem .5rem",
-                    marginLeft: ".7rem",
-                    width: "96%",
-                    alignItems: "center",
-                  }}
-                >
-                  <div className="col-lg-12">
-                    <div className="mb-3">
-                      <label className="form-label">Assign Containers</label>
-                      <div>
-                        <CustomMultiSelect
-                          dontShowSelected={false}
-                          options={
-                            VehicleCustomer.length === 0
-                              ? allContainersLimited?.results
-                              : allContainerByCustomer
-                          }
-                          displayValue={"container_id"}
-                          selectedValues={containerGroups}
-                          onSelect={(data) => handleAssignContainer(data)}
-                          onRemove={(data) => handleAssignContainer(data)}
-                        />
-                      </div>
-                    </div>
-                  </div>
-                  <div className="col-lg-4">
-                    <Form.Group className=" ">
-                      <Form.Label>Type</Form.Label>
-                      <Form.Select
-                        aria-label="Default select example"
-                        value={{ id: "a", name: "a" }}
-                        onChange={(e) => {}}
-                      >
-                        <option style={{ border: "2px solid green" }}>
-                          Type{" "}
-                        </option>
-                        {[
-                          { name: "container a", id: "container a" },
-                          {
-                            name: "container b",
-                            id: "container b",
-                          },
-                          {
-                            name: "container c",
-                            id: "container c",
-                          },
-                        ].map((data, index) => {
-                          return (
-                            <option key={index} value={data.id}>
-                              {data.name}
-                            </option>
-                          );
-                        })}
-                      </Form.Select>
-                    </Form.Group>
-                  </div>
-                  <div className="col-lg-4">
-                    <div>
-                      <CustomMultiSelect
-                        options={[
-                          { name: "container a", id: "container a" },
-                          {
-                            name: "container b",
-                            id: "container b",
-                          },
-                          {
-                            name: "container c",
-                            id: "container c",
-                          },
-                        ]}
-                        displayValue="name"
-                        selectedValues={[
-                          { name: "container a", id: "container a" },
-                        ]}
-                        onSelect={(data) => {}}
-                        onRemove={(data) => {}}
-                      />
-                    </div>
-                  </div>
-                  <div className="col-lg-4">
-                    <div>
-                      <CustomMultiSelect
-                        options={[
-                          { name: "container a", id: "container a" },
-                          {
-                            name: "container b",
-                            id: "container b",
-                          },
-                          {
-                            name: "container c",
-                            id: "container c",
-                          },
-                        ]}
-                        displayValue="name"
-                        selectedValues={[
-                          { name: "container a", id: "container a" },
-                        ]}
-                        onSelect={(data) => {}}
-                        onRemove={(data) => {}}
-                      />
-                    </div>
-                  </div>
-                  <div className="col-lg-4">
-                    <Form.Group className=" ">
-                      <Form.Label>Type</Form.Label>
-                      <Form.Select
-                        aria-label="Default select example"
-                        value={{ id: "a", name: "a" }}
-                        onChange={(e) => {}}
-                      >
-                        <option>{translate("Select_Type")}</option>
-                        {[
-                          { name: "container a", id: "container a" },
-                          {
-                            name: "container b",
-                            id: "container b",
-                          },
-                          {
-                            name: "container c",
-                            id: "container c",
-                          },
-                        ].map((data, index) => {
-                          return (
-                            <option key={index} value={data.id}>
-                              {data.name}
-                            </option>
-                          );
-                        })}
-                      </Form.Select>
-                    </Form.Group>
-                  </div>
-                  <div className="col-lg-4">
-                    <button
-                      style={{
-                        color: "#fff",
-                        backgroundColor: "#7E8299",
-                        borderRadius: "6px",
-                        padding: "10px",
-                        border: "none",
-                        width: "100%",
-                      }}
-                    >
-                      Set Filters
-                    </button>
-                  </div>
-                  <div className="col-lg-4">
-                    <button
-                      style={{
-                        color: "black",
-                        border: "1px solid black",
-                        backgroundColor: "#fff",
-                        borderRadius: "6px",
-                        padding: "10px",
-                        width: "100%",
-                      }}
-                    >
-                      Set Filters
-                    </button>
-                  </div>
-                </div>
-                {/* {CheckIsItAccessible("assignCustomer", "customer") && (
+                {CheckIsItAccessible("assignCustomer", "customer") && (
                   <div className="col-lg-12">
                     <label className="form-label">
                       {translate("Assign_Customer(s)")}
@@ -456,7 +289,7 @@ export const AddContainerGroupDialog = (props) => {
                       }}
                     />
                   </div>
-                )} */}
+                )}
                 {/* {CheckIsItAccessible('assignCustomer', 'customer') && (
                   <div className="col-lg-12">
                     <label className="form-label">
@@ -472,7 +305,7 @@ export const AddContainerGroupDialog = (props) => {
                   </div>
                 )} */}
 
-                {/* <div
+                <div
                   className="row mt-3"
                   style={{
                     background: "#F5F8FA",
@@ -522,7 +355,7 @@ export const AddContainerGroupDialog = (props) => {
                       />
                     </Form.Group>
                   </div>
-                </div> */}
+                </div>
 
                 <div className="col-lg-12 mt-3">
                   <div className="mb-3">
