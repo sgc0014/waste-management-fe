@@ -129,6 +129,8 @@ function Location() {
   const [uploadCsvVisible, setUploadCsvVisible] = useState(false);
   const debouncedSearch = useDebounce(searchString, 600);
   const isExpired = !!(localStorage.getItem('is_expired') === 'true');
+  const [initial, setInitial] = useState(false);
+
 
   const handleSaveLocationGroup = () => {
     if (locationGroup !== '') {
@@ -494,6 +496,8 @@ function Location() {
   };
 
   const roles = ['admin', 'serviceProvider', 'serviceProviderAdmin'];
+
+  
 
   return (
     <LayoutContainer>

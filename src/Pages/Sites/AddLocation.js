@@ -25,7 +25,8 @@ function AddLocation(props) {
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { Zones, allZone } = useSelector((state) => state.zoneReducer);
   const { Cities, allCity } = useSelector((state) => state.cityReducer);
-
+  console.log('Cities, allCity', Cities, allCity)
+  console.log('Zones, allZone', Zones, allZone)
 
   const [name, setName] = useState("");
   const [locationType, setLocationType] = useState("");

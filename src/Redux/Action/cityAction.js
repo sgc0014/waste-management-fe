@@ -178,7 +178,10 @@ export const getAllCitiesByCustomer =
       let baseurl = `/city/allCityByCustomer/${customerIds.join(",")}`;
       axios
         .get(baseurl)
-        .then((response) => ({ type: GET_ALL_CITIES, payload: response.data }))
+        .then((response) => {
+          console.log("response", response)
+          return ({ type: GET_ALL_CITIES, payload: response.data })
+        })
         .catch((error) => ({
           type: GET_ALL_CITY_REQUEST_FAIL,
           payload: error.response,

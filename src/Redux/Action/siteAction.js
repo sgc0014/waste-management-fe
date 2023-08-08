@@ -22,7 +22,7 @@ import {
   UPDATE_SINGLE_SITE_DETAIL_REQUEST
 } from "./types.js";
 
-export const getSiteTypesListByCustomer = (customerIds = []) => {
+export const getSiteTypesListByCustomer = (customerIds = []) => () => {
   axios
     .get(`/site_area/allSiteByCustomer/${customerIds.join(",")}`)
     .then((response) => {
