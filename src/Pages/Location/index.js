@@ -668,7 +668,7 @@ function Location() {
                               }}
                               icon={addIconColor}
                               name={translate('Add_Location_Type')}
-                              // onClick={setshowDeleteModalLT}
+                            // onClick={setshowDeleteModalLT}
                             />
                           )}
                         {!isExpired &&
@@ -858,13 +858,13 @@ function Location() {
                                         'delete',
                                         'location'
                                       )) ||
-                                    (AuthData?.role === 'customer' &&
-                                      AuthData?.user_id ===
+                                      (AuthData?.role === 'customer' &&
+                                        AuthData?.user_id ===
                                         data?.created_by?.id &&
-                                      CheckIsItAccessible(
-                                        'delete',
-                                        'location'
-                                      )) ? (
+                                        CheckIsItAccessible(
+                                          'delete',
+                                          'location'
+                                        )) ? (
                                       <Dropdown.Item
                                         onClick={() => {
                                           setLocationDetailsForDelete(data);

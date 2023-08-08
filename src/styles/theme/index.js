@@ -3,6 +3,7 @@ import palette, { primary, buttonSecondary } from './palette';
 import typography from './typography';
 
 export const appTheme = createTheme({
+  direction: 'rtl',
   palette: palette,
   typography: typography,
   components: {
