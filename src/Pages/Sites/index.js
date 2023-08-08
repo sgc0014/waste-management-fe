@@ -49,7 +49,7 @@ import {
   EDIT_LOCATION_FAILED,
   EDIT_LOCATION_SUCCESS
 } from '../../Redux/Action/types.js';
-import AddLocationTypeModal from '../LocationTypes/AddLocationTypeModal.js';
+import AddLocationTypeModal from './AddLocationModal.js';
 import UploadCSV from '../../Components/CSV/UploadCSV.js';
 import { ImportCSV } from '../../Components/CSV/ImportCSV.js';
 import axios from 'axios';
