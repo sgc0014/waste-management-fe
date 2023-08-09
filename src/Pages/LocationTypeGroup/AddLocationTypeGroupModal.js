@@ -34,12 +34,13 @@ function AddLocationTypeGroupModal(props) {
   const { allCustomer } = useSelector((state) => state.userReducer);
 
   useEffect(() => {
-    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomers());
-    Locations.length===0 && dispatch(getAllLocationWithLimitedData());
+    CheckIsItAccessible("assignCustomer", "customer") &&
+      dispatch(getAllCustomers());
+    Locations.length === 0 && dispatch(getAllLocationWithLimitedData());
   }, []);
 
   useEffect(() => {
-    Locations.length>0 && setLocationList(Locations);
+    Locations.length > 0 && setLocationList(Locations);
   }, [Locations]);
 
   useEffect(() => {
@@ -172,6 +173,7 @@ function AddLocationTypeGroupModal(props) {
                   {translate("Add_Location(s)")}
                   <span className="require-star">*</span>{" "}
                 </Form.Label>
+                
                 <CustomMultiSelect
                   options={
                     selectedCustomerList.length === 0
