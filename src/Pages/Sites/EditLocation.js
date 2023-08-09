@@ -17,7 +17,7 @@ import {
 } from "@/Redux/Action/locationAction.js";
 import { validateLocationDetails } from "@/helpers/Validation.js";
 import { translate } from "@/helpers/common.js";
-import { allRegionByCustomer, getRegionList, getRegionTypesListByCustomer } from "@/Redux/Action/regionAction";
+import { allRegionByCustomer, getRegionList, } from "@/Redux/Action/regionAction";
 
 function AddLocation(props) {
   const { siteDetails } = props;
@@ -25,7 +25,7 @@ function AddLocation(props) {
   const dispatch = useDispatch();
 
   const { allSiteType, SuccessAddSite } = useSelector((state) => state.siteReducer);
-  const { allRegion } = useSelector((state) => state.regionReducer);
+  const { allRegion, Region } = useSelector((state) => state.regionReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { Zones, allZone } = useSelector((state) => state.zoneReducer);
   const { Cities, allCity } = useSelector((state) => state.cityReducer);
@@ -55,6 +55,21 @@ function AddLocation(props) {
     setCities(siteDetails?.city ?? [])
     setZones(siteDetails?.zone ?? [])
     setRegion([siteDetails?.region])
+    const customerIds = siteDetails?.customer.map(
+      (el) => el?.id
+    );
+
+    if (
+      customerIds.length > 0 &&
+      CheckIsItAccessible("assignCustomer", "customer")
+    ) {
+      dispatch(getSiteTypesListByCustomer(customerIds));
+      dispatch(allZoneByCustomer(customerIds));
+      // dispatch(allRegionByCustomer(customerIds));
+      dispatch(getAllCitiesByCustomer(customerIds));
+      dispatch(allRegionByCustomer(customerIds));
+
+    }
 
   }, [siteDetails]);
 
@@ -84,7 +99,7 @@ function AddLocation(props) {
       dispatch(allZoneByCustomer(customerIds));
       // dispatch(allRegionByCustomer(customerIds));
       dispatch(getAllCitiesByCustomer(customerIds));
-      dispatch(getRegionTypesListByCustomer(customerIds));
+      dispatch(allRegionByCustomer(customerIds));
 
     }
   };
@@ -211,7 +226,7 @@ function AddLocation(props) {
               <Form.Label>{translate("Link Region")}</Form.Label>
               <CustomMultiSelect
                 singleSelect
-                options={customerGroups.length === 0 ? allRegion?.results : allRegion?.results}
+                options={customerGroups.length === 0 ? Region : allRegion?.results}
                 displayValue={"name"}
                 selectedValues={region}
                 onSelect={(data) => handleAssignRegion(data)}
