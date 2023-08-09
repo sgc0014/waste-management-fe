@@ -420,7 +420,7 @@ export const AddContainerGroupDialog = (props) => {
                       <label className="form-label">Assign Containers</label>
                       <div>
                         <CustomMultiSelect
-                          dontShowSelected={false}
+                          dontShowSelected={true}
                           options={allContainers?.map((el) => ({
                             id: el?.id,
                             name: el?.container_id,
@@ -433,18 +433,21 @@ export const AddContainerGroupDialog = (props) => {
                           onRemove={(data) =>
                             handleRemoveOption(data, "container")
                           }
+                          placeholder={"Assign Containers"}
+                          isAssignContainer={true}
+                          onIt={true}
                         />
                       </div>
                     </div>
                   </div>
-                  <div className="col-lg-4">
-                    <label>Type</label>
+                  <div className="col-lg-4" style={{ marginBottom: "10px" }}>
                     <div>
                       <CustomMultiSelect
                         singleSelect={true}
                         options={allContainerType?.results}
                         displayValue="name"
                         title={"Container type"}
+                        placeholder={"Type"}
                         selectedValues={selectedContainerType}
                         onSelect={(data) => {
                           handleAddOption(data, "container_type");
@@ -452,11 +455,11 @@ export const AddContainerGroupDialog = (props) => {
                         onRemove={(data) => {
                           handleRemoveOption(data, "container_type");
                         }}
+                        onIt={true}
                       />
                     </div>
                   </div>
-                  <div className="col-lg-4">
-                    <label>Region</label>
+                  <div className="col-lg-4" style={{ marginBottom: "10px" }}>
                     <div>
                       <CustomMultiSelect
                         options={allRegion?.results?.map((el) => ({
@@ -464,6 +467,7 @@ export const AddContainerGroupDialog = (props) => {
                           name: el?.name,
                         }))}
                         displayValue="name"
+                        placeholder={"Region"}
                         title={"Reason"}
                         selectedValues={selectedRegion}
                         onSelect={(data) => {
@@ -472,18 +476,19 @@ export const AddContainerGroupDialog = (props) => {
                         onRemove={(data) => {
                           handleRemoveOption(data, "region");
                         }}
+                        onIt={true}
                       />
                     </div>
                   </div>
-                  <div className="col-lg-4">
-                    <label>SiteID</label>
-                    <div>
+                  <div className="col-lg-4" style={{ marginBottom: "10px" }}>
+                    <div style={{ marginBottom: "10px" }}>
                       <CustomMultiSelect
                         options={allSite?.results?.map((el) => ({
                           id: el?.id,
                           name: el?.name,
                         }))}
                         displayValue="name"
+                        placeholder={"SiteID"}
                         title={"Site ID"}
                         selectedValues={selectedSiteId}
                         onSelect={(data) => {
@@ -492,12 +497,12 @@ export const AddContainerGroupDialog = (props) => {
                         onRemove={(data) => {
                           handleRemoveOption(data, "site_id");
                         }}
+                        onIt={true}
                       />
                     </div>
                   </div>
-                  <div className="col-lg-4">
+                  <div className="col-lg-4" style={{ marginBottom: "10px" }}>
                     <div>
-                      <label className="form-label">Name</label>
                       <input
                         placeholder="Name Here"
                         type="text"
@@ -509,7 +514,7 @@ export const AddContainerGroupDialog = (props) => {
                       />
                     </div>
                   </div>
-                  <div className="col-lg-4">
+                  <div className="col-lg-4" style={{ marginBottom: "10px" }}>
                     <button
                       style={{
                         color: "#fff",
@@ -524,7 +529,7 @@ export const AddContainerGroupDialog = (props) => {
                       {loading ? "Loading..." : "Set Filters"}
                     </button>
                   </div>
-                  <div className="col-lg-4">
+                  <div className="col-lg-4" style={{ marginBottom: "10px" }}>
                     <button
                       style={{
                         color: "black",
