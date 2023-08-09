@@ -59,6 +59,10 @@ import { ErrorCSV } from '../../Components/CSV/ErrorCSV.js';
 import { CSVModule } from '../../Components/CSV/CSVModule.js';
 import { translate } from '../../helpers/common.js';
 import { Arrow } from '../../Components/Arrow.js';
+import { getAllCities, getAllCitiesWithLimitedData } from '@/Redux/Action/cityAction.js';
+import { getAllZones, getAllZonesWithLimitedData } from '@/Redux/Action/zoneAction.js';
+import { getAllRegion, getAllRegionWithLimitedData } from '@/Redux/Action/regionAction.js';
+import { getAllSites, getAllSitesWithLimitedData } from '@/Redux/Action/siteAction.js';
 let PageSize = 10;
 
 function Location() {
@@ -270,6 +274,10 @@ function Location() {
       dispatch(getAllCustomerNamesList());
     dispatch(getLocationTypesList());
     dispatch(getAllCreatedByLocation());
+    dispatch(getAllCitiesWithLimitedData());
+    dispatch(getAllZonesWithLimitedData());
+    dispatch(getAllRegionWithLimitedData());
+    dispatch(getAllSitesWithLimitedData());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -303,7 +311,11 @@ function Location() {
       coords = {},
       geofenceRadius,
       locationType,
-      customerIds
+      customerIds,
+      site,
+      region,
+      zones,
+      city
     } = locationDetailsProps;
     const { lat, lng } = coords;
 
@@ -315,7 +327,11 @@ function Location() {
       longitude: lng,
       geofence_radius: geofenceRadius,
       type: locationType,
-      customer: customerIds
+      customer: customerIds,
+      site,
+      region,
+      zones,
+      city
     };
   };
 
