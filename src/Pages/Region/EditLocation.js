@@ -105,7 +105,7 @@ function AddLocation(props) {
       name: name,
       description,
       type: locationType,
-      customers: customerIds,
+      customer: customerIds,
       cities, zones,
     }
   };
@@ -136,7 +136,7 @@ function AddLocation(props) {
       onHide={props.onHide}
     >
       <Modal.Header closeButton>
-        <Modal.Title>{translate("Add_Region")}</Modal.Title>
+        <Modal.Title>{translate("Edit_Region")}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <Form>
