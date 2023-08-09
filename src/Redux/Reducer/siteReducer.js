@@ -19,6 +19,9 @@ import {
   ADD_ALL_SITES,
   REMOVE_ALL_SITES,
   UPDATE_ALL_SITES,
+  FETCH_SITE_DEFAULT_START,
+  FETCH_SITE_DEFAULT_FAIL,
+  FETCH_SITE_DEFAULT_SUCCESS,
 } from "../Action/types.js";
 
 const initialState = {
@@ -36,12 +39,29 @@ const initialState = {
   singleSiteGroup: {},
   SuccessUpdateSitesGroup: {},
   SuccessDeleteSiteGroup: {},
-
+loading:false,
+siteIdOptions:[],
   allSiteTypesByCustomerResponse: {},
 };
 
 const zoneReducer = (state = initialState, action) => {
   switch (action.type) {
+    case FETCH_SITE_DEFAULT_START:
+      return{
+        ...state,
+        loading:true
+      }
+    case FETCH_SITE_DEFAULT_FAIL:
+      return {
+        ...state,
+        loading:false
+      }
+    case FETCH_SITE_DEFAULT_SUCCESS:
+      return {
+        ...state,
+        loading:false,
+        ...action.payload
+      }
     case GET_ALL_SITE_TYPE_DETAIL:
       return {
         ...state,
