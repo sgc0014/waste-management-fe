@@ -13,13 +13,13 @@ function ViewSiteTypeModal(props) {
       <Modal.Header closeButton>
         {props.viewAction && (
           <>
-            <Modal.Title>{translate("View_Site_Type")}</Modal.Title>
+            <Modal.Title>{translate("View_Region_Type")}</Modal.Title>
           </>
           //
         )}
         {props.editAction && (
           <>
-            <Modal.Title>{translate("Edit_Site_Type")}</Modal.Title>
+            <Modal.Title>{translate("Edit_Region_Type")}</Modal.Title>
           </>
           //
         )}
@@ -30,7 +30,7 @@ function ViewSiteTypeModal(props) {
             <Col lg={6}>
               <Form.Group className="zone-type-name" controlId="">
                 <Form.Label>
-                  {translate("Site_Type_Name")}
+                  {translate("Region_Type_Name")}
                   <span className="require-star">*</span>{" "}
                 </Form.Label>
                 <Form.Control

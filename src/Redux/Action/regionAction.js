@@ -22,7 +22,7 @@ import {
   UPDATE_SINGLE_REGION_DETAIL_REQUEST
 } from "./types.js";
 
-export const getSiteTypesListByCustomer = (customerIds = []) => () => {
+export const getRegionTypesListByCustomer = (customerIds = []) => () => {
   axios
     .get(`/region/allRegionByCustomer/${customerIds.join(",")}`)
     .then((response) => {
@@ -161,12 +161,12 @@ export const getUpdateSingleSiteResponse = (updateSingleZone) => {
 };
 
 // delete all zone types
-export const deleteSelectedSiteType = (id) => (dispatch) =>
+export const deleteSelectedRegionType = (id) => (dispatch) =>
   axios
     .delete(`region/deleteSelectedRegionType/${id}/`)
-    .then((response) => dispatch(getDeleteSiteTypeResponse(response.status)));
+    .then((response) => dispatch(getDeleteRegionTypeResponse(response.status)));
 
-export const getDeleteSiteTypeResponse = (updateSingleZone) => {
+export const getDeleteRegionTypeResponse = (updateSingleZone) => {
   return { type: SUCCESS_DELETE_SELECTED_REGION_TYPE, payload: updateSingleZone };
 };
 
@@ -200,31 +200,31 @@ export const getAllCreatedBySite = () => (dispatch) => {
 };
 
 // GET ALL CREATED BY OF ZONE TYPE
-const getAllCreatedByOfSiteTypeStart = () => ({
+const getAllCreatedByOfRegionTypeStart = () => ({
   type: GET_ALL_CREATEDBY_OF_REGIONTYPE_START,
 });
 
-const getAllCreatedByOfSiteTypeError = (error) => ({
+const getAllCreatedByOfRegionTypeError = (error) => ({
   type: GET_ALL_CREATEDBY_OF_REGIONTYPE_ERROR,
   allCreatedByOfGroupTypeError: error,
 });
 
-const getAllCreatedByOfSiteTypeSuccess = (response) => ({
+const getAllCreatedByOfRegionTypeSuccess = (response) => ({
   type: GET_ALL_CREATEDBY_OF_REGIONTYPE_SUCCESS,
   createdByOfZoneTypeList: response,
 });
 
-export const getAllCreatedBySiteType = () => (dispatch) => {
-  dispatch(getAllCreatedByOfSiteTypeStart());
+export const getAllCreatedByRegionType = () => (dispatch) => {
+  dispatch(getAllCreatedByOfRegionTypeStart());
   axios
     .get(`region/allUserOfRegionsType/`)
     .then((response) => {
       if (response.status === 200) {
-        dispatch(getAllCreatedByOfSiteTypeSuccess(response?.data));
-      } else dispatch(getAllCreatedByOfSiteTypeError(response));
+        dispatch(getAllCreatedByOfRegionTypeSuccess(response?.data));
+      } else dispatch(getAllCreatedByOfRegionTypeError(response));
     })
     .catch((error) => {
-      dispatch(getAllCreatedByOfSiteTypeError(error.response));
+      dispatch(getAllCreatedByOfRegionTypeError(error.response));
     });
 };
 

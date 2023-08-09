@@ -23,10 +23,10 @@ import '../../Css/ZoneTypes.css';
 import CustomPagination from '../../CustomPagination';
 import { CheckIsItAccessible } from '../../Helper.js';
 import {
-  deleteSelectedSiteType,
-  getSiteTypesList,
+  deleteSelectedRegionType,
+  getRegionTypesList,
   setInitialVal
-} from '../../Redux/Action/siteAction';
+} from '../../Redux/Action/regionAction';
 import {
   getAllCustomerNamesList
 } from '../../Redux/Action/userAction';
@@ -44,14 +44,14 @@ function Zones() {
   const isExpired = !!(localStorage.getItem('is_expired') === 'true');
   const browserLocation = useLocation();
   const baseSiteTypesurl =
-    process.env.REACT_APP_BASE_API_URL + `site_area/addSiteType/`;
+    process.env.REACT_APP_BASE_API_URL + `region/addRegionType/`;
   const dispatch = useDispatch();
   const {
-    allSiteType,
-    SuccessDeleteSelectedSiteType,
-    createdByOfSiteTypeList
-  } = useSelector((state) => state.siteReducer);
-  const { total = 0, page = 1 } = allSiteType;
+    allRegionType,
+    SuccessDeleteSelectedRegionType,
+    createdByOfRegionTypeList
+  } = useSelector((state) => state.regionReducer);
+  const { total = 0, page = 1 } = allRegionType;
   const { allCustomer, allCustomerNamesList } = useSelector(
     (state) => state.userReducer
   );
@@ -106,7 +106,7 @@ function Zones() {
   useEffect(() => {
     CheckIsItAccessible('assignCustomer', 'customer') &&
       dispatch(getAllCustomerNamesList());
-    dispatch(deleteSelectedSiteType());
+    dispatch(deleteSelectedRegionType());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -135,7 +135,7 @@ function Zones() {
   function createSiteTypes(type) {
     let requiredCheck = false;
     if (siteTypesName === '') {
-      toast.error('Please enter site type name.');
+      toast.error('Please enter region type name.');
       requiredCheck = true;
     }
     if (requiredCheck) {
@@ -153,7 +153,7 @@ function Zones() {
       .post(baseSiteTypesurl, usersData, config)
       .then((response) => {
         // notifySuccess();
-        toast.success('Site Type Successfully Added.');
+        toast.success('Region Type Successfully Added.');
         setCurrentPage(1);
         if (type === 'save') {
           handleClose();
@@ -161,8 +161,8 @@ function Zones() {
           setSiteTypesDescription('');
         }
         setSiteTypes([response.data]);
-        // setallSiteTypes(response);
-        dispatch(getSiteTypesList(1, PageSize));
+        // setallRegionTypes(response);
+        dispatch(getRegionTypesList(1, PageSize));
       })
       .catch((error) => {
         toast.error(error?.response?.data?.detail);
@@ -187,7 +187,7 @@ function Zones() {
     axios
       .delete(
         process.env.REACT_APP_BASE_API_URL +
-        `site_area/deleteSingleSiteType/${locationTypedeleteId}`,
+        `region/deleteSingleRegionType/${locationTypedeleteId}`,
         config
         // {
         //   headers: {
@@ -199,10 +199,10 @@ function Zones() {
       .then((response) => {
         // setLocationType(response.data);
         setSiteTypes(response.data);
-        toast.success('Site Type Deleted Successfully.');
+        toast.success('Region Type Deleted Successfully.');
         handleDeleteModalClose();
         handleEditClose();
-        dispatch(getSiteTypesList(1, PageSize));
+        dispatch(getRegionTypesList(1, PageSize));
         clearAllCheckbox();
       });
   }
@@ -228,7 +228,7 @@ function Zones() {
 
     axios
       .get(
-        process.env.REACT_APP_BASE_API_URL + `site_area/accessSingleSiteType/${id}`,
+        process.env.REACT_APP_BASE_API_URL + `region/accessSingleRegionType/${id}`,
         config
       )
       .then((response) => {
@@ -242,7 +242,7 @@ function Zones() {
   const editSiteType = () => {
     let requiredCheck = false;
     if (nameEdit === '') {
-      toast.error('Please enter site type name.');
+      toast.error('Please enter region type name.');
       requiredCheck = true;
     }
     if (requiredCheck) {
@@ -253,7 +253,7 @@ function Zones() {
     axios
       .put(
         process.env.REACT_APP_BASE_API_URL +
-        `site_area/updateSingleSiteType/${editId}/`,
+        `region/updateSingleRegionType/${editId}/`,
         {
           name: nameEdit,
           description: nameDescriptionEdit,
@@ -263,8 +263,8 @@ function Zones() {
       )
       .then((response) => {
         setSiteTypes([response.data]);
-        dispatch(getSiteTypesList(1, PageSize));
-        toast.success('Site Type Updated Successfully.');
+        dispatch(getRegionTypesList(1, PageSize));
+        toast.success('Region Type Updated Successfully.');
         handleEditClose();
       });
   };
@@ -272,7 +272,7 @@ function Zones() {
   /* start checkbox */
   const handleAllChange = (e) => {
     let newDatas = [];
-    allSiteType?.results?.forEach((data) => {
+    allRegionType?.results?.forEach((data) => {
       if (data.disable_action === false) {
         if (CheckboxList.length > 0) {
           newDatas = CheckboxList?.forEach((Checkbox) => {
@@ -324,7 +324,7 @@ function Zones() {
   };
 
   useEffect(() => {
-    dispatch(getSiteTypesList(1, PageSize, queryString, debouncedSearch));
+    dispatch(getRegionTypesList(1, PageSize, queryString, debouncedSearch));
     setPaginationMode('search');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch, browserLocation]);
@@ -332,13 +332,13 @@ function Zones() {
   const handlePageChange = (page) => {
     if (page !== currentPage) {
       setCurrentPage(page);
-      dispatch(getSiteTypesList(page, PageSize, queryString, searchString));
+      dispatch(getRegionTypesList(page, PageSize, queryString, searchString));
     }
   };
 
   const handleMultipleZoneTypeDelete = () => {
     const Ids = SelectedZoneType.join(',');
-    dispatch(deleteSelectedSiteType(Ids));
+    dispatch(deleteSelectedRegionType(Ids));
   };
 
   const applyFilter = () => {
@@ -354,24 +354,24 @@ function Zones() {
       queryString += '&customer=' + tempCustomers.join(',');
     }
     setQueryString(queryString);
-    dispatch(getSiteTypesList(1, PageSize, queryString, searchString));
+    dispatch(getRegionTypesList(1, PageSize, queryString, searchString));
     setFilterModal(false);
   };
 
   useEffect(() => {
-    if (SuccessDeleteSelectedSiteType === 204) {
-      dispatch(getSiteTypesList(1, PageSize));
+    if (SuccessDeleteSelectedRegionType === 204) {
+      dispatch(getRegionTypesList(1, PageSize));
       handleMultipleDeleteModalClose();
       dispatch(setInitialVal());
       clearAllCheckbox();
-      toast.success('Site Types Deleted Successfully');
+      toast.success('Region Types Deleted Successfully');
     } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [SuccessDeleteSelectedSiteType]);
+  }, [SuccessDeleteSelectedRegionType]);
 
   useEffect(() => {
     let repeatedTempCreatedBy = [];
     let tempCreatedBy = [];
-    allSiteType?.results?.forEach((data) => {
+    allRegionType?.results?.forEach((data) => {
       if (repeatedTempCreatedBy.indexOf(data?.created_by?.username) === -1) {
         repeatedTempCreatedBy.push(data?.created_by?.username);
         tempCreatedBy.push({
@@ -383,7 +383,7 @@ function Zones() {
     if (ZoneTypeCreatedByFilter.length === 0) {
       setZoneTypeCreatedByFilter(tempCreatedBy);
     }
-  }, [allSiteType]);
+  }, [allRegionType]);
 
   useEffect(() => {
     setCurrentPage(page);
@@ -423,7 +423,7 @@ function Zones() {
                       setCustomersFilter={setCustomersFilter}
                       CreatedByFilter={CreatedByFilter}
                       setCreatedByFilter={setCreatedByFilter}
-                      createdByOfSiteTypeList={createdByOfSiteTypeList}
+                      createdByOfRegionTypeList={createdByOfRegionTypeList}
                       applyFilter={applyFilter}
                     />
                   </div>
@@ -491,7 +491,7 @@ function Zones() {
                             onChange={(e) => handleAllChange(e)}
                           />
                         </th>
-                        <th>{translate('Site_Type_Name')}</th>
+                        <th>{translate('Region_Type_Name')}</th>
                         <th>{translate('DESCRIPTION')}</th>
                         <th>{translate('CREATED_BY')}</th>
                         <th>{translate('CREATED_AT')}</th>
@@ -499,8 +499,8 @@ function Zones() {
                       </tr>
                     </thead>
                     <tbody>
-                      {allSiteType?.results?.length > 0 ? (
-                        allSiteType?.results?.map((data, index) => {
+                      {allRegionType?.results?.length > 0 ? (
+                        allRegionType?.results?.map((data, index) => {
                           return (
                             <>
                               <tr key={index}>
