@@ -22,12 +22,11 @@ import {
   UPDATE_SINGLE_REGION_DETAIL_REQUEST
 } from "./types.js";
 
-export const getRegionTypesListByCustomer = (customerIds = []) => () => {
+export const getRegionTypesListByCustomer = (customerIds = []) => (dispatch) => {
   axios
     .get(`/region/allRegionByCustomer/${customerIds.join(",")}`)
-    .then((response) => {
-      return { type: GET_ALL_REGION_TYPE_BY_CUSTOMER, payload: response.data };
-    })
+    .then((response) => dispatch({ type: GET_ALL_REGION_TYPE_BY_CUSTOMER, payload: response.data })
+    )
     .catch((error) => ({
       type: GET_ALL_REGION_TYPE_BY_CUSTOMER,
       payload: error.response,
@@ -75,7 +74,7 @@ export const getAllRegionWithLimitedData = () => (dispatch) => {
 export const allRegionByCustomer =
   (customerIds = []) =>
     (dispatch) => {
-      let baseurl = `/region/allRegionsByUser/${customerIds.join(",")}`;
+      let baseurl = `/region/allRegionByCustomer/${customerIds.join(",")}`;
       axios.get(baseurl).then((response) => dispatch(getAllRegion(response.data)));
     };
 

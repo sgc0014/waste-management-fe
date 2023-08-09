@@ -1,151 +1,253 @@
-import React, { useState } from "react";
-import moment from "moment";
-import {
-  Col,
-  Row,
-  Form,
-  Button,
-  Modal,
-  FloatingLabel,
-} from "react-bootstrap";
-import { useEffect } from "react";
-import GoogleCustomMap from "../../Components/Map/GoogleCustomMap";
+import { CheckIsItAccessible } from "@/Helper.js";
+import { getAllCitiesByCustomer } from "@/Redux/Action/cityAction.js";
+import { getSiteTypesList, getSiteTypesListByCustomer, saveSite, updateSingleSite } from "@/Redux/Action/siteAction.js";
+import { SUCCESS_ADD_SITE } from "@/Redux/Action/types.js";
+import { allZoneByCustomer } from "@/Redux/Action/zoneAction.js";
+import "bootstrap/dist/css/bootstrap.min.css";
+import { useEffect, useState } from "react";
+import { Button, Col, Form, Modal, Row } from "react-bootstrap";
+import FloatingLabel from "react-bootstrap/FloatingLabel";
 import { useDispatch, useSelector } from "react-redux";
-import { getAllCustomerNamesList } from "../../Redux/Action/userAction";
-import { CheckIsItAccessible } from "../../Helper";
-import ViewGroupModal from "./ViewGroupModal";
-import { translate } from "../../helpers/common";
+import "react-toastify/dist/ReactToastify.css";
+import CustomMultiSelect from "@/Components/CustomMultiSelect/CustomMultiSelect.js";
+import "@/Css/LocationTable.css";
+import {
+  getLocationTypesList,
+  saveLocation
+} from "@/Redux/Action/locationAction.js";
+import { validateLocationDetails } from "@/helpers/Validation.js";
+import { translate } from "@/helpers/common.js";
+import { allRegionByCustomer, getRegionList, getRegionTypesListByCustomer } from "@/Redux/Action/regionAction";
 
-function ViewLocationModel(props) {
-  const { locationDetails } = props;
+function AddLocation(props) {
+  const { siteDetails } = props;
+  console.log("siteDetails", siteDetails)
   const dispatch = useDispatch();
 
+  const { allSiteType, SuccessAddSite } = useSelector((state) => state.siteReducer);
+  const { allRegion } = useSelector((state) => state.regionReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
+  const { Zones, allZone } = useSelector((state) => state.zoneReducer);
+  const { Cities, allCity } = useSelector((state) => state.cityReducer);
+  console.log('Cities, allCity', Cities, allCity)
+  console.log('Zones, allZone', Zones, allZone)
 
-  const [locationName, setLocationName] = useState("");
+  const [name, setName] = useState("");
   const [locationType, setLocationType] = useState("");
   const [description, setDescription] = useState("");
-  const [address, setAddress] = useState("");
-  const [createdBy, setCreatedBy] = useState("");
-  const [geofenceRadius, setGeofenceRadius] = useState(500);
-  const [coords, setCoords] = useState({});
-  const [customerIds, setCustomerIds] = useState([]);
   const [customerGroups, setCustomerGroups] = useState([]);
+  const [cities, setCities] = useState([]);
+  const [zones, setZones] = useState([]);
+  const [region, setRegion] = useState([]);
+  const resetForm = () => {
+    setName("");
+    setLocationType("");
+    setDescription("");
+    setCities([])
+    setZones([])
+    setCustomerGroups([]);
+  };
+  useEffect(() => {
+    setCustomerGroups(siteDetails?.customer ?? []);
+    setName(siteDetails?.name);
+    setLocationType(siteDetails?.type?.id || "");
+    setDescription(siteDetails?.description);
+    setCities(siteDetails?.city ?? [])
+    setZones(siteDetails?.zone ?? [])
+    setRegion([siteDetails?.region])
+
+  }, [siteDetails]);
 
   useEffect(() => {
-    CheckIsItAccessible("assignCustomer", "customer") && dispatch(getAllCustomerNamesList());
-  }, []);
+    if (SuccessAddSite.status === 201) {
+      resetForm();
+      dispatch({ type: SUCCESS_ADD_SITE, payload: {} })
+    }
+  }, [SuccessAddSite]);
 
   useEffect(() => {
-    const customer_ids = locationDetails?.customer?.map((data) => data.id);
-    setCustomerIds(customer_ids);
-    setLocationName(locationDetails?.name);
-    setLocationType(locationDetails?.type?.name || "");
-    setDescription(locationDetails?.description);
-    setAddress(locationDetails?.address);
-    setCreatedBy(
-      locationDetails?.created_by?.username +
-      " " +
-      moment(locationDetails?.createdAt).format("DD-MM-YYYY")
+    dispatch(getSiteTypesList());
+    dispatch(getRegionList());
+  }, [])
+
+  const handleAssignCustomer = (selectedCustomerList = []) => {
+    setCustomerGroups(selectedCustomerList);
+    const customerIds = selectedCustomerList.map(
+      (el) => el?.id
     );
-    setGeofenceRadius(500);
-    setCoords({
-      lat: locationDetails?.latitude,
-      lng: locationDetails?.longitude,
-    });
-    setCustomerGroups(
-      customer_ids?.map((customerId) => {
-        let result = allCustomerNamesList?.find(
-          (data) => data.id === customerId
-        );
-        return {
-          id: result?.id,
-          name: result?.customer_name,
-        };
-      })
+
+    if (
+      customerIds.length > 0 &&
+      CheckIsItAccessible("assignCustomer", "customer")
+    ) {
+      dispatch(getSiteTypesListByCustomer(customerIds));
+      dispatch(allZoneByCustomer(customerIds));
+      // dispatch(allRegionByCustomer(customerIds));
+      dispatch(getAllCitiesByCustomer(customerIds));
+      dispatch(getRegionTypesListByCustomer(customerIds));
+
+    }
+  };
+
+  const handleAssignCities = (selectedTypeList = []) => {
+    setCities(selectedTypeList);
+
+    const cityIds = selectedTypeList.map(
+      (selectedCityDetails) => selectedCityDetails.id
     );
-  }, [locationDetails]);
+  };
+  const handleAssignZones = (selectedZoneList = []) => {
+    setZones(selectedZoneList);
+
+    const ZoneIds = selectedZoneList.map(
+      (selectedZoneDetails) => selectedZoneDetails.id
+    );
+  };
+  const handleAssignRegion = (selectedZoneList = []) => {
+    setRegion(selectedZoneList);
+
+    const ZoneIds = selectedZoneList.map(
+      (selectedZoneDetails) => selectedZoneDetails.id
+    );
+  };
+
+  const generateSiteDetailsJson = (locationDetailsProps = {}) => {
+    const { name, description, locationType, customerIds, cities, zones, region } = locationDetailsProps;
+
+    return {
+      name: name,
+      description,
+      type: locationType,
+      customers: customerIds,
+      cities, zones, region
+    }
+  };
+  function createLocation() {
+    const isValidLocationDetails = validateLocationDetails({ name, locationType });
+
+    if (isValidLocationDetails) {
+      let customerIds = customerGroups.map((data) => data.id);
+      const locationDetailsJson = generateSiteDetailsJson({
+        name,
+        description,
+        locationType,
+        customerIds,
+        cities: cities.map(el => el?.id),
+        zones: zones.map(el => el?.id),
+        region: region.map(el => el?.id)[0],
+
+      });
+      dispatch(
+        updateSingleSite(siteDetails?.id, locationDetailsJson)
+      );
+
+    }
+  }
 
   return (
     <Modal
-      show={props.visibility}
       className="new-wastemgmt-model"
+      show={props.visibility}
       onHide={props.onHide}
     >
       <Modal.Header closeButton>
-        <Modal.Title>
-          {translate("View")} {locationDetails.name}
-        </Modal.Title>
-        <Button
-          variant=""
-          className="btn-add-group"
-          onClick={() => {
-            props?.setshowGroupModal(true);
-          }}
-        >
-          {translate("+_Add_to_Group")}
-        </Button>
+        <Modal.Title>{translate("View_Site")}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <Form>
           <Row>
-            {props?.showGroupModal && (
-              <ViewGroupModal
-                setLocationGroup={props?.setLocationGroup}
-                allLocationGroup={props?.allLocationGroup}
-                handleGroupModalClose={props?.handleGroupModalClose}
-                handleSaveLocationGroup={props?.handleSaveLocationGroup}
-              />
-            )}
             <Col lg={12}>
               <Form.Group className="mb-3">
                 <Form.Label>
-                  {translate("Name")} <span className="require-star">*</span>{" "}
-                </Form.Label>
-                <Form.Control
-                  type="name"
-                  placeholder="Name_Here"
-                  defaultValue={locationName}
-                  value={locationName}
-                  onChange={(e) => setLocationName(e.target.value)}
-                  readOnly={true}
-                />
-              </Form.Group>
-            </Col>
-
-            {CheckIsItAccessible("assignCustomer", "customer") && (
-              <Col lg={12}>
-                <Form.Group className="mb-3">
-                  <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
-                  <div className="model-customer-box">
-                    <ul>
-                      {customerIds?.length > 0 &&
-                        customerGroups?.map((row, key) => (
-                          <li key={key}>
-                            <span className="customer-list mb-1">
-                              {row.name}
-                            </span>
-                          </li>
-                        ))}
-                    </ul>
-                  </div>
-                </Form.Group>
-              </Col>
-            )}
-
-            <Col lg={12}>
-              <Form.Group className=" ">
-                <Form.Label>
-                  {translate("Location_Type")}{" "}
+                  {translate("Name")}
                   <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Control
                   type="name"
-                  placeholder="Location type"
-                  value={locationType}
-                  readOnly={true}
+                  placeholder={translate("Name_Here")}
+                  // placeholder="Name_Here"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                 />
               </Form.Group>
+            </Col>
+            {CheckIsItAccessible("assignCustomer", "customer") && (
+              <Col lg={12} className="my-3">
+                <Form.Label>{translate("Assign_Customer(s)")}</Form.Label>
+                <CustomMultiSelect
+                  options={allCustomerNamesList}
+                  displayValue={"customer_name"}
+                  selectedValues={customerGroups}
+                  onSelect={(data) => handleAssignCustomer(data)}
+                  onRemove={(data) => handleAssignCustomer(data)}
+                />
+              </Col>
+            )}
+            <Col lg={12} className="my-3">
+              <Form.Label>{translate("Link City")}</Form.Label>
+              {console.log("customerGroups", customerGroups, Cities, allCity)}
+              <CustomMultiSelect
+                singleSelect
+                options={customerGroups.length === 0 ? Cities : allCity?.results}
+                displayValue={"name"}
+                selectedValues={cities}
+                onSelect={(data) => handleAssignCities(data)}
+                onRemove={(data) => handleAssignCities(data)}
+              />
+            </Col>
+            <Col lg={12} className="my-3">
+              <Form.Label>{translate("Link Zone")}</Form.Label>
+              <CustomMultiSelect
+                singleSelect
+                options={customerGroups.length === 0 ? Zones : allZone?.results}
+                displayValue={"name"}
+                selectedValues={zones}
+                onSelect={(data) => handleAssignZones(data)}
+                onRemove={(data) => handleAssignZones(data)}
+              />
+            </Col>
+            {console.log('allRegion', allRegion)}
+            <Col lg={12} className="my-3">
+              <Form.Label>{translate("Link Region")}</Form.Label>
+              <CustomMultiSelect
+                singleSelect
+                options={customerGroups.length === 0 ? allRegion?.results : allRegion?.results}
+                displayValue={"name"}
+                selectedValues={region}
+                onSelect={(data) => handleAssignRegion(data)}
+                onRemove={(data) => handleAssignRegion(data)}
+              />
+            </Col>
+
+            <Col lg={12}>
+              <Form.Group className=" ">
+                <Form.Label>
+                  {" "}
+                  {translate("Site_Type")}
+                  <span className="require-star">*</span>
+                </Form.Label>
+                <Form.Select
+                  aria-label="Default select example"
+                  value={locationType}
+                  onChange={(e) => setLocationType(e.target.value)}
+                >
+                  <option>{translate("Select_Type")}</option>
+                  {allSiteType?.results?.map((data, index) => {
+                    return (
+                      <option key={index} value={data.id}>
+                        {data.name}
+                      </option>
+                    );
+                  })}
+                </Form.Select>
+              </Form.Group>
+              {/* {CheckIsItAccessible("add", "sitetype") && (
+                <Form.Text className="text-muted my-2 d-block">
+                  <Nav.Link onClick={() => props.createNewType("ADD_LOCATION")}>
+                    {translate("+_Create_New_Type")}
+                  </Nav.Link>
+                </Form.Text>
+              )} */}
             </Col>
             <Col lg={12}>
               <Form.Group className="mb-3">
@@ -153,78 +255,46 @@ function ViewLocationModel(props) {
                 <FloatingLabel controlId="floatingTextarea2">
                   <Form.Control
                     as="textarea"
-                    placeholder="Short_Description_Here_(50_words)"
+                    placeholder={translate("Short_Description_Here_(50_words)")}
                     style={{ height: "150px" }}
-                    defaultValue={description}
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    readOnly={true}
                   />
                 </FloatingLabel>
               </Form.Group>
             </Col>
-            <Col lg={12}>
-              <div className="add-location mb-4">
-                <Form.Label>
-                  {translate("Address")} <span className="require-star">*</span>
-                </Form.Label>
-                <Form.Control
-                  type="name"
-                  placeholder={address}
-                  defaultValue={address}
-                  value={address}
-                  readOnly={true}
-                />
-              </div>
-            </Col>
 
-           
-            <Col lg={6} className="my-3">
-              <p className="model-text-details">
-                {translate(
-                  "The_geofence_radius_is_used_to_determine_the_location_entries_that_are_associated_to_this_place."
-                )}
-              </p>
-            </Col>
-            <Col lg={6}>
-              <Form.Group className="mb-3">
-                <Form.Label>{translate("Created_by")}</Form.Label>
-                <Form.Control
-                  type="text"
-                  placeholder=""
-                  value={createdBy}
-                  disabled
-                />
-              </Form.Group>
-            </Col>
           </Row>
         </Form>
       </Modal.Body>
       <Modal.Footer>
-        <div className="model-footer-left">
-          <Button className="btn-null" variant="" onClick={props.onCancel}>
-            {translate("Cancel")}
-          </Button>
-        </div>
-        <div className="model-footer-right">
-          {CheckIsItAccessible("delete", "location") && (
-            <Button
-              className="btn-outline"
-              variant=""
-              onClick={() => {
-                props.onDelete(locationDetails);
-              }}
-            >
-              {translate("Delete")}
-            </Button>
-          )}
-          <Button className="btn-fill" variant="" onClick={props.onEdit}>
-            {translate("Edit")}
-          </Button>
-        </div>
-      </Modal.Footer>
+<div className="model-footer-left">
+  <Button className="btn-null" variant="" onClick={props.onCancel}>
+    {translate("Cancel")}
+  </Button>
+</div>
+<div className="model-footer-right">
+  {CheckIsItAccessible("delete", "location") && (
+    <Button
+      className="btn-outline"
+      variant=""
+      onClick={() => {
+        props.onDelete(siteDetails);
+      }}
+    >
+      {translate("Delete")}
+    </Button>
+  )}
+  <Button className="btn-fill" variant="" onClick={props.onEdit}>
+    {translate("Edit")}
+  </Button>
+</div>
+</Modal.Footer>
     </Modal>
   );
 }
 
-export default ViewLocationModel;
+export default AddLocation;
+
+
+
