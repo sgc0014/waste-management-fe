@@ -517,7 +517,7 @@ function Location() {
                     setVisibilityEditLocationModel(false);
                     setDeleteLocationTypeModelBase('EDIT');
                   }}
-                  siteDetails={locationDetailsForEdit}
+                  regionDetails={locationDetailsForEdit}
                 />
               )}
               {visibilityViewLocationModel && (
@@ -539,7 +539,7 @@ function Location() {
                   }}
                   showGroupModal={showGroupModal}
                   setshowGroupModal={setshowGroupModal}
-                  locationDetails={locationDetailsForView}
+                  regionDetails={locationDetailsForView}
                   setLocationGroup={setLocationGroup}
                   allLocationGroup={[]}
                   handleGroupModalClose={handleGroupModalClose}

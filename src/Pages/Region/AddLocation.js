@@ -94,7 +94,7 @@ function AddLocation(props) {
       name: name,
       description,
       type: locationType,
-      customers: customerIds,
+      customer: customerIds,
       cities, zones,
     }
   };
