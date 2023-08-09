@@ -216,30 +216,7 @@ function SummaryWorkplanReport({
 
 
     },
-    {
-      id: 'CONTAINER_TYPE',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('CONTAINER_TYPE'),
-      visible: true,
-      sortKey: 'CONTAINER_TYPE'
-
-
-    },
    
-  
-    {
-      id: 'AFTER_COLLECTED_CAPACITY',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('CAPACITY_AFTER_COLLECT'),
-      visible: true,
-      sortKey: 'AFTER_COLLECTED_CAPACITY'
-
-
-    },
     {
       id: 'CONTAINER_TYPE',
       numeric: true,
