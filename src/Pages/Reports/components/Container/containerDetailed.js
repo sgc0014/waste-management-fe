@@ -175,6 +175,17 @@ function DetailedReport({
 
 
     },
+    {
+      id: 'ACTUAL_WASTE_HEIGHT_IN_PERCENT',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('Actual Height (%)'),
+      visible: true,
+      sortKey: 'ACTUAL_WASTE_HEIGHT_IN_PERCENT'
+
+
+    },
 
     {
       id: 'TEMPERATURE',
@@ -195,6 +206,29 @@ function DetailedReport({
       label: translate('CONTAINER_TYPE'),
       visible: true,
       sortKey: 'CONTAINER_TYPE'
+
+
+    },
+  
+    {
+      id: 'MAX_WASTE_WEIGHT',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('Max Weight(KG)'),
+      visible: true,
+      sortKey: 'MAX_WASTE_WEIGHT'
+
+
+    },
+    {
+      id: 'FULL_ALARM',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('FULL_ALARM'),
+      visible: true,
+      sortKey: 'FULL_ALARM'
 
 
     },
