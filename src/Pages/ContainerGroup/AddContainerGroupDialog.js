@@ -44,6 +44,7 @@ export const AddContainerGroupDialog = (props) => {
   const [selectedSiteId, setSelectedSiteId] = useState([]);
   const [selectedContainer, setSelectedContainer] = useState([]);
   const [containerName, setContainerName] = useState();
+  const [loading, setLoading] = useState(false);
   const onHandleChange = (name, value) => {
     setForm({ ...form, [name]: value });
   };
@@ -224,6 +225,7 @@ export const AddContainerGroupDialog = (props) => {
 
   const handleSetFilter = (e) => {
     e.preventDefault();
+    setLoading(true);
     getAllContainers(
       1,
       99999999,
@@ -244,18 +246,30 @@ export const AddContainerGroupDialog = (props) => {
           type: GET_ALL_CONTAINER_SUCCESS,
           payload: response?.data?.results,
         });
+        setLoading(false);
       })
       .catch((error) => {
         toast.error("Something went wrong, please try again");
+        setLoading(false);
       });
   };
 
   const handleClear = (e) => {
     e.preventDefault();
-    setSelectedContainerType("");
-    setSelectedRegion("");
-    setSelectedSiteId("");
-    handleSetFilter(e);
+    setSelectedContainerType([]);
+    setSelectedRegion([]);
+    setSelectedSiteId([]);
+    setContainerName("");
+    getAllContainers(1, 99999999)
+      .then((response) => {
+        dispatch({
+          type: GET_ALL_CONTAINER_SUCCESS,
+          payload: response?.data?.results,
+        });
+      })
+      .catch((error) => {
+        toast.error("Something went wrong, please try again");
+      });
   };
   console.log(
     "containerType",
@@ -427,6 +441,7 @@ export const AddContainerGroupDialog = (props) => {
                     <label>Type</label>
                     <div>
                       <CustomMultiSelect
+                        singleSelect={true}
                         options={allContainerType?.results}
                         displayValue="name"
                         title={"Container type"}
@@ -506,7 +521,7 @@ export const AddContainerGroupDialog = (props) => {
                       }}
                       onClick={handleSetFilter}
                     >
-                      Set Filters
+                      {loading ? "Loading..." : "Set Filters"}
                     </button>
                   </div>
                   <div className="col-lg-4">
