@@ -227,6 +227,8 @@ function SummaryWorkplanReport({
 
 
     },
+   
+  
     {
       id: 'AFTER_COLLECTED_CAPACITY',
       numeric: true,
