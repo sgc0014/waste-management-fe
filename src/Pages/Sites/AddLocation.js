@@ -17,7 +17,7 @@ import {
 } from "@/Redux/Action/locationAction.js";
 import { validateLocationDetails } from "@/helpers/Validation.js";
 import { translate } from "@/helpers/common.js";
-import { allRegionByCustomer, getRegionList } from "@/Redux/Action/regionAction";
+import { allRegionByCustomer, getRegionList, getRegionTypesListByCustomer } from "@/Redux/Action/regionAction";
 
 function AddLocation(props) {
   const dispatch = useDispatch();
@@ -75,7 +75,7 @@ function AddLocation(props) {
       dispatch(allZoneByCustomer(customerIds));
       // dispatch(allRegionByCustomer(customerIds));
       dispatch(getAllCitiesByCustomer(customerIds));
-      dispatch(allRegionByCustomer(customerIds));
+      dispatch(getRegionTypesListByCustomer(customerIds));
 
     }
   };

@@ -538,7 +538,7 @@ function Location() {
                   }}
                   showGroupModal={showGroupModal}
                   setshowGroupModal={setshowGroupModal}
-                  locationDetails={locationDetailsForView}
+                  siteDetails={locationDetailsForView}
                   setLocationGroup={setLocationGroup}
                   allLocationGroup={[]}
                   handleGroupModalClose={handleGroupModalClose}

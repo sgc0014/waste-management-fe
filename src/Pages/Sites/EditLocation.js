@@ -17,7 +17,7 @@ import {
 } from "@/Redux/Action/locationAction.js";
 import { validateLocationDetails } from "@/helpers/Validation.js";
 import { translate } from "@/helpers/common.js";
-import { allRegionByCustomer, getRegionList } from "@/Redux/Action/regionAction";
+import { allRegionByCustomer, getRegionList, getRegionTypesListByCustomer } from "@/Redux/Action/regionAction";
 
 function AddLocation(props) {
   const { siteDetails } = props;
@@ -25,7 +25,7 @@ function AddLocation(props) {
   const dispatch = useDispatch();
 
   const { allSiteType, SuccessAddSite } = useSelector((state) => state.siteReducer);
-  const { allRegion } = useSelector((state) => state.siteReducer);
+  const { allRegion } = useSelector((state) => state.regionReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { Zones, allZone } = useSelector((state) => state.zoneReducer);
   const { Cities, allCity } = useSelector((state) => state.cityReducer);
@@ -84,7 +84,7 @@ function AddLocation(props) {
       dispatch(allZoneByCustomer(customerIds));
       // dispatch(allRegionByCustomer(customerIds));
       dispatch(getAllCitiesByCustomer(customerIds));
-      dispatch(allRegionByCustomer(customerIds));
+      dispatch(getRegionTypesListByCustomer(customerIds));
 
     }
   };
@@ -206,6 +206,7 @@ function AddLocation(props) {
                 onRemove={(data) => handleAssignZones(data)}
               />
             </Col>
+            {console.log('allRegion', allRegion)}
             <Col lg={12} className="my-3">
               <Form.Label>{translate("Link Region")}</Form.Label>
               <CustomMultiSelect
