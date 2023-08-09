@@ -178,30 +178,7 @@ function ViewLocationModel(props) {
               </div>
             </Col>
 
-            <Col lg={12}>
-              {/* Here  Map Component */}
-              <div className="map-control">
-                <GoogleCustomMap
-                  type="location"
-                  coords={coords}
-                  address={address}
-                  geofenceRadius={geofenceRadius}
-                />
-              </div>
-            </Col>
-            <Col lg={6} className="my-3">
-              <Form.Label>{translate("Geofence_radius")} </Form.Label>
-              <Form.Select
-                defaultValue={geofenceRadius}
-                value={geofenceRadius}
-                onChange={(e) => setGeofenceRadius(parseInt(e.target.value))}
-                disabled={true}
-              >
-                <option value={500}>{translate("500_meters")}</option>
-                <option value={1000}>{translate("1000_meters")}</option>
-                <option value={1500}>{translate("1500_meters")}</option>
-              </Form.Select>
-            </Col>
+           
             <Col lg={6} className="my-3">
               <p className="model-text-details">
                 {translate(
