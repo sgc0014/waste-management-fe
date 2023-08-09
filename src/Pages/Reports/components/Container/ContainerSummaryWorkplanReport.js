@@ -227,6 +227,8 @@ function SummaryWorkplanReport({
 
 
     },
+   
+  
     {
       id: 'MAX_WASTE_HEIGHT',
       numeric: true,
