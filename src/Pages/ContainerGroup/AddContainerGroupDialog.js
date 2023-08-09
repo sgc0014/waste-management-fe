@@ -256,6 +256,7 @@ export const AddContainerGroupDialog = (props) => {
 
   const handleClear = (e) => {
     e.preventDefault();
+    setSelectedContainer([])
     setSelectedContainerType([]);
     setSelectedRegion([]);
     setSelectedSiteId([]);

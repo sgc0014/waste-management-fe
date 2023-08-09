@@ -5,6 +5,9 @@ import closeIcon from "../../assets/images/close.svg";
 import { useState } from "react";
 import { translate } from "../../helpers/common";
 import checkMarkSvg from "../../assets/images/checkmark.svg";
+import Popover from "@mui/material/Popover";
+import Typography from "@mui/material/Typography";
+import { Box } from "@mui/material";
 
 function useOutsideAlerter(ref, setState) {
   React.useEffect(() => {
@@ -40,6 +43,20 @@ const CustomMultiSelect = ({
   const [openSelectMenu, setOpenSelectMenu] = useState(false);
   const [searchString, setSearchString] = useState("");
   const menuRef = useRef(null);
+
+  const [anchorEl, setAnchorEl] = React.useState(null);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const open = Boolean(anchorEl);
+  const id = open ? "simple-popover" : undefined;
+
   useOutsideAlerter(menuRef, setOpenSelectMenu, openSelectMenu);
   console.log("singleSelect", singleSelect);
   const hanldeSelect = (option) => {
@@ -97,7 +114,53 @@ const CustomMultiSelect = ({
                         alt="close"
                       />{" "}
                     </span>
-                    {onIt && selectedValues?.length > 1 && "..."}
+                    {selectedValues?.length > 1 && (
+                      <span style={{ cursor: "pointer" }} onClick={handleClick}>
+                        {onIt && "..."}{" "}
+                      </span>
+                    )}
+                    <Popover
+                      id={id}
+                      open={open}
+                      anchorEl={anchorEl}
+                      onClose={handleClose}
+                      anchorOrigin={{
+                        vertical: "bottom",
+                        horizontal: "left",
+                      }}
+                      style={{ zIndex: "9999999" }}
+                    >
+                      <Box sx={{ p: 2 }}>
+                        {selectedValues &&
+                          selectedValues?.length > 0 &&
+                          selectedValues?.map((value, key) => {
+                            if (value?.hasOwnProperty(displayValue))
+                              return (
+                                <Typography
+                                  key={key}
+                                  sx={{
+                                    display: "flex",
+                                    justifyContent: "space-between",
+                                    marginBottom: "5px",
+                                  }}
+                                >
+                                  {value[displayValue]}{" "}
+                                  <span className={styles.close_selected_item}>
+                                    <img
+                                      onClick={() => hanldeRemove(value)}
+                                      src={closeIcon}
+                                      alt="close"
+                                      style={{
+                                        width: "1rem",
+                                        cursor: "pointer",
+                                      }}
+                                    />{" "}
+                                  </span>
+                                </Typography>
+                              );
+                          })}
+                      </Box>
+                    </Popover>
                   </span>
                 );
             })}
