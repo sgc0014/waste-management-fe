@@ -19,12 +19,22 @@ import { CheckIsItAccessible } from "../../Helper";
 import { getLocationTypesListByCustomer } from "../../Redux/Action/locationAction";
 import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
 import { translate } from "../../helpers/common";
+import { allRegionByCustomer } from "@/Redux/Action/regionAction";
+import { allZoneByCustomer } from "@/Redux/Action/zoneAction";
+import { getAllCitiesByCustomer } from "@/Redux/Action/cityAction";
+import { allSiteByCustomer } from "@/Redux/Action/siteAction";
 
 function EditLocationModel(props) {
   const { locationDetails } = props;
   const dispatch = useDispatch();
   const { allLocationType } = useSelector((state) => state.locationReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
+  const { Zones, allZone } = useSelector((state) => state.zoneReducer);
+  const { Cities, allCity } = useSelector((state) => state.cityReducer);
+  const { allRegion, Region } = useSelector((state) => state.regionReducer);
+  const { allSite, Sites } = useSelector((state) => state.siteReducer);
+
+
 
   const [locationName, setLocationName] = useState("");
   const [locationType, setLocationType] = useState("");
@@ -35,6 +45,12 @@ function EditLocationModel(props) {
   const [coords, setCoords] = useState({});
   const [customerIds, setCustomerIds] = useState([]);
   const [customerGroups, setCustomerGroups] = useState([]);
+  const [cities, setCities] = useState([]);
+  const [zones, setZones] = useState([]);
+  const [region, setRegion] = useState([]);
+  const [site, setSite] = useState([]);
+
+
   useEffect(() => {
     if (customerIds?.length)
       dispatch(getLocationTypesListByCustomer(customerIds?.join(",")));
@@ -50,6 +66,10 @@ function EditLocationModel(props) {
     setLocationType(locationDetails?.type || "");
     setDescription(locationDetails?.description);
     setAddress(locationDetails?.address);
+    setRegion(locationDetails?.region ?? []);
+    setCities(locationDetails?.city ?? []);
+    setZones(locationDetails?.zone ?? []);
+    setSite(locationDetails?.site ?? []);
     setCreatedBy(
       locationDetails?.created_by?.username +
       " " +
@@ -84,8 +104,44 @@ function EditLocationModel(props) {
       CheckIsItAccessible("assignCustomer", "customer")
     ) {
       dispatch(getLocationTypesListByCustomer(customerIds?.join(",")));
+      dispatch(allRegionByCustomer(customerIds));
+      dispatch(allZoneByCustomer(customerIds));
+      dispatch(getAllCitiesByCustomer(customerIds));
+      dispatch(allSiteByCustomer(customerIds));
+
+
     }
   };
+
+  const handleAssignCities = (selectedTypeList = []) => {
+    setCities(selectedTypeList);
+
+    const cityIds = selectedTypeList.map(
+      (selectedCityDetails) => selectedCityDetails.id
+    );
+  };
+  const handleAssignZones = (selectedZoneList = []) => {
+    setZones(selectedZoneList);
+
+    const ZoneIds = selectedZoneList.map(
+      (selectedZoneDetails) => selectedZoneDetails.id
+    );
+  };
+  const handleAssignRegion = (selectedZoneList = []) => {
+    setRegion(selectedZoneList);
+
+    const ZoneIds = selectedZoneList.map(
+      (selectedZoneDetails) => selectedZoneDetails.id
+    );
+  };
+  const handleAssignSite = (selectedZoneList = []) => {
+    setSite(selectedZoneList);
+
+    const ZoneIds = selectedZoneList.map(
+      (selectedZoneDetails) => selectedZoneDetails.id
+    );
+  };
+
 
   const handleAddressCoords = (data) => {
     setAddress(data.address);
@@ -115,6 +171,10 @@ function EditLocationModel(props) {
       geofenceRadius,
       locationType: locationId,
       customerIds,
+      site: !!site.length ? site.map((el) => el?.id)[0] : '',
+      region: !!region.length ? region.map((el) => el?.id)[0] : '',
+      zones: zones.map((el) => el?.id),
+      city: cities.map((el) => el?.id)
     });
   };
 
@@ -162,6 +222,55 @@ function EditLocationModel(props) {
                 </Form.Group>
               </Col>
             )}
+            <Col lg={12} className="my-3">
+              <Form.Label>{translate("Link City")}</Form.Label>
+              {console.log("customerGroups", customerGroups, Cities, allCity)}
+              <CustomMultiSelect
+                singleSelect
+                options={customerGroups.length === 0 ? Cities : allCity?.results}
+                displayValue={"name"}
+                selectedValues={cities}
+                onSelect={(data) => handleAssignCities(data)}
+                onRemove={(data) => handleAssignCities(data)}
+              />
+            </Col>
+            <Col lg={12} className="my-3">
+              <Form.Label>{translate("Link Zone")}</Form.Label>
+              <CustomMultiSelect
+                singleSelect
+                options={customerGroups.length === 0 ? Zones : allZone?.results}
+                displayValue={"name"}
+                selectedValues={zones}
+                onSelect={(data) => handleAssignZones(data)}
+                onRemove={(data) => handleAssignZones(data)}
+              />
+            </Col>
+            <Col lg={12} className="my-3">
+              <Form.Label>{translate("Link Region")}</Form.Label>
+              <CustomMultiSelect
+                singleSelect
+                options={customerGroups.length === 0 ? Region : allRegion?.results}
+                displayValue={"name"}
+                selectedValues={region}
+                onSelect={(data) => handleAssignRegion(data)}
+                onRemove={(data) => handleAssignRegion(data)}
+              />
+            </Col>
+            <Col lg={12} className="my-3">
+              <Form.Label>{translate('Link Site')}</Form.Label>
+              <CustomMultiSelect
+                singleSelect
+                options={
+                  customerGroups.length === 0
+                    ? Sites
+                    : allSite?.results
+                }
+                displayValue={'name'}
+                selectedValues={site}
+                onSelect={(data) => handleAssignSite(data)}
+                onRemove={(data) => handleAssignSite(data)}
+              />
+            </Col>
 
             <Col lg={12}>
               <Form.Group className=" ">

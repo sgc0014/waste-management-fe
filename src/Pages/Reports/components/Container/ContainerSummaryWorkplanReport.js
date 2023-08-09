@@ -148,13 +148,13 @@ function SummaryWorkplanReport({
 
     },
     {
-      id: 'IMEI',
+      id: 'CONTAINER_ID',
       numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('CONTAINER_ID'),
       visible: true,
-      sortKey: 'IMEI'
+      sortKey: 'CONTAINER_ID'
 
 
     },
@@ -216,6 +216,7 @@ function SummaryWorkplanReport({
 
 
     },
+   
     {
       id: 'CONTAINER_TYPE',
       numeric: true,

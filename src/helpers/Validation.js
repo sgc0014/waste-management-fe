@@ -143,10 +143,7 @@ export const validateLocationTypeDetails = (locationTypeDetailsProps = {}) => {
     return false;
   }
 
-  if (!locationTypeAttribute.length) {
-    toast.error("Please Enter Attribute.");
-    return false;
-  }
+
   return true;
 };
 
