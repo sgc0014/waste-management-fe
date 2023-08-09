@@ -176,13 +176,13 @@ function DetailedReport({
 
     },
     {
-      id: 'MAX_WASTE_HEIGHT_IN_PERCENT',
+      id: 'ACTUAL_WASTE_HEIGHT_IN_PERCENT',
       numeric: true,
       disablePadding: false,
       sortable: false,
       label: translate('Actual Height (%)'),
       visible: true,
-      sortKey: 'MAX_WASTE_HEIGHT_IN_PERCENT'
+      sortKey: 'ACTUAL_WASTE_HEIGHT_IN_PERCENT'
 
 
     },
