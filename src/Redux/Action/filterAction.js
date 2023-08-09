@@ -362,6 +362,20 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       inputVechiles = vehicleResponse?.data.map((elem) => elem?.PLATE_ID);
     }
 
+    if (vehicleResponse && vehicleResponse?.data && vehicleResponse?.data.length) {
+      inputVechiles = vehicleResponse?.data.map(
+        (elem) => elem?.PLATE_ID
+
+      )
+    }
+
+    if (vehicleResponse && vehicleResponse?.data && vehicleResponse?.data.length) {
+      inputVechiles = vehicleResponse?.data.map(
+        (elem) => elem?.PLATE_ID
+
+      )
+    }
+
     let tempSerials = [];
     if (
       serialResponse &&
@@ -452,7 +466,6 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         containergroupResponse: groupResponse?.data?.container_groups,
         vehiclegroupResponse: groupResponse?.data?.vehicle_groups,
         serialsList: tempSerials,
-
         inputVechiles: inputVechiles,
         driverOptions:
           driverData &&
@@ -476,6 +489,7 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     zones,
     destinations,
     vechiles,
+    inputVechiles,
     selectedDate,
     selectedCity,
     selectedZone,

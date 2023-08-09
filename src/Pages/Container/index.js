@@ -1059,7 +1059,7 @@ const ContainerList = () => {
                                     ""
                                   )}
                                   {item?.disable_action === false &&
-                                    CheckIsItAccessible("change", "container") ? (
+                                  CheckIsItAccessible("change", "container") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() =>
@@ -1072,7 +1072,7 @@ const ContainerList = () => {
                                     ""
                                   )}
                                   {item?.disable_action === false &&
-                                    CheckIsItAccessible("delete", "container") ? (
+                                  CheckIsItAccessible("delete", "container") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
