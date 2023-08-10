@@ -28,8 +28,8 @@ const CustomMultiSelect = ({
   onlyShowSelected = false,
   options = [],
   selectedValues = [],
-  onSelect = () => {},
-  onRemove = () => {},
+  onSelect = () => { },
+  onRemove = () => { },
   placeholder,
   displayValue,
   label,
@@ -81,7 +81,9 @@ const CustomMultiSelect = ({
       }
     }
   };
-
+  const selectedFinal = onIt ? selectedValues &&
+    selectedValues?.length > 0 && selectedValues.slice(0, onIt ? 1 : -1) : selectedValues &&
+    selectedValues?.length > 0 && selectedValues
   return (
     <div className={styles.custom_select_box}>
       {/* <Form.Label>{label}</Form.Label> */}
@@ -90,19 +92,20 @@ const CustomMultiSelect = ({
           style={
             onlyShowSelected
               ? {
-                  opacity: hideSelect ? 0 : 1,
-                  minHeight: 200,
-                  padding: "5px",
-                  background: "#fff",
-                  border: "1px solid #E9E9ED",
-                }
+                opacity: hideSelect ? 0 : 1,
+                minHeight: 200,
+                padding: "5px",
+                background: "#fff",
+                border: "1px solid #E9E9ED",
+              }
               : { opacity: hideSelect ? 0 : 1 }
           }
           className={`${styles.selected_item_list} ${onIt && styles.onit}`}
         >
-          {selectedValues &&
-            selectedValues?.length > 0 &&
-            selectedValues.slice(0, onIt ? 1 : -1)?.map((value, key) => {
+          {console.log("selectedValues", selectedValues)}
+          {selectedFinal &&
+            selectedFinal?.length > 0 &&
+            selectedFinal.map((value, key) => {
               if (value?.hasOwnProperty(displayValue))
                 return (
                   <span key={key}>
@@ -173,8 +176,8 @@ const CustomMultiSelect = ({
             dontShowSelected
               ? { background: "#fff", border: "1px solid #E9E9ED" }
               : mode === "light"
-              ? {}
-              : {
+                ? {}
+                : {
                   border: "1px solid #E9E9ED",
                   height: "44px",
                   color: "#B5B5C3",
@@ -222,9 +225,9 @@ const CustomMultiSelect = ({
                         )}{" "}
                         {option[displayValue]}{" "}
                         {isAssignContainer &&
-                        selectedValues
-                          ?.map((el) => el?.id)
-                          ?.includes(option?.id) ? (
+                          selectedValues
+                            ?.map((el) => el?.id)
+                            ?.includes(option?.id) ? (
                           <img src={checkMarkSvg} alt="checkmark" />
                         ) : (
                           ""
