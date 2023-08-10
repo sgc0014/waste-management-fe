@@ -154,13 +154,13 @@ export const AddAndEditUserModal = ({
       role: Role,
       change_password: ChangePassword ? true : false,
       password_complexity: PasswordComplexity ? true : false,
-      link_city:
+      cities:
         linkCity && linkCity?.length ? linkCity?.map((el) => el?.id) : [],
-      link_zone:
+      zones:
         linkZone && linkZone?.length ? linkZone?.map((el) => el?.id) : [],
-      link_region:
+      regions:
         linkRegion && linkRegion?.length ? linkRegion?.map((el) => el?.id) : [],
-      link_site:
+      sites:
         linkSite && linkSite?.length > 0 ? linkSite?.map((el) => el?.id) : [],
     };
     if (localStorage.getItem("is_admin") === "true") {
