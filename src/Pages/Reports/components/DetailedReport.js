@@ -164,22 +164,15 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       sortKey: "TOTAL_BINS",
     },
     {
-      id: dashboardType === "input3" ? "SERIAL_URL" : "BEGIN_URL",
+      id: "SERIAL_URL",
       numeric: true,
       disablePadding: false,
       sortable: false,
       label:
-        dashboardType === "input3"
-          ? translate("Serial URL")
-          : translate("BEGIN_URL"),
+        translate("Serial URL"),
       visible:
-        dashboardType !== "input3"
-          ? false
-          : (rows && !!rows.length
-            ? Object.keys(rows[0]).includes("BEGIN_URL")
-            : true) ?? true,
-
-      sortKey: "BEGIN_URL",
+        dashboardType === "input3" && Object.keys(rows[0]).includes("SERIAL_URL"),
+      sortKey: "SERIAL_URL",
     },
     {
       id: "BEGIN_URL",
@@ -188,12 +181,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       sortable: false,
       label: translate("BEGIN_URL"),
       visible:
-        dashboardType === "input3"
-          ? false
-          : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BEGIN_URL")
-              : true) ?? true,
-
+        dashboardType !== "input3" && Object.keys(rows[0]).includes("BEGIN_URL"),
       sortKey: "BEGIN_URL",
     },
     {
@@ -206,8 +194,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("MIDDLE_URL")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("MIDDLE_URL")
+            : true) ?? true,
 
       sortKey: "MIDDLE_URL",
     },
@@ -221,8 +209,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("END_URL")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("END_URL")
+            : true) ?? true,
 
       sortKey: "END_URL",
     },
@@ -326,8 +314,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_COLOR_0")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BIN_COLOR_0")
+            : true) ?? true,
 
       sortKey: "BIN_COLOR_0",
     },
@@ -354,8 +342,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_COLOR_2")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BIN_COLOR_2")
+            : true) ?? true,
 
       sortKey: "BIN_COLOR_2",
     },
@@ -369,8 +357,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_COLOR_3")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BIN_COLOR_3")
+            : true) ?? true,
 
       sortKey: "BIN_COLOR_3",
     },
@@ -384,8 +372,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_COLOR_4")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BIN_COLOR_4")
+            : true) ?? true,
 
       sortKey: "BIN_COLOR_4",
     },
@@ -399,8 +387,8 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
         dashboardType === "input3"
           ? false
           : (rows && !!rows.length
-              ? Object.keys(rows[0]).includes("BIN_COLOR_5")
-              : true) ?? true,
+            ? Object.keys(rows[0]).includes("BIN_COLOR_5")
+            : true) ?? true,
 
       sortKey: "BIN_COLOR_5",
     },
