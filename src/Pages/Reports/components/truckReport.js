@@ -224,14 +224,10 @@ export default function TruckReport() {
       : undefined;
     const finalCity = !!selectedCity.length
       ? selectedCity.reduce((f, s) => `${f}','${s}`)
-      : !!destinations.length
-        ? destinations.reduce((f, s) => `${f}','${s}`)
-        : undefined;
+      : undefined;
     const finalVechile = !!selectedVechile.length
       ? selectedVechile.reduce((f, s) => `${f}','${s}`)
-      : !!vechiles.length
-        ? vechiles.reduce((f, s) => `${f}','${s}`)
-        : undefined;
+      : undefined;
     const finalMeasure = !!selectedMeasures.length
       ? selectedMeasures.reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -258,8 +254,8 @@ export default function TruckReport() {
     const params = {
       bin_type: 'Waste_Bin_Lift',
       // zone_list: finalZone ? "'" + finalZone + "'" : undefined,
-      city_list: finalCity ? "'" + finalCity + "'" : undefined,
-      plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
+      city_list: finalCity ? "'" + finalCity + "'" : "'all'",
+      plate_id_list: finalVechile ? "'" + finalVechile + "'" : "'all'",
       occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
       occurence_to: selectedDate?.dateTo ?? '2022-01-01',
       blue_count: selectBinColorOptions?.includes('color_blue') ? 1 : undefined,
