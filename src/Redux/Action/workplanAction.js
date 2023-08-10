@@ -1872,7 +1872,7 @@ export const fetchWorkplanThreshold = (cb) => async (dispatch, getState) => {
     const authState = getState().authReducer;
     const { data } = await axios3.get(`/workplan/threshold/`);
 
-    dispatch(fetchWorkplanThresholdSuccess(data));
+    // dispatch(fetchWorkplanThresholdSuccess(data));
   } catch (error) {
     console.log("workplan save error", error);
     dispatch(fetchWorkplanThresholdFail(error));

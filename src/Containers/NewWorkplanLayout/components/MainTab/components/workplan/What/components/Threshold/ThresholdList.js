@@ -109,7 +109,7 @@ const ThresholdList = ({ handleReset, setMode, setActiveTab }) => {
 
         <Box pt={"10px"} pl={"20px"} maxHeight={"285px"} overflow={"auto"}>
           {thresholdList &&
-            thresholdList.map((threshold) => (
+            thresholdList?.map((threshold) => (
               <SingleThreshold
                 key={threshold?.id}
                 threshold={threshold}

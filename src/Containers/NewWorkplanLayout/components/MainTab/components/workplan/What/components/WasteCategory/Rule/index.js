@@ -168,6 +168,8 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
   return (
     <div>
       <Box className={"test"} height={"300px"}>
+
+        <Box>
         <CollapseList
           selectedData={fleet_vehicles}
           handleAddData={(el) => handleAddVechile(el, "truck")}
@@ -183,6 +185,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           parentSelected={fleet_vehicles?.length !== 0}
           activeTab={"truck"}
         />
+        </Box>
 
         <CollapseList
           selectedData={newRuleContainers}

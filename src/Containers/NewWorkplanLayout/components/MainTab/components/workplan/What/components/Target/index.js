@@ -54,27 +54,27 @@ function Target({ setActiveTab }) {
         return acc;
       }, 0),
     },
-    {
-      name: "Collected Containers (%)",
-      range: collectedContainerPercentage,
-      id: "collectedContainerPercentage",
-      customMinValue: 0,
-      customMaxValue: 100,
-    },
-    {
-      name: "Collected Weight(Tn)",
-      range: collectedWeight,
-      id: "collectedWeight",
-      customMinValue: 0,
-      customMaxValue: 30,
-    },
-    {
-      name: "Working Hours (Hr)",
-      range: workingHours,
-      id: "workingHours",
-      customMinValue: 0,
-      customMaxValue: 18,
-    },
+    // {
+    //   name: "Collected Containers (%)",
+    //   range: collectedContainerPercentage,
+    //   id: "collectedContainerPercentage",
+    //   customMinValue: 0,
+    //   customMaxValue: 100,
+    // },
+    // {
+    //   name: "Collected Weight(Tn)",
+    //   range: collectedWeight,
+    //   id: "collectedWeight",
+    //   customMinValue: 0,
+    //   customMaxValue: 30,
+    // },
+    // {
+    //   name: "Working Hours (Hr)",
+    //   range: workingHours,
+    //   id: "workingHours",
+    //   customMinValue: 0,
+    //   customMaxValue: 18,
+    // },
   ];
 
   const handleValueChange = (value, field) => {
