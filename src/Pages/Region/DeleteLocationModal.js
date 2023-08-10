@@ -10,10 +10,10 @@ function DeleteLocationModel(props) {
         onHide={props.onHide}
       >
         <Modal.Header closeButton>
-          <Modal.Title>{translate("Delete_Location")}</Modal.Title>{" "}
+          <Modal.Title>{translate("Delete_Region")}</Modal.Title>{" "}
         </Modal.Header>
         <Modal.Body>
-          <h6>{translate("Are_you_sure_you_want_to_delete_this_Site?")}</h6>{" "}
+          <h6>{translate("Are_you_sure_you_want_to_delete_this_Region?")}</h6>{" "}
         </Modal.Body>
         <Modal.Footer>
           <Button variant="" className="btn-null" onClick={props.onCancel}>
