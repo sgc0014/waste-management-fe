@@ -22,7 +22,7 @@ import { allRegionByCustomer, getRegionList, getRegionTypesListByCustomer } from
 function AddLocation(props) {
   const dispatch = useDispatch();
 
-  const { allSiteType, SuccessAddSite } = useSelector((state) => state.siteReducer);
+  const { allSiteType, SuccessAddSite, getAllSiteTypeResponse } = useSelector((state) => state.siteReducer);
   const { allRegion, Region } = useSelector((state) => state.regionReducer);
 
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
@@ -111,7 +111,7 @@ function AddLocation(props) {
       description,
       type: locationType,
       customers: customerIds,
-      cities, zones,
+      city: cities, zone: zones,
       region
     }
   };
@@ -222,13 +222,22 @@ function AddLocation(props) {
                   onChange={(e) => setLocationType(e.target.value)}
                 >
                   <option>{translate("Select_Type")}</option>
-                  {allSiteType?.results?.map((data, index) => {
-                    return (
-                      <option key={index} value={data.id}>
-                        {data.name}
-                      </option>
-                    );
-                  })}
+                  {!!customerGroups.length ?
+
+                    getAllSiteTypeResponse?.results?.map((data, index) => {
+                      return (
+                        <option key={index} value={data.id}>
+                          {data.name}
+                        </option>
+                      )
+                    }) :
+                    allSiteType?.results?.map((data, index) => {
+                      return (
+                        <option key={index} value={data.id}>
+                          {data.name}
+                        </option>
+                      )
+                    })}
                 </Form.Select>
               </Form.Group>
               {/* {CheckIsItAccessible("add", "sitetype") && (

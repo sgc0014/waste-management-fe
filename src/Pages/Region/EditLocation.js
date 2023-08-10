@@ -17,14 +17,14 @@ import {
 } from "@/Redux/Action/locationAction.js";
 import { validateLocationDetails } from "@/helpers/Validation.js";
 import { translate } from "@/helpers/common.js";
-import { getRegionTypesList, saveRegion, updateSingleRegion } from "@/Redux/Action/regionAction";
+import { getRegionTypesList, getRegionTypesListByCustomer, saveRegion, updateSingleRegion } from "@/Redux/Action/regionAction";
 
 function AddLocation(props) {
   const dispatch = useDispatch();
   const { regionDetails } = props;
 
 
-  const { allRegionType, SuccessAddRegion } = useSelector((state) => state.regionReducer);
+  const { allRegionType, SuccessAddRegion, getAllRegionTypeResponse } = useSelector((state) => state.regionReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { Zones, allZone } = useSelector((state) => state.zoneReducer);
   const { Cities, allCity } = useSelector((state) => state.cityReducer);
@@ -80,6 +80,8 @@ function AddLocation(props) {
       dispatch(allZoneByCustomer(customerIds));
       // dispatch(allRegionByCustomer(customerIds));
       dispatch(getAllCitiesByCustomer(customerIds));
+      dispatch(getRegionTypesListByCustomer(customerIds));
+
     }
   };
 
@@ -205,13 +207,23 @@ function AddLocation(props) {
                   onChange={(e) => setLocationType(e.target.value)}
                 >
                   <option>{translate("Select_Type")}</option>
-                  {allRegionType?.results?.map((data, index) => {
-                    return (
-                      <option key={index} value={data.id}>
-                        {data.name}
-                      </option>
-                    );
-                  })}
+                  
+                  {!!customerGroups.length ?
+
+                    getAllRegionTypeResponse?.results?.map((data, index) => {
+                      return (
+                        <option key={index} value={data.id}>
+                          {data.name}
+                        </option>
+                      )
+                    }) :
+                    allRegionType?.results?.map((data, index) => {
+                      return (
+                        <option key={index} value={data.id}>
+                          {data.name}
+                        </option>
+                      )
+                    })}
                 </Form.Select>
               </Form.Group>
               {/* {CheckIsItAccessible("add", "sitetype") && (
