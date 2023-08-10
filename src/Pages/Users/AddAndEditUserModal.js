@@ -52,7 +52,6 @@ export const AddAndEditUserModal = ({
     { id: "Zone", name: "Zone" },
     { id: "Region", name: "Region" },
     { id: "Site", name: "Site" },
-    { id: "Customer", name: "Customer" },
   ];
 
   console.log("linktype", linkType);
@@ -426,7 +425,13 @@ export const AddAndEditUserModal = ({
                                   <div className="new-user-role-title">
                                     <Form.Group>
                                       <Form.Label htmlFor="accountAdmin">
-                                        {data?.roles__name}
+                                        {Role === data?.roles__priority
+                                          ? `${
+                                              linkType === "link type"
+                                                ? ""
+                                                : linkType
+                                            } ${data?.roles__name}`
+                                          : data?.roles__name}
                                       </Form.Label>
                                       <p>
                                         Best for business owners and company
@@ -458,7 +463,9 @@ export const AddAndEditUserModal = ({
                                       </Form.Select>
                                     </Form.Group>
                                   </Col>
-                                  {linkType && linkType?.length > 0 ? (
+                                  {linkType &&
+                                  linkType?.length > 0 &&
+                                  linkType !== "link type" ? (
                                     <Col
                                       sm={4}
                                       className=""
