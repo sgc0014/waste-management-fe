@@ -17,19 +17,19 @@ import {
 } from "@/Redux/Action/locationAction.js";
 import { validateLocationDetails } from "@/helpers/Validation.js";
 import { translate } from "@/helpers/common.js";
-import { allRegionByCustomer, getRegionList } from "@/Redux/Action/regionAction";
+import { allRegionByCustomer, getRegionList, getRegionTypesListByCustomer } from "@/Redux/Action/regionAction";
 
 function AddLocation(props) {
   const dispatch = useDispatch();
 
   const { allSiteType, SuccessAddSite } = useSelector((state) => state.siteReducer);
-  const { allRegion } = useSelector((state) => state.regionReducer);
+  const { allRegion, Region } = useSelector((state) => state.regionReducer);
 
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { Zones, allZone } = useSelector((state) => state.zoneReducer);
   const { Cities, allCity } = useSelector((state) => state.cityReducer);
   console.log('Cities, allCity', Cities, allCity, allRegion)
-  console.log('Zones, allZone', Zones, allZone, allRegion)
+  console.log('Zones, allZone', Zones, allZone, allRegion, Region)
 
   const [name, setName] = useState("");
   const [locationType, setLocationType] = useState("");
@@ -79,6 +79,7 @@ function AddLocation(props) {
 
     }
   };
+
 
   const handleAssignCities = (selectedTypeList = []) => {
     setCities(selectedTypeList);
@@ -200,7 +201,7 @@ function AddLocation(props) {
               <Form.Label>{translate("Link Region")}</Form.Label>
               <CustomMultiSelect
                 singleSelect
-                options={customerGroups.length === 0 ? allRegion?.results : allRegion?.results}
+                options={customerGroups.length === 0 ? Region : allRegion?.results}
                 displayValue={"name"}
                 selectedValues={region}
                 onSelect={(data) => handleAssignRegion(data)}

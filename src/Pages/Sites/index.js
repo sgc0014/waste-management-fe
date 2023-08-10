@@ -54,6 +54,7 @@ import ViewLocationModal from './ViewLocationModal.js';
 import { getAllCitiesWithLimitedData } from '@/Redux/Action/cityAction.js';
 import { getAllZonesWithLimitedData } from '@/Redux/Action/zoneAction.js';
 import { deleteSelectedSite, deleteSingleSite, getAllCreatedBySite, getAllSites, getSiteList, getSiteTypesList } from '@/Redux/Action/siteAction.js';
+import { getAllRegionWithLimitedData } from '@/Redux/Action/regionAction.js';
 let PageSize = 10;
 
 function Location() {
@@ -477,10 +478,9 @@ function Location() {
   const roles = ['admin', 'serviceProvider', 'serviceProviderAdmin'];
 
   useEffect(() => {
-    if (initial) {
-      Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
-      Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
-    }
+    Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
+    Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
+    dispatch(getAllRegionWithLimitedData());
   }, [initial]);
 
   return (
@@ -538,7 +538,7 @@ function Location() {
                   }}
                   showGroupModal={showGroupModal}
                   setshowGroupModal={setshowGroupModal}
-                  locationDetails={locationDetailsForView}
+                  siteDetails={locationDetailsForView}
                   setLocationGroup={setLocationGroup}
                   allLocationGroup={[]}
                   handleGroupModalClose={handleGroupModalClose}

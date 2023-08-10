@@ -84,3 +84,18 @@ input.custom_select_input.form-control {
     height: 10px;
     display: block;
 }
+
+.onit {
+    
+    position:absolute;
+    top:0;
+    right:0;
+    height:100%;
+    border-radius:10px;
+   
+}
+
+.onit > span {
+    background:transparent !important;
+    margin-top:7px;
+}

@@ -9,13 +9,19 @@ import {
 import { toast } from "react-toastify";
 import {
   ALL_CONTAINER_GROUP,
+  ALL_CONTAINER_TYPE,
   GET_ALL_CONTAINER_BY_CUSTOMER_SUCCESS,
+  GET_ALL_CONTAINER_SUCCESS,
 } from "../../Redux/Action/types";
 import { validateContainerGroupDetails } from "../../helpers/Validation";
 import { CheckIsItAccessible } from "../../Helper";
 import { translate } from "../../helpers/common";
 import { CurrencyInput } from "../../Components/Currency";
 import { Form } from "react-bootstrap";
+import { getContainerTypeLimited } from "@/API/Container/ContainerType";
+import { getRegionList } from "@/Redux/Action/regionAction";
+import { fetchSiteDefault } from "@/Redux/Action/siteAction";
+import { getAllContainers } from "@/API/Container/Container";
 
 export const AddContainerGroupDialog = (props) => {
   const [form, setForm] = useState({
@@ -33,6 +39,12 @@ export const AddContainerGroupDialog = (props) => {
   const [VehicleCustomer, setVehicleCustomer] = useState([]);
   const [CustomersFilter, setCustomersFilter] = useState([]);
   const [containerGroups, setContainerGroups] = useState([]);
+  const [selectedContainerType, setSelectedContainerType] = useState([]);
+  const [selectedRegion, setSelectedRegion] = useState([]);
+  const [selectedSiteId, setSelectedSiteId] = useState([]);
+  const [selectedContainer, setSelectedContainer] = useState([]);
+  const [containerName, setContainerName] = useState();
+  const [loading, setLoading] = useState(false);
   const onHandleChange = (name, value) => {
     setForm({ ...form, [name]: value });
   };
@@ -147,6 +159,127 @@ export const AddContainerGroupDialog = (props) => {
         });
     }
   };
+
+  useEffect(() => {
+    getContainerTypeLimited()
+      .then((response) => {
+        dispatch({
+          type: ALL_CONTAINER_TYPE,
+          payload: response?.data,
+        });
+      })
+      .catch((error) => {
+        toast.error("Something went wrong please try again");
+      });
+    dispatch(getRegionList());
+    dispatch(fetchSiteDefault());
+
+    getAllContainers(1, 99999999)
+      .then((response) => {
+        dispatch({
+          type: GET_ALL_CONTAINER_SUCCESS,
+          payload: response?.data?.results,
+        });
+      })
+      .catch((error) => {
+        toast.error("Something went wrong, please try again");
+      });
+  }, []);
+
+  const { allContainerType, allContainers } = useSelector(
+    (state) => state.containerReducer
+  );
+  const { allRegion } = useSelector((state) => state.regionReducer);
+  const { siteIdOptions, allSite } = useSelector((state) => state.siteReducer);
+  const handleAddOption = (data, type) => {
+    if (type === "container_type") {
+      console.log("addremove", data);
+      setSelectedContainerType(data);
+    }
+    if (type === "region") {
+      setSelectedRegion(data);
+    }
+    if (type === "site_id") {
+      setSelectedSiteId(data);
+    }
+    if (type === "container") {
+      setSelectedContainer(data);
+    }
+  };
+
+  const handleRemoveOption = (data, type) => {
+    if (type === "container_type") {
+      console.log("addremove", data);
+      setSelectedContainerType(data);
+    }
+    if (type === "region") {
+      setSelectedRegion(data);
+    }
+    if (type === "site_id") {
+      setSelectedSiteId(data);
+    }
+    if (type === "container") {
+      setSelectedContainer(data);
+    }
+  };
+
+  const handleSetFilter = (e) => {
+    e.preventDefault();
+    setLoading(true);
+    getAllContainers(
+      1,
+      99999999,
+      null,
+      selectedContainerType
+        ? selectedContainerType?.map((el) => el?.id)?.join(",")
+        : null,
+      null,
+
+      containerName,
+      null,
+
+      selectedSiteId ? selectedSiteId?.map((el) => el?.id)?.join(",") : null,
+      selectedRegion ? selectedRegion?.map((el) => el?.id).join(",") : null
+    )
+      .then((response) => {
+        dispatch({
+          type: GET_ALL_CONTAINER_SUCCESS,
+          payload: response?.data?.results,
+        });
+        setLoading(false);
+      })
+      .catch((error) => {
+        toast.error("Something went wrong, please try again");
+        setLoading(false);
+      });
+  };
+
+  const handleClear = (e) => {
+    e.preventDefault();
+    setSelectedContainer([])
+    setSelectedContainerType([]);
+    setSelectedRegion([]);
+    setSelectedSiteId([]);
+    setContainerName("");
+    getAllContainers(1, 99999999)
+      .then((response) => {
+        dispatch({
+          type: GET_ALL_CONTAINER_SUCCESS,
+          payload: response?.data?.results,
+        });
+      })
+      .catch((error) => {
+        toast.error("Something went wrong, please try again");
+      });
+  };
+  console.log(
+    "containerType",
+    selectedContainerType,
+    "reson",
+    selectedRegion,
+    "siteid",
+    selectedSiteId
+  );
   return (
     <div
       role="dialog"
@@ -288,127 +421,101 @@ export const AddContainerGroupDialog = (props) => {
                       <label className="form-label">Assign Containers</label>
                       <div>
                         <CustomMultiSelect
-                          dontShowSelected={false}
-                          options={
-                            VehicleCustomer.length === 0
-                              ? allContainersLimited?.results
-                              : allContainerByCustomer
+                          dontShowSelected={true}
+                          options={allContainers?.map((el) => ({
+                            id: el?.id,
+                            name: el?.container_id,
+                          }))}
+                          displayValue={"name"}
+                          selectedValues={selectedContainer}
+                          onSelect={(data) =>
+                            handleAddOption(data, "container")
                           }
-                          displayValue={"container_id"}
-                          selectedValues={containerGroups}
-                          onSelect={(data) => handleAssignContainer(data)}
-                          onRemove={(data) => handleAssignContainer(data)}
+                          onRemove={(data) =>
+                            handleRemoveOption(data, "container")
+                          }
+                          placeholder={"Assign Containers"}
+                          isAssignContainer={true}
+                          onIt={true}
                         />
                       </div>
                     </div>
                   </div>
-                  <div className="col-lg-4">
-                    <Form.Group className=" ">
-                      <Form.Label>Type</Form.Label>
-                      <Form.Select
-                        aria-label="Default select example"
-                        value={{ id: "a", name: "a" }}
-                        onChange={(e) => {}}
-                      >
-                        <option style={{ border: "2px solid green" }}>
-                          Type{" "}
-                        </option>
-                        {[
-                          { name: "container a", id: "container a" },
-                          {
-                            name: "container b",
-                            id: "container b",
-                          },
-                          {
-                            name: "container c",
-                            id: "container c",
-                          },
-                        ].map((data, index) => {
-                          return (
-                            <option key={index} value={data.id}>
-                              {data.name}
-                            </option>
-                          );
-                        })}
-                      </Form.Select>
-                    </Form.Group>
-                  </div>
-                  <div className="col-lg-4">
+                  <div className="col-lg-4" style={{ marginBottom: "10px" }}>
                     <div>
                       <CustomMultiSelect
-                        options={[
-                          { name: "container a", id: "container a" },
-                          {
-                            name: "container b",
-                            id: "container b",
-                          },
-                          {
-                            name: "container c",
-                            id: "container c",
-                          },
-                        ]}
+                        singleSelect={true}
+                        options={allContainerType?.results}
                         displayValue="name"
-                        selectedValues={[
-                          { name: "container a", id: "container a" },
-                        ]}
-                        onSelect={(data) => {}}
-                        onRemove={(data) => {}}
+                        title={"Container type"}
+                        placeholder={"Type"}
+                        selectedValues={selectedContainerType}
+                        onSelect={(data) => {
+                          handleAddOption(data, "container_type");
+                        }}
+                        onRemove={(data) => {
+                          handleRemoveOption(data, "container_type");
+                        }}
+                        onIt={true}
                       />
                     </div>
                   </div>
-                  <div className="col-lg-4">
+                  <div className="col-lg-4" style={{ marginBottom: "10px" }}>
                     <div>
                       <CustomMultiSelect
-                        options={[
-                          { name: "container a", id: "container a" },
-                          {
-                            name: "container b",
-                            id: "container b",
-                          },
-                          {
-                            name: "container c",
-                            id: "container c",
-                          },
-                        ]}
+                        options={allRegion?.results?.map((el) => ({
+                          id: el?.id,
+                          name: el?.name,
+                        }))}
                         displayValue="name"
-                        selectedValues={[
-                          { name: "container a", id: "container a" },
-                        ]}
-                        onSelect={(data) => {}}
-                        onRemove={(data) => {}}
+                        placeholder={"Region"}
+                        title={"Reason"}
+                        selectedValues={selectedRegion}
+                        onSelect={(data) => {
+                          handleAddOption(data, "region");
+                        }}
+                        onRemove={(data) => {
+                          handleRemoveOption(data, "region");
+                        }}
+                        onIt={true}
                       />
                     </div>
                   </div>
-                  <div className="col-lg-4">
-                    <Form.Group className=" ">
-                      <Form.Label>Type</Form.Label>
-                      <Form.Select
-                        aria-label="Default select example"
-                        value={{ id: "a", name: "a" }}
-                        onChange={(e) => {}}
-                      >
-                        <option>{translate("Select_Type")}</option>
-                        {[
-                          { name: "container a", id: "container a" },
-                          {
-                            name: "container b",
-                            id: "container b",
-                          },
-                          {
-                            name: "container c",
-                            id: "container c",
-                          },
-                        ].map((data, index) => {
-                          return (
-                            <option key={index} value={data.id}>
-                              {data.name}
-                            </option>
-                          );
-                        })}
-                      </Form.Select>
-                    </Form.Group>
+                  <div className="col-lg-4" style={{ marginBottom: "10px" }}>
+                    <div style={{ marginBottom: "10px" }}>
+                      <CustomMultiSelect
+                        options={allSite?.results?.map((el) => ({
+                          id: el?.id,
+                          name: el?.name,
+                        }))}
+                        displayValue="name"
+                        placeholder={"SiteID"}
+                        title={"Site ID"}
+                        selectedValues={selectedSiteId}
+                        onSelect={(data) => {
+                          handleAddOption(data, "site_id");
+                        }}
+                        onRemove={(data) => {
+                          handleRemoveOption(data, "site_id");
+                        }}
+                        onIt={true}
+                      />
+                    </div>
                   </div>
-                  <div className="col-lg-4">
+                  <div className="col-lg-4" style={{ marginBottom: "10px" }}>
+                    <div>
+                      <input
+                        placeholder="Name Here"
+                        type="text"
+                        name="name"
+                        id=""
+                        className="form-control"
+                        onChange={(e) => setContainerName(e.target.value)}
+                        value={containerName}
+                      />
+                    </div>
+                  </div>
+                  <div className="col-lg-4" style={{ marginBottom: "10px" }}>
                     <button
                       style={{
                         color: "#fff",
@@ -418,11 +525,12 @@ export const AddContainerGroupDialog = (props) => {
                         border: "none",
                         width: "100%",
                       }}
+                      onClick={handleSetFilter}
                     >
-                      Set Filters
+                      {loading ? "Loading..." : "Set Filters"}
                     </button>
                   </div>
-                  <div className="col-lg-4">
+                  <div className="col-lg-4" style={{ marginBottom: "10px" }}>
                     <button
                       style={{
                         color: "black",
@@ -432,8 +540,9 @@ export const AddContainerGroupDialog = (props) => {
                         padding: "10px",
                         width: "100%",
                       }}
+                      onClick={handleClear}
                     >
-                      Set Filters
+                      Clear
                     </button>
                   </div>
                 </div>
