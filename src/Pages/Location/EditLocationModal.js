@@ -66,10 +66,10 @@ function EditLocationModel(props) {
     setLocationType(locationDetails?.type || "");
     setDescription(locationDetails?.description);
     setAddress(locationDetails?.address);
-    setRegion(locationDetails?.region ?? []);
-    setCities(locationDetails?.city ?? []);
-    setZones(locationDetails?.zone ?? []);
-    setSite(locationDetails?.site ?? []);
+    setRegion(locationDetails?.link_region ?? []);
+    setCities(locationDetails?.link_city ?? []);
+    setZones(locationDetails?.link_zone ?? []);
+    setSite(locationDetails?.link_site ?? []);
     setCreatedBy(
       locationDetails?.created_by?.username +
       " " +
@@ -171,10 +171,10 @@ function EditLocationModel(props) {
       geofenceRadius,
       locationType: locationId,
       customerIds,
-      site: !!site.length ? site.map((el) => el?.id)[0] : '',
-      region: !!region.length ? region.map((el) => el?.id)[0] : '',
-      zones: zones.map((el) => el?.id),
-      city: cities.map((el) => el?.id)
+      link_site: site.map((el) => el?.id),
+      link_region: region.map((el) => el?.id),
+      link_zone: zones.map((el) => el?.id),
+      link_city: cities.map((el) => el?.id)
     });
   };
 

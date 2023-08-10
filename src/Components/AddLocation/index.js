@@ -160,10 +160,10 @@ function AddLocation(props) {
       geofence_radius: geofenceRadius,
       type: locationType,
       customer: customerIds,
-      site,
-      region,
-      zones,
-      cities
+      link_site:site,
+      link_region:region,
+      link_zone:zones,
+      link_citie:cities,
     };
   };
 
@@ -183,8 +183,8 @@ function AddLocation(props) {
         geofenceRadius,
         locationType,
         customerIds,
-        site: !!site.length ? site.map((el) => el?.id)[0] : '',
-        region: !!region.length ? region.map((el) => el?.id)[0] : '',
+        site: site.map((el) => el?.id),
+        region: region.map((el) => el?.id),
         zones: zones.map((el) => el?.id),
         city: cities.map((el) => el?.id)
       });

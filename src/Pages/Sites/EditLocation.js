@@ -15,7 +15,7 @@ import {
   getLocationTypesList,
   saveLocation
 } from "@/Redux/Action/locationAction.js";
-import { validateLocationDetails } from "@/helpers/Validation.js";
+import { validateLocationDetails, validateSiteDetails } from "@/helpers/Validation.js";
 import { translate } from "@/helpers/common.js";
 import { allRegionByCustomer, getRegionList, } from "@/Redux/Action/regionAction";
 
@@ -24,7 +24,7 @@ function AddLocation(props) {
   console.log("siteDetails", siteDetails)
   const dispatch = useDispatch();
 
-  const { allSiteType, SuccessAddSite } = useSelector((state) => state.siteReducer);
+  const { allSiteType, SuccessAddSite, getAllSiteTypeResponse } = useSelector((state) => state.siteReducer);
   const { allRegion, Region } = useSelector((state) => state.regionReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { Zones, allZone } = useSelector((state) => state.zoneReducer);
@@ -52,9 +52,9 @@ function AddLocation(props) {
     setName(siteDetails?.name);
     setLocationType(siteDetails?.type?.id || "");
     setDescription(siteDetails?.description);
-    setCities(siteDetails?.city ?? [])
-    setZones(siteDetails?.zone ?? [])
-    setRegion([siteDetails?.region])
+    setCities(siteDetails?.link_city ?? [])
+    setZones(siteDetails?.link_zone ?? [])
+    setRegion(siteDetails?.link_region ?? [])
     const customerIds = siteDetails?.customer.map(
       (el) => el?.id
     );
@@ -133,12 +133,13 @@ function AddLocation(props) {
       name: name,
       description,
       type: locationType,
-      customers: customerIds,
-      cities, zones, region
+      customer: customerIds,
+      link_city: cities, link_zone: zones,
+      link_region: region
     }
   };
   function createLocation() {
-    const isValidLocationDetails = validateLocationDetails({ name, locationType });
+    const isValidLocationDetails = validateSiteDetails({ name, locationType, cities, zones, region });
 
     if (isValidLocationDetails) {
       let customerIds = customerGroups.map((data) => data.id);
@@ -149,7 +150,7 @@ function AddLocation(props) {
         customerIds,
         cities: cities.map(el => el?.id),
         zones: zones.map(el => el?.id),
-        region: region.map(el => el?.id)[0],
+        region: region.map(el => el?.id),
 
       });
       dispatch(
@@ -247,13 +248,23 @@ function AddLocation(props) {
                   onChange={(e) => setLocationType(e.target.value)}
                 >
                   <option>{translate("Select_Type")}</option>
-                  {allSiteType?.results?.map((data, index) => {
-                    return (
-                      <option key={index} value={data.id}>
-                        {data.name}
-                      </option>
-                    );
-                  })}
+
+                  {!!customerGroups.length ?
+
+                    getAllSiteTypeResponse?.results?.map((data, index) => {
+                      return (
+                        <option key={index} value={data.id}>
+                          {data.name}
+                        </option>
+                      )
+                    }) :
+                    allSiteType?.results?.map((data, index) => {
+                      return (
+                        <option key={index} value={data.id}>
+                          {data.name}
+                        </option>
+                      )
+                    })}
                 </Form.Select>
               </Form.Group>
               {/* {CheckIsItAccessible("add", "sitetype") && (

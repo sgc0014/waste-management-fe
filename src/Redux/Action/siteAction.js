@@ -28,32 +28,32 @@ import {
 
 export const getSiteTypesListByCustomer =
   (customerIds = []) =>
-  () => {
-    axios
-      .get(`/site_area/allSiteByCustomer/${customerIds.join(",")}`)
-      .then((response) => {
-        return { type: GET_ALL_SITE_TYPE_BY_CUSTOMER, payload: response.data };
-      })
-      .catch((error) => ({
-        type: GET_ALL_SITE_TYPE_BY_CUSTOMER,
-        payload: error.response,
-      }));
-  };
+    (dispatch) => {
+      axios
+        .get(`/site_area/allSiteTypeByCustomer/${customerIds.join(",")}`)
+        .then((response) => {
+          return dispatch({ type: GET_ALL_SITE_TYPE_BY_CUSTOMER, payload: response.data });
+        })
+        .catch((error) => ({
+          type: GET_ALL_SITE_TYPE_BY_CUSTOMER,
+          payload: error.response,
+        }));
+    };
 
 // Get zone types
 export const getSiteTypesList =
   (page, page_size, queryString = "", searchString = "") =>
-  (dispatch) => {
-    const pageNo = (page - 1) * page_size;
-    axios
-      .get(
-        "/site_area/allSiteTypes/?" +
+    (dispatch) => {
+      const pageNo = (page - 1) * page_size;
+      axios
+        .get(
+          "/site_area/allSiteTypes/?" +
           queryString +
           (searchString ? `&q=${searchString}` : ``) +
           (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``)
-      )
-      .then((response) => dispatch(getAllSiteTypes(response.data)));
-  };
+        )
+        .then((response) => dispatch(getAllSiteTypes(response.data)));
+    };
 
 export const getAllSiteTypes = (allZoneTypes) => {
   return { type: GET_ALL_SITE_TYPE_DETAIL, payload: allZoneTypes };
@@ -62,15 +62,15 @@ export const getAllSiteTypes = (allZoneTypes) => {
 // Get zones
 export const getSiteList =
   (page, page_size, queryString = "", searchString = "") =>
-  (dispatch) => {
-    const pageNo = (page - 1) * page_size;
-    let baseurl =
-      `/site_area/allSites/?` +
-      queryString +
-      (searchString ? `&q=${searchString}` : ``) +
-      (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
-    axios.get(baseurl).then((response) => dispatch(getAllSites(response.data)));
-  };
+    (dispatch) => {
+      const pageNo = (page - 1) * page_size;
+      let baseurl =
+        `/site_area/allSites/?` +
+        queryString +
+        (searchString ? `&q=${searchString}` : ``) +
+        (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
+      axios.get(baseurl).then((response) => dispatch(getAllSites(response.data)));
+    };
 
 export const getAllSitesWithLimitedData = () => (dispatch) => {
   axios.get(`site_area/allSitesLimited/`).then((response) => {
@@ -80,10 +80,10 @@ export const getAllSitesWithLimitedData = () => (dispatch) => {
 
 export const allSiteByCustomer =
   (customerIds = []) =>
-  (dispatch) => {
-    let baseurl = `/site_area/allSitesByUser/${customerIds.join(",")}`;
-    axios.get(baseurl).then((response) => dispatch(getAllSites(response.data)));
-  };
+    (dispatch) => {
+      let baseurl = `/site_area/allSitesByUser/${customerIds.join(",")}`;
+      axios.get(baseurl).then((response) => dispatch(getAllSites(response.data)));
+    };
 
 export const getAllSites = (allZones) => {
   return { type: GET_ALL_SITE_DETAIL, payload: allZones };

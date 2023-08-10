@@ -99,14 +99,14 @@ export const getSiteCreatedSuccess = (AddedSite) => {
 };
 
 // delete zone
-export const deleteSingleSite = (id) => (dispatch) =>
+export const deleteSingleRegion = (id) => (dispatch) =>
   axios.delete("/region/deleteSingleRegion/" + id).then((response) => {
     if (response?.status === 204) {
       dispatch({ type: REMOVE_ALL_REGION, payload: id });
     }
     dispatch(getSitedeletedSuccess(response.status));
   });
-export const deleteSelectedSite = (ids) => (dispatch) =>
+export const deleteSelectedRegion = (ids) => (dispatch) =>
   axios.delete("/region/deleteSelectedRegion/" + ids).then((response) => {
     if (response?.status === 204) {
       dispatch({ type: REMOVE_ALL_REGION, payload: ids });

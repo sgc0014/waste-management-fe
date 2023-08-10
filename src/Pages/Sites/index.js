@@ -600,7 +600,7 @@ function Location() {
                           <span>{CheckboxListCount}</span>
                           {translate('Selected')}
                         </div>
-                        {CheckIsItAccessible('delete', 'location') && (
+                        {CheckIsItAccessible('delete', 'site') && (
                           <Button
                             className="btn-delete"
                             variant=""
@@ -762,7 +762,7 @@ function Location() {
                                     {translate('Action')}
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                    {CheckIsItAccessible('view', 'location') ? (
+                                    {CheckIsItAccessible('view', 'site') ? (
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() => {
@@ -779,7 +779,7 @@ function Location() {
                                     )}
                                     {CheckIsItAccessible(
                                       'change',
-                                      'location'
+                                      'site'
                                     ) ? (
                                       <Dropdown.Item
                                         href="#"
@@ -798,14 +798,14 @@ function Location() {
                                     {(roles.indexOf(AuthData?.role) !== -1 &&
                                       CheckIsItAccessible(
                                         'delete',
-                                        'location'
+                                        'site'
                                       )) ||
                                       (AuthData?.role === 'customer' &&
                                         AuthData?.user_id ===
                                         data?.created_by?.id &&
                                         CheckIsItAccessible(
                                           'delete',
-                                          'location'
+                                          'site'
                                         )) ? (
                                       <Dropdown.Item
                                         onClick={() => {
