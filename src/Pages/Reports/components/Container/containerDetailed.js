@@ -9,7 +9,7 @@ import { filterReport } from '../../../../Redux/Action/filterAction';
 
 function DetailedReport({
   tabValue,
-  setTabValue, filterParamsData }) {
+  setTabValue,filterParamsData }) {
   const [order, setOrder] = React.useState('desc');
   const [orderBy, setOrderBy] = React.useState('CREATED_AT_DATE');
   const [selected, setSelected] = React.useState([]);
@@ -186,17 +186,6 @@ function DetailedReport({
 
 
     },
-    {
-      id: 'ACTUAL_HEIGHT',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('Actual Height'),
-      visible: true,
-      sortKey: 'ACTUAL_HEIGHT'
-
-
-    },
 
     {
       id: 'TEMPERATURE',
@@ -220,7 +209,7 @@ function DetailedReport({
 
 
     },
-
+  
     {
       id: 'MAX_WASTE_WEIGHT',
       numeric: true,
@@ -243,7 +232,7 @@ function DetailedReport({
 
 
     },
-
+   
 
     // {
     //   id: 'actions',

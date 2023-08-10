@@ -91,28 +91,28 @@ function SummaryWorkplanReport({
     },
 
 
-    {
-      id: 'CREATED_AT_DATE',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('DATE'),
-      visible: true,
-      sortKey: 'CREATED_AT_DATE'
+    // {
+    //   id: 'CREATED_AT_DATE',
+    //   numeric: false,
+    //   disablePadding: true,
+    //   sortable: true,
+    //   label: translate('DATE'),
+    //   visible: true,
+    //   sortKey: 'CREATED_AT_DATE'
 
 
-    },
-    {
-      id: 'DAY',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('DAY'),
-      visible: true,
-      sortKey: 'DAY'
+    // },
+    // {
+    //   id: 'DAY',
+    //   numeric: false,
+    //   disablePadding: true,
+    //   sortable: true,
+    //   label: translate('DAY'),
+    //   visible: true,
+    //   sortKey: 'DAY'
 
 
-    },
+    // },
 
     // {
     //   id: 'TOTAL_WORKPLAN_CONTAINERS',
@@ -216,7 +216,7 @@ function SummaryWorkplanReport({
 
 
     },
-
+   
     {
       id: 'CONTAINER_TYPE',
       numeric: true,
@@ -250,17 +250,17 @@ function SummaryWorkplanReport({
 
 
     },
-    // {
-    //   id: 'FULL_ALARM',
-    //   numeric: true,
-    //   disablePadding: false,
-    //   sortable: false,
-    //   label: translate('FULL_ALARM'),
-    //   visible: true,
-    //   sortKey: 'FULL_ALARM'
+    {
+      id: 'FULL_ALARM',
+      numeric: true,
+      disablePadding: false,
+      sortable: false,
+      label: translate('FULL_ALARM'),
+      visible: true,
+      sortKey: 'FULL_ALARM'
 
 
-    // },
+    },
     {
       id: 'COLLECTION_REASON',
       numeric: true,
