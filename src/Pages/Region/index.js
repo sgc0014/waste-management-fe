@@ -54,7 +54,7 @@ import ViewLocationModal from './ViewLocationModal.js';
 import { getAllCitiesWithLimitedData } from '@/Redux/Action/cityAction.js';
 import { getAllZonesWithLimitedData } from '@/Redux/Action/zoneAction.js';
 import { deleteSelectedSite, deleteSingleSite, getAllCreatedBySite, getSiteTypesList } from '@/Redux/Action/siteAction.js';
-import { getRegionList } from '@/Redux/Action/regionAction.js';
+import { deleteSelectedRegion, deleteSingleRegion, getRegionList } from '@/Redux/Action/regionAction.js';
 let PageSize = 10;
 
 function Location() {
@@ -165,7 +165,7 @@ function Location() {
   };
 
   const onDeleteLocationModalDelete = () => {
-    dispatch(deleteSingleSite(locationDetailsForDelete?.id));
+    dispatch(deleteSingleRegion(locationDetailsForDelete?.id));
     setVisibilityDeleteLocationModel(false);
   };
 
@@ -217,7 +217,7 @@ function Location() {
 
   useEffect(() => {
     if (successUpdateLocation) {
-      toast.success(translate('Location_Updated_Sucessfully.'));
+      toast.success(translate('Region_Updated_Sucessfully.'));
       dispatch(getRegionList(1, PageSize, '', ''));
       setVisibilityEditLocationModel(false);
       // it's for reseting object.
@@ -227,7 +227,7 @@ function Location() {
 
   useEffect(() => {
     if (SuccessDeleteRegion?.id) {
-      toast.success(translate('Location_added_to_group_Successfully.'));
+      toast.success(translate('Region_added_to_group_Successfully.'));
       setLocationGroup('');
       setshowGroupModal(false);
       // dispatch(setInitialVal());
@@ -269,7 +269,7 @@ function Location() {
 
   useEffect(() => {
     if (SuccessAddRegion.status === 201) {
-      toast.success(translate('Location_Added_Sucessfully.'));
+      toast.success(translate('Region_Added_Sucessfully.'));
       setCurrentPage(1);
       if (!(AddLocationBtnType === 'save&add')) {
         setVisibilityAddLocationModel(false);
@@ -295,7 +295,7 @@ function Location() {
   }, [SuccessAddRegion]);
   useEffect(() => {
     if (SuccessUpdateRegion.status === 200) {
-      toast.success(translate('Site_Updated_Sucessfully.'));
+      toast.success(translate('Region_Updated_Sucessfully.'));
       setCurrentPage(1);
       setVisibilityEditLocationModel(false);
       // dispatch(setInitialVal());
@@ -437,13 +437,13 @@ function Location() {
 
   const handleMultipleLocationDelete = () => {
     const Ids = SelectedLocation.join(',');
-    dispatch(deleteSelectedSite(Ids));
+    dispatch(deleteSelectedRegion(Ids));
     setSelectedLocation([]);
   };
 
   useEffect(() => {
     if (SuccessDeleteRegion === 204) {
-      toast.success(translate('Site_deleted_successfully'));
+      toast.success(translate('Region_deleted_successfully'));
       dispatch(getRegionList(1, PageSize, '', '', orderByAsc));
       handleMultipleDeleteModalClose();
       clearAllCheckbox();
@@ -601,7 +601,7 @@ function Location() {
                           <span>{CheckboxListCount}</span>
                           {translate('Selected')}
                         </div>
-                        {CheckIsItAccessible('delete', 'location') && (
+                        {CheckIsItAccessible('delete', 'region') && (
                           <Button
                             className="btn-delete"
                             variant=""
@@ -615,7 +615,7 @@ function Location() {
                       <>
 
                         {!isExpired &&
-                          CheckIsItAccessible('add', 'site') && (
+                          CheckIsItAccessible('add', 'region') && (
                             <>
                               <CustomizedButton
                                 variant=""
@@ -763,7 +763,7 @@ function Location() {
                                     {translate('Action')}
                                   </Dropdown.Toggle>
                                   <Dropdown.Menu>
-                                    {CheckIsItAccessible('view', 'location') ? (
+                                    {CheckIsItAccessible('view', 'region') ? (
                                       <Dropdown.Item
                                         href="#"
                                         onClick={() => {
@@ -780,7 +780,7 @@ function Location() {
                                     )}
                                     {CheckIsItAccessible(
                                       'change',
-                                      'location'
+                                      'region'
                                     ) ? (
                                       <Dropdown.Item
                                         href="#"
@@ -799,14 +799,14 @@ function Location() {
                                     {(roles.indexOf(AuthData?.role) !== -1 &&
                                       CheckIsItAccessible(
                                         'delete',
-                                        'location'
+                                        'region'
                                       )) ||
                                       (AuthData?.role === 'customer' &&
                                         AuthData?.user_id ===
                                         data?.created_by?.id &&
                                         CheckIsItAccessible(
                                           'delete',
-                                          'location'
+                                          'region'
                                         )) ? (
                                       <Dropdown.Item
                                         onClick={() => {

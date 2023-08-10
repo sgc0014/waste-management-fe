@@ -50,8 +50,7 @@ function AddLocation(props) {
     setName(regionDetails?.name);
     setLocationType(regionDetails?.type?.id || "");
     setDescription(regionDetails?.description);
-    setCities(regionDetails?.city ?? [])
-    setZones(regionDetails?.zone ?? [])
+    setCities(regionDetails?.link_city ?? [])
 
   }, [regionDetails]);
 
@@ -108,7 +107,7 @@ function AddLocation(props) {
       description,
       type: locationType,
       customer: customerIds,
-      cities, zones,
+      link_city: cities
     }
   };
   function createLocation() {
@@ -122,7 +121,6 @@ function AddLocation(props) {
         locationType,
         customerIds,
         cities: cities.map(el => el?.id),
-        zones: zones.map(el => el?.id),
 
       });
       dispatch(
@@ -182,7 +180,7 @@ function AddLocation(props) {
                 onRemove={(data) => handleAssignCities(data)}
               />
             </Col>
-            <Col lg={12} className="my-3">
+            {/* <Col lg={12} className="my-3">
               <Form.Label>{translate("Link Zone")}</Form.Label>
               <CustomMultiSelect
                 singleSelect
@@ -192,7 +190,7 @@ function AddLocation(props) {
                 onSelect={(data) => handleAssignZones(data)}
                 onRemove={(data) => handleAssignZones(data)}
               />
-            </Col>
+            </Col> */}
 
             <Col lg={12}>
               <Form.Group className=" ">
@@ -207,7 +205,7 @@ function AddLocation(props) {
                   onChange={(e) => setLocationType(e.target.value)}
                 >
                   <option>{translate("Select_Type")}</option>
-                  
+
                   {!!customerGroups.length ?
 
                     getAllRegionTypeResponse?.results?.map((data, index) => {
@@ -252,6 +250,7 @@ function AddLocation(props) {
           </Row>
         </Form>
       </Modal.Body>
+
       <Modal.Footer>
         <div className="model-footer-left">
           <Button className="btn-null" variant="" onClick={props.onCancel}>
@@ -259,22 +258,21 @@ function AddLocation(props) {
           </Button>
         </div>
         <div className="model-footer-right">
-          <Button
-            className="btn-outline"
-            variant=""
-            onClick={() => {
-              createLocation();
-              props?.setAddLocationBtnType("save&add");
-            }}
-          >
-            {translate("Save_&_Add_Another")}
-          </Button>
+
+          {CheckIsItAccessible("delete", "site") && (
+            <Button
+              className="btn-outline"
+              variant=""
+              onClick={() => props.onDelete(regionDetails)}
+            >
+              {translate("Delete")}
+            </Button>
+          )}
           <Button
             className="btn-fill"
             variant=""
             onClick={() => {
               createLocation();
-              props?.setAddLocationBtnType("add");
             }}
           >
             {translate("Save_Place")}

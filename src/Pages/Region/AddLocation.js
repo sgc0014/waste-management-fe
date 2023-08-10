@@ -95,7 +95,7 @@ function AddLocation(props) {
       description,
       type: locationType,
       customer: customerIds,
-      city: cities,
+      link_city: cities,
 
     }
   };
@@ -110,7 +110,6 @@ function AddLocation(props) {
         locationType,
         customerIds,
         cities: cities.map(el => el?.id),
-        zones: zones.map(el => el?.id),
 
       });
       dispatch(saveRegion(locationDetailsJson));
