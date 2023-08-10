@@ -54,7 +54,8 @@ const WasteCategoryCreate = ({
   selectedVechile,
   setSelectedVechile,
   setMode,
-  nameMode, setNameMode
+  nameMode,
+  setNameMode,
 }) => {
   const dispatch = useDispatch();
   const {
@@ -64,7 +65,6 @@ const WasteCategoryCreate = ({
   } = useSelector((state) => state.workplanReducer);
 
   const { name } = newRule;
-  
 
   const [modeRule, setModeRule] = useState("");
 
@@ -104,101 +104,102 @@ const WasteCategoryCreate = ({
   };
   return (
     <Box>
-      <Box
-        display={"flex"}
-        alignItems={"center"}
-        justifyContent={"space-between"}
-      >
+      <Box sx={{ overflowY: "auto", height: "340px", paddingRight: "10px" }}>
         <Box
-          display={"inline-flex"}
+          display={"flex"}
           alignItems={"center"}
-          gap={"10px"}
-          padding={"1rem"}
+          justifyContent={"space-between"}
         >
-          <Typography
-            onClick={() => setMode("list")}
-            sx={{ cursor: "pointer" }}
+          <Box
+            display={"inline-flex"}
+            alignItems={"center"}
+            gap={"10px"}
+            padding={"1rem"}
           >
-            {"<"}
-          </Typography>
+            <Typography
+              onClick={() => setMode("list")}
+              sx={{ cursor: "pointer" }}
+            >
+              {"<"}
+            </Typography>
 
-          {console.log("namemode", nameMode)}
+            {console.log("namemode", nameMode)}
 
-          <Box display={"inline-flex"} alignItems={"center"} gap={"5px"}>
-            {nameMode === "view" ? (
-              <Typography fontSize={"15px"} fontWeight={500}>
-                {"Select Waste Category"}
-              </Typography>
-            ) : nameMode === "edit" ? (
-              <StyledTextField
-                placeholder="Set Waste Category Here"
-                value={enteredName}
-                onChange={(e) => setEnteredName(e.target.value)}
-                sx={{
-                  "& fieldset": { border: "none" },
-                }}
-                disableUnderline={false}
-              />
-            ) : (
-              <Typography
-                fontSize={"15px"}
-                backgroundColor={"#E3E6E9"}
-                padding={"5px 10px"}
-                borderRadius={"7px"}
-              >
-                {name }
-              </Typography>
-            )}
-
-            {nameMode === "view" || nameMode === "saved" ? (
-              <Edit
-                fontSize="small"
-                onClick={() => setNameMode("edit")}
-                style={{ cursor: "pointer" }}
-              />
-            ) : (
-              <Box>
-                <img
-                  src={name ? greenSuccessSvg : successSvg}
-                  alt="success"
-                  style={{ cursor: "pointer" }}
-                  onClick={() => {
-                    setNameMode("saved");
-                    handleNameChange();
+            <Box display={"inline-flex"} alignItems={"center"} gap={"5px"}>
+              {nameMode === "view" ? (
+                <Typography fontSize={"15px"} fontWeight={500}>
+                  {"Select Waste Category"}
+                </Typography>
+              ) : nameMode === "edit" ? (
+                <StyledTextField
+                  placeholder="Set Waste Category Here"
+                  value={enteredName}
+                  onChange={(e) => setEnteredName(e.target.value)}
+                  sx={{
+                    "& fieldset": { border: "none" },
                   }}
+                  disableUnderline={false}
                 />
-                <img
-                  src={errorSvg}
-                  alt="error"
-                  onClick={() => setEnteredName("")}
+              ) : (
+                <Typography
+                  fontSize={"15px"}
+                  backgroundColor={"#E3E6E9"}
+                  padding={"5px 10px"}
+                  borderRadius={"7px"}
+                >
+                  {name}
+                </Typography>
+              )}
+
+              {nameMode === "view" || nameMode === "saved" ? (
+                <Edit
+                  fontSize="small"
+                  onClick={() => setNameMode("edit")}
                   style={{ cursor: "pointer" }}
                 />
-              </Box>
-            )}
+              ) : (
+                <Box>
+                  <img
+                    src={name ? greenSuccessSvg : successSvg}
+                    alt="success"
+                    style={{ cursor: "pointer" }}
+                    onClick={() => {
+                      setNameMode("saved");
+                      handleNameChange();
+                    }}
+                  />
+                  <img
+                    src={errorSvg}
+                    alt="error"
+                    onClick={() => setEnteredName("")}
+                    style={{ cursor: "pointer" }}
+                  />
+                </Box>
+              )}
+            </Box>
           </Box>
         </Box>
-      </Box>
 
-      <Box>
-        <Divider />
-        <Rule
-          handleReset={handleReset}
-          stateSelectedMeasure={stateSelectedMeasure}
-          setSelectedMeasure={setSelectedMeasure}
-          selectedVechile={selectedVechile}
-          setSelectedVechile={setSelectedVechile}
-          mode={modeRule}
-          setMode={setModeRule}
-          enableTab={enableTab}
-          setEnableTab={setEnableTab}
-        />
+        <Box>
+          <Divider />
+          <Rule
+            handleReset={handleReset}
+            stateSelectedMeasure={stateSelectedMeasure}
+            setSelectedMeasure={setSelectedMeasure}
+            selectedVechile={selectedVechile}
+            setSelectedVechile={setSelectedVechile}
+            mode={modeRule}
+            setMode={setModeRule}
+            enableTab={enableTab}
+            setEnableTab={setEnableTab}
+          />
+        </Box>
       </Box>
-
       <Box
         display={"flex"}
         alignItems={"center"}
         justifyContent={"space-between"}
-        marginTop={"4rem"}
+        marginTop={"1rem"}
       >
         <BackButton
           onClick={() => {
