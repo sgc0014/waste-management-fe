@@ -14,6 +14,9 @@ import { useDispatch, useSelector } from "react-redux";
 import validator from "validator";
 import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction";
 import { translate } from "@/helpers/common";
+import { getRegionList } from "@/Redux/Action/regionAction";
+import { fetchSiteDefault } from "@/Redux/Action/siteAction";
+import { getAllZones, getZoneList } from "@/Redux/Action/zoneAction";
 
 export const AddAndEditUserModal = ({
   visibility,
@@ -37,17 +40,18 @@ export const AddAndEditUserModal = ({
     (state) => state.userReducer
   );
   const [customerOptionList, setCustomerOptionList] = useState([]);
+  const { allSite } = useSelector((state) => state.siteReducer);
+  const { allRegion } = useSelector((state) => state.regionReducer);
   const { allContracts } = useSelector((state) => state.contractReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
   const { cityData, zones } = useSelector((state) => state.filterReducer);
-
+  const { allZone } = useSelector((state) => state.zoneReducer);
   const [linkType, setLinkType] = useState([]);
   const linkTypeData = [
     { id: "City", name: "City" },
     { id: "Zone", name: "Zone" },
     { id: "Region", name: "Region" },
     { id: "Site", name: "Site" },
-    { id: "Customer", name: "Customer" },
   ];
 
   console.log("linktype", linkType);
@@ -65,6 +69,12 @@ export const AddAndEditUserModal = ({
       Cities.length === 0 &&
       dispatch(getAllCitiesWithLimitedData());
   }, [Role]);
+
+  useEffect(() => {
+    dispatch(getRegionList());
+    dispatch(fetchSiteDefault());
+    dispatch(getZoneList(1, 99999999));
+  }, []);
 
   useEffect(() => {
     if (singleUserForEdit) {
@@ -144,6 +154,14 @@ export const AddAndEditUserModal = ({
       role: Role,
       change_password: ChangePassword ? true : false,
       password_complexity: PasswordComplexity ? true : false,
+      link_city:
+        linkCity && linkCity?.length ? linkCity?.map((el) => el?.id) : [],
+      link_zone:
+        linkZone && linkZone?.length ? linkZone?.map((el) => el?.id) : [],
+      link_region:
+        linkRegion && linkRegion?.length ? linkRegion?.map((el) => el?.id) : [],
+      link_site:
+        linkSite && linkSite?.length > 0 ? linkSite?.map((el) => el?.id) : [],
     };
     if (localStorage.getItem("is_admin") === "true") {
       if (contract.length > 0) {
@@ -233,6 +251,27 @@ export const AddAndEditUserModal = ({
     }
   }, [Customer]);
 
+  const [linkCity, setLinkCity] = useState([]);
+  const [linkZone, setLinkZone] = useState([]);
+  const [linkRegion, setLinkRegion] = useState([]);
+  const [linkSite, setLinkSite] = useState([]);
+
+  const setLinkData = (data, type) => {
+    if (type === "City") {
+      setLinkCity(data);
+    }
+    if (type === "Zone") {
+      setLinkZone(data);
+    }
+    if (type === "Site") {
+      setLinkSite(data);
+    }
+    if (type === "Region") {
+      setLinkRegion(data);
+    }
+  };
+
+  console.log("checkres", linkCity, linkZone, linkRegion, linkSite);
   return (
     <Modal
       show={visibility}
@@ -244,8 +283,8 @@ export const AddAndEditUserModal = ({
           {ActionType === "invite"
             ? translate("Invite New User")
             : ActionType === "edit"
-              ? translate("Edit User")
-              : translate("Add New User")}
+            ? translate("Edit User")
+            : translate("Add New User")}
         </Modal.Title>
       </Modal.Header>
       <Modal.Body>
@@ -386,7 +425,13 @@ export const AddAndEditUserModal = ({
                                   <div className="new-user-role-title">
                                     <Form.Group>
                                       <Form.Label htmlFor="accountAdmin">
-                                        {data?.roles__name}
+                                        {Role === data?.roles__priority
+                                          ? `${
+                                              linkType === "link type"
+                                                ? ""
+                                                : linkType
+                                            } ${data?.roles__name}`
+                                          : data?.roles__name}
                                       </Form.Label>
                                       <p>
                                         Best for business owners and company
@@ -418,13 +463,25 @@ export const AddAndEditUserModal = ({
                                       </Form.Select>
                                     </Form.Group>
                                   </Col>
-                                  {linkType && linkType?.length > 0 ? (
+                                  {linkType &&
+                                  linkType?.length > 0 &&
+                                  linkType !== "link type" ? (
                                     <Col
                                       sm={4}
                                       className=""
-                                      style={{ marginTop: "-18px", borderLeft:'1px solid #F5F8FA' }}
+                                      style={{
+                                        marginTop: "-18px",
+                                        borderLeft: "1px solid #F5F8FA",
+                                      }}
                                     >
                                       <Form.Label>Link {linkType}</Form.Label>
+                                      {/* {console.log(
+                                        "checkres",
+                                        allSite,
+                                        allRegion,
+                                        cityData,
+                                        zones
+                                      )} */}
                                       <CustomMultiSelect
                                         options={
                                           linkType === "City"
@@ -433,19 +490,39 @@ export const AddAndEditUserModal = ({
                                                 name: el?.name,
                                               }))
                                             : linkType === "Zone"
-                                            ? zones?.map((el) => ({
-                                                id: el,
-                                                name: el,
+                                            ? allZone?.results?.map((el) => ({
+                                                id: el?.id,
+                                                name: el?.name,
                                               }))
-                                            : Cities
+                                            : linkType === "Region"
+                                            ? allRegion?.results?.map((el) => ({
+                                                id: el?.id,
+                                                name: el?.name,
+                                              }))
+                                            : linkType === "Site"
+                                            ? allSite?.results?.map((el) => ({
+                                                id: el?.id,
+                                                name: el?.name,
+                                              }))
+                                            : ""
                                         }
                                         displayValue="name"
-                                        selectedValues={city}
+                                        selectedValues={
+                                          linkType === "City"
+                                            ? linkCity
+                                            : linkType === "Zone"
+                                            ? linkZone
+                                            : linkType === "Site"
+                                            ? linkSite
+                                            : linkType === "Region"
+                                            ? linkRegion
+                                            : []
+                                        }
                                         onSelect={(data) => {
-                                          setCity(data);
+                                          setLinkData(data, linkType);
                                         }}
                                         onRemove={(data) => {
-                                          setCity(data);
+                                          setLinkData(data, linkType);
                                         }}
                                       />
                                     </Col>
@@ -522,8 +599,8 @@ export const AddAndEditUserModal = ({
             {ActionType === "invite"
               ? translate("Invite")
               : ActionType === "edit"
-                ? translate("Update")
-                : translate("Create")}
+              ? translate("Update")
+              : translate("Create")}
           </button>
         </div>
       </Modal.Footer>
