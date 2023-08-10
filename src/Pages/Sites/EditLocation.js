@@ -15,7 +15,7 @@ import {
   getLocationTypesList,
   saveLocation
 } from "@/Redux/Action/locationAction.js";
-import { validateLocationDetails } from "@/helpers/Validation.js";
+import { validateLocationDetails, validateSiteDetails } from "@/helpers/Validation.js";
 import { translate } from "@/helpers/common.js";
 import { allRegionByCustomer, getRegionList, } from "@/Redux/Action/regionAction";
 
@@ -52,9 +52,9 @@ function AddLocation(props) {
     setName(siteDetails?.name);
     setLocationType(siteDetails?.type?.id || "");
     setDescription(siteDetails?.description);
-    setCities(siteDetails?.city ?? [])
-    setZones(siteDetails?.zone ?? [])
-    setRegion([siteDetails?.region])
+    setCities(siteDetails?.link_city ?? [])
+    setZones(siteDetails?.link_zone ?? [])
+    setRegion(siteDetails?.link_region ?? [])
     const customerIds = siteDetails?.customer.map(
       (el) => el?.id
     );
@@ -133,13 +133,13 @@ function AddLocation(props) {
       name: name,
       description,
       type: locationType,
-      customers: customerIds,
-      city: cities, zone: zones,
-      region
+      customer: customerIds,
+      link_city: cities, link_zone: zones,
+      link_region: region
     }
   };
   function createLocation() {
-    const isValidLocationDetails = validateLocationDetails({ name, locationType });
+    const isValidLocationDetails = validateSiteDetails({ name, locationType, cities, zones, region });
 
     if (isValidLocationDetails) {
       let customerIds = customerGroups.map((data) => data.id);
@@ -150,7 +150,7 @@ function AddLocation(props) {
         customerIds,
         cities: cities.map(el => el?.id),
         zones: zones.map(el => el?.id),
-        region: region.map(el => el?.id)[0],
+        region: region.map(el => el?.id),
 
       });
       dispatch(
