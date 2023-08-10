@@ -174,7 +174,7 @@ const Logic = ({
             value={parentSelected.includes("Fastest")}
           />
         )}
-        <ManagedRoute
+        {/* <ManagedRoute
           setEnableTab={setEnableTab}
           setParentSelected={setParentSelected}
           parentSelected={parentSelected}
@@ -273,7 +273,7 @@ const Logic = ({
                 </Box>
               ))}
           </Box>
-        </CollapseList>
+        </CollapseList> */}
       </Box>
       {!enableTab && parentSelected.length !== 0 ? (
         <Box

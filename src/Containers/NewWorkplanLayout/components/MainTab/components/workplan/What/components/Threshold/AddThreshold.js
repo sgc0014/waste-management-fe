@@ -121,6 +121,7 @@ const ThresholdAdd = ({
     thresholdLoading,
     ruleList,
     selectedRuleList,
+    thresholdList,
     target,
   } = useSelector((state) => state.workplanReducer);
   const {
@@ -197,11 +198,18 @@ const ThresholdAdd = ({
     }
 
     if (!!name.length) {
+      // dispatch(
+      //   saveWorkplanThresholdSave(() => {
+      //     setMode("list");
+      //   })
+
+      // );
       dispatch(
-        saveWorkplanThresholdSave(() => {
-          setMode("list");
+        setWorkplanAllFilter({
+          thresholdList: [ ...thresholdList, threshold ],
         })
       );
+      setMode("list");
     } else {
       toast.error("Please provide threshold name.");
     }
