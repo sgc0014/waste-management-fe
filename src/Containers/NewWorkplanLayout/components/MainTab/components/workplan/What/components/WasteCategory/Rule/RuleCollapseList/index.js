@@ -118,12 +118,12 @@ const CollapseList = ({
               </Typography3>
             </Button>
             <Typography1 sx={{ fontWeight: 400 }} color={"grey1.main"}>
-              ({selectedData.length}){translate("Selected")}
+              ({selectedData?.length}){translate("Selected")}
             </Typography1>
             {handleSelectAll && (
               <Button onClick={() => handleSelectAll()}>
                 <Typography1 sx={{ fontWeight: 400 }} color={"grey1.main"}>
-                  {selectedData.length === data.length
+                  {selectedData?.length === data.length
                     ? translate("DeSelect All")
                     : translate("Select All")}
                 </Typography1>
@@ -158,15 +158,16 @@ const CollapseList = ({
             flexDirection={"column"}
             overflow={"auto"}
             key={filtered.length}
-            maxHeight={"270px"}
+            maxHeight={"228px"}
+            marginBottom={"1rem"}
             pr={"15px"}
           >
             {console.log("filtered===>", filtered, selectedData)}
             {filtered.map((vechile) => {
               const selected =
-                selectedData.includes(vechile?.value) ||
-                selectedData.includes(vechile?.name) ||
-                selectedData.includes(vechile);
+                selectedData?.includes(vechile?.value) ||
+                selectedData?.includes(vechile?.name) ||
+                selectedData?.includes(vechile);
               {
                 console.log("selected===>", selected, vechile, selectedData);
               }
@@ -297,13 +298,13 @@ const CollapseList = ({
                   sx={{ fontWeight: 400 }}
                   color={parentSelected ? "success.main" : "grey1.main"}
                 >
-                  {selectedData.length > 0
+                  {selectedData?.length > 0
                     ? `(${
                         showSelected
                           ? selectedData &&
                             showSelected &&
                             findSelectedName(selectedData)
-                          : selectedData.length
+                          : selectedData?.length
                       })`
                     : ""}
                 </Typography1>

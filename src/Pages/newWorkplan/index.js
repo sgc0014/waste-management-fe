@@ -696,7 +696,7 @@ function Dashboard() {
                               handleEdit("what");
                               dispatch(
                                 setWorkplanAllFilter({
-                                  thresholdTab: 0,
+                                  thresholdTab: 1,
                                 })
                               );
                             }}
@@ -835,7 +835,7 @@ function Dashboard() {
                               handleEdit("what");
                               dispatch(
                                 setWorkplanAllFilter({
-                                  thresholdTab: 1,
+                                  thresholdTab: 3,
                                 })
                               );
                             }}

@@ -1944,9 +1944,7 @@ export const saveWorkplanThresholdSave = (cb) => async (dispatch, getState) => {
         since_last_pickup_repeat_type,
         since_last_pickup_repeat,
         rules:
-          selectedRuleList && !!selectedRuleList.length
-            ? selectedRuleList.map((el) => el?.id)
-            : [],
+          selectedRuleList && !!selectedRuleList.length ? selectedRuleList : [],
       });
       dispatch(saveWorkplanThresholdSuccess(data));
       if (cb) {
@@ -1964,9 +1962,7 @@ export const saveWorkplanThresholdSave = (cb) => async (dispatch, getState) => {
         since_last_pickup_repeat_type,
         since_last_pickup_repeat,
         rules:
-          selectedRuleList && !!selectedRuleList.length
-            ? selectedRuleList.map((el) => el?.id)
-            : [],
+          selectedRuleList && !!selectedRuleList.length ? selectedRuleList : [],
       });
       dispatch(saveWorkplanThresholdSuccess(data));
       if (cb) {
@@ -2043,6 +2039,7 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
         name,
         fleet_vehicles,
         containers_groups,
+        container_site,
         type,
       },
     } = getState().workplanReducer;
@@ -2055,8 +2052,10 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
         containers: containers && !!containers.length ? containers : [], // container_id
         containers_groups:
           containers_groups && !!containers_groups.length
-            ? containers_groups
+            ? containers_groups?.map((el) => el?.value)
             : [], // id
+        container_site:
+          container_site && !!container_site.length ? container_site : [], // container site id
       });
       dispatch(saveWorkplanRuleSuccess(data));
     } else {
@@ -2067,8 +2066,10 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
         containers: containers && !!containers.length ? containers : [], // container_id
         containers_groups:
           containers_groups && !!containers_groups.length
-            ? containers_groups
+            ? containers_groups?.map((el) => el?.value)
             : [], // id
+        container_site:
+          container_site && !!container_site.length ? container_site : [], // container site id
       });
       dispatch(saveWorkplanRuleSuccess(data));
     }

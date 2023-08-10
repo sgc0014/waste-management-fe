@@ -19,8 +19,7 @@ const Typography3 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
   fontSize: "16px",
-  fontWeight: 500,
-  lineHeight: "18.72px",
+  fontWeight: 500,  lineHeight: "18.72px",
   color: active ? theme.palette.success.main : "black",
 }));
 const SourceComponent = ({ handleReset, enableTab, setEnableTab }) => {

@@ -30,7 +30,7 @@ import errorSvg from "../../../../../../../../../assets/images/error.svg";
 import CustomSlider from "./CustomSlider";
 import Rule from "./Rule";
 import { translate } from "@/helpers/common";
-import { BackButton, ContainedButton } from "@/Components/Buttons";
+import { BackButton, ContainedButton, FillButton } from "@/Components/Buttons";
 import { useDispatch, useSelector } from "react-redux";
 import {
   saveWorkplanRuleSave,
@@ -119,6 +119,7 @@ const ThresholdAdd = ({
     newRule,
     ruleLoading,
     thresholdLoading,
+    ruleList,
     selectedRuleList,
     target,
   } = useSelector((state) => state.workplanReducer);
@@ -224,16 +225,62 @@ const ThresholdAdd = ({
 
   const handleClick = (event) => {
     event.stopPropagation();
+    console.log("parent clck ");
 
     setAnchorEl(event.currentTarget);
-    setOpen((previousOpen) => !previousOpen);
+    setOpen(true);
   };
+
+  const [checkedRuleList, setCheckedRuleList] = useState([]);
 
   const canBeOpen = open && Boolean(anchorEl);
   const id = canBeOpen ? "transition-popper" : undefined;
   const handleClose = () => {
+    console.log("handleClose");
     setOpen(false);
   };
+
+  const handleAddRule = (data) => {
+    dispatch(
+      setWorkplanAllFilter({
+        selectedRuleList: [...selectedRuleList, data?.id],
+      })
+    );
+  };
+  const handleRemoveRule = (data) => {
+    dispatch(
+      setWorkplanAllFilter({
+        selectedRuleList: selectedRuleList?.filter((el) => el !== data?.id),
+      })
+    );
+  };
+
+  const handleSelect = (e) => {
+    console.log("checklist", e.target.value, checkedRuleList, selectedRuleList);
+    if (e.target.checked) {
+      setCheckedRuleList([...checkedRuleList, Number(e.target.value)]);
+    } else {
+      setCheckedRuleList(
+        checkedRuleList.filter((el) => el !== Number(e.target.value))
+      );
+    }
+  };
+  React.useEffect(() => {
+    setCheckedRuleList(selectedRuleList);
+  }, []);
+
+  React.useEffect(() => {
+    dispatch(
+      setWorkplanAllFilter({
+        threshold: {
+          ...threshold,
+          rules: ruleList?.filter((el) => selectedRuleList?.includes(el?.id)),
+        },
+      })
+    );
+  }, [selectedRuleList]);
+
+  console.log("checkrulelist", checkedRuleList);
 
   return (
     <Box>
@@ -491,26 +538,20 @@ const ThresholdAdd = ({
 
         <Divider />
         <Box mt={"21px"}>
-          <SingleWasteCategory
-            edit={false}
-            key={threshold?.id}
-            threshold={threshold}
-            handleSelectThreshold={() => {}}
-            selectedThresholdList={[]}
-            handleDeleteThreshold={() => {}}
-            handleAddThresholdToWorkplan={() => {}}
-            handleRemoveThresholdToWorkplan={() => {}}
-          />
-          <SingleWasteCategory
-            edit={false}
-            key={threshold?.id}
-            threshold={threshold}
-            handleSelectThreshold={() => {}}
-            selectedThresholdList={[]}
-            handleDeleteThreshold={() => {}}
-            handleAddThresholdToWorkplan={() => {}}
-            handleRemoveThresholdToWorkplan={() => {}}
-          />
+          {ruleList
+            ?.filter((el) => selectedRuleList?.includes(el?.id))
+            ?.map((rule) => (
+              <SingleWasteCategory
+                edit={true}
+                key={rule?.id}
+                rule={rule}
+                setMode={setMode}
+                handleSelectThreshold={() => {}}
+                selectedRuleList={selectedRuleList}
+                handleAddRule={handleAddRule}
+                handleRemoveRule={handleRemoveRule}
+              />
+            ))}
         </Box>
         <Box
           m={"10px 0"}
@@ -526,68 +567,89 @@ const ThresholdAdd = ({
             + Add Waste Category
           </Typography>
           {/* Popper */}
+        </Box>
+      </Box>
 
-          <ClickAwayListener onClickAway={handleClose}>
-            <Popper
-              id={id}
-              open={open}
-              anchorEl={anchorEl}
-              transition
-              placement="bottom"
-              style={{
-                zIndex: "1800",
-                marginLeft: "1rem",
-              }}
-            >
-              {({ TransitionProps }) => (
-                <Fade {...TransitionProps} timeout={350}>
-                  <Box
-                    sx={{
-                      p: 3,
-                      bgcolor: "background.paper",
-                      boxShadow: "0px 0px 20px 10px rgba(0, 0, 0, 0.05)",
-                      borderRadius: "10px",
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems: "flex-start",
-                      gap: "1.3rem",
-                      height: "230px",
-                      // width: "300px",
-                      overflowY: "auto",
+      <ClickAwayListener onClickAway={handleClose}>
+        <Popper
+          id={id}
+          open={open}
+          anchorEl={anchorEl}
+          onClosed={handleClose}
+          // disableScrollLock={true}
+          transition
+          placement="bottom"
+          style={{
+            zIndex: "1800",
+            marginLeft: "1rem",
+          }}
+          anchorOrigin={{
+            vertical: "bottom",
+            horizontal: "right",
+          }}
+        >
+          {({ TransitionProps }) => (
+            <Fade {...TransitionProps} timeout={350}>
+              <Box
+                sx={{
+                  p: 3,
+                  bgcolor: "background.paper",
+                  boxShadow: "0px 0px 20px 10px rgba(0, 0, 0, 0.05)",
+                  borderRadius: "10px",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "flex-start",
+                  gap: "1.3rem",
+                  maxHeight: "400px",
+                  // width: "300px",
+                  overflowY: "auto",
 
-                      "&::-webkit-scrollbar": {
-                        width: "4px",
-                        height: "54px",
-                      },
-                      "&::-webkit-scrollbar-thumb": {
-                        background: "#B5B5C3",
-                        borderRadius: "5px",
-                      },
+                  "&::-webkit-scrollbar": {
+                    width: "4px",
+                    height: "54px",
+                  },
+                  "&::-webkit-scrollbar-thumb": {
+                    background: "#B5B5C3",
+                    borderRadius: "5px",
+                  },
+                }}
+              >
+                <Box display={"flex"} flexDirection={"column"}>
+                  {ruleList?.map((el) => (
+                    <FormControlLabel
+                      sx={{
+                        flexDirection: "row-reverse",
+                        marginRight: 0,
+                        marginLeft: "0",
+                        justifyContent: "space-between",
+                      }}
+                      control={
+                        <StyledCheckbox
+                          isActive={true}
+                          checked={
+                            checkedRuleList?.includes(el?.id) ? true : false
+                          }
+                          onClick={handleSelect}
+                          value={el?.id}
+                        />
+                      }
+                      label={<CheckboxLabel>{el?.name}</CheckboxLabel>}
+                    />
+                  ))}
+
+                  <FillButton
+                    onClick={() => {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          selectedRuleList: [...checkedRuleList],
+                        })
+                      );
+                      setOpen(false);
                     }}
                   >
-                    <Box display={"flex"} flexDirection={"column"}>
-                      {[1, 3, 4, 5]?.map((el) => (
-                        <FormControlLabel
-                          sx={{
-                            flexDirection: "row-reverse",
-                            marginRight: 0,
-                            marginLeft: "0",
-                            justifyContent: "space-between",
-                          }}
-                          control={
-                            <StyledCheckbox
-                              isActive={true}
-                              checked={true}
-                              onClick={() => {}}
-                              value={"Waste Category"}
-                            />
-                          }
-                          label={
-                            <CheckboxLabel>{"Waste Category"}</CheckboxLabel>
-                          }
-                        />
-                      ))}
-                      {/* <Box
+                    Apply
+                  </FillButton>
+                  {/* <Box
                       display={"flex"}
                       gap={"10px"}
                       alignItems={"center"}
@@ -602,13 +664,40 @@ const ThresholdAdd = ({
                         </Typography5>
                       </Button>
                     </Box> */}
-                    </Box>
-                  </Box>
-                </Fade>
-              )}
-            </Popper>
-          </ClickAwayListener>
-        </Box>
+                </Box>
+              </Box>
+            </Fade>
+          )}
+        </Popper>
+      </ClickAwayListener>
+
+      <Box
+        display={"flex"}
+        alignItems={"center"}
+        justifyContent={"space-between"}
+        margin={"1rem 0"}
+        position={"absolute"}
+        bottom={"2rem"}
+        width={"94%"}
+      >
+        <BackButton
+          onClick={() => {
+            console.log("modeRule", modeRule, "enableTab", enableTab);
+
+            setMode("list");
+          }}
+        />
+
+        <ContainedButton
+          disabled={ruleLoading}
+          showIcon={false}
+          bgColor="#A1A5B7"
+          onClick={() => {
+            handleSaveThreshold();
+          }}
+        >
+          Save Rule
+        </ContainedButton>
       </Box>
       {/* <Box
         display={"flex"}
