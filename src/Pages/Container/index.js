@@ -73,6 +73,8 @@ import {
 } from "@mui/material";
 import { FilterAlt } from "@mui/icons-material";
 import { StyledCheckbox } from "@/Components/StyledCheckbox.js";
+import { getAllRegionWithLimitedData } from "@/Redux/Action/regionAction.js";
+import { getAllSitesWithLimitedData } from "@/Redux/Action/siteAction.js";
 
 const Typography5 = styled(Typography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -132,6 +134,7 @@ const ContainerList = () => {
   const { Zones } = useSelector((state) => state.zoneReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
   const { Locations } = useSelector((state) => state.locationReducer);
+  const { AuthData: { user_id } } = useSelector((state) => state.authReducer);
   const debouncedSearch = useDebounce(searchString, 600);
   const { AllCustomer } = useSelector((state) => state.userReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
@@ -243,7 +246,7 @@ const ContainerList = () => {
             toast.error("Something went wrong. Please try again!!");
           });
       allContainerSiteIds.length === 0 &&
-        getContainerSiteIds()
+        getContainerSiteIds(user_id)
           .then((response) => {
             dispatch({
               type: ALL_CONTAINER_SITE_IDS,
@@ -267,6 +270,8 @@ const ContainerList = () => {
       Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
       Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
       Locations.length === 0 && dispatch(getAllLocationWithLimitedData());
+      dispatch(getAllRegionWithLimitedData());
+      dispatch(getAllSitesWithLimitedData());
       allWasteFractions?.length === 0 &&
         getAllWasteFractions()
           .then((response) => {
@@ -1059,7 +1064,7 @@ const ContainerList = () => {
                                     ""
                                   )}
                                   {item?.disable_action === false &&
-                                  CheckIsItAccessible("change", "container") ? (
+                                    CheckIsItAccessible("change", "container") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() =>
@@ -1072,7 +1077,7 @@ const ContainerList = () => {
                                     ""
                                   )}
                                   {item?.disable_action === false &&
-                                  CheckIsItAccessible("delete", "container") ? (
+                                    CheckIsItAccessible("delete", "container") ? (
                                     <Dropdown.Item
                                       href="#"
                                       onClick={() => {
@@ -1121,7 +1126,7 @@ const ContainerList = () => {
               {/* Edit Container start */}
               {editContainerDialogShow && (
                 <EditContainerDialog
-                  form={singleContainer}
+                singleContainer={singleContainer}
                   onHide={() => setEditContainerDialogShow(false)}
                 />
               )}

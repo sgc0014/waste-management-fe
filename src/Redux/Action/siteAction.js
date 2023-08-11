@@ -248,11 +248,15 @@ export const fetchSiteDefaultStart = () => {
     type: FETCH_SITE_DEFAULT_START,
   };
 };
-export const fetchSiteDefault = () => async (dispatch) => {
+export const fetchSiteDefault = () => async (dispatch, getState) => {
   dispatch(fetchSiteDefaultStart());
   dispatch(getSiteList());
+  const authState = getState().authReducer;
+
   try {
-    const allSiteResponse = await axios3.get(`container/allSiteId/`);
+    const userDetails = authState?.AuthData?.userDetails;
+
+    const allSiteResponse = await axios3.get(`site_area/allSitesByUser/${authState?.AuthData?.user_id}`);
 
     let siteIdOptions = [];
 
