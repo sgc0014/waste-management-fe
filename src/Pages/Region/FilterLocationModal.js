@@ -31,7 +31,7 @@ export default function FilterLocationModel(props) {
               onChange={(e) => props?.setLocationTypeFilter(e.target.value)}
             >
               <option value="">{translate("Select_Type")}</option>
-              {props?.allLocationType?.results?.map((data, index) => {
+              {props?.allLocationType && props?.allLocationType?.results?.map((data, index) => {
                 return (
                   <option key={index} value={data.id}>
                     {data.name}
@@ -40,21 +40,7 @@ export default function FilterLocationModel(props) {
               })}
             </Form.Select>
           </Col>
-          <Col lg={12}>
-            <Form.Label>{translate("Created_By")}</Form.Label>
-            <Form.Select
-              aria-label="Default select example"
-              defaultValue={props?.CreatedByFilter}
-              onChange={(e) => props?.setCreatedByFilter(e.target.value)}
-            >
-              <option value="">{translate("Select_Created_By")}</option>
-              {props?.createdByLocationList?.map((data, key) => (
-                <option key={key} value={data?.id}>
-                  {data?.created_by}
-                </option>
-              ))}
-            </Form.Select>
-          </Col>
+
         </Row>
       </div>
       <div className="filter-footer modal-footer">
