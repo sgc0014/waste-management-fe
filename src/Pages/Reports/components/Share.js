@@ -372,6 +372,7 @@ export default function Share({
                 : "/api/container/container_summary_status_report/download",
           {
             ...finalQuery,
+            all_event: allEvents && allowAll
           }
         )
         .then((res) => {
