@@ -141,13 +141,13 @@ function DetailedReport({
     },
 
     {
-      id: 'CREATED_AT_DATE',
+      id: 'FIRST_TRANSMISSION_CREATED_AT',
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('LAST_UPDATE'),
+      label: translate('First daily Update'),
       visible: true,
-      sortKey: 'CREATED_AT_DATE'
+      sortKey: 'FIRST_TRANSMISSION_CREATED_AT'
 
 
     },
