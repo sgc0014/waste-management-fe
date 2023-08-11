@@ -24,6 +24,10 @@ function Filter({
   setSelectedCity,
   stateSelectedZone,
   setSelectedZone,
+  stateSelectedSite,
+  setSelectedSite,
+  stateSelectedRegion,
+  setSelectedRegion,
   stateSelectedVechile,
   setSelectedVechile,
   stateSelectedMeasure,
@@ -71,6 +75,14 @@ function Filter({
   useEffect(() => {
     setSelectedZone(selectedZone);
   }, [selectedZone]);
+
+  useEffect(() => {
+    setSelectedRegion(stateSelectedRegion);
+  }, [stateSelectedRegion]);
+
+  useEffect(() => {
+    setSelectedSite(stateSelectedSite);
+  }, [stateSelectedSite]);
 
   useEffect(() => {
     setSelectedVechile(selectedVechile);
@@ -164,6 +176,10 @@ function Filter({
               handleReset={handleReset}
               selectedCity={stateSelectedCity}
               setSelectedCity={setSelectedCity}
+              stateSelectedSite={stateSelectedSite}
+              setSelectedSite={setSelectedSite}
+              stateSelectedRegion={stateSelectedRegion}
+              setSelectedRegion={setSelectedRegion}
               selectedZone={stateSelectedZone}
               setSelectedZone={setSelectedZone}
               selectedVechile={stateSelectedVechile}
@@ -175,6 +191,7 @@ function Filter({
               favoriteMode={favoriteMode}
               setFavoriteMode={setFavoriteMode}
               enableEdit={enableEdit}
+              handleFilter={handleFilter}
               visited={visited}
             />
             <Divider className={styles.divider} />
