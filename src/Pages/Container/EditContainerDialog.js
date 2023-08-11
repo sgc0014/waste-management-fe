@@ -45,9 +45,9 @@ export const EditContainerDialog = (props) => {
     region: props?.singleContainer?.region ?? null,
     site: props?.singleContainer?.site ?? null,
     location: props?.singleContainer?.location ?? null,
-    waste_fraction: props?.singleContainer?.waste_fraction ?? null,
+    // waste_fraction: props?.singleContainer?.waste_fraction ?? null,
     address: props?.singleContainer?.address ?? "",
-    collection_day: props?.singleContainer?.collection_day ?? [],
+    // collection_day: props?.singleContainer?.collection_day ?? [],
     latitude: props?.singleContainer?.latitude ?? "",
     longitude: props?.singleContainer?.longitude ?? "",
     currency: props?.singleContainer?.currency ?? "",
@@ -288,14 +288,14 @@ export const EditContainerDialog = (props) => {
       formData["region"] = region && !!region?.length ? [region[0]?.id] : []
       formData["site"] = site && !!site?.length ? [site[0]?.id] : []
       formData["location"] = locations.length ? locations[0] : null;
-      formData["waste_fraction"] = wasteFractions.length
-        ? wasteFractions[0]
-        : null;
-      formData["operational_status"] = operationalStatus.length
-        ? operationalStatus[0]
-        : null;
-      formData["work_plan"] = workPlan.length ? workPlan[0] : null;
-      formData["collection_day"] = dayName;
+      // formData["waste_fraction"] = wasteFractions.length
+      //   ? wasteFractions[0]
+      //   : null;
+      // formData["operational_status"] = operationalStatus.length
+      //   ? operationalStatus[0]
+      //   : null;
+      // formData["work_plan"] = workPlan.length ? workPlan[0] : null;
+      // formData["collection_day"] = dayName;
       formData["customer"] = customerGroups;
       formData["vehicles"] = vehicles;
       formData["container_type"] = form?.container_type?.id ?? null;
@@ -314,10 +314,10 @@ export const EditContainerDialog = (props) => {
       form["region"] = region && !!region?.length ? [region[0]?.id] : []
       form["site"] = site && !!site?.length ? [site[0]?.id] : []
       form["location"] = form?.location?.id ?? null;
-      form["waste_fraction"] = form?.waste_fraction?.id ?? null;
-      form["operational_status"] = form?.operational_status?.id ?? null;
-      form["work_plan"] = form?.work_plan?.id ?? null;
-      form["collection_day"] = form?.collection_day;
+      // form["waste_fraction"] = form?.waste_fraction?.id ?? null;
+      // form["operational_status"] = form?.operational_status?.id ?? null;
+      // form["work_plan"] = form?.work_plan?.id ?? null;
+      // form["collection_day"] = form?.collection_day;
       console.log("after>>>", form);
 
       dispatch({
