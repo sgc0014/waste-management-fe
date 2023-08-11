@@ -7,94 +7,302 @@ import dustbinRoundedSvg from "../../../../../../../../../../assets/images/dusbi
 import closedSvg from "../../../../../../../../../../assets/images/closeRed.svg";
 import tickRoundedSvg from "../../../../../../../../../../assets/images/tickRed.svg";
 import { KeyboardArrowLeft, KeyboardArrowRight } from "@mui/icons-material";
+import { translate } from "@/helpers/common";
 import { useDispatch, useSelector } from "react-redux";
+import AddIcon from "@mui/icons-material/Add";
+import RemoveIcon from "@mui/icons-material/Remove";
 import {
   deleteWorkplanRuleDelete,
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
+import CollapseList from "./RuleCollapseList";
+import { BiChevronsDown } from "react-icons/bi";
+import { OuterCollapseList } from "./OuterCollapseList";
 
 function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
   const dispatch = useDispatch();
+  const [currentTab, setCurrentTab] = useState("");
   const ruleRef = useRef(null);
-  const { newRule, ruleList, selectedRuleList } = useSelector(
-    (state) => state.workplanReducer
+  const {
+    newRule,
+    ruleList,
+    selectedRuleList,
+    vehicleListing,
+    containerGroupOptions,
+    containergroupResponse,
+  } = useSelector((state) => state.workplanReducer);
+
+  const { containers, containerSiteOptions } = useSelector(
+    (state) => state.filterReducer
   );
 
+  const {
+    containers: newRuleContainers,
+    fleet_vehicles,
+    containers_groups,
+    container_site,
+  } = newRule;
   console.log("rrrr", ruleList);
-  const handleAddRule = () => {
-    dispatch(
-      setWorkplanAllFilter({
-        newRule: {
-          type: "new",
-          containers: [],
-          name: "Rule " + new Date().getTime().toString(),
-          fleet_vehicles: [],
-          containers_groups: [],
-        },
-      })
-    );
-    setMode("add");
-  };
 
-  const handleViewRule = (rule) => {
-    dispatch(
-      setWorkplanAllFilter({
-        newRule: {
-          ...rule,
-        },
-      })
-    );
-  };
-
-  const handleSelectDeselectRule = (rule) => {
-    console.log("rule9", rule);
-
-    if (selectedRuleList.find((el) => el?.id === rule?.id)) {
+  const handleAddVechile = (vechile, type) => {
+    console.log("ttype", type, vechile);
+    if (type === "container") {
       dispatch(
         setWorkplanAllFilter({
-          selectedRuleList: selectedRuleList.filter(
-            (el) => el?.id !== rule?.id
-          ),
+          newRule: {
+            ...newRule,
+            containers: [...newRuleContainers, vechile],
+            // fleet_vehicles: [],
+          },
+        })
+      );
+    } else if (type === "containerGroup") {
+      // let finalGroupId = [...containers_groups, vechile?.value];
+
+      // const selectedContainerGroup = containergroupResponse.filter((el) =>
+      //   finalGroupId.includes(el?.id)
+      // );
+
+      // let selectedContainers = [];
+
+      // selectedContainerGroup.forEach((data) => {
+      //   const groupContainers = data?.containers ?? [];
+
+      //   selectedContainers = [...selectedContainers, ...groupContainers];
+      // });
+
+      dispatch(
+        setWorkplanAllFilter({
+          newRule: {
+            ...newRule,
+            containers_groups: [...containers_groups, vechile],
+            // containers_groups: finalGroupId,
+            // containers: selectedContainers.map(
+            //   data => data?.container_id
+            // ),
+          },
+        })
+      );
+    } else if (type === "containerSite") {
+      dispatch(
+        setWorkplanAllFilter({
+          newRule: {
+            ...newRule,
+            container_site: [...container_site, vechile],
+          },
         })
       );
     } else {
       dispatch(
         setWorkplanAllFilter({
-          selectedRuleList: [...selectedRuleList, rule],
+          newRule: {
+            ...newRule,
+            fleet_vehicles: [...fleet_vehicles, vechile],
+            // containers: [],
+          },
         })
       );
     }
   };
+  const handleRemoveVechile = (vechile, type) => {
+    if (type === "container") {
+      dispatch(
+        setWorkplanAllFilter({
+          newRule: {
+            ...newRule,
+            containers: newRuleContainers?.filter((el) => el !== vechile),
+            // fleet_vehicles: [],
+          },
+        })
+      );
+    } else if (type === "containerGroup") {
+      // let finalGroupId = containerGroup.filter((el) => el !== vechile?.value);
 
-  const handleDeleteRule = (rule) => {
-    console.log("delete rule", rule);
-    dispatch(deleteWorkplanRuleDelete(rule));
-  };
-  const handleScrollLeft = () => {
-    if (ruleRef.current) {
-      ruleRef.current.scrollLeft -= 900;
+      // const selectedContainerGroup = containergroupResponse.filter((el) =>
+      //   finalGroupId.includes(el?.id)
+      // );
+
+      // let selectedContainers = [];
+
+      // selectedContainerGroup.forEach((data) => {
+      //   selectedContainers = [...selectedContainers, ...data?.containers];
+      // });
+
+      dispatch(
+        setWorkplanAllFilter({
+          newRule: {
+            ...newRule,
+            containers_groups: containers_groups?.filter(
+              (el) => el?.value !== vechile?.value
+            ),
+
+            // containers_groups: finalGroupId,
+            // containers: selectedContainers.map(
+            //   data => data?.container_id
+            // ),
+          },
+        })
+      );
+    } else if (type === "containerSite") {
+      dispatch(
+        setWorkplanAllFilter({
+          ...newRule,
+          container_site: container_site?.filter((el) => el !== vechile),
+        })
+      );
+    } else {
+      dispatch(
+        setWorkplanAllFilter({
+          newRule: {
+            ...newRule,
+            fleet_vehicles: fleet_vehicles?.filter((el) => el !== vechile),
+            // containers: [],
+          },
+        })
+      );
     }
   };
-
-  const handleScrollRight = () => {
-    if (ruleRef.current) {
-      ruleRef.current.scrollLeft += 900;
-    }
+  const handleSetTab = (value) => {
+    setEnableTab(value);
   };
+  const handleSelectAll = (type) => {};
 
-  const newMode = newRule && newRule?.type === "new";
   return (
     <div>
-      <Box>
-        <Source
-          handleReset={handleReset}
-          enableTab={enableTab}
-          setEnableTab={setEnableTab}
-        />
+      <Box className={"test"} height={"300px"}>
+        <Box></Box>
+
+        <OuterCollapseList
+          thisTab={"sensor-container"}
+          title={"Sensor Based Containers"}
+          currentTab={currentTab}
+          setCurrentTab={setCurrentTab}
+        >
+          <CollapseList
+            selectedData={newRuleContainers}
+            handleAddData={(el) => {
+              handleAddVechile(el, "container");
+            }}
+            handleRemoveData={(el) => {
+              handleRemoveVechile(el, "container");
+            }}
+            enableTab={enableTab}
+            handleReset={handleReset}
+            title={"Containers"}
+            handleSetTab={handleSetTab}
+            data={containers}
+            handleAddParentData={() => {
+              handleSetTab("containers");
+            }}
+            parentSelected={newRuleContainers?.length !== 0}
+            activeTab={"containers"}
+            handleSelectAll={() => handleSelectAll("container")}
+          />
+          <CollapseList
+            selectedData={containers_groups}
+            handleAddData={(label, data) =>
+              handleAddVechile(data, "containerGroup")
+            }
+            handleRemoveData={(label, data) =>
+              handleRemoveVechile(data, "containerGroup")
+            }
+            enableTab={enableTab}
+            handleReset={handleReset}
+            title={translate("Containers Group")}
+            handleSetTab={handleSetTab}
+            data={containerGroupOptions}
+            handleAddParentData={() => {
+              handleSetTab("containerGroup");
+            }}
+            parentSelected={containers_groups?.length !== 0}
+            activeTab={"containerGroup"}
+          />
+          <CollapseList
+            selectedData={containers_groups}
+            handleAddData={(label, data) =>
+              handleAddVechile(data, "containerRegion")
+            }
+            handleRemoveData={(label, data) =>
+              handleRemoveVechile(data, "containerRegion")
+            }
+            enableTab={enableTab}
+            handleReset={handleReset}
+            title={"Container Region"}
+            handleSetTab={handleSetTab}
+            data={containerGroupOptions}
+            handleAddParentData={() => {
+              handleSetTab("containerRegion");
+            }}
+            parentSelected={containers_groups?.length !== 0}
+            activeTab={"containerRegion"}
+          />
+          <CollapseList
+            selectedData={container_site}
+            handleAddData={(label, data) =>
+              handleAddVechile(data, "containerSite")
+            }
+            handleRemoveData={(label, data) =>
+              handleRemoveVechile(data, "containerSite")
+            }
+            enableTab={enableTab}
+            handleReset={handleReset}
+            title={"Container Site"}
+            handleSetTab={handleSetTab}
+            data={containerSiteOptions}
+            handleAddParentData={() => {
+              handleSetTab("containerSite");
+            }}
+            parentSelected={container_site?.length !== 0}
+            activeTab={"containerSite"}
+          />
+        </OuterCollapseList>
+        <OuterCollapseList
+          thisTab={"regular-bins"}
+          title={"Regular Bins"}
+          currentTab={currentTab}
+          setCurrentTab={setCurrentTab}
+        >
+          <CollapseList
+            selectedData={fleet_vehicles}
+            handleAddData={(el) => handleAddVechile(el, "truck")}
+            handleRemoveData={(el) => handleRemoveVechile(el, "truck")}
+            enableTab={enableTab}
+            handleReset={handleReset}
+            title={"Vehicle List"}
+            handleSetTab={handleSetTab}
+            data={vehicleListing?.map((el) => el?.id)}
+            handleAddParentData={() => {
+              handleSetTab("truck");
+            }}
+            parentSelected={fleet_vehicles?.length !== 0}
+            activeTab={"truck"}
+          />
+        </OuterCollapseList>
+        <OuterCollapseList
+          thisTab={"large-containers"}
+          title={"Large Containers"}
+          currentTab={currentTab}
+          setCurrentTab={setCurrentTab}
+        >
+          <CollapseList
+            selectedData={fleet_vehicles}
+            handleAddData={(el) => handleAddVechile(el, "truck")}
+            handleRemoveData={(el) => handleRemoveVechile(el, "truck")}
+            enableTab={enableTab}
+            handleReset={handleReset}
+            title={"Vehicle List"}
+            handleSetTab={handleSetTab}
+            data={vehicleListing?.map((el) => el?.id)}
+            handleAddParentData={() => {
+              handleSetTab("truck");
+            }}
+            parentSelected={fleet_vehicles?.length !== 0}
+            activeTab={"truck"}
+          />
+        </OuterCollapseList>
       </Box>
     </div>
   );
 }
-
 
 export default Rule;

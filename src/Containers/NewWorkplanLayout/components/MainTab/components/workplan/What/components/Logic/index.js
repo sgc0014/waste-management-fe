@@ -36,6 +36,14 @@ import pencilSvg from "../../../../../../../../../assets/images/pencil-outline.s
 import deleteSvg from "../../../../../../../../../assets/images/delete-outline.svg";
 import eyeOutlineSvg from "../../../../../../../../../assets/images/eye-outline.svg";
 import locationSvg from "../../../../../../../../../assets/images/location-outline.svg";
+
+import chevRightSvg from "../../../../../../../../../assets/images/chevRight.svg";
+import mapMarkersSvg from "../../../../../../../../../assets/images/mapMarker.svg";
+import intermediateSvg from "../../../../../../../../../assets/images/intermediate.svg";
+import endPointSvg from "../../../../../../../../../assets/images/endPoint.svg";
+import homeSvg from "../../../../../../../../../assets/images/home.svg";
+import dragIndicatorSvg from "../../../../../../../../../assets/images/dragIndicator.svg";
+
 import { BackButton, ContainedButton } from "@/Components/Buttons";
 import { useDispatch, useSelector } from "react-redux";
 import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
@@ -166,7 +174,7 @@ const Logic = ({
             value={parentSelected.includes("Fastest")}
           />
         )}
-        <ManagedRoute
+        {/* <ManagedRoute
           setEnableTab={setEnableTab}
           setParentSelected={setParentSelected}
           parentSelected={parentSelected}
@@ -265,7 +273,7 @@ const Logic = ({
                 </Box>
               ))}
           </Box>
-        </CollapseList>
+        </CollapseList> */}
       </Box>
       {!enableTab && parentSelected.length !== 0 ? (
         <Box
@@ -754,15 +762,12 @@ export const ManagedRoute = ({
         {addRoute === "add" ? (
           addRouteStatus === "choose" ? (
             <Box style={{ height: "100%" }}>
-              <Grid
-                container
+              <Box
                 sx={{
                   margin: "1rem 0",
-                  alignItems: "flex-end",
-                  justifyContent: "space-between",
                 }}
               >
-                <Grid item xs={5}>
+                <Box sx={{ width: "100%" }}>
                   <Typography
                     sx={{
                       color: "#7E8299",
@@ -770,172 +775,314 @@ export const ManagedRoute = ({
                       fontWeight: 400,
                       lineHeight: "23.4px",
                       margin: "1rem 0",
+                      textAlign: "center",
                     }}
                   >
                     Drag n Drop the address you want to move to the Route List
                     on the right.
                   </Typography>
-                  <Typography
-                    sx={{
-                      color: "#7239EA",
-                      textDecoration: "underline",
-                      fontSize: "13px",
-                      lineHeight: "18px",
-                      width: "max-content",
-                      margin: "1rem 0 5px 0",
-                      whiteSpace: "nowWrap",
-                      cursor: "pointer",
-                    }}
-                    onClick={() => setAddRouteStatus("create")}
-                  >
-                    {"+ Add New"}
-                  </Typography>
-                  <Box
-                    sx={{
-                      border: "1px solid #E1E3EA",
-                      borderRadius: "6px",
-                      height: "178px",
-                      width: "200px",
-                      overflow: "auto",
-                      padding: "12px",
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: "10px",
-                      alignItems: "flex-start",
-                      "&::-webkit-scrollbar": {
-                        width: "4px",
-                        height: "10px",
-                      },
-                      "&::-webkit-scrollbar-thumb": {
-                        background: "#B5B5C3",
-                        borderRadius: "5px",
-                      },
-                    }}
-                  >
+                </Box>
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    justifyContent: "space-between",
+                    gap: "1rem",
+                  }}
+                >
+                  <Box sx={{}}>
+                    <Typography
+                      sx={{
+                        color: "#7239EA",
+                        textDecoration: "underline",
+                        fontSize: "13px",
+                        lineHeight: "18px",
+
+                        margin: "1rem 0 5px 0",
+                        whiteSpace: "nowWrap",
+                        cursor: "pointer",
+                      }}
+                      onClick={() => setAddRouteStatus("create")}
+                    >
+                      {"+ Add New"}
+                    </Typography>
                     <Box
                       sx={{
-                        fontSize: "13px",
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        backgroundColor: "#D1EFFF",
-                        padding: "7px",
-                        height: "27px",
-                        width: "100%",
+                        border: "1px solid #E1E3EA",
                         borderRadius: "6px",
-                      }}
-                    >
-                      <Typography sx={{ color: "#19AEFF" }}>
-                        Address 1
-                      </Typography>{" "}
-                      <img src={checkmarkSvg} alt="checkmark" />
-                    </Box>
-                    <Box
-                      sx={{
-                        fontSize: "13px",
+                        height: "209px",
+                        width: "200px",
+                        overflow: "auto",
+                        padding: "12px",
                         display: "flex",
-                        justifyContent: "start",
-                        alignItems: "center",
-                        padding: "7px",
-                        height: "27px",
-                        width: "100%",
-                        borderRadius: "6px",
+                        flexDirection: "column",
+                        position: "relative",
+                        gap: "10px",
+                        alignItems: "flex-start",
+                        "&::-webkit-scrollbar": {
+                          width: "4px",
+                          height: "10px",
+                        },
+                        "&::-webkit-scrollbar-thumb": {
+                          background: "#B5B5C3",
+                          borderRadius: "5px",
+                        },
                       }}
                     >
-                      <Typography sx={{ color: "19AEFF" }}>
-                        Address 1
-                      </Typography>{" "}
-                    </Box>
-                    <Box
-                      sx={{
-                        fontSize: "13px",
-                        display: "flex",
-                        justifyContent: "start",
-                        alignItems: "center",
-                        padding: "7px",
-                        height: "27px",
-                        width: "100%",
-                        borderRadius: "6px",
-                      }}
-                    >
-                      <Typography sx={{ color: "19AEFF" }}>
-                        Address 1
-                      </Typography>{" "}
-                    </Box>
-                    <Box
-                      sx={{
-                        fontSize: "13px",
-                        display: "flex",
-                        justifyContent: "start",
-                        alignItems: "center",
-                        padding: "7px",
-                        height: "27px",
-                        width: "100%",
-                      }}
-                    >
-                      <Typography sx={{ color: "19AEFF" }}>
-                        Address 1
-                      </Typography>{" "}
+                      <img
+                        src={dragIndicatorSvg}
+                        alt="drag Indicator"
+                        style={{
+                          position: "absolute",
+                          top: "1rem",
+                          right: "1rem",
+                        }}
+                      />
+                      <Box
+                        sx={{
+                          fontSize: "13px",
+                          display: "flex",
+                          justifyContent: "start",
+                          alignItems: "center",
+                          padding: "7px",
+                          height: "27px",
+                          width: "100%",
+                          borderRadius: "6px",
+                        }}
+                      >
+                        <Typography sx={{ color: "19AEFF" }}>
+                          Address 1
+                        </Typography>{" "}
+                      </Box>
+                      <Box
+                        sx={{
+                          fontSize: "13px",
+                          display: "flex",
+                          justifyContent: "start",
+                          alignItems: "center",
+                          padding: "7px",
+                          height: "27px",
+                          width: "100%",
+                          borderRadius: "6px",
+                        }}
+                      >
+                        <Typography sx={{ color: "19AEFF" }}>
+                          Address 1
+                        </Typography>{" "}
+                      </Box>
+                      <Box
+                        sx={{
+                          fontSize: "13px",
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          backgroundColor: "#D1EFFF",
+                          padding: "7px",
+                          height: "27px",
+                          width: "100%",
+                          borderRadius: "6px",
+                        }}
+                      >
+                        <Typography sx={{ color: "#19AEFF" }}>
+                          Address 1
+                        </Typography>{" "}
+                        <img src={checkmarkSvg} alt="checkmark" />
+                      </Box>
+                      <Box
+                        sx={{
+                          fontSize: "13px",
+                          display: "flex",
+                          justifyContent: "start",
+                          alignItems: "center",
+                          padding: "7px",
+                          height: "27px",
+                          width: "100%",
+                          borderRadius: "6px",
+                        }}
+                      >
+                        <Typography sx={{ color: "19AEFF" }}>
+                          Address 1
+                        </Typography>{" "}
+                      </Box>
+                      <Box
+                        sx={{
+                          fontSize: "13px",
+                          display: "flex",
+                          justifyContent: "start",
+                          alignItems: "center",
+                          padding: "7px",
+                          height: "27px",
+                          width: "100%",
+                          borderRadius: "6px",
+                        }}
+                      >
+                        <Typography sx={{ color: "19AEFF" }}>
+                          Address 1
+                        </Typography>{" "}
+                      </Box>
+                      <Box
+                        sx={{
+                          fontSize: "13px",
+                          display: "flex",
+                          justifyContent: "start",
+                          alignItems: "center",
+                          padding: "7px",
+                          height: "27px",
+                          width: "100%",
+                        }}
+                      >
+                        <Typography sx={{ color: "19AEFF" }}>
+                          Address 1
+                        </Typography>{" "}
+                      </Box>
                     </Box>
                   </Box>
-                </Grid>
-                <Grid item xs={7}>
-                  <Typography>Route List</Typography>
+
                   <Box
                     sx={{
-                      border: "1px solid #E1E3EA",
-                      borderRadius: "6px",
-                      height: "215px",
-                      width: "100%",
-                      overflow: "auto",
-                      padding: "15px",
+                      marginTop: "3rem",
                       display: "flex",
+                      alignItems: "center",
                       flexDirection: "column",
-                      gap: "10px",
-                      alignItems: "flex-start",
-                      "&::-webkit-scrollbar": {
-                        width: "4px",
-                        height: "10px",
-                      },
-                      "&::-webkit-scrollbar-thumb": {
-                        background: "#B5B5C3",
-                        borderRadius: "5px",
-                      },
                     }}
                   >
+                    <img src={mapMarkersSvg} alt="map marker" />
+
+                    <img
+                      src={chevRightSvg}
+                      alt="chevright"
+                      style={{ marginTop: "3rem" }}
+                    />
+                  </Box>
+                  <Box sx={{ flexGrow: "1" }}>
+                    <Typography>Route List</Typography>
                     <Box
                       sx={{
-                        fontSize: "13px",
-                        display: "flex",
-                        justifyContent: "end",
-                        alignItems: "center",
-                        backgroundColor: "#E9E9ED",
-                        padding: "7px 1rem 7px 7px",
-                        height: "27px",
-                        width: "100%",
+                        border: "1px solid #E1E3EA",
                         borderRadius: "6px",
+                        height: "215px",
+
+                        overflow: "auto",
+                        padding: "15px",
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: "10px",
+                        alignItems: "flex-start",
+                        "&::-webkit-scrollbar": {
+                          width: "4px",
+                          height: "10px",
+                        },
+                        "&::-webkit-scrollbar-thumb": {
+                          background: "#B5B5C3",
+                          borderRadius: "5px",
+                        },
                       }}
                     >
-                      <Typography sx={{}}>Address 1</Typography>{" "}
-                    </Box>
-                    <Box
-                      sx={{
-                        fontSize: "13px",
-                        display: "flex",
-                        justifyContent: "end",
-                        alignItems: "center",
-                        backgroundColor: "#DED5F1",
-                        padding: "7px 1rem 7px 7px",
-                        height: "27px",
-                        width: "100%",
-                        borderRadius: "6px",
-                      }}
-                    >
-                      <Typography sx={{}}>Address 1</Typography>{" "}
+                      <Box
+                        sx={{
+                          fontSize: "13px",
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          backgroundColor: "#E9E9ED",
+                          padding: "7px 1rem 7px 7px",
+                          width: "100%",
+                          borderRadius: "6px",
+                        }}
+                      >
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: ".7rem",
+                          }}
+                        >
+                          <img src={homeSvg} alt="home" />{" "}
+                          <Typography>Start Point</Typography>
+                        </Box>
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: ".7rem",
+                          }}
+                        >
+                          <Typography sx={{}}>Address 1</Typography>{" "}
+                          <img src={closeSvg} alt="close" />
+                        </Box>
+                      </Box>
+                      <Box
+                        sx={{
+                          fontSize: "13px",
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          backgroundColor: "#DED5F1",
+                          padding: "7px 1rem 7px 7px",
+
+                          width: "100%",
+                          borderRadius: "6px",
+                        }}
+                      >
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: ".7rem",
+                          }}
+                        >
+                          <img src={intermediateSvg} alt="home" />{" "}
+                          <Typography>Intermediate Point:</Typography>
+                        </Box>
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: ".7rem",
+                          }}
+                        >
+                          <Typography sx={{}}>Address 1</Typography>{" "}
+                          <img src={closeSvg} alt="close" />
+                        </Box>
+                      </Box>
+                      <Box
+                        sx={{
+                          fontSize: "13px",
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          backgroundColor: "#EFEAF8",
+                          padding: "7px 1rem 7px 7px",
+
+                          width: "100%",
+                          borderRadius: "6px",
+                        }}
+                      >
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: ".7rem",
+                          }}
+                        >
+                          <img src={endPointSvg} alt="home" />{" "}
+                          <Typography>End Point:</Typography>
+                        </Box>
+                        <Box
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: ".7rem",
+                          }}
+                        >
+                          <Typography sx={{}}>Address 1</Typography>{" "}
+                          <img src={closeSvg} alt="close" />
+                        </Box>
+                      </Box>
                     </Box>
                   </Box>
-                </Grid>
-              </Grid>
+                </Box>
+              </Box>
               <Divider />
               <Box
                 sx={{

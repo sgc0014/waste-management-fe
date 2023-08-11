@@ -33,15 +33,26 @@ const Typography3 = styled(MuiTypography, {
 }));
 const WasteCategory = ({ handleReset, setActiveTab }) => {
   const [mode, setMode] = useState("list");
+  const [nameMode, setNameMode] = useState("view");
   const { previewMode, selectedThresholdList } = useSelector(
     (state) => state.workplanReducer
   );
+  const dispatch = useDispatch();
   return (
     <Box sx={{ overflowX: "hidden" }}>
       {mode === "list" ? (
-        <WasteCategoryList setMode={setMode} setActiveTab={setActiveTab} />
+        <WasteCategoryList
+          setMode={setMode}
+          setActiveTab={setActiveTab}
+          nameMode={nameMode}
+          setNameMode={setNameMode}
+        />
       ) : (
-        <WasteCategoryCreate setMode={setMode} />
+        <WasteCategoryCreate
+          setMode={setMode}
+          nameMode={nameMode}
+          setNameMode={setNameMode}
+        />
       )}
 
       {mode === "list" && !previewMode && (
@@ -57,15 +68,19 @@ const WasteCategory = ({ handleReset, setActiveTab }) => {
           }}
         >
           <BackButton onClick={() => setActiveTab("when")} />
-          {selectedThresholdList && selectedThresholdList?.length > 0 && (
-            <ContainedButton
-              setActiveTab={() => setActiveTab("whom")}
-              showIcon={false}
-              sx={{ marginLeft: "auto" }}
-            >
-              Assign Workplan
-            </ContainedButton>
-          )}
+          <ContainedButton
+            showIcon={false}
+            sx={{ marginLeft: "auto" }}
+            onClick={() => {
+              dispatch(
+                setWorkplanAllFilter({
+                  thresholdTab: 1,
+                })
+              );
+            }}
+          >
+            Select Collection Reason
+          </ContainedButton>
         </Box>
       )}
     </Box>

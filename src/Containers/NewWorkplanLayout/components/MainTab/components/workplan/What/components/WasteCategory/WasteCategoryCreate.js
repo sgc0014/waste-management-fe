@@ -11,11 +11,6 @@ import {
 } from "@mui/material";
 import { Box } from "@mui/system";
 import { useState } from "react";
-import fullSvg from "../../../../../../../../../assets/images/fullSvg.svg";
-import emptySvg from "../../../../../../../../../assets/images/emptySvg.svg";
-import mustSvg from "../../../../../../../../../assets/images/mustCollected.svg";
-import offlineSvg from "../../../../../../../../../assets/images/offlineAltSvg.svg";
-import sinceLastPickupSvg from "../../../../../../../../../assets/images/sinceLastPick.svg";
 
 import { Done, Edit, KeyboardArrowDown } from "@mui/icons-material";
 import successSvg from "../../../../../../../../../assets/images/success.svg";
@@ -27,43 +22,9 @@ import { BackButton, ContainedButton } from "@/Components/Buttons";
 import { useDispatch, useSelector } from "react-redux";
 import {
   saveWorkplanRuleSave,
-  saveWorkplanThresholdSave,
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
-import { pickUpRepeat, thresholdType } from "@/Helper";
 import { toast } from "react-toastify";
-const Typography1 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== "active",
-})(({ theme, active }) => ({
-  fontSize: "15px",
-  fontWeight: 400,
-  lineHeight: "18px",
-}));
-
-const Typography3 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== "active",
-})(({ theme, active }) => ({
-  fontSize: "16px",
-  fontWeight: 500,
-  lineHeight: "18.72px",
-  color: active ? theme.palette.success.main : "black",
-}));
-
-const Typography5 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== "open",
-})(({ theme, open, expand }) => ({
-  fontSize: "15px",
-  fontWeight: 500,
-  lineHeight: "23.5px",
-}));
-
-const Typography4 = styled(MuiTypography, {
-  shouldForwardProp: (prop) => prop !== "open",
-})(({ theme, open, expand }) => ({
-  fontSize: "13px",
-  fontWeight: 400,
-  lineHeight: "23.5px",
-}));
 
 const StyledTextField = styled((props) => {
   const { ...other } = props;
@@ -93,201 +54,152 @@ const WasteCategoryCreate = ({
   selectedVechile,
   setSelectedVechile,
   setMode,
+  nameMode,
+  setNameMode,
 }) => {
   const dispatch = useDispatch();
   const {
-    threshold,
     newRule,
+
     ruleLoading,
-    thresholdLoading,
-    selectedRuleList,
-    target,
   } = useSelector((state) => state.workplanReducer);
-  const {
-    name,
-    threshold_type,
-    thresholdValue,
-    since_last_pickup_repeat_type,
-    since_last_pickup_repeat,
-    rules,
-  } = threshold;
 
-  const [active, setActive] = useState("Full");
-  const [nameMode, setNameMode] = useState("view");
-
-  const getColor = threshold_type.includes("FULL")
-    ? "#FC025F"
-    : threshold_type.includes("EMPTY")
-    ? "#FFBC51"
-    : threshold_type.includes("MUST")
-    ? "#806CF8"
-    : threshold_type.includes("OFFLINE")
-    ? "#7E8299"
-    : "#4784CC";
-
-  const getIcon = threshold_type.includes("FULL")
-    ? fullSvg
-    : threshold_type.includes("EMPTY")
-    ? emptySvg
-    : threshold_type.includes("MUST")
-    ? mustSvg
-    : threshold_type.includes("OFFLINE")
-    ? offlineSvg
-    : sinceLastPickupSvg;
-
-  const [thresholdName, setThresholdName] = useState("");
-
-  const [repeat, setRepeat] = useState("daily");
-  const [period, setPeriod] = useState(1);
+  const { name } = newRule;
 
   const [modeRule, setModeRule] = useState("");
 
   const [enableTab, setEnableTab] = useState(null);
+  const [enteredName, setEnteredName] = useState("");
 
   const handleNameChange = () => {
-    if (thresholdName) {
-      console.log("dd", thresholdName);
-    }
-  };
-  const handleThresholdChange = (value, field) => {
-    dispatch(
-      setWorkplanAllFilter({
-        threshold: {
-          ...threshold,
-          [`${field}`]: value,
-        },
-      })
-    );
-  };
-
-  const handleSaveThreshold = () => {
-    if (selectedRuleList && selectedRuleList.length > 0) {
-      const maxContainer = selectedRuleList?.reduce((acc, cur) => {
-        acc += cur?.containers && cur?.containers?.length;
-        return acc;
-      }, 0);
+    if (!!enteredName.length > 0) {
       dispatch(
         setWorkplanAllFilter({
-          target: {
-            ...target,
-            collectedContainerNumber: [0, maxContainer],
+          newRule: {
+            ...newRule,
+            name: enteredName,
           },
         })
       );
     }
+  };
 
-    if (!!name.length) {
+  const handleSaveRule = () => {
+    if (name && name?.length > 1) {
+      console.log("nameee", name);
       dispatch(
-        saveWorkplanThresholdSave(() => {
+        saveWorkplanRuleSave(() => {
+          dispatch(
+            setWorkplanAllFilter({
+              newRule: {},
+            })
+          );
+
           setMode("list");
         })
       );
     } else {
-      toast.error("Please provide threshold name.");
+      toast.error("Name is required");
     }
-  };
-
-  const handleSaveRule = () => {
-    dispatch(
-      saveWorkplanRuleSave(() => {
-        dispatch(
-          setWorkplanAllFilter({
-            newRule: null,
-          })
-        );
-      })
-    );
   };
   return (
     <Box>
-      <Box
-        display={"flex"}
-        alignItems={"center"}
-        justifyContent={"space-between"}
-      >
-        <Box display={"inline-flex"} alignItems={"center"} gap={"10px"}>
-          <Typography
-            onClick={() => setMode("list")}
-            sx={{ cursor: "pointer" }}
+      <Box sx={{ overflowY: "auto", height: "340px", paddingRight: "10px" }}>
+        <Box
+          display={"flex"}
+          alignItems={"center"}
+          justifyContent={"space-between"}
+        >
+          <Box
+            display={"inline-flex"}
+            alignItems={"center"}
+            gap={"10px"}
+            padding={"1rem"}
           >
-            {"<"}
-          </Typography>
+            <Typography
+              onClick={() => setMode("list")}
+              sx={{ cursor: "pointer" }}
+            >
+              {"<"}
+            </Typography>
 
-          <Box display={"inline-flex"} alignItems={"center"} gap={"5px"}>
-            {nameMode === "view" ? (
-              <Typography fontSize={"15px"} fontWeight={500}>
-                Select Waste Category
-              </Typography>
-            ) : nameMode === "edit" ? (
-              <StyledTextField
-                placeholder="Set threshold name here"
-                value={name}
-                onChange={(e) => handleThresholdChange(e.target.value, "name")}
-                sx={{
-                  "& fieldset": { border: "none" },
-                }}
-                disableUnderline={false}
-              />
-            ) : (
-              <Typography
-                fontSize={"15px"}
-                backgroundColor={"#E3E6E9"}
-                padding={"5px 10px"}
-                borderRadius={"7px"}
-              >
-                {name && name}
-              </Typography>
-            )}
+            {console.log("namemode", nameMode)}
 
-            {nameMode === "view" || nameMode === "saved" ? (
-              <Edit
-                fontSize="small"
-                onClick={() => setNameMode("edit")}
-                style={{ cursor: "pointer" }}
-              />
-            ) : (
-              <Box>
-                <img
-                  src={name ? greenSuccessSvg : successSvg}
-                  alt="success"
-                  style={{ cursor: "pointer" }}
-                  onClick={() => {
-                    setNameMode("saved");
-                    handleNameChange();
+            <Box display={"inline-flex"} alignItems={"center"} gap={"5px"}>
+              {nameMode === "view" ? (
+                <Typography fontSize={"15px"} fontWeight={500}>
+                  {"Select Waste Category"}
+                </Typography>
+              ) : nameMode === "edit" ? (
+                <StyledTextField
+                  placeholder="Set Waste Category Here"
+                  value={enteredName}
+                  onChange={(e) => setEnteredName(e.target.value)}
+                  sx={{
+                    "& fieldset": { border: "none" },
                   }}
+                  disableUnderline={false}
                 />
-                <img
-                  src={errorSvg}
-                  alt="error"
-                  onChange={(e) => handleThresholdChange("", "name")}
+              ) : (
+                <Typography
+                  fontSize={"15px"}
+                  backgroundColor={"#E3E6E9"}
+                  padding={"5px 10px"}
+                  borderRadius={"7px"}
+                >
+                  {name}
+                </Typography>
+              )}
+
+              {nameMode === "view" || nameMode === "saved" ? (
+                <Edit
+                  fontSize="small"
+                  onClick={() => setNameMode("edit")}
                   style={{ cursor: "pointer" }}
                 />
-              </Box>
-            )}
+              ) : (
+                <Box>
+                  <img
+                    src={name ? greenSuccessSvg : successSvg}
+                    alt="success"
+                    style={{ cursor: "pointer" }}
+                    onClick={() => {
+                      setNameMode("saved");
+                      handleNameChange();
+                    }}
+                  />
+                  <img
+                    src={errorSvg}
+                    alt="error"
+                    onClick={() => setEnteredName("")}
+                    style={{ cursor: "pointer" }}
+                  />
+                </Box>
+              )}
+            </Box>
           </Box>
         </Box>
-      </Box>
 
-      <Box>
-        <Divider />
-        <Rule
-          handleReset={handleReset}
-          stateSelectedMeasure={stateSelectedMeasure}
-          setSelectedMeasure={setSelectedMeasure}
-          selectedVechile={selectedVechile}
-          setSelectedVechile={setSelectedVechile}
-          mode={modeRule}
-          setMode={setModeRule}
-          enableTab={enableTab}
-          setEnableTab={setEnableTab}
-        />
+        <Box>
+          <Divider />
+          <Rule
+            handleReset={handleReset}
+            stateSelectedMeasure={stateSelectedMeasure}
+            setSelectedMeasure={setSelectedMeasure}
+            selectedVechile={selectedVechile}
+            setSelectedVechile={setSelectedVechile}
+            mode={modeRule}
+            setMode={setModeRule}
+            enableTab={enableTab}
+            setEnableTab={setEnableTab}
+          />
+        </Box>
       </Box>
-
       <Box
         display={"flex"}
         alignItems={"center"}
         justifyContent={"space-between"}
-        marginBottom={"1rem"}
+        marginTop={"1rem"}
       >
         <BackButton
           onClick={() => {
@@ -307,24 +219,17 @@ const WasteCategoryCreate = ({
             }
           }}
         />
-        {newRule ? (
-          <ContainedButton
-            disabled={ruleLoading}
-            showIcon={false}
-            bgColor="#A1A5B7"
-            onClick={() => handleSaveRule()}
-          >
-            Save Rule{" "}
-          </ContainedButton>
-        ) : (
-          <ContainedButton
-            disabled={thresholdLoading}
-            showIcon={false}
-            onClick={handleSaveThreshold}
-          >
-            Save Threshold{" "}
-          </ContainedButton>
-        )}
+
+        <ContainedButton
+          disabled={ruleLoading}
+          showIcon={false}
+          bgColor="#A1A5B7"
+          onClick={() => {
+            handleSaveRule();
+          }}
+        >
+          Save
+        </ContainedButton>
       </Box>
     </Box>
   );

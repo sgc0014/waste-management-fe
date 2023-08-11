@@ -200,6 +200,7 @@ const initialState = {
   },
   executedData: null,
   containerGroupOptions: [],
+  
   containergroupResponse: [],
   containerGroup: [],
   previewMode: false,
@@ -295,6 +296,7 @@ const initialState = {
       created_by: null,
       fleet_vehicles: [],
       containers_groups: [],
+      container_site: [],
     },
     {
       id: 2,
@@ -305,6 +307,7 @@ const initialState = {
       created_by: 1,
       fleet_vehicles: [],
       containers_groups: [],
+      container_site: [],
     },
     {
       id: 3,
@@ -315,6 +318,7 @@ const initialState = {
       created_by: 1,
       fleet_vehicles: [],
       containers_groups: [],
+      container_site: [],
     },
   ],
   ruleLoading: false,
@@ -322,9 +326,10 @@ const initialState = {
   // newRule: null,
   newRule: {
     containers: [],
-    name: "",
+    name: " ",
     fleet_vehicles: [],
     containers_groups: [],
+    container_site: [],
     type: "new",
   },
   selectedRuleList: [],
@@ -741,7 +746,10 @@ const workplanReducer = (state = initialState, action) => {
       return {
         ...state,
         ruleLoading: false,
-        ruleList: [...state.ruleList, action.payload],
+        ruleList: [
+          ...state.ruleList?.filter((el) => el.id !== action.payload.id),
+          action.payload,
+        ],
         newRule: {
           containers: [],
           name: "",
@@ -765,6 +773,7 @@ const workplanReducer = (state = initialState, action) => {
           name: "",
           fleet_vehicles: [],
           containers_groups: [],
+
           type: "new",
         },
       };

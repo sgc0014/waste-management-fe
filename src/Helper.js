@@ -8,10 +8,10 @@ const workplanType = [
 ];
 export const thresholdType = [
   { label: 'Full', value: 'FULL' },
-  { label: 'Empty', value: 'EMPTY' },
+  // { label: 'Empty', value: 'EMPTY' },
   { label: 'Must', value: 'MUST_COLLECTED' },
-  { label: 'Offline', value: 'OFFLINE' },
-  { label: 'Pickup', value: 'SINCE_LAST_PICKUP' }
+  // { label: 'Offline', value: 'OFFLINE' },
+  // { label: 'Pickup', value: 'SINCE_LAST_PICKUP' }
 ];
 
 export const pickUpRepeat = [
