@@ -110,7 +110,7 @@ function AddLocation(props) {
       name: name,
       description,
       type: locationType,
-      customers: customerIds,
+      customer: customerIds,
       link_city: cities, link_zone: zones,
       link_region: region
     }

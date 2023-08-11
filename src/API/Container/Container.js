@@ -84,8 +84,8 @@ export const getContainerLimited = async () => {
   return await axios.get(`container/allContainersLimited/`);
 };
 
-export const getContainerSiteIds = async (page, pageSize) => {
-  return await axios.get(`container/allSiteId`);
+export const getContainerSiteIds = async (id) => {
+  return await axios.get(`site_area/allSitesByUser/${id}`);
 }
 
 export const getContainerLocations = async (page, pageSize) => {
