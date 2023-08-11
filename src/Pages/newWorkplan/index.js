@@ -240,6 +240,8 @@ function Dashboard() {
     selectedDriver,
     selectedVechile,
     loading,
+    selectedRegion,
+    selectedSite,
   } = useSelector((state) => state.workplanReducer);
 
   const saveWorkplanStart = () => {
@@ -472,11 +474,11 @@ function Dashboard() {
                           <Typography
                             sx={{ fontSize: "15px", marginBottom: "7px" }}
                           >
-                            Location{" "}
+                            Sites{" "}
                             <span style={{ fontSize: "11px" }}>
                               (
-                              {selectedLocation &&
-                                selectedLocation?.length + "  selected"}
+                              {selectedSite &&
+                                selectedSite?.length + "  selected"}
                               )
                             </span>
                           </Typography>
@@ -487,9 +489,33 @@ function Dashboard() {
                               marignLeft: "7px",
                             }}
                           >
-                            {selectedLocation &&
-                              selectedLocation.length &&
-                              selectedLocation.join(", ")}
+                            {selectedSite &&
+                              selectedSite.length &&
+                              selectedSite.join(", ")}
+                          </Typography>
+                        </Box>
+                        <Box>
+                          <Typography
+                            sx={{ fontSize: "15px", marginBottom: "7px" }}
+                          >
+                            Region{" "}
+                            <span style={{ fontSize: "11px" }}>
+                              (
+                              {selectedRegion &&
+                                selectedRegion?.length + "  selected"}
+                              )
+                            </span>
+                          </Typography>
+                          <Typography
+                            sx={{
+                              fontSize: "14px",
+                              color: "lightgray",
+                              marignLeft: "7px",
+                            }}
+                          >
+                            {selectedRegion &&
+                              selectedRegion.length &&
+                              selectedRegion.join(", ")}
                           </Typography>
                         </Box>
                       </Grid>

@@ -35,6 +35,10 @@ function MainTab({
   setSelectedCity,
   stateSelectedZone,
   setSelectedZone,
+  stateSelectedSite,
+  setSelectedSite,
+  stateSelectedRegion,
+  setSelectedRegion,
   stateSelectedVechile,
   setSelectedVechile,
   stateSelectedMeasure,
@@ -55,15 +59,13 @@ function MainTab({
   setExpand,
   enableEdit,
   previewMode,
-  visited
+  visited,
 }) {
-
   const [openFavModal, setOpenFavModal] = React.useState(false);
 
   const dispatch = useDispatch();
   const router = useLocation();
   const { selectedWorkplan } = useSelector((state) => state.workplanReducer);
-
 
   const handleFavorite = () => {
     setOpenFavModal(true);
@@ -170,6 +172,10 @@ function MainTab({
             stateSelectedCity={stateSelectedCity}
             setSelectedCity={setSelectedCity}
             stateSelectedZone={stateSelectedZone}
+            stateSelectedSite={stateSelectedSite}
+            setSelectedSite={setSelectedSite}
+            stateSelectedRegion={stateSelectedRegion}
+            setSelectedRegion={setSelectedRegion}
             setSelectedZone={setSelectedZone}
             stateSelectedVechile={stateSelectedVechile}
             setSelectedVechile={setSelectedVechile}
