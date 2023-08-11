@@ -183,11 +183,10 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       false,
       getState
     );
-
+    let allSiteIdResponse = null
     const [
       userFilterData,
       allVehicleResponse,
-      allSiteIdResponse,
       groupResponse,
     ] = await Promise.all([
       axios3.get(`user/user_live_data/`),
@@ -197,9 +196,13 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
           page_size: 999999,
         },
       }),
-      axios3.get(`container/allSiteId/`),
       axios3.get(`user/getContainerAndVehicleGroups/`),
     ]);
+    try {
+      allSiteIdResponse = await axios3.get(`site_area/allSitesByUser/${authState?.AuthData?.user_id}`);
+    } catch (error) {
+      console.log('error', error);
+    }
     let containerSensorData = [];
     if (
       userFilterData?.data?.containers &&
