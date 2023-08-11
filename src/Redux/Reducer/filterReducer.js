@@ -145,13 +145,15 @@ const initialState = {
 
   selectedCity: [],
   selectedZone: [],
+  selectedSite: [],
+  selectedRegion: [],
   selectedVechile: [],
   selectedLocation: [],
   selectedMapCity: [],
   selectedMapZone: [],
   selectedMapVechile: [],
   selectedMapLocation: [],
-  selectedSite: [],
+  // selectedSite: [],
   selectedType: [],
   containerSiteOptions: [],
   selectedRange: {

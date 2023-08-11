@@ -11,12 +11,17 @@ export const getAllContainers = async (
   locationIds,
   siteIds,
   region,
+  city,
+  zone,
+  
 ) => {
   const pageNo = (page - 1) * pageSize;
   let url = `container/allContainers/?page=${pageNo}&page_size=${pageSize}`;
   if (customerIds) url += `&customer=${customerIds}`;
   if (locationIds) url += `&location=${locationIds}`;
   if (siteIds) url += `&site_id=${siteIds}`;
+  if(city) url += `&city=${city}`;
+  if (zone) url += `&zone=${zone}`;
   if(region) url +=`&region=${region}`;
   if (selectedContainerType) url += `&container_type=${selectedContainerType}`;
   if (createdBy) url += `&created_by=${createdBy}`;
