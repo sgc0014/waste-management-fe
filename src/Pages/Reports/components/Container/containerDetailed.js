@@ -119,17 +119,17 @@ function DetailedReport({
     },
 
 
-    {
-      id: 'CONTAINER_TYPE',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('CONTAINER_TYPE'),
-      visible: true,
-      sortKey: 'CONTAINER_TYPE'
+    // {
+    //   id: 'CONTAINER_TYPE',
+    //   numeric: true,
+    //   disablePadding: false,
+    //   sortable: true,
+    //   label: translate('CONTAINER_TYPE'),
+    //   visible: true,
+    //   sortKey: 'CONTAINER_TYPE'
 
 
-    },
+    // },
     {
       id: 'SITE_ID',
       numeric: true,
@@ -153,47 +153,37 @@ function DetailedReport({
     },
 
     {
-      id: 'ACTUAL_VOLUME',
+      id: 'FIRST_TRANSMISSION_ACTUAL_VOLUME',
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('ACTUAL_VOLUME'),
+      label: translate('ACTUAL_VOLUME (%)'),
       visible: true,
-      sortKey: 'ACTUAL_VOLUME'
+      sortKey: 'FIRST_TRANSMISSION_ACTUAL_VOLUME'
 
 
     },
 
     {
-      id: 'ACTUAL_WEIGHT',
+      id: 'FIRST_TRANSMISSION_ACTUAL_WEIGHT',
       numeric: true,
       disablePadding: false,
       sortable: false,
-      label: translate('ACTUAL_WEIGHT'),
+      label: translate('ACTUAL_WEIGHT (KG)'),
       visible: true,
-      sortKey: 'ACTUAL_WEIGHT'
+      sortKey: 'FIRST_TRANSMISSION_ACTUAL_WEIGHT'
 
 
     },
-    {
-      id: 'ACTUAL_WASTE_HEIGHT_IN_PERCENT',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('Actual Height (%)'),
-      visible: true,
-      sortKey: 'ACTUAL_WASTE_HEIGHT_IN_PERCENT'
 
-
-    },
     {
-      id: 'ACTUAL_HEIGHT',
+      id: 'FIRST_TRANSMISSION_ACTUAL_HEIGHT',
       numeric: true,
       disablePadding: false,
       sortable: false,
       label: translate('Actual Height'),
       visible: true,
-      sortKey: 'ACTUAL_HEIGHT'
+      sortKey: 'FIRST_TRANSMISSION_ACTUAL_HEIGHT'
 
 
     },
@@ -221,28 +211,28 @@ function DetailedReport({
 
     },
 
-    {
-      id: 'MAX_WASTE_WEIGHT',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('Max Weight(KG)'),
-      visible: true,
-      sortKey: 'MAX_WASTE_WEIGHT'
+    // {
+    //   id: 'MAX_WASTE_WEIGHT',
+    //   numeric: true,
+    //   disablePadding: false,
+    //   sortable: false,
+    //   label: translate('Max Weight(KG)'),
+    //   visible: true,
+    //   sortKey: 'MAX_WASTE_WEIGHT'
 
 
-    },
-    {
-      id: 'FULL_ALARM',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('FULL_ALARM'),
-      visible: true,
-      sortKey: 'FULL_ALARM'
+    // },
+    // {
+    //   id: 'FULL_ALARM',
+    //   numeric: true,
+    //   disablePadding: false,
+    //   sortable: false,
+    //   label: translate('FULL_ALARM'),
+    //   visible: true,
+    //   sortKey: 'FULL_ALARM'
 
 
-    },
+    // },
 
 
     // {
