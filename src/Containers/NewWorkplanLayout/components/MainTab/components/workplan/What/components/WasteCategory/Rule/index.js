@@ -9,14 +9,19 @@ import tickRoundedSvg from "../../../../../../../../../../assets/images/tickRed.
 import { KeyboardArrowLeft, KeyboardArrowRight } from "@mui/icons-material";
 import { translate } from "@/helpers/common";
 import { useDispatch, useSelector } from "react-redux";
+import AddIcon from "@mui/icons-material/Add";
+import RemoveIcon from "@mui/icons-material/Remove";
 import {
   deleteWorkplanRuleDelete,
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
 import CollapseList from "./RuleCollapseList";
+import { BiChevronsDown } from "react-icons/bi";
+import { OuterCollapseList } from "./OuterCollapseList";
 
 function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
   const dispatch = useDispatch();
+  const [currentTab, setCurrentTab] = useState("");
   const ruleRef = useRef(null);
   const {
     newRule,
@@ -38,9 +43,6 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
     container_site,
   } = newRule;
   console.log("rrrr", ruleList);
-
-
-
 
   const handleAddVechile = (vechile, type) => {
     console.log("ttype", type, vechile);
@@ -168,83 +170,136 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
   return (
     <div>
       <Box className={"test"} height={"300px"}>
+        <Box></Box>
 
-        <Box>
-        <CollapseList
-          selectedData={fleet_vehicles}
-          handleAddData={(el) => handleAddVechile(el, "truck")}
-          handleRemoveData={(el) => handleRemoveVechile(el, "truck")}
-          enableTab={enableTab}
-          handleReset={handleReset}
-          title={"Truck Disposal"}
-          handleSetTab={handleSetTab}
-          data={vehicleListing?.map((el) => el?.id)}
-          handleAddParentData={() => {
-            handleSetTab("truck");
-          }}
-          parentSelected={fleet_vehicles?.length !== 0}
-          activeTab={"truck"}
-        />
-        </Box>
-
-        <CollapseList
-          selectedData={newRuleContainers}
-          handleAddData={(el) => {
-            handleAddVechile(el, "container");
-          }}
-          handleRemoveData={(el) => {
-            handleRemoveVechile(el, "container");
-          }}
-          enableTab={enableTab}
-          handleReset={handleReset}
-          title={"Containers"}
-          handleSetTab={handleSetTab}
-          data={containers}
-          handleAddParentData={() => {
-            handleSetTab("containers");
-          }}
-          parentSelected={newRuleContainers?.length !== 0}
-          activeTab={"containers"}
-          handleSelectAll={() => handleSelectAll("container")}
-        />
-        <CollapseList
-          selectedData={containers_groups}
-          handleAddData={(label, data) =>
-            handleAddVechile(data, "containerGroup")
-          }
-          handleRemoveData={(label, data) =>
-            handleRemoveVechile(data, "containerGroup")
-          }
-          enableTab={enableTab}
-          handleReset={handleReset}
-          title={translate("Containers Group")}
-          handleSetTab={handleSetTab}
-          data={containerGroupOptions}
-          handleAddParentData={() => {
-            handleSetTab("containerGroup");
-          }}
-          parentSelected={containers_groups?.length !== 0}
-          activeTab={"containerGroup"}
-        />
-        <CollapseList
-          selectedData={container_site}
-          handleAddData={(label, data) =>
-            handleAddVechile(data, "containerSite")
-          }
-          handleRemoveData={(label, data) =>
-            handleRemoveVechile(data, "containerSite")
-          }
-          enableTab={enableTab}
-          handleReset={handleReset}
-          title={"Container Site"}
-          handleSetTab={handleSetTab}
-          data={containerSiteOptions}
-          handleAddParentData={() => {
-            handleSetTab("containerSite");
-          }}
-          parentSelected={container_site?.length !== 0}
-          activeTab={"containerSite"}
-        />
+        <OuterCollapseList
+          thisTab={"sensor-container"}
+          title={"Sensor Based Containers"}
+          currentTab={currentTab}
+          setCurrentTab={setCurrentTab}
+        >
+          <CollapseList
+            selectedData={newRuleContainers}
+            handleAddData={(el) => {
+              handleAddVechile(el, "container");
+            }}
+            handleRemoveData={(el) => {
+              handleRemoveVechile(el, "container");
+            }}
+            enableTab={enableTab}
+            handleReset={handleReset}
+            title={"Containers"}
+            handleSetTab={handleSetTab}
+            data={containers}
+            handleAddParentData={() => {
+              handleSetTab("containers");
+            }}
+            parentSelected={newRuleContainers?.length !== 0}
+            activeTab={"containers"}
+            handleSelectAll={() => handleSelectAll("container")}
+          />
+          <CollapseList
+            selectedData={containers_groups}
+            handleAddData={(label, data) =>
+              handleAddVechile(data, "containerGroup")
+            }
+            handleRemoveData={(label, data) =>
+              handleRemoveVechile(data, "containerGroup")
+            }
+            enableTab={enableTab}
+            handleReset={handleReset}
+            title={translate("Containers Group")}
+            handleSetTab={handleSetTab}
+            data={containerGroupOptions}
+            handleAddParentData={() => {
+              handleSetTab("containerGroup");
+            }}
+            parentSelected={containers_groups?.length !== 0}
+            activeTab={"containerGroup"}
+          />
+          <CollapseList
+            selectedData={containers_groups}
+            handleAddData={(label, data) =>
+              handleAddVechile(data, "containerRegion")
+            }
+            handleRemoveData={(label, data) =>
+              handleRemoveVechile(data, "containerRegion")
+            }
+            enableTab={enableTab}
+            handleReset={handleReset}
+            title={"Container Region"}
+            handleSetTab={handleSetTab}
+            data={containerGroupOptions}
+            handleAddParentData={() => {
+              handleSetTab("containerRegion");
+            }}
+            parentSelected={containers_groups?.length !== 0}
+            activeTab={"containerRegion"}
+          />
+          <CollapseList
+            selectedData={container_site}
+            handleAddData={(label, data) =>
+              handleAddVechile(data, "containerSite")
+            }
+            handleRemoveData={(label, data) =>
+              handleRemoveVechile(data, "containerSite")
+            }
+            enableTab={enableTab}
+            handleReset={handleReset}
+            title={"Container Site"}
+            handleSetTab={handleSetTab}
+            data={containerSiteOptions}
+            handleAddParentData={() => {
+              handleSetTab("containerSite");
+            }}
+            parentSelected={container_site?.length !== 0}
+            activeTab={"containerSite"}
+          />
+        </OuterCollapseList>
+        <OuterCollapseList
+          thisTab={"regular-bins"}
+          title={"Regular Bins"}
+          currentTab={currentTab}
+          setCurrentTab={setCurrentTab}
+        >
+          <CollapseList
+            selectedData={fleet_vehicles}
+            handleAddData={(el) => handleAddVechile(el, "truck")}
+            handleRemoveData={(el) => handleRemoveVechile(el, "truck")}
+            enableTab={enableTab}
+            handleReset={handleReset}
+            title={"Vehicle List"}
+            handleSetTab={handleSetTab}
+            data={vehicleListing?.map((el) => el?.id)}
+            handleAddParentData={() => {
+              handleSetTab("truck");
+            }}
+            parentSelected={fleet_vehicles?.length !== 0}
+            activeTab={"truck"}
+          />
+        </OuterCollapseList>
+        <OuterCollapseList
+          thisTab={"large-containers"}
+          title={"Large Containers"}
+          currentTab={currentTab}
+          setCurrentTab={setCurrentTab}
+        >
+          <CollapseList
+            selectedData={fleet_vehicles}
+            handleAddData={(el) => handleAddVechile(el, "truck")}
+            handleRemoveData={(el) => handleRemoveVechile(el, "truck")}
+            enableTab={enableTab}
+            handleReset={handleReset}
+            title={"Vehicle List"}
+            handleSetTab={handleSetTab}
+            data={vehicleListing?.map((el) => el?.id)}
+            handleAddParentData={() => {
+              handleSetTab("truck");
+            }}
+            parentSelected={fleet_vehicles?.length !== 0}
+            activeTab={"truck"}
+          />
+        </OuterCollapseList>
       </Box>
     </div>
   );

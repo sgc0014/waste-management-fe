@@ -39,11 +39,20 @@ const WasteCategory = ({ handleReset, setActiveTab }) => {
   );
   const dispatch = useDispatch();
   return (
-    <Box sx={{ overflowX: "hidden", height: "462px" }}>
+    <Box sx={{ overflowX: "hidden" }}>
       {mode === "list" ? (
-        <WasteCategoryList setMode={setMode} setActiveTab={setActiveTab} nameMode={nameMode} setNameMode={setNameMode} />
+        <WasteCategoryList
+          setMode={setMode}
+          setActiveTab={setActiveTab}
+          nameMode={nameMode}
+          setNameMode={setNameMode}
+        />
       ) : (
-        <WasteCategoryCreate setMode={setMode} nameMode={nameMode} setNameMode={setNameMode} />
+        <WasteCategoryCreate
+          setMode={setMode}
+          nameMode={nameMode}
+          setNameMode={setNameMode}
+        />
       )}
 
       {mode === "list" && !previewMode && (

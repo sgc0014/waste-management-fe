@@ -154,10 +154,8 @@ export const AddAndEditUserModal = ({
       role: Role,
       change_password: ChangePassword ? true : false,
       password_complexity: PasswordComplexity ? true : false,
-      cities:
-        linkCity && linkCity?.length ? linkCity?.map((el) => el?.id) : [],
-      zones:
-        linkZone && linkZone?.length ? linkZone?.map((el) => el?.id) : [],
+      cities: linkCity && linkCity?.length ? linkCity?.map((el) => el?.id) : [],
+      zones: linkZone && linkZone?.length ? linkZone?.map((el) => el?.id) : [],
       regions:
         linkRegion && linkRegion?.length ? linkRegion?.map((el) => el?.id) : [],
       sites:
@@ -259,14 +257,27 @@ export const AddAndEditUserModal = ({
   const setLinkData = (data, type) => {
     if (type === "City") {
       setLinkCity(data);
+
+      setLinkZone([]);
+      setLinkSite([]);
+      setLinkRegion([]);
     }
     if (type === "Zone") {
       setLinkZone(data);
+      setLinkSite([]);
+      setLinkCity([]);
+      setLinkRegion([]);
     }
     if (type === "Site") {
+      setLinkZone([]);
       setLinkSite(data);
+      setLinkCity([]);
+      setLinkRegion([]);
     }
     if (type === "Region") {
+      setLinkZone([]);
+      setLinkSite([]);
+      setLinkCity([]);
       setLinkRegion(data);
     }
   };
