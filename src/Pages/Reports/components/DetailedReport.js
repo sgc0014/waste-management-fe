@@ -81,7 +81,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       sortKey: "ZONE",
     },
     {
-      id: "PLATE_ID",
+      id: "LICENSE_PLATE_ID",
       numeric: true,
       disablePadding: false,
       sortable: true,
