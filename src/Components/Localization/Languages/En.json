@@ -1278,5 +1278,10 @@
   "Are_you_sure_you_want_to_delete_this_Region_Types?": "Are you sure you want to delete these Region Types?",
   "Are you sure you want to delete these Region Types?": "Are you sure you want to delete these Region Types?",
   "Delete_Regions": "Delete Regions",
-  "Delete Regions": "Delete Regions"
+  "Delete Regions": "Delete Regions",
+
+  "Gram (g)": "Gram (g)",
+  "Milligram (mg)": "Milligram (mg)",
+  "Centigram (cg)": "Centigram (cg)",
+  "The geofence radius is used to determine the location entries that are associated with this place.": "The geofence radius is used to determine the location entries that are associated with this place."
 }
