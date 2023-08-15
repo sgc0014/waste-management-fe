@@ -1127,7 +1127,7 @@ const SideBar = () => {
                                         ) : (
                                           ""
                                         )}
-                                        {CheckIsItAccessible(
+                                        {/* {CheckIsItAccessible(
                                           "view",
                                           "zonegroup"
                                         ) ? (
@@ -1149,45 +1149,7 @@ const SideBar = () => {
                                           </Nav.Link>
                                         ) : (
                                           ""
-                                        )}
-                                        {CheckIsItAccessible("view", "site") ? (
-                                          <Nav.Link
-                                            onClick={() =>
-                                              // (window.location.href = "zones")
-                                              navigate("/sites")
-                                            }
-                                            className={
-                                              path === "/sites" ? "active" : ""
-                                            }
-                                          >
-                                            <li
-                                              style={{ listStyleType: "disc" }}
-                                            >
-                                              {translate("Sites")}
-                                            </li>
-                                          </Nav.Link>
-                                        ) : (
-                                          ""
-                                        )}
-                                        {CheckIsItAccessible("view", "site") ? (
-                                          <Nav.Link
-                                            onClick={() =>
-                                              // (window.location.href = "zones")
-                                              navigate("/sitestypes")
-                                            }
-                                            className={
-                                              path === "/sitestypes" ? "active" : ""
-                                            }
-                                          >
-                                            <li
-                                              style={{ listStyleType: "disc" }}
-                                            >
-                                              {translate("Sites Types")}
-                                            </li>
-                                          </Nav.Link>
-                                        ) : (
-                                          ""
-                                        )}
+                                        )} */}
                                         {CheckIsItAccessible(
                                           "view",
                                           "region"
@@ -1234,6 +1196,45 @@ const SideBar = () => {
                                         ) : (
                                           ""
                                         )}
+                                        {CheckIsItAccessible("view", "site") ? (
+                                          <Nav.Link
+                                            onClick={() =>
+                                              // (window.location.href = "zones")
+                                              navigate("/sites")
+                                            }
+                                            className={
+                                              path === "/sites" ? "active" : ""
+                                            }
+                                          >
+                                            <li
+                                              style={{ listStyleType: "disc" }}
+                                            >
+                                              {translate("Sites")}
+                                            </li>
+                                          </Nav.Link>
+                                        ) : (
+                                          ""
+                                        )}
+                                        {CheckIsItAccessible("view", "site") ? (
+                                          <Nav.Link
+                                            onClick={() =>
+                                              // (window.location.href = "zones")
+                                              navigate("/sitestypes")
+                                            }
+                                            className={
+                                              path === "/sitestypes" ? "active" : ""
+                                            }
+                                          >
+                                            <li
+                                              style={{ listStyleType: "disc" }}
+                                            >
+                                              {translate("Sites Types")}
+                                            </li>
+                                          </Nav.Link>
+                                        ) : (
+                                          ""
+                                        )}
+
 
                                         {CheckIsItAccessible(
                                           "view",
@@ -1281,7 +1282,7 @@ const SideBar = () => {
                                         ) : (
                                           ""
                                         )}
-                                        {CheckIsItAccessible(
+                                        {/* {CheckIsItAccessible(
                                           "view",
                                           "locationgroup"
                                         ) ? (
@@ -1303,7 +1304,7 @@ const SideBar = () => {
                                           </Nav.Link>
                                         ) : (
                                           ""
-                                        )}
+                                        )} */}
 
                                       </Nav>
                                     </Accordion.Body>
