@@ -340,7 +340,8 @@ export const ViewContainerDialog = (props) => {
                           readonly=""
                           id=""
                           className="form-control"
-                          value={data?.city?.name}
+                          value={!!data?.city.length ? data?.city[0]?.name : ''}
+
                         />
                       </div>
                     </div>
@@ -356,7 +357,8 @@ export const ViewContainerDialog = (props) => {
                           readonly=""
                           id=""
                           className="form-control"
-                          value={data?.zone?.name}
+                          value={!!data?.zone.length ? data?.zone[0]?.name : ''}
+
                         />
                       </div>
                     </div>
@@ -377,6 +379,37 @@ export const ViewContainerDialog = (props) => {
                           value={data?.location?.name}
                         />
                       </div>
+                    </div>
+                  </div>
+                  <div className="col-lg-3">
+                    <div className="mb-3">
+                      <label className="form-label">
+                        {translate("Link Region")}
+                      </label>
+                      <input
+                        placeholder=""
+                        type="name"
+                        readonly=""
+                        id=""
+                        className="form-control"
+                        value={!!data?.region.length ? data?.region[0]?.name : ''}
+                      />
+                    </div>
+                  </div>
+                  <div className="col-lg-3">
+                    <div className="mb-3">
+                      <label className="form-label">
+                        {translate("Link Site")}
+                      </label>
+                      <input
+                        placeholder=""
+                        type="name"
+                        readonly=""
+                        id=""
+                        className="form-control"
+                        value={!!data?.site.length ? data?.site[0]?.name : ''}
+
+                      />
                     </div>
                   </div>
                 </div>

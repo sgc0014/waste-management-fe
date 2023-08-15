@@ -638,7 +638,7 @@ function Location() {
                                   setTypeModalStatus(false);
                                 }}
                                 icon={addIconColor}
-                                name={translate('Add_Site')}
+                                name={translate('Add Site')}
                               />
                             </>
                           )}
