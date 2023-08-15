@@ -335,6 +335,8 @@ export default function Share({
               : "/api/export_docs_v2",
           {
             ...finalQuery,
+            all_event: allEvents && allowAll
+
           }
         )
         .then((res) => {
