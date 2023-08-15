@@ -59,6 +59,7 @@ function AddLocation(props) {
     setRegion([]);
     setSite([]);
   };
+  
 
   useEffect(() => {
     if (successAddLocation.status === 201) {
@@ -147,10 +148,9 @@ function AddLocation(props) {
       site,
       region,
       zones,
-      cities
+      city
     } = locationDetailsProps;
     const { lat, lng } = coords;
-
     return {
       name: locationName,
       description,
@@ -160,10 +160,10 @@ function AddLocation(props) {
       geofence_radius: geofenceRadius,
       type: locationType,
       customer: customerIds,
-      link_site:site,
-      link_region:region,
-      link_zone:zones,
-      link_citie:cities,
+      site: site,
+      region: region,
+      zone: zones,
+      city: city,
     };
   };
 
@@ -175,6 +175,7 @@ function AddLocation(props) {
     });
     if (isValidLocationDetails) {
       let customerIds = customerGroups.map((data) => data.id);
+
       const locationDetailsJson = generateLocationDetailsJson({
         locationName,
         description,
