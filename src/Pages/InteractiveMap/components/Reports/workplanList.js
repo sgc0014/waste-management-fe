@@ -198,25 +198,25 @@ function WorkpanReportList({ setWorkplanMode }) {
           <TableHead>
             <TableRow>
               <TableCell>
-                <StyledTypo> Workplan Name</StyledTypo>
+                <StyledTypo> {translate("Workplan Name")}</StyledTypo>
               </TableCell>
               <TableCell>
-                <StyledTypo> Execution date</StyledTypo>
+                <StyledTypo>{translate("Execution date")} </StyledTypo>
               </TableCell>
               <TableCell>
-                <StyledTypo> Scheduled date</StyledTypo>
+                <StyledTypo> {translate("Scheduled date")}</StyledTypo>
               </TableCell>
               <TableCell>
-                <StyledTypo> ASSIGNED TO</StyledTypo>
+                <StyledTypo> {translate("ASSIGNED TO")}</StyledTypo>
               </TableCell>
               <TableCell>
-                <StyledTypo> Performance</StyledTypo>
+                <StyledTypo>{translate("Performance")}</StyledTypo>
               </TableCell>
               <TableCell>
-                <StyledTypo> Trend</StyledTypo>
+                <StyledTypo>{translate("Trend")}</StyledTypo>
               </TableCell>
               <TableCell>
-                <StyledTypo> Notes</StyledTypo>
+                <StyledTypo>{translate("Notes")}</StyledTypo>
               </TableCell>
               <TableCell>
                 <StyledTypo> </StyledTypo>

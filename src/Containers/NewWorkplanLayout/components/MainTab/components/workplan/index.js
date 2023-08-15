@@ -13,6 +13,7 @@ import Whom from "./Whom";
 
 import charger from "@/assets/images/charger.svg";
 import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
+import { translate } from "@/helpers/common";
 
 function Filter({
   expand,
@@ -286,7 +287,7 @@ function Filter({
             sx={{ transition: "all .5s" }}
           >
             <Typography fontSize={"16px"} sx={{ color: "#181C32", flex: 1 }}>
-              + Create New Workplan
+              {translate("+ Create New Workplan")}
             </Typography>
             <IconButton
               onClick={handleHide}

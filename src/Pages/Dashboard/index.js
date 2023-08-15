@@ -692,7 +692,7 @@ function Dashboard() {
                         <div className="items-status-box">
                           <div className="items-status-left">
                             <div className="status-view inactive">05</div>
-                            <h6>inactive</h6>
+                            <h6>{translate("inactive")}</h6>
                           </div>
                           <div className="items-status-right">
                             <img src={rightArrow} alt="" />
@@ -703,7 +703,7 @@ function Dashboard() {
                             <div className="status-view under-maintenance">
                               05
                             </div>
-                            <h6>Active</h6>
+                            <h6>{translate("Active")}</h6>
                           </div>
                           <div className="items-status-right">
                             <img src={rightArrow} alt="" />
