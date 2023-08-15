@@ -31,6 +31,7 @@ function EditLocationModel(props) {
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { Zones, allZone } = useSelector((state) => state.zoneReducer);
   const { Cities, allCity } = useSelector((state) => state.cityReducer);
+  
   const { allRegion, Region } = useSelector((state) => state.regionReducer);
   const { allSite, Sites } = useSelector((state) => state.siteReducer);
 
@@ -66,10 +67,10 @@ function EditLocationModel(props) {
     setLocationType(locationDetails?.type || "");
     setDescription(locationDetails?.description);
     setAddress(locationDetails?.address);
-    setRegion(locationDetails?.link_region ?? []);
-    setCities(locationDetails?.link_city ?? []);
-    setZones(locationDetails?.link_zone ?? []);
-    setSite(locationDetails?.link_site ?? []);
+    setRegion(locationDetails?.region ?? []);
+    setCities(locationDetails?.city ?? []);
+    setZones(locationDetails?.zone ?? []);
+    setSite(locationDetails?.site ?? []);
     setCreatedBy(
       locationDetails?.created_by?.username +
       " " +
@@ -163,6 +164,7 @@ function EditLocationModel(props) {
 
   const saveLocation = () => {
     const locationId = locationType?.id || locationType;
+
     props.onSave({
       locationName,
       description,
@@ -171,10 +173,10 @@ function EditLocationModel(props) {
       geofenceRadius,
       locationType: locationId,
       customerIds,
-      link_site: site.map((el) => el?.id),
-      link_region: region.map((el) => el?.id),
-      link_zone: zones.map((el) => el?.id),
-      link_city: cities.map((el) => el?.id)
+      site: site.map((el) => el?.id),
+      region: region.map((el) => el?.id),
+      zone: zones.map((el) => el?.id),
+      city: cities.map((el) => el?.id)
     });
   };
 

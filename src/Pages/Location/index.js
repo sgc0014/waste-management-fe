@@ -314,7 +314,7 @@ function Location() {
       customerIds,
       site,
       region,
-      zones,
+      zone,
       city
     } = locationDetailsProps;
     const { lat, lng } = coords;
@@ -330,7 +330,7 @@ function Location() {
       customer: customerIds,
       site,
       region,
-      zones,
+      zone,
       city
     };
   };
