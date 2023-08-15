@@ -24,7 +24,7 @@ import {
 
 export const getRegionTypesListByCustomer = (customerIds = []) => (dispatch) => {
   axios
-    .get(`/region/allRegionByCustomer/${customerIds.join(",")}`)
+    .get(`/region/allRegionTypeByCustomer/${customerIds.join(",")}`)
     .then((response) => dispatch({ type: GET_ALL_REGION_TYPE_BY_CUSTOMER, payload: response.data })
     )
     .catch((error) => ({
