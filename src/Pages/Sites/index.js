@@ -478,10 +478,10 @@ function Location() {
   const roles = ['admin', 'serviceProvider', 'serviceProviderAdmin'];
 
   useEffect(() => {
-    Cities.length === 0 && dispatch(getAllCitiesWithLimitedData());
-    Zones.length === 0 && dispatch(getAllZonesWithLimitedData());
+    dispatch(getAllCitiesWithLimitedData());
+    dispatch(getAllZonesWithLimitedData());
     dispatch(getAllRegionWithLimitedData());
-  }, [initial]);
+  }, []);
 
   return (
     <LayoutContainer>

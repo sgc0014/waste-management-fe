@@ -51,6 +51,15 @@ function AddLocation(props) {
     setLocationType(regionDetails?.type?.id || "");
     setDescription(regionDetails?.description);
     setCities(regionDetails?.link_city ?? [])
+    const customerIds = regionDetails?.customer && regionDetails?.customer.map(el => el?.id)
+    if (customerIds && !!customerIds.length) {
+      dispatch(getSiteTypesListByCustomer(customerIds));
+      dispatch(allZoneByCustomer(customerIds));
+      // dispatch(allRegionByCustomer(customerIds));
+      dispatch(getAllCitiesByCustomer(customerIds));
+      dispatch(getRegionTypesListByCustomer(customerIds));
+    }
+
 
   }, [regionDetails]);
 
@@ -205,7 +214,7 @@ function AddLocation(props) {
                   onChange={(e) => setLocationType(e.target.value)}
                 >
                   <option>{translate("Select_Type")}</option>
-
+                  {console.log('getAllRegionTypeResponse', getAllRegionTypeResponse, 'allRegionType', allRegionType, customerGroups)}
                   {!!customerGroups.length ?
 
                     getAllRegionTypeResponse?.results?.map((data, index) => {
