@@ -142,7 +142,7 @@ function AddLocation(props) {
       onHide={props.onHide}
     >
       <Modal.Header closeButton>
-        <Modal.Title>{translate("Add_Site")}</Modal.Title>
+        <Modal.Title>{translate("Add Site")}</Modal.Title>
       </Modal.Header>
       <Modal.Body>
         <Form>

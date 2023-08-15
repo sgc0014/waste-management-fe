@@ -13,17 +13,19 @@ export const getAllContainers = async (
   region,
   city,
   zone,
-  
+
 ) => {
   const pageNo = (page - 1) * pageSize;
   let url = `container/allContainers/?page=${pageNo}&page_size=${pageSize}`;
   if (customerIds) url += `&customer=${customerIds}`;
   if (locationIds) url += `&location=${locationIds}`;
-  if (siteIds) url += `&site_id=${siteIds}`;
-  if(city) url += `&city=${city}`;
-  if (zone) url += `&zone=${zone}`;
-  if(region) url +=`&region=${region}`;
-  if (selectedContainerType) url += `&container_type=${selectedContainerType}`;
+
+  if (siteIds) url += `&site=${siteIds}`;
+  if(city) url += `&city_id=${city}`;
+  if (zone) url += `&zone_id=${zone}`;
+  if(region) url +=`&region_id=${region}`;
+
+  if (selectedContainerType) url += `&container_type_id=${selectedContainerType}`;
   if (createdBy) url += `&created_by=${createdBy}`;
   if (search) url += `&search=${search}`;
   const response = await axios.get(
@@ -86,7 +88,7 @@ export const getAllContainerUser = async () => {
 };
 
 export const getContainerLimited = async () => {
-  return await axios.get(`container/allContainersLimited/`);
+  return await axios.get(`container/allContainers/`);
 };
 
 export const getContainerSiteIds = async (id) => {
