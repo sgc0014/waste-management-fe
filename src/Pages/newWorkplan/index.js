@@ -1142,7 +1142,7 @@ function Dashboard() {
                   id="customized-dialog-title"
                   onClose={handleClose}
                 >
-                  {editWorkplan ? "Edit Workplan" : "Add Workplan to list"}
+                  {editWorkplan ? translate("Edit Workplan") : translate("Add Workplan to list")}
                 </BootstrapDialogTitle>
                 <DialogContent dividers>
                   <Typography sx={{ fontSize: "14px", margin: "1rem 0" }}>
@@ -1153,7 +1153,7 @@ function Dashboard() {
                   {true ? (
                     <Box sx={{ display: "flex", gap: "1rem" }}>
                       <StyledTextField
-                        placeholder="Workplan"
+                        placeholder={translate("Workplan")}
                         value={workplanName}
                         onChange={(e) => {
                           dispatch(
@@ -1176,7 +1176,7 @@ function Dashboard() {
                         }}
                         onClick={() => saveWorkplanStart()}
                       >
-                        {editWorkplan ? "Edit" : "Add"}
+                        {editWorkplan ? translate("Edit") : translate("Add")}
                       </button>
                     </Box>
                   ) : (
