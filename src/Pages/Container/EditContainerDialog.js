@@ -65,7 +65,7 @@ export const EditContainerDialog = (props) => {
   const [types, setTypes] = useState([form?.container_type]);
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [VehicleCustomer, setVehicleCustomer] = useState(
-    form?.customer && !!form?.customer.length ? form?.customer : []
+    props?.singleContainer.customer && !!props?.singleContainer.customer.length ? props?.singleContainer.customer : []
   );
   const [region, setRegion] = useState(form?.region ?? []);
   const [site, setSite] = useState(form?.site ?? []);
@@ -78,7 +78,7 @@ export const EditContainerDialog = (props) => {
   ]);
   const [workPlan, setWorkPlan] = useState([form?.work_plan]);
   const [customerGroups, setCustomerGroups] = useState(
-    form?.customer && !!form?.customer.length ? form?.customer : []
+    props?.singleContainer.customer && !!props?.singleContainer.customer.length ? props?.singleContainer.customer : []
   );
   const [dayName, setDayName] = useState(form?.collection_day);
   const [vehicles, setVehicles] = useState(form?.vehicles);
@@ -296,8 +296,8 @@ export const EditContainerDialog = (props) => {
       //   : null;
       // formData["work_plan"] = workPlan.length ? workPlan[0] : null;
       // formData["collection_day"] = dayName;
-      formData["customer"] = customerGroups;
-      formData["vehicles"] = vehicles;
+      formData["customer"] = customerGroups?.map((item) => customer.push(item.id));
+      formData["vehicles"] = vehicles?.map((item) => vehicle.push(item.id));
       formData["container_type"] = form?.container_type?.id ?? null;
       formData["location"] = form?.location?.id ?? null;
 
