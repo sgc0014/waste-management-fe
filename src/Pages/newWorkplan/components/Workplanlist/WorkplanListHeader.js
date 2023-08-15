@@ -218,10 +218,12 @@ function WorkpanListHeader({
     dispatch(fetchWorkplan());
   };
 
-  const debouncedFunction = React.useCallback(debounce(() => {
-
-    dispatch(fetchWorkplan(true));
-  }, 1000), []);
+  const debouncedFunction = React.useCallback(
+    debounce(() => {
+      dispatch(fetchWorkplan(true));
+    }, 1000),
+    []
+  );
 
   const handleSearch = (value) => {
     dispatch(
@@ -230,12 +232,8 @@ function WorkpanListHeader({
       })
     );
 
-    debouncedFunction()
-
-
-
+    debouncedFunction();
   };
-
 
   const { AllCustomer } = useSelector((state) => state.userReducer);
 
@@ -250,7 +248,7 @@ function WorkpanListHeader({
         }}
         textAlign={"left"}
       >
-        <Typography>Workplan List</Typography>
+        <Typography>{translate("Workplan List")}</Typography>
         <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
           <TextField
             sx={{
@@ -273,7 +271,7 @@ function WorkpanListHeader({
               handleSearch(e.target.value);
             }}
             variant="outlined"
-            placeholder={"Search Workplans"}
+            placeholder={translate("Search Workplans")}
             InputProps={{
               startAdornment: (
                 <InputAdornment position="start" size={"14"} color={"#B5B5C3"}>
@@ -319,7 +317,7 @@ function WorkpanListHeader({
                 alignItems={"center"}
                 p={"0px 19px 10px 5px"}
               ></Box>
-              <Typography>Advanced Search</Typography>
+              <Typography>{translate("Advanced Search")}</Typography>
               <Box sx={{ margin: "1.5rem 0 1rem 0" }}>
                 {/* <TextField
                   sx={{
@@ -500,10 +498,10 @@ function WorkpanListHeader({
                 onChange={handlePeriod}
                 sx={{ color: "#B5B5C3" }}
               >
-                <MenuItem value={"today"}>Today</MenuItem>
-                <MenuItem value={"week"}>This Week</MenuItem>
-                <MenuItem value={"month"}>This Month</MenuItem>
-                <MenuItem value={"year"}>This Year</MenuItem>
+                <MenuItem value={"today"}>{translate("Today")}</MenuItem>
+                <MenuItem value={"week"}>{translate("This Week")}</MenuItem>
+                <MenuItem value={"month"}>{translate("This Month")}</MenuItem>
+                <MenuItem value={"year"}>{translate("This Year")}</MenuItem>
               </Select>
             </FormControl>
           </Box>

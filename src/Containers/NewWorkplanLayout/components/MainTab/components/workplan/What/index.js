@@ -279,7 +279,7 @@ function What({
                   whatSection={true}
                   label={
                     <Typography sx={{ textAlign: "center" }}>
-                      Waste <br /> Category
+                      {translate("Waste")} <br /> {translate("Category")}
                     </Typography>
                   }
                 />
@@ -287,7 +287,7 @@ function What({
                   whatSection={true}
                   label={
                     <Typography sx={{ textAlign: "center" }}>
-                      Collection <br /> Reason
+                      {translate("Collection")} <br /> {translate("Reason")}
                     </Typography>
                   }
                 />
@@ -296,7 +296,7 @@ function What({
                   whatSection={true}
                   label={
                     <Typography sx={{ textAlign: "center" }}>
-                      Collection <br /> Logic
+                      {translate("Collection")} <br /> {translate("Logic")}
                     </Typography>
                   }
                 />
@@ -304,7 +304,7 @@ function What({
                   whatSection={true}
                   label={
                     <Typography sx={{ textAlign: "center" }}>
-                      Collection <br /> Target
+                      {translate("Collection")} <br /> {translate("Target")}
                     </Typography>
                   }
                 />

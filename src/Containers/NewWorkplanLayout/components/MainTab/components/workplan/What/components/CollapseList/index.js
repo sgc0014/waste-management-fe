@@ -76,7 +76,7 @@ const CollapseList = ({
               </Typography3>
             </Button>
             <Typography1 sx={{ fontWeight: 400 }} color={'grey1.main'}>
-              ({selectedData.length} Selected)
+              ({selectedData.length} {translate("Selected")})
             </Typography1>
             {/* <Button variant={'outlined'} sx={{ borderRadius: '40px' }}>
               Apply

@@ -80,7 +80,7 @@ const WasteCategory = ({ handleReset, setActiveTab }) => {
               );
             }}
           >
-            Select Collection Reason
+            {translate("Select Collection Reason")}
           </ContainedButton>
         </Box>
       )}

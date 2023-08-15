@@ -410,7 +410,7 @@ function DestinationFilter({
           handleClickNext();
         }}
       >
-        {previewMode ? "Save Edits" : "Next Step"}
+        {previewMode ? translate("Save Edits") : translate("Next Step")}
       </ContainedButton>
     </>
   );

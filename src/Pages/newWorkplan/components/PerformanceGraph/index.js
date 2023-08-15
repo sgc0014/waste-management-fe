@@ -36,6 +36,7 @@ import {
 import GroupsIcon from "@mui/icons-material/Groups";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import { FillButton } from "@/Components/Buttons";
+import { translate } from "@/helpers/common";
 
 const StyledSwitch = styled(Switch)(({ checked, theme }) => ({
   "&  .MuiSwitch-thumb": {
@@ -220,7 +221,7 @@ export const PerformanceGraph = () => {
                 }
                 alt="group"
               />
-              Where
+              {translate("Where")}
             </Box>
             <Popover
               id={"1"}
@@ -261,7 +262,7 @@ export const PerformanceGraph = () => {
                       cursor: "pointer",
                     }}
                   >
-                    Cities ({vechiles?.length ?? 0})
+                    {translate("Cities")} Cities ({vechiles?.length ?? 0})
                   </Typography>
                   <Typography
                     onClick={() => setPerformanceBy("zones")}
@@ -270,7 +271,7 @@ export const PerformanceGraph = () => {
                       cursor: "pointer",
                     }}
                   >
-                    Zones ({driverList?.length ?? 0})
+                    {translate("Zones")} ({driverList?.length ?? 0})
                   </Typography>
                   <Typography
                     onClick={() => setPerformanceBy("sites")}
@@ -279,7 +280,7 @@ export const PerformanceGraph = () => {
                       cursor: "pointer",
                     }}
                   >
-                    Sites ({driverList?.length ?? 0})
+                    {translate("Sites")} ({driverList?.length ?? 0})
                   </Typography>
                 </Box>
                 {/* options list  for vehicle and driver */}
@@ -440,7 +441,7 @@ export const PerformanceGraph = () => {
                     dispatch(fetchWorkplanPerformance());
                   }}
                 >
-                  Show
+                  {translate("Show")}
                 </FillButton>
               </Box>
             </Popover>
@@ -465,7 +466,7 @@ export const PerformanceGraph = () => {
                 src={selectedType === "whom" ? groupSvg : groupDarkSvg}
                 alt="group"
               />
-              Whom
+              {translate("Whom")}{" "}
             </Box>
             <Popover
               id={"1"}
@@ -506,7 +507,7 @@ export const PerformanceGraph = () => {
                       cursor: "pointer",
                     }}
                   >
-                    Vehicle ({vechiles?.length ?? 0})
+                    {translate("Vehicle")} ({vechiles?.length ?? 0})
                   </Typography>
                   <Typography
                     onClick={() => setPerformanceBy("driver")}
@@ -515,7 +516,7 @@ export const PerformanceGraph = () => {
                       cursor: "pointer",
                     }}
                   >
-                    Drivers ({driverList?.length ?? 0})
+                    {translate("Drivers")} ({driverList?.length ?? 0})
                   </Typography>
                   <Typography
                     onClick={() => setPerformanceBy("customer")}
@@ -524,7 +525,7 @@ export const PerformanceGraph = () => {
                       cursor: "pointer",
                     }}
                   >
-                    Customers ({driverList?.length ?? 0})
+                    {translate("Customers")} ({driverList?.length ?? 0})
                   </Typography>
                 </Box>
                 {/* options list  for vehicle and driver */}
@@ -684,7 +685,7 @@ export const PerformanceGraph = () => {
                     dispatch(fetchWorkplanPerformance());
                   }}
                 >
-                  Show
+                  {translate("Show")}
                 </FillButton>
               </Box>
             </Popover>
@@ -708,7 +709,9 @@ export const PerformanceGraph = () => {
               }}
             >
               <img src={truck1Svg} alt="truck" />
-              <Typography sx={{ fontSize: "20px" }}>Total Vechicles</Typography>
+              <Typography sx={{ fontSize: "20px" }}>
+                {translate("Total Vehicles")}
+              </Typography>
               <Typography sx={{ fontSize: "20px" }}>
                 {" "}
                 {vehicleData[0]?.TOTAL_VEHICLES ?? "-"}
@@ -746,20 +749,23 @@ export const PerformanceGraph = () => {
             >
               <StyledTypo1>
                 <StyledBox color={"#657798"} />
-                {vehicleData[0]?.COLLECTED_PERCENTAGE ?? "-"} % Collected
+                {vehicleData[0]?.COLLECTED_PERCENTAGE ?? "-"} %{" "}
+                {translate("Collected")}
               </StyledTypo1>
               <StyledTypo1>
                 <StyledBox color={"#6395F9"} />
-                {vehicleData[0]?.SKIPPED_PERCENTAGE ?? "-"} % Skipped
+                {vehicleData[0]?.SKIPPED_PERCENTAGE ?? "-"} %{" "}
+                {translate("Skipped")}
               </StyledTypo1>
               <StyledTypo1>
                 <StyledBox color={"#62DAAB"} />
-                {vehicleData[0]?.MISSED_PERCENTAGE ?? "-"} % Missed
+                {vehicleData[0]?.MISSED_PERCENTAGE ?? "-"} %{" "}
+                {translate("Missed")}
               </StyledTypo1>
               <StyledTypo1>
                 <StyledBox color={"#DDB77F"} />
                 {vehicleData[0]?.UNPLANNED_COLLECTED_PERCENTAGE ?? "-"} %
-                Unplanned
+                {translate("Unplanned")}
               </StyledTypo1>
             </Box>
           </Box>
@@ -785,9 +791,11 @@ export const PerformanceGraph = () => {
                 alignItems: "start",
               }}
             >
-              <Typography sx={{ fontSize: "20px" }}>Performance</Typography>
+              <Typography sx={{ fontSize: "20px" }}>
+                {translate("Performance")}
+              </Typography>
               <Typography sx={{ color: "#CECCDB", fontSize: "12px" }}>
-                Driver Name
+                {translate("Driver Name")}
               </Typography>
             </Box>
 
@@ -799,7 +807,7 @@ export const PerformanceGraph = () => {
                   color: checked ? "grey" : "#E01943",
                 }}
               >
-                WorkPlan Duration
+                {translate("Workplan Duration")}
               </Typography>
               <StyledSwitch
                 checked={performanceContainerCollection}
@@ -813,7 +821,7 @@ export const PerformanceGraph = () => {
                   color: checked ? "#19AEFF" : "grey",
                 }}
               >
-                Containers Collection
+                {translate("Collected Containers")}
               </Typography>
             </Box>
             <IconButton
@@ -862,8 +870,10 @@ export const PerformanceGraph = () => {
             }}
           >
             <Typography sx={{ fontSize: "12px" }}>
-              <span style={{ color: "#CECCDB" }}>Total :</span>{" "}
-              <span>{performanceContainerCount ?? "-"} Containers</span>
+              <span style={{ color: "#CECCDB" }}>{translate('Total')} :</span>{" "}
+              <span>
+                {performanceContainerCount ?? "-"} {translate("Containers")}
+              </span>
             </Typography>
           </Box>
           <Box style={{ width: "100%", height: "270px" }}>
@@ -935,7 +945,7 @@ export const PerformanceGraph = () => {
               active={performanceGroupBy === "week"}
               checked={checked}
             >
-              Week
+              {translate("Week")}{" "}
             </StyledTypo>
             <StyledTypo
               onClick={() => {
@@ -944,7 +954,7 @@ export const PerformanceGraph = () => {
               active={performanceGroupBy === "month"}
               checked={false}
             >
-              Month
+              {translate("Month")}
             </StyledTypo>
             <StyledTypo
               onClick={() => {
@@ -953,7 +963,7 @@ export const PerformanceGraph = () => {
               active={performanceGroupBy === "year"}
               checked={false}
             >
-              Year
+              {translate("Year")}
             </StyledTypo>
           </Box>
         </Card>

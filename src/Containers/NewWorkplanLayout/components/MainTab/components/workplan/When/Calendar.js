@@ -855,7 +855,7 @@ function Calendar({
         {!previewMode && <BackButton onClick={() => setActiveTab("where")} />}{" "}
         {!previewMode && (
           <ContainedButton setActiveTab={() => setActiveTab("what")}>
-            Next Step
+           {translate('Next Step')} 
           </ContainedButton>
         )}
       </Box>
