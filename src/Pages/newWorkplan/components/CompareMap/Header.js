@@ -53,7 +53,7 @@ function Header({
       <Box sx={{ display: "flex", alignItems: "center", gap: "15px" }}>
         <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
           <Typography sx={{ fontSize: "13px", color: "#717171" }}>
-            City
+           {translate("City")} 
           </Typography>
           :
           <Typography sx={{ fontSize: "13px", color: "#B5B5C3" }}>
@@ -63,7 +63,7 @@ function Header({
         {"|"}
         <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
           <Typography sx={{ fontSize: "13px", color: "#717171" }}>
-            Zones
+           {translate("Zones")} 
           </Typography>
           :
           <Typography sx={{ fontSize: "13px", color: "#B5B5C3" }}>
@@ -73,7 +73,7 @@ function Header({
         {"|"}
         <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
           <Typography sx={{ fontSize: "13px", color: "#717171" }}>
-            When
+           {translate("When")} 
           </Typography>
           :
           <Typography sx={{ fontSize: "13px", color: "#B5B5C3" }}>
@@ -83,7 +83,7 @@ function Header({
         {"|"}
         <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
           <Typography sx={{ fontSize: "13px", color: "#717171" }}>
-            Truck ID
+            {translate("Truck ID")}
           </Typography>
           :
           <Typography sx={{ fontSize: "13px", color: "#B5B5C3" }}>

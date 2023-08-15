@@ -17,6 +17,7 @@ import {
   setWorkplanFilter,
 } from "@/Redux/Action/workplanAction";
 import { max } from "lodash";
+import { translate } from "@/helpers/common";
 
 const Typography3 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -175,14 +176,16 @@ function Target({ setActiveTab }) {
           sx={{ color: "grey", marginRight: "auto" }}
           aria-label="Explore Bahamas Islands"
         >
-          Reset
+         {translate("Reset")} 
         </Button>
         {!previewMode && (
           <ContainedButton
             setActiveTab={() => setActiveTab("whom")}
             showIcon={false}
           >
-            Assign Workplan
+          {translate("Assign Workplan")}
+
+          
           </ContainedButton>
         )}
       </Box>

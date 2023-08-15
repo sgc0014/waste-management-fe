@@ -47,6 +47,7 @@ import dragIndicatorSvg from "../../../../../../../../../assets/images/dragIndic
 import { BackButton, ContainedButton } from "@/Components/Buttons";
 import { useDispatch, useSelector } from "react-redux";
 import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
+import { translate } from "@/helpers/common";
 
 const StyledBox = styled((props) => {
   const { ...other } = props;
@@ -296,14 +297,14 @@ const Logic = ({
             aria-label="Explore Bahamas Islands"
             onClick={() => setParentSelected([])}
           >
-            Reset
+            {translate("Reset")}
           </Button>
 
           <ContainedButton
             setActiveTab={() => setActiveTab("whom")}
             showIcon={false}
           >
-            Assign Workplan
+            {translate("Assign Workplan")}
           </ContainedButton>
         </Box>
       ) : (
@@ -328,7 +329,7 @@ const Logic = ({
                 onClick={() => setEnableTab(null)}
                 sx={{ marginRight: "auto" }}
               >
-                {"Back"}
+                {translate("Back")}
               </BackButton>
             ) : (
               <></>
@@ -341,7 +342,7 @@ const Logic = ({
               aria-label="Explore Bahamas Islands"
               onClick={() => setParentSelected([])}
             >
-              {"Reset"}
+              {translate("Reset")}
             </Button>
           )}
 
@@ -439,8 +440,6 @@ export const Priority = ({
 
     setBoxes(uniqueThresholdType);
   }, [selectedThresholdList]);
-
-
 
   React.useEffect(() => {
     dispatch(
@@ -559,7 +558,7 @@ export const Priority = ({
             ))}
         </Box>
         <Box pb={"11px"} mt={"30px"}>
-          <Typography3>Container Fullness</Typography3>
+          <Typography3>{translate("Container Fullness")}</Typography3>
         </Box>
         <Divider />
         {taskList.map((data) => (
@@ -778,8 +777,9 @@ export const ManagedRoute = ({
                       textAlign: "center",
                     }}
                   >
-                    Drag n Drop the address you want to move to the Route List
-                    on the right.
+                    {translate(
+                      "Drag n Drop the address you want to move to the Route List on the right."
+                    )}
                   </Typography>
                 </Box>
                 <Box
@@ -955,7 +955,7 @@ export const ManagedRoute = ({
                     />
                   </Box>
                   <Box sx={{ flexGrow: "1" }}>
-                    <Typography>Route List</Typography>
+                    <Typography>{translate("Route List")}</Typography>
                     <Box
                       sx={{
                         border: "1px solid #E1E3EA",
@@ -998,7 +998,7 @@ export const ManagedRoute = ({
                           }}
                         >
                           <img src={homeSvg} alt="home" />{" "}
-                          <Typography>Start Point</Typography>
+                          <Typography>{translate("Start Point")}</Typography>
                         </Box>
                         <Box
                           sx={{
@@ -1007,7 +1007,7 @@ export const ManagedRoute = ({
                             gap: ".7rem",
                           }}
                         >
-                          <Typography sx={{}}>Address 1</Typography>{" "}
+                          <Typography sx={{}}>{translate("Address 1")}</Typography>{" "}
                           <img src={closeSvg} alt="close" />
                         </Box>
                       </Box>
@@ -1032,7 +1032,7 @@ export const ManagedRoute = ({
                           }}
                         >
                           <img src={intermediateSvg} alt="home" />{" "}
-                          <Typography>Intermediate Point:</Typography>
+                          <Typography>{translate("Intermediate Point")}:</Typography>
                         </Box>
                         <Box
                           sx={{
@@ -1066,7 +1066,7 @@ export const ManagedRoute = ({
                           }}
                         >
                           <img src={endPointSvg} alt="home" />{" "}
-                          <Typography>End Point:</Typography>
+                          <Typography>{translate("End Point")}:</Typography>
                         </Box>
                         <Box
                           sx={{
@@ -1099,11 +1099,11 @@ export const ManagedRoute = ({
                   sx={{ color: "grey", marginRight: "auto" }}
                   aria-label="Explore Bahamas Islands"
                 >
-                  Reset
+                 {translate("Reset")} 
                 </Button>
 
                 <ContainedButton showIcon={false}>
-                  Save Managed Route{" "}
+                  {translate("Save Managed Route")}
                 </ContainedButton>
               </Box>
             </Box>
@@ -1139,7 +1139,7 @@ export const ManagedRoute = ({
                         lineHeight: "24px",
                       }}
                     >
-                      Add New
+                      {translate("Add New")}
                     </Typography>
                     <Typography
                       sx={{
@@ -1148,7 +1148,7 @@ export const ManagedRoute = ({
                         lineHeight: "24px",
                       }}
                     >
-                      Route Point
+                     {translate("Route Point")} 
                     </Typography>
                     <img
                       src={closeSvg}
@@ -1224,7 +1224,7 @@ export const ManagedRoute = ({
                         cursor: "pointer",
                       }}
                     >
-                      Cancel
+                     {translate("Cancel")} 
                     </Typography>
                     <Typography
                       sx={{
@@ -1243,7 +1243,7 @@ export const ManagedRoute = ({
                         cursor: "pointer",
                       }}
                     >
-                      Save
+                     {translate("Save")} 
                     </Typography>
                   </Box>
                 </Box>
@@ -1271,14 +1271,14 @@ export const ManagedRoute = ({
                       color: "#7D82A3",
                     }}
                   >
-                    Start Point
+                    {translate("Start Point")}
                   </Typography>
                   <Typography
                     sx={{
                       color: "#181C32",
                     }}
                   >
-                    Address or Lat/Lng
+                  {translate("Address or Lat/Lng")} 
                   </Typography>
                 </Box>
                 <Box
@@ -1293,14 +1293,14 @@ export const ManagedRoute = ({
                       color: "#7D82A3",
                     }}
                   >
-                    Start Point
+                    {translate("Start Point")}
                   </Typography>
                   <Typography
                     sx={{
                       color: "#181C32",
                     }}
                   >
-                    Address or Lat/Lng
+                   {translate("Address or Lat/Lng")} 
                   </Typography>
                 </Box>
               </Box>
@@ -1319,11 +1319,11 @@ export const ManagedRoute = ({
                   sx={{ color: "grey", marginRight: "auto" }}
                   aria-label="Explore Bahamas Islands"
                 >
-                  Reset
+                  {translate("Reset")}
                 </Button>
 
                 <ContainedButton showIcon={false}>
-                  Save Managed Route{" "}
+                  {translate("Save Managed Route")}
                 </ContainedButton>
               </Box>
             </Box>
@@ -1368,22 +1368,22 @@ export const ManagedRoute = ({
                         <StyledBox>
                           {" "}
                           <img src={refreshSvg} alt="icon" />{" "}
-                          <Typography>Duplicate</Typography>
+                          <Typography>{translate("Duplicate")}</Typography>
                         </StyledBox>
                         <StyledBox>
                           {" "}
                           <img src={eyeOutlineSvg} alt="icon" />{" "}
-                          <Typography>View</Typography>
+                          <Typography>V{translate("View")}</Typography>
                         </StyledBox>
                         <StyledBox>
                           {" "}
                           <img src={pencilSvg} alt="icon" />{" "}
-                          <Typography>Edit</Typography>
+                          <Typography>{translate("Edit")}</Typography>
                         </StyledBox>
                         <StyledBox>
                           {" "}
                           <img src={deleteSvg} alt="icon" />{" "}
-                          <Typography>Delete</Typography>
+                          <Typography>{translate("Delete")}</Typography>
                         </StyledBox>
                       </Box>
                     </Fade>
@@ -1418,7 +1418,7 @@ export const ManagedRoute = ({
                       style={{ marginRight: "10px" }}
                     />
                     <Typography sx={{ color: "#B5B5C3", display: "flex" }}>
-                      Start: Address 1 | End: Address 2
+                      {translate("Start:")} Address 1 | {translate("End:")} Address 2
                     </Typography>
                   </Box>
                   <Box display={"flex"} gap={"4px"} alignItems={"center"}>
@@ -1628,7 +1628,7 @@ export const ManagedRoute = ({
                   sx={{ color: "grey" }}
                   aria-label="Explore Bahamas Islands"
                 >
-                  Reset
+                 {translate('Reset')}
                 </Button>
               </Box>
             </Box>

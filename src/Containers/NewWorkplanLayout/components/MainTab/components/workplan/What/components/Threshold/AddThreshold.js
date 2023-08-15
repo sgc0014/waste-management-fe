@@ -307,7 +307,7 @@ const ThresholdAdd = ({
 
           <Box display={"inline-flex"} alignItems={"center"} gap={"5px"}>
             {nameMode === "view" ? (
-              <Typography fontSize={"15px"}>Set New Threshold</Typography>
+              <Typography fontSize={"15px"}>{translate("Set New Threshold")}</Typography>
             ) : nameMode === "edit" ? (
               <StyledTextField
                 placeholder="Set threshold name here"
@@ -358,7 +358,7 @@ const ThresholdAdd = ({
         </Box>
         <Box pr={"15px"}>
           <Typography fontSize={"12px"}>
-            Last Updated : Monday 24 May 2023, 22:00
+            {translate("Last Updated")} : Monday 24 May 2023, 22:00
           </Typography>
         </Box>
       </Box>
@@ -425,7 +425,7 @@ const ThresholdAdd = ({
           <>
             <Box mt={"14px"}>
               <Typography fontSize={"12px"} sx={{ color: "#222222" }}>
-                Set a rule with container that is Last Pickup
+                {translate("Set a rule with container that is Last Pickup")}
               </Typography>
             </Box>
             <Box mb={"29px"} mt={"29px"} textAlign={"center"}>
@@ -496,7 +496,7 @@ const ThresholdAdd = ({
           <>
             <Box mt={"14px"}>
               <Typography fontSize={"12px"} sx={{ color: "#222222" }}>
-                Set a rule with container that is Must be Collected
+               {translate("Set a rule with container that is Must be Collected")} 
               </Typography>
             </Box>
             <Box
@@ -511,7 +511,7 @@ const ThresholdAdd = ({
                 fontWeight={500}
                 sx={{ color: "#181C32" }}
               >
-                Must Collected <br /> Container
+                {translate("Must Collected")} <br /> {translate("Container")}
               </Typography>
             </Box>
           </>
@@ -528,7 +528,7 @@ const ThresholdAdd = ({
                 fontWeight={500}
                 sx={{ color: "#181C32" }}
               >
-                Set {threshold_type} Range (%)
+                {translate("Set")} {threshold_type} {translate("Range")} (%)
               </Typography>
               <Box mt={"22px"}>
                 <CustomSlider
@@ -572,7 +572,7 @@ const ThresholdAdd = ({
           onClick={handleClick}
         >
           <Typography sx={{ whiteSpace: "noWrap" }}>
-            + Add Waste Category
+            {translate("+ Add Waste Category")}
           </Typography>
           {/* Popper */}
         </Box>
@@ -655,7 +655,7 @@ const ThresholdAdd = ({
                       setOpen(false);
                     }}
                   >
-                    Apply
+                   {translate("Apply")} 
                   </FillButton>
                   {/* <Box
                       display={"flex"}
@@ -704,7 +704,7 @@ const ThresholdAdd = ({
             handleSaveThreshold();
           }}
         >
-          Save Rule
+          {translate("Save Rule")}
         </ContainedButton>
       </Box>
       {/* <Box

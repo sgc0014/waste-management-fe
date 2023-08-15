@@ -35,6 +35,7 @@ import {
   deleteWorkplanThresholdDelete,
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
+import { translate } from "@/helpers/common";
 const StyledBox = styled((props) => {
   const { ...other } = props;
   return <Box {...other} />;
@@ -114,7 +115,7 @@ const WasteCategoryList = ({
           }}
         >
           <Typography sx={{ whiteSpace: "noWrap" }}>
-            Create New Waste Category List {">"}{" "}
+            {translate("Create New Waste Category List")} {">"}{" "}
           </Typography>
         </Box>
 
@@ -127,7 +128,7 @@ const WasteCategoryList = ({
             fontWeight: 500,
           }}
         >
-          Select Waste Category List(
+          {translate("Select Waste Category List")}(
           {selectedRuleList && selectedRuleList?.length})
         </MuiTypography>
 
@@ -368,8 +369,9 @@ export const SingleWasteCategory = ({
                 }}
               >
                 <Typography sx={{ fontSize: "13px" }}>
-                  View {rule?.name}
+                  {translate("View")} {rule?.name}
                 </Typography>
+
 
                 {ruleInfo
                   ?.filter((el) => el?.value?.length > 0)

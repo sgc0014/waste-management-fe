@@ -109,7 +109,7 @@ function WorkplanList({ handleChange }) {
     page,
     selectedWorkplan,
   } = useSelector((state) => state.workplanReducer);
-  console.log("searchWorkplanList", workplanList)
+  console.log("searchWorkplanList", workplanList);
   const dispatch = useDispatch();
   const [anchorEl, setAnchorEl] = useState(null);
 
@@ -287,100 +287,114 @@ function WorkplanList({ handleChange }) {
           </TableHead>
           <TableBody>
             {workplanList &&
-              workplanList
-                .map((workplan, i) => (
-                  <TableRow
-                    hover
-                    role="checkbox"
-                    tabIndex={-1}
-                    key={workplan?.id}
-                  >
-                    {headCells
-                      ?.filter((el) => el.visible)
-                      .map((head) =>
-                        head?.id === "name" ? (
-                          <TableCell>
-                            <Box
-                              display="inline-flex"
-                              alignItems={"center"}
-                              gap={"5px"}
+              workplanList.map((workplan, i) => (
+                <TableRow
+                  hover
+                  role="checkbox"
+                  tabIndex={-1}
+                  key={workplan?.id}
+                >
+                  {headCells
+                    ?.filter((el) => el.visible)
+                    .map((head) =>
+                      head?.id === "name" ? (
+                        <TableCell>
+                          <Box
+                            display="inline-flex"
+                            alignItems={"center"}
+                            gap={"5px"}
+                          >
+                            <StyledTypo1
+                              color={
+                                selectedWorkplan?.id === workplan?.id
+                                  ? "success.main"
+                                  : "primary"
+                              }
                             >
-                              <StyledTypo1
+                              {" "}
+                              {workplan?.name}
+                            </StyledTypo1>
+                            {i % 2 === 0 ? (
+                              <FavoriteBorder
                                 color={
-                                  selectedWorkplan?.id === workplan?.id
-                                    ? "success.main"
-                                    : "primary"
+                                  selectedWorkplan?.id !== workplan?.id
+                                    ? "primary"
+                                    : "success"
                                 }
-                              >
-                                {" "}
-                                {workplan?.name}
-                              </StyledTypo1>
-                              {i % 2 === 0 ? (
-                                <FavoriteBorder
-                                  color={
-                                    selectedWorkplan?.id !== workplan?.id
-                                      ? "primary"
-                                      : "success"
-                                  }
-                                  sx={{ width: "13px", height: "12px" }}
-                                />
-                              ) : (
-                                <Favorite
-                                  color={
-                                    selectedWorkplan?.id !== workplan?.id
-                                      ? "primary"
-                                      : "success"
-                                  }
-                                  sx={{ width: "13px", height: "12px" }}
-                                />
-                              )}
-                              {selectedWorkplan?.id === workplan?.id && (
-                                <Check color="success" size="small" />
-                              )}
-                            </Box>
-                            <Typography
-                              sx={{
-                                fontSize: "11px",
-                                color: "rgba('#7E8299',0.6)",
-                              }}
-                            >
-                              Created by{" "}
-                              <span style={{ color: "#7E8299" }}>{workplan?.created_by?.name ?? '-'}</span>
-                            </Typography>
-                          </TableCell>
-                        ) : head?.id === "customer" ? (
-                          <TableCell>
-                            <StyledTypo2>{(workplan?.customer && !!workplan?.customer.length) ? workplan?.customer.map(el => el?.customer_name).join(', ') : '-'}</StyledTypo2>
-                          </TableCell>
-                        ) : head?.id === "city" ? (
-                          <TableCell>
-                            <StyledTypo2> {workplan?.city ? workplan?.city.map(el => el?.name).join(', ') : '-'}</StyledTypo2>
-                          </TableCell>
-                        ) : head?.id === "last_executed" ? (
-                          <TableCell>
-                            <StyledTypo2>
-                              {workplan?.last_schedule_date ? moment(workplan?.last_schedule_date).format(
-                                "D MMM YYYY"
-                              ) : '-'}
-                            </StyledTypo2>
-                          </TableCell>
-                        ) : head?.id === "status" ? (
-                          <TableCell>
-                            <Status workplan={workplan} dispatch={dispatch} />
-                          </TableCell>
-                        ) : (
-                          ""
-                        )
-                      )}
-                  </TableRow>
-                ))}
+                                sx={{ width: "13px", height: "12px" }}
+                              />
+                            ) : (
+                              <Favorite
+                                color={
+                                  selectedWorkplan?.id !== workplan?.id
+                                    ? "primary"
+                                    : "success"
+                                }
+                                sx={{ width: "13px", height: "12px" }}
+                              />
+                            )}
+                            {selectedWorkplan?.id === workplan?.id && (
+                              <Check color="success" size="small" />
+                            )}
+                          </Box>
+                          <Typography
+                            sx={{
+                              fontSize: "11px",
+                              color: "rgba('#7E8299',0.6)",
+                            }}
+                          >
+                          {translate("Created by")}  {" "}
+                            <span style={{ color: "#7E8299" }}>
+                              {workplan?.created_by?.name ?? "-"}
+                            </span>
+                          </Typography>
+                        </TableCell>
+                      ) : head?.id === "customer" ? (
+                        <TableCell>
+                          <StyledTypo2>
+                            {workplan?.customer && !!workplan?.customer.length
+                              ? workplan?.customer
+                                  .map((el) => el?.customer_name)
+                                  .join(", ")
+                              : "-"}
+                          </StyledTypo2>
+                        </TableCell>
+                      ) : head?.id === "city" ? (
+                        <TableCell>
+                          <StyledTypo2>
+                            {" "}
+                            {workplan?.city
+                              ? workplan?.city.map((el) => el?.name).join(", ")
+                              : "-"}
+                          </StyledTypo2>
+                        </TableCell>
+                      ) : head?.id === "last_executed" ? (
+                        <TableCell>
+                          <StyledTypo2>
+                            {workplan?.last_schedule_date
+                              ? moment(workplan?.last_schedule_date).format(
+                                  "D MMM YYYY"
+                                )
+                              : "-"}
+                          </StyledTypo2>
+                        </TableCell>
+                      ) : head?.id === "status" ? (
+                        <TableCell>
+                          <Status workplan={workplan} dispatch={dispatch} />
+                        </TableCell>
+                      ) : (
+                        ""
+                      )
+                    )}
+                </TableRow>
+              ))}
             <TableRow hover role="checkbox" tabIndex={-1}>
               <TableCell>
                 <StyledTypo1> {"Workplan 1"}</StyledTypo1>
                 <Typography
                   sx={{ fontSize: "11px", color: "rgba('#7E8299',0.6)" }}
                 >
-                  Created by <span style={{ color: "#7E8299" }}>Jonathan</span>
+                  {translate("Created by")} <span style={{ color: "#7E8299" }}>Jonathan</span>
                 </Typography>
               </TableCell>
               <TableCell>
@@ -405,7 +419,7 @@ function WorkplanList({ handleChange }) {
                     textAlign: "center",
                   }}
                 >
-                  Completed
+                  {translate("Completed")}
                 </Box>
               </TableCell>
             </TableRow>
@@ -434,7 +448,7 @@ function WorkplanList({ handleChange }) {
                     textAlign: "center",
                   }}
                 >
-                  Inactive
+                 {translate("Inactive")} 
                 </Box>
               </TableCell>
             </TableRow>
@@ -523,7 +537,6 @@ function WorkplanList({ handleChange }) {
 }
 
 export const Status = ({ workplan, dispatch }) => {
-
   const [pieGrEl, setAnchorpieGrEl] = useState(null);
 
   const pieOpen = Boolean(pieGrEl);
@@ -543,9 +556,7 @@ export const Status = ({ workplan, dispatch }) => {
   };
 
   const handleConfirmExecute = () => {
-    dispatch(
-      executeWorkplanSave(workplan?.id)
-    )
+    dispatch(executeWorkplanSave(workplan?.id));
 
     handleCloseExecuteModal();
   };
@@ -561,57 +572,50 @@ export const Status = ({ workplan, dispatch }) => {
   };
 
   const handleConfirmDelete = () => {
-    dispatch(
-      workplanDashboardDelete(workplan?.id)
-    )
+    dispatch(workplanDashboardDelete(workplan?.id));
     handleCloseExecuteModal();
   };
 
   const handleViewSelectWorkplan = (workplan, preview) => {
-    console.log('preview', preview)
-    dispatch(onSelectCurrentWorkplan(workplan, preview))
+    console.log("preview", preview);
+    dispatch(onSelectCurrentWorkplan(workplan, preview));
     if (preview) {
       dispatch(
         setWorkplanAllFilter({
           previewMode: preview,
           workplanName: workplan?.name,
           selectedCity:
-            (workplan?.city
-              ? workplan?.city.map(el => el?.name)
-              : []) ?? [],
+            (workplan?.city ? workplan?.city.map((el) => el?.name) : []) ?? [],
           selectedZone:
-            (workplan?.zone
-              ? workplan?.zone.map(el => el?.name)
-              : []) ?? [],
+            (workplan?.zone ? workplan?.zone.map((el) => el?.name) : []) ?? [],
           containerGroup:
             (workplan?.container_group_id
-              ? workplan?.container_group_id
-
-                .map((el) => Number(el))
+              ? workplan?.container_group_id.map((el) => Number(el))
               : []) ?? [],
           selectedLocation:
             (workplan?.location
-              ? workplan?.location.map(el => el?.name)
+              ? workplan?.location.map((el) => el?.name)
               : []) ?? [],
           selectedContainers:
-            (workplan?.container_id
-              ? workplan?.container_id
-              : []) ?? [],
+            (workplan?.container_id ? workplan?.container_id : []) ?? [],
           selectedVehicle:
-            (workplan?.selectedVehicle
-              ? workplan?.selectedVehicle
-              : []) ?? [],
+            (workplan?.selectedVehicle ? workplan?.selectedVehicle : []) ?? [],
           start_date:
-            (workplan?.start_date ? workplan?.start_date.split("T")[0] : moment().format("YYYY-MM-DD")) ??
-            moment().format("YYYY-MM-DD"),
+            (workplan?.start_date
+              ? workplan?.start_date.split("T")[0]
+              : moment().format("YYYY-MM-DD")) ?? moment().format("YYYY-MM-DD"),
           start_time: {
             hours:
-              (workplan.start_time ? workplan.start_time?.split("T")[1]?.split(":")[0] : '12') ?? "12",
+              (workplan.start_time
+                ? workplan.start_time?.split("T")[1]?.split(":")[0]
+                : "12") ?? "12",
             minutes:
-              (workplan.start_time ? workplan.start_time?.split("T")[1]?.split(":")[1] : '00') ?? "00",
+              (workplan.start_time
+                ? workplan.start_time?.split("T")[1]?.split(":")[1]
+                : "00") ?? "00",
             type: workplan.start_time_type ?? "am",
           },
-          repeat: workplan?.repeat ? workplan?.repeat[0] : 'DAY' ?? "DAY",
+          repeat: workplan?.repeat ? workplan?.repeat[0] : "DAY" ?? "DAY",
           period: workplan?.period ?? 3,
 
           type: workplan?.type ?? "container",
@@ -625,26 +629,29 @@ export const Status = ({ workplan, dispatch }) => {
             null,
           assignedVechile: workplan?.vehicles ?? null,
           driversData: workplan?.drivers,
-          selectedDriver: workplan?.driver ? workplan?.driver.map(el => el?.id) : [],
-          selectedVechile: workplan?.vehicle ? workplan?.vehicle.map(el => el?.id) : [],
-
+          selectedDriver: workplan?.driver
+            ? workplan?.driver.map((el) => el?.id)
+            : [],
+          selectedVechile: workplan?.vehicle
+            ? workplan?.vehicle.map((el) => el?.id)
+            : [],
         })
       );
     }
 
-    handlePieClose()
-  }
+    handlePieClose();
+  };
 
   return (
     <>
-      <Box display={'inline-flex'} gap="5px">
+      <Box display={"inline-flex"} gap="5px">
         <CustomDialog
           onClose={handleCloseExecuteModal}
           open={openExecute}
           onConfirm={handleConfirmExecute}
           title={"Are you sure you want to execute the workplan?"}
         />
-        {console.log('openDelete', openDelete)}
+        {console.log("openDelete", openDelete)}
         <CustomDialog
           onClose={handleCloseDeleteModal}
           open={openDelete}
@@ -652,27 +659,22 @@ export const Status = ({ workplan, dispatch }) => {
           title={"Are you sure you want to delete the workplan?"}
         />
         <Box
-          p={'10px'}
-          borderRadius={'20px'}
+          p={"10px"}
+          borderRadius={"20px"}
           sx={{
-            border: theme =>
-              `1px solid ${theme.palette.success.main}`,
-            borderRadius: '6px',
-            color: 'success.main',
-            textAlign: 'center'
+            border: (theme) => `1px solid ${theme.palette.success.main}`,
+            borderRadius: "6px",
+            color: "success.main",
+            textAlign: "center",
           }}
-          width={'95px'}
+          width={"95px"}
         >
-          {workplan?.status
-            ? getWorkplanType[workplan?.status] ?? 'open'
-            : '-'}
+          {workplan?.status ? getWorkplanType[workplan?.status] ?? "open" : "-"}
         </Box>
-        <IconButton onClick={(event) => setAnchorpieGrEl(event.currentTarget)
-        }>
+        <IconButton onClick={(event) => setAnchorpieGrEl(event.currentTarget)}>
           <MoreVert size="small" />
         </IconButton>
       </Box>
-
 
       <Popover
         open={pieOpen}
@@ -685,74 +687,107 @@ export const Status = ({ workplan, dispatch }) => {
         disableScrollLock={true}
         PaperProps={{
           style: {
-            boxShadow: '0px 3px 6px 0px #00000029',
-            borderRadius: '5px',
-            width: '130px'
-
-          }
+            boxShadow: "0px 3px 6px 0px #00000029",
+            borderRadius: "5px",
+            width: "130px",
+          },
         }}
       >
-
         <Box display={"flex"} flexDirection={"column"}>
-
           <Box
             display={"flex"}
-            flexDirection={'column'}
+            flexDirection={"column"}
             gap={"10px"}
             alignItems={"center"}
-            p={'5px 10px'}
+            p={"5px 10px"}
           >
             <Box
-              sx={{ cursor: 'pointer' }}
+              sx={{ cursor: "pointer" }}
               onClick={() => {
-
-                handleViewSelectWorkplan(workplan, false)
-                handlePieClose()
+                handleViewSelectWorkplan(workplan, false);
+                handlePieClose();
               }}
-
-              display="flex" width={'100%'} gap={'5px'} cursor='pointer' alignItems={'center'}>
-              <img style={{ width: '18px', height: '12px' }} src={view} alt="view" />
-              <Typography style={{ color: '#707070' }} fontSize="12px">View</Typography>
+              display="flex"
+              width={"100%"}
+              gap={"5px"}
+              cursor="pointer"
+              alignItems={"center"}
+            >
+              <img
+                style={{ width: "18px", height: "12px" }}
+                src={view}
+                alt="view"
+              />
+              <Typography style={{ color: "#707070" }} fontSize="12px">
+                View
+              </Typography>
             </Box>
             <Box
-              sx={{ cursor: 'pointer' }}
-
+              sx={{ cursor: "pointer" }}
               onClick={() => {
-                handleViewSelectWorkplan(workplan, true)
-
+                handleViewSelectWorkplan(workplan, true);
               }}
-
-              display="flex" width={'100%'} gap={'5px'} cursor='pointer' alignItems={'center'}>
-              <img style={{ width: '18px', height: '12px' }} src={view} alt="view" />
-              <Typography style={{ color: '#707070' }} fontSize="12px">Edit</Typography>
+              display="flex"
+              width={"100%"}
+              gap={"5px"}
+              cursor="pointer"
+              alignItems={"center"}
+            >
+              <img
+                style={{ width: "18px", height: "12px" }}
+                src={view}
+                alt="view"
+              />
+              <Typography style={{ color: "#707070" }} fontSize="12px">
+                Edit
+              </Typography>
             </Box>
             <Box
-              sx={{ cursor: 'pointer' }}
-
+              sx={{ cursor: "pointer" }}
               onClick={() => {
-                handleClickOpenExecute(workplan)
+                handleClickOpenExecute(workplan);
               }}
-              display="flex" width={'100%'} gap={'5px'} cursor='pointer' alignItems={'center'}>
-              <img style={{ width: '18px', height: '12px' }} src={exec} alt="view" />
-              <Typography style={{ color: '#707070' }} fontSize="12px">Execute</Typography>
+              display="flex"
+              width={"100%"}
+              gap={"5px"}
+              cursor="pointer"
+              alignItems={"center"}
+            >
+              <img
+                style={{ width: "18px", height: "12px" }}
+                src={exec}
+                alt="view"
+              />
+              <Typography style={{ color: "#707070" }} fontSize="12px">
+                Execute
+              </Typography>
             </Box>
             <Box
-              sx={{ cursor: 'pointer' }}
-
+              sx={{ cursor: "pointer" }}
               onClick={() => {
-                console.log('12134')
-                handleClickOpenDelete(workplan)
-
+                console.log("12134");
+                handleClickOpenDelete(workplan);
               }}
-              display="flex" width={'100%'} gap={'5px'} cursor='pointer' alignItems={'center'}>
-              <img style={{ width: '18px', height: '12px' }} src={del} alt="view" />
-              <Typography style={{ color: '#707070' }} fontSize="12px">Delete</Typography>
+              display="flex"
+              width={"100%"}
+              gap={"5px"}
+              cursor="pointer"
+              alignItems={"center"}
+            >
+              <img
+                style={{ width: "18px", height: "12px" }}
+                src={del}
+                alt="view"
+              />
+              <Typography style={{ color: "#707070" }} fontSize="12px">
+                Delete
+              </Typography>
             </Box>
-          </Box >
-
-        </Box >
-      </Popover ></>
-  )
-}
+          </Box>
+        </Box>
+      </Popover>
+    </>
+  );
+};
 
 export default WorkplanList;

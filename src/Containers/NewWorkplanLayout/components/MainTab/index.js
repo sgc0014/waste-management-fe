@@ -139,7 +139,7 @@ function MainTab({
               ) : (
                 <Typography sx={{ fontWeight: "400" }} fontSize={"16px"}>
                   {" "}
-                  CREATE WORKPLAN
+                 {translate("CREATE WORKPLAN")} 
                 </Typography>
               )
             }

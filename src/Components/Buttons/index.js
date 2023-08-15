@@ -1,6 +1,7 @@
 import { Box, Typography } from "@mui/material";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
+import { translate } from "@/helpers/common";
 export const ContainedButton = ({
   children,
   showIcon = true,
@@ -77,7 +78,7 @@ export const BackButton = ({ onClick }) => {
           textDecoration: "underline",
         }}
       >
-        <ChevronLeftIcon /> Back
+        <ChevronLeftIcon /> {translate("Back")}
       </Typography>
     </Box>
   );

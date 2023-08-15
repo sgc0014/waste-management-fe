@@ -441,12 +441,15 @@ export const AddAndEditUserModal = ({
                                               linkType === "link type"
                                                 ? ""
                                                 : linkType
-                                            } ${data?.roles__name}`
-                                          : data?.roles__name}
+                                            } ${translate(
+                                              `${data?.roles__name}`
+                                            )}`
+                                          : translate(`${data?.roles__name}`)}
                                       </Form.Label>
                                       <p>
-                                        Best for business owners and company
-                                        administrators
+                                        {translate(
+                                          "Best for business owners and company administrators"
+                                        )}
                                       </p>
                                     </Form.Group>
                                   </div>
@@ -463,17 +466,20 @@ export const AddAndEditUserModal = ({
                                           setLinkType(e.target.value)
                                         }
                                       >
-                                        <option>link type</option>
+                                        <option>
+                                          {translate("Link type")}
+                                        </option>
                                         {linkTypeData.map((data, index) => {
                                           return (
                                             <option key={index} value={data.id}>
-                                              {data.name}
+                                              {translate(`${data.name}`)}
                                             </option>
                                           );
                                         })}
                                       </Form.Select>
                                     </Form.Group>
                                   </Col>
+                                  
                                   {linkType &&
                                   linkType?.length > 0 &&
                                   linkType !== "link type" ? (
@@ -561,7 +567,9 @@ export const AddAndEditUserModal = ({
                 <div className="table-check-box">
                   <Form.Check
                     inline
-                    label="User can change password on first time login"
+                    label={translate(
+                      "User can change password on first time login"
+                    )}
                     type="checkbox"
                     id="changePassword"
                     checked={ChangePassword}
@@ -573,7 +581,7 @@ export const AddAndEditUserModal = ({
                 <div className="table-check-box">
                   <Form.Check
                     inline
-                    label="Password complexity"
+                    label={translate("Password complexity")}
                     type="checkbox"
                     id="complexity"
                     checked={PasswordComplexity}
