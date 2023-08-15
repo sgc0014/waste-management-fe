@@ -17,7 +17,7 @@ import {
 } from "@/Redux/Action/locationAction.js";
 import { validateLocationDetails } from "@/helpers/Validation.js";
 import { translate } from "@/helpers/common.js";
-import { allRegionByCustomer, getRegionList, getRegionTypesListByCustomer } from "@/Redux/Action/regionAction";
+import { getRegionList, allRegionByCustomer } from "@/Redux/Action/regionAction";
 
 function AddLocation(props) {
   const { siteDetails } = props;
@@ -84,7 +84,7 @@ function AddLocation(props) {
       dispatch(allZoneByCustomer(customerIds));
       // dispatch(allRegionByCustomer(customerIds));
       dispatch(getAllCitiesByCustomer(customerIds));
-      dispatch(getRegionTypesListByCustomer(customerIds));
+      dispatch(allRegionByCustomer(customerIds));
 
     }
   };
@@ -268,28 +268,28 @@ function AddLocation(props) {
         </Form>
       </Modal.Body>
       <Modal.Footer>
-<div className="model-footer-left">
-  <Button className="btn-null" variant="" onClick={props.onCancel}>
-    {translate("Cancel")}
-  </Button>
-</div>
-<div className="model-footer-right">
-  {CheckIsItAccessible("delete", "location") && (
-    <Button
-      className="btn-outline"
-      variant=""
-      onClick={() => {
-        props.onDelete(siteDetails);
-      }}
-    >
-      {translate("Delete")}
-    </Button>
-  )}
-  <Button className="btn-fill" variant="" onClick={props.onEdit}>
-    {translate("Edit")}
-  </Button>
-</div>
-</Modal.Footer>
+        <div className="model-footer-left">
+          <Button className="btn-null" variant="" onClick={props.onCancel}>
+            {translate("Cancel")}
+          </Button>
+        </div>
+        <div className="model-footer-right">
+          {CheckIsItAccessible("delete", "location") && (
+            <Button
+              className="btn-outline"
+              variant=""
+              onClick={() => {
+                props.onDelete(siteDetails);
+              }}
+            >
+              {translate("Delete")}
+            </Button>
+          )}
+          <Button className="btn-fill" variant="" onClick={props.onEdit}>
+            {translate("Edit")}
+          </Button>
+        </div>
+      </Modal.Footer>
     </Modal>
   );
 }
