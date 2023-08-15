@@ -287,7 +287,7 @@ function WorkpanListHeader({
             className="btn btn-filter"
             onClick={handleFilterClick}
           >
-            <FilterAlt style={{ marginRight: "6px" }} /> Filter
+            <FilterAlt style={{ marginRight: "6px" }} /> {translate("FILTER")}
           </Button>
 
           <Popover
@@ -367,7 +367,7 @@ function WorkpanListHeader({
                 <CustomMultiSelect
                   options={AllCustomer?.results}
                   displayValue="customer_name"
-                  placeholder="Customer"
+                  placeholder={translate("Customer")}
                   selectedValues={searchCustomer}
                   onSelect={(data) => {
                     dispatch(
@@ -389,7 +389,7 @@ function WorkpanListHeader({
                 <CustomMultiSelect
                   options={cityData}
                   displayValue="name"
-                  placeholder="City / area"
+                  placeholder={translate("City/Area")}
                   selectedValues={searchCity}
                   onSelect={(data) => {
                     dispatch(
@@ -410,7 +410,7 @@ function WorkpanListHeader({
                 <CustomMultiSelect
                   options={workplanType}
                   displayValue="name"
-                  placeholder="Status"
+                  placeholder={translate("Status")}
                   selectedValues={searchStatus}
                   onSelect={(data) => {
                     dispatch(
@@ -463,7 +463,7 @@ function WorkpanListHeader({
                               {...params}
                               size="small"
                               fullWidth
-                              placeholder="Select Date"
+                              placeholder={translate("Select Date")}
                             />
                           )}
                         />
@@ -471,7 +471,9 @@ function WorkpanListHeader({
                     </LocalizationProvider>
                   </Box>
                   <Box sx={{ margin: "1rem 0" }}>
-                    <FillButton onClick={handleApply}>Apply</FillButton>
+                    <FillButton onClick={handleApply}>
+                      {translate("Apply")}
+                    </FillButton>
                   </Box>
                 </Box>
               </Box>
