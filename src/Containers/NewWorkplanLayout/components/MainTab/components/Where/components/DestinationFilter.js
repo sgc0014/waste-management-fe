@@ -52,6 +52,8 @@ import { getSiteList } from "@/Redux/Action/siteAction";
 import { getRegionList } from "@/Redux/Action/regionAction";
 import { getAllContainers } from "@/API/Container/Container";
 import { GET_ALL_CONTAINER_SUCCESS } from "@/Redux/Action/types";
+import { getAllCities } from "@/Redux/Action/cityAction";
+import { getZoneList } from "@/Redux/Action/zoneAction";
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -136,13 +138,17 @@ function DestinationFilter({
   const [prevSelectedLocation, setPrevSelectedLocation] = useState(
     selectedLocation || []
   );
-  const [prevSelectedZone, setPrevSelectedZone] = useState(selectedZone || []);
+  const [prevSelectedZone] = useState(selectedZone || []);
+  const [prevSelectedSite] = useState(stateSelectedSite || []);
+  const [prevSelectedRegion] = useState(stateSelectedRegion || []);
 
   const hasChange = () => {
     return (
       selectedCity.join(",") !== prevSelectedCity.join(",") ||
       selectedLocation.join(",") !== prevSelectedLocation.join(",") ||
-      selectedZone.join(",") !== prevSelectedZone.join(",")
+      selectedZone.join(",") !== prevSelectedZone.join(",") ||
+      stateSelectedSite.join(",") !== prevSelectedSite.join(",") ||
+      stateSelectedRegion.join(",") !== prevSelectedRegion.join(",")
     );
   };
   const { destinations, zones, locations, favoriteList } = useSelector(
@@ -151,6 +157,8 @@ function DestinationFilter({
 
   const { allSite } = useSelector((state) => state.siteReducer);
   const { allRegion } = useSelector((state) => state.regionReducer);
+  const { allCity } = useSelector((state) => state.cityReducer);
+  const { allZone } = useSelector((state) => state.zoneReducer);
   console.log("locationss", locations);
 
   const handleSelectAll = (name, value) => {
@@ -207,6 +215,8 @@ function DestinationFilter({
   useEffect(() => {
     dispatch(getSiteList());
     dispatch(getRegionList());
+    dispatch(getAllCities());
+    dispatch(getZoneList());
   }, []);
 
   const handleClickNext = () => {
@@ -230,9 +240,15 @@ function DestinationFilter({
       allSite?.results
         ?.filter((el) => stateSelectedSite?.includes(el?.name))
         ?.map((el) => el?.id),
-      stateSelectedRegion,
-      selectedCity,
-      selectedZone
+      allRegion?.results
+        ?.filter((el) => stateSelectedRegion?.includes(el?.name))
+        ?.map((el) => el?.id),
+      allZone?.results
+        ?.filter((el) => selectedZone?.includes(el?.name))
+        ?.map((el) => el?.id),
+      allCity?.results
+        ?.filter((el) => selectedCity?.includes(el?.name))
+        ?.map((el) => el?.id)
     )
       .then((response) => {
         dispatch({
@@ -250,7 +266,7 @@ function DestinationFilter({
     }
   };
 
-  console.log("selectedd", stateSelectedSite);
+  console.log("selectedd", destinations, zones, allRegion);
 
   return (
     <>
@@ -384,7 +400,9 @@ function DestinationFilter({
               : true
             : (selectedCity && selectedCity.length > 0) ||
               (selectedLocation && selectedLocation.length > 0) ||
-              (selectedZone && selectedZone.length > 0)
+              (selectedZone && selectedZone.length > 0) ||
+              (stateSelectedRegion && stateSelectedRegion.length > 0) ||
+              (stateSelectedSite && stateSelectedSite.length > 0)
             ? false
             : true
         }

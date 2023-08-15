@@ -56,6 +56,7 @@ const WasteCategoryCreate = ({
   setMode,
   nameMode,
   setNameMode,
+  setActiveTab,
 }) => {
   const dispatch = useDispatch();
   const {
@@ -91,7 +92,9 @@ const WasteCategoryCreate = ({
         saveWorkplanRuleSave(() => {
           dispatch(
             setWorkplanAllFilter({
-              newRule: {},
+              newRule: {
+                name: "",
+              },
             })
           );
 
@@ -204,19 +207,31 @@ const WasteCategoryCreate = ({
         <BackButton
           onClick={() => {
             console.log("modeRule", modeRule, "enableTab", enableTab);
-            if (newRule) {
-              if (enableTab !== null) {
-                setEnableTab(null);
-              } else {
-                dispatch(
-                  setWorkplanAllFilter({
-                    newRule: null,
-                  })
-                );
-              }
-            } else {
-              setMode("list");
-            }
+            dispatch(
+              setWorkplanAllFilter({
+                newRule: {
+                  name: "",
+                },
+              })
+            );
+            setMode("list");
+            // if (newRule) {
+            //   setActiveTab("when");
+            //   if (enableTab !== null) {
+            //     setEnableTab(null);
+                
+            //   } else {
+            //     dispatch(
+            //       setWorkplanAllFilter({
+            //         newRule: {
+            //           name: "",
+            //         },
+            //       })
+            //     );
+            //   }
+            // } else {
+            //   setMode("list");
+            // }
           }}
         />
 
