@@ -19,10 +19,12 @@ export const getAllContainers = async (
   let url = `container/allContainers/?page=${pageNo}&page_size=${pageSize}`;
   if (customerIds) url += `&customer=${customerIds}`;
   if (locationIds) url += `&location=${locationIds}`;
-  if (siteIds) url += `&site_id=${siteIds}`;
-  if (city) url += `&city_id=${city}`;
+
+  if (siteIds) url += `&site=${siteIds}`;
+  if(city) url += `&city_id=${city}`;
   if (zone) url += `&zone_id=${zone}`;
-  if (region) url += `&region_id=${region}`;
+  if(region) url +=`&region_id=${region}`;
+
   if (selectedContainerType) url += `&container_type_id=${selectedContainerType}`;
   if (createdBy) url += `&created_by=${createdBy}`;
   if (search) url += `&search=${search}`;

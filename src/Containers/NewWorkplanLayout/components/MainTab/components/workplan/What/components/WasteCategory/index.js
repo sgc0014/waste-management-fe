@@ -51,6 +51,7 @@ const WasteCategory = ({ handleReset, setActiveTab }) => {
         <WasteCategoryCreate
           setMode={setMode}
           nameMode={nameMode}
+          setActiveTab={setActiveTab}
           setNameMode={setNameMode}
         />
       )}
