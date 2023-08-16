@@ -1200,7 +1200,6 @@ function Vehicles() {
                       <Col lg={6} className="my-3">
                         <Form.Label>{translate("Link Region")}</Form.Label>
                         <CustomMultiSelect
-                          singleSelect
                           options={VehicleCustomer.length === 0 ? Region : allRegion?.results}
                           displayValue={"name"}
                           selectedValues={region}
@@ -1211,7 +1210,6 @@ function Vehicles() {
                       <Col lg={6} className="my-3">
                         <Form.Label>{translate('Link Site')}</Form.Label>
                         <CustomMultiSelect
-                          singleSelect
                           options={
                             VehicleCustomer.length === 0
                               ? Sites
