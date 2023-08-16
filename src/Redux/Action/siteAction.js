@@ -81,7 +81,7 @@ export const getAllSitesWithLimitedData = () => (dispatch) => {
 export const allSiteByCustomer =
   (customerIds = []) =>
     (dispatch) => {
-      let baseurl = `/site_area/allSitesByUser/${customerIds.join(",")}`;
+      let baseurl = `/site_area/allSiteByCustomer/${customerIds.join(",")}`;
       axios.get(baseurl).then((response) => dispatch(getAllSites(response.data)));
     };
 
