@@ -100,7 +100,7 @@ function Target({ setActiveTab }) {
         height: "100%",
       }}
     >
-      <Box mb={"30px"}>
+      <Box mb={"30px"} mt={"15px"}>
         {taskList.map((data) => (
           <SliderItem
             key={data?.id}

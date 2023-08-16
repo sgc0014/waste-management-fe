@@ -95,11 +95,11 @@ const ThresholdList = ({ handleReset, setMode, setActiveTab }) => {
           borderRadius={"40px"}
           onClick={() => {
             setMode("Add");
-            dispatch(
-              setWorkplanAllFilter({
-                selectedRuleList: [],
-              })
-            );
+            // dispatch(
+            //   setWorkplanAllFilter({
+            //     selectedRuleList: [],
+            //   })
+            // );
           }}
         >
           <MuiTypography>Create your first Threshold {">"} </MuiTypography>

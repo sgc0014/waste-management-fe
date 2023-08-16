@@ -249,7 +249,7 @@ const initialState = {
   ],
   searchPeriod: null,
   target: {
-    stateActiveTasks: [],
+    stateActiveTasks: ["collectedContainerNumber"],
     collectedContainerNumber: [0, 80],
     collectedContainerPercentage: [0, 100],
     collectedWeight: [0, 30],
@@ -269,21 +269,21 @@ const initialState = {
   threshold: {
     name: "", // required
     threshold_type: "Full", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
-    thresholdValue: [0, 20],
+    thresholdValue: [50, 100],
     since_last_pickup_repeat_type: "DAY", // "WEEK"/"MONTH"
     since_last_pickup_repeat: 1,
     rules: [1, 2],
   },
   thresholdList: [
-    {
-      name: "threshold_7", // required
-      threshold_type: "MUST_COLLECTED", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
-      min_threshold_value: 12,
-      max_threshold_value: 21,
-      // "since_last_pickup_repeat_type": "DAY", // "WEEK"/"MONTH"
-      // "since_last_pickup_repeat": 1,
-      rules: [1, 2],
-    },
+    // {
+    //   name: "threshold_7", // required
+    //   threshold_type: "MUST_COLLECTED", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
+    //   min_threshold_value: 12,
+    //   max_threshold_value: 21,
+    //   // "since_last_pickup_repeat_type": "DAY", // "WEEK"/"MONTH"
+    //   // "since_last_pickup_repeat": 1,
+    //   rules: [1, 2],
+    // },
   ],
   selectedThresholdList: [],
   ruleList: [

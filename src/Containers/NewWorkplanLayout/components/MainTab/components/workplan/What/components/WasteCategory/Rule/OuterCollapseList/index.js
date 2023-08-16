@@ -8,6 +8,7 @@ export const OuterCollapseList = ({
   setCurrentTab,
   thisTab,
   title,
+  handleSetTab,
 }) => {
   return (
     <Box>
@@ -21,9 +22,10 @@ export const OuterCollapseList = ({
       >
         <Typography
           sx={{ fontWeight: "600", cursor: "pointer", fontSize: "1rem" }}
-          onClick={() =>
-            setCurrentTab((prev) => (prev === thisTab ? "" : thisTab))
-          }
+          onClick={() => {
+            setCurrentTab((prev) => (prev === thisTab ? "" : thisTab));
+            handleSetTab(null);
+          }}
         >
           {title}{" "}
           {currentTab === thisTab ? (

@@ -34,7 +34,10 @@ const PrettoSlider = styled(Slider, {
     "&:before": {
       display: "none",
     },
+
   },
+
+
   "& .MuiSlider-valueLabel": {
     lineHeight: 1.2,
     fontSize: 12,
@@ -53,17 +56,19 @@ const PrettoSlider = styled(Slider, {
     "& > *": {
       transform: "rotate(45deg)",
     },
+
+
   },
 }));
 
 export default function CustomSlider({
-  hideMin = false,
+  hideMin = true,
   hideMax = false,
   width,
   customMaxValue = null,
   customMinValue = null,
   currentValue = null,
-  onValueChange
+  onValueChange,
 }) {
   const finalMin = customMinValue ? customMinValue : 0;
   const finaltMax = customMaxValue ? customMaxValue : 100;
@@ -71,23 +76,18 @@ export default function CustomSlider({
 
   React.useEffect(() => {
     if (currentValue !== null) {
-      setValue(currentValue)
+      setValue(currentValue);
     } else {
-      setValue([finalMin, finaltMax])
+      setValue([finalMin, finaltMax]);
     }
-  }, [currentValue])
-
-
-
-
+  }, [currentValue]);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
   const handleChangeCommit = (event, newValue) => {
-    onValueChange(newValue)
+    onValueChange(newValue);
   };
-
 
   return (
     <Box display={"flex"} gap={"15px"} alignItems={"center"}>
@@ -122,7 +122,6 @@ export default function CustomSlider({
               onClick={() => {
                 if (value[1] !== finalMin) {
                   setValue((prev) => [Number(prev), Number(prev[1]) - 10]);
-
                 }
               }}
             />
@@ -174,7 +173,6 @@ export default function CustomSlider({
               onClick={() => {
                 if (value[1] !== finalMin) {
                   setValue((prev) => [Number(prev), Number(prev[1]) - 10]);
-
                 }
               }}
             />
@@ -186,7 +184,6 @@ export default function CustomSlider({
           sx={{ cursor: "pointer" }}
           onClick={() => {
             setValue([0, 0]);
-
           }}
         />
       </Box>
