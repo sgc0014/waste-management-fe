@@ -296,8 +296,8 @@ export const EditContainerDialog = (props) => {
       //   : null;
       // formData["work_plan"] = workPlan.length ? workPlan[0] : null;
       // formData["collection_day"] = dayName;
-      formData["customer"] = customerGroups?.map((item) => customer.push(item.id));
-      formData["vehicles"] = vehicles?.map((item) => vehicle.push(item.id));
+      formData["customer"] = customer
+      formData["vehicles"] = vehicle
       formData["container_type"] = form?.container_type?.id ?? null;
       formData["location"] = form?.location?.id ?? null;
 
@@ -318,7 +318,7 @@ export const EditContainerDialog = (props) => {
       // form["operational_status"] = form?.operational_status?.id ?? null;
       // form["work_plan"] = form?.work_plan?.id ?? null;
       // form["collection_day"] = form?.collection_day;
-      console.log("after>>>", form);
+      console.log("after>>>", form, formData);
 
       dispatch({
         type: UPDATE_CONATINER,

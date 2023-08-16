@@ -283,6 +283,8 @@ export const AddContainerDialog = (props) => {
       form["zone"] = zones && !!zones?.length ? [zones[0]?.id] : []
       form["region"] = region && !!region?.length ? [region[0]?.id] : []
       form["site"] = site && !!site?.length ? [site[0]?.id] : []
+      form["customer"] = VehicleCustomer?.map((item) => item?.id);
+
       addContainer(form)
         .then((res) => {
           setAllConatinersData();
