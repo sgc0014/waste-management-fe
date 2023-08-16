@@ -167,6 +167,8 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
   };
   const handleSelectAll = (type) => {};
 
+  
+
   return (
     <div>
       <Box className={"test"} height={"300px"}>
@@ -177,6 +179,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           title={"Sensor Based Containers"}
           currentTab={currentTab}
           setCurrentTab={setCurrentTab}
+          handleSetTab={handleSetTab}
         >
           <CollapseList
             selectedData={newRuleContainers}
@@ -261,6 +264,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           title={"Regular Bins"}
           currentTab={currentTab}
           setCurrentTab={setCurrentTab}
+          handleSetTab={handleSetTab}
         >
           <CollapseList
             selectedData={fleet_vehicles}
@@ -283,6 +287,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           title={"Large Containers"}
           currentTab={currentTab}
           setCurrentTab={setCurrentTab}
+           handleSetTab={handleSetTab}
         >
           <CollapseList
             selectedData={fleet_vehicles}
