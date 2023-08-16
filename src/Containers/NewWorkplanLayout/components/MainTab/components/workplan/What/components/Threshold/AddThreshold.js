@@ -536,8 +536,8 @@ const ThresholdAdd = ({
                   onValueChange={(value) =>
                     handleThresholdChange(value, "thresholdValue")
                   }
-                  customMinValue={0}
-                  customMaxValue={20}
+                  customMinValue={50}
+                  customMaxValue={100}
                 />
               </Box>
             </Box>
