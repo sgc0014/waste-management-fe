@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import {
   AddCustomerUser,
   InviteCustomerUser,
+  getAllCustomerNamesList,
   getCustomerByContract,
   getPermittedRolestoAdd,
   updateSingleUser,
@@ -73,6 +74,8 @@ export const AddAndEditUserModal = ({
   useEffect(() => {
     dispatch(getRegionList());
     dispatch(fetchSiteDefault());
+    dispatch(getAllCustomerNamesList());
+
     dispatch(getZoneList(1, 99999999));
   }, []);
 
@@ -479,7 +482,7 @@ export const AddAndEditUserModal = ({
                                       </Form.Select>
                                     </Form.Group>
                                   </Col>
-                                  
+
                                   {linkType &&
                                   linkType?.length > 0 &&
                                   linkType !== "link type" ? (
