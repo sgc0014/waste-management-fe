@@ -123,7 +123,7 @@ const CollapseList = ({
             {handleSelectAll && (
               <Button onClick={() => handleSelectAll()}>
                 <Typography1 sx={{ fontWeight: 400 }} color={"grey1.main"}>
-                  {selectedData?.length === data.length
+                  {selectedData?.length === data?.length
                     ? translate("DeSelect All")
                     : translate("Select All")}
                 </Typography1>
@@ -167,7 +167,8 @@ const CollapseList = ({
               const selected =
                 selectedData?.includes(vechile?.value) ||
                 selectedData?.includes(vechile?.name) ||
-                selectedData?.includes(vechile);
+                selectedData?.includes(vechile) ||
+                selectedData?.includes(vechile?.id);
               {
                 console.log("selected===>", selected, vechile, selectedData);
               }

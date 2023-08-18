@@ -29,6 +29,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
     selectedRuleList,
     vehicleListing,
     containerGroupOptions,
+    containerOptions,
     containergroupResponse,
   } = useSelector((state) => state.workplanReducer);
 
@@ -38,9 +39,9 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
 
   const {
     containers: newRuleContainers,
-    fleet_vehicles,
-    containers_groups,
-    container_site,
+    regular_bin_vehicles,
+    container_groups,
+    container_sites,
   } = newRule;
   console.log("rrrr", ruleList);
 
@@ -52,12 +53,12 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           newRule: {
             ...newRule,
             containers: [...newRuleContainers, vechile],
-            // fleet_vehicles: [],
+            // regular_bin_vehicles: [],
           },
         })
       );
     } else if (type === "containerGroup") {
-      // let finalGroupId = [...containers_groups, vechile?.value];
+      // let finalGroupId = [...container_groups, vechile?.value];
 
       // const selectedContainerGroup = containergroupResponse.filter((el) =>
       //   finalGroupId.includes(el?.id)
@@ -75,8 +76,8 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
         setWorkplanAllFilter({
           newRule: {
             ...newRule,
-            containers_groups: [...containers_groups, vechile],
-            // containers_groups: finalGroupId,
+            container_groups: [...container_groups, vechile],
+            // container_groups: finalGroupId,
             // containers: selectedContainers.map(
             //   data => data?.container_id
             // ),
@@ -88,7 +89,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
         setWorkplanAllFilter({
           newRule: {
             ...newRule,
-            container_site: [...container_site, vechile],
+            container_sites: [...container_sites, vechile],
           },
         })
       );
@@ -97,7 +98,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
         setWorkplanAllFilter({
           newRule: {
             ...newRule,
-            fleet_vehicles: [...fleet_vehicles, vechile],
+            regular_bin_vehicles: [...regular_bin_vehicles, vechile],
             // containers: [],
           },
         })
@@ -105,13 +106,18 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
     }
   };
   const handleRemoveVechile = (vechile, type) => {
+    console.log("tttype", type, newRule, vechile);
     if (type === "container") {
       dispatch(
         setWorkplanAllFilter({
           newRule: {
             ...newRule,
-            containers: newRuleContainers?.filter((el) => el !== vechile),
-            // fleet_vehicles: [],
+            containers: newRuleContainers?.filter((el) =>
+              el.hasOwnProperty("value")
+                ? el?.value !== vechile?.value
+                : el !== vechile?.value
+            ),
+            // regular_bin_vehicles: [],
           },
         })
       );
@@ -132,11 +138,13 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
         setWorkplanAllFilter({
           newRule: {
             ...newRule,
-            containers_groups: containers_groups?.filter(
-              (el) => el?.value !== vechile?.value
+            container_groups: container_groups?.filter((el) =>
+              el.hasOwnProperty("value")
+                ? el?.value !== vechile?.value
+                : el !== vechile?.value
             ),
 
-            // containers_groups: finalGroupId,
+            // container_groups: finalGroupId,
             // containers: selectedContainers.map(
             //   data => data?.container_id
             // ),
@@ -147,15 +155,23 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
       dispatch(
         setWorkplanAllFilter({
           ...newRule,
-          container_site: container_site?.filter((el) => el !== vechile),
+          container_sites: container_sites?.filter((el) => el !== vechile),
         })
+      );
+      console.log(
+        "tttype",
+        container_sites?.filter((el) => el !== vechile)
       );
     } else {
       dispatch(
         setWorkplanAllFilter({
           newRule: {
             ...newRule,
-            fleet_vehicles: fleet_vehicles?.filter((el) => el !== vechile),
+            regular_bin_vehicles: regular_bin_vehicles?.filter((el) =>
+              el.hasOwnProperty("value")
+                ? el?.value !== vechile?.value
+                : el !== vechile?.value
+            ),
             // containers: [],
           },
         })
@@ -167,8 +183,13 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
   };
   const handleSelectAll = (type) => {};
 
-  
-
+  console.log(
+    "containerOptions",
+    containerOptions,
+    newRuleContainers,
+    containerGroupOptions
+  );
+  console.log("newrr", newRule);
   return (
     <div>
       <Box className={"test"} height={"300px"}>
@@ -183,17 +204,17 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
         >
           <CollapseList
             selectedData={newRuleContainers}
-            handleAddData={(el) => {
-              handleAddVechile(el, "container");
+            handleAddData={(label, data) => {
+              handleAddVechile(data, "container");
             }}
-            handleRemoveData={(el) => {
-              handleRemoveVechile(el, "container");
+            handleRemoveData={(label, data) => {
+              handleRemoveVechile(data, "container");
             }}
             enableTab={enableTab}
             handleReset={handleReset}
             title={"Containers"}
             handleSetTab={handleSetTab}
-            data={containers}
+            data={containerOptions}
             handleAddParentData={() => {
               handleSetTab("containers");
             }}
@@ -202,7 +223,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             handleSelectAll={() => handleSelectAll("container")}
           />
           <CollapseList
-            selectedData={containers_groups}
+            selectedData={container_groups}
             handleAddData={(label, data) =>
               handleAddVechile(data, "containerGroup")
             }
@@ -217,11 +238,11 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             handleAddParentData={() => {
               handleSetTab("containerGroup");
             }}
-            parentSelected={containers_groups?.length !== 0}
+            parentSelected={container_groups?.length !== 0}
             activeTab={"containerGroup"}
           />
           <CollapseList
-            selectedData={containers_groups}
+            selectedData={container_groups}
             handleAddData={(label, data) =>
               handleAddVechile(data, "containerRegion")
             }
@@ -236,11 +257,11 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             handleAddParentData={() => {
               handleSetTab("containerRegion");
             }}
-            parentSelected={containers_groups?.length !== 0}
+            parentSelected={container_groups?.length !== 0}
             activeTab={"containerRegion"}
           />
           <CollapseList
-            selectedData={container_site}
+            selectedData={container_sites}
             handleAddData={(label, data) =>
               handleAddVechile(data, "containerSite")
             }
@@ -255,7 +276,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             handleAddParentData={() => {
               handleSetTab("containerSite");
             }}
-            parentSelected={container_site?.length !== 0}
+            parentSelected={container_sites?.length !== 0}
             activeTab={"containerSite"}
           />
         </OuterCollapseList>
@@ -267,7 +288,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           handleSetTab={handleSetTab}
         >
           <CollapseList
-            selectedData={fleet_vehicles}
+            selectedData={regular_bin_vehicles}
             handleAddData={(el) => handleAddVechile(el, "truck")}
             handleRemoveData={(el) => handleRemoveVechile(el, "truck")}
             enableTab={enableTab}
@@ -278,7 +299,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             handleAddParentData={() => {
               handleSetTab("truck");
             }}
-            parentSelected={fleet_vehicles?.length !== 0}
+            parentSelected={regular_bin_vehicles?.length !== 0}
             activeTab={"truck"}
           />
         </OuterCollapseList>
@@ -287,10 +308,10 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           title={"Large Containers"}
           currentTab={currentTab}
           setCurrentTab={setCurrentTab}
-           handleSetTab={handleSetTab}
+          handleSetTab={handleSetTab}
         >
           <CollapseList
-            selectedData={fleet_vehicles}
+            selectedData={regular_bin_vehicles}
             handleAddData={(el) => handleAddVechile(el, "truck")}
             handleRemoveData={(el) => handleRemoveVechile(el, "truck")}
             enableTab={enableTab}
@@ -301,7 +322,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             handleAddParentData={() => {
               handleSetTab("truck");
             }}
-            parentSelected={fleet_vehicles?.length !== 0}
+            parentSelected={regular_bin_vehicles?.length !== 0}
             activeTab={"truck"}
           />
         </OuterCollapseList>

@@ -338,7 +338,7 @@ function DestinationFilter({
             <Box
               item
               sx={{
-                width: "360px",
+                width: "390px",
                 paddingLeft: "15px",
               }}
             >

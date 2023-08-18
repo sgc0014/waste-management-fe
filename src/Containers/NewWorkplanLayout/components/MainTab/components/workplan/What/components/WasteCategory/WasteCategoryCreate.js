@@ -10,7 +10,7 @@ import {
   styled,
 } from "@mui/material";
 import { Box } from "@mui/system";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { Done, Edit, KeyboardArrowDown } from "@mui/icons-material";
 import successSvg from "../../../../../../../../../assets/images/success.svg";
@@ -63,6 +63,7 @@ const WasteCategoryCreate = ({
     newRule,
 
     ruleLoading,
+    ruleList,
   } = useSelector((state) => state.workplanReducer);
 
   const { name } = newRule;
@@ -70,44 +71,39 @@ const WasteCategoryCreate = ({
   const [modeRule, setModeRule] = useState("");
 
   const [enableTab, setEnableTab] = useState(null);
-  const [enteredName, setEnteredName] = useState("");
+  const [enteredName, setEnteredName] = useState(null);
 
-  const handleNameChange = () => {
-    if (!!enteredName.length > 0) {
-      dispatch(
-        setWorkplanAllFilter({
-          newRule: {
-            ...newRule,
-            name: enteredName,
-          },
-        })
-      );
-    }
-  };
+  const handleNameChange = () => {};
+
+  useEffect(() => {
+    dispatch(
+      setWorkplanAllFilter({
+        newRule: {
+          ...newRule,
+          name: enteredName ?? `Waste Category ${ruleList?.length + 1}`,
+        },
+      })
+    );
+  }, [enteredName]);
 
   const handleSaveRule = () => {
-    if (name && name?.length > 1) {
-      console.log("nameee", name);
-      dispatch(
-        saveWorkplanRuleSave(() => {
-          dispatch(
-            setWorkplanAllFilter({
-              newRule: {
-                name: "",
-              },
-            })
-          );
+    dispatch(
+      saveWorkplanRuleSave(() => {
+        dispatch(
+          setWorkplanAllFilter({
+            newRule: {
+              name: "",
+            },
+          })
+        );
 
-          setMode("list");
-        })
-      );
-    } else {
-      toast.error("Name is required");
-    }
+        setMode("list");
+      })
+    );
   };
   return (
     <Box>
-      <Box sx={{ overflowY: "auto", height: "340px", paddingRight: "10px" }}>
+      <Box sx={{ overflowY: "auto", height: "400px", paddingRight: "10px" }}>
         <Box
           display={"flex"}
           alignItems={"center"}
@@ -131,7 +127,7 @@ const WasteCategoryCreate = ({
             <Box display={"inline-flex"} alignItems={"center"} gap={"5px"}>
               {nameMode === "view" ? (
                 <Typography fontSize={"15px"} fontWeight={500}>
-                  {"Select Waste Category"}
+                  {`Waste Category ${ruleList?.length + 1}`}
                 </Typography>
               ) : nameMode === "edit" ? (
                 <StyledTextField
@@ -219,7 +215,7 @@ const WasteCategoryCreate = ({
             //   setActiveTab("when");
             //   if (enableTab !== null) {
             //     setEnableTab(null);
-                
+
             //   } else {
             //     dispatch(
             //       setWorkplanAllFilter({
