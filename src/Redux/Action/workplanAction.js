@@ -1031,7 +1031,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
 
           //  managed_route:[1],
           assigned_drivers: workplanState?.selectedDriver,
-          assigned_vehicles: workplanState?.selectedVehicle,
+          assigned_vehicles: workplanState?.selectedVechile,
 
           customer_id: authState?.userDetails?.customer_id,
           contract_id: authState?.userDetails?.contract_id,

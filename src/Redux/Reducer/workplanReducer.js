@@ -75,6 +75,8 @@ import {
 import { translate } from "@/helpers/common.js";
 
 const initialState = {
+  totalContainers: 0,
+  lastExecutionDate : null,
   destinations: [],
   driverList: [],
   zones: [],

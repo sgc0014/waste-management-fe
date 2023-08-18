@@ -468,7 +468,7 @@ function Dashboard() {
                           >
                             {selectedZone &&
                               selectedZone.length &&
-                              selectedZone.join(", ")}
+                              selectedZone?.map(el=> typeof el === 'object' ? el?.name: el).join(", ")}
                           </Typography>
                         </Box>
                         <Box>
@@ -492,7 +492,7 @@ function Dashboard() {
                           >
                             {selectedSite &&
                               selectedSite.length &&
-                              selectedSite.join(", ")}
+                              selectedSite?.map(el=> typeof el === 'object' ? el?.name: el).join(", ")}
                           </Typography>
                         </Box>
                         <Box>
@@ -516,7 +516,7 @@ function Dashboard() {
                           >
                             {selectedRegion &&
                               selectedRegion.length &&
-                              selectedRegion.join(", ")}
+                              selectedRegion?.map(el=> typeof el === 'object' ? el?.name: el).join(", ")}
                           </Typography>
                         </Box>
                       </Grid>
