@@ -5,7 +5,6 @@ import { translate } from "../../helpers/common";
 import CustomMultiSelect from "@/Components/CustomMultiSelect/CustomMultiSelect";
 
 export const ViewContainerGroupDialog = (props) => {
-  console.log('containerP',props)
   return (
     <div
       role="dialog"
