@@ -236,7 +236,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     ] = await Promise.all([
       axios3.get(`user/user_live_data/`),
       axios3.get(`user/getContainerAndVehicleGroups/`),
-      axios3.get(`/workplan/rules/`),
+      axios3.get(`/workplan/waste_category/`),
       axios3.get(`/fleet/allVehicles/?&page=0&page_size=999999`),
     ]);
     console.log("defaulttesting");
@@ -260,6 +260,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       locations = [],
       plate_event = [],
       containers = [],
+      containerOptions = [],
       dumpingStations = [],
       containerGroupOptions = [],
       ruleList = [],
@@ -310,10 +311,17 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         (elem) => elem?.name
       );
     }
+    console.log('userfiltered', userFilterData?.data)
     if (userFilterData?.data?.containers) {
       containers = userFilterData?.data?.containers.map(
         (elem) => elem?.container_id
       );
+      containerOptions = userFilterData?.data?.containers?.map((elem) => ({
+        name: elem?.container_id,
+        value: elem?.id,
+      }));
+
+      console.log("defaulttesting", containerOptions, containers);
     }
 
     const cityPolygon = !!city_list.length
@@ -334,6 +342,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         vss_plates: userFilterData?.data?.vss_plates,
         plate_event,
         containers,
+        containerOptions,
         containerSensorData,
         containersData: userFilterData?.data?.containers.map((elem) => {
           const selected = containerSensorData.find(
@@ -353,43 +362,27 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   }
 };
 
-
 export const fetchGroupData = () => async (dispatch, getState) => {
-
-
-
   try {
-
     const [groupResponse] = await Promise.all([
+      axios3.get(`user/getContainerAndVehicleGroups/`),
+    ]);
 
-      axios3.get(
-        `user/getContainerAndVehicleGroups/`
-      ),
-    ])
-
-
-
-
-    let containerGroupOptions = []
-      ;
-
+    let containerGroupOptions = [];
     if (groupResponse?.data) {
       containerGroupOptions = groupResponse?.data?.container_groups.map(
         (elem) => ({ name: elem?.name, value: elem?.id })
       );
-
     }
-
 
     dispatch(
       fetchDefaultSuccess({
         containerGroupOptions,
         containergroupResponse: groupResponse?.data?.container_groups,
-
       })
     );
   } catch (error) {
-    console.log('error', error);
+    console.log("error", error);
     dispatch(fetchDefaultFail());
   }
 };
@@ -2037,39 +2030,66 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
         id,
         containers,
         name,
-        fleet_vehicles,
-        containers_groups,
-        container_site,
+        regular_bin_vehicles,
+        larger_container_vehicles,
+        container_groups,
+        container_sites,
+
         type,
       },
+      newRule,
+
+      containerOptions,
     } = getState().workplanReducer;
+    console.log('containers',newRule)
     const authState = getState().authReducer;
     if (!type && id) {
-      const { data } = await axios3.patch(`workplan/rules/${id}/`, {
+      const { data } = await axios3.patch(`workplan/waste_category/${id}/`, {
         name: name, // required
-        fleet_vehicles:
-          fleet_vehicles && !!fleet_vehicles.length ? fleet_vehicles : [], // id
-        containers: containers && !!containers.length ? containers : [], // container_id
-        containers_groups:
-          containers_groups && !!containers_groups.length
-            ? containers_groups?.map((el) => el?.value)
+
+        containers:
+          containerOptions && containerOptions?.length
+            ? containerOptions
+                ?.filter((el) => containers?.includes(el?.name))
+                ?.map((el) => el?.id)
             : [], // id
-        container_site:
-          container_site && !!container_site.length ? container_site : [], // container site id
+
+        container_groups:
+          container_groups && !!container_groups.length
+            ? container_groups?.map((el) => el?.value)
+            : [], // id
+        container_sites:
+          container_sites && !!container_sites.length ? container_sites : [], // container site id
+
+        container_regions: [],
+        regular_bin_vehicles:
+          regular_bin_vehicles && !!regular_bin_vehicles.length ? regular_bin_vehicles : [], // id
+        larger_container_vehicles:
+          regular_bin_vehicles && !!regular_bin_vehicles.length ? regular_bin_vehicles : [], // id
       });
       dispatch(saveWorkplanRuleSuccess(data));
     } else {
-      const { data } = await axios3.post(`workplan/rules/`, {
+      const { data } = await axios3.post(`workplan/waste_category/`, {
         name: name, // required
-        fleet_vehicles:
-          fleet_vehicles && !!fleet_vehicles.length ? fleet_vehicles : [], // id
-        containers: containers && !!containers.length ? containers : [], // container_id
-        containers_groups:
-          containers_groups && !!containers_groups.length
-            ? containers_groups?.map((el) => el?.value)
+
+        containers:
+          containerOptions && containerOptions?.length
+            ? containerOptions
+                ?.filter((el) => containers?.includes(el?.name))
+                ?.map((el) => el?.id)
             : [], // id
-        container_site:
-          container_site && !!container_site.length ? container_site : [], // container site id
+        container_groups:
+          container_groups && !!container_groups.length
+            ? container_groups?.map((el) => el?.value)
+            : [], // id
+        container_sites:
+          container_sites && !!container_sites.length ? container_sites : [], // container site id
+
+        container_regions: [],
+        regular_bin_vehicles:
+          regular_bin_vehicles && !!regular_bin_vehicles.length ? regular_bin_vehicles : [], // id
+        larger_container_vehicles:
+          regular_bin_vehicles && !!regular_bin_vehicles.length ? regular_bin_vehicles : [], // id
       });
       dispatch(saveWorkplanRuleSuccess(data));
     }
@@ -2115,7 +2135,9 @@ export const deleteWorkplanRuleDelete =
     const { ruleList } = getState().workplanReducer;
     try {
       dispatch(deleteWorkplanRuleStart());
-      const response = await axios3.delete(`workplan/rules/${rule?.id}/`);
+      const response = await axios3.delete(
+        `workplan/waste_category/${rule?.id}/`
+      );
       if (response && response.status === 204) {
         const filteredRules = ruleList?.filter((each) => each?.id !== rule?.id);
 

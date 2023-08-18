@@ -105,9 +105,10 @@ const WasteCategoryList = ({
                 newRule: {
                   containers: [],
                   name: "",
-                  fleet_vehicles: [],
-                  containers_groups: [],
-                  container_site: [],
+                  regular_bin_vehicles: [],
+                  arger_container_vehicles:[],
+                  container_groups: [],
+                  container_sites: [],
                   type: "new",
                 },
               })
@@ -195,9 +196,9 @@ export const SingleWasteCategory = ({
     { label: "container", value: rule?.containers },
     {
       label: "groups",
-      value: rule?.containers_groups?.map((el) => el?.value),
+      value: rule?.container_groups?.map((el) => el?.value),
     },
-    { label: "trucks", value: rule?.fleet_vehicles },
+    { label: "trucks", value: rule?.regular_bin_vehicles },
   ];
 
   const [hover, setHover] = React.useState("");
