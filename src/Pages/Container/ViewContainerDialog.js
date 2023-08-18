@@ -328,56 +328,7 @@ export const ViewContainerDialog = (props) => {
                     </div>
                   </div>
                   <div className="row">
-                    <div className="col-lg-6">
-                      <div className="mb-3">
-                        <label className="form-label">
-                          {translate("Link Region")}
-                        </label>
-                        <input
-                          placeholder=""
-                          type="name"
-                          readonly=""
-                          id=""
-                          className="form-control"
-                          value={
-                            !!data?.region.length ? data?.region[0]?.name : ""
-                          }
-                        />
-                      </div>
-                    </div>
-                    <div className="col-lg-6">
-                      <div className="mb-3">
-                        <label className="form-label">
-                          {translate("Link Site")}
-                        </label>
-                        <input
-                          placeholder=""
-                          type="name"
-                          readonly=""
-                          id=""
-                          className="form-control"
-                          value={!!data?.site.length ? data?.site[0]?.name : ""}
-                        />
-                      </div>
-                    </div>
-                    <div className="col-lg-6 ">
-                      <div className="mb-3">
-                        <label className="form-label">
-                          {translate("Zone")}
-                          <span className="require-star">*</span>{" "}
-                        </label>
-                        <input
-                          placeholder=""
-                          type="name"
-                          readonly=""
-                          id=""
-                          className="form-control"
-                          value={!!data?.zone.length ? data?.zone[0]?.name : ""}
-                        />
-                      </div>
-                    </div>
-
-                    <div className="col-lg-3">
+                    <div className="col-lg-6 ps-3">
                       <div className="mb-3 ">
                         <label className="form-label">
                           {translate("City")}
@@ -389,11 +340,61 @@ export const ViewContainerDialog = (props) => {
                           readonly=""
                           id=""
                           className="form-control"
-                          value={!!data?.city.length ? data?.city[0]?.name : ""}
+                          value={!!data?.city.length ? data?.city[0]?.name : ''}
+
                         />
                       </div>
                     </div>
+                    <div className="col-lg-6 ps-3">
+                      <div className="mb-3">
+                        <label className="form-label">
+                          {translate("Zone")}
+                          <span className="require-star">*</span>{" "}
+                        </label>
+                        <input
+                          placeholder=""
+                          type="name"
+                          readonly=""
+                          id=""
+                          className="form-control"
+                          value={!!data?.zone.length ? data?.zone[0]?.name : ''}
 
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="row">
+                  <div className="col-lg-6">
+                    <div className="mb-3">
+                      <label className="form-label">
+                        {translate("Link Region")}
+                      </label>
+                      <input
+                        placeholder=""
+                        type="name"
+                        readonly=""
+                        id=""
+                        className="form-control"
+                        value={!!data?.region.length ? data?.region[0]?.name : ''}
+                      />
+                    </div>
+                  </div>
+                  <div className="col-lg-3">
+                    <div className="mb-3">
+                      <label className="form-label">
+                        {translate("Link Site")}
+                      </label>
+                      <input
+                        placeholder=""
+                        type="name"
+                        readonly=""
+                        id=""
+                        className="form-control"
+                        value={!!data?.site.length ? data?.site[0]?.name : ''}
+
+                      />
+                    </div>
+                  </div>
                     <div className="col-lg-3">
                       <div className="mb-3">
                         <label className="form-label">
@@ -411,6 +412,7 @@ export const ViewContainerDialog = (props) => {
                       </div>
                     </div>
                   </div>
+        
                 </div>
                 {/* <div className="col-lg-6">
                   <div className="mb-3">

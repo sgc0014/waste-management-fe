@@ -67,6 +67,7 @@ export const AddContainerDialog = (props) => {
   const { allRegion, Region } = useSelector((state) => state.regionReducer);
   const { allSite, Sites } = useSelector((state) => state.siteReducer);
 
+
   const { allContainerType } = useSelector((state) => state.containerReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
   const { Zones, allZone } = useSelector((state) => state.zoneReducer);
@@ -163,6 +164,7 @@ export const AddContainerDialog = (props) => {
       (selectedZoneDetails) => selectedZoneDetails.id
     );
     setForm({ ...form, ["region"]: selectedZoneList });
+
   };
   const handleAssignSite = (selectedZoneList = []) => {
     setSite(selectedZoneList);
@@ -171,6 +173,7 @@ export const AddContainerDialog = (props) => {
       (selectedZoneDetails) => selectedZoneDetails.id
     );
     setForm({ ...form, ["site"]: selectedZoneList });
+
   };
 
   const handleAssignOperationalStatus = (
@@ -276,10 +279,10 @@ export const AddContainerDialog = (props) => {
     if (validationStatus) {
       setDisableSave(true);
       form.geofence_radius = geofenceRadius;
-      form["city"] = cities && !!cities?.length ? [cities[0]?.id] : [];
-      form["zone"] = zones && !!zones?.length ? [zones[0]?.id] : [];
-      form["region"] = region && !!region?.length ? [region[0]?.id] : [];
-      form["site"] = site && !!site?.length ? [site[0]?.id] : [];
+      form["city"] = cities && !!cities?.length ? [cities[0]?.id] : []
+      form["zone"] = zones && !!zones?.length ? [zones[0]?.id] : []
+      form["region"] = region && !!region?.length ? [region[0]?.id] : []
+      form["site"] = site && !!site?.length ? [site[0]?.id] : []
       form["customer"] = VehicleCustomer?.map((item) => item?.id);
 
       addContainer(form)
@@ -294,9 +297,9 @@ export const AddContainerDialog = (props) => {
             (Object.keys(err?.response?.data)[0] === "detail"
               ? err?.response?.data?.detail
               : Object.keys(err?.response?.data)[0] +
-                ": " +
-                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
-              "Something went wrong. Please try again!!"
+              ": " +
+              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+            "Something went wrong. Please try again!!"
           );
         });
     }
@@ -692,34 +695,15 @@ export const AddContainerDialog = (props) => {
                   </div>
                 )}
                 <div className="col-lg-6">
-                  <div className="mb-3">
-                    <Form.Label>{translate("Link Region")}</Form.Label>
+                  <div className="mb-3 ">
+                    <Form.Label>{translate("City")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={
-                        customerGroups.length === 0
-                          ? Region
-                          : allRegion?.results
-                      }
+                      options={VehicleCustomer.length === 0 ? Cities : allCity?.results}
                       displayValue={"name"}
-                      selectedValues={region}
-                      onSelect={(data) => handleAssignRegion(data)}
-                      onRemove={(data) => handleAssignRegion(data)}
-                    />
-                  </div>
-                </div>
-                <div className="col-lg-6">
-                  <div className="mb-3">
-                    <Form.Label>{translate("Link Site")}</Form.Label>
-                    <CustomMultiSelect
-                      singleSelect
-                      options={
-                        customerGroups.length === 0 ? Sites : allSite?.results
-                      }
-                      displayValue={"name"}
-                      selectedValues={site}
-                      onSelect={(data) => handleAssignSite(data)}
-                      onRemove={(data) => handleAssignSite(data)}
+                      selectedValues={cities}
+                      onSelect={(data) => handleAssignCities(data)}
+                      onRemove={(data) => handleAssignCities(data)}
                     />
                   </div>
                 </div>
@@ -736,23 +720,38 @@ export const AddContainerDialog = (props) => {
                     />
                   </div>
                 </div>
+                <div className="col-lg-6">
+                  <div className="mb-3">
 
-                <div className="col-lg-3">
-                  <div className="mb-3 ">
-                    <Form.Label>{translate("City")}</Form.Label>
+                    <Form.Label>{translate("Link Region")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={
-                        VehicleCustomer.length === 0 ? Cities : allCity?.results
-                      }
+                      options={customerGroups.length === 0 ? Region : allRegion?.results}
                       displayValue={"name"}
-                      selectedValues={cities}
-                      onSelect={(data) => handleAssignCities(data)}
-                      onRemove={(data) => handleAssignCities(data)}
+                      selectedValues={region}
+                      onSelect={(data) => handleAssignRegion(data)}
+                      onRemove={(data) => handleAssignRegion(data)}
                     />
                   </div>
                 </div>
+                <div className="col-lg-3">
+                  <div className="mb-3">
 
+                    <Form.Label>{translate('Link Site')}</Form.Label>
+                    <CustomMultiSelect
+                      singleSelect
+                      options={
+                        customerGroups.length === 0
+                          ? Sites
+                          : allSite?.results
+                      }
+                      displayValue={'name'}
+                      selectedValues={site}
+                      onSelect={(data) => handleAssignSite(data)}
+                      onRemove={(data) => handleAssignSite(data)}
+                    />
+                  </div>
+                </div>
                 <div className="col-lg-3">
                   <div className="mb-3">
                     <Form.Label>{translate("Location")}</Form.Label>
@@ -770,6 +769,7 @@ export const AddContainerDialog = (props) => {
                     />
                   </div>
                 </div>
+           
 
                 {/* <div className="form-floating col-lg-12">
                   <textarea
