@@ -343,7 +343,7 @@ function WorkplanList({ handleChange }) {
                               color: "rgba('#7E8299',0.6)",
                             }}
                           >
-                          {translate("Created by")}  {" "}
+                            {translate("Created by")}{" "}
                             <span style={{ color: "#7E8299" }}>
                               {workplan?.created_by?.name ?? "-"}
                             </span>
@@ -394,7 +394,8 @@ function WorkplanList({ handleChange }) {
                 <Typography
                   sx={{ fontSize: "11px", color: "rgba('#7E8299',0.6)" }}
                 >
-                  {translate("Created by")} <span style={{ color: "#7E8299" }}>Jonathan</span>
+                  {translate("Created by")}{" "}
+                  <span style={{ color: "#7E8299" }}>Jonathan</span>
                 </Typography>
               </TableCell>
               <TableCell>
@@ -448,7 +449,7 @@ function WorkplanList({ handleChange }) {
                     textAlign: "center",
                   }}
                 >
-                 {translate("Inactive")} 
+                  {translate("Inactive")}
                 </Box>
               </TableCell>
             </TableRow>
@@ -577,7 +578,7 @@ export const Status = ({ workplan, dispatch }) => {
   };
 
   const handleViewSelectWorkplan = (workplan, preview) => {
-    console.log("preview", preview);
+    console.log("preview", preview, workplan);
     dispatch(onSelectCurrentWorkplan(workplan, preview));
     if (preview) {
       dispatch(
@@ -585,17 +586,25 @@ export const Status = ({ workplan, dispatch }) => {
           previewMode: preview,
           workplanName: workplan?.name,
           selectedCity:
-            (workplan?.city ? workplan?.city.map((el) => el?.name) : []) ?? [],
-          selectedZone:
-            (workplan?.zone ? workplan?.zone.map((el) => el?.name) : []) ?? [],
+            (workplan?.cities ? workplan?.cities.map((el) => el?.name) : []) ??
+            [],
+          selectedZone: (workplan?.zones ? workplan?.zones : []) ?? [],
+          selectedSite: (workplan?.sites ? workplan?.sites : []) ?? [],
+          selectedRegion: (workplan?.regions ? workplan?.regions : []) ?? [],
           containerGroup:
             (workplan?.container_group_id
-              ? workplan?.container_group_id.map((el) => Number(el))
+              ? workplan?.container_group_id
               : []) ?? [],
-          selectedLocation:
-            (workplan?.location
-              ? workplan?.location.map((el) => el?.name)
-              : []) ?? [],
+          // selectedLocation:
+          //   (workplan?.location
+          //     ? workplan?.location.map((el) => el?.name)
+          //     : []) ?? [],
+          totalContainers: workplan?.total_containers
+            ? workplan?.total_containers
+            : 0,
+          lastExecutionDate: workplan?.last_schedule_date
+            ? workplan?.last_schedule_date
+            : null,
           selectedContainers:
             (workplan?.container_id ? workplan?.container_id : []) ?? [],
           selectedVehicle:
@@ -624,17 +633,15 @@ export const Status = ({ workplan, dispatch }) => {
           activeDriver: workplan?.driver ?? null,
           drivers: workplan?.drivers ?? null,
           vehicles:
-            (workplan?.vehicles &&
-              workplan?.vehicles.map((el) => el?.licence_plate)) ??
+            (workplan &&
+              workplan?.assigned_vehicles &&
+              workplan?.assigned_vehicles.map((el) => el?.vehicle_name)) ??
             null,
-          assignedVechile: workplan?.vehicles ?? null,
           driversData: workplan?.drivers,
-          selectedDriver: workplan?.driver
-            ? workplan?.driver.map((el) => el?.id)
+          selectedDriver: workplan?.assigned_drivers
+            ? workplan?.assigned_driver
             : [],
-          selectedVechile: workplan?.vehicle
-            ? workplan?.vehicle.map((el) => el?.id)
-            : [],
+          selectedVechile:workplan?.assigned_vehicles?.map(el=>el?.vehicle_name) ?? null,
         })
       );
     }

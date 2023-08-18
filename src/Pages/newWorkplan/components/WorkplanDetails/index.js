@@ -203,6 +203,7 @@ function WorkplanDetails() {
 
   const [exportType, setExportType] = React.useState("email");
 
+  console.log("selectedworkplan", selectedWorkplan);
   return (
     <Card sx={{ height: "100%" }}>
       <Box p={2}>
@@ -308,7 +309,9 @@ function WorkplanDetails() {
                               value={option}
                             />
                           }
-                          label={<CheckboxLabel>{translate(option)}</CheckboxLabel>}
+                          label={
+                            <CheckboxLabel>{translate(option)}</CheckboxLabel>
+                          }
                         />
                       );
                     })}
@@ -344,7 +347,7 @@ function WorkplanDetails() {
               <Typography fontSize={"14px"} color={"grey4.main"}>
                 {translate("Workplan")}
                 <Typography color="blue1.main" component="span">
-                  {selectedWorkplan?.name ?? "-"}
+                 {" "} {selectedWorkplan?.name ?? "-"}
                 </Typography>{" "}
               </Typography>
               <Box
@@ -556,16 +559,42 @@ function WorkplanDetails() {
             <StyledBox1>
               <StyledTypo1>
                 {StyledImg(location1Svg)}
-                {translate("Location")}
+                {translate("Cities")}
               </StyledTypo1>{" "}
-              <StyledTypo2>{selectedWorkplan?.city_list ?? "-"}</StyledTypo2>
+              <StyledTypo2>
+                {selectedWorkplan?.cities?.map((el) => el?.name)?.join(",") ??
+                  "-"}
+              </StyledTypo2>
             </StyledBox1>
             <StyledBox1>
               <StyledTypo1>
                 {StyledImg(flag1Svg)}
-                {translate("Location")}
+                {translate("Zones")}
               </StyledTypo1>{" "}
-              <StyledTypo2>Location 1, Location 2, Location 3 ...</StyledTypo2>
+              <StyledTypo2>
+              {selectedWorkplan?.zones?.map((el) => el?.name)?.join(",") ??
+                  "-"}
+              </StyledTypo2>
+            </StyledBox1>
+            <StyledBox1>
+              <StyledTypo1>
+                {StyledImg(flag1Svg)}
+                {translate("Sites")}
+              </StyledTypo1>{" "}
+              <StyledTypo2>
+              {selectedWorkplan?.sites?.map((el) => el?.name)?.join(",") ??
+                  "-"}
+              </StyledTypo2>
+            </StyledBox1>
+            <StyledBox1>
+              <StyledTypo1>
+                {StyledImg(flag1Svg)}
+                {translate("Region")}
+              </StyledTypo1>{" "}
+              <StyledTypo2>
+              {selectedWorkplan?.regions?.map((el) => el?.name)?.join(",") ??
+                  "-"}
+              </StyledTypo2>
             </StyledBox1>
 
             <Divider />
@@ -574,8 +603,8 @@ function WorkplanDetails() {
                 {translate("Total number of Containers")}
               </StyledTypo1>{" "}
               <StyledTypo2>
-                {(selectedWorkplan?.container_id &&
-                  selectedWorkplan?.container_id.split(",").length) ??
+                {(selectedWorkplan?.total_containers &&
+                  selectedWorkplan?.total_containers.split(",").length) ??
                   "-"}
               </StyledTypo2>
             </StyledBox1>
