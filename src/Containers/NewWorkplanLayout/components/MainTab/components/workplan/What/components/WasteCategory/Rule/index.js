@@ -71,10 +71,6 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
 
       //   selectedContainers = [...selectedContainers, ...groupContainers];
       // });
-      console.log('ccc',newRuleContainers,
-    regular_bin_vehicles,
-    container_groups,
-    container_sites)
 
       dispatch(
         setWorkplanAllFilter({
@@ -110,12 +106,17 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
     }
   };
   const handleRemoveVechile = (vechile, type) => {
+    console.log("tttype", type, newRule, vechile);
     if (type === "container") {
       dispatch(
         setWorkplanAllFilter({
           newRule: {
             ...newRule,
-            containers: newRuleContainers?.filter((el) => el !== vechile),
+            containers: newRuleContainers?.filter((el) =>
+              el.hasOwnProperty("value")
+                ? el?.value !== vechile?.value
+                : el !== vechile?.value
+            ),
             // regular_bin_vehicles: [],
           },
         })
@@ -137,8 +138,10 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
         setWorkplanAllFilter({
           newRule: {
             ...newRule,
-            container_groups: container_groups?.filter(
-              (el) => el?.value !== vechile?.value
+            container_groups: container_groups?.filter((el) =>
+              el.hasOwnProperty("value")
+                ? el?.value !== vechile?.value
+                : el !== vechile?.value
             ),
 
             // container_groups: finalGroupId,
@@ -155,12 +158,20 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           container_sites: container_sites?.filter((el) => el !== vechile),
         })
       );
+      console.log(
+        "tttype",
+        container_sites?.filter((el) => el !== vechile)
+      );
     } else {
       dispatch(
         setWorkplanAllFilter({
           newRule: {
             ...newRule,
-            regular_bin_vehicles: regular_bin_vehicles?.filter((el) => el !== vechile),
+            regular_bin_vehicles: regular_bin_vehicles?.filter((el) =>
+              el.hasOwnProperty("value")
+                ? el?.value !== vechile?.value
+                : el !== vechile?.value
+            ),
             // containers: [],
           },
         })
@@ -172,7 +183,13 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
   };
   const handleSelectAll = (type) => {};
 
-  console.log("containerOptions", containerOptions, newRuleContainers,containerGroupOptions);
+  console.log(
+    "containerOptions",
+    containerOptions,
+    newRuleContainers,
+    containerGroupOptions
+  );
+  console.log("newrr", newRule);
   return (
     <div>
       <Box className={"test"} height={"300px"}>
@@ -187,11 +204,11 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
         >
           <CollapseList
             selectedData={newRuleContainers}
-            handleAddData={(el) => {
-              handleAddVechile(el, "container");
+            handleAddData={(label, data) => {
+              handleAddVechile(data, "container");
             }}
-            handleRemoveData={(el) => {
-              handleRemoveVechile(el, "container");
+            handleRemoveData={(label, data) => {
+              handleRemoveVechile(data, "container");
             }}
             enableTab={enableTab}
             handleReset={handleReset}

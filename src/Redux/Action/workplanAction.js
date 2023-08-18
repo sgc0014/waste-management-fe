@@ -311,7 +311,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         (elem) => elem?.name
       );
     }
-    console.log('userfiltered', userFilterData?.data)
+    console.log("userfiltered", userFilterData?.data);
     if (userFilterData?.data?.containers) {
       containers = userFilterData?.data?.containers.map(
         (elem) => elem?.container_id
@@ -2041,17 +2041,15 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
 
       containerOptions,
     } = getState().workplanReducer;
-    console.log('containers',newRule)
+    console.log("payload", containerOptions, containers);
     const authState = getState().authReducer;
     if (!type && id) {
       const { data } = await axios3.patch(`workplan/waste_category/${id}/`, {
         name: name, // required
 
         containers:
-          containerOptions && containerOptions?.length
-            ? containerOptions
-                ?.filter((el) => containers?.includes(el?.name))
-                ?.map((el) => el?.id)
+          containers && containers?.length
+            ? containers?.map((el) => el?.value)
             : [], // id
 
         container_groups:
@@ -2063,9 +2061,13 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
 
         container_regions: [],
         regular_bin_vehicles:
-          regular_bin_vehicles && !!regular_bin_vehicles.length ? regular_bin_vehicles : [], // id
+          regular_bin_vehicles && !!regular_bin_vehicles.length
+            ? regular_bin_vehicles
+            : [], // id
         larger_container_vehicles:
-          regular_bin_vehicles && !!regular_bin_vehicles.length ? regular_bin_vehicles : [], // id
+          regular_bin_vehicles && !!regular_bin_vehicles.length
+            ? regular_bin_vehicles
+            : [], // id
       });
       dispatch(saveWorkplanRuleSuccess(data));
     } else {
@@ -2076,7 +2078,7 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
           containerOptions && containerOptions?.length
             ? containerOptions
                 ?.filter((el) => containers?.includes(el?.name))
-                ?.map((el) => el?.id)
+                ?.map((el) => el?.value)
             : [], // id
         container_groups:
           container_groups && !!container_groups.length
@@ -2087,9 +2089,13 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
 
         container_regions: [],
         regular_bin_vehicles:
-          regular_bin_vehicles && !!regular_bin_vehicles.length ? regular_bin_vehicles : [], // id
+          regular_bin_vehicles && !!regular_bin_vehicles.length
+            ? regular_bin_vehicles
+            : [], // id
         larger_container_vehicles:
-          regular_bin_vehicles && !!regular_bin_vehicles.length ? regular_bin_vehicles : [], // id
+          regular_bin_vehicles && !!regular_bin_vehicles.length
+            ? regular_bin_vehicles
+            : [], // id
       });
       dispatch(saveWorkplanRuleSuccess(data));
     }
