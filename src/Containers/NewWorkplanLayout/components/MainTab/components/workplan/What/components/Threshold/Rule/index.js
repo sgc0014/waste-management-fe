@@ -28,8 +28,9 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           type: "new",
           containers: [],
           name: "Rule " + new Date().getTime().toString(),
-          fleet_vehicles: [],
-          containers_groups: [],
+          regular_bin_vehicles: [],
+          larger_container_vehicles: [],
+          container_groups: [],
         },
       })
     );
