@@ -204,6 +204,7 @@ export const AddContainerGroupDialog = (props) => {
     }
     if (type === "container") {
       setSelectedContainer(data);
+      handleAssignContainer(selectedContainer);
     }
   };
 
@@ -220,6 +221,7 @@ export const AddContainerGroupDialog = (props) => {
     }
     if (type === "container") {
       setSelectedContainer(data);
+      handleAssignContainer(selectedContainer);
     }
   };
 
@@ -256,7 +258,7 @@ export const AddContainerGroupDialog = (props) => {
 
   const handleClear = (e) => {
     e.preventDefault();
-    setSelectedContainer([])
+    setSelectedContainer([]);
     setSelectedContainerType([]);
     setSelectedRegion([]);
     setSelectedSiteId([]);
