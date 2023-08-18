@@ -1,5 +1,5 @@
 import { Box, Divider, IconButton, Typography } from "@mui/material";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Source from "./SourceRule";
 import eyeGreenSvg from "../../../../../../../../../../assets/images/eyeGreen.svg";
 import eyeBlackSvg from "../../../../../../../../../../assets/images/eyeBlack.svg";
@@ -18,6 +18,7 @@ import {
 import CollapseList from "./RuleCollapseList";
 import { BiChevronsDown } from "react-icons/bi";
 import { OuterCollapseList } from "./OuterCollapseList";
+import { getRegionList } from "@/Redux/Action/regionAction";
 
 function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
   const dispatch = useDispatch();
@@ -32,6 +33,8 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
     containerOptions,
     containergroupResponse,
   } = useSelector((state) => state.workplanReducer);
+  const { allRegion,
+  } = useSelector((state) => state.regionReducer);
 
   const { containers, containerSiteOptions } = useSelector(
     (state) => state.filterReducer
@@ -42,8 +45,15 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
     regular_bin_vehicles,
     container_groups,
     container_sites,
+    container_regions
   } = newRule;
   console.log("rrrr", ruleList);
+
+  useEffect(() => {
+    dispatch(getRegionList(1, 99999));
+
+  }, [])
+
 
   const handleAddVechile = (vechile, type) => {
     console.log("ttype", type, vechile);
@@ -84,6 +94,16 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           },
         })
       );
+    } else if (type === "containerRegion") {
+      dispatch(
+        setWorkplanAllFilter({
+          newRule: {
+            ...newRule,
+            container_regions: [...container_regions, vechile],
+          },
+        })
+      );
+
     } else if (type === "containerSite") {
       dispatch(
         setWorkplanAllFilter({
@@ -151,11 +171,24 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           },
         })
       );
+    } else if (type === "containerRegion") {
+      dispatch(
+        setWorkplanAllFilter({
+          newRule: {
+            ...newRule,
+            container_regions: container_regions?.filter((el) => el !== vechile),
+          }
+        })
+      );
+
+
     } else if (type === "containerSite") {
       dispatch(
         setWorkplanAllFilter({
-          ...newRule,
-          container_sites: container_sites?.filter((el) => el !== vechile),
+          newRule: {
+            ...newRule,
+            container_sites: container_sites?.filter((el) => el !== vechile),
+          }
         })
       );
       console.log(
@@ -181,13 +214,15 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
   const handleSetTab = (value) => {
     setEnableTab(value);
   };
-  const handleSelectAll = (type) => {};
+  const handleSelectAll = (type) => { };
 
   console.log(
     "containerOptions",
     containerOptions,
     newRuleContainers,
-    containerGroupOptions
+    containerGroupOptions,
+    container_sites,
+    newRule
   );
   console.log("newrr", newRule);
   return (
@@ -242,7 +277,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             activeTab={"containerGroup"}
           />
           <CollapseList
-            selectedData={container_groups}
+            selectedData={container_regions ? container_regions.map(el => el?.value) : []}
             handleAddData={(label, data) =>
               handleAddVechile(data, "containerRegion")
             }
@@ -253,11 +288,11 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             handleReset={handleReset}
             title={"Container Region"}
             handleSetTab={handleSetTab}
-            data={containerGroupOptions}
+            data={(allRegion?.results && allRegion?.results.map(el => ({ name: el?.name, value: el?.id }))) ?? []}
             handleAddParentData={() => {
               handleSetTab("containerRegion");
             }}
-            parentSelected={container_groups?.length !== 0}
+            parentSelected={container_regions?.length !== 0}
             activeTab={"containerRegion"}
           />
           <CollapseList
