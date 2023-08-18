@@ -155,35 +155,11 @@ function AddLocation(props) {
                 />
               </Col>
             )}
-            <Col lg={12} className="my-3">
-              <Form.Label>{translate("Link City")}</Form.Label>
-              {console.log("customerGroups", customerGroups, Cities, allCity)}
-              <CustomMultiSelect
-                singleSelect
-                options={customerGroups.length === 0 ? Cities : allCity?.results}
-                displayValue={"name"}
-                selectedValues={cities}
-                onSelect={(data) => handleAssignCities(data)}
-                onRemove={(data) => handleAssignCities(data)}
-              />
-            </Col>
-            {/* <Col lg={12} className="my-3">
-              <Form.Label>{translate("Link Zone")}</Form.Label>
-              <CustomMultiSelect
-                singleSelect
-                options={customerGroups.length === 0 ? Zones : allZone?.results}
-                displayValue={"name"}
-                selectedValues={zones}
-                onSelect={(data) => handleAssignZones(data)}
-                onRemove={(data) => handleAssignZones(data)}
-              />
-            </Col> */}
-
-            <Col lg={12}>
+                    <Col lg={12}>
               <Form.Group className=" ">
                 <Form.Label>
                   {" "}
-                  {translate("Region_Type")}
+                  {translate("Region Type")}
                   <span className="require-star">*</span>
                 </Form.Label>
                 <Form.Select
@@ -219,6 +195,31 @@ function AddLocation(props) {
                 </Form.Text>
               )} */}
             </Col>
+            <Col lg={12} className="my-3">
+              <Form.Label>{translate("Link City")}</Form.Label>
+              {console.log("customerGroups", customerGroups, Cities, allCity)}
+              <CustomMultiSelect
+                singleSelect
+                options={customerGroups.length === 0 ? Cities : allCity?.results}
+                displayValue={"name"}
+                selectedValues={cities}
+                onSelect={(data) => handleAssignCities(data)}
+                onRemove={(data) => handleAssignCities(data)}
+              />
+            </Col>
+            {/* <Col lg={12} className="my-3">
+              <Form.Label>{translate("Link Zone")}</Form.Label>
+              <CustomMultiSelect
+                singleSelect
+                options={customerGroups.length === 0 ? Zones : allZone?.results}
+                displayValue={"name"}
+                selectedValues={zones}
+                onSelect={(data) => handleAssignZones(data)}
+                onRemove={(data) => handleAssignZones(data)}
+              />
+            </Col> */}
+
+    
             <Col lg={12}>
               <Form.Group className="mb-3">
                 <Form.Label>{translate("Description")} </Form.Label>

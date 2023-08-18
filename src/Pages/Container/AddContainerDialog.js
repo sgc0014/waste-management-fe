@@ -681,7 +681,7 @@ export const AddContainerDialog = (props) => {
                 </div>
 
                 {CheckIsItAccessible("assignCustomer", "customer") && (
-                  <div className="col-lg-12">
+                  <div className="col-lg-12 mb-3">
                     <label className="form-label">
                       {translate("Customer(s)")}
                     </label>
@@ -722,23 +722,6 @@ export const AddContainerDialog = (props) => {
                 </div>
                 <div className="col-lg-6">
                   <div className="mb-3">
-                    <Form.Label>{translate("Location")}</Form.Label>
-                    <CustomMultiSelect
-                      singleSelect
-                      options={
-                        VehicleCustomer.length === 0
-                          ? Locations
-                          : allLocationByCustomer
-                      }
-                      displayValue={"name"}
-                      selectedValues={locations}
-                      onSelect={(data) => handleAssignLocations(data)}
-                      onRemove={(data) => handleAssignLocations(data)}
-                    />
-                  </div>
-                </div>
-                <div className="col-lg-3">
-                  <div className="mb-3">
 
                     <Form.Label>{translate("Link Region")}</Form.Label>
                     <CustomMultiSelect
@@ -769,6 +752,24 @@ export const AddContainerDialog = (props) => {
                     />
                   </div>
                 </div>
+                <div className="col-lg-3">
+                  <div className="mb-3">
+                    <Form.Label>{translate("Location")}</Form.Label>
+                    <CustomMultiSelect
+                      singleSelect
+                      options={
+                        VehicleCustomer.length === 0
+                          ? Locations
+                          : allLocationByCustomer
+                      }
+                      displayValue={"name"}
+                      selectedValues={locations}
+                      onSelect={(data) => handleAssignLocations(data)}
+                      onRemove={(data) => handleAssignLocations(data)}
+                    />
+                  </div>
+                </div>
+           
 
                 {/* <div className="form-floating col-lg-12">
                   <textarea

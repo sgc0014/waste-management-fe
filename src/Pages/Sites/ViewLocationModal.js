@@ -1,6 +1,11 @@
 import { CheckIsItAccessible } from "@/Helper.js";
 import { getAllCitiesByCustomer } from "@/Redux/Action/cityAction.js";
-import { getSiteTypesList, getSiteTypesListByCustomer, saveSite, updateSingleSite } from "@/Redux/Action/siteAction.js";
+import {
+  getSiteTypesList,
+  getSiteTypesListByCustomer,
+  saveSite,
+  updateSingleSite,
+} from "@/Redux/Action/siteAction.js";
 import { SUCCESS_ADD_SITE } from "@/Redux/Action/types.js";
 import { allZoneByCustomer } from "@/Redux/Action/zoneAction.js";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -13,24 +18,29 @@ import CustomMultiSelect from "@/Components/CustomMultiSelect/CustomMultiSelect.
 import "@/Css/LocationTable.css";
 import {
   getLocationTypesList,
-  saveLocation
+  saveLocation,
 } from "@/Redux/Action/locationAction.js";
 import { validateLocationDetails } from "@/helpers/Validation.js";
 import { translate } from "@/helpers/common.js";
-import { getRegionList, allRegionByCustomer } from "@/Redux/Action/regionAction";
+import {
+  getRegionList,
+  allRegionByCustomer,
+} from "@/Redux/Action/regionAction";
 
 function AddLocation(props) {
   const { siteDetails } = props;
-  console.log("siteDetails", siteDetails)
+  console.log("siteDetails", siteDetails);
   const dispatch = useDispatch();
 
-  const { allSiteType, SuccessAddSite } = useSelector((state) => state.siteReducer);
+  const { allSiteType, SuccessAddSite } = useSelector(
+    (state) => state.siteReducer
+  );
   const { allRegion } = useSelector((state) => state.regionReducer);
   const { allCustomerNamesList } = useSelector((state) => state.userReducer);
   const { Zones, allZone } = useSelector((state) => state.zoneReducer);
   const { Cities, allCity } = useSelector((state) => state.cityReducer);
-  console.log('Cities, allCity', Cities, allCity)
-  console.log('Zones, allZone', Zones, allZone)
+  console.log("Cities, allCity", Cities, allCity);
+  console.log("Zones, allZone", Zones, allZone);
 
   const [name, setName] = useState("");
   const [locationType, setLocationType] = useState("");
@@ -43,8 +53,8 @@ function AddLocation(props) {
     setName("");
     setLocationType("");
     setDescription("");
-    setCities([])
-    setZones([])
+    setCities([]);
+    setZones([]);
     setCustomerGroups([]);
   };
   useEffect(() => {
@@ -52,29 +62,26 @@ function AddLocation(props) {
     setName(siteDetails?.name);
     setLocationType(siteDetails?.type?.id || "");
     setDescription(siteDetails?.description);
-    setCities(siteDetails?.city ?? [])
-    setZones(siteDetails?.zone ?? [])
-    setRegion([siteDetails?.region])
-
+    setCities(siteDetails?.city ?? []);
+    setZones(siteDetails?.zone ?? []);
+    setRegion([siteDetails?.region]);
   }, [siteDetails]);
 
   useEffect(() => {
     if (SuccessAddSite.status === 201) {
       resetForm();
-      dispatch({ type: SUCCESS_ADD_SITE, payload: {} })
+      dispatch({ type: SUCCESS_ADD_SITE, payload: {} });
     }
   }, [SuccessAddSite]);
 
   useEffect(() => {
     dispatch(getSiteTypesList());
     dispatch(getRegionList());
-  }, [])
+  }, []);
 
   const handleAssignCustomer = (selectedCustomerList = []) => {
     setCustomerGroups(selectedCustomerList);
-    const customerIds = selectedCustomerList.map(
-      (el) => el?.id
-    );
+    const customerIds = selectedCustomerList.map((el) => el?.id);
 
     if (
       customerIds.length > 0 &&
@@ -85,7 +92,6 @@ function AddLocation(props) {
       // dispatch(allRegionByCustomer(customerIds));
       dispatch(getAllCitiesByCustomer(customerIds));
       dispatch(allRegionByCustomer(customerIds));
-
     }
   };
 
@@ -112,18 +118,31 @@ function AddLocation(props) {
   };
 
   const generateSiteDetailsJson = (locationDetailsProps = {}) => {
-    const { name, description, locationType, customerIds, cities, zones, region } = locationDetailsProps;
+    const {
+      name,
+      description,
+      locationType,
+      customerIds,
+      cities,
+      zones,
+      region,
+    } = locationDetailsProps;
 
     return {
       name: name,
       description,
       type: locationType,
       customers: customerIds,
-      cities, zones, region
-    }
+      cities,
+      zones,
+      region,
+    };
   };
   function createLocation() {
-    const isValidLocationDetails = validateLocationDetails({ name, locationType });
+    const isValidLocationDetails = validateLocationDetails({
+      name,
+      locationType,
+    });
 
     if (isValidLocationDetails) {
       let customerIds = customerGroups.map((data) => data.id);
@@ -132,15 +151,11 @@ function AddLocation(props) {
         description,
         locationType,
         customerIds,
-        cities: cities.map(el => el?.id),
-        zones: zones.map(el => el?.id),
-        region: region.map(el => el?.id)[0],
-
+        cities: cities.map((el) => el?.id),
+        zones: zones.map((el) => el?.id),
+        region: region.map((el) => el?.id)[0],
       });
-      dispatch(
-        updateSingleSite(siteDetails?.id, locationDetailsJson)
-      );
-
+      dispatch(updateSingleSite(siteDetails?.id, locationDetailsJson));
     }
   }
 
@@ -183,41 +198,6 @@ function AddLocation(props) {
                 />
               </Col>
             )}
-            <Col lg={12} className="my-3">
-              <Form.Label>{translate("Link City")}</Form.Label>
-              {console.log("customerGroups", customerGroups, Cities, allCity)}
-              <CustomMultiSelect
-                singleSelect
-                options={customerGroups.length === 0 ? Cities : allCity?.results}
-                displayValue={"name"}
-                selectedValues={cities}
-                onSelect={(data) => handleAssignCities(data)}
-                onRemove={(data) => handleAssignCities(data)}
-              />
-            </Col>
-            <Col lg={12} className="my-3">
-              <Form.Label>{translate("Link Zone")}</Form.Label>
-              <CustomMultiSelect
-                singleSelect
-                options={customerGroups.length === 0 ? Zones : allZone?.results}
-                displayValue={"name"}
-                selectedValues={zones}
-                onSelect={(data) => handleAssignZones(data)}
-                onRemove={(data) => handleAssignZones(data)}
-              />
-            </Col>
-            {console.log('allRegion', allRegion)}
-            <Col lg={12} className="my-3">
-              <Form.Label>{translate("Link Region")}</Form.Label>
-              <CustomMultiSelect
-                singleSelect
-                options={customerGroups.length === 0 ? allRegion?.results : allRegion?.results}
-                displayValue={"name"}
-                selectedValues={region}
-                onSelect={(data) => handleAssignRegion(data)}
-                onRemove={(data) => handleAssignRegion(data)}
-              />
-            </Col>
 
             <Col lg={12}>
               <Form.Group className=" ">
@@ -249,6 +229,48 @@ function AddLocation(props) {
                 </Form.Text>
               )} */}
             </Col>
+            <Col lg={12} className="my-3">
+              <Form.Label>{translate("Link City")}</Form.Label>
+              {console.log("customerGroups", customerGroups, Cities, allCity)}
+              <CustomMultiSelect
+                singleSelect
+                options={
+                  customerGroups.length === 0 ? Cities : allCity?.results
+                }
+                displayValue={"name"}
+                selectedValues={cities}
+                onSelect={(data) => handleAssignCities(data)}
+                onRemove={(data) => handleAssignCities(data)}
+              />
+            </Col>
+            <Col lg={12} className="my-3">
+              <Form.Label>{translate("Link Zone")}</Form.Label>
+              <CustomMultiSelect
+                singleSelect
+                options={customerGroups.length === 0 ? Zones : allZone?.results}
+                displayValue={"name"}
+                selectedValues={zones}
+                onSelect={(data) => handleAssignZones(data)}
+                onRemove={(data) => handleAssignZones(data)}
+              />
+            </Col>
+            {console.log("allRegion", allRegion)}
+            <Col lg={12} className="my-3">
+              <Form.Label>{translate("Link Region")}</Form.Label>
+              <CustomMultiSelect
+                singleSelect
+                options={
+                  customerGroups.length === 0
+                    ? allRegion?.results
+                    : allRegion?.results
+                }
+                displayValue={"name"}
+                selectedValues={region}
+                onSelect={(data) => handleAssignRegion(data)}
+                onRemove={(data) => handleAssignRegion(data)}
+              />
+            </Col>
+
             <Col lg={12}>
               <Form.Group className="mb-3">
                 <Form.Label>{translate("Description")} </Form.Label>
@@ -263,7 +285,6 @@ function AddLocation(props) {
                 </FloatingLabel>
               </Form.Group>
             </Col>
-
           </Row>
         </Form>
       </Modal.Body>
@@ -295,6 +316,3 @@ function AddLocation(props) {
 }
 
 export default AddLocation;
-
-
-
