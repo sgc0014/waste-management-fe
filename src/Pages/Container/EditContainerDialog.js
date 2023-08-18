@@ -762,7 +762,7 @@ export const EditContainerDialog = (props) => {
                     CustomersOptions
                   )}
                   {CheckIsItAccessible("assignCustomer", "customer") && (
-                    <div className="col-lg-12" key={VehicleCustomer.length}>
+                    <div className="col-lg-12 mb-3" key={VehicleCustomer.length}>
                       <label className="form-label">
                         {translate("Customer(s)")}
                       </label>
@@ -814,23 +814,7 @@ export const EditContainerDialog = (props) => {
                     </div>
                   </div>
                   <div className="col-lg-6">
-                    <div className="mb-3">
-                      <Form.Label>
-                        {translate("Location")}
-                        <span className="require-star">*</span>
-                      </Form.Label>
-                      <CustomMultiSelect
-                        singleSelect
-                        options={Locations}
-                        displayValue={"name"}
-                        selectedValues={locations}
-                        onSelect={(data) => handleAssignLocations(data)}
-                        onRemove={(data) => handleAssignLocations(data)}
-                      />
-                    </div>
-                  </div>
-                  <div className="col-lg-3">
-                    <div className="mb-3">
+                    <div className="mb-6">
 
                       <Form.Label>{translate("Link Region")}</Form.Label>
                       <CustomMultiSelect
@@ -861,6 +845,23 @@ export const EditContainerDialog = (props) => {
                       />
                     </div>
                   </div>
+                  <div className="col-lg-3">
+                    <div className="mb-3">
+                      <Form.Label>
+                        {translate("Location")}
+                        <span className="require-star">*</span>
+                      </Form.Label>
+                      <CustomMultiSelect
+                        singleSelect
+                        options={Locations}
+                        displayValue={"name"}
+                        selectedValues={locations}
+                        onSelect={(data) => handleAssignLocations(data)}
+                        onRemove={(data) => handleAssignLocations(data)}
+                      />
+                    </div>
+                  </div>
+        
 
 
                   {/* <div className="form-floating col-lg-12">
