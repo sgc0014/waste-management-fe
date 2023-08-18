@@ -1179,7 +1179,7 @@ function Vehicles() {
                             onSelect={(data) => setVehicleCity(data)}
                             onRemove={(data) => setVehicleCity(data)}
                             // disablePreSelectedValues={ActionType === "view"}
-                            disabled={checkCustomerLinkedDisableField()}
+                            // disabled={checkCustomerLinkedDisableField()}
                           />
                         </Form.Group>
                       </Col>
@@ -1193,7 +1193,7 @@ function Vehicles() {
                             onSelect={(data) => setVehicleZone(data)}
                             onRemove={(data) => setVehicleZone(data)}
                             // disablePreSelectedValues={ActionType === "view"}
-                            disabled={checkCustomerLinkedDisableField()}
+                            // disabled={checkCustomerLinkedDisableField()}
                           />
                         </Form.Group>
                       </Col>
