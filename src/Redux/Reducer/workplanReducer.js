@@ -514,6 +514,7 @@ const workplanReducer = (state = initialState, action) => {
         favoriteLoading: true,
       };
     case FETCH_WORKPLAN_SUCCESS:
+      console.log('workplanlist',action.payload)
       return {
         ...state,
         loading: false,
