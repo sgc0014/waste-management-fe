@@ -925,7 +925,9 @@ export const assignWorkplanFail = (value) => {
 export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
   try {
     dispatch(saveWorkplanStart());
-
+    const siteState = getState().siteReducer;
+    const regionState = getState().regionReducer;
+    const zoneState = getState().zoneReducer;
     const workplanState = getState().workplanReducer;
     const authState = getState().authReducer;
     const findPriority = (type) => {
@@ -951,77 +953,60 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           .filter((el) => workplanState?.selectedCity.includes(el?.name))
           .map((data) => data?.id)
       : [];
-    const finalZoneIds = workplanState?.zonesData
-      ? workplanState?.zonesData
-          .filter((el) => workplanState?.selectedZone.includes(el?.name))
-          .map((data) => data?.id)
-      : [];
+    const finalZoneIds = zoneState?.allZone?.results
+      ?.filter((el) => workplanState?.selectedZone?.includes(el?.name))
+      ?.map((el) => el?.id);
+
     const finalLocationIds = workplanState?.locationsData
       ? workplanState?.locationsData
           .filter((el) => workplanState?.selectedLocation.includes(el?.name))
           .map((data) => data?.id)
       : [];
 
+    const finalSiteIds = siteState?.allSite?.results
+      ?.filter((el) => workplanState?.selectedSite?.includes(el?.name))
+      ?.map((el) => el?.id);
+    const finalRegionIds = regionState?.allRegion?.results
+      ?.filter((el) => workplanState?.selectedRegion?.includes(el?.name))
+      ?.map((el) => el?.id);
+
     if (workplanState?.editWorkplan) {
       const { data } = await axios3.patch(
         `/workplan/work_plan/${workplanState?.editWorkplan?.id}/`,
         {
+          name: workplanState?.workplanName,
+          cities: finalCityIds,
+          sites: finalSiteIds,
+          regions: finalRegionIds,
+          thresholds: workplanState?.thresholdList?.map((el) => ({
+            name: el?.name,
+            threshold_type: el?.threshold_type,
+            waste_categories: el?.rules?.map((el) => el?.id),
+            threshold_value: el?.thresholdValue[1],
+          })),
+
+          //  managed_route:[1],
+          assigned_drivers: workplanState?.selectedDriver,
+          assigned_vehicles: workplanState?.selectedVehicle,
+
           customer_id: authState?.userDetails?.customer_id,
           contract_id: authState?.userDetails?.contract_id,
-          name: workplanState?.workplanName,
-          city: finalCityIds,
-          zone: finalZoneIds,
+          zones: finalZoneIds,
           location: finalLocationIds,
-          // "dumping_city": [502],
           work_plan_threshold: workplanState?.selectedThresholdList,
-          // "managed_route": [1],
           driver: workplanState?.selectedDriver,
-          selectedVehicle: workplanState?.selectedVechile,
-          day_week_month: [workplanState?.repeat], // WEEK/ MONTH
-          week_days: workplanState?.day_week_month,
-          period: workplanState?.period,
+          vehicle: workplanState?.selectedVehicle,
+          repeat: workplanState?.period,
+          fastest_route: workplanState?.bestRoute, //false
           schedule_time:
             workplanState?.start_date +
             " " +
             `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
-          min_collected_container:
-            workplanState?.target?.collectedContainerNumber[0],
-          max_collected_container:
+
+          collection_container_number:
             workplanState?.target?.collectedContainerNumber[1],
-          min_collected_container_percentage:
-            workplanState?.target?.collectedContainerPercentage[0],
-          max_collected_container_percentage:
-            workplanState?.target?.collectedContainerPercentage[1],
-          min_collected_container_weight:
-            workplanState?.target?.collectedWeight[0],
-          max_collected_container_weight:
-            workplanState?.target?.collectedWeight[1],
-          min_working_hour: workplanState?.target?.workingHours[0],
-          max_working_hour: workplanState?.target?.workingHours[1],
-          fastest_route: workplanState?.bestRoute, //false
-          limitation: {
-            // if selected
-            min_time: `${[workplanState?.limitation?.time[0]]}:00`,
-            max_time: `${[
-              workplanState?.limitation?.time[1] === 24
-                ? 23
-                : workplanState?.limitation?.time[1],
-            ]}:00`,
-            min_truck_weight: workplanState?.limitation?.weight[0],
-            max_truck_weight: workplanState?.limitation?.weight[1],
-          },
-          priority: {
-            // if selected
-            full_priority: findPriority("FULL"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
-            must_priority: findPriority("MUST"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
-            offline_priority: findPriority("OFFLINE"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
-            last_priority: findPriority("LAST"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY',
-            min_container_fullness: 20,
-            max_container_fullness: 50,
-            min_container_weight: 20,
-            max_container_weight: 30,
-            weight_unit: "kg",
-          },
+
+          working_hour: workplanState?.target?.workingHours[1],
         }
       );
       dispatch(saveWorkplanSuccess(data, true));
@@ -1029,65 +1014,45 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         cb();
       }
     } else {
-      const { data } = await axios3.post(`/workplan/work_plan/`, {
-        customer_id: authState?.userDetails?.customer_id,
-        contract_id: authState?.userDetails?.contract_id,
-        name: workplanState?.workplanName,
-        city: finalCityIds,
-        zone: finalZoneIds,
-        location: finalLocationIds,
-        // "dumping_city": [502],
-        work_plan_threshold: workplanState?.selectedThresholdList,
-        // "managed_route": [1],
-        driver: workplanState?.selectedDriver,
-        vehicle: workplanState?.selectedVehicle,
-        day_week_month: [workplanState?.repeat], // WEEK/ MONTH
-        week_days: workplanState?.day_week_month,
-        period: workplanState?.period,
-        schedule_time:
-          workplanState?.start_date +
-          " " +
-          `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
-        min_collected_container:
-          workplanState?.target?.collectedContainerNumber[0],
-        max_collected_container:
-          workplanState?.target?.collectedContainerNumber[1],
-        min_collected_container_percentage:
-          workplanState?.target?.collectedContainerPercentage[0],
-        max_collected_container_percentage:
-          workplanState?.target?.collectedContainerPercentage[1],
-        min_collected_container_weight:
-          workplanState?.target?.collectedWeight[0],
-        max_collected_container_weight:
-          workplanState?.target?.collectedWeight[1],
-        min_working_hour: workplanState?.target?.workingHours[0],
-        max_working_hour: workplanState?.target?.workingHours[1],
-        fastest_route: workplanState?.bestRoute, //false
-        limitation: {
-          // if selected
-          min_time: `${[workplanState?.limitation?.time[0]]}:00`,
-          max_time: `${[
-            workplanState?.limitation?.time[1] === 24
-              ? 23
-              : workplanState?.limitation?.time[1],
-          ]}:00`,
-          min_truck_weight: workplanState?.limitation?.weight[0],
-          max_truck_weight: workplanState?.limitation?.weight[1],
-        },
-        priority: {
-          // if selected
-          full_priority: findPriority("FULL"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
-          must_priority: findPriority("MUST"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
-          offline_priority: findPriority("OFFLINE"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
-          last_priority: findPriority("LAST"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY',
+      const { data } = await axios3.post(
+        `/workplan/work_plan/`,
 
-          min_container_fullness: 20,
-          max_container_fullness: 50,
-          min_container_weight: 20,
-          max_container_weight: 30,
-          weight_unit: "kg",
-        },
-      });
+        {
+          name: workplanState?.workplanName,
+          cities: finalCityIds,
+          sites: finalSiteIds,
+          regions: finalRegionIds,
+          thresholds: workplanState?.thresholdList?.map((el) => ({
+            name: el?.name,
+            threshold_type: el?.threshold_type,
+            waste_categories: el?.rules?.map((el) => el?.id),
+            threshold_value: el?.thresholdValue[1],
+          })),
+
+          //  managed_route:[1],
+          assigned_drivers: workplanState?.selectedDriver,
+          assigned_vehicles: workplanState?.selectedVehicle,
+
+          customer_id: authState?.userDetails?.customer_id,
+          contract_id: authState?.userDetails?.contract_id,
+          zones: finalZoneIds,
+          location: finalLocationIds,
+          work_plan_threshold: workplanState?.selectedThresholdList,
+          driver: workplanState?.selectedDriver,
+          vehicle: workplanState?.selectedVehicle,
+          repeat: workplanState?.period,
+          fastest_route: workplanState?.bestRoute, //false
+          schedule_time:
+            workplanState?.start_date +
+            " " +
+            `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+
+          collection_container_number:
+            workplanState?.target?.collectedContainerNumber[1],
+
+          working_hour: workplanState?.target?.workingHours[1],
+        }
+      );
       dispatch(saveWorkplanSuccess(data));
       if (cb) {
         cb();
@@ -1214,6 +1179,7 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
         status: !!searchStatus.length ? searchStatus : undefined,
       },
     });
+    console.log('workplanlist', data)
     dispatch(fetchWorkplanSuccess(data));
     if (data.count !== 0) {
       dispatch(fetchWorkplanPerformance());
@@ -2213,3 +2179,70 @@ export const deleteWorkplanThresholdFailure = (value) => {
     payload: value,
   };
 };
+
+/// saveworkplansave payload for ref
+/* 
+
+
+
+
+    {
+          customer_id: authState?.userDetails?.customer_id,
+          contract_id: authState?.userDetails?.contract_id,
+          name: workplanState?.workplanName,
+          city: finalCityIds,
+          zone: finalZoneIds,
+          location: finalLocationIds,
+
+          // "dumping_city": [502],
+          work_plan_threshold: workplanState?.selectedThresholdList,
+          // "managed_route": [1],
+          driver: workplanState?.selectedDriver,
+          selectedVehicle: workplanState?.selectedVechile,
+          day_week_month: [workplanState?.repeat], // WEEK/ MONTH
+          week_days: workplanState?.day_week_month,
+          period: workplanState?.period,
+          schedule_time:
+            workplanState?.start_date +
+            " " +
+            `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
+          min_collected_container:
+            workplanState?.target?.collectedContainerNumber[0],
+          max_collected_container:
+            workplanState?.target?.collectedContainerNumber[1],
+          min_collected_container_percentage:
+            workplanState?.target?.collectedContainerPercentage[0],
+          max_collected_container_percentage:
+            workplanState?.target?.collectedContainerPercentage[1],
+          min_collected_container_weight:
+            workplanState?.target?.collectedWeight[0],
+          max_collected_container_weight:
+            workplanState?.target?.collectedWeight[1],
+          min_working_hour: workplanState?.target?.workingHours[0],
+          max_working_hour: workplanState?.target?.workingHours[1],
+          fastest_route: workplanState?.bestRoute, //false
+          limitation: {
+            // if selected
+            min_time: `${[workplanState?.limitation?.time[0]]}:00`,
+            max_time: `${[
+              workplanState?.limitation?.time[1] === 24
+                ? 23
+                : workplanState?.limitation?.time[1],
+            ]}:00`,
+            min_truck_weight: workplanState?.limitation?.weight[0],
+            max_truck_weight: workplanState?.limitation?.weight[1],
+          },
+          priority: {
+            // if selected
+            full_priority: findPriority("FULL"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
+            must_priority: findPriority("MUST"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
+            offline_priority: findPriority("OFFLINE"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY'
+            last_priority: findPriority("LAST"), //'HIGH_PRIORITY' /'MEDIUM_PRIORITY' / 'MODERATE_PRIORITY' /LOW_PRIORITY',
+            min_container_fullness: 20,
+            max_container_fullness: 50,
+            min_container_weight: 20,
+            max_container_weight: 30,
+            weight_unit: "kg",
+          },
+        }
+*/

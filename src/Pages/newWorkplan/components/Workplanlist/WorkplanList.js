@@ -577,7 +577,7 @@ export const Status = ({ workplan, dispatch }) => {
   };
 
   const handleViewSelectWorkplan = (workplan, preview) => {
-    console.log("preview", preview);
+    console.log("preview", preview, workplan);
     dispatch(onSelectCurrentWorkplan(workplan, preview));
     if (preview) {
       dispatch(
@@ -585,17 +585,18 @@ export const Status = ({ workplan, dispatch }) => {
           previewMode: preview,
           workplanName: workplan?.name,
           selectedCity:
-            (workplan?.city ? workplan?.city.map((el) => el?.name) : []) ?? [],
+            (workplan?.cities ? workplan?.cities.map((el) => el?.name) : []) ?? [],
           selectedZone:
-            (workplan?.zone ? workplan?.zone.map((el) => el?.name) : []) ?? [],
+            (workplan?.zones ? workplan?.zones : []) ?? [],
+          selectedSite: (workplan?.sites ? workplan?.sites: []) ?? [],
           containerGroup:
             (workplan?.container_group_id
-              ? workplan?.container_group_id.map((el) => Number(el))
+              ? workplan?.container_group_id
               : []) ?? [],
-          selectedLocation:
-            (workplan?.location
-              ? workplan?.location.map((el) => el?.name)
-              : []) ?? [],
+          // selectedLocation:
+          //   (workplan?.location
+          //     ? workplan?.location.map((el) => el?.name)
+          //     : []) ?? [],
           selectedContainers:
             (workplan?.container_id ? workplan?.container_id : []) ?? [],
           selectedVehicle:
