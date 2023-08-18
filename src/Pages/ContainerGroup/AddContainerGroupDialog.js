@@ -546,8 +546,8 @@ export const AddContainerGroupDialog = (props) => {
                     </button>
                   </div>
                 </div>
-                {/* {CheckIsItAccessible("assignCustomer", "customer") && (
-                  <div className="col-lg-12">
+                {CheckIsItAccessible("assignCustomer", "customer") && (
+                  <div className="col-lg-12 mt-3">
                     <label className="form-label">
                       {translate("Assign_Customer(s)")}
                     </label>
@@ -565,7 +565,7 @@ export const AddContainerGroupDialog = (props) => {
                       }}
                     />
                   </div>
-                )} */}
+                )}
                 {/* {CheckIsItAccessible('assignCustomer', 'customer') && (
                   <div className="col-lg-12">
                     <label className="form-label">
