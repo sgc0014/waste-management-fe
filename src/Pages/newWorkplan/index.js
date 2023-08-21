@@ -763,7 +763,7 @@ function Dashboard() {
                                 }}
                               >
                                 <li>{translate("Fatest Route")}</li>
-                                <li>Managed Route 1</li>
+                                {/* <li>Managed Route 1</li>
                                 <ul
                                   style={{
                                     color: "lightgrey",
@@ -787,7 +787,7 @@ function Dashboard() {
                                 <ul style={{}}>
                                   <li>Truck Weight: Max 30Tn</li>
                                   <li>Container Fullness: Above 30Tn</li>
-                                </ul>
+                                </ul> */}
                               </Typography>
                             </Box>
                           </Grid>
