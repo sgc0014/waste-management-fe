@@ -106,7 +106,7 @@ const WasteCategoryList = ({
                   containers: [],
                   name: "",
                   regular_bin_vehicles: [],
-                  arger_container_vehicles:[],
+                  larger_container_vehicles:[],
                   container_groups: [],
                   container_sites: [],
 
