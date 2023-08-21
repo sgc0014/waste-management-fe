@@ -111,6 +111,8 @@ const ThresholdAdd = ({
   setSelectedMeasure,
   selectedVechile,
   setSelectedVechile,
+  thAction,
+  setThAction,
   setMode,
 }) => {
   const dispatch = useDispatch();
@@ -156,7 +158,7 @@ const ThresholdAdd = ({
     ? offlineSvg
     : sinceLastPickupSvg;
 
-  const [thresholdName, setThresholdName] = useState("");
+  const [thresholdName, setThresholdName] = useState(null);
 
   const [repeat, setRepeat] = useState("daily");
   const [period, setPeriod] = useState(1);
@@ -165,10 +167,8 @@ const ThresholdAdd = ({
 
   const [enableTab, setEnableTab] = useState(null);
 
-  const handleNameChange = () => {
-    if (thresholdName) {
-      console.log("dd", thresholdName);
-    }
+  const handleNameChange = (value) => {
+    setThresholdName(value);
   };
   const handleThresholdChange = (value, field) => {
     dispatch(
@@ -187,6 +187,30 @@ const ThresholdAdd = ({
         acc += cur?.containers && cur?.containers?.length;
         return acc;
       }, 0);
+
+      if (thresholdName) {
+        dispatch(
+          setWorkplanAllFilter({
+            threshold: {
+              ...threshold,
+
+              [name]: thresholdName,
+            },
+          })
+        );
+      }
+      if (thAction !== "edit") {
+        dispatch(
+          setWorkplanAllFilter({
+            threshold: {
+              ...threshold,
+              id: new Date().getTime().toString(),
+              [name]: thresholdName,
+            },
+          })
+        );
+      }
+
       dispatch(
         setWorkplanAllFilter({
           target: {
@@ -197,22 +221,31 @@ const ThresholdAdd = ({
       );
     }
 
-    if (!!name.length) {
-      // dispatch(
-      //   saveWorkplanThresholdSave(() => {
-      //     setMode("list");
-      //   })
+    console.log("thAction", thAction);
 
-      // );
+    if (thAction === "edit") {
       dispatch(
         setWorkplanAllFilter({
-          thresholdList: [ ...thresholdList, threshold ],
+          thresholdList: [
+            ...thresholdList?.filter((el) => el?.id !== threshold?.id),
+            threshold,
+          ],
         })
       );
       setMode("list");
     } else {
-      toast.error("Please provide threshold name.");
+      console.log("thlist");
+      dispatch(
+        setWorkplanAllFilter({
+          thresholdList: [...thresholdList, threshold],
+        })
+      );
+      setMode("list");
     }
+
+    setThresholdName(null);
+
+    console.log("testest", thresholdList, threshold, thAction);
   };
 
   const handleSaveRule = () => {
@@ -307,14 +340,17 @@ const ThresholdAdd = ({
 
           <Box display={"inline-flex"} alignItems={"center"} gap={"5px"}>
             {nameMode === "view" ? (
-              <Typography fontSize={"15px"}>{translate("Set New Threshold")}</Typography>
+              <Typography fontSize={"15px"} sx={{ fontWeight: "500" }}>
+                {name}
+              </Typography>
             ) : nameMode === "edit" ? (
               <StyledTextField
                 placeholder="Set threshold name here"
-                value={name}
-                onChange={(e) => handleThresholdChange(e.target.value, "name")}
+                value={thresholdName}
+                onChange={(e) => handleNameChange(e.target.value)}
                 sx={{
                   "& fieldset": { border: "none" },
+                  fontWeight: "500",
                 }}
                 disableUnderline={false}
               />
@@ -343,13 +379,22 @@ const ThresholdAdd = ({
                   style={{ cursor: "pointer" }}
                   onClick={() => {
                     setNameMode("saved");
-                    handleNameChange();
+                    if (thresholdName) {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          threshold: {
+                            ...threshold,
+                            name: thresholdName,
+                          },
+                        })
+                      );
+                    }
                   }}
                 />
                 <img
                   src={errorSvg}
                   alt="error"
-                  onChange={(e) => handleThresholdChange("", "name")}
+                  onChange={(e) => handleNameChange(null)}
                   style={{ cursor: "pointer" }}
                 />
               </Box>
@@ -496,7 +541,9 @@ const ThresholdAdd = ({
           <>
             <Box mt={"14px"}>
               <Typography fontSize={"12px"} sx={{ color: "#222222" }}>
-               {translate("Set a rule with container that is Must be Collected")} 
+                {translate(
+                  "Set a rule with container that is Must be Collected"
+                )}
               </Typography>
             </Box>
             <Box
@@ -545,9 +592,14 @@ const ThresholdAdd = ({
         )}
 
         <Divider />
+        {console.log("rulelist", ruleList, selectedRuleList)}
         <Box mt={"21px"}>
           {ruleList
-            ?.filter((el) => selectedRuleList?.includes(el?.id))
+            ?.filter((el) =>
+              selectedRuleList
+                ?.map((el) => (typeof el === "object" ? el?.id : el))
+                .includes(el?.id)
+            )
             ?.map((rule) => (
               <SingleWasteCategory
                 edit={true}
@@ -655,7 +707,7 @@ const ThresholdAdd = ({
                       setOpen(false);
                     }}
                   >
-                   {translate("Apply")} 
+                    {translate("Apply")}
                   </FillButton>
                   {/* <Box
                       display={"flex"}
@@ -697,7 +749,7 @@ const ThresholdAdd = ({
         />
 
         <ContainedButton
-          disabled={ruleLoading}
+          disabled={ruleLoading || thAction === "view"}
           showIcon={false}
           bgColor="#A1A5B7"
           onClick={() => {

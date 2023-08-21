@@ -41,16 +41,25 @@ const Typography3 = styled(MuiTypography, {
   lineHeight: "18.72px",
   color: active ? theme.palette.success.main : "black",
 }));
-const ThresholdList = ({ handleReset, setMode, setActiveTab }) => {
+const ThresholdList = ({
+  handleReset,
+  setMode,
+  setActiveTab,
+  thAction,
+  setThAction,
+}) => {
   const dispatch = useDispatch();
   const { previewMode, thresholdList, selectedThresholdList } = useSelector(
     (state) => state.workplanReducer
   );
 
   const handleSelectThreshold = (threshold, type = null) => {
+    console.log("tthold", threshold, type);
+    setThAction(type);
     dispatch(
       setWorkplanAllFilter({
         threshold: threshold,
+
         selectedRuleList: threshold?.rules,
       })
     );
@@ -62,13 +71,17 @@ const ThresholdList = ({ handleReset, setMode, setActiveTab }) => {
   };
 
   const handleDeleteThreshold = (threshold) => {
-    dispatch(deleteWorkplanThresholdDelete(threshold));
+    dispatch(
+      setWorkplanAllFilter({
+        thresholdList: thresholdList?.filter((el) => el?.id !== threshold?.id),
+      })
+    );
   };
 
   const handleAddThresholdToWorkplan = (data) => {
     dispatch(
       setWorkplanAllFilter({
-        selectedThresholdList: [...selectedThresholdList, data?.id],
+        selectedThresholdList: [...selectedThresholdList, data],
       })
     );
   };
@@ -76,7 +89,7 @@ const ThresholdList = ({ handleReset, setMode, setActiveTab }) => {
     dispatch(
       setWorkplanAllFilter({
         selectedThresholdList: selectedThresholdList.filter(
-          (el) => el !== data?.id
+          (el) => el?.id !== data?.id
         ),
       })
     );
@@ -95,11 +108,19 @@ const ThresholdList = ({ handleReset, setMode, setActiveTab }) => {
           borderRadius={"40px"}
           onClick={() => {
             setMode("Add");
-            // dispatch(
-            //   setWorkplanAllFilter({
-            //     selectedRuleList: [],
-            //   })
-            // );
+            setThAction("");
+            dispatch(
+              setWorkplanAllFilter({
+                threshold: {
+                  name: `Threshold ${new Date().getTime().toString()}`, // required
+                  threshold_type: "FULL", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
+                  thresholdValue: [50, 100],
+                  since_last_pickup_repeat_type: "WEEK", // "WEEK"/"MONTH"
+                  since_last_pickup_repeat: 1,
+                  rules: [1, 2],
+                },
+              })
+            );
           }}
         >
           <MuiTypography>Create your first Threshold {">"} </MuiTypography>
@@ -249,12 +270,16 @@ export const SingleThreshold = ({
                 width: "170px",
               }}
             >
-              <StyledBox>
+              <StyledBox
+                onClick={() => handleSelectThreshold(threshold, "duplicate")}
+              >
                 {" "}
                 <img src={refreshSvg} alt="icon" />{" "}
                 <Typography fontSize={"14px"}>Duplicate</Typography>
               </StyledBox>
-              <StyledBox>
+              <StyledBox
+                onClick={() => handleSelectThreshold(threshold, "view")}
+              >
                 {" "}
                 <img src={eyeOutlineSvg} alt="icon" />{" "}
                 <Typography fontSize={"14px"}>View</Typography>

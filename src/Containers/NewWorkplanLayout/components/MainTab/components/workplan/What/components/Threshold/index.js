@@ -34,6 +34,7 @@ const Typography3 = styled(MuiTypography, {
 }));
 const ThresholdComponent = ({ handleReset, setActiveTab }) => {
   const [mode, setMode] = useState("list");
+  const [thAction, setThAction] = useState("");
   const { previewMode, selectedThresholdList } = useSelector(
     (state) => state.workplanReducer
   );
@@ -41,11 +42,11 @@ const ThresholdComponent = ({ handleReset, setActiveTab }) => {
   return (
     <Box sx={{ overflowX: "hidden" }}>
       {mode === "list" ? (
-        <ThresholdList setMode={setMode} setActiveTab={setActiveTab} />
+        <ThresholdList setMode={setMode} setActiveTab={setActiveTab} setThAction={setThAction} thAction={thAction} />
       ) : mode === "view" ? (
         <ThresholdView setMode={setMode} />
       ) : (
-        <ThresholdAdd setMode={setMode} />
+        <ThresholdAdd setMode={setMode} setThAction={setThAction} thAction={thAction} />
       )}
 
       {mode === "list" && !previewMode && (
