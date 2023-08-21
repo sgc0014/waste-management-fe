@@ -588,6 +588,8 @@ export const Status = ({ workplan, dispatch }) => {
           selectedCity:
             (workplan?.cities ? workplan?.cities.map((el) => el?.name) : []) ??
             [],
+
+          thresholdList: workplan?.thresholds ?? [],
           selectedZone: (workplan?.zones ? workplan?.zones : []) ?? [],
           selectedSite: (workplan?.sites ? workplan?.sites : []) ?? [],
           selectedRegion: (workplan?.regions ? workplan?.regions : []) ?? [],
@@ -641,7 +643,8 @@ export const Status = ({ workplan, dispatch }) => {
           selectedDriver: workplan?.assigned_drivers
             ? workplan?.assigned_driver
             : [],
-          selectedVechile:workplan?.assigned_vehicles?.map(el=>el?.vehicle_name) ?? null,
+          selectedVechile:
+            workplan?.assigned_vehicles?.map((el) => el?.vehicle_name) ?? null,
         })
       );
     }
