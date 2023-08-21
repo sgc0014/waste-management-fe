@@ -988,8 +988,6 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           assigned_drivers: workplanState?.selectedDriver,
           assigned_vehicles: workplanState?.selectedVehicle,
 
-    
-
           start_time_type: workplanState?.start_time_type,
           week_days: workplanState?.day_week_month,
           start_date_gmt: "UTC",
@@ -2013,10 +2011,11 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
         container_regions,
         type,
       },
+      newRule,
 
       containerOptions,
     } = getState().workplanReducer;
-    console.log("payload", containerOptions, containers);
+    console.log("payloaddd", containerOptions, containers, newRule);
     const authState = getState().authReducer;
     if (!type && id) {
       const { data } = await axios3.patch(`workplan/waste_category/${id}/`, {
@@ -2024,19 +2023,22 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
 
         containers:
           containers && containers?.length
-            ? containers?.map((el) => el?.value)
+            ? containers?.map((el) => (typeof el === "object" ? el?.value : el))
             : [], // id
 
         container_groups:
           container_groups && !!container_groups.length
-            ? container_groups?.map((el) => el?.value)
+            ? container_groups?.map((el) =>
+                typeof el === "object" ? el?.value : el
+              )
             : [], // id
         container_sites:
           container_sites && !!container_sites.length ? container_sites : [], // container site id
 
-
         container_regions:
-          [], // id
+          container_regions && !!container_regions.length
+            ? container_regions?.map((el) => (typeof el === 'object'? el.value : el))
+            : [],
 
         regular_bin_vehicles:
           regular_bin_vehicles && !!regular_bin_vehicles.length
@@ -2053,12 +2055,8 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
         name: name, // required
 
         containers:
-          containerOptions && containerOptions?.length
-            ? containerOptions
-
-              ?.filter((el) => containers?.includes(el?.name))
-              ?.map((el) => el?.value)
-
+          containers && containers?.length
+            ? containers?.map((el) => el?.value)
             : [], // id
         container_groups:
           container_groups && !!container_groups.length
@@ -2067,8 +2065,10 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
         container_sites:
           container_sites && !!container_sites.length ? container_sites : [], // container site id
 
-        container_regions: [], // id
-
+        container_regions:
+          container_regions && !!container_regions.length
+            ? container_regions?.map((el) => el.value)
+            : [],
 
         regular_bin_vehicles:
           regular_bin_vehicles && !!regular_bin_vehicles.length
