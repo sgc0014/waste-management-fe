@@ -81,7 +81,9 @@ const initialState = {
   driverList: [],
   zones: [],
   containers: [],
+
   containerOptions: [],
+
   vechiles: [],
   dumpingStations: [],
   cityPolygon: null,

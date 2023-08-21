@@ -109,7 +109,9 @@ const WasteCategoryList = ({
                   arger_container_vehicles:[],
                   container_groups: [],
                   container_sites: [],
+
                   container_regions:[],
+
                   type: "new",
                 },
               })

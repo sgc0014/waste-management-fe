@@ -31,7 +31,9 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           regular_bin_vehicles: [],
           larger_container_vehicles: [],
           container_groups: [],
+
           container_regions: [],
+
         },
       })
     );

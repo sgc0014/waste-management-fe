@@ -45,7 +45,9 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
     regular_bin_vehicles,
     container_groups,
     container_sites,
+
     container_regions
+
   } = newRule;
   console.log("rrrr", ruleList);
 
@@ -185,10 +187,12 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
     } else if (type === "containerSite") {
       dispatch(
         setWorkplanAllFilter({
+
           newRule: {
             ...newRule,
             container_sites: container_sites?.filter((el) => el !== vechile),
           }
+
         })
       );
       console.log(
@@ -216,13 +220,17 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
   };
   const handleSelectAll = (type) => { };
 
+
+
   console.log(
     "containerOptions",
     containerOptions,
     newRuleContainers,
+
     containerGroupOptions,
     container_sites,
     newRule
+
   );
   console.log("newrr", newRule);
   return (
@@ -277,7 +285,9 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             activeTab={"containerGroup"}
           />
           <CollapseList
+
             selectedData={container_regions ? container_regions.map(el => el?.value) : []}
+
             handleAddData={(label, data) =>
               handleAddVechile(data, "containerRegion")
             }
@@ -292,7 +302,9 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             handleAddParentData={() => {
               handleSetTab("containerRegion");
             }}
+
             parentSelected={container_regions?.length !== 0}
+
             activeTab={"containerRegion"}
           />
           <CollapseList

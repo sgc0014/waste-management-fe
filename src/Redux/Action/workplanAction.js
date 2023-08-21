@@ -2009,9 +2009,11 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
         larger_container_vehicles,
         container_groups,
         container_sites,
+
         container_regions,
         type,
       },
+
       containerOptions,
     } = getState().workplanReducer;
     console.log("payload", containerOptions, containers);
@@ -2032,7 +2034,10 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
         container_sites:
           container_sites && !!container_sites.length ? container_sites : [], // container site id
 
-        container_regions: [], // id
+
+        container_regions:
+          [], // id
+
         regular_bin_vehicles:
           regular_bin_vehicles && !!regular_bin_vehicles.length
             ? regular_bin_vehicles
@@ -2050,8 +2055,10 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
         containers:
           containerOptions && containerOptions?.length
             ? containerOptions
-                ?.filter((el) => containers?.includes(el?.name))
-                ?.map((el) => el?.value)
+
+              ?.filter((el) => containers?.includes(el?.name))
+              ?.map((el) => el?.value)
+
             : [], // id
         container_groups:
           container_groups && !!container_groups.length
@@ -2061,6 +2068,7 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
           container_sites && !!container_sites.length ? container_sites : [], // container site id
 
         container_regions: [], // id
+
 
         regular_bin_vehicles:
           regular_bin_vehicles && !!regular_bin_vehicles.length
