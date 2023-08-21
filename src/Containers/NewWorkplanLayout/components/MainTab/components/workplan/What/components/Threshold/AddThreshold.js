@@ -756,7 +756,7 @@ const ThresholdAdd = ({
             handleSaveThreshold();
           }}
         >
-          {translate("Save Rule")}
+          {translate("Save Threshold")}
         </ContainedButton>
       </Box>
       {/* <Box
