@@ -347,7 +347,8 @@ function WorkplanDetails() {
               <Typography fontSize={"14px"} color={"grey4.main"}>
                 {translate("Workplan")}
                 <Typography color="blue1.main" component="span">
-                 {" "} {selectedWorkplan?.name ?? "-"}
+                  {" "}
+                  {selectedWorkplan?.name ?? "-"}
                 </Typography>{" "}
               </Typography>
               <Box
@@ -541,7 +542,7 @@ function WorkplanDetails() {
               </StyledTypo1>{" "}
               <StyledTypo2>
                 {selectedWorkplan
-                  ? momentTz(selectedWorkplan?.start_date)
+                  ? momentTz(selectedWorkplan?.schedule_date)
                       .tz("Israel")
                       .format("LLLL")
                   : "-"}
@@ -572,7 +573,7 @@ function WorkplanDetails() {
                 {translate("Zones")}
               </StyledTypo1>{" "}
               <StyledTypo2>
-              {selectedWorkplan?.zones?.map((el) => el?.name)?.join(",") ??
+                {selectedWorkplan?.zones?.map((el) => el?.name)?.join(",") ??
                   "-"}
               </StyledTypo2>
             </StyledBox1>
@@ -582,7 +583,7 @@ function WorkplanDetails() {
                 {translate("Sites")}
               </StyledTypo1>{" "}
               <StyledTypo2>
-              {selectedWorkplan?.sites?.map((el) => el?.name)?.join(",") ??
+                {selectedWorkplan?.sites?.map((el) => el?.name)?.join(",") ??
                   "-"}
               </StyledTypo2>
             </StyledBox1>
@@ -592,7 +593,7 @@ function WorkplanDetails() {
                 {translate("Region")}
               </StyledTypo1>{" "}
               <StyledTypo2>
-              {selectedWorkplan?.regions?.map((el) => el?.name)?.join(",") ??
+                {selectedWorkplan?.regions?.map((el) => el?.name)?.join(",") ??
                   "-"}
               </StyledTypo2>
             </StyledBox1>
