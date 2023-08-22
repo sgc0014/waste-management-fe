@@ -35,6 +35,8 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
   } = useSelector((state) => state.workplanReducer);
   const { allRegion,
   } = useSelector((state) => state.regionReducer);
+  const { allSite,
+  } = useSelector((state) => state.siteReducer);
 
   const { containers, containerSiteOptions } = useSelector(
     (state) => state.filterReducer
@@ -313,9 +315,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             activeTab={"containerGroup"}
           />
           <CollapseList
-
-            selectedData={container_regions ? container_regions.map(el => el?.value) : []}
-
+            selectedData={container_regions}
             handleAddData={(label, data) =>
               handleAddVechile(data, "containerRegion")
             }
@@ -324,15 +324,13 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             }
             enableTab={enableTab}
             handleReset={handleReset}
-            title={"Container Region"}
+            title={translate("Containers Region")}
             handleSetTab={handleSetTab}
-            data={(allRegion?.results && allRegion?.results.map(el => ({ name: el?.name, value: el?.id }))) ?? []}
+            data={allRegion?.results ? allRegion?.results.map(el => ({ name: el?.name, value: el?.id })) : []}
             handleAddParentData={() => {
               handleSetTab("containerRegion");
             }}
-
             parentSelected={container_regions?.length !== 0}
-
             activeTab={"containerRegion"}
           />
           <CollapseList
@@ -347,7 +345,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             handleReset={handleReset}
             title={"Container Site"}
             handleSetTab={handleSetTab}
-            data={containerSiteOptions}
+            data={allSite?.results ? allSite?.results.map(el => ({ name: el?.name, value: el?.id })) : []}
             handleAddParentData={() => {
               handleSetTab("containerSite");
             }}

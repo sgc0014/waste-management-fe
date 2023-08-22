@@ -274,7 +274,14 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     console.log("vehicleListResponse", vehicleListResponse);
 
     if (ruleListResponse?.data) {
-      ruleList = ruleListResponse?.data;
+      ruleList = ruleListResponse?.data.map(el => ({
+        ...el,
+        containers: !!el?.containers.length ? el?.containers.map(el => ({ name: el?.name, value: el?.id })) : [],
+        container_groups: !!el?.container_groups.length ? el?.container_groups.map(el => ({ name: el?.name, value: el?.id })) : [],
+        container_regions: !!el?.container_regions.length ? el?.container_regions.map(el => ({ name: el?.name, value: el?.id })) : [],
+        container_sites: !!el?.container_sites.length ? el?.container_sites.map(el => ({ name: el?.name, value: el?.id })) : [],
+
+      }));
     }
 
     if (vehicleListResponse?.data?.results) {
@@ -987,7 +994,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           //  managed_route:[1],
           assigned_drivers: workplanState?.selectedDriver,
           assigned_vehicles: workplanState?.selectedVechile,
-          
+
           start_time_type: workplanState?.start_time?.type,
           week_days: workplanState?.day_week_month,
           start_date_gmt: "UTC",
@@ -1047,7 +1054,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           day_week_month: workplanState?.repeat,
 
           // work_plan_threshold: workplanState?.selectedThresholdList,
-       
+
           vehicle: workplanState?.selectedVehicle,
           period: workplanState?.period,
           fastest_route: workplanState?.bestRoute, //false
@@ -2078,8 +2085,11 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
             )
             : [], // id
         container_sites:
-          container_sites && !!container_sites.length ? container_sites : [], // container site id
-
+          container_sites && !!container_sites.length
+            ? container_sites?.map((el) =>
+              typeof el === "object" ? el?.value : el
+            )
+            : [], // id
         container_regions:
           container_regions && !!container_regions.length
             ? container_regions?.map((el) =>
@@ -2107,18 +2117,26 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
 
         containers:
           containers && containers?.length
-            ? containers?.map((el) => el?.value)
+            ? containers?.map((el) => (typeof el === "object" ? el?.value : el))
             : [], // id
+
         container_groups:
           container_groups && !!container_groups.length
-            ? container_groups?.map((el) => el?.value)
+            ? container_groups?.map((el) =>
+              typeof el === "object" ? el?.value : el
+            )
             : [], // id
         container_sites:
-          container_sites && !!container_sites.length ? container_sites : [], // container site id
-
+          container_sites && !!container_sites.length
+            ? container_sites?.map((el) =>
+              typeof el === "object" ? el?.value : el
+            )
+            : [], // id
         container_regions:
           container_regions && !!container_regions.length
-            ? container_regions?.map((el) => el.value)
+            ? container_regions?.map((el) =>
+              typeof el === "object" ? el.value : el
+            )
             : [],
 
         regular_bin_vehicles:
@@ -2130,7 +2148,15 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
             ? regular_bin_vehicles
             : [], // id
       });
-      dispatch(saveWorkplanRuleSuccess(data));
+      const formattedValue = {
+        ...data,
+        containers: !!containers.length ? containers.map(el => ({ name: el?.name, value: el?.id })) : [],
+        container_groups: !!container_groups.length ? container_groups.map(el => ({ name: el?.name, value: el?.id })) : [],
+        container_regions: !!container_regions.length ? container_regions.map(el => ({ name: el?.name, value: el?.id })) : [],
+        container_sites: !!container_sites.length ? container_sites.map(el => ({ name: el?.name, value: el?.id })) : [],
+
+      }
+      dispatch(saveWorkplanRuleSuccess(formattedValue));
     }
 
     if (cb) {

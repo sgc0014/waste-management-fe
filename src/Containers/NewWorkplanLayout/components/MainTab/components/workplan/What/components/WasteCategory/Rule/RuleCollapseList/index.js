@@ -164,13 +164,14 @@ const CollapseList = ({
           >
             {console.log("filtered===>", filtered, selectedData)}
             {filtered.map((vechile) => {
+              const final = selectedData.map(el => el?.value)
               const selected =
-                selectedData?.includes(vechile?.value) ||
-                selectedData?.includes(vechile?.name) ||
-                selectedData?.includes(vechile) ||
-                selectedData?.includes(vechile?.id);
+                final?.includes(vechile?.value) ||
+                final?.includes(vechile?.name) ||
+                final?.includes(vechile) ||
+                final?.includes(vechile?.id);
               {
-                console.log("selected===>", selected, vechile, selectedData);
+                console.log("selected===>", selected, vechile, final);
               }
 
               const label = vechile?.name ?? vechile;
@@ -185,8 +186,8 @@ const CollapseList = ({
                   borderBottom={"1px solid #E2E2E2"}
                   flexDirection={
                     localStorage.getItem("language") === "he" &&
-                    (location.pathname.includes("dashboard") ||
-                      location.pathname.includes("reports"))
+                      (location.pathname.includes("dashboard") ||
+                        location.pathname.includes("reports"))
                       ? "row-reverse"
                       : "row"
                   }
@@ -276,8 +277,8 @@ const CollapseList = ({
             borderBottom={"1px solid #E2E2E2"}
             flexDirection={
               localStorage.getItem("language") === "he" &&
-              (location.pathname.includes("dashboard") ||
-                location.pathname.includes("reports"))
+                (location.pathname.includes("dashboard") ||
+                  location.pathname.includes("reports"))
                 ? "row-reverse"
                 : "row"
             }
@@ -300,13 +301,12 @@ const CollapseList = ({
                   color={parentSelected ? "success.main" : "grey1.main"}
                 >
                   {selectedData?.length > 0
-                    ? `(${
-                        showSelected
-                          ? selectedData &&
-                            showSelected &&
-                            findSelectedName(selectedData)
-                          : selectedData?.length
-                      })`
+                    ? `(${showSelected
+                      ? selectedData &&
+                      showSelected &&
+                      findSelectedName(selectedData)
+                      : selectedData?.length
+                    })`
                     : ""}
                 </Typography1>
               </Typography3>
