@@ -47,7 +47,10 @@ import { translate } from "../../../../../../../helpers/common";
 import { AccessTime } from "@mui/icons-material";
 import { toast } from "react-toastify";
 import { ContainedButton } from "@/Components/Buttons";
-import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
+import {
+  filterVehicles,
+  setWorkplanAllFilter,
+} from "@/Redux/Action/workplanAction";
 import { getSiteList } from "@/Redux/Action/siteAction";
 import { getRegionList } from "@/Redux/Action/regionAction";
 import { getAllContainers } from "@/API/Container/Container";
@@ -220,6 +223,13 @@ function DestinationFilter({
   }, []);
 
   const handleClickNext = () => {
+    console.log(
+      "datacheck city, zone, region,site",
+      selectedCity,
+      selectedZone,
+      stateSelectedRegion,
+      stateSelectedSite
+    );
     dispatch(
       setWorkplanAllFilter({
         selectedCity: selectedCity,
@@ -229,6 +239,7 @@ function DestinationFilter({
         selectedSite: stateSelectedSite,
       })
     );
+    dispatch(filterVehicles());
     getAllContainers(
       1,
       99999999999,
@@ -243,11 +254,11 @@ function DestinationFilter({
       allRegion?.results
         ?.filter((el) => stateSelectedRegion?.includes(el?.name))
         ?.map((el) => el?.id),
-      allZone?.results
-        ?.filter((el) => selectedZone?.includes(el?.name))
-        ?.map((el) => el?.id),
       allCity?.results
         ?.filter((el) => selectedCity?.includes(el?.name))
+        ?.map((el) => el?.id),
+      allZone?.results
+        ?.filter((el) => selectedZone?.includes(el?.name))
         ?.map((el) => el?.id)
     )
       .then((response) => {

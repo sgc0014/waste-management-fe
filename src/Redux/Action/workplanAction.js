@@ -986,9 +986,9 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           thresholds: workplanState?.thresholdList,
           //  managed_route:[1],
           assigned_drivers: workplanState?.selectedDriver,
-          assigned_vehicles: workplanState?.selectedVehicle,
+          assigned_vehicles: workplanState?.selectedVechile,
 
-          start_time_type: workplanState?.start_time_type,
+          start_time_type: workplanState?.start_time?.type,
           week_days: workplanState?.day_week_month,
           start_date_gmt: "UTC",
           schedule_date:
@@ -999,12 +999,9 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           customer_id: authState?.userDetails?.customer_id,
           contract_id: authState?.userDetails?.contract_id,
           zones: finalZoneIds,
-          location: finalLocationIds,
-          work_plan_threshold: workplanState?.selectedThresholdList,
-          driver: workplanState?.selectedDriver,
-          vehicle: workplanState?.selectedVehicle,
+          // work_plan_threshold: workplanState?.selectedThresholdList,
+
           period: workplanState?.period,
-          fastest_route: workplanState?.bestRoute, //false
 
           collection_container_number:
             workplanState?.target?.collectedContainerNumber[1],
@@ -1021,22 +1018,26 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         `/workplan/work_plan/`,
 
         {
+          customer_id: authState?.userDetails?.customer_id,
+          contract_id: authState?.userDetails?.contract_id,
           name: workplanState?.workplanName,
           cities: finalCityIds,
           sites: finalSiteIds,
           regions: finalRegionIds,
+          zones: finalZoneIds,
           thresholds: workplanState?.thresholdList?.map((el) => ({
             name: el?.name,
             threshold_type: el?.threshold_type,
-            waste_categories: el?.rules?.map((el) => el?.id),
+            waste_categories: workplanState?.selectedRuleList,
             threshold_value: el?.thresholdValue[1],
+            threshold_unit: el?.threshold_type === "FULL" ? "%" : null,
           })),
 
           //  managed_route:[1],
           assigned_drivers: workplanState?.selectedDriver,
-          assigned_vehicles: workplanState?.selectedVehicle,
+          assigned_vehicles: workplanState?.selectedVechile,
 
-          start_time_type: workplanState?.start_time_type,
+          start_time_type: workplanState?.start_time?.type,
           week_days: workplanState?.day_week_month,
           start_date_gmt: "UTC",
           schedule_date:
@@ -1044,11 +1045,8 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
             " " +
             `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
           day_week_month: workplanState?.repeat,
-          customer_id: authState?.userDetails?.customer_id,
-          contract_id: authState?.userDetails?.contract_id,
-          zones: finalZoneIds,
-          location: finalLocationIds,
-          work_plan_threshold: workplanState?.selectedThresholdList,
+
+          // work_plan_threshold: workplanState?.selectedThresholdList,
           driver: workplanState?.selectedDriver,
           vehicle: workplanState?.selectedVehicle,
           period: workplanState?.period,
@@ -1974,6 +1972,54 @@ export const fetchWorkplanRule = (cb) => async (dispatch, getState) => {
   }
 };
 
+export const filterVehicles = () => async (dispatch, getState) => {
+  const siteState = getState().siteReducer;
+  const regionState = getState().regionReducer;
+  const zoneState = getState().zoneReducer;
+  const workplanState = getState().workplanReducer;
+
+  const finalCityIds = workplanState?.cityData
+    ? workplanState?.cityData
+        .filter((el) => workplanState?.selectedCity.includes(el?.name))
+        .map((data) => data?.id)
+    : [];
+  const finalZoneIds = zoneState?.allZone?.results
+    ?.filter((el) => workplanState?.selectedZone?.includes(el?.name))
+    ?.map((el) => el?.id);
+
+  const finalSiteIds = siteState?.allSite?.results
+    ?.filter((el) => workplanState?.selectedSite?.includes(el?.name))
+    ?.map((el) => el?.id);
+  const finalRegionIds = regionState?.allRegion?.results
+    ?.filter((el) => workplanState?.selectedRegion?.includes(el?.name))
+    ?.map((el) => el?.id);
+  let url = `/fleet/allVehicles/?&page=0&page_size=999999`;
+
+  if (finalCityIds && finalCityIds?.length > 0)
+    url += `&link_city=${finalCityIds}`;
+  if (finalZoneIds && finalZoneIds?.length > 0)
+    url += `&link_zone=${finalZoneIds}`;
+  if (finalSiteIds && finalSiteIds?.length > 0)
+    url += `&link_site=${finalSiteIds}`;
+  if (finalRegionIds && finalRegionIds?.length > 0)
+    url += `&link_region=${finalRegionIds}`;
+
+  const vehicleListResponse = axios3.get(url);
+
+  vehicleListResponse
+    ?.then((res) => {
+      console.log("listvehicle", res);
+      dispatch(
+        setWorkplanAllFilter({
+          vehicleListing: res?.data?.results ?? [],
+        })
+      );
+    })
+    .catch((err) => {
+      console.log(err);
+    });
+};
+
 export const fetchWorkplanRuleStart = (value) => {
   return {
     type: FETCH_WORKPLAN_RULE_START,
@@ -2037,7 +2083,9 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
 
         container_regions:
           container_regions && !!container_regions.length
-            ? container_regions?.map((el) => (typeof el === 'object'? el.value : el))
+            ? container_regions?.map((el) =>
+                typeof el === "object" ? el.value : el
+              )
             : [],
 
         regular_bin_vehicles:

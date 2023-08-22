@@ -174,7 +174,7 @@ const LayoutContainer = ({ children }) => {
   useEffect(() => {
     dispatch(fetchWorkplan());
     dispatch(fetchDriverList());
-    dispatch(fetchWorkplanRule());
+    // dispatch(fetchWorkplanRule());
     dispatch(fetchWorkplanThreshold());
   }, []);
 

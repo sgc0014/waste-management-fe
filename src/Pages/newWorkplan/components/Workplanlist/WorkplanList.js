@@ -354,7 +354,7 @@ function WorkplanList({ handleChange }) {
                           <StyledTypo2>
                             {workplan?.customer && !!workplan?.customer.length
                               ? workplan?.customer
-                                  .map((el) => el?.customer_name)
+                                  .map((el) => el?.customer?.customer_name)
                                   .join(", ")
                               : "-"}
                           </StyledTypo2>
