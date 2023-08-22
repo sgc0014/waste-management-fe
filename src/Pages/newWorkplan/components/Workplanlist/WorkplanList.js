@@ -440,18 +440,14 @@ function WorkplanList({ handleChange }) {
                           >
                             {translate("Created by")}{" "}
                             <span style={{ color: "#7E8299" }}>
-                              {workplan?.created_by?.name ?? "-"}
+                              {workplan?.user?.first_name ? (`${workplan?.user?.first_name} ${workplan?.user?.last_name}` ?? "-") : ''}
                             </span>
                           </Typography>
                         </TableCell>
                       ) : head?.id === "customer" ? (
                         <TableCell>
                           <StyledTypo2>
-                            {workplan?.customer && !!workplan?.customer.length
-                              ? workplan?.customer
-                                  .map((el) => el?.customer?.customer_name)
-                                  .join(", ")
-                              : "-"}
+                           {workplan?.customer?.customer_name ?? '-'}
                           </StyledTypo2>
                         </TableCell>
                       ) : head?.id === "city" ? (
