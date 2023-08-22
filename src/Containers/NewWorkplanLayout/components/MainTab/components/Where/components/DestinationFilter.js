@@ -280,13 +280,13 @@ function DestinationFilter({
         {localStorage.getItem("language") === "he" ? (
           <Fragment>
             <Grid item xs={3} sx={{ paddingRight: "15px" }}>
-              <RegionSection
-                selectedVechile={stateSelectedRegion}
-                vechiles={allRegion?.results?.map((el) => el?.name)}
-                searchVechile={searchRegion}
-                setSelectedVechile={setSelectedRegion}
+              <SiteSection
+                selectedVechile={stateSelectedSite}
+                vechiles={allSite?.results?.map((el) => el?.name)}
+                searchVechile={searchSite}
+                setSelectedVechile={setSelectedSite}
                 handleSelectAll={handleSelectAll}
-                setSearchVechile={setSearchRegion}
+                setSearchVechile={setSearchSite}
               />
               <Box pt={"26px"} textAlign={"end"}>
                 <Button
@@ -303,13 +303,13 @@ function DestinationFilter({
             </Grid>
 
             <Grid item xs={3}>
-              <SiteSection
-                selectedVechile={stateSelectedSite}
-                vechiles={allSite?.results?.map((el) => el?.name)}
-                searchVechile={searchSite}
-                setSelectedVechile={setSelectedSite}
+              <RegionSection
+                selectedVechile={stateSelectedRegion}
+                vechiles={allRegion?.results?.map((el) => el?.name)}
+                searchVechile={searchRegion}
+                setSelectedVechile={setSelectedRegion}
                 handleSelectAll={handleSelectAll}
-                setSearchVechile={setSearchSite}
+                setSearchVechile={setSearchRegion}
               />
             </Grid>
             <Grid item xs={3}>
@@ -369,16 +369,6 @@ function DestinationFilter({
               />
             </Box>
             <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
-              <SiteSection
-                selectedVechile={stateSelectedSite}
-                vechiles={allSite?.results?.map((el) => el?.name)}
-                searchVechile={searchSite}
-                setSelectedVechile={setSelectedSite}
-                handleSelectAll={handleSelectAll}
-                setSearchVechile={setSearchSite}
-              />
-            </Box>
-            <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
               <RegionSection
                 selectedVechile={stateSelectedRegion}
                 vechiles={allRegion?.results?.map((el) => el?.name)}
@@ -386,6 +376,16 @@ function DestinationFilter({
                 setSelectedVechile={setSelectedRegion}
                 handleSelectAll={handleSelectAll}
                 setSearchVechile={setSearchRegion}
+              />
+            </Box>
+            <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
+              <SiteSection
+                selectedVechile={stateSelectedSite}
+                vechiles={allSite?.results?.map((el) => el?.name)}
+                searchVechile={searchSite}
+                setSelectedVechile={setSelectedSite}
+                handleSelectAll={handleSelectAll}
+                setSearchVechile={setSearchSite}
               />
             </Box>
           </Fragment>

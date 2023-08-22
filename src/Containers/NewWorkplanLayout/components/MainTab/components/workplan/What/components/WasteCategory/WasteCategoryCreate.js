@@ -71,7 +71,7 @@ const WasteCategoryCreate = ({
   const [modeRule, setModeRule] = useState("");
 
   const [enableTab, setEnableTab] = useState(null);
-  const [enteredName, setEnteredName] = useState(null);
+  const [enteredName, setEnteredName] = useState(name);
 
   const handleNameChange = () => {};
 
@@ -80,7 +80,10 @@ const WasteCategoryCreate = ({
       setWorkplanAllFilter({
         newRule: {
           ...newRule,
-          name: enteredName ?? `Waste Category ${ruleList?.length + 1}`,
+          name:
+            enteredName?.length > 1
+              ? enteredName
+              : `Waste Category ${ruleList?.length + 1}`,
         },
       })
     );
@@ -127,7 +130,9 @@ const WasteCategoryCreate = ({
             <Box display={"inline-flex"} alignItems={"center"} gap={"5px"}>
               {nameMode === "view" ? (
                 <Typography fontSize={"15px"} fontWeight={500}>
-                  {`Waste Category ${ruleList?.length + 1}`}
+                  {enteredName?.length > 1
+                    ? enteredName
+                    : `Waste Category ${ruleList?.length + 1}`}
                 </Typography>
               ) : nameMode === "edit" ? (
                 <StyledTextField

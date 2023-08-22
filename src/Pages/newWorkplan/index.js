@@ -645,7 +645,7 @@ function Dashboard() {
                               alt="clock"
                               style={{ marginRight: "7px" }}
                             />
-                            {translate("Threshold")}
+                            {translate("Collection Reason")}
                           </Typography>
                           <Box>
                             {selectedThresholdList &&

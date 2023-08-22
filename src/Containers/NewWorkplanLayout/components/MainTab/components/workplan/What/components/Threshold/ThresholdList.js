@@ -100,7 +100,7 @@ const ThresholdList = ({
         <Divider />
         <Box
           m={"10px 0"}
-          width={"266px"}
+          width={"max-content"}
           sx={{ cursor: "pointer" }}
           padding={"8px 16px 8px 22px"}
           bgcolor={"#FBFAFA"}
@@ -123,7 +123,7 @@ const ThresholdList = ({
             );
           }}
         >
-          <MuiTypography>Create your first Threshold {">"} </MuiTypography>
+          <MuiTypography>Create your first collection reason {">"} </MuiTypography>
         </Box>
 
         <Divider />
