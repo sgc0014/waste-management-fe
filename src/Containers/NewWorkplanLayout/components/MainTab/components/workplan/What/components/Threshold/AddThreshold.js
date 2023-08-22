@@ -124,7 +124,7 @@ const ThresholdAdd = ({
     ruleList,
     selectedRuleList,
     thresholdList,
-    target,
+    target
   } = useSelector((state) => state.workplanReducer);
   const {
     name,
@@ -183,10 +183,12 @@ const ThresholdAdd = ({
 
   const handleSaveThreshold = () => {
     if (selectedRuleList && selectedRuleList.length > 0) {
-      const maxContainer = selectedRuleList?.reduce((acc, cur) => {
-        acc += cur?.containers && cur?.containers?.length;
-        return acc;
-      }, 0);
+      const maxContainer = ruleList
+        ?.filter((el) => selectedRuleList?.includes(el?.id))
+        .reduce((acc, cur) => {
+          acc += cur?.containers && cur?.containers?.length;
+          return acc;
+        }, 0);
 
       if (thresholdName) {
         dispatch(
@@ -215,7 +217,7 @@ const ThresholdAdd = ({
         setWorkplanAllFilter({
           target: {
             ...target,
-            collectedContainerNumber: [0, maxContainer],
+            collectedContainerNumber: [0, maxContainer ?? 100],
           },
         })
       );
@@ -756,7 +758,7 @@ const ThresholdAdd = ({
             handleSaveThreshold();
           }}
         >
-          {translate("Save Threshold")}
+          {translate("Save Reason")}
         </ContainedButton>
       </Box>
       {/* <Box

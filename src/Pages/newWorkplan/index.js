@@ -468,14 +468,18 @@ function Dashboard() {
                           >
                             {selectedZone &&
                               selectedZone.length &&
-                              selectedZone?.map(el=> typeof el === 'object' ? el?.name: el).join(", ")}
+                              selectedZone
+                                ?.map((el) =>
+                                  typeof el === "object" ? el?.name : el
+                                )
+                                .join(", ")}
                           </Typography>
                         </Box>
                         <Box>
                           <Typography
                             sx={{ fontSize: "15px", marginBottom: "7px" }}
                           >
-                           {translate("Sites")} {" "}
+                            {translate("Sites")}{" "}
                             <span style={{ fontSize: "11px" }}>
                               (
                               {selectedSite &&
@@ -492,7 +496,11 @@ function Dashboard() {
                           >
                             {selectedSite &&
                               selectedSite.length &&
-                              selectedSite?.map(el=> typeof el === 'object' ? el?.name: el).join(", ")}
+                              selectedSite
+                                ?.map((el) =>
+                                  typeof el === "object" ? el?.name : el
+                                )
+                                .join(", ")}
                           </Typography>
                         </Box>
                         <Box>
@@ -516,7 +524,11 @@ function Dashboard() {
                           >
                             {selectedRegion &&
                               selectedRegion.length &&
-                              selectedRegion?.map(el=> typeof el === 'object' ? el?.name: el).join(", ")}
+                              selectedRegion
+                                ?.map((el) =>
+                                  typeof el === "object" ? el?.name : el
+                                )
+                                .join(", ")}
                           </Typography>
                         </Box>
                       </Grid>
@@ -565,7 +577,7 @@ function Dashboard() {
                               alt="clock"
                               style={{ marginRight: "7px" }}
                             />{" "}
-                           {translate("Working Start Day")} {" "}
+                            {translate("Working Start Day")}{" "}
                           </Typography>
                           <Typography
                             sx={{
@@ -600,7 +612,8 @@ function Dashboard() {
                               marignLeft: "7px",
                             }}
                           >
-                            {translate("Every")} {period && period} {repeat && repeat}
+                            {translate("Every")} {period && period}{" "}
+                            {repeat && repeat}
                           </Typography>
                         </Box>
                       </Grid>
@@ -645,71 +658,73 @@ function Dashboard() {
                               alt="clock"
                               style={{ marginRight: "7px" }}
                             />
-                            {translate("Threshold")}
+                            {translate("Collection Reason")}
                           </Typography>
                           <Box>
-                            {selectedThresholdList &&
-                              thresholdList
-                                ?.filter((el) =>
-                                  selectedThresholdList?.includes(el?.id)
-                                )
-                                ?.map((threshold) => (
-                                  <Box
-                                    sx={{
-                                      margin: "1.3rem !important",
-                                      textAlign: "left",
-                                    }}
-                                  >
-                                    <Typography
+                            {selectedThresholdList ||
+                              (thresholdList &&
+                                thresholdList
+                                  ?.filter((el) =>
+                                    selectedThresholdList?.includes(el?.id)
+                                  )
+                                  ?.map((threshold) => (
+                                    <Box
                                       sx={{
-                                        fontSize: "15px",
-                                        marginBottom: "7px",
-                                      }}
-                                    >
-                                      <img
-                                        src={arrowBigSvg}
-                                        alt="clock"
-                                        style={{
-                                          marginRight: "7px",
-                                          textAlign: "left",
-                                        }}
-                                      />{" "}
-                                      {threshold?.name}
-                                    </Typography>
-
-                                    <Typography
-                                      sx={{
-                                        fontSize: "14px",
-                                        color: "lightgray",
-                                        marignLeft: "14px",
+                                        margin: "1.3rem !important",
                                         textAlign: "left",
                                       }}
                                     >
-                                      <li>
-                                        {threshold?.threshold_type} {translate("Container")}
-                                        {`${threshold?.min_threshold_value},${threshold?.max_threshold_value}`}
-                                      </li>
-
-                                      {threshold?.rules?.map((rule) => (
-                                        <li
+                                      <Typography
+                                        sx={{
+                                          fontSize: "15px",
+                                          marginBottom: "7px",
+                                        }}
+                                      >
+                                        <img
+                                          src={arrowBigSvg}
+                                          alt="clock"
                                           style={{
-                                            display: "flex",
-                                            flexWrap: "wrap",
-                                            listStyle: "disc",
+                                            marginRight: "7px",
+                                            textAlign: "left",
                                           }}
-                                        >{`${rule?.name} : ${rule?.containers
-                                          ?.slice(0, 2)
-                                          .join(
+                                        />{" "}
+                                        {threshold?.name}
+                                      </Typography>
+
+                                      <Typography
+                                        sx={{
+                                          fontSize: "14px",
+                                          color: "lightgray",
+                                          marignLeft: "14px",
+                                          textAlign: "left",
+                                        }}
+                                      >
+                                        <li>
+                                          {threshold?.threshold_type}{" "}
+                                          {translate("Container")}
+                                          {`${threshold?.thresholdValue}`}
+                                        </li>
+
+                                        {threshold?.rules?.map((rule) => (
+                                          <li
+                                            style={{
+                                              display: "flex",
+                                              flexWrap: "wrap",
+                                              listStyle: "disc",
+                                            }}
+                                          >{`${rule?.name} : ${rule?.containers
+                                            ?.slice(0, 2)
+                                            .join(
+                                              ","
+                                            )}, ${rule?.fleet_vehicles?.join(
                                             ","
-                                          )}, ${rule?.fleet_vehicles?.join(
-                                          ","
-                                        )},${rule?.containers_groups?.join(
-                                          ","
-                                        )}, `}</li>
-                                      ))}
-                                    </Typography>
-                                  </Box>
-                                ))}
+                                          )},${rule?.containers_groups?.join(
+                                            ","
+                                          )}, `}</li>
+                                        ))}
+                                      </Typography>
+                                    </Box>
+                                  )))}
                           </Box>
                         </Grid>
                         <Grid item margin={"1rem"} xs={5}>
@@ -754,7 +769,8 @@ function Dashboard() {
                                   alt="clock"
                                   style={{ marginRight: "7px" }}
                                 />{" "}
-                               {translate("Logic")}                               </Typography>
+                                {translate("Logic")}{" "}
+                              </Typography>
                               <Typography
                                 sx={{
                                   fontSize: "14px",
@@ -806,7 +822,7 @@ function Dashboard() {
                                 );
                               }}
                             >
-                             {translate('Edit')} 
+                              {translate("Edit")}
                             </Typography>
                           </Grid>
                         </Grid>
@@ -826,7 +842,7 @@ function Dashboard() {
                               alt="clock"
                               style={{ marginRight: "7px" }}
                             />
-                           {translate("Target")} 
+                            {translate("Target")}
                           </Typography>
                           <Typography
                             sx={{
@@ -866,7 +882,7 @@ function Dashboard() {
                               );
                             }}
                           >
-                           {translate("Edit")} 
+                            {translate("Edit")}
                           </Typography>
                         </Grid>
                       </Grid>
@@ -984,7 +1000,7 @@ function Dashboard() {
                                 alt="clock"
                                 style={{ marginRight: "7px" }}
                               />{" "}
-                             {translate("Assing to Vehicle")}  (8){" "}
+                              {translate("Assing to Vehicle")} (8){" "}
                             </Typography>
                             <Typography
                               sx={{
@@ -1142,7 +1158,9 @@ function Dashboard() {
                   id="customized-dialog-title"
                   onClose={handleClose}
                 >
-                  {editWorkplan ? translate("Edit Workplan") : translate("Add Workplan to list")}
+                  {editWorkplan
+                    ? translate("Edit Workplan")
+                    : translate("Add Workplan to list")}
                 </BootstrapDialogTitle>
                 <DialogContent dividers>
                   <Typography sx={{ fontSize: "14px", margin: "1rem 0" }}>

@@ -554,7 +554,11 @@ function WorkplanDetails() {
                 {translate("Assigned to")}
               </StyledTypo1>{" "}
               <StyledTypo2>
-                {selectedWorkplan ? getAssignedTo(selectedWorkplan) : "-"}
+                {selectedWorkplan
+                  ? selectedWorkplan?.assigned_drivers
+                      ?.map((el) => `${el?.first_name} ${el?.last_name}`)
+                      .join(", " )
+                  : "-"}
               </StyledTypo2>
             </StyledBox1>
             <StyledBox1>
@@ -605,7 +609,7 @@ function WorkplanDetails() {
               </StyledTypo1>{" "}
               <StyledTypo2>
                 {(selectedWorkplan?.total_containers &&
-                  selectedWorkplan?.total_containers.split(",").length) ??
+                  selectedWorkplan?.total_containers) ??
                   "-"}
               </StyledTypo2>
             </StyledBox1>

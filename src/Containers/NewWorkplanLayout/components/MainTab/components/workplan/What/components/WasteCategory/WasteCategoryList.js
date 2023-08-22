@@ -106,11 +106,11 @@ const WasteCategoryList = ({
                   containers: [],
                   name: "",
                   regular_bin_vehicles: [],
-                  larger_container_vehicles:[],
+                  larger_container_vehicles: [],
                   container_groups: [],
                   container_sites: [],
 
-                  container_regions:[],
+                  container_regions: [],
 
                   type: "new",
                 },
@@ -198,10 +198,13 @@ export const SingleWasteCategory = ({
   const ruleInfo = [
     { label: "container", value: rule?.containers },
     {
-      label: "groups",
-      value: rule?.container_groups?.map((el) => el?.value),
+      label: "container groups",
+      value: rule?.container_groups,
     },
-    { label: "trucks", value: rule?.regular_bin_vehicles },
+    { label: "container regions", value: rule?.container_regions },
+    { label: "container sites", value: rule?.container_sites },
+    { label: "regular bin vehicles", value: rule?.regular_bin_vehicles },
+    { label: "larger container vehicles", value: rule?.regular_bin_vehicles },
   ];
 
   const [hover, setHover] = React.useState("");
@@ -289,17 +292,46 @@ export const SingleWasteCategory = ({
             />
           </Box>
         </Box>
-        <Box>
-          <Typography>
-            <ChevronLeft />
-            {rule?.containers?.length > 0 &&
-              `${rule?.containers?.length}  container`}
+        <Box sx={{ width: "330px", overflowX: "auto" }}>
+          <Typography
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
+          >
+            <ChevronLeft sx={{ marginRight: "5px" }} />
 
-            {rule?.fleet_vehicles?.length > 0 &&
-              ` ${rule?.fleet_vehicles?.length}  truck `}
+            <Box
+              sx={{
+                display: "inline-block",
+                width: "330px",
+                overflowX: "auto",
+              }}
+            >
+              {ruleInfo
+                ?.filter((el) => el?.value?.length > 0)
+                .map((el) => {
+                  return (
+                    <span>
+                      {el?.value?.length} {el?.label}{" "}
+                    </span>
+                  );
+                })}
+            </Box>
+            {/* {ruleInfo?.containers?.length > 0 &&
+              `${ruleInfo?.containers?.length}  container`}
 
-            {rule?.containers_groups?.length > 0 &&
-              ` ${rule?.containers_groups?.length}  groups`}
+            {ruleInfo?.container_groups?.length > 0 &&
+              ` ${ruleInfo?.containers_groups?.length}  groups`}
+            {ruleInfo?.container_sites?.length > 0 &&
+              ` ${ruleInfo?.container_sites?.length}  sites `}
+            {ruleInfo?.container_regions?.length > 0 &&
+              ` ${ruleInfo?.container_regions?.length}  regions `}
+            {ruleInfo?.regular_bin_vehicles?.length > 0 &&
+              ` ${ruleInfo?.regular_bin_vehicles?.length}  regular bin vehicles `}
+            {ruleInfo?.larger_container_vehicles?.length > 0 &&
+              ` ${ruleInfo?.larger_container_vehicles?.length}  larger container vechicles `} */}
 
             <ChevronRight />
           </Typography>
@@ -375,7 +407,6 @@ export const SingleWasteCategory = ({
                 <Typography sx={{ fontSize: "13px" }}>
                   {translate("View")} {rule?.name}
                 </Typography>
-
 
                 {ruleInfo
                   ?.filter((el) => el?.value?.length > 0)

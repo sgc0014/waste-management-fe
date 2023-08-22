@@ -1,11 +1,6 @@
 import { translate } from "./helpers/common";
 
-const workplanType = [
-  { value: "open", label: "ACTIVE", color: "#41C76D" }, //workplan executed
-  { value: "active", label: "IN PROGRESS", color: "#3292EB" }, //workplan currently in_progress
-  { value: "completed", label: "IN ACTIVE", color: "#EF0C1A" }, //workplan ended
-  { value: "in_active", label: "FINISHED", color: "#7239EA" }, //workplan not scheduled for today or not executed
-];
+
 export const thresholdType = [
   { label: 'Full', value: 'FULL' },
   // { label: 'Empty', value: 'EMPTY' },
@@ -24,7 +19,7 @@ export const getWorkplanType = {
   open: translate("Active"),
   active: translate("IN PROGRESS"),
   completed: translate("FINISHED"),
-  in_active: translate("IN ACTIVE"),
+  INACTIVE: translate("IN ACTIVE"),
 };
 export function CheckIsItAccessible(type, module) {
   var permi = localStorage.getItem("permissions");
