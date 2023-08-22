@@ -61,7 +61,7 @@ const ThresholdList = ({
       setWorkplanAllFilter({
         threshold: threshold,
 
-        selectedRuleList: threshold?.rules,
+        selectedRuleList: threshold?.rules.map(el => el?.id ? el?.id : el),
       })
     );
     if (type) {
