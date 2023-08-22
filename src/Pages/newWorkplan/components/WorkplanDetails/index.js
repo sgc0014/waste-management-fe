@@ -203,13 +203,14 @@ function WorkplanDetails() {
 
   const [exportType, setExportType] = React.useState("email");
 
+  console.log("selectedworkplan", selectedWorkplan);
   return (
     <Card sx={{ height: "100%" }}>
       <Box p={2}>
         {selectedWorkplan &&
         getWorkplanType[selectedWorkplan?.status] === "FINISHED" ? (
           <Box textAlign={"left"}>
-            <Typography fontSize={"18px"}>Details</Typography>
+            <Typography fontSize={"18px"}>{translate("Details")}</Typography>
             <Box
               width={"100%"}
               display={"flex"}
@@ -218,7 +219,7 @@ function WorkplanDetails() {
               p={"10px 0"}
             >
               <Typography color={"grey4.main"}>
-                Workplan{" "}
+                {translate("Workplan")}
                 <Typography color="success.main" component="span">
                   3453-454534
                 </Typography>{" "}
@@ -237,7 +238,7 @@ function WorkplanDetails() {
                     color: "success.main",
                   }}
                 >
-                  Completed
+                  {translate("Completed")}
                 </StyledBox>
                 <IconButton>
                   <img src={downloadSvg} alt="download" />
@@ -308,7 +309,9 @@ function WorkplanDetails() {
                               value={option}
                             />
                           }
-                          label={<CheckboxLabel>{option}</CheckboxLabel>}
+                          label={
+                            <CheckboxLabel>{translate(option)}</CheckboxLabel>
+                          }
                         />
                       );
                     })}
@@ -333,7 +336,7 @@ function WorkplanDetails() {
           </Box>
         ) : (
           <Box textAlign={"left"}>
-            <Typography fontSize={"18px"}>Details</Typography>
+            <Typography fontSize={"18px"}>{translate("Details")}</Typography>
             <Box
               width={"100%"}
               display={"flex"}
@@ -342,8 +345,9 @@ function WorkplanDetails() {
               p={"10px 0"}
             >
               <Typography fontSize={"14px"} color={"grey4.main"}>
-                Workplan{" "}
+                {translate("Workplan")}
                 <Typography color="blue1.main" component="span">
+                  {" "}
                   {selectedWorkplan?.name ?? "-"}
                 </Typography>{" "}
               </Typography>
@@ -360,7 +364,7 @@ function WorkplanDetails() {
                     color: "blue1.main",
                   }}
                 >
-                  Active
+                  {translate("Active")}
                 </StyledBox>
                 <IconButton onClick={handleExportClick}>
                   <img src={downloadSvg} alt="download" />
@@ -396,7 +400,7 @@ function WorkplanDetails() {
                       />
                       <Typography sx={{ fontSize: "9px" }}>
                         {" "}
-                        Export as .xls
+                        {translate("Export as")}{" "}
                       </Typography>
                     </StyledBox1>
                     <StyledBox1 onClick={() => setExportType("print")}>
@@ -406,7 +410,10 @@ function WorkplanDetails() {
                         }
                         alt="printer"
                       />
-                      <Typography sx={{ fontSize: "9px" }}> Print</Typography>
+                      <Typography sx={{ fontSize: "9px" }}>
+                        {" "}
+                        {translate("Print")}
+                      </Typography>
                     </StyledBox1>
                     <StyledBox1 onClick={() => setExportType("email")}>
                       <img
@@ -417,7 +424,10 @@ function WorkplanDetails() {
                         }
                         alt="excel"
                       />
-                      <Typography sx={{ fontSize: "9px" }}> Email</Typography>
+                      <Typography sx={{ fontSize: "9px" }}>
+                        {" "}
+                        {translate("Email")}
+                      </Typography>
                     </StyledBox1>
 
                     <TextField
@@ -446,7 +456,7 @@ function WorkplanDetails() {
                       }}
                     />
 
-                    <OutlinedButton>Send</OutlinedButton>
+                    <OutlinedButton>{translate("Send")}</OutlinedButton>
                   </Box>
                 </Popover>
                 <IconButton
@@ -528,11 +538,11 @@ function WorkplanDetails() {
             <StyledBox1>
               <StyledTypo1>
                 {StyledImg(clock3Svg)}
-                Start Date
+                {translate("Start Date")}
               </StyledTypo1>{" "}
               <StyledTypo2>
                 {selectedWorkplan
-                  ? momentTz(selectedWorkplan?.start_date)
+                  ? momentTz(selectedWorkplan?.schedule_date)
                       .tz("Israel")
                       .format("LLLL")
                   : "-"}
@@ -541,38 +551,70 @@ function WorkplanDetails() {
             <StyledBox1>
               <StyledTypo1>
                 {StyledImg(person1Svg)}
-                Assigned to
+                {translate("Assigned to")}
               </StyledTypo1>{" "}
               <StyledTypo2>
-                {selectedWorkplan ? getAssignedTo(selectedWorkplan) : "-"}
+                {selectedWorkplan
+                  ? selectedWorkplan?.assigned_drivers
+                      ?.map((el) => `${el?.first_name} ${el?.last_name}`)
+                      .join(", " )
+                  : "-"}
               </StyledTypo2>
             </StyledBox1>
             <StyledBox1>
               <StyledTypo1>
                 {StyledImg(location1Svg)}
-                Location
+                {translate("Cities")}
               </StyledTypo1>{" "}
-              <StyledTypo2>{selectedWorkplan?.city_list ?? "-"}</StyledTypo2>
-            </StyledBox1>
-            <StyledBox1>
-              <StyledTypo1>
-                {StyledImg(flag1Svg)}
-                Location
-              </StyledTypo1>{" "}
-              <StyledTypo2>Location 1, Location 2, Location 3 ...</StyledTypo2>
-            </StyledBox1>
-
-            <Divider />
-            <StyledBox1>
-              <StyledTypo1>Total number of Containers</StyledTypo1>{" "}
               <StyledTypo2>
-                {(selectedWorkplan?.container_id &&
-                  selectedWorkplan?.container_id.split(",").length) ??
+                {selectedWorkplan?.cities?.map((el) => el?.name)?.join(",") ??
                   "-"}
               </StyledTypo2>
             </StyledBox1>
             <StyledBox1>
-              <StyledTypo1>Total Number</StyledTypo1>{" "}
+              <StyledTypo1>
+                {StyledImg(flag1Svg)}
+                {translate("Zones")}
+              </StyledTypo1>{" "}
+              <StyledTypo2>
+                {selectedWorkplan?.zones?.map((el) => el?.name)?.join(",") ??
+                  "-"}
+              </StyledTypo2>
+            </StyledBox1>
+            <StyledBox1>
+              <StyledTypo1>
+                {StyledImg(flag1Svg)}
+                {translate("Sites")}
+              </StyledTypo1>{" "}
+              <StyledTypo2>
+                {selectedWorkplan?.sites?.map((el) => el?.name)?.join(",") ??
+                  "-"}
+              </StyledTypo2>
+            </StyledBox1>
+            <StyledBox1>
+              <StyledTypo1>
+                {StyledImg(flag1Svg)}
+                {translate("Region")}
+              </StyledTypo1>{" "}
+              <StyledTypo2>
+                {selectedWorkplan?.regions?.map((el) => el?.name)?.join(",") ??
+                  "-"}
+              </StyledTypo2>
+            </StyledBox1>
+
+            <Divider />
+            <StyledBox1>
+              <StyledTypo1>
+                {translate("Total number of Containers")}
+              </StyledTypo1>{" "}
+              <StyledTypo2>
+                {(selectedWorkplan?.total_containers &&
+                  selectedWorkplan?.total_containers) ??
+                  "-"}
+              </StyledTypo2>
+            </StyledBox1>
+            <StyledBox1>
+              <StyledTypo1>{translate("Total Number")}</StyledTypo1>{" "}
               <StyledTypo2>
                 {selectedWorkplan?.containers_quote ?? "-"}
               </StyledTypo2>
@@ -586,7 +628,7 @@ function WorkplanDetails() {
               >
                 <StyledTypo1>
                   {StyledImg(clock2Svg)}
-                  Last Execution Date
+                  {translate("Last Execution Date")}
                 </StyledTypo1>{" "}
                 <Typography
                   sx={{
@@ -615,7 +657,7 @@ function WorkplanDetails() {
               >
                 <StyledTypo1>
                   {StyledImg(clock1Svg)}
-                  Previously Completed
+                  {translate("Previously Completed")}
                 </StyledTypo1>{" "}
                 <Typography
                   sx={{
@@ -643,7 +685,7 @@ function WorkplanDetails() {
               >
                 <StyledTypo1>
                   {StyledImg(calendar2Svg)}
-                  Past Executions
+                  {translate("Past Executions")}
                 </StyledTypo1>{" "}
                 <Typography
                   sx={{
@@ -654,7 +696,7 @@ function WorkplanDetails() {
                 >
                   <Link to="#" onClick={handleDateOpen}>
                     {" "}
-                    Select Date
+                    {translate("Select Date")}
                   </Link>
                 </Typography>
                 <IconButton>
@@ -691,7 +733,7 @@ function WorkplanDetails() {
                       textAlign: "left",
                     }}
                   >
-                    Select Workplan
+                    {translate("Select Workplan")}
                   </Typography>
                   <Box
                     sx={{
@@ -702,16 +744,16 @@ function WorkplanDetails() {
                     }}
                   >
                     <WorkplanType bgcolor="#E7F6FD" color="#0EA5E9">
-                      Active (3)
+                      {translate("Active")} (3)
                     </WorkplanType>
                     <WorkplanType bgcolor="#E9F8E6" color="#1CB000">
-                      Completed (3)
+                      {translate("Completed")} (3)
                     </WorkplanType>
                     <WorkplanType bgcolor="#F5EBFA" color="#9B35CB">
-                      In Progress (3)
+                      {translate("In Progress")} (3)
                     </WorkplanType>
                     <WorkplanType bgcolor="#FFF9EE" color="#FFBC51">
-                      Inactive (3)
+                      {translate("Inactive")} (3)
                     </WorkplanType>
                   </Box>
                   <Box sx={{ padding: "0rem 2rem 2rem 2rem" }}>
@@ -756,7 +798,7 @@ const InfoRow1 = ({ type = "success" }) => {
       </Box>
 
       <Box p={"15px 20px"}>
-        <StyledTypo>WORKPLAN DURATION</StyledTypo>
+        <StyledTypo>{translate("WORKPLAN DURATION")}</StyledTypo>
       </Box>
       <Box
         gap={"10px"}
@@ -776,7 +818,7 @@ const InfoRow1 = ({ type = "success" }) => {
         />
         <Box display={"flex"} flexDirection={"column"}>
           <Typography color="grey11.main" fontSize={"13px"} fontWeight={"300"}>
-            Est. Time
+            {translate("Est. Time")}
           </Typography>
           <Typography fontWeight={"600"} fontSize={"14px"}>
             10:00
@@ -789,7 +831,7 @@ const InfoRow1 = ({ type = "success" }) => {
         </Box>
         <Box display={"flex"} flexDirection={"column"}>
           <Typography color="grey11.main" fontSize={"13px"} fontWeight={"300"}>
-            Planned Collected
+            {translate("Planned Collected")}
           </Typography>
           <Typography fontWeight={"600"} fontSize={"14px"}>
             80
@@ -809,7 +851,7 @@ const InfoRow1 = ({ type = "success" }) => {
 
         <Box display={"flex"} flexDirection={"column"}>
           <Typography color="grey11.main" fontSize={"13px"} fontWeight={"300"}>
-            Performance
+            {translate("Performance")}
           </Typography>
           <Box>
             <Typography fontWeight={"600"} fontSize={"14px"}>
@@ -839,12 +881,12 @@ const InfoRow = ({ type = "success" }) => {
       <Box p={"15px 20px"}>
         <StyledTypo>
           {type === "success"
-            ? "collected containers"
+            ? translate("collected containers")
             : type === "warn"
-            ? "missed containers"
+            ? translate("missed containers")
             : type === "unplanned"
-            ? "UNPLANNED COLLECTED"
-            : "Skipped containers"}
+            ? translate("UNPLANNED COLLECTED")
+            : translate("Skipped containers")}
         </StyledTypo>
       </Box>
       <Box
@@ -866,10 +908,10 @@ const InfoRow = ({ type = "success" }) => {
         <Box display={"flex"} flexDirection={"column"}>
           <Typography color="grey11.main" fontSize={"13px"} fontWeight={"300"}>
             {type === "success"
-              ? "Planned"
+              ? translate("Planned")
               : type === "warn"
-              ? "Missed"
-              : "Skipped"}
+              ? translate("Missed")
+              : translate("Skipped")}
           </Typography>
           <Typography fontWeight={"600"} fontSize={"14px"}>
             100
@@ -882,7 +924,7 @@ const InfoRow = ({ type = "success" }) => {
         </Box>
         <Box display={"flex"} flexDirection={"column"}>
           <Typography color="grey11.main" fontSize={"13px"} fontWeight={"300"}>
-            Target
+            {translate("Target")}
           </Typography>
           <Typography fontWeight={"600"} fontSize={"14px"}>
             80
@@ -901,7 +943,7 @@ const InfoRow = ({ type = "success" }) => {
         />
         <Box display={"flex"} flexDirection={"column"}>
           <Typography color="grey11.main" fontSize={"13px"} fontWeight={"300"}>
-            Actual
+            {translate("Actual")}
           </Typography>
           <Typography fontWeight={"600"} fontSize={"14px"}>
             100
@@ -910,7 +952,7 @@ const InfoRow = ({ type = "success" }) => {
 
         <Box display={"flex"} flexDirection={"column"}>
           <Typography color="grey11.main" fontSize={"13px"} fontWeight={"300"}>
-            Performance
+            {translate("Performance")}
           </Typography>
           <Box>
             <Typography fontWeight={"600"} fontSize={"14px"}>

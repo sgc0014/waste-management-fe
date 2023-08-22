@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import {
   AddCustomerUser,
   InviteCustomerUser,
+  getAllCustomerNamesList,
   getCustomerByContract,
   getPermittedRolestoAdd,
   updateSingleUser,
@@ -14,6 +15,9 @@ import { useDispatch, useSelector } from "react-redux";
 import validator from "validator";
 import { getAllCitiesWithLimitedData } from "../../Redux/Action/cityAction";
 import { translate } from "@/helpers/common";
+import { getRegionList } from "@/Redux/Action/regionAction";
+import { fetchSiteDefault } from "@/Redux/Action/siteAction";
+import { getAllZones, getZoneList } from "@/Redux/Action/zoneAction";
 
 export const AddAndEditUserModal = ({
   visibility,
@@ -37,8 +41,21 @@ export const AddAndEditUserModal = ({
     (state) => state.userReducer
   );
   const [customerOptionList, setCustomerOptionList] = useState([]);
+  const { allSite } = useSelector((state) => state.siteReducer);
+  const { allRegion } = useSelector((state) => state.regionReducer);
   const { allContracts } = useSelector((state) => state.contractReducer);
   const { Cities } = useSelector((state) => state.cityReducer);
+  const { cityData, zones } = useSelector((state) => state.filterReducer);
+  const { allZone } = useSelector((state) => state.zoneReducer);
+  const [linkType, setLinkType] = useState([]);
+  const linkTypeData = [
+    { id: "City", name: "City" },
+    { id: "Zone", name: "Zone" },
+    { id: "Region", name: "Region" },
+    { id: "Site", name: "Site" },
+  ];
+
+  console.log("linktype", linkType);
 
   useEffect(() => {
     if (localStorage.getItem("is_admin") === "true") {
@@ -53,6 +70,14 @@ export const AddAndEditUserModal = ({
       Cities.length === 0 &&
       dispatch(getAllCitiesWithLimitedData());
   }, [Role]);
+
+  useEffect(() => {
+    dispatch(getRegionList());
+    dispatch(fetchSiteDefault());
+    dispatch(getAllCustomerNamesList());
+
+    dispatch(getZoneList(1, 99999999));
+  }, []);
 
   useEffect(() => {
     if (singleUserForEdit) {
@@ -132,6 +157,12 @@ export const AddAndEditUserModal = ({
       role: Role,
       change_password: ChangePassword ? true : false,
       password_complexity: PasswordComplexity ? true : false,
+      cities: linkCity && linkCity?.length ? linkCity?.map((el) => el?.id) : [],
+      zones: linkZone && linkZone?.length ? linkZone?.map((el) => el?.id) : [],
+      regions:
+        linkRegion && linkRegion?.length ? linkRegion?.map((el) => el?.id) : [],
+      sites:
+        linkSite && linkSite?.length > 0 ? linkSite?.map((el) => el?.id) : [],
     };
     if (localStorage.getItem("is_admin") === "true") {
       if (contract.length > 0) {
@@ -221,6 +252,40 @@ export const AddAndEditUserModal = ({
     }
   }, [Customer]);
 
+  const [linkCity, setLinkCity] = useState([]);
+  const [linkZone, setLinkZone] = useState([]);
+  const [linkRegion, setLinkRegion] = useState([]);
+  const [linkSite, setLinkSite] = useState([]);
+
+  const setLinkData = (data, type) => {
+    if (type === "City") {
+      setLinkCity(data);
+
+      setLinkZone([]);
+      setLinkSite([]);
+      setLinkRegion([]);
+    }
+    if (type === "Zone") {
+      setLinkZone(data);
+      setLinkSite([]);
+      setLinkCity([]);
+      setLinkRegion([]);
+    }
+    if (type === "Site") {
+      setLinkZone([]);
+      setLinkSite(data);
+      setLinkCity([]);
+      setLinkRegion([]);
+    }
+    if (type === "Region") {
+      setLinkZone([]);
+      setLinkSite([]);
+      setLinkCity([]);
+      setLinkRegion(data);
+    }
+  };
+
+  console.log("checkres", linkCity, linkZone, linkRegion, linkSite);
   return (
     <Modal
       show={visibility}
@@ -232,8 +297,8 @@ export const AddAndEditUserModal = ({
           {ActionType === "invite"
             ? translate("Invite New User")
             : ActionType === "edit"
-              ? translate("Edit User")
-              : translate("Add New User")}
+            ? translate("Edit User")
+            : translate("Add New User")}
         </Modal.Title>
       </Modal.Header>
       <Modal.Body>
@@ -357,49 +422,136 @@ export const AddAndEditUserModal = ({
                       ?.map((data) => {
                         return (
                           <>
-                            <div className="new-user-role-list">
-                              <div className="new-user-role-check">
-                                <Form.Check
-                                  inline
-                                  type="checkbox"
-                                  id="accountAdmin"
-                                  checked={Role === data?.roles__priority}
-                                  onChange={() =>
-                                    setRole(data?.roles__priority)
-                                  }
-                                />
-                              </div>
-                              <div className="new-user-role-title">
-                                <Form.Group>
-                                  <Form.Label htmlFor="accountAdmin">
-                                    {data?.roles__name}
-                                  </Form.Label>
-                                  <p>
-                                    Best for business owners and company
-                                    administrators
-                                  </p>
-                                </Form.Group>
-                              </div>
-                            </div>
-                            {Role === 3 && data.roles__priority === 3 && (
-                              <Row>
-                                <Col sm={1} className="my-3"></Col>
-                                <Col sm={11} className="my-3">
-                                  <Form.Label>Link City</Form.Label>
-                                  <CustomMultiSelect
-                                    options={Cities}
-                                    displayValue="name"
-                                    selectedValues={city}
-                                    onSelect={(data) => {
-                                      setCity(data);
-                                    }}
-                                    onRemove={(data) => {
-                                      setCity(data);
-                                    }}
-                                  />
-                                </Col>
-                              </Row>
-                            )}
+                            <Row style={{ alignItems: "center" }}>
+                              <Col sm={5}>
+                                <div className="new-user-role-list">
+                                  <div className="new-user-role-check">
+                                    <Form.Check
+                                      inline
+                                      type="checkbox"
+                                      id="accountAdmin"
+                                      checked={Role === data?.roles__priority}
+                                      onChange={() =>
+                                        setRole(data?.roles__priority)
+                                      }
+                                    />
+                                  </div>
+                                  <div className="new-user-role-title">
+                                    <Form.Group>
+                                      <Form.Label htmlFor="accountAdmin">
+                                        {Role === data?.roles__priority
+                                          ? `${
+                                              linkType === "link type"
+                                                ? ""
+                                                : linkType
+                                            } ${translate(
+                                              `${data?.roles__name}`
+                                            )}`
+                                          : translate(`${data?.roles__name}`)}
+                                      </Form.Label>
+                                      <p>
+                                        {translate(
+                                          "Best for business owners and company administrators"
+                                        )}
+                                      </p>
+                                    </Form.Group>
+                                  </div>
+                                </div>
+                              </Col>
+                              {Role === data.roles__priority && (
+                                <>
+                                  <Col sm={3}>
+                                    <Form.Group className=" ">
+                                      <Form.Select
+                                        aria-label="Default select example"
+                                        value={linkType}
+                                        onChange={(e) =>
+                                          setLinkType(e.target.value)
+                                        }
+                                      >
+                                        <option>
+                                          {translate("Link type")}
+                                        </option>
+                                        {linkTypeData.map((data, index) => {
+                                          return (
+                                            <option key={index} value={data.id}>
+                                              {translate(`${data.name}`)}
+                                            </option>
+                                          );
+                                        })}
+                                      </Form.Select>
+                                    </Form.Group>
+                                  </Col>
+
+                                  {linkType &&
+                                  linkType?.length > 0 &&
+                                  linkType !== "link type" ? (
+                                    <Col
+                                      sm={4}
+                                      className=""
+                                      style={{
+                                        marginTop: "-18px",
+                                        borderLeft: "1px solid #F5F8FA",
+                                      }}
+                                    >
+                                      <Form.Label>Link {linkType}</Form.Label>
+                                      {/* {console.log(
+                                        "checkres",
+                                        allSite,
+                                        allRegion,
+                                        cityData,
+                                        zones
+                                      )} */}
+                                      <CustomMultiSelect
+                                        options={
+                                          linkType === "City"
+                                            ? cityData?.map((el) => ({
+                                                id: el?.id,
+                                                name: el?.name,
+                                              }))
+                                            : linkType === "Zone"
+                                            ? allZone?.results?.map((el) => ({
+                                                id: el?.id,
+                                                name: el?.name,
+                                              }))
+                                            : linkType === "Region"
+                                            ? allRegion?.results?.map((el) => ({
+                                                id: el?.id,
+                                                name: el?.name,
+                                              }))
+                                            : linkType === "Site"
+                                            ? allSite?.results?.map((el) => ({
+                                                id: el?.id,
+                                                name: el?.name,
+                                              }))
+                                            : ""
+                                        }
+                                        displayValue="name"
+                                        selectedValues={
+                                          linkType === "City"
+                                            ? linkCity
+                                            : linkType === "Zone"
+                                            ? linkZone
+                                            : linkType === "Site"
+                                            ? linkSite
+                                            : linkType === "Region"
+                                            ? linkRegion
+                                            : []
+                                        }
+                                        onSelect={(data) => {
+                                          setLinkData(data, linkType);
+                                        }}
+                                        onRemove={(data) => {
+                                          setLinkData(data, linkType);
+                                        }}
+                                      />
+                                    </Col>
+                                  ) : (
+                                    <Col sm={4}></Col>
+                                  )}
+                                </>
+                              )}
+                            </Row>
                           </>
                         );
                       })}
@@ -418,7 +570,9 @@ export const AddAndEditUserModal = ({
                 <div className="table-check-box">
                   <Form.Check
                     inline
-                    label="User can change password on first time login"
+                    label={translate(
+                      "User can change password on first time login"
+                    )}
                     type="checkbox"
                     id="changePassword"
                     checked={ChangePassword}
@@ -430,7 +584,7 @@ export const AddAndEditUserModal = ({
                 <div className="table-check-box">
                   <Form.Check
                     inline
-                    label="Password complexity"
+                    label={translate("Password complexity")}
                     type="checkbox"
                     id="complexity"
                     checked={PasswordComplexity}
@@ -467,8 +621,8 @@ export const AddAndEditUserModal = ({
             {ActionType === "invite"
               ? translate("Invite")
               : ActionType === "edit"
-                ? translate("Update")
-                : translate("Create")}
+              ? translate("Update")
+              : translate("Create")}
           </button>
         </div>
       </Modal.Footer>

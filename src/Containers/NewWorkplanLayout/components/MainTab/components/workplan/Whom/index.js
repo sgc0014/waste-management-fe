@@ -291,7 +291,7 @@ function Whom({
                   <span>
                     <Error color='error' />
                   </span>
-                  Assign now vehicles {'>'}
+                  {translate("Assign now vehicles")} {'>'}
                 </Typography>
               )}
               {!previewMode ? (
@@ -304,7 +304,7 @@ function Whom({
                       setValue(1)
                     }}
                   >
-                    Assign Vehicles
+                    {translate("Assign Vehicles")}
                   </Button>
                 ) : (
                   <Button
@@ -314,7 +314,7 @@ function Whom({
                     onClick={handleShow}
                     disabled={!(!!selectedVechile.length)}
                   >
-                    Show
+                   {translate("Show")} 
                   </Button>
                 )
               ) : null}

@@ -216,6 +216,7 @@ function SummaryWorkplanReport({
 
 
     },
+
     {
       id: 'CONTAINER_TYPE',
       numeric: true,

@@ -335,7 +335,7 @@ export default function Share({
               : "/api/export_docs_v2",
           {
             ...finalQuery,
-            all_event: allEvents && allowAll
+            all_event: (allEvents && allowAll) ? true : false
 
           }
         )
@@ -374,7 +374,7 @@ export default function Share({
                 : "/api/container/container_summary_status_report/download",
           {
             ...finalQuery,
-            all_event: allEvents && allowAll
+            all_event: (allEvents && allowAll) ? true : false
           }
         )
         .then((res) => {

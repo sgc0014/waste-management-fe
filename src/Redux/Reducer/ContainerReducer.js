@@ -29,6 +29,7 @@ import {
 } from '../Action/types';
 
 const initialState = {
+  
   getAllContainerType: [],
   getAllContainerTypePosition: [],
   allContainers: [],

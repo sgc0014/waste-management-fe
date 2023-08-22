@@ -23,13 +23,19 @@ import whiteDustbinsSvg from "../../../../../../../../../assets/images/white-dus
 import whiteClipboardSvg from "../../../../../../../../../assets/images/white-clipboard.svg";
 import whitePencilSvg from "../../../../../../../../../assets/images/white-pencil.svg";
 import greenEyeSvg from "../../../../../../../../../assets/images/green-eye.svg";
+import whiteEyeSvg from "../../../../../../../../../assets/images/light-eye.svg";
+import greenDustbinSvg from "../../../../../../../../../assets/images/green-dustbin.svg";
+import greenClipboardSvg from "../../../../../../../../../assets/images/green-clipboard.svg";
+import greenEditSvg from "../../../../../../../../../assets/images/green-edit.svg";
 
 import { BackButton } from "@/Components/Buttons";
 import { useDispatch, useSelector } from "react-redux";
 import {
+  deleteWorkplanRuleDelete,
   deleteWorkplanThresholdDelete,
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
+import { translate } from "@/helpers/common";
 const StyledBox = styled((props) => {
   const { ...other } = props;
   return <Box {...other} />;
@@ -55,43 +61,28 @@ const Typography3 = styled(
     : `1px solid black`,
   color: active ? theme.palette.success.main : "black",
 }));
-const WasteCategoryList = ({ handleReset, setMode, setActiveTab }) => {
+const WasteCategoryList = ({
+  handleReset,
+  setMode,
+  setActiveTab,
+  setNameMode,
+}) => {
   const dispatch = useDispatch();
-  const { previewMode, thresholdList, selectedThresholdList } = useSelector(
+  const { selectedRuleList, ruleList } = useSelector(
     (state) => state.workplanReducer
   );
 
-  const handleSelectThreshold = (threshold, type = null) => {
+  const handleAddRule = (data) => {
     dispatch(
       setWorkplanAllFilter({
-        threshold: threshold,
-        selectedRuleList: threshold?.rules,
-      })
-    );
-    if (type) {
-      setMode("add");
-    } else {
-      setMode("view");
-    }
-  };
-
-  const handleDeleteThreshold = (threshold) => {
-    dispatch(deleteWorkplanThresholdDelete(threshold));
-  };
-
-  const handleAddThresholdToWorkplan = (data) => {
-    dispatch(
-      setWorkplanAllFilter({
-        selectedThresholdList: [...selectedThresholdList, data?.id],
+        selectedRuleList: [...selectedRuleList, data?.id],
       })
     );
   };
-  const handleRemoveThresholdToWorkplan = (data) => {
+  const handleRemoveRule = (data) => {
     dispatch(
       setWorkplanAllFilter({
-        selectedThresholdList: selectedThresholdList.filter(
-          (el) => el !== data?.id
-        ),
+        selectedRuleList: selectedRuleList?.filter((el) => el !== data?.id),
       })
     );
   };
@@ -111,13 +102,24 @@ const WasteCategoryList = ({ handleReset, setMode, setActiveTab }) => {
             setMode("Add");
             dispatch(
               setWorkplanAllFilter({
-                selectedRuleList: [],
+                newRule: {
+                  containers: [],
+                  name: "",
+                  regular_bin_vehicles: [],
+                  larger_container_vehicles: [],
+                  container_groups: [],
+                  container_sites: [],
+
+                  container_regions: [],
+
+                  type: "new",
+                },
               })
             );
           }}
         >
           <Typography sx={{ whiteSpace: "noWrap" }}>
-            Create New Waste Category List {">"}{" "}
+            {translate("Create New Waste Category List")} {">"}{" "}
           </Typography>
         </Box>
 
@@ -130,23 +132,22 @@ const WasteCategoryList = ({ handleReset, setMode, setActiveTab }) => {
             fontWeight: 500,
           }}
         >
-          Select Waste Category List(2)
+          {translate("Select Waste Category List")}(
+          {selectedRuleList && selectedRuleList?.length})
         </MuiTypography>
 
         <Box pt={"10px"} pl={"10px"} maxHeight={"285px"} overflow={"auto"}>
-          {thresholdList &&
-            thresholdList.map((threshold) => (
+          {ruleList &&
+            ruleList?.map((rule) => (
               <SingleWasteCategory
                 edit={true}
-                key={threshold?.id}
-                threshold={threshold}
-                handleSelectThreshold={handleSelectThreshold}
-                selectedThresholdList={selectedThresholdList}
-                handleDeleteThreshold={handleDeleteThreshold}
-                handleAddThresholdToWorkplan={handleAddThresholdToWorkplan}
-                handleRemoveThresholdToWorkplan={
-                  handleRemoveThresholdToWorkplan
-                }
+                key={rule?.id}
+                rule={rule}
+                setMode={setMode}
+                selectedRuleList={selectedRuleList}
+                handleAddRule={handleAddRule}
+                handleRemoveRule={handleRemoveRule}
+                setNameMode={setNameMode}
               />
             ))}
 
@@ -163,14 +164,17 @@ const WasteCategoryList = ({ handleReset, setMode, setActiveTab }) => {
 
 export const SingleWasteCategory = ({
   edit = true,
-  threshold,
-  handleSelectThreshold,
-  selectedThresholdList,
+  rule,
+  setMode,
+
+  selectedRuleList,
   key,
-  handleDeleteThreshold,
-  handleAddThresholdToWorkplan,
-  handleRemoveThresholdToWorkplan,
+
+  handleAddRule,
+  handleRemoveRule,
+  setNameMode,
 }) => {
+  const dispatch = useDispatch();
   const [open, setOpen] = React.useState(false);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [mouseOver, setMouseOver] = React.useState(false);
@@ -189,8 +193,21 @@ export const SingleWasteCategory = ({
   };
 
   const checkifSelected = (threshold) =>
-    selectedThresholdList.find((el) => el === threshold?.id);
+    selectedRuleList?.find((el) => el === threshold?.id);
 
+  const ruleInfo = [
+    { label: "container", value: rule?.containers },
+    {
+      label: "container groups",
+      value: rule?.container_groups,
+    },
+    { label: "container regions", value: rule?.container_regions },
+    { label: "container sites", value: rule?.container_sites },
+    { label: "regular bin vehicles", value: rule?.regular_bin_vehicles },
+    { label: "larger container vehicles", value: rule?.regular_bin_vehicles },
+  ];
+
+  const [hover, setHover] = React.useState("");
   return (
     <div key={key}>
       <Box
@@ -200,11 +217,11 @@ export const SingleWasteCategory = ({
         justifyContent={"space-between"}
         p={"16px 0"}
         borderBottom={"1px solid #E2E2E2"}
-        key={threshold?.id}
-        // onClick={(e) => {
-        //   e.stopPropagation();
-        //   handleSelectThreshold(threshold);
-        // }}
+        key={rule?.id}
+      // onClick={(e) => {
+      //   e.stopPropagation();
+      //   handleSelectThreshold(threshold);
+      // }}
       >
         <Box
           display={"flex"}
@@ -218,15 +235,15 @@ export const SingleWasteCategory = ({
             borderRadius: "40px",
             cursor: "pointer",
             padding: "8px 17px 8px 20px",
-            border: checkifSelected(threshold)
+            border: checkifSelected(rule)
               ? (theme) => `1px solid ${theme.palette.success.main}`
               : `1px solid black`,
-            color: checkifSelected(threshold) ? "success.main" : "black",
+            color: checkifSelected(rule) ? "success.main" : "black",
           }}
           onMouseOver={() => setMouseOver(true)}
           onMouseLeave={() => setMouseOver(open ? true : false)}
         >
-          <Typography>Waste Category 1</Typography>
+          <Typography>{rule?.name}</Typography>
           <Box
             sx={{
               display: mouseOver && edit ? "flex" : "none",
@@ -234,16 +251,88 @@ export const SingleWasteCategory = ({
               gap: "7px",
             }}
           >
-            <img src={greenEyeSvg} alt="eye" onClick={handleClick} />
-            <img src={whitePencilSvg} alt="eye" />
-            <img src={whiteClipboardSvg} alt="eye" />
-            <img src={whiteDustbinsSvg} alt="dustbin" />
+            <img
+              src={hover === "eye" ? greenEyeSvg : whiteEyeSvg}
+              alt="eye"
+              onClick={handleClick}
+              onMouseOver={() => setHover("eye")}
+              onMouseLeave={() => setHover("")}
+            />
+            <img
+              src={hover === "edit" ? greenEditSvg : whitePencilSvg}
+              alt="eye"
+              onClick={() => {
+                dispatch(
+                  setWorkplanAllFilter({
+                    newRule: rule,
+                  })
+                );
+                setMode("create");
+                setNameMode("saved");
+              }}
+              onMouseOver={() => setHover("edit")}
+              onMouseLeave={() => setHover("")}
+            />
+            <img
+              src={
+                hover === "clipboard" ? greenClipboardSvg : whiteClipboardSvg
+              }
+              alt="eye"
+              onMouseOver={() => setHover("clipboard")}
+              onMouseLeave={() => setHover("")}
+            />
+            <img
+              src={hover === "delete" ? greenDustbinSvg : whiteDustbinsSvg}
+              alt="dustbin"
+              onClick={() => {
+                dispatch(deleteWorkplanRuleDelete(rule));
+              }}
+              onMouseOver={() => setHover("delete")}
+              onMouseLeave={() => setHover("")}
+            />
           </Box>
         </Box>
-        <Box>
-          <Typography>
-            <ChevronLeft />
-            2 Trucks
+        <Box sx={{ width: "330px", overflowX: "auto" }}>
+          <Typography
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+            }}
+          >
+            <ChevronLeft sx={{ marginRight: "5px" }} />
+
+            <Box
+              sx={{
+                display: "inline-block",
+                width: "330px",
+                overflowX: "auto",
+              }}
+            >
+              {ruleInfo
+                ?.filter((el) => el?.value?.length > 0)
+                .map((el) => {
+                  return (
+                    <span>
+                      {el?.value?.length} {el?.label}{" "}
+                    </span>
+                  );
+                })}
+            </Box>
+            {/* {ruleInfo?.containers?.length > 0 &&
+              `${ruleInfo?.containers?.length}  container`}
+
+            {ruleInfo?.container_groups?.length > 0 &&
+              ` ${ruleInfo?.containers_groups?.length}  groups`}
+            {ruleInfo?.container_sites?.length > 0 &&
+              ` ${ruleInfo?.container_sites?.length}  sites `}
+            {ruleInfo?.container_regions?.length > 0 &&
+              ` ${ruleInfo?.container_regions?.length}  regions `}
+            {ruleInfo?.regular_bin_vehicles?.length > 0 &&
+              ` ${ruleInfo?.regular_bin_vehicles?.length}  regular bin vehicles `}
+            {ruleInfo?.larger_container_vehicles?.length > 0 &&
+              ` ${ruleInfo?.larger_container_vehicles?.length}  larger container vechicles `} */}
+
             <ChevronRight />
           </Typography>
         </Box>
@@ -256,22 +345,22 @@ export const SingleWasteCategory = ({
               height: "32px",
             }}
             onClick={() => {
-              handleAddThresholdToWorkplan(threshold);
+              handleAddRule(rule);
             }}
-            disabled={checkifSelected(threshold)}
+            disabled={checkifSelected(rule)}
           >
             <Add />
           </IconButton>
           <IconButton
             onClick={() => {
-              handleRemoveThresholdToWorkplan(threshold);
+              handleRemoveRule(rule);
             }}
             sx={{
               border: "1px solid #5E5E5E",
               width: "32px",
               height: "32px",
             }}
-            disabled={!checkifSelected(threshold)}
+            disabled={!checkifSelected(rule)}
           >
             <Remove />
           </IconButton>
@@ -302,7 +391,7 @@ export const SingleWasteCategory = ({
                   flexDirection: "column",
                   alignItems: "flex-start",
                   gap: "1.3rem",
-                  height: "230px",
+                  maxHeight: "400px",
                   overflowY: "auto",
 
                   "&::-webkit-scrollbar": {
@@ -316,48 +405,40 @@ export const SingleWasteCategory = ({
                 }}
               >
                 <Typography sx={{ fontSize: "13px" }}>
-                  View Waste Category 1
+                  {translate("View")} {rule?.name}
                 </Typography>
-                <Typography>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                    }}
-                  >
-                    {" "}
-                    <ChevronLeft />
-                    <Typography sx={{ display: "flex", whiteSpace: "noWrap" }}>
-                      2 Trucks
+
+                {ruleInfo
+                  ?.filter((el) => el?.value?.length > 0)
+                  .map((el) => (
+                    <Typography>
+                      <Box
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                        }}
+                      >
+                        {" "}
+                        <ChevronLeft />
+                        <Typography
+                          sx={{ display: "flex", whiteSpace: "noWrap" }}
+                        >
+                          {el?.value?.length} {el?.label}
+                        </Typography>
+                        <ChevronRight />
+                      </Box>
+
+                      <Box>
+                        {el?.value?.map((item) => (
+                          <Typography
+                            sx={{ color: "#A1A5B7", marginLeft: "1rem" }}
+                          >
+                            {item?.name}
+                          </Typography>
+                        ))}
+                      </Box>
                     </Typography>
-                    <ChevronRight />
-                  </Box>
-                  <Typography sx={{ color: "#A1A5B7", marginLeft: "1rem" }}>
-                    Truck a
-                  </Typography>
-                  <Typography sx={{ color: "#A1A5B7", marginLeft: "1rem" }}>
-                    Truck b
-                  </Typography>
-                </Typography>
-                <Typography>
-                  <Box
-                    sx={{
-                      display: "flex",
-                      alignItems: "center",
-                    }}
-                  >
-                    {" "}
-                    <ChevronLeft />
-                    <Typography>2 Trucks</Typography>
-                    <ChevronRight />
-                  </Box>
-                  <Typography sx={{ color: "#A1A5B7", marginLeft: "1rem" }}>
-                    Truck a
-                  </Typography>
-                  <Typography sx={{ color: "#A1A5B7", marginLeft: "1rem" }}>
-                    Truck b
-                  </Typography>
-                </Typography>
+                  ))}
               </Box>
             </Fade>
           )}

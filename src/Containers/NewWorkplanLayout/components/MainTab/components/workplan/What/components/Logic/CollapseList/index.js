@@ -88,7 +88,8 @@ const CollapseList = ({
                   setAddRouteStatus("choose");
                 }}
               >
-                <MuiTypography>{"+"} Set New Managed Route</MuiTypography>
+                
+                <MuiTypography>{translate("+ Set New Managed Route")}</MuiTypography>
               </Box>
             ) : (
               ""

@@ -31,6 +31,7 @@ import logicSvg from "../../assets/images/logic.svg";
 import chargerSvg from "../../assets/images/charger.svg";
 import addTaskSvg from "../../assets/images/addTask.svg";
 import successChargerSvg from "../../assets/images/successCharger.svg";
+import { translate } from "@/helpers/common";
 import heartSvg from "../../assets/images/heart.svg";
 import Dialog from "@mui/material/Dialog";
 import DialogTitle from "@mui/material/DialogTitle";
@@ -41,6 +42,7 @@ import { TabContext } from "../../Containers/NewWorkplanLayout";
 import { useContext } from "react";
 import { setPreviewEditStatus } from "@/Redux/Action/newWorkplanAction";
 import {
+  resetWorkplan,
   saveWorkplanSave,
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
@@ -240,6 +242,8 @@ function Dashboard() {
     selectedDriver,
     selectedVechile,
     loading,
+    selectedRegion,
+    selectedSite,
   } = useSelector((state) => state.workplanReducer);
 
   const saveWorkplanStart = () => {
@@ -250,6 +254,7 @@ function Dashboard() {
             previewMode: false,
           })
         );
+
         handleClose();
         toast.success(
           editWorkplan
@@ -258,6 +263,7 @@ function Dashboard() {
         );
       })
     );
+    
   };
 
   const { stateActiveTasks } = target;
@@ -329,13 +335,13 @@ function Dashboard() {
                   </IconButton>
                   <>
                     <Typography sx={{ fontSize: "24px" }}>
-                      Preview Workplan
+                      {translate("Preview Workplan")}
                       <IconButton onClick={handleClickOpen}>
                         <Typography
                           color="primary"
                           sx={{ fontSize: "15px", textAlign: "left" }}
                         >
-                          Workplan Name{" "}
+                          {translate("Workplan Name")}
                           <img
                             src={editProfileSvg}
                             alt="edit profile"
@@ -360,21 +366,21 @@ function Dashboard() {
                     onClick={() => setPanel(["panel1"])}
                     selected={expanded.includes("panel1") ? true : false}
                   >
-                    Where
+                    {translate("Where")}
                   </StyledTypo>
                   <StyledTypo
                     sx={{}}
                     onClick={() => setPanel("panel2")}
                     selected={expanded.includes("panel2") ? true : false}
                   >
-                    When
+                    {translate("When")}
                   </StyledTypo>
                   <StyledTypo
                     sx={{}}
                     onClick={() => setPanel("panel3")}
                     selected={expanded.includes("panel3") ? true : false}
                   >
-                    What
+                    {translate("What")}
                   </StyledTypo>
                   <StyledTypo
                     sx={{
@@ -384,7 +390,7 @@ function Dashboard() {
                     onClick={() => setPanel("panel4")}
                     selected={expanded.includes("panel4") ? true : false}
                   >
-                    Whom
+                    {translate("Whom")}
                   </StyledTypo>
                 </Box>
               </Box>
@@ -398,7 +404,7 @@ function Dashboard() {
                     aria-controls="panel1d-content"
                     id="panel1d-header"
                   >
-                    <Typography>Where</Typography>
+                    <Typography>{translate("Where")}</Typography>
                     <Typography
                       sx={{
                         marginLeft: "auto",
@@ -406,8 +412,8 @@ function Dashboard() {
                         fontSize: "15px",
                       }}
                     >
-                      <img src={calSvg} alt="calendar" /> Last Execution : Jan
-                      23, 2023
+                      <img src={calSvg} alt="calendar" />
+                      {translate("Last Execution")} : Jan 23, 2023
                     </Typography>
                   </AccordionSummary>
                   <AccordionDetails>
@@ -426,7 +432,7 @@ function Dashboard() {
                           <Typography
                             sx={{ fontSize: "15px", marginBottom: "7px" }}
                           >
-                            Cities{" "}
+                            {translate("Cities")}{" "}
                             <span style={{ fontSize: "11px" }}>
                               {selectedCity &&
                                 selectedCity?.length + "  selected"}
@@ -448,7 +454,7 @@ function Dashboard() {
                           <Typography
                             sx={{ fontSize: "15px", marginBottom: "7px" }}
                           >
-                            Zones{" "}
+                            {translate("Zones")}{" "}
                             <span style={{ fontSize: "11px" }}>
                               (
                               {selectedZone &&
@@ -465,18 +471,22 @@ function Dashboard() {
                           >
                             {selectedZone &&
                               selectedZone.length &&
-                              selectedZone.join(", ")}
+                              selectedZone
+                                ?.map((el) =>
+                                  typeof el === "object" ? el?.name : el
+                                )
+                                .join(", ")}
                           </Typography>
                         </Box>
                         <Box>
                           <Typography
                             sx={{ fontSize: "15px", marginBottom: "7px" }}
                           >
-                            Location{" "}
+                            {translate("Sites")}{" "}
                             <span style={{ fontSize: "11px" }}>
                               (
-                              {selectedLocation &&
-                                selectedLocation?.length + "  selected"}
+                              {selectedSite &&
+                                selectedSite?.length + "  selected"}
                               )
                             </span>
                           </Typography>
@@ -487,9 +497,41 @@ function Dashboard() {
                               marignLeft: "7px",
                             }}
                           >
-                            {selectedLocation &&
-                              selectedLocation.length &&
-                              selectedLocation.join(", ")}
+                            {selectedSite &&
+                              selectedSite.length &&
+                              selectedSite
+                                ?.map((el) =>
+                                  typeof el === "object" ? el?.name : el
+                                )
+                                .join(", ")}
+                          </Typography>
+                        </Box>
+                        <Box>
+                          <Typography
+                            sx={{ fontSize: "15px", marginBottom: "7px" }}
+                          >
+                            {translate("Region")}{" "}
+                            <span style={{ fontSize: "11px" }}>
+                              (
+                              {selectedRegion &&
+                                selectedRegion?.length + "  selected"}
+                              )
+                            </span>
+                          </Typography>
+                          <Typography
+                            sx={{
+                              fontSize: "14px",
+                              color: "lightgray",
+                              marignLeft: "7px",
+                            }}
+                          >
+                            {selectedRegion &&
+                              selectedRegion.length &&
+                              selectedRegion
+                                ?.map((el) =>
+                                  typeof el === "object" ? el?.name : el
+                                )
+                                .join(", ")}
                           </Typography>
                         </Box>
                       </Grid>
@@ -501,7 +543,7 @@ function Dashboard() {
                           }}
                           onClick={() => handleEdit("where")}
                         >
-                          Edit
+                          {translate("Edit")}
                         </Typography>
                       </Grid>
                     </Grid>
@@ -515,7 +557,7 @@ function Dashboard() {
                     aria-controls="panel2d-content"
                     id="panel2d-header"
                   >
-                    <Typography>When</Typography>
+                    <Typography>{translate("When")}</Typography>
                   </AccordionSummary>
                   <AccordionDetails>
                     <Grid container sx={{ textAlign: "left" }}>
@@ -538,7 +580,7 @@ function Dashboard() {
                               alt="clock"
                               style={{ marginRight: "7px" }}
                             />{" "}
-                            Working Start Day{" "}
+                            {translate("Working Start Day")}{" "}
                           </Typography>
                           <Typography
                             sx={{
@@ -564,7 +606,7 @@ function Dashboard() {
                               alt="clock"
                               style={{ marginRight: "7px" }}
                             />
-                            Repeat Period
+                            {translate("Repeat Period")}
                           </Typography>
                           <Typography
                             sx={{
@@ -573,7 +615,8 @@ function Dashboard() {
                               marignLeft: "7px",
                             }}
                           >
-                            Every {period && period} {repeat && repeat}
+                            {translate("Every")} {period && period}{" "}
+                            {repeat && repeat}
                           </Typography>
                         </Box>
                       </Grid>
@@ -585,7 +628,7 @@ function Dashboard() {
                           }}
                           onClick={() => handleEdit("when")}
                         >
-                          Edit
+                          {translate("Edit")}
                         </Typography>
                       </Grid>
                     </Grid>
@@ -599,7 +642,7 @@ function Dashboard() {
                     aria-controls="panel3d-content"
                     id="panel3d-header"
                   >
-                    <Typography>What</Typography>
+                    <Typography>{translate("What")}</Typography>
                   </AccordionSummary>
                   <AccordionDetails>
                     <Grid container>
@@ -618,71 +661,118 @@ function Dashboard() {
                               alt="clock"
                               style={{ marginRight: "7px" }}
                             />
-                            Threshold
+                            {translate("Waste Category")}
                           </Typography>
                           <Box>
-                            {selectedThresholdList &&
-                              thresholdList
-                                ?.filter((el) =>
-                                  selectedThresholdList?.includes(el?.id)
-                                )
-                                ?.map((threshold) => (
-                                  <Box
+                            {thresholdList &&
+                              thresholdList?.map((threshold) => (
+                                <Box
+                                  sx={{
+                                    margin: "1.3rem !important",
+                                    textAlign: "left",
+                                  }}
+                                >
+                                  {/* <Typography
                                     sx={{
-                                      margin: "1.3rem !important",
-                                      textAlign: "left",
+                                      fontSize: "15px",
+                                      marginBottom: "7px",
                                     }}
                                   >
-                                    <Typography
-                                      sx={{
-                                        fontSize: "15px",
-                                        marginBottom: "7px",
-                                      }}
-                                    >
-                                      <img
-                                        src={arrowBigSvg}
-                                        alt="clock"
-                                        style={{
-                                          marginRight: "7px",
-                                          textAlign: "left",
-                                        }}
-                                      />{" "}
-                                      {threshold?.name}
-                                    </Typography>
-
-                                    <Typography
-                                      sx={{
-                                        fontSize: "14px",
-                                        color: "lightgray",
-                                        marignLeft: "14px",
+                                    <img
+                                      src={arrowBigSvg}
+                                      alt="clock"
+                                      style={{
+                                        marginRight: "7px",
                                         textAlign: "left",
                                       }}
-                                    >
-                                      <li>
-                                        {threshold?.threshold_type} Container{" "}
-                                        {`${threshold?.min_threshold_value},${threshold?.max_threshold_value}`}
-                                      </li>
-
-                                      {threshold?.rules?.map((rule) => (
-                                        <li
-                                          style={{
-                                            display: "flex",
-                                            flexWrap: "wrap",
-                                            listStyle: "disc",
+                                    />{" "}
+                                    {threshold?.rules[0]?.name}
+                                  </Typography> */}
+                                  {threshold?.rules?.map((el, index) => {
+                                    return (
+                                      <>
+                                        <Typography
+                                          sx={{
+                                            fontSize: "15px",
+                                            marginBottom: "7px",
                                           }}
-                                        >{`${rule?.name} : ${rule?.containers
-                                          ?.slice(0, 2)
-                                          .join(
-                                            ","
-                                          )}, ${rule?.fleet_vehicles?.join(
-                                          ","
-                                        )},${rule?.containers_groups?.join(
-                                          ","
-                                        )}, `}</li>
-                                      ))}
-                                    </Typography>
-                                  </Box>
-                                ))}
+                                        >
+                                          <img
+                                            src={arrowBigSvg}
+                                            alt="clock"
+                                            style={{
+                                              marginRight: "7px",
+                                              textAlign: "left",
+                                            }}
+                                          />{" "}
+                                          {threshold?.rules[index]?.name}
+                                        </Typography>
+                                        {threshold?.rules[index]?.containers &&
+                                          threshold?.rules[index]?.containers
+                                            ?.length > 0 && (
+                                            <li>
+                                              {threshold?.rules[
+                                                index
+                                              ]?.containers?.map(
+                                                (el) => `${el?.name}, `
+                                              )}
+                                            </li>
+                                          )}{" "}
+                                        {threshold?.rules[index]
+                                          ?.container_groups &&
+                                          threshold?.rules[index]
+                                            ?.container_groups?.length > 0 && (
+                                            <li>
+                                              {threshold?.rules[
+                                                index
+                                              ]?.container_groups?.map(
+                                                (el) => `${el?.name}, `
+                                              )}
+                                            </li>
+                                          )}{" "}
+                                        {threshold?.rules[index]
+                                          ?.container_sites &&
+                                          threshold?.rules[index]
+                                            ?.container_sites?.length > 0 && (
+                                            <li>
+                                              {threshold?.rules[
+                                                index
+                                              ]?.container_sites?.map(
+                                                (el) => `${el?.name}, `
+                                              )}
+                                            </li>
+                                          )}{" "}
+                                        {threshold?.rules[index]
+                                          ?.regular_bin_vehicles &&
+                                          threshold?.rules[index]
+                                            ?.regular_bin_vehicles?.length >
+                                            0 && (
+                                            <li>
+                                              {threshold?.rules[
+                                                index
+                                              ]?.regular_bin_vehicles?.map(
+                                                (el) => `${el?.name}, `
+                                              )}
+                                            </li>
+                                          )}{" "}
+                                        {threshold?.rules[index]
+                                          ?.larger_container_vehicles &&
+                                          threshold?.rules[index]
+                                            ?.larger_container_vehicles
+                                            ?.length > 0 && (
+                                            <li>
+                                              {threshold?.rules[
+                                                index
+                                              ]?.larger_container_vehicles?.map(
+                                                (el) => `${el?.name}, `
+                                              )}
+                                            </li>
+                                          )}{" "}
+                                      </>
+                                    );
+                                  })}
+                                </Box>
+                              ))}
                           </Box>
                         </Grid>
                         <Grid item margin={"1rem"} xs={5}>
@@ -701,7 +791,88 @@ function Dashboard() {
                               );
                             }}
                           >
-                            Edit
+                            {translate("Edit")}
+                          </Typography>
+                        </Grid>
+                      </Grid>
+                      <Grid item container xs={6}>
+                        <Grid
+                          item
+                          container
+                          xs={5}
+                          flexDirection={"column"}
+                          sx={{ alignItems: "flex-start" }}
+                        >
+                          <Typography>
+                            {" "}
+                            <img
+                              src={thresholdSvg}
+                              alt="clock"
+                              style={{ marginRight: "7px" }}
+                            />
+                            {translate("Collection Reason")}
+                          </Typography>
+                          <Box>
+                            {thresholdList &&
+                              thresholdList?.map((threshold) => (
+                                <Box
+                                  sx={{
+                                    margin: "1.3rem !important",
+                                    textAlign: "left",
+                                  }}
+                                >
+                                  <Typography
+                                    sx={{
+                                      fontSize: "15px",
+                                      marginBottom: "7px",
+                                    }}
+                                  >
+                                    <img
+                                      src={arrowBigSvg}
+                                      alt="clock"
+                                      style={{
+                                        marginRight: "7px",
+                                        textAlign: "left",
+                                      }}
+                                    />{" "}
+                                    {threshold?.name}
+                                  </Typography>
+
+                                  <Typography
+                                    sx={{
+                                      fontSize: "14px",
+                                      color: "lightgray",
+                                      marignLeft: "14px",
+                                      textAlign: "left",
+                                    }}
+                                  >
+                                    <li>
+                                      {threshold?.threshold_type}{" "}
+                                      {translate("Container")}{" "}
+                                      {`${threshold?.thresholdValue}`}
+                                    </li>
+                                  </Typography>
+                                </Box>
+                              ))}
+                          </Box>
+                        </Grid>
+                        <Grid item margin={"1rem"} xs={5}>
+                          <Typography
+                            sx={{
+                              textDecoration: "underline",
+                              cursor: "pointer",
+                              textAlign: "right",
+                            }}
+                            onClick={() => {
+                              handleEdit("what");
+                              dispatch(
+                                setWorkplanAllFilter({
+                                  thresholdTab: 1,
+                                })
+                              );
+                            }}
+                          >
+                            {translate("Edit")}
                           </Typography>
                         </Grid>
                       </Grid>
@@ -727,7 +898,7 @@ function Dashboard() {
                                   alt="clock"
                                   style={{ marginRight: "7px" }}
                                 />{" "}
-                                Logic
+                                {translate("Logic")}{" "}
                               </Typography>
                               <Typography
                                 sx={{
@@ -736,8 +907,8 @@ function Dashboard() {
                                   marignLeft: "7px",
                                 }}
                               >
-                                <li>Fatest Route</li>
-                                <li>Managed Route 1</li>
+                                <li>{translate("Fatest Route")}</li>
+                                {/* <li>Managed Route 1</li>
                                 <ul
                                   style={{
                                     color: "lightgrey",
@@ -747,7 +918,7 @@ function Dashboard() {
                                   Start:Address 1 | End:Address2
                                 </ul>
 
-                                <li>Priority</li>
+                                <li>{translate("Priority")}</li>
                                 <ul style={{ listStyle: "none" }}>
                                   <li>High: FULL</li>
                                   <li>Medium: MUST</li>
@@ -756,12 +927,12 @@ function Dashboard() {
                                 </ul>
 
                                 <li style={{ marginTop: "1rem" }}>
-                                  Limitation
+                                  {translate("Limitation")}
                                 </li>
                                 <ul style={{}}>
                                   <li>Truck Weight: Max 30Tn</li>
                                   <li>Container Fullness: Above 30Tn</li>
-                                </ul>
+                                </ul> */}
                               </Typography>
                             </Box>
                           </Grid>
@@ -780,7 +951,7 @@ function Dashboard() {
                                 );
                               }}
                             >
-                              Edit
+                              {translate("Edit")}
                             </Typography>
                           </Grid>
                         </Grid>
@@ -800,7 +971,7 @@ function Dashboard() {
                               alt="clock"
                               style={{ marginRight: "7px" }}
                             />
-                            Target
+                            {translate("Target")}
                           </Typography>
                           <Typography
                             sx={{
@@ -835,12 +1006,12 @@ function Dashboard() {
                               handleEdit("what");
                               dispatch(
                                 setWorkplanAllFilter({
-                                  thresholdTab: 1,
+                                  thresholdTab: 3,
                                 })
                               );
                             }}
                           >
-                            Edit
+                            {translate("Edit")}
                           </Typography>
                         </Grid>
                       </Grid>
@@ -855,7 +1026,7 @@ function Dashboard() {
                     aria-controls="panel4d-content"
                     id="panel4d-header"
                   >
-                    <Typography>Whom</Typography>
+                    <Typography>{translate("Whom")}</Typography>
                   </AccordionSummary>
                   <AccordionDetails>
                     <Grid container sx={{ textAlign: "left" }} xs={12}>
@@ -879,7 +1050,7 @@ function Dashboard() {
                                 alt="clock"
                                 style={{ marginRight: "7px" }}
                               />{" "}
-                              Assign to Driver (8)
+                              {translate("Assign to Driver")} (8)
                             </Typography>
                             <Typography
                               sx={{
@@ -934,7 +1105,7 @@ function Dashboard() {
                               );
                             }}
                           >
-                            Edit
+                            {translate("Edit")}
                           </Typography>
                         </Grid>
                       </Grid>
@@ -958,7 +1129,7 @@ function Dashboard() {
                                 alt="clock"
                                 style={{ marginRight: "7px" }}
                               />{" "}
-                              Assing to Vehicle (8){" "}
+                              {translate("Assing to Vehicle")} (8){" "}
                             </Typography>
                             <Typography
                               sx={{
@@ -1013,7 +1184,7 @@ function Dashboard() {
                               );
                             }}
                           >
-                            Edit
+                            {translate("Edit")}
                           </Typography>
                         </Grid>
                       </Grid>
@@ -1056,7 +1227,7 @@ function Dashboard() {
                         <ArrowBackIosNewIcon style={{ width: "12px" }} />
                       </IconButton>
                     )}
-                    {true ? "Cancel" : "Back to List"}
+                    {true ? translate("Cancel") : translate("Back to List")}
                   </Typography>
                 </Box>
                 <Box
@@ -1081,7 +1252,9 @@ function Dashboard() {
                         style={{ marginRight: "5px" }}
                       />
                     )}
-                    {true ? "Save to My List" : "Delete Workplan"}
+                    {true
+                      ? translate("Save to My List")
+                      : translate("Delete Workplan")}
                   </Typography>
                   <Typography
                     sx={{
@@ -1096,7 +1269,8 @@ function Dashboard() {
                     }}
                   >
                     {" "}
-                    <img src={chargerSvg} alt="charger" /> Execute Now
+                    <img src={chargerSvg} alt="charger" />
+                    {translate("Execute Now")}
                   </Typography>
                 </Box>
               </Box>
@@ -1113,18 +1287,20 @@ function Dashboard() {
                   id="customized-dialog-title"
                   onClose={handleClose}
                 >
-                  {editWorkplan ? "Edit Workplan" : "Add Workplan to list"}
+                  {editWorkplan
+                    ? translate("Edit Workplan")
+                    : translate("Add Workplan to list")}
                 </BootstrapDialogTitle>
                 <DialogContent dividers>
                   <Typography sx={{ fontSize: "14px", margin: "1rem 0" }}>
                     {" "}
-                    Workplan Name
+                    {translate("Workplan Name")}
                   </Typography>
 
                   {true ? (
                     <Box sx={{ display: "flex", gap: "1rem" }}>
                       <StyledTextField
-                        placeholder="Workplan"
+                        placeholder={translate("Workplan")}
                         value={workplanName}
                         onChange={(e) => {
                           dispatch(
@@ -1147,7 +1323,7 @@ function Dashboard() {
                         }}
                         onClick={() => saveWorkplanStart()}
                       >
-                        {editWorkplan ? "Edit" : "Add"}
+                        {editWorkplan ? translate("Edit") : translate("Add")}
                       </button>
                     </Box>
                   ) : (

@@ -3,6 +3,7 @@ import {
   KeyboardArrowUp,
   Replay,
 } from "@mui/icons-material";
+import Tooltip from "@mui/material/Tooltip";
 import { Typography, styled } from "@mui/material";
 import Box from "@mui/material/Box";
 import Slider from "@mui/material/Slider";
@@ -35,6 +36,7 @@ const PrettoSlider = styled(Slider, {
       display: "none",
     },
   },
+
   "& .MuiSlider-valueLabel": {
     lineHeight: 1.2,
     fontSize: 12,
@@ -57,38 +59,44 @@ const PrettoSlider = styled(Slider, {
 }));
 
 export default function CustomSlider({
-  hideMin = false,
+  hideMin = true,
   hideMax = false,
   width,
   customMaxValue = null,
   customMinValue = null,
   currentValue = null,
-  onValueChange
+  onValueChange,
+  isRange = false,
 }) {
   const finalMin = customMinValue ? customMinValue : 0;
   const finaltMax = customMaxValue ? customMaxValue : 100;
   const [value, setValue] = React.useState([finalMin, finaltMax]);
-
+console.log('finaltMax',finaltMax)
   React.useEffect(() => {
     if (currentValue !== null) {
-      setValue(currentValue)
+      setValue(currentValue);
     } else {
-      setValue([finalMin, finaltMax])
+      setValue([finalMin, finaltMax]);
     }
-  }, [currentValue])
-
-
-
-
+  }, [currentValue]);
 
   const handleChange = (event, newValue) => {
-    setValue(newValue);
+    if (!isRange) {
+      setValue([0, newValue]);
+    } else {
+      setValue(newValue);
+    }
   };
   const handleChangeCommit = (event, newValue) => {
-    onValueChange(newValue)
+    if (!isRange) {
+      onValueChange([0, newValue]);
+    } else {
+      onValueChange(newValue);
+    }
   };
 
 
+  console.log("newValue", value[1]);
   return (
     <Box display={"flex"} gap={"15px"} alignItems={"center"}>
       {!hideMin && (
@@ -122,7 +130,6 @@ export default function CustomSlider({
               onClick={() => {
                 if (value[1] !== finalMin) {
                   setValue((prev) => [Number(prev), Number(prev[1]) - 10]);
-
                 }
               }}
             />
@@ -132,11 +139,11 @@ export default function CustomSlider({
       )}
       <Box sx={{ width: width ? width : "320px" }}>
         <PrettoSlider
-          value={value}
+          value={value[1]}
           onChangeCommitted={handleChangeCommit}
           onChange={handleChange}
           valueLabelDisplay="auto"
-          getAriaValueText={valuetext}
+          // getAriaValueText={valuetext}
           min={finalMin}
           max={finaltMax}
           size="small"
@@ -157,14 +164,14 @@ export default function CustomSlider({
               Max
             </Typography>
             <Typography fontSize={"14px"} sx={{ color: "#222222" }}>
-              {value[1]}
+              {finaltMax}
             </Typography>
           </Box>
           <Box display={"flex"} alignItems={"center"} flexDirection={"column"}>
             <KeyboardArrowUp
               onClick={() => {
-                if (value[0] !== finaltMax) {
-                  setValue((prev) => [Number(prev[0]) + 10, Number(prev[1])]);
+                if (value[1] !== finaltMax) {
+                  setValue((prev) => [Number(prev), Number(prev[1]) + 10]);
                 }
               }}
               sx={{ cursor: "pointer" }}
@@ -174,7 +181,6 @@ export default function CustomSlider({
               onClick={() => {
                 if (value[1] !== finalMin) {
                   setValue((prev) => [Number(prev), Number(prev[1]) - 10]);
-
                 }
               }}
             />
@@ -186,7 +192,6 @@ export default function CustomSlider({
           sx={{ cursor: "pointer" }}
           onClick={() => {
             setValue([0, 0]);
-
           }}
         />
       </Box>

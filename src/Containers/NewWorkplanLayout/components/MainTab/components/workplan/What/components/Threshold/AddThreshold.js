@@ -30,7 +30,7 @@ import errorSvg from "../../../../../../../../../assets/images/error.svg";
 import CustomSlider from "./CustomSlider";
 import Rule from "./Rule";
 import { translate } from "@/helpers/common";
-import { BackButton, ContainedButton } from "@/Components/Buttons";
+import { BackButton, ContainedButton, FillButton } from "@/Components/Buttons";
 import { useDispatch, useSelector } from "react-redux";
 import {
   saveWorkplanRuleSave,
@@ -111,6 +111,8 @@ const ThresholdAdd = ({
   setSelectedMeasure,
   selectedVechile,
   setSelectedVechile,
+  thAction,
+  setThAction,
   setMode,
 }) => {
   const dispatch = useDispatch();
@@ -119,8 +121,10 @@ const ThresholdAdd = ({
     newRule,
     ruleLoading,
     thresholdLoading,
+    ruleList,
     selectedRuleList,
-    target,
+    thresholdList,
+    target
   } = useSelector((state) => state.workplanReducer);
   const {
     name,
@@ -137,24 +141,24 @@ const ThresholdAdd = ({
   const getColor = threshold_type.includes("FULL")
     ? "#FC025F"
     : threshold_type.includes("EMPTY")
-    ? "#FFBC51"
-    : threshold_type.includes("MUST")
-    ? "#806CF8"
-    : threshold_type.includes("OFFLINE")
-    ? "#7E8299"
-    : "#4784CC";
+      ? "#FFBC51"
+      : threshold_type.includes("MUST")
+        ? "#806CF8"
+        : threshold_type.includes("OFFLINE")
+          ? "#7E8299"
+          : "#4784CC";
 
   const getIcon = threshold_type.includes("FULL")
     ? fullSvg
     : threshold_type.includes("EMPTY")
-    ? emptySvg
-    : threshold_type.includes("MUST")
-    ? mustSvg
-    : threshold_type.includes("OFFLINE")
-    ? offlineSvg
-    : sinceLastPickupSvg;
+      ? emptySvg
+      : threshold_type.includes("MUST")
+        ? mustSvg
+        : threshold_type.includes("OFFLINE")
+          ? offlineSvg
+          : sinceLastPickupSvg;
 
-  const [thresholdName, setThresholdName] = useState("");
+  const [thresholdName, setThresholdName] = useState(null);
 
   const [repeat, setRepeat] = useState("daily");
   const [period, setPeriod] = useState(1);
@@ -163,10 +167,8 @@ const ThresholdAdd = ({
 
   const [enableTab, setEnableTab] = useState(null);
 
-  const handleNameChange = () => {
-    if (thresholdName) {
-      console.log("dd", thresholdName);
-    }
+  const handleNameChange = (value) => {
+    setThresholdName(value);
   };
   const handleThresholdChange = (value, field) => {
     dispatch(
@@ -181,29 +183,34 @@ const ThresholdAdd = ({
 
   const handleSaveThreshold = () => {
     if (selectedRuleList && selectedRuleList.length > 0) {
-      const maxContainer = selectedRuleList?.reduce((acc, cur) => {
-        acc += cur?.containers && cur?.containers?.length;
-        return acc;
-      }, 0);
-      dispatch(
-        setWorkplanAllFilter({
-          target: {
-            ...target,
-            collectedContainerNumber: [0, maxContainer],
-          },
-        })
-      );
+
+      if (thAction === "edit") {
+        dispatch(
+          setWorkplanAllFilter({
+            thresholdList: [
+              ...thresholdList?.filter((el) => el?.id !== threshold?.id),
+              threshold,
+            ],
+          })
+        );
+        setMode("list");
+      } else {
+        console.log("thlist");
+        dispatch(
+          setWorkplanAllFilter({
+            thresholdList: [...thresholdList, threshold],
+          })
+        );
+        setMode("list");
+      }
     }
 
-    if (!!name.length) {
-      dispatch(
-        saveWorkplanThresholdSave(() => {
-          setMode("list");
-        })
-      );
-    } else {
-      toast.error("Please provide threshold name.");
-    }
+    console.log("thAction", thAction);
+
+
+    setThresholdName(null);
+
+    console.log("testest", thresholdList, threshold, thAction);
   };
 
   const handleSaveRule = () => {
@@ -224,16 +231,62 @@ const ThresholdAdd = ({
 
   const handleClick = (event) => {
     event.stopPropagation();
+    console.log("parent clck ");
 
     setAnchorEl(event.currentTarget);
-    setOpen((previousOpen) => !previousOpen);
+    setOpen(true);
   };
+
+  const [checkedRuleList, setCheckedRuleList] = useState([]);
 
   const canBeOpen = open && Boolean(anchorEl);
   const id = canBeOpen ? "transition-popper" : undefined;
   const handleClose = () => {
+    console.log("handleClose");
     setOpen(false);
   };
+
+  const handleAddRule = (data) => {
+    dispatch(
+      setWorkplanAllFilter({
+        selectedRuleList: [...selectedRuleList, data?.id],
+      })
+    );
+  };
+  const handleRemoveRule = (data) => {
+    dispatch(
+      setWorkplanAllFilter({
+        selectedRuleList: selectedRuleList?.filter((el) => el !== data?.id),
+      })
+    );
+  };
+
+  const handleSelect = (e) => {
+    console.log("checklist", e.target.value, checkedRuleList, selectedRuleList);
+    if (e.target.checked) {
+      setCheckedRuleList([...checkedRuleList, Number(e.target.value)]);
+    } else {
+      setCheckedRuleList(
+        checkedRuleList.filter((el) => el !== Number(e.target.value))
+      );
+    }
+  };
+  React.useEffect(() => {
+    setCheckedRuleList(selectedRuleList);
+  }, []);
+
+  React.useEffect(() => {
+    dispatch(
+      setWorkplanAllFilter({
+        threshold: {
+          ...threshold,
+          rules: ruleList?.filter((el) => selectedRuleList?.includes(el?.id)),
+        },
+      })
+    );
+  }, [selectedRuleList]);
+
+  console.log("checkrulelist", checkedRuleList);
 
   return (
     <Box>
@@ -252,14 +305,17 @@ const ThresholdAdd = ({
 
           <Box display={"inline-flex"} alignItems={"center"} gap={"5px"}>
             {nameMode === "view" ? (
-              <Typography fontSize={"15px"}>Set New Threshold</Typography>
+              <Typography fontSize={"15px"} sx={{ fontWeight: "500" }}>
+                {name}
+              </Typography>
             ) : nameMode === "edit" ? (
               <StyledTextField
                 placeholder="Set threshold name here"
-                value={name}
-                onChange={(e) => handleThresholdChange(e.target.value, "name")}
+                value={thresholdName}
+                onChange={(e) => handleNameChange(e.target.value)}
                 sx={{
                   "& fieldset": { border: "none" },
+                  fontWeight: "500",
                 }}
                 disableUnderline={false}
               />
@@ -288,13 +344,22 @@ const ThresholdAdd = ({
                   style={{ cursor: "pointer" }}
                   onClick={() => {
                     setNameMode("saved");
-                    handleNameChange();
+                    if (thresholdName) {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          threshold: {
+                            ...threshold,
+                            name: thresholdName,
+                          },
+                        })
+                      );
+                    }
                   }}
                 />
                 <img
                   src={errorSvg}
                   alt="error"
-                  onChange={(e) => handleThresholdChange("", "name")}
+                  onChange={(e) => handleNameChange(null)}
                   style={{ cursor: "pointer" }}
                 />
               </Box>
@@ -303,7 +368,7 @@ const ThresholdAdd = ({
         </Box>
         <Box pr={"15px"}>
           <Typography fontSize={"12px"}>
-            Last Updated : Monday 24 May 2023, 22:00
+            {translate("Last Updated")} : Monday 24 May 2023, 22:00
           </Typography>
         </Box>
       </Box>
@@ -370,7 +435,7 @@ const ThresholdAdd = ({
           <>
             <Box mt={"14px"}>
               <Typography fontSize={"12px"} sx={{ color: "#222222" }}>
-                Set a rule with container that is Last Pickup
+                {translate("Set a rule with container that is Last Pickup")}
               </Typography>
             </Box>
             <Box mb={"29px"} mt={"29px"} textAlign={"center"}>
@@ -431,8 +496,8 @@ const ThresholdAdd = ({
                   {since_last_pickup_repeat_type === "daily"
                     ? translate("Days")
                     : since_last_pickup_repeat_type === "weekly"
-                    ? translate("Weeks")
-                    : translate("Months")}
+                      ? translate("Weeks")
+                      : translate("Months")}
                 </Typography4>
               </Box>
             </Box>
@@ -441,7 +506,9 @@ const ThresholdAdd = ({
           <>
             <Box mt={"14px"}>
               <Typography fontSize={"12px"} sx={{ color: "#222222" }}>
-                Set a rule with container that is Must be Collected
+                {translate(
+                  "Set a rule with container that is Must be Collected"
+                )}
               </Typography>
             </Box>
             <Box
@@ -456,7 +523,7 @@ const ThresholdAdd = ({
                 fontWeight={500}
                 sx={{ color: "#181C32" }}
               >
-                Must Collected <br /> Container
+                {translate("Must Collected")} <br /> {translate("Container")}
               </Typography>
             </Box>
           </>
@@ -473,7 +540,7 @@ const ThresholdAdd = ({
                 fontWeight={500}
                 sx={{ color: "#181C32" }}
               >
-                Set {threshold_type} Range (%)
+                {translate("Set")} {threshold_type} {translate("Range")} (%)
               </Typography>
               <Box mt={"22px"}>
                 <CustomSlider
@@ -481,8 +548,8 @@ const ThresholdAdd = ({
                   onValueChange={(value) =>
                     handleThresholdChange(value, "thresholdValue")
                   }
-                  customMinValue={0}
-                  customMaxValue={20}
+                  customMinValue={50}
+                  customMaxValue={100}
                 />
               </Box>
             </Box>
@@ -490,27 +557,26 @@ const ThresholdAdd = ({
         )}
 
         <Divider />
+        {console.log("rulelist", ruleList, selectedRuleList)}
         <Box mt={"21px"}>
-          <SingleWasteCategory
-            edit={false}
-            key={threshold?.id}
-            threshold={threshold}
-            handleSelectThreshold={() => {}}
-            selectedThresholdList={[]}
-            handleDeleteThreshold={() => {}}
-            handleAddThresholdToWorkplan={() => {}}
-            handleRemoveThresholdToWorkplan={() => {}}
-          />
-          <SingleWasteCategory
-            edit={false}
-            key={threshold?.id}
-            threshold={threshold}
-            handleSelectThreshold={() => {}}
-            selectedThresholdList={[]}
-            handleDeleteThreshold={() => {}}
-            handleAddThresholdToWorkplan={() => {}}
-            handleRemoveThresholdToWorkplan={() => {}}
-          />
+          {ruleList
+            ?.filter((el) =>
+              selectedRuleList
+                ?.map((el) => (typeof el === "object" ? el?.id : el))
+                .includes(el?.id)
+            )
+            ?.map((rule) => (
+              <SingleWasteCategory
+                edit={true}
+                key={rule?.id}
+                rule={rule}
+                setMode={setMode}
+                handleSelectThreshold={() => { }}
+                selectedRuleList={selectedRuleList}
+                handleAddRule={handleAddRule}
+                handleRemoveRule={handleRemoveRule}
+              />
+            ))}
         </Box>
         <Box
           m={"10px 0"}
@@ -523,71 +589,92 @@ const ThresholdAdd = ({
           onClick={handleClick}
         >
           <Typography sx={{ whiteSpace: "noWrap" }}>
-            + Add Waste Category
+            {translate("+ Add Waste Category")}
           </Typography>
           {/* Popper */}
+        </Box>
+      </Box>
 
-          <ClickAwayListener onClickAway={handleClose}>
-            <Popper
-              id={id}
-              open={open}
-              anchorEl={anchorEl}
-              transition
-              placement="bottom"
-              style={{
-                zIndex: "1800",
-                marginLeft: "1rem",
-              }}
-            >
-              {({ TransitionProps }) => (
-                <Fade {...TransitionProps} timeout={350}>
-                  <Box
-                    sx={{
-                      p: 3,
-                      bgcolor: "background.paper",
-                      boxShadow: "0px 0px 20px 10px rgba(0, 0, 0, 0.05)",
-                      borderRadius: "10px",
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems: "flex-start",
-                      gap: "1.3rem",
-                      height: "230px",
-                      // width: "300px",
-                      overflowY: "auto",
+      <ClickAwayListener onClickAway={handleClose}>
+        <Popper
+          id={id}
+          open={open}
+          anchorEl={anchorEl}
+          onClosed={handleClose}
+          // disableScrollLock={true}
+          transition
+          placement="bottom"
+          style={{
+            zIndex: "1800",
+            marginLeft: "1rem",
+          }}
+          anchorOrigin={{
+            vertical: "bottom",
+            horizontal: "right",
+          }}
+        >
+          {({ TransitionProps }) => (
+            <Fade {...TransitionProps} timeout={350}>
+              <Box
+                sx={{
+                  p: 3,
+                  bgcolor: "background.paper",
+                  boxShadow: "0px 0px 20px 10px rgba(0, 0, 0, 0.05)",
+                  borderRadius: "10px",
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "flex-start",
+                  gap: "1.3rem",
+                  maxHeight: "400px",
+                  // width: "300px",
+                  overflowY: "auto",
 
-                      "&::-webkit-scrollbar": {
-                        width: "4px",
-                        height: "54px",
-                      },
-                      "&::-webkit-scrollbar-thumb": {
-                        background: "#B5B5C3",
-                        borderRadius: "5px",
-                      },
+                  "&::-webkit-scrollbar": {
+                    width: "4px",
+                    height: "54px",
+                  },
+                  "&::-webkit-scrollbar-thumb": {
+                    background: "#B5B5C3",
+                    borderRadius: "5px",
+                  },
+                }}
+              >
+                <Box display={"flex"} flexDirection={"column"}>
+                  {ruleList?.map((el) => (
+                    <FormControlLabel
+                      sx={{
+                        flexDirection: "row-reverse",
+                        marginRight: 0,
+                        marginLeft: "0",
+                        justifyContent: "space-between",
+                      }}
+                      control={
+                        <StyledCheckbox
+                          isActive={true}
+                          checked={
+                            checkedRuleList?.includes(el?.id) ? true : false
+                          }
+                          onClick={handleSelect}
+                          value={el?.id}
+                        />
+                      }
+                      label={<CheckboxLabel>{el?.name}</CheckboxLabel>}
+                    />
+                  ))}
+
+                  <FillButton
+                    onClick={() => {
+                      dispatch(
+                        setWorkplanAllFilter({
+                          selectedRuleList: [...checkedRuleList],
+                        })
+                      );
+                      setOpen(false);
                     }}
                   >
-                    <Box display={"flex"} flexDirection={"column"}>
-                      {[1, 3, 4, 5]?.map((el) => (
-                        <FormControlLabel
-                          sx={{
-                            flexDirection: "row-reverse",
-                            marginRight: 0,
-                            marginLeft: "0",
-                            justifyContent: "space-between",
-                          }}
-                          control={
-                            <StyledCheckbox
-                              isActive={true}
-                              checked={true}
-                              onClick={() => {}}
-                              value={"Waste Category"}
-                            />
-                          }
-                          label={
-                            <CheckboxLabel>{"Waste Category"}</CheckboxLabel>
-                          }
-                        />
-                      ))}
-                      {/* <Box
+                    {translate("Apply")}
+                  </FillButton>
+                  {/* <Box
                       display={"flex"}
                       gap={"10px"}
                       alignItems={"center"}
@@ -602,13 +689,40 @@ const ThresholdAdd = ({
                         </Typography5>
                       </Button>
                     </Box> */}
-                    </Box>
-                  </Box>
-                </Fade>
-              )}
-            </Popper>
-          </ClickAwayListener>
-        </Box>
+                </Box>
+              </Box>
+            </Fade>
+          )}
+        </Popper>
+      </ClickAwayListener>
+
+      <Box
+        display={"flex"}
+        alignItems={"center"}
+        justifyContent={"space-between"}
+        margin={"1rem 0"}
+        position={"absolute"}
+        bottom={"2rem"}
+        width={"94%"}
+      >
+        <BackButton
+          onClick={() => {
+            console.log("modeRule", modeRule, "enableTab", enableTab);
+
+            setMode("list");
+          }}
+        />
+
+        <ContainedButton
+          disabled={ruleLoading || thAction === "view"}
+          showIcon={false}
+          bgColor="#A1A5B7"
+          onClick={() => {
+            handleSaveThreshold();
+          }}
+        >
+          {translate("Save Reason")}
+        </ContainedButton>
       </Box>
       {/* <Box
         display={"flex"}
@@ -674,8 +788,8 @@ export const TypeButton = ({
         borderRadius: first
           ? "12px 0px 0px 12px"
           : last
-          ? "0px 12px 12px 0px"
-          : undefined,
+            ? "0px 12px 12px 0px"
+            : undefined,
         cursor: "pointer",
       }}
       bgcolor={active ? getColor : undefined}

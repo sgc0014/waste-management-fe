@@ -6,6 +6,7 @@ import { useDispatch } from 'react-redux';
 import { updateDriverContainerStart } from '../../../Redux/Action/workplanDriverAction';
 import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
 import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
+import { translate } from '@/helpers/common';
 
 
 const StyledTypo = styled((props) => {
@@ -63,8 +64,7 @@ function SelectedRoutePoint({ selectedContainer }) {
           handleSelectContainer()
         }}
         endIcon={<KeyboardArrowLeftIcon />}>
-        Back to list
-      </Button>
+     {translate("Back to list")}       </Button>
       <Box mt={'20px'} display={'flex'} gap={'16px'} alignItems={'center'} >
         <Box width={'44px'} background={'44px'} sx={{ background: theme => theme.palette.grey7.main }} borderRadius={'4px'}>
 

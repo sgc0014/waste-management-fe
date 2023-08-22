@@ -395,7 +395,7 @@ const FavoriteSection = ({ setActiveTab, toggleExpand }) => {
         onClose={handleClose}
         open={openDelete}
         onConfirm={handleConfirm}
-        title={"Are you sure you want to delete workplan?"}
+        title={translate("Are you sure you want to delete workplan?")}
       />
       <Box
         display="flex"
