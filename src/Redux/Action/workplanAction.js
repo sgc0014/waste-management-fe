@@ -996,8 +996,8 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
             " " +
             `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
           day_week_month: workplanState?.repeat,
-          customer_id: authState?.AuthData?.userDetails?.customer_id,
-          contract_id: authState?.AuthData?.userDetails?.contract_id,
+          customer: authState?.AuthData?.userDetails?.customer_id,
+          contract: authState?.AuthData?.userDetails?.contract_id,
           zones: finalZoneIds,
           // work_plan_threshold: workplanState?.selectedThresholdList,
 
@@ -1018,8 +1018,8 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         `/workplan/work_plan/`,
 
         {
-          customer_id: authState?.AuthData?.userDetails?.customer_id,
-          contract_id: authState?.AuthData?.userDetails?.contract_id,
+          customer: authState?.AuthData?.userDetails?.customer_id,
+          contract: authState?.AuthData?.userDetails?.contract_id,
           name: workplanState?.workplanName,
           cities: finalCityIds,
           sites: finalSiteIds,
