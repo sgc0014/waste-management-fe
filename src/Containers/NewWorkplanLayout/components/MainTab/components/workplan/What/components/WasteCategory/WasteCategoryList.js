@@ -218,10 +218,10 @@ export const SingleWasteCategory = ({
         p={"16px 0"}
         borderBottom={"1px solid #E2E2E2"}
         key={rule?.id}
-        // onClick={(e) => {
-        //   e.stopPropagation();
-        //   handleSelectThreshold(threshold);
-        // }}
+      // onClick={(e) => {
+      //   e.stopPropagation();
+      //   handleSelectThreshold(threshold);
+      // }}
       >
         <Box
           display={"flex"}
@@ -433,7 +433,7 @@ export const SingleWasteCategory = ({
                           <Typography
                             sx={{ color: "#A1A5B7", marginLeft: "1rem" }}
                           >
-                            {item}
+                            {item?.name}
                           </Typography>
                         ))}
                       </Box>

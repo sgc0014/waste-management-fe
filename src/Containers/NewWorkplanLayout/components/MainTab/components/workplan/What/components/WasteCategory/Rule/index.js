@@ -35,6 +35,8 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
   } = useSelector((state) => state.workplanReducer);
   const { allRegion,
   } = useSelector((state) => state.regionReducer);
+  const { allSite,
+  } = useSelector((state) => state.siteReducer);
 
   const { containers, containerSiteOptions } = useSelector(
     (state) => state.filterReducer
@@ -45,7 +47,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
     regular_bin_vehicles,
     container_groups,
     container_sites,
-
+    larger_container_vehicles,
     container_regions
 
   } = newRule;
@@ -115,7 +117,18 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           },
         })
       );
-    } else {
+    } else if (type === "regular") {
+      dispatch(
+        setWorkplanAllFilter({
+          newRule: {
+            ...newRule,
+            regular_bin_vehicles: [...regular_bin_vehicles, vechile],
+            // containers: [],
+          },
+        })
+      );
+    }
+    else {
       dispatch(
         setWorkplanAllFilter({
           newRule: {
@@ -178,7 +191,11 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
         setWorkplanAllFilter({
           newRule: {
             ...newRule,
-            container_regions: container_regions?.filter((el) => el !== vechile),
+            container_regions: container_regions?.filter((el) =>
+              el.hasOwnProperty("value")
+                ? el?.value !== vechile?.value
+                : el !== vechile?.value
+            ),
           }
         })
       );
@@ -199,7 +216,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
         "tttype",
         container_sites?.filter((el) => el !== vechile)
       );
-    } else {
+    } else if (type === "regular") {
       dispatch(
         setWorkplanAllFilter({
           newRule: {
@@ -214,6 +231,19 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
         })
       );
     }
+    else {
+      dispatch(
+        setWorkplanAllFilter({
+          newRule: {
+            ...newRule,
+            regular_bin_vehicles: [...regular_bin_vehicles, vechile],
+            // containers: [],
+          },
+        })
+      );
+    }
+
+
   };
   const handleSetTab = (value) => {
     setEnableTab(value);
@@ -285,9 +315,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             activeTab={"containerGroup"}
           />
           <CollapseList
-
-            selectedData={container_regions ? container_regions.map(el => el?.value) : []}
-
+            selectedData={container_regions}
             handleAddData={(label, data) =>
               handleAddVechile(data, "containerRegion")
             }
@@ -296,15 +324,13 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             }
             enableTab={enableTab}
             handleReset={handleReset}
-            title={"Container Region"}
+            title={translate("Containers Region")}
             handleSetTab={handleSetTab}
-            data={(allRegion?.results && allRegion?.results.map(el => ({ name: el?.name, value: el?.id }))) ?? []}
+            data={allRegion?.results ? allRegion?.results.map(el => ({ name: el?.name, value: el?.id })) : []}
             handleAddParentData={() => {
               handleSetTab("containerRegion");
             }}
-
             parentSelected={container_regions?.length !== 0}
-
             activeTab={"containerRegion"}
           />
           <CollapseList
@@ -319,7 +345,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             handleReset={handleReset}
             title={"Container Site"}
             handleSetTab={handleSetTab}
-            data={containerSiteOptions}
+            data={allSite?.results ? allSite?.results.map(el => ({ name: el?.name, value: el?.id })) : []}
             handleAddParentData={() => {
               handleSetTab("containerSite");
             }}
@@ -336,18 +362,18 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
         >
           <CollapseList
             selectedData={regular_bin_vehicles}
-            handleAddData={(el) => handleAddVechile(el, "truck")}
-            handleRemoveData={(el) => handleRemoveVechile(el, "truck")}
+            handleAddData={(el) => handleAddVechile(el, "regular")}
+            handleRemoveData={(el) => handleRemoveVechile(el, "regular")}
             enableTab={enableTab}
             handleReset={handleReset}
             title={"Vehicle List"}
             handleSetTab={handleSetTab}
             data={vehicleListing?.map((el) => el?.id)}
             handleAddParentData={() => {
-              handleSetTab("truck");
+              handleSetTab("regular");
             }}
             parentSelected={regular_bin_vehicles?.length !== 0}
-            activeTab={"truck"}
+            activeTab={"regular"}
           />
         </OuterCollapseList>
         <OuterCollapseList
@@ -358,19 +384,19 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           handleSetTab={handleSetTab}
         >
           <CollapseList
-            selectedData={regular_bin_vehicles}
-            handleAddData={(el) => handleAddVechile(el, "truck")}
-            handleRemoveData={(el) => handleRemoveVechile(el, "truck")}
+            selectedData={larger_container_vehicles}
+            handleAddData={(el) => handleAddVechile(el, "large")}
+            handleRemoveData={(el) => handleRemoveVechile(el, "large")}
             enableTab={enableTab}
             handleReset={handleReset}
             title={"Vehicle List"}
             handleSetTab={handleSetTab}
             data={vehicleListing?.map((el) => el?.id)}
             handleAddParentData={() => {
-              handleSetTab("truck");
+              handleSetTab("large");
             }}
-            parentSelected={regular_bin_vehicles?.length !== 0}
-            activeTab={"truck"}
+            parentSelected={larger_container_vehicles?.length !== 0}
+            activeTab={"large"}
           />
         </OuterCollapseList>
       </Box>

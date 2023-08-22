@@ -1,7 +1,6 @@
 import {
   Box,
   FormControlLabel,
-  IconButton,
   List,
   ListItem,
   ListItemIcon,
@@ -24,21 +23,16 @@ import moment from "moment";
 import { useDispatch, useSelector } from "react-redux";
 
 import { getWorkplanType } from "@/Helper";
-import { Check, Favorite, FavoriteBorder, MoreVert } from "@mui/icons-material";
+import { Check, Favorite, FavoriteBorder } from "@mui/icons-material";
 import { useState } from "react";
-import del from "@/assets/images/del.svg";
-import exec from "@/assets/images/exec.svg";
-import view from "@/assets/images/view.svg";
 import {
-  executeWorkplanSave,
   onSelectCurrentWorkplan,
   setWorkplanAllFilter,
-  workplanDashboardDelete,
 } from "@/Redux/Action/workplanAction";
 import FilterAlt from "@mui/icons-material/FilterAlt";
 import { translate } from "@/helpers/common";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
-import CustomDialog from "@/Components/CustomDialog";
+import { Status } from "./Status";
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
@@ -108,6 +102,7 @@ function WorkplanList({ handleChange }) {
     totalPage,
     page,
     selectedWorkplan,
+    ruleList,
   } = useSelector((state) => state.workplanReducer);
   console.log("searchWorkplanList", workplanList);
   const dispatch = useDispatch();
@@ -208,7 +203,20 @@ function WorkplanList({ handleChange }) {
             (workplan?.cities ? workplan?.cities.map((el) => el?.name) : []) ??
             [],
 
-          thresholdList: workplan?.thresholds ?? [],
+          thresholdList: workplan?.thresholds?.map((el) => ({
+            name: el?.name,
+            threshold_type: el?.threshold_type,
+            thresholdValue: el?.threshold_value,
+            thresholdUnit: el?.threshold_unit,
+            active: el?.active,
+            work_plan: el?.work_plan,
+            created_by: el?.created_by,
+            since_last_pickup_repeat_type: el?.since_last_pickup_repeat_type,
+            since_last_pickup_repeat: el?.since_last_pickup_repeat,
+            rules: ruleList?.filter((each) =>
+              el?.waste_categories?.includes(each?.id)
+            ),
+          })),
           selectedZone: (workplan?.zones ? workplan?.zones : []) ?? [],
           selectedSite: (workplan?.sites ? workplan?.sites : []) ?? [],
           selectedRegion: (workplan?.regions ? workplan?.regions : []) ?? [],
@@ -374,7 +382,7 @@ function WorkplanList({ handleChange }) {
                   role="checkbox"
                   tabIndex={-1}
                   key={workplan?.id}
-                  onClick={()=>{
+                  onClick={() => {
                     handleViewSelectWorkplan(workplan, false);
                   }}
                 >
@@ -448,7 +456,9 @@ function WorkplanList({ handleChange }) {
                           <StyledTypo2>
                             {" "}
                             {workplan?.cities
-                              ? workplan?.cities.map((el) => el?.name).join(", ")
+                              ? workplan?.cities
+                                  .map((el) => el?.name)
+                                  .join(", ")
                               : "-"}
                           </StyledTypo2>
                         </TableCell>
@@ -464,7 +474,11 @@ function WorkplanList({ handleChange }) {
                         </TableCell>
                       ) : head?.id === "status" ? (
                         <TableCell>
-                          <Status workplan={workplan} dispatch={dispatch} />
+                          <Status
+                            workplan={workplan}
+                            dispatch={dispatch}
+                            handleViewSelectWorkplan={handleViewSelectWorkplan}
+                          />
                         </TableCell>
                       ) : (
                         ""
@@ -620,275 +634,5 @@ function WorkplanList({ handleChange }) {
     </Box>
   );
 }
-
-export const Status = ({ workplan, dispatch }) => {
-  const [pieGrEl, setAnchorpieGrEl] = useState(null);
-
-  const pieOpen = Boolean(pieGrEl);
-
-  const handlePieClose = () => {
-    setAnchorpieGrEl(null);
-  };
-
-  const [openExecute, setOpenExecute] = useState(false);
-
-  const handleClickOpenExecute = (workplan) => {
-    setOpenExecute(workplan);
-  };
-
-  const handleCloseExecuteModal = (value) => {
-    setOpenExecute(false);
-  };
-
-  const handleConfirmExecute = () => {
-    dispatch(executeWorkplanSave(workplan?.id));
-
-    handleCloseExecuteModal();
-  };
-
-  const [openDelete, setOpenDelete] = useState(false);
-
-  const handleClickOpenDelete = (workplan) => {
-    setOpenDelete(workplan);
-  };
-
-  const handleCloseDeleteModal = (value) => {
-    setOpenDelete(false);
-  };
-
-  const handleConfirmDelete = () => {
-    dispatch(workplanDashboardDelete(workplan?.id));
-    handleCloseExecuteModal();
-  };
-
-  const handleViewSelectWorkplan = (workplan, preview) => {
-    console.log("preview", preview, workplan);
-    dispatch(onSelectCurrentWorkplan(workplan, preview));
-    if (preview) {
-      dispatch(
-        setWorkplanAllFilter({
-          previewMode: preview,
-          workplanName: workplan?.name,
-          selectedCity:
-            (workplan?.cities ? workplan?.cities.map((el) => el?.name) : []) ??
-            [],
-
-          thresholdList: workplan?.thresholds ?? [],
-          selectedZone: (workplan?.zones ? workplan?.zones : []) ?? [],
-          selectedSite: (workplan?.sites ? workplan?.sites : []) ?? [],
-          selectedRegion: (workplan?.regions ? workplan?.regions : []) ?? [],
-          containerGroup:
-            (workplan?.container_group_id
-              ? workplan?.container_group_id
-              : []) ?? [],
-          // selectedLocation:
-          //   (workplan?.location
-          //     ? workplan?.location.map((el) => el?.name)
-          //     : []) ?? [],
-          target: {
-            collectedContainerNumber: [
-              0,
-              workplan?.collection_container_number ?? 80,
-            ],
-            workingHours: [0, workplan?.working_hour ?? 18],
-          },
-          totalContainers: workplan?.total_containers
-            ? workplan?.total_containers
-            : 0,
-          lastExecutionDate: workplan?.last_schedule_date
-            ? workplan?.last_schedule_date
-            : null,
-          selectedContainers:
-            (workplan?.container_id ? workplan?.container_id : []) ?? [],
-          selectedVehicle:
-            (workplan?.selectedVehicle ? workplan?.selectedVehicle : []) ?? [],
-          start_date:
-            (workplan?.start_date
-              ? workplan?.start_date.split("T")[0]
-              : moment().format("YYYY-MM-DD")) ?? moment().format("YYYY-MM-DD"),
-          start_time: {
-            hours:
-              (workplan.start_time
-                ? workplan.start_time?.split("T")[1]?.split(":")[0]
-                : "12") ?? "12",
-            minutes:
-              (workplan.start_time
-                ? workplan.start_time?.split("T")[1]?.split(":")[1]
-                : "00") ?? "00",
-            type: workplan.start_time_type ?? "am",
-          },
-          repeat: workplan?.repeat ? workplan?.repeat[0] : "DAY" ?? "DAY",
-          period: workplan?.period ?? 3,
-
-          type: workplan?.type ?? "container",
-          day_week_month: workplan?.week_days,
-
-          activeDriver: workplan?.driver ?? null,
-          vehicles:
-            (workplan &&
-              workplan?.assigned_vehicles &&
-              workplan?.assigned_vehicles.map((el) => el?.vehicle_name)) ??
-            null,
-          driversData: workplan?.drivers,
-          selectedDriver: workplan?.assigned_drivers
-            ? workplan?.assigned_drivers?.map((el) => el?.id)
-            : [],
-          selectedVechile: workplan?.assigned_vehicles
-            ? workplan?.assigned_vehicles?.map((el) => el?.id)
-            : [],
-        })
-      );
-    }
-
-    handlePieClose();
-  };
-
-  return (
-    <>
-      <Box display={"inline-flex"} gap="5px">
-        <CustomDialog
-          onClose={handleCloseExecuteModal}
-          open={openExecute}
-          onConfirm={handleConfirmExecute}
-          title={"Are you sure you want to execute the workplan?"}
-        />
-        {console.log("openDelete", openDelete)}
-        <CustomDialog
-          onClose={handleCloseDeleteModal}
-          open={openDelete}
-          onConfirm={handleConfirmDelete}
-          title={"Are you sure you want to delete the workplan?"}
-        />
-        <Box
-          p={"10px"}
-          borderRadius={"20px"}
-          sx={{
-            border: (theme) => `1px solid ${theme.palette.success.main}`,
-            borderRadius: "6px",
-            color: "success.main",
-            textAlign: "center",
-          }}
-          width={"95px"}
-        >
-          {workplan?.status ?? "INACTIVE"}
-        </Box>
-        <IconButton onClick={(event) => setAnchorpieGrEl(event.currentTarget)}>
-          <MoreVert size="small" />
-        </IconButton>
-      </Box>
-
-      <Popover
-        open={pieOpen}
-        anchorEl={pieGrEl}
-        onClose={handlePieClose}
-        anchorOrigin={{
-          vertical: "bottom",
-          horizontal: "left",
-        }}
-        disableScrollLock={true}
-        PaperProps={{
-          style: {
-            boxShadow: "0px 3px 6px 0px #00000029",
-            borderRadius: "5px",
-            width: "130px",
-          },
-        }}
-      >
-        <Box display={"flex"} flexDirection={"column"}>
-          <Box
-            display={"flex"}
-            flexDirection={"column"}
-            gap={"10px"}
-            alignItems={"center"}
-            p={"5px 10px"}
-          >
-            <Box
-              sx={{ cursor: "pointer" }}
-              onClick={() => {
-                handleViewSelectWorkplan(workplan, false);
-                handlePieClose();
-              }}
-              display="flex"
-              width={"100%"}
-              gap={"5px"}
-              cursor="pointer"
-              alignItems={"center"}
-            >
-              <img
-                style={{ width: "18px", height: "12px" }}
-                src={view}
-                alt="view"
-              />
-              <Typography style={{ color: "#707070" }} fontSize="12px">
-                View
-              </Typography>
-            </Box>
-            <Box
-              sx={{ cursor: "pointer" }}
-              onClick={() => {
-                handleViewSelectWorkplan(workplan, true);
-              }}
-              display="flex"
-              width={"100%"}
-              gap={"5px"}
-              cursor="pointer"
-              alignItems={"center"}
-            >
-              <img
-                style={{ width: "18px", height: "12px" }}
-                src={view}
-                alt="view"
-              />
-              <Typography style={{ color: "#707070" }} fontSize="12px">
-                Edit
-              </Typography>
-            </Box>
-            <Box
-              sx={{ cursor: "pointer" }}
-              onClick={() => {
-                handleClickOpenExecute(workplan);
-              }}
-              display="flex"
-              width={"100%"}
-              gap={"5px"}
-              cursor="pointer"
-              alignItems={"center"}
-            >
-              <img
-                style={{ width: "18px", height: "12px" }}
-                src={exec}
-                alt="view"
-              />
-              <Typography style={{ color: "#707070" }} fontSize="12px">
-                Execute
-              </Typography>
-            </Box>
-            <Box
-              sx={{ cursor: "pointer" }}
-              onClick={() => {
-                console.log("12134");
-                handleClickOpenDelete(workplan);
-              }}
-              display="flex"
-              width={"100%"}
-              gap={"5px"}
-              cursor="pointer"
-              alignItems={"center"}
-            >
-              <img
-                style={{ width: "18px", height: "12px" }}
-                src={del}
-                alt="view"
-              />
-              <Typography style={{ color: "#707070" }} fontSize="12px">
-                Delete
-              </Typography>
-            </Box>
-          </Box>
-        </Box>
-      </Popover>
-    </>
-  );
-};
 
 export default WorkplanList;
