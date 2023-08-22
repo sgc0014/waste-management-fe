@@ -246,12 +246,12 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         .map((elem) => elem?.container_id)
         .reduce((f, s) => `${f}','${s}`);
 
-      const [containerSensorResponse] = await Promise.all([
-        axios.post(`/api/container/latest_container_details`, {
-          imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-        }),
-      ]);
-      containerSensorData = containerSensorResponse?.data ?? [];
+      // const [containerSensorResponse] = await Promise.all([
+      //   axios.post(`/api/container/latest_container_details`, {
+      //     imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+      //   }),
+      // ]);
+      // containerSensorData = containerSensorResponse?.data ?? [];
     }
 
     let city_list = [],
@@ -1805,12 +1805,12 @@ export const fetchWorkplanActualRoute = () => async (dispatch, getState) => {
           .map((elem) => elem?.CONTAINER_ID)
           .reduce((f, s) => `${f}','${s}`);
 
-        const [containerSensorResponse] = await Promise.all([
-          axios.post(`/api/container/latest_container_details`, {
-            imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-          }),
-        ]);
-        containerSensorData = containerSensorResponse?.data ?? [];
+        // const [containerSensorResponse] = await Promise.all([
+        //   axios.post(`/api/container/latest_container_details`, {
+        //     imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+        //   }),
+        // ]);
+        // containerSensorData = containerSensorResponse?.data ?? [];
       } catch {
         dispatch(fetchWorkplanActualRouteSuccess(containerData));
       }
