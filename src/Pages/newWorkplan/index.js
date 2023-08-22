@@ -42,6 +42,7 @@ import { TabContext } from "../../Containers/NewWorkplanLayout";
 import { useContext } from "react";
 import { setPreviewEditStatus } from "@/Redux/Action/newWorkplanAction";
 import {
+  resetWorkplan,
   saveWorkplanSave,
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
@@ -253,6 +254,7 @@ function Dashboard() {
             previewMode: false,
           })
         );
+
         handleClose();
         toast.success(
           editWorkplan
@@ -261,6 +263,7 @@ function Dashboard() {
         );
       })
     );
+    
   };
 
   const { stateActiveTasks } = target;
@@ -269,25 +272,6 @@ function Dashboard() {
     "mill",
     Object.entries(target)?.filter((el) => stateActiveTasks?.includes(el[0]))
   );
-
-  const rulesTag = (index) => {
-    switch (index) {
-      case 0:
-        return "containers";
-      case 1:
-        return "container_groups";
-      case 2:
-        return "container_sites";
-      case 3:
-        return "container_regions";
-      case 4:
-        return "larger_container_vehicles";
-      case 5:
-        return "regular_bin_vehicles";
-      default:
-        return "container";
-    }
-  };
 
   return (
     <div>
@@ -741,9 +725,9 @@ function Dashboard() {
                                             <li>
                                               {threshold?.rules[
                                                 index
-                                              ]?.container_groups?.map((el) => (
-                                                 `${el?.name}, `
-                                              ))}
+                                              ]?.container_groups?.map(
+                                                (el) => `${el?.name}, `
+                                              )}
                                             </li>
                                           )}{" "}
                                         {threshold?.rules[index]
@@ -753,9 +737,9 @@ function Dashboard() {
                                             <li>
                                               {threshold?.rules[
                                                 index
-                                              ]?.container_sites?.map((el) => (
-                                              `${el?.name}, `
-                                              ))}
+                                              ]?.container_sites?.map(
+                                                (el) => `${el?.name}, `
+                                              )}
                                             </li>
                                           )}{" "}
                                         {threshold?.rules[index]
@@ -767,9 +751,7 @@ function Dashboard() {
                                               {threshold?.rules[
                                                 index
                                               ]?.regular_bin_vehicles?.map(
-                                                (el) => (
-                                                `${el?.name}, `
-                                                )
+                                                (el) => `${el?.name}, `
                                               )}
                                             </li>
                                           )}{" "}
@@ -782,9 +764,7 @@ function Dashboard() {
                                               {threshold?.rules[
                                                 index
                                               ]?.larger_container_vehicles?.map(
-                                                (el) => (
-                                                  `${el?.name}, `
-                                                )
+                                                (el) => `${el?.name}, `
                                               )}
                                             </li>
                                           )}{" "}

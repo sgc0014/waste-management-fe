@@ -141,22 +141,22 @@ const ThresholdAdd = ({
   const getColor = threshold_type.includes("FULL")
     ? "#FC025F"
     : threshold_type.includes("EMPTY")
-    ? "#FFBC51"
-    : threshold_type.includes("MUST")
-    ? "#806CF8"
-    : threshold_type.includes("OFFLINE")
-    ? "#7E8299"
-    : "#4784CC";
+      ? "#FFBC51"
+      : threshold_type.includes("MUST")
+        ? "#806CF8"
+        : threshold_type.includes("OFFLINE")
+          ? "#7E8299"
+          : "#4784CC";
 
   const getIcon = threshold_type.includes("FULL")
     ? fullSvg
     : threshold_type.includes("EMPTY")
-    ? emptySvg
-    : threshold_type.includes("MUST")
-    ? mustSvg
-    : threshold_type.includes("OFFLINE")
-    ? offlineSvg
-    : sinceLastPickupSvg;
+      ? emptySvg
+      : threshold_type.includes("MUST")
+        ? mustSvg
+        : threshold_type.includes("OFFLINE")
+          ? offlineSvg
+          : sinceLastPickupSvg;
 
   const [thresholdName, setThresholdName] = useState(null);
 
@@ -183,67 +183,30 @@ const ThresholdAdd = ({
 
   const handleSaveThreshold = () => {
     if (selectedRuleList && selectedRuleList.length > 0) {
-      const maxContainer = ruleList
-        ?.filter((el) => selectedRuleList?.includes(el?.id))
-        .reduce((acc, cur) => {
-          acc += cur?.containers && cur?.containers?.length;
-          return acc;
-        }, 0);
 
-      if (thresholdName) {
+      if (thAction === "edit") {
         dispatch(
           setWorkplanAllFilter({
-            threshold: {
-              ...threshold,
-
-              [name]: thresholdName,
-            },
+            thresholdList: [
+              ...thresholdList?.filter((el) => el?.id !== threshold?.id),
+              threshold,
+            ],
           })
         );
-      }
-      if (thAction !== "edit") {
+        setMode("list");
+      } else {
+        console.log("thlist");
         dispatch(
           setWorkplanAllFilter({
-            threshold: {
-              ...threshold,
-              id: new Date().getTime().toString(),
-              [name]: thresholdName,
-            },
+            thresholdList: [...thresholdList, threshold],
           })
         );
+        setMode("list");
       }
-
-      dispatch(
-        setWorkplanAllFilter({
-          target: {
-            ...target,
-            collectedContainerNumber: [0, maxContainer ?? 100],
-          },
-        })
-      );
     }
 
     console.log("thAction", thAction);
 
-    if (thAction === "edit") {
-      dispatch(
-        setWorkplanAllFilter({
-          thresholdList: [
-            ...thresholdList?.filter((el) => el?.id !== threshold?.id),
-            threshold,
-          ],
-        })
-      );
-      setMode("list");
-    } else {
-      console.log("thlist");
-      dispatch(
-        setWorkplanAllFilter({
-          thresholdList: [...thresholdList, threshold],
-        })
-      );
-      setMode("list");
-    }
 
     setThresholdName(null);
 
@@ -533,8 +496,8 @@ const ThresholdAdd = ({
                   {since_last_pickup_repeat_type === "daily"
                     ? translate("Days")
                     : since_last_pickup_repeat_type === "weekly"
-                    ? translate("Weeks")
-                    : translate("Months")}
+                      ? translate("Weeks")
+                      : translate("Months")}
                 </Typography4>
               </Box>
             </Box>
@@ -608,7 +571,7 @@ const ThresholdAdd = ({
                 key={rule?.id}
                 rule={rule}
                 setMode={setMode}
-                handleSelectThreshold={() => {}}
+                handleSelectThreshold={() => { }}
                 selectedRuleList={selectedRuleList}
                 handleAddRule={handleAddRule}
                 handleRemoveRule={handleRemoveRule}
@@ -825,8 +788,8 @@ export const TypeButton = ({
         borderRadius: first
           ? "12px 0px 0px 12px"
           : last
-          ? "0px 12px 12px 0px"
-          : undefined,
+            ? "0px 12px 12px 0px"
+            : undefined,
         cursor: "pointer",
       }}
       bgcolor={active ? getColor : undefined}

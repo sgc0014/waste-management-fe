@@ -50,7 +50,7 @@ const ThresholdList = ({
   setThAction,
 }) => {
   const dispatch = useDispatch();
-  const { previewMode, thresholdList, selectedThresholdList, containerGroupOptions } = useSelector(
+  const { previewMode, thresholdList, selectedThresholdList, containerGroupOptions, target } = useSelector(
     (state) => state.workplanReducer
   );
 
@@ -61,7 +61,7 @@ const ThresholdList = ({
       setWorkplanAllFilter({
         threshold: threshold,
 
-        selectedRuleList: threshold?.rules,
+        selectedRuleList: threshold?.rules.map(el => el?.id ? el?.id : el),
       })
     );
     if (type) {
@@ -125,13 +125,21 @@ const ThresholdList = ({
         .then(res => {
 
           dispatch(setWorkplanAllFilter({
-            containersCount: res?.data?.container_count + container_ids.length
+            containersCount: res?.data?.container_count + container_ids.length,
+            target: {
+              ...target,
+              collectedContainerNumber: [0, res?.data?.container_count + container_ids.length ?? 100],
+            },
           }))
 
         })
         .catch(err => {
           dispatch(setWorkplanAllFilter({
-            containersCount: 100
+            containersCount: 100,
+            target: {
+              ...target,
+              collectedContainerNumber: [0, 100],
+            },
           }))
 
         })
@@ -161,10 +169,12 @@ const ThresholdList = ({
                 threshold: {
                   name: `Collection Reason ${thresholdList?.length + 1}`, // required
                   threshold_type: "FULL", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
-                  thresholdValue: [50, 100],
+                  thresholdValue: [0, 100],
                   since_last_pickup_repeat_type: "WEEK", // "WEEK"/"MONTH"
                   since_last_pickup_repeat: 1,
-                  rules: [1, 2],
+                  rules: [],
+                  id: new Date().getTime().toString(),
+
                 },
               })
             );
