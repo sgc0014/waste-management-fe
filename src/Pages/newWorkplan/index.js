@@ -270,18 +270,24 @@ function Dashboard() {
     Object.entries(target)?.filter((el) => stateActiveTasks?.includes(el[0]))
   );
 
-  // const rulesTag = (index)=>{
-  //   switch(index){
-  //     case 0:
-  //       return 'containers'
-  //     case 1:
-  //       return 'container_groups'
-  //     case 2:
-  //       return
-  //     default:
-  //       return 'container'
-  //   }
-  // }
+  const rulesTag = (index) => {
+    switch (index) {
+      case 0:
+        return "containers";
+      case 1:
+        return "container_groups";
+      case 2:
+        return "container_sites";
+      case 3:
+        return "container_regions";
+      case 4:
+        return "larger_container_vehicles";
+      case 5:
+        return "regular_bin_vehicles";
+      default:
+        return "container";
+    }
+  };
 
   return (
     <div>
@@ -682,7 +688,7 @@ function Dashboard() {
                                     textAlign: "left",
                                   }}
                                 >
-                                  <Typography
+                                  {/* <Typography
                                     sx={{
                                       fontSize: "15px",
                                       marginBottom: "7px",
@@ -696,27 +702,95 @@ function Dashboard() {
                                         textAlign: "left",
                                       }}
                                     />{" "}
-                                    {/* {threshold?.rules?.map((el, index) => {
-                                      return (
-                                        <li>
-                                          {el?.containers &&
-                                            el?.containers?.length > 0 &&
-                                            el?.containers?.map(
-                                              (el) => el?.name
-                                            )}{" "}
-                                        </li>
-                                      );
-                                    })} */}
                                     {threshold?.rules[0]?.name}
-                                  </Typography>
-                                  <li>
-                                    {threshold?.rules[0]?.containers &&
-                                      threshold?.rules[0]?.containers?.length >
-                                        0 &&
-                                      threshold?.rules[0]?.containers?.map(
-                                        (el) => `${el?.name}, `
-                                      )}{" "}
-                                  </li>
+                                  </Typography> */}
+                                  {threshold?.rules?.map((el, index) => {
+                                    return (
+                                      <>
+                                        <Typography
+                                          sx={{
+                                            fontSize: "15px",
+                                            marginBottom: "7px",
+                                          }}
+                                        >
+                                          <img
+                                            src={arrowBigSvg}
+                                            alt="clock"
+                                            style={{
+                                              marginRight: "7px",
+                                              textAlign: "left",
+                                            }}
+                                          />{" "}
+                                          {threshold?.rules[index]?.name}
+                                        </Typography>
+                                        {threshold?.rules[index]?.containers &&
+                                          threshold?.rules[index]?.containers
+                                            ?.length > 0 && (
+                                            <li>
+                                              {threshold?.rules[
+                                                index
+                                              ]?.containers?.map(
+                                                (el) => `${el?.name}, `
+                                              )}
+                                            </li>
+                                          )}{" "}
+                                        {threshold?.rules[index]
+                                          ?.container_groups &&
+                                          threshold?.rules[index]
+                                            ?.container_groups?.length > 0 && (
+                                            <li>
+                                              {threshold?.rules[
+                                                index
+                                              ]?.container_groups?.map((el) => (
+                                                 `${el?.name}, `
+                                              ))}
+                                            </li>
+                                          )}{" "}
+                                        {threshold?.rules[index]
+                                          ?.container_sites &&
+                                          threshold?.rules[index]
+                                            ?.container_sites?.length > 0 && (
+                                            <li>
+                                              {threshold?.rules[
+                                                index
+                                              ]?.container_sites?.map((el) => (
+                                              `${el?.name}, `
+                                              ))}
+                                            </li>
+                                          )}{" "}
+                                        {threshold?.rules[index]
+                                          ?.regular_bin_vehicles &&
+                                          threshold?.rules[index]
+                                            ?.regular_bin_vehicles?.length >
+                                            0 && (
+                                            <li>
+                                              {threshold?.rules[
+                                                index
+                                              ]?.regular_bin_vehicles?.map(
+                                                (el) => (
+                                                `${el?.name}, `
+                                                )
+                                              )}
+                                            </li>
+                                          )}{" "}
+                                        {threshold?.rules[index]
+                                          ?.larger_container_vehicles &&
+                                          threshold?.rules[index]
+                                            ?.larger_container_vehicles
+                                            ?.length > 0 && (
+                                            <li>
+                                              {threshold?.rules[
+                                                index
+                                              ]?.larger_container_vehicles?.map(
+                                                (el) => (
+                                                  `${el?.name}, `
+                                                )
+                                              )}
+                                            </li>
+                                          )}{" "}
+                                      </>
+                                    );
+                                  })}
                                 </Box>
                               ))}
                           </Box>
