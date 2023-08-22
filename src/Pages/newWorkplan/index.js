@@ -661,70 +661,65 @@ function Dashboard() {
                             {translate("Collection Reason")}
                           </Typography>
                           <Box>
-                            {selectedThresholdList ||
-                              (thresholdList &&
-                                thresholdList
-                                  ?.filter((el) =>
-                                    selectedThresholdList?.includes(el?.id)
-                                  )
-                                  ?.map((threshold) => (
-                                    <Box
-                                      sx={{
-                                        margin: "1.3rem !important",
+                            {thresholdList &&
+                              thresholdList?.map((threshold) => (
+                                <Box
+                                  sx={{
+                                    margin: "1.3rem !important",
+                                    textAlign: "left",
+                                  }}
+                                >
+                                  <Typography
+                                    sx={{
+                                      fontSize: "15px",
+                                      marginBottom: "7px",
+                                    }}
+                                  >
+                                    <img
+                                      src={arrowBigSvg}
+                                      alt="clock"
+                                      style={{
+                                        marginRight: "7px",
                                         textAlign: "left",
                                       }}
-                                    >
-                                      <Typography
-                                        sx={{
-                                          fontSize: "15px",
-                                          marginBottom: "7px",
-                                        }}
-                                      >
-                                        <img
-                                          src={arrowBigSvg}
-                                          alt="clock"
-                                          style={{
-                                            marginRight: "7px",
-                                            textAlign: "left",
-                                          }}
-                                        />{" "}
-                                        {threshold?.name}
-                                      </Typography>
+                                    />{" "}
+                                    {threshold?.name}
+                                  </Typography>
 
-                                      <Typography
-                                        sx={{
-                                          fontSize: "14px",
-                                          color: "lightgray",
-                                          marignLeft: "14px",
-                                          textAlign: "left",
-                                        }}
-                                      >
-                                        <li>
-                                          {threshold?.threshold_type}{" "}
-                                          {translate("Container")}
-                                          {`${threshold?.thresholdValue}`}
-                                        </li>
+                                  <Typography
+                                    sx={{
+                                      fontSize: "14px",
+                                      color: "lightgray",
+                                      marignLeft: "14px",
+                                      textAlign: "left",
+                                    }}
+                                  >
+                                    <li>
+                                      {threshold?.threshold_type}{" "}
+                                      {translate("Container")}
+                                      {`${threshold?.threshold_Value}`}
+                                    </li>
 
-                                        {threshold?.rules?.map((rule) => (
-                                          <li
-                                            style={{
-                                              display: "flex",
-                                              flexWrap: "wrap",
-                                              listStyle: "disc",
-                                            }}
-                                          >{`${rule?.name} : ${rule?.containers
-                                            ?.slice(0, 2)
-                                            .join(
-                                              ","
-                                            )}, ${rule?.fleet_vehicles?.join(
-                                            ","
-                                          )},${rule?.containers_groups?.join(
-                                            ","
-                                          )}, `}</li>
-                                        ))}
-                                      </Typography>
-                                    </Box>
-                                  )))}
+                                    {threshold?.rules?.map((rule) => (
+                                      <li
+                                        style={{
+                                          display: "flex",
+                                          flexWrap: "wrap",
+                                          listStyle: "disc",
+                                        }}
+                                      >{`${rule?.name} : ${rule?.containers
+                                        ?.slice(0, 2)
+                                        .join(
+                                          ","
+                                        )}, ${rule?.fleet_vehicles?.join(
+                                        ","
+                                      )},${rule?.containers_groups?.join(
+                                        ","
+                                      )}, `}</li>
+                                    ))}
+                                  </Typography>
+                                </Box>
+                              ))}
                           </Box>
                         </Grid>
                         <Grid item margin={"1rem"} xs={5}>
