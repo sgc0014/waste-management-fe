@@ -21,15 +21,28 @@ export const getAllContainers = async (
   if (locationIds) url += `&location=${locationIds}`;
 
   if (siteIds && siteIds?.length > 0) url += `&site=${siteIds}`;
-  if(city && city?.length > 0) url += `&city_id=${city}`;
-  if (zone && zone?.length>0) url += `&zone_id=${zone}`;
-  if(region && region?.length > 0) url +=`&region_id=${region}`;
+  if (city && city?.length > 0) url += `&city_id=${city}`;
+  if (zone && zone?.length > 0) url += `&zone_id=${zone}`;
+  if (region && region?.length > 0) url += `&region_id=${region}`;
 
   if (selectedContainerType) url += `&container_type_id=${selectedContainerType}`;
   if (createdBy) url += `&created_by=${createdBy}`;
   if (search) url += `&search=${search}`;
   const response = await axios.get(
     page && pageSize ? url : `container/allContainers/`
+  );
+  return response;
+};
+export const getAllContainersCount = async (
+  { site, region, group }
+) => {
+  let url = `/container/total_container_count/?`;
+
+  if (site && site?.length > 0) url += `&site=${site}`;
+  if (region && region?.length > 0) url += `&region=${region}`;
+  if (group) url += `&container_group=${group}`;
+  const response = await axios.get(
+    url
   );
   return response;
 };

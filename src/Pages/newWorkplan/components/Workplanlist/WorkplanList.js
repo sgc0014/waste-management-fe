@@ -206,7 +206,7 @@ function WorkplanList({ handleChange }) {
           thresholdList: workplan?.thresholds?.map((el) => ({
             name: el?.name,
             threshold_type: el?.threshold_type,
-            thresholdValue: el?.threshold_value,
+            thresholdValue: [0, el?.threshold_value],
             thresholdUnit: el?.threshold_unit,
             active: el?.active,
             work_plan: el?.work_plan,
