@@ -326,7 +326,7 @@ function DestinationFilter({
             <Grid item xs={3}>
               <ZoneSection
                 selectedZone={selectedZone}
-                zones={zones}
+                zones={allZone?.results?.map((el) => el?.name)}
                 searchZone={searchZone}
                 setSelectedZone={setSelectedZone}
                 handleSelectAll={handleSelectAll}
@@ -336,7 +336,7 @@ function DestinationFilter({
             <Grid item xs={3}>
               <CitySection
                 selectedCity={selectedCity}
-                destinations={destinations}
+                destinations={allCity?.results?.map((el) => el?.name)}
                 searchCity={searchCity}
                 setSearchCity={setSearchCity}
                 handleSelectAll={handleSelectAll}
@@ -355,7 +355,7 @@ function DestinationFilter({
             >
               <CitySection
                 selectedCity={selectedCity}
-                destinations={destinations}
+                destinations={allCity?.results?.map((el) => el?.name)}
                 searchCity={searchCity}
                 setSearchCity={setSearchCity}
                 handleSelectAll={handleSelectAll}
@@ -372,7 +372,7 @@ function DestinationFilter({
             >
               <ZoneSection
                 selectedZone={selectedZone}
-                zones={zones}
+                zones={allZone?.results?.map((el) => el?.name)}
                 searchZone={searchZone}
                 setSelectedZone={setSelectedZone}
                 handleSelectAll={handleSelectAll}
