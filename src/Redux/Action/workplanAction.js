@@ -1013,7 +1013,14 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           cities: finalCityIds,
           sites: finalSiteIds,
           regions: finalRegionIds,
-          thresholds: workplanState?.thresholdList,
+          thresholds: workplanState?.thresholdList?.map((el) => ({
+            id: el?.id && typeof el?.id === 'number'  ? el?.id : undefined,
+            name: el?.name,
+            threshold_type: el?.threshold_type,
+            waste_categories: el?.rules?.map((d) => d?.id),
+            threshold_value: el?.thresholdValue[1],
+            threshold_unit: el?.threshold_type === "FULL" ? "%" : null,
+          })),
           //  managed_route:[1],
           assigned_drivers: workplanState?.selectedDriver,
           assigned_vehicles: workplanState?.selectedVechile,
@@ -1039,6 +1046,8 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           working_hour: workplanState?.target?.workingHours[1],
         }
       );
+      dispatch(resetWorkplan());
+
       dispatch(saveWorkplanSuccess(data, true));
       if (cb) {
         cb();
@@ -1088,6 +1097,8 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           working_hour: workplanState?.target?.workingHours[1],
         }
       );
+      dispatch(resetWorkplan());
+
       dispatch(saveWorkplanSuccess(data));
       if (cb) {
         cb();
@@ -1105,16 +1116,12 @@ export const saveWorkplanStart = (value) => {
   };
 };
 
-export const saveWorkplanSuccess =
-  (value, edit = false) =>
-  async (dispatch, getState) => {
-    dispatch(resetWorkplan());
-    return {
-      type: SAVE_WORKPLAN_SUCCESS,
-      payload: { ...value, edit },
-    };
+export const saveWorkplanSuccess = (value, edit = false) => {
+  return {
+    type: SAVE_WORKPLAN_SUCCESS,
+    payload: { ...value, edit },
   };
-
+};
 export const saveWorkplanFail = (value) => {
   return {
     type: SAVE_WORKPLAN_FAIL,
@@ -1337,57 +1344,74 @@ export const onSelectWorkplan =
 export const onSelectCurrentWorkplan =
   (workplan, edit = false) =>
   async (dispatch, getState) => {
-    try {
-      const { data } = await axios3.get(`/workplan/work_plan/${workplan?.id}/`);
-      console.log();
-      if (!edit) {
-        dispatch(
-          setWorkplanAllFilter({
-            selectedWorkplan: {
-              ...workplan,
-              filteredContainerList: data?.actual_containers_list ?? [],
-            },
-            editWorkplan: null,
-          })
-        );
-      } else {
-        dispatch(
-          setWorkplanAllFilter({
-            editWorkplan: {
-              ...workplan,
-              filteredContainerList: data?.actual_containers_list ?? [],
-            },
-            selectedWorkplan: null,
-          })
-        );
-      }
-
-      dispatch(fetchWorkplanDetails());
-      dispatch(fetchWorkplanActualRoute());
-    } catch (error) {
-      console.log(error);
-
-      if (!edit) {
-        dispatch(
-          setWorkplanAllFilter({
-            selectedWorkplan: {
-              ...workplan,
-            },
-          })
-        );
-      } else {
-        dispatch(
-          setWorkplanAllFilter({
-            editWorkplan: {
-              ...workplan,
-            },
-          })
-        );
-      }
-
-      dispatch(fetchWorkplanDetails());
-      dispatch(fetchWorkplanActualRoute());
+    if (!edit) {
+      dispatch(
+        setWorkplanAllFilter({
+          selectedWorkplan: {
+            ...workplan,
+          },
+        })
+      );
+    } else {
+      dispatch(
+        setWorkplanAllFilter({
+          editWorkplan: {
+            ...workplan,
+          },
+        })
+      );
     }
+    // try {
+    //   const { data } = await axios3.get(`/workplan/work_plan/${workplan?.id}/`);
+    //   console.log();
+    //   if (!edit) {
+    //     dispatch(
+    //       setWorkplanAllFilter({
+    //         selectedWorkplan: {
+    //           ...workplan,
+    //           filteredContainerList: data?.actual_containers_list ?? [],
+    //         },
+    //         editWorkplan: null,
+    //       })
+    //     );
+    //   } else {
+    //     dispatch(
+    //       setWorkplanAllFilter({
+    //         editWorkplan: {
+    //           ...workplan,
+    //           filteredContainerList: data?.actual_containers_list ?? [],
+    //         },
+    //         selectedWorkplan: null,
+    //       })
+    //     );
+    //   }
+
+    //   dispatch(fetchWorkplanDetails());
+    //   dispatch(fetchWorkplanActualRoute());
+    // } catch (error) {
+    //   console.log(error);
+
+    //   if (!edit) {
+    //     dispatch(
+    //       setWorkplanAllFilter({
+    //         selectedWorkplan: {
+    //           ...workplan,
+    //         },
+    //       })
+    //     );
+    //   } else {
+    //     dispatch(
+    //       setWorkplanAllFilter({
+    //         editWorkplan: {
+    //           ...workplan,
+    //         },
+    //       })
+    //     );
+    //   }
+
+    //   dispatch(fetchWorkplanDetails());
+    //   dispatch(fetchWorkplanActualRoute());
+    // }
   };
 
 export const selectWorkplan = (id, data) => {
@@ -2138,12 +2162,28 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
       });
       const formattedValue = {
         ...data,
-        containers: !!data?.containers.length ? data?.containers.map(el => ({ name: el?.name, value: el?.id })) : [],
-        container_groups: !!data?.container_groups.length ? data?.container_groups.map(el => ({ name: el?.name, value: el?.id })) : [],
-        container_regions: !!data?.container_regions.length ? data?.container_regions.map(el => ({ name: el?.name, value: el?.id })) : [],
-        container_sites: !!data?.container_sites.length ? data?.container_sites.map(el => ({ name: el?.name, value: el?.id })) : [],
-
-      }
+        containers: !!data?.containers.length
+          ? data?.containers.map((el) => ({ name: el?.name, value: el?.id }))
+          : [],
+        container_groups: !!data?.container_groups.length
+          ? data?.container_groups.map((el) => ({
+              name: el?.name,
+              value: el?.id,
+            }))
+          : [],
+        container_regions: !!data?.container_regions.length
+          ? data?.container_regions.map((el) => ({
+              name: el?.name,
+              value: el?.id,
+            }))
+          : [],
+        container_sites: !!data?.container_sites.length
+          ? data?.container_sites.map((el) => ({
+              name: el?.name,
+              value: el?.id,
+            }))
+          : [],
+      };
       dispatch(saveWorkplanRuleSuccess(formattedValue));
     } else {
       const { data } = await axios3.post(`workplan/waste_category/`, {
@@ -2184,12 +2224,28 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
       });
       const formattedValue = {
         ...data,
-        containers: !!data?.containers.length ? data?.containers.map(el => ({ name: el?.name, value: el?.id })) : [],
-        container_groups: !!data?.container_groups.length ? data?.container_groups.map(el => ({ name: el?.name, value: el?.id })) : [],
-        container_regions: !!data?.container_regions.length ? data?.container_regions.map(el => ({ name: el?.name, value: el?.id })) : [],
-        container_sites: !!data?.container_sites.length ? data?.container_sites.map(el => ({ name: el?.name, value: el?.id })) : [],
-
-      }
+        containers: !!data?.containers.length
+          ? data?.containers.map((el) => ({ name: el?.name, value: el?.id }))
+          : [],
+        container_groups: !!data?.container_groups.length
+          ? data?.container_groups.map((el) => ({
+              name: el?.name,
+              value: el?.id,
+            }))
+          : [],
+        container_regions: !!data?.container_regions.length
+          ? data?.container_regions.map((el) => ({
+              name: el?.name,
+              value: el?.id,
+            }))
+          : [],
+        container_sites: !!data?.container_sites.length
+          ? data?.container_sites.map((el) => ({
+              name: el?.name,
+              value: el?.id,
+            }))
+          : [],
+      };
       dispatch(saveWorkplanRuleSuccess(formattedValue));
     }
 

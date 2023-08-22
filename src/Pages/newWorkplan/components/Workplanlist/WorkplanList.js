@@ -197,6 +197,7 @@ function WorkplanList({ handleChange }) {
     if (preview) {
       dispatch(
         setWorkplanAllFilter({
+          
           previewMode: preview,
           workplanName: workplan?.name,
           selectedCity:
@@ -204,6 +205,7 @@ function WorkplanList({ handleChange }) {
             [],
 
           thresholdList: workplan?.thresholds?.map((el) => ({
+            id: el?.id,
             name: el?.name,
             threshold_type: el?.threshold_type,
             thresholdValue: [0, el?.threshold_value],
@@ -217,6 +219,7 @@ function WorkplanList({ handleChange }) {
               el?.waste_categories?.includes(each?.id)
             ),
           })),
+
           selectedZone: (workplan?.zones ? workplan?.zones : []) ?? [],
           selectedSite: (workplan?.sites ? workplan?.sites : []) ?? [],
           selectedRegion: (workplan?.regions ? workplan?.regions : []) ?? [],

@@ -41,7 +41,7 @@ function Target({ setActiveTab }) {
     collectedContainerPercentage,
     collectedWeight,
     workingHours,
-    stateActiveTasks,
+    stateActiveTasks=[],
   } = target;
 
   console.log("ut", collectedContainerNumber, collectedContainerPercentage);

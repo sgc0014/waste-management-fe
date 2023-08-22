@@ -263,7 +263,6 @@ function Dashboard() {
         );
       })
     );
-    
   };
 
   const { stateActiveTasks } = target;
@@ -320,6 +319,7 @@ function Dashboard() {
                   <IconButton
                     disableRipple
                     onClick={() => {
+                      dispatch(resetWorkplan());
                       dispatch(
                         setWorkplanAllFilter({
                           previewMode: false,
@@ -1203,6 +1203,7 @@ function Dashboard() {
               >
                 <Box
                   onClick={() => {
+                    dispatch(resetWorkplan());
                     dispatch(
                       setWorkplanAllFilter({
                         previewMode: false,
