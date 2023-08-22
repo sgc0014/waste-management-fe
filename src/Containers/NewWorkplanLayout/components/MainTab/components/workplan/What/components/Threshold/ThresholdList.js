@@ -12,7 +12,7 @@ import Fade from "@mui/material/Fade";
 import ResetButton from "../../../../ResetButton";
 import { Add, Remove } from "@mui/icons-material";
 import dotsSvg from "../../../../../../../../../assets/images/dots-vertical.svg";
-import React from "react";
+import React, { useEffect } from "react";
 import refreshSvg from "../../../../../../../../../assets/images/refresh.svg";
 import pencilSvg from "../../../../../../../../../assets/images/pencil-outline.svg";
 import deleteSvg from "../../../../../../../../../assets/images/delete-outline.svg";
@@ -23,6 +23,7 @@ import {
   deleteWorkplanThresholdDelete,
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
+import { getAllContainers, getAllContainersCount } from "@/API/Container/Container";
 const StyledBox = styled((props) => {
   const { ...other } = props;
   return <Box {...other} />;
@@ -49,7 +50,7 @@ const ThresholdList = ({
   setThAction,
 }) => {
   const dispatch = useDispatch();
-  const { previewMode, thresholdList, selectedThresholdList } = useSelector(
+  const { previewMode, thresholdList, selectedThresholdList, containerGroupOptions } = useSelector(
     (state) => state.workplanReducer
   );
 
@@ -94,6 +95,52 @@ const ThresholdList = ({
       })
     );
   };
+
+  useEffect(() => {
+    if (!!thresholdList.length) {
+      let container_ids = []
+      let container_sites_ids = []
+      let container_regions_ids = []
+      let container_groups_ids = []
+      thresholdList.map(threshold => {
+        console.log('threshold', threshold)
+        threshold?.rules.map(rule => {
+
+          container_ids = rule?.containers.map(el => el?.value)
+          container_sites_ids = rule?.container_sites.map(el => el?.value)
+          container_regions_ids = rule?.container_regions.map(el => el?.value)
+          container_groups_ids = rule?.container_groups.map(el => el?.value)
+
+
+        })
+
+      })
+      getAllContainersCount(
+        {
+          site: container_sites_ids.join(','),
+          region: container_regions_ids.join(','),
+          group: container_groups_ids.join(',')
+        }
+      )
+        .then(res => {
+
+          dispatch(setWorkplanAllFilter({
+            containersCount: res?.data?.container_count + container_ids.length
+          }))
+
+        })
+        .catch(err => {
+          dispatch(setWorkplanAllFilter({
+            containersCount: 100
+          }))
+
+        })
+
+
+    }
+
+  }, [thresholdList])
+
   return (
     <Box className={"test"} sx={{ position: "relative" }}>
       <Box mt={"20px"}>
@@ -112,7 +159,7 @@ const ThresholdList = ({
             dispatch(
               setWorkplanAllFilter({
                 threshold: {
-                  name: `Collection Reason ${thresholdList?.length +1}`, // required
+                  name: `Collection Reason ${thresholdList?.length + 1}`, // required
                   threshold_type: "FULL", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
                   thresholdValue: [50, 100],
                   since_last_pickup_repeat_type: "WEEK", // "WEEK"/"MONTH"
@@ -193,10 +240,10 @@ export const SingleThreshold = ({
         p={"16px 0"}
         borderBottom={"1px solid #E2E2E2"}
         key={threshold?.id}
-        // onClick={(e) => {
-        //   e.stopPropagation();
-        //   handleSelectThreshold(threshold);
-        // }}
+      // onClick={(e) => {
+      //   e.stopPropagation();
+      //   handleSelectThreshold(threshold);
+      // }}
       >
         <ClickAwayListener onClickAway={handleClose}>
           <Box display={"flex"} alignItems={"center"} gap={"5px"}>
@@ -213,7 +260,7 @@ export const SingleThreshold = ({
             />
           </Box>
         </ClickAwayListener>
-        <Box display={"flex"} gap={"4px"}>
+        {/* <Box display={"flex"} gap={"4px"}>
           <IconButton
             sx={{
               border: "1px solid #5E5E5E",
@@ -221,7 +268,7 @@ export const SingleThreshold = ({
               height: "32px",
             }}
             onClick={() => {
-              handleAddThresholdToWorkplan(threshold);
+              // handleAddThresholdToWorkplan(threshold);
             }}
             disabled={checkifSelected(threshold)}
           >
@@ -240,7 +287,7 @@ export const SingleThreshold = ({
           >
             <Remove />
           </IconButton>
-        </Box>
+        </Box> */}
       </Box>
       {/* Popper */}
 

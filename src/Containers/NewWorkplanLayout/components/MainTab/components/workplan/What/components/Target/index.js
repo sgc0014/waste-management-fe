@@ -31,7 +31,9 @@ const Typography3 = styled(MuiTypography, {
 function Target({ setActiveTab }) {
   const dispatch = useDispatch();
 
-  const { previewMode, target, selectedRuleList } = useSelector(
+  const { previewMode, target, selectedRuleList,
+    containersCount
+  } = useSelector(
     (state) => state.workplanReducer
   );
   const {
@@ -50,10 +52,7 @@ function Target({ setActiveTab }) {
       range: collectedContainerNumber,
       id: "collectedContainerNumber",
       customMinValue: 0,
-      customMaxValue: selectedRuleList?.reduce((acc, cur) => {
-        acc += cur?.containers && cur?.containers?.length;
-        return acc;
-      }, 0),
+      customMaxValue: containersCount,
     },
     // {
     //   name: "Collected Containers (%)",
@@ -92,6 +91,7 @@ function Target({ setActiveTab }) {
 
   return (
     <Box
+      mt={'6px'}
       pb={"1rem"}
       sx={{
         display: "flex",
@@ -176,16 +176,16 @@ function Target({ setActiveTab }) {
           sx={{ color: "grey", marginRight: "auto" }}
           aria-label="Explore Bahamas Islands"
         >
-         {translate("Reset")} 
+          {translate("Reset")}
         </Button>
         {!previewMode && (
           <ContainedButton
             setActiveTab={() => setActiveTab("whom")}
             showIcon={false}
           >
-          {translate("Assign Workplan")}
+            {translate("Assign Workplan")}
 
-          
+
           </ContainedButton>
         )}
       </Box>
