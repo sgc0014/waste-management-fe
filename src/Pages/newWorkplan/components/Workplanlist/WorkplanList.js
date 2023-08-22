@@ -196,6 +196,87 @@ function WorkplanList({ handleChange }) {
       })
     );
   };
+  const handleViewSelectWorkplan = (workplan, preview) => {
+    console.log("preview", preview, workplan);
+    dispatch(onSelectCurrentWorkplan(workplan, preview));
+    if (preview) {
+      dispatch(
+        setWorkplanAllFilter({
+          previewMode: preview,
+          workplanName: workplan?.name,
+          selectedCity:
+            (workplan?.cities ? workplan?.cities.map((el) => el?.name) : []) ??
+            [],
+
+          thresholdList: workplan?.thresholds ?? [],
+          selectedZone: (workplan?.zones ? workplan?.zones : []) ?? [],
+          selectedSite: (workplan?.sites ? workplan?.sites : []) ?? [],
+          selectedRegion: (workplan?.regions ? workplan?.regions : []) ?? [],
+          containerGroup:
+            (workplan?.container_group_id
+              ? workplan?.container_group_id
+              : []) ?? [],
+          // selectedLocation:
+          //   (workplan?.location
+          //     ? workplan?.location.map((el) => el?.name)
+          //     : []) ?? [],
+          target: {
+            collectedContainerNumber: [
+              0,
+              workplan?.collection_container_number ?? 80,
+            ],
+            workingHours: [0, workplan?.working_hour ?? 18],
+          },
+          totalContainers: workplan?.total_containers
+            ? workplan?.total_containers
+            : 0,
+          lastExecutionDate: workplan?.last_schedule_date
+            ? workplan?.last_schedule_date
+            : null,
+          selectedContainers:
+            (workplan?.container_id ? workplan?.container_id : []) ?? [],
+          selectedVehicle:
+            (workplan?.selectedVehicle ? workplan?.selectedVehicle : []) ?? [],
+          start_date:
+            (workplan?.start_date
+              ? workplan?.start_date.split("T")[0]
+              : moment().format("YYYY-MM-DD")) ?? moment().format("YYYY-MM-DD"),
+          start_time: {
+            hours:
+              (workplan.start_time
+                ? workplan.start_time?.split("T")[1]?.split(":")[0]
+                : "12") ?? "12",
+            minutes:
+              (workplan.start_time
+                ? workplan.start_time?.split("T")[1]?.split(":")[1]
+                : "00") ?? "00",
+            type: workplan.start_time_type ?? "am",
+          },
+          repeat: workplan?.repeat ? workplan?.repeat[0] : "DAY" ?? "DAY",
+          period: workplan?.period ?? 3,
+
+          type: workplan?.type ?? "container",
+          day_week_month: workplan?.week_days,
+
+          activeDriver: workplan?.driver ?? null,
+          vehicles:
+            (workplan &&
+              workplan?.assigned_vehicles &&
+              workplan?.assigned_vehicles.map((el) => el?.vehicle_name)) ??
+            null,
+          driversData: workplan?.drivers,
+          selectedDriver: workplan?.assigned_drivers
+            ? workplan?.assigned_drivers?.map((el) => el?.id)
+            : [],
+          selectedVechile: workplan?.assigned_vehicles
+            ? workplan?.assigned_vehicles?.map((el) => el?.id)
+            : [],
+        })
+      );
+    }
+
+    // handlePieClose();
+  };
   return (
     <Box sx={{ width: "100%", overflow: "hidden" }}>
       <div
@@ -293,6 +374,9 @@ function WorkplanList({ handleChange }) {
                   role="checkbox"
                   tabIndex={-1}
                   key={workplan?.id}
+                  onClick={()=>{
+                    handleViewSelectWorkplan(workplan, false);
+                  }}
                 >
                   {headCells
                     ?.filter((el) => el.visible)
@@ -363,8 +447,8 @@ function WorkplanList({ handleChange }) {
                         <TableCell>
                           <StyledTypo2>
                             {" "}
-                            {workplan?.city
-                              ? workplan?.city.map((el) => el?.name).join(", ")
+                            {workplan?.cities
+                              ? workplan?.cities.map((el) => el?.name).join(", ")
                               : "-"}
                           </StyledTypo2>
                         </TableCell>
@@ -601,6 +685,13 @@ export const Status = ({ workplan, dispatch }) => {
           //   (workplan?.location
           //     ? workplan?.location.map((el) => el?.name)
           //     : []) ?? [],
+          target: {
+            collectedContainerNumber: [
+              0,
+              workplan?.collection_container_number ?? 80,
+            ],
+            workingHours: [0, workplan?.working_hour ?? 18],
+          },
           totalContainers: workplan?.total_containers
             ? workplan?.total_containers
             : 0,
@@ -630,10 +721,9 @@ export const Status = ({ workplan, dispatch }) => {
           period: workplan?.period ?? 3,
 
           type: workplan?.type ?? "container",
+          day_week_month: workplan?.week_days,
 
-          driver: workplan?.driver_id ?? null,
           activeDriver: workplan?.driver ?? null,
-          drivers: workplan?.drivers ?? null,
           vehicles:
             (workplan &&
               workplan?.assigned_vehicles &&
@@ -641,10 +731,11 @@ export const Status = ({ workplan, dispatch }) => {
             null,
           driversData: workplan?.drivers,
           selectedDriver: workplan?.assigned_drivers
-            ? workplan?.assigned_driver
+            ? workplan?.assigned_drivers?.map((el) => el?.id)
             : [],
-          selectedVechile:
-            workplan?.assigned_vehicles?.map((el) => el?.vehicle_name) ?? null,
+          selectedVechile: workplan?.assigned_vehicles
+            ? workplan?.assigned_vehicles?.map((el) => el?.id)
+            : [],
         })
       );
     }
