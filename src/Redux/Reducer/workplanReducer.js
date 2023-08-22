@@ -146,7 +146,7 @@ const initialState = {
   },
   repeat: "DAY",
   period: 3,
-  day_week_month: ["Sunday"],
+  day_week_month: [],
   containers_quote: 0,
   workplanList: [],
   selectedWorkplan: null,

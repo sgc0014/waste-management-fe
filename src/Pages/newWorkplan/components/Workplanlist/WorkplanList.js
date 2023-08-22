@@ -363,8 +363,8 @@ function WorkplanList({ handleChange }) {
                         <TableCell>
                           <StyledTypo2>
                             {" "}
-                            {workplan?.city
-                              ? workplan?.city.map((el) => el?.name).join(", ")
+                            {workplan?.cities
+                              ? workplan?.cities.map((el) => el?.name).join(", ")
                               : "-"}
                           </StyledTypo2>
                         </TableCell>
@@ -601,6 +601,13 @@ export const Status = ({ workplan, dispatch }) => {
           //   (workplan?.location
           //     ? workplan?.location.map((el) => el?.name)
           //     : []) ?? [],
+          target: {
+            collectedContainerNumber: [
+              0,
+              workplan?.collection_container_number ?? 80,
+            ],
+            workingHours: [0, workplan?.working_hour ?? 18],
+          },
           totalContainers: workplan?.total_containers
             ? workplan?.total_containers
             : 0,
@@ -630,10 +637,9 @@ export const Status = ({ workplan, dispatch }) => {
           period: workplan?.period ?? 3,
 
           type: workplan?.type ?? "container",
+          day_week_month: workplan?.week_days,
 
-          driver: workplan?.driver_id ?? null,
           activeDriver: workplan?.driver ?? null,
-          drivers: workplan?.drivers ?? null,
           vehicles:
             (workplan &&
               workplan?.assigned_vehicles &&
@@ -641,10 +647,11 @@ export const Status = ({ workplan, dispatch }) => {
             null,
           driversData: workplan?.drivers,
           selectedDriver: workplan?.assigned_drivers
-            ? workplan?.assigned_driver
+            ? workplan?.assigned_drivers?.map((el) => el?.id)
             : [],
-          selectedVechile:
-            workplan?.assigned_vehicles?.map((el) => el?.vehicle_name) ?? null,
+          selectedVechile: workplan?.assigned_vehicles
+            ? workplan?.assigned_vehicles?.map((el) => el?.id)
+            : [],
         })
       );
     }

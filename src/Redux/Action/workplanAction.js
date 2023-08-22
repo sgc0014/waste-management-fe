@@ -987,7 +987,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           //  managed_route:[1],
           assigned_drivers: workplanState?.selectedDriver,
           assigned_vehicles: workplanState?.selectedVechile,
-
+          
           start_time_type: workplanState?.start_time?.type,
           week_days: workplanState?.day_week_month,
           start_date_gmt: "UTC",
@@ -1047,7 +1047,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           day_week_month: workplanState?.repeat,
 
           // work_plan_threshold: workplanState?.selectedThresholdList,
-          driver: workplanState?.selectedDriver,
+       
           vehicle: workplanState?.selectedVehicle,
           period: workplanState?.period,
           fastest_route: workplanState?.bestRoute, //false
