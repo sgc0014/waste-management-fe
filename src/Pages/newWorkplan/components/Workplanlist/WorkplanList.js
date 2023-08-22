@@ -451,8 +451,8 @@ function WorkplanList({ handleChange }) {
                           <StyledTypo2>
                             {workplan?.customer && !!workplan?.customer.length
                               ? workplan?.customer
-                                  .map((el) => el?.customer?.customer_name)
-                                  .join(", ")
+                                .map((el) => el?.customer?.customer_name)
+                                .join(", ")
                               : "-"}
                           </StyledTypo2>
                         </TableCell>
@@ -462,8 +462,8 @@ function WorkplanList({ handleChange }) {
                             {" "}
                             {workplan?.cities
                               ? workplan?.cities
-                                  .map((el) => el?.name)
-                                  .join(", ")
+                                .map((el) => el?.name)
+                                .join(", ")
                               : "-"}
                           </StyledTypo2>
                         </TableCell>
@@ -472,8 +472,8 @@ function WorkplanList({ handleChange }) {
                           <StyledTypo2>
                             {workplan?.last_schedule_date
                               ? moment(workplan?.last_schedule_date).format(
-                                  "D MMM YYYY"
-                                )
+                                "D MMM YYYY"
+                              )
                               : "-"}
                           </StyledTypo2>
                         </TableCell>
@@ -700,7 +700,15 @@ export const Status = ({ workplan, dispatch }) => {
             since_last_pickup_repeat: el?.since_last_pickup_repeat,
             rules: ruleList?.filter((each) =>
               el?.waste_categories?.includes(each?.id)
-            ),
+            ).map(data => (
+              {
+                ...data,
+                containers: !!data?.containers.length ? data?.containers.map(el => ({ name: el?.name, value: el?.id })) : [],
+                container_groups: !!data?.container_groups.length ? data?.container_groups.map(el => ({ name: el?.name, value: el?.id })) : [],
+                container_regions: !!data?.container_regions.length ? data?.container_regions.map(el => ({ name: el?.name, value: el?.id })) : [],
+                container_sites: !!data?.container_sites.length ? data?.container_sites.map(el => ({ name: el?.name, value: el?.id })) : [],
+              }
+            )),
           })),
           selectedZone: (workplan?.zones ? workplan?.zones : []) ?? [],
           selectedSite: (workplan?.sites ? workplan?.sites : []) ?? [],

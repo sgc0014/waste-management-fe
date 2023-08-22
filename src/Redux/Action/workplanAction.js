@@ -274,12 +274,12 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     console.log("vehicleListResponse", vehicleListResponse);
 
     if (ruleListResponse?.data) {
-      ruleList = ruleListResponse?.data.map(el => ({
-        ...el,
-        containers: !!el?.containers.length ? el?.containers.map(el => ({ name: el?.name, value: el?.id })) : [],
-        container_groups: !!el?.container_groups.length ? el?.container_groups.map(el => ({ name: el?.name, value: el?.id })) : [],
-        container_regions: !!el?.container_regions.length ? el?.container_regions.map(el => ({ name: el?.name, value: el?.id })) : [],
-        container_sites: !!el?.container_sites.length ? el?.container_sites.map(el => ({ name: el?.name, value: el?.id })) : [],
+      ruleList = ruleListResponse?.data.map(data => ({
+        ...data,
+        containers: !!data?.containers.length ? data?.containers.map(el => ({ name: el?.name, value: el?.id })) : [],
+        container_groups: !!data?.container_groups.length ? data?.container_groups.map(el => ({ name: el?.name, value: el?.id })) : [],
+        container_regions: !!data?.container_regions.length ? data?.container_regions.map(el => ({ name: el?.name, value: el?.id })) : [],
+        container_sites: !!data?.container_sites.length ? data?.container_sites.map(el => ({ name: el?.name, value: el?.id })) : [],
 
       }));
     }
