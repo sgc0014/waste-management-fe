@@ -2110,7 +2110,15 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
             )
             : [],
       });
-      dispatch(saveWorkplanRuleSuccess(data));
+      const formattedValue = {
+        ...data,
+        containers: !!data?.containers.length ? data?.containers.map(el => ({ name: el?.name, value: el?.id })) : [],
+        container_groups: !!data?.container_groups.length ? data?.container_groups.map(el => ({ name: el?.name, value: el?.id })) : [],
+        container_regions: !!data?.container_regions.length ? data?.container_regions.map(el => ({ name: el?.name, value: el?.id })) : [],
+        container_sites: !!data?.container_sites.length ? data?.container_sites.map(el => ({ name: el?.name, value: el?.id })) : [],
+
+      }
+      dispatch(saveWorkplanRuleSuccess(formattedValue));
     } else {
       const { data } = await axios3.post(`workplan/waste_category/`, {
         name: name, // required
@@ -2150,10 +2158,10 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
       });
       const formattedValue = {
         ...data,
-        containers: !!containers.length ? containers.map(el => ({ name: el?.name, value: el?.id })) : [],
-        container_groups: !!container_groups.length ? container_groups.map(el => ({ name: el?.name, value: el?.id })) : [],
-        container_regions: !!container_regions.length ? container_regions.map(el => ({ name: el?.name, value: el?.id })) : [],
-        container_sites: !!container_sites.length ? container_sites.map(el => ({ name: el?.name, value: el?.id })) : [],
+        containers: !!data?.containers.length ? data?.containers.map(el => ({ name: el?.name, value: el?.id })) : [],
+        container_groups: !!data?.container_groups.length ? data?.container_groups.map(el => ({ name: el?.name, value: el?.id })) : [],
+        container_regions: !!data?.container_regions.length ? data?.container_regions.map(el => ({ name: el?.name, value: el?.id })) : [],
+        container_sites: !!data?.container_sites.length ? data?.container_sites.map(el => ({ name: el?.name, value: el?.id })) : [],
 
       }
       dispatch(saveWorkplanRuleSuccess(formattedValue));

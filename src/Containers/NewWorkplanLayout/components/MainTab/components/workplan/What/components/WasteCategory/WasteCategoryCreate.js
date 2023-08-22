@@ -92,13 +92,7 @@ const WasteCategoryCreate = ({
   const handleSaveRule = () => {
     dispatch(
       saveWorkplanRuleSave(() => {
-        dispatch(
-          setWorkplanAllFilter({
-            newRule: {
-              name: "",
-            },
-          })
-        );
+        
 
         setMode("list");
       })
