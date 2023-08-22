@@ -270,6 +270,19 @@ function Dashboard() {
     Object.entries(target)?.filter((el) => stateActiveTasks?.includes(el[0]))
   );
 
+  // const rulesTag = (index)=>{
+  //   switch(index){
+  //     case 0:
+  //       return 'containers'
+  //     case 1:
+  //       return 'container_groups'
+  //     case 2:
+  //       return
+  //     default:
+  //       return 'container'
+  //   }
+  // }
+
   return (
     <div>
       <LayoutContainer>
@@ -658,6 +671,91 @@ function Dashboard() {
                               alt="clock"
                               style={{ marginRight: "7px" }}
                             />
+                            {translate("Waste Category")}
+                          </Typography>
+                          <Box>
+                            {thresholdList &&
+                              thresholdList?.map((threshold) => (
+                                <Box
+                                  sx={{
+                                    margin: "1.3rem !important",
+                                    textAlign: "left",
+                                  }}
+                                >
+                                  <Typography
+                                    sx={{
+                                      fontSize: "15px",
+                                      marginBottom: "7px",
+                                    }}
+                                  >
+                                    <img
+                                      src={arrowBigSvg}
+                                      alt="clock"
+                                      style={{
+                                        marginRight: "7px",
+                                        textAlign: "left",
+                                      }}
+                                    />{" "}
+                                    {/* {threshold?.rules?.map((el, index) => {
+                                      return (
+                                        <li>
+                                          {el?.containers &&
+                                            el?.containers?.length > 0 &&
+                                            el?.containers?.map(
+                                              (el) => el?.name
+                                            )}{" "}
+                                        </li>
+                                      );
+                                    })} */}
+                                    {threshold?.rules[0]?.name}
+                                  </Typography>
+                                  <li>
+                                    {threshold?.rules[0]?.containers &&
+                                      threshold?.rules[0]?.containers?.length >
+                                        0 &&
+                                      threshold?.rules[0]?.containers?.map(
+                                        (el) => `${el?.name}, `
+                                      )}{" "}
+                                  </li>
+                                </Box>
+                              ))}
+                          </Box>
+                        </Grid>
+                        <Grid item margin={"1rem"} xs={5}>
+                          <Typography
+                            sx={{
+                              textDecoration: "underline",
+                              cursor: "pointer",
+                              textAlign: "right",
+                            }}
+                            onClick={() => {
+                              handleEdit("what");
+                              dispatch(
+                                setWorkplanAllFilter({
+                                  thresholdTab: 0,
+                                })
+                              );
+                            }}
+                          >
+                            {translate("Edit")}
+                          </Typography>
+                        </Grid>
+                      </Grid>
+                      <Grid item container xs={6}>
+                        <Grid
+                          item
+                          container
+                          xs={5}
+                          flexDirection={"column"}
+                          sx={{ alignItems: "flex-start" }}
+                        >
+                          <Typography>
+                            {" "}
+                            <img
+                              src={thresholdSvg}
+                              alt="clock"
+                              style={{ marginRight: "7px" }}
+                            />
                             {translate("Collection Reason")}
                           </Typography>
                           <Box>
@@ -696,27 +794,9 @@ function Dashboard() {
                                   >
                                     <li>
                                       {threshold?.threshold_type}{" "}
-                                      {translate("Container")}
-                                      {`${threshold?.threshold_Value}`}
+                                      {translate("Container")}{" "}
+                                      {`${threshold?.thresholdValue}`}
                                     </li>
-
-                                    {threshold?.rules?.map((rule) => (
-                                      <li
-                                        style={{
-                                          display: "flex",
-                                          flexWrap: "wrap",
-                                          listStyle: "disc",
-                                        }}
-                                      >{`${rule?.name} : ${rule?.containers
-                                        ?.slice(0, 2)
-                                        .join(
-                                          ","
-                                        )}, ${rule?.fleet_vehicles?.join(
-                                        ","
-                                      )},${rule?.containers_groups?.join(
-                                        ","
-                                      )}, `}</li>
-                                    ))}
                                   </Typography>
                                 </Box>
                               ))}
