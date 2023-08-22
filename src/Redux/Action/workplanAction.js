@@ -1,4 +1,4 @@
-import _, { add, isEmpty, uniq, uniqBy } from "lodash";
+import _, { add, isEmpty, uniq, uniqBy, differenceBy } from "lodash";
 
 import {
   ADD_NOTE_WORKPLAN_FAIL,
@@ -1014,13 +1014,19 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           sites: finalSiteIds,
           regions: finalRegionIds,
           thresholds: workplanState?.thresholdList?.map((el) => ({
-            id: el?.id && typeof el?.id === 'number'  ? el?.id : undefined,
+            id: el?.id && typeof el?.id === "number" ? el?.id : undefined,
             name: el?.name,
             threshold_type: el?.threshold_type,
             waste_categories: el?.rules?.map((d) => d?.id),
             threshold_value: el?.thresholdValue[1],
             threshold_unit: el?.threshold_type === "FULL" ? "%" : null,
           })),
+          removedThreshold: differenceBy(
+            workplanState?.editWorkplan?.thresholds?.map((el) => el?.id),
+            workplanState?.thresholdList
+              .filter((d) => d?.id && typeof d?.id === "number")
+              .map((el) => el?.id)
+          ),
           //  managed_route:[1],
           assigned_drivers: workplanState?.selectedDriver,
           assigned_vehicles: workplanState?.selectedVechile,

@@ -1,7 +1,7 @@
 import LayoutContainer from "../../Containers/NewWorkplanLayout";
 import CompareMap from "./components/CompareMap";
 import PropTypes from "prop-types";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   Grid,
   Box,
@@ -180,6 +180,16 @@ function Dashboard() {
   const { expandStatus } = useSelector((state) => state.newWorkplanReducer);
   console.log("editWorkplan", editWorkplan);
   const [expanded, setExpanded] = React.useState(["panel1"]);
+  const [wpName, setWPName] = useState(workplanName);
+
+  useEffect(()=>{
+if(!!workplanName.length){
+  setWPName(workplanName);
+}else{
+  setWPName('');
+
+}
+  },[workplanName])
 
   const handleChange = (panel) => (event, newExpanded) => {
     console.log("handleChange", panel, newExpanded);
@@ -247,6 +257,11 @@ function Dashboard() {
   } = useSelector((state) => state.workplanReducer);
 
   const saveWorkplanStart = () => {
+    dispatch(
+      setWorkplanAllFilter({
+        workplanName: wpName,
+      })
+    );
     dispatch(
       saveWorkplanSave(() => {
         dispatch(
@@ -336,12 +351,12 @@ function Dashboard() {
                   <>
                     <Typography sx={{ fontSize: "24px" }}>
                       {translate("Preview Workplan")}
-                      <IconButton onClick={handleClickOpen}>
+                      {/* <IconButton onClick={handleClickOpen}>
                         <Typography
                           color="primary"
                           sx={{ fontSize: "15px", textAlign: "left" }}
                         >
-                          {translate("Workplan Name")}
+                          {workplanName ?? translate("Workplan Name")}
                           <img
                             src={editProfileSvg}
                             alt="edit profile"
@@ -352,7 +367,8 @@ function Dashboard() {
                             }}
                           />
                         </Typography>
-                      </IconButton>
+                      </IconButton> */}
+                      <Box></Box>
                     </Typography>
                   </>
                 </Box>
@@ -1302,14 +1318,8 @@ function Dashboard() {
                     <Box sx={{ display: "flex", gap: "1rem" }}>
                       <StyledTextField
                         placeholder={translate("Workplan")}
-                        value={workplanName}
-                        onChange={(e) => {
-                          dispatch(
-                            setWorkplanAllFilter({
-                              workplanName: e.target.value,
-                            })
-                          );
-                        }}
+                        value={wpName}
+                        onChange={(e) => setWPName(e.target.value)}
                         sx={{ flex: "1" }}
                       ></StyledTextField>
                       <button
