@@ -1021,7 +1021,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
             threshold_value: el?.thresholdValue[1],
             threshold_unit: el?.threshold_type === "FULL" ? "%" : null,
           })),
-          removedThreshold: differenceBy(
+          removed_threshold: differenceBy(
             workplanState?.editWorkplan?.thresholds?.map((el) => el?.id),
             workplanState?.thresholdList
               .filter((d) => d?.id && typeof d?.id === "number")
