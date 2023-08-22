@@ -108,6 +108,7 @@ function WorkplanList({ handleChange }) {
     totalPage,
     page,
     selectedWorkplan,
+    ruleList,
   } = useSelector((state) => state.workplanReducer);
   console.log("searchWorkplanList", workplanList);
   const dispatch = useDispatch();
@@ -208,7 +209,19 @@ function WorkplanList({ handleChange }) {
             (workplan?.cities ? workplan?.cities.map((el) => el?.name) : []) ??
             [],
 
-          thresholdList: workplan?.thresholds ?? [],
+          thresholdList: workplan?.thresholds?.map((el) => ({
+            name: el?.name,
+            thresholdValue: el?.threshold_value,
+            thresholdUnit: el?.threshold_unit,
+            active: el?.active,
+            work_plan: el?.work_plan,
+            created_by: el?.created_by,
+            since_last_pickup_repeat_type: el?.since_last_pickup_repeat_type,
+            since_last_pickup_repeat: el?.since_last_pickup_repeat,
+            rules: ruleList?.filter((each) =>
+              el?.waste_categories?.includes(each?.id)
+            ),
+          })),
           selectedZone: (workplan?.zones ? workplan?.zones : []) ?? [],
           selectedSite: (workplan?.sites ? workplan?.sites : []) ?? [],
           selectedRegion: (workplan?.regions ? workplan?.regions : []) ?? [],
@@ -374,7 +387,7 @@ function WorkplanList({ handleChange }) {
                   role="checkbox"
                   tabIndex={-1}
                   key={workplan?.id}
-                  onClick={()=>{
+                  onClick={() => {
                     handleViewSelectWorkplan(workplan, false);
                   }}
                 >
@@ -448,7 +461,9 @@ function WorkplanList({ handleChange }) {
                           <StyledTypo2>
                             {" "}
                             {workplan?.cities
-                              ? workplan?.cities.map((el) => el?.name).join(", ")
+                              ? workplan?.cities
+                                  .map((el) => el?.name)
+                                  .join(", ")
                               : "-"}
                           </StyledTypo2>
                         </TableCell>
@@ -624,6 +639,7 @@ function WorkplanList({ handleChange }) {
 export const Status = ({ workplan, dispatch }) => {
   const [pieGrEl, setAnchorpieGrEl] = useState(null);
 
+  const { ruleList } = useSelector((state) => state.workplanReducer);
   const pieOpen = Boolean(pieGrEl);
 
   const handlePieClose = () => {
@@ -673,7 +689,19 @@ export const Status = ({ workplan, dispatch }) => {
             (workplan?.cities ? workplan?.cities.map((el) => el?.name) : []) ??
             [],
 
-          thresholdList: workplan?.thresholds ?? [],
+          thresholdList: workplan?.thresholds?.map((el) => ({
+            name: el?.name,
+            thresholdValue: el?.threshold_value,
+            thresholdUnit: el?.threshold_unit,
+            active: el?.active,
+            work_plan: el?.work_plan,
+            created_by: el?.created_by,
+            since_last_pickup_repeat_type: el?.since_last_pickup_repeat_type,
+            since_last_pickup_repeat: el?.since_last_pickup_repeat,
+            rules: ruleList?.filter((each) =>
+              el?.waste_categories?.includes(each?.id)
+            ),
+          })),
           selectedZone: (workplan?.zones ? workplan?.zones : []) ?? [],
           selectedSite: (workplan?.sites ? workplan?.sites : []) ?? [],
           selectedRegion: (workplan?.regions ? workplan?.regions : []) ?? [],
