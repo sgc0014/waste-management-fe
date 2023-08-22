@@ -996,8 +996,8 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
             " " +
             `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
           day_week_month: workplanState?.repeat,
-          customer_id: authState?.userDetails?.customer_id,
-          contract_id: authState?.userDetails?.contract_id,
+          customer_id: authState?.AuthData?.userDetails?.customer_id,
+          contract_id: authState?.AuthData?.userDetails?.contract_id,
           zones: finalZoneIds,
           // work_plan_threshold: workplanState?.selectedThresholdList,
 
@@ -1018,8 +1018,8 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         `/workplan/work_plan/`,
 
         {
-          customer_id: authState?.userDetails?.customer_id,
-          contract_id: authState?.userDetails?.contract_id,
+          customer_id: authState?.AuthData?.userDetails?.customer_id,
+          contract_id: authState?.AuthData?.userDetails?.contract_id,
           name: workplanState?.workplanName,
           cities: finalCityIds,
           sites: finalSiteIds,
@@ -1038,7 +1038,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           assigned_vehicles: workplanState?.selectedVechile,
 
           start_time_type: workplanState?.start_time?.type,
-          week_days: workplanState?.day_week_month,
+          week_days: workplanState?.day_week_month ,
           start_date_gmt: "UTC",
           schedule_date:
             workplanState?.start_date +

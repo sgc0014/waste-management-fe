@@ -112,7 +112,7 @@ const ThresholdList = ({
             dispatch(
               setWorkplanAllFilter({
                 threshold: {
-                  name: `Threshold ${thresholdList?.length +1}`, // required
+                  name: `Collection Reason ${thresholdList?.length +1}`, // required
                   threshold_type: "FULL", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
                   thresholdValue: [50, 100],
                   since_last_pickup_repeat_type: "WEEK", // "WEEK"/"MONTH"

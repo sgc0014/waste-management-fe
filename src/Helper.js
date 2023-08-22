@@ -19,7 +19,7 @@ export const getWorkplanType = {
   open: translate("Active"),
   active: translate("IN PROGRESS"),
   completed: translate("FINISHED"),
-  in_active: translate("IN ACTIVE"),
+  INACTIVE: translate("IN ACTIVE"),
 };
 export function CheckIsItAccessible(type, module) {
   var permi = localStorage.getItem("permissions");

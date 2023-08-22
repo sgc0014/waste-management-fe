@@ -679,7 +679,7 @@ export const Status = ({ workplan, dispatch }) => {
           }}
           width={"95px"}
         >
-          {workplan?.status ? getWorkplanType[workplan?.status] ?? "open" : "-"}
+          {workplan?.status ?? "INACTIVE"}
         </Box>
         <IconButton onClick={(event) => setAnchorpieGrEl(event.currentTarget)}>
           <MoreVert size="small" />
