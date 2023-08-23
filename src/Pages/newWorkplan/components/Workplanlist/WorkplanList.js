@@ -485,7 +485,7 @@ function WorkplanList({ handleChange }) {
                     )}
                 </TableRow>
               ))}
-            <TableRow hover role="checkbox" tabIndex={-1}>
+            {/* <TableRow hover role="checkbox" tabIndex={-1}>
               <TableCell>
                 <StyledTypo1> {"Workplan 1"}</StyledTypo1>
                 <Typography
@@ -606,7 +606,7 @@ function WorkplanList({ handleChange }) {
                   }}
                 ></Box>
               </TableCell>
-            </TableRow>
+            </TableRow> */}
           </TableBody>
         </Table>
       </TableContainer>
