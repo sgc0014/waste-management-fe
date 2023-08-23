@@ -197,7 +197,6 @@ function WorkplanList({ handleChange }) {
     if (preview) {
       dispatch(
         setWorkplanAllFilter({
-          
           previewMode: preview,
           workplanName: workplan?.name,
           selectedCity:
@@ -277,10 +276,16 @@ function WorkplanList({ handleChange }) {
             null,
           driversData: workplan?.drivers,
           selectedDriver: workplan?.assigned_drivers
-            ? workplan?.assigned_drivers?.map((el) => el?.id)
+            ? workplan?.assigned_drivers?.map((el) => ({
+                value: el?.id,
+                name: `${el?.first_name} ${el?.last_name}`,
+              }))
             : [],
           selectedVechile: workplan?.assigned_vehicles
-            ? workplan?.assigned_vehicles?.map((el) => el?.id)
+            ? workplan?.assigned_vehicles?.map((el) => ({
+                value: el?.id,
+                name: el?.vehicle_name,
+              }))
             : [],
         })
       );
@@ -440,14 +445,17 @@ function WorkplanList({ handleChange }) {
                           >
                             {translate("Created by")}{" "}
                             <span style={{ color: "#7E8299" }}>
-                              {workplan?.user?.first_name ? (`${workplan?.user?.first_name} ${workplan?.user?.last_name}` ?? "-") : ''}
+                              {workplan?.user?.first_name
+                                ? `${workplan?.user?.first_name} ${workplan?.user?.last_name}` ??
+                                  "-"
+                                : ""}
                             </span>
                           </Typography>
                         </TableCell>
                       ) : head?.id === "customer" ? (
                         <TableCell>
                           <StyledTypo2>
-                           {workplan?.customer?.customer_name ?? '-'}
+                            {workplan?.customer?.customer_name ?? "-"}
                           </StyledTypo2>
                         </TableCell>
                       ) : head?.id === "city" ? (
