@@ -48,6 +48,10 @@ export const AddAndEditUserModal = ({
   const { cityData, zones } = useSelector((state) => state.filterReducer);
   const { allZone } = useSelector((state) => state.zoneReducer);
   const [linkType, setLinkType] = useState([]);
+  const [linkCity, setLinkCity] = useState([]);
+  const [linkZone, setLinkZone] = useState([]);
+  const [linkRegion, setLinkRegion] = useState([]);
+  const [linkSite, setLinkSite] = useState([]);
   const linkTypeData = [
     { id: "City", name: "City" },
     { id: "Zone", name: "Zone" },
@@ -93,6 +97,21 @@ export const AddAndEditUserModal = ({
         return element !== undefined && element !== null;
       });
       setCity(singleUserForEdit.cities);
+      setLinkCity(singleUserForEdit?.cities);
+      setLinkRegion(singleUserForEdit?.regions);
+      setLinkSite(singleUserForEdit?.sites);
+      setLinkZone(singleUserForEdit?.zones);
+      let editType =
+        singleUserForEdit?.cities?.length > 0
+          ? "City"
+          : singleUserForEdit.zones?.length > 0
+          ? "Zone"
+          : singleUserForEdit.sites?.length > 0
+          ? "Site"
+          : singleUserForEdit.regions?.length > 0
+          ? "Region"
+          : "";
+      setLinkType(editType);
       setCustomer(customerData);
       if (localStorage.getItem("is_admin") === "true") {
         let contractData = [];
@@ -219,6 +238,10 @@ export const AddAndEditUserModal = ({
       role: Role,
       change_password: ChangePassword,
       password_complexity: PasswordComplexity,
+      cities: linkCity?.map((el) => el?.id),
+      zones: linkZone?.map((el) => el?.id),
+      sites: linkSite?.map((el) => el?.id),
+      regions: linkRegion?.map((el) => el?.id),
     };
     if (Customer.length > 0) {
       createData["customer"] = Customer?.[0]?.id;
@@ -251,11 +274,6 @@ export const AddAndEditUserModal = ({
       dispatch(getPermittedRolestoAdd(false));
     }
   }, [Customer]);
-
-  const [linkCity, setLinkCity] = useState([]);
-  const [linkZone, setLinkZone] = useState([]);
-  const [linkRegion, setLinkRegion] = useState([]);
-  const [linkSite, setLinkSite] = useState([]);
 
   const setLinkData = (data, type) => {
     if (type === "City") {
@@ -422,7 +440,7 @@ export const AddAndEditUserModal = ({
                       ?.map((data) => {
                         return (
                           <>
-                            <Row style={{ alignItems: "center" }}>
+                            <Row style={{ alignItems: "end" }}>
                               <Col sm={5}>
                                 <div className="new-user-role-list">
                                   <div className="new-user-role-check">
@@ -464,6 +482,7 @@ export const AddAndEditUserModal = ({
                                     <Form.Group className=" ">
                                       <Form.Select
                                         aria-label="Default select example"
+                                        style={{ marginBottom: "0px" }}
                                         value={linkType}
                                         onChange={(e) =>
                                           setLinkType(e.target.value)
@@ -495,13 +514,7 @@ export const AddAndEditUserModal = ({
                                       }}
                                     >
                                       <Form.Label>Link {linkType}</Form.Label>
-                                      {/* {console.log(
-                                        "checkres",
-                                        allSite,
-                                        allRegion,
-                                        cityData,
-                                        zones
-                                      )} */}
+
                                       <CustomMultiSelect
                                         options={
                                           linkType === "City"
@@ -538,12 +551,15 @@ export const AddAndEditUserModal = ({
                                             ? linkRegion
                                             : []
                                         }
+                                        Placeholder={""}
                                         onSelect={(data) => {
                                           setLinkData(data, linkType);
                                         }}
                                         onRemove={(data) => {
                                           setLinkData(data, linkType);
                                         }}
+                                        onIt={true}
+                                        isUserPage={true}
                                       />
                                     </Col>
                                   ) : (
