@@ -849,12 +849,12 @@ export const onFetchContainerStart =
           const { data } = await axios1.post(
             `/api/container/list_all_containers`,
             {
-              city_list:
-                searchMode === "city"
-                  ? searchValue === null
-                    ? "all"
-                    : "'" + searchValue + "'"
-                  : undefined ?? "all",
+              // city_list:
+              //   searchMode === "city"
+              //     ? searchValue === null
+              //       ? "all"
+              //       : "'" + searchValue + "'"
+              //     : undefined ?? "all",
               container_offline:
                 searchType && searchType.toLowerCase() === "offline"
                   ? "1"
