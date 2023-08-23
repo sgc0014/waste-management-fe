@@ -182,14 +182,13 @@ function Dashboard() {
   const [expanded, setExpanded] = React.useState(["panel1"]);
   const [wpName, setWPName] = useState(workplanName);
 
-  useEffect(()=>{
-if(!!workplanName.length){
-  setWPName(workplanName);
-}else{
-  setWPName('');
-
-}
-  },[workplanName])
+  useEffect(() => {
+    if (!!workplanName.length) {
+      setWPName(workplanName);
+    } else {
+      setWPName("");
+    }
+  }, [workplanName]);
 
   const handleChange = (panel) => (event, newExpanded) => {
     console.log("handleChange", panel, newExpanded);
@@ -1099,7 +1098,7 @@ if(!!workplanName.length){
                                 }}
                               >
                                 {selectedDriver?.map((el) => (
-                                  <li>{el}</li>
+                                  <li>{el?.name}</li>
                                 ))}
                               </ul>
                             </Typography>
@@ -1145,7 +1144,7 @@ if(!!workplanName.length){
                                 alt="clock"
                                 style={{ marginRight: "7px" }}
                               />{" "}
-                              {translate("Assing to Vehicle")} (8){" "}
+                              {translate("Assign to Vehicle")} (8){" "}
                             </Typography>
                             <Typography
                               sx={{
@@ -1178,7 +1177,7 @@ if(!!workplanName.length){
                                 }}
                               >
                                 {selectedVechile?.map((el) => (
-                                  <li>{el}</li>
+                                  <li>{el?.name}</li>
                                 ))}
                               </ul>
                             </Typography>

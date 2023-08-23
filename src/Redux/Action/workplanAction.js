@@ -1028,8 +1028,12 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
               .map((el) => el?.id)
           ),
           //  managed_route:[1],
-          assigned_drivers: workplanState?.selectedDriver,
-          assigned_vehicles: workplanState?.selectedVechile,
+          assigned_drivers: workplanState?.selectedDriver?.map(
+            (el) => el?.value
+          ),
+          assigned_vehicles: workplanState?.selectedVechile?.map(
+            (el) => el?.value
+          ),
 
           start_time_type: workplanState?.start_time?.type,
           week_days: workplanState?.day_week_month,
@@ -1079,8 +1083,12 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           })),
 
           //  managed_route:[1],
-          assigned_drivers: workplanState?.selectedDriver,
-          assigned_vehicles: workplanState?.selectedVechile,
+          assigned_drivers: workplanState?.selectedDriver?.map(
+            (el) => el?.value
+          ),
+          assigned_vehicles: workplanState?.selectedVechile?.map(
+            (el) => el?.value
+          ),
 
           start_time_type: workplanState?.start_time?.type,
           week_days: workplanState?.day_week_month,
