@@ -469,7 +469,7 @@ const SideBar = () => {
                           ) : (
                             ""
                           )}
-                          <OverlayTrigger
+                          {/* <OverlayTrigger
                             placement={
                               localStorage.getItem('language') === 'he' ? 'left' : 'right'
 
@@ -494,7 +494,7 @@ const SideBar = () => {
                                 alt=""
                               />
                             </Nav.Link>
-                          </OverlayTrigger>
+                          </OverlayTrigger> */}
                           <OverlayTrigger
                             placement="right"
                             delay={{ show: 250, hide: 400 }}
