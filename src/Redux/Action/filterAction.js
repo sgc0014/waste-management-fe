@@ -936,7 +936,7 @@ export const containerFilterQueryParams = (
   const params = {
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
     // zone_list: finalZone ? "'" + finalZone + "'" : "all",
-    // city_list: finalCity ? "'" + finalCity + "'" : `'all'`,
+    city_list: finalCity ? "'" + finalCity + "'" : undefined,
     // city_list: finalType ? "'" + finalType + "'" : "all",
     imei: finalContainer ? "'" + finalContainer + "'" : `'all'`,
 
