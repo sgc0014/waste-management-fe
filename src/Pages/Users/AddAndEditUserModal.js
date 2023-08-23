@@ -81,6 +81,11 @@ export const AddAndEditUserModal = ({
     dispatch(getAllCustomerNamesList());
 
     dispatch(getZoneList(1, 99999999));
+    setLinkCity([]);
+
+    setLinkZone([]);
+    setLinkSite([]);
+    setLinkRegion([]);
   }, []);
 
   useEffect(() => {
@@ -200,6 +205,11 @@ export const AddAndEditUserModal = ({
       dispatch(InviteCustomerUser(createData));
     } else {
       dispatch(AddCustomerUser(createData));
+      setLinkCity([]);
+
+      setLinkZone([]);
+      setLinkSite([]);
+      setLinkRegion([]);
     }
   };
 
@@ -264,6 +274,11 @@ export const AddAndEditUserModal = ({
     }
     dispatch(updateSingleUser(ActionId, createData));
     onHide();
+    setLinkCity([]);
+
+    setLinkZone([]);
+    setLinkSite([]);
+    setLinkRegion([]);
   };
 
   useEffect(() => {
