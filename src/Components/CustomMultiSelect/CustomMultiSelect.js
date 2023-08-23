@@ -28,8 +28,8 @@ const CustomMultiSelect = ({
   onlyShowSelected = false,
   options = [],
   selectedValues = [],
-  onSelect = () => { },
-  onRemove = () => { },
+  onSelect = () => {},
+  onRemove = () => {},
   placeholder,
   displayValue,
   label,
@@ -39,6 +39,7 @@ const CustomMultiSelect = ({
   mode = null,
   onIt = false,
   isAssignContainer = false,
+  isUserPage = false,
 }) => {
   const [openSelectMenu, setOpenSelectMenu] = useState(false);
   const [searchString, setSearchString] = useState("");
@@ -81,9 +82,11 @@ const CustomMultiSelect = ({
       }
     }
   };
-  const selectedFinal = onIt ? selectedValues &&
-    selectedValues?.length > 0 && selectedValues.slice(0, onIt ? 1 : -1) : selectedValues &&
-    selectedValues?.length > 0 && selectedValues
+  const selectedFinal = onIt
+    ? selectedValues &&
+      selectedValues?.length > 0 &&
+      selectedValues.slice(0, onIt ? 1 : -1)
+    : selectedValues && selectedValues?.length > 0 && selectedValues;
   return (
     <div className={styles.custom_select_box}>
       {/* <Form.Label>{label}</Form.Label> */}
@@ -92,15 +95,15 @@ const CustomMultiSelect = ({
           style={
             onlyShowSelected
               ? {
-                opacity: hideSelect ? 0 : 1,
-                minHeight: 200,
-                padding: "5px",
-                background: "#fff",
-                border: "1px solid #E9E9ED",
-              }
+                  opacity: hideSelect ? 0 : 1,
+                  minHeight: 200,
+                  padding: "5px",
+                  background: "#fff",
+                  border: "1px solid #E9E9ED",
+                }
               : { opacity: hideSelect ? 0 : 1 }
           }
-          className={`${styles.selected_item_list} ${onIt && styles.onit}`}
+          className={`${styles.selected_item_list} ${onIt && !isUserPage && styles.onit} ${onIt && isUserPage && styles.isUserPage}`}
         >
           {console.log("selectedValues", selectedValues)}
           {selectedFinal &&
@@ -108,7 +111,10 @@ const CustomMultiSelect = ({
             selectedFinal.map((value, key) => {
               if (value?.hasOwnProperty(displayValue))
                 return (
-                  <span key={key}>
+                  <span
+                    key={key}
+             
+                  >
                     {value[displayValue]}{" "}
                     <span className={styles.close_selected_item}>
                       <img
@@ -176,8 +182,8 @@ const CustomMultiSelect = ({
             dontShowSelected
               ? { background: "#fff", border: "1px solid #E9E9ED" }
               : mode === "light"
-                ? {}
-                : {
+              ? {}
+              : {
                   border: "1px solid #E9E9ED",
                   height: "44px",
                   color: "#B5B5C3",
@@ -225,9 +231,9 @@ const CustomMultiSelect = ({
                         )}{" "}
                         {option[displayValue]}{" "}
                         {isAssignContainer &&
-                          selectedValues
-                            ?.map((el) => el?.id)
-                            ?.includes(option?.id) ? (
+                        selectedValues
+                          ?.map((el) => el?.id)
+                          ?.includes(option?.id) ? (
                           <img src={checkMarkSvg} alt="checkmark" />
                         ) : (
                           ""
