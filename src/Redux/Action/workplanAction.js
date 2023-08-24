@@ -963,7 +963,9 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
 
     console.log(
       "ttesty",
-      typeof workplanState?.day_week_month?.map((el) => el?.toUpperCase())
+      typeof workplanState?.day_week_month?.map((el) =>
+        typeof el === "string" ? el?.toUpperCase() : el
+      )
     );
     const findPriority = (type) => {
       const typeIndex = workplanState?.priority?.dustbins?.findIndex(
@@ -1006,6 +1008,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       ?.map((el) => el?.id);
 
     if (workplanState?.editWorkplan) {
+      console.log("workState", workplanState?.day_week_month);
       const { data } = await axios3.patch(
         `/workplan/work_plan/${workplanState?.editWorkplan?.id}/`,
         {
@@ -1036,13 +1039,20 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           ),
 
           start_time_type: workplanState?.start_time?.type,
-          week_days: workplanState?.day_week_month,
+          week_days:
+            workplanState?.repeat !== "MONTH"
+              ? workplanState?.day_week_month
+              : [`${workplanState?.day_week_month[0]}`],
           start_date_gmt: "UTC",
           schedule_date:
             workplanState?.start_date +
             " " +
             `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
           day_week_month: workplanState?.repeat,
+          month_type_date:
+            workplanState?.repeat === "MONTH"
+              ? `${workplanState?.day_week_month[1]?.dateTo} 12:00`
+              : null,
           customer: authState?.AuthData?.userDetails?.customer_id,
           contract: authState?.AuthData?.userDetails?.contract_id,
           zones: finalZoneIds,
@@ -1056,7 +1066,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           working_hour: workplanState?.target?.workingHours[1],
         }
       );
-      dispatch(resetWorkplan());
+      workplanState?.editWorkplan === null && dispatch(resetWorkplan());
 
       dispatch(saveWorkplanSuccess(data, true));
       if (cb) {
@@ -1091,13 +1101,21 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
           ),
 
           start_time_type: workplanState?.start_time?.type,
-          week_days: workplanState?.day_week_month,
+          week_days:
+            workplanState?.repeat !== "month"
+              ? workplanState?.day_week_month
+              : [`${workplanState?.day_week_month[0]}`],
           start_date_gmt: "UTC",
           schedule_date:
             workplanState?.start_date +
             " " +
             `${workplanState?.start_time?.hours}:${workplanState?.start_time?.minutes}`,
           day_week_month: workplanState?.repeat,
+
+          month_type_date:
+            workplanState?.repeat === "month"
+              ? `${workplanState?.day_week_month[1]?.dataTo} 12:00`
+              : null,
 
           // work_plan_threshold: workplanState?.selectedThresholdList,
 

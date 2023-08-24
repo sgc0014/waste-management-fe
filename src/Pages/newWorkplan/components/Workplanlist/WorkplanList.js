@@ -262,11 +262,14 @@ function WorkplanList({ handleChange }) {
                 : "00") ?? "00",
             type: workplan.start_time_type ?? "am",
           },
-          repeat: workplan?.repeat ? workplan?.repeat[0] : "DAY" ?? "DAY",
+          repeat: workplan?.day_week_month ? workplan?.day_week_month : "DAY",
           period: workplan?.period ?? 3,
 
           type: workplan?.type ?? "container",
-          day_week_month: workplan?.week_days,
+          day_week_month:
+            workplan?.repeat !== "MONTH"
+              ? workplan?.week_days
+              : [workplan?.week_days[0], { dateTo: workplan?.month_type_date }],
 
           activeDriver: workplan?.driver ?? null,
           vehicles:
