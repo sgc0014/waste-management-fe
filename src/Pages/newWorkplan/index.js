@@ -631,7 +631,20 @@ function Dashboard() {
                             }}
                           >
                             {translate("Every")} {period && period}{" "}
-                            {repeat && repeat}
+                            {repeat && repeat}{" "}
+                          </Typography>
+                          <Typography
+                            sx={{
+                              fontSize: "14px",
+                              color: "lightgray",
+                              marignLeft: "7px",
+                            }}
+                          >
+                            {repeat === "DAY"
+                              ? null
+                              : repeat === "WEEK"
+                              ? `Days: ${day_week_month?.join(",")}`
+                              : `'Month': ${day_week_month[0]}, Date: ${day_week_month[1]?.dateTo}`}{" "}
                           </Typography>
                         </Box>
                       </Grid>
