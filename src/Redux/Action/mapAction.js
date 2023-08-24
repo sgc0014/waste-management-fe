@@ -854,7 +854,7 @@ export const onFetchContainerStart =
                   ? searchValue === null
                     ? "all"
                     : "'" + searchValue + "'"
-                  : undefined ?? "all",
+                  : undefined ?? undefined,
               container_offline:
                 searchType && searchType.toLowerCase() === "offline"
                   ? "1"
