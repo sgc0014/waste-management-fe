@@ -115,9 +115,10 @@ function Whom({
     );
   };
   const handleRemoveDriver = (data) => {
+    console.log("removevehicle", data, selectedVechile);
     dispatch(
       setWorkplanAllFilter({
-        selectedDriver: selectedDriver.filter((el) => el?.id !== data?.id),
+        selectedDriver: selectedDriver.filter((el) => el?.value !== data?.id),
       })
     );
   };
@@ -133,9 +134,10 @@ function Whom({
     );
   };
   const handleRemoveVehicle = (data) => {
+    console.log("removevehicle", data, selectedVechile);
     dispatch(
       setWorkplanAllFilter({
-        selectedVechile: selectedVechile.filter((el) => el?.id !== data?.id),
+        selectedVechile: selectedVechile.filter((el) => el?.value !== data?.id),
       })
     );
   };
