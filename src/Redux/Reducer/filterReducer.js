@@ -157,12 +157,12 @@ const initialState = {
   selectedType: [],
   containerSiteOptions: [],
   selectedRange: {
-    name: 'Last Year'
+    name: 'Last 7 Days'
   },
   selectedDate: {
     name: 'Exact Dates',
-    dateFrom: moment('2023-01-01').startOf('year').format('YYYY-MM-DD'),
-    dateTo: moment('2023-01-01').endOf('year').format('YYYY-MM-DD')
+    dateFrom: moment().subtract(7, "days").format('YYYY-MM-DD'),
+    dateTo: moment().format('YYYY-MM-DD')
   },
   defaultDateFrom: moment().subtract(1, 'year').startOf('year').format('YYYY-MM-DD'),
   defaultDateTo: moment().subtract(1, 'year').endOf('year').format('YYYY-MM-DD'),
@@ -577,13 +577,14 @@ const filterReducer = (state = initialState, action) => {
         selectSerial: initialState.selectSerial,
         selectedZone: initialState.selectedZone,
         selectedVechile: initialState.selectedVechile,
+        
         selectedRange: {
-          name: 'Last Year'
+          name: 'Last 7 Days'
         },
         selectedDate: {
           name: 'Exact Dates',
-          dateFrom: moment('2023-01-01').startOf('year').format('YYYY-MM-DD'),
-          dateTo: moment('2023-01-01').endOf('year').format('YYYY-MM-DD')
+          dateFrom: moment().subtract(7, "days").format('YYYY-MM-DD'),
+          dateTo: moment().format('YYYY-MM-DD')
         },
         selectedCapacityOptions: initialState.selectedCapacityOptions,
         selectBinPositionOptions: initialState.selectBinPositionOptions,
