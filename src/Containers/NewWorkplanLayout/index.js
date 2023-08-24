@@ -102,6 +102,8 @@ const LayoutContainer = ({ children }) => {
 
   const [stateSelectedCity, setSelectedCity] = useState([]);
   const [stateSelectedZone, setSelectedZone] = useState([]);
+  const [stateSelectedSite, setSelectedSite] = useState([]);
+  const [stateSelectedRegion, setSelectedRegion] = useState([]);
   const [stateSelectedVechile, setSelectedVechile] = useState([]);
   const [stateSelectedLocation, setSelectedLocation] = useState([]);
   const [stateSelectedMeasure, setSelectedMeasure] = useState([]);
@@ -145,7 +147,7 @@ const LayoutContainer = ({ children }) => {
   const { loading: mapLoading, vssLoading } = useSelector(
     (state) => state.mapReducer
   );
-  const { loading } = useSelector((state) => state.workplanReducer);
+  const { loading, selectWorkplanLoading } = useSelector((state) => state.workplanReducer);
 
   const handleFilter = () => {
     dispatch(
@@ -154,6 +156,8 @@ const LayoutContainer = ({ children }) => {
         selectedRange: stateSelectedRange,
         selectedCity: stateSelectedCity,
         selectedZone: stateSelectedZone,
+        selectedSite: stateSelectedSite,
+        selectedRegion: stateSelectedRegion,
         selectedVechile: stateSelectedVechile,
         selectedLocation: stateSelectedLocation,
         selectedMeasures: stateSelectedMeasure,
@@ -170,7 +174,7 @@ const LayoutContainer = ({ children }) => {
   useEffect(() => {
     dispatch(fetchWorkplan());
     dispatch(fetchDriverList());
-    dispatch(fetchWorkplanRule());
+    // dispatch(fetchWorkplanRule());
     dispatch(fetchWorkplanThreshold());
   }, []);
 
@@ -201,9 +205,18 @@ const LayoutContainer = ({ children }) => {
       setVisited([...new Set([...visited, "where"])]);
     } else if (activeTab === "when" && visited.includes("where")) {
       setVisited([...new Set([...visited, "when"])]);
-    } else if (activeTab === "what" && visited.includes("where") && visited.includes("when")) {
+    } else if (
+      activeTab === "what" &&
+      visited.includes("where") &&
+      visited.includes("when")
+    ) {
       setVisited([...new Set([...visited, "what"])]);
-    } else if (activeTab === "whom" && visited.includes("where") && visited.includes("when") && visited.includes("what")) {
+    } else if (
+      activeTab === "whom" &&
+      visited.includes("where") &&
+      visited.includes("when") &&
+      visited.includes("what")
+    ) {
       setVisited([...new Set([...visited, "whom"])]);
     } else {
       setVisited([]);
@@ -213,7 +226,7 @@ const LayoutContainer = ({ children }) => {
   console.log("eee", visited);
   return (
     <Box id="maintab">
-      {(loading || mapLoading || vssLoading) && <Loader />}
+      {(loading || mapLoading || vssLoading || selectWorkplanLoading) && <Loader />}
 
       <ToastContainer />
       {/* <FavoriteModal  open={openFavModal} setOpen={setOpenFavModal} handleFilter={handleFilter} /> */}
@@ -273,6 +286,10 @@ const LayoutContainer = ({ children }) => {
                   stateSelectedCity={stateSelectedCity}
                   setSelectedCity={setSelectedCity}
                   stateSelectedZone={stateSelectedZone}
+                  stateSelectedRegion={stateSelectedRegion}
+                  setSelectedRegion={setSelectedRegion}
+                  setSelectedSite={setSelectedSite}
+                  stateSelectedSite={stateSelectedSite}
                   setSelectedZone={setSelectedZone}
                   stateSelectedVechile={stateSelectedVechile}
                   setSelectedVechile={setSelectedVechile}

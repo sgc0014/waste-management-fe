@@ -34,17 +34,19 @@ const Typography3 = styled(MuiTypography, {
 }));
 const ThresholdComponent = ({ handleReset, setActiveTab }) => {
   const [mode, setMode] = useState("list");
+  const [thAction, setThAction] = useState("");
   const { previewMode, selectedThresholdList } = useSelector(
     (state) => state.workplanReducer
   );
+  const dispatch = useDispatch();
   return (
     <Box sx={{ overflowX: "hidden" }}>
-      {mode === "listt" ? (
-        <ThresholdList setMode={setMode} setActiveTab={setActiveTab} />
-      ) : mode === "vieww" ? (
+      {mode === "list" ? (
+        <ThresholdList setMode={setMode} setActiveTab={setActiveTab} setThAction={setThAction} thAction={thAction} />
+      ) : mode === "view" ? (
         <ThresholdView setMode={setMode} />
       ) : (
-        <ThresholdAdd setMode={setMode} />
+        <ThresholdAdd setMode={setMode} setThAction={setThAction} thAction={thAction} />
       )}
 
       {mode === "list" && !previewMode && (
@@ -60,15 +62,20 @@ const ThresholdComponent = ({ handleReset, setActiveTab }) => {
           }}
         >
           <BackButton onClick={() => setActiveTab("when")} />
-          {selectedThresholdList && selectedThresholdList?.length > 0 && (
-            <ContainedButton
-              setActiveTab={() => setActiveTab("whom")}
-              showIcon={false}
-              sx={{ marginLeft: "auto" }}
-            >
-              Assign Workplan
-            </ContainedButton>
-          )}
+
+          <ContainedButton
+            showIcon={false}
+            sx={{ marginLeft: "auto" }}
+            onClick={() => {
+              dispatch(
+                setWorkplanAllFilter({
+                  thresholdTab: 2,
+                })
+              );
+            }}
+          >
+            Select Collection Logic
+          </ContainedButton>
         </Box>
       )}
     </Box>

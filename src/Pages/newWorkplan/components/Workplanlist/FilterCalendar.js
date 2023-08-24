@@ -3,6 +3,7 @@ import SingleCalendarRangePicker from '@/Components/SingleCalendarRangePicker';
 import { setAllFilter } from '@/Redux/Action/mapAction';
 import { setNewWorkplanAllFilter } from '@/Redux/Action/newWorkplanAction';
 import { fetchWorkplan, setWorkplanAllFilter } from '@/Redux/Action/workplanAction';
+import { translate } from '@/helpers/common';
 import { InsertInvitation } from '@mui/icons-material';
 import { Box, TextField, styled } from '@mui/material';
 import moment from 'moment';
@@ -118,7 +119,7 @@ function FilterCalendar({
       <SingleCalendarRangePicker
         dateFrom={searchDateFrom}
         dateTo={searchDateTo}
-        placeholder="Choose Interval"
+        placeholder={translate("Choose Interval")}
         onChange={(newValue) => {
           if (newValue[0] && !newValue[1]) {
             dispatch(

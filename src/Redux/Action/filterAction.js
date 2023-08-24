@@ -296,15 +296,21 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     // );
     let serialResponse = null;
     let vehicleResponse = null;
+    let siteResponse = null
+
     const userDetails = authState?.AuthData?.userDetails;
 
-    const [userFilterData, containerTypeResponse, groupResponse, siteResponse] =
+    const [userFilterData, containerTypeResponse, groupResponse,] =
       await Promise.all([
         axios3.get(`user/user_live_data/`),
         axios3.get(`container/allContainerTypeLimitedDashboard/`),
         axios3.get(`user/getContainerAndVehicleGroups/`),
-        axios3.get(`container/allSiteId/`)
       ]);
+    try {
+      siteResponse = await axios3.get(`site_area/allSitesByUser/${authState?.AuthData?.user_id}`);
+    } catch (error) {
+      console.log('error', error);
+    }
     try {
       serialResponse = await axios.get(`api/input3/serial_list`, {
         params: {
@@ -480,7 +486,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
   } catch (error) {
     console.log('error==>', error);
     dispatch(fetchDefaultFail());
-    dispatch(logout());
+    // dispatch(logout());
   }
 };
 
@@ -930,7 +936,7 @@ export const containerFilterQueryParams = (
   const params = {
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
     // zone_list: finalZone ? "'" + finalZone + "'" : "all",
-    city_list: finalCity ? "'" + finalCity + "'" : `'all'`,
+    city_list: finalCity ? "'" + finalCity + "'" : undefined,
     // city_list: finalType ? "'" + finalType + "'" : "all",
     imei: finalContainer ? "'" + finalContainer + "'" : `'all'`,
 

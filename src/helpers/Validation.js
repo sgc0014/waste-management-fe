@@ -120,6 +120,24 @@ export const validateLocationDetails = (locationDetailsProps = {}) => {
   }
   return true;
 };
+export const validateSiteDetails = (locationDetailsProps = {}) => {
+  const { name, locationType, cities, zones, region } = locationDetailsProps;
+
+  if (name === "") {
+    toast.error("Please enter name");
+    return false;
+  }
+  if (locationType === "") {
+    toast.error("Please select site type");
+    return false;
+  }
+  if (cities.length === 0 && zones.length === 0 && region.length === 0) {
+    toast.error("Please select atleast one city or zone or region");
+    return false;
+  }
+
+  return true;
+};
 
 export const validateLocationTypeDetails = (locationTypeDetailsProps = {}) => {
   const { locationTypeName, locationTypeAttribute } = locationTypeDetailsProps;
@@ -129,10 +147,7 @@ export const validateLocationTypeDetails = (locationTypeDetailsProps = {}) => {
     return false;
   }
 
-  if (!locationTypeAttribute.length) {
-    toast.error("Please Enter Attribute.");
-    return false;
-  }
+
   return true;
 };
 

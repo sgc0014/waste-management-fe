@@ -236,7 +236,7 @@ function DestinationFilter({
           <Grid item xs={4} sx={{ paddingRight: "15px" }}>
             <VehicleSection
               selectedVechile={stateContainerSite}
-              vechiles={containerSiteOptions?.map((el) => el.name)}
+              vechiles={containerSiteOptions?.map((el) => el?.name)}
               searchVechile={searchVechile}
               setSelectedVechile={setStateContainerSite}
               handleSelectAll={handleSelectAll}
@@ -299,8 +299,7 @@ const FavoriteSection = () => {
     return (
       favorite?.type === "filter" &&
       getValueFromQueryString(favorite.value, name) &&
-      `(${
-        getValueFromQueryString(favorite.value, name).split(":").length
+      `(${getValueFromQueryString(favorite.value, name).split(":").length
       }) ${name}`
     );
   };
@@ -444,8 +443,8 @@ const FavoriteList = ({
                   ? sucessBar
                   : successCharger
                 : favorite?.type === "dashboard"
-                ? darkBar
-                : darkCharger
+                  ? darkBar
+                  : darkCharger
             }
             sx={{
               color: checkIfSelected(favorite) ? "success.main" : "black",
@@ -489,22 +488,21 @@ const FavoriteList = ({
             color={"grey1.main"}
           >
             {favorite?.type === "filter" &&
-            getValueFromQueryString(favorite.value, "isDynamicDate") === "true"
+              getValueFromQueryString(favorite.value, "isDynamicDate") === "true"
               ? `${getValueFromQueryString(
-                  favorite.value,
-                  "selectedDateName"
-                )} `
+                favorite.value,
+                "selectedDateName"
+              )} `
               : `${formatMomentDate(
-                  favorite.value,
-                  "dateFrom",
-                  "D MMM"
-                )}-${formatMomentDate(favorite.value, "dateTo", "D MMM")}. `}
+                favorite.value,
+                "dateFrom",
+                "D MMM"
+              )}-${formatMomentDate(favorite.value, "dateTo", "D MMM")}. `}
             {favorite?.type === "filter" &&
               getValueFromQueryString(favorite.value, "selectedCity") &&
-              `(${
-                getValueFromQueryString(favorite.value, "selectedCity").split(
-                  ":"
-                ).length
+              `(${getValueFromQueryString(favorite.value, "selectedCity").split(
+                ":"
+              ).length
               }) city`}
             {returnLength(favorite, "selectedCity", "city")}
             {returnLength(favorite, "selectedVechile", "vehicle")}

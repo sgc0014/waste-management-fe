@@ -26,7 +26,7 @@ function SliderItem({
   active = false,
   handleAdd,
   handleRemove,
-  hideMin = false,
+  hideMin = true,
   hideMax = false,
   onValueChange,
   currentValue = null,

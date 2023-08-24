@@ -10,17 +10,40 @@ export const getAllContainers = async (
   search,
   locationIds,
   siteIds,
+  region,
+  city,
+  zone,
+
 ) => {
   const pageNo = (page - 1) * pageSize;
   let url = `container/allContainers/?page=${pageNo}&page_size=${pageSize}`;
   if (customerIds) url += `&customer=${customerIds}`;
   if (locationIds) url += `&location=${locationIds}`;
-  if (siteIds) url += `&site_id=${siteIds}`;
-  if (selectedContainerType) url += `&container_type=${selectedContainerType}`;
+
+  if (siteIds && siteIds?.length > 0) url += `&site=${siteIds}`;
+  if (city && city?.length > 0) url += `&city_id=${city}`;
+  if (zone && zone?.length > 0) url += `&zone_id=${zone}`;
+  if (region && region?.length > 0) url += `&region_id=${region}`;
+
+  if (selectedContainerType) url += `&container_type_id=${selectedContainerType}`;
   if (createdBy) url += `&created_by=${createdBy}`;
   if (search) url += `&search=${search}`;
   const response = await axios.get(
     page && pageSize ? url : `container/allContainers/`
+  );
+  return response;
+};
+export const getAllContainersCount = async (
+  { site, region, group,container }
+) => {
+  let url = `/container/total_container_count/?`;
+
+  if (site && site?.length > 0) url += `&site=${site}`;
+  if (region && region?.length > 0) url += `&region=${region}`;
+  if (container && container?.length > 0) url += `&container=${container}`;
+  if (group) url += `&container_group=${group}`;
+  const response = await axios.get(
+    url
   );
   return response;
 };
@@ -79,11 +102,11 @@ export const getAllContainerUser = async () => {
 };
 
 export const getContainerLimited = async () => {
-  return await axios.get(`container/allContainersLimited/`);
+  return await axios.get(`container/allContainers/`);
 };
 
-export const getContainerSiteIds = async (page, pageSize) => {
-  return await axios.get(`container/allSiteId`);
+export const getContainerSiteIds = async (id) => {
+  return await axios.get(`site_area/allSitesByUser/${id}`);
 }
 
 export const getContainerLocations = async (page, pageSize) => {

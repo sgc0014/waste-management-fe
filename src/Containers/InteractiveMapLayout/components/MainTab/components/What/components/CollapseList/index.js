@@ -75,7 +75,7 @@ const CollapseList = ({
       setfiltered(
         data.filter((el) =>
           el?.hasOwnProperty("name")
-            ? el?.name.toLowerCase().includes(search.toLowerCase())
+            ? el?.name?.toString().toLowerCase().includes(search.toLowerCase())
             : el.toLowerCase().includes(search.toLowerCase())
         )
       );
@@ -157,8 +157,8 @@ const CollapseList = ({
                 vechile?.value
                   ? vechile?.value
                   : vechile?.name
-                  ? vechile?.name
-                  : vechile
+                    ? vechile?.name
+                    : vechile
               );
               const label = vechile?.name ?? vechile;
               return (
@@ -274,13 +274,12 @@ const CollapseList = ({
                   color={parentSelected ? "success.main" : "grey1.main"}
                 >
                   {selectedData.length > 0
-                    ? `(${
-                        showSelected
-                          ? selectedData &&
-                            showSelected &&
-                            findSelectedName(selectedData)
-                          : selectedData.length
-                      })`
+                    ? `(${showSelected
+                      ? selectedData &&
+                      showSelected &&
+                      findSelectedName(selectedData)
+                      : selectedData.length
+                    })`
                     : ""}
                 </Typography1>
               </Typography3>

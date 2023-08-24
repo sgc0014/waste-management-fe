@@ -17,6 +17,7 @@ import {
   setWorkplanFilter,
 } from "@/Redux/Action/workplanAction";
 import { max } from "lodash";
+import { translate } from "@/helpers/common";
 
 const Typography3 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
@@ -30,7 +31,9 @@ const Typography3 = styled(MuiTypography, {
 function Target({ setActiveTab }) {
   const dispatch = useDispatch();
 
-  const { previewMode, target, selectedRuleList } = useSelector(
+  const { previewMode, target, selectedRuleList,
+    containersCount
+  } = useSelector(
     (state) => state.workplanReducer
   );
   const {
@@ -38,7 +41,7 @@ function Target({ setActiveTab }) {
     collectedContainerPercentage,
     collectedWeight,
     workingHours,
-    stateActiveTasks,
+    stateActiveTasks=[],
   } = target;
 
   console.log("ut", collectedContainerNumber, collectedContainerPercentage);
@@ -49,32 +52,29 @@ function Target({ setActiveTab }) {
       range: collectedContainerNumber,
       id: "collectedContainerNumber",
       customMinValue: 0,
-      customMaxValue: selectedRuleList?.reduce((acc, cur) => {
-        acc += cur?.containers && cur?.containers?.length;
-        return acc;
-      }, 0),
+      customMaxValue: containersCount,
     },
-    {
-      name: "Collected Containers (%)",
-      range: collectedContainerPercentage,
-      id: "collectedContainerPercentage",
-      customMinValue: 0,
-      customMaxValue: 100,
-    },
-    {
-      name: "Collected Weight(Tn)",
-      range: collectedWeight,
-      id: "collectedWeight",
-      customMinValue: 0,
-      customMaxValue: 30,
-    },
-    {
-      name: "Working Hours (Hr)",
-      range: workingHours,
-      id: "workingHours",
-      customMinValue: 0,
-      customMaxValue: 18,
-    },
+    // {
+    //   name: "Collected Containers (%)",
+    //   range: collectedContainerPercentage,
+    //   id: "collectedContainerPercentage",
+    //   customMinValue: 0,
+    //   customMaxValue: 100,
+    // },
+    // {
+    //   name: "Collected Weight(Tn)",
+    //   range: collectedWeight,
+    //   id: "collectedWeight",
+    //   customMinValue: 0,
+    //   customMaxValue: 30,
+    // },
+    // {
+    //   name: "Working Hours (Hr)",
+    //   range: workingHours,
+    //   id: "workingHours",
+    //   customMinValue: 0,
+    //   customMaxValue: 18,
+    // },
   ];
 
   const handleValueChange = (value, field) => {
@@ -91,6 +91,7 @@ function Target({ setActiveTab }) {
 
   return (
     <Box
+      mt={'6px'}
       pb={"1rem"}
       sx={{
         display: "flex",
@@ -99,7 +100,7 @@ function Target({ setActiveTab }) {
         height: "100%",
       }}
     >
-      <Box mb={"30px"}>
+      <Box mb={"30px"} mt={"15px"}>
         {taskList.map((data) => (
           <SliderItem
             key={data?.id}
@@ -175,14 +176,16 @@ function Target({ setActiveTab }) {
           sx={{ color: "grey", marginRight: "auto" }}
           aria-label="Explore Bahamas Islands"
         >
-          Reset
+          {translate("Reset")}
         </Button>
         {!previewMode && (
           <ContainedButton
             setActiveTab={() => setActiveTab("whom")}
             showIcon={false}
           >
-            Assign Workplan
+            {translate("Assign Workplan")}
+
+
           </ContainedButton>
         )}
       </Box>

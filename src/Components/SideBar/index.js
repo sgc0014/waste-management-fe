@@ -208,52 +208,50 @@ const SideBar = () => {
   };
   const DashboardTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
-      {translate('Setting & Configuration')}
+      {translate("Setting & Configuration")}
     </Tooltip>
   );
   const ContractTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
-      {translate('My Contracts')}
+      {translate("My Contracts")}
     </Tooltip>
   );
   const RoleTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
-      {translate('Analytics')}
+      {translate("Analytics")}
     </Tooltip>
   );
   const UserTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
-      {translate('User & Roles')}
+      {translate("User & Roles")}
     </Tooltip>
   );
   const WorkplanTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
-      {translate('Workplan')}
+      {translate("Workplan")}
     </Tooltip>
   );
 
   const BrandTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
-      {translate('Dashboard')}
+      {translate("Dashboard")}
     </Tooltip>
   );
 
   const AccountTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
-      {translate('Account Setting')}
-
+      {translate("Account Setting")}
     </Tooltip>
   );
   const WorkPlan = (props) => (
     <Tooltip id="button-tooltip" {...props}>
-      {translate('Work Plan')}
-
+      {translate("Work Plan")}
     </Tooltip>
   );
 
   const NotificationTooltip = (props) => (
     <Tooltip id="button-tooltip" {...props} className="tool-tip-z-index">
-      {translate('Notifications')}
+      {translate("Notifications")}
     </Tooltip>
   );
   const InteractiveMapTooltip = (props) => (
@@ -329,7 +327,9 @@ const SideBar = () => {
                           <OverlayTrigger
                             className="tool-tip-z-index"
                             placement={
-                              localStorage.getItem('language') === 'he' ? 'left' : 'right'
+                              localStorage.getItem("language") === "he"
+                                ? "left"
+                                : "right"
                             }
                             delay={{ show: 250, hide: 400 }}
                             overlay={BrandTooltip}
@@ -348,7 +348,9 @@ const SideBar = () => {
                           {showConfiguration && (
                             <OverlayTrigger
                               placement={
-                                localStorage.getItem('language') === 'he' ? 'left' : 'right'
+                                localStorage.getItem("language") === "he"
+                                  ? "left"
+                                  : "right"
                               }
                               delay={{ show: 250, hide: 400 }}
                               overlay={DashboardTooltip}
@@ -379,10 +381,10 @@ const SideBar = () => {
                               // {CheckIsItAccessible("menu", "contract") ? (
                               <OverlayTrigger
                                 placement={
-                                  localStorage.getItem('language') === 'he' ? 'left' : 'right'
-
+                                  localStorage.getItem("language") === "he"
+                                    ? "left"
+                                    : "right"
                                 }
-
                                 delay={{ show: 250, hide: 400 }}
                                 overlay={ContractTooltip}
                               >
@@ -408,8 +410,9 @@ const SideBar = () => {
                             )}
                           <OverlayTrigger
                             placement={
-                              localStorage.getItem('language') === 'he' ? 'left' : 'right'
-
+                              localStorage.getItem("language") === "he"
+                                ? "left"
+                                : "right"
                             }
                             delay={{ show: 250, hide: 400 }}
                             overlay={RoleTooltip}
@@ -436,8 +439,9 @@ const SideBar = () => {
                           {CheckIsItAccessible("view", "contractuser") ? (
                             <OverlayTrigger
                               placement={
-                                localStorage.getItem('language') === 'he' ? 'left' : 'right'
-
+                                localStorage.getItem("language") === "he"
+                                  ? "left"
+                                  : "right"
                               }
                               delay={{ show: 250, hide: 400 }}
                               overlay={UserTooltip}
@@ -465,7 +469,7 @@ const SideBar = () => {
                           ) : (
                             ""
                           )}
-                          <OverlayTrigger
+                          {/* <OverlayTrigger
                             placement={
                               localStorage.getItem('language') === 'he' ? 'left' : 'right'
 
@@ -490,8 +494,8 @@ const SideBar = () => {
                                 alt=""
                               />
                             </Nav.Link>
-                          </OverlayTrigger>
-                          {/* <OverlayTrigger
+                          </OverlayTrigger> */}
+                          <OverlayTrigger
                             placement="right"
                             delay={{ show: 250, hide: 400 }}
                             overlay={WorkplanTooltip}
@@ -513,8 +517,8 @@ const SideBar = () => {
                                 alt=""
                               />
                             </Nav.Link>
-                          </OverlayTrigger> */}
-                          {/* <OverlayTrigger
+                          </OverlayTrigger>
+                          <OverlayTrigger
                             placement="right"
                             delay={{ show: 250, hide: 400 }}
                             overlay={InteractiveMapTooltip}
@@ -536,7 +540,7 @@ const SideBar = () => {
                                 alt=""
                               />
                             </Nav.Link>
-                          </OverlayTrigger> */}
+                          </OverlayTrigger>
                           {/* <OverlayTrigger
                             placement="right"
                             delay={{ show: 250, hide: 400 }}
@@ -726,14 +730,17 @@ const SideBar = () => {
                      */}
                     {localStorage.getItem("token") ? (
                       <div ref={myPorfileRef}>
-                        {localStorage.getItem('language') === 'he' ?
+                        {localStorage.getItem("language") === "he" ? (
                           <div className="account-box">
-
                             {localStorage.getItem("role") === "admin" ? (
                               <div className="user-account">
                                 <img src={userIcon} alt="userIcon" />
                                 <h6>{translate("Supervisor Account")}</h6>
-                                <img style={{ transform: 'rotate(180deg)' }} src={chevronRight} alt="chevronRight" />
+                                <img
+                                  style={{ transform: "rotate(180deg)" }}
+                                  src={chevronRight}
+                                  alt="chevronRight"
+                                />
                               </div>
                             ) : (
                               ""
@@ -741,10 +748,10 @@ const SideBar = () => {
                             <div className="user-image rtl">
                               <OverlayTrigger
                                 placement={
-                                  localStorage.getItem('language') === 'he' ? 'left' : 'right'
-
+                                  localStorage.getItem("language") === "he"
+                                    ? "left"
+                                    : "right"
                                 }
-
                                 delay={{ show: 250, hide: 400 }}
                                 overlay={AccountTooltip}
                               >
@@ -754,15 +761,15 @@ const SideBar = () => {
                               </OverlayTrigger>
                             </div>
                           </div>
-                          :
+                        ) : (
                           <div className="account-box">
                             <div className="user-image">
                               <OverlayTrigger
                                 placement={
-                                  localStorage.getItem('language') === 'he' ? 'left' : 'right'
-
+                                  localStorage.getItem("language") === "he"
+                                    ? "left"
+                                    : "right"
                                 }
-
                                 delay={{ show: 250, hide: 400 }}
                                 overlay={AccountTooltip}
                               >
@@ -781,8 +788,7 @@ const SideBar = () => {
                               ""
                             )}
                           </div>
-
-                        }
+                        )}
 
                         {showConfiguration && (
                           <div
@@ -790,7 +796,13 @@ const SideBar = () => {
                               dispatch(handleChangeSidebar(!showSidebar))
                             }
                           >
-                            <div className={(localStorage.getItem('language') === 'he' ? 'rtl-back-arrow' : 'back-arrow') + " bottom-back"}>
+                            <div
+                              className={
+                                (localStorage.getItem("language") === "he"
+                                  ? "rtl-back-arrow"
+                                  : "back-arrow") + " bottom-back"
+                              }
+                            >
                               <img
                                 src={backArrow}
                                 alt="backArrowIcon"
@@ -810,9 +822,13 @@ const SideBar = () => {
                          *  */}
 
                         {showUserDetail && (
-                          <div className={
-                            localStorage.getItem('language') === 'he' ?
-                              "user-detail rtl" : "user-detail"}>
+                          <div
+                            className={
+                              localStorage.getItem("language") === "he"
+                                ? "user-detail rtl"
+                                : "user-detail"
+                            }
+                          >
                             <div className="user-detail-box-top">
                               <div className="user-image-detail">
                                 <img src={profileImage} alt="" />
@@ -875,9 +891,12 @@ const SideBar = () => {
                                     <img
                                       src={rightSideCaret}
                                       alt="settingIcon"
-
                                       style={{
-                                        transform: localStorage.getItem('language') === 'he' ? 'rotate(180deg)':''
+                                        transform:
+                                          localStorage.getItem("language") ===
+                                            "he"
+                                            ? "rotate(180deg)"
+                                            : "",
                                       }}
                                     />
                                   </div>
@@ -886,8 +905,16 @@ const SideBar = () => {
                                       style={{
                                         backgroundColor: "white",
                                         position: "absolute",
-                                        left: localStorage.getItem('language') === 'he' ? undefined : '100%',
-                                        right: localStorage.getItem('language') === 'he' ? '100%' : undefined,
+                                        left:
+                                          localStorage.getItem("language") ===
+                                            "he"
+                                            ? undefined
+                                            : "100%",
+                                        right:
+                                          localStorage.getItem("language") ===
+                                            "he"
+                                            ? "100%"
+                                            : undefined,
 
                                         top: 0,
                                         display: "block",
@@ -945,7 +972,8 @@ const SideBar = () => {
                                       onClick={() => navigate("/admin/setup")}
                                       style={{ cursor: "pointer" }}
                                     >
-                                      {translate("Admin Dashboard")}                                     </div>
+                                      {translate("Admin Dashboard")}{" "}
+                                    </div>
                                   </li>
                                 )}
                                 <li>
@@ -979,27 +1007,43 @@ const SideBar = () => {
                         {path !== "/contracts" && (
                           <div className="sidebar-view">
                             <div className="sidebar-view-page-title">
-                              <h6 style={{
-                                textAlign: localStorage.getItem('language') === 'he' ? 'right' : 'left'
-                              }}>{translate("Configuration")}</h6>
+                              <h6
+                                style={{
+                                  textAlign:
+                                    localStorage.getItem("language") === "he"
+                                      ? "right"
+                                      : "left",
+                                }}
+                              >
+                                {translate("Configuration")}
+                              </h6>
                             </div>
                             <div className="sidebar-view-sub-menu">
                               {localStorage.getItem("role") === "admin" && (
                                 <p
                                   style={{
-                                    textAlign: localStorage.getItem('language') === 'he' ? 'right' : 'left'
+                                    textAlign:
+                                      localStorage.getItem("language") === "he"
+                                        ? "right"
+                                        : "left",
                                   }}
                                 >
                                   {translate("Fleet & Customers Management")}
                                 </p>
                               )}
-                              <div className={`subMenu-List ${localStorage.getItem('language') === 'he' ? 'rtl' : ''}`}>
+                              <div
+                                className={`subMenu-List ${localStorage.getItem("language") === "he"
+                                  ? "rtl"
+                                  : ""
+                                  }`}
+                              >
                                 <Accordion
                                   defaultActiveKey={getDefaultActiveKey(
                                     "MANAGEMENT"
                                   )}
                                 >
                                   {/* iubuyi */}
+
                                   <Accordion.Item eventKey="0">
                                     <Accordion.Header>
                                       <img src={listicon5} alt="" />
@@ -1015,60 +1059,28 @@ const SideBar = () => {
                                       </Nav.Link>
                                     </Accordion.Header>
                                     <Accordion.Body>
+
                                       <Nav className="">
                                         {CheckIsItAccessible(
                                           "view",
-                                          "location"
+                                          "city"
                                         ) ? (
                                           <Nav.Link
                                             onClick={() =>
-                                              navigate("/location")
+                                              navigate("/cities")
                                             }
                                             className={
-                                              path === "/location"
+                                              path === "/cities"
                                                 ? "active"
                                                 : ""
                                             }
                                           >
-                                            {translate("Location")}
-                                          </Nav.Link>
-                                        ) : (
-                                          ""
-                                        )}
-                                        {CheckIsItAccessible(
-                                          "view",
-                                          "locationtype"
-                                        ) ? (
-                                          <Nav.Link
-                                            onClick={() =>
-                                              navigate("/locationtypes")
-                                            }
-                                            className={
-                                              path === "/locationtypes"
-                                                ? "active"
-                                                : ""
-                                            }
-                                          >
-                                            {translate("Location Types")}
-                                          </Nav.Link>
-                                        ) : (
-                                          ""
-                                        )}
-                                        {CheckIsItAccessible(
-                                          "view",
-                                          "locationgroup"
-                                        ) ? (
-                                          <Nav.Link
-                                            onClick={() =>
-                                              navigate("/locationtypegroup")
-                                            }
-                                            className={
-                                              path === "/locationtypegroup"
-                                                ? "active"
-                                                : ""
-                                            }
-                                          >
-                                            {translate("Location Groups")}
+                                            <li
+                                              style={{ listStyleType: "disc" }}
+                                            >
+                                              {translate("Cities")}
+
+                                            </li>
                                           </Nav.Link>
                                         ) : (
                                           ""
@@ -1083,7 +1095,11 @@ const SideBar = () => {
                                               path === "/zones" ? "active" : ""
                                             }
                                           >
-                                            {translate("Zones")}
+                                            <li
+                                              style={{ listStyleType: "disc" }}
+                                            >
+                                              {translate("Zones")}
+                                            </li>
                                           </Nav.Link>
                                         ) : (
                                           ""
@@ -1102,12 +1118,16 @@ const SideBar = () => {
                                                 : ""
                                             }
                                           >
-                                            {translate("Zone Types")}
+                                            <li
+                                              style={{ listStyleType: "disc" }}
+                                            >
+                                              {translate("Zone Types")}
+                                            </li>
                                           </Nav.Link>
                                         ) : (
                                           ""
                                         )}
-                                        {CheckIsItAccessible(
+                                        {/* {CheckIsItAccessible(
                                           "view",
                                           "zonegroup"
                                         ) ? (
@@ -1121,11 +1141,171 @@ const SideBar = () => {
                                                 : ""
                                             }
                                           >
-                                            {translate("Zones Groups")}
+                                            <li
+                                              style={{ listStyleType: "disc" }}
+                                            >
+                                              {translate("Zones Groups")}{" "}
+                                            </li>
+                                          </Nav.Link>
+                                        ) : (
+                                          ""
+                                        )} */}
+                                        {CheckIsItAccessible(
+                                          "view",
+                                          "region"
+                                        ) ? (
+                                          <Nav.Link
+                                            onClick={() =>
+                                              navigate("/region")
+                                            }
+                                            className={
+                                              path === "/region"
+                                                ? "active"
+                                                : ""
+                                            }
+                                          >
+                                            <li
+                                              style={{ listStyleType: "disc" }}
+                                            >
+                                              {translate("Region")}
+                                            </li>
                                           </Nav.Link>
                                         ) : (
                                           ""
                                         )}
+                                        {CheckIsItAccessible(
+                                          "view",
+                                          "region"
+                                        ) ? (
+                                          <Nav.Link
+                                            onClick={() =>
+                                              navigate("/regiontypes")
+                                            }
+                                            className={
+                                              path === "/regiontypes"
+                                                ? "active"
+                                                : ""
+                                            }
+                                          >
+                                            <li
+                                              style={{ listStyleType: "disc" }}
+                                            >
+                                              {translate("Region Types")}
+                                            </li>
+                                          </Nav.Link>
+                                        ) : (
+                                          ""
+                                        )}
+                                        {CheckIsItAccessible("view", "site") ? (
+                                          <Nav.Link
+                                            onClick={() =>
+                                              // (window.location.href = "zones")
+                                              navigate("/sites")
+                                            }
+                                            className={
+                                              path === "/sites" ? "active" : ""
+                                            }
+                                          >
+                                            <li
+                                              style={{ listStyleType: "disc" }}
+                                            >
+                                              {translate("Sites")}
+                                            </li>
+                                          </Nav.Link>
+                                        ) : (
+                                          ""
+                                        )}
+                                        {CheckIsItAccessible("view", "site") ? (
+                                          <Nav.Link
+                                            onClick={() =>
+                                              // (window.location.href = "zones")
+                                              navigate("/sitestypes")
+                                            }
+                                            className={
+                                              path === "/sitestypes" ? "active" : ""
+                                            }
+                                          >
+                                            <li
+                                              style={{ listStyleType: "disc" }}
+                                            >
+                                              {translate("Sites Types")}
+                                            </li>
+                                          </Nav.Link>
+                                        ) : (
+                                          ""
+                                        )}
+
+
+                                        {CheckIsItAccessible(
+                                          "view",
+                                          "location"
+                                        ) ? (
+                                          <Nav.Link
+                                            onClick={() =>
+                                              navigate("/location")
+                                            }
+                                            className={
+                                              path === "/location"
+                                                ? "active"
+                                                : ""
+                                            }
+                                          >
+                                            <li
+                                              style={{ listStyleType: "disc" }}
+                                            >
+                                              {translate("Location")}{" "}
+                                            </li>
+                                          </Nav.Link>
+                                        ) : (
+                                          ""
+                                        )}
+                                        {CheckIsItAccessible(
+                                          "view",
+                                          "locationtype"
+                                        ) ? (
+                                          <Nav.Link
+                                            onClick={() =>
+                                              navigate("/locationtypes")
+                                            }
+                                            className={
+                                              path === "/locationtypes"
+                                                ? "active"
+                                                : ""
+                                            }
+                                          >
+                                            <li
+                                              style={{ listStyleType: "disc" }}
+                                            >
+                                              {translate("Location Types")}{" "}
+                                            </li>
+                                          </Nav.Link>
+                                        ) : (
+                                          ""
+                                        )}
+                                        {/* {CheckIsItAccessible(
+                                          "view",
+                                          "locationgroup"
+                                        ) ? (
+                                          <Nav.Link
+                                            onClick={() =>
+                                              navigate("/locationtypegroup")
+                                            }
+                                            className={
+                                              path === "/locationtypegroup"
+                                                ? "active"
+                                                : ""
+                                            }
+                                          >
+                                            <li
+                                              style={{ listStyleType: "disc" }}
+                                            >
+                                              {translate("Location Groups")}
+                                            </li>
+                                          </Nav.Link>
+                                        ) : (
+                                          ""
+                                        )} */}
+
                                       </Nav>
                                     </Accordion.Body>
                                   </Accordion.Item>
@@ -1360,7 +1540,10 @@ const SideBar = () => {
                                 localStorage.getItem("role") === "admin" ? (
                                 <p
                                   style={{
-                                    textAlign: localStorage.getItem('language') === 'he' ? 'right' : 'left'
+                                    textAlign:
+                                      localStorage.getItem("language") === "he"
+                                        ? "right"
+                                        : "left",
                                   }}
                                 >
                                   {" "}
@@ -1459,23 +1642,7 @@ const SideBar = () => {
                                     ) : (
                                       ""
                                     )} */}
-                                  {CheckIsItAccessible("view", "city") ? (
-                                    <Accordion.Item
-                                      eventKey="4"
-                                      className="citiesAccordion"
-                                    >
-                                      <Accordion.Header
-                                        onClick={() => navigate("/cities")}
-                                      >
-                                        <img src={listicon9} alt="" />
-                                        <Nav.Link>
-                                          {translate("Cities")}
-                                        </Nav.Link>
-                                      </Accordion.Header>
-                                    </Accordion.Item>
-                                  ) : (
-                                    ""
-                                  )}
+
                                 </Accordion>
                               </div>
                             </div>

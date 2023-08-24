@@ -233,28 +233,40 @@ function What({
                 {value === 0 ? (
                   <StyledTab
                     whereSection={true}
-                    label={translate("Threshold")}
+                    label={translate("Waste Category")}
                   />
                 ) : value === 1 ? (
                   <StyledTab
                     whereSection={true}
-                    label={translate("Target")}
+                    label={translate("Collection Reason")}
                     sx={{
                       color: "text.primary",
                       background: "#fff",
                     }}
                     style={{ pointerEvents: "none" }}
                   />
-                ) : (
+                ) : value === 2 ? (
                   <StyledTab
                     whereSection={true}
-                    label={translate("Logic")}
+                    label={translate("Collection Logic")}
                     style={{ pointerEvents: "none" }}
                     sx={{
                       color: "text.primary",
                       background: "#fff",
                     }}
                   />
+                ) : value === 3 ? (
+                  <StyledTab
+                    whereSection={true}
+                    label={translate("Collection Target")}
+                    style={{ pointerEvents: "none" }}
+                    sx={{
+                      color: "text.primary",
+                      background: "#fff",
+                    }}
+                  />
+                ) : (
+                  " "
                 )}
               </StyledTabs>
             ) : (
@@ -263,16 +275,44 @@ function What({
                 onChange={handleChange}
                 whatSection={true}
               >
-                <StyledTab whatSection={true} label="Waste Category" />
-                <StyledTab whatSection={true} label={translate("Threshold")} />
+                <StyledTab
+                  whatSection={true}
+                  label={
+                    <Typography sx={{ textAlign: "center" }}>
+                      {translate("Waste")} <br /> {translate("Category")}
+                    </Typography>
+                  }
+                />
+                <StyledTab
+                  whatSection={true}
+                  label={
+                    <Typography sx={{ textAlign: "center" }}>
+                      {translate("Collection")} <br /> {translate("Reason")}
+                    </Typography>
+                  }
+                />
 
-                <StyledTab whatSection={true} label={translate("Logic")} />
-                <StyledTab whatSection={true} label={translate("Target")} />
+                <StyledTab
+                  whatSection={true}
+                  label={
+                    <Typography sx={{ textAlign: "center" }}>
+                      {translate("Collection")} <br /> {translate("Logic")}
+                    </Typography>
+                  }
+                />
+                <StyledTab
+                  whatSection={true}
+                  label={
+                    <Typography sx={{ textAlign: "center" }}>
+                      {translate("Collection")} <br /> {translate("Target")}
+                    </Typography>
+                  }
+                />
               </StyledTabs>
             )}
           </Box>
 
-          <Box pt={"18px"} height={"53vh"} overflow={"auto"}>
+          <Box height={"53vh"} overflow={"auto"}>
             <Box p={"0 20px"} height={"433px"}>
               {value === 0 ? (
                 <WasteCategory

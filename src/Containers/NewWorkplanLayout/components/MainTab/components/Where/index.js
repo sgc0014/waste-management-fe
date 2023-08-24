@@ -60,7 +60,7 @@ const Typography4 = styled(MuiTypography, {
   fontWeight: 400,
   lineHeight: "18.75px",
 }));
-function Where({
+function  Where({
   toggleExpand,
   expand,
   activeTab,
@@ -70,12 +70,17 @@ function Where({
   selectedCity,
   selectedZone,
   selectedVechile,
+  stateSelectedSite,
+  setSelectedSite,
+  stateSelectedRegion,
+  setSelectedRegion,
   setSelectedCity,
   setSelectedZone,
   setSelectedVechile,
   selectedLocation,
   setSelectedLocation,
   enableEdit,
+  handleFilter,
   visited,
 }) {
   const anchorRef = React.useRef(null);
@@ -137,7 +142,7 @@ function Where({
             p={"22px 24px"}
             sx={{ borderRadius: "30px" }}
             boxShadow={"0px 4px 6px rgba(0, 0, 0, 0.08)"}
-            width={"1011px"}
+            width={"1200px"}
             height={"470px"}
             marginTop={"2rem"}
           >
@@ -150,10 +155,14 @@ function Where({
               setSelectedVechile={setSelectedVechile}
               selectedLocation={selectedLocation}
               setSelectedLocation={setSelectedLocation}
+              stateSelectedRegion={stateSelectedRegion}
+              setSelectedRegion={setSelectedRegion}
+              stateSelectedSite={stateSelectedSite}
+              setSelectedSite={setSelectedSite}
               setActiveTab={setActiveTab}
               enableEdit={enableEdit}
+              handleFilter={handleFilter}
               setExpand={setExpand}
-             
             />
             {/* <Box textAlign={'end'}>
                   <Button endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}>

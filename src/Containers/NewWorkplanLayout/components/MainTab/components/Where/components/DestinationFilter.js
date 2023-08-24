@@ -47,8 +47,16 @@ import { translate } from "../../../../../../../helpers/common";
 import { AccessTime } from "@mui/icons-material";
 import { toast } from "react-toastify";
 import { ContainedButton } from "@/Components/Buttons";
-import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
-
+import {
+  filterVehicles,
+  setWorkplanAllFilter,
+} from "@/Redux/Action/workplanAction";
+import { getSiteList } from "@/Redux/Action/siteAction";
+import { getRegionList } from "@/Redux/Action/regionAction";
+import { getAllContainers } from "@/API/Container/Container";
+import { GET_ALL_CONTAINER_SUCCESS } from "@/Redux/Action/types";
+import { getAllCities } from "@/Redux/Action/cityAction";
+import { getZoneList } from "@/Redux/Action/zoneAction";
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -108,36 +116,53 @@ function DestinationFilter({
   selectedVechile,
   setSelectedCity,
   setSelectedZone,
+  stateSelectedSite,
+  setSelectedSite,
+  stateSelectedRegion,
+  setSelectedRegion,
   setSelectedVechile,
   selectedLocation,
   setSelectedLocation,
   setActiveTab,
   setExpand,
   enableEdit,
+  handleFilter,
 }) {
   console.log("selectedCity", selectedCity);
   const dispatch = useDispatch();
   const [searchCity, setSearchCity] = useState("");
   const [searchZone, setSearchZone] = useState("");
   const [searchVechile, setSearchVechile] = useState("");
+  const [searchRegion, setSearchRegion] = useState("");
+  const [searchSite, setSearchSite] = useState("");
   const { previewMode } = useSelector((state) => state.workplanReducer);
 
   const [prevSelectedCity, setPrevSelectedCity] = useState(selectedCity || []);
   const [prevSelectedLocation, setPrevSelectedLocation] = useState(
     selectedLocation || []
   );
-  const [prevSelectedZone, setPrevSelectedZone] = useState(selectedZone || []);
+  const [prevSelectedZone] = useState(selectedZone || []);
+  const [prevSelectedSite] = useState(stateSelectedSite || []);
+  const [prevSelectedRegion] = useState(stateSelectedRegion || []);
 
   const hasChange = () => {
     return (
       selectedCity.join(",") !== prevSelectedCity.join(",") ||
       selectedLocation.join(",") !== prevSelectedLocation.join(",") ||
-      selectedZone.join(",") !== prevSelectedZone.join(",")
+      selectedZone.join(",") !== prevSelectedZone.join(",") ||
+      stateSelectedSite.join(",") !== prevSelectedSite.join(",") ||
+      stateSelectedRegion.join(",") !== prevSelectedRegion.join(",")
     );
   };
   const { destinations, zones, locations, favoriteList } = useSelector(
     (state) => state.filterReducer
   );
+
+  const { allSite } = useSelector((state) => state.siteReducer);
+  const { allRegion } = useSelector((state) => state.regionReducer);
+  const { allCity } = useSelector((state) => state.cityReducer);
+  const { allZone } = useSelector((state) => state.zoneReducer);
+  console.log("locationss", locations);
 
   const handleSelectAll = (name, value) => {
     console.log(
@@ -161,6 +186,18 @@ function DestinationFilter({
           el?.toLowerCase().includes(searchZone.toLowerCase())
         )
       );
+    } else if (name.toLowerCase().includes("region")) {
+      setSelectedRegion(
+        value?.filter((el) =>
+          el?.toLowerCase().includes(searchRegion.toLowerCase())
+        )
+      );
+    } else if (name.toLowerCase().includes("site")) {
+      setSelectedSite(
+        value?.filter((el) =>
+          el?.toLowerCase().includes(searchSite.toLowerCase())
+        )
+      );
     } else {
       setSelectedLocation(
         value?.filter((el) =>
@@ -178,6 +215,69 @@ function DestinationFilter({
     }
   }, [favoriteList]);
   console.log("has", hasChange());
+  useEffect(() => {
+    dispatch(getSiteList());
+    dispatch(getRegionList());
+    dispatch(getAllCities());
+    dispatch(getZoneList());
+  }, []);
+
+  const handleClickNext = () => {
+    console.log(
+      "datacheck city, zone, region,site",
+      selectedCity,
+      selectedZone,
+      stateSelectedRegion,
+      stateSelectedSite
+    );
+    dispatch(
+      setWorkplanAllFilter({
+        selectedCity: selectedCity,
+        selectedZone: selectedZone,
+        selectedLocation: selectedLocation,
+        selectedRegion: stateSelectedRegion,
+        selectedSite: stateSelectedSite,
+      })
+    );
+    dispatch(filterVehicles());
+    getAllContainers(
+      1,
+      99999999999,
+      null,
+      null,
+      null,
+      null,
+      null,
+      allSite?.results
+        ?.filter((el) => stateSelectedSite?.includes(el?.name))
+        ?.map((el) => el?.id),
+      allRegion?.results
+        ?.filter((el) => stateSelectedRegion?.includes(el?.name))
+        ?.map((el) => el?.id),
+      allCity?.results
+        ?.filter((el) => selectedCity?.includes(el?.name))
+        ?.map((el) => el?.id),
+      allZone?.results
+        ?.filter((el) => selectedZone?.includes(el?.name))
+        ?.map((el) => el?.id)
+    )
+      .then((response) => {
+        dispatch({
+          type: GET_ALL_CONTAINER_SUCCESS,
+          payload: response?.data?.results,
+        });
+      })
+      .catch((error) => {
+        toast.error("Something went wrong, please try again");
+      });
+    if (previewMode) {
+      setExpand(false);
+    } else {
+      setActiveTab("when");
+    }
+  };
+
+  console.log("selectedd", destinations, zones, allRegion);
 
   return (
     <>
@@ -190,14 +290,14 @@ function DestinationFilter({
       >
         {localStorage.getItem("language") === "he" ? (
           <Fragment>
-            <Grid item xs={4} sx={{ paddingRight: "15px" }}>
-              <VehicleSection
-                selectedVechile={selectedLocation}
-                vechiles={locations}
-                searchVechile={searchVechile}
-                setSelectedVechile={setSelectedLocation}
+            <Grid item xs={3} sx={{ paddingRight: "15px" }}>
+              <SiteSection
+                selectedVechile={stateSelectedSite}
+                vechiles={allSite?.results?.map((el) => el?.name)}
+                searchVechile={searchSite}
+                setSelectedVechile={setSelectedSite}
                 handleSelectAll={handleSelectAll}
-                setSearchVechile={setSearchVechile}
+                setSearchVechile={setSearchSite}
               />
               <Box pt={"26px"} textAlign={"end"}>
                 <Button
@@ -212,20 +312,31 @@ function DestinationFilter({
                 </Button>
               </Box>
             </Grid>
-            <Grid item xs={4}>
+
+            <Grid item xs={3}>
+              <RegionSection
+                selectedVechile={stateSelectedRegion}
+                vechiles={allRegion?.results?.map((el) => el?.name)}
+                searchVechile={searchRegion}
+                setSelectedVechile={setSelectedRegion}
+                handleSelectAll={handleSelectAll}
+                setSearchVechile={setSearchRegion}
+              />
+            </Grid>
+            <Grid item xs={3}>
               <ZoneSection
                 selectedZone={selectedZone}
-                zones={zones}
+                zones={allZone?.results?.map((el) => el?.name)}
                 searchZone={searchZone}
                 setSelectedZone={setSelectedZone}
                 handleSelectAll={handleSelectAll}
                 setSearchZone={setSearchZone}
               />
             </Grid>
-            <Grid item xs={4}>
+            <Grid item xs={3}>
               <CitySection
                 selectedCity={selectedCity}
-                destinations={destinations}
+                destinations={allCity?.results?.map((el) => el?.name)}
                 searchCity={searchCity}
                 setSearchCity={setSearchCity}
                 handleSelectAll={handleSelectAll}
@@ -238,13 +349,13 @@ function DestinationFilter({
             <Box
               item
               sx={{
-                width: "360px",
+                width: "390px",
                 paddingLeft: "15px",
               }}
             >
               <CitySection
                 selectedCity={selectedCity}
-                destinations={destinations}
+                destinations={allCity?.results?.map((el) => el?.name)}
                 searchCity={searchCity}
                 setSearchCity={setSearchCity}
                 handleSelectAll={handleSelectAll}
@@ -261,7 +372,7 @@ function DestinationFilter({
             >
               <ZoneSection
                 selectedZone={selectedZone}
-                zones={zones}
+                zones={allZone?.results?.map((el) => el?.name)}
                 searchZone={searchZone}
                 setSelectedZone={setSelectedZone}
                 handleSelectAll={handleSelectAll}
@@ -269,13 +380,23 @@ function DestinationFilter({
               />
             </Box>
             <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
-              <VehicleSection
-                selectedVechile={selectedLocation}
-                vechiles={locations}
-                searchVechile={searchVechile}
-                setSelectedVechile={setSelectedLocation}
+              <RegionSection
+                selectedVechile={stateSelectedRegion}
+                vechiles={allRegion?.results?.map((el) => el?.name)}
+                searchVechile={searchRegion}
+                setSelectedVechile={setSelectedRegion}
                 handleSelectAll={handleSelectAll}
-                setSearchVechile={setSearchVechile}
+                setSearchVechile={setSearchRegion}
+              />
+            </Box>
+            <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
+              <SiteSection
+                selectedVechile={stateSelectedSite}
+                vechiles={allSite?.results?.map((el) => el?.name)}
+                searchVechile={searchSite}
+                setSelectedVechile={setSelectedSite}
+                handleSelectAll={handleSelectAll}
+                setSearchVechile={setSearchSite}
               />
             </Box>
           </Fragment>
@@ -290,33 +411,17 @@ function DestinationFilter({
               : true
             : (selectedCity && selectedCity.length > 0) ||
               (selectedLocation && selectedLocation.length > 0) ||
-              (selectedZone && selectedZone.length > 0)
-              ? false
-              : true
+              (selectedZone && selectedZone.length > 0) ||
+              (stateSelectedRegion && stateSelectedRegion.length > 0) ||
+              (stateSelectedSite && stateSelectedSite.length > 0)
+            ? false
+            : true
         }
         onClick={() => {
-          if (previewMode) {
-            dispatch(
-              setWorkplanAllFilter({
-                selectedCity: selectedCity,
-                selectedZone: selectedZone,
-                selectedLocation: selectedLocation,
-              })
-            );
-            setExpand(false);
-          } else {
-            dispatch(
-              setWorkplanAllFilter({
-                selectedCity: selectedCity,
-                selectedZone: selectedZone,
-                selectedLocation: selectedLocation,
-              })
-            );
-            setActiveTab("when");
-          }
+          handleClickNext();
         }}
       >
-        {previewMode ? "Save Edits" : "Next Step"}
+        {previewMode ? translate("Save Edits") : translate("Next Step")}
       </ContainedButton>
     </>
   );
@@ -360,7 +465,8 @@ const FavoriteSection = () => {
     return (
       favorite?.type === "filter" &&
       getValueFromQueryString(favorite.value, name) &&
-      `(${getValueFromQueryString(favorite.value, name).split(":").length
+      `(${
+        getValueFromQueryString(favorite.value, name).split(":").length
       }) ${name}`
     );
   };
@@ -504,8 +610,8 @@ const FavoriteList = ({
                   ? sucessBar
                   : successCharger
                 : favorite?.type === "dashboard"
-                  ? darkBar
-                  : darkCharger
+                ? darkBar
+                : darkCharger
             }
             sx={{
               color: checkIfSelected(favorite) ? "success.main" : "black",
@@ -549,21 +655,22 @@ const FavoriteList = ({
             color={"grey1.main"}
           >
             {favorite?.type === "filter" &&
-              getValueFromQueryString(favorite.value, "isDynamicDate") === "true"
+            getValueFromQueryString(favorite.value, "isDynamicDate") === "true"
               ? `${getValueFromQueryString(
-                favorite.value,
-                "selectedDateName"
-              )} `
+                  favorite.value,
+                  "selectedDateName"
+                )} `
               : `${formatMomentDate(
-                favorite.value,
-                "dateFrom",
-                "D MMM"
-              )}-${formatMomentDate(favorite.value, "dateTo", "D MMM")}. `}
+                  favorite.value,
+                  "dateFrom",
+                  "D MMM"
+                )}-${formatMomentDate(favorite.value, "dateTo", "D MMM")}. `}
             {favorite?.type === "filter" &&
               getValueFromQueryString(favorite.value, "selectedCity") &&
-              `(${getValueFromQueryString(favorite.value, "selectedCity").split(
-                ":"
-              ).length
+              `(${
+                getValueFromQueryString(favorite.value, "selectedCity").split(
+                  ":"
+                ).length
               }) city`}
             {returnLength(favorite, "selectedCity", "city")}
             {returnLength(favorite, "selectedVechile", "vehicle")}
@@ -963,6 +1070,324 @@ const ZoneSection = ({
   );
 };
 
+const SiteSection = ({
+  selectedVechile,
+  vechiles,
+  searchVechile,
+  setSelectedVechile,
+  handleSelectAll,
+  setSearchVechile,
+}) => {
+  return (
+    <Fragment>
+      <DestinationHeader
+        value={searchVechile}
+        setValue={setSearchVechile}
+        flexDirection={"column"}
+        header={"Select Site"}
+        buttonText={"Select All"}
+        handleSelectAll={handleSelectAll}
+        selected={selectedVechile}
+        options={vechiles}
+      />
+
+      <Box
+        sx={{
+          marginTop: "12px",
+          height: "240px",
+          overflow: "auto",
+          "&::-webkit-scrollbar": {
+            width: "4px",
+            height: "54px",
+          },
+          "&::-webkit-scrollbar-thumb": {
+            background: "#B5B5C3",
+            borderRadius: "5px",
+          },
+        }}
+        display={"flex"}
+        flexDirection={"column"}
+        gap={"16px"}
+      >
+        {vechiles
+          ?.filter((el) =>
+            el?.toLowerCase().includes(searchVechile.toLowerCase())
+          )
+          .map((item) => (
+            <Box
+              sx={{ cursor: "pointer" }}
+              style={{ paddingTop: "0" }}
+              onClick={() => {
+                if (selectedVechile.includes(item)) {
+                  setSelectedVechile(
+                    selectedVechile.filter((name) => name !== item)
+                  );
+                } else {
+                  setSelectedVechile([...selectedVechile, item]);
+                }
+              }}
+            >
+              <Box
+                display="flex"
+                alignItems={"center"}
+                justifyContent={
+                  localStorage.getItem("language") === "he" ? "end" : "start"
+                }
+                flexDirection={
+                  localStorage.getItem("language") === "he"
+                    ? "row-reverse"
+                    : "row"
+                }
+                gap={"12px"}
+                style={{ paddingTop: "0" }}
+              >
+                <Box
+                  display="flex"
+                  justifyContent={"center"}
+                  alignItems="center"
+                  width="48px"
+                  borderRadius={"12px"}
+                  height="48px"
+                  bgcolor="#F8F8F8"
+                  sx={{
+                    border: selectedVechile.includes(item)
+                      ? "1px solid"
+                      : "none",
+                    borderColor: selectedVechile.includes(item)
+                      ? "success.main"
+                      : "none",
+                  }}
+                  style={{ paddingTop: "0" }}
+                >
+                  <FlagOutlinedIcon
+                    sx={{
+                      color: selectedVechile.includes(item)
+                        ? "success.main"
+                        : "black",
+                      width: "24px",
+                      height: "24px",
+                    }}
+                  />
+                </Box>
+                <Typography4
+                  color={
+                    selectedVechile.includes(item)
+                      ? "success.main"
+                      : "text.primary.main"
+                  }
+                  sx={{
+                    fontFamily: "Roboto",
+                    fontSize: "16px",
+                    fontStyle: "normal",
+                    fontWeight: 400,
+                    lineHeight: "normal",
+                  }}
+                >
+                  {item}
+                </Typography4>
+                {selectedVechile.includes(item) && (
+                  <IconButton>
+                    <DoneIcon sx={{ color: "success.main" }} />
+                  </IconButton>
+                )}
+                {selectedVechile.includes(item) && (
+                  <IconButton
+                    sx={{
+                      margin:
+                        localStorage.getItem("language") === "he"
+                          ? "0"
+                          : "0 auto",
+                    }}
+                  >
+                    <CloseIcon sx={{ width: "12px", height: "12px" }} />
+                  </IconButton>
+                )}
+              </Box>
+            </Box>
+          ))}
+      </Box>
+      <Box>
+        <Tooltip title={selectedVechile?.join(",")}>
+          <Typography5
+            sx={{
+              color: "#717171",
+              fontSize: "14px",
+              margin: "1rem 0",
+              padding: "15px 0 14px",
+              fontFamily: "Poppins",
+              fontStyle: "normal",
+              fontWeight: "400",
+              lineHeight: "normal",
+            }}
+          >
+            {selectedVechile?.length} {translate("Site selected")} :{" "}
+            {selectedVechile?.slice(0, 2).join(",")}
+            {selectedVechile?.length > 2 && "..."}
+          </Typography5>
+        </Tooltip>
+      </Box>
+    </Fragment>
+  );
+};
+const RegionSection = ({
+  selectedVechile,
+  vechiles,
+  searchVechile,
+  setSelectedVechile,
+  handleSelectAll,
+  setSearchVechile,
+}) => {
+  return (
+    <Fragment>
+      <DestinationHeader
+        value={searchVechile}
+        setValue={setSearchVechile}
+        flexDirection={"column"}
+        header={"Select Region"}
+        buttonText={"Select All"}
+        handleSelectAll={handleSelectAll}
+        selected={selectedVechile}
+        options={vechiles}
+      />
+
+      <Box
+        sx={{
+          marginTop: "12px",
+          height: "240px",
+          overflow: "auto",
+          "&::-webkit-scrollbar": {
+            width: "4px",
+            height: "54px",
+          },
+          "&::-webkit-scrollbar-thumb": {
+            background: "#B5B5C3",
+            borderRadius: "5px",
+          },
+        }}
+        display={"flex"}
+        flexDirection={"column"}
+        gap={"16px"}
+      >
+        {vechiles
+          ?.filter((el) =>
+            el?.toLowerCase().includes(searchVechile.toLowerCase())
+          )
+          .map((item) => (
+            <Box
+              sx={{ cursor: "pointer" }}
+              style={{ paddingTop: "0" }}
+              onClick={() => {
+                if (selectedVechile.includes(item)) {
+                  setSelectedVechile(
+                    selectedVechile.filter((name) => name !== item)
+                  );
+                } else {
+                  setSelectedVechile([...selectedVechile, item]);
+                }
+              }}
+            >
+              <Box
+                display="flex"
+                alignItems={"center"}
+                justifyContent={
+                  localStorage.getItem("language") === "he" ? "end" : "start"
+                }
+                flexDirection={
+                  localStorage.getItem("language") === "he"
+                    ? "row-reverse"
+                    : "row"
+                }
+                gap={"12px"}
+                style={{ paddingTop: "0" }}
+              >
+                <Box
+                  display="flex"
+                  justifyContent={"center"}
+                  alignItems="center"
+                  width="48px"
+                  borderRadius={"12px"}
+                  height="48px"
+                  bgcolor="#F8F8F8"
+                  sx={{
+                    border: selectedVechile.includes(item)
+                      ? "1px solid"
+                      : "none",
+                    borderColor: selectedVechile.includes(item)
+                      ? "success.main"
+                      : "none",
+                  }}
+                  style={{ paddingTop: "0" }}
+                >
+                  <FlagOutlinedIcon
+                    sx={{
+                      color: selectedVechile.includes(item)
+                        ? "success.main"
+                        : "black",
+                      width: "24px",
+                      height: "24px",
+                    }}
+                  />
+                </Box>
+                <Typography4
+                  color={
+                    selectedVechile.includes(item)
+                      ? "success.main"
+                      : "text.primary.main"
+                  }
+                  sx={{
+                    fontFamily: "Roboto",
+                    fontSize: "16px",
+                    fontStyle: "normal",
+                    fontWeight: 400,
+                    lineHeight: "normal",
+                  }}
+                >
+                  {item}
+                </Typography4>
+                {selectedVechile.includes(item) && (
+                  <IconButton>
+                    <DoneIcon sx={{ color: "success.main" }} />
+                  </IconButton>
+                )}
+                {selectedVechile.includes(item) && (
+                  <IconButton
+                    sx={{
+                      margin:
+                        localStorage.getItem("language") === "he"
+                          ? "0"
+                          : "0 auto",
+                    }}
+                  >
+                    <CloseIcon sx={{ width: "12px", height: "12px" }} />
+                  </IconButton>
+                )}
+              </Box>
+            </Box>
+          ))}
+      </Box>
+      <Box>
+        <Tooltip title={selectedVechile?.join(",")}>
+          <Typography5
+            sx={{
+              color: "#717171",
+              fontSize: "14px",
+              margin: "1rem 0",
+              padding: "15px 0 14px",
+              fontFamily: "Poppins",
+              fontStyle: "normal",
+              fontWeight: "400",
+              lineHeight: "normal",
+            }}
+          >
+            {selectedVechile?.length} {translate("Region selected")} :{" "}
+            {selectedVechile?.slice(0, 2).join(",")}
+            {selectedVechile?.length > 2 && "..."}
+          </Typography5>
+        </Tooltip>
+      </Box>
+    </Fragment>
+  );
+};
 const VehicleSection = ({
   selectedVechile,
   vechiles,

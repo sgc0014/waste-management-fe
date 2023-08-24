@@ -8,6 +8,7 @@ import {
   DeleteSingleContainer,
   addContainer,
   getAllContainers,
+  getContainerDetails,
   updateSingleContainer,
 } from "../../API/Container/Container";
 import { toast } from "react-toastify";
@@ -27,13 +28,36 @@ import { Divider } from "@mui/material";
 import { allZoneByCustomer } from "./../../Redux/Action/zoneAction";
 import { getLocationByCustomer } from "./../../Redux/Action/locationAction";
 import { getAllCitiesByCustomer } from "../../Redux/Action/cityAction.js";
+import { allRegionByCustomer } from "@/Redux/Action/regionAction";
+import { allSiteByCustomer } from "@/Redux/Action/siteAction";
 
 export const EditContainerDialog = (props) => {
   console.log("props==>", props);
-  const [form, setForm] = useState(props?.form);
+  const [form, setForm] = useState({
+    container_name: props?.singleContainer?.container_name ?? "",
+    container_id: props?.singleContainer?.container_id ?? "",
+    sensor_id: props?.singleContainer?.sensor_id ?? "",
+    sim_id: props?.singleContainer?.sim_id ?? "",
+    site_id: props?.singleContainer?.site_id ?? "",
+    container_type: props?.singleContainer?.container_type ?? null,
+    city: props?.singleContainer?.city ?? null,
+    zone: props?.singleContainer?.zone ?? null,
+    region: props?.singleContainer?.region ?? null,
+    site: props?.singleContainer?.site ?? null,
+    location: props?.singleContainer?.location ?? null,
+    // waste_fraction: props?.singleContainer?.waste_fraction ?? null,
+    address: props?.singleContainer?.address ?? "",
+    // collection_day: props?.singleContainer?.collection_day ?? [],
+    latitude: props?.singleContainer?.latitude ?? "",
+    longitude: props?.singleContainer?.longitude ?? "",
+    currency: props?.singleContainer?.currency ?? "",
+    full_alarm: props?.singleContainer?.full_alarm ?? "",
+    empty_alarm: props?.singleContainer?.empty_alarm ?? "",
+    description: props?.singleContainer?.description ?? "",
+  });
   const [coords, setCoords] = useState({
-    lat: parseFloat(props?.form?.latitude),
-    lng: parseFloat(props?.form?.longitude),
+    lat: parseFloat(props?.singleContainer?.latitude),
+    lng: parseFloat(props?.singleContainer?.longitude),
   });
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [address, setAddress] = useState(form?.address);
@@ -41,10 +65,12 @@ export const EditContainerDialog = (props) => {
   const [types, setTypes] = useState([form?.container_type]);
   const [CustomersOptions, setCustomersOptions] = useState([]);
   const [VehicleCustomer, setVehicleCustomer] = useState(
-    form?.customer && !!form?.customer.length ? form?.customer : []
+    props?.singleContainer.customer && !!props?.singleContainer.customer.length ? props?.singleContainer.customer : []
   );
-  const [cities, setCities] = useState([form?.city]);
-  const [zones, setZones] = useState([form?.zone]);
+  const [region, setRegion] = useState(form?.region ?? []);
+  const [site, setSite] = useState(form?.site ?? []);
+  const [cities, setCities] = useState(form?.city ?? []);
+  const [zones, setZones] = useState(form?.zone ?? []);
   const [locations, setLocations] = useState([form?.location]);
   const [wasteFractions, setWasteFractions] = useState([form?.waste_fraction]);
   const [operationalStatus, setOperationalStatus] = useState([
@@ -52,7 +78,7 @@ export const EditContainerDialog = (props) => {
   ]);
   const [workPlan, setWorkPlan] = useState([form?.work_plan]);
   const [customerGroups, setCustomerGroups] = useState(
-    form?.customer && !!form?.customer.length ? form?.customer : []
+    props?.singleContainer.customer && !!props?.singleContainer.customer.length ? props?.singleContainer.customer : []
   );
   const [dayName, setDayName] = useState(form?.collection_day);
   const [vehicles, setVehicles] = useState(form?.vehicles);
@@ -62,6 +88,9 @@ export const EditContainerDialog = (props) => {
   const { Vehicles } = useSelector((state) => state.fleetReducer);
   const { Zones, allZone } = useSelector((state) => state.zoneReducer);
   const { Cities, allCity } = useSelector((state) => state.cityReducer);
+
+  const { allRegion, Region } = useSelector((state) => state.regionReducer);
+  const { allSite, Sites } = useSelector((state) => state.siteReducer);
   const { Locations, allLocationByCustomer } = useSelector(
     (state) => state.locationReducer
   );
@@ -121,6 +150,24 @@ export const EditContainerDialog = (props) => {
         ? selectedWasteFractionsList[0]
         : null,
     });
+  };
+  const handleAssignRegion = (selectedZoneList = []) => {
+    setRegion(selectedZoneList);
+
+    const ZoneIds = selectedZoneList.map(
+      (selectedZoneDetails) => selectedZoneDetails.id
+    );
+    setForm({ ...form, ["region"]: ZoneIds });
+
+  };
+  const handleAssignSite = (selectedZoneList = []) => {
+    setSite(selectedZoneList);
+
+    const ZoneIds = selectedZoneList.map(
+      (selectedZoneDetails) => selectedZoneDetails.id
+    );
+    setForm({ ...form, ["site"]: ZoneIds });
+
   };
   const handleAssignOperationalStatus = (
     selectedOperationalStatusList = []
@@ -190,6 +237,40 @@ export const EditContainerDialog = (props) => {
     });
   };
 
+  const setAllConatinersData = () => {
+    getAllContainers(1, 10)
+      .then((response) => {
+        getContainerDetails(response?.data?.results)
+          .then((containerDetails) => {
+            const newContainerData = response?.data?.results.map((el) => {
+              const detailedContainerInfo = containerDetails?.data?.find(
+                (data) => data?.CONTAINER_ID === el?.container_id
+              );
+              if (detailedContainerInfo) {
+                return {
+                  ...el,
+                  ...detailedContainerInfo,
+                };
+              }
+              return el;
+            });
+
+            dispatch({
+              type: GET_ALL_CONTAINER_SUCCESS,
+              payload: newContainerData ?? response?.data?.results,
+            });
+          })
+          .catch((error) => {
+            dispatch({
+              type: GET_ALL_CONTAINER_SUCCESS,
+              payload: response?.data?.results,
+            });
+          });
+      })
+      .catch((error) => {
+        toast.error("Something went wrong. Please try again!!");
+      });
+  };
   const onHandleSubmit = (e) => {
     form.geofence_radius = 0;
     const DeepCopy = JSON.parse(JSON.stringify(form));
@@ -200,21 +281,27 @@ export const EditContainerDialog = (props) => {
       const vehicle = [];
       const formData = { ...form };
       console.log("before>>>", formData);
-      console.log("cities>>>", cities);
+      console.log("cities>>>", cities, [cities[0]?.id]);
       formData["container_type"] = types[0];
-      formData["city"] = cities.length ? cities[0] : null;
-      formData["zone"] = zones.length ? zones[0] : null;
+      formData["city"] = cities && !!cities?.length ? [cities[0]?.id] : []
+      formData["zone"] = zones && !!zones?.length ? [zones[0]?.id] : []
+      formData["region"] = region && !!region?.length ? [region[0]?.id] : []
+      formData["site"] = site && !!site?.length ? [site[0]?.id] : []
       formData["location"] = locations.length ? locations[0] : null;
-      formData["waste_fraction"] = wasteFractions.length
-        ? wasteFractions[0]
-        : null;
-      formData["operational_status"] = operationalStatus.length
-        ? operationalStatus[0]
-        : null;
-      formData["work_plan"] = workPlan.length ? workPlan[0] : null;
-      formData["collection_day"] = dayName;
-      formData["customer"] = customerGroups;
-      formData["vehicles"] = vehicles;
+      // formData["waste_fraction"] = wasteFractions.length
+      //   ? wasteFractions[0]
+      //   : null;
+      // formData["operational_status"] = operationalStatus.length
+      //   ? operationalStatus[0]
+      //   : null;
+      // formData["work_plan"] = workPlan.length ? workPlan[0] : null;
+      // formData["collection_day"] = dayName;
+      formData["customer"] = customer
+      formData["vehicles"] = vehicle
+      formData["container_type"] = form?.container_type?.id ?? null;
+      formData["location"] = form?.location?.id ?? null;
+
+
 
       console.log("before>>>", form);
       customerGroups?.map((item) => customer.push(item.id));
@@ -222,21 +309,26 @@ export const EditContainerDialog = (props) => {
       form["customer"] = customer;
       form["vehicles"] = vehicle;
       form["container_type"] = form?.container_type?.id ?? null;
-      form["city"] = form?.city?.id ?? null;
-      form["zone"] = form?.zone?.id ?? null;
+      form["city"] = cities && !!cities?.length ? [cities[0]?.id] : []
+      form["zone"] = zones && !!zones?.length ? [zones[0]?.id] : []
+      form["region"] = region && !!region?.length ? [region[0]?.id] : []
+      form["site"] = site && !!site?.length ? [site[0]?.id] : []
       form["location"] = form?.location?.id ?? null;
-      form["waste_fraction"] = form?.waste_fraction?.id ?? null;
-      form["operational_status"] = form?.operational_status?.id ?? null;
-      form["work_plan"] = form?.work_plan?.id ?? null;
-      form["collection_day"] = form?.collection_day;
-      console.log("after>>>", form);
+      // form["waste_fraction"] = form?.waste_fraction?.id ?? null;
+      // form["operational_status"] = form?.operational_status?.id ?? null;
+      // form["work_plan"] = form?.work_plan?.id ?? null;
+      // form["collection_day"] = form?.collection_day;
+      console.log("after>>>", form, formData);
 
       dispatch({
         type: UPDATE_CONATINER,
         payload: formData,
       });
-      updateSingleContainer(form?.id, form)
+      updateSingleContainer(props?.singleContainer?.id, formData)
         .then((response) => {
+          setAllConatinersData()
+          props?.onHide();
+
           toast.success("Container Updated Successfully!");
         })
         .catch((err) => {
@@ -244,16 +336,15 @@ export const EditContainerDialog = (props) => {
             (Object.keys(err?.response?.data)[0] === "detail"
               ? err?.response?.data?.detail
               : Object.keys(err?.response?.data)[0] +
-                ": " +
-                err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
-              "Something went wrong. Please try again!!"
+              ": " +
+              err?.response?.data[Object.keys(err?.response?.data)[0]][0]) ||
+            "Something went wrong. Please try again!!"
           );
           dispatch({
             type: UPDATE_CONATINER,
-            payload: props?.form,
+            payload: props?.singleContainer,
           });
         });
-      props?.onHide();
     }
   };
   const handleDelete = () => {
@@ -298,6 +389,8 @@ export const EditContainerDialog = (props) => {
         dispatch(allZoneByCustomer(customerIds));
         dispatch(getLocationByCustomer(customerIds.join(",")));
         dispatch(getAllCitiesByCustomer(customerIds));
+        dispatch(allRegionByCustomer(customerIds));
+        dispatch(allSiteByCustomer(customerIds));
       }
     }
   }, [VehicleCustomer]);
@@ -669,7 +762,7 @@ export const EditContainerDialog = (props) => {
                     CustomersOptions
                   )}
                   {CheckIsItAccessible("assignCustomer", "customer") && (
-                    <div className="col-lg-12" key={VehicleCustomer.length}>
+                    <div className="col-lg-12 mb-3" key={VehicleCustomer.length}>
                       <label className="form-label">
                         {translate("Customer(s)")}
                       </label>
@@ -721,6 +814,38 @@ export const EditContainerDialog = (props) => {
                     </div>
                   </div>
                   <div className="col-lg-6">
+                    <div className="mb-6">
+
+                      <Form.Label>{translate("Link Region")}</Form.Label>
+                      <CustomMultiSelect
+                        singleSelect
+                        options={customerGroups.length === 0 ? Region : allRegion?.results}
+                        displayValue={"name"}
+                        selectedValues={region}
+                        onSelect={(data) => handleAssignRegion(data)}
+                        onRemove={(data) => handleAssignRegion(data)}
+                      />
+                    </div>
+                  </div>
+                  <div className="col-lg-3">
+                    <div className="mb-3">
+
+                      <Form.Label>{translate('Link Site')}</Form.Label>
+                      <CustomMultiSelect
+                        singleSelect
+                        options={
+                          customerGroups.length === 0
+                            ? Sites
+                            : allSite?.results
+                        }
+                        displayValue={'name'}
+                        selectedValues={site}
+                        onSelect={(data) => handleAssignSite(data)}
+                        onRemove={(data) => handleAssignSite(data)}
+                      />
+                    </div>
+                  </div>
+                  <div className="col-lg-3">
                     <div className="mb-3">
                       <Form.Label>
                         {translate("Location")}
@@ -736,6 +861,8 @@ export const EditContainerDialog = (props) => {
                       />
                     </div>
                   </div>
+        
+
 
                   {/* <div className="form-floating col-lg-12">
                     <textarea

@@ -19,6 +19,7 @@ import CustomSlider from "./CustomSlider";
 import Rule from "./Rule";
 import { useSelector } from "react-redux";
 import { thresholdType } from "@/Helper";
+import { translate } from "@/helpers/common";
 const Typography1 = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "active",
 })(({ theme, active }) => ({
@@ -203,7 +204,7 @@ const ThresholdView = ({
             }}
             fontSize={"15px"}
           >
-            Save Rule
+           {translate("Save Rule")}
           </Typography>
         </Button>
       </Box>

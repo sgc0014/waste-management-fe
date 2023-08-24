@@ -12,7 +12,7 @@ import Fade from "@mui/material/Fade";
 import ResetButton from "../../../../ResetButton";
 import { Add, Remove } from "@mui/icons-material";
 import dotsSvg from "../../../../../../../../../assets/images/dots-vertical.svg";
-import React from "react";
+import React, { useEffect } from "react";
 import refreshSvg from "../../../../../../../../../assets/images/refresh.svg";
 import pencilSvg from "../../../../../../../../../assets/images/pencil-outline.svg";
 import deleteSvg from "../../../../../../../../../assets/images/delete-outline.svg";
@@ -23,6 +23,7 @@ import {
   deleteWorkplanThresholdDelete,
   setWorkplanAllFilter,
 } from "@/Redux/Action/workplanAction";
+import { getAllContainers, getAllContainersCount } from "@/API/Container/Container";
 const StyledBox = styled((props) => {
   const { ...other } = props;
   return <Box {...other} />;
@@ -41,17 +42,26 @@ const Typography3 = styled(MuiTypography, {
   lineHeight: "18.72px",
   color: active ? theme.palette.success.main : "black",
 }));
-const ThresholdList = ({ handleReset, setMode, setActiveTab }) => {
+const ThresholdList = ({
+  handleReset,
+  setMode,
+  setActiveTab,
+  thAction,
+  setThAction,
+}) => {
   const dispatch = useDispatch();
-  const { previewMode, thresholdList, selectedThresholdList } = useSelector(
+  const { previewMode, thresholdList, selectedThresholdList, containerGroupOptions, target } = useSelector(
     (state) => state.workplanReducer
   );
 
   const handleSelectThreshold = (threshold, type = null) => {
+    console.log("tthold", threshold, type);
+    setThAction(type);
     dispatch(
       setWorkplanAllFilter({
         threshold: threshold,
-        selectedRuleList: threshold?.rules,
+
+        selectedRuleList: threshold?.rules.map(el => el?.id ? el?.id : el),
       })
     );
     if (type) {
@@ -62,13 +72,17 @@ const ThresholdList = ({ handleReset, setMode, setActiveTab }) => {
   };
 
   const handleDeleteThreshold = (threshold) => {
-    dispatch(deleteWorkplanThresholdDelete(threshold));
+    dispatch(
+      setWorkplanAllFilter({
+        thresholdList: thresholdList?.filter((el) => el?.id !== threshold?.id),
+      })
+    );
   };
 
   const handleAddThresholdToWorkplan = (data) => {
     dispatch(
       setWorkplanAllFilter({
-        selectedThresholdList: [...selectedThresholdList, data?.id],
+        selectedThresholdList: [...selectedThresholdList, data],
       })
     );
   };
@@ -76,18 +90,74 @@ const ThresholdList = ({ handleReset, setMode, setActiveTab }) => {
     dispatch(
       setWorkplanAllFilter({
         selectedThresholdList: selectedThresholdList.filter(
-          (el) => el !== data?.id
+          (el) => el?.id !== data?.id
         ),
       })
     );
   };
+
+  useEffect(() => {
+    if (!!thresholdList.length) {
+      let container_ids = []
+      let container_sites_ids = []
+      let container_regions_ids = []
+      let container_groups_ids = []
+      thresholdList.map(threshold => {
+        console.log('threshold', threshold)
+        threshold?.rules.map(rule => {
+
+          container_ids = rule?.containers.map(el => el?.value)
+          container_sites_ids = rule?.container_sites.map(el => el?.value)
+          container_regions_ids = rule?.container_regions.map(el => el?.value)
+          container_groups_ids = rule?.container_groups.map(el => el?.value)
+
+
+        })
+
+      })
+      getAllContainersCount(
+        {
+          site: container_sites_ids.join(','),
+          region: container_regions_ids.join(','),
+          group: container_groups_ids.join(','),
+          container: container_ids.join(',')
+
+        }
+      )
+        .then(res => {
+
+          dispatch(setWorkplanAllFilter({
+            containersCount: res?.data?.container_count + container_ids.length,
+            target: {
+              ...target,
+              collectedContainerNumber: [0, res?.data?.container_count + container_ids.length ?? 100],
+            },
+          }))
+
+        })
+        .catch(err => {
+          dispatch(setWorkplanAllFilter({
+            containersCount: 100,
+            target: {
+              ...target,
+              collectedContainerNumber: [0, 100],
+            },
+          }))
+
+        })
+
+
+    }
+
+  }, [thresholdList])
+
   return (
     <Box className={"test"} sx={{ position: "relative" }}>
       <Box mt={"20px"}>
         <Divider />
         <Box
           m={"10px 0"}
-          width={"266px"}
+          width={"max-content"}
           sx={{ cursor: "pointer" }}
           padding={"8px 16px 8px 22px"}
           bgcolor={"#FBFAFA"}
@@ -95,21 +165,31 @@ const ThresholdList = ({ handleReset, setMode, setActiveTab }) => {
           borderRadius={"40px"}
           onClick={() => {
             setMode("Add");
+            setThAction("");
             dispatch(
               setWorkplanAllFilter({
-                selectedRuleList: [],
+                threshold: {
+                  name: `Collection Reason ${thresholdList?.length + 1}`, // required
+                  threshold_type: "FULL", //FULL / EMPTY / OFFLINE / SINCE_LAST_PICKUP
+                  thresholdValue: [0, 100],
+                  since_last_pickup_repeat_type: "WEEK", // "WEEK"/"MONTH"
+                  since_last_pickup_repeat: 1,
+                  rules: [],
+                  id: new Date().getTime().toString() + " " + 'new',
+
+                },
               })
             );
           }}
         >
-          <MuiTypography>Create your first Threshold {">"} </MuiTypography>
+          <MuiTypography>Create your first collection reason {">"} </MuiTypography>
         </Box>
 
         <Divider />
 
         <Box pt={"10px"} pl={"20px"} maxHeight={"285px"} overflow={"auto"}>
           {thresholdList &&
-            thresholdList.map((threshold) => (
+            thresholdList?.map((threshold) => (
               <SingleThreshold
                 key={threshold?.id}
                 threshold={threshold}
@@ -172,10 +252,10 @@ export const SingleThreshold = ({
         p={"16px 0"}
         borderBottom={"1px solid #E2E2E2"}
         key={threshold?.id}
-        // onClick={(e) => {
-        //   e.stopPropagation();
-        //   handleSelectThreshold(threshold);
-        // }}
+      // onClick={(e) => {
+      //   e.stopPropagation();
+      //   handleSelectThreshold(threshold);
+      // }}
       >
         <ClickAwayListener onClickAway={handleClose}>
           <Box display={"flex"} alignItems={"center"} gap={"5px"}>
@@ -192,7 +272,7 @@ export const SingleThreshold = ({
             />
           </Box>
         </ClickAwayListener>
-        <Box display={"flex"} gap={"4px"}>
+        {/* <Box display={"flex"} gap={"4px"}>
           <IconButton
             sx={{
               border: "1px solid #5E5E5E",
@@ -200,7 +280,7 @@ export const SingleThreshold = ({
               height: "32px",
             }}
             onClick={() => {
-              handleAddThresholdToWorkplan(threshold);
+              // handleAddThresholdToWorkplan(threshold);
             }}
             disabled={checkifSelected(threshold)}
           >
@@ -219,7 +299,7 @@ export const SingleThreshold = ({
           >
             <Remove />
           </IconButton>
-        </Box>
+        </Box> */}
       </Box>
       {/* Popper */}
 
@@ -249,12 +329,16 @@ export const SingleThreshold = ({
                 width: "170px",
               }}
             >
-              <StyledBox>
+              <StyledBox
+                onClick={() => handleSelectThreshold(threshold, "duplicate")}
+              >
                 {" "}
                 <img src={refreshSvg} alt="icon" />{" "}
                 <Typography fontSize={"14px"}>Duplicate</Typography>
               </StyledBox>
-              <StyledBox>
+              <StyledBox
+                onClick={() => handleSelectThreshold(threshold, "view")}
+              >
                 {" "}
                 <img src={eyeOutlineSvg} alt="icon" />{" "}
                 <Typography fontSize={"14px"}>View</Typography>

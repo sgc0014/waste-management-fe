@@ -13,6 +13,7 @@ import Whom from "./Whom";
 
 import charger from "@/assets/images/charger.svg";
 import { setWorkplanAllFilter } from "@/Redux/Action/workplanAction";
+import { translate } from "@/helpers/common";
 
 function Filter({
   expand,
@@ -24,6 +25,10 @@ function Filter({
   setSelectedCity,
   stateSelectedZone,
   setSelectedZone,
+  stateSelectedSite,
+  setSelectedSite,
+  stateSelectedRegion,
+  setSelectedRegion,
   stateSelectedVechile,
   setSelectedVechile,
   stateSelectedMeasure,
@@ -71,6 +76,14 @@ function Filter({
   useEffect(() => {
     setSelectedZone(selectedZone);
   }, [selectedZone]);
+
+  useEffect(() => {
+    setSelectedRegion(stateSelectedRegion);
+  }, [stateSelectedRegion]);
+
+  useEffect(() => {
+    setSelectedSite(stateSelectedSite);
+  }, [stateSelectedSite]);
 
   useEffect(() => {
     setSelectedVechile(selectedVechile);
@@ -164,6 +177,10 @@ function Filter({
               handleReset={handleReset}
               selectedCity={stateSelectedCity}
               setSelectedCity={setSelectedCity}
+              stateSelectedSite={stateSelectedSite}
+              setSelectedSite={setSelectedSite}
+              stateSelectedRegion={stateSelectedRegion}
+              setSelectedRegion={setSelectedRegion}
               selectedZone={stateSelectedZone}
               setSelectedZone={setSelectedZone}
               selectedVechile={stateSelectedVechile}
@@ -175,6 +192,7 @@ function Filter({
               favoriteMode={favoriteMode}
               setFavoriteMode={setFavoriteMode}
               enableEdit={enableEdit}
+              handleFilter={handleFilter}
               visited={visited}
             />
             <Divider className={styles.divider} />
@@ -269,7 +287,7 @@ function Filter({
             sx={{ transition: "all .5s" }}
           >
             <Typography fontSize={"16px"} sx={{ color: "#181C32", flex: 1 }}>
-              + Create New Workplan
+              {translate("+ Create New Workplan")}
             </Typography>
             <IconButton
               onClick={handleHide}

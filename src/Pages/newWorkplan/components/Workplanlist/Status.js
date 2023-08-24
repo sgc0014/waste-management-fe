@@ -1,0 +1,214 @@
+import { Box, IconButton, Popover, Typography } from "@mui/material";
+import moment from "moment";
+import { useSelector } from "react-redux";
+import { MoreVert } from "@mui/icons-material";
+import { useState } from "react";
+import del from "@/assets/images/del.svg";
+import exec from "@/assets/images/exec.svg";
+import view from "@/assets/images/view.svg";
+import
+  {
+    executeWorkplanSave,
+    onSelectCurrentWorkplan,
+    setWorkplanAllFilter,
+    workplanDashboardDelete
+  } from "@/Redux/Action/workplanAction";
+import CustomDialog from "@/Components/CustomDialog";
+
+
+export const Status = ({ workplan, dispatch,handleViewSelectWorkplan }) =>
+{
+  const [pieGrEl, setAnchorpieGrEl] = useState(null);
+
+  const { ruleList } = useSelector((state) => state.workplanReducer);
+  const pieOpen = Boolean(pieGrEl);
+
+  const handlePieClose = () =>
+  {
+    setAnchorpieGrEl(null);
+  };
+
+  const [openExecute, setOpenExecute] = useState(false);
+
+  const handleClickOpenExecute = (workplan) =>
+  {
+    setOpenExecute(workplan);
+  };
+
+  const handleCloseExecuteModal = (value) =>
+  {
+    setOpenExecute(false);
+  };
+
+  const handleConfirmExecute = () =>
+  {
+    dispatch(executeWorkplanSave(workplan?.id));
+
+    handleCloseExecuteModal();
+  };
+
+  const [openDelete, setOpenDelete] = useState(false);
+
+  const handleClickOpenDelete = (workplan) =>
+  {
+    setOpenDelete(workplan);
+  };
+
+  const handleCloseDeleteModal = (value) =>
+  {
+    setOpenDelete(false);
+  };
+
+  const handleConfirmDelete = () =>
+  {
+    dispatch(workplanDashboardDelete(workplan?.id));
+    handleCloseExecuteModal();
+  };
+
+
+
+  return (
+    <>
+      <Box display={"inline-flex"} gap="5px">
+        <CustomDialog
+          onClose={handleCloseExecuteModal}
+          open={openExecute}
+          onConfirm={handleConfirmExecute}
+          title={"Are you sure you want to execute the workplan?"} />
+        {console.log("openDelete", openDelete)}
+        <CustomDialog
+          onClose={handleCloseDeleteModal}
+          open={openDelete}
+          onConfirm={handleConfirmDelete}
+          title={"Are you sure you want to delete the workplan?"} />
+        <Box
+          p={"10px"}
+          borderRadius={"20px"}
+          sx={{
+            border: (theme) => `1px solid ${theme.palette.success.main}`,
+            borderRadius: "6px",
+            color: "success.main",
+            textAlign: "center",
+          }}
+          width={"95px"}
+        >
+          {workplan?.status ?? "INACTIVE"}
+        </Box>
+        <IconButton onClick={(event) => setAnchorpieGrEl(event.currentTarget)}>
+          <MoreVert size="small" />
+        </IconButton>
+      </Box>
+
+      <Popover
+        open={pieOpen}
+        anchorEl={pieGrEl}
+        onClose={handlePieClose}
+        anchorOrigin={{
+          vertical: "bottom",
+          horizontal: "left",
+        }}
+        disableScrollLock={true}
+        PaperProps={{
+          style: {
+            boxShadow: "0px 3px 6px 0px #00000029",
+            borderRadius: "5px",
+            width: "130px",
+          },
+        }}
+      >
+        <Box display={"flex"} flexDirection={"column"}>
+          <Box
+            display={"flex"}
+            flexDirection={"column"}
+            gap={"10px"}
+            alignItems={"center"}
+            p={"5px 10px"}
+          >
+            <Box
+              sx={{ cursor: "pointer" }}
+              onClick={() =>
+              {
+                handleViewSelectWorkplan(workplan, false);
+                handlePieClose();
+              }}
+              display="flex"
+              width={"100%"}
+              gap={"5px"}
+              cursor="pointer"
+              alignItems={"center"}
+            >
+              <img
+                style={{ width: "18px", height: "12px" }}
+                src={view}
+                alt="view" />
+              <Typography style={{ color: "#707070" }} fontSize="12px">
+                View
+              </Typography>
+            </Box>
+            <Box
+              sx={{ cursor: "pointer" }}
+              onClick={() =>
+              {
+                handleViewSelectWorkplan(workplan, true);
+              }}
+              display="flex"
+              width={"100%"}
+              gap={"5px"}
+              cursor="pointer"
+              alignItems={"center"}
+            >
+              <img
+                style={{ width: "18px", height: "12px" }}
+                src={view}
+                alt="view" />
+              <Typography style={{ color: "#707070" }} fontSize="12px">
+                Edit
+              </Typography>
+            </Box>
+            <Box
+              sx={{ cursor: "pointer" }}
+              onClick={() =>
+              {
+                handleClickOpenExecute(workplan);
+              }}
+              display="flex"
+              width={"100%"}
+              gap={"5px"}
+              cursor="pointer"
+              alignItems={"center"}
+            >
+              <img
+                style={{ width: "18px", height: "12px" }}
+                src={exec}
+                alt="view" />
+              <Typography style={{ color: "#707070" }} fontSize="12px">
+                Execute
+              </Typography>
+            </Box>
+            <Box
+              sx={{ cursor: "pointer" }}
+              onClick={() =>
+              {
+                console.log("12134");
+                handleClickOpenDelete(workplan);
+              }}
+              display="flex"
+              width={"100%"}
+              gap={"5px"}
+              cursor="pointer"
+              alignItems={"center"}
+            >
+              <img
+                style={{ width: "18px", height: "12px" }}
+                src={del}
+                alt="view" />
+              <Typography style={{ color: "#707070" }} fontSize="12px">
+                Delete
+              </Typography>
+            </Box>
+          </Box>
+        </Box>
+      </Popover>
+    </>
+  );
+};

@@ -17,6 +17,7 @@ import ArrowForwardIos from '@mui/icons-material/ArrowForwardIos'
 import DoneIcon from '@mui/icons-material/Done'
 import SearchIcon from '@mui/icons-material/Search'
 import ResetButton from '../../../ResetButton'
+import { translate } from '@/helpers/common';
 
 
 const Typography1 = styled(MuiTypography, {
@@ -74,7 +75,7 @@ const CollapseList = ({
               </Typography3>
             </Button>
             <Typography1 sx={{ fontWeight: 400 }} color={'grey1.main'}>
-              ({selectedData.length} Selected)
+              ({selectedData.length} {translate("Selected")})
             </Typography1>
             {/* <Button variant={'outlined'} sx={{ borderRadius: '40px' }}>
               Apply
