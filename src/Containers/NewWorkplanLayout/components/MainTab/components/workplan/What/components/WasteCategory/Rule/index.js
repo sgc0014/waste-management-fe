@@ -33,10 +33,8 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
     containerOptions,
     containergroupResponse,
   } = useSelector((state) => state.workplanReducer);
-  const { allRegion,
-  } = useSelector((state) => state.regionReducer);
-  const { allSite,
-  } = useSelector((state) => state.siteReducer);
+  const { allRegion } = useSelector((state) => state.regionReducer);
+  const { allSite } = useSelector((state) => state.siteReducer);
 
   const { containers, containerSiteOptions } = useSelector(
     (state) => state.filterReducer
@@ -48,19 +46,16 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
     container_groups,
     container_sites,
     larger_container_vehicles,
-    container_regions
-
+    container_regions,
   } = newRule;
   console.log("rrrr", ruleList);
 
   useEffect(() => {
     dispatch(getRegionList(1, 99999));
-
-  }, [])
-
+  }, []);
 
   const handleAddVechile = (vechile, type) => {
-    console.log("ttype", type, vechile);
+    console.log("ttype", type, vechile, containerOptions);
     if (type === "container") {
       dispatch(
         setWorkplanAllFilter({
@@ -107,7 +102,6 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           },
         })
       );
-
     } else if (type === "containerSite") {
       dispatch(
         setWorkplanAllFilter({
@@ -127,8 +121,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           },
         })
       );
-    }
-    else {
+    } else {
       dispatch(
         setWorkplanAllFilter({
           newRule: {
@@ -196,20 +189,16 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
                 ? el?.value !== vechile?.value
                 : el !== vechile?.value
             ),
-          }
+          },
         })
       );
-
-
     } else if (type === "containerSite") {
       dispatch(
         setWorkplanAllFilter({
-
           newRule: {
             ...newRule,
             container_sites: container_sites?.filter((el) => el !== vechile),
-          }
-
+          },
         })
       );
       console.log(
@@ -230,8 +219,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           },
         })
       );
-    }
-    else {
+    } else {
       dispatch(
         setWorkplanAllFilter({
           newRule: {
@@ -242,15 +230,152 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
         })
       );
     }
-
-
   };
   const handleSetTab = (value) => {
     setEnableTab(value);
   };
-  const handleSelectAll = (type) => { };
+  const handleSelectAll = (type) => {
+    console.log("containerOptions", containerOptions);
+    if (type === "container") {
+      if (newRuleContainers?.length === containerOptions?.length) {
+        dispatch(
+          setWorkplanAllFilter({
+            newRule: {
+              ...newRule,
+              containers: [],
+              // regular_bin_vehicles: [],
+            },
+          })
+        );
+      } else {
+        dispatch(
+          setWorkplanAllFilter({
+            newRule: {
+              ...newRule,
+              containers: containerOptions,
+              // regular_bin_vehicles: [],
+            },
+          })
+        );
+      }
+    }
 
-
+    if (type === "containerGroup") {
+      if (container_groups?.length === containerGroupOptions?.length) {
+        dispatch(
+          setWorkplanAllFilter({
+            newRule: {
+              ...newRule,
+              container_groups: [],
+            },
+          })
+        );
+      } else {
+        dispatch(
+          setWorkplanAllFilter({
+            newRule: {
+              ...newRule,
+              container_groups: containerGroupOptions,
+            },
+          })
+        );
+      }
+    }
+    if (type === "containerRegion") {
+      if (container_regions?.length === allRegion?.results?.length) {
+        dispatch(
+          setWorkplanAllFilter({
+            newRule: {
+              ...newRule,
+              container_regions: [],
+            },
+          })
+        );
+      } else {
+        dispatch(
+          setWorkplanAllFilter({
+            newRule: {
+              ...newRule,
+              container_regions: allRegion?.results
+                ? allRegion?.results.map((el) => ({
+                    name: el?.name,
+                    value: el?.id,
+                  }))
+                : [],
+            },
+          })
+        );
+      }
+    }
+    if (type === "containerSite") {
+      if (container_sites?.length === allSite?.results?.length) {
+        dispatch(
+          setWorkplanAllFilter({
+            newRule: {
+              ...newRule,
+              container_sites: [],
+            },
+          })
+        );
+      } else {
+        dispatch(
+          setWorkplanAllFilter({
+            newRule: {
+              ...newRule,
+              container_sites: allSite?.results
+                ? allSite?.results.map((el) => ({
+                    name: el?.name,
+                    value: el?.id,
+                  }))
+                : [],
+            },
+          })
+        );
+      }
+    }
+    if (type === "regular") {
+      if (regular_bin_vehicles?.length === vehicleListing?.length) {
+        dispatch(
+          setWorkplanAllFilter({
+            newRule: {
+              ...newRule,
+              regular_bin_vehicles: [],
+            },
+          })
+        );
+      } else {
+        dispatch(
+          setWorkplanAllFilter({
+            newRule: {
+              ...newRule,
+              regular_bin_vehicles: vehicleListing?.map((el) => el?.id),
+            },
+          })
+        );
+      }
+    }
+    if (type === "large") {
+      if (larger_container_vehicles?.length === vehicleListing?.length) {
+        dispatch(
+          setWorkplanAllFilter({
+            newRule: {
+              ...newRule,
+              larger_container_vehicles: [],
+            },
+          })
+        );
+      } else {
+        dispatch(
+          setWorkplanAllFilter({
+            newRule: {
+              ...newRule,
+              larger_container_vehicles: vehicleListing?.map((el) => el?.id),
+            },
+          })
+        );
+      }
+    }
+  };
 
   console.log(
     "containerOptions",
@@ -260,7 +385,6 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
     containerGroupOptions,
     container_sites,
     newRule
-
   );
   console.log("newrr", newRule);
   return (
@@ -313,6 +437,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             }}
             parentSelected={container_groups?.length !== 0}
             activeTab={"containerGroup"}
+            handleSelectAll={() => handleSelectAll("containerGroup")}
           />
           <CollapseList
             selectedData={container_regions}
@@ -326,12 +451,20 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             handleReset={handleReset}
             title={translate("Containers Region")}
             handleSetTab={handleSetTab}
-            data={allRegion?.results ? allRegion?.results.map(el => ({ name: el?.name, value: el?.id })) : []}
+            data={
+              allRegion?.results
+                ? allRegion?.results.map((el) => ({
+                    name: el?.name,
+                    value: el?.id,
+                  }))
+                : []
+            }
             handleAddParentData={() => {
               handleSetTab("containerRegion");
             }}
             parentSelected={container_regions?.length !== 0}
             activeTab={"containerRegion"}
+            handleSelectAll={() => handleSelectAll("containerRegion")}
           />
           <CollapseList
             selectedData={container_sites}
@@ -345,12 +478,20 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             handleReset={handleReset}
             title={"Container Site"}
             handleSetTab={handleSetTab}
-            data={allSite?.results ? allSite?.results.map(el => ({ name: el?.name, value: el?.id })) : []}
+            data={
+              allSite?.results
+                ? allSite?.results.map((el) => ({
+                    name: el?.name,
+                    value: el?.id,
+                  }))
+                : []
+            }
             handleAddParentData={() => {
               handleSetTab("containerSite");
             }}
             parentSelected={container_sites?.length !== 0}
             activeTab={"containerSite"}
+            handleSelectAll={() => handleSelectAll("containerSite")}
           />
         </OuterCollapseList>
         <OuterCollapseList
@@ -374,6 +515,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             }}
             parentSelected={regular_bin_vehicles?.length !== 0}
             activeTab={"regular"}
+            handleSelectAll={() => handleSelectAll("regular")}
           />
         </OuterCollapseList>
         <OuterCollapseList
@@ -397,6 +539,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             }}
             parentSelected={larger_container_vehicles?.length !== 0}
             activeTab={"large"}
+            handleSelectAll={() => handleSelectAll("large")}
           />
         </OuterCollapseList>
       </Box>
