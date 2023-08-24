@@ -1382,9 +1382,9 @@ export const onSelectCurrentWorkplan =
               ).map(rule => {
 
                 container_ids = rule?.containers.map(el => el?.name)
-                container_sites_ids = rule?.container_sites.map(el => el?.value)
-                container_regions_ids = rule?.container_regions.map(el => el?.value)
-                container_groups_ids = rule?.container_groups.map(el => el?.value)
+                // container_sites_ids = rule?.container_sites.map(el => el?.value)
+                // container_regions_ids = rule?.container_regions.map(el => el?.value)
+                // container_groups_ids = rule?.container_groups.map(el => el?.value)
 
 
               })
