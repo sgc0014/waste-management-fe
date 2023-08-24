@@ -67,13 +67,13 @@ const AppBar = styled(MuiAppBar, {
   boxShadow: "none",
   ...(expand
     ? {
-        height: "186px",
-        transition: "all .4s",
-      }
+      height: "186px",
+      transition: "all .4s",
+    }
     : {
-        height: "80px",
-        transition: "all .4s",
-      }),
+      height: "80px",
+      transition: "all .4s",
+    }),
 }));
 
 const LayoutContainer = ({ children }) => {
@@ -147,7 +147,7 @@ const LayoutContainer = ({ children }) => {
   const { loading: mapLoading, vssLoading } = useSelector(
     (state) => state.mapReducer
   );
-  const { loading } = useSelector((state) => state.workplanReducer);
+  const { loading, selectWorkplanLoading } = useSelector((state) => state.workplanReducer);
 
   const handleFilter = () => {
     dispatch(
@@ -226,7 +226,7 @@ const LayoutContainer = ({ children }) => {
   console.log("eee", visited);
   return (
     <Box id="maintab">
-      {(loading || mapLoading || vssLoading) && <Loader />}
+      {(loading || mapLoading || vssLoading || selectWorkplanLoading) && <Loader />}
 
       <ToastContainer />
       {/* <FavoriteModal  open={openFavModal} setOpen={setOpenFavModal} handleFilter={handleFilter} /> */}

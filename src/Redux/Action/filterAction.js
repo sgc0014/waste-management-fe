@@ -1379,6 +1379,9 @@ export const filterStart = () => async (dispatch, getState) => {
         plannedResponse,
         containerMapResponse,
         weightResponse,
+        vehiclePerformanceResponse,
+        truckPerformanceResponse,
+        driverPerformanceResponse,
       ] = await Promise.all([
         axios.get(`api/container/total_containers_count`, {
           params: {
@@ -1422,6 +1425,37 @@ export const filterStart = () => async (dispatch, getState) => {
             cid: authState?.AuthData?.user_id ?? undefined,
             bin_type: undefined
           }
+        }),
+        axios.get(`/api/container/vehicle_performace`, {
+          params: {
+            ...containerQuery,
+
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined,
+            group_by: containerQuery.group_by.toLowerCase(),
+
+          }
+        }),
+        axios.get(`/api/container/truck_driver_performace_average`, {
+          params: {
+            ...containerQuery,
+            group_by: containerQuery.group_by.toLowerCase(),
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined,
+            performance_type: 'sensor_or_work_plan_licence_plate'
+          }
+        }),
+        axios.get(`/api/container/truck_driver_performace_average`, {
+          params: {
+            ...containerQuery,
+
+            cid: authState?.AuthData?.user_id ?? undefined,
+            bin_type: undefined,
+            performance_type: 'sensor_or_work_plan_driver_id',
+            group_by: containerQuery.group_by.toLowerCase(),
+
+
+          }
         })
       ]);
 
@@ -1441,6 +1475,38 @@ export const filterStart = () => async (dispatch, getState) => {
 
       dispatch(fetchMapCluster(finalData));
 
+      let vehicleAverageFullness = []
+      let vehicleAverageAfterCollected = []
+      let vehicleAverageBeforeCollected = []
+      if (vehiclePerformanceResponse?.data && !!vehiclePerformanceResponse?.data?.length) {
+        vehicleAverageFullness = vehiclePerformanceResponse?.data?.map(el => ({ LABEL: el?.LABEL, VALUE: el?.AVERAGE_FULLNESS_CHANGE }))
+        vehicleAverageAfterCollected = vehiclePerformanceResponse?.data?.map(el => ({ LABEL: el?.LABEL, VALUE: el?.AVERAGE_AFTER_COLLECTED_CAPACITY }))
+        vehicleAverageBeforeCollected = vehiclePerformanceResponse?.data?.map(el => ({ LABEL: el?.LABEL, VALUE: el?.AVERAGE_BEFORE_COLLECTED_CAPACITY }))
+
+      }
+
+      let truckAverageContainerCollected = []
+      let truckAverageFullness = []
+      let truckAverageBeforeCollected = []
+      let truckAverageAfterCollected = []
+      if (truckPerformanceResponse?.data && !!truckPerformanceResponse?.data?.length) {
+        truckAverageContainerCollected = truckPerformanceResponse?.data?.map(el => ({ LABEL: el?.LABEL, VALUE: el?.AVERAGE_CONTAINER_COLLECTED }))
+        truckAverageFullness = truckPerformanceResponse?.data?.map(el => ({ LABEL: el?.LABEL, VALUE: el?.AVERAGE_FULLNESS_CHANGE }))
+        truckAverageAfterCollected = truckPerformanceResponse?.data?.map(el => ({ LABEL: el?.LABEL, VALUE: el?.AVERAGE_AFTER_COLLECTED_CAPACITY }))
+        truckAverageBeforeCollected = truckPerformanceResponse?.data?.map(el => ({ LABEL: el?.LABEL, VALUE: el?.AVERAGE_BEFORE_COLLECTED_CAPACITY }))
+
+      }
+      let driverAverageContainerCollected = []
+      let driverAverageFullness = []
+      let driverAverageBeforeCollected = []
+      let driverAverageAfterCollected = []
+      if (driverPerformanceResponse?.data && !!driverPerformanceResponse?.data?.length) {
+        driverAverageContainerCollected = driverPerformanceResponse?.data?.map(el => ({ LABEL: el?.LABEL, VALUE: el?.AVERAGE_CONTAINER_COLLECTED }))
+        driverAverageFullness = driverPerformanceResponse?.data?.map(el => ({ LABEL: el?.LABEL, VALUE: el?.AVERAGE_FULLNESS_CHANGE }))
+        driverAverageAfterCollected = driverPerformanceResponse?.data?.map(el => ({ LABEL: el?.LABEL, VALUE: el?.AVERAGE_AFTER_COLLECTED_CAPACITY }))
+        driverAverageBeforeCollected = driverPerformanceResponse?.data?.map(el => ({ LABEL: el?.LABEL, VALUE: el?.AVERAGE_BEFORE_COLLECTED_CAPACITY }))
+
+      }
       dispatch(
         fetchBinDataCountSuccess({
           totalResponse: totalResponse?.data,
@@ -1450,7 +1516,21 @@ export const filterStart = () => async (dispatch, getState) => {
           notCollectedResponse: collectedResponse?.data && collectedResponse?.data.map(el => ({ LABEL: el?.LABEL, VALUE: el?.NOT_COLLECTED })),
 
           containerMapResponse: containerMapResponse?.data,
-          weightResponse: weightResponse?.data && weightResponse?.data.map(el => ({ LABEL: el?.LABEL, VALUE: el?.TOTAL_WEIGHT_COLLECTED }))
+          weightResponse: weightResponse?.data && weightResponse?.data.map(el => ({ LABEL: el?.LABEL, VALUE: el?.TOTAL_WEIGHT_COLLECTED })),
+          vehiclePerformanceResponse: vehiclePerformanceResponse?.data,
+          truckPerformanceResponse: truckPerformanceResponse?.data,
+          driverPerformanceResponse: driverPerformanceResponse?.data,
+          vehicleAverageFullness,
+          vehicleAverageAfterCollected,
+          vehicleAverageBeforeCollected,
+          truckAverageContainerCollected,
+          truckAverageFullness,
+          truckAverageBeforeCollected,
+          truckAverageAfterCollected,
+          driverAverageContainerCollected,
+          driverAverageFullness,
+          driverAverageBeforeCollected,
+          driverAverageAfterCollected,
         })
       );
     }

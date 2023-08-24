@@ -314,6 +314,8 @@ const initialState = {
   selectedDriver: [],
   vehicleListing: [],
   workplanName: "",
+  selectedWorkplanCountainers:[],
+  selectWorkplanLoading:false
 };
 
 const workplanReducer = (state = initialState, action) => {

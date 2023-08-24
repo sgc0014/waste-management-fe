@@ -134,20 +134,25 @@ const ThresholdList = ({
         region: container_regions_ids.join(","),
         group: container_groups_ids.join(","),
       })
-        .then((res) => {
-          dispatch(
-            setWorkplanAllFilter({
-              containersCount:
-                res?.data?.container_count + container_ids.length,
-              target: {
-                ...target,
-                collectedContainerNumber: [
-                  0,
-                  res?.data?.container_count + container_ids.length ?? 100,
-                ],
-              },
-            })
-          );
+      getAllContainersCount(
+        {
+          site: container_sites_ids.join(','),
+          region: container_regions_ids.join(','),
+          group: container_groups_ids.join(','),
+          container: container_ids.join(',')
+
+        }
+      )
+        .then(res => {
+
+          dispatch(setWorkplanAllFilter({
+            containersCount: res?.data?.container_count + container_ids.length,
+            target: {
+              ...target,
+              collectedContainerNumber: [0, res?.data?.container_count + container_ids.length ?? 100],
+            },
+          }))
+
         })
         .catch((err) => {
           dispatch(

@@ -68,8 +68,7 @@ function AverageChart(props) {
     />
   );
 }
-function AverageDriverChart(props) {
-  const { averageBin, averageLift, name } = props;
+function ContainerAverageCollectedChart({ name }) {
   const chartSource = {
     chart: {
       showLabels: "0",
@@ -78,39 +77,44 @@ function AverageDriverChart(props) {
       color: "red",
     },
   };
-  const { dashboardType } = useSelector((state) => state.filterReducer);
+  const { vehicleAverageFullness, vehicleAverageAfterCollected, vehicleAverageBeforeCollected, } = useSelector((state) => state.filterReducer);
 
   const [currentValue, setCurrentValue] = useState(
-    dashboardType === "input3" ? "Average Container" : "Average Bin"
+    'Average Container'
   );
 
-  useEffect(() => {
-    setCurrentValue(
-      dashboardType === "input3" ? "Average Container" : "Average Bin"
-    );
-  }, [dashboardType]);
+
 
   const final =
-    currentValue === "Average Bin" || currentValue === "Average Container"
-      ? averageBin
-      : averageLift;
+    currentValue === "Average Fullness"
+      ? vehicleAverageFullness
+      :
+      currentValue === "Average After Collected"
+        ? vehicleAverageAfterCollected
+        :
+        vehicleAverageBeforeCollected;
 
   const avgOptions = [
     {
       label:
-        dashboardType === "input3"
-          ? translate("Average Container")
-          : translate("Average Bin"),
-      value: dashboardType === "input3" ? "Average Container" : "Average Bin",
+        translate("Average Fullness"),
+      value: "Average Fullness",
     },
     {
-      label: translate("Average Lift"),
-      value: "Average Lift",
+      label:
+        translate("Average After Collected"),
+      value: "Average After Collected",
     },
+    {
+      label:
+        translate("Average Before Collected"),
+      value: "Average Before Collected",
+    },
+
   ];
   return (
     <BarChart
-      title={translate("Average Collected")}
+      title={translate("Average")}
       total="3489"
       filter="Last Week"
       chartConfig={chartSource.chart}
@@ -200,67 +204,60 @@ function VechileChart(props) {
     />
   );
 }
-function DriverChart(props) {
-  const { dashboardType } = useSelector((state) => state.filterReducer);
-  const {
-    vechileBin,
-    vechileLift,
-    vechileWorkingDays,
-    vechileWorkingHours,
-    name,
-  } = props;
+function ContainerDriverCollectedChart({ name }) {
   const chartSource = {
     chart: {
       showLabels: "0",
       alignCaptionWithCanvas: "0",
       theme: "fusion",
+      color: "red",
     },
   };
+  const { driverAverageContainerCollected,
+    driverAverageFullness,
+    driverAverageBeforeCollected,
+    driverAverageAfterCollected, } = useSelector((state) => state.filterReducer);
 
   const [currentValue, setCurrentValue] = useState(
-    dashboardType === "input3"
-      ? translate("Containers Collected")
-      : translate("Bins Collected")
+    'Average Container'
   );
 
-  useEffect(() => {
-    setCurrentValue(
-      dashboardType === "input3"
-        ? translate("Containers Collected")
-        : translate("Bins Collected")
-    );
-  }, [dashboardType]);
+
 
   const final =
-    currentValue?.includes("Bins") || currentValue?.includes("Containers")
-      ? vechileBin
-      : currentValue?.includes("Lift")
-        ? vechileLift
-        : currentValue.includes("Hours")
-          ? vechileWorkingHours
-          : vechileWorkingDays;
+    currentValue === "Average Collected"
+      ? driverAverageContainerCollected
+      :
+      currentValue === "Average Fullness"
+        ? driverAverageFullness
+        :
+        currentValue === "Average After Collected"
+          ? driverAverageAfterCollected
+          :
+          driverAverageBeforeCollected;
 
-  const vechileOptions = [
+  const avgOptions = [
     {
       label:
-        dashboardType === "input3"
-          ? translate("Containers Collected")
-          : translate("Bins Collected"),
-      value:
-        dashboardType === "input3" ? "Containers Collected" : "Bins Collected",
+        translate("Average Collected"),
+      value: "Average Collected",
     },
     {
-      label: translate("Lift Completed"),
-      value: "Lift Completed",
+      label:
+        translate("Average Fullness"),
+      value: "Average Fullness",
     },
     {
-      label: translate("Working Days"),
-      value: "Working Days",
+      label:
+        translate("Average After Collected"),
+      value: "Average After Collected",
     },
     {
-      label: translate("Working Hours"),
-      value: "Working Hours",
+      label:
+        translate("Average Before Collected"),
+      value: "Average Before Collected",
     },
+
   ];
   return (
     <BarChart
@@ -269,10 +266,80 @@ function DriverChart(props) {
       filter="Last Week"
       chartConfig={chartSource.chart}
       data={_.chain(final).orderBy("value", "desc").value()}
-      currentValue={currentValue}
+      currentValue={translate(currentValue)}
       setCurrentValue={setCurrentValue}
-      options={vechileOptions}
-      dateFilter
+      options={avgOptions}
+      filterByType={true}
+      name={name}
+    />
+  );
+}
+function ContainerVehicleCollectedChart({ name }) {
+  const chartSource = {
+    chart: {
+      showLabels: "0",
+      alignCaptionWithCanvas: "0",
+      theme: "fusion",
+      color: "red",
+    },
+  };
+  const { truckAverageContainerCollected,
+    truckAverageFullness,
+    truckAverageBeforeCollected,
+    truckAverageAfterCollected, } = useSelector((state) => state.filterReducer);
+
+  const [currentValue, setCurrentValue] = useState(
+    'Average Container'
+  );
+
+
+
+  const final =
+    currentValue === "Average Collected"
+      ? truckAverageContainerCollected
+      :
+      currentValue === "Average Fullness"
+        ? truckAverageFullness
+        :
+        currentValue === "Average After Collected"
+          ? truckAverageBeforeCollected
+          :
+          truckAverageAfterCollected;
+
+  const avgOptions = [
+    {
+      label:
+        translate("Average Collected"),
+      value: "Average Collected",
+    },
+    {
+      label:
+        translate("Average Fullness"),
+      value: "Average Fullness",
+    },
+    {
+      label:
+        translate("Average After Collected"),
+      value: "Average After Collected",
+    },
+    {
+      label:
+        translate("Average Before Collected"),
+      value: "Average Before Collected",
+    },
+
+  ];
+  return (
+    <BarChart
+      title={translate("Truck Performance")}
+      total="3489"
+      filter="Last Week"
+      chartConfig={chartSource.chart}
+      data={_.chain(final).orderBy("value", "desc").value()}
+      currentValue={translate(currentValue)}
+      setCurrentValue={setCurrentValue}
+      options={avgOptions}
+      filterByType={true}
       name={name}
     />
   );
@@ -1401,9 +1468,8 @@ function Dashboard() {
 
               {average && (
                 <Grid item xs={6} md={4}>
-                  <AverageDriverChart
-                    averageBin={averageBin}
-                    averageLift={averageLift}
+                  <ContainerAverageCollectedChart
+
                     name={name}
                   />
                 </Grid>
@@ -1411,11 +1477,8 @@ function Dashboard() {
               {/* Total Vehicle */}
               {driverPerformance && (
                 <Grid item xs={6} md={4}>
-                  <DriverChart
-                    vechileBin={vechileBin}
-                    vechileLift={vechileLift}
-                    vechileWorkingDays={vechileWorkingDays}
-                    vechileWorkingHours={vechileWorkingHours}
+                  <ContainerDriverCollectedChart
+
                     name={name}
                   />
                 </Grid>
@@ -1423,11 +1486,8 @@ function Dashboard() {
               {/* Vehicle Performance */}
               {vechilePerformance && (
                 <Grid item xs={6} md={4}>
-                  <VechileChart
-                    vechileBin={vechileBin}
-                    vechileLift={vechileLift}
-                    vechileWorkingDays={vechileWorkingDays}
-                    vechileWorkingHours={vechileWorkingHours}
+                  <ContainerVehicleCollectedChart
+
                     name={name}
                   />
                 </Grid>
