@@ -219,9 +219,16 @@ function WorkplanList({ handleChange }) {
             ),
           })),
 
-          selectedZone: (workplan?.zones ? workplan?.zones : []) ?? [],
-          selectedSite: (workplan?.sites ? workplan?.sites : []) ?? [],
-          selectedRegion: (workplan?.regions ? workplan?.regions : []) ?? [],
+          selectedZone:
+            (workplan?.zones ? workplan?.zones?.map((el) => el?.name) : []) ??
+            [],
+          selectedSite:
+            (workplan?.sites ? workplan?.sites?.map((el) => el?.name) : []) ??
+            [],
+          selectedRegion:
+            (workplan?.regions
+              ? workplan?.regions?.map((el) => el?.name)
+              : []) ?? [],
           containerGroup:
             (workplan?.container_group_id
               ? workplan?.container_group_id
