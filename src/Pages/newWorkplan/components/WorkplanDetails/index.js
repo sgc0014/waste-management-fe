@@ -165,7 +165,7 @@ function WorkplanDetails() {
     }
   };
 
-  const { selectedWorkplan } = useSelector((state) => state.workplanReducer);
+  const { selectedWorkplan,selectedWorkplanCountainers } = useSelector((state) => state.workplanReducer);
 
   const StyledImg = (url) => {
     return <img src={url} alt="alt text" style={{ marginRight: "7px" }} />;
@@ -621,15 +621,14 @@ function WorkplanDetails() {
                 {translate("Total number of Containers")}
               </StyledTypo1>{" "}
               <StyledTypo2>
-                {(selectedWorkplan?.total_containers &&
-                  selectedWorkplan?.total_containers) ??
+                {(selectedWorkplanCountainers && selectedWorkplanCountainers.length) ??
                   "-"}
               </StyledTypo2>
             </StyledBox1>
             <StyledBox1>
-              <StyledTypo1>{translate("Total Number")}</StyledTypo1>{" "}
+              <StyledTypo1>{translate("Target")}</StyledTypo1>{" "}
               <StyledTypo2>
-                {selectedWorkplan?.containers_quote ?? "-"}
+                {selectedWorkplan?.collection_container_number ?? "-"}
               </StyledTypo2>
             </StyledBox1>
             <Divider />

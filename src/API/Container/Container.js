@@ -34,12 +34,13 @@ export const getAllContainers = async (
   return response;
 };
 export const getAllContainersCount = async (
-  { site, region, group }
+  { site, region, group,container }
 ) => {
   let url = `/container/total_container_count/?`;
 
   if (site && site?.length > 0) url += `&site=${site}`;
   if (region && region?.length > 0) url += `&region=${region}`;
+  if (container && container?.length > 0) url += `&container=${container}`;
   if (group) url += `&container_group=${group}`;
   const response = await axios.get(
     url

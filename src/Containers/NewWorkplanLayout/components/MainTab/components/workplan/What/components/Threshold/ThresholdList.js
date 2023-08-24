@@ -119,7 +119,9 @@ const ThresholdList = ({
         {
           site: container_sites_ids.join(','),
           region: container_regions_ids.join(','),
-          group: container_groups_ids.join(',')
+          group: container_groups_ids.join(','),
+          container: container_ids.join(',')
+
         }
       )
         .then(res => {
