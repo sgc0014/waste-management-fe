@@ -122,11 +122,12 @@ const LayoutContainer = ({ children }) => {
 
   const [stateSelectedDate, setStateSelectedDate] = useState({
     name: "2023",
-    dateFrom: moment("2023-01-01").startOf("year").format("YYYY-MM-DD"),
-    dateTo: moment("2023-01-01").endOf("year").format("YYYY-MM-DD"),
+    dateFrom: moment().subtract(7, "days").format('YYYY-MM-DD'),
+    dateTo: moment().format('YYYY-MM-DD'),
+
   });
   const [stateSelectedRange, setStateSelectedRange] = useState({
-    name: "Last Year",
+    name: "Last 7 Days",
   });
 
   const handleDrawerOpen = () => {
