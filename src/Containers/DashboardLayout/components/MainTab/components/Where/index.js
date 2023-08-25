@@ -79,6 +79,10 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
   setSelectedZone,
   setSelectedVechile,
   selectedLocation, setSelectedLocation,
+  stateSelectedSite,
+  setSelectedSite,
+  stateSelectedRegion,
+  setSelectedRegion
 
 }) {
   const anchorRef = React.useRef(null);
@@ -137,7 +141,7 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
             p={"22px 24px"}
             sx={{ borderRadius: "30px" }}
             boxShadow={"0px 4px 6px rgba(0, 0, 0, 0.08)"}
-            width={"1107px"}
+            width={"1600px"}
           >
             <DestinationFilter
               selectedCity={selectedCity}
@@ -148,6 +152,10 @@ function Where({ toggleExpand, expand, activeTab, setActiveTab, handleReset,
               setSelectedVechile={setSelectedVechile}
               selectedLocation={selectedLocation}
               setSelectedLocation={setSelectedLocation}
+              stateSelectedRegion={stateSelectedRegion}
+              setSelectedRegion={setSelectedRegion}
+              stateSelectedSite={stateSelectedSite}
+              setSelectedSite={setSelectedSite}
             />
             {/* <Box textAlign={'end'}>
                   <Button endIcon={<ArrowForwardIosIcon sx={{ fill: '#000' }} />}>

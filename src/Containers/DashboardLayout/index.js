@@ -101,6 +101,8 @@ const LayoutContainer = ({ children }) => {
   const [activeTab, setActiveTab] = React.useState(null);
 
   const [stateSelectedCity, setSelectedCity] = useState([]);
+  const [stateSelectedRegion, setSelectedRegion] = useState([]);
+  const [stateSelectedSite, setSelectedSite] = useState([]);
   const [stateSelectedZone, setSelectedZone] = useState([]);
   const [stateSelectedVechile, setSelectedVechile] = useState([]);
   const [stateSelectedLocation, setSelectedLocation] = useState([]);
@@ -158,6 +160,8 @@ const LayoutContainer = ({ children }) => {
       setAllFilter({
         selectedDate: stateSelectedDate,
         selectedRange: stateSelectedRange,
+        selectedRegion: stateSelectedRegion,
+        selectedSite: stateSelectedSite,
         selectedCity: stateSelectedCity,
         selectedZone: stateSelectedZone,
         selectedVechile: stateSelectedVechile,
@@ -172,6 +176,7 @@ const LayoutContainer = ({ children }) => {
         selectPickup: stateSelectedPickup,
         selectedContainerGroup: stateContainerGroup,
         selectedVehicleGroup: stateVehicleGroup,
+        
       })
     );
 
@@ -278,6 +283,10 @@ const LayoutContainer = ({ children }) => {
                   setStateVehicleGroup={setStateVehicleGroup}
                   stateContainerGroup={stateContainerGroup}
                   setStateContainerGroup={setStateContainerGroup}
+                  stateSelectedRegion={stateSelectedRegion}
+                  setSelectedRegion={setSelectedRegion}
+                  stateSelectedSite={stateSelectedSite}
+                  setSelectedSite={setSelectedSite}
                 />
               </Box>
             </Toolbar>

@@ -86,6 +86,10 @@ function MainTab({
   setStateVehicleGroup,
   stateContainerGroup,
   setStateContainerGroup,
+  stateSelectedSite,
+  setSelectedSite,
+  stateSelectedRegion,
+  setSelectedRegion
 }) {
   const [openFavModal, setOpenFavModal] = React.useState(false);
 
@@ -181,6 +185,10 @@ function MainTab({
             setStateVehicleGroup={setStateVehicleGroup}
             stateContainerGroup={stateContainerGroup}
             setStateContainerGroup={setStateContainerGroup}
+            stateSelectedRegion={stateSelectedRegion}
+            setSelectedRegion={setSelectedRegion}
+            stateSelectedSite={stateSelectedSite}
+            setSelectedSite={setSelectedSite}
           />
           {!router.pathname.includes("notifications") &&
             <FavoriteButton
