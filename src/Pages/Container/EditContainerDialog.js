@@ -522,7 +522,7 @@ export const EditContainerDialog = (props) => {
                   <div className="col-lg-6">
                     <div className="mb-3">
                       <label className="form-label">
-                        {translate("Site_ID")}
+                        {translate("Code ID")}
                       </label>
                       <input
                         placeholder=""

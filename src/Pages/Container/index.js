@@ -595,7 +595,7 @@ const ContainerList = () => {
       numeric: false,
       disablePadding: true,
       sortable: true,
-      label: translate("Site_ID"),
+      label: translate("Code ID"),
       visible: true,
       sortKey: "site_id",
     },
