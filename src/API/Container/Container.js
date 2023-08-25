@@ -20,7 +20,7 @@ export const getAllContainers = async (
   if (customerIds) url += `&customer=${customerIds}`;
   if (locationIds) url += `&location=${locationIds}`;
 
-  if (siteIds && siteIds?.length > 0) url += `&site=${siteIds}`;
+  if (siteIds && siteIds?.length > 0) url += `&site_id=${siteIds}`;
   if (city && city?.length > 0) url += `&city_id=${city}`;
   if (zone && zone?.length > 0) url += `&zone_id=${zone}`;
   if (region && region?.length > 0) url += `&region_id=${region}`;
