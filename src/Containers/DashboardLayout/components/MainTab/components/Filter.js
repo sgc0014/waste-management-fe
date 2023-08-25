@@ -142,6 +142,7 @@ function Filter({ expand, toggleExpand,
         setSelectedRegion={setSelectedRegion}
         stateSelectedSite={stateSelectedSite}
         setSelectedSite={setSelectedSite}
+        stateDashboardType={stateDashboardType}
 
       />
       <Divider className={styles.divider} />
