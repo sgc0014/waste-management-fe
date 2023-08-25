@@ -696,7 +696,8 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
 export const containerFilterQueryParams = (
   authState,
   filterState,
-  noQuery = false
+  noQuery = false,
+  getState
 ) => {
   const {
     zones,
@@ -756,14 +757,20 @@ export const containerFilterQueryParams = (
     show_only_status,
     selectedContainerGroup,
     containergroupResponse,
-    selectedContainerFullnessOptions
+    selectedContainerFullnessOptions,
+    selectedRegion,
+    selectedSite,
   } = filterState;
+  const { allSite } = getState().siteReducer;
+  const { allRegion } = getState().regionReducer;
 
   let queryParams = {
     id: favorite ? favorite?.id : undefined,
     selectedZone: !!selectedZone.length ? selectedZone.join(':') : `'all'`,
     selectedCity: !!selectedCity.length ? selectedCity.join(':') : `'all'`,
     selectedType: !!selectedType.length ? selectedType.join(':') : `'all'`,
+    selectedRegion: !!selectedRegion.length ? selectedRegion.join(':') : undefined,
+    selectedSite: !!selectedSite.length ? selectedSite.join(':') : undefined,
     selectedDriverClass: !!selectedDriverClass.length ? selectedDriverClass.join(':') : undefined,
     selectedVechile: !!selectedVechile.length
       ? selectedVechile.join(':')
@@ -839,6 +846,16 @@ export const containerFilterQueryParams = (
   const finalCity = (!!selectedCity.length && !selectedCity.includes('all'))
     ? selectedCity.reduce((f, s) => `${f}','${s}`)
     : undefined;
+  const finalRegion = (!!selectedRegion.length)
+    ? selectedRegion.reduce((f, s) => `${f}','${s}`)
+    : !!allRegion.results.length
+      ? allRegion.results.map(el => el?.id).reduce((f, s) => `${f}','${s}`)
+      : undefined;
+  const finalSite = (!!selectedSite.length)
+    ? selectedSite.reduce((f, s) => `${f}','${s}`)
+    : !!allSite?.results.length
+      ? allSite?.results.map(el => el?.id).reduce((f, s) => `${f}','${s}`)
+      : undefined;
   const finalType = !!selectedType.length
     ? selectedType.reduce((f, s) => `${f}','${s}`)
     : `'all'`;
@@ -937,6 +954,8 @@ export const containerFilterQueryParams = (
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
     // zone_list: finalZone ? "'" + finalZone + "'" : "all",
     city_list: finalCity ? "'" + finalCity + "'" : undefined,
+    site: finalSite ? "'" + finalSite + "'" : undefined,
+    region: finalRegion ? "'" + finalRegion + "'" : undefined,
     // city_list: finalType ? "'" + finalType + "'" : "all",
     imei: finalContainer ? "'" + finalContainer + "'" : `'all'`,
 
@@ -1372,7 +1391,7 @@ export const filterStart = () => async (dispatch, getState) => {
     } else {
       console.log('filterState', filterState);
 
-      const containerQuery = containerFilterQueryParams(authState, filterState);
+      const containerQuery = containerFilterQueryParams(authState, filterState, false, getState);
       const [
         totalResponse,
         collectedResponse,
@@ -1970,7 +1989,7 @@ export const filterReport =
             );
           }
         } else {
-          const containerQuery = containerFilterQueryParams(authState, filterState);
+          const containerQuery = containerFilterQueryParams(authState, filterState, false, getState);
 
           if (type === 'All' || type === 'detailed') {
             try {
