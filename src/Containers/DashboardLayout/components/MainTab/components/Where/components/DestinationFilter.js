@@ -113,16 +113,17 @@ function DestinationFilter({
   setSelectedSite,
   stateSelectedRegion,
   setSelectedRegion,
+  stateDashboardType,
 }) {
   const [searchCity, setSearchCity] = useState("");
   const [searchZone, setSearchZone] = useState("");
   const [searchVechile, setSearchVechile] = useState("");
   const [searchSite, setSearchSite] = useState("");
   const [searchRegion, setSearchRegion] = useState("");
-
-  const { destinations, zones, locations, favoriteList } = useSelector(
-    (state) => state.filterReducer
-  );
+console.log('dddshk', stateDashboardType)
+  const { destinations, zones, locations, dashboardType, favoriteList } =
+    useSelector((state) => state.filterReducer);
+  console.log("dddshk", dashboardType);
 
   const { allSite } = useSelector((state) => state.siteReducer);
   const { allRegion } = useSelector((state) => state.regionReducer);
@@ -205,37 +206,18 @@ function DestinationFilter({
               handleSelectAll={handleSelectAll}
               setSelectedCity={setSelectedCity}
             />
-          </Box>
-
-          <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
-            <ZoneSection
-              selectedZone={selectedZone}
-              zones={zones}
-              searchZone={searchZone}
-              setSelectedZone={setSelectedZone}
-              handleSelectAll={handleSelectAll}
-              setSearchZone={setSearchZone}
-            />
-          </Box>
-          <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
-            <RegionSection
-              selectedVechile={stateSelectedRegion}
-              vechiles={allRegion?.results?.map((el) => el?.name)}
-              searchVechile={searchRegion}
-              setSelectedVechile={setSelectedRegion}
-              handleSelectAll={handleSelectAll}
-              setSearchVechile={setSearchRegion}
-            />
-          </Box>
-          <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
-            <SiteSection
-              selectedVechile={stateSelectedSite}
-              vechiles={allSite?.results?.map((el) => el?.name)}
-              searchVechile={searchSite}
-              setSelectedVechile={setSelectedSite}
-              handleSelectAll={handleSelectAll}
-              setSearchVechile={setSearchSite}
-            />
+            <Box pt={"26px"} textAlign={"end"}>
+              <Button
+                onClick={() => {
+                  setFavoriteMode(!favoriteMode);
+                }}
+                endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
+              >
+                <Typography5 sx={{ color: "#717171" }}>
+                  {translate("Select City, Zone, Location")}
+                </Typography5>
+              </Button>
+            </Box>
           </Box>
         </Fragment>
       ) : localStorage.getItem("language") === "he" ? (
@@ -267,35 +249,75 @@ function DestinationFilter({
               setSearchZone={setSearchZone}
             />
           </Box>
-          <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
-            <RegionSection
-              selectedVechile={stateSelectedRegion}
-              vechiles={allRegion?.results?.map((el) => el?.name)}
-              searchVechile={searchRegion}
-              setSelectedVechile={setSelectedRegion}
-              handleSelectAll={handleSelectAll}
-              setSearchVechile={setSearchRegion}
-            />
-          </Box>
-          <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
-            <SiteSection
-              selectedVechile={stateSelectedSite}
-              vechiles={allSite?.results?.map((el) => el?.name)}
-              searchVechile={searchSite}
-              setSelectedVechile={setSelectedSite}
-              handleSelectAll={handleSelectAll}
-              setSearchVechile={setSearchSite}
-            />
-          </Box>
+          {stateDashboardType === "container" && (
+            <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
+              <RegionSection
+                selectedVechile={stateSelectedRegion}
+                vechiles={allRegion?.results?.map((el) => el?.name)}
+                searchVechile={searchRegion}
+                setSelectedVechile={setSelectedRegion}
+                handleSelectAll={handleSelectAll}
+                setSearchVechile={setSearchRegion}
+              />
+            </Box>
+          )}
+
+          {stateDashboardType === "container" ? (
+            <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
+              <SiteSection
+                selectedVechile={stateSelectedSite}
+                vechiles={allSite?.results?.map((el) => el?.name)}
+                searchVechile={searchSite}
+                setSelectedVechile={setSelectedSite}
+                handleSelectAll={handleSelectAll}
+                setSearchVechile={setSearchSite}
+              />
+
+              <Box pt={"26px"} textAlign={"end"}>
+                <Button
+                  onClick={() => {
+                    setFavoriteMode(!favoriteMode);
+                  }}
+                  endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
+                >
+                  <Typography5 sx={{ color: "#717171" }}>
+                    {translate("Favorite_list")}
+                  </Typography5>
+                </Button>
+              </Box>
+            </Box>
+          ) : (
+            <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
+              <VehicleSection
+                selectedVechile={selectedLocation}
+                vechiles={locations}
+                searchVechile={searchVechile}
+                setSelectedVechile={setSelectedLocation}
+                handleSelectAll={handleSelectAll}
+                setSearchVechile={setSearchVechile}
+              />
+              <Box pt={"26px"} textAlign={"end"}>
+                <Button
+                  onClick={() => {
+                    setFavoriteMode(!favoriteMode);
+                  }}
+                  endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
+                >
+                  <Typography5 sx={{ color: "#717171" }}>
+                    {translate("Favorite_list")}
+                  </Typography5>
+                </Button>
+              </Box>
+            </Box>
+          )}
         </Fragment>
       ) : (
         <Fragment>
-          <Grid
+          <Box
             item
-            xs={4}
             sx={{
-              borderRight: "1px solid #EBEBEB",
-              paddingRight: "15px",
+              width: "390px",
+              paddingLeft: "15px",
             }}
           >
             <CitySection
@@ -306,15 +328,9 @@ function DestinationFilter({
               handleSelectAll={handleSelectAll}
               setSelectedCity={setSelectedCity}
             />
-          </Grid>
-          <Grid
-            item
-            xs={4}
-            sx={{
-              borderRight: "1px solid #EBEBEB",
-              paddingRight: "15px",
-            }}
-          >
+          </Box>
+
+          <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
             <ZoneSection
               selectedZone={selectedZone}
               zones={zones}
@@ -323,29 +339,68 @@ function DestinationFilter({
               handleSelectAll={handleSelectAll}
               setSearchZone={setSearchZone}
             />
-          </Grid>
-          <Grid item xs={4} sx={{ paddingRight: "15px" }}>
-            <VehicleSection
-              selectedVechile={selectedLocation}
-              vechiles={locations}
-              searchVechile={searchVechile}
-              setSelectedVechile={setSelectedLocation}
-              handleSelectAll={handleSelectAll}
-              setSearchVechile={setSearchVechile}
-            />
-            <Box pt={"26px"} textAlign={"end"}>
-              <Button
-                onClick={() => {
-                  setFavoriteMode(!favoriteMode);
-                }}
-                endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
-              >
-                <Typography5 sx={{ color: "#717171" }}>
-                  {translate("Favorite_list")}
-                </Typography5>
-              </Button>
+          </Box>
+          {stateDashboardType === "container" && (
+            <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
+              <RegionSection
+                selectedVechile={stateSelectedRegion}
+                vechiles={allRegion?.results?.map((el) => el?.name)}
+                searchVechile={searchRegion}
+                setSelectedVechile={setSelectedRegion}
+                handleSelectAll={handleSelectAll}
+                setSearchVechile={setSearchRegion}
+              />
             </Box>
-          </Grid>
+          )}
+
+          {stateDashboardType === "container" ? (
+            <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
+              <SiteSection
+                selectedVechile={stateSelectedSite}
+                vechiles={allSite?.results?.map((el) => el?.name)}
+                searchVechile={searchSite}
+                setSelectedVechile={setSelectedSite}
+                handleSelectAll={handleSelectAll}
+                setSearchVechile={setSearchSite}
+              />
+
+              <Box pt={"26px"} textAlign={"end"}>
+                <Button
+                  onClick={() => {
+                    setFavoriteMode(!favoriteMode);
+                  }}
+                  endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
+                >
+                  <Typography5 sx={{ color: "#717171" }}>
+                    {translate("Favorite_list")}
+                  </Typography5>
+                </Button>
+              </Box>
+            </Box>
+          ) : (
+            <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
+              <VehicleSection
+                selectedVechile={selectedLocation}
+                vechiles={locations}
+                searchVechile={searchVechile}
+                setSelectedVechile={setSelectedLocation}
+                handleSelectAll={handleSelectAll}
+                setSearchVechile={setSearchVechile}
+              />
+              <Box pt={"26px"} textAlign={"end"}>
+                <Button
+                  onClick={() => {
+                    setFavoriteMode(!favoriteMode);
+                  }}
+                  endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
+                >
+                  <Typography5 sx={{ color: "#717171" }}>
+                    {translate("Favorite_list")}
+                  </Typography5>
+                </Button>
+              </Box>
+            </Box>
+          )}
         </Fragment>
       )}
     </Grid>
@@ -709,8 +764,16 @@ const CitySection = ({
       <Grid
         sx={{
           paddingTop: "20px",
-          height: "348px",
+          height: "240px",
           overflow: "auto",
+          "&::-webkit-scrollbar": {
+            width: "4px",
+            height: "54px",
+          },
+          "&::-webkit-scrollbar-thumb": {
+            background: "#B5B5C3",
+            borderRadius: "5px",
+          },
         }}
         container
         spacing={1}
@@ -824,8 +887,16 @@ const ZoneSection = ({
       <Box
         sx={{
           paddingTop: "12px",
-          height: "348px",
+          height: "240px",
           overflow: "auto",
+          "&::-webkit-scrollbar": {
+            width: "4px",
+            height: "54px",
+          },
+          "&::-webkit-scrollbar-thumb": {
+            background: "#B5B5C3",
+            borderRadius: "5px",
+          },
         }}
         display={"flex"}
         flexDirection={"column"}
@@ -948,8 +1019,16 @@ const VehicleSection = ({
       <Box
         sx={{
           paddingTop: "12px",
-          height: "348px",
+          height: "240px",
           overflow: "auto",
+          "&::-webkit-scrollbar": {
+            width: "4px",
+            height: "54px",
+          },
+          "&::-webkit-scrollbar-thumb": {
+            background: "#B5B5C3",
+            borderRadius: "5px",
+          },
         }}
         display={"flex"}
         flexDirection={"column"}
