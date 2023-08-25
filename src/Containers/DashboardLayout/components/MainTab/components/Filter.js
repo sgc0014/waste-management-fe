@@ -33,6 +33,10 @@ function Filter({ expand, toggleExpand,
   stateSelectedPickup, setSelectedPickup,
   stateVehicleGroup, setStateVehicleGroup,
   stateContainerGroup, setStateContainerGroup,
+  stateSelectedSite,
+  setSelectedSite,
+  stateSelectedRegion,
+  setSelectedRegion
 }) {
   const dispatch = useDispatch()
   const { selectedCity, selectedZone, selectedVechile, selectedRange, selectedDate, selectedMeasures,
@@ -102,6 +106,13 @@ function Filter({ expand, toggleExpand,
 
   }, [stateContainerGroup])
 
+  useEffect(()=>{
+    setSelectedSite(stateSelectedSite)
+  },[stateSelectedSite])
+
+  useEffect(()=>{
+    setSelectedRegion(stateSelectedRegion)
+  },[stateSelectedRegion])
 
   console.log('stateDashboardType', stateDashboardType)
 
@@ -127,6 +138,11 @@ function Filter({ expand, toggleExpand,
         selectedZone={stateSelectedZone} setSelectedZone={setSelectedZone}
         selectedVechile={stateSelectedVechile} setSelectedVechile={setSelectedVechile}
         selectedLocation={stateSelectedLocation} setSelectedLocation={setSelectedLocation}
+        stateSelectedRegion={stateSelectedRegion}
+        setSelectedRegion={setSelectedRegion}
+        stateSelectedSite={stateSelectedSite}
+        setSelectedSite={setSelectedSite}
+        stateDashboardType={stateDashboardType}
 
       />
       <Divider className={styles.divider} />
