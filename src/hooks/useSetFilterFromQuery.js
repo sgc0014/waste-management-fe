@@ -45,6 +45,8 @@ export default function useSetFilterFromQuery() {
           getDataFromQuery("selectedZone") ? !getDataFromQuery("selectedZone")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedZone") : null : null,
         selectedCity: getDataFromQuery("selectedCity") ? !getDataFromQuery("selectedCity")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedCity") : null : null,
         selectSerial: getDataFromQuery("selectSerial") ? !getDataFromQuery("selectSerial")?.find(el => el?.includes('all')) ? getDataFromQuery("selectSerial") : null : null,
+        selectedSite: getDataFromQuery("selectedSite") ? !getDataFromQuery("selectedSite")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedSite") : null : null,
+        selectedRegion: getDataFromQuery("selectedRegion") ? !getDataFromQuery("selectedRegion")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedRegion") : null : null,
         selectedVechile: getDataFromQuery("selectedVechile") ? !getDataFromQuery("selectedVechile")?.find(el => el?.includes('all')) ? getDataFromQuery("selectedVechile") : null : null,
 
         selectedMeasures: getDataFromQuery("selectedMeasures"),
