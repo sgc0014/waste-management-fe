@@ -124,7 +124,10 @@ const ContainerList = () => {
   const [ShowMultipleDeleteModal, setShowMultipleDeleteModal] = useState(false);
   const [selectedCustomer, setSelectedCustomer] = useState([]);
   const [selectedSiteId, setSelectedSiteId] = useState([]);
+  const [selectedRegion, setSelectedRegion] = useState([]);
   const [selectedLocation, setSelectedLocation] = useState([]);
+  const [selectedCity, setSelectedCity] = useState([]);
+  const [selectedZone, setSelectedZone] = useState([]);
 
   const [selectedContainerType, setSelectedContainerType] = useState("");
   const [createdBy, setCreatedBy] = useState("");
@@ -155,6 +158,9 @@ const ContainerList = () => {
     const customerIds = selectedCustomer.map((item) => item.id);
     const locationIds = selectedLocation.map((item) => item?.id);
     const siteIds = selectedSiteId.map((item) => item?.id);
+    const regionIds = selectedRegion.map((item) => item?.id);
+    const cityIds = selectedCity.map((item) => item?.id);
+    const zoneIds = selectedZone.map((item) => item?.id);
     getAllContainers(
       page ?? currentPage,
       10,
@@ -163,7 +169,11 @@ const ContainerList = () => {
       createdBy,
       debouncedSearch,
       locationIds.join(","),
-      siteIds.join(",")
+      siteIds.join(","),
+      regionIds.join(","),
+      cityIds.join(","),
+      zoneIds.join(",")
+
     )
       .then((response) => {
         console.log("testContainer", response);
@@ -335,6 +345,9 @@ const ContainerList = () => {
     const customerIds = selectedCustomer.map((item) => item.id);
     const locationIds = selectedLocation.map((item) => item?.id);
     const siteIds = selectedSiteId.map((item) => item?.id);
+    const regionIds = selectedRegion.map((item) => item?.id);
+    const cityIds = selectedCity.map((item) => item?.id);
+    const zoneIds = selectedZone.map((item) => item?.id);
     getAllContainerList(
       1,
       customerIds.join(","),
@@ -342,7 +355,10 @@ const ContainerList = () => {
       createdBy,
       debouncedSearch,
       locationIds.join(","),
-      siteIds.join(",")
+      siteIds.join(","),
+      regionIds.join(","),
+      cityIds.join(","),
+      zoneIds.join(",")
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch]);
@@ -460,6 +476,9 @@ const ContainerList = () => {
     );
     const locationIds = selectedLocation.map((item) => item?.id);
     const siteIds = selectedSiteId.map((item) => item?.id);
+    const regionIds = selectedRegion.map((item) => item?.id);
+    const cityIds = selectedCity.map((item) => item?.id);
+    const zoneIds = selectedZone.map((item) => item?.id);
 
     getAllContainers(
       1,
@@ -469,7 +488,10 @@ const ContainerList = () => {
       createdBy,
       debouncedSearch,
       locationIds.join(","),
-      siteIds.join(",")
+      siteIds.join(","),
+      regionIds.join(","),
+      cityIds.join(","),
+      zoneIds.join(",")
     )
       .then((response) => {
         console.log("all containers====>", response?.data?.results);
@@ -769,6 +791,12 @@ const ContainerList = () => {
                           setSelectedLocation={setSelectedLocation}
                           selectedSiteId={selectedSiteId}
                           setSelectedSiteId={setSelectedSiteId}
+                          selectedRegion={selectedRegion}
+                          setSelectedZone={setSelectedZone}
+                          selectedZone={selectedZone}
+                          setSelectedCity={setSelectedCity}
+                          selectedCity={selectedCity}
+                          setSelectedRegion = {setSelectedRegion}
                           selectxedContainerType={selectedContainerType}
                           setSelectedContainerType={setSelectedContainerType}
                           createdBy={createdBy}
