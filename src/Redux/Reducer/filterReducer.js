@@ -71,6 +71,7 @@ const initialState = {
     { name: ('City'), value: 'city' },
     { name: ('Vehicle'), value: 'SENSOR_OR_WORK_PLAN_LICENCE_PLATE' },
     { name: ('Driver'), value: 'SENSOR_OR_WORK_PLAN_DRIVER_NAME' },
+    { name: ('Region'), value: 'region' },
 
 
   ],
@@ -578,7 +579,7 @@ const filterReducer = (state = initialState, action) => {
         selectSerial: initialState.selectSerial,
         selectedZone: initialState.selectedZone,
         selectedVechile: initialState.selectedVechile,
-        
+
         selectedRange: {
           name: 'Last 7 Days'
         },

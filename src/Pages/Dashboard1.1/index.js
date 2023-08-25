@@ -891,7 +891,11 @@ function Dashboard() {
     ? "selectedVechile"
     : group_by?.name.toLowerCase().includes("city")
       ? "selectedCity"
-      : "selectedZone";
+      :
+      group_by?.name.toLowerCase().includes("region")
+        ?
+        "selectedRegion"
+        : "selectedZone";
 
 
   return (
