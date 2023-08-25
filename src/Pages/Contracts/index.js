@@ -100,6 +100,8 @@ function Contracts() {
   const [ContractStartDate, setContractStartDate] = useState("");
   const [ContractEndDate, setContractEndDate] = useState("");
   const [NumberOfZones, setNumberOfZones] = useState("");
+  const [NumberOfSites, setNumberOfSites] = useState("");
+  const [NumberOfRegions, setNumberOfRegions] = useState("");
   const [NumberOfCities, setNumberOfCities] = useState("");
   const [NumberOfVehicles, setNumberOfVehicles] = useState("");
   const [Services, setServices] = useState([]);
@@ -193,6 +195,8 @@ function Contracts() {
       setNumberOfVehicles("");
       setNumberOfCities("");
       setNumberOfZones("");
+      setNumberOfRegions("");
+      setNumberOfSites("");
       setContractAdminInvitation({});
       setContractCustomerInvitation({});
       setContractAdminEmail("");
@@ -297,6 +301,8 @@ function Contracts() {
       end_date: ContractEndDate,
       number_of_zones: NumberOfZones,
       number_of_cities: NumberOfCities,
+      number_of_sites: NumberOfSites,
+      number_of_regions: NumberOfRegions,
       vehicles: Number(NumberOfVehicles),
       service_level_agreement: ServiceLever,
       services: Services,
@@ -744,6 +750,8 @@ function Contracts() {
         end_date,
         number_of_zones,
         number_of_cities,
+        number_of_sites,
+        number_of_regions,
         vehicles,
         service_level_agreement,
         services,
@@ -762,6 +770,8 @@ function Contracts() {
       setContractEndDate(end_date);
       setNumberOfZones(number_of_zones);
       setNumberOfCities(number_of_cities);
+      setNumberOfRegions(number_of_regions)
+      setNumberOfSites(number_of_sites)
       setNumberOfVehicles(vehicles);
       setServiceLever(service_level_agreement?.id);
       var serviceLevelChecked = false;
@@ -938,6 +948,14 @@ function Contracts() {
   const handleChangeNumberOfCities = (value) => {
     if (ContractReadOnly) return;
     setNumberOfCities(value);
+  };
+  const handleChangeNumberOfRegions = (value) => {
+    if (ContractReadOnly) return;
+    setNumberOfRegions(value);
+  };
+  const handleChangeNumberOfSites = (value) => {
+    if (ContractReadOnly) return;
+    setNumberOfSites(value);
   };
 
   return (
@@ -1381,6 +1399,190 @@ function Contracts() {
                                             </p>
                                           </Form.Group>
                                         </Col>
+                                        <Col lg={12}>
+                                          <Form.Group
+                                            className="mb-3"
+                                            controlId=""
+                                          >
+                                            <Form.Label>
+                                              Select Number of Sites
+                                              <span className="require-star">
+                                                *
+                                              </span>
+                                            </Form.Label>
+                                            <div className="select-zone-number">
+                                              <button
+                                                type="button"
+                                                onClick={() =>
+                                                  handleChangeNumberOfSites(
+                                                    "1-3"
+                                                  )
+                                                }
+                                              >
+                                                <div
+                                                  className={
+                                                    NumberOfSites === "1-3"
+                                                      ? "zone-number-box active"
+                                                      : "zone-number-box"
+                                                  }
+                                                >
+                                                  <p>1-3</p>
+                                                </div>
+                                              </button>
+                                              <button
+                                                type="button"
+                                                onClick={() =>
+                                                  handleChangeNumberOfSites(
+                                                    "3-10"
+                                                  )
+                                                }
+                                              >
+                                                <div
+                                                  className={
+                                                    NumberOfSites === "3-10"
+                                                      ? "zone-number-box active"
+                                                      : "zone-number-box"
+                                                  }
+                                                >
+                                                  <p>3-10</p>
+                                                </div>
+                                              </button>
+                                              <button
+                                                type="button"
+                                                onClick={() =>
+                                                  handleChangeNumberOfSites(
+                                                    "10-50"
+                                                  )
+                                                }
+                                              >
+                                                <div
+                                                  className={
+                                                    NumberOfSites === "10-50"
+                                                      ? "zone-number-box active"
+                                                      : "zone-number-box"
+                                                  }
+                                                >
+                                                  <p>10-50</p>
+                                                </div>
+                                              </button>
+                                              <button
+                                                type="button"
+                                                onClick={() =>
+                                                  handleChangeNumberOfSites(
+                                                    "50+"
+                                                  )
+                                                }
+                                              >
+                                                <div
+                                                  className={
+                                                    NumberOfSites === "50+"
+                                                      ? "zone-number-box active"
+                                                      : "zone-number-box"
+                                                  }
+                                                >
+                                                  <p>50+</p>
+                                                </div>
+                                              </button>
+                                            </div>
+                                            <p className="form-sub-text">
+                                              Customers will see this shortened
+                                              version of your statement
+                                              descriptor
+                                            </p>
+                                          </Form.Group>
+                                        </Col>
+                                        <Col lg={12}>
+                                          <Form.Group
+                                            className="mb-3"
+                                            controlId=""
+                                          >
+                                            <Form.Label>
+                                              Select Number of Regions
+                                              <span className="require-star">
+                                                *
+                                              </span>
+                                            </Form.Label>
+                                            <div className="select-zone-number">
+                                              <button
+                                                type="button"
+                                                onClick={() =>
+                                                  handleChangeNumberOfRegions(
+                                                    "1-3"
+                                                  )
+                                                }
+                                              >
+                                                <div
+                                                  className={
+                                                    NumberOfRegions === "1-3"
+                                                      ? "zone-number-box active"
+                                                      : "zone-number-box"
+                                                  }
+                                                >
+                                                  <p>1-3</p>
+                                                </div>
+                                              </button>
+                                              <button
+                                                type="button"
+                                                onClick={() =>
+                                                  handleChangeNumberOfRegions(
+                                                    "3-10"
+                                                  )
+                                                }
+                                              >
+                                                <div
+                                                  className={
+                                                    NumberOfRegions === "3-10"
+                                                      ? "zone-number-box active"
+                                                      : "zone-number-box"
+                                                  }
+                                                >
+                                                  <p>3-10</p>
+                                                </div>
+                                              </button>
+                                              <button
+                                                type="button"
+                                                onClick={() =>
+                                                  handleChangeNumberOfRegions(
+                                                    "10-50"
+                                                  )
+                                                }
+                                              >
+                                                <div
+                                                  className={
+                                                    NumberOfRegions === "10-50"
+                                                      ? "zone-number-box active"
+                                                      : "zone-number-box"
+                                                  }
+                                                >
+                                                  <p>10-50</p>
+                                                </div>
+                                              </button>
+                                              <button
+                                                type="button"
+                                                onClick={() =>
+                                                  handleChangeNumberOfRegions(
+                                                    "50+"
+                                                  )
+                                                }
+                                              >
+                                                <div
+                                                  className={
+                                                    NumberOfRegions === "50+"
+                                                      ? "zone-number-box active"
+                                                      : "zone-number-box"
+                                                  }
+                                                >
+                                                  <p>50+</p>
+                                                </div>
+                                              </button>
+                                            </div>
+                                            <p className="form-sub-text">
+                                              Customers will see this shortened
+                                              version of your statement
+                                              descriptor
+                                            </p>
+                                          </Form.Group>
+                                        </Col>
                                         <Col lg={8}>
                                           <Form.Group
                                             className="mb-3"
@@ -1553,6 +1755,8 @@ function Contracts() {
                                                     ContractEndDate,
                                                     NumberOfCities,
                                                     NumberOfZones,
+                                                    NumberOfSites,
+                                                    NumberOfRegions,
                                                     NumberOfVehicles,
                                                     Services,
                                                   });
@@ -2690,6 +2894,50 @@ function Contracts() {
                                             <button type="button">
                                               <div className="zone-number-box active">
                                                 <p>{NumberOfCities}</p>
+                                              </div>
+                                            </button>
+                                          </div>
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={12}>
+                                        <Form.Group
+                                          className="mb-3"
+                                          controlId=""
+                                        >
+                                          <Form.Label>
+                                            Select Number of Regions
+                                            <span className="require-star">
+                                              *
+                                            </span>
+                                          </Form.Label>
+                                          <div className="select-zone-number">
+                                            <button type="button">
+                                              <div className="zone-number-box active">
+                                                <p>{NumberOfRegions}</p>
+                                              </div>
+                                            </button>
+                                          </div>
+                                          <p className="form-sub-text">
+                                            Customers will see this shortened
+                                            version of your statement descriptor
+                                          </p>
+                                        </Form.Group>
+                                      </Col>
+                                      <Col lg={12}>
+                                        <Form.Group
+                                          className="mb-5"
+                                          controlId=""
+                                        >
+                                          <Form.Label>
+                                            Select Number of Sites
+                                            <span className="require-star">
+                                              *
+                                            </span>
+                                          </Form.Label>
+                                          <div className="select-zone-number">
+                                            <button type="button">
+                                              <div className="zone-number-box active">
+                                                <p>{NumberOfSites}</p>
                                               </div>
                                             </button>
                                           </div>
