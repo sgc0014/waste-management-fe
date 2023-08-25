@@ -848,14 +848,10 @@ export const containerFilterQueryParams = (
     : undefined;
   const finalRegion = (!!selectedRegion.length)
     ? selectedRegion.reduce((f, s) => `${f}','${s}`)
-    : !!allRegion.results.length
-      ? allRegion.results.map(el => el?.id).reduce((f, s) => `${f}','${s}`)
-      : undefined;
+    : undefined;
   const finalSite = (!!selectedSite.length)
     ? selectedSite.reduce((f, s) => `${f}','${s}`)
-    : !!allSite?.results.length
-      ? allSite?.results.map(el => el?.id).reduce((f, s) => `${f}','${s}`)
-      : undefined;
+    : undefined;
   const finalType = !!selectedType.length
     ? selectedType.reduce((f, s) => `${f}','${s}`)
     : `'all'`;

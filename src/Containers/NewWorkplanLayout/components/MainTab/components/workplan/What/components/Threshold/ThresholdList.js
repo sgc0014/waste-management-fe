@@ -121,12 +121,11 @@ const ThresholdList = ({
       thresholdList.map((threshold) => {
         console.log("threshold", threshold);
         threshold?.rules.map((rule) => {
-          container_ids = rule?.containers.map((el) => el?.value);
-          container_sites_ids = rule?.container_sites.map((el) => el?.value);
-          container_regions_ids = rule?.container_regions.map(
-            (el) => el?.value
-          );
-          container_groups_ids = rule?.container_groups.map((el) => el?.value);
+          container_ids = [...container_ids, ...rule?.containers.map(el => el?.name)]
+          container_sites_ids = [...container_sites_ids, ...rule?.container_sites.map(el => el?.value)]
+          container_regions_ids = [...container_regions_ids, ...rule?.container_regions.map(el => el?.value)]
+          container_groups_ids = [...container_groups_ids, ...rule?.container_groups.map(el => el?.value)]
+
         });
       });
       getAllContainersCount({
@@ -275,10 +274,10 @@ export const SingleThreshold = ({
         borderBottom={"1px solid #E2E2E2"}
         key={threshold?.id}
 
-        // onClick={(e) => {
-        //   e.stopPropagation();
-        //   handleSelectThreshold(threshold);
-        // }}
+      // onClick={(e) => {
+      //   e.stopPropagation();
+      //   handleSelectThreshold(threshold);
+      // }}
       >
         <Box
           display={"flex"}
@@ -340,7 +339,7 @@ export const SingleThreshold = ({
             />
           </Box>
         </Box>
-{/* 
+        {/* 
         <ClickAwayListener onClickAway={handleClose}>
           <Box display={"flex"} alignItems={"center"} gap={"5px"}>
             <Typography3 active={checkifSelected(threshold)}>
@@ -386,7 +385,7 @@ export const SingleThreshold = ({
         </Box> */}
       </Box>
       {/* Popper */}
-{/* 
+      {/* 
       <Popper
         id={id}
         open={open}

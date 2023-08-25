@@ -295,16 +295,12 @@ export default function ContainerReport() {
     const finalType = !!selectedType.length
       ? selectedType.reduce((f, s) => `${f}','${s}`)
       : `'all'`;
-      const finalRegion = (!!selectedRegion.length)
+    const finalRegion = (!!selectedRegion.length)
       ? selectedRegion.reduce((f, s) => `${f}','${s}`)
-      : !!allRegion.results.length
-        ? allRegion.results.map(el => el?.id).reduce((f, s) => `${f}','${s}`)
-        : undefined;
+      : undefined;
     const finalSite = (!!selectedSite.length)
       ? selectedSite.reduce((f, s) => `${f}','${s}`)
-      : !!allSite?.results.length
-        ? allSite?.results.map(el => el?.id).reduce((f, s) => `${f}','${s}`)
-        : undefined;
+      : undefined;
     const finalVechile = (!!selectedVechile.length && !selectedVechile.includes('all'))
       ? selectedVechile.reduce((f, s) => `${f}','${s}`)
       : undefined;
