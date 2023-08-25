@@ -161,7 +161,7 @@ export const ViewContainerDialog = (props) => {
                 </div>
                 <div className="col-lg-6">
                   <div className="mb-3">
-                    <label className="form-label">{translate("Site_ID")}</label>
+                    <label className="form-label">{translate("Code ID")}</label>
                     <input
                       placeholder=""
                       type="text"

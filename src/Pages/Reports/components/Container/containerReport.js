@@ -269,9 +269,14 @@ export default function ContainerReport() {
     show_only_status,
     selectedContainerGroup,
     containergroupResponse,
-    selectedContainerFullnessOptions
+    selectedContainerFullnessOptions,
+    selectedRegion,
+    selectedSite
   } = useSelector((state) => state.filterReducer);
   console.log("selectedDate", selectedDate)
+  const { allSite } = useSelector((state) => state.siteReducer);
+  const { allRegion } = useSelector((state) => state.regionReducer);
+
 
   const authState = useSelector((state) => state.authReducer);
 
@@ -290,7 +295,16 @@ export default function ContainerReport() {
     const finalType = !!selectedType.length
       ? selectedType.reduce((f, s) => `${f}','${s}`)
       : `'all'`;
-
+      const finalRegion = (!!selectedRegion.length)
+      ? selectedRegion.reduce((f, s) => `${f}','${s}`)
+      : !!allRegion.results.length
+        ? allRegion.results.map(el => el?.id).reduce((f, s) => `${f}','${s}`)
+        : undefined;
+    const finalSite = (!!selectedSite.length)
+      ? selectedSite.reduce((f, s) => `${f}','${s}`)
+      : !!allSite?.results.length
+        ? allSite?.results.map(el => el?.id).reduce((f, s) => `${f}','${s}`)
+        : undefined;
     const finalVechile = (!!selectedVechile.length && !selectedVechile.includes('all'))
       ? selectedVechile.reduce((f, s) => `${f}','${s}`)
       : undefined;
@@ -379,7 +393,8 @@ export default function ContainerReport() {
       city_list: finalCity ? "'" + finalCity + "'" : `'all'`,
       // city_list: finalType ? "'" + finalType + "'" : "all",
       imei: finalContainer ? "'" + finalContainer + "'" : `'all'`,
-
+      site: finalSite ? "'" + finalSite + "'" : undefined,
+      region: finalRegion ? "'" + finalRegion + "'" : undefined,
       driver_list: finalDriverClass ? "'" + finalDriverClass + "'" : undefined,
       plate_id_list: finalVechile ? "'" + finalVechile + "'" : undefined,
       occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
