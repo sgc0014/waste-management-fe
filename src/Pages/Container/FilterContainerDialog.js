@@ -17,6 +17,12 @@ export const FilterContainerDialog = ({
   setSelectedLocation,
   selectedSiteId,
   setSelectedSiteId,
+  selectedRegion,
+  setSelectedRegion,
+  selectedCity,
+  setSelectedCity,
+  selectedZone,
+  setSelectedZone,
 }) => {
   const { AllCustomer } = useSelector((state) => state.userReducer);
   const {
@@ -25,6 +31,10 @@ export const FilterContainerDialog = ({
     allContainerLocations,
     allContainerSiteIds,
   } = useSelector((state) => state.containerReducer);
+
+  const { Region } = useSelector((state) => state.regionReducer);
+  const { Cities } = useSelector((state) => state.cityReducer);
+  const { Zones } = useSelector((state) => state.zoneReducer);
 
   return (
     <div className="filter-model filter-model-detail">
@@ -63,13 +73,37 @@ export const FilterContainerDialog = ({
           )}
           {
             <Col lg={12}>
-              <Form.Label>{translate("Location")}</Form.Label>
+              <Form.Label>{translate("City")}</Form.Label>
               <CustomMultiSelect
-                options={allContainerLocations}
+                options={Cities}
                 displayValue="name"
-                selectedValues={selectedLocation}
-                onSelect={(data) => setSelectedLocation(data)}
-                onRemove={(data) => setSelectedLocation(data)}
+                selectedValues={selectedCity}
+                onSelect={(data) => setSelectedCity(data)}
+                onRemove={(data) => setSelectedCity(data)}
+              />
+            </Col>
+          }
+          {
+            <Col lg={12}>
+              <Form.Label>{translate("Zone")}</Form.Label>
+              <CustomMultiSelect
+                options={Zones}
+                displayValue="name"
+                selectedValues={selectedZone}
+                onSelect={(data) => setSelectedZone(data)}
+                onRemove={(data) => setSelectedZone(data)}
+              />
+            </Col>
+          }
+          {
+            <Col lg={12}>
+              <Form.Label>{translate("Region")}</Form.Label>
+              <CustomMultiSelect
+                options={Region}
+                displayValue="name"
+                selectedValues={selectedRegion}
+                onSelect={(data) => setSelectedRegion(data)}
+                onRemove={(data) => setSelectedRegion(data)}
               />
             </Col>
           }
@@ -77,8 +111,11 @@ export const FilterContainerDialog = ({
             <Col lg={12}>
               <Form.Label>{translate("Site_ID")}</Form.Label>
               <CustomMultiSelect
-                options={allContainerSiteIds}
-                displayValue="id"
+                options={allContainerSiteIds?.map((el) => ({
+                  id: el?.id,
+                  name: el?.name,
+                }))}
+                displayValue="name"
                 selectedValues={selectedSiteId}
                 onSelect={(data) => setSelectedSiteId(data)}
                 onRemove={(data) => setSelectedSiteId(data)}

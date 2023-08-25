@@ -144,6 +144,7 @@ const initialState = {
   ],
 
   selectedCity: [],
+
   selectedZone: [],
   selectedSite: [],
   selectedRegion: [],
