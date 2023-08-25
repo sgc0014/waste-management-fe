@@ -176,7 +176,6 @@
   "Vehicle Performance": "ביצועי רכב",
   "Average Container": "מיכל ממוצע",
   "Containers Collected": "מיכלים נאספו",
-  "Total Container": "סך הכל מיכל",
   "Total Containers": "סך הכל מיכל",
   "Container Volume": "נפח מיכל",
   "Container Weight": "משקל מיכל",
@@ -269,7 +268,6 @@
   "Time of reading": "יום/חודש",
   "Fill level": "רמת מילוי",
   "Temperature": "טמפרטורה",
-  "No data to display": "אין מידע להציג",
   "Export as": "יצא כ-",
   "EXECUTION DATE": "תאריך ביצוע",
   "SCHEDULED DATE": "תאריך הרצה",
@@ -884,7 +882,6 @@
   "From last quarter": "מרבעון אחרון",
   "AVG per day": "ממוצע ליום",
   "Select position": "בחר מצב",
-  "Select Vehicle": "בחר רכב",
   "Select size": "בחר סוג",
   "Select color": "בחר צבע",
   "Select capacity": "בחר קיבולת",
@@ -928,7 +925,6 @@
   "Select Serial": "בחר מספר סידורי",
 
   "Select Site Type": "בחר סוג אתר",
-  "Select Region": "בחר מרחב",
   "Select Region Type": "בחר סוג מרחב",
   "Sites List": "רשימת אתרים",
   "SITE NAME": "שם אתר",
@@ -1029,7 +1025,6 @@
   "Contract Name": "שם ההסכם",
   "Neme_Here": "שם ההסכם",
   "Contract Type": "סוג הסכם",
-  "Select Type": "בחר סוג הסכם",
   "Contract Start Date": "תאריך סיום ההסכם",
   "Subscription": "סוג מנוי",
   "Contract Rate": "רמת ההסכם",
@@ -1198,7 +1193,6 @@
   "CREATE WORKPLAN": "צור תוכנית עבודה",
   "Select City": "בחר עיר",
   "Select Zone": "בחר אזור",
-  "Select Site": "בחר אתר",
   "Select Location": "בחר מיקום",
   "SELECT ALL": "בחר הכל",
   "City selected": "ערים נבחרות",
@@ -1339,7 +1333,6 @@
   "Back": "חזור",
   "Select Vehicle or Drive": "בחר רכב או נהג",
   "Total Vechicles": "סך הכל רכבים",
-  "Collected Unplanned": "איסוף לא מתוכנן",
   "CITIES": "ערים",
   "ZONES": "אזורים",
   "SITES": "אתרים",
@@ -1417,5 +1410,25 @@
   "Container Group": "קבוצת כלי אצירה",
   "Container Group List": "רשימת קבוצות כלי אצירה",
   "Link Site": "קשר לאתר",
-  "Link Region": "קשר למרחב"
+  "Link Region": "קשר למרחב",
+
+
+  "Total Container": "כלל כלי האצירה",
+  "Collected Unplanned": "לא מתוכננים נאספו",
+  "Select Vehicle": "בחר רכב",
+  "Select Site": "בחר אתר",
+  "No data to display": "אין מידע להציג",
+  "Select Type": "בחר סוג",
+  "Select Region": "בחר מרחב",
+  "EMPTY": "מלא",
+
+
+  "Weight Collected": "סך הכל משקל",
+  "Driver Filter": "מסנן נהג",
+  "Vehicle Filter": "מסנן רכב",
+  "Weight Collected (KG)": "סך הכל משקל (קג)",
+  "PARTIAL": "מילוי חלקי",
+  "Total Collected": "סך הכל נאספו",
+  "Total Not Collected": "סך הכל לא נאספו",
+  "Collected planned": "מתוכננים נאספו"
 }

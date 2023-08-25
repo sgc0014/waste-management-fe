@@ -1329,5 +1329,23 @@
 
   "Account Operator": "Account Operator",
 
-  "Link type": "Link type"
+  "Link type": "Link type",
+
+  "EMPTY": "EMPTY",
+
+  "Weight Collected": "Weight Collected",
+
+  "Driver Filter": "Driver Filter",
+
+  "Vehicle Filter": "Vehicle Filter",
+
+  "Weight Collected (KG)": "Weight Collected (KG)",
+
+  "PARTIAL": "PARTIAL",
+
+  "Total Collected": "Total Collected",
+
+  "Total Not Collected": "Total Not Collected",
+
+  "Collected planned": "Collected planned"
 }
