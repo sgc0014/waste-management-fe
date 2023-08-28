@@ -97,7 +97,7 @@ export const FilterUserModal = ({
               >
                 <option value="">{translate("Select Role")} </option>
                 {allRoles?.results?.map((data) => (
-                  <option value={data?.id}>{data?.name}</option>
+                  <option value={data?.id}>{translate(data?.name)}</option>
                 ))}
               </Form.Select>
             </Form.Group>

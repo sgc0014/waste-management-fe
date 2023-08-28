@@ -651,7 +651,6 @@ const Profile = (props) => {
                                                   {translate(
                                                     "Current Password"
                                                   )}{" "}
-                                                  d
                                                 </Form.Label>
                                                 <Form.Control
                                                   className=""

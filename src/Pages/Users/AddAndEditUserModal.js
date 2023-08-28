@@ -476,7 +476,8 @@ export const AddAndEditUserModal = ({
                                           ? `${
                                               linkType === "link type"
                                                 ? ""
-                                                : linkType
+                                                : linkType &&
+                                                  translate(linkType)
                                             } ${translate(
                                               `${data?.roles__name}`
                                             )}`
@@ -528,7 +529,10 @@ export const AddAndEditUserModal = ({
                                         borderLeft: "1px solid #F5F8FA",
                                       }}
                                     >
-                                      <Form.Label>Link {linkType}</Form.Label>
+                                      <Form.Label>
+                                        {translate("Link")}{" "}
+                                        {linkType && translate(linkType)}
+                                      </Form.Label>
 
                                       <CustomMultiSelect
                                         options={

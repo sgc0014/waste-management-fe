@@ -63,6 +63,7 @@ import LayoutContainer from "../../Containers/LayoutContainer";
 import { logout } from "../../Redux/Action/authAction";
 import trashsolid from "../../assets/images/trash-solid.svg";
 import GoogleSearchBox from "../../Components/Map/GoogleSearchBox";
+import { translate } from "@/helpers/common";
 function Contracts() {
   const location = useLocation();
   const dispatch = useDispatch();
@@ -770,8 +771,8 @@ function Contracts() {
       setContractEndDate(end_date);
       setNumberOfZones(number_of_zones);
       setNumberOfCities(number_of_cities);
-      setNumberOfRegions(number_of_regions)
-      setNumberOfSites(number_of_sites)
+      setNumberOfRegions(number_of_regions);
+      setNumberOfSites(number_of_sites);
       setNumberOfVehicles(vehicles);
       setServiceLever(service_level_agreement?.id);
       var serviceLevelChecked = false;
@@ -830,9 +831,7 @@ function Contracts() {
   useEffect(() => {
     if (singleInvitedServicreProvider) {
       setContractCustomerEmail(singleInvitedServicreProvider?.user?.email);
-      setoldContractCustomerEmail(
-        singleInvitedServicreProvider?.user?.email
-      );
+      setoldContractCustomerEmail(singleInvitedServicreProvider?.user?.email);
       let customerInvitation = {
         email: singleInvitedServicreProvider?.user?.email,
         contract: ContractId,
@@ -983,7 +982,7 @@ function Contracts() {
                         >
                           <img src={navigationBar} alt="" />
                         </Button>
-                        <h3>Getting Started</h3>
+                        <h3>{translate("Getting Started")}</h3>
                       </div>
                     </div>
                     <div className="header-right-items">
@@ -1004,7 +1003,7 @@ function Contracts() {
                           </Dropdown.Toggle>
                           <Dropdown.Menu>
                             <Dropdown.Item onClick={handleLogout}>
-                              <span>LOGOUT</span>
+                              <span>{translate("LOGOUT")}</span>
                             </Dropdown.Item>
                           </Dropdown.Menu>
                         </Dropdown>
@@ -1022,12 +1021,13 @@ function Contracts() {
                       </div>
                       <div className="alert-text">
                         <Alert.Heading>
-                          Welcome{" "}
+                          {translate("Welcome")}{" "}
                           <span>{localStorage.getItem("first_name")}</span>
                         </Alert.Heading>
                         <p>
-                          Start by adding all the details and preferences for
-                          your contract
+                          {translate(
+                            "Start by adding all the details and preferences for your contract"
+                          )}
                         </p>
                       </div>
                       <div className="close-icon">
@@ -1051,17 +1051,21 @@ function Contracts() {
                         className="mb-3"
                         onSelect={(e) => setcontractTab(e)}
                       >
-                        <Tab eventKey="accountInfo" title="Account Info">
+                        <Tab eventKey="accountInfo" title={translate("Account Info")}>
                           <div className="tab-view">
                             {showAddNewContract && (
                               <Form>
                                 <Row className="justify-content-center">
                                   <Col lg={10}>
                                     <div className="account-info">
-                                      <h3>Contract Details</h3>
+                                      <h3>{translate("Contract Details")}</h3>
                                       <p>
-                                        If you need more info, please check out{" "}
-                                        <button>Help Page</button>{" "}
+                                        {translate(
+                                          "If you need more info, please check out"
+                                        )}{" "}
+                                        <button>
+                                          {translate("Help Page")}
+                                        </button>{" "}
                                       </p>
                                     </div>
                                   </Col>
@@ -1074,7 +1078,7 @@ function Contracts() {
                                             controlId=""
                                           >
                                             <Form.Label column sm="5">
-                                              Contract Name
+                                              {translate("Contract Name")}
                                               <span className="require-star">
                                                 *
                                               </span>
@@ -1096,7 +1100,7 @@ function Contracts() {
                                         <Col lg={12}>
                                           <Form.Group className="mb-3">
                                             <Form.Label column sm="5">
-                                              Contract Type
+                                              {translate("Contract Type")}
                                               <span className="require-star">
                                                 *
                                               </span>
@@ -1110,16 +1114,18 @@ function Contracts() {
                                               }
                                             >
                                               <option value="">
-                                                Select Type
+                                                {translate("Select Type")}
                                               </option>
                                               {localStorage.getItem("role") !==
                                                 "serviceProvider" && (
-                                                  <option value="service_provider">
-                                                    Service Provider
-                                                  </option>
-                                                )}
+                                                <option value="service_provider">
+                                                  {translate(
+                                                    "Service Provider"
+                                                  )}
+                                                </option>
+                                              )}
                                               <option value="customer">
-                                                Customer
+                                                {translate("Customer")}
                                               </option>
                                             </Form.Select>
                                           </Form.Group>
@@ -1130,7 +1136,7 @@ function Contracts() {
                                             controlId=""
                                           >
                                             <Form.Label>
-                                              Contract Start Date{" "}
+                                              {translate("Contract Start Date")}{" "}
                                               <span className="require-star">
                                                 *
                                               </span>
@@ -1154,7 +1160,7 @@ function Contracts() {
                                             controlId=""
                                           >
                                             <Form.Label>
-                                              Contract End Date{" "}
+                                              {translate("Contract End Date")}{" "}
                                               <span className="require-star">
                                                 *
                                               </span>
@@ -1175,14 +1181,14 @@ function Contracts() {
                                         <Col lg={12}>
                                           <Form.Group className="mb-3">
                                             <Form.Label column sm="5">
-                                              Subscription
+                                              {translate("Subscription")}
                                               <span className="require-star">
                                                 *
                                               </span>
                                             </Form.Label>
                                             <Form.Select aria-label="Default select example">
                                               <option value="">
-                                                Select Type
+                                                {translate("Select Type")}
                                               </option>
                                             </Form.Select>
                                           </Form.Group>
@@ -1190,21 +1196,21 @@ function Contracts() {
                                         <Col lg={12}>
                                           <Form.Group className="mb-5">
                                             <Form.Label column sm="5">
-                                              Contract Rate
+                                              {translate("Contract Rate")}
                                               <span className="require-star">
                                                 *
                                               </span>
                                             </Form.Label>
                                             <Form.Select aria-label="Default select example">
                                               <option value="">
-                                                Select Type
+                                                {translate("Select Type")}
                                               </option>
 
                                               <option value="service_provider">
-                                                Service Provider
+                                                {translate("Service Provider")}
                                               </option>
                                               <option value="customer">
-                                                Customer
+                                                {translate("Customer")}
                                               </option>
                                             </Form.Select>
                                           </Form.Group>
@@ -1221,7 +1227,9 @@ function Contracts() {
                                             controlId=""
                                           >
                                             <Form.Label>
-                                              Select Number of Zones
+                                              {translate(
+                                                "Select Number of Zones"
+                                              )}
                                               <span className="require-star">
                                                 *
                                               </span>
@@ -1301,9 +1309,9 @@ function Contracts() {
                                               </button>
                                             </div>
                                             <p className="form-sub-text">
-                                              Customers will see this shortened
-                                              version of your statement
-                                              descriptor
+                                              {translate(
+                                                "Customers will see this shortened version of your statement descriptor"
+                                              )}
                                             </p>
                                           </Form.Group>
                                         </Col>
@@ -1313,7 +1321,9 @@ function Contracts() {
                                             controlId=""
                                           >
                                             <Form.Label>
-                                              Select Number of Cities
+                                              {translate(
+                                                "Select Number of Cities"
+                                              )}
                                               <span className="require-star">
                                                 *
                                               </span>
@@ -1393,9 +1403,9 @@ function Contracts() {
                                               </button>
                                             </div>
                                             <p className="form-sub-text">
-                                              Customers will see this shortened
-                                              version of your statement
-                                              descriptor
+                                              {translate(
+                                                "Customers will see this shortened version of your statement descriptor"
+                                              )}
                                             </p>
                                           </Form.Group>
                                         </Col>
@@ -1405,7 +1415,9 @@ function Contracts() {
                                             controlId=""
                                           >
                                             <Form.Label>
-                                              Select Number of Sites
+                                              {translate(
+                                                "Select Number of Sites"
+                                              )}
                                               <span className="require-star">
                                                 *
                                               </span>
@@ -1485,9 +1497,9 @@ function Contracts() {
                                               </button>
                                             </div>
                                             <p className="form-sub-text">
-                                              Customers will see this shortened
-                                              version of your statement
-                                              descriptor
+                                              {translate(
+                                                "Customers will see this shortened version of your statement descriptor"
+                                              )}
                                             </p>
                                           </Form.Group>
                                         </Col>
@@ -1497,7 +1509,9 @@ function Contracts() {
                                             controlId=""
                                           >
                                             <Form.Label>
-                                              Select Number of Regions
+                                              {translate(
+                                                "Select Number of Regions"
+                                              )}
                                               <span className="require-star">
                                                 *
                                               </span>
@@ -1577,9 +1591,9 @@ function Contracts() {
                                               </button>
                                             </div>
                                             <p className="form-sub-text">
-                                              Customers will see this shortened
-                                              version of your statement
-                                              descriptor
+                                              {translate(
+                                                "Customers will see this shortened version of your statement descriptor"
+                                              )}
                                             </p>
                                           </Form.Group>
                                         </Col>
@@ -1589,7 +1603,7 @@ function Contracts() {
                                             controlId=""
                                           >
                                             <Form.Label>
-                                              Number of Vehicles
+                                              {translate("Number of Vehicles")}
                                               <span className="require-star">
                                                 *
                                               </span>
@@ -1608,7 +1622,9 @@ function Contracts() {
                                             />
                                           </Form.Group>
                                           <p className="form-sub-text">
-                                            Set the accurate number of vehicles
+                                            {translate(
+                                              "Set the accurate number of vehicles"
+                                            )}
                                           </p>
                                         </Col>
                                         <Col lg={12}>
@@ -1617,8 +1633,9 @@ function Contracts() {
                                             controlId=""
                                           >
                                             <Form.Label>
-                                              Service Level AGREEMENT (Single
-                                              selection)
+                                              {translate(
+                                                "Service Level AGREEMENT (Single selection)"
+                                              )}
                                               <span className="require-star">
                                                 *
                                               </span>
@@ -1638,8 +1655,9 @@ function Contracts() {
                                                         {data.name}
                                                       </h3>
                                                       <p>
-                                                        Use images to enhance
-                                                        your post flow
+                                                        {translate(
+                                                          "Use images to enhance your post flow"
+                                                        )}
                                                       </p>
                                                     </div>
                                                   </div>
@@ -1661,7 +1679,7 @@ function Contracts() {
                                                         parseInt(
                                                           ServiceLever
                                                         ) ===
-                                                        parseInt(data.id) &&
+                                                          parseInt(data.id) &&
                                                         SeviceLevelChecked
                                                       }
                                                       disabled={
@@ -1680,8 +1698,9 @@ function Contracts() {
                                             controlId=""
                                           >
                                             <Form.Label>
-                                              Select Services (multiple
-                                              selection)
+                                              {translate(
+                                                "Select Services (multiple selection)"
+                                              )}
                                               <span className="require-star">
                                                 *
                                               </span>
@@ -1701,8 +1720,9 @@ function Contracts() {
                                                         {data.name}
                                                       </h3>
                                                       <p>
-                                                        Use images to enhance
-                                                        your post flow
+                                                        {translate(
+                                                          "Use images to enhance your post flow"
+                                                        )}
                                                       </p>
                                                     </div>
                                                   </div>
@@ -1741,7 +1761,7 @@ function Contracts() {
                                                 dispatch(AddNewContract(false));
                                               }}
                                             >
-                                              Cancel
+                                              {translate("Cancel")}
                                             </Button>
                                             <Button
                                               className="btn-fill btn"
@@ -1766,7 +1786,7 @@ function Contracts() {
                                                   );
                                               }}
                                             >
-                                              Continue {">"}
+                                              {translate("Continue")} {">"}
                                             </Button>
                                           </div>
                                         </Col>
@@ -1780,7 +1800,7 @@ function Contracts() {
                         </Tab>
                         <Tab
                           eventKey="contractMembers"
-                          title="Contract Members"
+                          title={translate("Contract Members")}
                         >
                           <div className="contract-members-tab p-4">
                             {showAddNewContract && (
@@ -1788,7 +1808,7 @@ function Contracts() {
                                 <Col lg={10}>
                                   <div className="account-info">
                                     <h3>
-                                      Invite Contract Members{" "}
+                                      {translate("Invite Contract Members")}{" "}
                                       {CountInvitedMembers > 0 && (
                                         <span
                                           style={{
@@ -1796,13 +1816,16 @@ function Contracts() {
                                             textDecoration: "none",
                                           }}
                                         >
-                                          ({CountInvitedMembers} invited)
+                                          ({CountInvitedMembers}{" "}
+                                          {translate("invited")})
                                         </span>
                                       )}
                                     </h3>
                                     <p>
-                                      If you need more info, please check out{" "}
-                                      <button>Help Page</button>{" "}
+                                      {translate(
+                                        "If you need more info, please check out"
+                                      )}{" "}
+                                      <button>{translate("Help Page")}</button>{" "}
                                     </p>
                                   </div>
                                 </Col>
@@ -1815,7 +1838,7 @@ function Contracts() {
                                           {ContractType === "customer"
                                             ? "Customer "
                                             : "Service Provider "}
-                                          Contract Owner Email
+                                          {translate("Contract Owner Email")}
                                         </Form.Label>
                                       </Col>
                                     </Row>
@@ -1832,11 +1855,11 @@ function Contracts() {
                                                 placeholder="email"
                                                 readOnly={
                                                   contractActionType ===
-                                                  "view" ||
+                                                    "view" ||
                                                   ContractReadOnly ||
                                                   (ContractCustomerInvitation?.email &&
                                                     contractActionType ===
-                                                    "add")
+                                                      "add")
                                                 }
                                                 value={ContractCustomerEmail}
                                                 onChange={(e) => {
@@ -1898,7 +1921,7 @@ function Contracts() {
                                                       )
                                                     }
                                                   >
-                                                    Resend
+                                                    {translate("Resend")}
                                                   </Button>
                                                   <Button
                                                     className="btn reset-password"
@@ -1914,7 +1937,9 @@ function Contracts() {
                                                     }
                                                   >
                                                     {" "}
-                                                    Reset Password{" "}
+                                                    {translate(
+                                                      "Reset Password"
+                                                    )}{" "}
                                                   </Button>
                                                 </div>
                                               </Col>
@@ -1934,7 +1959,7 @@ function Contracts() {
                                           {ContractType === "customer"
                                             ? "Customer "
                                             : "Service Provider "}{" "}
-                                          Administrator
+                                          {translate("Administrator")}
                                         </Form.Label>
                                       </Col>
                                     </Row>
@@ -2012,7 +2037,7 @@ function Contracts() {
                                                   )
                                                 }
                                               >
-                                                Resend
+                                                {translate("Resend")}
                                               </Button>
                                               <Button
                                                 className="btn reset-password"
@@ -2027,7 +2052,9 @@ function Contracts() {
                                                 }
                                               >
                                                 {" "}
-                                                Reset Password{" "}
+                                                {translate(
+                                                  "Reset Password"
+                                                )}{" "}
                                               </Button>
                                             </div>
                                           </Col>
@@ -2050,10 +2077,10 @@ function Contracts() {
                                                   value={data.email}
                                                   readOnly={
                                                     contractActionType ===
-                                                    "view" ||
+                                                      "view" ||
                                                     (data.invited &&
                                                       contractActionType ===
-                                                      "add")
+                                                        "add")
                                                   }
                                                   onChange={(e) => {
                                                     var newVal = ContactMembers;
@@ -2074,10 +2101,10 @@ function Contracts() {
                                                 value={data.role}
                                                 disabled={
                                                   contractActionType ===
-                                                  "view" ||
+                                                    "view" ||
                                                   (data.invited &&
                                                     contractActionType ===
-                                                    "add")
+                                                      "add")
                                                 }
                                                 onChange={(e) => {
                                                   var newVal = ContactMembers;
@@ -2089,7 +2116,7 @@ function Contracts() {
                                                 }}
                                               >
                                                 <option value="">
-                                                  Select Role
+                                                  {translate("Select Role")}
                                                 </option>
                                                 {allRoles?.results?.map(
                                                   (val) => (
@@ -2114,8 +2141,8 @@ function Contracts() {
                                                     }
                                                   >
                                                     {data.invited
-                                                      ? "Invited"
-                                                      : "Invite"}
+                                                      ? translate("Invited")
+                                                      : translate("Invite")}
                                                   </Button>
                                                   {/* <Button className="delete-invite">
                                                     <img src={trashsolid} className="img-fluid" alt="" />
@@ -2141,7 +2168,7 @@ function Contracts() {
                                                         )
                                                       }
                                                     >
-                                                      Resend
+                                                      {translate("Resend")}
                                                     </Button>
                                                     <Button
                                                       className="btn reset-password"
@@ -2157,7 +2184,9 @@ function Contracts() {
                                                       }
                                                     >
                                                       {" "}
-                                                      Reset Password{" "}
+                                                      {translate(
+                                                        "Reset Password"
+                                                      )}{" "}
                                                     </Button>
                                                   </div>
                                                 </>
@@ -2170,18 +2199,19 @@ function Contracts() {
                                       ContractCustomerInvitation?.email &&
                                       contractActionType === "add") ||
                                       contractActionType === "edit") && (
-                                        <Col lg={12}>
-                                          <Form.Text className="text-muted my-2 d-block">
-                                            <Nav.Link
-                                              onClick={() =>
-                                                InviteAnotherMember()
-                                              }
-                                            >
-                                              +invite another member
-                                            </Nav.Link>
-                                          </Form.Text>
-                                        </Col>
-                                      )}
+                                      <Col lg={12}>
+                                        <Form.Text className="text-muted my-2 d-block">
+                                          <Nav.Link
+                                            onClick={() =>
+                                              InviteAnotherMember()
+                                            }
+                                          >
+                                            +
+                                            {translate("invite another member")}
+                                          </Nav.Link>
+                                        </Form.Text>
+                                      </Col>
+                                    )}
                                     <Row>
                                       <Col lg={12}>
                                         <div className="tab-bottom-btn">
@@ -2192,7 +2222,7 @@ function Contracts() {
                                               setcontractTab("accountInfo")
                                             }
                                           >
-                                            Back
+                                            {translate("Back")}
                                           </Button>
                                           <Button
                                             className="btn-fill btn"
@@ -2209,7 +2239,7 @@ function Contracts() {
                                                 );
                                             }}
                                           >
-                                            Continue {">"}
+                                            {translate("Continue")} {">"}
                                           </Button>
                                         </div>
                                       </Col>
@@ -2222,17 +2252,19 @@ function Contracts() {
                         </Tab>
                         <Tab
                           eventKey="generalSettings"
-                          title="General Settings"
+                          title={translate("General Settings")}
                         >
                           <div className="general-settings-tab p-4">
                             {showAddNewContract && (
                               <Row className="justify-content-center">
                                 <Col lg={10}>
                                   <div className="account-info">
-                                    <h3>General Settings</h3>
+                                    <h3>{translate("General Settings")}</h3>
                                     <p>
-                                      If you need more info, please check out
-                                      <button>Help Page</button>
+                                      {translate(
+                                        "If you need more info, please check out"
+                                      )}
+                                      <button>{translate("Help Page")}</button>
                                     </p>
                                   </div>
                                 </Col>
@@ -2244,7 +2276,7 @@ function Contracts() {
                                       controlId="formHorizontalEmail"
                                     >
                                       <Form.Label column sm={4}>
-                                        Country
+                                        {translate("Country")}
                                         <span className="require-star">*</span>
                                       </Form.Label>
                                       <Col xl={6} lg={8} sm={6}>
@@ -2257,7 +2289,7 @@ function Contracts() {
                                           }
                                         >
                                           <option value="">
-                                            Open this select menu
+                                            {translate("Open this select menu")}
                                           </option>
                                           {countryOptions?.map((country) => (
                                             <option value={country?.name}>
@@ -2274,7 +2306,7 @@ function Contracts() {
                                       controlId="formHorizontalPassword"
                                     >
                                       <Form.Label column sm={4}>
-                                        Timezone{" "}
+                                        {translate("Timezone")}{" "}
                                         <span className="require-star">*</span>
                                       </Form.Label>
                                       <Col xl={6} lg={8} sm={6}>
@@ -2287,7 +2319,7 @@ function Contracts() {
                                           }
                                         >
                                           <option value="">
-                                            Open this select menu
+                                            {translate("Open this select menu")}
                                           </option>
                                           {timezoneOptions?.map((timezone) => (
                                             <option value={timezone}>
@@ -2303,7 +2335,7 @@ function Contracts() {
                                       controlId="formHorizontalPassword"
                                     >
                                       <Form.Label column sm={4}>
-                                        Hour Format{" "}
+                                        {translate("Hour Format")}{" "}
                                         <span className="require-star">*</span>
                                       </Form.Label>
                                       <Col xl={6} lg={8} sm={6}>
@@ -2316,10 +2348,14 @@ function Contracts() {
                                           }
                                         >
                                           <option value="">
-                                            Open this select menu
+                                            {translate("Open this select menu")}
                                           </option>
-                                          <option>24-hour clock</option>
-                                          <option>12-hour clock</option>
+                                          <option>
+                                            {translate("24-hour clock")}
+                                          </option>
+                                          <option>
+                                            {translate("12-hour clock")}
+                                          </option>
                                         </Form.Select>
                                       </Col>
                                     </Form.Group>
@@ -2329,7 +2365,7 @@ function Contracts() {
                                       controlId="formHorizontalPassword"
                                     >
                                       <Form.Label column sm={4}>
-                                        Distance{" "}
+                                        {translate("Distance")}{" "}
                                         <span className="require-star">*</span>
                                       </Form.Label>
                                       <Col xl={6} lg={8} sm={6}>
@@ -2342,12 +2378,20 @@ function Contracts() {
                                           }
                                         >
                                           <option value="">
-                                            Open this select menu
+                                            {translate("Open this select menu")}
                                           </option>
-                                          <option>Meters (m)</option>
-                                          <option>Millimeters (mm)</option>
-                                          <option>Kilometers (km)</option>
-                                          <option>Centimeters (cm)</option>
+                                          <option>
+                                            {translate("Meters (m)")}
+                                          </option>
+                                          <option>
+                                            {translate("Millimeters (mm)")}
+                                          </option>
+                                          <option>
+                                            {translate("Kilometers (km)")}
+                                          </option>
+                                          <option>
+                                            {translate("Centimeters (cm)")}
+                                          </option>
                                         </Form.Select>
                                       </Col>
                                     </Form.Group>
@@ -2357,7 +2401,7 @@ function Contracts() {
                                       controlId="formHorizontalPassword"
                                     >
                                       <Form.Label column sm={4}>
-                                        Weight{" "}
+                                        {translate("Weight")}{" "}
                                         <span className="require-star">*</span>
                                       </Form.Label>
                                       <Col xl={6} lg={8} sm={6}>
@@ -2370,14 +2414,26 @@ function Contracts() {
                                           }
                                         >
                                           <option value="">
-                                            Open this select menu
+                                            {translate("Open this select menu")}
                                           </option>
-                                          <option>Kilograms (Kg)</option>
-                                          <option>Milligram(mg)</option>
-                                          <option>Centigram(cg)</option>
-                                          <option>Gram(g)</option>
-                                          <option>Dekagram (dag)</option>
-                                          <option>Hectogram (hg)</option>
+                                          <option>
+                                            {translate("Kilograms (Kg)")}
+                                          </option>
+                                          <option>
+                                            {translate("Milligram(mg)")}
+                                          </option>
+                                          <option>
+                                            {translate("Centigram(cg)")}
+                                          </option>
+                                          <option>
+                                            {translate("Gram(g)")}
+                                          </option>
+                                          <option>
+                                            {translate("Dekagram (dag)")}
+                                          </option>
+                                          <option>
+                                            {translate("Hectogram (hg)")}
+                                          </option>
                                         </Form.Select>
                                       </Col>
                                     </Form.Group>
@@ -2387,7 +2443,7 @@ function Contracts() {
                                       controlId="formHorizontalPassword"
                                     >
                                       <Form.Label column sm={4}>
-                                        Volume{" "}
+                                        {translate("Volume")}{" "}
                                         <span className="require-star">*</span>
                                       </Form.Label>
                                       <Col xl={6} lg={8} sm={6}>
@@ -2400,12 +2456,20 @@ function Contracts() {
                                           }
                                         >
                                           <option value="">
-                                            Open this select menu
+                                            {translate("Open this select menu")}
                                           </option>
-                                          <option>Liter (L)</option>
-                                          <option>Gallon (gal)</option>
-                                          <option>Quart (qt)</option>
-                                          <option>Pint (pt)</option>
+                                          <option>
+                                            {translate("Liter (L)")}
+                                          </option>
+                                          <option>
+                                            {translate("Gallon (gal)")}
+                                          </option>
+                                          <option>
+                                            {translate("Quart (qt)")}
+                                          </option>
+                                          <option>
+                                            {translate("Pint (pt)")}
+                                          </option>
                                         </Form.Select>
                                       </Col>
                                     </Form.Group>
@@ -2415,7 +2479,7 @@ function Contracts() {
                                       controlId="formHorizontalPassword"
                                     >
                                       <Form.Label column sm={4}>
-                                        Currency
+                                        {translate("Currency")}
                                         <span className="require-star">*</span>
                                       </Form.Label>
                                       <Col xl={6} lg={8} sm={6}>
@@ -2428,7 +2492,7 @@ function Contracts() {
                                           }
                                         >
                                           <option value="">
-                                            Open this select menu
+                                            {translate("Open this select menu")}
                                           </option>
                                           {currencyOptions?.map((currency) => (
                                             <option value={currency.name}>
@@ -2449,7 +2513,7 @@ function Contracts() {
                                               setcontractTab("contractMembers")
                                             }
                                           >
-                                            Back
+                                            {translate("Back")}
                                           </Button>
                                           <Button
                                             className="btn-fill btn"
@@ -2470,7 +2534,7 @@ function Contracts() {
                                                 );
                                             }}
                                           >
-                                            Continue {">"}
+                                            {translate("Continue")} {">"}
                                           </Button>
                                         </div>
                                       </Col>
@@ -2483,7 +2547,7 @@ function Contracts() {
                         </Tab>
                         <Tab
                           eventKey="contractMapCoverage"
-                          title="Contract Map Coverage"
+                          title={translate("Contract Map Coverage")}
                         >
                           <div className="contract-map-coverage tab-view p-4">
                             {showAddNewContract && (
@@ -2497,7 +2561,7 @@ function Contracts() {
                                           controlId=""
                                         >
                                           <Form.Label column sm="4">
-                                            Address
+                                            {translate("Address")}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2541,7 +2605,9 @@ function Contracts() {
                                       </Col>
                                       <Col xl={4} lg={4}>
                                         <p className="form-sub-text">
-                                          Please enter the point of interest
+                                          {translate(
+                                            "Please enter the point of interest"
+                                          )}
                                         </p>
                                       </Col>
                                       <Col xl={8} lg={8}>
@@ -2550,7 +2616,7 @@ function Contracts() {
                                           controlId=""
                                         >
                                           <Form.Label>
-                                            Coverage{" "}
+                                            {translate("Coverage")}{" "}
                                             <span className="require-star">
                                               *
                                             </span>{" "}
@@ -2594,8 +2660,9 @@ function Contracts() {
                                       </Col>
                                       <Col lg={4}>
                                         <p className="form-sub-text">
-                                          Please enter the area you would like
-                                          to cover under this contract
+                                          {translate(
+                                            "Please enter the area you would like to cover under this contract"
+                                          )}
                                         </p>
                                       </Col>
                                       <Col lg={12}>
@@ -2604,7 +2671,7 @@ function Contracts() {
                                           controlId=""
                                         >
                                           <Form.Label column sm="3">
-                                            Location on Map
+                                            {translate("Location on Map")}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2651,7 +2718,7 @@ function Contracts() {
                                               sm="4"
                                               className="w-100"
                                             >
-                                              Geofence Radius
+                                              {translate("Geofence Radius")}
                                             </Form.Label>
                                             <Form.Select
                                               disabled={ContractReadOnly}
@@ -2664,25 +2731,25 @@ function Contracts() {
                                               }
                                             >
                                               <option value="">
-                                                Select radius
+                                                {translate("Select radius")}
                                               </option>
                                               <option value={500}>
-                                                500 meters
+                                                {translate("500 meters")}
                                               </option>
                                               <option value={1000}>
-                                                1000 meters
+                                                {translate("1000 meters")}
                                               </option>
                                               <option value={1500}>
-                                                1500 meters
+                                                {translate("1500 meters")}
                                               </option>
                                             </Form.Select>
                                           </Form.Group>
                                         </Col>
                                         <Col lg={5}>
                                           <p className="form-sub-text">
-                                            The geofence radius is used to
-                                            determine the location entries that
-                                            are associated to this place.
+                                            {translate(
+                                              "The geofence radius is used to determine the location entries that are associated to this place."
+                                            )}
                                           </p>
                                         </Col>
                                       </Row>
@@ -2695,7 +2762,7 @@ function Contracts() {
                                               setcontractTab("generalSettings")
                                             }
                                           >
-                                            Back
+                                            {translate("Back")}
                                           </Button>
                                           <Modal
                                             className="delete-location"
@@ -2704,13 +2771,15 @@ function Contracts() {
                                           >
                                             <Modal.Header closeButton>
                                               <Modal.Title>
-                                                Cancel Customer Contract
-                                                Creation
+                                                {translate(
+                                                  "Cancel Customer Contract Creation"
+                                                )}
                                               </Modal.Title>
                                             </Modal.Header>
                                             <Modal.Body>
-                                              Do you want to cancel Customer
-                                              Contract Creation?
+                                              {translate(
+                                                "Do you want to cancel Customer Contract Creation?"
+                                              )}
                                             </Modal.Body>
                                             <Modal.Footer>
                                               <Button
@@ -2720,7 +2789,7 @@ function Contracts() {
                                                   handleCloseCancelContract
                                                 }
                                               >
-                                                No
+                                                {translate("No")}
                                               </Button>
                                               <Button
                                                 variant=""
@@ -2729,7 +2798,7 @@ function Contracts() {
                                                   handleCloseCancelContract
                                                 }
                                               >
-                                                Yes
+                                                {translate("Yes")}
                                               </Button>
                                             </Modal.Footer>
                                           </Modal>
@@ -2747,7 +2816,7 @@ function Contracts() {
                                                 setcontractTab("review");
                                             }}
                                           >
-                                            Continue {">"}
+                                            {translate("Continue")} {">"}
                                           </Button>
                                         </div>
                                       </Col>
@@ -2758,7 +2827,7 @@ function Contracts() {
                             )}
                           </div>
                         </Tab>
-                        <Tab eventKey="review" title="Review">
+                        <Tab eventKey="review" title={translate("Review")}>
                           {showAddNewContract && (
                             <div className="tab-view Review">
                               <Row
@@ -2767,14 +2836,14 @@ function Contracts() {
                               >
                                 <Col lg={10}>
                                   <div className="account-info d-flex flex-wrap align-items-baseline justify-content-between">
-                                    <h3>Contract Details</h3>
+                                    <h3>{translate("Contract Details")}</h3>
                                     <p className="date-add">
                                       Date :{" "}
                                       {contractActionType === "edit" ||
-                                        contractActionType === "view"
+                                      contractActionType === "view"
                                         ? moment(ContractCreatedAt).format(
-                                          "DD/MM/YYYY"
-                                        )
+                                            "DD/MM/YYYY"
+                                          )
                                         : moment().format("DD/MM/YYYY")}
                                     </p>
                                   </div>
@@ -2788,7 +2857,7 @@ function Contracts() {
                                           controlId=""
                                         >
                                           <Form.Label column sm="5">
-                                            Contract Name
+                                            {translate("Contract Name")}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2804,7 +2873,7 @@ function Contracts() {
                                       <Col lg={12}>
                                         <Form.Group className="mb-3">
                                           <Form.Label column sm="5">
-                                            Contract Type
+                                            {translate("Contract Type")}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2823,7 +2892,7 @@ function Contracts() {
                                           controlId=""
                                         >
                                           <Form.Label>
-                                            Contract Start Date{" "}
+                                            {translate("Contract Start Date")}{" "}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2842,7 +2911,7 @@ function Contracts() {
                                           controlId=""
                                         >
                                           <Form.Label>
-                                            Contract End Date{" "}
+                                            {translate(" Contract End Date")}{" "}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2861,7 +2930,9 @@ function Contracts() {
                                           controlId=""
                                         >
                                           <Form.Label>
-                                            Select Number of Zones
+                                            {translate(
+                                              "Select Number of Zones"
+                                            )}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2874,8 +2945,9 @@ function Contracts() {
                                             </button>
                                           </div>
                                           <p className="form-sub-text">
-                                            Customers will see this shortened
-                                            version of your statement descriptor
+                                            {translate(
+                                              "Customers will see this shortened version of your statement descriptor"
+                                            )}
                                           </p>
                                         </Form.Group>
                                       </Col>
@@ -2885,7 +2957,9 @@ function Contracts() {
                                           controlId=""
                                         >
                                           <Form.Label>
-                                            Select Number of Cities
+                                            {translate(
+                                              "Select Number of Cities"
+                                            )}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2905,7 +2979,9 @@ function Contracts() {
                                           controlId=""
                                         >
                                           <Form.Label>
-                                            Select Number of Regions
+                                            {translate(
+                                              "Select Number of Regions"
+                                            )}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2918,8 +2994,9 @@ function Contracts() {
                                             </button>
                                           </div>
                                           <p className="form-sub-text">
-                                            Customers will see this shortened
-                                            version of your statement descriptor
+                                            {translate(
+                                              "Customers will see this shortened version of your statement descriptor"
+                                            )}
                                           </p>
                                         </Form.Group>
                                       </Col>
@@ -2929,7 +3006,9 @@ function Contracts() {
                                           controlId=""
                                         >
                                           <Form.Label>
-                                            Select Number of Sites
+                                            {translate(
+                                              "Select Number of Sites"
+                                            )}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2949,7 +3028,7 @@ function Contracts() {
                                           controlId=""
                                         >
                                           <Form.Label>
-                                            Number of Vehicles
+                                            {translate("Number of Vehicles")}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2969,8 +3048,9 @@ function Contracts() {
                                           controlId=""
                                         >
                                           <Form.Label>
-                                            Service Level AGREEMENT (Single
-                                            selection)
+                                            {translate(
+                                              "Service Level AGREEMENT (Single selection)"
+                                            )}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -2995,8 +3075,9 @@ function Contracts() {
                                                           {data.name}
                                                         </h3>
                                                         <p>
-                                                          Use images to enhance
-                                                          your post flow
+                                                          {translate(
+                                                            "Use images to enhance your post flow"
+                                                          )}
                                                         </p>
                                                       </div>
                                                     </div>
@@ -3026,7 +3107,9 @@ function Contracts() {
                                           controlId=""
                                         >
                                           <Form.Label>
-                                            Select Services (multiple selection)
+                                            {translate(
+                                              "Select Services (multiple selection)"
+                                            )}
                                             <span className="require-star">
                                               *
                                             </span>
@@ -3049,8 +3132,9 @@ function Contracts() {
                                                         {data.name}
                                                       </h3>
                                                       <p>
-                                                        Use images to enhance
-                                                        your post flow
+                                                        {translate(
+                                                          "Use images to enhance your post flow"
+                                                        )}
                                                       </p>
                                                     </div>
                                                   </div>
@@ -3081,7 +3165,9 @@ function Contracts() {
                                                 {ContractType === "customer"
                                                   ? "Customer "
                                                   : "Service Provider "}
-                                                Contract Owner Email
+                                                {translate(
+                                                  "Contract Owner Email"
+                                                )}
                                               </Form.Label>
                                             </Col>
                                           </Row>
@@ -3103,7 +3189,7 @@ function Contracts() {
                                                       placeholder="email"
                                                       readOnly={
                                                         contractActionType ===
-                                                        "view" ||
+                                                          "view" ||
                                                         ContractReadOnly ||
                                                         ContractAdminInvitation?.email
                                                       }
@@ -3160,9 +3246,11 @@ function Contracts() {
                                             <Col lg={12}>
                                               <Form.Label column sm="4">
                                                 {ContractType === "customer"
-                                                  ? "Customer "
-                                                  : "Service Provider "}{" "}
-                                                Administrator
+                                                  ? translate("Customer")
+                                                  : translate(
+                                                      "Service Provider"
+                                                    )}{" "}
+                                                {translate("Administrator")}
                                               </Form.Label>
                                             </Col>
                                           </Row>
@@ -3180,7 +3268,7 @@ function Contracts() {
                                                   placeholder="email"
                                                   readOnly={
                                                     contractActionType ===
-                                                    "view" ||
+                                                      "view" ||
                                                     ContractReadOnly ||
                                                     ContractAdminInvitation?.email
                                                   }
@@ -3218,8 +3306,8 @@ function Contracts() {
                                                   }
                                                 >
                                                   {ContractAdminInvitation?.email
-                                                    ? "Invited"
-                                                    : "Invite"}
+                                                    ? translate("Invited")
+                                                    : translate("Invite")}
                                                 </Button>
                                               </div>
                                             </Col>
@@ -3278,7 +3366,9 @@ function Contracts() {
                                                       }}
                                                     >
                                                       <option value="">
-                                                        Select Role
+                                                        {translate(
+                                                          "Select Role"
+                                                        )}
                                                       </option>
                                                       {allRoles?.results?.map(
                                                         (val) => (
@@ -3304,8 +3394,8 @@ function Contracts() {
                                                         }
                                                       >
                                                         {data.invited
-                                                          ? "Invited"
-                                                          : "Invite"}
+                                                          ? translate("Invited")
+                                                          : translate("Invite")}
                                                       </Button>
                                                     </div>
                                                   </Col>
@@ -3323,7 +3413,10 @@ function Contracts() {
                                                     )
                                                   }
                                                 >
-                                                  +invite another member
+                                                  +
+                                                  {translate(
+                                                    "invite another member"
+                                                  )}
                                                 </Nav.Link>
                                               </Form.Text>
                                             </Col>
@@ -3332,7 +3425,9 @@ function Contracts() {
                                       </Col>
                                       <Col lg={7}>
                                         <div className="account-info">
-                                          <h3>General Settings</h3>
+                                          <h3>
+                                            {translate("General Settings")}
+                                          </h3>
                                         </div>
                                       </Col>
                                       <Col lg={12}>
@@ -3345,7 +3440,7 @@ function Contracts() {
                                                 controlId="formHorizontalEmail"
                                               >
                                                 <Form.Label column sm={4}>
-                                                  Country{" "}
+                                                  {translate("Country")}{" "}
                                                   <span className="require-star">
                                                     *
                                                   </span>
@@ -3357,7 +3452,9 @@ function Contracts() {
                                                     disabled
                                                   >
                                                     <option value="">
-                                                      Open this select menu
+                                                      {translate(
+                                                        "Open this select menu"
+                                                      )}
                                                     </option>
                                                     {countryOptions?.map(
                                                       (country) => (
@@ -3380,7 +3477,7 @@ function Contracts() {
                                                 controlId="formHorizontalPassword"
                                               >
                                                 <Form.Label column sm={4}>
-                                                  Timezone{" "}
+                                                  {translate("Timezone")}{" "}
                                                   <span className="require-star">
                                                     *
                                                   </span>
@@ -3397,7 +3494,9 @@ function Contracts() {
                                                     disabled
                                                   >
                                                     <option value="">
-                                                      Open this select menu
+                                                      {translate(
+                                                        "Open this select menu"
+                                                      )}
                                                     </option>
                                                     {timezoneOptions?.map(
                                                       (timezone) => (
@@ -3419,7 +3518,7 @@ function Contracts() {
                                                 controlId="formHorizontalPassword"
                                               >
                                                 <Form.Label column sm={4}>
-                                                  Hour Format{" "}
+                                                  {translate("Hour Format")}{" "}
                                                   <span className="require-star">
                                                     *
                                                   </span>
@@ -3436,13 +3535,19 @@ function Contracts() {
                                                     disabled
                                                   >
                                                     <option value="">
-                                                      Open this select menu
+                                                      {translate(
+                                                        "Open this select menu"
+                                                      )}
                                                     </option>
                                                     <option>
-                                                      24-hour clock
+                                                      {translate(
+                                                        "24-hour clock"
+                                                      )}
                                                     </option>
                                                     <option>
-                                                      12-hour clock
+                                                      {translate(
+                                                        "12-hour clock"
+                                                      )}
                                                     </option>
                                                   </Form.Select>
                                                 </Col>
@@ -3455,7 +3560,7 @@ function Contracts() {
                                                 controlId="formHorizontalPassword"
                                               >
                                                 <Form.Label column sm={4}>
-                                                  Distance{" "}
+                                                  {translate("Distance")}{" "}
                                                   <span className="require-star">
                                                     *
                                                   </span>
@@ -3472,18 +3577,30 @@ function Contracts() {
                                                     disabled
                                                   >
                                                     <option value="">
-                                                      Open this select menu
-                                                    </option>
-                                                    <option>Meters (m)</option>
-                                                    <option>Meters (m)</option>
-                                                    <option>
-                                                      Millimeters (mm)
+                                                      {translate(
+                                                        "Open this select menu"
+                                                      )}
                                                     </option>
                                                     <option>
-                                                      Kilometers (km)
+                                                      {translate("Meters (m)")}
                                                     </option>
                                                     <option>
-                                                      Centimeters (cm)
+                                                      {translate("Meters (m)")}
+                                                    </option>
+                                                    <option>
+                                                      {translate(
+                                                        "Millimeters (mm)"
+                                                      )}
+                                                    </option>
+                                                    <option>
+                                                      {translate(
+                                                        "Kilometers (km)"
+                                                      )}
+                                                    </option>
+                                                    <option>
+                                                      {translate(
+                                                        "Centimeters (cm)"
+                                                      )}
                                                     </option>
                                                   </Form.Select>
                                                 </Col>
@@ -3496,7 +3613,7 @@ function Contracts() {
                                                 controlId="formHorizontalPassword"
                                               >
                                                 <Form.Label column sm={4}>
-                                                  Weight{" "}
+                                                  {translate("Weight")}{" "}
                                                   <span className="require-star">
                                                     *
                                                   </span>
@@ -3511,23 +3628,23 @@ function Contracts() {
                                                     disabled
                                                   >
                                                     <option value="">
-                                                      Open this select menu
+                                                      {translate("Open this select menu")}
                                                     </option>
                                                     <option>
-                                                      Kilograms (Kg)
+                                                      {translate("Kilograms (Kg)")}
                                                     </option>
                                                     <option>
-                                                      Milligram(mg)
+                                                      {translate("Milligram(mg)")}
                                                     </option>
                                                     <option>
-                                                      Centigram(cg)
+                                                     {translate("Centigram(cg)")} 
                                                     </option>
-                                                    <option>Gram(g)</option>
+                                                    <option>{translate("Gram(g)")}</option>
                                                     <option>
-                                                      Dekagram (dag)
+                                                      {translate("Dekagram (dag)")}
                                                     </option>
                                                     <option>
-                                                      Hectogram (hg)
+                                                      {translate("Hectogram (hg)")}
                                                     </option>
                                                   </Form.Select>
                                                 </Col>
@@ -3540,7 +3657,7 @@ function Contracts() {
                                                 controlId="formHorizontalPassword"
                                               >
                                                 <Form.Label column sm={4}>
-                                                  Volume{" "}
+                                                 {translate("Volume")} {" "}
                                                   <span className="require-star">
                                                     *
                                                   </span>
@@ -3555,14 +3672,14 @@ function Contracts() {
                                                     disabled
                                                   >
                                                     <option value="">
-                                                      Open this select menu
+                                                     {translate("Open this select menu")} 
                                                     </option>
-                                                    <option>Liter (L)</option>
+                                                    <option>{translate("Liter (L)")}</option>
                                                     <option>
-                                                      Gallon (gal)
+                                                      {translate("Gallon (gal)")}
                                                     </option>
-                                                    <option>Quart (qt)</option>
-                                                    <option>Pint (pt)</option>
+                                                    <option>{translate("Quart (qt)")}</option>
+                                                    <option>{translate("Pint (pt)")}</option>
                                                   </Form.Select>
                                                 </Col>
                                               </Form.Group>
@@ -3574,7 +3691,7 @@ function Contracts() {
                                                 controlId="formHorizontalPassword"
                                               >
                                                 <Form.Label column sm={4}>
-                                                  Currency
+                                                  {translate("Currency")}
                                                   <span className="require-star">
                                                     *
                                                   </span>
@@ -3591,7 +3708,7 @@ function Contracts() {
                                                     disabled
                                                   >
                                                     <option value="">
-                                                      Open this select menu
+                                                      {translate("Open this select menu")}
                                                     </option>
                                                     {currencyOptions?.map(
                                                       (currency) => (
@@ -3613,7 +3730,7 @@ function Contracts() {
                                       <Col lg={10}>
                                         <Col lg={7}>
                                           <div className="account-info">
-                                            <h3>Geofence Radius</h3>
+                                            <h3>{translate("Geofence Radius")}</h3>
                                           </div>
                                         </Col>
                                         <Form className="contract-map-coverage-form">
@@ -3623,7 +3740,7 @@ function Contracts() {
                                               controlId=""
                                             >
                                               <Form.Label column sm="4">
-                                                Enter Adress
+                                                {translate("Enter Adress")}
                                                 <span className="require-star">
                                                   *
                                                 </span>
@@ -3642,7 +3759,7 @@ function Contracts() {
                                               controlId=""
                                             >
                                               <Form.Label>
-                                                Cities and zone coverage{" "}
+                                                {translate("Cities and zone coverage")}{" "}
                                                 <span className="require-star">
                                                   *
                                                 </span>{" "}
@@ -3664,7 +3781,7 @@ function Contracts() {
                                               controlId=""
                                             >
                                               <Form.Label column sm="3">
-                                                Location on Map
+                                                {translate("Location on Map")}
                                                 <span className="require-star">
                                                   *
                                                 </span>
@@ -3711,7 +3828,7 @@ function Contracts() {
                                                   sm="4"
                                                   className="w-100"
                                                 >
-                                                  Geofence Radius
+                                                  {translate("Geofence Radius")}
                                                   <span className="require-star">
                                                     *
                                                   </span>
@@ -3722,23 +3839,23 @@ function Contracts() {
                                                   disabled
                                                 >
                                                   <option value={500}>
-                                                    500 meters
+                                                   {translate("500 meters")} 
                                                   </option>
                                                   <option value={1000}>
-                                                    1000 meters
+                                                    {translate("1000 meters")}
+                                                    
                                                   </option>
                                                   <option value={1500}>
-                                                    1500 meters
+                                                    {translate("1500 meters")}
+                                                 
                                                   </option>
                                                 </Form.Select>
                                               </Form.Group>
                                             </Col>
                                             <Col lg={7}>
                                               <p className="form-sub-text">
-                                                The geofence radius is used to
-                                                determine the location entries
-                                                that are associated to this
-                                                place.
+                                                {translate("The geofence radius is used to determine the location entries that are associated to this place.")}
+                                           
                                               </p>
                                             </Col>
                                           </Row>
@@ -3758,7 +3875,7 @@ function Contracts() {
                                               )
                                             }
                                           >
-                                            Back
+                                          {translate("Back")} 
                                           </Button>
                                           <Button
                                             className="btn-null btn pdf-btn mx-sm-3"
@@ -3769,7 +3886,7 @@ function Contracts() {
                                               contractActionType === "view"
                                             }
                                           >
-                                            Download as PDF
+                                            {translate("Download as PDF")}
                                           </Button>
                                           <Button
                                             className="btn-fill btn save-btn"
@@ -3779,7 +3896,7 @@ function Contracts() {
                                               contractActionType === "view"
                                             }
                                           >
-                                            Save
+                                           {translate("Save")} 
                                           </Button>
                                         </div>
                                       </Col>
