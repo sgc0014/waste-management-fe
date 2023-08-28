@@ -654,7 +654,7 @@ const ContainerList = () => {
       disablePadding: true,
       sortable: true,
       label: translate("Customer"),
-      visible: true,
+      visible: CheckIsItAccessible("assignCustomer", "customer") && true,
       sortKey: "customer",
     },
     {
@@ -796,7 +796,7 @@ const ContainerList = () => {
                           selectedZone={selectedZone}
                           setSelectedCity={setSelectedCity}
                           selectedCity={selectedCity}
-                          setSelectedRegion = {setSelectedRegion}
+                          setSelectedRegion={setSelectedRegion}
                           selectxedContainerType={selectedContainerType}
                           setSelectedContainerType={setSelectedContainerType}
                           createdBy={createdBy}
@@ -1154,7 +1154,7 @@ const ContainerList = () => {
               {/* Edit Container start */}
               {editContainerDialogShow && (
                 <EditContainerDialog
-                singleContainer={singleContainer}
+                  singleContainer={singleContainer}
                   onHide={() => setEditContainerDialogShow(false)}
                 />
               )}
