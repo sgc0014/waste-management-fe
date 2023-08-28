@@ -66,7 +66,6 @@
   "New Password": "סיסמה חדשה",
   "Confirm New Password": "אמת סיסמה חדשה",
   "Security": "אבטחה",
-  "Create & Invite": "צור ושלח הזמנה",
   "New Container Group": "קבוצת מיכלים חדשה",
   "New_Container_Group": "קבוצת מיכלים חדשה",
   "Assign_Container(s)": "הוסף כלי אצירה",
@@ -158,7 +157,6 @@
   "TIME": "תאריך ושעה",
   "General Settings": "הגדרות כלליות",
   "Generalsettings": "הגדרות כלליות",
-  "User Account": "חשבון משתמש",
   "Company Name": "שם החברה",
   "Company Details": "פרטי החברה",
   "State/Province": "מחוז/מדינה",
@@ -365,7 +363,6 @@
   "Location_Type_Group_Name": "שם סוג קבוצת המיקומים",
   "Add_Zone": "הוסף אזור",
   "Zone_Name": "שם אזור",
-  "Vehicles": "רכבים",
   "Zones": "אזורים",
   "Edit_Mode": "מצב עריכה",
   "Saved": "נשמר",
@@ -592,7 +589,6 @@
   "Add_City": "הוסף עיר",
   "CITY_Name": "שם העיר",
   "Contacts": "אנשי קשר",
-  "Customers": "לקוחות",
   "Overview": "תצוגה כללית",
   "City_Operator": "מנהל ערים",
   "Show_on_Map": "הצג על המפה",
@@ -1369,7 +1365,6 @@
   "Email": "כתובת מייל",
   "Email Here": "כתובת מייל",
   "Password": "סיסמה",
-  "Password Here": "סיסמה",
   "Customer": "לקוח",
   "Select": "בחר",
   "Assign To Driver": "שייך לנהג",
@@ -1412,7 +1407,6 @@
   "Link Site": "קשר לאתר",
   "Link Region": "קשר למרחב",
 
-
   "Total Container": "כלל כלי האצירה",
   "Collected Unplanned": "לא מתוכננים נאספו",
   "Select Vehicle": "בחר רכב",
@@ -1422,7 +1416,6 @@
   "Select Region": "בחר מרחב",
   "EMPTY": "מלא",
 
-
   "Weight Collected": "סך הכל משקל",
   "Driver Filter": "מסנן נהג",
   "Vehicle Filter": "מסנן רכב",
@@ -1430,5 +1423,18 @@
   "PARTIAL": "מילוי חלקי",
   "Total Collected": "סך הכל נאספו",
   "Total Not Collected": "סך הכל לא נאספו",
-  "Collected planned": "מתוכננים נאספו"
+  "Collected planned": "מתוכננים נאספו",
+
+  "Vehicles": "רכבים",
+  "Customers": "לקוחות",
+  "Contracts": "הסכמים",
+  "Myprofile": "הפרופיל שלי",
+  "User Account": "חשבון משתמש",
+  "Password Here": "סיסמה",
+  "Create & Invite": "צור ושלח הזמנה",
+  "Link": "קישור",
+  "Welcome": "ברוך הבא",
+  "Add New Contract": "הוסף חוזה חדש",
+  "Contract Map Coverage": "כיסוי מפת חוזה",
+  "Review": "סקירה"
 }

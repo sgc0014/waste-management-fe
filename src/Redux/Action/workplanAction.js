@@ -1244,7 +1244,7 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
     const { data } = await axios3.get(`/workplan/work_plan/`, {
       params: {
         page_size: 10 ?? 0,
-        page: page ?? 0,
+        page: page * 10 ?? 0,
         city: finalCity,
         customer: finalCustomer,
         occurence_from: searchDateFrom,
