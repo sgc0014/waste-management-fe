@@ -144,7 +144,7 @@ function DetailedReport({
       id: 'FIRST_TRANSMISSION_CREATED_AT',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('First daily Update'),
       visible: true,
       sortKey: 'FIRST_TRANSMISSION_CREATED_AT'
@@ -156,7 +156,7 @@ function DetailedReport({
       id: 'FIRST_TRANSMISSION_ACTUAL_VOLUME',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('ACTUAL_VOLUME (%)'),
       visible: true,
       sortKey: 'FIRST_TRANSMISSION_ACTUAL_VOLUME'
@@ -168,7 +168,7 @@ function DetailedReport({
       id: 'FIRST_TRANSMISSION_ACTUAL_WEIGHT',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('ACTUAL_WEIGHT (KG)'),
       visible: true,
       sortKey: 'FIRST_TRANSMISSION_ACTUAL_WEIGHT'
@@ -180,7 +180,7 @@ function DetailedReport({
       id: 'FIRST_TRANSMISSION_ACTUAL_HEIGHT',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('Actual Height'),
       visible: true,
       sortKey: 'FIRST_TRANSMISSION_ACTUAL_HEIGHT'
@@ -192,7 +192,7 @@ function DetailedReport({
       id: 'TEMPERATURE',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('TEMPERATURE'),
       visible: true,
       sortKey: 'TEMPERATURE'
@@ -203,7 +203,7 @@ function DetailedReport({
       id: 'CONTAINER_TYPE',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('CONTAINER_TYPE'),
       visible: true,
       sortKey: 'CONTAINER_TYPE'

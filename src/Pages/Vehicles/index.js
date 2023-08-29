@@ -1069,6 +1069,7 @@ function Vehicles() {
                                 onRemove={(data) => handleAssignCustomer(data)}
                                 // disablePreSelectedValues={ActionType === "view"}
                                 disable={ActionType === "view"}
+
                               />
                             </Form.Group>
                           </Col>
@@ -1082,6 +1083,7 @@ function Vehicles() {
                             options={CustomerOptions}
                             displayValue="customer_name"
                             selectedValues={VehicleCustomer}
+
                           // disablePreSelectedValues={ActionType === "view"}
                           />
                           <div className="d-flex">
@@ -1178,8 +1180,10 @@ function Vehicles() {
                             selectedValues={VehicleCity}
                             onSelect={(data) => setVehicleCity(data)}
                             onRemove={(data) => setVehicleCity(data)}
-                            // disablePreSelectedValues={ActionType === "view"}
-                            // disabled={checkCustomerLinkedDisableField()}
+                            onIt={true}
+
+                          // disablePreSelectedValues={ActionType === "view"}
+                          // disabled={checkCustomerLinkedDisableField()}
                           />
                         </Form.Group>
                       </Col>
@@ -1192,8 +1196,10 @@ function Vehicles() {
                             selectedValues={VehicleZone}
                             onSelect={(data) => setVehicleZone(data)}
                             onRemove={(data) => setVehicleZone(data)}
-                            // disablePreSelectedValues={ActionType === "view"}
-                            // disabled={checkCustomerLinkedDisableField()}
+                            onIt={true}
+
+                          // disablePreSelectedValues={ActionType === "view"}
+                          // disabled={checkCustomerLinkedDisableField()}
                           />
                         </Form.Group>
                       </Col>
@@ -1205,6 +1211,8 @@ function Vehicles() {
                           selectedValues={region}
                           onSelect={(data) => handleAssignRegion(data)}
                           onRemove={(data) => handleAssignRegion(data)}
+                          onIt={true}
+
                         />
                       </Col>
                       <Col lg={6} className="my-3">
@@ -1219,6 +1227,8 @@ function Vehicles() {
                           selectedValues={site}
                           onSelect={(data) => handleAssignSite(data)}
                           onRemove={(data) => handleAssignSite(data)}
+                          onIt={true}
+
                         />
                       </Col>
                       {/* <Col lg={6}>
@@ -1779,6 +1789,8 @@ function Vehicles() {
                                   onRemove={(data) =>
                                     setFilterVehicleCity(data)
                                   }
+                                  onIt={true}
+
                                 />
                               </Col>
                               <Col lg={12}>
