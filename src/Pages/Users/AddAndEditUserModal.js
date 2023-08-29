@@ -125,6 +125,9 @@ export const AddAndEditUserModal = ({
           return element !== undefined && element !== null;
         });
         setContract(contractData);
+        if (!!contractData.length && contractData[0] && contractData[0]?.id)
+          dispatch(getCustomerByContract(contractData[0].id));
+
       }
       setCustomerID(
         singleUserForEdit?.customer?.id && singleUserForEdit?.customer?.id
@@ -411,6 +414,7 @@ export const AddAndEditUserModal = ({
                   onSelect={(data) => {
                     setContract(data);
                     dispatch(getCustomerByContract(data[0].id));
+
                   }}
                   onRemove={(data) => {
                     setContract(data);
@@ -421,7 +425,7 @@ export const AddAndEditUserModal = ({
               </Col>
             )}
 
-            {CheckIsItAccessible("assignCustomer", "customer") && (
+            {CheckIsItAccessible("assignCustomer", "customer") && !!contract?.length && (
               <Col lg={12} className="my-3">
                 <Form.Label>{translate("Customer")}</Form.Label>
                 <CustomMultiSelect
