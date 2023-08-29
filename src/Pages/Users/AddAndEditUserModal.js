@@ -110,12 +110,12 @@ export const AddAndEditUserModal = ({
         singleUserForEdit?.cities?.length > 0
           ? "City"
           : singleUserForEdit.zones?.length > 0
-          ? "Zone"
-          : singleUserForEdit.sites?.length > 0
-          ? "Site"
-          : singleUserForEdit.regions?.length > 0
-          ? "Region"
-          : "";
+            ? "Zone"
+            : singleUserForEdit.sites?.length > 0
+              ? "Site"
+              : singleUserForEdit.regions?.length > 0
+                ? "Region"
+                : "";
       setLinkType(editType);
       setCustomer(customerData);
       if (localStorage.getItem("is_admin") === "true") {
@@ -125,6 +125,9 @@ export const AddAndEditUserModal = ({
           return element !== undefined && element !== null;
         });
         setContract(contractData);
+        if (!!contractData.length && contractData[0] && contractData[0]?.id)
+          dispatch(getCustomerByContract(contractData[0].id));
+
       }
       setCustomerID(
         singleUserForEdit?.customer?.id && singleUserForEdit?.customer?.id
@@ -330,8 +333,8 @@ export const AddAndEditUserModal = ({
           {ActionType === "invite"
             ? translate("Invite New User")
             : ActionType === "edit"
-            ? translate("Edit User")
-            : translate("Add New User")}
+              ? translate("Edit User")
+              : translate("Add New User")}
         </Modal.Title>
       </Modal.Header>
       <Modal.Body>
@@ -411,6 +414,7 @@ export const AddAndEditUserModal = ({
                   onSelect={(data) => {
                     setContract(data);
                     dispatch(getCustomerByContract(data[0].id));
+
                   }}
                   onRemove={(data) => {
                     setContract(data);
@@ -421,7 +425,7 @@ export const AddAndEditUserModal = ({
               </Col>
             )}
 
-            {CheckIsItAccessible("assignCustomer", "customer") && (
+            {CheckIsItAccessible("assignCustomer", "customer") && !!contract?.length && (
               <Col lg={12} className="my-3">
                 <Form.Label>{translate("Customer")}</Form.Label>
                 <CustomMultiSelect
@@ -474,14 +478,13 @@ export const AddAndEditUserModal = ({
                                     <Form.Group>
                                       <Form.Label htmlFor="accountAdmin">
                                         {Role === data?.roles__priority
-                                          ? `${
-                                              linkType === "link type"
-                                                ? ""
-                                                : linkType &&
-                                                  translate(linkType)
-                                            } ${translate(
-                                              `${data?.roles__name}`
-                                            )}`
+                                          ? `${linkType === "link type"
+                                            ? ""
+                                            : linkType &&
+                                            translate(linkType)
+                                          } ${translate(
+                                            `${data?.roles__name}`
+                                          )}`
                                           : translate(`${data?.roles__name}`)}
                                       </Form.Label>
                                       <p>
@@ -495,7 +498,10 @@ export const AddAndEditUserModal = ({
                               </Col>
                               {Role === data.roles__priority && (
                                 <>
-                                  <Col sm={3}>
+                                  <Col sm={3} style={{
+                                    paddingBottom: '16px'
+
+                                  }}>
                                     <Form.Group className=" ">
                                       <Form.Select
                                         aria-label="Default select example"
@@ -520,14 +526,16 @@ export const AddAndEditUserModal = ({
                                   </Col>
 
                                   {linkType &&
-                                  linkType?.length > 0 &&
-                                  linkType !== "link type" ? (
+                                    linkType?.length > 0 &&
+                                    linkType !== "link type" ? (
                                     <Col
                                       sm={4}
                                       className=""
                                       style={{
                                         marginTop: "-18px",
                                         borderLeft: "1px solid #F5F8FA",
+                                        paddingBottom: '16px'
+
                                       }}
                                     >
                                       <Form.Label>
@@ -539,37 +547,37 @@ export const AddAndEditUserModal = ({
                                         options={
                                           linkType === "City"
                                             ? cityData?.map((el) => ({
-                                                id: el?.id,
-                                                name: el?.name,
-                                              }))
+                                              id: el?.id,
+                                              name: el?.name,
+                                            }))
                                             : linkType === "Zone"
-                                            ? allZone?.results?.map((el) => ({
+                                              ? allZone?.results?.map((el) => ({
                                                 id: el?.id,
                                                 name: el?.name,
                                               }))
-                                            : linkType === "Region"
-                                            ? allRegion?.results?.map((el) => ({
-                                                id: el?.id,
-                                                name: el?.name,
-                                              }))
-                                            : linkType === "Site"
-                                            ? allSite?.results?.map((el) => ({
-                                                id: el?.id,
-                                                name: el?.name,
-                                              }))
-                                            : ""
+                                              : linkType === "Region"
+                                                ? allRegion?.results?.map((el) => ({
+                                                  id: el?.id,
+                                                  name: el?.name,
+                                                }))
+                                                : linkType === "Site"
+                                                  ? allSite?.results?.map((el) => ({
+                                                    id: el?.id,
+                                                    name: el?.name,
+                                                  }))
+                                                  : ""
                                         }
                                         displayValue="name"
                                         selectedValues={
                                           linkType === "City"
                                             ? linkCity
                                             : linkType === "Zone"
-                                            ? linkZone
-                                            : linkType === "Site"
-                                            ? linkSite
-                                            : linkType === "Region"
-                                            ? linkRegion
-                                            : []
+                                              ? linkZone
+                                              : linkType === "Site"
+                                                ? linkSite
+                                                : linkType === "Region"
+                                                  ? linkRegion
+                                                  : []
                                         }
                                         Placeholder={""}
                                         onSelect={(data) => {
@@ -657,8 +665,8 @@ export const AddAndEditUserModal = ({
             {ActionType === "invite"
               ? translate("Invite")
               : ActionType === "edit"
-              ? translate("Update")
-              : translate("Create")}
+                ? translate("Update")
+                : translate("Create")}
           </button>
         </div>
       </Modal.Footer>

@@ -99,6 +99,9 @@ function SimpleDialog(props) {
             </Box>
 
             <Box>
+              <Box display={"flex"} mb={"10px"} gap={'5px'} alignItems={"center"}>
+                <StyledTypo style={{ textTransform: 'capitalize' }}>Container Name:</StyledTypo>  <StyledTypo>{containerData?.CONTAINER_NAME ?? "-"}</StyledTypo>
+              </Box>
               <Box display={"flex"} mb={"10px"} alignItems={"center"}>
                 <DeleteOutline />{" "}
                 <StyledTypo>{containerData?.container_id ?? "-"}</StyledTypo>

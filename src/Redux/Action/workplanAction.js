@@ -1008,7 +1008,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
     if (workplanState?.editWorkplan) {
       console.log("workState", workplanState?.day_week_month);
       const { data } = await axios3.patch(
-        `/workplan/work_plan/${workplanState?.editWorkplan?.id}/`,
+        `/workplan/work_plan_update/${workplanState?.editWorkplan?.id}/`,
         {
           name: workplanState?.workplanName,
           cities: finalCityIds,
@@ -1072,7 +1072,7 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
       }
     } else {
       const { data } = await axios3.post(
-        `/workplan/work_plan/`,
+        `/workplan/work_plan_create/`,
 
         {
           customer: authState?.AuthData?.userDetails?.customer_id,
@@ -1289,7 +1289,7 @@ export const workplanDashboardDelete = (id) => async (dispatch, getState) => {
   try {
     dispatch(workplanDashboardDeleteStart());
 
-    const response = await axios3.delete(`/workplan/work_plan/${id}`);
+    const response = await axios3.delete(`/workplan/work_plan_delete/${id}`);
     if (response && response.status === 204) {
       dispatch(workplanDashboardDeleteSuccess(id));
       dispatch(resetWorkplanFilter(id));
@@ -1422,15 +1422,20 @@ export const onSelectCurrentWorkplan =
             }
             );
 
-            const finalContainer = data?.containers
-              .reduce((f, s) => `${f}','${s}`);
+            const finalContainer = !!data?.containers.length ?
+              data?.containers
+                .reduce((f, s) => `${f}','${s}`)
+              : [];
+            if (!!finalContainer.length) {
+              const [containerSensorResponse] = await Promise.all([
+                axios.post(`/api/container/latest_container_details`, {
+                  imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+                }),
+              ]);
+              allContainers = containerSensorResponse?.data
+            }
 
-            const [containerSensorResponse] = await Promise.all([
-              axios.post(`/api/container/latest_container_details`, {
-                imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-              }),
-            ]);
-            allContainers = containerSensorResponse?.data
+
           }
           dispatch(
             setWorkplanAllFilter({
@@ -2174,7 +2179,7 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
     console.log("payloaddd", containerOptions, containers, newRule);
     const authState = getState().authReducer;
     if (!type && id) {
-      const { data } = await axios3.patch(`workplan/waste_category/${id}/`, {
+      const { data } = await axios3.patch(`workplan/waste_category_update/${id}/`, {
         name: name, // required
 
         containers:
@@ -2240,7 +2245,7 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
       };
       dispatch(saveWorkplanRuleSuccess(formattedValue));
     } else {
-      const { data } = await axios3.post(`workplan/waste_category/`, {
+      const { data } = await axios3.post(`workplan/waste_category_create/`, {
         name: name, // required
 
         containers:
@@ -2345,7 +2350,7 @@ export const deleteWorkplanRuleDelete =
     try {
       dispatch(deleteWorkplanRuleStart());
       const response = await axios3.delete(
-        `workplan/waste_category/${rule?.id}/`
+        `workplan/waste_category_delete/${rule?.id}/`
       );
       if (response && response.status === 204) {
         const filteredRules = ruleList?.filter((each) => each?.id !== rule?.id);
