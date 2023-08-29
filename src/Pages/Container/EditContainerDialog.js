@@ -459,6 +459,7 @@ export const EditContainerDialog = (props) => {
                         selectedValues={types}
                         onSelect={(data) => handleAssignTypes(data)}
                         onRemove={(data) => handleAssignTypes(data)}
+
                       />
                     </div>
                   </div>
@@ -794,6 +795,8 @@ export const EditContainerDialog = (props) => {
                         selectedValues={cities}
                         onSelect={(data) => handleAssignCities(data)}
                         onRemove={(data) => handleAssignCities(data)}
+                        onIt={true}
+
                       />
                     </div>
                   </div>
@@ -810,6 +813,8 @@ export const EditContainerDialog = (props) => {
                         selectedValues={zones}
                         onSelect={(data) => handleAssignZones(data)}
                         onRemove={(data) => handleAssignZones(data)}
+                        onIt={true}
+
                       />
                     </div>
                   </div>
@@ -824,6 +829,8 @@ export const EditContainerDialog = (props) => {
                         selectedValues={region}
                         onSelect={(data) => handleAssignRegion(data)}
                         onRemove={(data) => handleAssignRegion(data)}
+                        onIt={true}
+
                       />
                     </div>
                   </div>
@@ -842,6 +849,8 @@ export const EditContainerDialog = (props) => {
                         selectedValues={site}
                         onSelect={(data) => handleAssignSite(data)}
                         onRemove={(data) => handleAssignSite(data)}
+                        onIt={true}
+
                       />
                     </div>
                   </div>
@@ -858,10 +867,12 @@ export const EditContainerDialog = (props) => {
                         selectedValues={locations}
                         onSelect={(data) => handleAssignLocations(data)}
                         onRemove={(data) => handleAssignLocations(data)}
+                        onIt={true}
+
                       />
                     </div>
                   </div>
-        
+
 
 
                   {/* <div className="form-floating col-lg-12">
