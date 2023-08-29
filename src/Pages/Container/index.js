@@ -613,13 +613,13 @@ const ContainerList = () => {
       sortKey: "sim_id",
     },
     {
-      id: "site_id",
+      id: "code_id",
       numeric: false,
       disablePadding: true,
       sortable: true,
       label: translate("Code ID"),
       visible: true,
-      sortKey: "site_id",
+      sortKey: "code_id",
     },
     {
       id: "location",

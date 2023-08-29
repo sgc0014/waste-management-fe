@@ -38,7 +38,7 @@ export const EditContainerDialog = (props) => {
     container_id: props?.singleContainer?.container_id ?? "",
     sensor_id: props?.singleContainer?.sensor_id ?? "",
     sim_id: props?.singleContainer?.sim_id ?? "",
-    site_id: props?.singleContainer?.site_id ?? "",
+    code_id: props?.singleContainer?.code_id ?? "",
     container_type: props?.singleContainer?.container_type ?? null,
     city: props?.singleContainer?.city ?? null,
     zone: props?.singleContainer?.zone ?? null,
@@ -459,6 +459,7 @@ export const EditContainerDialog = (props) => {
                         selectedValues={types}
                         onSelect={(data) => handleAssignTypes(data)}
                         onRemove={(data) => handleAssignTypes(data)}
+
                       />
                     </div>
                   </div>
@@ -527,10 +528,10 @@ export const EditContainerDialog = (props) => {
                       <input
                         placeholder=""
                         type="text"
-                        name="site_id"
+                        name="code_id"
                         id=""
                         className="form-control"
-                        value={form?.site_id}
+                        value={form?.code_id}
                         onChange={(e) =>
                           onHandleChange(e.target.name, e.target.value)
                         }
@@ -794,6 +795,8 @@ export const EditContainerDialog = (props) => {
                         selectedValues={cities}
                         onSelect={(data) => handleAssignCities(data)}
                         onRemove={(data) => handleAssignCities(data)}
+                        onIt={true}
+
                       />
                     </div>
                   </div>
@@ -810,6 +813,8 @@ export const EditContainerDialog = (props) => {
                         selectedValues={zones}
                         onSelect={(data) => handleAssignZones(data)}
                         onRemove={(data) => handleAssignZones(data)}
+                        onIt={true}
+
                       />
                     </div>
                   </div>
@@ -824,6 +829,8 @@ export const EditContainerDialog = (props) => {
                         selectedValues={region}
                         onSelect={(data) => handleAssignRegion(data)}
                         onRemove={(data) => handleAssignRegion(data)}
+                        onIt={true}
+
                       />
                     </div>
                   </div>
@@ -842,6 +849,8 @@ export const EditContainerDialog = (props) => {
                         selectedValues={site}
                         onSelect={(data) => handleAssignSite(data)}
                         onRemove={(data) => handleAssignSite(data)}
+                        onIt={true}
+
                       />
                     </div>
                   </div>
@@ -858,10 +867,12 @@ export const EditContainerDialog = (props) => {
                         selectedValues={locations}
                         onSelect={(data) => handleAssignLocations(data)}
                         onRemove={(data) => handleAssignLocations(data)}
+                        onIt={true}
+
                       />
                     </div>
                   </div>
-        
+
 
 
                   {/* <div className="form-floating col-lg-12">
