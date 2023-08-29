@@ -38,7 +38,7 @@ export const EditContainerDialog = (props) => {
     container_id: props?.singleContainer?.container_id ?? "",
     sensor_id: props?.singleContainer?.sensor_id ?? "",
     sim_id: props?.singleContainer?.sim_id ?? "",
-    site_id: props?.singleContainer?.site_id ?? "",
+    code_id: props?.singleContainer?.code_id ?? "",
     container_type: props?.singleContainer?.container_type ?? null,
     city: props?.singleContainer?.city ?? null,
     zone: props?.singleContainer?.zone ?? null,
@@ -527,10 +527,10 @@ export const EditContainerDialog = (props) => {
                       <input
                         placeholder=""
                         type="text"
-                        name="site_id"
+                        name="code_id"
                         id=""
                         className="form-control"
-                        value={form?.site_id}
+                        value={form?.code_id}
                         onChange={(e) =>
                           onHandleChange(e.target.name, e.target.value)
                         }

@@ -29,7 +29,7 @@ export const AddContainerDialog = (props) => {
     container_id: "",
     sensor_id: "",
     sim_id: "",
-    site_id: "",
+    code_id: "",
     container_type: null,
     city: null,
     zone: null,
@@ -444,10 +444,10 @@ export const AddContainerDialog = (props) => {
                     <input
                       placeholder=""
                       type="text"
-                      name="site_id"
+                      name="code_id"
                       id=""
                       className="form-control"
-                      value={form?.site_id}
+                      value={form?.code_id}
                       onChange={(e) =>
                         onHandleChange(e.target.name, e.target.value)
                       }

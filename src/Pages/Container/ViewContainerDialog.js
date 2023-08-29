@@ -165,10 +165,10 @@ export const ViewContainerDialog = (props) => {
                     <input
                       placeholder=""
                       type="text"
-                      name="site_id"
+                      name="code_id"
                       id=""
                       className="form-control"
-                      value={data?.site_id}
+                      value={data?.code_id}
                     />
                   </div>
                 </div>
