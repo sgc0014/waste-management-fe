@@ -110,7 +110,7 @@ function SummaryCityReport({
       id: 'TOTAL_NOT_COLLECTED',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('NOT_COLLECTED'),
       visible: true,
       sortKey: 'TOTAL_NOT_COLLECTED'
@@ -176,7 +176,7 @@ function SummaryCityReport({
       id: 'TOTAL_UNPLANNED_COLLECTED',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('UNPLANNED_COLLECTED'),
       visible: true,
       sortKey: 'TOTAL_UNPLANNED_COLLECTED'
@@ -187,7 +187,7 @@ function SummaryCityReport({
       id: 'AVERAGE_CAPACITY_DURING_COLLECTION',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('AVERAGE_CAPACITY_DURING_COLLECTION'),
       visible: true,
       sortKey: 'AVERAGE_CAPACITY_DURING_COLLECTION'

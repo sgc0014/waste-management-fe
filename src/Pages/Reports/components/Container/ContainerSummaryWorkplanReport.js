@@ -140,7 +140,7 @@ function SummaryWorkplanReport({
       id: 'CONTAINER_ADDRESS',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('CONTAINER_ADDRESS'),
       visible: true,
       sortKey: 'CONTAINER_ADDRESS'
@@ -163,7 +163,7 @@ function SummaryWorkplanReport({
       id: 'COLLECTED',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('COLLECTED'),
       visible: true,
       sortKey: 'COLLECTED'
@@ -174,7 +174,7 @@ function SummaryWorkplanReport({
       id: 'NOT_COLLECTED',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('NOT_COLLECTED'),
       visible: true,
       sortKey: 'NOT_COLLECTED'
@@ -187,7 +187,7 @@ function SummaryWorkplanReport({
       id: 'BEFORE_COLLECTED_CAPACITY',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('CAPACITY_BEFORE_COLLECT'),
       visible: true,
       sortKey: 'BEFORE_COLLECTED_CAPACITY'
@@ -198,7 +198,7 @@ function SummaryWorkplanReport({
       id: 'CAPACITY_DURING_COLLECTION',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('CAPACITY_DURING_COLLECT'),
       visible: true,
       sortKey: 'CAPACITY_DURING_COLLECTION'
@@ -209,7 +209,7 @@ function SummaryWorkplanReport({
       id: 'AFTER_COLLECTED_CAPACITY',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('CAPACITY_AFTER_COLLECT'),
       visible: true,
       sortKey: 'AFTER_COLLECTED_CAPACITY'
@@ -221,7 +221,7 @@ function SummaryWorkplanReport({
       id: 'CONTAINER_TYPE',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('CONTAINER_TYPE'),
       visible: true,
       sortKey: 'CONTAINER_TYPE'
@@ -232,7 +232,7 @@ function SummaryWorkplanReport({
       id: 'MAX_WASTE_HEIGHT',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('Max Height (M)'),
       visible: true,
       sortKey: 'MAX_WASTE_HEIGHT'
@@ -243,7 +243,7 @@ function SummaryWorkplanReport({
       id: 'MAX_WASTE_WEIGHT',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('Max Weight(KG)'),
       visible: true,
       sortKey: 'MAX_WASTE_WEIGHT'
@@ -265,7 +265,7 @@ function SummaryWorkplanReport({
       id: 'COLLECTION_REASON',
       numeric: true,
       disablePadding: false,
-      sortable: false,
+      sortable: true,
       label: translate('COLLECTION_REASON'),
       visible: true,
       sortKey: 'COLLECTION_REASON'
