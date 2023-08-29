@@ -1422,15 +1422,20 @@ export const onSelectCurrentWorkplan =
             }
             );
 
-            const finalContainer = data?.containers
-              .reduce((f, s) => `${f}','${s}`);
+            const finalContainer = !!data?.containers.length ?
+              data?.containers
+                .reduce((f, s) => `${f}','${s}`)
+              : [];
+            if (!!finalContainer.length) {
+              const [containerSensorResponse] = await Promise.all([
+                axios.post(`/api/container/latest_container_details`, {
+                  imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+                }),
+              ]);
+              allContainers = containerSensorResponse?.data
+            }
 
-            const [containerSensorResponse] = await Promise.all([
-              axios.post(`/api/container/latest_container_details`, {
-                imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-              }),
-            ]);
-            allContainers = containerSensorResponse?.data
+
           }
           dispatch(
             setWorkplanAllFilter({
