@@ -10,7 +10,7 @@ import FlagOutlinedIcon from "@mui/icons-material/FlagOutlined";
 import DoneIcon from "@mui/icons-material/Done";
 import FmdGoodIcon from "@mui/icons-material/FmdGood";
 import SearchIcon from "@mui/icons-material/Search";
-import { Tooltip } from "@mui/material";
+import { Tooltip, useTheme } from "@mui/material";
 import {
   Button,
   Grid,
@@ -414,8 +414,8 @@ function DestinationFilter({
               (selectedZone && selectedZone.length > 0) ||
               (stateSelectedRegion && stateSelectedRegion.length > 0) ||
               (stateSelectedSite && stateSelectedSite.length > 0)
-            ? false
-            : true
+              ? false
+              : true
         }
         onClick={() => {
           handleClickNext();
@@ -465,8 +465,7 @@ const FavoriteSection = () => {
     return (
       favorite?.type === "filter" &&
       getValueFromQueryString(favorite.value, name) &&
-      `(${
-        getValueFromQueryString(favorite.value, name).split(":").length
+      `(${getValueFromQueryString(favorite.value, name).split(":").length
       }) ${name}`
     );
   };
@@ -610,8 +609,8 @@ const FavoriteList = ({
                   ? sucessBar
                   : successCharger
                 : favorite?.type === "dashboard"
-                ? darkBar
-                : darkCharger
+                  ? darkBar
+                  : darkCharger
             }
             sx={{
               color: checkIfSelected(favorite) ? "success.main" : "black",
@@ -655,22 +654,21 @@ const FavoriteList = ({
             color={"grey1.main"}
           >
             {favorite?.type === "filter" &&
-            getValueFromQueryString(favorite.value, "isDynamicDate") === "true"
+              getValueFromQueryString(favorite.value, "isDynamicDate") === "true"
               ? `${getValueFromQueryString(
-                  favorite.value,
-                  "selectedDateName"
-                )} `
+                favorite.value,
+                "selectedDateName"
+              )} `
               : `${formatMomentDate(
-                  favorite.value,
-                  "dateFrom",
-                  "D MMM"
-                )}-${formatMomentDate(favorite.value, "dateTo", "D MMM")}. `}
+                favorite.value,
+                "dateFrom",
+                "D MMM"
+              )}-${formatMomentDate(favorite.value, "dateTo", "D MMM")}. `}
             {favorite?.type === "filter" &&
               getValueFromQueryString(favorite.value, "selectedCity") &&
-              `(${
-                getValueFromQueryString(favorite.value, "selectedCity").split(
-                  ":"
-                ).length
+              `(${getValueFromQueryString(favorite.value, "selectedCity").split(
+                ":"
+              ).length
               }) city`}
             {returnLength(favorite, "selectedCity", "city")}
             {returnLength(favorite, "selectedVechile", "vehicle")}
@@ -769,6 +767,7 @@ const CitySection = ({
   handleSelectAll,
   setSelectedCity,
 }) => {
+  const theme = useTheme()
   console.log("selectedCity", selectedCity);
   return (
     <Fragment>
@@ -810,7 +809,7 @@ const CitySection = ({
               <Grid
                 key={item}
                 item
-                xs={4}
+                xs={theme.breakpoints.down('1300') ? 5 : 4}
                 sx={{ cursor: "pointer" }}
                 style={{ paddingTop: "0" }}
               >
@@ -1177,7 +1176,7 @@ const SiteSection = ({
                   }
                   sx={{
                     fontFamily: "Roboto",
-                    fontSize: "16px",
+                    fontSize: "15px",
                     fontStyle: "normal",
                     fontWeight: 400,
                     lineHeight: "normal",
@@ -1388,165 +1387,7 @@ const RegionSection = ({
     </Fragment>
   );
 };
-const VehicleSection = ({
-  selectedVechile,
-  vechiles,
-  searchVechile,
-  setSelectedVechile,
-  handleSelectAll,
-  setSearchVechile,
-}) => {
-  return (
-    <Fragment>
-      <DestinationHeader
-        value={searchVechile}
-        setValue={setSearchVechile}
-        flexDirection={"column"}
-        header={"Select Location"}
-        buttonText={"Select All"}
-        handleSelectAll={handleSelectAll}
-        selected={selectedVechile}
-        options={vechiles}
-      />
 
-      <Box
-        sx={{
-          marginTop: "12px",
-          height: "240px",
-          overflow: "auto",
-          "&::-webkit-scrollbar": {
-            width: "4px",
-            height: "54px",
-          },
-          "&::-webkit-scrollbar-thumb": {
-            background: "#B5B5C3",
-            borderRadius: "5px",
-          },
-        }}
-        display={"flex"}
-        flexDirection={"column"}
-        gap={"16px"}
-      >
-        {vechiles
-          ?.filter((el) =>
-            el?.toLowerCase().includes(searchVechile.toLowerCase())
-          )
-          .map((item) => (
-            <Box
-              sx={{ cursor: "pointer" }}
-              style={{ paddingTop: "0" }}
-              onClick={() => {
-                if (selectedVechile.includes(item)) {
-                  setSelectedVechile(
-                    selectedVechile.filter((name) => name !== item)
-                  );
-                } else {
-                  setSelectedVechile([...selectedVechile, item]);
-                }
-              }}
-            >
-              <Box
-                display="flex"
-                alignItems={"center"}
-                justifyContent={
-                  localStorage.getItem("language") === "he" ? "end" : "start"
-                }
-                flexDirection={
-                  localStorage.getItem("language") === "he"
-                    ? "row-reverse"
-                    : "row"
-                }
-                gap={"12px"}
-                style={{ paddingTop: "0" }}
-              >
-                <Box
-                  display="flex"
-                  justifyContent={"center"}
-                  alignItems="center"
-                  width="48px"
-                  borderRadius={"12px"}
-                  height="48px"
-                  bgcolor="#F8F8F8"
-                  sx={{
-                    border: selectedVechile.includes(item)
-                      ? "1px solid"
-                      : "none",
-                    borderColor: selectedVechile.includes(item)
-                      ? "success.main"
-                      : "none",
-                  }}
-                  style={{ paddingTop: "0" }}
-                >
-                  <FlagOutlinedIcon
-                    sx={{
-                      color: selectedVechile.includes(item)
-                        ? "success.main"
-                        : "black",
-                      width: "24px",
-                      height: "24px",
-                    }}
-                  />
-                </Box>
-                <Typography4
-                  color={
-                    selectedVechile.includes(item)
-                      ? "success.main"
-                      : "text.primary.main"
-                  }
-                  sx={{
-                    fontFamily: "Roboto",
-                    fontSize: "16px",
-                    fontStyle: "normal",
-                    fontWeight: 400,
-                    lineHeight: "normal",
-                  }}
-                >
-                  {item}
-                </Typography4>
-                {selectedVechile.includes(item) && (
-                  <IconButton>
-                    <DoneIcon sx={{ color: "success.main" }} />
-                  </IconButton>
-                )}
-                {selectedVechile.includes(item) && (
-                  <IconButton
-                    sx={{
-                      margin:
-                        localStorage.getItem("language") === "he"
-                          ? "0"
-                          : "0 auto",
-                    }}
-                  >
-                    <CloseIcon sx={{ width: "12px", height: "12px" }} />
-                  </IconButton>
-                )}
-              </Box>
-            </Box>
-          ))}
-      </Box>
-      <Box>
-        <Tooltip title={selectedVechile?.join(",")}>
-          <Typography5
-            sx={{
-              color: "#717171",
-              fontSize: "14px",
-              margin: "1rem 0",
-              padding: "15px 0 14px",
-              fontFamily: "Poppins",
-              fontStyle: "normal",
-              fontWeight: "400",
-              lineHeight: "normal",
-            }}
-          >
-            {selectedVechile?.length} {translate("Vechile selected")} :{" "}
-            {selectedVechile?.slice(0, 2).join(",")}
-            {selectedVechile?.length > 2 && "..."}
-          </Typography5>
-        </Tooltip>
-      </Box>
-    </Fragment>
-  );
-};
 const DestinationHeader = ({
   buttonText,
   header,

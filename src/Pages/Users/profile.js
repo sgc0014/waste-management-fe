@@ -349,7 +349,7 @@ const Profile = (props) => {
                           src={
                             userProfileImage
                               ? process.env.REACT_APP_FILE_URL +
-                                userProfileImage
+                              userProfileImage
                               : avatar
                           }
                         />
@@ -377,15 +377,20 @@ const Profile = (props) => {
                         <>
                           <div className="contracts-box">
                             <h6>{userProfile?.no_of_contracts ?? 0}</h6>
-                            <p>Contracts</p>
+                            <p>{translate('Contracts')}</p>
                           </div>
                           <div className="contracts-box">
                             <h6>{userProfile?.no_of_customers ?? 0}</h6>
-                            <p>Customers</p>
+                            <p>
+                              {translate('Customers')}
+                            </p>
                           </div>
                           <div className="contracts-box">
                             <h6>{userProfile?.no_of_vehicles ?? 0}</h6>
-                            <p>Vehicles</p>
+                            <p>
+                              {translate('Vehicles')}
+
+                            </p>
                           </div>
                         </>
                       )}
@@ -418,13 +423,13 @@ const Profile = (props) => {
                               "serviceProvider" ||
                               localStorage.getItem("role") === "customer" ||
                               localStorage.getItem("role") ===
-                                "serviceProviderAdmin") && (
-                              <Nav.Item>
-                                <Nav.Link eventKey="MyContract">
-                                  {translate("My Contract")}
-                                </Nav.Link>
-                              </Nav.Item>
-                            )}
+                              "serviceProviderAdmin") && (
+                                <Nav.Item>
+                                  <Nav.Link eventKey="MyContract">
+                                    {translate("My Contract")}
+                                  </Nav.Link>
+                                </Nav.Item>
+                              )}
                             <Nav.Item>
                               <Nav.Link eventKey="EventsLogs">
                                 {translate("Event & Logs")}
@@ -999,141 +1004,141 @@ const Profile = (props) => {
                                                 </Col>
                                                 {MyContractDetail?.services
                                                   ?.length > 0 && (
-                                                  <Col lg={12}>
-                                                    <Form.Group
-                                                      className="mb-3"
-                                                      controlId=""
-                                                    >
-                                                      <Form.Label>
-                                                        Select Services
-                                                        (multiple selection)
-                                                        <span className="require-star">
-                                                          *
-                                                        </span>
-                                                      </Form.Label>
-                                                      {AllServices?.results?.map(
-                                                        (data) => {
-                                                          let IsVisible = false;
-                                                          MyContractDetail?.services?.forEach(
-                                                            (serviceData) => {
-                                                              if (
-                                                                serviceData.id ===
-                                                                data.id
-                                                              ) {
-                                                                IsVisible = true;
+                                                    <Col lg={12}>
+                                                      <Form.Group
+                                                        className="mb-3"
+                                                        controlId=""
+                                                      >
+                                                        <Form.Label>
+                                                          Select Services
+                                                          (multiple selection)
+                                                          <span className="require-star">
+                                                            *
+                                                          </span>
+                                                        </Form.Label>
+                                                        {AllServices?.results?.map(
+                                                          (data) => {
+                                                            let IsVisible = false;
+                                                            MyContractDetail?.services?.forEach(
+                                                              (serviceData) => {
+                                                                if (
+                                                                  serviceData.id ===
+                                                                  data.id
+                                                                ) {
+                                                                  IsVisible = true;
+                                                                }
                                                               }
-                                                            }
-                                                          );
-                                                          if (IsVisible) {
-                                                            return (
-                                                              <div className="services-agreement-box">
-                                                                <div className="services-agreement-box-left">
-                                                                  <div className="services-image">
-                                                                    <img
-                                                                      src={
-                                                                        serviceIcon
+                                                            );
+                                                            if (IsVisible) {
+                                                              return (
+                                                                <div className="services-agreement-box">
+                                                                  <div className="services-agreement-box-left">
+                                                                    <div className="services-image">
+                                                                      <img
+                                                                        src={
+                                                                          serviceIcon
+                                                                        }
+                                                                        alt=""
+                                                                      />
+                                                                    </div>
+                                                                    <div className="services-text">
+                                                                      <h3 className="active">
+                                                                        {
+                                                                          data.name
+                                                                        }
+                                                                      </h3>
+                                                                      <p>
+                                                                        Use images
+                                                                        to enhance
+                                                                        your post
+                                                                        flow
+                                                                      </p>
+                                                                    </div>
+                                                                  </div>
+                                                                  <div className="services-agreement-box-right single single-selection-radio">
+                                                                    <Form.Check
+                                                                      name="group1"
+                                                                      type="checkbox"
+                                                                      id="service"
+                                                                      value={
+                                                                        data.id
                                                                       }
-                                                                      alt=""
+                                                                      checked={
+                                                                        IsVisible
+                                                                      }
                                                                     />
                                                                   </div>
-                                                                  <div className="services-text">
-                                                                    <h3 className="active">
-                                                                      {
-                                                                        data.name
-                                                                      }
-                                                                    </h3>
-                                                                    <p>
-                                                                      Use images
-                                                                      to enhance
-                                                                      your post
-                                                                      flow
-                                                                    </p>
-                                                                  </div>
                                                                 </div>
-                                                                <div className="services-agreement-box-right single single-selection-radio">
-                                                                  <Form.Check
-                                                                    name="group1"
-                                                                    type="checkbox"
-                                                                    id="service"
-                                                                    value={
-                                                                      data.id
-                                                                    }
-                                                                    checked={
-                                                                      IsVisible
-                                                                    }
-                                                                  />
-                                                                </div>
-                                                              </div>
-                                                            );
-                                                          } else return null;
-                                                        }
-                                                      )}
-                                                    </Form.Group>
-                                                  </Col>
-                                                )}
+                                                              );
+                                                            } else return null;
+                                                          }
+                                                        )}
+                                                      </Form.Group>
+                                                    </Col>
+                                                  )}
                                                 {singleInvitedServicreProvider.length >
                                                   0 && (
-                                                  <Col lg={12}>
-                                                    <Form>
-                                                      <Row>
-                                                        <Col lg={12}>
-                                                          <Form.Label
-                                                            column
-                                                            sm="12"
-                                                          >
-                                                            {MyContracts.contract_type ===
-                                                            "customer"
-                                                              ? "Customer "
-                                                              : "Service Provider "}
-                                                            Contract Owner Email
-                                                          </Form.Label>
-                                                        </Col>
-                                                      </Row>
-                                                      <Row
-                                                        style={{
-                                                          marginBottom: "8px",
-                                                        }}
-                                                      >
-                                                        <Col lg={5}>
-                                                          <Form.Group
-                                                            className=" align-items-center"
-                                                            controlId=""
-                                                          >
-                                                            <Form.Control
-                                                              type="email"
-                                                              placeholder="email"
-                                                              readOnly
-                                                              value={
-                                                                singleInvitedServicreProvider[0]
-                                                                  ?.user?.email
-                                                              }
-                                                            />
-                                                          </Form.Group>
-                                                        </Col>
-                                                        <Col lg={5}>
-                                                          <Form.Control
-                                                            disabled
-                                                            type="role"
-                                                            placeholder="role"
-                                                            value="Contract Owner"
-                                                            readOnly={true}
-                                                          />
-                                                        </Col>
-                                                        <Col lg={2}>
-                                                          <div className="invite-btn">
-                                                            <Button
-                                                              className="btn"
-                                                              variant=""
-                                                              disabled
+                                                    <Col lg={12}>
+                                                      <Form>
+                                                        <Row>
+                                                          <Col lg={12}>
+                                                            <Form.Label
+                                                              column
+                                                              sm="12"
                                                             >
-                                                              Invited
-                                                            </Button>
-                                                          </div>
-                                                        </Col>
-                                                      </Row>
-                                                    </Form>
-                                                  </Col>
-                                                )}
+                                                              {MyContracts.contract_type ===
+                                                                "customer"
+                                                                ? "Customer "
+                                                                : "Service Provider "}
+                                                              Contract Owner Email
+                                                            </Form.Label>
+                                                          </Col>
+                                                        </Row>
+                                                        <Row
+                                                          style={{
+                                                            marginBottom: "8px",
+                                                          }}
+                                                        >
+                                                          <Col lg={5}>
+                                                            <Form.Group
+                                                              className=" align-items-center"
+                                                              controlId=""
+                                                            >
+                                                              <Form.Control
+                                                                type="email"
+                                                                placeholder="email"
+                                                                readOnly
+                                                                value={
+                                                                  singleInvitedServicreProvider[0]
+                                                                    ?.user?.email
+                                                                }
+                                                              />
+                                                            </Form.Group>
+                                                          </Col>
+                                                          <Col lg={5}>
+                                                            <Form.Control
+                                                              disabled
+                                                              type="role"
+                                                              placeholder="role"
+                                                              value="Contract Owner"
+                                                              readOnly={true}
+                                                            />
+                                                          </Col>
+                                                          <Col lg={2}>
+                                                            <div className="invite-btn">
+                                                              <Button
+                                                                className="btn"
+                                                                variant=""
+                                                                disabled
+                                                              >
+                                                                Invited
+                                                              </Button>
+                                                            </div>
+                                                          </Col>
+                                                        </Row>
+                                                      </Form>
+                                                    </Col>
+                                                  )}
                                                 {singleInvitedServiceProviderAdmin ? (
                                                   <Col lg={12}>
                                                     <Form>
@@ -1144,7 +1149,7 @@ const Profile = (props) => {
                                                             sm="12"
                                                           >
                                                             {MyContracts.contract_type ===
-                                                            "customer"
+                                                              "customer"
                                                               ? "Customer "
                                                               : "Service Provider "}{" "}
                                                             Administrator
@@ -1168,14 +1173,14 @@ const Profile = (props) => {
                                                               value={
                                                                 MyContracts.contract_type ===
                                                                   "service_provider" &&
-                                                                singleInvitedServiceProviderAdmin.length >
+                                                                  singleInvitedServiceProviderAdmin.length >
                                                                   0
                                                                   ? singleInvitedServiceProviderAdmin[0]
-                                                                      ?.user
-                                                                      ?.email
+                                                                    ?.user
+                                                                    ?.email
                                                                   : singleInvitedServiceProviderAdmin
-                                                                      ?.user
-                                                                      ?.email
+                                                                    ?.user
+                                                                    ?.email
                                                               }
                                                             />
                                                           </Form.Group>
@@ -1208,7 +1213,7 @@ const Profile = (props) => {
                                                 )}
                                                 {allInvitedCustomerUser &&
                                                   allInvitedCustomerUser.length >
-                                                    0 && (
+                                                  0 && (
                                                     <Col lg={12}>
                                                       <Form>
                                                         <Row>
@@ -1224,7 +1229,7 @@ const Profile = (props) => {
                                                         </Row>
                                                         {allInvitedCustomerUser &&
                                                           allInvitedCustomerUser.length >
-                                                            0 &&
+                                                          0 &&
                                                           allInvitedCustomerUser.map(
                                                             (data) => (
                                                               <Row
