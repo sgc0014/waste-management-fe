@@ -9,7 +9,7 @@ import { filterReport } from '../../../../Redux/Action/filterAction';
 
 function MainReport({
   tabValue,
-  setTabValue,filterParamsData }) {
+  setTabValue, filterParamsData }) {
   const [order, setOrder] = React.useState('desc');
   const [orderBy, setOrderBy] = React.useState('CREATED_AT_DATE');
   const [selected, setSelected] = React.useState([]);
@@ -146,7 +146,7 @@ function MainReport({
     setOrderBy(property);
     setPage(1);
 
-    dispatch(filterReport(1, rowsPerPage, isAsc ? 'desc' : 'asc', property, 'detailed'));
+    dispatch(filterReport(1, rowsPerPage, isAsc ? 'desc' : 'asc', property, 'main'));
   };
 
   const handleSelectAllClick = (event) => {
