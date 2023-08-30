@@ -425,24 +425,28 @@ export const AddAndEditUserModal = ({
               </Col>
             )}
 
-            {CheckIsItAccessible("assignCustomer", "customer") && !!contract?.length && (
-              <Col lg={12} className="my-3">
-                <Form.Label>{translate("Customer")}</Form.Label>
-                <CustomMultiSelect
-                  disabled={contract?.length > 0 ? false : true}
-                  singleSelect
-                  options={customerOptionList}
-                  displayValue="customer_name"
-                  selectedValues={Customer}
-                  onSelect={(data) => {
-                    setCustomer(data);
-                  }}
-                  onRemove={(data) => {
-                    setCustomer(data);
-                  }}
-                />
-              </Col>
-            )}
+            {
+            //for admin check if contract is selected too but for other only check if customer permission
+            (localStorage.getItem("is_admin") === "true" ?
+              !!contract.length &&
+              CheckIsItAccessible("assignCustomer", "customer") : CheckIsItAccessible("assignCustomer", "customer")) && (
+                <Col lg={12} className="my-3">
+                  <Form.Label>{translate("Customer")}</Form.Label>
+                  <CustomMultiSelect
+                    disabled={contract?.length > 0 ? false : true}
+                    singleSelect
+                    options={customerOptionList}
+                    displayValue="customer_name"
+                    selectedValues={Customer}
+                    onSelect={(data) => {
+                      setCustomer(data);
+                    }}
+                    onRemove={(data) => {
+                      setCustomer(data);
+                    }}
+                  />
+                </Col>
+              )}
             {CheckIsItAccessible("view", "role") && (
               <>
                 <Col lg={12}>
