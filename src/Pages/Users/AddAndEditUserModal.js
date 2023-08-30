@@ -53,6 +53,7 @@ export const AddAndEditUserModal = ({
   const [linkRegion, setLinkRegion] = useState([]);
   const [linkSite, setLinkSite] = useState([]);
   const linkTypeData = [
+    { id: "Account", name: "Account" },
     { id: "City", name: "City" },
     { id: "Zone", name: "Zone" },
     { id: "Region", name: "Region" },
@@ -426,10 +427,10 @@ export const AddAndEditUserModal = ({
             )}
 
             {
-            //for admin check if contract is selected too but for other only check if customer permission
-            (localStorage.getItem("is_admin") === "true" ?
-              !!contract.length &&
-              CheckIsItAccessible("assignCustomer", "customer") : CheckIsItAccessible("assignCustomer", "customer")) && (
+              //for admin check if contract is selected too but for other only check if customer permission
+              (localStorage.getItem("is_admin") === "true" ?
+                !!contract.length &&
+                CheckIsItAccessible("assignCustomer", "customer") : CheckIsItAccessible("assignCustomer", "customer")) && (
                 <Col lg={12} className="my-3">
                   <Form.Label>{translate("Customer")}</Form.Label>
                   <CustomMultiSelect
@@ -531,7 +532,7 @@ export const AddAndEditUserModal = ({
 
                                   {linkType &&
                                     linkType?.length > 0 &&
-                                    linkType !== "link type" ? (
+                                    linkType !== "link type" && linkType !== "Account" ? (
                                     <Col
                                       sm={4}
                                       className=""

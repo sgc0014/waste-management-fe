@@ -112,7 +112,6 @@ function When({
           sx={{
             borderRadius: "30px",
             width: "713px",
-            margin: "2rem auto 0 auto",
           }}
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
         >

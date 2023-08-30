@@ -39,10 +39,10 @@ import CustomSwitch from '../CustomSwitch';
 
 import moment from 'moment';
 import { translate } from '../../../../helpers/common';
-import ContainerSummaryReport from './ContainerSummaryReport';
-import ContainerDetailed from './ContainerDetailed';
-import ContainerSummaryCollection from './ContainerSummaryCollection';
-import ContainerDetailedCollection from './ContainerDetailedCollection';
+import MainReport from './containerMainReport';
+import DetailedReport from './containerDetailed';
+import SummaryCityReport from './ContainerSummaryCityReport';
+import SummaryWorkplanReport from './ContainerSummaryWorkplanReport';
 import Share from '../Share';
 
 
@@ -434,26 +434,26 @@ export default function ContainerReport() {
       <Box sx={{ width: '100%' }}>
         <Paper sx={{ width: '100%', mb: 2 }}>
           <TabPanel value={tabValue} index={0}>
-            <ContainerSummaryCollection
+            <SummaryCityReport
               tabValue={tabValue}
               setTabValue={setTabValue} filterParamsData={filterParamsData}
             />
 
           </TabPanel>
           <TabPanel value={tabValue} index={1}>
-            <ContainerDetailedCollection
+            <SummaryWorkplanReport
               tabValue={tabValue}
               setTabValue={setTabValue} filterParamsData={filterParamsData}
             />
 
           </TabPanel>
           <TabPanel value={tabValue} index={2}>
-            <ContainerSummaryReport
+            <MainReport
               tabValue={tabValue}
               setTabValue={setTabValue} filterParamsData={filterParamsData} />
           </TabPanel>
           <TabPanel value={tabValue} index={3}>
-            <ContainerDetailed tabValue={tabValue}
+            <DetailedReport tabValue={tabValue}
               setTabValue={setTabValue} filterParamsData={filterParamsData} />
           </TabPanel>
         </Paper>

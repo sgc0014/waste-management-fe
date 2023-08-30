@@ -60,7 +60,7 @@ const Typography4 = styled(MuiTypography, {
   fontWeight: 400,
   lineHeight: "18.75px",
 }));
-function  Where({
+function Where({
   toggleExpand,
   expand,
   activeTab,
@@ -128,7 +128,7 @@ function  Where({
         )}
 
         <Wrapper
-          placement="bottom-end"
+          placement="bottom-start"
           expand={expand}
           activeTab={activeTab}
           anchorRef={anchorRef}
@@ -142,9 +142,8 @@ function  Where({
             p={"22px 24px"}
             sx={{ borderRadius: "30px" }}
             boxShadow={"0px 4px 6px rgba(0, 0, 0, 0.08)"}
-            width={"1200px"}
+            width={"80vw"}
             height={"470px"}
-            marginTop={"2rem"}
           >
             <DestinationFilter
               selectedCity={selectedCity}
