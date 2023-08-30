@@ -30,7 +30,7 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
   } = useSelector((state) => state.filterReducer);
 
   const rows = reportsData?.data ?? [];
-  console.log("DETAIL REPORTS ROW==>>", reportsData);
+  console.log("DETAIL REPORTS ROW==>>", reportsData, rows);
   const [headCells, setHeadCells] = React.useState([
     {
       id: "LIFT_ID",
@@ -171,7 +171,12 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       label:
         translate("Serial URL"),
       visible:
-        dashboardType === "input3" && Object.keys(rows[0]).includes("SERIAL_URL"),
+        dashboardType === "input3" ?
+          ((rows && !!rows.length
+            ?
+            Object.keys(rows[0]).includes("SERIAL_URL")
+            : true) ?? true)
+          : false,
       sortKey: "SERIAL_URL",
     },
     {
@@ -181,7 +186,11 @@ function DetailedReport({ tabValue, setTabValue, filterParamsData }) {
       sortable: false,
       label: translate("BEGIN_URL"),
       visible:
-        dashboardType !== "input3" && Object.keys(rows[0]).includes("BEGIN_URL"),
+        (rows && !!rows.length
+          ?
+          dashboardType !== "input3" && Object.keys(rows[0]).includes("BEGIN_URL")
+
+          : true) ?? true,
       sortKey: "BEGIN_URL",
     },
     {

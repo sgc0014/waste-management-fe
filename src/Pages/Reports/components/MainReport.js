@@ -228,7 +228,7 @@ function MainReport({ tabValue, setTabValue, filterParamsData }) {
           <EnhancedTableHead
             numSelected={selected.length}
             selected={selected}
-            reportsData={rows ? rows?.map((el) => el?.EVENT_ID) : []}
+            reportsData={rows && !!rows.length ? rows?.map((el) => el?.EVENT_ID) : []}
             order={order}
             orderBy={orderBy}
             onSelectAllClick={handleSelectAllClick}
