@@ -230,30 +230,16 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
 
   try {
     const [
-      userFilterData,
       groupResponse,
       ruleListResponse,
       vehicleListResponse,
     ] = await Promise.all([
-      axios3.get(`user/user_live_data/`),
       axios3.get(`user/getContainerAndVehicleGroups/`),
       axios3.get(`/workplan/waste_category/`),
       axios3.get(`/fleet/allVehicles/?&page=0&page_size=999999`),
     ]);
     console.log("defaulttesting");
     let containerSensorData = [];
-    if (userFilterData?.data?.containers) {
-      const finalContainer = userFilterData?.data?.containers
-        .map((elem) => elem?.container_id)
-        .reduce((f, s) => `${f}','${s}`);
-
-      // const [containerSensorResponse] = await Promise.all([
-      //   axios.post(`/api/container/latest_container_details`, {
-      //     imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-      //   }),
-      // ]);
-      // containerSensorData = containerSensorResponse?.data ?? [];
-    }
 
     let city_list = [],
       zone_list = [],
@@ -316,37 +302,7 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
     //   plate_event = formattedValue
     // }
 
-    if (userFilterData?.data?.city_output) {
-      city_list = userFilterData?.data?.city_output.map((elem) => elem?.name);
-    }
-    if (userFilterData?.data?.zone_output) {
-      zone_list = userFilterData?.data?.zone_output.map((elem) => elem?.name);
-    }
-    if (userFilterData?.data?.liscense_plate) {
-      vechiles = userFilterData?.data?.liscense_plate;
-    }
-    if (userFilterData?.data?.location_output) {
-      locations = userFilterData?.data?.location_output.map(
-        (elem) => elem?.name
-      );
-    }
-    if (userFilterData?.data?.location_output) {
-      dumpingStations = userFilterData?.data?.location_output.map(
-        (elem) => elem?.name
-      );
-    }
-    console.log("userfiltered", userFilterData?.data);
-    if (userFilterData?.data?.containers) {
-      containers = userFilterData?.data?.containers.map(
-        (elem) => elem?.container_id
-      );
-      containerOptions = userFilterData?.data?.containers?.map((elem) => ({
-        name: elem?.container_id,
-        value: elem?.id,
-      }));
 
-      console.log("defaulttesting", containerOptions, containers);
-    }
 
     const cityPolygon = !!city_list.length
       ? city_list.map((data) => data?.city_coordinates)
@@ -359,23 +315,12 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         vechiles: vechiles,
         vehicleListing: vehicleListing,
         ruleList,
-        cityData: userFilterData?.data?.city_output,
         locations,
-        locationsData: userFilterData?.data?.location_output,
-        zonesData: userFilterData?.data?.zone_output,
-        vss_plates: userFilterData?.data?.vss_plates,
         plate_event,
         containers,
         containerOptions,
         containerSensorData,
-        containersData: userFilterData?.data?.containers.map((elem) => {
-          const selected = containerSensorData.find(
-            (el) => el?.IMEI === elem?.container_id
-          );
-          return { ...elem, ...selected };
-        }),
         dumpingStations,
-        dumpingStationsData: userFilterData?.data?.location_output,
         containerGroupOptions,
         containergroupResponse: groupResponse?.data?.container_groups,
       })

@@ -42,7 +42,6 @@ function SummaryReport({ tabValue, setTabValue, filterParamsData }) {
     group_by,
     dashboardType,
   } = useSelector((state) => state.filterReducer);
-  const keyValues = Object.keys(reportsData?.data);
   const rows = reportsData?.data ?? [];
 
   console.log(" SUMMARY row==>>", reportsData);
