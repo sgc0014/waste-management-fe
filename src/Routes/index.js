@@ -131,7 +131,7 @@ export default function RoutesWrapper() {
       }
     }
     if (
-      router.pathname.includes("/workplan") ||
+      router.pathname.includes("/dashboard") ||
       router.pathname.includes("/interactivemap")) {
 
       if (isEmpty(destinations) && isEmpty(vechiles) && !loading && isLoggedIn) {
