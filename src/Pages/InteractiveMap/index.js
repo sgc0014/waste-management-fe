@@ -16,12 +16,7 @@ function Dashboard() {
   const { containers, searchValue, searchMode, loading } = useSelector(
     (state) => state.mapReducer
   );
-  useEffect(() => {
-    dispatch(onFetchContainerStart());
-    dispatch(onFetchWorkplanStart());
-    dispatch(onFetchVehicleStart());
-    dispatch(onFetchTruckWeight());
-  }, []);
+
 
   return (
     <div>

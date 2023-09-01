@@ -20,7 +20,6 @@ import Detail from "../../../../Components/TruckWeightDialog";
 import TruckDetail from "../../../../Components/TruckDetail";
 import {
   onFetchTruckWeighDetailtList,
-  onFetchWorkplanStart,
   setAllFilter,
 } from "../../../../Redux/Action/mapAction";
 import onlineDump from "../../../../assets/images/onlineDump.svg";
@@ -148,10 +147,6 @@ const TruckWeightListTable = ({
     dispatch(onFetchTruckWeighDetailtList());
   };
 
-  const handleChangeType = (newType) => {
-    dispatch(onFetchWorkplanStart(city, page, 10, newType));
-    dispatch(setAllFilter({ workplanSearchType: newType }));
-  };
 
   const handleSearch = (value) => {
     // dispatch(setAllFilter({ workplanSearchValue: value }))
