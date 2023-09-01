@@ -1104,33 +1104,20 @@ export const saveWorkplanFail = (value) => {
   };
 };
 export const executeWorkplanSave =
-  (id, autoSelect, preSelectedWorkplan = false, cb) =>
+  (workplan, autoSelect, preSelectedWorkplan = false, cb) =>
     async (dispatch, getState) => {
       try {
         dispatch(executeWorkplanStart());
 
         const workplanState = getState().workplanReducer;
-        const { data } = await axios.get(
-          `/api/work_plan/execute_work_plan_now/${id}`
+        const { data } = await axios3.post(
+          `/workplan/initialize/`, {
+          "work_plan_id": workplan?.id,
+          "trigger_type": "MANUAL"
+        }
         );
         dispatch(executeWorkplanSuccess(data));
-        if (autoSelect) {
-          const { data: containerData } = await axios3.get(
-            `/api/workplan/work_plan/${id}/`
-          );
-
-          dispatch(selectWorkplan(id, containerData ?? []));
-        }
-        if (preSelectedWorkplan) {
-          dispatch(
-            updateWorkplanListStart({
-              ...preSelectedWorkplan,
-              last_schedule_date: data.last_schedule_date,
-              next_schedule_date: data.next_schedule_date,
-              status: data?.status,
-            })
-          );
-        }
+        onSelectCurrentWorkplan(workplan)
         if (cb) {
           cb();
         }
@@ -1330,48 +1317,67 @@ export const onSelectCurrentWorkplan =
           //get container list of workplan
 
           let allContainers = []
-          if (!!workplan?.thresholds.length) {
-            let container_ids = []
-            let container_sites_ids = []
-            let container_regions_ids = []
-            let container_groups_ids = []
-            workplan?.thresholds.map(threshold => {
-              console.log('threshold', threshold, 'ruleList', ruleList)
 
-              ruleList?.filter((each) =>
-                threshold?.waste_categories?.includes(each?.id)
-              ).map(rule => {
+          if (false) {
+            if (!!workplan?.thresholds.length) {
+              let container_ids = []
+              let container_sites_ids = []
+              let container_regions_ids = []
+              let container_groups_ids = []
+              workplan?.thresholds.map(threshold => {
+                console.log('threshold', threshold, 'ruleList', ruleList)
 
-                container_ids = [...container_ids, ...rule?.containers.map(el => el?.name)]
-                container_sites_ids = [...container_sites_ids, ...rule?.container_sites.map(el => el?.value)]
-                container_regions_ids = [...container_regions_ids, ...rule?.container_regions.map(el => el?.value)]
-                container_groups_ids = [...container_groups_ids, ...rule?.container_groups.map(el => el?.value)
-                ]
+                ruleList?.filter((each) =>
+                  threshold?.waste_categories?.includes(each?.id)
+                ).map(rule => {
+
+                  container_ids = [...container_ids, ...rule?.containers.map(el => el?.name)]
+                  container_sites_ids = [...container_sites_ids, ...rule?.container_sites.map(el => el?.value)]
+                  container_regions_ids = [...container_regions_ids, ...rule?.container_regions.map(el => el?.value)]
+                  container_groups_ids = [...container_groups_ids, ...rule?.container_groups.map(el => el?.value)
+                  ]
+
+                })
+
+
+
 
               })
 
+              const params = {
+                site: container_sites_ids.join(','),
+                region: container_regions_ids.join(','),
+                group: container_groups_ids.join(','),
+                container: container_ids.join(',')
+              }
+              const { data } = await djangoAxios.get(
+                '/container/total_container_count/', {
+                params: params
+              }
+              );
+
+              const finalContainer = !!data?.containers.length ?
+                data?.containers
+                  .reduce((f, s) => `${f}','${s}`)
+                : [];
+              if (!!finalContainer.length) {
+                const [containerSensorResponse] = await Promise.all([
+                  axios.post(`/api/container/latest_container_details`, {
+                    imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+                  }),
+                ]);
+                allContainers = containerSensorResponse?.data
+              }
 
 
-
-            })
-
-            const params = {
-              site: container_sites_ids.join(','),
-              region: container_regions_ids.join(','),
-              group: container_groups_ids.join(','),
-              container: container_ids.join(',')
             }
-            const { data } = await djangoAxios.get(
-              '/container/total_container_count/', {
-              params: params
-            }
-            );
-
-            const finalContainer = !!data?.containers.length ?
-              data?.containers
-                .reduce((f, s) => `${f}','${s}`)
-              : [];
-            if (!!finalContainer.length) {
+          } else {
+            const { data } = await axios3.get(`workplan/workplan_status/${workplan?.id}`);
+            if (data?.data && data?.data?.containers && !!data?.data?.containers.length) {
+              const finalContainer = !!data?.data?.containers.length ?
+                data?.data?.containers.map(el => el?.imei)
+                  .reduce((f, s) => `${f}','${s}`)
+                : [];
               const [containerSensorResponse] = await Promise.all([
                 axios.post(`/api/container/latest_container_details`, {
                   imei: finalContainer ? "'" + finalContainer + "'" : undefined,
@@ -1382,6 +1388,7 @@ export const onSelectCurrentWorkplan =
 
 
           }
+
           dispatch(
             setWorkplanAllFilter({
               selectedWorkplan: {
@@ -1404,9 +1411,12 @@ export const onSelectCurrentWorkplan =
       } catch (error) {
         console.log(error)
 
+
         dispatch(
           setWorkplanAllFilter({
-
+            selectedWorkplan: {
+              ...workplan,
+            },
             selectedWorkplanCountainers: [],
             selectWorkplanLoading: false
 

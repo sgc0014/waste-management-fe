@@ -46,7 +46,7 @@ function SummaryCityReport({
     {
       id: 'CREATED_AT_DATE',
       numeric: false,
-      disablePadding: true,
+      disablePadding: false,
       sortable: true,
       label: translate('DATE'),
       visible: true,
@@ -74,11 +74,33 @@ function SummaryCityReport({
       sortKey: 'ZONE'
     },
     {
-      id: 'SITE_ID',
+      id: 'REGION',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('REGION'),
+      visible: true,
+      sortKey: 'REGION'
+
+
+    },
+    {
+      id: 'SITE',
       numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('SITE'),
+      visible: true,
+      sortKey: 'SITE'
+
+
+    },
+    {
+      id: 'SITE_ID',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('CODE_ID'),
       visible: true,
       sortKey: 'SITE_ID'
     },

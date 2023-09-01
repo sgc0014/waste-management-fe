@@ -400,7 +400,7 @@ function WorkplanList({ handleChange }) {
                   role="checkbox"
                   tabIndex={-1}
                   key={workplan?.id}
-                  onClick={() => {
+                  onClick={(e) => {
                     handleViewSelectWorkplan(workplan, false);
                   }}
                 >

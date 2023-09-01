@@ -95,140 +95,7 @@ function TabPanel(props) {
   );
 }
 export default function ContainerReport() {
-  const [order, setOrder] = React.useState('desc');
-  const [orderBy, setOrderBy] = React.useState('CREATED_AT_DATE');
-  const [selected, setSelected] = React.useState([]);
-  const [page, setPage] = React.useState(1);
-  const [totalPage, setTotalPage] = React.useState(1);
-  const [rowsPerPage, setRowsPerPage] = React.useState(10);
 
-  const [headCells, setHeadCells] = React.useState([
-    {
-      id: 'ID',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('ID'),
-      visible: true,
-      sortKey: 'ID'
-    },
-    {
-      id: 'IMEI',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('IMEI'),
-      visible: true,
-      sortKey: 'IMEI'
-    },
-    {
-      id: 'CREATED_AT',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('Created At'),
-      visible: true,
-      sortKey: 'CREATED_AT'
-
-    },
-    {
-      id: 'UPDATED_AT',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('Updated At'),
-      visible: true,
-      sortKey: 'UPDATED_AT'
-    },
-    {
-      id: 'LATITUDE',
-      numeric: false,
-      disablePadding: true,
-      sortable: false,
-      label: translate('Lat'),
-      visible: true,
-      sortKey: 'LATITUDE'
-
-
-    },
-    {
-      id: 'LONGITUDE',
-      numeric: false,
-      disablePadding: true,
-      sortable: false,
-      label: translate('Lng'),
-      visible: true,
-      sortKey: 'LONGITUDE'
-
-
-    },
-
-    {
-      id: 'FULL_ALARM',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('Full Alarm'),
-      visible: true,
-      sortKey: 'FULL_ALARM'
-
-
-    },
-    {
-      id: 'FRAME_COUNTER',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('Frame Counter'),
-      visible: true,
-      sortKey: 'FRAME_COUNTER'
-
-
-    },
-    {
-      id: 'BATTERY_ALARM',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('Battery Alarm'),
-      visible: true,
-      sortKey: 'BATTERY_ALARM'
-
-
-    },
-    {
-      id: 'RSRP',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('RSRP'),
-      visible: true,
-      sortKey: 'RSRP'
-
-
-    },
-    {
-      id: 'VOLT',
-      numeric: true,
-      disablePadding: false,
-      sortable: false,
-      label: translate('VOLT'),
-      visible: true,
-      sortKey: 'VOLT'
-
-
-    },
-    // {
-    //   id: 'actions',
-    //   numeric: true,
-    //   sortable: false,
-    //   disablePadding: false,
-    //   label: 'Actions',
-    //   visible: true
-
-    // }
-  ]
-  )
   const [tabValue, setTabValue] = React.useState(0);
 
 
@@ -893,7 +760,6 @@ export function TreeTable(props) {
   }
   return (
     <>
-      <ToastContainer />
 
       <TableRow
         hover
@@ -941,10 +807,10 @@ export function TreeTable(props) {
             </TableCell>
             :
             head?.id === 'TOTAL_BINS' ?
-              <TableCell align="right">{row['TOTAL_BINS'] ?? '-'}</TableCell>
+              <TableCell >{row['TOTAL_BINS'] ?? '-'}</TableCell>
               :
               head?.id === 'actions' ?
-                <TableCell align="right">
+                <TableCell >
                   <Button
                     id="demo-customized-button"
                     aria-controls={open ? 'demo-customized-menu' : undefined}
@@ -987,10 +853,10 @@ export function TreeTable(props) {
                 </TableCell>
                 :
                 head?.id.includes('START_TIME') || head?.id.includes('END_TIME') || head?.id.includes('EVENT_START') || head?.id.includes('EVENT_END') ?
-                  <TableCell align="right">{moment(row[head?.id]).format('YYYY-MM-DD, HH:mm:ss')}</TableCell>
+                  <TableCell >{moment(row[head?.id]).format('YYYY-MM-DD, HH:mm:ss')}</TableCell>
 
                   :
-                  <TableCell align="right">{row[head?.id]}</TableCell>
+                  <TableCell >{row[head?.id]}</TableCell>
         ))}
 
         {/* <TableCell component="th" id={labelId} scope="row" padding="none">

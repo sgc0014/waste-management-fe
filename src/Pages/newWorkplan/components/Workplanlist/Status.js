@@ -6,61 +6,52 @@ import { useState } from "react";
 import del from "@/assets/images/del.svg";
 import exec from "@/assets/images/exec.svg";
 import view from "@/assets/images/view.svg";
-import
-  {
-    executeWorkplanSave,
-    onSelectCurrentWorkplan,
-    setWorkplanAllFilter,
-    workplanDashboardDelete
-  } from "@/Redux/Action/workplanAction";
+import {
+  executeWorkplanSave,
+  onSelectCurrentWorkplan,
+  setWorkplanAllFilter,
+  workplanDashboardDelete
+} from "@/Redux/Action/workplanAction";
 import CustomDialog from "@/Components/CustomDialog";
 
 
-export const Status = ({ workplan, dispatch,handleViewSelectWorkplan }) =>
-{
+export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
   const [pieGrEl, setAnchorpieGrEl] = useState(null);
 
   const { ruleList } = useSelector((state) => state.workplanReducer);
   const pieOpen = Boolean(pieGrEl);
 
-  const handlePieClose = () =>
-  {
+  const handlePieClose = () => {
     setAnchorpieGrEl(null);
   };
 
   const [openExecute, setOpenExecute] = useState(false);
 
-  const handleClickOpenExecute = (workplan) =>
-  {
+  const handleClickOpenExecute = (workplan) => {
     setOpenExecute(workplan);
   };
 
-  const handleCloseExecuteModal = (value) =>
-  {
+  const handleCloseExecuteModal = (value) => {
     setOpenExecute(false);
   };
 
-  const handleConfirmExecute = () =>
-  {
-    dispatch(executeWorkplanSave(workplan?.id));
+  const handleConfirmExecute = () => {
+    dispatch(executeWorkplanSave(workplan));
 
     handleCloseExecuteModal();
   };
 
   const [openDelete, setOpenDelete] = useState(false);
 
-  const handleClickOpenDelete = (workplan) =>
-  {
+  const handleClickOpenDelete = (workplan) => {
     setOpenDelete(workplan);
   };
 
-  const handleCloseDeleteModal = (value) =>
-  {
+  const handleCloseDeleteModal = (value) => {
     setOpenDelete(false);
   };
 
-  const handleConfirmDelete = () =>
-  {
+  const handleConfirmDelete = () => {
     dispatch(workplanDashboardDelete(workplan?.id));
     handleCloseExecuteModal();
   };
@@ -94,7 +85,11 @@ export const Status = ({ workplan, dispatch,handleViewSelectWorkplan }) =>
         >
           {workplan?.status ?? "INACTIVE"}
         </Box>
-        <IconButton onClick={(event) => setAnchorpieGrEl(event.currentTarget)}>
+        <IconButton onClick={(event) => {
+          event.stopPropagation()
+
+          setAnchorpieGrEl(event.currentTarget)
+        }}>
           <MoreVert size="small" />
         </IconButton>
       </Box>
@@ -126,8 +121,7 @@ export const Status = ({ workplan, dispatch,handleViewSelectWorkplan }) =>
           >
             <Box
               sx={{ cursor: "pointer" }}
-              onClick={() =>
-              {
+              onClick={() => {
                 handleViewSelectWorkplan(workplan, false);
                 handlePieClose();
               }}
@@ -147,8 +141,7 @@ export const Status = ({ workplan, dispatch,handleViewSelectWorkplan }) =>
             </Box>
             <Box
               sx={{ cursor: "pointer" }}
-              onClick={() =>
-              {
+              onClick={() => {
                 handleViewSelectWorkplan(workplan, true);
               }}
               display="flex"
@@ -167,8 +160,8 @@ export const Status = ({ workplan, dispatch,handleViewSelectWorkplan }) =>
             </Box>
             <Box
               sx={{ cursor: "pointer" }}
-              onClick={() =>
-              {
+              onClick={(e) => {
+                e.stopPropagation()
                 handleClickOpenExecute(workplan);
               }}
               display="flex"
@@ -187,9 +180,10 @@ export const Status = ({ workplan, dispatch,handleViewSelectWorkplan }) =>
             </Box>
             <Box
               sx={{ cursor: "pointer" }}
-              onClick={() =>
-              {
+              onClick={(e) => {
                 console.log("12134");
+                e.stopPropagation()
+
                 handleClickOpenDelete(workplan);
               }}
               display="flex"

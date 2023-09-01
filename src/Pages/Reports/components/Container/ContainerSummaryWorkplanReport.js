@@ -1,5 +1,5 @@
 import { Headset } from '@mui/icons-material';
-import { Table, TableBody, TableContainer, TablePagination } from '@mui/material';
+import { Table, TableBody, TableContainer, TablePagination, formLabelClasses } from '@mui/material';
 import { uniq } from 'lodash';
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux';
@@ -70,31 +70,28 @@ function SummaryWorkplanReport({
       label: translate('REGION'),
       visible: true,
       sortKey: 'REGION'
+
+
     },
     {
-      id: 'SITE_ID',
+      id: 'SITE',
       numeric: true,
       disablePadding: false,
       sortable: true,
-      label: translate('SITE_ID'),
+      label: translate('SITE'),
       visible: true,
-      sortKey: 'SITE_ID'
+      sortKey: 'SITE'
+
+
     },
-    {
-      id: 'LICENSE_PLATE',
-      numeric: false,
-      disablePadding: true,
-      sortable: true,
-      label: translate('VEHICLE'),
-      visible: true,
-      sortKey: 'LICENSE_PLATE'
-    },
+   
+   
 
 
     {
       id: 'CREATED_AT_DATE',
       numeric: false,
-      disablePadding: true,
+      disablePadding: formLabelClasses,
       sortable: true,
       label: translate('DATE'),
       visible: true,
@@ -105,7 +102,7 @@ function SummaryWorkplanReport({
     {
       id: 'DAY',
       numeric: false,
-      disablePadding: true,
+      disablePadding: formLabelClasses,
       sortable: true,
       label: translate('DAY'),
       visible: true,
@@ -135,6 +132,15 @@ function SummaryWorkplanReport({
       sortKey: 'CONTAINER_NAME'
 
 
+    },
+    {
+      id: 'SITE_ID',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('CODE_ID'),
+      visible: true,
+      sortKey: 'SITE_ID'
     },
     {
       id: 'CONTAINER_ADDRESS',
@@ -280,6 +286,15 @@ function SummaryWorkplanReport({
       label: translate('WORKPLAN_NAME'),
       visible: true,
       sortKey: 'WORK_PLAN_NAME'
+    },
+    {
+      id: 'LICENSE_PLATE',
+      numeric: false,
+      disablePadding: formLabelClasses,
+      sortable: true,
+      label: translate('VEHICLE'),
+      visible: true,
+      sortKey: 'LICENSE_PLATE'
     },
     {
       id: 'DRIVER_NAME',
