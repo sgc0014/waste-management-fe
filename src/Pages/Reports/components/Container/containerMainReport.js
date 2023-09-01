@@ -46,7 +46,7 @@ function MainReport({
     {
       id: 'CREATED_AT_DATE',
       numeric: false,
-      disablePadding: true,
+      disablePadding: false,
       sortable: true,
       label: translate('DATE'),
       visible: true,
@@ -55,7 +55,7 @@ function MainReport({
     {
       id: 'CITY',
       numeric: false,
-      disablePadding: true,
+      disablePadding: false,
       sortable: true,
       label: translate('CITY'),
       visible: true,
@@ -66,7 +66,7 @@ function MainReport({
     {
       id: 'ZONE',
       numeric: false,
-      disablePadding: true,
+      disablePadding: false,
       sortable: true,
       label: translate('ZONE'),
       visible: true,
@@ -75,11 +75,33 @@ function MainReport({
 
     },
     {
-      id: 'SITE_ID',
-      numeric: false,
-      disablePadding: true,
+      id: 'REGION',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('REGION'),
+      visible: true,
+      sortKey: 'REGION'
+
+
+    },
+    {
+      id: 'SITE',
+      numeric: true,
+      disablePadding: false,
       sortable: true,
       label: translate('SITE'),
+      visible: true,
+      sortKey: 'SITE'
+
+
+    },
+    {
+      id: 'SITE_ID',
+      numeric: false,
+      disablePadding: false,
+      sortable: true,
+      label: translate('CODE_ID'),
       visible: true,
       sortKey: 'SITE_ID'
 
