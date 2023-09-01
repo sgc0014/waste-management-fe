@@ -92,17 +92,10 @@ function Header({
   setZoom,
 }) {
   const dispatch = useDispatch();
-  const { containers, searchValue, searchMode } = useSelector(
+  const { containers, searchValue, searchMode,loading } = useSelector(
     (state) => state.mapReducer
   );
-  useEffect(() => {
-    if (!!containers.length) {
-      dispatch(onFetchContainerStart());
-    }
-    dispatch(onFetchWorkplanStart());
-    dispatch(onFetchVehicleStart());
-    dispatch(onFetchTruckWeight());
-  }, [containers]);
+
 
   return (
     <Grid
@@ -322,8 +315,8 @@ export const MapFilter = ({
   }, [selectedCity]);
 
   const handleClick = (event) => {
-    setActiveMapTab(!open ? "mapFilter" : null);
     setOpen((prev) => !prev);
+    setActiveMapTab(!open ? "mapFilter" : null);
   };
 
   const handleChange = (value, city = false) => {
@@ -910,9 +903,9 @@ export const ContainerFilter = ({
   }, [selectedCity]);
 
   const handleClick = (event) => {
-    setActiveMapTab(!open ? "container" : null);
     setOpen((prev) => !prev);
     setShowContainerPins(true);
+    setActiveMapTab(!open ? "container" : null);
   };
 
   const handleChange = (value, city = false) => {
@@ -1190,8 +1183,8 @@ export const WorkplanFilter = ({
   }, [selectedCity]);
 
   const handleClick = (event) => {
-    setActiveMapTab(!open ? "workplan" : null);
     setOpen((prev) => !prev);
+    setActiveMapTab(!open ? "workplan" : null);
   };
 
   const handleCloseFilter = (event) => {
@@ -1449,9 +1442,9 @@ export const TruckWeight = ({
   }, [selectedCity]);
 
   const handleClick = (event) => {
-    setActiveMapTab(!open ? "truck" : null);
-
+    
     setOpen((prev) => !prev);
+    setActiveMapTab(!open ? "truck" : null);
   };
 
   const handleCloseFilter = (event) => {
