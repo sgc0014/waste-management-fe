@@ -115,7 +115,7 @@ export default function RoutesWrapper() {
 
   useEffect(() => {
     if (
-      router.pathname.includes("/workplan")
+      router.pathname.includes("/newWorkplan")
     ) {
       if (
         !mapLoading &&
