@@ -63,20 +63,42 @@ function DetailedReport({
       sortKey: 'ZONE'
     },
     {
-      id: 'SITE_ID',
+      id: 'REGION',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('REGION'),
+      visible: true,
+      sortKey: 'REGION'
+
+
+    },
+    {
+      id: 'SITE',
       numeric: true,
       disablePadding: false,
       sortable: true,
       label: translate('SITE'),
       visible: true,
-      sortKey: 'SITE_ID'
+      sortKey: 'SITE'
+
+
+    },
+    {
+      id: 'CODE_ID',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('CODE_ID'),
+      visible: true,
+      sortKey: 'CODE_ID'
     },
 
 
     {
       id: 'CONTAINER_NAME',
       numeric: false,
-      disablePadding: true,
+      disablePadding: false,
       sortable: true,
       label: translate('CONTAINER_NAME'),
       visible: true,

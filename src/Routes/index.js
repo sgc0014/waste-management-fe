@@ -115,7 +115,7 @@ export default function RoutesWrapper() {
 
   useEffect(() => {
     if (
-      router.pathname.includes("/workplan")
+      router.pathname.includes("/newWorkplan")
     ) {
       if (
         !mapLoading &&
@@ -138,8 +138,7 @@ export default function RoutesWrapper() {
         console.log('testing')
       }
     }
-    if (
-      router.pathname.includes("/dashboard")) {
+    if (router.pathname.includes("/dashboard") || router.pathname.includes("/reports")) {
 
       if (isEmpty(destinations) && isEmpty(vechiles) && !loading && isLoggedIn) {
         console.log("router.pathname1", router.pathname.includes("/workplan"));

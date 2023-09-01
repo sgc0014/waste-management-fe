@@ -220,7 +220,7 @@ function What({
           style={{ borderRadius: "30px" }}
           width={"775px"}
           boxShadow={"0px 0px 20px 10px rgba(0, 0, 0, 0.05)"}
-          maxHeight={"716px"}
+          maxHeight={"533px"}
         >
           <Box p={"20px"}>
             {enableEdit ? (
@@ -311,7 +311,7 @@ function What({
             )}
           </Box>
 
-          <Box height={"53vh"} overflow={"auto"}>
+          <Box maxHeight={'533px'} height={"53vh"} overflow={"auto"}>
             <Box p={"0 20px"} height={"433px"}>
               {value === 0 ? (
                 <WasteCategory
