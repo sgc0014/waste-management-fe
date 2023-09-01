@@ -136,7 +136,7 @@ const WasteCategoryList = ({
           {selectedRuleList && selectedRuleList?.length})
         </MuiTypography>
 
-        <Box pt={"10px"} pl={"10px"} maxHeight={"285px"} overflow={"auto"}>
+        <Box pt={"10px"} pl={"10px"} maxHeight={"228px"} overflow={"auto"}>
           {ruleList &&
             ruleList?.map((rule) => (
               <SingleWasteCategory

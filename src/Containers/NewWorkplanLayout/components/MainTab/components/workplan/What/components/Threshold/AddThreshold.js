@@ -701,9 +701,10 @@ const ThresholdAdd = ({
         alignItems={"center"}
         justifyContent={"space-between"}
         margin={"1rem 0"}
+        bgColor={'#fff'}
         position={"absolute"}
         bottom={"2rem"}
-        width={"94%"}
+        width={"96%"}
       >
         <BackButton
           onClick={() => {
