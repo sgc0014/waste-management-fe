@@ -22,7 +22,6 @@ function WorkpanReportList({ setWorkplanMode }) {
 
 
   const { cityData } = useSelector(state => state.workplanReducer)
-  const { AllCustomer } = useSelector((state) => state.userReducer);
 
   const [search, setSearch] = useState('')
 
@@ -33,14 +32,6 @@ function WorkpanReportList({ setWorkplanMode }) {
   const dispatch = useDispatch()
 
 
-  useEffect(() => {
-    dispatch(fetchWorkplan())
-  }, [])
-
-  useEffect(() => {
-    !Object.keys(AllCustomer)?.includes("results") &&
-      dispatch(allCustomersList());
-  }, [])
 
 
 

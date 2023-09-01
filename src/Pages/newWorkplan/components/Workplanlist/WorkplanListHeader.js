@@ -142,9 +142,7 @@ function WorkpanListHeader({
     searchPeriod,
   } = useSelector((state) => state.workplanReducer);
 
-  useEffect(() => {
-    dispatch(fetchWorkplan());
-  }, []);
+
 
   const [period, setPeriod] = React.useState("Today");
   const [isOpen, setIsOpen] = useState(false);
