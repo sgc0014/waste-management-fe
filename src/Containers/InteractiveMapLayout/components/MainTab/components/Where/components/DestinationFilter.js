@@ -840,7 +840,7 @@ const VehicleSection = ({
       >
         {vechiles
           ?.filter((el) =>
-            el?.toLowerCase().includes(searchVechile.toLowerCase())
+            el?.toString().toLowerCase().includes(searchVechile.toLowerCase())
           )
           .map((item) => (
             <Box

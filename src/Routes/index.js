@@ -116,8 +116,7 @@ export default function RoutesWrapper() {
   useEffect(() => {
     if (
       router.pathname.includes("/workplan") ||
-      router.pathname.includes("/interactivemap") ||
-      router.pathname.includes("/newWorkplan")
+      router.pathname.includes("/interactivemap")
     ) {
       if (
         isEmpty(mapDestinations) &&
@@ -130,14 +129,16 @@ export default function RoutesWrapper() {
         dispatch(fetchWorkplanDefaultData());
         console.log('testing')
       }
-    } else if (router.pathname.includes("/driver-dashboard")) {
-      dispatch(onFetchDriverContainer());
     }
+    if (
+      router.pathname.includes("/workplan") ||
+      router.pathname.includes("/interactivemap")) {
 
-    if (isEmpty(destinations) && isEmpty(vechiles) && !loading && isLoggedIn) {
-      dispatch(fetchFavoriteDashboard());
-      console.log("router.pathname1", router.pathname.includes("/workplan"));
-      dispatch(fetchDefaultData());
+      if (isEmpty(destinations) && isEmpty(vechiles) && !loading && isLoggedIn) {
+        dispatch(fetchFavoriteDashboard());
+        console.log("router.pathname1", router.pathname.includes("/workplan"));
+        dispatch(fetchDefaultData());
+      }
     }
   }, [router.pathname]);
 

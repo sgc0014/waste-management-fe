@@ -43,7 +43,6 @@ import {
   fetchVssPlateDataStart,
   fetchVssPlateDataSuccess,
   filterDestinationStart,
-  onFetchWorkplanStart,
   setAllFilter,
 } from "../../../../Redux/Action/mapAction";
 import Header from "./Header";
@@ -118,7 +117,8 @@ const Content = styled((props) => {
 const controller = new AbortController();
 
 const CustomMarker = (props) => {
-  const { lat, lng, num, isLast } = props;
+  const { lat, lng, num, isLast, visible = true
+  } = props;
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
   const svg = `
   <svg width="50" height="50" viewBox="0 0 60 81" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -158,6 +158,8 @@ const CustomMarker = (props) => {
           encodeURIComponent(isLast ? flagSVG : svg),
         fillColor: "#EB00FF",
       }}
+      visible={visible}
+
     ></Marker>
   );
 };
@@ -172,6 +174,8 @@ const ContainerMarker = (props) => {
     workplanList,
     handleSaveExecuteNow,
     handleSaveExecuteNext,
+    visible = true
+
   } = props;
 
   const [selectedWorkplan, setSelectedWorkplan] = React.useState(null);
@@ -223,6 +227,8 @@ const ContainerMarker = (props) => {
         fillColor: "#EB00FF",
       }}
       onClick={handleClick}
+      visible={visible}
+
     >
       {selectedContainer === data?.container_id && (
         <InfoWindowF
@@ -417,6 +423,7 @@ const TruckWeightMarker = (props) => {
     data,
     handleClickTruckWeight,
     selectedTruckWeight,
+    visible = true
   } = props;
 
   //const colors =[ '#FFC530','#41C76D','#EF0C1A']
@@ -465,6 +472,7 @@ const TruckWeightMarker = (props) => {
         fillColor: "#EB00FF",
       }}
       onClick={handleClick}
+      visible={visible}
     >
       {(data?.id
         ? selectedTruckWeight === data?.id
@@ -576,7 +584,7 @@ const CustomMarker1 = (props) => {
 };
 
 const CityMarker = (props) => {
-  const { lat, lng, data, handleClick } = props;
+  const { lat, lng, data, handleClick, visible = true } = props;
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
 
   const handleMouseOver = (e) => {
@@ -606,6 +614,8 @@ const CityMarker = (props) => {
         url: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg),
         fillColor: "#EB00FF",
       }}
+      visible={visible}
+
     >
       {showInfoWindow === data?.PLATE_ID && (
         <InfoWindow
@@ -642,6 +652,7 @@ const VechileMarker = (props) => {
     lng,
     data: { name },
     handleClick,
+    visible = true,
   } = props;
   const [showInfoWindow, setShowInfoWindow] = React.useState(false);
 
@@ -668,6 +679,8 @@ const VechileMarker = (props) => {
         url: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg),
         fillColor: "#EB00FF",
       }}
+      visible={visible}
+
     >
       {showInfoWindow === name && (
         <InfoWindow
@@ -1621,7 +1634,7 @@ export default function Index() {
       toast.error("Something went wrong");
     }
   };
-  console.log("searchMode", searchMode);
+  console.log("searchMode", searchMode, isLoaded);
 
   React.useEffect(() => {
     if (filterState?.resetMap) {
@@ -1864,7 +1877,7 @@ export default function Index() {
             </>
           ) : (
             <>
-              {(activeMapTab === null || activeMapTab === "mapFilter") &&
+              {
                 vechilesList &&
                 vechilesList
                   ?.filter((el) => el?.show)
@@ -1874,10 +1887,11 @@ export default function Index() {
                       lng={Number(mark?.lng)}
                       data={mark}
                       handleClick={(data) => handleVehicleClick(data?.PLATE_ID)}
+                      visible={activeMapTab === null || activeMapTab === "mapFilter"}
                     />
                   ))}
 
-              {(activeMapTab === null || activeMapTab === "mapFilter") &&
+              {
                 newVechiles &&
                 newVechiles
                   ?.filter((el) => el?.show && el?.gps_id)
@@ -1896,6 +1910,8 @@ export default function Index() {
                         }}
                         singleVehicleMode={singleVehicleMode}
                         setSingleVehicleMode={setSingleVehicleMode}
+                        visible={(activeMapTab === null || activeMapTab === "mapFilter")}
+
                       />
                     );
                   })}
@@ -1907,9 +1923,7 @@ export default function Index() {
               >
                 {/* Child components, such as markers, info windows, etc. */}
                 {(clusterer) =>
-                  (activeMapTab === null ||
-                    activeMapTab === "container" ||
-                    activeMapTab === "mapFilter") &&
+
                   containerPins &&
                   containersList &&
                   containersList
@@ -1926,6 +1940,10 @@ export default function Index() {
                           workplanList={workplanList}
                           handleSaveExecuteNow={handleSaveExecuteNow}
                           handleSaveExecuteNext={handleSaveExecuteNext}
+                          visible={(activeMapTab === null ||
+                            activeMapTab === "container" ||
+                            activeMapTab === "mapFilter")}
+
                         />
                       );
                     })
@@ -1939,9 +1957,7 @@ export default function Index() {
               >
                 {/* Child components, such as markers, info windows, etc. */}
                 {(clusterer) =>
-                  (activeMapTab === null ||
-                    activeMapTab === "truck" ||
-                    activeMapTab === "mapFilter") &&
+
                   selectedTruckWeightDetail &&
                   selectedTruckWeightDetail.map((data) => {
                     return (
@@ -1952,14 +1968,16 @@ export default function Index() {
                         data={data}
                         handleClickTruckWeight={handleClickTruckWeight}
                         selectedTruckWeight={selectedTruckWeight}
+                        visible={(activeMapTab === null ||
+                          activeMapTab === "truck" ||
+                          activeMapTab === "mapFilter")}
+
                       />
                     );
                   })
                 }
               </MarkerClusterer>
-              {(activeMapTab === null ||
-                activeMapTab === "truck" ||
-                activeMapTab === "mapFilter") &&
+              {
                 (!selectedTruckWeightDetail ||
                   selectedTruckWeightDetail?.length === 0) &&
                 truckWeightlist &&
@@ -1970,6 +1988,9 @@ export default function Index() {
                     data={data}
                     handleClickTruckWeight={handleClickTruckWeight}
                     selectedTruckWeight={selectedTruckWeight}
+                    visible={(activeMapTab === null ||
+                      activeMapTab === "truck" ||
+                      activeMapTab === "mapFilter")}
                   />
                 ))}
               {polygonObj?.type === "multi" ? (

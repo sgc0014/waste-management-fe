@@ -10,7 +10,7 @@ import FlagOutlinedIcon from "@mui/icons-material/FlagOutlined";
 import DoneIcon from "@mui/icons-material/Done";
 import FmdGoodIcon from "@mui/icons-material/FmdGood";
 import SearchIcon from "@mui/icons-material/Search";
-import { Tooltip, useTheme } from "@mui/material";
+import { Tooltip, useMediaQuery, useTheme } from "@mui/material";
 import {
   Button,
   Grid,
@@ -279,6 +279,9 @@ function DestinationFilter({
 
   console.log("selectedd", destinations, zones, allRegion);
 
+  const theme = useTheme();
+  const smallSc = useMediaQuery(theme.breakpoints.down(1300))
+
   return (
     <>
       <Grid
@@ -334,14 +337,23 @@ function DestinationFilter({
               />
             </Grid>
             <Grid item xs={3}>
-              <CitySection
-                selectedCity={selectedCity}
-                destinations={allCity?.results?.map((el) => el?.name)}
-                searchCity={searchCity}
-                setSearchCity={setSearchCity}
-                handleSelectAll={handleSelectAll}
-                setSelectedCity={setSelectedCity}
-              />
+              {smallSc ?
+                <SmallCitySection
+                  selectedCity={selectedCity}
+                  destinations={allCity?.results?.map((el) => el?.name)}
+                  searchCity={searchCity}
+                  setSearchCity={setSearchCity}
+                  handleSelectAll={handleSelectAll}
+                  setSelectedCity={setSelectedCity}
+                />
+                : <CitySection
+                  selectedCity={selectedCity}
+                  destinations={allCity?.results?.map((el) => el?.name)}
+                  searchCity={searchCity}
+                  setSearchCity={setSearchCity}
+                  handleSelectAll={handleSelectAll}
+                  setSelectedCity={setSelectedCity}
+                />}
             </Grid>
           </Fragment>
         ) : (
@@ -353,14 +365,24 @@ function DestinationFilter({
                 paddingLeft: "15px",
               }}
             >
-              <CitySection
-                selectedCity={selectedCity}
-                destinations={allCity?.results?.map((el) => el?.name)}
-                searchCity={searchCity}
-                setSearchCity={setSearchCity}
-                handleSelectAll={handleSelectAll}
-                setSelectedCity={setSelectedCity}
-              />
+
+              {smallSc ?
+                <SmallCitySection
+                  selectedCity={selectedCity}
+                  destinations={allCity?.results?.map((el) => el?.name)}
+                  searchCity={searchCity}
+                  setSearchCity={setSearchCity}
+                  handleSelectAll={handleSelectAll}
+                  setSelectedCity={setSelectedCity}
+                />
+                : <CitySection
+                  selectedCity={selectedCity}
+                  destinations={allCity?.results?.map((el) => el?.name)}
+                  searchCity={searchCity}
+                  setSearchCity={setSearchCity}
+                  handleSelectAll={handleSelectAll}
+                  setSelectedCity={setSelectedCity}
+                />}
             </Box>
             <Box
               item
@@ -426,339 +448,11 @@ function DestinationFilter({
     </>
   );
 }
-const FavoriteSection = () => {
-  const dispatch = useDispatch();
-  const router = useLocation();
-  const { favoriteList, favorite: selectedFavorite } = useSelector(
-    (state) => state.filterReducer
-  );
 
-  const filteredFavoriteList = favoriteList;
 
-  const getValueFromQueryString = (query, value) => {
-    const urlParams = new URLSearchParams(query);
-    const myParam = urlParams.get(value);
 
-    return myParam ?? "";
-  };
-  const formatMomentDate = (query, searchValue, format) => {
-    const urlParams = new URLSearchParams(query);
-    const myParam = urlParams.get(searchValue);
-    const date = getValueFromQueryString(query, searchValue);
-    return date ? moment(date).format(format ?? "YYYY MM DD") : "";
-  };
-  const handleDelete = (favorite) => {
-    dispatch(favoriteDashboardDelete(favorite?.id));
-  };
-  const selectFavorite = (favorite) => {
-    if (selectedFavorite && selectedFavorite?.id === favorite?.id) {
-      dispatch(resetFilterAndFilter());
-      dispatch(setFilterTabValue(0));
-    } else {
-      dispatch(onSelectFavorite(favorite?.id, router));
-    }
-  };
-  const checkIfSelected = (favorite) => {
-    return favorite?.id === selectedFavorite?.id;
-  };
-  const returnLength = (favorite, fieldName, name) => {
-    return (
-      favorite?.type === "filter" &&
-      getValueFromQueryString(favorite.value, name) &&
-      `(${getValueFromQueryString(favorite.value, name).split(":").length
-      }) ${name}`
-    );
-  };
 
-  const names = [
-    { value: "daily", name: "Emaily every day" },
-    { value: "weekly", name: "Emaily every week" },
-    { value: "monthly", name: "Emaily every month" },
-  ];
-  return (
-    <Fragment>
-      <FavoriteHeader favoriteList={filteredFavoriteList} />
-      <Box
-        display="flex"
-        flexDirection={"column"}
-        gap={"24px"}
-        sx={{
-          height: "348px",
-          overflow: "auto",
-        }}
-      >
-        {filteredFavoriteList &&
-          filteredFavoriteList.map((favorite) => (
-            <FavoriteList
-              dispatch={dispatch}
-              favorite={favorite}
-              checkIfSelected={checkIfSelected}
-              selectFavorite={selectFavorite}
-              handleDelete={handleDelete}
-              getValueFromQueryString={getValueFromQueryString}
-              formatMomentDate={formatMomentDate}
-              returnLength={returnLength}
-              names={names}
-            />
-          ))}
-      </Box>
-    </Fragment>
-  );
-};
 
-const FavoriteList = ({
-  dispatch,
-  favorite,
-  checkIfSelected,
-  selectFavorite,
-  handleDelete,
-  getValueFromQueryString,
-  formatMomentDate,
-  returnLength,
-  names,
-}) => {
-  const [schedule, setSchedule] = React.useState("Schedule to email");
-  useEffect(() => {
-    if (favorite?.schedule_time) {
-      const selected = names.find(
-        (el) => el?.value === favorite?.schedule_time
-      );
-      setSchedule(selected ? selected?.name : "Schedule to email");
-    } else {
-      setSchedule("Schedule to email");
-    }
-  }, [favorite?.schedule_time]);
-
-  const handleChange = (event, favorite) => {
-    const {
-      target: { value },
-    } = event;
-    if (schedule === value) {
-      setSchedule("Schedule to email");
-      dispatch(
-        favoriteDashboard(
-          {
-            name: favorite?.name,
-            type: "filter",
-            schedule_time: "none",
-            update: true,
-            id: favorite?.id,
-            is_enable: false,
-          },
-          successMessage
-        )
-      );
-    } else {
-      setSchedule(value);
-      console.log(favorite, {
-        name: favorite?.name,
-        type: "filter",
-        schedule_time: value,
-        update: true,
-        id: favorite?.id,
-      });
-      const selected = names.find((el) => el?.name === value);
-      console.log("selected", selected);
-      dispatch(
-        favoriteDashboard(
-          {
-            name: favorite?.name,
-            type: "filter",
-            schedule_time: selected?.value,
-            update: true,
-            id: favorite?.id,
-            is_enable: true,
-          },
-          successMessage
-        )
-      );
-    }
-  };
-  const successMessage = () => {
-    toast.success("Filter scheduled successfully");
-  };
-  return (
-    <Box
-      display="flex"
-      alignItems={"center"}
-      justifyContent={"space-between"}
-      key={favorite?.id}
-    >
-      <Box display="flex" alignItems={"center"} gap={"12px"}>
-        <Box
-          display="flex"
-          justifyContent={"center"}
-          alignItems="center"
-          width="48px"
-          borderRadius={"12px"}
-          height="48px"
-          bgcolor="#F8F8F8"
-          sx={{
-            border: "1px solid",
-            borderColor: checkIfSelected(favorite)
-              ? "success.main"
-              : "grey.main",
-            cursor: "pointer",
-          }}
-          onClick={() => selectFavorite(favorite)}
-        >
-          <img
-            src={
-              checkIfSelected(favorite)
-                ? favorite?.type === "dashboard"
-                  ? sucessBar
-                  : successCharger
-                : favorite?.type === "dashboard"
-                  ? darkBar
-                  : darkCharger
-            }
-            sx={{
-              color: checkIfSelected(favorite) ? "success.main" : "black",
-              width: "90px",
-              height: "40px",
-            }}
-            alt="favImg"
-          />
-        </Box>
-        <Box display={"flex"} flexDirection={"column"}>
-          <Box display={"flex"} alignItems={"center"} gap="4px">
-            <Box
-              onClick={() => selectFavorite(favorite)}
-              sx={{ cursor: "pointer" }}
-            >
-              <Typography4
-                color={checkIfSelected(favorite) ? "success.main" : "black"}
-              >
-                {favorite?.name}{" "}
-              </Typography4>
-            </Box>
-            <IconButton
-              disableRipple
-              sx={{ padding: 0 }}
-              onClick={() => handleDelete(favorite)}
-            >
-              <Close
-                fontSize="small"
-                sx={{
-                  fill: "black",
-                  width: "14px",
-                  height: "14px",
-                  position: "relative",
-                  bottom: "4px",
-                }}
-              />
-            </IconButton>
-          </Box>
-          <Typography4
-            sx={{ fontSize: "12px", fontWeight: "500" }}
-            color={"grey1.main"}
-          >
-            {favorite?.type === "filter" &&
-              getValueFromQueryString(favorite.value, "isDynamicDate") === "true"
-              ? `${getValueFromQueryString(
-                favorite.value,
-                "selectedDateName"
-              )} `
-              : `${formatMomentDate(
-                favorite.value,
-                "dateFrom",
-                "D MMM"
-              )}-${formatMomentDate(favorite.value, "dateTo", "D MMM")}. `}
-            {favorite?.type === "filter" &&
-              getValueFromQueryString(favorite.value, "selectedCity") &&
-              `(${getValueFromQueryString(favorite.value, "selectedCity").split(
-                ":"
-              ).length
-              }) city`}
-            {returnLength(favorite, "selectedCity", "city")}
-            {returnLength(favorite, "selectedVechile", "vehicle")}
-            {favorite?.type === "dashboard" && favorite?.name}
-          </Typography4>
-        </Box>
-      </Box>
-      <FormControl sx={{ m: 1, width: 200 }}>
-        <Select
-          labelId="demo-multiple-checkbox-label"
-          id="demo-multiple-checkbox"
-          value={schedule ?? "Schedule to email"}
-          onChange={(e) => handleChange(e, favorite)}
-          input={
-            <OutlinedInput
-              style={{
-                color: schedule === "Schedule to email" ? "#B5B5C3" : "black",
-                fontSize: "12px",
-              }}
-              startAdornment={
-                <InputAdornment position="start">
-                  <AccessTime fontSize="small" />
-                </InputAdornment>
-              }
-            />
-          }
-          renderValue={(selected) => {
-            return selected;
-          }}
-          MenuProps={MenuProps}
-        >
-          {names.map((name) => (
-            <MenuItem
-              onClick={() => {
-                if (schedule === name?.name) {
-                  setSchedule("Schedule to email");
-                  dispatch(
-                    favoriteDashboard(
-                      {
-                        name: favorite?.name,
-                        type: "filter",
-                        schedule_time: "none",
-                        update: true,
-                        id: favorite?.id,
-                        is_enable: false,
-                      },
-                      successMessage
-                    )
-                  );
-                }
-              }}
-              key={name?.name}
-              value={name?.name}
-            >
-              <ListItemText
-                primary={
-                  <Typography fontSize={"14px"}>{name?.name}</Typography>
-                }
-              />
-              <StyledCheckbox
-                disabled={false}
-                isActive={name?.value}
-                checked={schedule === name?.name}
-              />
-            </MenuItem>
-          ))}
-        </Select>
-      </FormControl>
-    </Box>
-  );
-};
-
-const FavoriteHeader = ({ favoriteList }) => {
-  return (
-    <Box
-      display={"flex"}
-      alignItems="center"
-      width={"100%"}
-      pb={"20px"}
-      gap={"21px"}
-    >
-      <Typography3>
-        {translate("Your Favorites")}{" "}
-        {favoriteList && !!favoriteList.length
-          ? `(${favoriteList.length})`
-          : ""}
-      </Typography3>
-    </Box>
-  );
-};
 const CitySection = ({
   selectedCity,
   destinations,
@@ -768,7 +462,7 @@ const CitySection = ({
   setSelectedCity,
 }) => {
   const theme = useTheme()
-  console.log("selectedCity", selectedCity);
+  console.log("selectedCity", selectedCity,);
   return (
     <Fragment>
       <DestinationHeader
@@ -809,7 +503,7 @@ const CitySection = ({
               <Grid
                 key={item}
                 item
-                xs={theme.breakpoints.down('1300') ? 5 : 4}
+                xs={4}
                 sx={{ cursor: "pointer" }}
                 style={{ paddingTop: "0" }}
               >
@@ -916,6 +610,166 @@ const CitySection = ({
     </Fragment>
   );
 };
+
+
+const SmallCitySection = ({
+  selectedCity,
+  destinations,
+  searchCity,
+  setSelectedCity,
+  handleSelectAll,
+  setSearchCity,
+}) => {
+  const theme = useTheme();
+  const smallSc = useMediaQuery(theme.breakpoints.down(1300))
+  console.log('theme.breakpoints.down', theme.breakpoints.down(1300), smallSc)
+  return (
+    <Fragment>
+      <DestinationHeader
+        value={searchCity}
+        setValue={setSearchCity}
+        flexDirection={"column"}
+        header={"Select City"}
+        buttonText={"Select_All"}
+        handleSelectAll={handleSelectAll}
+        selected={selectedCity}
+        options={destinations}
+      />
+      <Box sx={{ paddingRight: "12px", borderRight: "1px solid #EBEBEB" }}>
+        <Box
+          sx={{
+            marginTop: "12px",
+            height: "240px",
+            overflow: "auto",
+            "&::-webkit-scrollbar": {
+              width: "4px",
+              height: "54px",
+            },
+            "&::-webkit-scrollbar-thumb": {
+              background: "#B5B5C3",
+              borderRadius: "5px",
+            },
+          }}
+          display={"flex"}
+          flexDirection={"column"}
+          gap={"16px"}
+        >
+          {destinations
+            ?.filter((el) =>
+              el?.toLowerCase().includes(searchCity.toLowerCase())
+            )
+            .map((item) => (
+              <Box
+                sx={{ cursor: "pointer" }}
+                style={{ paddingTop: "0" }}
+                onClick={() => {
+                  if (selectedCity.includes(item)) {
+                    setSelectedCity(
+                      selectedCity.filter((name) => name !== item)
+                    );
+                  } else {
+                    setSelectedCity([...selectedCity, item]);
+                  }
+                }}
+              >
+                <Box
+                  display="flex"
+                  alignItems={"center"}
+                  justifyContent={
+                    localStorage.getItem("language") === "he" ? "end" : "start"
+                  }
+                  flexDirection={
+                    localStorage.getItem("language") === "he"
+                      ? "row-reverse"
+                      : "row"
+                  }
+                  gap={"12px"}
+                >
+                  <Box
+                    display="flex"
+                    justifyContent={"center"}
+                    alignItems="center"
+                    width="48px"
+                    height="48px"
+                    minWidth="48px"
+                    minHeight="48px"
+                    borderRadius={"12px"}
+                    bgcolor="#F8F8F8"
+                    sx={{
+                      border: selectedCity?.includes(item)
+                        ? "1px solid"
+                        : "none",
+                      borderColor: selectedCity?.includes(item)
+                        ? "success.main"
+                        : "none",
+                    }}
+                  >
+                    <Typography3
+                      color={
+                        selectedCity?.includes(item) ? "success.main" : "black"
+                      }
+                      variant="body1"
+                      sx={{ fontSize: "24px" }}
+                    >
+                      {item.slice(0, 2).toUpperCase()}
+                    </Typography3>
+                  </Box>
+
+                  <Typography4
+                    color={
+                      selectedCity?.includes(item)
+                        ? "success.main"
+                        : "text.primary.main"
+                    }
+                    sx={{ fontSize: "15px" }}
+                  >
+                    {item}
+                  </Typography4>
+                  {selectedCity?.includes(item) && !smallSc && (
+                    <IconButton>
+                      <DoneIcon sx={{ color: "success.main" }} />
+                    </IconButton>
+                  )}
+                  {selectedCity?.includes(item) && smallSc && (
+                    <IconButton
+                      sx={{
+                        margin:
+                          localStorage.getItem("language") === "he"
+                            ? "0"
+                            : "0 auto",
+                      }}
+                    >
+                      <CloseIcon sx={{ width: "12px", height: "12px" }} />
+                    </IconButton>
+                  )}
+                </Box>
+              </Box>
+            ))}
+        </Box>
+      </Box>
+      <Box>
+        <Tooltip title={selectedCity?.join(",")}>
+          <Typography5
+            sx={{
+              color: "#717171",
+              fontSize: "14px",
+              margin: "1rem 0",
+              padding: "15px 0 14px",
+              fontFamily: "Poppins",
+              fontStyle: "normal",
+              fontWeight: "400",
+              lineHeight: "normal",
+            }}
+          >
+            {selectedCity?.length} {translate("City selected")} :{" "}
+            {selectedCity?.slice(0, 2).join(",")}
+            {selectedCity?.length > 2 && "..."}
+          </Typography5>
+        </Tooltip>
+      </Box>
+    </Fragment>
+  );
+};
 const ZoneSection = ({
   selectedZone,
   zones,
@@ -924,6 +778,10 @@ const ZoneSection = ({
   handleSelectAll,
   setSearchZone,
 }) => {
+  const theme = useTheme();
+  const smallSc = useMediaQuery(theme.breakpoints.down(1300))
+  console.log('theme.breakpoints.down', theme.breakpoints.down(1300), smallSc)
+
   return (
     <Fragment>
       <DestinationHeader
@@ -993,6 +851,8 @@ const ZoneSection = ({
                     width="48px"
                     borderRadius={"12px"}
                     height="48px"
+                    minWidth="48px"
+                    minHeight="48px"
                     bgcolor="#F8F8F8"
                     sx={{
                       border: selectedZone?.includes(item)
@@ -1019,11 +879,11 @@ const ZoneSection = ({
                         ? "success.main"
                         : "text.primary.main"
                     }
-                    sx={{ fontSize: "16px" }}
+                    sx={{ fontSize: "15px" }}
                   >
                     {item}
                   </Typography4>
-                  {selectedZone?.includes(item) && (
+                  {selectedZone?.includes(item) && !smallSc && (
                     <IconButton>
                       <DoneIcon sx={{ color: "success.main" }} />
                     </IconButton>
@@ -1077,6 +937,9 @@ const SiteSection = ({
   handleSelectAll,
   setSearchVechile,
 }) => {
+  const theme = useTheme();
+  const smallSc = useMediaQuery(theme.breakpoints.down(1300))
+  console.log('theme.breakpoints.down', theme.breakpoints.down(1300), smallSc)
   return (
     <Fragment>
       <DestinationHeader
@@ -1147,6 +1010,8 @@ const SiteSection = ({
                   width="48px"
                   borderRadius={"12px"}
                   height="48px"
+                  minWidth="48px"
+                  minHeight="48px"
                   bgcolor="#F8F8F8"
                   sx={{
                     border: selectedVechile.includes(item)
@@ -1184,9 +1049,9 @@ const SiteSection = ({
                 >
                   {item}
                 </Typography4>
-                {selectedVechile.includes(item) && (
+                {selectedVechile.includes(item) && !smallSc && (
                   <IconButton>
-                    <DoneIcon sx={{ color: "success.main" }} />
+                    <DoneIcon sx={{ color: "success.main", width: "12px", height: "12px" }} />
                   </IconButton>
                 )}
                 {selectedVechile.includes(item) && (
@@ -1236,6 +1101,9 @@ const RegionSection = ({
   handleSelectAll,
   setSearchVechile,
 }) => {
+  const theme = useTheme();
+  const smallSc = useMediaQuery(theme.breakpoints.down(1300))
+  console.log('theme.breakpoints.down', theme.breakpoints.down(1300), smallSc)
   return (
     <Fragment>
       <DestinationHeader
@@ -1306,6 +1174,8 @@ const RegionSection = ({
                   width="48px"
                   borderRadius={"12px"}
                   height="48px"
+                  minWidth="48px"
+                  minHeight="48px"
                   bgcolor="#F8F8F8"
                   sx={{
                     border: selectedVechile.includes(item)
@@ -1335,7 +1205,7 @@ const RegionSection = ({
                   }
                   sx={{
                     fontFamily: "Roboto",
-                    fontSize: "16px",
+                    fontSize: "15px",
                     fontStyle: "normal",
                     fontWeight: 400,
                     lineHeight: "normal",
@@ -1343,7 +1213,7 @@ const RegionSection = ({
                 >
                   {item}
                 </Typography4>
-                {selectedVechile.includes(item) && (
+                {selectedVechile.includes(item) && !smallSc && (
                   <IconButton>
                     <DoneIcon sx={{ color: "success.main" }} />
                   </IconButton>
@@ -1398,6 +1268,8 @@ const DestinationHeader = ({
   selected,
   options,
 }) => {
+  const theme = useTheme();
+  const smallSc = useMediaQuery(theme.breakpoints.down(1300))
   return (
     <Box
       display={"flex"}
@@ -1439,7 +1311,7 @@ const DestinationHeader = ({
 
       <TextField
         sx={{
-          maxWidth: "134px",
+          maxWidth: smallSc ? '108px' : "134px",
           fontSize: "13px",
           display: "flex",
           justifyContent: "space-between",

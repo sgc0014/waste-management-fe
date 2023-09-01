@@ -1,41 +1,32 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import LayoutContainer from "../../Containers/InteractiveMapLayout";
 import Mapbox from "../MapFilter/components/Mapbox1.1";
-import WorkplanMapbox from "./components/WorkplanMapbox";
-import CompareMap from "./components/CompareMap";
 
-import Report from "./components/Reports";
-import { useSelector } from "react-redux";
-import Preview from "./components/previewWorkplan";
-import ContainerList from "./components/ContainerList";
+import { useDispatch, useSelector } from "react-redux";
+import { onFetchContainerStart, onFetchTruckWeight, onFetchVehicleStart, onFetchWorkplanStart } from "@/Redux/Action/mapAction";
 
 function Dashboard() {
+  const dispatch = useDispatch()
   const {
-    showWorkplanRoute,
     editWorkplan,
-    previewWorkplan,
-    selectedWorkplan,
     isCompareMode,
   } = useSelector((state) => state.workplanReducer);
   console.log("editWorkplan", editWorkplan);
 
+  const { containers, searchValue, searchMode, loading } = useSelector(
+    (state) => state.mapReducer
+  );
+  useEffect(() => {
+    dispatch(onFetchContainerStart());
+    dispatch(onFetchWorkplanStart());
+    dispatch(onFetchVehicleStart());
+    dispatch(onFetchTruckWeight());
+  }, []);
+
   return (
     <div>
       <LayoutContainer>
-        {isCompareMode ? (
-          <>
-            <CompareMap />
-            <Report />
-          </>
-        ) : previewWorkplan && !selectedWorkplan ? (
-          <Preview />
-        ) : showWorkplanRoute ? (
-          <>
-            <WorkplanMapbox />
-          </>
-        ) : (
-          <Mapbox />
-        )}
+        <Mapbox />
       </LayoutContainer>
     </div>
   );
