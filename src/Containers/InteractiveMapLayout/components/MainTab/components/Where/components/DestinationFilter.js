@@ -114,7 +114,7 @@ function DestinationFilter({
   const [searchVechile, setSearchVechile] = useState("");
 
   const { destinations, zones, locations, favoriteList } = useSelector(
-    (state) => state.interactiveMapReducer
+    (state) => state.mapReducer
   );
 
   const { containerSiteOptions } = useSelector((state) => state.mapReducer);
