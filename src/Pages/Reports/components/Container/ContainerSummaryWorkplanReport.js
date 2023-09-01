@@ -289,15 +289,6 @@ function SummaryWorkplanReport({
       sortKey: 'WORK_PLAN_NAME'
     },
     {
-      id: 'LICENSE_PLATE',
-      numeric: false,
-      disablePadding: formLabelClasses,
-      sortable: true,
-      label: translate('VEHICLE'),
-      visible: true,
-      sortKey: 'LICENSE_PLATE'
-    },
-    {
       id: 'DRIVER_NAME',
       numeric: true,
       disablePadding: false,
@@ -306,6 +297,16 @@ function SummaryWorkplanReport({
       visible: true,
       sortKey: 'DRIVER_NAME'
     },
+    {
+      id: 'LICENSE_PLATE',
+      numeric: false,
+      disablePadding: formLabelClasses,
+      sortable: true,
+      label: translate('VEHICLE'),
+      visible: true,
+      sortKey: 'LICENSE_PLATE'
+    },
+   
 
   ]
   )
