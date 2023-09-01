@@ -84,8 +84,8 @@ function SummaryWorkplanReport({
 
 
     },
-   
-   
+
+
 
 
     {
@@ -123,6 +123,15 @@ function SummaryWorkplanReport({
 
     // },
     {
+      id: 'CODE_ID',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('CODE_ID'),
+      visible: true,
+      sortKey: 'CODE_ID'
+    },
+    {
       id: 'CONTAINER_NAME',
       numeric: true,
       disablePadding: false,
@@ -133,15 +142,7 @@ function SummaryWorkplanReport({
 
 
     },
-    {
-      id: 'SITE_ID',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('CODE_ID'),
-      visible: true,
-      sortKey: 'SITE_ID'
-    },
+
     {
       id: 'CONTAINER_ADDRESS',
       numeric: true,

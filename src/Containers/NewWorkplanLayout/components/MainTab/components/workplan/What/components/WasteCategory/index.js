@@ -57,31 +57,33 @@ const WasteCategory = ({ handleReset, setActiveTab }) => {
       )}
 
       {mode === "list" && !previewMode && (
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            position: "absolute",
-            bottom: "2.8rem",
-            left: "1rem",
-            width: "94%",
-          }}
-        >
-          <BackButton onClick={() => setActiveTab("when")} />
-          <ContainedButton
-            showIcon={false}
-            sx={{ marginLeft: "auto" }}
-            onClick={() => {
-              dispatch(
-                setWorkplanAllFilter({
-                  thresholdTab: 1,
-                })
-              );
+        <Box bgcolor={'#fff'}>
+
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              bottom: "5px",
+              left: "1rem",
+              width: "100%%",
             }}
           >
-            {translate("Select Collection Reason")}
-          </ContainedButton>
+            <BackButton onClick={() => setActiveTab("when")} />
+            <ContainedButton
+              showIcon={false}
+              sx={{ marginLeft: "auto" }}
+              onClick={() => {
+                dispatch(
+                  setWorkplanAllFilter({
+                    thresholdTab: 1,
+                  })
+                );
+              }}
+            >
+              {translate("Select Collection Reason")}
+            </ContainedButton>
+          </Box>
         </Box>
       )}
     </Box>

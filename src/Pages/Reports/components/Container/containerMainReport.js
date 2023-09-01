@@ -97,13 +97,13 @@ function MainReport({
 
     },
     {
-      id: 'SITE_ID',
+      id: 'CODE_ID',
       numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('CODE_ID'),
       visible: true,
-      sortKey: 'SITE_ID'
+      sortKey: 'CODE_ID'
 
 
     },
