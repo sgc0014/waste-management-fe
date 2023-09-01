@@ -132,17 +132,6 @@ function MainReport({
 
     },
     {
-      id: 'TOTAL_STATUS_PARTIAL',
-      numeric: true,
-      disablePadding: false,
-      sortable: true,
-      label: translate('TOTAL_STATUS_PARTIAL'),
-      visible: true,
-      sortKey: 'TOTAL_STATUS_PARTIAL'
-
-
-    },
-    {
       id: 'TOTAL_STATUS_FULL',
       numeric: true,
       disablePadding: false,
@@ -153,6 +142,18 @@ function MainReport({
 
 
     },
+    {
+      id: 'TOTAL_STATUS_PARTIAL',
+      numeric: true,
+      disablePadding: false,
+      sortable: true,
+      label: translate('TOTAL_STATUS_PARTIAL'),
+      visible: true,
+      sortKey: 'TOTAL_STATUS_PARTIAL'
+
+
+    },
+    
 
   ]
   )
