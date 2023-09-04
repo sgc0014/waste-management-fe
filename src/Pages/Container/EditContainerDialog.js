@@ -25,9 +25,9 @@ import { CheckIsItAccessible } from "../../Helper";
 import DeleteAllContainerModal from "./DeleteAllContainerModal";
 import { CurrencyInput } from "../../Components/Currency";
 import { Divider } from "@mui/material";
-import { allZoneByCustomer } from "./../../Redux/Action/zoneAction";
+import { allZoneByCustomer, getSingleZone } from "./../../Redux/Action/zoneAction";
 import { getLocationByCustomer } from "./../../Redux/Action/locationAction";
-import { getAllCitiesByCustomer } from "../../Redux/Action/cityAction.js";
+import { getAllCitiesByCustomer, getCityDetails } from "../../Redux/Action/cityAction.js";
 import { allRegionByCustomer } from "@/Redux/Action/regionAction";
 import { allSiteByCustomer } from "@/Redux/Action/siteAction";
 
@@ -87,7 +87,7 @@ export const EditContainerDialog = (props) => {
   );
   const { Vehicles } = useSelector((state) => state.fleetReducer);
   const { Zones, allZone } = useSelector((state) => state.zoneReducer);
-  const { Cities, allCity } = useSelector((state) => state.cityReducer);
+  const { Cities, allCity, selectedCityDetails } = useSelector((state) => state.cityReducer);
 
   const { allRegion, Region } = useSelector((state) => state.regionReducer);
   const { allSite, Sites } = useSelector((state) => state.siteReducer);
@@ -394,6 +394,25 @@ export const EditContainerDialog = (props) => {
       }
     }
   }, [VehicleCustomer]);
+
+  useEffect(() => {
+    if (cities && cities.length) {
+      const cityIds = cities.map((v) => v.id);
+      const zoneIds = zones.map((v) => v.id);
+
+      dispatch(getCityDetails(cityIds[0]));
+      !!zoneIds.length && dispatch(getSingleZone(zoneIds[0]));
+    }
+  }, [cities]);
+
+  useEffect(() => {
+    if (zones && zones.length) {
+      const cityIds = cities.map((v) => v.id);
+      const zoneIds = zones.map((v) => v.id);
+      !!cityIds.length && dispatch(getCityDetails(cityIds[0]));
+      dispatch(getSingleZone(zoneIds[0]));
+    }
+  }, [zones]);
 
   return (
     <>
@@ -808,7 +827,11 @@ export const EditContainerDialog = (props) => {
                       </Form.Label>
                       <CustomMultiSelect
                         singleSelect
-                        options={Zones}
+                        options={
+                          cities.length !== 0 ?
+                            selectedCityDetails?.linked_zones
+                            :
+                            Zones}
                         displayValue={"name"}
                         selectedValues={zones}
                         onSelect={(data) => handleAssignZones(data)}
@@ -824,7 +847,11 @@ export const EditContainerDialog = (props) => {
                       <Form.Label>{translate("Link Region")}</Form.Label>
                       <CustomMultiSelect
                         singleSelect
-                        options={customerGroups.length === 0 ? Region : allRegion?.results}
+                        options={
+                          cities.length !== 0 ?
+                            selectedCityDetails?.linked_regions
+                            :
+                            customerGroups.length === 0 ? Region : allRegion?.results}
                         displayValue={"name"}
                         selectedValues={region}
                         onSelect={(data) => handleAssignRegion(data)}
@@ -841,9 +868,12 @@ export const EditContainerDialog = (props) => {
                       <CustomMultiSelect
                         singleSelect
                         options={
-                          customerGroups.length === 0
-                            ? Sites
-                            : allSite?.results
+                          cities.length !== 0 ?
+                            selectedCityDetails?.linked_sites
+                            :
+                            customerGroups.length === 0
+                              ? Sites
+                              : allSite?.results
                         }
                         displayValue={'name'}
                         selectedValues={site}

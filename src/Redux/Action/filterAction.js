@@ -2026,6 +2026,8 @@ export const filterReport =
               );
             } catch (error) {
               console.log(error);
+              dispatch(filterReportFail());
+
             }
           }
 
@@ -2066,6 +2068,8 @@ export const filterReport =
               );
             } catch (error) {
               console.log(error);
+              dispatch(filterReportFail());
+
             }
           }
           if (type === 'All' || type === 'summaryCity') {
@@ -2107,6 +2111,8 @@ export const filterReport =
               );
             } catch (error) {
               console.log(error);
+              dispatch(filterReportFail());
+
             }
           }
           if (type === 'All' || type === 'summaryWorkplan') {
