@@ -44,8 +44,7 @@ export const AddAndEditUserModal = ({
   const { allSite } = useSelector((state) => state.siteReducer);
   const { allRegion } = useSelector((state) => state.regionReducer);
   const { allContracts } = useSelector((state) => state.contractReducer);
-  const { Cities } = useSelector((state) => state.cityReducer);
-  const { cityData, zones } = useSelector((state) => state.filterReducer);
+  const { Cities: cityData, zones } = useSelector((state) => state.cityReducer);
   const { allZone } = useSelector((state) => state.zoneReducer);
   const [linkType, setLinkType] = useState([]);
   const [linkCity, setLinkCity] = useState([]);
@@ -70,20 +69,15 @@ export const AddAndEditUserModal = ({
     }
   }, [allCustomerNamesList]);
 
-  useEffect(() => {
-    Role === 3 &&
-      Cities.length === 0 &&
-      dispatch(getAllCitiesWithLimitedData());
-  }, [Role]);
+
 
   useEffect(() => {
     dispatch(getRegionList());
     dispatch(fetchSiteDefault());
     dispatch(getAllCustomerNamesList());
-
+    dispatch(getAllCitiesWithLimitedData());
     dispatch(getZoneList(1, 99999999));
     setLinkCity([]);
-
     setLinkZone([]);
     setLinkSite([]);
     setLinkRegion([]);
