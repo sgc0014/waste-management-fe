@@ -76,7 +76,7 @@ function MainReport({
     },
     {
       id: 'REGION',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('REGION'),
@@ -87,7 +87,7 @@ function MainReport({
     },
     {
       id: 'SITE',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('SITE'),
@@ -111,7 +111,7 @@ function MainReport({
 
     {
       id: 'TOTAL_CONTAINERS',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('TOTAL_CONTAINERS'),
@@ -122,7 +122,7 @@ function MainReport({
     },
     {
       id: 'TOTAL_STATUS_EMPTY',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('TOTAL_STATUS_EMPTY'),
@@ -133,7 +133,7 @@ function MainReport({
     },
     {
       id: 'TOTAL_STATUS_FULL',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('TOTAL_STATUS_FULL'),
@@ -144,7 +144,7 @@ function MainReport({
     },
     {
       id: 'TOTAL_STATUS_PARTIAL',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('TOTAL_STATUS_PARTIAL'),
