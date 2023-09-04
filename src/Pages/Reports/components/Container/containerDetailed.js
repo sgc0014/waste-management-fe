@@ -45,7 +45,7 @@ function DetailedReport({
   const [headCells, setHeadCells] = React.useState([
     {
       id: 'CITY',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('CITY'),
@@ -55,7 +55,7 @@ function DetailedReport({
     },
     {
       id: 'ZONE',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('ZONE'),
@@ -64,7 +64,7 @@ function DetailedReport({
     },
     {
       id: 'REGION',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('REGION'),
@@ -75,7 +75,7 @@ function DetailedReport({
     },
     {
       id: 'SITE',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('SITE'),
@@ -86,7 +86,7 @@ function DetailedReport({
     },
     {
       id: 'CODE_ID',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('CODE_ID'),
@@ -109,7 +109,7 @@ function DetailedReport({
 
     {
       id: 'IMEI',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('CONTAINER_ID'),
@@ -120,7 +120,7 @@ function DetailedReport({
     },
     {
       id: 'SENSOR_ID',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('SENSOR_ID'),
@@ -132,7 +132,7 @@ function DetailedReport({
 
     {
       id: 'CONTAINER_ADDRESS',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('ADDRESS'),
@@ -143,7 +143,7 @@ function DetailedReport({
 
     // {
     //   id: 'CONTAINER_TYPE',
-    //   numeric: true,
+    //   numeric: false,
     //   disablePadding: false,
     //   sortable: true,
     //   label: translate('CONTAINER_TYPE'),
@@ -154,7 +154,7 @@ function DetailedReport({
     // },
     {
       id: 'SITE_ID',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('SITE_ID'),
@@ -164,7 +164,7 @@ function DetailedReport({
 
     {
       id: 'FIRST_TRANSMISSION_CREATED_AT',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('First daily Update'),
@@ -176,7 +176,7 @@ function DetailedReport({
 
     {
       id: 'FIRST_TRANSMISSION_ACTUAL_VOLUME',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('ACTUAL_VOLUME (%)'),
@@ -188,7 +188,7 @@ function DetailedReport({
 
     {
       id: 'FIRST_TRANSMISSION_ACTUAL_WEIGHT',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('ACTUAL_WEIGHT (KG)'),
@@ -200,7 +200,7 @@ function DetailedReport({
 
     {
       id: 'FIRST_TRANSMISSION_ACTUAL_HEIGHT',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('Actual Height'),
@@ -212,7 +212,7 @@ function DetailedReport({
 
     {
       id: 'TEMPERATURE',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('TEMPERATURE'),
@@ -223,7 +223,7 @@ function DetailedReport({
     },
     {
       id: 'CONTAINER_TYPE',
-      numeric: true,
+      numeric: false,
       disablePadding: false,
       sortable: true,
       label: translate('CONTAINER_TYPE'),
@@ -235,7 +235,7 @@ function DetailedReport({
 
     // {
     //   id: 'MAX_WASTE_WEIGHT',
-    //   numeric: true,
+    //   numeric: false,
     //   disablePadding: false,
     //   sortable: false,
     //   label: translate('Max Weight(KG)'),
@@ -246,7 +246,7 @@ function DetailedReport({
     // },
     // {
     //   id: 'FULL_ALARM',
-    //   numeric: true,
+    //   numeric: false,
     //   disablePadding: false,
     //   sortable: false,
     //   label: translate('FULL_ALARM'),
@@ -259,7 +259,7 @@ function DetailedReport({
 
     // {
     //   id: 'actions',
-    //   numeric: true,
+    //   numeric: false,
     //   sortable: false,
     //   disablePadding: false,
     //   label: 'Actions',
