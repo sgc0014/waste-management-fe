@@ -35,6 +35,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
   } = useSelector((state) => state.workplanReducer);
   const { allRegion } = useSelector((state) => state.regionReducer);
   const { allSite } = useSelector((state) => state.siteReducer);
+  const { allContainers } = useSelector((state) => state.containerReducer);
 
   const { containers, containerSiteOptions } = useSelector(
     (state) => state.filterReducer
@@ -298,9 +299,9 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
               ...newRule,
               container_regions: allRegion?.results
                 ? allRegion?.results.map((el) => ({
-                    name: el?.name,
-                    value: el?.id,
-                  }))
+                  name: el?.name,
+                  value: el?.id,
+                }))
                 : [],
             },
           })
@@ -324,9 +325,9 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
               ...newRule,
               container_sites: allSite?.results
                 ? allSite?.results.map((el) => ({
-                    name: el?.name,
-                    value: el?.id,
-                  }))
+                  name: el?.name,
+                  value: el?.id,
+                }))
                 : [],
             },
           })
@@ -399,6 +400,7 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
           setCurrentTab={setCurrentTab}
           handleSetTab={handleSetTab}
         >
+          {console.log('allContainers', allContainers)}
           <CollapseList
             selectedData={newRuleContainers}
             handleAddData={(label, data) => {
@@ -411,7 +413,14 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             handleReset={handleReset}
             title={"Containers"}
             handleSetTab={handleSetTab}
-            data={containerOptions}
+            data={
+              !!allContainers.length
+                ? allContainers.map((el) => ({
+                  name: el?.container_name,
+                  value: el?.id,
+                }))
+                : []
+            }
             handleAddParentData={() => {
               handleSetTab("containers");
             }}
@@ -454,9 +463,9 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             data={
               allRegion?.results
                 ? allRegion?.results.map((el) => ({
-                    name: el?.name,
-                    value: el?.id,
-                  }))
+                  name: el?.name,
+                  value: el?.id,
+                }))
                 : []
             }
             handleAddParentData={() => {
@@ -481,9 +490,9 @@ function Rule({ handleReset, mode, setMode, enableTab, setEnableTab }) {
             data={
               allSite?.results
                 ? allSite?.results.map((el) => ({
-                    name: el?.name,
-                    value: el?.id,
-                  }))
+                  name: el?.name,
+                  value: el?.id,
+                }))
                 : []
             }
             handleAddParentData={() => {
