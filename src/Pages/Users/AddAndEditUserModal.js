@@ -167,6 +167,19 @@ export const AddAndEditUserModal = ({
       toast.error("Please select role");
       requiredCheck = true;
     }
+    if (localStorage.getItem("is_admin") === "true") {
+
+      if (contract.length === 0) {
+        toast.error("Please select Contract");
+        requiredCheck = true;
+      }
+
+      if (Customer.length === 0) {
+        toast.error("Please select Customer");
+        requiredCheck = true;
+      }
+
+    }
     if (requiredCheck) {
       return false;
     }
@@ -234,6 +247,20 @@ export const AddAndEditUserModal = ({
       toast.error("Please select role");
       requiredCheck = true;
     }
+    if (localStorage.getItem("is_admin") === "true") {
+
+      if (contract.length === 0) {
+        toast.error("Please select Contract");
+        requiredCheck = true;
+      }
+
+      if (Customer.length === 0) {
+        toast.error("Please select customer");
+        requiredCheck = true;
+      }
+
+    }
+
     if (requiredCheck) {
       return false;
     }
