@@ -891,7 +891,7 @@ export default function MapBox() {
 
         if (data.length) {
 
-          if (city?.CITY !== 'unknown') {
+          if (city?.LABEL !== 'unknown') {
             data.slice(0, 1000).forEach((pos) => {
               bounds.extend(new window.google.maps.LatLng(pos.lat, pos.lng));
             });

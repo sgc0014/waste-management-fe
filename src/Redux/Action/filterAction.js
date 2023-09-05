@@ -175,7 +175,9 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
           page: 1,
           offset: 9999999,
           cid: authState?.AuthData?.user_id ?? undefined,
-          city_list: cityData?.CITY
+          city_list: queryParams?.group_by?.includes('city') ? cityData?.LABEL : undefined,
+          site: queryParams?.group_by?.includes('site') ? cityData?.LABEL : undefined,
+          region: queryParams?.group_by?.includes('region') ? cityData?.LABEL : undefined,
         }
       });
 
@@ -202,7 +204,9 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
           page: 1,
           offset: 9999999,
           cid: authState?.AuthData?.user_id ?? undefined,
-          city_list: cityData?.CITY
+          city_list: queryParams?.group_by?.includes('city') ? cityData?.LABEL : undefined,
+          site: queryParams?.group_by?.includes('site') ? cityData?.LABEL : undefined,
+          region: queryParams?.group_by?.includes('region') ? cityData?.LABEL : undefined,
         }
       });
 
@@ -231,7 +235,9 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
             page: 1,
             offset: 9999999,
             cid: authState?.AuthData?.user_id ?? undefined,
-            city_list: cityData?.CITY ? "'" + cityData?.CITY + "'" : 'all'
+            city_list: queryParams?.group_by?.includes('city') ? "'" + cityData?.LABEL + "'" : undefined,
+            site: queryParams?.group_by?.includes('site') ? "'" + cityData?.LABEL + "'" : undefined,
+            region: queryParams?.group_by?.includes('region') ? "'" + cityData?.LABEL + "'" : undefined,
           }
         }
       );
@@ -1170,7 +1176,7 @@ export const filterStart = () => async (dispatch, getState) => {
       const finalData = santizeMapData(mapResponse?.data);
 
       dispatch(
-        fetchMapCluster(finalData.filter((el) => el?.CITY !== 'unknown'))
+        fetchMapCluster(finalData.filter((el) => el?.LABEL !== 'unknown'))
       );
 
       // filterState?.destinations
@@ -1349,7 +1355,7 @@ export const filterStart = () => async (dispatch, getState) => {
       const finalData = santizeMapData(mapResponse?.data);
       console.log('finalData', finalData);
       dispatch(
-        fetchMapCluster(finalData.filter((el) => el?.CITY !== 'unknown'))
+        fetchMapCluster(finalData.filter((el) => el?.LABEL !== 'unknown'))
       );
 
       // filterState?.destinations
@@ -1955,43 +1961,43 @@ export const filterReport =
           }
 
           if (type === 'All' || type === 'summary') {
-            try{
+            try {
 
-            
-            summaryResponse = await axios.post(`api/input3/summary_report`, {
-              ...queryParams,
-              page: page ?? reportsData.page,
-              offset: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
-              columns_headers: [
-                'CITY',
-                'PLATE_ID',
-                'EVENT_START',
-                'SERIAL',
-                'TOTAL_LIFTS',
-                'TOTAL_BINS'
-              ]
-            });
-            summary = {
-              count: summaryResponse.data.count,
-              data: summaryResponse.data.data,
-              page: page ?? reportsData.page,
-              limit: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined
-            };
-            dispatch(
-              filterReportSuccess({
-                summary
-              })
-            );
+
+              summaryResponse = await axios.post(`api/input3/summary_report`, {
+                ...queryParams,
+                page: page ?? reportsData.page,
+                offset: offset ?? reportsData.limit,
+                order,
+                sort,
+                cid: authState?.AuthData?.user_id ?? undefined,
+                columns_headers: [
+                  'CITY',
+                  'PLATE_ID',
+                  'EVENT_START',
+                  'SERIAL',
+                  'TOTAL_LIFTS',
+                  'TOTAL_BINS'
+                ]
+              });
+              summary = {
+                count: summaryResponse.data.count,
+                data: summaryResponse.data.data,
+                page: page ?? reportsData.page,
+                limit: offset ?? reportsData.limit,
+                order,
+                sort,
+                cid: authState?.AuthData?.user_id ?? undefined
+              };
+              dispatch(
+                filterReportSuccess({
+                  summary
+                })
+              );
             }
             catch (error) {
               console.log('error==>', error);
-              
+
             }
           }
           if (type === 'All' || type === 'main') {
