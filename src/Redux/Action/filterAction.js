@@ -529,7 +529,9 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     defaultDateFrom,
     dashboardType,
     serials,
-    serialsList
+    serialsList,
+    selectedSite,
+    selectedRegion
   } = filterState;
 
   let queryParams = {
@@ -537,6 +539,8 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
     selectedZone: !!selectedZone.length ? selectedZone.join(':') : 'all',
     selectedCity: !!selectedCity.length ? selectedCity.join(':') : 'all',
     selectSerial: !!selectSerial.length ? selectSerial.join(':') : undefined,
+    selectedSite: !!selectedSite.length ? selectedSite.join(':') : undefined,
+    selectedRegion: !!selectedRegion.length ? selectedRegion.join(':') : undefined,
     selectedVechile: !!selectedVechile.length
       ? selectedVechile.join(':')
       : 'all',
@@ -639,10 +643,20 @@ export const filterQueryParams = (authState, filterState, noQuery = false) => {
       (f, s) => `${f.toUpperCase()}','${s.toUpperCase()}`
     )
     : undefined;
+
+  const finalSite = (!!selectedSite.length)
+    ? selectedSite.reduce((f, s) => `${f}','${s}`)
+    : undefined;
+  const finalRegion = (!!selectedRegion.length)
+    ? selectedRegion.reduce((f, s) => `${f}','${s}`)
+    : undefined;
+
   const params = {
     bin_type: !noQuery ? 'Waste_Bin_Lift' : undefined,
     // zone_list: finalZone ? "'" + finalZone + "'" : "all",
     city_list: finalCity ? "'" + finalCity + "'" : `'all'`,
+    site: finalSite ? "'" + finalSite + "'" : undefined,
+    region: finalRegion ? "'" + finalRegion + "'" : undefined,
     serial: finalSerial ? "'" + finalSerial + "'" : undefined,
     plate_id_list: finalVechile ? "'" + finalVechile + "'" : `'all'`,
     occurence_from: selectedDate?.dateFrom ?? '2022-01-01',
