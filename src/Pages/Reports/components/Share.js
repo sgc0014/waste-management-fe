@@ -276,6 +276,7 @@ export default function Share({
       order: dashboardType === 'container' ? order.toUpperCase() : order,
       sort,
       columns_headers: uniq(finalHeaders),
+      all_event: allEvents ? true : false,
       isHebrew: localStorage.getItem("language")
         ? localStorage.getItem("language") === "he"
           ? true
