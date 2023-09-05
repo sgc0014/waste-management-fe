@@ -488,7 +488,7 @@ export function EnhancedTableToolbar(props) {
           occurence_to: filterQueryParams?.occurence_to,
           file_format: type,
           page: (allEvents) ? 1 : page,
-
+          all_event: allEvents ? true : false,
           order: order,
           sort: orderBy,
           columns_headers: uniq(finalHeaders),
