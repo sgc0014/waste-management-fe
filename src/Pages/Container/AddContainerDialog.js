@@ -16,9 +16,9 @@ import { validateContainerDetails } from "../../helpers/Validation";
 import { CheckIsItAccessible } from "../../Helper";
 import { CurrencyInput } from "../../Components/Currency";
 import { Divider } from "@mui/material";
-import { allZoneByCustomer } from "./../../Redux/Action/zoneAction";
+import { allZoneByCustomer, getSingleZone } from "./../../Redux/Action/zoneAction";
 import { getLocationByCustomer } from "./../../Redux/Action/locationAction";
-import { getAllCitiesByCustomer } from "../../Redux/Action/cityAction.js";
+import { getAllCitiesByCustomer, getCityDetails } from "../../Redux/Action/cityAction.js";
 import { allRegionByCustomer } from "@/Redux/Action/regionAction";
 import { allSiteByCustomer } from "@/Redux/Action/siteAction";
 
@@ -71,7 +71,7 @@ export const AddContainerDialog = (props) => {
   const { allContainerType } = useSelector((state) => state.containerReducer);
   const { Vehicles } = useSelector((state) => state.fleetReducer);
   const { Zones, allZone } = useSelector((state) => state.zoneReducer);
-  const { Cities, allCity } = useSelector((state) => state.cityReducer);
+  const { Cities, allCity, selectedCityDetails } = useSelector((state) => state.cityReducer);
   const { Locations, allLocationByCustomer } = useSelector(
     (state) => state.locationReducer
   );
@@ -127,18 +127,18 @@ export const AddContainerDialog = (props) => {
   };
   const handleAssignCities = (selectedTypeList = []) => {
     setCities(selectedTypeList);
+    setZones([])
+    setRegion([])
+    setSite([])
+    setForm({ ...form, ["region"]: [], ["site"]: [], ["zone"]: [] });
 
-    const cityIds = selectedTypeList.map(
-      (selectedCityDetails) => selectedCityDetails.id
-    );
+
     setForm({ ...form, ["city"]: selectedTypeList });
   };
   const handleAssignZones = (selectedZoneList = []) => {
     setZones(selectedZoneList);
 
-    const ZoneIds = selectedZoneList.map(
-      (selectedZoneDetails) => selectedZoneDetails.id
-    );
+
     setForm({ ...form, ["zone"]: selectedZoneList });
   };
   const handleAssignLocations = (selectedLocationList = []) => {
@@ -160,18 +160,14 @@ export const AddContainerDialog = (props) => {
   const handleAssignRegion = (selectedZoneList = []) => {
     setRegion(selectedZoneList);
 
-    const ZoneIds = selectedZoneList.map(
-      (selectedZoneDetails) => selectedZoneDetails.id
-    );
+
     setForm({ ...form, ["region"]: selectedZoneList });
 
   };
   const handleAssignSite = (selectedZoneList = []) => {
     setSite(selectedZoneList);
 
-    const ZoneIds = selectedZoneList.map(
-      (selectedZoneDetails) => selectedZoneDetails.id
-    );
+
     setForm({ ...form, ["site"]: selectedZoneList });
 
   };
@@ -325,6 +321,25 @@ export const AddContainerDialog = (props) => {
       dispatch(allSiteByCustomer(customerIds));
     }
   }, [VehicleCustomer]);
+
+  useEffect(() => {
+    if (cities && cities.length) {
+      const cityIds = cities.map((v) => v.id);
+      const zoneIds = zones.map((v) => v.id);
+
+      dispatch(getCityDetails(cityIds[0]));
+      !!zoneIds.length && dispatch(getSingleZone(zoneIds[0]));
+    }
+  }, [cities]);
+
+  useEffect(() => {
+    if (zones && zones.length) {
+      const cityIds = cities.map((v) => v.id);
+      const zoneIds = zones.map((v) => v.id);
+      !!cityIds.length && dispatch(getCityDetails(cityIds[0]));
+      dispatch(getSingleZone(zoneIds[0]));
+    }
+  }, [zones]);
 
   return (
     <div
@@ -713,7 +728,11 @@ export const AddContainerDialog = (props) => {
                     <Form.Label>{translate("Zone")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={VehicleCustomer.length === 0 ? Zones : allZone}
+                      options={
+                        cities.length !== 0 ?
+                          selectedCityDetails?.linked_zones
+                          :
+                          VehicleCustomer.length === 0 ? Zones : allZone}
                       displayValue={"name"}
                       selectedValues={zones}
                       onSelect={(data) => handleAssignZones(data)}
@@ -729,7 +748,11 @@ export const AddContainerDialog = (props) => {
                     <Form.Label>{translate("Link Region")}</Form.Label>
                     <CustomMultiSelect
                       singleSelect
-                      options={customerGroups.length === 0 ? Region : allRegion?.results}
+                      options={
+                        cities.length !== 0 ?
+                          selectedCityDetails?.linked_regions
+                          :
+                          customerGroups.length === 0 ? Region : allRegion?.results}
                       displayValue={"name"}
                       selectedValues={region}
                       onSelect={(data) => handleAssignRegion(data)}
@@ -746,9 +769,12 @@ export const AddContainerDialog = (props) => {
                     <CustomMultiSelect
                       singleSelect
                       options={
-                        customerGroups.length === 0
-                          ? Sites
-                          : allSite?.results
+                        cities.length !== 0 ?
+                          selectedCityDetails?.linked_sites
+                          :
+                          customerGroups.length === 0
+                            ? Sites
+                            : allSite?.results
                       }
                       displayValue={'name'}
                       selectedValues={site}
@@ -777,7 +803,7 @@ export const AddContainerDialog = (props) => {
                     />
                   </div>
                 </div>
-           
+
 
                 {/* <div className="form-floating col-lg-12">
                   <textarea

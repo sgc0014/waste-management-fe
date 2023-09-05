@@ -112,13 +112,14 @@ function ContainerAverageCollectedChart({ name }) {
     },
 
   ];
+  console.log('vehicleAverageFullness', final)
   return (
     <BarChart
       title={translate("Average")}
       total="3489"
       filter="Last Week"
       chartConfig={chartSource.chart}
-      data={_.chain(final).orderBy("value", "desc").value()}
+      data={_.chain(final).orderBy("VALUE", "desc").value()}
       currentValue={translate(currentValue)}
       setCurrentValue={setCurrentValue}
       options={avgOptions}
@@ -265,7 +266,7 @@ function ContainerDriverCollectedChart({ name }) {
       total="3489"
       filter="Last Week"
       chartConfig={chartSource.chart}
-      data={_.chain(final).orderBy("value", "desc").value()}
+      data={_.chain(final).orderBy("VALUE", "desc").value()}
       currentValue={translate(currentValue)}
       setCurrentValue={setCurrentValue}
       options={avgOptions}
@@ -335,7 +336,7 @@ function ContainerVehicleCollectedChart({ name }) {
       total="3489"
       filter="Last Week"
       chartConfig={chartSource.chart}
-      data={_.chain(final).orderBy("value", "desc").value()}
+      data={_.chain(final).orderBy("VALUE", "desc").value()}
       currentValue={translate(currentValue)}
       setCurrentValue={setCurrentValue}
       options={avgOptions}
@@ -895,7 +896,11 @@ function Dashboard() {
       group_by?.name.toLowerCase().includes("region")
         ?
         "selectedRegion"
-        : "selectedZone";
+        :
+        group_by?.name.toLowerCase().includes("site")
+          ?
+          "selectedSite"
+          : "selectedZone";
 
 
   return (
@@ -1220,7 +1225,7 @@ function Dashboard() {
                     options={totalResponse?.map((el) => ({
                       name: el["LABEL"],
                     }))}
-                    name={'selectedCity'}
+                    name={name}
                     handleFilter={handleFilter}
                     filterTitle={translate("Select Vehicle")}
                     currentFilterStateData={selectedVechile}
