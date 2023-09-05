@@ -1758,111 +1758,133 @@ export const filterReport =
             limit: 10
           };
           if (type === 'All' || type === 'detailed') {
-            detailedResponse = await axios.post(`api/details_report`, {
-              ...queryParams,
-              page: page ?? reportsData.page,
-              offset: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
-              columns_headers: [
-                'LIFT_ID',
-                'CITY',
-                'ZONE',
-                'LICENSE_PLATE_ID',
-                'EVENT_START',
-                'EVENT_END',
-                'ADDRESS',
-                'GPS_LOCATION',
-                'TOTAL_BINS',
-                'BEGIN_URL',
-                'MIDDLE_URL',
-                'END_URL'
-              ]
-            });
-            detailed = {
-              count: detailedResponse.data.count,
-              data: detailedResponse.data.data,
-              page: page ?? reportsData.page,
-              limit: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined
-            };
-            dispatch(
-              filterReportSuccess({
-                detailed
-              })
-            );
-          }
+            try {
 
-          if (type === 'All' || type === 'summary') {
-            summaryResponse = await axios.post(`api/summary_report`, {
-              ...queryParams,
-              page: page ?? reportsData.page,
-              offset: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
-              columns_headers: [
-                'CITY',
-                'PLATE_ID',
-                'EVENT_START',
-                'TOTAL_LIFTS',
-                'TOTAL_BINS',
-                'POSITION_OPEN',
-                'POSITION_CLOSE',
-                'SIZE_240_360',
-                'SIZE_770_1100',
-                'COLOR_GREEN',
-                'COLOR_BLUE',
-                'COLOR_ORANGE',
-                'COLOR_UNKNOWN',
-                'CAPACITY_0',
-                'CAPACITY_50',
-                'CAPACITY_100'
-              ]
-            });
-            summary = {
-              count: summaryResponse.data.count,
-              data: summaryResponse.data.data,
-              page: page ?? reportsData.page,
-              limit: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined
-            };
-            dispatch(
-              filterReportSuccess({
-                summary
-              })
-            );
-          }
-          if (type === 'All' || type === 'main') {
-            mainResponse = await axios.get(`api/event_raw_list`, {
-              params: {
+              detailedResponse = await axios.post(`api/details_report`, {
                 ...queryParams,
                 page: page ?? reportsData.page,
                 offset: offset ?? reportsData.limit,
                 order,
                 sort,
+                cid: authState?.AuthData?.user_id ?? undefined,
+                columns_headers: [
+                  'LIFT_ID',
+                  'CITY',
+                  'ZONE',
+                  'LICENSE_PLATE_ID',
+                  'EVENT_START',
+                  'EVENT_END',
+                  'ADDRESS',
+                  'GPS_LOCATION',
+                  'TOTAL_BINS',
+                  'BEGIN_URL',
+                  'MIDDLE_URL',
+                  'END_URL'
+                ]
+              });
+              detailed = {
+                count: detailedResponse.data.count,
+                data: detailedResponse.data.data,
+                page: page ?? reportsData.page,
+                limit: offset ?? reportsData.limit,
+                order,
+                sort,
                 cid: authState?.AuthData?.user_id ?? undefined
-              }
-            });
-            main = {
-              count: mainResponse.data.count,
-              data: mainResponse.data.data,
-              page: page ?? reportsData.page,
-              limit: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined
-            };
-            dispatch(
-              filterReportSuccess({
-                main
-              })
-            );
+              };
+              dispatch(
+                filterReportSuccess({
+                  detailed
+                })
+              );
+            }
+            catch {
+              dispatch(filterReportFail());
+
+            }
+          }
+
+          if (type === 'All' || type === 'summary') {
+            try {
+
+              summaryResponse = await axios.post(`api/summary_report`, {
+                ...queryParams,
+                page: page ?? reportsData.page,
+                offset: offset ?? reportsData.limit,
+                order,
+                sort,
+                cid: authState?.AuthData?.user_id ?? undefined,
+                columns_headers: [
+                  'CITY',
+                  'PLATE_ID',
+                  'EVENT_START',
+                  'TOTAL_LIFTS',
+                  'TOTAL_BINS',
+                  'POSITION_OPEN',
+                  'POSITION_CLOSE',
+                  'SIZE_240_360',
+                  'SIZE_770_1100',
+                  'COLOR_GREEN',
+                  'COLOR_BLUE',
+                  'COLOR_ORANGE',
+                  'COLOR_UNKNOWN',
+                  'CAPACITY_0',
+                  'CAPACITY_50',
+                  'CAPACITY_100'
+                ]
+              });
+              summary = {
+                count: summaryResponse.data.count,
+                data: summaryResponse.data.data,
+                page: page ?? reportsData.page,
+                limit: offset ?? reportsData.limit,
+                order,
+                sort,
+                cid: authState?.AuthData?.user_id ?? undefined
+              };
+              dispatch(
+                filterReportSuccess({
+                  summary
+                })
+              );
+            } catch (error) {
+              console.log(error);
+              dispatch(filterReportFail());
+
+            }
+          }
+          if (type === 'All' || type === 'main') {
+            try {
+
+              mainResponse = await axios.get(`api/event_raw_list`, {
+                params: {
+                  ...queryParams,
+                  page: page ?? reportsData.page,
+                  offset: offset ?? reportsData.limit,
+                  order,
+                  sort,
+                  cid: authState?.AuthData?.user_id ?? undefined
+                }
+              });
+              main = {
+                count: mainResponse.data.count,
+                data: mainResponse.data.data,
+                page: page ?? reportsData.page,
+                limit: offset ?? reportsData.limit,
+                order,
+                sort,
+                cid: authState?.AuthData?.user_id ?? undefined
+              };
+              dispatch(
+                filterReportSuccess({
+                  main
+                })
+              );
+            }
+            catch (error) {
+              console.log(error);
+              dispatch(filterReportFail());
+
+            }
           }
         } else if (dashboardType === 'input3') {
           let detailedResponse = {},
@@ -1887,46 +1909,55 @@ export const filterReport =
             limit: 10
           };
           if (type === 'All' || type === 'detailed') {
-            detailedResponse = await axios.post(`api/input3/details_report`, {
-              ...queryParams,
-              page: page ?? reportsData.page,
-              offset: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined,
-              columns_headers: [
-                'LIFT_ID',
-                'CITY',
-                'ZONE',
-                'LICENSE_PLATE_ID',
-                'EVENT_START',
-                'EVENT_END',
-                'ADDRESS',
-                'GPS_LOCATION',
-                'TOTAL_BINS',
-                'SERIAL_URL',
-                'SERIAL'
-              ]
-            });
+            try {
 
-            detailed = {
-              count: detailedResponse.data.count,
-              data: detailedResponse.data.data,
-              page: page ?? reportsData.page,
-              limit: offset ?? reportsData.limit,
-              order,
-              sort,
-              cid: authState?.AuthData?.user_id ?? undefined
-            };
+              detailedResponse = await axios.post(`api/input3/details_report`, {
+                ...queryParams,
+                page: page ?? reportsData.page,
+                offset: offset ?? reportsData.limit,
+                order,
+                sort,
+                cid: authState?.AuthData?.user_id ?? undefined,
+                columns_headers: [
+                  'LIFT_ID',
+                  'CITY',
+                  'ZONE',
+                  'LICENSE_PLATE_ID',
+                  'EVENT_START',
+                  'EVENT_END',
+                  'ADDRESS',
+                  'GPS_LOCATION',
+                  'TOTAL_BINS',
+                  'SERIAL_URL',
+                  'SERIAL'
+                ]
+              });
 
-            dispatch(
-              filterReportSuccess({
-                detailed
-              })
-            );
+              detailed = {
+                count: detailedResponse.data.count,
+                data: detailedResponse.data.data,
+                page: page ?? reportsData.page,
+                limit: offset ?? reportsData.limit,
+                order,
+                sort,
+                cid: authState?.AuthData?.user_id ?? undefined
+              };
+
+              dispatch(
+                filterReportSuccess({
+                  detailed
+                })
+              );
+            } catch (error) {
+              console.log('error==>', error);
+            }
+
           }
 
           if (type === 'All' || type === 'summary') {
+            try{
+
+            
             summaryResponse = await axios.post(`api/input3/summary_report`, {
               ...queryParams,
               page: page ?? reportsData.page,
@@ -1957,6 +1988,11 @@ export const filterReport =
                 summary
               })
             );
+            }
+            catch (error) {
+              console.log('error==>', error);
+              
+            }
           }
           if (type === 'All' || type === 'main') {
             try {
