@@ -1403,7 +1403,6 @@ export const filterStart = () => async (dispatch, getState) => {
             ...containerQuery,
             cid: authState?.AuthData?.user_id ?? undefined,
             bin_type: undefined,
-            group_by: 'city'
           }
         }),
 
