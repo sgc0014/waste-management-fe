@@ -45,7 +45,7 @@ export const EditContainerDialog = (props) => {
     region: props?.singleContainer?.region ?? null,
     site: props?.singleContainer?.site ?? null,
     location: props?.singleContainer?.location ?? null,
-    // waste_fraction: props?.singleContainer?.waste_fraction ?? null,
+    waste_fraction: props?.singleContainer?.waste_fraction ? [props?.singleContainer?.waste_fraction?.id] : null,
     address: props?.singleContainer?.address ?? "",
     // collection_day: props?.singleContainer?.collection_day ?? [],
     latitude: props?.singleContainer?.latitude ?? "",
@@ -72,7 +72,7 @@ export const EditContainerDialog = (props) => {
   const [cities, setCities] = useState(form?.city ?? []);
   const [zones, setZones] = useState(form?.zone ?? []);
   const [locations, setLocations] = useState([form?.location]);
-  const [wasteFractions, setWasteFractions] = useState([form?.waste_fraction]);
+  const [wasteFractions, setWasteFractions] = useState(props?.singleContainer?.waste_fraction ? [props?.singleContainer?.waste_fraction] : []);
   const [operationalStatus, setOperationalStatus] = useState([
     form?.operational_status,
   ]);
@@ -143,12 +143,15 @@ export const EditContainerDialog = (props) => {
     });
   };
   const handleAssignWasteFractions = (selectedWasteFractionsList = []) => {
-    setWasteFractions(selectedWasteFractionsList);
+    setWasteFractions(selectedWasteFractionsList ?? []);
+    const OperationalStatusIds = selectedWasteFractionsList.map(
+      (selectedOperationalStatusDetails) => selectedOperationalStatusDetails?.id
+    );
+    console.log('selectedWasteFractionsList', selectedWasteFractionsList, OperationalStatusIds)
+
     setForm({
       ...form,
-      waste_fraction: selectedWasteFractionsList.length
-        ? selectedWasteFractionsList[0]
-        : null,
+      waste_fraction: OperationalStatusIds ?? []
     });
   };
   const handleAssignRegion = (selectedZoneList = []) => {
@@ -280,7 +283,7 @@ export const EditContainerDialog = (props) => {
       const customer = [];
       const vehicle = [];
       const formData = { ...form };
-      console.log("before>>>", formData);
+      console.log("before>>>", formData, form);
       console.log("cities>>>", cities, [cities[0]?.id]);
       formData["container_type"] = types[0];
       formData["city"] = cities && !!cities?.length ? [cities[0]?.id] : []
@@ -300,6 +303,8 @@ export const EditContainerDialog = (props) => {
       formData["vehicles"] = vehicle
       formData["container_type"] = form?.container_type?.id ?? null;
       formData["location"] = form?.location?.id ?? null;
+      formData["waste_fraction"] = formData?.waste_fraction && !!formData?.waste_fraction?.length ? formData?.waste_fraction[0] : null;
+
 
 
 
@@ -314,7 +319,9 @@ export const EditContainerDialog = (props) => {
       form["region"] = region && !!region?.length ? [region[0]?.id] : []
       form["site"] = site && !!site?.length ? [site[0]?.id] : []
       form["location"] = form?.location?.id ?? null;
-      // form["waste_fraction"] = form?.waste_fraction?.id ?? null;
+      form["site"] = site && !!site?.length ? [site[0]?.id] : []
+
+      form["waste_fraction"] = form?.waste_fraction ? form?.waste_fraction[0] : null;
       // form["operational_status"] = form?.operational_status?.id ?? null;
       // form["work_plan"] = form?.work_plan?.id ?? null;
       // form["collection_day"] = form?.collection_day;
@@ -483,7 +490,7 @@ export const EditContainerDialog = (props) => {
                     </div>
                   </div>
                   <div className="col-lg-6">
-                    <div className="mb-3">
+                    <div className="mb-3">{console.log('wasteFractions', wasteFractions)}
                       <Form.Label>
                         {translate("Waste_Fraction")}
                         <span className="require-star">*</span>
