@@ -895,6 +895,10 @@ function Dashboard() {
       group_by?.name.toLowerCase().includes("region")
         ?
         "selectedRegion"
+        :
+      group_by?.name.toLowerCase().includes("site")
+        ?
+        "selectedSite"
         : "selectedZone";
 
 
@@ -1220,7 +1224,7 @@ function Dashboard() {
                     options={totalResponse?.map((el) => ({
                       name: el["LABEL"],
                     }))}
-                    name={'selectedCity'}
+                    name={name}
                     handleFilter={handleFilter}
                     filterTitle={translate("Select Vehicle")}
                     currentFilterStateData={selectedVechile}
