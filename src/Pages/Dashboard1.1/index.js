@@ -112,13 +112,14 @@ function ContainerAverageCollectedChart({ name }) {
     },
 
   ];
+  console.log('vehicleAverageFullness', final)
   return (
     <BarChart
       title={translate("Average")}
       total="3489"
       filter="Last Week"
       chartConfig={chartSource.chart}
-      data={_.chain(final).orderBy("value", "desc").value()}
+      data={_.chain(final).orderBy("VALUE", "desc").value()}
       currentValue={translate(currentValue)}
       setCurrentValue={setCurrentValue}
       options={avgOptions}
@@ -265,7 +266,7 @@ function ContainerDriverCollectedChart({ name }) {
       total="3489"
       filter="Last Week"
       chartConfig={chartSource.chart}
-      data={_.chain(final).orderBy("value", "desc").value()}
+      data={_.chain(final).orderBy("VALUE", "desc").value()}
       currentValue={translate(currentValue)}
       setCurrentValue={setCurrentValue}
       options={avgOptions}
@@ -335,7 +336,7 @@ function ContainerVehicleCollectedChart({ name }) {
       total="3489"
       filter="Last Week"
       chartConfig={chartSource.chart}
-      data={_.chain(final).orderBy("value", "desc").value()}
+      data={_.chain(final).orderBy("VALUE", "desc").value()}
       currentValue={translate(currentValue)}
       setCurrentValue={setCurrentValue}
       options={avgOptions}
@@ -896,10 +897,10 @@ function Dashboard() {
         ?
         "selectedRegion"
         :
-      group_by?.name.toLowerCase().includes("site")
-        ?
-        "selectedSite"
-        : "selectedZone";
+        group_by?.name.toLowerCase().includes("site")
+          ?
+          "selectedSite"
+          : "selectedZone";
 
 
   return (

@@ -581,6 +581,8 @@ const filterReducer = (state = initialState, action) => {
         ...state,
         selectedMeasures: initialState.selectedMeasures,
         selectedCity: initialState.selectedCity,
+        selectedSite: initialState.selectedSite,
+        selectedRegion: initialState.selectedRegion,
         selectSerial: initialState.selectSerial,
         selectedZone: initialState.selectedZone,
         selectedVechile: initialState.selectedVechile,
