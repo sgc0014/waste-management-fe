@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { styled } from "@mui/material/styles";
 import Box from "@mui/material/Box";
 import Card from "@mui/material/Card";
@@ -96,28 +96,55 @@ export default function CardOverview({
 }) {
   const theme = useTheme();
   const dispatch = useDispatch();
-  const { group_by, dashboardType } = useSelector(
-    (state) => state.filterReducer
-  );
+  const { group_by, dashboardType,
+    selectedCity: storeSelectedCity,
+    selectedZone: storeSelectedZone,
+    selectedSite: storeSelectedSite,
+    selectContainerTypeOptions,
+    selectedVechile: storeSelectedVechile,
+    selectedDriverClass } = useSelector(
+      (state) => state.filterReducer
+    );
 
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [personName, setPersonName] = React.useState([]);
   const [selectedCity, setSelectedCity] = React.useState([]);
   const [selectedZone, setSelectedZone] = React.useState([]);
   const [selectedVechile, setSelectedVechile] = React.useState([]);
+  const [selectedDriver, setSelectedDriver] = React.useState([]);
   const [selectedSite, setSelectedSite] = React.useState([]);
   const [selectedType, setSelectedType] = React.useState([]);
+
+  useEffect(() => {
+    setSelectedCity(storeSelectedCity ?? [])
+  }, [storeSelectedCity])
+
+  useEffect(() => {
+    setSelectedZone(storeSelectedZone ?? [])
+  }, [storeSelectedZone])
+
+  useEffect(() => {
+    setSelectedZone(storeSelectedSite ?? [])
+  }, [storeSelectedSite])
+
+  useEffect(() => {
+    setSelectedVechile(storeSelectedVechile ?? [])
+  }, [storeSelectedVechile])
+
+  useEffect(() => {
+    setSelectedType(selectContainerTypeOptions)
+  }, [selectContainerTypeOptions])
+
+  useEffect(() => {
+    setSelectedDriver(selectedDriverClass)
+  }, [selectedDriverClass])
 
   const handleChange = (event) => {
     console.log("cardEvent", event);
     const {
       target: { value },
     } = event;
-    handleFilter(value, name);
-    setPersonName(
-      // On autofill we get a stringified value.
-      typeof value === "string" ? value.split(",") : value
-    );
+
 
     if (event.target.name === "selectCity") {
       setSelectedCity(typeof value === "string" ? value.split(",") : value);
@@ -133,6 +160,18 @@ export default function CardOverview({
     }
     if (event.target.name === "selectVechile") {
       setSelectedVechile(typeof value === "string" ? value.split(",") : value);
+    }
+
+    if (event.target.name === "selectDriver") {
+      setSelectedDriver(typeof value === "string" ? value.split(",") : value);
+    }
+
+    if (filterType === null) {
+      handleFilter(value, name);
+      setPersonName(
+        // On autofill we get a stringified value.
+        typeof value === "string" ? value.split(",") : value
+      );
     }
   };
   console.log(
@@ -173,6 +212,7 @@ export default function CardOverview({
         selectedSite,
         selectContainerTypeOptions: selectedType,
         selectedVechile,
+        selectedDriverClass: selectedDriver
       })
     );
 
@@ -227,16 +267,13 @@ export default function CardOverview({
     containerSiteOptions,
     containerTypeOptions,
     vechiles,
+    driverOptions,
   } = useSelector((state) => state.filterReducer);
 
-  console.log(
-    "cardStore",
-    destinations,
-    zones,
-    containerSiteOptions,
-    containerTypeOptions,
-    vechiles
-  );
+  const { allSite } = useSelector((state) => state.siteReducer);
+  const { allRegion } = useSelector((state) => state.regionReducer);
+
+
 
   return (
     <Card
@@ -275,7 +312,7 @@ export default function CardOverview({
           variant="plain"
           color="neutral"
           size="sm"
-          sx={{ position: "absolute", top: "5px", right: "5px" }}
+          sx={{ position: "absolute", top: "5px", right: "5px", visibility: (filterType === 'planned' || filterType === 'totalContainer' || filterType === 'notCollected') ? 'hidden' : 'visible' }}
           onClick={handleClick}
         >
           <FilterAltIcon />
@@ -420,8 +457,77 @@ export default function CardOverview({
                   <MenuItem disabled value="">
                     <em>{translate("Placeholder")}</em>
                   </MenuItem>
-                  {containerSiteOptions &&
-                    containerSiteOptions?.map((item) => (
+                  {allSite && allSite.results &&
+                    allSite.results?.map(el => el?.name).map((item) => (
+                      <MenuItem
+                        key={item}
+                        value={item}
+                        style={getStyles(item, personName, theme)}
+                      >
+                        {item}
+                      </MenuItem>
+                    ))}
+                </Select>
+              </FormControl>
+              <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+                <FormLabel>{translate("Driver Filter")}</FormLabel>
+
+                <Select
+                  multiple
+                  displayEmpty
+                  name="selectDriver"
+                  value={selectedDriver ? driverOptions.filter(el => selectedDriver?.includes(el?.id)) : []}
+                  onChange={handleChange}
+                  input={<OutlinedInput />}
+                  renderValue={(selected) => {
+                    if (selected.length === 0) {
+                      return <em>{translate("Placeholder")}</em>;
+                    }
+
+                    return selected.map(el => el?.name).join(", ");
+                  }}
+                  MenuProps={MenuProps}
+                  inputProps={{ "aria-label": "Without label" }}
+                >
+                  <MenuItem disabled value="">
+                    <em>{translate("Placeholder")}</em>
+                  </MenuItem>
+                  {driverOptions && !!driverOptions.length &&
+                    driverOptions.map((item) => (
+                      <MenuItem
+                        key={item?.name}
+                        value={item?.id}
+                        style={getStyles(item?.name, personName, theme)}
+                      >
+                        {translate(item?.name)}
+                      </MenuItem>
+                    ))}
+                </Select>
+              </FormControl>
+              <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+                <FormLabel>{translate("Vehicle Filter")}</FormLabel>
+                <Select
+                  multiple
+                  displayEmpty
+                  name="selectVechile"
+                  value={selectedVechile}
+                  onChange={handleChange}
+                  input={<OutlinedInput />}
+                  renderValue={(selected) => {
+                    if (selected.length === 0) {
+                      return <em>{translate("Placeholder")}</em>;
+                    }
+
+                    return selected.join(", ");
+                  }}
+                  MenuProps={MenuProps}
+                  inputProps={{ "aria-label": "Without label" }}
+                >
+                  <MenuItem disabled value="">
+                    <em>{translate("Placeholder")}</em>
+                  </MenuItem>
+                  {vechiles &&
+                    vechiles?.map((item) => (
                       <MenuItem
                         key={item}
                         value={item}
@@ -466,40 +572,7 @@ export default function CardOverview({
                     ))}
                 </Select>
               </FormControl>
-              <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
-                <FormLabel>{translate("Vehicle Filter")}</FormLabel>
-                <Select
-                  multiple
-                  displayEmpty
-                  name="selectVechile"
-                  value={selectedVechile}
-                  onChange={handleChange}
-                  input={<OutlinedInput />}
-                  renderValue={(selected) => {
-                    if (selected.length === 0) {
-                      return <em>{translate("Placeholder")}</em>;
-                    }
 
-                    return selected.join(", ");
-                  }}
-                  MenuProps={MenuProps}
-                  inputProps={{ "aria-label": "Without label" }}
-                >
-                  <MenuItem disabled value="">
-                    <em>{translate("Placeholder")}</em>
-                  </MenuItem>
-                  {vechiles &&
-                    vechiles?.map((item) => (
-                      <MenuItem
-                        key={item}
-                        value={item}
-                        style={getStyles(item, personName, theme)}
-                      >
-                        {item}
-                      </MenuItem>
-                    ))}
-                </Select>
-              </FormControl>
             </Box>
           ) : filterType === "unplanned" ? (
             <Box
@@ -509,10 +582,12 @@ export default function CardOverview({
             >
               <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
                 <FormLabel>{translate("Driver Filter")}</FormLabel>
+
                 <Select
                   multiple
                   displayEmpty
-                  value={personName}
+                  name="selectDriver"
+                  value={selectedDriver ? driverOptions.filter(el => selectedDriver?.includes(el?.id)) : []}
                   onChange={handleChange}
                   input={<OutlinedInput />}
                   renderValue={(selected) => {
@@ -520,7 +595,7 @@ export default function CardOverview({
                       return <em>{translate("Placeholder")}</em>;
                     }
 
-                    return selected.join(", ");
+                    return selected.map(el => el?.name).join(", ");
                   }}
                   MenuProps={MenuProps}
                   inputProps={{ "aria-label": "Without label" }}
@@ -528,11 +603,11 @@ export default function CardOverview({
                   <MenuItem disabled value="">
                     <em>{translate("Placeholder")}</em>
                   </MenuItem>
-                  {options &&
-                    options.map((item) => (
+                  {driverOptions && !!driverOptions.length &&
+                    driverOptions.map((item) => (
                       <MenuItem
                         key={item?.name}
-                        value={item?.name}
+                        value={item?.id}
                         style={getStyles(item?.name, personName, theme)}
                       >
                         {translate(item?.name)}

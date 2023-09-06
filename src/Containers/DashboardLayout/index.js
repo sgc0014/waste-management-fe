@@ -9,7 +9,7 @@ import {
   Toolbar,
 } from "@mui/material";
 import { styled } from "@mui/system";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { SideBar } from "../../Components";
 import MainTab from "./components/MainTab";
 
@@ -27,6 +27,8 @@ import {
 } from "../../Redux/Action/filterAction";
 import { useLocation } from "react-router-dom";
 import { translate } from "../../helpers/common";
+import { getSiteList } from "@/Redux/Action/siteAction";
+import { getRegionList } from "@/Redux/Action/regionAction";
 
 const drawerWidth = 100;
 
@@ -187,6 +189,14 @@ const LayoutContainer = ({ children }) => {
     }
     handleClickAway();
   };
+
+
+  useEffect(() => {
+    dispatch(getSiteList());
+    dispatch(getRegionList());
+    // dispatch(getAllCities());
+    // dispatch(getAllZones());
+  }, []);
 
   return (
     <Box>

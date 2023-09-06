@@ -65,6 +65,7 @@ export default function CardOverview({
   dateFilter = false,
   filterByType = false,
   name,
+  filterType = null
 }) {
   const theme = useTheme();
 
@@ -175,7 +176,7 @@ export default function CardOverview({
                 8,
             left: localStorage.getItem('language') === 'he' ? 8 :
               undefined,
-
+            visibility: (filterType === 'averageContainer' || filterType === 'driverPerformance' || filterType === 'truckPerformance') ? 'hidden' : 'visible'
 
           }}
           onClick={handleClick}

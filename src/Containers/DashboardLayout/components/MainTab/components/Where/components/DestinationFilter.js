@@ -47,6 +47,8 @@ import { AccessTime } from "@mui/icons-material";
 import { toast } from "react-toastify";
 import { getSiteList } from "@/Redux/Action/siteAction";
 import { getRegionList } from "@/Redux/Action/regionAction";
+import { getAllCities } from "@/Redux/Action/cityAction";
+import { getAllZones } from "@/Redux/Action/zoneAction";
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -120,15 +122,13 @@ function DestinationFilter({
   const [searchVechile, setSearchVechile] = useState("");
   const [searchSite, setSearchSite] = useState("");
   const [searchRegion, setSearchRegion] = useState("");
-console.log('dddshk', stateDashboardType)
+
   const { destinations, zones, locations, dashboardType, favoriteList } =
     useSelector((state) => state.filterReducer);
-  console.log("dddshk", dashboardType);
 
   const { allSite } = useSelector((state) => state.siteReducer);
   const { allRegion } = useSelector((state) => state.regionReducer);
   const handleSelectAll = (name, value) => {
-    console.log("hello", name, value);
 
     if (name.toLowerCase()?.includes("city")) {
       setSelectedCity(
@@ -172,10 +172,6 @@ console.log('dddshk', stateDashboardType)
   }, [favoriteList]);
   const dispatch = useDispatch();
 
-  useEffect(() => {
-    dispatch(getSiteList());
-    dispatch(getRegionList());
-  }, []);
 
   return (
     <Grid container spacing={1} sx={{ flexWrap: "noWrap" }}>
