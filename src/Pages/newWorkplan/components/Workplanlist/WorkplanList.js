@@ -287,15 +287,15 @@ function WorkplanList({ handleChange }) {
           driversData: workplan?.drivers,
           selectedDriver: workplan?.assigned_drivers
             ? workplan?.assigned_drivers?.map((el) => ({
-                value: el?.id,
-                name: `${el?.first_name} ${el?.last_name}`,
-              }))
+              value: el?.id,
+              name: `${el?.first_name} ${el?.last_name}`,
+            }))
             : [],
           selectedVechile: workplan?.assigned_vehicles
             ? workplan?.assigned_vehicles?.map((el) => ({
-                value: el?.id,
-                name: el?.vehicle_name,
-              }))
+              value: el?.id,
+              name: el?.vehicle_name,
+            }))
             : [],
         })
       );
@@ -457,7 +457,7 @@ function WorkplanList({ handleChange }) {
                             <span style={{ color: "#7E8299" }}>
                               {workplan?.user?.first_name
                                 ? `${workplan?.user?.first_name} ${workplan?.user?.last_name}` ??
-                                  "-"
+                                "-"
                                 : ""}
                             </span>
                           </Typography>
@@ -474,18 +474,18 @@ function WorkplanList({ handleChange }) {
                             {" "}
                             {workplan?.cities
                               ? workplan?.cities
-                                  .map((el) => el?.name)
-                                  .join(", ")
+                                .map((el) => el?.name)
+                                .join(", ")
                               : "-"}
                           </StyledTypo2>
                         </TableCell>
                       ) : head?.id === "last_executed" ? (
                         <TableCell>
                           <StyledTypo2>
-                            {workplan?.last_schedule_date
-                              ? moment(workplan?.last_schedule_date).format(
-                                  "D MMM YYYY"
-                                )
+                            {workplan?.last_executed
+                              ? moment(workplan?.last_executed).format(
+                                "D MMM YYYY"
+                              )
                               : "-"}
                           </StyledTypo2>
                         </TableCell>
