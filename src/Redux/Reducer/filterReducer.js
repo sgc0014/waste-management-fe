@@ -80,7 +80,7 @@ const initialState = {
   ],
   input3FilterBy: [
     { name: ('City'), value: 'city' },
-    { name: ('Vehicle'), value: 'plate' },
+    { name: ('Vehicle'), value: 'plate_id' },
     { name: ('Region'), value: 'region' },
     { name: ('Site'), value: 'site' },
 
