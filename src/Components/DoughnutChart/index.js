@@ -26,6 +26,7 @@ import {
   filterStart,
   onClickChart,
   onClickChart1,
+  resetFilterAndFilter,
   setAllFilter,
 } from "../../Redux/Action/filterAction";
 import { translate } from "../../helpers/common";
@@ -194,14 +195,38 @@ export default function CardOverview({
   const id = open ? "simple-popover" : undefined;
 
   const handleResetFilter = () => {
-    setPersonName([]);
-    handleFilter([], name);
-    dispatch(filterStart());
-    handleClose();
+    if (filterType === "collected") {
+      setSelectedCity([])
+      setSelectedZone([])
+      setSelectedVechile([])
+      setSelectedDriver([])
+      setSelectedSite([])
+      setSelectedType([])
+      handleClose();
 
-    if (handleReset) {
-      handleReset();
+      dispatch(resetFilterAndFilter())
+    } else if (filterType === "unplanned") {
+      setSelectedCity([])
+      setSelectedZone([])
+      setSelectedVechile([])
+      setSelectedDriver([])
+      setSelectedSite([])
+      setSelectedType([])
+      handleClose();
+
+      dispatch(resetFilterAndFilter())
+
+    } else {
+      setPersonName([]);
+      handleFilter([], name);
+      dispatch(filterStart());
+      handleClose();
+
+      if (handleReset) {
+        handleReset();
+      }
     }
+
   };
   const handleSave = () => {
     handleClose();
