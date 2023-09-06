@@ -171,7 +171,7 @@ const LayoutContainer = ({ children }) => {
         isDynamicDate: stateIsDynamicDate,
         group_by: stateGroupBy,
         dashboardType: stateDashboardType,
-        selectedContainer: stateSelectedContainer,
+        selectedContainers: stateSelectedContainer,
         selectedContainerMeasures: stateSelectedContainerMeasures,
         selectPickup: stateSelectedPickup,
         selectedContainerGroup: stateContainerGroup,

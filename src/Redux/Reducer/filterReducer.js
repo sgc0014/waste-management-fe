@@ -613,7 +613,10 @@ const filterReducer = (state = initialState, action) => {
         selectedContainerCapacityOptions: initialState.selectedContainerCapacityOptions,
         selectBinWeightOptions: initialState.selectBinWeightOptions,
         selectContainerWeightOptions: initialState.selectContainerWeightOptions,
-
+        selectedType: initialState.selectedType,
+        selectedDriverClass: initialState.selectedDriverClass,
+        selectedContainerFullnessOptions: initialState.selectedContainerFullnessOptions,
+        selectPickup: initialState.selectPickup,
       }
     case REMOVE_FILTER_DATA:
       return {

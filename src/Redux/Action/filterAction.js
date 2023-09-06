@@ -792,6 +792,7 @@ export const containerFilterQueryParams = (
     selectedRegion: !!selectedRegion.length ? selectedRegion.join(':') : undefined,
     selectedSite: !!selectedSite.length ? selectedSite.join(':') : undefined,
     selectedDriverClass: !!selectedDriverClass.length ? selectedDriverClass.join(':') : undefined,
+    selectedContainers: !!selectedContainers.length ? selectedContainers.join(':') : undefined,
     selectedVechile: !!selectedVechile.length
       ? selectedVechile.join(':')
       : undefined,
