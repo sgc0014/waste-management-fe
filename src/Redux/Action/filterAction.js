@@ -919,7 +919,7 @@ export const containerFilterQueryParams = (
       !!allContainerIdFromContainerGroup.length
       ? allContainerIdFromContainerGroup.reduce((f, s) => `${f}','${s}`)
       : !!selectedContainers.length
-        ? getSensorId(selectedContainers).reduce((f, s) => `${f}','${s}`)
+        ? (selectedContainers).reduce((f, s) => `${f}','${s}`)
         : undefined;
 
   const finalVolume = !!selectContainerWeightOptions.length

@@ -1236,7 +1236,7 @@ function Dashboard() {
                     currentFilterStateData={selectedVechile}
                     average={totalSource?.average}
                     current={totalSource?.current}
-                  filterType={'totalContainer'}
+                    filterType={'totalContainer'}
 
                   />
 
