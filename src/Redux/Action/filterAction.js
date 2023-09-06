@@ -888,7 +888,7 @@ export const containerFilterQueryParams = (
     return containersData
       .filter((el) => array.includes(el?.container_id))
       .map((data) => {
-        return data?.sensor_id;
+        return data?.container_id;
       });
   };
 
@@ -900,7 +900,7 @@ export const containerFilterQueryParams = (
     selectedGroup.map((el) => {
       allContainerIdFromContainerGroup = [
         ...allContainerIdFromContainerGroup,
-        ...el?.containers.map((el) => el?.sensor_id)
+        ...el?.containers.map((el) => el?.container_id)
       ];
       return el;
     });
@@ -919,7 +919,7 @@ export const containerFilterQueryParams = (
       !!allContainerIdFromContainerGroup.length
       ? allContainerIdFromContainerGroup.reduce((f, s) => `${f}','${s}`)
       : !!selectedContainers.length
-        ? getSensorId(selectedContainers).reduce((f, s) => `${f}','${s}`)
+        ? (selectedContainers).reduce((f, s) => `${f}','${s}`)
         : undefined;
 
   const finalVolume = !!selectContainerWeightOptions.length
