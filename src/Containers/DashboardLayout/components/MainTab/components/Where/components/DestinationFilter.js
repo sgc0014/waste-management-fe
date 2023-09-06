@@ -245,7 +245,7 @@ function DestinationFilter({
               setSearchZone={setSearchZone}
             />
           </Box>
-          {stateDashboardType === "container" && (
+          {(
             <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
               <RegionSection
                 selectedVechile={stateSelectedRegion}
@@ -257,55 +257,51 @@ function DestinationFilter({
               />
             </Box>
           )}
+          <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
+            <SiteSection
+              selectedVechile={stateSelectedSite}
+              vechiles={allSite?.results?.map((el) => el?.name)}
+              searchVechile={searchSite}
+              setSelectedVechile={setSelectedSite}
+              handleSelectAll={handleSelectAll}
+              setSearchVechile={setSearchSite}
+            />
 
-          {stateDashboardType === "container" ? (
-            <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
-              <SiteSection
-                selectedVechile={stateSelectedSite}
-                vechiles={allSite?.results?.map((el) => el?.name)}
-                searchVechile={searchSite}
-                setSelectedVechile={setSelectedSite}
-                handleSelectAll={handleSelectAll}
-                setSearchVechile={setSearchSite}
-              />
-
-              <Box pt={"26px"} textAlign={"end"}>
-                <Button
-                  onClick={() => {
-                    setFavoriteMode(!favoriteMode);
-                  }}
-                  endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
-                >
-                  <Typography5 sx={{ color: "#717171" }}>
-                    {translate("Favorite_list")}
-                  </Typography5>
-                </Button>
-              </Box>
+            <Box pt={"26px"} textAlign={"end"}>
+              <Button
+                onClick={() => {
+                  setFavoriteMode(!favoriteMode);
+                }}
+                endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
+              >
+                <Typography5 sx={{ color: "#717171" }}>
+                  {translate("Favorite_list")}
+                </Typography5>
+              </Button>
             </Box>
-          ) : (
-            <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
-              <VehicleSection
-                selectedVechile={selectedLocation}
-                vechiles={locations}
-                searchVechile={searchVechile}
-                setSelectedVechile={setSelectedLocation}
-                handleSelectAll={handleSelectAll}
-                setSearchVechile={setSearchVechile}
-              />
-              <Box pt={"26px"} textAlign={"end"}>
-                <Button
-                  onClick={() => {
-                    setFavoriteMode(!favoriteMode);
-                  }}
-                  endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
-                >
-                  <Typography5 sx={{ color: "#717171" }}>
-                    {translate("Favorite_list")}
-                  </Typography5>
-                </Button>
-              </Box>
+          </Box>
+          <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
+            <VehicleSection
+              selectedVechile={selectedLocation}
+              vechiles={locations}
+              searchVechile={searchVechile}
+              setSelectedVechile={setSelectedLocation}
+              handleSelectAll={handleSelectAll}
+              setSearchVechile={setSearchVechile}
+            />
+            <Box pt={"26px"} textAlign={"end"}>
+              <Button
+                onClick={() => {
+                  setFavoriteMode(!favoriteMode);
+                }}
+                endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
+              >
+                <Typography5 sx={{ color: "#717171" }}>
+                  {translate("Favorite_list")}
+                </Typography5>
+              </Button>
             </Box>
-          )}
+          </Box>
         </Fragment>
       ) : (
         <Fragment>
@@ -336,7 +332,7 @@ function DestinationFilter({
               setSearchZone={setSearchZone}
             />
           </Box>
-          {stateDashboardType === "container" && (
+          {(
             <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
               <RegionSection
                 selectedVechile={stateSelectedRegion}
@@ -349,54 +345,51 @@ function DestinationFilter({
             </Box>
           )}
 
-          {stateDashboardType === "container" ? (
-            <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
-              <SiteSection
-                selectedVechile={stateSelectedSite}
-                vechiles={allSite?.results?.map((el) => el?.name)}
-                searchVechile={searchSite}
-                setSelectedVechile={setSelectedSite}
-                handleSelectAll={handleSelectAll}
-                setSearchVechile={setSearchSite}
-              />
+          <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
+            <SiteSection
+              selectedVechile={stateSelectedSite}
+              vechiles={allSite?.results?.map((el) => el?.name)}
+              searchVechile={searchSite}
+              setSelectedVechile={setSelectedSite}
+              handleSelectAll={handleSelectAll}
+              setSearchVechile={setSearchSite}
+            />
 
-              <Box pt={"26px"} textAlign={"end"}>
-                <Button
-                  onClick={() => {
-                    setFavoriteMode(!favoriteMode);
-                  }}
-                  endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
-                >
-                  <Typography5 sx={{ color: "#717171" }}>
-                    {translate("Favorite_list")}
-                  </Typography5>
-                </Button>
-              </Box>
+           {stateDashboardType !== "truck" && <Box pt={"26px"} textAlign={"end"}>
+              <Button
+                onClick={() => {
+                  setFavoriteMode(!favoriteMode);
+                }}
+                endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
+              >
+                <Typography5 sx={{ color: "#717171" }}>
+                  {translate("Favorite_list")}
+                </Typography5>
+              </Button>
+            </Box>}
+          </Box>
+          {stateDashboardType === "truck" && <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
+            <VehicleSection
+              selectedVechile={selectedLocation}
+              vechiles={locations}
+              searchVechile={searchVechile}
+              setSelectedVechile={setSelectedLocation}
+              handleSelectAll={handleSelectAll}
+              setSearchVechile={setSearchVechile}
+            />
+            <Box pt={"26px"} textAlign={"end"}>
+              <Button
+                onClick={() => {
+                  setFavoriteMode(!favoriteMode);
+                }}
+                endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
+              >
+                <Typography5 sx={{ color: "#717171" }}>
+                  {translate("Favorite_list")}
+                </Typography5>
+              </Button>
             </Box>
-          ) : (
-            <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
-              <VehicleSection
-                selectedVechile={selectedLocation}
-                vechiles={locations}
-                searchVechile={searchVechile}
-                setSelectedVechile={setSelectedLocation}
-                handleSelectAll={handleSelectAll}
-                setSearchVechile={setSearchVechile}
-              />
-              <Box pt={"26px"} textAlign={"end"}>
-                <Button
-                  onClick={() => {
-                    setFavoriteMode(!favoriteMode);
-                  }}
-                  endIcon={<ArrowForwardIosIcon sx={{ fill: "#000" }} />}
-                >
-                  <Typography5 sx={{ color: "#717171" }}>
-                    {translate("Favorite_list")}
-                  </Typography5>
-                </Button>
-              </Box>
-            </Box>
-          )}
+          </Box>}
         </Fragment>
       )}
     </Grid>
@@ -441,8 +434,7 @@ const FavoriteSection = () => {
     return (
       favorite?.type === "filter" &&
       getValueFromQueryString(favorite.value, name) &&
-      `(${
-        getValueFromQueryString(favorite.value, name).split(":").length
+      `(${getValueFromQueryString(favorite.value, name).split(":").length
       }) ${name}`
     );
   };
@@ -586,8 +578,8 @@ const FavoriteList = ({
                   ? sucessBar
                   : successCharger
                 : favorite?.type === "dashboard"
-                ? darkBar
-                : darkCharger
+                  ? darkBar
+                  : darkCharger
             }
             sx={{
               color: checkIfSelected(favorite) ? "success.main" : "black",
@@ -631,22 +623,21 @@ const FavoriteList = ({
             color={"grey1.main"}
           >
             {favorite?.type === "filter" &&
-            getValueFromQueryString(favorite.value, "isDynamicDate") === "true"
+              getValueFromQueryString(favorite.value, "isDynamicDate") === "true"
               ? `${getValueFromQueryString(
-                  favorite.value,
-                  "selectedDateName"
-                )} `
+                favorite.value,
+                "selectedDateName"
+              )} `
               : `${formatMomentDate(
-                  favorite.value,
-                  "dateFrom",
-                  "D MMM"
-                )}-${formatMomentDate(favorite.value, "dateTo", "D MMM")}. `}
+                favorite.value,
+                "dateFrom",
+                "D MMM"
+              )}-${formatMomentDate(favorite.value, "dateTo", "D MMM")}. `}
             {favorite?.type === "filter" &&
               getValueFromQueryString(favorite.value, "selectedCity") &&
-              `(${
-                getValueFromQueryString(favorite.value, "selectedCity").split(
-                  ":"
-                ).length
+              `(${getValueFromQueryString(favorite.value, "selectedCity").split(
+                ":"
+              ).length
               }) city`}
             {returnLength(favorite, "selectedCity", "city")}
             {returnLength(favorite, "selectedVechile", "vehicle")}
