@@ -125,6 +125,7 @@ function ContainerAverageCollectedChart({ name }) {
       options={avgOptions}
       filterByType={true}
       name={name}
+      filterType={'averageContainer'}
     />
   );
 }
@@ -272,6 +273,8 @@ function ContainerDriverCollectedChart({ name }) {
       options={avgOptions}
       filterByType={true}
       name={name}
+      filterType={'driverPerformance'}
+
     />
   );
 }
@@ -342,6 +345,8 @@ function ContainerVehicleCollectedChart({ name }) {
       options={avgOptions}
       filterByType={true}
       name={name}
+      filterType={'truckPerformance'}
+
     />
   );
 }
@@ -1231,6 +1236,8 @@ function Dashboard() {
                     currentFilterStateData={selectedVechile}
                     average={totalSource?.average}
                     current={totalSource?.current}
+                  filterType={'totalContainer'}
+
                   />
 
                 </Grid>
@@ -1289,6 +1296,8 @@ function Dashboard() {
                   currentFilterStateData={selectedVechile}
                   average={notCollectedSource?.average}
                   current={notCollectedSource?.current}
+                  filterType={'notCollected'}
+
                 />
               </Grid>
               <Grid item xs={6} md={2}>

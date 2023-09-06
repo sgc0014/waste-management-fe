@@ -80,7 +80,7 @@ const initialState = {
   ],
   input3FilterBy: [
     { name: ('City'), value: 'city' },
-    { name: ('Vehicle'), value: 'plate' },
+    { name: ('Vehicle'), value: 'plate_id' },
     { name: ('Region'), value: 'region' },
     { name: ('Site'), value: 'site' },
 
@@ -613,7 +613,10 @@ const filterReducer = (state = initialState, action) => {
         selectedContainerCapacityOptions: initialState.selectedContainerCapacityOptions,
         selectBinWeightOptions: initialState.selectBinWeightOptions,
         selectContainerWeightOptions: initialState.selectContainerWeightOptions,
-
+        selectedType: initialState.selectedType,
+        selectedDriverClass: initialState.selectedDriverClass,
+        selectedContainerFullnessOptions: initialState.selectedContainerFullnessOptions,
+        selectPickup: initialState.selectPickup,
       }
     case REMOVE_FILTER_DATA:
       return {

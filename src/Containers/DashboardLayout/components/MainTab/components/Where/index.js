@@ -91,9 +91,7 @@ function Where({
   setSelectedRegion,
   stateDashboardType,
 }) {
-  useEffect(() => {}, [stateDashboardType]);
   const anchorRef = React.useRef(null);
-  console.log("dddsh", stateDashboardType);
   return (
     <div ref={anchorRef}>
       <Box>
