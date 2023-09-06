@@ -43,7 +43,11 @@ function Filter({ expand, toggleExpand,
     isFlexible, isDynamicDate,
     dashboardType,
     selectedContainerMeasures,
-    selectPickup
+    selectPickup,
+    selectedContainerGroup,
+    selectedSite,
+    selectedRegion,
+    selectedContainers,
   } = useSelector((state) => state.filterReducer);
 
   const router = useLocation()
@@ -102,19 +106,23 @@ function Filter({ expand, toggleExpand,
   }, [selectPickup])
 
   useEffect(() => {
-    setStateContainerGroup(stateContainerGroup)
+    setStateContainerGroup(selectedContainerGroup)
 
-  }, [stateContainerGroup])
+  }, [selectedContainerGroup])
 
-  useEffect(()=>{
-    setSelectedSite(stateSelectedSite)
-  },[stateSelectedSite])
+  useEffect(() => {
+    setSelectedSite(selectedSite)
+  }, [selectedSite])
 
-  useEffect(()=>{
-    setSelectedRegion(stateSelectedRegion)
-  },[stateSelectedRegion])
+  useEffect(() => {
+    setSelectedRegion(selectedRegion)
+  }, [selectedRegion])
 
-  console.log('stateDashboardType', stateDashboardType)
+  useEffect(() => {
+    setSelectedContainer(selectedContainers)
+  }, [selectedContainers])
+
+  console.log('stateSelectedContainer', stateSelectedContainer,selectedContainers)
 
   const handleReset = () => {
     setSelectedCity([])

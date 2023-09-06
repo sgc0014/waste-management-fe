@@ -219,46 +219,21 @@ const ClassesComponent = ({
 
     return el;
   });
+  const newOptions2 = measureOptions?.filter(d => (d?.name?.toLowerCase().includes("color"))).map((el) => {
 
-  const newOptions2 = interactiveClassOptions?.map((el) => {
-    if (el?.name.toLowerCase().includes("fullness")) {
+    if (el?.name?.toLowerCase().includes("color")) {
       return {
         ...el,
-        options: fullnessOptions,
-        filterName: "Fullness",
-        filterValue: fullness,
-        showOnlyName: "selectFullnessOptions",
+        options: binColorOptions,
+        filterName: "binColor",
+        filterValue: binColor,
+        showOnlyName: "selectBinColorOptions",
       };
     }
-    if (el?.name.toLowerCase().includes("status")) {
-      return {
-        ...el,
-        options: statusOptions,
-        filterName: "Status",
-        filterValue: status,
-        showOnlyName: "selectStatusOptions",
-      };
-    }
-    if (el?.name.toLowerCase().includes("size")) {
-      return {
-        ...el,
-        options: sizeOptions,
-        filterName: "Size",
-        filterValue: size,
-        showOnlyName: "selectSizeOptions",
-      };
-    }
-    if (el?.name.toLowerCase().includes("type")) {
-      return {
-        ...el,
-        options: typeOptions,
-        filterName: "Type",
-        filterValue: type,
-        showOnlyName: "selectTypeOptions",
-      };
-    }
-    return el;
+    return el
   });
+
+
   const handleReset = () => {
     let finalFilterControl = {};
     let filterFinalControl = {};
@@ -371,7 +346,7 @@ const ClassesComponent = ({
         </Box>
       ) : stateDashboardType === "input3" ? (
         <Box display={"flex"} flexDirection={"column"}>
-          {newOptions.map((option, index) => (
+          {newOptions2.map((option, index) => (
             <>
               {!(option.name === "Position" || option.name === "Capacity") && (
                 <CollapseList

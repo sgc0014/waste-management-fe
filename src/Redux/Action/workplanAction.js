@@ -1306,6 +1306,7 @@ export const onSelectWorkplan =
 export const onSelectCurrentWorkplan =
   (workplan, edit = false) =>
     async (dispatch, getState) => {
+      const { searchWorkplanList } = getState().workplanReducer
       try {
         if (!edit) {
           dispatch(
@@ -1313,89 +1314,35 @@ export const onSelectCurrentWorkplan =
               selectWorkplanLoading: true
             })
           );
-          const { ruleList } = getState().workplanReducer;
           //get container list of workplan
 
           let allContainers = []
-
-          if (false) {
-            if (!!workplan?.thresholds.length) {
-              let container_ids = []
-              let container_sites_ids = []
-              let container_regions_ids = []
-              let container_groups_ids = []
-              workplan?.thresholds.map(threshold => {
-                console.log('threshold', threshold, 'ruleList', ruleList)
-
-                ruleList?.filter((each) =>
-                  threshold?.waste_categories?.includes(each?.id)
-                ).map(rule => {
-
-                  container_ids = [...container_ids, ...rule?.containers.map(el => el?.name)]
-                  container_sites_ids = [...container_sites_ids, ...rule?.container_sites.map(el => el?.value)]
-                  container_regions_ids = [...container_regions_ids, ...rule?.container_regions.map(el => el?.value)]
-                  container_groups_ids = [...container_groups_ids, ...rule?.container_groups.map(el => el?.value)
-                  ]
-
-                })
+          let status = workplan?.status
 
 
-
-
-              })
-
-              const params = {
-                site: container_sites_ids.join(','),
-                region: container_regions_ids.join(','),
-                group: container_groups_ids.join(','),
-                container: container_ids.join(',')
-              }
-              const { data } = await djangoAxios.get(
-                '/container/total_container_count/', {
-                params: params
-              }
-              );
-
-              const finalContainer = !!data?.containers.length ?
-                data?.containers
-                  .reduce((f, s) => `${f}','${s}`)
-                : [];
-              if (!!finalContainer.length) {
-                const [containerSensorResponse] = await Promise.all([
-                  axios.post(`/api/container/latest_container_details`, {
-                    imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-                  }),
-                ]);
-                allContainers = containerSensorResponse?.data
-              }
-
-
-            }
-          } else {
-            const { data } = await axios3.get(`workplan/workplan_status/${workplan?.id}`);
-            if (data?.data && data?.data?.containers && !!data?.data?.containers.length) {
-              const finalContainer = !!data?.data?.containers.length ?
-                data?.data?.containers.map(el => el?.imei)
-                  .reduce((f, s) => `${f}','${s}`)
-                : [];
-              const [containerSensorResponse] = await Promise.all([
-                axios.post(`/api/container/latest_container_details`, {
-                  imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-                }),
-              ]);
-              allContainers = containerSensorResponse?.data
-            }
-
-
+          const { data } = await axios3.get(`workplan/workplan_status/${workplan?.id}`);
+          if (data?.data && data?.data?.containers && !!data?.data?.containers.length) {
+            const finalContainer = !!data?.data?.containers.length ?
+              data?.data?.containers.map(el => el?.imei)
+                .reduce((f, s) => `${f}','${s}`)
+              : [];
+            const [containerSensorResponse] = await Promise.all([
+              axios.post(`/api/container/latest_container_details`, {
+                imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+              }),
+            ]);
+            allContainers = containerSensorResponse?.data
           }
-
+          const { data: latestWorkplanDetail } = await axios3.get(`/workplan/work_plan/${workplan?.id}`)
+          const finalWorkplan = latestWorkplanDetail ? latestWorkplanDetail : {
+            ...workplan,
+          }
           dispatch(
             setWorkplanAllFilter({
-              selectedWorkplan: {
-                ...workplan,
-              },
+              selectedWorkplan: finalWorkplan,
               selectedWorkplanCountainers: allContainers,
-              selectWorkplanLoading: false
+              selectWorkplanLoading: false,
+              searchWorkplanList: searchWorkplanList ? searchWorkplanList.map(el => el?.id === finalWorkplan?.id ? finalWorkplan : el) : []
 
             })
           );
@@ -1416,6 +1363,7 @@ export const onSelectCurrentWorkplan =
           setWorkplanAllFilter({
             selectedWorkplan: {
               ...workplan,
+
             },
             selectedWorkplanCountainers: [],
             selectWorkplanLoading: false
