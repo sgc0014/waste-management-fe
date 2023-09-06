@@ -355,7 +355,7 @@ function DestinationFilter({
               setSearchVechile={setSearchSite}
             />
 
-           {stateDashboardType !== "truck" && <Box pt={"26px"} textAlign={"end"}>
+            {<Box pt={"26px"} textAlign={"end"}>
               <Button
                 onClick={() => {
                   setFavoriteMode(!favoriteMode);
@@ -368,7 +368,7 @@ function DestinationFilter({
               </Button>
             </Box>}
           </Box>
-          {stateDashboardType === "truck" && <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
+          {/* {stateDashboardType === "truck" && <Box item sx={{ width: "328px", paddingLeft: "32px" }}>
             <VehicleSection
               selectedVechile={selectedLocation}
               vechiles={locations}
@@ -389,7 +389,7 @@ function DestinationFilter({
                 </Typography5>
               </Button>
             </Box>
-          </Box>}
+          </Box>} */}
         </Fragment>
       )}
     </Grid>
