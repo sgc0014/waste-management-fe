@@ -82,6 +82,20 @@ export const getCityDetails = (id) => (dispatch) => {
     });
 };
 
+export const getCityLinked = (ids) => (dispatch) => {
+  dispatch(getCityDetailsRequest());
+  axios
+    .get(`city/allPlacesCity/?city_id=${ids.join(',')}`)
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getCityDetailsResponse(response.data));
+      } else dispatch(getCityDetailsError(response));
+    })
+    .catch((e) => {
+      dispatch(getCityDetailsError(e.response));
+    });
+};
+
 // Update city details
 export const updateCityDetailsRequest = () => ({
   type: GET_UPDATED_CITY_DETAILS_REQUEST,
