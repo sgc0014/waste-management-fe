@@ -622,6 +622,24 @@ const ContainerList = () => {
       sortKey: "code_id",
     },
     {
+      id: "region",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("Region"),
+      visible: true,
+      sortKey: "region",
+    },
+    {
+      id: "site",
+      numeric: false,
+      disablePadding: true,
+      sortable: true,
+      label: translate("Site"),
+      visible: true,
+      sortKey: "site",
+    },
+    {
       id: "location",
       numeric: false,
       disablePadding: true,
@@ -956,75 +974,81 @@ const ContainerList = () => {
                             {headCells
                               .filter((el) => el?.visible)
                               .map((el) =>
-                                el?.id === "location" ? (
-                                  <td>{item?.location?.name}</td>
-                                ) : el?.id === "customer" ? (
-                                  <td>{item?.customer ? item?.customer?.map(el => el?.customer_name).join(', ') : '-'}</td>
-                                ) : el?.id === "UPDATED_AT" ? (
-                                  <td>
-                                    {moment
-                                      .utc(item?.UPDATED_AT)
-                                      .tz("Israel")
-                                      .format("LT ddd, MMM DD") ?? "-"}
-                                  </td>
-                                ) : el?.id === "status" ? (
-                                  <td>
-                                    <div className="progress">
-                                      <div
-                                        className={
-                                          sensorError(item)
-                                            ? ""
-                                            : item?.FULL_ALARM === 1
-                                              ? "bg-danger"
-                                              : item?.ACTUAL_VOLUME <=
-                                                item?.EMPTY_ALARM_THRESHOLD
-                                                ? "bg-success"
-                                                : "bg-warning"
-                                        }
-                                        style={{
-                                          width: `${item?.ACTUAL_VOLUME ?? 0}%`,
-                                          background: sensorError(item)
-                                            ? "#d7d7d7"
-                                            : "",
-                                        }}
-                                        role="progressbar"
-                                        aria-valuenow={
-                                          item?.ACTUAL_VOLUME ?? "100"
-                                        }
-                                        aria-valuemin="0"
-                                        aria-valuemax="100"
-                                      ></div>
-                                    </div>
-                                    <span className="tabel-zone">
-                                      {item?.ACTUAL_VOLUME
-                                        ? item?.ACTUAL_VOLUME + "%"
-                                        : "0%"}
-                                      {sensorError(item) ? (
-                                        <img
-                                          src={errorPng}
-                                          style={{
-                                            maxWidth: "24px",
-                                            marginLeft: "5px",
-                                          }}
-                                        />
-                                      ) : (
-                                        ""
-                                      )}
-                                    </span>
-                                  </td>
-                                ) : el?.id === "LAST_COLLECTION" ? (
-                                  <td>
-                                    <div className="tableBadge">
-                                      <span
-                                        onClick={() => {
-                                          setScheduleData(item);
-                                        }}
-                                        className="tableBadge-schedule badge"
-                                      >
-                                        {translate("See_update")}
-                                      </span>
-                                    </div>
-                                    {/* {ScheduleDataId === item?.id &&
+                                el?.id === "region" ? (
+                                  <td>{item?.region ? item?.region.map(e => e?.name).join(',') : '-'}</td>
+                                ) :
+                                  el?.id === "site" ? (
+                                    <td>{item?.site ? item?.site.map(e => e?.name).join(',') : '-'}</td>
+                                  ) :
+                                    el?.id === "location" ? (
+                                      <td>{item?.location?.name}</td>
+                                    ) : el?.id === "customer" ? (
+                                      <td>{item?.customer ? item?.customer?.map(el => el?.customer_name).join(', ') : '-'}</td>
+                                    ) : el?.id === "UPDATED_AT" ? (
+                                      <td>
+                                        {moment
+                                          .utc(item?.UPDATED_AT)
+                                          .tz("Israel")
+                                          .format("LT ddd, MMM DD") ?? "-"}
+                                      </td>
+                                    ) : el?.id === "status" ? (
+                                      <td>
+                                        <div className="progress">
+                                          <div
+                                            className={
+                                              sensorError(item)
+                                                ? ""
+                                                : item?.FULL_ALARM === 1
+                                                  ? "bg-danger"
+                                                  : item?.ACTUAL_VOLUME <=
+                                                    item?.EMPTY_ALARM_THRESHOLD
+                                                    ? "bg-success"
+                                                    : "bg-warning"
+                                            }
+                                            style={{
+                                              width: `${item?.ACTUAL_VOLUME ?? 0}%`,
+                                              background: sensorError(item)
+                                                ? "#d7d7d7"
+                                                : "",
+                                            }}
+                                            role="progressbar"
+                                            aria-valuenow={
+                                              item?.ACTUAL_VOLUME ?? "100"
+                                            }
+                                            aria-valuemin="0"
+                                            aria-valuemax="100"
+                                          ></div>
+                                        </div>
+                                        <span className="tabel-zone">
+                                          {item?.ACTUAL_VOLUME
+                                            ? item?.ACTUAL_VOLUME + "%"
+                                            : "0%"}
+                                          {sensorError(item) ? (
+                                            <img
+                                              src={errorPng}
+                                              style={{
+                                                maxWidth: "24px",
+                                                marginLeft: "5px",
+                                              }}
+                                            />
+                                          ) : (
+                                            ""
+                                          )}
+                                        </span>
+                                      </td>
+                                    ) : el?.id === "LAST_COLLECTION" ? (
+                                      <td>
+                                        <div className="tableBadge">
+                                          <span
+                                            onClick={() => {
+                                              setScheduleData(item);
+                                            }}
+                                            className="tableBadge-schedule badge"
+                                          >
+                                            {translate("See_update")}
+                                          </span>
+                                        </div>
+                                        {/* {ScheduleDataId === item?.id &&
                                 item?.last_collections?.[0] ? (
                                 <div className="schedule-box">
                                   <ul>
@@ -1054,21 +1078,21 @@ const ContainerList = () => {
                                   </ul>
                                 </div>
                               ) : null} */}
-                                  </td>
-                                ) : el?.id === "address" ? (
-                                  <td>
-                                    <p className="address-data">
-                                      {item?.address}
-                                    </p>
-                                    <span className="tabel-zone">
-                                      {item?.zone?.name}, {item?.city?.name}
-                                    </span>
-                                  </td>
-                                ) : el?.id === "container_type" ? (
-                                  <td>{item?.container_type?.name}</td>
-                                ) : (
-                                  <td>{item[el?.id]}</td>
-                                )
+                                      </td>
+                                    ) : el?.id === "address" ? (
+                                      <td>
+                                        <p className="address-data">
+                                          {item?.address}
+                                        </p>
+                                        <span className="tabel-zone">
+                                          {item?.zone?.name}, {item?.city?.name}
+                                        </span>
+                                      </td>
+                                    ) : el?.id === "container_type" ? (
+                                      <td>{item?.container_type?.name}</td>
+                                    ) : (
+                                      <td>{item[el?.id]}</td>
+                                    )
                               )}
 
                             <td>
