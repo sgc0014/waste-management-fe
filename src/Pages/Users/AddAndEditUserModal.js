@@ -180,6 +180,41 @@ export const AddAndEditUserModal = ({
       }
 
     }
+    console.log('linkType', linkType, linkCity)
+    if (linkType !== "link type" ) {
+      if (linkType === "City") {
+        if (!linkCity || linkCity.length === 0) {
+          toast.error("Please select city");
+          requiredCheck = true;
+
+        }
+      }
+      if (linkType === "Zone") {
+        if (!linkZone || linkZone.length === 0) {
+          toast.error("Please select zone");
+          requiredCheck = true;
+
+
+        }
+      }
+      if (linkType === "Site") {
+        if (!linkSite || linkSite.length === 0) {
+          toast.error("Please select site");
+          requiredCheck = true;
+
+
+        }
+      }
+      if (linkType === "Region") {
+        if (!linkRegion || linkRegion.length === 0) {
+          toast.error("Please select region");
+          requiredCheck = true;
+
+
+        }
+      }
+
+    }
     if (requiredCheck) {
       return false;
     }
@@ -248,6 +283,41 @@ export const AddAndEditUserModal = ({
       toast.error("Please select role");
       requiredCheck = true;
     }
+    console.log('linkType', linkType)
+    if (linkType !== "link type" ) {
+      if (linkType === "City") {
+        if (!linkCity || linkCity.length === 0) {
+          toast.error("Please select city");
+          requiredCheck = true;
+
+        }
+      }
+      if (linkType === "Zone") {
+        if (!linkZone || linkZone.length === 0) {
+          toast.error("Please select zone");
+          requiredCheck = true;
+
+
+        }
+      }
+      if (linkType === "Site") {
+        if (!linkSite || linkSite.length === 0) {
+          toast.error("Please select site");
+          requiredCheck = true;
+
+
+        }
+      }
+      if (linkType === "Region") {
+        if (!linkRegion || linkRegion.length === 0) {
+          toast.error("Please select region");
+          requiredCheck = true;
+
+
+        }
+      }
+
+    }
     if (localStorage.getItem("is_admin") === "true") {
 
       if (contract.length === 0) {
@@ -261,6 +331,7 @@ export const AddAndEditUserModal = ({
       }
 
     }
+
 
     if (requiredCheck) {
       return false;
@@ -535,8 +606,10 @@ export const AddAndEditUserModal = ({
                                         aria-label="Default select example"
                                         style={{ marginBottom: "0px" }}
                                         value={linkType}
-                                        onChange={(e) =>
+                                        onChange={(e) => {
                                           setLinkType(e.target.value)
+
+                                        }
                                         }
                                       >
                                         <option>
