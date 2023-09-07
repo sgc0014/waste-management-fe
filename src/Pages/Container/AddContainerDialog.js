@@ -327,8 +327,8 @@ export const AddContainerDialog = (props) => {
       const cityIds = cities.map((v) => v.id);
       const zoneIds = zones.map((v) => v.id);
 
-      dispatch(getCityLinked(cityIds[0]));
-      !!zoneIds.length && dispatch(getLinkedZone(zoneIds[0]));
+      dispatch(getCityLinked(cityIds));
+      !!zoneIds.length && dispatch(getLinkedZone(zoneIds));
     }
   }, [cities]);
 
@@ -336,8 +336,8 @@ export const AddContainerDialog = (props) => {
     if (zones && zones.length) {
       const cityIds = cities.map((v) => v.id);
       const zoneIds = zones.map((v) => v.id);
-      !!cityIds.length && dispatch(getCityLinked(cityIds[0]));
-      dispatch(getLinkedZone(zoneIds[0]));
+      !!cityIds.length && dispatch(getCityLinked(cityIds));
+      dispatch(getLinkedZone(zoneIds));
     }
   }, [zones]);
 
