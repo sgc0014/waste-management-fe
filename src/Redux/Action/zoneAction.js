@@ -134,6 +134,11 @@ export const getSingleZone = (id) => (dispatch) =>
     .get(`zone/accessSingleZone/${id}/`)
     .then((response) => dispatch(getSingleZoneResponse(response.data)));
 
+export const getLinkedZone = (ids) => (dispatch) =>
+  axios
+    .get(`zone/allPlacesZone/${ids.join(',')}/`)
+    .then((response) => dispatch(getSingleZoneResponse(response.data)));
+
 export const getSingleZoneResponse = (singleZone) => {
   return { type: GET_SINGLE_ZONE_DETAIL, payload: singleZone };
 };

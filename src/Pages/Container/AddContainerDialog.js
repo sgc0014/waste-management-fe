@@ -16,9 +16,9 @@ import { validateContainerDetails } from "../../helpers/Validation";
 import { CheckIsItAccessible } from "../../Helper";
 import { CurrencyInput } from "../../Components/Currency";
 import { Divider } from "@mui/material";
-import { allZoneByCustomer, getSingleZone } from "./../../Redux/Action/zoneAction";
+import { allZoneByCustomer, getLinkedZone, getSingleZone } from "./../../Redux/Action/zoneAction";
 import { getLocationByCustomer } from "./../../Redux/Action/locationAction";
-import { getAllCitiesByCustomer, getCityDetails } from "../../Redux/Action/cityAction.js";
+import { getAllCitiesByCustomer, getCityDetails, getCityLinked } from "../../Redux/Action/cityAction.js";
 import { allRegionByCustomer } from "@/Redux/Action/regionAction";
 import { allSiteByCustomer } from "@/Redux/Action/siteAction";
 
@@ -327,8 +327,8 @@ export const AddContainerDialog = (props) => {
       const cityIds = cities.map((v) => v.id);
       const zoneIds = zones.map((v) => v.id);
 
-      dispatch(getCityDetails(cityIds[0]));
-      !!zoneIds.length && dispatch(getSingleZone(zoneIds[0]));
+      dispatch(getCityLinked(cityIds));
+      !!zoneIds.length && dispatch(getLinkedZone(zoneIds));
     }
   }, [cities]);
 
@@ -336,8 +336,8 @@ export const AddContainerDialog = (props) => {
     if (zones && zones.length) {
       const cityIds = cities.map((v) => v.id);
       const zoneIds = zones.map((v) => v.id);
-      !!cityIds.length && dispatch(getCityDetails(cityIds[0]));
-      dispatch(getSingleZone(zoneIds[0]));
+      !!cityIds.length && dispatch(getCityLinked(cityIds));
+      dispatch(getLinkedZone(zoneIds));
     }
   }, [zones]);
 
@@ -730,7 +730,7 @@ export const AddContainerDialog = (props) => {
                       singleSelect
                       options={
                         cities.length !== 0 ?
-                          selectedCityDetails?.linked_zones
+                          selectedCityDetails?.results?.linked_zones
                           :
                           VehicleCustomer.length === 0 ? Zones : allZone}
                       displayValue={"name"}
@@ -750,7 +750,7 @@ export const AddContainerDialog = (props) => {
                       singleSelect
                       options={
                         cities.length !== 0 ?
-                          selectedCityDetails?.linked_regions
+                          selectedCityDetails?.results?.linked_regions
                           :
                           customerGroups.length === 0 ? Region : allRegion?.results}
                       displayValue={"name"}
@@ -770,7 +770,7 @@ export const AddContainerDialog = (props) => {
                       singleSelect
                       options={
                         cities.length !== 0 ?
-                          selectedCityDetails?.linked_sites
+                          selectedCityDetails?.results?.linked_sites
                           :
                           customerGroups.length === 0
                             ? Sites

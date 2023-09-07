@@ -442,13 +442,16 @@ export const filterStart = (address, name) => async (dispatch, getState) => {
       : name
         ? "'" + name + "'"
         : "'" + finalCity + "'";
+
     const [vechileList] = await Promise.all([
       axios.get(`api/plate_id_list_by_event_date`, {
         params: {
           occurence_from: queryParams?.occurence_from,
           occurence_to: queryParams?.occurence_to,
           cid: authState?.AuthData?.user_id ?? undefined,
-          city: cityQuery,
+          city: filterState?.searchMode === 'city' || filterState?.searchMode === 'country' ? cityQuery : undefined,
+          site: filterState?.searchMode === 'site' ? "'" + filterState.searchValue + "'" : undefined,
+          region: filterState?.searchMode === 'region' ? "'" + filterState.searchValue + "'" : undefined,
           lat: !cityQuery ? address?.lat : undefined,
           lng: !cityQuery ? address?.lng : undefined,
           distance: !cityQuery ? 1000 : undefined,
@@ -503,6 +506,8 @@ export const filterDestinationStart =
     const filterState = getState().mapReducer;
 
     const authState = getState().authReducer;
+    const { allSite } = getState().siteReducer;
+    const { allRegion } = getState().regionReducer;
 
     const id =
       filterState.searchMode === "country"
@@ -515,11 +520,19 @@ export const filterDestinationStart =
             ? filterState?.zonesData.find(
               (el) => el?.name === filterState?.searchValue
             )?.id
-            : filterState.searchMode === "location"
-              ? filterState?.locationsData.find(
+            : filterState.searchMode === "site"
+              ? allSite?.results && allSite?.results.find(
                 (el) => el?.name === filterState?.searchValue
               )?.id
-              : undefined;
+              : filterState.searchMode === "region"
+                ? allRegion?.results && allRegion?.results.find(
+                  (el) => el?.name === filterState?.searchValue
+                )?.id
+                : filterState.searchMode === "location"
+                  ? filterState?.locationsData.find(
+                    (el) => el?.name === filterState?.searchValue
+                  )?.id
+                  : undefined;
 
     dispatch(setAllFilter({ searchId: id }));
     dispatch(filterDestinationBegin());
@@ -652,6 +665,8 @@ export const onFetchWorkplanStart =
           selectedDate: { dateFrom, dateTo },
           cityData,
         } = getState().mapReducer;
+        const { allSite } = getState().siteReducer;
+        const { allRegion } = getState().regionReducer;
 
         const authState = getState().authReducer;
         dispatch(fetchWorkplanListStart());
@@ -678,10 +693,26 @@ export const onFetchWorkplanStart =
               .map((el) => el?.id)
               .join(",")
             : undefined;
+        const finalSite =
+          allSite?.results && allSite?.results.length
+            ? allSite.results
+              ?.filter((elem) => elem?.name === city)
+              .map((el) => el?.id)
+              .join(",")
+            : undefined;
+        const finalRegion =
+          allRegion?.results && allRegion?.results.length
+            ? allRegion.results
+              ?.filter((elem) => elem?.name === city)
+              .map((el) => el?.id)
+              .join(",")
+            : undefined;
         const { data } = await axios3.get(`/workplan/work_plan/`, {
           params: {
             page_size: 10 ?? 0,
             city: finalCity,
+            site: finalSite,
+            region: finalRegion,
             page: page * 10 ?? 0,
             occurence_from: dateFrom,
             occurence_to: dateTo,
@@ -727,7 +758,7 @@ const filterQueryForDjango = (getState, page, page_size, type, search) => {
     searchId,
     selectedDate: { dateFrom, dateTo },
   } = getState().mapReducer;
-  let link_city, link_zone, link_location;
+  let link_city, link_zone, link_location, link_site, link_region;
 
   if (searchMode === "city") {
     link_city = searchId;
@@ -735,6 +766,11 @@ const filterQueryForDjango = (getState, page, page_size, type, search) => {
     link_zone = searchId;
   } else if (searchMode === "location") {
     link_location = searchId;
+  } else if (searchMode === "site") {
+    link_site = searchId;
+
+  } else if (searchMode === "region") {
+    link_region = searchId;
   } else {
     link_city = undefined;
     link_zone = undefined;
@@ -742,6 +778,8 @@ const filterQueryForDjango = (getState, page, page_size, type, search) => {
   }
 
   return {
+    link_site,
+    link_region,
     link_city,
     link_zone,
     link_location,
@@ -853,6 +891,18 @@ export const onFetchContainerStart =
                 searchMode === "city"
                   ? searchValue === null
                     ? "all"
+                    : "'" + searchValue + "'"
+                  : undefined ?? undefined,
+              site:
+                searchMode === "site"
+                  ? searchValue === null
+                    ? undefined
+                    : "'" + searchValue + "'"
+                  : undefined ?? undefined,
+              region:
+                searchMode === "region"
+                  ? searchValue === null
+                    ? undefined
                     : "'" + searchValue + "'"
                   : undefined ?? undefined,
               container_offline:

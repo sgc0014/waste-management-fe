@@ -32,7 +32,7 @@ import {
 } from '../../Redux/Action/fleetAction.js';
 import { ToastContainer, toast } from 'react-toastify';
 import CustomPagination from '../../CustomPagination';
-import { getAllCitiesWithLimitedData, getCityDetails } from '../../Redux/Action/cityAction.js';
+import { getAllCitiesWithLimitedData, getCityDetails, getCityLinked } from '../../Redux/Action/cityAction.js';
 import {
   getLocationTypesList,
   getLocationByCustomer,
@@ -45,7 +45,8 @@ import {
 import {
   getZoneGroupList,
   getAllZonesWithLimitedData,
-  getSingleZone
+  getSingleZone,
+  getLinkedZone
 } from '../../Redux/Action/zoneAction.js';
 import { handleShowLoader } from '../../Redux/Action/contractAction.js';
 // import { getAllObjects } from "../../Redux/Action/objectAction.js";
@@ -934,8 +935,8 @@ function Vehicles() {
       const cityIds = VehicleCity.map((v) => v.id);
       const zoneIds = VehicleZone.map((v) => v.id);
 
-      dispatch(getCityDetails(cityIds[0]));
-      !!zoneIds.length && dispatch(getSingleZone(zoneIds[0]));
+      dispatch(getCityLinked(cityIds));
+      !!zoneIds.length && dispatch(getLinkedZone(zoneIds));
     }
   }, [VehicleCity]);
 
@@ -943,8 +944,8 @@ function Vehicles() {
     if (VehicleZone && VehicleZone.length) {
       const cityIds = VehicleCity.map((v) => v.id);
       const zoneIds = VehicleZone.map((v) => v.id);
-      !!cityIds.length && dispatch(getCityDetails(cityIds[0]));
-      dispatch(getSingleZone(zoneIds[0]));
+      !!cityIds.length && dispatch(getCityLinked(cityIds));
+      dispatch(getLinkedZone(zoneIds[0]));
     }
   }, [VehicleZone]);
 
@@ -1224,7 +1225,7 @@ function Vehicles() {
                           <CustomMultiSelect
                             options={
                               VehicleCity.length !== 0 ?
-                                selectedCityDetails?.linked_zones
+                                selectedCityDetails?.results?.linked_zones
                                 :
                                 zoneData}
                             displayValue="name"
@@ -1243,7 +1244,7 @@ function Vehicles() {
                         <CustomMultiSelect
                           options={
                             VehicleCity.length !== 0 ?
-                              selectedCityDetails?.linked_regions
+                              selectedCityDetails?.results?.linked_regions
                               :
                               VehicleCustomer.length === 0
                                 ? Region
@@ -1261,7 +1262,7 @@ function Vehicles() {
                         <CustomMultiSelect
                           options={
                             VehicleCity.length !== 0 ?
-                              selectedCityDetails?.linked_sites
+                              selectedCityDetails?.results?.linked_sites
                               :
                               VehicleCustomer.length === 0
                                 ? Sites

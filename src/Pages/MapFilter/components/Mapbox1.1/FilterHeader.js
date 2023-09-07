@@ -15,6 +15,8 @@ import {
   setAllFilter,
 } from "../../../../Redux/Action/mapAction";
 import { translate } from "@/helpers/common";
+import { getSiteList } from "@/Redux/Action/siteAction";
+import { getRegionList } from "@/Redux/Action/regionAction";
 
 function FilterHeader({ handleFilter,
   setZoom,
@@ -53,6 +55,8 @@ function FilterHeader({ handleFilter,
     }
 
   }
+  const { allSite } = useSelector((state) => state.siteReducer);
+  const { allRegion } = useSelector((state) => state.regionReducer);
 
   const options =
     searchMode === "country"
@@ -61,7 +65,26 @@ function FilterHeader({ handleFilter,
         ? destinations
         : searchMode === "zone"
           ? zones
-          : locations;
+          : searchMode === "site"
+            ? allSite?.results ? allSite?.results?.map((el) => el?.name) : []
+            : searchMode === "region"
+              ? allRegion?.results ? allRegion?.results?.map((el) => el?.name) : []
+              : locations;
+
+
+  useEffect(() => {
+    if(!allSite?.results || allSite?.results.length === 0){
+      dispatch(getSiteList());
+
+    }
+    if(!allRegion?.results || allRegion?.results.length === 0){
+      dispatch(getRegionList());
+
+
+    }
+    // dispatch(getAllCities());
+    // dispatch(getAllZones());
+  }, []);
 
   return (
     <div>
@@ -80,6 +103,8 @@ function FilterHeader({ handleFilter,
         >
           <MenuItem value={'country'}> <Typography fontSize={'small'}>{translate('Country')}</Typography></MenuItem>
           <MenuItem value={'city'}> <Typography fontSize={'small'}>{translate('City')}</Typography></MenuItem>
+          <MenuItem value={'site'}> <Typography fontSize={'small'}>{translate('Site')}</Typography></MenuItem>
+          <MenuItem value={'region'}> <Typography fontSize={'small'}>{translate('Region')}</Typography></MenuItem>
           {/* <MenuItem value={'zone'}> <Typography fontSize={'small'}>{translate('Zone')}</Typography></MenuItem>
           <MenuItem value={'location'}> <Typography fontSize={'small'}>{translate('Location')}</Typography></MenuItem> */}
         </Select>

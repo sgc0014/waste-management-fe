@@ -88,7 +88,7 @@ export const AddAndEditUserModal = ({
       setFirstName(singleUserForEdit.first_name);
       setLastName(singleUserForEdit.last_name);
       setEmail(singleUserForEdit.email);
-      setRole(singleUserForEdit?.role?.id);
+
       setPasswordComplexity(singleUserForEdit.password_complexity);
       setChangePassword(singleUserForEdit.change_password);
       let customerData = [];
@@ -110,7 +110,7 @@ export const AddAndEditUserModal = ({
               ? "Site"
               : singleUserForEdit.regions?.length > 0
                 ? "Region"
-                : "";
+                : "Account";
       setLinkType(editType);
       setCustomer(customerData);
       if (localStorage.getItem("is_admin") === "true") {
@@ -128,7 +128,41 @@ export const AddAndEditUserModal = ({
         singleUserForEdit?.customer?.id && singleUserForEdit?.customer?.id
       );
     } // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [singleUserForEdit]);
+  }, [singleUserForEdit,]);
+  useEffect(() => {
+    if (singleUserForEdit && permittedRoles?.allowedRoles) {
+
+      let finalRole = singleUserForEdit?.role?.id
+      let selectedRole = null
+      const currentRole = permittedRoles?.allowedRoles && permittedRoles?.allowedRoles.find(d => d?.roles__priority === singleUserForEdit?.role?.id)
+      if (currentRole && currentRole?.roles__name.toLowerCase().includes('places')) {
+        if (currentRole && currentRole?.roles__name.toLowerCase().includes('admin')) {
+
+          selectedRole = permittedRoles?.allowedRoles && permittedRoles?.allowedRoles.filter(d => !d?.roles__name.toLowerCase().includes('places')).find(el => el?.roles__name.toLowerCase().includes('admin'))
+
+        } else if (currentRole && currentRole?.roles__name.toLowerCase().includes('service')) {
+
+          selectedRole = permittedRoles?.allowedRoles && permittedRoles?.allowedRoles.filter(d => !d?.roles__name.toLowerCase().includes('places')).find(el => el?.roles__name.toLowerCase().includes('service'))
+
+        } else if (currentRole && currentRole?.roles__name.toLowerCase().includes('reporter')) {
+
+          selectedRole = permittedRoles?.allowedRoles && permittedRoles?.allowedRoles.filter(d => !d?.roles__name.toLowerCase().includes('places')).find(el => el?.roles__name.toLowerCase().includes('reporter'))
+
+
+        } else if (currentRole && currentRole?.roles__name.toLowerCase().includes('operator')) {
+
+          selectedRole = permittedRoles?.allowedRoles && permittedRoles?.allowedRoles.filter(d => d?.roles__name.toLowerCase().includes('places')).find(el => el?.roles__name.toLowerCase().includes('operator'))
+
+        }
+        if (selectedRole) {
+          finalRole = selectedRole?.roles__priority
+        }
+        console.log('selectedRole', selectedRole, finalRole)
+      }
+      setRole(finalRole);
+
+    } // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [singleUserForEdit, permittedRoles]);
 
   const dispatch = useDispatch();
 
@@ -180,8 +214,81 @@ export const AddAndEditUserModal = ({
       }
 
     }
+    console.log('linkType', linkType, linkCity)
+    if (!linkType || linkType === "link type") {
+      toast.error("Please select link type");
+      requiredCheck = true;
+    }
+    if (linkType !== "link type") {
+      if (linkType === "City") {
+        if (!linkCity || linkCity.length === 0) {
+          toast.error("Please select city");
+          requiredCheck = true;
+
+        }
+      }
+      if (linkType === "Zone") {
+        if (!linkZone || linkZone.length === 0) {
+          toast.error("Please select zone");
+          requiredCheck = true;
+
+
+        }
+      }
+      if (linkType === "Site") {
+        if (!linkSite || linkSite.length === 0) {
+          toast.error("Please select site");
+          requiredCheck = true;
+
+
+        }
+      }
+      if (linkType === "Region") {
+        if (!linkRegion || linkRegion.length === 0) {
+          toast.error("Please select region");
+          requiredCheck = true;
+
+
+        }
+      }
+
+    }
     if (requiredCheck) {
       return false;
+    }
+    let finalRole = Role;
+
+    if (linkType !== 'Account') {
+      const currentRole = permittedRoles?.allowedRoles.find(d => d?.roles__priority === Role)
+      let selectedRole = ''
+      if (currentRole && currentRole?.roles__name.toLowerCase().includes('admin')) {
+
+        selectedRole = permittedRoles?.allowedRoles && permittedRoles?.allowedRoles.filter(d => d?.roles__name.toLowerCase().includes('places')).find(el => el?.roles__name.toLowerCase().includes('admin'))
+
+      } else if (currentRole && currentRole?.roles__name.toLowerCase().includes('service')) {
+
+        selectedRole = permittedRoles?.allowedRoles && permittedRoles?.allowedRoles.filter(d => d?.roles__name.toLowerCase().includes('places')).find(el => el?.roles__name.toLowerCase().includes('service'))
+
+      } else if (currentRole && currentRole?.roles__name.toLowerCase().includes('reporter')) {
+
+        selectedRole = permittedRoles?.allowedRoles && permittedRoles?.allowedRoles.filter(d => d?.roles__name.toLowerCase().includes('places')).find(el => el?.roles__name.toLowerCase().includes('reporter'))
+
+
+      } else if (currentRole && currentRole?.roles__name.toLowerCase().includes('operator')) {
+
+        selectedRole = permittedRoles?.allowedRoles && permittedRoles?.allowedRoles.filter(d => d?.roles__name.toLowerCase().includes('places')).find(el => el?.roles__name.toLowerCase().includes('operator'))
+
+      }
+      console.log('selectedRole', selectedRole, currentRole)
+
+      if (selectedRole) {
+        finalRole = selectedRole?.roles__priority
+      } else {
+        toast.error("Not valid role to create user");
+        return true
+      }
+
+
     }
     const createData = {
       first_name: FirstName,
@@ -189,7 +296,7 @@ export const AddAndEditUserModal = ({
       email: Email,
       customer: Customer.length > 0 ? Customer?.[0]?.id : null,
       password: Password,
-      role: Role,
+      role: finalRole,
       change_password: ChangePassword ? true : false,
       place_type: linkType,
       password_complexity: PasswordComplexity ? true : false,
@@ -248,6 +355,45 @@ export const AddAndEditUserModal = ({
       toast.error("Please select role");
       requiredCheck = true;
     }
+    console.log('linkType', linkType)
+    if (!linkType || linkType === "link type") {
+      toast.error("Please select link type");
+      requiredCheck = true;
+    }
+    if (linkType) {
+      if (linkType === "City") {
+        if (!linkCity || linkCity.length === 0) {
+          toast.error("Please select city");
+          requiredCheck = true;
+
+        }
+      }
+      if (linkType === "Zone") {
+        if (!linkZone || linkZone.length === 0) {
+          toast.error("Please select zone");
+          requiredCheck = true;
+
+
+        }
+      }
+      if (linkType === "Site") {
+        if (!linkSite || linkSite.length === 0) {
+          toast.error("Please select site");
+          requiredCheck = true;
+
+
+        }
+      }
+      if (linkType === "Region") {
+        if (!linkRegion || linkRegion.length === 0) {
+          toast.error("Please select region");
+          requiredCheck = true;
+
+
+        }
+      }
+
+    }
     if (localStorage.getItem("is_admin") === "true") {
 
       if (contract.length === 0) {
@@ -262,9 +408,45 @@ export const AddAndEditUserModal = ({
 
     }
 
+
     if (requiredCheck) {
       return false;
     }
+    let finalRole = Role;
+
+    if (linkType !== 'Account') {
+      const currentRole = permittedRoles?.allowedRoles.find(d => d?.roles__priority === Role)
+      let selectedRole = ''
+      if (currentRole && currentRole?.roles__name.toLowerCase().includes('admin')) {
+
+        selectedRole = permittedRoles?.allowedRoles && permittedRoles?.allowedRoles.filter(d => d?.roles__name.toLowerCase().includes('places')).find(el => el?.roles__name.toLowerCase().includes('admin'))
+
+      } else if (currentRole && currentRole?.roles__name.toLowerCase().includes('service')) {
+
+        selectedRole = permittedRoles?.allowedRoles && permittedRoles?.allowedRoles.filter(d => d?.roles__name.toLowerCase().includes('places')).find(el => el?.roles__name.toLowerCase().includes('service'))
+
+      } else if (currentRole && currentRole?.roles__name.toLowerCase().includes('reporter')) {
+
+        selectedRole = permittedRoles?.allowedRoles && permittedRoles?.allowedRoles.filter(d => d?.roles__name.toLowerCase().includes('places')).find(el => el?.roles__name.toLowerCase().includes('reporter'))
+
+
+      } else if (currentRole && currentRole?.roles__name.toLowerCase().includes('operator')) {
+
+        selectedRole = permittedRoles?.allowedRoles && permittedRoles?.allowedRoles.filter(d => d?.roles__name.toLowerCase().includes('places')).find(el => el?.roles__name.toLowerCase().includes('operator'))
+
+      }
+      console.log('selectedRole', selectedRole, currentRole)
+
+      if (selectedRole) {
+        finalRole = selectedRole?.roles__priority
+      } else {
+        toast.error("Not valid role to create user");
+        return true
+      }
+
+
+    }
+
 
     const createData = {
       first_name: FirstName,
@@ -272,7 +454,7 @@ export const AddAndEditUserModal = ({
       email: Email,
       // password: Password,
       place_type: linkType,
-      role: Role,
+      role: finalRole,
       change_password: ChangePassword,
       password_complexity: PasswordComplexity,
       cities: linkCity?.map((el) => el?.id),
@@ -481,10 +663,11 @@ export const AddAndEditUserModal = ({
                     </Form.Label>
                   </Form.Group>
                 </Col>
-                <Col lg={12}>
+                <Col lg={12}>{console.log('permittedRoles', permittedRoles)}
                   <div className="new-user-role-list-box">
                     {permittedRoles?.allowedRoles
                       ?.filter((data) => data?.roles__name)
+                      ?.filter((data) => !data?.roles__name?.toLowerCase().includes('places'))
                       ?.map((data) => {
                         return (
                           <>
@@ -535,11 +718,14 @@ export const AddAndEditUserModal = ({
                                         aria-label="Default select example"
                                         style={{ marginBottom: "0px" }}
                                         value={linkType}
-                                        onChange={(e) =>
+                                        onChange={(e) => {
+
                                           setLinkType(e.target.value)
+
+                                        }
                                         }
                                       >
-                                        <option>
+                                        <option disabled={true}>
                                           {translate("Link type")}
                                         </option>
                                         {linkTypeData.map((data, index) => {
