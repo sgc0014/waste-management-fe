@@ -255,17 +255,17 @@ function WorkplanList({ handleChange }) {
           selectedVehicle:
             (workplan?.selectedVehicle ? workplan?.selectedVehicle : []) ?? [],
           start_date:
-            (workplan?.start_date
-              ? workplan?.start_date.split("T")[0]
+            (workplan?.schedule_date
+              ? workplan?.schedule_date.split("T")[0]
               : moment().format("YYYY-MM-DD")) ?? moment().format("YYYY-MM-DD"),
           start_time: {
             hours:
-              (workplan.start_time
-                ? workplan.start_time?.split("T")[1]?.split(":")[0]
+              (workplan.schedule_date
+                ? workplan.schedule_date?.split("T")[1]?.split(":")[0]
                 : "12") ?? "12",
             minutes:
-              (workplan.start_time
-                ? workplan.start_time?.split("T")[1]?.split(":")[1]
+              (workplan.schedule_date
+                ? workplan.schedule_date?.split("T")[1]?.split(":")[1]
                 : "00") ?? "00",
             type: workplan.start_time_type ?? "am",
           },
