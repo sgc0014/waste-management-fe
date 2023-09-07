@@ -355,7 +355,7 @@ function DestinationFilter({
               setSearchVechile={setSearchSite}
             />
 
-           {stateDashboardType !== "truck" && <Box pt={"26px"} textAlign={"end"}>
+            {<Box pt={"26px"} textAlign={"end"}>
               <Button
                 onClick={() => {
                   setFavoriteMode(!favoriteMode);
