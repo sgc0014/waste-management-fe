@@ -181,7 +181,7 @@ export const AddAndEditUserModal = ({
 
     }
     console.log('linkType', linkType, linkCity)
-    if (linkType !== "link type" ) {
+    if (linkType !== "link type") {
       if (linkType === "City") {
         if (!linkCity || linkCity.length === 0) {
           toast.error("Please select city");
@@ -284,7 +284,7 @@ export const AddAndEditUserModal = ({
       requiredCheck = true;
     }
     console.log('linkType', linkType)
-    if (linkType !== "link type" ) {
+    if (linkType !== "link type") {
       if (linkType === "City") {
         if (!linkCity || linkCity.length === 0) {
           toast.error("Please select city");
@@ -552,7 +552,7 @@ export const AddAndEditUserModal = ({
                     </Form.Label>
                   </Form.Group>
                 </Col>
-                <Col lg={12}>
+                <Col lg={12}>{console.log('permittedRoles', permittedRoles)}
                   <div className="new-user-role-list-box">
                     {permittedRoles?.allowedRoles
                       ?.filter((data) => data?.roles__name)

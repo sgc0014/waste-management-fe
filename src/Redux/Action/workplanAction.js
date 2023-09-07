@@ -2081,10 +2081,13 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
     } = getState().workplanReducer;
     console.log("payloaddd", containerOptions, containers, newRule);
     const authState = getState().authReducer;
+    const userDetails = authState?.AuthData?.userDetails;
+
     if (!type && id) {
       const { data } = await axios3.patch(`workplan/waste_category_update/${id}/`, {
         name: name, // required
-
+        customer: authState?.AuthData?.userDetails?.customer_id,
+        contract: authState?.AuthData?.userDetails?.contract_id,
         containers:
           containers && containers?.length
             ? containers?.map((el) => (typeof el === "object" ? el?.value : el))
@@ -2150,7 +2153,8 @@ export const saveWorkplanRuleSave = (cb) => async (dispatch, getState) => {
     } else {
       const { data } = await axios3.post(`workplan/waste_category_create/`, {
         name: name, // required
-
+        customer: authState?.AuthData?.userDetails?.customer_id,
+        contract: authState?.AuthData?.userDetails?.contract_id,
         containers:
           containers && containers?.length
             ? containers?.map((el) => (typeof el === "object" ? el?.value : el))
