@@ -253,7 +253,7 @@ export default function ContainerReport() {
     const params = {
       bin_type: undefined,
       // zone_list: finalZone ? "'" + finalZone + "'" : "all",
-      city_list: finalCity ? "'" + finalCity + "'" : `'all'`,
+      city_list: finalCity ? "'" + finalCity + "'" : dashboardType === 'container' ? undefined : `'all'`,
       // city_list: finalType ? "'" + finalType + "'" : "all",
       imei: finalContainer ? "'" + finalContainer + "'" : `'all'`,
       site: finalSite ? "'" + finalSite + "'" : undefined,
