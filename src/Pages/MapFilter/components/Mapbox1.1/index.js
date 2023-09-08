@@ -293,13 +293,13 @@ const ContainerMarker = (props) => {
                   </StyledTypo2>
                 </StyledTypo2>
                 <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
-                  {translate("SENSOR_ID")}:{" "}
+                  {translate("Code Id")}:{" "}
                   <StyledTypo2
                     component={"span"}
                     fontSize={"medium"}
                     fontWeight={"400"}
                   >
-                    {data?.sensor_id ?? "-"}
+                    {data?.code_id ?? "-"}
                     { }
                   </StyledTypo2>
                 </StyledTypo2>
@@ -321,9 +321,9 @@ const ContainerMarker = (props) => {
                       fontSize={"medium"}
                       fontWeight={"400"}
                     >
-                      {moment(data?.next_schedule_date).format(
+                      {data?.next_schedule_date ? moment(data?.next_schedule_date).format(
                         "YYYY-MM-DD LT"
-                      )}
+                      ) : '- '}
                     </StyledTypo2>
                   </StyledTypo2>
                   <StyledTypo2 fontSize={"medium"} fontWeight={"300"}>
