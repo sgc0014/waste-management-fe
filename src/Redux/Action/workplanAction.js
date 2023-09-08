@@ -1191,7 +1191,7 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
         occurence_to: searchDateTo,
         last_executed_date: searchExecutedDate,
         workplan_name: !!searchWord.length ? searchWord : undefined,
-        status: !!searchStatus.length ? searchStatus : undefined,
+        status: !!searchStatus.length ? searchStatus.map(el => el?.value).join(',') : undefined,
       },
     });
     console.log("workplanlist", data);
