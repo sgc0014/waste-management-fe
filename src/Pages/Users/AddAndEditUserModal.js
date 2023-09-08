@@ -639,7 +639,7 @@ export const AddAndEditUserModal = ({
                 <Col lg={12} className="my-3">
                   <Form.Label>{translate("Customer")}</Form.Label>
                   <CustomMultiSelect
-                    disabled={contract?.length > 0 ? false : true}
+                    disabled={localStorage.getItem("is_admin") === "true" ? contract?.length > 0 ? false : true : false}
                     singleSelect
                     options={customerOptionList}
                     displayValue="customer_name"
