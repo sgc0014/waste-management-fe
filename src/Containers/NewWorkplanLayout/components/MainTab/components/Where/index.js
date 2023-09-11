@@ -143,6 +143,7 @@ function Where({
             sx={{ borderRadius: "30px" }}
             boxShadow={"0px 4px 6px rgba(0, 0, 0, 0.08)"}
             width={"80vw"}
+            maxWidth={'1220px'}
             height={"470px"}
           >
             <DestinationFilter

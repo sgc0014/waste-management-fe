@@ -146,7 +146,7 @@ const initialState = {
     type: "am",
   },
   repeat: "DAY",
-  period: 3,
+  period: 1,
   day_week_month: [],
   containers_quote: 0,
   workplanList: [],

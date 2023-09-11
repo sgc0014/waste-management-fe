@@ -540,7 +540,7 @@ const ThresholdAdd = ({
                 fontWeight={500}
                 sx={{ color: "#181C32" }}
               >
-                {translate("Set")} {threshold_type} {translate("Range")} (%)
+                {translate("Set")} {threshold_type} {translate("Range")}  ({` ${thresholdValue[1]} `}%)
               </Typography>
               <Box mt={"22px"}>
                 <CustomSlider
