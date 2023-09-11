@@ -1010,16 +1010,30 @@ export const saveWorkplanSave = (cb) => async (dispatch, getState) => {
         }
       );
       workplanState?.editWorkplan === null && dispatch(resetWorkplan());
-      const { data: workplanDetail } = await axios3.get(`workplan/workplan_status/${workplanState?.editWorkplan?.id}`);
-      if (workplanDetail?.data?.status === 'ACTIVE') {
-        const { data } = await axios3.post(
-          `/workplan/initialize/`, {
-          "work_plan_id": workplanState?.editWorkplan?.id,
-          "trigger_type": "MANUAL"
+      let workplanDetail = null
+      try {
+        const { data: workplanDetail } = await axios3.get(`workplan/workplan_status/${workplanState?.editWorkplan?.id}`);
+        if (workplanDetail?.data?.status === 'ACTIVE') {
+          try {
+            const { data: initializeResp } = await axios3.post(
+              `/workplan/initialize/`, {
+              "work_plan_id": workplanState?.editWorkplan?.id,
+              "trigger_type": "MANUAL"
+            }
+            )
+            dispatch(saveWorkplanSuccess(initializeResp, true));
+
+          } catch (error) {
+            dispatch(saveWorkplanSuccess(data, true));
+
+          }
+
         }
-        )
+      } catch (error) {
+
+        dispatch(saveWorkplanSuccess(data, true));
       }
-      dispatch(saveWorkplanSuccess(data, true));
+
       if (cb) {
         cb();
       }
