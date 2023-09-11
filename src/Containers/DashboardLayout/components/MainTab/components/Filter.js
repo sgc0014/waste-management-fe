@@ -48,6 +48,7 @@ function Filter({ expand, toggleExpand,
     selectedSite,
     selectedRegion,
     selectedContainers,
+    group_by
   } = useSelector((state) => state.filterReducer);
 
   const router = useLocation()
@@ -121,6 +122,10 @@ function Filter({ expand, toggleExpand,
   useEffect(() => {
     setSelectedContainer(selectedContainers)
   }, [selectedContainers])
+  
+  useEffect(() => {
+    setStateGroupBy(group_by)
+  }, [group_by])
 
   console.log('stateSelectedContainer', stateSelectedContainer,selectedContainers)
 
