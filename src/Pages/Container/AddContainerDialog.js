@@ -236,38 +236,8 @@ export const AddContainerDialog = (props) => {
     });
   };
   const setAllConatinersData = () => {
-    getAllContainers(1, 10)
-      .then((response) => {
-        getContainerDetails(response?.data?.results)
-          .then((containerDetails) => {
-            const newContainerData = response?.data?.results.map((el) => {
-              const detailedContainerInfo = containerDetails?.data?.find(
-                (data) => data?.CONTAINER_ID === el?.container_id
-              );
-              if (detailedContainerInfo) {
-                return {
-                  ...el,
-                  ...detailedContainerInfo,
-                };
-              }
-              return el;
-            });
+    props.setContainerOnAction()
 
-            dispatch({
-              type: GET_ALL_CONTAINER_SUCCESS,
-              payload: newContainerData ?? response?.data?.results,
-            });
-          })
-          .catch((error) => {
-            dispatch({
-              type: GET_ALL_CONTAINER_SUCCESS,
-              payload: response?.data?.results,
-            });
-          });
-      })
-      .catch((error) => {
-        toast.error("Something went wrong. Please try again!!");
-      });
   };
   const onSubmit = async (e) => {
     e.preventDefault();

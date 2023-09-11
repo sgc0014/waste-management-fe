@@ -1,68 +1,38 @@
+import { AdapterMoment } from "@/Components/DatePickers/AdapterMoment";
+import { FilterAlt } from "@mui/icons-material";
 import {
   Box,
-  Card,
-  FormControlLabel,
-  IconButton,
-  InputAdornment,
-  LinearProgress,
-  Pagination,
-  PaginationItem,
-  Popover,
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  TextField,
-  Typography,
-  styled,
   Button,
   ClickAwayListener,
+  FormControlLabel,
+  InputAdornment,
+  Popover,
+  TextField,
+  Typography,
+  styled
 } from "@mui/material";
-import CalendarTodayIcon from "@/assets/images/calendar.svg";
-import { setAllFilter } from "@/Redux/Action/mapAction";
-import { filterStart } from "@/Redux/Action/mapAction";
 import { DatePicker, LocalizationProvider } from "@mui/x-date-pickers";
-import { FilterAlt } from "@mui/icons-material";
 import moment from "moment";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { AdapterMoment } from "@/Components/DatePickers/AdapterMoment";
 import {
-  compareWorkplan,
   fetchWorkplan,
-  fetchWorkplanActualRoute,
-  fetchWorkplanDetails,
-  onGetDetailedWorkplan,
-  onGetSummaryWorkplan,
-  onSaveNote,
   onSelectCurrentWorkplan,
-  setWorkplanAllFilter,
+  setWorkplanAllFilter
 } from "../../../../Redux/Action/workplanAction";
 
-import DownloadIcon from "@mui/icons-material/Download";
-import VisibilityIcon from "@mui/icons-material/Visibility";
 
-import EditIcon from "@mui/icons-material/Edit";
 
-import CloseIcon from "@mui/icons-material/Close";
-import SaveIcon from "@mui/icons-material/Save";
 
-import { toast } from "react-toastify";
-import axios1, { API } from "../../../../axiosConfig1";
-import { Search } from "@mui/icons-material";
-import { translate } from "@/helpers/common";
-import { getWorkplanType } from "@/Helper";
-import FilterCalendar from "./FilterCalendar";
-import InputLabel from "@mui/material/InputLabel";
-import MenuItem from "@mui/material/MenuItem";
-import FormControl from "@mui/material/FormControl";
-import Select from "@mui/material/Select";
-import { handleChangeSidebar } from "@/Redux/Action/uiAction";
 import { FillButton } from "@/Components/Buttons";
 import CustomMultiSelect from "@/Components/CustomMultiSelect/CustomMultiSelect";
+import { translate } from "@/helpers/common";
+import { Search } from "@mui/icons-material";
+import FormControl from "@mui/material/FormControl";
+import MenuItem from "@mui/material/MenuItem";
+import Select from "@mui/material/Select";
 import { debounce } from "lodash";
+import FilterCalendar from "./FilterCalendar";
 
 const StyledTypo = styled((props) => {
   const { ...other } = props;
