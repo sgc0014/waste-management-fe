@@ -543,6 +543,27 @@ const ContainerList = () => {
       });
   };
 
+  const setContainerOnAction = () => {
+    const customerIds = selectedCustomer.map((item) => item.id);
+    const locationIds = selectedLocation.map((item) => item?.id);
+    const siteIds = selectedSiteId.map((item) => item?.id);
+    const regionIds = selectedRegion.map((item) => item?.id);
+    const cityIds = selectedCity.map((item) => item?.id);
+    const zoneIds = selectedZone.map((item) => item?.id);
+    getAllContainerList(
+      currentPage,
+      customerIds.join(","),
+      selectedContainerType,
+      createdBy,
+      debouncedSearch,
+      locationIds.join(","),
+      siteIds.join(","),
+      regionIds.join(","),
+      cityIds.join(","),
+      zoneIds.join(",")
+    );
+  }
+
   const sensorError = (item) =>
     Number(item?.HEIGHT) === 99 || Number(item?.HEIGHT) === 9999 ? true : false;
 
@@ -1171,6 +1192,7 @@ const ContainerList = () => {
                   onHide={() => setViewContainerDialogShow(false)}
                   data={singleContainer}
                   openEditContainer={() => setEditContainerDialogShow(true)}
+                  setContainerOnAction={setContainerOnAction}
                 />
               )}
               {/* View Container  end*/}
@@ -1180,6 +1202,8 @@ const ContainerList = () => {
                 <EditContainerDialog
                   singleContainer={singleContainer}
                   onHide={() => setEditContainerDialogShow(false)}
+                  setContainerOnAction={setContainerOnAction}
+
                 />
               )}
               {/* Edit Container end */}
@@ -1189,6 +1213,8 @@ const ContainerList = () => {
                 <AddContainerDialog
                   onHide={() => setAddContainerDialogShow(false)}
                   setCurrentPage={setCurrentPage}
+                  setContainerOnAction={setContainerOnAction}
+
                 />
               )}
               {/* Add New Container end */}
