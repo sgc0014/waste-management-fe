@@ -42,7 +42,6 @@ import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { getWorkplanType } from "@/Helper";
 import moment from "moment";
-import momentTz from "moment-timezone";
 import { OutlinedButton } from "@/Components/Buttons";
 
 const StyledTypo = styled((props) => {
@@ -165,7 +164,7 @@ function WorkplanDetails() {
     }
   };
 
-  const { selectedWorkplan,selectedWorkplanCountainers } = useSelector((state) => state.workplanReducer);
+  const { selectedWorkplan, selectedWorkplanCountainers } = useSelector((state) => state.workplanReducer);
 
   const StyledImg = (url) => {
     return <img src={url} alt="alt text" style={{ marginRight: "7px" }} />;
@@ -542,10 +541,11 @@ function WorkplanDetails() {
               </StyledTypo1>{" "}
               <StyledTypo2>
                 {selectedWorkplan
-                  ? momentTz(selectedWorkplan?.schedule_date)
-                    .tz("Israel")
-                    .format("LLLL")
-                  : "-"}
+                  ?
+                  (selectedWorkplan?.schedule_date.split("T")[0] + " " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[0] + " : " + selectedWorkplan.schedule_date?.split("T")[1]?.split(":")[1] + " " + selectedWorkplan.start_time_type)
+                  : '-'
+
+                }
               </StyledTypo2>
             </StyledBox1>
             <StyledBox1>
@@ -652,9 +652,10 @@ function WorkplanDetails() {
                   <Link to="#">
                     {" "}
                     {selectedWorkplan
-                      ? momentTz(selectedWorkplan?.last_schedule_date)
-                        .tz("Israel")
-                        .format("LLLL")
+                      ?
+                      moment(selectedWorkplan?.last_executed).format(
+                        "LLLL"
+                      )
                       : "-"}
                   </Link>
                 </Typography>
@@ -680,8 +681,7 @@ function WorkplanDetails() {
                 >
                   <Link to="#">
                     {selectedWorkplan
-                      ? momentTz(selectedWorkplan?.last_schedule_date)
-                        .tz("Israel")
+                      ? moment(selectedWorkplan?.last_schedule_date)
                         .format("LLLL")
                       : "-"}
                   </Link>
