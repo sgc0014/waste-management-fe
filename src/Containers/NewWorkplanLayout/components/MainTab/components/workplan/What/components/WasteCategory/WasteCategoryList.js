@@ -6,13 +6,15 @@ import {
   Typography,
   styled,
   Box,
+  TextField,
+  InputAdornment,
 } from "@mui/material";
 import Popper from "@mui/material/Popper";
 import Fade from "@mui/material/Fade";
 import ResetButton from "../../../../ResetButton";
-import { Add, ChevronLeft, ChevronRight, Remove } from "@mui/icons-material";
+import { Add, ChevronLeft, ChevronRight, Remove, Search } from "@mui/icons-material";
 import dotsSvg from "../../../../../../../../../assets/images/dots-vertical.svg";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import refreshSvg from "../../../../../../../../../assets/images/refresh.svg";
 import pencilSvg from "../../../../../../../../../assets/images/pencil-outline.svg";
 import deleteSvg from "../../../../../../../../../assets/images/delete-outline.svg";
@@ -68,6 +70,10 @@ const WasteCategoryList = ({
   setNameMode,
 }) => {
   const dispatch = useDispatch();
+
+  const [search, setSearch] = useState("");
+  const [filtered, setfiltered] = useState([]);
+
   const { selectedRuleList, ruleList } = useSelector(
     (state) => state.workplanReducer
   );
@@ -86,6 +92,18 @@ const WasteCategoryList = ({
       })
     );
   };
+
+  useEffect(() => {
+    if (ruleList) {
+      setfiltered(
+        ruleList.filter((el) =>
+          el?.name.toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    } else {
+      setfiltered([]);
+    }
+  }, [search,]);
   return (
     <Box className={"test"} sx={{ position: "relative" }}>
       <Box mt={"20px"}>
@@ -124,21 +142,43 @@ const WasteCategoryList = ({
         </Box>
 
         <Divider />
-        <MuiTypography
-          sx={{
-            whiteSpace: "noWrap",
-            marginTop: "18px",
-            marginLeft: "7px",
-            fontWeight: 500,
-          }}
-        >
-          {translate("Select Waste Category List")}(
-          {selectedRuleList && selectedRuleList?.length})
-        </MuiTypography>
+        <Box pb={"10px"} display={'flex'} alignItems={'center'} justifyContent={'space-between'} >
+          <MuiTypography
+            sx={{
+              whiteSpace: "noWrap",
+              marginTop: "18px",
+              marginLeft: "7px",
+              fontWeight: 500,
+            }}
+          >
+            {translate("Select Waste Category List")}(
+            {selectedRuleList && selectedRuleList?.length})
+          </MuiTypography>
+
+          <Box  >
+            <TextField
+              sx={{ maxWidth: "160px" }}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <Search />
+                  </InputAdornment>
+                ),
+                style: {
+                  height: "33px",
+                  borderRadius: "40px",
+                },
+              }}
+              placeholder={translate("Search")}
+            />
+          </Box>
+        </Box>
 
         <Box pt={"10px"} pl={"10px"} maxHeight={"228px"} overflow={"auto"}>
-          {ruleList &&
-            ruleList?.map((rule) => (
+          {filtered &&
+            filtered?.map((rule) => (
               <SingleWasteCategory
                 edit={true}
                 key={rule?.id}

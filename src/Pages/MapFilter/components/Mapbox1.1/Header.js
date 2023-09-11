@@ -2,62 +2,47 @@ import RoomIcon from "@mui/icons-material/Room";
 import {
   Box,
   ClickAwayListener,
-  Collapse,
   Divider,
   Drawer,
   Grid,
-  InputAdornment,
   Tab,
   Tabs,
-  TextField,
   Tooltip,
-  Typography,
+  Typography
 } from "@mui/material";
-import Button from "@mui/material/Button";
-import Card from "@mui/material/Card";
-import CardContent from "@mui/material/CardContent";
 import moment from "moment";
 import { useDispatch, useSelector } from "react-redux";
 
 import _, { debounce, groupBy } from "lodash";
-import mapFilterSvg from "../../../../assets/images/mapFilter.svg";
 import containerFilter from "../../../../assets/images/containerFilter.svg";
-import workplanFilter from "../../../../assets/images/workplanFilter.svg";
 import dumpTruck from "../../../../assets/images/dump-truck.svg";
+import mapFilterSvg from "../../../../assets/images/mapFilter.svg";
+import workplanFilter from "../../../../assets/images/workplanFilter.svg";
 
 import "../custom.css";
 
 // import Test from '../../../../assets/images/Marker.png';
 import {
-  Check,
   Close,
-  KeyboardArrowRight,
-  Search,
-  Settings,
+  KeyboardArrowRight
 } from "@mui/icons-material";
-import { IconButton, Popper } from "@mui/material";
+import { IconButton } from "@mui/material";
 import { styled } from "@mui/system";
 import { useEffect, useMemo, useRef, useState } from "react";
 import ContainerList from "./ContainerList";
 import VehicleList from "./VehicleList";
 
-import {
-  onFetchContainerStart,
-  onFetchTruckWeight,
-  onFetchVehicleStart,
-  onFetchWorkplanStart,
-} from "../../../../Redux/Action/mapAction";
+import { translate } from "@/helpers/common";
 import ContainerRoute from "./ContainerRoute";
 import TruckWeightTab from "./TruckWeight";
+import TruckWeightList from "./TruckWeightList";
 import VehicleRoute from "./VehicleRoute";
 import WorkplanList from "./WorkplanList";
-import TruckWeightList from "./TruckWeightList";
-import { translate } from "@/helpers/common";
 
-import filterSvg from "./../../../../assets/images/filter.svg";
 import containerSvg from "./../../../../assets/images/containerSvg.svg";
-import workplanSvg from "./../../../../assets/images/workplanSvg.svg";
+import filterSvg from "./../../../../assets/images/filter.svg";
 import truckSvg from "./../../../../assets/images/truck.svg";
+import workplanSvg from "./../../../../assets/images/workplanSvg.svg";
 
 function Header({
   selectedCity,

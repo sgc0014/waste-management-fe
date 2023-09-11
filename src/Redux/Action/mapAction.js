@@ -203,21 +203,21 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
       console.log("error", error);
     }
     let containerSensorData = [];
-    if (
-      userFilterData?.data?.containers &&
-      !!userFilterData?.data?.containers.length
-    ) {
-      const finalContainer = userFilterData?.data?.containers
-        .map((elem) => elem?.container_id)
-        .reduce((f, s) => `${f}','${s}`);
+    // if (
+    //   userFilterData?.data?.containers &&
+    //   !!userFilterData?.data?.containers.length
+    // ) {
+    //   const finalContainer = userFilterData?.data?.containers
+    //     .map((elem) => elem?.container_id)
+    //     .reduce((f, s) => `${f}','${s}`);
 
-      const [containerSensorResponse] = await Promise.all([
-        axios.post(`/api/container/latest_container_details`, {
-          imei: finalContainer ? "'" + finalContainer + "'" : undefined,
-        }),
-      ]);
-      containerSensorData = containerSensorResponse?.data ?? [];
-    }
+    //   const [containerSensorResponse] = await Promise.all([
+    //     axios.post(`/api/container/latest_container_details`, {
+    //       imei: finalContainer ? "'" + finalContainer + "'" : undefined,
+    //     }),
+    //   ]);
+    //   containerSensorData = containerSensorResponse?.data ?? [];
+    // }
     let city_list = [],
       zone_list = [],
       vechiles = [],
@@ -325,6 +325,8 @@ export const fetchDefaultData = () => async (dispatch, getState) => {
         truckDetails: trucKDetails,
       })
     );
+    dispatch(filterDestinationStart());
+
   } catch (error) {
     console.log("error", error);
     dispatch(fetchDefaultFail());
@@ -482,6 +484,7 @@ export const filterStart = (address, name) => async (dispatch, getState) => {
 
     dispatch(fetchCity(cityPolygon));
     dispatch(setAllFilter({ plate_event }));
+
   } catch (error) {
     console.log("error", error);
     dispatch(filterFail("lift"));
