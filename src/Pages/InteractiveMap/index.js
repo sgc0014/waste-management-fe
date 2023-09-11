@@ -1,9 +1,7 @@
-import { useEffect } from "react";
 import LayoutContainer from "../../Containers/InteractiveMapLayout";
 import Mapbox from "../MapFilter/components/Mapbox1.1";
 
 import { useDispatch, useSelector } from "react-redux";
-import { onFetchContainerStart, onFetchTruckWeight, onFetchVehicleStart, onFetchWorkplanStart } from "@/Redux/Action/mapAction";
 
 function Dashboard() {
   const dispatch = useDispatch()

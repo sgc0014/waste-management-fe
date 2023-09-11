@@ -21,6 +21,7 @@ import Wrapper from "../Wrapper";
 import { translate } from "../../../../../../helpers/common";
 import { useDispatch } from "react-redux";
 import { onFetchContainerStartInteractive } from "@/Redux/Action/interactiveMapAction";
+import { filterDestinationStart, setAllFilter } from "@/Redux/Action/mapAction";
 
 const Typography = styled(MuiTypography, {
   shouldForwardProp: (prop) => prop !== "open",
@@ -108,7 +109,20 @@ function What({
             >
               <Typography color="black">{translate("What")}</Typography>
               <IconButton
-                onClick={handleReset}
+                onClick={() => {
+                  dispatch(
+                    setAllFilter({
+                      searchValue: "Israel",
+                      searchMode: "country",
+                      searchPolygon: null,
+                      searchType: "All",
+                      containerPageData: false,
+                      selectedTruckWeightDetail: [],
+                    })
+                  );
+                  dispatch(filterDestinationStart());
+
+                }}
                 sx={{
                   background:
                     "linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), #7239EA",
@@ -156,7 +170,6 @@ function What({
                     handleFilter();
 
                     dispatch(onFetchContainerStartInteractive());
-
 
 
 
