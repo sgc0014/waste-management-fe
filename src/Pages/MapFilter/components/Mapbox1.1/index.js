@@ -1643,12 +1643,12 @@ export default function Index() {
           resetMap: false,
         })
       );
-    } else {
-      handleResetSearchMode();
+      handleResetSearchMainMode();
+
     }
   }, [filterState?.resetMap]);
 
-  const handleResetSearchMode = () => {
+  const handleResetSearchMainMode = () => {
     setCityMode(true);
     setSelectedMarker(null);
     setSingleVehicleMode(null);
@@ -1677,7 +1677,6 @@ export default function Index() {
       })
     );
     dispatch(filterDestinationStart());
-    dispatch(filterStart());
   };
 
   {
@@ -1716,7 +1715,7 @@ export default function Index() {
         isLoaded={isLoaded}
         handleCitySearchClick={handleCitySearchClick}
         handleLocationClick={handleLocationClick}
-        handleResetSearchMode={handleResetSearchMode}
+        handleResetSearchMode={handleResetSearchMainMode}
         containersList={containersList}
         setContainersList={setContainersList}
         setTruckWeightList={setTruckWeightList}
