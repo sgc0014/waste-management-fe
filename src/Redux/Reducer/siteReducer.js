@@ -22,6 +22,7 @@ import {
   FETCH_SITE_DEFAULT_START,
   FETCH_SITE_DEFAULT_FAIL,
   FETCH_SITE_DEFAULT_SUCCESS,
+  GET_SITE_DETAILS,
 } from "../Action/types.js";
 
 const initialState = {
@@ -39,27 +40,28 @@ const initialState = {
   singleSiteGroup: {},
   SuccessUpdateSitesGroup: {},
   SuccessDeleteSiteGroup: {},
-loading:false,
-siteIdOptions:[],
+  loading: false,
+  siteIdOptions: [],
   allSiteTypesByCustomerResponse: {},
+  selectedSiteDetails: {}
 };
 
 const zoneReducer = (state = initialState, action) => {
   switch (action.type) {
     case FETCH_SITE_DEFAULT_START:
-      return{
+      return {
         ...state,
-        loading:true
+        loading: true
       }
     case FETCH_SITE_DEFAULT_FAIL:
       return {
         ...state,
-        loading:false
+        loading: false
       }
     case FETCH_SITE_DEFAULT_SUCCESS:
       return {
         ...state,
-        loading:false,
+        loading: false,
         ...action.payload
       }
     case GET_ALL_SITE_TYPE_DETAIL:
@@ -82,7 +84,11 @@ const zoneReducer = (state = initialState, action) => {
         currentAction: action.type,
       };
 
-
+    case GET_SITE_DETAILS:
+      return {
+        ...state,
+        selectedSiteDetails: action.payload,
+      };
 
     case SUCCESS_ADD_SITE:
       return {

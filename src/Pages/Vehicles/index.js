@@ -66,7 +66,8 @@ import { CurrencyInput } from '../../Components/Currency';
 import { Divider } from '@mui/material';
 import {
   allRegionByCustomer,
-  getAllRegionWithLimitedData
+  getAllRegionWithLimitedData,
+  getRegionLinked
 } from '@/Redux/Action/regionAction';
 import {
   allSiteByCustomer,
@@ -159,7 +160,7 @@ function Vehicles() {
   const [initial, setInitial] = useState(true);
   const [region, setRegion] = useState([]);
   const [site, setSite] = useState([]);
-  const { allRegion, Region } = useSelector((state) => state.regionReducer);
+  const { allRegion, Region, selectedRegionDetails } = useSelector((state) => state.regionReducer);
   const { allSite, Sites } = useSelector((state) => state.siteReducer);
 
   const isCustomerAssign = CheckIsItAccessible('assignCustomer', 'customer');
@@ -907,7 +908,7 @@ function Vehicles() {
 
   const handleAssignRegion = (selectedZoneList = []) => {
     setRegion(selectedZoneList);
-
+    setSite([])
     const ZoneIds = selectedZoneList.map(
       (selectedZoneDetails) => selectedZoneDetails.id
     );
@@ -948,6 +949,15 @@ function Vehicles() {
       dispatch(getLinkedZone(zoneIds[0]));
     }
   }, [VehicleZone]);
+
+
+
+  useEffect(() => {
+    if (region && region.length) {
+      const regionIds = region.map((v) => v.id);
+      !!regionIds.length && dispatch(getRegionLinked(regionIds));
+    }
+  }, [region]);
 
   const checkCustomerLinkedDisableField = () => {
     if (ActionType === 'view') {
@@ -1211,7 +1221,12 @@ function Vehicles() {
                               setSite([])
                               setVehicleCity(data)
                             }}
-                            onRemove={(data) => setVehicleCity(data)}
+                            onRemove={(data) => {
+                              setVehicleZone([])
+                              setRegion([])
+                              setSite([])
+                              setVehicleCity(data)
+                            }}
                             onIt={true}
 
                           // disablePreSelectedValues={ActionType === "view"}
@@ -1261,12 +1276,16 @@ function Vehicles() {
                         <Form.Label>{translate('Link Site')}</Form.Label>
                         <CustomMultiSelect
                           options={
-                            VehicleCity.length !== 0 ?
-                              selectedCityDetails?.results?.linked_sites
+                            region.length !== 0 ?
+                              selectedRegionDetails?.results?.linked_sites
                               :
-                              VehicleCustomer.length === 0
-                                ? Sites
-                                : allSite?.results
+                              VehicleCity.length !== 0 ?
+                                selectedCityDetails?.results?.linked_sites
+                                :
+
+                                VehicleCustomer.length === 0
+                                  ? Sites
+                                  : allSite?.results
                           }
                           displayValue={'name'}
                           selectedValues={site}
