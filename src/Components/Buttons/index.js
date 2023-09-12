@@ -90,10 +90,12 @@ export const FillButton = ({
   radius = "6px",
   size = "14px",
   children,
-  onClick
+  onClick,
+  style
 }) => {
   return (
     <Box
+      style={style}
       sx={{
         display: "flex",
         justifyContent: "center",
