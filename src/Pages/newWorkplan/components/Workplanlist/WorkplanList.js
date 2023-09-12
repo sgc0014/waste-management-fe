@@ -397,10 +397,12 @@ function WorkplanList({ handleChange }) {
               workplanList.map((workplan, i) => (
                 <TableRow
                   hover
+                  name={'tableRow'}
                   role="checkbox"
                   tabIndex={-1}
                   key={workplan?.id}
                   onClick={(e) => {
+                    console.log('e', e)
                     handleViewSelectWorkplan(workplan, false);
                   }}
                 >
@@ -408,7 +410,7 @@ function WorkplanList({ handleChange }) {
                     ?.filter((el) => el.visible)
                     .map((head) =>
                       head?.id === "name" ? (
-                        <TableCell>
+                        <TableCell id="name">
                           <Box
                             display="inline-flex"
                             alignItems={"center"}
