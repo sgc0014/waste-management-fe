@@ -28,8 +28,8 @@ import { Divider } from "@mui/material";
 import { allZoneByCustomer, getLinkedZone, getSingleZone } from "./../../Redux/Action/zoneAction";
 import { getLocationByCustomer } from "./../../Redux/Action/locationAction";
 import { getAllCitiesByCustomer, getCityDetails, getCityLinked } from "../../Redux/Action/cityAction.js";
-import { allRegionByCustomer } from "@/Redux/Action/regionAction";
-import { allSiteByCustomer } from "@/Redux/Action/siteAction";
+import { allRegionByCustomer, getRegionLinked } from "@/Redux/Action/regionAction";
+import { allSiteByCustomer, getSiteLinked } from "@/Redux/Action/siteAction";
 
 export const EditContainerDialog = (props) => {
   console.log("props==>", props);
@@ -89,8 +89,8 @@ export const EditContainerDialog = (props) => {
   const { Zones, allZone } = useSelector((state) => state.zoneReducer);
   const { Cities, allCity, selectedCityDetails } = useSelector((state) => state.cityReducer);
 
-  const { allRegion, Region } = useSelector((state) => state.regionReducer);
-  const { allSite, Sites } = useSelector((state) => state.siteReducer);
+  const { allRegion, Region, selectedRegionDetails } = useSelector((state) => state.regionReducer);
+  const { allSite, Sites, selectedSiteDetails } = useSelector((state) => state.siteReducer);
   const { Locations, allLocationByCustomer } = useSelector(
     (state) => state.locationReducer
   );
@@ -123,9 +123,17 @@ export const EditContainerDialog = (props) => {
   };
   const handleAssignCities = (selectedTypeList = []) => {
     setCities(selectedTypeList);
+    setZones([])
+    setRegion([])
+    setSite([])
+    setLocations([])
     setForm({
       ...form,
       city: selectedTypeList.length ? selectedTypeList[0] : null,
+      zone: [],
+      region: [],
+      site: [],
+      location: []
     });
   };
   const handleAssignZones = (selectedZoneList = []) => {
@@ -156,20 +164,23 @@ export const EditContainerDialog = (props) => {
   };
   const handleAssignRegion = (selectedZoneList = []) => {
     setRegion(selectedZoneList);
-
+    setSite([])
+    setLocations([])
     const ZoneIds = selectedZoneList.map(
       (selectedZoneDetails) => selectedZoneDetails.id
     );
-    setForm({ ...form, ["region"]: ZoneIds });
+    setForm({ ...form, ["region"]: ZoneIds, site: [], location: [] });
 
   };
   const handleAssignSite = (selectedZoneList = []) => {
     setSite(selectedZoneList);
+    setLocations([])
+
 
     const ZoneIds = selectedZoneList.map(
       (selectedZoneDetails) => selectedZoneDetails.id
     );
-    setForm({ ...form, ["site"]: ZoneIds });
+    setForm({ ...form, ["site"]: ZoneIds, location: [] });
 
   };
   const handleAssignOperationalStatus = (
@@ -241,7 +252,7 @@ export const EditContainerDialog = (props) => {
   };
 
   const setAllConatinersData = () => {
-    
+
     props.setContainerOnAction()
   };
   const onHandleSubmit = (e) => {
@@ -390,6 +401,20 @@ export const EditContainerDialog = (props) => {
       dispatch(getLinkedZone(zoneIds));
     }
   }, [zones]);
+
+  useEffect(() => {
+    if (site && site.length) {
+      const siteIds = site.map((v) => v.id);
+      !!siteIds.length && dispatch(getSiteLinked(siteIds));
+    }
+  }, [site]);
+
+  useEffect(() => {
+    if (region && region.length) {
+      const regionIds = region.map((v) => v.id);
+      !!regionIds.length && dispatch(getRegionLinked(regionIds));
+    }
+  }, [region]);
 
   return (
     <>
@@ -845,12 +870,15 @@ export const EditContainerDialog = (props) => {
                       <CustomMultiSelect
                         singleSelect
                         options={
-                          cities.length !== 0 ?
-                            selectedCityDetails?.results?.linked_sites
+                          region.length !== 0 ?
+                            selectedRegionDetails?.results?.linked_sites
                             :
-                            customerGroups.length === 0
-                              ? Sites
-                              : allSite?.results
+                            cities.length !== 0 ?
+                              selectedCityDetails?.results?.linked_sites
+                              :
+                              customerGroups.length === 0
+                                ? Sites
+                                : allSite?.results
                         }
                         displayValue={'name'}
                         selectedValues={site}
@@ -869,7 +897,20 @@ export const EditContainerDialog = (props) => {
                       </Form.Label>
                       <CustomMultiSelect
                         singleSelect
-                        options={Locations}
+                        options={
+                          site.length !== 0 ?
+                            selectedSiteDetails?.results?.linked_locations
+                            :
+                            region.length !== 0 ?
+                              selectedRegionDetails?.results?.linked_locations
+                              :
+                              cities.length !== 0 ?
+                                selectedCityDetails?.results?.linked_locations
+                                :
+
+                                VehicleCustomer.length === 0
+                                  ? Locations
+                                  : allLocationByCustomer}
                         displayValue={"name"}
                         selectedValues={locations}
                         onSelect={(data) => handleAssignLocations(data)}

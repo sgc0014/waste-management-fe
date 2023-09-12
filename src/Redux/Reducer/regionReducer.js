@@ -19,6 +19,7 @@ import {
   ADD_ALL_REGION,
   REMOVE_ALL_REGION,
   UPDATE_ALL_REGION,
+  GET_REGION_DETAILS,
 } from "../Action/types.js";
 
 const initialState = {
@@ -38,6 +39,7 @@ const initialState = {
   SuccessDeleteRegionGroup: {},
 
   allRegionTypesByCustomerResponse: {},
+  selectedRegionDetails:{}
 };
 
 const zoneReducer = (state = initialState, action) => {
@@ -77,6 +79,11 @@ const zoneReducer = (state = initialState, action) => {
         SuccessDeleteRegion: action.payload,
         currentAction: action.type,
       };
+      case GET_REGION_DETAILS:
+        return {
+          ...state,
+          selectedRegionDetails: action.payload,
+        };
 
     case GET_SINGLE_REGION_DETAIL:
       return {

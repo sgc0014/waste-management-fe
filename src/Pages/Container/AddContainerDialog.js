@@ -19,8 +19,8 @@ import { Divider } from "@mui/material";
 import { allZoneByCustomer, getLinkedZone, getSingleZone } from "./../../Redux/Action/zoneAction";
 import { getLocationByCustomer } from "./../../Redux/Action/locationAction";
 import { getAllCitiesByCustomer, getCityDetails, getCityLinked } from "../../Redux/Action/cityAction.js";
-import { allRegionByCustomer } from "@/Redux/Action/regionAction";
-import { allSiteByCustomer } from "@/Redux/Action/siteAction";
+import { allRegionByCustomer, getRegionLinked } from "@/Redux/Action/regionAction";
+import { allSiteByCustomer, getSiteLinked } from "@/Redux/Action/siteAction";
 
 export const AddContainerDialog = (props) => {
   const [coords, setCoords] = useState({});
@@ -64,8 +64,8 @@ export const AddContainerDialog = (props) => {
   const [locationBy, setLocationBy] = useState("");
   const [region, setRegion] = useState([]);
   const [site, setSite] = useState([]);
-  const { allRegion, Region } = useSelector((state) => state.regionReducer);
-  const { allSite, Sites } = useSelector((state) => state.siteReducer);
+  const { allRegion, Region, selectedRegionDetails } = useSelector((state) => state.regionReducer);
+  const { allSite, Sites, selectedSiteDetails } = useSelector((state) => state.siteReducer);
 
 
   const { allContainerType } = useSelector((state) => state.containerReducer);
@@ -130,6 +130,7 @@ export const AddContainerDialog = (props) => {
     setZones([])
     setRegion([])
     setSite([])
+    setLocations([])
     setForm({ ...form, ["region"]: [], ["site"]: [], ["zone"]: [] });
 
 
@@ -141,6 +142,7 @@ export const AddContainerDialog = (props) => {
 
     setForm({ ...form, ["zone"]: selectedZoneList });
   };
+
   const handleAssignLocations = (selectedLocationList = []) => {
     setLocations(selectedLocationList);
 
@@ -159,13 +161,15 @@ export const AddContainerDialog = (props) => {
   };
   const handleAssignRegion = (selectedZoneList = []) => {
     setRegion(selectedZoneList);
-
+    setSite([])
+    setLocations([])
 
     setForm({ ...form, ["region"]: selectedZoneList });
 
   };
   const handleAssignSite = (selectedZoneList = []) => {
     setSite(selectedZoneList);
+    setLocations([])
 
 
     setForm({ ...form, ["site"]: selectedZoneList });
@@ -310,6 +314,20 @@ export const AddContainerDialog = (props) => {
       dispatch(getLinkedZone(zoneIds));
     }
   }, [zones]);
+
+  useEffect(() => {
+    if (site && site.length) {
+      const siteIds = site.map((v) => v.id);
+      !!siteIds.length && dispatch(getSiteLinked(siteIds));
+    }
+  }, [site]);
+
+  useEffect(() => {
+    if (region && region.length) {
+      const regionIds = region.map((v) => v.id);
+      !!regionIds.length && dispatch(getRegionLinked(regionIds));
+    }
+  }, [region]);
 
   return (
     <div
@@ -739,12 +757,15 @@ export const AddContainerDialog = (props) => {
                     <CustomMultiSelect
                       singleSelect
                       options={
-                        cities.length !== 0 ?
-                          selectedCityDetails?.results?.linked_sites
+                        region.length !== 0 ?
+                          selectedRegionDetails?.results?.linked_sites
                           :
-                          customerGroups.length === 0
-                            ? Sites
-                            : allSite?.results
+                          cities.length !== 0 ?
+                            selectedCityDetails?.results?.linked_sites
+                            :
+                            customerGroups.length === 0
+                              ? Sites
+                              : allSite?.results
                       }
                       displayValue={'name'}
                       selectedValues={site}
@@ -760,9 +781,19 @@ export const AddContainerDialog = (props) => {
                     <CustomMultiSelect
                       singleSelect
                       options={
-                        VehicleCustomer.length === 0
-                          ? Locations
-                          : allLocationByCustomer
+                        site.length !== 0 ?
+                          selectedSiteDetails?.results?.linked_locations
+                          :
+                          region.length !== 0 ?
+                            selectedRegionDetails?.results?.linked_locations
+                            :
+                            cities.length !== 0 ?
+                              selectedCityDetails?.results?.linked_locations
+                              :
+
+                              VehicleCustomer.length === 0
+                                ? Locations
+                                : allLocationByCustomer
                       }
                       displayValue={"name"}
                       selectedValues={locations}
