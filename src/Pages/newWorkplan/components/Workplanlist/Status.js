@@ -18,7 +18,7 @@ import CustomDialog from "@/Components/CustomDialog";
 export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
   const [pieGrEl, setAnchorpieGrEl] = useState(null);
 
-  const { ruleList } = useSelector((state) => state.workplanReducer);
+  const { ruleList, workplanType } = useSelector((state) => state.workplanReducer);
   const pieOpen = Boolean(pieGrEl);
 
   const handlePieClose = (e) => {
@@ -90,9 +90,9 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
           p={"10px"}
           borderRadius={"20px"}
           sx={{
-            border: (theme) => `1px solid ${theme.palette.success.main}`,
+            border: (theme) => `1px solid ${workplanType.find(el => el?.value === workplan?.status)?.color ?? theme.palette.success.main}`,
             borderRadius: "6px",
-            color: "success.main",
+            color: (theme) => `${workplanType.find(el => el?.value === workplan?.status)?.color ?? theme.palette.success.main}`,
             textAlign: "center",
           }}
           width={"95px"}

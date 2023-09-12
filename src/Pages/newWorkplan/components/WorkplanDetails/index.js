@@ -164,7 +164,7 @@ function WorkplanDetails() {
     }
   };
 
-  const { selectedWorkplan, selectedWorkplanCountainers } = useSelector((state) => state.workplanReducer);
+  const { selectedWorkplan, selectedWorkplanCountainers, workplanType } = useSelector((state) => state.workplanReducer);
 
   const StyledImg = (url) => {
     return <img src={url} alt="alt text" style={{ marginRight: "7px" }} />;
@@ -357,14 +357,22 @@ function WorkplanDetails() {
                 alignItems={"center"}
                 p={"10px 0"}
               >
-                <StyledBox
+
+                {selectedWorkplan && <Box
+                  p={'5px'}
+                  borderRadius={"20px"}
                   sx={{
-                    border: (theme) => `1px solid ${theme.palette.blue1.main}`,
-                    color: "blue1.main",
+                    border: (theme) => `1px solid ${workplanType.find(el => el?.value === selectedWorkplan?.status)?.color ?? theme.palette.success.main}`,
+                    borderRadius: "6px",
+                    color: (theme) => `${workplanType.find(el => el?.value === selectedWorkplan?.status)?.color ?? theme.palette.success.main}`,
+                    textAlign: "center",
+                    fontSize: "12px",
+
                   }}
+                  width={"87px"}
                 >
-                  {translate("Active")}
-                </StyledBox>
+                  {selectedWorkplan?.status ?? "INACTIVE"}
+                </Box>}
                 <IconButton onClick={handleExportClick}>
                   <img src={downloadSvg} alt="download" />
                 </IconButton>
