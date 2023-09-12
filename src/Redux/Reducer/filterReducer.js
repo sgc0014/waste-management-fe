@@ -143,10 +143,7 @@ const initialState = {
     // 'Home_Waste_Bin_Size'
   ],
   selectedContainerMeasures: [
-    'containerCapacity',
-    'containerWeight',
-    'containerType',
-    'containerStatus'
+
   ],
 
   selectedCity: [],
