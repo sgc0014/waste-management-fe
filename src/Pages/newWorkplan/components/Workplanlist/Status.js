@@ -21,7 +21,9 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
   const { ruleList } = useSelector((state) => state.workplanReducer);
   const pieOpen = Boolean(pieGrEl);
 
-  const handlePieClose = () => {
+  const handlePieClose = (e) => {
+    e?.stopPropagation()
+
     setAnchorpieGrEl(null);
   };
 
@@ -29,22 +31,29 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
 
   const handleClickOpenExecute = (workplan) => {
     setOpenExecute(workplan);
+    setAnchorpieGrEl(null);
+
   };
 
-  const handleCloseExecuteModal = (value) => {
+  const handleCloseExecuteModal = (e) => {
+    e?.stopPropagation()
+
     setOpenExecute(false);
   };
 
   const handleConfirmExecute = () => {
     dispatch(executeWorkplanSave(workplan));
+    setOpenExecute(false);
 
-    handleCloseExecuteModal();
   };
 
   const [openDelete, setOpenDelete] = useState(false);
 
   const handleClickOpenDelete = (workplan) => {
     setOpenDelete(workplan);
+    setAnchorpieGrEl(null);
+
+
   };
 
   const handleCloseDeleteModal = (value) => {
@@ -53,14 +62,19 @@ export const Status = ({ workplan, dispatch, handleViewSelectWorkplan }) => {
 
   const handleConfirmDelete = () => {
     dispatch(workplanDashboardDelete(workplan?.id));
-    handleCloseExecuteModal();
+    setOpenDelete(false);
+
+
   };
 
 
 
   return (
     <>
-      <Box display={"inline-flex"} gap="5px">
+      <Box display={"inline-flex"} gap="5px" onClick={(event) => {
+        event.stopPropagation()
+
+      }}>
         <CustomDialog
           onClose={handleCloseExecuteModal}
           open={openExecute}
