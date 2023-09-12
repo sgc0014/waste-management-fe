@@ -51,37 +51,58 @@ function Header({
       </Box>
 
       <Box sx={{ display: "flex", alignItems: "center", gap: "15px" }}>
-        <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
+        {selectedWorkplan?.cities && !!selectedWorkplan?.cities.length && <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
           <Typography sx={{ fontSize: "13px", color: "#717171" }}>
-           {translate("City")} 
+            {translate("City")}
           </Typography>
           :
           <Typography sx={{ fontSize: "13px", color: "#B5B5C3" }}>
-            London
+            {selectedWorkplan?.cities.map(el => el?.name).join(', ')}
           </Typography>
-        </Box>
-        {"|"}
-        <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
+        </Box>}
+        {selectedWorkplan?.cities && !!selectedWorkplan?.cities.length && "|"}
+        {selectedWorkplan?.zones && !!selectedWorkplan?.zones.length && <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
           <Typography sx={{ fontSize: "13px", color: "#717171" }}>
-           {translate("Zones")} 
+            {translate("Zones")}
           </Typography>
           :
           <Typography sx={{ fontSize: "13px", color: "#B5B5C3" }}>
-            Zone A
+            {selectedWorkplan?.zones.map(el => el?.name).join(', ')}
           </Typography>
-        </Box>
-        {"|"}
-        <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
+        </Box>}
+        {selectedWorkplan?.zones && !!selectedWorkplan?.zones.length && "|"}
+        {selectedWorkplan?.sites && !!selectedWorkplan?.sites.length && <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
           <Typography sx={{ fontSize: "13px", color: "#717171" }}>
-           {translate("When")} 
+            {translate("Sites")}
           </Typography>
           :
           <Typography sx={{ fontSize: "13px", color: "#B5B5C3" }}>
-            {moment().format("YYYY-MM-DD")}
+            {selectedWorkplan?.sites.map(el => el?.name).join(', ')}
+          </Typography>
+        </Box>}
+        {selectedWorkplan?.sites && !!selectedWorkplan?.sites && "|"}
+        {selectedWorkplan?.regions && !!selectedWorkplan?.regions.length && <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
+          <Typography sx={{ fontSize: "13px", color: "#717171" }}>
+            {translate("Regions")}
+          </Typography>
+          :
+          <Typography sx={{ fontSize: "13px", color: "#B5B5C3" }}>
+            {selectedWorkplan?.regions.map(el => el?.name).join(', ')}
           </Typography>
         </Box>
-        {"|"}
-        <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
+        }
+        {selectedWorkplan?.regions && !!selectedWorkplan?.regions.length && "|"}
+
+        {selectedWorkplan?.last_executed && <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
+          <Typography sx={{ fontSize: "13px", color: "#717171" }}>
+            {translate("When")}
+          </Typography>
+          :
+          <Typography sx={{ fontSize: "13px", color: "#B5B5C3" }}>
+            {selectedWorkplan?.last_executed ? moment(selectedWorkplan?.last_executed).format("YYYY-MM-DD") : '-'}
+          </Typography>
+        </Box>}
+        {/* <Box sx={{ display: "flex", alignItems: "center", gap: "5px" }}>
           <Typography sx={{ fontSize: "13px", color: "#717171" }}>
             {translate("Truck ID")}
           </Typography>
@@ -89,7 +110,7 @@ function Header({
           <Typography sx={{ fontSize: "13px", color: "#B5B5C3" }}>
             {""}
           </Typography>
-        </Box>
+        </Box> */}
       </Box>
       <Box sx={{ display: 'flex', gap: '1.5rem' }}>
         <FormControlLabel
