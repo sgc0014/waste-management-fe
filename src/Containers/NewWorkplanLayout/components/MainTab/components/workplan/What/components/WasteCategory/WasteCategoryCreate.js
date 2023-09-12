@@ -73,7 +73,7 @@ const WasteCategoryCreate = ({
   const [enableTab, setEnableTab] = useState(null);
   const [enteredName, setEnteredName] = useState(name);
 
-  const handleNameChange = () => {};
+  const handleNameChange = () => { };
 
   useEffect(() => {
     dispatch(
@@ -92,7 +92,7 @@ const WasteCategoryCreate = ({
   const handleSaveRule = () => {
     dispatch(
       saveWorkplanRuleSave(() => {
-        
+
 
         setMode("list");
       })
@@ -262,8 +262,8 @@ export const TypeButton = ({
         borderRadius: first
           ? "12px 0px 0px 12px"
           : last
-          ? "0px 12px 12px 0px"
-          : undefined,
+            ? "0px 12px 12px 0px"
+            : undefined,
         cursor: "pointer",
       }}
       bgcolor={active ? getColor : undefined}

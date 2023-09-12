@@ -10,9 +10,10 @@ import {
   Typography,
   styled,
   ClickAwayListener,
+  InputAdornment,
 } from "@mui/material";
 import { StyledCheckbox } from "@/Components/StyledCheckbox";
-import React from "react";
+import React, { useEffect } from "react";
 import Popper from "@mui/material/Popper";
 import Fade from "@mui/material/Fade";
 import { Box } from "@mui/system";
@@ -23,7 +24,7 @@ import mustSvg from "../../../../../../../../../assets/images/mustCollected.svg"
 import offlineSvg from "../../../../../../../../../assets/images/offlineAltSvg.svg";
 import sinceLastPickupSvg from "../../../../../../../../../assets/images/sinceLastPick.svg";
 
-import { Done, Edit, KeyboardArrowDown } from "@mui/icons-material";
+import { Done, Edit, KeyboardArrowDown, Search } from "@mui/icons-material";
 import successSvg from "../../../../../../../../../assets/images/success.svg";
 import greenSuccessSvg from "../../../../../../../../../assets/images/greenSuccess.svg";
 import errorSvg from "../../../../../../../../../assets/images/error.svg";
@@ -287,6 +288,21 @@ const ThresholdAdd = ({
   }, [selectedRuleList]);
 
   console.log("checkrulelist", checkedRuleList);
+
+  const [search, setSearch] = useState("");
+  const [filtered, setfiltered] = useState([]);
+
+  useEffect(() => {
+    if (ruleList) {
+      setfiltered(
+        ruleList.filter((el) =>
+          el?.name.toLowerCase().includes(search.toLowerCase())
+        )
+      );
+    } else {
+      setfiltered([]);
+    }
+  }, [search,]);
 
   return (
     <Box>
@@ -559,40 +575,45 @@ const ThresholdAdd = ({
         <Divider />
         {console.log("rulelist", ruleList, selectedRuleList)}
         <Box mt={"21px"}>
-          {ruleList
-            ?.filter((el) =>
-              selectedRuleList
-                ?.map((el) => (typeof el === "object" ? el?.id : el))
-                .includes(el?.id)
-            )
-            ?.map((rule) => (
-              <SingleWasteCategory
-                edit={true}
-                key={rule?.id}
-                rule={rule}
-                setMode={setMode}
-                handleSelectThreshold={() => { }}
-                selectedRuleList={selectedRuleList}
-                handleAddRule={handleAddRule}
-                handleRemoveRule={handleRemoveRule}
-              />
-            ))}
+          <Box>
+
+            {ruleList
+              ?.filter((el) =>
+                selectedRuleList
+                  ?.map((el) => (typeof el === "object" ? el?.id : el))
+                  .includes(el?.id)
+              )
+              ?.map((rule) => (
+                <SingleWasteCategory
+                  edit={true}
+                  key={rule?.id}
+                  rule={rule}
+                  setMode={setMode}
+                  handleSelectThreshold={() => { }}
+                  selectedRuleList={selectedRuleList}
+                  handleAddRule={handleAddRule}
+                  handleRemoveRule={handleRemoveRule}
+                />
+              ))}
+          </Box>
+
+          <Box
+            m={"10px 0"}
+            width={"max-content"}
+            sx={{ cursor: "pointer" }}
+            padding={"8px 16px 8px 22px"}
+            bgcolor={"#FBFAFA"}
+            border={"1px solid #DDDDDD"}
+            borderRadius={"40px"}
+            onClick={handleClick}
+          >
+            <Typography sx={{ whiteSpace: "noWrap" }}>
+              {translate("+ Add Waste Category")}
+            </Typography>
+            {/* Popper */}
+          </Box>
         </Box>
-        <Box
-          m={"10px 0"}
-          width={"max-content"}
-          sx={{ cursor: "pointer" }}
-          padding={"8px 16px 8px 22px"}
-          bgcolor={"#FBFAFA"}
-          border={"1px solid #DDDDDD"}
-          borderRadius={"40px"}
-          onClick={handleClick}
-        >
-          <Typography sx={{ whiteSpace: "noWrap" }}>
-            {translate("+ Add Waste Category")}
-          </Typography>
-          {/* Popper */}
-        </Box>
+
       </Box>
 
       <ClickAwayListener onClickAway={handleClose}>
@@ -608,15 +629,14 @@ const ThresholdAdd = ({
             zIndex: "1800",
             marginLeft: "1rem",
           }}
-          anchorOrigin={{
-            vertical: "bottom",
-            horizontal: "right",
-          }}
+
         >
           {({ TransitionProps }) => (
             <Fade {...TransitionProps} timeout={350}>
               <Box
                 sx={{
+                  width: '350px',
+                  overflow: 'hidden',
                   p: 3,
                   bgcolor: "background.paper",
                   boxShadow: "0px 0px 20px 10px rgba(0, 0, 0, 0.05)",
@@ -639,38 +659,60 @@ const ThresholdAdd = ({
                   },
                 }}
               >
-                <Box display={"flex"} flexDirection={"column"}>
-                  {ruleList?.map((el) => (
-                    <FormControlLabel
-                      sx={{
-                        flexDirection: "row-reverse",
-                        marginRight: 0,
-                        marginLeft: "0",
-                        justifyContent: "space-between",
+                <Box width={'100%'} display={"flex"} flexDirection={"column"}>
+                  <Box width={'100%'}  >
+                    <TextField
+                      sx={{ maxWidth: "100%" }}
+                      value={search}
+                      onChange={(e) => setSearch(e.target.value)}
+                      InputProps={{
+                        startAdornment: (
+                          <InputAdornment position="start">
+                            <Search />
+                          </InputAdornment>
+                        ),
+                        style: {
+                          height: "33px",
+                          borderRadius: "40px",
+                        },
                       }}
-                      control={
-                        <StyledCheckbox
-                          isActive={true}
-                          checked={
-                            checkedRuleList?.includes(el?.id) ? true : false
-                          }
-                          onClick={handleSelect}
-                          value={el?.id}
-                        />
-                      }
-                      label={<CheckboxLabel>{el?.name}</CheckboxLabel>}
+                      placeholder={translate("Search")}
                     />
-                  ))}
-
+                  </Box>
+                  <Box display={"flex"} flexDirection={"column"} maxHeight={'180px'} overflow={'auto'}>
+                    {filtered?.map((el) => (
+                      <FormControlLabel
+                        sx={{
+                          flexDirection: "row-reverse",
+                          marginRight: 0,
+                          marginLeft: "0",
+                          justifyContent: "space-between",
+                        }}
+                        control={
+                          <StyledCheckbox
+                            isActive={true}
+                            checked={
+                              checkedRuleList?.includes(el?.id) ? true : false
+                            }
+                            onClick={handleSelect}
+                            value={el?.id}
+                          />
+                        }
+                        label={<CheckboxLabel>{el?.name}</CheckboxLabel>}
+                      />
+                    ))}
+                  </Box>
                   <FillButton
                     onClick={() => {
+                      setOpen(false);
+
                       dispatch(
                         setWorkplanAllFilter({
                           selectedRuleList: [...checkedRuleList],
                         })
                       );
-                      setOpen(false);
                     }}
+                    style={{ marginTop: '15px' }}
                   >
                     {translate("Apply")}
                   </FillButton>
@@ -703,7 +745,7 @@ const ThresholdAdd = ({
         margin={"1rem 0"}
         bgColor={'#fff'}
         position={"absolute"}
-        bottom={"2rem"}
+        bottom={"0"}
         width={"96%"}
       >
         <BackButton
