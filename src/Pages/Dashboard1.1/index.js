@@ -1286,7 +1286,6 @@ function Dashboard() {
                       .sum()
                       .value() ?? 0
                   }
-                  filter={null}
                   chartConfig={notCollectedSource.chart}
                   data={notCollectedSource.data}
                   options={[]}
@@ -1296,7 +1295,8 @@ function Dashboard() {
                   currentFilterStateData={selectedVechile}
                   average={notCollectedSource?.average}
                   current={notCollectedSource?.current}
-                  filterType={'notCollected'}
+                  filterType={'collected'}
+
 
                 />
               </Grid>
@@ -1316,11 +1316,11 @@ function Dashboard() {
                       .sum()
                       .value() ?? 0
                   }
-                  filter={null}
                   chartConfig={plannedSource.chart}
                   data={plannedSource.data}
                   options={[]}
                   name={name}
+                  filter={null}
                   handleFilter={handleFilter}
                   filterTitle={translate("Select Type")}
                   currentFilterStateData={selectedVechile}
@@ -1345,7 +1345,6 @@ function Dashboard() {
                       .sum()
                       .value() ?? 0
                   }
-                  filter={null}
                   chartConfig={unPlannedSource.chart}
                   data={unPlannedSource.data}
                   options={[]}
@@ -1355,7 +1354,10 @@ function Dashboard() {
                   currentFilterStateData={selectedVechile}
                   average={unPlannedSource?.average}
                   current={unPlannedSource?.current}
-                  filterType={'unplanned'}
+                  filterType={'collected'}
+
+
+
 
                 />
               </Grid>
@@ -1384,7 +1386,6 @@ function Dashboard() {
                       .sum()
                       .value()) ?? 0
                   }
-                  filter={null}
                   chartConfig={weightSource.chart}
                   data={weightSource.data}
                   options={[]}
@@ -1394,7 +1395,9 @@ function Dashboard() {
                   currentFilterStateData={selectedVechile}
                   average={weightSource?.average}
                   current={weightSource?.current}
-                  filterType={'unplanned'}
+                  filterType={'collected'}
+
+
 
                 />
               </Grid>
