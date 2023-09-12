@@ -16,6 +16,7 @@ import {
   GET_ALL_SITE_TYPE_BY_CUSTOMER,
   GET_ALL_SITE_TYPE_DETAIL,
   GET_SINGLE_SITE_DETAIL,
+  GET_SITE_DETAILS,
   REMOVE_ALL_SITES,
   SUCCESS_ADD_SITE,
   SUCCESS_DELETE_SELECTED_SITE_TYPE,
@@ -69,8 +70,23 @@ export const getSiteList =
         queryString +
         (searchString ? `&q=${searchString}` : ``) +
         (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
-      axios.get(baseurl).then((response) => dispatch(getAllSites(response.data)));
+      axios.get(baseurl).then((response) => dispatch(getSiteDetailsResponse(response.data)));
     };
+export const getSiteLinked = (ids) => (dispatch) => {
+  axios
+    .get(`/site_area/allPlacesSite/?site_id=${ids.join(',')}`)
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getSiteDetailsResponse(response.data));
+      }
+    })
+    .catch((e) => {
+    });
+};
+
+export const getSiteDetailsResponse = (city) => {
+  return { type: GET_SITE_DETAILS, payload: city };
+};
 
 export const getAllSitesWithLimitedData = () => (dispatch) => {
   axios.get(`site_area/allSitesLimited/`).then((response) => {

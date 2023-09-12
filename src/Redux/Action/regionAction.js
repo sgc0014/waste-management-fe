@@ -19,7 +19,8 @@ import {
   UPDATE_ALL_ZONES,
   UPDATE_SINGLE_REGION_DETAIL,
   UPDATE_SINGLE_REGION_DETAIL_ERROR,
-  UPDATE_SINGLE_REGION_DETAIL_REQUEST
+  UPDATE_SINGLE_REGION_DETAIL_REQUEST,
+  GET_REGION_DETAILS
 } from "./types.js";
 
 export const getRegionTypesListByCustomer = (customerIds = []) => (dispatch) => {
@@ -64,6 +65,21 @@ export const getRegionList =
         (page || page_size ? `&page=${pageNo}&page_size=${page_size}` : ``);
       axios.get(baseurl).then((response) => dispatch(getAllRegion(response.data)));
     };
+
+export const getRegionLinked = (ids) => (dispatch) => {
+  axios
+    .get(`/region/allPlacesRegion/?region_id=${ids.join(',')}`)
+    .then((response) => {
+      if (response.status === 200) {
+        dispatch(getRegionDetailsResponse(response.data));
+      }
+    })
+    .catch((e) => {
+    });
+};
+export const getRegionDetailsResponse = (city) => {
+  return { type: GET_REGION_DETAILS, payload: city };
+};
 
 export const getAllRegionWithLimitedData = () => (dispatch) => {
   axios.get(`region/allRegionsLimited/`).then((response) => {
