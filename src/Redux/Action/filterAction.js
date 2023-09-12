@@ -175,9 +175,9 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
           page: 1,
           offset: 9999999,
           cid: authState?.AuthData?.user_id ?? undefined,
-          city_list: queryParams?.group_by?.includes('city') ? cityData?.LABEL : undefined,
-          site: queryParams?.group_by?.includes('site') ? cityData?.LABEL : undefined,
-          region: queryParams?.group_by?.includes('region') ? cityData?.LABEL : undefined,
+          city_list: queryParams?.group_by?.includes('city') ? cityData?.LABEL : queryParams.city_list,
+          site: queryParams?.group_by?.includes('site') ? cityData?.LABEL : queryParams.site,
+          region: queryParams?.group_by?.includes('region') ? cityData?.LABEL : queryParams.region,
         }
       });
 
@@ -204,9 +204,9 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
           page: 1,
           offset: 9999999,
           cid: authState?.AuthData?.user_id ?? undefined,
-          city_list: queryParams?.group_by?.includes('city') ? cityData?.LABEL : undefined,
-          site: queryParams?.group_by?.includes('site') ? cityData?.LABEL : undefined,
-          region: queryParams?.group_by?.includes('region') ? cityData?.LABEL : undefined,
+          city_list: queryParams?.group_by?.includes('city') ? cityData?.LABEL : queryParams.city_list,
+          site: queryParams?.group_by?.includes('site') ? cityData?.LABEL : queryParams.site,
+          region: queryParams?.group_by?.includes('region') ? cityData?.LABEL : queryParams.region,
         }
       });
 
@@ -227,17 +227,19 @@ export const fetchMarker = (cityData, cb) => async (dispatch, getState) => {
 
       dispatch(fetchMarkerSuccess(uniqData));
     } else {
+      const containerQuery = containerFilterQueryParams(authState, filterState, false, getState);
+
       const { data } = await axios.get(
         `api/container/container_over_partition`,
         {
           params: {
-            ...queryParams,
+            ...containerQuery,
             page: 1,
             offset: 9999999,
             cid: authState?.AuthData?.user_id ?? undefined,
-            city_list: queryParams?.group_by?.includes('city') ? "'" + cityData?.LABEL + "'" : undefined,
-            site: queryParams?.group_by?.includes('site') ? "'" + cityData?.LABEL + "'" : undefined,
-            region: queryParams?.group_by?.includes('region') ? "'" + cityData?.LABEL + "'" : undefined,
+            city_list: queryParams?.group_by?.includes('city') ? "'" + cityData?.LABEL + "'" : queryParams.city_list,
+            site: queryParams?.group_by?.includes('site') ? "'" + cityData?.LABEL + "'" : queryParams.site,
+            region: queryParams?.group_by?.includes('region') ? "'" + cityData?.LABEL + "'" : queryParams.region,
           }
         }
       );
