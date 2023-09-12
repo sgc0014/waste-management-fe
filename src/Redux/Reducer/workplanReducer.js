@@ -233,24 +233,24 @@ const initialState = {
   searchExecutedDate: null,
   totalPage: 0,
   workplanType: [
-    { id: "ACTIVE", value: "ACTIVE", name: translate("ACTIVE"), color: "#41C76D" }, //workplan executed
+    { id: "ACTIVE", value: "ACTIVE", name: translate("ACTIVE"), color: "#0EA5E9" }, //workplan executed
     {
       id: "INACTIVE",
       value: "INACTIVE",
       name: translate("IN ACTIVE"),
-      color: "#3292EB",
+      color: "#FFBC51",
     }, //workplan currently in_progress
     {
       id: "COMPLETED",
       value: "COMPLETED",
       name: translate("COMPLETED"),
-      color: "#EF0C1A",
+      color: "#1CB000",
     }, //workplan ended
     {
       id: "IN_PROGRESS",
       value: "IN_PROGRESS",
       name: translate("IN_PROGRESS"),
-      color: "#7239EA",
+      color: "#9B35CB",
     }, //workplan not scheduled for today or not executed
   ],
   searchPeriod: null,
