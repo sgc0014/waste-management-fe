@@ -724,6 +724,8 @@ export default function MapBox() {
     loading,
     cityPolygon,
     selectedCity,
+    selectedSite,
+    selectedRegion,
     selectedZone,
     selectedVechile,
     selectedDate,
@@ -946,34 +948,47 @@ export default function MapBox() {
         sx={{
           padding: '1rem 0'
         }}
+        justifyContent={'center'}
       >
         {/* Average */}
-        <Grid item xs={6} md={2}>
+        <Grid item xs={6} md={1}>
           <Typography level="h2" fontSize="md" sx={{ mb: 0.5 }}>
             {translate("Showing")} :
           </Typography>
         </Grid>
         {/* Total Vehicle */}
-        <Grid item xs={6} md={2}>
+        <Grid item xs={6} md={3}>
           <Typography variant="body2" color="text.secondary">
             {translate("City")} :
             {selectedCity?.join(', ')}
           </Typography>
         </Grid>
         {/* Vehicle Performance */}
-        <Grid item xs={6} md={2}>
+        <Grid item xs={6} md={3}>
           <Typography variant="body2" color="text.secondary">
             {translate("Zones")} :
             {selectedZone?.join(', ')}
           </Typography>
         </Grid>
+        <Grid item xs={6} md={3}>
+          <Typography variant="body2" color="text.secondary">
+            {translate("Regions")} :
+            {selectedRegion?.join(', ')}
+          </Typography>
+        </Grid>
         <Grid item xs={6} md={2}>
+          <Typography variant="body2" color="text.secondary">
+            {translate("Sites")} :
+            {selectedSite?.join(', ')}
+          </Typography>
+        </Grid>
+        <Grid item xs={6} md={3}>
           <Typography variant="body2" color="text.secondary">
             {translate("Vehicles")} :
             {selectedVechile?.join(', ')}
           </Typography>
         </Grid>
-        <Grid item xs={6} md={2}>
+        <Grid item xs={6} md={3}>
           {selectedDate?.dateFrom && selectedDate?.dateTo && (
             <Typography variant="body2" color="text.secondary">
               {translate("Date")} :
@@ -983,7 +998,7 @@ export default function MapBox() {
           )}
         </Grid>
         {console.log(translate("Measure"))}
-        <Grid item xs={6} md={1}>
+        <Grid item xs={6} md={3}>
           <Typography variant="body2" color="text.secondary">
             {translate("Measure")}:
             {dashboardType === 'truck' ?
@@ -1006,11 +1021,13 @@ export default function MapBox() {
                 .map((el) =>
                   el.includes('Weight')
                     ? 'Weight'
-                    : el.includes('Capacity')
-                      ? 'Capacity'
-                      : el.includes('Type')
-                        ? 'Type'
-                        : 'Status'
+                    : el.includes('Fullness')
+                      ? 'fullness'
+                      : el.includes('Capacity')
+                        ? 'Capacity'
+                        : el.includes('Type')
+                          ? 'Type'
+                          : 'Status'
                 )
                 .join(', ')}
           </Typography>
@@ -1223,7 +1240,7 @@ export default function MapBox() {
 
 export const MapFilter = ({ showPolygon, setShowPolygon, map, setZoom }) => {
   const dispatch = useDispatch()
-  const { vechiles: options, destinations, cityData, selectedCity } = useSelector((state) => state.filterReducer);
+  const { vechiles: options, destinations, cityData, selectedCity, } = useSelector((state) => state.filterReducer);
 
 
 

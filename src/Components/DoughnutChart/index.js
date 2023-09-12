@@ -101,6 +101,7 @@ export default function CardOverview({
     selectedCity: storeSelectedCity,
     selectedZone: storeSelectedZone,
     selectedSite: storeSelectedSite,
+    selectedRegion: storeSelectedRegion,
     selectContainerTypeOptions,
     selectedVechile: storeSelectedVechile,
     selectedDriverClass } = useSelector(
@@ -114,6 +115,7 @@ export default function CardOverview({
   const [selectedVechile, setSelectedVechile] = React.useState([]);
   const [selectedDriver, setSelectedDriver] = React.useState([]);
   const [selectedSite, setSelectedSite] = React.useState([]);
+  const [selectedRegion, setSelectedRegion] = React.useState([]);
   const [selectedType, setSelectedType] = React.useState([]);
 
   useEffect(() => {
@@ -125,8 +127,12 @@ export default function CardOverview({
   }, [storeSelectedZone])
 
   useEffect(() => {
-    setSelectedZone(storeSelectedSite ?? [])
+    setSelectedSite(storeSelectedSite ?? [])
   }, [storeSelectedSite])
+
+  useEffect(() => {
+    setSelectedRegion(storeSelectedRegion ?? [])
+  }, [storeSelectedRegion])
 
   useEffect(() => {
     setSelectedVechile(storeSelectedVechile ?? [])
@@ -155,6 +161,9 @@ export default function CardOverview({
     }
     if (event.target.name === "selectSite") {
       setSelectedSite(typeof value === "string" ? value.split(",") : value);
+    }
+    if (event.target.name === "selectRegion") {
+      setSelectedRegion(typeof value === "string" ? value.split(",") : value);
     }
     if (event.target.name === "selectType") {
       setSelectedType(typeof value === "string" ? value.split(",") : value);
@@ -201,6 +210,7 @@ export default function CardOverview({
       setSelectedVechile([])
       setSelectedDriver([])
       setSelectedSite([])
+      setSelectedRegion([])
       setSelectedType([])
       handleClose();
 
@@ -237,6 +247,7 @@ export default function CardOverview({
         selectedSite,
         selectContainerTypeOptions: selectedType,
         selectedVechile,
+        selectedRegion,
         selectedDriverClass: selectedDriver
       })
     );
@@ -456,6 +467,40 @@ export default function CardOverview({
                         style={getStyles(item, personName, theme)}
                       >
                         {translate(item)}
+                      </MenuItem>
+                    ))}
+                </Select>
+              </FormControl>
+              <FormControl sx={{ m: 1, width: 300, mt: 3 }}>
+                <FormLabel>{translate("Select Region")}</FormLabel>
+                <Select
+                  multiple
+                  displayEmpty
+                  name="selectRegion"
+                  value={selectedRegion}
+                  onChange={handleChange}
+                  input={<OutlinedInput />}
+                  renderValue={(selected) => {
+                    if (selected.length === 0) {
+                      return <em>{translate("Placeholder")}</em>;
+                    }
+
+                    return selected.join(", ");
+                  }}
+                  MenuProps={MenuProps}
+                  inputProps={{ "aria-label": "Without label" }}
+                >
+                  <MenuItem disabled value="">
+                    <em>{translate("Placeholder")}</em>
+                  </MenuItem>
+                  {allRegion && allRegion.results &&
+                    allRegion.results?.map(el => el?.name).map((item) => (
+                      <MenuItem
+                        key={item}
+                        value={item}
+                        style={getStyles(item, personName, theme)}
+                      >
+                        {item}
                       </MenuItem>
                     ))}
                 </Select>
