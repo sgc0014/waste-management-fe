@@ -1173,7 +1173,10 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
     const authState = getState().authReducer;
     const {
       searchCity,
+      searchZone,
       searchCustomer,
+      searchSite,
+      searchRegion,
       page,
       searchDateFrom,
       searchDateTo,
@@ -1185,6 +1188,18 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
     const finalCity =
       searchCity && searchCity.length
         ? searchCity?.map((elem) => elem?.id).join(",")
+        : undefined;
+    const finalZone =
+      searchZone && searchZone.length
+        ? searchZone?.map((elem) => elem?.id).join(",")
+        : undefined;
+    const finalSite =
+      searchSite && searchSite.length
+        ? searchSite?.map((elem) => elem?.id).join(",")
+        : undefined;
+    const finalRegion =
+      searchRegion && searchRegion.length
+        ? searchRegion?.map((elem) => elem?.id).join(",")
         : undefined;
     const finalCustomer =
       searchCustomer && searchCustomer.length
@@ -1200,6 +1215,9 @@ export const fetchWorkplan = (noLoading) => async (dispatch, getState) => {
         page_size: 10 ?? 0,
         page: page * 10 ?? 0,
         city: finalCity,
+        sites: finalSite,
+        regions: finalRegion,
+        zones: finalZone,
         customer: finalCustomer,
         occurence_from: searchDateFrom,
         occurence_to: searchDateTo,

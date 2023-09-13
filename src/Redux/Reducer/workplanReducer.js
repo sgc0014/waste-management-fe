@@ -224,6 +224,9 @@ const initialState = {
 
   searchWord: "",
   searchCity: [],
+  searchSite: [],
+  searchZone: [],
+  searchRegion: [],
   searchStatus: [],
   searchCustomer: [],
   page: 0,
