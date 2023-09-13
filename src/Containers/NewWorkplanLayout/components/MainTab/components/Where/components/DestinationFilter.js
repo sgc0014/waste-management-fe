@@ -29,6 +29,8 @@ import { Fragment, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
 import { translate } from "../../../../../../../helpers/common";
+import { getAllCities } from "@/Redux/Action/cityAction";
+import { getZoneList } from "@/Redux/Action/zoneAction";
 
 const ITEM_HEIGHT = 48;
 const ITEM_PADDING_TOP = 8;
@@ -129,7 +131,12 @@ function DestinationFilter({
   const { destinations, zones, locations, favoriteList } = useSelector(
     (state) => state.filterReducer
   );
-
+  useEffect(() => {
+    dispatch(getSiteList());
+    dispatch(getRegionList());
+    dispatch(getAllCities());
+    dispatch(getZoneList());
+  }, []);
   const { allSite } = useSelector((state) => state.siteReducer);
   const { allRegion } = useSelector((state) => state.regionReducer);
   const { allCity } = useSelector((state) => state.cityReducer);

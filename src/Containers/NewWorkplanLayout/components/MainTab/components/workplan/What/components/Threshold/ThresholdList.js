@@ -53,6 +53,7 @@ const ThresholdList = ({
     thresholdList,
     selectedThresholdList,
     containerGroupOptions,
+    allSelectedRuleList,
     target,
   } = useSelector((state) => state.workplanReducer);
 
@@ -64,6 +65,7 @@ const ThresholdList = ({
         threshold: threshold,
 
         selectedRuleList: threshold?.rules.map((el) => (el?.id ? el?.id : el)),
+
       })
     );
     if (type) {
@@ -179,6 +181,7 @@ const ThresholdList = ({
                   rules: [],
                   id: new Date().getTime().toString() + " " + "new",
                 },
+                selectedRuleList: allSelectedRuleList
               })
             );
           }}
