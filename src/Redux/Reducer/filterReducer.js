@@ -468,6 +468,7 @@ const initialState = {
   driverAverageFullness: [],
   driverAverageBeforeCollected: [],
   driverAverageAfterCollected: [],
+  allSelectedRuleList: [],
   containerReport: {
     detailed: {
       count: 0,

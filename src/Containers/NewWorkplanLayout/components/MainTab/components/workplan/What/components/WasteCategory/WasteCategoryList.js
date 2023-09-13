@@ -73,21 +73,21 @@ const WasteCategoryList = ({
   const [search, setSearch] = useState("");
   const [filtered, setfiltered] = useState([]);
 
-  const { selectedRuleList, ruleList } = useSelector(
+  const { allSelectedRuleList, ruleList } = useSelector(
     (state) => state.workplanReducer
   );
 
   const handleAddRule = (data) => {
     dispatch(
       setWorkplanAllFilter({
-        selectedRuleList: [...selectedRuleList, data?.id],
+        allSelectedRuleList: [...allSelectedRuleList, data?.id],
       })
     );
   };
   const handleRemoveRule = (data) => {
     dispatch(
       setWorkplanAllFilter({
-        selectedRuleList: selectedRuleList?.filter((el) => el !== data?.id),
+        allSelectedRuleList: allSelectedRuleList?.filter((el) => el !== data?.id),
       })
     );
   };
@@ -151,7 +151,7 @@ const WasteCategoryList = ({
             }}
           >
             {translate("Select Waste Category List")}(
-            {selectedRuleList && selectedRuleList?.length})
+            {allSelectedRuleList && allSelectedRuleList?.length})
           </MuiTypography>
 
           <Box  >
@@ -183,7 +183,7 @@ const WasteCategoryList = ({
                 key={rule?.id}
                 rule={rule}
                 setMode={setMode}
-                selectedRuleList={selectedRuleList}
+                selectedRuleList={allSelectedRuleList}
                 handleAddRule={handleAddRule}
                 handleRemoveRule={handleRemoveRule}
                 setNameMode={setNameMode}

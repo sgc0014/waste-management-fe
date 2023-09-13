@@ -314,6 +314,7 @@ const initialState = {
     type: "new",
   },
   selectedRuleList: [],
+  allSelectedRuleList: [],
   selectedDriver: [],
   vehicleListing: [],
   workplanName: "",
